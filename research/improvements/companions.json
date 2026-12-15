@@ -1,0 +1,1259 @@
+{
+  "title": "Companion search, scoped Bible journeys and eight study handoffs",
+  "track": "improvements",
+  "wave": 7,
+  "targets": [
+    "malazan-genealogy",
+    "dark-genealogy",
+    "sorcerers-house-timeline",
+    "dune-timeline",
+    "ulysses-timeline",
+    "green-bone-genealogy",
+    "moby-dick-timeline",
+    "bible",
+    "studies"
+  ],
+  "confidence": "high for inspected code, data and isolated handlers, proposed for browser behavior after fixes",
+  "summary": "Across 219 route and book combinations, 54 scoped clicks opened a different book. The atlas offers out-of-range verses and no study hits. All 176 Psalm excerpts and raw word codes agree with the bundled edition.",
+  "sourceRoot": "https://github.com/spincyc/mythograph/blob/a27137e/",
+  "scope": "Full builds. Primary evidence describes the repository and its bundled edition. Literary mappings are editorial recommendations based on existing records, without independently adjudicating source interpretations.",
+  "method": [
+    "Node vm loaded atlas/reader/search.js with fold from atlas/reader/state.js, tools/bible.js canon and travelIndex(), studies enabled, empty sheet index, stub query and matches nodes. Count only companion results.",
+    "Node vm evaluated atlas/bible/travel.js with tools/bible.js collection(), verse offsets in book order, stubbed controls and openMap capture. For every route and distinct stop book, run forSearch(route.name, book), read chip dataset and invoke the registered click handler. All 219 chips resolved. Separately repeat Israel with Josue.",
+    "These are isolated handler probes and file checks. Browser, focus, network and history behavior require integration tests in tests/bible_browser.py and tests/studies_browser.py."
+  ],
+  "issues": [
+    {
+      "id": "companion-local-route",
+      "priority": "P1",
+      "severity": "ux-friction",
+      "records": [
+        "exodus",
+        "JOS 3:1",
+        "EXO 12:37"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "Only Josue with Israel finds exodus but the chip opens EXO 12:37. The book restricts route membership. forSearch supplies no reference to chips, so pickTime falls back to index zero. Across all 219 distinct route and book pairs, 54 scoped clicks opened a different book.",
+        "evidence": [
+          "atlas/bible/reader.js:180–207,236–237",
+          "atlas/bible/travel.js:68–89,98–113,127–130,171–178,506–512",
+          "data/bible/travels/exodus.json:46–58,112",
+          "data/bible/dra.txt:1852,5890"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Resolve a separate stop per chip within the selected book. Carry the compiled verse index in data-ref and retain the exact step for repeated visits. Preserve the ordinary global start.",
+        "accept": [
+          "Only Josue with Israel opens JOS 3:1 on exodus, step 51. Stage 52 in the source is one-based.",
+          "Unscoped Israel keeps exodus at EXO 12:37. Replay every scopedRoutes case.",
+          "Verify a direct reload of bible.html#JOS/3:1/Map/exodus/51/stage restores the same visit with stage view selected."
+        ]
+      }
+    },
+    {
+      "id": "companion-verse-range",
+      "priority": "P1",
+      "severity": "ux-friction",
+      "records": [
+        "1SA",
+        "1KI",
+        "PSA",
+        "JOH"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "Atlas search accepts syntactic chapter and verse pairs without edition bounds. The Bible reader checks loc, opens the book start and warns on a nonexistent address. Its own search checks loc before offering the hit.",
+        "evidence": [
+          "tools/build.js:11–14",
+          "atlas/reader/search.js:222–235,361–365",
+          "atlas/reader/main.js:27–32",
+          "atlas/bible/reader.js:195–207,656–682",
+          "data/bible/canon.json:10–12",
+          "data/bible/dra.txt:7976,9531–9532,16241,30850"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Compile chapter lengths alongside the canon. Normalize positive decimal fields and check every candidate before emitting a hit. Apply the same normalization in Bible search. Retain the alert for invalid incoming URLs.",
+        "accept": [
+          "Replay verseQueries and check both names on the valid ambiguous case.",
+          "Keep tests/bible_browser.py:389–398 passing for the Tobit alias."
+        ]
+      }
+    },
+    {
+      "id": "companion-study-search",
+      "priority": "P2",
+      "severity": "structural-gap",
+      "records": [
+        "names",
+        "loops",
+        "letters",
+        "water",
+        "voices",
+        "jade",
+        "whale",
+        "psalms"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "The atlas ships only a studies flag in the companion index. No study result was generated for any of the eight titles or Visual studies. The packaged top-level gallery supports study hashes. Embedded mode dispatches tile clicks but does not consume an initial study ID.",
+        "evidence": [
+          "tools/data.js:30–33",
+          "tools/studies.js:7–15",
+          "tools/build.js:11–14",
+          "atlas/reader/search.js:5–17,222–249,361–365",
+          "atlas/reader/main.js:8–45",
+          "studies/index.html:271–280,346–410"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Provide a small catalog with id, title, work and question. Dispatch a Study hit via an allowlisted ID to the existing site hash or an embedded data-start. Use the same catalog for gallery entries.",
+        "accept": [
+          "Run every studies.title query in both full builds and open the matching study. Verify Back restores query and focus.",
+          "Keep filtered builds without studies free of dead links. Keep the unbundled gallery’s relative links."
+        ]
+      }
+    },
+    {
+      "id": "companion-psalm-return",
+      "priority": "P2",
+      "severity": "unification-opportunity",
+      "records": [
+        "psalms",
+        "PSA 118:1–176"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "The study updates its passage anchor to BibleGateway on selection. The bundled text already contains all 176 matching excerpts.",
+        "evidence": [
+          "studies/psalms/index.html:151–183,218–246",
+          "data/bible/dra.txt:16066–16241",
+          "atlas/reader/main.js:8–45",
+          "studies/index.html:359–407",
+          "atlas/bible/reader.js:656–676"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Offer a local Read command in full builds. On the site open bible.html#PSA/118:43/Text for pane 43. For the single file relay the typed address through both iframe boundaries. Validate the sender against the active child and the verse against this edition at each hop. Preserve the original external source.",
+        "accept": [
+          "With network disabled in the standalone atlas, open pane 43, read the selected verse, return to the same pane, filter and focus.",
+          "For reverse navigation test verses 1, 43, 176 and a filter excluding the requested pane. Show the requested verse even when the previous filter excluded it."
+        ]
+      }
+    },
+    {
+      "id": "companion-route-alias",
+      "priority": "P2",
+      "severity": "ux-friction",
+      "records": [
+        "paul",
+        "saul",
+        "abraham",
+        "exodus",
+        "jacob"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "Saul returns the Paul journey before the exact Saul journey. Journey hits retain source order and omit the matched alias. This is a ranking problem. The two records are distinct.",
+        "evidence": [
+          "data/bible/travels/acts.json:2–6",
+          "data/bible/travels/kingdom.json:81–84",
+          "tools/bible.js:161–177",
+          "atlas/reader/search.js:236–267",
+          "atlas/bible/travel.js:77–89"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Within journey results rank exact display name, exact alias, then prefixes. Use matchedName to explain aliases and include the first reference. Keep all alternatives.",
+        "accept": [
+          "Saul first shows saul at 1SA 9:3 and still shows paul at ACT 22:3 with alias Saul.",
+          "Abram still offers abraham at GEN 11:31. Israel still offers exodus and jacob."
+        ]
+      }
+    },
+    {
+      "id": "companion-study-context",
+      "priority": "P3",
+      "severity": "unification-opportunity",
+      "records": [
+        "names",
+        "loops",
+        "letters",
+        "water",
+        "voices",
+        "jade",
+        "whale"
+      ],
+      "observation": {
+        "kind": "primary",
+        "finding": "The seven literary studies have locally selectable evidence and no shared destination handler. Existing atlas targets offer different levels of precision. 27 dated events cover 24 of 44 letters.",
+        "evidence": [
+          "studies/index.html:359–407",
+          "atlas/reader/main.js:8–45",
+          "data/sorcerers-house-timeline/geography.json#events",
+          "data/dune-timeline/geography.json:517–532",
+          "data/moby-dick-timeline/geography.json:237–243"
+        ]
+      },
+      "recommendation": {
+        "kind": "inferred",
+        "fix": "Use the studies crosswalk to offer selection-specific targets. Label context-only links, store return state and preserve competing readings.",
+        "accept": [
+          "Letter 41 offers three events, letter 3 offers no exact event.",
+          "The water study labels the duel as earlier. The whale study opens an era. The two Felisins remain separately addressable."
+        ]
+      }
+    }
+  ],
+  "verseQueries": [
+    {
+      "query": "1 Kings",
+      "observed": [
+        "1SA/1:1",
+        "1KI/1:1"
+      ],
+      "expected": [
+        "1SA/1:1",
+        "1KI/1:1"
+      ]
+    },
+    {
+      "query": "1 Kings 30:1",
+      "observed": [
+        "1SA/30:1",
+        "1KI/30:1"
+      ],
+      "expected": [
+        "1SA/30:1"
+      ]
+    },
+    {
+      "query": "Psalm 118:176",
+      "observed": [
+        "PSA/118:176"
+      ],
+      "expected": [
+        "PSA/118:176"
+      ]
+    },
+    {
+      "query": "Psalm 118:177",
+      "observed": [
+        "PSA/118:177"
+      ],
+      "expected": []
+    },
+    {
+      "query": "John 03:16",
+      "observed": [
+        "JOH/03:16"
+      ],
+      "expected": [
+        "JOH/3:16"
+      ]
+    },
+    {
+      "query": "John 3:16",
+      "observed": [
+        "JOH/3:16"
+      ],
+      "expected": [
+        "JOH/3:16"
+      ]
+    }
+  ],
+  "scopedRoutes": [
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "peter",
+      "query": "Peter",
+      "onlyBook": "JOH",
+      "observed": "MAR 1:16",
+      "recommend": "JOH 20:6",
+      "step": 22
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "peter",
+      "query": "Peter",
+      "onlyBook": "ACT",
+      "observed": "MAR 1:16",
+      "recommend": "ACT 1:12",
+      "step": 24
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "peter",
+      "query": "Peter",
+      "onlyBook": "GAL",
+      "observed": "MAR 1:16",
+      "recommend": "GAL 2:11",
+      "step": 34
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "timothy",
+      "query": "Timothy",
+      "onlyBook": "1TH",
+      "observed": "ACT 16:1",
+      "recommend": "1TH 3:1",
+      "step": 11
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "priscilla-aquila",
+      "query": "Priscilla and Aquila",
+      "onlyBook": "ROM",
+      "observed": "ACT 18:2",
+      "recommend": "ROM 16:3",
+      "step": 4
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "titus",
+      "query": "Titus",
+      "onlyBook": "2CO",
+      "observed": "GAL 2:1",
+      "recommend": "2CO 7:15",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "titus",
+      "query": "Titus",
+      "onlyBook": "TIT",
+      "observed": "GAL 2:1",
+      "recommend": "TIT 1:5",
+      "step": 4
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "titus",
+      "query": "Titus",
+      "onlyBook": "2TI",
+      "observed": "GAL 2:1",
+      "recommend": "2TI 4:10",
+      "step": 5
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "trophimus",
+      "query": "Trophimus",
+      "onlyBook": "2TI",
+      "observed": "ACT 20:5",
+      "recommend": "2TI 4:20",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/acts.json",
+      "track": "john-zebedee",
+      "query": "John, son of Zebedee",
+      "onlyBook": "ACT",
+      "observed": "MAR 1:19",
+      "recommend": "ACT 1:12",
+      "step": 15
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "moses",
+      "query": "Moses",
+      "onlyBook": "NUM",
+      "observed": "EXO 2:11",
+      "recommend": "NUM 11:2",
+      "step": 16
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "moses",
+      "query": "Moses",
+      "onlyBook": "DEU",
+      "observed": "EXO 2:11",
+      "recommend": "DEU 2:26",
+      "step": 22
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "exodus",
+      "query": "The people of Israel",
+      "onlyBook": "NUM",
+      "observed": "EXO 12:37",
+      "recommend": "NUM 33:7",
+      "step": 3
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "exodus",
+      "query": "The people of Israel",
+      "onlyBook": "DEU",
+      "observed": "EXO 12:37",
+      "recommend": "DEU 2:14",
+      "step": 40
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "exodus",
+      "query": "The people of Israel",
+      "onlyBook": "JOS",
+      "observed": "EXO 12:37",
+      "recommend": "JOS 3:1",
+      "step": 51
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "josue",
+      "query": "Josue",
+      "onlyBook": "NUM",
+      "observed": "EXO 17:10",
+      "recommend": "NUM 13:17",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "josue",
+      "query": "Josue",
+      "onlyBook": "JOS",
+      "observed": "EXO 17:10",
+      "recommend": "JOS 2:1",
+      "step": 7
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "caleb",
+      "query": "Caleb son of Jephone",
+      "onlyBook": "NUM",
+      "observed": "JOS 14:7",
+      "recommend": "NUM 13:23",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "aaron",
+      "query": "Aaron",
+      "onlyBook": "NUM",
+      "observed": "EXO 4:27",
+      "recommend": "NUM 12:4",
+      "step": 6
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "mary-prophetess",
+      "query": "Mary the prophetess",
+      "onlyBook": "NUM",
+      "observed": "EXO 15:20",
+      "recommend": "NUM 12:15",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "eleazar",
+      "query": "Eleazar son of Aaron",
+      "onlyBook": "JOS",
+      "observed": "NUM 3:4",
+      "recommend": "JOS 19:51",
+      "step": 3
+    },
+    {
+      "file": "data/bible/travels/exodus.json",
+      "track": "phinees",
+      "query": "Phinees son of Eleazar",
+      "onlyBook": "JOS",
+      "observed": "NUM 25:7",
+      "recommend": "JOS 22:13",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "david",
+      "query": "David",
+      "onlyBook": "2SA",
+      "observed": "1SA 16:13",
+      "recommend": "2SA 1:1",
+      "step": 31
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "david",
+      "query": "David",
+      "onlyBook": "1KI",
+      "observed": "1SA 16:13",
+      "recommend": "1KI 2:10",
+      "step": 58
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "saul",
+      "query": "Saul",
+      "onlyBook": "2SA",
+      "observed": "1SA 9:3",
+      "recommend": "2SA 21:14",
+      "step": 33
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "ark",
+      "query": "Ark of the covenant",
+      "onlyBook": "2SA",
+      "observed": "1SA 4:4",
+      "recommend": "2SA 6:3",
+      "step": 6
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "ark",
+      "query": "Ark of the covenant",
+      "onlyBook": "1KI",
+      "observed": "1SA 4:4",
+      "recommend": "1KI 8:1",
+      "step": 12
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "abigail",
+      "query": "Abigail",
+      "onlyBook": "2SA",
+      "observed": "1SA 25:20",
+      "recommend": "2SA 2:2",
+      "step": 6
+    },
+    {
+      "file": "data/bible/travels/kingdom.json",
+      "track": "jonathan-saul",
+      "query": "Jonathan son of Saul",
+      "onlyBook": "2SA",
+      "observed": "1SA 13:2",
+      "recommend": "2SA 21:14",
+      "step": 10
+    },
+    {
+      "file": "data/bible/travels/patriarchs.json",
+      "track": "joseph-burial",
+      "query": "Joseph’s remains",
+      "onlyBook": "EXO",
+      "observed": "GEN 50:25",
+      "recommend": "EXO 13:19",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/patriarchs.json",
+      "track": "joseph-burial",
+      "query": "Joseph’s remains",
+      "onlyBook": "JOS",
+      "observed": "GEN 50:25",
+      "recommend": "JOS 24:32",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "elias",
+      "query": "Elias",
+      "onlyBook": "2KI",
+      "observed": "1KI 17:1",
+      "recommend": "2KI 1:15",
+      "step": 11
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "eliseus",
+      "query": "Eliseus",
+      "onlyBook": "2KI",
+      "observed": "1KI 19:19",
+      "recommend": "2KI 2:1",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "baruch",
+      "query": "Baruch son of Nerias",
+      "onlyBook": "BAR",
+      "observed": "JER 36:10",
+      "recommend": "BAR 1:1",
+      "step": 4
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "jonas",
+      "query": "Jonas",
+      "onlyBook": "JON",
+      "observed": "2KI 14:25",
+      "recommend": "JON 1:3",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "solomon",
+      "query": "Solomon",
+      "onlyBook": "1CH",
+      "observed": "1KI 1:38",
+      "recommend": "1CH 29:22",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "solomon",
+      "query": "Solomon",
+      "onlyBook": "2CH",
+      "observed": "1KI 1:38",
+      "recommend": "2CH 1:13",
+      "step": 3
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "semei-gera",
+      "query": "Semei son of Gera",
+      "onlyBook": "1KI",
+      "observed": "2SA 16:5",
+      "recommend": "1KI 2:38",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "jeroboam-nabat",
+      "query": "Jeroboam son of Nabat",
+      "onlyBook": "2CH",
+      "observed": "1KI 11:29",
+      "recommend": "2CH 10:3",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "roboam",
+      "query": "Roboam",
+      "onlyBook": "2CH",
+      "observed": "1KI 12:1",
+      "recommend": "2CH 10:18",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "josaphat",
+      "query": "Josaphat",
+      "onlyBook": "1KI",
+      "observed": "2CH 18:2",
+      "recommend": "1KI 22:29",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "amasias",
+      "query": "Amasias",
+      "onlyBook": "2CH",
+      "observed": "2KI 14:2",
+      "recommend": "2CH 25:21",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "sennacherib",
+      "query": "Sennacherib",
+      "onlyBook": "ISA",
+      "observed": "2KI 18:14",
+      "recommend": "ISA 37:8",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "rabsaces",
+      "query": "Rabsaces",
+      "onlyBook": "2KI",
+      "observed": "ISA 36:2",
+      "recommend": "2KI 18:17",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "josias",
+      "query": "Josias",
+      "onlyBook": "2CH",
+      "observed": "2KI 23:2",
+      "recommend": "2CH 35:22",
+      "step": 4
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "joakim-juda",
+      "query": "Joakim of Juda",
+      "onlyBook": "2CH",
+      "observed": "2KI 23:36",
+      "recommend": "2CH 36:6",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "sedecias-juda",
+      "query": "Sedecias",
+      "onlyBook": "JER",
+      "observed": "2KI 24:18",
+      "recommend": "JER 51:59",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "queen-saba",
+      "query": "The queen of Saba",
+      "onlyBook": "2CH",
+      "observed": "1KI 10:1",
+      "recommend": "2CH 9:12",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "nabuchodonosor-kings",
+      "query": "Nabuchodonosor in Kings",
+      "onlyBook": "2CH",
+      "observed": "DAN 1:1",
+      "recommend": "2CH 36:6",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "nabuchodonosor-kings",
+      "query": "Nabuchodonosor in Kings",
+      "onlyBook": "2KI",
+      "observed": "DAN 1:1",
+      "recommend": "2KI 24:11",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "nabuchodonosor-kings",
+      "query": "Nabuchodonosor in Kings",
+      "onlyBook": "JER",
+      "observed": "DAN 1:1",
+      "recommend": "JER 39:5",
+      "step": 5
+    },
+    {
+      "file": "data/bible/travels/prophets.json",
+      "track": "nabuzardan",
+      "query": "Nabuzardan",
+      "onlyBook": "JER",
+      "observed": "2KI 25:8",
+      "recommend": "JER 52:26",
+      "step": 1
+    },
+    {
+      "file": "data/bible/travels/return.json",
+      "track": "esdras",
+      "query": "Esdras",
+      "onlyBook": "NEH",
+      "observed": "EZR 7:9",
+      "recommend": "NEH 8:3",
+      "step": 2
+    },
+    {
+      "file": "data/bible/travels/return.json",
+      "track": "lysias",
+      "query": "Lysias",
+      "onlyBook": "2MA",
+      "observed": "1MA 4:29",
+      "recommend": "2MA 11:5",
+      "step": 2
+    }
+  ],
+  "studies": [
+    {
+      "id": "names",
+      "title": "Names in shadow",
+      "path": "studies/names/index.html",
+      "lines": "120–165",
+      "site": "studies.html#names",
+      "observation": "primary",
+      "selection": "Three panels distinguish multiple names, coexisting identities and adoption.",
+      "target": "malazan-genealogy",
+      "proposal": "inferred",
+      "relation": "person",
+      "lookup": {
+        "Dorin Rav": [
+          "dancer"
+        ],
+        "Wu": [
+          "kellanved"
+        ],
+        "Sorry": [
+          "apsalar"
+        ],
+        "Silverfox": [
+          "silverfox"
+        ],
+        "Felisin": [
+          "felisin-paran",
+          "felisin-younger"
+        ]
+      },
+      "restore": [
+        "page",
+        "selected"
+      ],
+      "guard": "Offer the two Felisins independently. Preserve host and possessor as separate people.",
+      "targetFile": "data/malazan-genealogy/geography.json"
+    },
+    {
+      "id": "loops",
+      "title": "Who wrote the book?",
+      "path": "studies/loops/index.html",
+      "lines": "148–155",
+      "site": "studies.html#loops",
+      "observation": "primary",
+      "selection": "Three visits and two readings of the book.",
+      "target": "dark-genealogy",
+      "proposal": "inferred",
+      "relation": "participants",
+      "lookup": [
+        "hg-clockmaker",
+        "helge",
+        "claudia"
+      ],
+      "restore": [
+        "selected",
+        "paper"
+      ],
+      "guard": "Keep Adam’s-world watchmaker distinct from hg-tannhaus. Links identify participants. Physical continuity of these copies is disputed in the paper view.",
+      "targetFile": "data/dark-genealogy/geography.json"
+    },
+    {
+      "id": "letters",
+      "title": "One letter out of place",
+      "path": "studies/letters/index.html",
+      "lines": "174–219",
+      "site": "studies.html#letters",
+      "observation": "primary",
+      "selection": "Printed letter order and attribution hypothesis.",
+      "target": "sorcerers-house-timeline",
+      "proposal": "inferred",
+      "relation": "letter-number",
+      "lookup": [
+        {
+          "letter": 1,
+          "events": [
+            "sh-arrival"
+          ]
+        },
+        {
+          "letter": 2,
+          "events": [
+            "sh-retro-deed"
+          ]
+        },
+        {
+          "letter": 3,
+          "events": []
+        },
+        {
+          "letter": 4,
+          "events": []
+        },
+        {
+          "letter": 5,
+          "events": [
+            "sh-winker-arrives"
+          ]
+        },
+        {
+          "letter": 6,
+          "events": []
+        },
+        {
+          "letter": 7,
+          "events": [
+            "sh-ieuan"
+          ]
+        },
+        {
+          "letter": 8,
+          "events": [
+            "sh-emlyn-rooms"
+          ]
+        },
+        {
+          "letter": 9,
+          "events": [
+            "sh-triannulus"
+          ]
+        },
+        {
+          "letter": 10,
+          "events": []
+        },
+        {
+          "letter": 11,
+          "events": [
+            "sh-finn-inquiry",
+            "sh-mattress-cash"
+          ]
+        },
+        {
+          "letter": 12,
+          "events": []
+        },
+        {
+          "letter": 13,
+          "events": []
+        },
+        {
+          "letter": 14,
+          "events": []
+        },
+        {
+          "letter": 15,
+          "events": []
+        },
+        {
+          "letter": 16,
+          "events": [
+            "sh-millie-letters"
+          ]
+        },
+        {
+          "letter": 17,
+          "events": []
+        },
+        {
+          "letter": 18,
+          "events": [
+            "sh-old-nick"
+          ]
+        },
+        {
+          "letter": 19,
+          "events": []
+        },
+        {
+          "letter": 20,
+          "events": [
+            "sh-faerie"
+          ]
+        },
+        {
+          "letter": 21,
+          "events": []
+        },
+        {
+          "letter": 22,
+          "events": [
+            "sh-george-suspects"
+          ]
+        },
+        {
+          "letter": 23,
+          "events": [
+            "sh-lakeshore"
+          ]
+        },
+        {
+          "letter": 24,
+          "events": [
+            "sh-shell"
+          ]
+        },
+        {
+          "letter": 25,
+          "events": [
+            "sh-mary"
+          ]
+        },
+        {
+          "letter": 26,
+          "events": [
+            "sh-wolves"
+          ]
+        },
+        {
+          "letter": 27,
+          "events": []
+        },
+        {
+          "letter": 28,
+          "events": [
+            "sh-jacobs"
+          ]
+        },
+        {
+          "letter": 29,
+          "events": []
+        },
+        {
+          "letter": 30,
+          "events": []
+        },
+        {
+          "letter": 31,
+          "events": [
+            "sh-nicholas"
+          ]
+        },
+        {
+          "letter": 32,
+          "events": []
+        },
+        {
+          "letter": 33,
+          "events": [
+            "sh-millie-photo"
+          ]
+        },
+        {
+          "letter": 34,
+          "events": [
+            "sh-martha"
+          ]
+        },
+        {
+          "letter": 35,
+          "events": []
+        },
+        {
+          "letter": 36,
+          "events": []
+        },
+        {
+          "letter": 37,
+          "events": []
+        },
+        {
+          "letter": 38,
+          "events": []
+        },
+        {
+          "letter": 39,
+          "events": []
+        },
+        {
+          "letter": 40,
+          "events": [
+            "sh-doris-break"
+          ]
+        },
+        {
+          "letter": 41,
+          "events": [
+            "sh-midnight-siege",
+            "sh-cellar-trap",
+            "sh-black-returns"
+          ]
+        },
+        {
+          "letter": 42,
+          "events": [
+            "sh-doris-return"
+          ]
+        },
+        {
+          "letter": 43,
+          "events": [
+            "sh-bill"
+          ]
+        },
+        {
+          "letter": 44,
+          "events": [
+            "sh-final-letter"
+          ]
+        }
+      ],
+      "restore": [
+        "letter",
+        "hypothesis"
+      ],
+      "guard": "Match geography.events.date to Letter N. Empty arrays mean no exact date match. Offer every event for 11 and 41. Keep the signature George in sh-final-letter even if authorship is disputed.",
+      "targetFile": "data/sorcerers-house-timeline/geography.json"
+    },
+    {
+      "id": "water",
+      "title": "The weight of water",
+      "path": "studies/water/index.html",
+      "lines": "177–190,225–239",
+      "site": "studies.html#water",
+      "observation": "primary",
+      "selection": "The funeral has three paths for water, ownership and respect.",
+      "target": "dune-timeline",
+      "proposal": "inferred",
+      "relation": "prior-context",
+      "lookup": {
+        "pool": "jamis",
+        "rings": "jamis",
+        "tears": "jamis"
+      },
+      "restore": [
+        "path"
+      ],
+      "guard": "Label this destination as the preceding duel. Require a separate source-located funeral event for direct alignment. Do not sum the three paths as volumes.",
+      "targetFile": "data/dune-timeline/geography.json"
+    },
+    {
+      "id": "voices",
+      "title": "A score for six voices",
+      "path": "studies/voices/index.html",
+      "lines": "150–188",
+      "site": "studies.html#voices",
+      "observation": "primary",
+      "selection": "The six samples cover openings of episodes 3, 7, 11, 15, 17 and 18.",
+      "target": "ulysses-timeline",
+      "proposal": "inferred",
+      "relation": "episode",
+      "lookup": {
+        "3": "ul-ep3",
+        "7": "ul-ep7",
+        "11": "ul-ep11-sirens",
+        "15": "ul-ep15",
+        "17": "ul-ep17",
+        "18": "ul-ep18"
+      },
+      "restore": [
+        "episode",
+        "filter",
+        "wordOffset"
+      ],
+      "guard": "Preserve the sample offset locally. Episode order provides no conversion to elapsed seconds.",
+      "targetFile": "data/ulysses-timeline/geography.json"
+    },
+    {
+      "id": "jade",
+      "title": "Jade in pairs",
+      "path": "studies/jade/index.html",
+      "lines": "153–167",
+      "site": "studies.html#jade",
+      "observation": "primary",
+      "selection": "Four examples combine pairs of jade disciplines.",
+      "target": "green-bone-genealogy",
+      "proposal": "inferred",
+      "relation": "people-in-scene",
+      "lookup": {
+        "Anden’s test": [
+          "emery-anden"
+        ],
+        "A family story": [
+          "kaul-hilo",
+          "emery-anden",
+          "aun-uremayada"
+        ],
+        "The car roof": [
+          "kaul-hilo"
+        ],
+        "On the asphalt": [
+          "kaul-hilo"
+        ]
+      },
+      "restore": [
+        "scene",
+        "discipline"
+      ],
+      "guard": "Treat the family story as reported. Avoid substituting graduation for the chapter 7 test.",
+      "targetFile": "data/green-bone-genealogy/geography.json"
+    },
+    {
+      "id": "whale",
+      "title": "The unpainted whale",
+      "path": "studies/whale/index.html",
+      "lines": "145–167",
+      "site": "studies.html#whale",
+      "observation": "primary",
+      "selection": "Five views and seven cited chapters.",
+      "target": "moby-dick-timeline",
+      "proposal": "inferred",
+      "relation": "era-context",
+      "lookup": {
+        "era": "md-indian",
+        "chapters": {
+          "Brow": [
+            79,
+            80
+          ],
+          "Eye": [
+            55,
+            56
+          ],
+          "Skin": [
+            68
+          ],
+          "Back": [
+            57
+          ],
+          "Tail": [
+            86
+          ]
+        }
+      },
+      "restore": [
+        "view",
+        "compare"
+      ],
+      "guard": "The era spans chapters 55–108. No exact event.date for these seven chapters. Retain chapter links without pinning the argument to a ship position.",
+      "targetFile": "data/moby-dick-timeline/geography.json"
+    },
+    {
+      "id": "psalms",
+      "title": "An alphabet of prayer",
+      "path": "studies/psalms/index.html",
+      "lines": "151–183,218–246",
+      "site": "studies.html#psalms",
+      "observation": "primary",
+      "selection": "22 stanzas of eight panes.",
+      "target": "bible",
+      "proposal": "inferred",
+      "relation": "verse",
+      "lookup": {
+        "code": "PSA",
+        "chapter": 118,
+        "first": 1,
+        "last": 176,
+        "field": "v.id",
+        "mode": "Text"
+      },
+      "restore": [
+        "id",
+        "filter"
+      ],
+      "guard": "Use edition-native numbering throughout. On return from another verse clear an incompatible filter before show(id,k), which would otherwise select the next matching verse.",
+      "targetFile": "data/bible/dra.txt"
+    }
+  ],
+  "psalmAudit": {
+    "kind": "primary",
+    "edition": "Douay-Rheims 1899, data/bible/dra.txt:16066–16241",
+    "method": "Read stanzas in order and split each excerpt field on the vertical bar. Compare as case-insensitive substrings. Tokenize lower-case verse text by [a-z]+ and expand the labels to regular plurals plus testimonies. Keep token order and repetitions. Empty sequence uses a dash.",
+    "terms": {
+      "word": "w",
+      "commandment": "c",
+      "justification": "f",
+      "law": "l",
+      "testimony": "t",
+      "judgment": "j",
+      "precept": "p",
+      "statute": "s"
+    },
+    "verseCount": 176,
+    "excerptMismatches": 0,
+    "codeMismatches": 0,
+    "twoDistinct": [
+      16,
+      24,
+      33,
+      48,
+      62,
+      102,
+      154,
+      160,
+      168,
+      172
+    ],
+    "noTerm": [
+      3,
+      37,
+      90,
+      91,
+      122,
+      149,
+      151
+    ],
+    "repeatedSameTerm": [
+      43
+    ],
+    "control": "PSA 118:43 contains word and words. Raw code ww yields one distinct key w. Preserve both counts."
+  }
+}

@@ -1,0 +1,4612 @@
+{
+  "title": "Geographic audit of the 74 literary and screen maps",
+  "summary": "Of 3,659 place keys, 2,233 carry an estimated position when the whole-sheet flag is included. Twelve passage checks identify cases where the map needs a distinction between location, reported visit and narrative viewpoint.",
+  "targets": [
+    "middle-earth",
+    "middle-earth-beleriand",
+    "wheel-of-time",
+    "asoiaf",
+    "first-law",
+    "first-law-theaters",
+    "elderlings",
+    "earthsea",
+    "banished",
+    "malazan",
+    "kharkanas",
+    "necromancers",
+    "black-company",
+    "second-apocalypse",
+    "covenant",
+    "elric",
+    "empire-of-salt",
+    "empire-of-salt-darien",
+    "green-bone-janloon",
+    "green-bone",
+    "wizard-knight-worlds",
+    "wizard-knight-mythgarthr",
+    "sorcerers-house",
+    "gormenghast",
+    "gormenghast-outer",
+    "babel",
+    "piranesi",
+    "bas-lag-new-crobuzon",
+    "bas-lag",
+    "little-big",
+    "aegypt",
+    "between-two-fires",
+    "coldfire",
+    "dying-earth",
+    "urth",
+    "solar-whorl",
+    "solar-blue-green",
+    "sun-eater",
+    "sun-eater-emesh",
+    "sun-eater-worlds",
+    "broken-earth",
+    "dune-arrakis",
+    "dune-imperium",
+    "foundation",
+    "foundation-trantor",
+    "hyperion-web",
+    "hyperion",
+    "three-body-sol",
+    "three-body-galaxy",
+    "expanse",
+    "expanse-rings",
+    "firefall",
+    "rifters-abyss",
+    "rifters",
+    "red-rising",
+    "red-rising-mars",
+    "red-rising-mercury",
+    "dark-winden",
+    "odyssey",
+    "divine-comedy",
+    "journey-to-the-west",
+    "moby-dick",
+    "ulysses",
+    "mrs-dalloway",
+    "zafon",
+    "pirate-freedom",
+    "blood-meridian",
+    "border-trilogy",
+    "suttree",
+    "outer-dark",
+    "gravitys-rainbow",
+    "mason-dixon",
+    "vineland",
+    "inherent-vice"
+  ],
+  "confidence": "high for counts and quoted locators, selective for itinerary review",
+  "snapshot": "a27137e",
+  "scope": {
+    "collections": 53,
+    "geographicSheets": 74,
+    "allEstimatedSheets": 36,
+    "charts": {
+      "land": 56,
+      "elevation": 8,
+      "stars": 10
+    },
+    "distinctRouteSourceUrls": 1709,
+    "findings": 12,
+    "flaggedRoutes": 27
+  },
+  "totals": {
+    "books": 349,
+    "settlements": 2488,
+    "explicitEstimates": 1171,
+    "effectiveEstimates": 2233,
+    "anchors": 3659,
+    "unusedAnchors": 592,
+    "within": 795,
+    "routes": 8318,
+    "groups": 1507,
+    "singleStops": 1779,
+    "stopOccurrences": 32455,
+    "explicitEstimateStops": 9901,
+    "effectiveEstimateStops": 18462,
+    "routesWithEstimates": 5985,
+    "mixedRoutes": 2426,
+    "onlyEstimatedRoutes": 3559,
+    "unresolvedNames": 0,
+    "routesWithoutRefs": 0,
+    "routesWithRegisteredPrimary": 215
+  },
+  "method": {
+    "inventory": "Read the paths in data/collection.json. Exclude *-timeline and *-genealogy manifests. Group the remaining map.json documents by exact title. Use land when geography omits chart.",
+    "keys": "An anchor is a key in places.settlements or places.estimates. Count separately per sheet. A detail label is outside this set. Unused means no literal name match in routes[].stops, even if serving as a parent, passage or search landmark.",
+    "estimate": "atlas/journeys.js estimated(data, name) lines 29–30. Effective means geography.allEstimated OR a key in places.estimates. Count a flagged place only once. Explicit ignores allEstimated.",
+    "occurrences": "Read each map.books selection, including overviews. Count all raw routes and each stop occurrence, including repeated visits. Do not interpolate, collapse within relationships or expand members. Group means a members key, including an empty group.",
+    "mixed": "At least one effective estimate and at least one other anchor in one raw route. Only estimated routes have no unflagged stop. Routes with estimates are the sum of these two sets.",
+    "evidence": "Resolve route refs against that book’s sources using zero-based indices. Count a route once for any URL exactly matching a primary item in data/citations.json. This is a metadata join, not a count of routes independently verified or of all available primary works.",
+    "sample": "Pick the route with the most effective estimated stops, then the most raw stops, then first in manifest order. Samples are review candidates and carry no adverse inference.",
+    "findings": "Priority is ascending editorial order. Severity describes the issue category. Records use exact file path, zero-based JSON Pointer, route name and zero-based relevant stops. Claims use zero-based refs into this dossier’s sources and parallel citations. Multiple records can share a cause. Fix and acceptance are editorial recommendations.",
+    "caveat": "The inventory examines all geographic sheets. The twelve passage comparisons are a purposive sample. No atlas-wide literary error rate, positional accuracy or resolved route geometry is inferred. The Douay-Rheims reader and Studies lie outside this denominator."
+  },
+  "sources": [
+    "https://www.fadedpage.com/books/20240108/html.php",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap15",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0051",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0052",
+    "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/12-biographical",
+    "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/changes",
+    "https://www.cbsnews.com/amp/news/book-excerpt-piranesi-by-susanna-clarke/",
+    "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_17",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_174",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf",
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0012",
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap04"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Mervyn Peake, Titus Groan, Distributed Proofreaders Canada ebook 20240108, chapter text.",
+      "url": "https://www.fadedpage.com/books/20240108/html.php"
+    },
+    {
+      "type": "primary",
+      "label": "Homer, Odyssey, translated by Samuel Butler, Book XV.",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap15"
+    },
+    {
+      "type": "primary",
+      "label": "Homer, Odyssey, translated by Samuel Butler, Book III.",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03"
+    },
+    {
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, chapter 51, The Spirit-Spout.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0051"
+    },
+    {
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, chapter 52, The Albatross.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0052"
+    },
+    {
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, chapter 12, Biographical, Melville Electronic Library.",
+      "url": "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/12-biographical"
+    },
+    {
+      "type": "secondary",
+      "label": "Melville Electronic Library, Versions of Moby-Dick, editorial guide to the change list.",
+      "url": "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/changes"
+    },
+    {
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Part One, opening entry. CBS News excerpt.",
+      "url": "https://www.cbsnews.com/amp/news/book-excerpt-piranesi-by-susanna-clarke/"
+    },
+    {
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Part One, The Joining of Three Tides. Shelf Awareness excerpt.",
+      "url": "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html"
+    },
+    {
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt text, pp. 17–18, Mulberry’s.",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_17"
+    },
+    {
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt text, pp. 173–174, Richard leaves Hugh.",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_174"
+    },
+    {
+      "type": "primary",
+      "label": "Ursula K. Le Guin, A Wizard of Earthsea, chapter 1, Penguin ISBN 9780241618042, printed pp. 20–23.",
+      "url": "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf"
+    },
+    {
+      "type": "primary",
+      "label": "James S. A. Corey, Persepolis erhebt sich, Heyne German translation, ch. 1, printed pp. 20–25.",
+      "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf"
+    },
+    {
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, chapter 12, Project Gutenberg 2701.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0012"
+    },
+    {
+      "type": "primary",
+      "label": "Homer, Odyssey, translated by Samuel Butler, Book IV, Menelaus and Proteus.",
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap04"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "middle-earth",
+      "title": "The Lord of the Rings",
+      "chart": "land",
+      "map": "data/middle-earth/map.json",
+      "geography": "data/middle-earth/geography.json",
+      "places": "data/middle-earth/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 40,
+        "explicitEstimates": 124,
+        "effectiveEstimates": 124,
+        "anchors": 164,
+        "unusedAnchors": 16,
+        "within": 58,
+        "routes": 310,
+        "groups": 58,
+        "singleStops": 84,
+        "stopOccurrences": 2213,
+        "explicitEstimateStops": 1323,
+        "effectiveEstimateStops": 1323,
+        "routesWithEstimates": 258,
+        "mixedRoutes": 185,
+        "onlyEstimatedRoutes": 73,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/middle-earth/rings-03.json",
+        "pointer": "/routes/3",
+        "name": "Peregrin Took",
+        "stopCount": 43,
+        "estimatedStopIndexes": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          17,
+          19,
+          20,
+          21,
+          26,
+          27,
+          29,
+          30,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          42
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "middle-earth-beleriand",
+      "title": "The Lord of the Rings",
+      "chart": "land",
+      "map": "data/middle-earth-beleriand/map.json",
+      "geography": "data/middle-earth-beleriand/geography.json",
+      "places": "data/middle-earth-beleriand/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 22,
+        "explicitEstimates": 43,
+        "effectiveEstimates": 43,
+        "anchors": 65,
+        "unusedAnchors": 7,
+        "within": 11,
+        "routes": 81,
+        "groups": 10,
+        "singleStops": 5,
+        "stopOccurrences": 462,
+        "explicitEstimateStops": 224,
+        "effectiveEstimateStops": 224,
+        "routesWithEstimates": 71,
+        "mixedRoutes": 68,
+        "onlyEstimatedRoutes": 3,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/middle-earth-beleriand/silm-02.json",
+        "pointer": "/routes/1",
+        "name": "Beren",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "wheel-of-time",
+      "title": "The Wheel of Time",
+      "chart": "land",
+      "map": "data/wheel-of-time/map.json",
+      "geography": "data/wheel-of-time/geography.json",
+      "places": "data/wheel-of-time/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 15,
+        "settlements": 71,
+        "explicitEstimates": 5,
+        "effectiveEstimates": 5,
+        "anchors": 76,
+        "unusedAnchors": 8,
+        "within": 4,
+        "routes": 352,
+        "groups": 49,
+        "singleStops": 63,
+        "stopOccurrences": 1010,
+        "explicitEstimateStops": 53,
+        "effectiveEstimateStops": 53,
+        "routesWithEstimates": 45,
+        "mixedRoutes": 40,
+        "onlyEstimatedRoutes": 5,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/wheel-of-time/books/wot-11.json",
+        "pointer": "/routes/4",
+        "name": "Nynaeve al'Meara",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          3,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "asoiaf",
+      "title": "A Song of Ice and Fire",
+      "chart": "land",
+      "map": "data/asoiaf/map.json",
+      "geography": "data/asoiaf/geography.json",
+      "places": "data/asoiaf/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 8,
+        "settlements": 80,
+        "explicitEstimates": 43,
+        "effectiveEstimates": 43,
+        "anchors": 123,
+        "unusedAnchors": 21,
+        "within": 15,
+        "routes": 250,
+        "groups": 38,
+        "singleStops": 42,
+        "stopOccurrences": 810,
+        "explicitEstimateStops": 228,
+        "effectiveEstimateStops": 228,
+        "routesWithEstimates": 143,
+        "mixedRoutes": 137,
+        "onlyEstimatedRoutes": 6,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/asoiaf/book-04.json",
+        "pointer": "/routes/9",
+        "name": "Brienne of Tarth",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          1,
+          4,
+          7,
+          8,
+          9
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "first-law",
+      "title": "The First Law",
+      "chart": "land",
+      "map": "data/first-law/map.json",
+      "geography": "data/first-law/geography.json",
+      "places": "data/first-law/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 10,
+        "settlements": 70,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 0,
+        "anchors": 70,
+        "unusedAnchors": 26,
+        "within": 4,
+        "routes": 219,
+        "groups": 23,
+        "singleStops": 33,
+        "stopOccurrences": 817,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 0,
+        "routesWithEstimates": 0,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/first-law/book-04.json",
+        "pointer": "/routes/0",
+        "name": "Monza Murcatto",
+        "stopCount": 10,
+        "estimatedStopIndexes": []
+      },
+      "findings": [],
+      "reviewQuestion": "Check that solid pins have textual visit evidence and that area labels do not imply an arrival."
+    },
+    {
+      "id": "first-law-theaters",
+      "title": "The First Law",
+      "chart": "land",
+      "map": "data/first-law-theaters/map.json",
+      "geography": "data/first-law-theaters/geography.json",
+      "places": "data/first-law-theaters/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 5,
+        "settlements": 37,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 0,
+        "anchors": 37,
+        "unusedAnchors": 1,
+        "within": 4,
+        "routes": 69,
+        "groups": 9,
+        "singleStops": 4,
+        "stopOccurrences": 340,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 0,
+        "routesWithEstimates": 0,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/first-law-theaters/book-01.json",
+        "pointer": "/routes/0",
+        "name": "Monza Murcatto",
+        "stopCount": 12,
+        "estimatedStopIndexes": []
+      },
+      "findings": [],
+      "reviewQuestion": "Check that solid pins have textual visit evidence and that area labels do not imply an arrival."
+    },
+    {
+      "id": "elderlings",
+      "title": "The Realm of the Elderlings",
+      "chart": "land",
+      "map": "data/elderlings/map.json",
+      "geography": "data/elderlings/geography.json",
+      "places": "data/elderlings/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 16,
+        "settlements": 31,
+        "explicitEstimates": 26,
+        "effectiveEstimates": 26,
+        "anchors": 57,
+        "unusedAnchors": 0,
+        "within": 3,
+        "routes": 330,
+        "groups": 55,
+        "singleStops": 48,
+        "stopOccurrences": 1303,
+        "explicitEstimateStops": 349,
+        "effectiveEstimateStops": 349,
+        "routesWithEstimates": 202,
+        "mixedRoutes": 172,
+        "onlyEstimatedRoutes": 30,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/elderlings/farseer-02.json",
+        "pointer": "/routes/16",
+        "name": "Kebal Rawbread",
+        "stopCount": 9,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          8
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "earthsea",
+      "title": "Earthsea",
+      "chart": "land",
+      "map": "data/earthsea/map.json",
+      "geography": "data/earthsea/geography.json",
+      "places": "data/earthsea/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 6,
+        "settlements": 58,
+        "explicitEstimates": 8,
+        "effectiveEstimates": 8,
+        "anchors": 66,
+        "unusedAnchors": 14,
+        "within": 23,
+        "routes": 130,
+        "groups": 30,
+        "singleStops": 29,
+        "stopOccurrences": 465,
+        "explicitEstimateStops": 55,
+        "effectiveEstimateStops": 55,
+        "routesWithEstimates": 25,
+        "mixedRoutes": 24,
+        "onlyEstimatedRoutes": 1,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/earthsea/earthsea-03.json",
+        "pointer": "/routes/1",
+        "name": "Lebannen (Arren)",
+        "stopCount": 17,
+        "estimatedStopIndexes": [
+          8,
+          9,
+          11,
+          12,
+          13
+        ]
+      },
+      "findings": [
+        "geo-ogion"
+      ],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "banished",
+      "title": "The Faithful and the Fallen",
+      "chart": "land",
+      "map": "data/banished/map.json",
+      "geography": "data/banished/geography.json",
+      "places": "data/banished/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 7,
+        "settlements": 25,
+        "explicitEstimates": 47,
+        "effectiveEstimates": 47,
+        "anchors": 72,
+        "unusedAnchors": 10,
+        "within": 44,
+        "routes": 510,
+        "groups": 109,
+        "singleStops": 107,
+        "stopOccurrences": 1913,
+        "explicitEstimateStops": 846,
+        "effectiveEstimateStops": 846,
+        "routesWithEstimates": 378,
+        "mixedRoutes": 321,
+        "onlyEstimatedRoutes": 57,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/banished/malice.json",
+        "pointer": "/routes/0",
+        "name": "Corban",
+        "stopCount": 18,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          4,
+          6,
+          10,
+          13,
+          15,
+          17
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "malazan",
+      "title": "Malazan",
+      "chart": "land",
+      "map": "data/malazan/map.json",
+      "geography": "data/malazan/geography.json",
+      "places": "data/malazan/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 23,
+        "settlements": 80,
+        "explicitEstimates": 253,
+        "effectiveEstimates": 253,
+        "anchors": 333,
+        "unusedAnchors": 97,
+        "within": 153,
+        "routes": 1390,
+        "groups": 221,
+        "singleStops": 559,
+        "stopOccurrences": 3636,
+        "explicitEstimateStops": 2324,
+        "effectiveEstimateStops": 2324,
+        "routesWithEstimates": 1031,
+        "mixedRoutes": 559,
+        "onlyEstimatedRoutes": 472,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 20
+      },
+      "reviewSample": {
+        "path": "data/malazan/fallen-02.json",
+        "pointer": "/routes/1",
+        "name": "Duiker",
+        "stopCount": 15,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "kharkanas",
+      "title": "Malazan",
+      "chart": "land",
+      "map": "data/kharkanas/map.json",
+      "geography": "data/kharkanas/geography.json",
+      "places": "data/kharkanas/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 2,
+        "settlements": 25,
+        "explicitEstimates": 20,
+        "effectiveEstimates": 20,
+        "anchors": 45,
+        "unusedAnchors": 18,
+        "within": 7,
+        "routes": 116,
+        "groups": 17,
+        "singleStops": 38,
+        "stopOccurrences": 260,
+        "explicitEstimateStops": 111,
+        "effectiveEstimateStops": 111,
+        "routesWithEstimates": 68,
+        "mixedRoutes": 40,
+        "onlyEstimatedRoutes": 28,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/kharkanas/kharkanas-02.json",
+        "pointer": "/routes/12",
+        "name": "Kellaras",
+        "stopCount": 6,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "necromancers",
+      "title": "Malazan",
+      "chart": "land",
+      "map": "data/necromancers/map.json",
+      "geography": "data/necromancers/geography.json",
+      "places": "data/necromancers/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 7,
+        "settlements": 32,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 32,
+        "anchors": 32,
+        "unusedAnchors": 1,
+        "within": 9,
+        "routes": 128,
+        "groups": 16,
+        "singleStops": 37,
+        "stopOccurrences": 304,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 304,
+        "routesWithEstimates": 128,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 128,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/necromancers/tale-01.json",
+        "pointer": "/routes/0",
+        "name": "Emancipor Reese",
+        "stopCount": 6,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "black-company",
+      "title": "The Black Company",
+      "chart": "land",
+      "map": "data/black-company/map.json",
+      "geography": "data/black-company/geography.json",
+      "places": "data/black-company/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 10,
+        "settlements": 40,
+        "explicitEstimates": 5,
+        "effectiveEstimates": 45,
+        "anchors": 45,
+        "unusedAnchors": 6,
+        "within": 11,
+        "routes": 148,
+        "groups": 18,
+        "singleStops": 1,
+        "stopOccurrences": 750,
+        "explicitEstimateStops": 41,
+        "effectiveEstimateStops": 750,
+        "routesWithEstimates": 148,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 148,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/black-company/bc-10.json",
+        "pointer": "/routes/0",
+        "name": "The Black Company",
+        "stopCount": 11,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "second-apocalypse",
+      "title": "The Second Apocalypse",
+      "chart": "land",
+      "map": "data/second-apocalypse/map.json",
+      "geography": "data/second-apocalypse/geography.json",
+      "places": "data/second-apocalypse/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 7,
+        "settlements": 56,
+        "explicitEstimates": 16,
+        "effectiveEstimates": 16,
+        "anchors": 72,
+        "unusedAnchors": 18,
+        "within": 16,
+        "routes": 193,
+        "groups": 32,
+        "singleStops": 11,
+        "stopOccurrences": 638,
+        "explicitEstimateStops": 135,
+        "effectiveEstimateStops": 135,
+        "routesWithEstimates": 81,
+        "mixedRoutes": 81,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/second-apocalypse/prince-01.json",
+        "pointer": "/routes/4",
+        "name": "Anasûrimbor Kellhus",
+        "stopCount": 8,
+        "estimatedStopIndexes": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "covenant",
+      "title": "The Chronicles of Thomas Covenant",
+      "chart": "land",
+      "map": "data/covenant/map.json",
+      "geography": "data/covenant/geography.json",
+      "places": "data/covenant/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 10,
+        "settlements": 45,
+        "explicitEstimates": 21,
+        "effectiveEstimates": 21,
+        "anchors": 66,
+        "unusedAnchors": 0,
+        "within": 20,
+        "routes": 217,
+        "groups": 29,
+        "singleStops": 6,
+        "stopOccurrences": 1207,
+        "explicitEstimateStops": 210,
+        "effectiveEstimateStops": 210,
+        "routesWithEstimates": 112,
+        "mixedRoutes": 112,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 8
+      },
+      "reviewSample": {
+        "path": "data/covenant/second-03.json",
+        "pointer": "/routes/6",
+        "name": "First of the Search",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          14
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "elric",
+      "title": "The Elric Saga",
+      "chart": "land",
+      "map": "data/elric/map.json",
+      "geography": "data/elric/geography.json",
+      "places": "data/elric/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 6,
+        "settlements": 38,
+        "explicitEstimates": 8,
+        "effectiveEstimates": 8,
+        "anchors": 46,
+        "unusedAnchors": 9,
+        "within": 11,
+        "routes": 93,
+        "groups": 25,
+        "singleStops": 9,
+        "stopOccurrences": 361,
+        "explicitEstimateStops": 72,
+        "effectiveEstimateStops": 72,
+        "routesWithEstimates": 42,
+        "mixedRoutes": 29,
+        "onlyEstimatedRoutes": 13,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/elric/elric-02.json",
+        "pointer": "/routes/2",
+        "name": "Elric of Melniboné",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "empire-of-salt",
+      "title": "Empire of Salt",
+      "chart": "land",
+      "map": "data/empire-of-salt/map.json",
+      "geography": "data/empire-of-salt/geography.json",
+      "places": "data/empire-of-salt/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 4,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 13,
+        "anchors": 13,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 29,
+        "groups": 5,
+        "singleStops": 6,
+        "stopOccurrences": 98,
+        "explicitEstimateStops": 46,
+        "effectiveEstimateStops": 98,
+        "routesWithEstimates": 29,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 29,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/empire-of-salt/book-1-darien.json",
+        "pointer": "/routes/2",
+        "name": "Elias Post",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "empire-of-salt-darien",
+      "title": "Empire of Salt",
+      "chart": "land",
+      "map": "data/empire-of-salt-darien/map.json",
+      "geography": "data/empire-of-salt-darien/geography.json",
+      "places": "data/empire-of-salt-darien/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 24,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 24,
+        "anchors": 24,
+        "unusedAnchors": 4,
+        "within": 0,
+        "routes": 36,
+        "groups": 8,
+        "singleStops": 0,
+        "stopOccurrences": 230,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 230,
+        "routesWithEstimates": 36,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 36,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/empire-of-salt-darien/book-3-the-sword-saint.json",
+        "pointer": "/routes/4",
+        "name": "Hondo",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "green-bone-janloon",
+      "title": "The Green Bone Saga",
+      "chart": "land",
+      "map": "data/green-bone-janloon/map.json",
+      "geography": "data/green-bone-janloon/geography.json",
+      "places": "data/green-bone-janloon/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 23,
+        "explicitEstimates": 18,
+        "effectiveEstimates": 41,
+        "anchors": 41,
+        "unusedAnchors": 10,
+        "within": 2,
+        "routes": 48,
+        "groups": 7,
+        "singleStops": 9,
+        "stopOccurrences": 147,
+        "explicitEstimateStops": 74,
+        "effectiveEstimateStops": 147,
+        "routesWithEstimates": 48,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 48,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 4
+      },
+      "reviewSample": {
+        "path": "data/green-bone-janloon/jan-01.json",
+        "pointer": "/routes/16",
+        "name": "No Peak Clan",
+        "stopCount": 9,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "green-bone",
+      "title": "The Green Bone Saga",
+      "chart": "land",
+      "map": "data/green-bone/map.json",
+      "geography": "data/green-bone/geography.json",
+      "places": "data/green-bone/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 17,
+        "explicitEstimates": 3,
+        "effectiveEstimates": 20,
+        "anchors": 20,
+        "unusedAnchors": 6,
+        "within": 1,
+        "routes": 43,
+        "groups": 9,
+        "singleStops": 20,
+        "stopOccurrences": 115,
+        "explicitEstimateStops": 7,
+        "effectiveEstimateStops": 115,
+        "routesWithEstimates": 43,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 43,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/green-bone/gb-03.json",
+        "pointer": "/routes/3",
+        "name": "Emery Anden",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "wizard-knight-worlds",
+      "title": "The Wizard Knight",
+      "chart": "elevation",
+      "map": "data/wizard-knight-worlds/map.json",
+      "geography": "data/wizard-knight-worlds/geography.json",
+      "places": "data/wizard-knight-worlds/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 2,
+        "settlements": 16,
+        "explicitEstimates": 4,
+        "effectiveEstimates": 20,
+        "anchors": 20,
+        "unusedAnchors": 2,
+        "within": 0,
+        "routes": 38,
+        "groups": 6,
+        "singleStops": 9,
+        "stopOccurrences": 121,
+        "explicitEstimateStops": 5,
+        "effectiveEstimateStops": 121,
+        "routesWithEstimates": 38,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 38,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/wizard-knight-worlds/books/wk-02.json",
+        "pointer": "/routes/0",
+        "name": "Sir Able of the High Heart",
+        "stopCount": 14,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "wizard-knight-mythgarthr",
+      "title": "The Wizard Knight",
+      "chart": "land",
+      "map": "data/wizard-knight-mythgarthr/map.json",
+      "geography": "data/wizard-knight-mythgarthr/geography.json",
+      "places": "data/wizard-knight-mythgarthr/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 2,
+        "settlements": 18,
+        "explicitEstimates": 3,
+        "effectiveEstimates": 21,
+        "anchors": 21,
+        "unusedAnchors": 1,
+        "within": 0,
+        "routes": 38,
+        "groups": 6,
+        "singleStops": 3,
+        "stopOccurrences": 133,
+        "explicitEstimateStops": 12,
+        "effectiveEstimateStops": 133,
+        "routesWithEstimates": 38,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 38,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/wizard-knight-mythgarthr/books/wk-01.json",
+        "pointer": "/routes/0",
+        "name": "Sir Able of the High Heart",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "sorcerers-house",
+      "title": "The Sorcerer's House",
+      "chart": "elevation",
+      "map": "data/sorcerers-house/map.json",
+      "geography": "data/sorcerers-house/geography.json",
+      "places": "data/sorcerers-house/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 1,
+        "settlements": 28,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 28,
+        "anchors": 28,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 25,
+        "groups": 8,
+        "singleStops": 0,
+        "stopOccurrences": 166,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 166,
+        "routesWithEstimates": 25,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 25,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 25
+      },
+      "reviewSample": {
+        "path": "data/sorcerers-house/sh-01.json",
+        "pointer": "/routes/0",
+        "name": "Baxter \"Bax\" Dunn",
+        "stopCount": 18,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "gormenghast",
+      "title": "Gormenghast",
+      "chart": "elevation",
+      "map": "data/gormenghast/map.json",
+      "geography": "data/gormenghast/geography.json",
+      "places": "data/gormenghast/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 41,
+        "explicitEstimates": 6,
+        "effectiveEstimates": 47,
+        "anchors": 47,
+        "unusedAnchors": 3,
+        "within": 10,
+        "routes": 48,
+        "groups": 9,
+        "singleStops": 1,
+        "stopOccurrences": 237,
+        "explicitEstimateStops": 16,
+        "effectiveEstimateStops": 237,
+        "routesWithEstimates": 48,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 48,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/gormenghast/gh-02.json",
+        "pointer": "/routes/0",
+        "name": "Titus Groan",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [
+        "geo-earling",
+        "geo-carvers"
+      ],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "gormenghast-outer",
+      "title": "Gormenghast",
+      "chart": "land",
+      "map": "data/gormenghast-outer/map.json",
+      "geography": "data/gormenghast-outer/geography.json",
+      "places": "data/gormenghast-outer/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 29,
+        "explicitEstimates": 6,
+        "effectiveEstimates": 35,
+        "anchors": 35,
+        "unusedAnchors": 0,
+        "within": 6,
+        "routes": 38,
+        "groups": 10,
+        "singleStops": 4,
+        "stopOccurrences": 172,
+        "explicitEstimateStops": 10,
+        "effectiveEstimateStops": 172,
+        "routesWithEstimates": 38,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 38,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/gormenghast-outer/out-03.json",
+        "pointer": "/routes/0",
+        "name": "Titus Groan",
+        "stopCount": 18,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "findings": [
+        "geo-earling"
+      ],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "babel",
+      "title": "The Books of Babel",
+      "chart": "elevation",
+      "map": "data/babel/map.json",
+      "geography": "data/babel/geography.json",
+      "places": "data/babel/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 4,
+        "settlements": 31,
+        "explicitEstimates": 25,
+        "effectiveEstimates": 56,
+        "anchors": 56,
+        "unusedAnchors": 0,
+        "within": 34,
+        "routes": 104,
+        "groups": 23,
+        "singleStops": 4,
+        "stopOccurrences": 516,
+        "explicitEstimateStops": 171,
+        "effectiveEstimateStops": 516,
+        "routesWithEstimates": 104,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 104,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/babel/babel-01.json",
+        "pointer": "/routes/0",
+        "name": "Thomas Senlin",
+        "stopCount": 24,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "piranesi",
+      "title": "Piranesi",
+      "chart": "elevation",
+      "map": "data/piranesi/map.json",
+      "geography": "data/piranesi/geography.json",
+      "places": "data/piranesi/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 27,
+        "explicitEstimates": 11,
+        "effectiveEstimates": 11,
+        "anchors": 38,
+        "unusedAnchors": 1,
+        "within": 6,
+        "routes": 18,
+        "groups": 3,
+        "singleStops": 2,
+        "stopOccurrences": 133,
+        "explicitEstimateStops": 27,
+        "effectiveEstimateStops": 27,
+        "routesWithEstimates": 13,
+        "mixedRoutes": 12,
+        "onlyEstimatedRoutes": 1,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 2
+      },
+      "reviewSample": {
+        "path": "data/piranesi/piranesi.json",
+        "pointer": "/routes/3",
+        "name": "Laurence Arne-Sayles (The Prophet)",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          6,
+          9
+        ]
+      },
+      "findings": [
+        "geo-piranesi"
+      ],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "bas-lag-new-crobuzon",
+      "title": "The Bas-Lag Trilogy",
+      "chart": "land",
+      "map": "data/bas-lag-new-crobuzon/map.json",
+      "geography": "data/bas-lag-new-crobuzon/geography.json",
+      "places": "data/bas-lag-new-crobuzon/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 37,
+        "explicitEstimates": 12,
+        "effectiveEstimates": 12,
+        "anchors": 49,
+        "unusedAnchors": 6,
+        "within": 11,
+        "routes": 52,
+        "groups": 15,
+        "singleStops": 0,
+        "stopOccurrences": 372,
+        "explicitEstimateStops": 76,
+        "effectiveEstimateStops": 76,
+        "routesWithEstimates": 41,
+        "mixedRoutes": 41,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/bas-lag-new-crobuzon/nc-01.json",
+        "pointer": "/routes/0",
+        "name": "Isaac Dan der Grimnebulin",
+        "stopCount": 20,
+        "estimatedStopIndexes": [
+          1,
+          3,
+          9,
+          11,
+          14,
+          17
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "bas-lag",
+      "title": "The Bas-Lag Trilogy",
+      "chart": "land",
+      "map": "data/bas-lag/map.json",
+      "geography": "data/bas-lag/geography.json",
+      "places": "data/bas-lag/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 34,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 34,
+        "anchors": 34,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 47,
+        "groups": 19,
+        "singleStops": 3,
+        "stopOccurrences": 278,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 278,
+        "routesWithEstimates": 47,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 47,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/bas-lag/bl-03.json",
+        "pointer": "/routes/0",
+        "name": "Judah Low",
+        "stopCount": 18,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "little-big",
+      "title": "Little, Big",
+      "chart": "land",
+      "map": "data/little-big/map.json",
+      "geography": "data/little-big/geography.json",
+      "places": "data/little-big/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 6,
+        "settlements": 43,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 52,
+        "anchors": 52,
+        "unusedAnchors": 0,
+        "within": 40,
+        "routes": 82,
+        "groups": 14,
+        "singleStops": 3,
+        "stopOccurrences": 392,
+        "explicitEstimateStops": 84,
+        "effectiveEstimateStops": 392,
+        "routesWithEstimates": 82,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 82,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 4
+      },
+      "reviewSample": {
+        "path": "data/little-big/book-01.json",
+        "pointer": "/routes/0",
+        "name": "Evan \"Smoky\" Barnable",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "aegypt",
+      "title": "The Ægypt Cycle",
+      "chart": "land",
+      "map": "data/aegypt/map.json",
+      "geography": "data/aegypt/geography.json",
+      "places": "data/aegypt/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 27,
+        "explicitEstimates": 12,
+        "effectiveEstimates": 12,
+        "anchors": 39,
+        "unusedAnchors": 2,
+        "within": 0,
+        "routes": 84,
+        "groups": 17,
+        "singleStops": 8,
+        "stopOccurrences": 357,
+        "explicitEstimateStops": 172,
+        "effectiveEstimateStops": 172,
+        "routesWithEstimates": 48,
+        "mixedRoutes": 24,
+        "onlyEstimatedRoutes": 24,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 6
+      },
+      "reviewSample": {
+        "path": "data/aegypt/aegypt-03.json",
+        "pointer": "/routes/1",
+        "name": "Rosie Rasmussen",
+        "stopCount": 7,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "between-two-fires",
+      "title": "Between Two Fires",
+      "chart": "land",
+      "map": "data/between-two-fires/map.json",
+      "geography": "data/between-two-fires/geography.json",
+      "places": "data/between-two-fires/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 27,
+        "explicitEstimates": 21,
+        "effectiveEstimates": 21,
+        "anchors": 48,
+        "unusedAnchors": 7,
+        "within": 14,
+        "routes": 28,
+        "groups": 3,
+        "singleStops": 4,
+        "stopOccurrences": 197,
+        "explicitEstimateStops": 95,
+        "effectiveEstimateStops": 95,
+        "routesWithEstimates": 23,
+        "mixedRoutes": 19,
+        "onlyEstimatedRoutes": 4,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/between-two-fires/between-two-fires.json",
+        "pointer": "/routes/0",
+        "name": "Thomas de Givras",
+        "stopCount": 39,
+        "estimatedStopIndexes": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          24,
+          25,
+          27,
+          28,
+          34,
+          36,
+          37,
+          38
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "coldfire",
+      "title": "The Coldfire Trilogy",
+      "chart": "land",
+      "map": "data/coldfire/map.json",
+      "geography": "data/coldfire/geography.json",
+      "places": "data/coldfire/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 5,
+        "settlements": 24,
+        "explicitEstimates": 35,
+        "effectiveEstimates": 59,
+        "anchors": 59,
+        "unusedAnchors": 14,
+        "within": 21,
+        "routes": 134,
+        "groups": 41,
+        "singleStops": 70,
+        "stopOccurrences": 399,
+        "explicitEstimateStops": 204,
+        "effectiveEstimateStops": 399,
+        "routesWithEstimates": 134,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 134,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 5
+      },
+      "reviewSample": {
+        "path": "data/coldfire/coldfire-01.json",
+        "pointer": "/routes/0",
+        "name": "Damien Kilcannon Vryce",
+        "stopCount": 20,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "dying-earth",
+      "title": "The Dying Earth",
+      "chart": "land",
+      "map": "data/dying-earth/map.json",
+      "geography": "data/dying-earth/geography.json",
+      "places": "data/dying-earth/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 4,
+        "settlements": 34,
+        "explicitEstimates": 15,
+        "effectiveEstimates": 49,
+        "anchors": 49,
+        "unusedAnchors": 1,
+        "within": 10,
+        "routes": 72,
+        "groups": 19,
+        "singleStops": 13,
+        "stopOccurrences": 238,
+        "explicitEstimateStops": 43,
+        "effectiveEstimateStops": 238,
+        "routesWithEstimates": 72,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 72,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 6
+      },
+      "reviewSample": {
+        "path": "data/dying-earth/de-03.json",
+        "pointer": "/routes/4",
+        "name": "Cugel the Clever",
+        "stopCount": 17,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "urth",
+      "title": "The Solar Cycle",
+      "chart": "land",
+      "map": "data/urth/map.json",
+      "geography": "data/urth/geography.json",
+      "places": "data/urth/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 5,
+        "settlements": 37,
+        "explicitEstimates": 30,
+        "effectiveEstimates": 67,
+        "anchors": 67,
+        "unusedAnchors": 4,
+        "within": 36,
+        "routes": 162,
+        "groups": 33,
+        "singleStops": 91,
+        "stopOccurrences": 383,
+        "explicitEstimateStops": 116,
+        "effectiveEstimateStops": 383,
+        "routesWithEstimates": 162,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 162,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/urth/new-01.json",
+        "pointer": "/routes/0",
+        "name": "Severian",
+        "stopCount": 26,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "solar-whorl",
+      "title": "The Solar Cycle",
+      "chart": "elevation",
+      "map": "data/solar-whorl/map.json",
+      "geography": "data/solar-whorl/geography.json",
+      "places": "data/solar-whorl/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 5,
+        "settlements": 18,
+        "explicitEstimates": 7,
+        "effectiveEstimates": 25,
+        "anchors": 25,
+        "unusedAnchors": 2,
+        "within": 0,
+        "routes": 83,
+        "groups": 15,
+        "singleStops": 13,
+        "stopOccurrences": 267,
+        "explicitEstimateStops": 45,
+        "effectiveEstimateStops": 267,
+        "routesWithEstimates": 83,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 83,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/solar-whorl/books/long-02.json",
+        "pointer": "/routes/0",
+        "name": "Patera Silk",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "solar-blue-green",
+      "title": "The Solar Cycle",
+      "chart": "land",
+      "map": "data/solar-blue-green/map.json",
+      "geography": "data/solar-blue-green/geography.json",
+      "places": "data/solar-blue-green/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 20,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 20,
+        "anchors": 20,
+        "unusedAnchors": 2,
+        "within": 0,
+        "routes": 52,
+        "groups": 11,
+        "singleStops": 15,
+        "stopOccurrences": 145,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 145,
+        "routesWithEstimates": 52,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 52,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/solar-blue-green/books/short-01.json",
+        "pointer": "/routes/0",
+        "name": "Horn",
+        "stopCount": 8,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "sun-eater",
+      "title": "The Sun Eater",
+      "chart": "stars",
+      "map": "data/sun-eater/map.json",
+      "geography": "data/sun-eater/geography.json",
+      "places": "data/sun-eater/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 7,
+        "settlements": 173,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 173,
+        "anchors": 173,
+        "unusedAnchors": 121,
+        "within": 6,
+        "routes": 233,
+        "groups": 53,
+        "singleStops": 112,
+        "stopOccurrences": 628,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 628,
+        "routesWithEstimates": 233,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 233,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/sun-eater/sun-07.json",
+        "pointer": "/routes/0",
+        "name": "Hadrian Marlowe",
+        "stopCount": 14,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "sun-eater-emesh",
+      "title": "The Sun Eater",
+      "chart": "land",
+      "map": "data/sun-eater-emesh/map.json",
+      "geography": "data/sun-eater-emesh/geography.json",
+      "places": "data/sun-eater-emesh/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 1,
+        "settlements": 17,
+        "explicitEstimates": 2,
+        "effectiveEstimates": 19,
+        "anchors": 19,
+        "unusedAnchors": 3,
+        "within": 9,
+        "routes": 34,
+        "groups": 9,
+        "singleStops": 3,
+        "stopOccurrences": 142,
+        "explicitEstimateStops": 10,
+        "effectiveEstimateStops": 142,
+        "routesWithEstimates": 34,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 34,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/sun-eater-emesh/books/emesh-01.json",
+        "pointer": "/routes/0",
+        "name": "Hadrian Marlowe",
+        "stopCount": 20,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "sun-eater-worlds",
+      "title": "The Sun Eater",
+      "chart": "land",
+      "map": "data/sun-eater-worlds/map.json",
+      "geography": "data/sun-eater-worlds/geography.json",
+      "places": "data/sun-eater-worlds/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 7,
+        "settlements": 43,
+        "explicitEstimates": 4,
+        "effectiveEstimates": 47,
+        "anchors": 47,
+        "unusedAnchors": 3,
+        "within": 16,
+        "routes": 106,
+        "groups": 21,
+        "singleStops": 15,
+        "stopOccurrences": 450,
+        "explicitEstimateStops": 11,
+        "effectiveEstimateStops": 450,
+        "routesWithEstimates": 106,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 106,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/sun-eater-worlds/books/worlds-03.json",
+        "pointer": "/routes/0",
+        "name": "Hadrian Marlowe",
+        "stopCount": 23,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "broken-earth",
+      "title": "The Broken Earth",
+      "chart": "land",
+      "map": "data/broken-earth/map.json",
+      "geography": "data/broken-earth/geography.json",
+      "places": "data/broken-earth/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 37,
+        "explicitEstimates": 14,
+        "effectiveEstimates": 14,
+        "anchors": 51,
+        "unusedAnchors": 8,
+        "within": 20,
+        "routes": 69,
+        "groups": 14,
+        "singleStops": 4,
+        "stopOccurrences": 280,
+        "explicitEstimateStops": 58,
+        "effectiveEstimateStops": 58,
+        "routesWithEstimates": 40,
+        "mixedRoutes": 40,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/broken-earth/be-01.json",
+        "pointer": "/routes/5",
+        "name": "Syenite",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          1,
+          4,
+          5,
+          6
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "dune-arrakis",
+      "title": "Dune",
+      "chart": "land",
+      "map": "data/dune-arrakis/map.json",
+      "geography": "data/dune-arrakis/geography.json",
+      "places": "data/dune-arrakis/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 5,
+        "settlements": 26,
+        "explicitEstimates": 17,
+        "effectiveEstimates": 17,
+        "anchors": 43,
+        "unusedAnchors": 17,
+        "within": 0,
+        "routes": 70,
+        "groups": 14,
+        "singleStops": 15,
+        "stopOccurrences": 232,
+        "explicitEstimateStops": 99,
+        "effectiveEstimateStops": 99,
+        "routesWithEstimates": 36,
+        "mixedRoutes": 15,
+        "onlyEstimatedRoutes": 21,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/dune-arrakis/books/dune-04.json",
+        "pointer": "/routes/0",
+        "name": "Leto II Atreides",
+        "stopCount": 7,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "dune-imperium",
+      "title": "Dune",
+      "chart": "stars",
+      "map": "data/dune-imperium/map.json",
+      "geography": "data/dune-imperium/geography.json",
+      "places": "data/dune-imperium/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 6,
+        "settlements": 24,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 24,
+        "anchors": 24,
+        "unusedAnchors": 10,
+        "within": 0,
+        "routes": 84,
+        "groups": 14,
+        "singleStops": 23,
+        "stopOccurrences": 177,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 177,
+        "routesWithEstimates": 84,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 84,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/dune-imperium/books/imperium-06.json",
+        "pointer": "/routes/6",
+        "name": "Miles Teg",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "chart": "stars",
+      "map": "data/foundation/map.json",
+      "geography": "data/foundation/geography.json",
+      "places": "data/foundation/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 7,
+        "settlements": 30,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 30,
+        "anchors": 30,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 67,
+        "groups": 13,
+        "singleStops": 13,
+        "stopOccurrences": 223,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 223,
+        "routesWithEstimates": 67,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 67,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 3
+      },
+      "reviewSample": {
+        "path": "data/foundation/books/07-foundation-and-earth.json",
+        "pointer": "/routes/0",
+        "name": "Golan Trevize",
+        "stopCount": 8,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "foundation-trantor",
+      "title": "Foundation",
+      "chart": "land",
+      "map": "data/foundation-trantor/map.json",
+      "geography": "data/foundation-trantor/geography.json",
+      "places": "data/foundation-trantor/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 6,
+        "settlements": 17,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 17,
+        "anchors": 17,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 37,
+        "groups": 7,
+        "singleStops": 1,
+        "stopOccurrences": 175,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 175,
+        "routesWithEstimates": 37,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 37,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 2
+      },
+      "reviewSample": {
+        "path": "data/foundation-trantor/books/01-prelude-to-foundation.json",
+        "pointer": "/routes/0",
+        "name": "Hari Seldon",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "hyperion-web",
+      "title": "Hyperion Cantos",
+      "chart": "stars",
+      "map": "data/hyperion-web/map.json",
+      "geography": "data/hyperion-web/geography.json",
+      "places": "data/hyperion-web/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 4,
+        "settlements": 29,
+        "explicitEstimates": 4,
+        "effectiveEstimates": 33,
+        "anchors": 33,
+        "unusedAnchors": 1,
+        "within": 0,
+        "routes": 76,
+        "groups": 19,
+        "singleStops": 6,
+        "stopOccurrences": 344,
+        "explicitEstimateStops": 19,
+        "effectiveEstimateStops": 344,
+        "routesWithEstimates": 76,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 76,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/hyperion-web/books/web-04.json",
+        "pointer": "/routes/1",
+        "name": "Raul Endymion",
+        "stopCount": 11,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "hyperion",
+      "title": "Hyperion Cantos",
+      "chart": "land",
+      "map": "data/hyperion/map.json",
+      "geography": "data/hyperion/geography.json",
+      "places": "data/hyperion/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 4,
+        "settlements": 18,
+        "explicitEstimates": 7,
+        "effectiveEstimates": 25,
+        "anchors": 25,
+        "unusedAnchors": 1,
+        "within": 8,
+        "routes": 66,
+        "groups": 18,
+        "singleStops": 7,
+        "stopOccurrences": 315,
+        "explicitEstimateStops": 72,
+        "effectiveEstimateStops": 315,
+        "routesWithEstimates": 66,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 66,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 1
+      },
+      "reviewSample": {
+        "path": "data/hyperion/books/hyp-01.json",
+        "pointer": "/routes/3",
+        "name": "Father Lenar Hoyt",
+        "stopCount": 15,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "three-body-sol",
+      "title": "Remembrance of Earth's Past",
+      "chart": "stars",
+      "map": "data/three-body-sol/map.json",
+      "geography": "data/three-body-sol/geography.json",
+      "places": "data/three-body-sol/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 25,
+        "explicitEstimates": 7,
+        "effectiveEstimates": 32,
+        "anchors": 32,
+        "unusedAnchors": 0,
+        "within": 8,
+        "routes": 57,
+        "groups": 8,
+        "singleStops": 12,
+        "stopOccurrences": 198,
+        "explicitEstimateStops": 40,
+        "effectiveEstimateStops": 198,
+        "routesWithEstimates": 57,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 57,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/three-body-sol/tb-03.json",
+        "pointer": "/routes/19",
+        "name": "Dual-Vector Foil Flattening",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "three-body-galaxy",
+      "title": "Remembrance of Earth's Past",
+      "chart": "stars",
+      "map": "data/three-body-galaxy/map.json",
+      "geography": "data/three-body-galaxy/geography.json",
+      "places": "data/three-body-galaxy/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 11,
+        "explicitEstimates": 8,
+        "effectiveEstimates": 19,
+        "anchors": 19,
+        "unusedAnchors": 0,
+        "within": 2,
+        "routes": 37,
+        "groups": 3,
+        "singleStops": 5,
+        "stopOccurrences": 111,
+        "explicitEstimateStops": 34,
+        "effectiveEstimateStops": 111,
+        "routesWithEstimates": 37,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 37,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/three-body-galaxy/gal-03.json",
+        "pointer": "/routes/5",
+        "name": "Guan Yifan",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "expanse",
+      "title": "The Expanse",
+      "chart": "stars",
+      "map": "data/expanse/map.json",
+      "geography": "data/expanse/geography.json",
+      "places": "data/expanse/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 9,
+        "settlements": 32,
+        "explicitEstimates": 12,
+        "effectiveEstimates": 44,
+        "anchors": 44,
+        "unusedAnchors": 6,
+        "within": 6,
+        "routes": 168,
+        "groups": 28,
+        "singleStops": 16,
+        "stopOccurrences": 708,
+        "explicitEstimateStops": 126,
+        "effectiveEstimateStops": 708,
+        "routesWithEstimates": 168,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 168,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/expanse/exp-01.json",
+        "pointer": "/routes/3",
+        "name": "James Holden",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [
+        "geo-drummer"
+      ],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "expanse-rings",
+      "title": "The Expanse",
+      "chart": "stars",
+      "map": "data/expanse-rings/map.json",
+      "geography": "data/expanse-rings/geography.json",
+      "places": "data/expanse-rings/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 7,
+        "settlements": 24,
+        "explicitEstimates": 14,
+        "effectiveEstimates": 38,
+        "anchors": 38,
+        "unusedAnchors": 10,
+        "within": 6,
+        "routes": 117,
+        "groups": 23,
+        "singleStops": 5,
+        "stopOccurrences": 595,
+        "explicitEstimateStops": 239,
+        "effectiveEstimateStops": 595,
+        "routesWithEstimates": 117,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 117,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/expanse-rings/rings-04.json",
+        "pointer": "/routes/0",
+        "name": "Rocinante Crew",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [
+        "geo-drummer"
+      ],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "firefall",
+      "title": "Firefall",
+      "chart": "stars",
+      "map": "data/firefall/map.json",
+      "geography": "data/firefall/geography.json",
+      "places": "data/firefall/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 2,
+        "settlements": 20,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 29,
+        "anchors": 29,
+        "unusedAnchors": 5,
+        "within": 8,
+        "routes": 30,
+        "groups": 11,
+        "singleStops": 0,
+        "stopOccurrences": 186,
+        "explicitEstimateStops": 61,
+        "effectiveEstimateStops": 186,
+        "routesWithEstimates": 30,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 30,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/firefall/ff-01.json",
+        "pointer": "/routes/1",
+        "name": "Siri Keeton",
+        "stopCount": 13,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "rifters-abyss",
+      "title": "The Rifters Trilogy",
+      "chart": "elevation",
+      "map": "data/rifters-abyss/map.json",
+      "geography": "data/rifters-abyss/geography.json",
+      "places": "data/rifters-abyss/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 19,
+        "explicitEstimates": 2,
+        "effectiveEstimates": 21,
+        "anchors": 21,
+        "unusedAnchors": 7,
+        "within": 0,
+        "routes": 12,
+        "groups": 3,
+        "singleStops": 2,
+        "stopOccurrences": 56,
+        "explicitEstimateStops": 2,
+        "effectiveEstimateStops": 56,
+        "routesWithEstimates": 12,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 12,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 3
+      },
+      "reviewSample": {
+        "path": "data/rifters-abyss/abyss-01.json",
+        "pointer": "/routes/2",
+        "name": "Lenie Clarke",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "rifters",
+      "title": "The Rifters Trilogy",
+      "chart": "land",
+      "map": "data/rifters/map.json",
+      "geography": "data/rifters/geography.json",
+      "places": "data/rifters/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 19,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 9,
+        "anchors": 28,
+        "unusedAnchors": 0,
+        "within": 2,
+        "routes": 36,
+        "groups": 21,
+        "singleStops": 7,
+        "stopOccurrences": 171,
+        "explicitEstimateStops": 43,
+        "effectiveEstimateStops": 43,
+        "routesWithEstimates": 29,
+        "mixedRoutes": 20,
+        "onlyEstimatedRoutes": 9,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 15
+      },
+      "reviewSample": {
+        "path": "data/rifters/rif-03.json",
+        "pointer": "/routes/2",
+        "name": "Achilles Desjardins",
+        "stopCount": 7,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "red-rising",
+      "title": "Red Rising",
+      "chart": "stars",
+      "map": "data/red-rising/map.json",
+      "geography": "data/red-rising/geography.json",
+      "places": "data/red-rising/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 6,
+        "settlements": 28,
+        "explicitEstimates": 35,
+        "effectiveEstimates": 63,
+        "anchors": 63,
+        "unusedAnchors": 7,
+        "within": 47,
+        "routes": 210,
+        "groups": 29,
+        "singleStops": 11,
+        "stopOccurrences": 869,
+        "explicitEstimateStops": 413,
+        "effectiveEstimateStops": 869,
+        "routesWithEstimates": 210,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 210,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/red-rising/rr-02.json",
+        "pointer": "/routes/0",
+        "name": "Darrow of Lykos",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "red-rising-mars",
+      "title": "Red Rising",
+      "chart": "land",
+      "map": "data/red-rising-mars/map.json",
+      "geography": "data/red-rising-mars/geography.json",
+      "places": "data/red-rising-mars/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 6,
+        "settlements": 26,
+        "explicitEstimates": 3,
+        "effectiveEstimates": 3,
+        "anchors": 29,
+        "unusedAnchors": 5,
+        "within": 11,
+        "routes": 135,
+        "groups": 25,
+        "singleStops": 18,
+        "stopOccurrences": 416,
+        "explicitEstimateStops": 106,
+        "effectiveEstimateStops": 106,
+        "routesWithEstimates": 87,
+        "mixedRoutes": 81,
+        "onlyEstimatedRoutes": 6,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/red-rising-mars/books/mars-05.json",
+        "pointer": "/routes/0",
+        "name": "Lyria of Lagalos",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "red-rising-mercury",
+      "title": "Red Rising",
+      "chart": "land",
+      "map": "data/red-rising-mercury/map.json",
+      "geography": "data/red-rising-mercury/geography.json",
+      "places": "data/red-rising-mercury/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 18,
+        "explicitEstimates": 4,
+        "effectiveEstimates": 4,
+        "anchors": 22,
+        "unusedAnchors": 8,
+        "within": 5,
+        "routes": 46,
+        "groups": 10,
+        "singleStops": 1,
+        "stopOccurrences": 216,
+        "explicitEstimateStops": 70,
+        "effectiveEstimateStops": 70,
+        "routesWithEstimates": 44,
+        "mixedRoutes": 41,
+        "onlyEstimatedRoutes": 3,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/red-rising-mercury/books/mercury-05.json",
+        "pointer": "/routes/0",
+        "name": "Darrow of Lykos",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          1,
+          4,
+          9
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "dark-winden",
+      "title": "Dark",
+      "chart": "land",
+      "map": "data/dark-winden/map.json",
+      "geography": "data/dark-winden/geography.json",
+      "places": "data/dark-winden/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 3,
+        "settlements": 26,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 26,
+        "anchors": 26,
+        "unusedAnchors": 3,
+        "within": 2,
+        "routes": 21,
+        "groups": 0,
+        "singleStops": 0,
+        "stopOccurrences": 118,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 118,
+        "routesWithEstimates": 21,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 21,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/dark-winden/season-1.json",
+        "pointer": "/routes/0",
+        "name": "Jonas Kahnwald",
+        "stopCount": 11,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "odyssey",
+      "title": "The Odyssey",
+      "chart": "land",
+      "map": "data/odyssey/map.json",
+      "geography": "data/odyssey/geography.json",
+      "places": "data/odyssey/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 32,
+        "explicitEstimates": 11,
+        "effectiveEstimates": 11,
+        "anchors": 43,
+        "unusedAnchors": 5,
+        "within": 4,
+        "routes": 66,
+        "groups": 9,
+        "singleStops": 17,
+        "stopOccurrences": 305,
+        "explicitEstimateStops": 99,
+        "effectiveEstimateStops": 99,
+        "routesWithEstimates": 30,
+        "mixedRoutes": 22,
+        "onlyEstimatedRoutes": 8,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 3
+      },
+      "reviewSample": {
+        "path": "data/odyssey/odyssey-00.json",
+        "pointer": "/routes/0",
+        "name": "Odysseus",
+        "stopCount": 21,
+        "estimatedStopIndexes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "findings": [
+        "geo-eumaeus",
+        "geo-nestor",
+        "geo-menelaus"
+      ],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "divine-comedy",
+      "title": "The Divine Comedy",
+      "chart": "elevation",
+      "map": "data/divine-comedy/map.json",
+      "geography": "data/divine-comedy/geography.json",
+      "places": "data/divine-comedy/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 61,
+        "explicitEstimates": 5,
+        "effectiveEstimates": 5,
+        "anchors": 66,
+        "unusedAnchors": 2,
+        "within": 18,
+        "routes": 93,
+        "groups": 14,
+        "singleStops": 52,
+        "stopOccurrences": 332,
+        "explicitEstimateStops": 14,
+        "effectiveEstimateStops": 14,
+        "routesWithEstimates": 13,
+        "mixedRoutes": 13,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 7
+      },
+      "reviewSample": {
+        "path": "data/divine-comedy/divine-02.json",
+        "pointer": "/routes/6",
+        "name": "Angel-Pilot (Celestial Helmsman)",
+        "stopCount": 5,
+        "estimatedStopIndexes": [
+          0,
+          4
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "journey-to-the-west",
+      "title": "Journey to the West",
+      "chart": "land",
+      "map": "data/journey-to-the-west/map.json",
+      "geography": "data/journey-to-the-west/geography.json",
+      "places": "data/journey-to-the-west/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 16,
+        "explicitEstimates": 40,
+        "effectiveEstimates": 40,
+        "anchors": 56,
+        "unusedAnchors": 5,
+        "within": 0,
+        "routes": 84,
+        "groups": 11,
+        "singleStops": 16,
+        "stopOccurrences": 509,
+        "explicitEstimateStops": 389,
+        "effectiveEstimateStops": 389,
+        "routesWithEstimates": 80,
+        "mixedRoutes": 41,
+        "onlyEstimatedRoutes": 39,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 64
+      },
+      "reviewSample": {
+        "path": "data/journey-to-the-west/jttw-02.json",
+        "pointer": "/routes/2",
+        "name": "Sun Wukong (Monkey King)",
+        "stopCount": 33,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          32
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "moby-dick",
+      "title": "Moby-Dick",
+      "chart": "land",
+      "map": "data/moby-dick/map.json",
+      "geography": "data/moby-dick/geography.json",
+      "places": "data/moby-dick/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 19,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 9,
+        "anchors": 28,
+        "unusedAnchors": 2,
+        "within": 1,
+        "routes": 49,
+        "groups": 13,
+        "singleStops": 6,
+        "stopOccurrences": 272,
+        "explicitEstimateStops": 123,
+        "effectiveEstimateStops": 123,
+        "routesWithEstimates": 35,
+        "mixedRoutes": 29,
+        "onlyEstimatedRoutes": 6,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 5
+      },
+      "reviewSample": {
+        "path": "data/moby-dick/md-02.json",
+        "pointer": "/routes/0",
+        "name": "Ishmael",
+        "stopCount": 10,
+        "estimatedStopIndexes": [
+          1,
+          2,
+          6,
+          7,
+          9
+        ]
+      },
+      "findings": [
+        "geo-st-helena",
+        "geo-queequeg",
+        "geo-albatross"
+      ],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "ulysses",
+      "title": "Ulysses",
+      "chart": "land",
+      "map": "data/ulysses/map.json",
+      "geography": "data/ulysses/geography.json",
+      "places": "data/ulysses/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 6,
+        "settlements": 70,
+        "explicitEstimates": 0,
+        "effectiveEstimates": 0,
+        "anchors": 70,
+        "unusedAnchors": 8,
+        "within": 3,
+        "routes": 59,
+        "groups": 11,
+        "singleStops": 10,
+        "stopOccurrences": 328,
+        "explicitEstimateStops": 0,
+        "effectiveEstimateStops": 0,
+        "routesWithEstimates": 0,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 7
+      },
+      "reviewSample": {
+        "path": "data/ulysses/bloomsday-full.json",
+        "pointer": "/routes/0",
+        "name": "Leopold Bloom",
+        "stopCount": 40,
+        "estimatedStopIndexes": []
+      },
+      "findings": [],
+      "reviewQuestion": "Check that solid pins have textual visit evidence and that area labels do not imply an arrival."
+    },
+    {
+      "id": "mrs-dalloway",
+      "title": "Mrs Dalloway",
+      "chart": "land",
+      "map": "data/mrs-dalloway/map.json",
+      "geography": "data/mrs-dalloway/geography.json",
+      "places": "data/mrs-dalloway/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 33,
+        "explicitEstimates": 1,
+        "effectiveEstimates": 1,
+        "anchors": 34,
+        "unusedAnchors": 0,
+        "within": 3,
+        "routes": 52,
+        "groups": 12,
+        "singleStops": 16,
+        "stopOccurrences": 256,
+        "explicitEstimateStops": 2,
+        "effectiveEstimateStops": 2,
+        "routesWithEstimates": 2,
+        "mixedRoutes": 2,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 20
+      },
+      "reviewSample": {
+        "path": "data/mrs-dalloway/dalloway-00.json",
+        "pointer": "/routes/9",
+        "name": "The Skywriting Aeroplane",
+        "stopCount": 6,
+        "estimatedStopIndexes": [
+          5
+        ]
+      },
+      "findings": [
+        "geo-roses"
+      ],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "zafon",
+      "title": "The Cemetery of Forgotten Books",
+      "chart": "land",
+      "map": "data/zafon/map.json",
+      "geography": "data/zafon/geography.json",
+      "places": "data/zafon/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 39,
+        "explicitEstimates": 28,
+        "effectiveEstimates": 28,
+        "anchors": 67,
+        "unusedAnchors": 0,
+        "within": 14,
+        "routes": 92,
+        "groups": 8,
+        "singleStops": 0,
+        "stopOccurrences": 554,
+        "explicitEstimateStops": 270,
+        "effectiveEstimateStops": 270,
+        "routesWithEstimates": 86,
+        "mixedRoutes": 84,
+        "onlyEstimatedRoutes": 2,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/zafon/shadow-of-the-wind.json",
+        "pointer": "/routes/0",
+        "name": "Daniel Sempere",
+        "stopCount": 22,
+        "estimatedStopIndexes": [
+          0,
+          2,
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          20,
+          21
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "pirate-freedom",
+      "title": "Pirate Freedom",
+      "chart": "land",
+      "map": "data/pirate-freedom/map.json",
+      "geography": "data/pirate-freedom/geography.json",
+      "places": "data/pirate-freedom/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 39,
+        "explicitEstimates": 14,
+        "effectiveEstimates": 14,
+        "anchors": 53,
+        "unusedAnchors": 30,
+        "within": 1,
+        "routes": 28,
+        "groups": 9,
+        "singleStops": 5,
+        "stopOccurrences": 108,
+        "explicitEstimateStops": 68,
+        "effectiveEstimateStops": 68,
+        "routesWithEstimates": 25,
+        "mixedRoutes": 14,
+        "onlyEstimatedRoutes": 11,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/pirate-freedom/pirate-freedom.json",
+        "pointer": "/routes/0",
+        "name": "Chris",
+        "stopCount": 26,
+        "estimatedStopIndexes": [
+          0,
+          2,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          24
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "blood-meridian",
+      "title": "Blood Meridian",
+      "chart": "land",
+      "map": "data/blood-meridian/map.json",
+      "geography": "data/blood-meridian/geography.json",
+      "places": "data/blood-meridian/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 30,
+        "explicitEstimates": 10,
+        "effectiveEstimates": 10,
+        "anchors": 40,
+        "unusedAnchors": 2,
+        "within": 0,
+        "routes": 28,
+        "groups": 9,
+        "singleStops": 5,
+        "stopOccurrences": 244,
+        "explicitEstimateStops": 33,
+        "effectiveEstimateStops": 33,
+        "routesWithEstimates": 19,
+        "mixedRoutes": 17,
+        "onlyEstimatedRoutes": 2,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/blood-meridian/bm-01.json",
+        "pointer": "/routes/0",
+        "name": "The Kid (The Man)",
+        "stopCount": 30,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          5,
+          6,
+          9,
+          16,
+          24,
+          28
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "border-trilogy",
+      "title": "The Border Trilogy",
+      "chart": "land",
+      "map": "data/border-trilogy/map.json",
+      "geography": "data/border-trilogy/geography.json",
+      "places": "data/border-trilogy/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 39,
+        "explicitEstimates": 10,
+        "effectiveEstimates": 10,
+        "anchors": 49,
+        "unusedAnchors": 4,
+        "within": 3,
+        "routes": 47,
+        "groups": 10,
+        "singleStops": 16,
+        "stopOccurrences": 231,
+        "explicitEstimateStops": 60,
+        "effectiveEstimateStops": 60,
+        "routesWithEstimates": 30,
+        "mixedRoutes": 25,
+        "onlyEstimatedRoutes": 5,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/border-trilogy/bt-03.json",
+        "pointer": "/routes/1",
+        "name": "Billy Parham",
+        "stopCount": 17,
+        "estimatedStopIndexes": [
+          0,
+          3,
+          7,
+          8,
+          11,
+          16
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "suttree",
+      "title": "Suttree",
+      "chart": "land",
+      "map": "data/suttree/map.json",
+      "geography": "data/suttree/geography.json",
+      "places": "data/suttree/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 27,
+        "explicitEstimates": 6,
+        "effectiveEstimates": 6,
+        "anchors": 33,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 26,
+        "groups": 5,
+        "singleStops": 0,
+        "stopOccurrences": 159,
+        "explicitEstimateStops": 20,
+        "effectiveEstimateStops": 20,
+        "routesWithEstimates": 11,
+        "mixedRoutes": 11,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/suttree/suttree-01.json",
+        "pointer": "/routes/0",
+        "name": "Cornelius Suttree",
+        "stopCount": 27,
+        "estimatedStopIndexes": [
+          9,
+          11,
+          13,
+          18,
+          21,
+          23
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "outer-dark",
+      "title": "Outer Dark",
+      "chart": "land",
+      "map": "data/outer-dark/map.json",
+      "geography": "data/outer-dark/geography.json",
+      "places": "data/outer-dark/places.json",
+      "allEstimated": true,
+      "counts": {
+        "books": 1,
+        "settlements": 13,
+        "explicitEstimates": 6,
+        "effectiveEstimates": 19,
+        "anchors": 19,
+        "unusedAnchors": 0,
+        "within": 0,
+        "routes": 19,
+        "groups": 4,
+        "singleStops": 0,
+        "stopOccurrences": 109,
+        "explicitEstimateStops": 33,
+        "effectiveEstimateStops": 109,
+        "routesWithEstimates": 19,
+        "mixedRoutes": 0,
+        "onlyEstimatedRoutes": 19,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/outer-dark/od-01.json",
+        "pointer": "/routes/0",
+        "name": "Culla Holme",
+        "stopCount": 17,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Check the group for a change in what is actually witnessed. All locations already carry an estimate flag."
+    },
+    {
+      "id": "gravitys-rainbow",
+      "title": "Gravity's Rainbow",
+      "chart": "land",
+      "map": "data/gravitys-rainbow/map.json",
+      "geography": "data/gravitys-rainbow/geography.json",
+      "places": "data/gravitys-rainbow/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 4,
+        "settlements": 26,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 9,
+        "anchors": 35,
+        "unusedAnchors": 0,
+        "within": 4,
+        "routes": 67,
+        "groups": 9,
+        "singleStops": 4,
+        "stopOccurrences": 259,
+        "explicitEstimateStops": 41,
+        "effectiveEstimateStops": 41,
+        "routesWithEstimates": 27,
+        "mixedRoutes": 27,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/gravitys-rainbow/gr-03.json",
+        "pointer": "/routes/0",
+        "name": "Tyrone Slothrop",
+        "stopCount": 16,
+        "estimatedStopIndexes": [
+          8,
+          11,
+          14
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "mason-dixon",
+      "title": "Mason & Dixon",
+      "chart": "land",
+      "map": "data/mason-dixon/map.json",
+      "geography": "data/mason-dixon/geography.json",
+      "places": "data/mason-dixon/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 3,
+        "settlements": 30,
+        "explicitEstimates": 6,
+        "effectiveEstimates": 6,
+        "anchors": 36,
+        "unusedAnchors": 0,
+        "within": 2,
+        "routes": 46,
+        "groups": 13,
+        "singleStops": 2,
+        "stopOccurrences": 259,
+        "explicitEstimateStops": 35,
+        "effectiveEstimateStops": 35,
+        "routesWithEstimates": 28,
+        "mixedRoutes": 28,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/mason-dixon/md-01.json",
+        "pointer": "/routes/0",
+        "name": "Charles Mason",
+        "stopCount": 13,
+        "estimatedStopIndexes": [
+          5,
+          8
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "vineland",
+      "title": "Vineland",
+      "chart": "land",
+      "map": "data/vineland/map.json",
+      "geography": "data/vineland/geography.json",
+      "places": "data/vineland/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 22,
+        "explicitEstimates": 11,
+        "effectiveEstimates": 11,
+        "anchors": 33,
+        "unusedAnchors": 1,
+        "within": 1,
+        "routes": 28,
+        "groups": 4,
+        "singleStops": 0,
+        "stopOccurrences": 181,
+        "explicitEstimateStops": 79,
+        "effectiveEstimateStops": 79,
+        "routesWithEstimates": 28,
+        "mixedRoutes": 27,
+        "onlyEstimatedRoutes": 1,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/vineland/vl-01.json",
+        "pointer": "/routes/5",
+        "name": "Takeshi Fumimota",
+        "stopCount": 12,
+        "estimatedStopIndexes": [
+          0,
+          2,
+          4,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    },
+    {
+      "id": "inherent-vice",
+      "title": "Inherent Vice",
+      "chart": "land",
+      "map": "data/inherent-vice/map.json",
+      "geography": "data/inherent-vice/geography.json",
+      "places": "data/inherent-vice/places.json",
+      "allEstimated": false,
+      "counts": {
+        "books": 1,
+        "settlements": 21,
+        "explicitEstimates": 9,
+        "effectiveEstimates": 9,
+        "anchors": 30,
+        "unusedAnchors": 1,
+        "within": 1,
+        "routes": 26,
+        "groups": 3,
+        "singleStops": 0,
+        "stopOccurrences": 154,
+        "explicitEstimateStops": 58,
+        "effectiveEstimateStops": 58,
+        "routesWithEstimates": 25,
+        "mixedRoutes": 25,
+        "onlyEstimatedRoutes": 0,
+        "unresolvedNames": 0,
+        "routesWithoutRefs": 0,
+        "routesWithRegisteredPrimary": 0
+      },
+      "reviewSample": {
+        "path": "data/inherent-vice/iv-01.json",
+        "pointer": "/routes/0",
+        "name": "Larry \"Doc\" Sportello",
+        "stopCount": 19,
+        "estimatedStopIndexes": [
+          0,
+          1,
+          2,
+          3,
+          9,
+          11,
+          13,
+          16,
+          18
+        ]
+      },
+      "findings": [],
+      "reviewQuestion": "Compare the handover between solid and estimated anchors. Verify each reported visit as well as the placement."
+    }
+  ],
+  "findings": [
+    {
+      "id": "geo-earling",
+      "priority": 1,
+      "severity": "factual-error",
+      "title": "Move the Earling onto the lake",
+      "records": [
+        {
+          "path": "data/gormenghast/gh-01.json",
+          "pointer": "/routes/0",
+          "name": "Titus Groan",
+          "stopIndexes": [
+            4
+          ]
+        },
+        {
+          "path": "data/gormenghast-outer/out-01.json",
+          "pointer": "/routes/4",
+          "name": "Titus Groan",
+          "stopIndexes": [
+            0
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Earling, transfer from Nannie to the two raftmen, proclamation by Barquentine",
+          "text": "The men take Titus out on a raft. The proclamation and the dropped emblems belong to the lake scene."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Earling, rafts and proclamation compared with The Burning, library meeting",
+          "text": "The indoor gathering and outdoor investiture require distinct scene anchors. The two map notes conflict with the lake setting also indexed by gh-earling."
+        }
+      ],
+      "fix": "Remove the Great Hall attribution to the investiture. Add a schematically placed lake stop to the outer itinerary or leave the scene unplaced until mapped. Link the cutaway to gormenghast-timeline event gh-earling. Recheck any independent Great Hall scene before deleting that anchor.",
+      "acceptance": "Both Titus cards describe the lake. A linked Earling selection never asserts an indoor investiture."
+    },
+    {
+      "id": "geo-eumaeus",
+      "priority": 2,
+      "severity": "factual-error",
+      "title": "Separate the nurse’s origin from Eumaeus’s departure",
+      "records": [
+        {
+          "path": "data/odyssey/odyssey-00.json",
+          "pointer": "/routes/10",
+          "name": "Eumaeus",
+          "stopIndexes": [
+            0,
+            1
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Book XV, Eumaeus names Syra, his father Ctesius and the servant’s conversation with the trader",
+          "text": "The storyteller places his childhood in his father’s island kingdom. The servant identifies Sidon as her own home. The child is carried away and eventually sold in Ithaca."
+        },
+        {
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "Book XV, Syra relative to Ortygia and Butler notes 134–135",
+          "text": "The atlas associates Ortygia with Delos. Butler instead proposes a Sicilian geography. Neither proposal establishes a Delos landing by Eumaeus."
+        }
+      ],
+      "fix": "Start his plotted path at Ithaca if the island remains unplaced. Preserve Syra or Syrie as the narrated origin in the note. Keep the nurse’s earlier movement separate and remove the two unsupported personal stops.",
+      "acceptance": "Eumaeus has no Sidon or Delos visit inherited from the nurse or a comparison island. The Ithacan part stays intact.",
+      "related": [
+        {
+          "path": "data/odyssey/places.json",
+          "pointer": "/settlements/Sidon"
+        },
+        {
+          "path": "data/odyssey/places.json",
+          "pointer": "/settlements/Delos"
+        }
+      ]
+    },
+    {
+      "id": "geo-carvers",
+      "priority": 3,
+      "severity": "factual-error",
+      "title": "Separate the carvers’ privilege from the movement of the carvings",
+      "records": [
+        {
+          "path": "data/gormenghast/gh-01.json",
+          "pointer": "/routes/18",
+          "name": "The Bright Carvers",
+          "stopIndexes": [
+            2
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "The Hall of the Bright Carvings, annual judging, balcony and scrolls",
+          "text": "The Earl chooses at most three works. The display describes three survivors. Vellum grants the makers access to battlements on specified full moons."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "The Hall of the Bright Carvings, the shelf at the Outer Wall and Rottcodd’s loft",
+          "text": "The Hall is the destination of objects. The awards do not show that the artists escort the works inside."
+        }
+      ],
+      "fix": "Correct the one-winner note. End the people’s display route at the wall. Give the works their own journey into the Hall if needed, with a separate note on the makers’ recurring privilege.",
+      "acceptance": "The people’s and objects’ endpoints differ and the maximum selection is three."
+    },
+    {
+      "id": "geo-nestor",
+      "priority": 4,
+      "severity": "factual-error",
+      "title": "Untangle the duration assigned to Nestor",
+      "records": [
+        {
+          "path": "data/odyssey/odyssey-00.json",
+          "pointer": "/routes/6",
+          "name": "Nestor",
+          "stopIndexes": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "path": "data/odyssey/odyssey-01.json",
+          "pointer": "/routes/3",
+          "name": "Nestor",
+          "stopIndexes": [
+            4
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Book III, Lesbos deliberation, sacrifices at Geraestus and Diomedes at Argos",
+          "text": "The crossing to Geraestus takes place overnight. The four-day marker attaches to Diomedes’ subsequent arrival at Argos in Butler. Nestor presses on to Pylos."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Book III, Nestor’s return compared with the later account of Menelaus at Malea",
+          "text": "Rounding Malea may be a route reconstruction. The explicit storm at that headland belongs to the other account."
+        }
+      ],
+      "fix": "Correct the overview duration. Treat Malea as reconstructed passage geometry or identify the added itinerary inference in both selections. Avoid turning the Diomedes marker into an elapsed-time filter for Nestor.",
+      "acceptance": "Both Nestor cards preserve an overnight crossing and label the reconstruction consistently."
+    },
+    {
+      "id": "geo-roses",
+      "priority": 5,
+      "severity": "factual-error",
+      "title": "Keep Hugh’s farewell before Richard’s purchase",
+      "records": [
+        {
+          "path": "data/mrs-dalloway/dalloway-00.json",
+          "pointer": "/routes/4",
+          "name": "Richard Dalloway",
+          "stopIndexes": [
+            6
+          ]
+        },
+        {
+          "path": "data/mrs-dalloway/dalloway-02.json",
+          "pointer": "/routes/7",
+          "name": "Richard Dalloway",
+          "stopIndexes": [
+            5
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            10
+          ],
+          "locator": "pp. 173–174, Conduit Street corner and the roses",
+          "text": "Richard says farewell to Hugh and then thinks of taking flowers home. The passage moves to Richard holding the roses."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            9,
+            10
+          ],
+          "locator": "pp. 17–18, Clarissa visits Miss Pym, and pp. 173–174, Richard’s purchase",
+          "text": "A shop is named for the earlier buyer. The later transition does not identify Richard’s seller. Sharing a mapped shop would be a conjecture."
+        }
+      ],
+      "fix": "Remove the joint purchase claim from both notes. Omit the named florist from Richard’s stops or explicitly label the proposed match on that visit only. Keep Clarissa’s visit.",
+      "acceptance": "The overview and afternoon route agree. The presentation never infers a meeting with Clarissa from the shared label.",
+      "related": [
+        {
+          "path": "data/mrs-dalloway/places.json",
+          "pointer": "/settlements/Mulberry’s Florist (Bond St)"
+        }
+      ]
+    },
+    {
+      "id": "geo-piranesi",
+      "priority": 6,
+      "severity": "factual-error",
+      "title": "Restore the distinct approaches of the three tides",
+      "records": [
+        {
+          "path": "data/piranesi/piranesi.json",
+          "pointer": "/routes/11",
+          "name": "The Three Tides (Opening Convergence)",
+          "stopIndexes": [
+            1,
+            2
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            7,
+            8
+          ],
+          "locator": "Part One, opening lunar observation and sudden immersion",
+          "text": "The narrator gives an eight-year interval and a perch fifteen metres above the floor. Water reaches him after he miscalculates volumes. His safety is not assured."
+        },
+        {
+          "evidence": "primary",
+          "refs": [
+            7,
+            8
+          ],
+          "locator": "Part One, staircase sequence",
+          "text": "Far Eastern, Western and Northern waves arrive via the easternmost, westernmost and middle stairs respectively."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            7,
+            8
+          ],
+          "locator": "Part One, three arrivals and subsequent recession",
+          "text": "A common upstream chamber is an editorial device. A single line hides both arrival order and the distinct paths."
+        }
+      ],
+      "fix": "Correct the safety note. Attach three labelled incoming branches to the Ninth Vestibule or describe each approach in prose. Preserve the estimated status of the chamber. Retain the height as a local observation.",
+      "acceptance": "No route describes the observer as safely above the water. The three ordered approaches remain distinguishable.",
+      "related": [
+        {
+          "path": "data/piranesi/places.json",
+          "pointer": "/estimates/Tidal Surge Chambers"
+        }
+      ]
+    },
+    {
+      "id": "geo-menelaus",
+      "priority": 7,
+      "severity": "structural-gap",
+      "title": "Break apart the fleet before continuing to Egypt",
+      "records": [
+        {
+          "path": "data/odyssey/odyssey-00.json",
+          "pointer": "/routes/4",
+          "name": "Menelaus",
+          "stopIndexes": [
+            5,
+            6,
+            7,
+            11
+          ]
+        },
+        {
+          "path": "data/odyssey/odyssey-01.json",
+          "pointer": "/routes/4",
+          "name": "Menelaus",
+          "stopIndexes": [
+            5,
+            6,
+            7,
+            11
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Book III, storm at Malea and the ships off Crete",
+          "text": "Nestor describes a divided fleet, wreckage on Crete and five other ships carried to Egypt."
+        },
+        {
+          "evidence": "primary",
+          "refs": [
+            14
+          ],
+          "locator": "Book IV, Menelaus tells Telemachus of Pharos and Proteus",
+          "text": "The Pharos account belongs to the delayed return from Egypt."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            2,
+            14
+          ],
+          "locator": "Books III–IV, compare fleet destinations with the return narrative",
+          "text": "A single person passing through Crete and twice through an Egypt/Pharos pin gives two different kinds of information the appearance of sequential visits."
+        }
+      ],
+      "fix": "Split the Cretan ships from Menelaus’s route. Preserve the initial Egyptian destination as a region and reserve Pharos for the identified episode. Mark any ordering of the catalogue of travels as editorial.",
+      "acceptance": "The five ships and the Cretan wrecks are alternatives downstream of the same split. The traveller has no automatic second Pharos visit."
+    },
+    {
+      "id": "geo-st-helena",
+      "priority": 8,
+      "severity": "missing-primary-source",
+      "title": "Stop turning a bearing into a visit",
+      "records": [
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/0",
+          "name": "Ishmael",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/1",
+          "name": "Captain Ahab",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/2",
+          "name": "Queequeg",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/3",
+          "name": "Starbuck",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/4",
+          "name": "Stubb",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/5",
+          "name": "Flask",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/6",
+          "name": "Tashtego",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/7",
+          "name": "Daggoo",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/8",
+          "name": "Pip",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/9",
+          "name": "Fedallah",
+          "stopIndexes": [
+            3
+          ]
+        },
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/10",
+          "name": "Crew of the Pequod",
+          "stopIndexes": [
+            3
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 51, first paragraph",
+          "text": "St Helena locates the Carrol Ground by relative position. The ground is one of four cruising areas."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Ch. 51, the grounds, and ch. 52, off the Crozetts",
+          "text": "The sequence does not establish an intervening St Helena call. Eleven Pequod records repeat that solid stop."
+        }
+      ],
+      "fix": "Retain St Helena as a reference label and remove the visit unless separately sourced. Review the shared trunk once, then apply to the ten individual routes and crew. Check the different ship on route 11 independently.",
+      "acceptance": "Within md-02 routes 0–10, the label alone cannot generate a numbered stop. The Albatross is outside this batch.",
+      "related": [
+        {
+          "path": "data/moby-dick/places.json",
+          "pointer": "/settlements/St. Helena"
+        }
+      ]
+    },
+    {
+      "id": "geo-queequeg",
+      "priority": 9,
+      "severity": "missing-primary-source",
+      "title": "Treat the homeward path as a gap with a textual variant",
+      "records": [
+        {
+          "path": "data/moby-dick/md-01.json",
+          "pointer": "/routes/1",
+          "name": "Queequeg",
+          "stopIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            5,
+            13
+          ],
+          "locator": "Ch. 12, boarding and arrival at Sag Harbor",
+          "text": "The account covers the home island, boarding, arrival at Sag Harbor and a subsequent visit to Nantucket. It supplies no sequence of calls at Samoa, Java, the Cape or St Helena."
+        },
+        {
+          "evidence": "secondary",
+          "refs": [
+            6
+          ],
+          "locator": "Change list, explanatory example for chapter 12",
+          "text": "The Melville Electronic Library documents Rokovoko in the American text and Kokovoko in the British text. This is an edition difference."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            5,
+            13
+          ],
+          "locator": "Ch. 12, the boarding narrative and first port sequence",
+          "text": "The route would be more faithful with an explicit gap before Sag Harbor and a distinct early Nantucket visit before the later voyage."
+        }
+      ],
+      "fix": "Record the American spelling as a search variant. Retain the unplaced origin qualification. Avoid presenting plausible connecting seas as known shore visits. Add the earlier Nantucket visit without collapsing the later return.",
+      "acceptance": "Both spellings retrieve the same island. No unsupported transit stop is solid by default.",
+      "related": [
+        {
+          "path": "data/moby-dick/places.json",
+          "pointer": "/estimates/Kokovoko"
+        }
+      ]
+    },
+    {
+      "id": "geo-ogion",
+      "priority": 10,
+      "severity": "missing-primary-source",
+      "title": "Distinguish Ogion’s home from the direction of arrival",
+      "records": [
+        {
+          "path": "data/earthsea/earthsea-01.json",
+          "pointer": "/routes/1",
+          "name": "Ogion",
+          "stopIndexes": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            11
+          ],
+          "locator": "Warriors in the Mist, printed pp. 20–22",
+          "text": "The stranger descends from higher forest. Ogion leaves and later returns for the Passage."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            11
+          ],
+          "locator": "pp. 20–21, first arrival, and pp. 22–23, return and departure with Ged",
+          "text": "Re Albi is a designation and home connection. Treating both arrivals as a single ascent erases the stated approach and the gap."
+        }
+      ],
+      "fix": "Repair the climbing description. Mention the descent and the separate return. Avoid a second fabricated round trip to Re Albi. Confirm the chapter heading against the chosen edition.",
+      "acceptance": "The note preserves two arrivals without claiming an intervening destination."
+    },
+    {
+      "id": "geo-drummer",
+      "priority": 11,
+      "severity": "missing-primary-source",
+      "title": "Verify whether a recorded event became a physical departure",
+      "records": [
+        {
+          "path": "data/expanse/exp-07.json",
+          "pointer": "/routes/3",
+          "name": "Camina Drummer",
+          "stopIndexes": [
+            0
+          ]
+        },
+        {
+          "path": "data/expanse-rings/rings-07.json",
+          "pointer": "/routes/11",
+          "name": "Camina Drummer",
+          "stopIndexes": [
+            0,
+            1
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            12
+          ],
+          "locator": "Persepolis Rising, ch. 1, German edition pp. 20–25",
+          "text": "Drummer is on the Lagrange-5 transfer station. She receives and replays earlier Medina traffic remotely."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            12
+          ],
+          "locator": "Ch. 1, Drummer’s quarters and later replay in the same chapter",
+          "text": "Medina is described as home and as the origin of information. Neither is evidence she was physically there during the replay. A later return before the conquest remains an open check."
+        }
+      ],
+      "fix": "Add the witnessed initial setting in Sol at system resolution. Request a later chapter locator for the evacuation claim before promoting a physical Medina departure on both maps. Keep the log’s sender and receiver separate.",
+      "acceptance": "The opening scene cannot establish a gate crossing. Mark the later assertion unresolved pending collation."
+    },
+    {
+      "id": "geo-albatross",
+      "priority": 12,
+      "severity": "visual-clarity",
+      "title": "Keep the ship’s inferred path visible as an inference",
+      "records": [
+        {
+          "path": "data/moby-dick/md-02.json",
+          "pointer": "/routes/11",
+          "name": "The Albatross",
+          "stopIndexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 52, opening sighting and failed hail",
+          "text": "The encounter occurs off the Crozetts."
+        },
+        {
+          "evidence": "inferred",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Ch. 51, location relative to St Helena, and ch. 52, vessel encounter",
+          "text": "The route note labels its continuation an inference, yet the named geographic anchors are solid. A reader stepping through without the note loses the distinction."
+        }
+      ],
+      "fix": "Separate geographic confidence from certainty of visitation. Until per-stop certainty is supported, use one encounter stop and keep the hypothesised homeward path in the note.",
+      "acceptance": "A solid label can remain on the map without implying that this ship visited it."
+    }
+  ]
+}

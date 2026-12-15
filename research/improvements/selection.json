@@ -1,0 +1,2770 @@
+{
+  "title": "Separate marker distance from label area",
+  "targets": [
+    "atlas/canvas/hit.js",
+    "atlas/render/timeline-layout.js",
+    "atlas/render/genealogy.js",
+    "middle-earth-timeline",
+    "wheel-of-time-timeline",
+    "asoiaf-timeline",
+    "first-law-timeline",
+    "elderlings-timeline",
+    "earthsea-timeline",
+    "banished-timeline",
+    "malazan-timeline",
+    "black-company-timeline",
+    "second-apocalypse-timeline",
+    "covenant-timeline",
+    "elric-timeline",
+    "empire-of-salt-timeline",
+    "green-bone-timeline",
+    "wizard-knight-timeline",
+    "sorcerers-house-timeline",
+    "gormenghast-timeline",
+    "babel-timeline",
+    "piranesi-timeline",
+    "bas-lag-timeline",
+    "little-big-timeline",
+    "aegypt-timeline",
+    "between-two-fires-timeline",
+    "coldfire-timeline",
+    "dying-earth-timeline",
+    "solar-cycle-timeline",
+    "sun-eater-timeline",
+    "broken-earth-timeline",
+    "dune-timeline",
+    "foundation-timeline",
+    "hyperion-timeline",
+    "three-body-timeline",
+    "expanse-timeline",
+    "firefall-timeline",
+    "rifters-timeline",
+    "red-rising-timeline",
+    "dark-timeline",
+    "odyssey-timeline",
+    "divine-comedy-timeline",
+    "journey-to-the-west-timeline",
+    "moby-dick-timeline",
+    "ulysses-timeline",
+    "mrs-dalloway-timeline",
+    "zafon-timeline",
+    "pirate-freedom-timeline",
+    "blood-meridian-timeline",
+    "border-trilogy-timeline",
+    "suttree-timeline",
+    "outer-dark-timeline",
+    "gravitys-rainbow-timeline",
+    "mason-dixon-timeline",
+    "vineland-timeline",
+    "inherent-vice-timeline",
+    "middle-earth-genealogy",
+    "wheel-of-time-genealogy",
+    "asoiaf-genealogy",
+    "first-law-genealogy",
+    "elderlings-genealogy",
+    "malazan-genealogy",
+    "second-apocalypse-genealogy",
+    "green-bone-genealogy",
+    "little-big-genealogy",
+    "solar-cycle-genealogy",
+    "broken-earth-genealogy",
+    "dune-genealogy",
+    "hyperion-genealogy",
+    "red-rising-genealogy",
+    "dark-genealogy",
+    "odyssey-genealogy",
+    "zafon-genealogy",
+    "vineland-genealogy"
+  ],
+  "summary": "At scale 1 the current picker misses 781 marker centres and 264 label centres. A separate nearest-marker pass followed by actual label rectangles resolves every sampled centre at all three scales in this isolated test.",
+  "evidence": "inferred",
+  "confidence": "High for fixed-layout probes. Reflow, print and live gesture behavior need separate testing.",
+  "baseline": "a27137e",
+  "method": "Node.js 26 at repository root. Each program prints JSON. Use the unmodified prepared geometry with zoomRatio 1 throughout. Scale changes the hit tolerance only. The alternative models just the event branch. It gives nearest eligible centre precedence then exact label rectangle. A tie requires a separate choice. Exclude route overlays, drag, camera changes, font measurements and browser performance.",
+  "markerFailures": {
+    "program": "const cartography = require('./atlas/cartography')\nconst canvas = {finalize(){return this}}\nrequire('node:vm').runInNewContext(require('node:fs').readFileSync('atlas/canvas/hit.js', 'utf8'), {_AtlasCanvasInternals:canvas})\nconst bySheet=[]\nfor(const path of require('./data/collection.json').maps){\n const m=require('./data/'+path)\n const geography=require('./data/'+path.replace(/map\\.json$/,m.geography))\n if(geography.chart!=='timeline')continue\n const geom=cartography.prepareWorld({geography},'timeline',{maxLod:0})\n const events=geom.events.filter(e=>(e.minZoom??1)<=1)\n const wrong=[], coincident=[], insideOtherBox=[], intersections=[]\n for(const event of events){\n  const [x,y,r,b]=event._labelBox\n  for(const other of events)if(other.id>event.id){\n    const [u,v,s,t]=other._labelBox\n    if(x<s&&u<r&&y<t&&v<b)intersections.push([event.id,other.id])\n  }\n  const hit=canvas.hitTest(event.at[0],event.at[1],1,undefined,undefined,{geom,zoomRatio:1})\n  if(hit.event.id!==event.id){\n   wrong.push([event.id,hit.event.id])\n   if(Math.hypot(event.at[0]-hit.event.at[0],event.at[1]-hit.event.at[1])>9)insideOtherBox.push(event.id)\n  }\n  if(events.some(e=>e.id!==event.id && e.at[0]===event.at[0]&&e.at[1]===event.at[1]))coincident.push(event.id)\n }\n bySheet.push({sheet:m.id,probed:events.length,mismatches:wrong.length,outsideRadius:insideOtherBox.length,coincident,labelOverlaps:intersections.length,wrong})\n}\nconsole.log(JSON.stringify(bySheet))",
+    "format": "Each pair is requested then returned event ID. The route layer is absent. On the named sheet resolve events in data/{sheet}/geography.json.",
+    "bySheet": {
+      "middle-earth-timeline": [
+        ["me-awakening", "me-alqualonde"],
+        ["me-silmarils", "me-alqualonde"],
+        ["me-beren-meets", "me-tuor-gondolin"],
+        ["me-huan", "me-tuor-gondolin"],
+        ["me-beren-luthien", "me-tuor-gondolin"],
+        ["me-nirnaeth", "me-turin-doom"],
+        ["me-nargothrond", "me-turin-doom"],
+        ["me-tuor-gondolin", "me-earendil"],
+        ["me-idril", "me-war-wrath"],
+        ["me-gondolin", "me-war-wrath"],
+        ["me-earendil", "me-war-wrath"],
+        ["me-numenor-founded", "me-last-alliance"],
+        ["me-gladden", "me-auction"],
+        ["me-deagol-smeagol", "me-auction"],
+        ["me-smaug", "me-bard"],
+        ["me-burglar", "me-auction"],
+        ["me-riddles", "me-bree"],
+        ["me-amon-hen", "me-gollum"],
+        ["me-boromir", "me-paths"],
+        ["me-gate", "me-wedding"]
+      ],
+      "wheel-of-time-timeline": [
+        ["wot-manetheren", "wot-hawkwing"],
+        ["wot-winternight", "wot-eye"],
+        ["wot-eye", "wot-stone"],
+        ["wot-mirror", "wot-stone"],
+        ["wot-tear", "wot-rhuidean"],
+        ["wot-goldeneyes", "wot-battle-cairhien"],
+        ["wot-heal", "wot-egwene-amyrlin"],
+        ["wot-ebou-dar-bowl", "wot-bowl-winds"],
+        ["wot-mat-tuon-escape", "wot-perrin-so-habor"],
+        ["wot-malden-tuon", "wot-vows"],
+        ["wot-verin", "wot-tower-reunited"],
+        ["wot-ghenjei", "wot-merrilor"],
+        ["wot-merrilor", "wot-clock"],
+        ["wot-pit", "wot-bore-sealed"],
+        ["wot-clock", "wot-lan"]
+      ],
+      "asoiaf-timeline": [
+        ["asoiaf-dunk-meets-egg", "asoiaf-dam"],
+        ["asoiaf-tanselle", "asoiaf-ashford"],
+        ["asoiaf-dam", "asoiaf-whitewalls-plot"],
+        ["asoiaf-standfast", "asoiaf-whitewalls"],
+        ["asoiaf-harrenhal", "asoiaf-trident-sack"],
+        ["asoiaf-secret", "asoiaf-ned-death"],
+        ["asoiaf-autumn", "asoiaf-renly"],
+        ["asoiaf-fist", "asoiaf-glass"],
+        ["asoiaf-wall-tywin", "asoiaf-roots"],
+        ["asoiaf-sam-jon-mirror", "asoiaf-roots"],
+        ["asoiaf-cersei-arrest", "asoiaf-oldtown"],
+        ["asoiaf-bran-bloodraven", "asoiaf-ides-winter"],
+        ["asoiaf-oldtown", "asoiaf-griff-landing"]
+      ],
+      "first-law-timeline": [
+        ["fl-high-places", "fl-black-dow"],
+        ["fl-talins-monza", "fl-shy"],
+        ["fl-shy", "fl-freedom"],
+        ["fl-barden", "fl-heroes-day1"],
+        ["fl-crowd", "fl-lamb"],
+        ["fl-freedom", "fl-lamb"],
+        ["fl-squaredeal-burn", "fl-lamb"],
+        ["fl-red-country", "fl-lamb"],
+        ["fl-stour-uffrith", "fl-caurib"],
+        ["fl-caurib", "fl-rikke-carleon"],
+        ["fl-treason-pact", "fl-weaver-orso"],
+        ["fl-great-change", "fl-weaver-orso"],
+        ["fl-calder", "fl-vision"]
+      ],
+      "elderlings-timeline": [
+        ["re-chade", "re-nighteyes-bond"],
+        ["re-nighteyes-bond", "re-cottage"],
+        ["re-wolf-home", "re-cottage"],
+        ["re-vivacia-quickens", "re-vivacia-captured"],
+        ["re-wintrow", "re-vivacia-captured"],
+        ["re-hatching", "re-cassarick-hatch"],
+        ["re-lord-golden", "re-dutiful-rescue"],
+        ["re-mistcat", "re-narcheska-betrothal"],
+        ["re-dutiful-rescue", "re-bingtown-embassy"],
+        ["re-aslevjal-voyage", "re-molly"],
+        ["re-tarman-launches", "re-elderling-shift"],
+        ["re-elderling-shift", "re-kelsingra-reclaimed"],
+        ["re-heeby", "re-chalced-falls"],
+        ["re-tintaglia-turns", "re-chalced-falls"],
+        ["re-bee-born", "re-prince-kelsingra"],
+        ["re-withywoods-raid", "re-four"],
+        ["re-bee-pillar", "re-four"],
+        ["re-prince-city", "re-last-pillar"],
+        ["re-bee-chalced", "re-four"]
+      ],
+      "earthsea-timeline": [
+        ["es-segoy", "es-vedurnan"],
+        ["es-vedurnan", "es-wall-built"],
+        ["es-otter", "es-darkrose"],
+        ["es-bones-earth", "es-fog"],
+        ["es-fog", "es-ged-shadow"],
+        ["es-ogion-names-ged", "es-ged-shadow"],
+        ["es-tenar-arha", "es-labyrinth"],
+        ["es-ged-names-shadow", "es-high-marsh"],
+        ["es-labyrinth", "es-atuan-ring"],
+        ["es-therru", "es-kalessin-roke"],
+        ["es-arren-roke", "es-kalessin-roke"],
+        ["es-ogion-dies", "es-kalessin-roke"],
+        ["es-selidor", "es-farthest-shore"],
+        ["es-kalessin-roke", "es-gont"],
+        ["es-king-ship", "es-tehanu-kalessin"],
+        ["es-irian", "es-dragonfly"]
+      ],
+      "banished-timeline": [
+        ["bn-evnis-oath", "bn-fair"],
+        ["bn-council", "bn-nathair-crown"],
+        ["bn-baglun-storm", "bn-dun-carreg"],
+        ["bn-jotun-capture", "bn-drassil-final"],
+        ["bn-storm-return", "bn-drassil-final"],
+        ["bn-olin", "bn-ripa"],
+        ["bn-riv-drassil", "bn-forn-gathering"],
+        ["bn-starstone", "bn-ripa"],
+        ["bn-order", "bn-ripa"],
+        ["bn-starstone-siege", "bn-ripa"],
+        ["bn-courage-arcona", "bn-door"],
+        ["bn-dun-seren-fall", "bn-ripa"],
+        ["bn-ripa", "bn-bleda"]
+      ],
+      "malazan-timeline": [
+        ["mal-arathan", "mal-forge-darkness"],
+        ["mal-forge-darkness", "mal-legion"],
+        ["mal-legion", "mal-fall-light"],
+        ["mal-tellann", "mal-fall-kaminsod"],
+        ["mal-fall-kaminsod", "mal-curses"],
+        ["mal-dancers-lament", "mal-expelled"],
+        ["mal-expelled", "mal-deadhouse-landing"],
+        ["mal-napans", "mal-deadhouse-landing"],
+        ["mal-deadhouse-landing", "mal-kellanveds-reach"],
+        ["mal-dust", "mal-kellanveds-reach"],
+        ["mal-forge-high-mage", "mal-kiska"],
+        ["mal-kiska", "mal-night-of-knives"],
+        ["mal-night-of-knives", "mal-mouse"],
+        ["mal-murder", "mal-wreck"],
+        ["mal-blood-follows", "mal-wreck"],
+        ["mal-lees-laughter", "mal-wreck"],
+        ["mal-lich", "mal-wreck"],
+        ["mal-karsa-raid", "mal-capustan"],
+        ["mal-sword", "mal-midnight-tides"],
+        ["mal-siege-pale", "mal-duiker"],
+        ["mal-raest", "mal-duiker"],
+        ["mal-hissar", "mal-chain-of-dogs"],
+        ["mal-capustan", "mal-duiker"],
+        ["mal-chain-of-dogs", "mal-raraku-fall"],
+        ["mal-pannion-coral", "mal-duiker"],
+        ["mal-healthy-dead", "mal-fiends-nightmaria"],
+        ["mal-gold", "mal-fiends-nightmaria"],
+        ["mal-crackd-pot", "mal-fiends-nightmaria"],
+        ["mal-flicker", "mal-fiends-nightmaria"],
+        ["mal-malaz", "mal-crimson-guard"],
+        ["mal-crown", "mal-fiends-nightmaria"],
+        ["mal-vowed", "mal-crimson-guard"],
+        ["mal-korel", "mal-stonewielder"],
+        ["mal-hood", "mal-toll-hounds"],
+        ["mal-wastes", "mal-blood-bone"],
+        ["mal-wreckage", "mal-orb-sceptre"],
+        ["mal-dust-dreams", "mal-blood-bone"],
+        ["mal-parley", "mal-blood-bone"],
+        ["mal-himatan", "mal-crippled-god"],
+        ["mal-blood-bone", "mal-crippled-god"],
+        ["mal-jalan", "mal-witness-3"],
+        ["mal-witness-2", "mal-witness-3"],
+        ["mal-ruins", "mal-witness-3"]
+      ],
+      "black-company-timeline": [
+        ["bc-bomanz-wakes", "bc-beryl-contract"],
+        ["bc-siege", "bc-storm-breakout"],
+        ["bc-storm-breakout", "bc-murgen-slips"],
+        ["bc-tobo-shadows", "bc-annalist"],
+        ["bc-hsien-expedition", "bc-annalist"],
+        ["bc-annalist", "bc-daughter"],
+        ["bc-khatovar-return", "bc-kina-skulls"]
+      ],
+      "second-apocalypse-timeline": [
+        ["sa-arkfall", "sa-womb-plague"],
+        ["sa-womb-plague", "sa-sealed"],
+        ["sa-sealed", "sa-breaking-gates"],
+        ["sa-breaking-gates", "sa-mengedda-2155"],
+        ["sa-mangaecca", "sa-mengedda-2155"],
+        ["sa-first-no-god", "sa-mengedda-2155"],
+        ["sa-sauglish-fall", "sa-mengedda-2155"],
+        ["sa-moenghus-exile", "sa-kellhus-leaves"],
+        ["sa-holy-war-called", "sa-vulgar"],
+        ["sa-kiyuth", "sa-vulgar"],
+        ["sa-vulgar", "sa-momemn-gathering"],
+        ["sa-mengedda", "sa-serwe"],
+        ["sa-lessons", "sa-library"],
+        ["sa-library", "sa-escape"],
+        ["sa-esmenet", "sa-serwe"],
+        ["sa-serwe", "sa-circumfix"],
+        ["sa-circumfix", "sa-caraskand"],
+        ["sa-caraskand", "sa-joktha-coup"],
+        ["sa-joktha-coup", "sa-shimeh-fall"],
+        ["sa-shimeh-fall", "sa-crown"],
+        ["sa-ordeal-launch", "sa-yatwer"],
+        ["sa-mimara", "sa-skin-eaters"],
+        ["sa-skin-eaters", "sa-cil-aujas"],
+        ["sa-cil-aujas", "sa-map-dream"],
+        ["sa-white-luck", "sa-hostages"],
+        ["sa-hostages", "sa-maithanet"],
+        ["sa-sauglish-ruins", "sa-map"],
+        ["sa-ishual-found", "sa-koringhus"],
+        ["sa-ishterebinth", "sa-dagliash-blast"],
+        ["sa-march", "sa-proyas"],
+        ["sa-proyas", "sa-warrior"],
+        ["sa-theliopa", "sa-momemn"],
+        ["sa-momemn", "sa-flight"],
+        ["sa-warrior", "sa-flight"],
+        ["sa-golgotterath", "sa-second-resumption"],
+        ["sa-mutilated", "sa-death"]
+      ],
+      "covenant-timeline": [
+        ["tc-berek-staff", "tc-earthblood"],
+        ["tc-foul-warning", "tc-staff-quest"],
+        ["tc-lena", "tc-staff-quest"],
+        ["tc-revelstone-council", "tc-staff-quest"],
+        ["tc-staff-quest", "tc-troy"],
+        ["tc-elena", "tc-troy"],
+        ["tc-troy", "tc-power-preserves"],
+        ["tc-illearth-war", "tc-power-preserves"],
+        ["tc-staff-broken", "tc-power-preserves"],
+        ["tc-wildwood", "tc-brinn"],
+        ["tc-dilation-1", "tc-earth-abduction-2"],
+        ["tc-wounded-land", "tc-brinn"],
+        ["tc-vain", "tc-brinn"],
+        ["tc-banefire-discovery", "tc-brinn"],
+        ["tc-search", "tc-brinn"],
+        ["tc-sail", "tc-brinn"],
+        ["tc-elohim", "tc-one-tree-voyage"],
+        ["tc-kasreyn", "tc-covenant-sacrifice"],
+        ["tc-brinn", "tc-covenant-sacrifice"],
+        ["tc-one-tree-voyage", "tc-staff-made"],
+        ["tc-raver", "tc-staff-made"],
+        ["tc-banefire", "tc-staff-made"],
+        ["tc-covenant-sacrifice", "tc-staff-made"],
+        ["tc-timewarden-ascend", "tc-staff-recovered"],
+        ["tc-staff-made", "tc-waynhim"],
+        ["tc-runes-caesures", "tc-demondim"],
+        ["tc-demondim", "tc-revenant"],
+        ["tc-caesure-jump", "tc-mahdoubt"],
+        ["tc-covenant-reborn", "tc-foul-end"],
+        ["tc-lost-deep", "tc-foul-end"],
+        ["tc-anele", "tc-foul-end"],
+        ["tc-bones", "tc-foul-end"],
+        ["tc-dark", "tc-foul-end"],
+        ["tc-brinn-returns", "tc-foul-end"],
+        ["tc-fane", "tc-foul-end"],
+        ["tc-wildwood-trip", "tc-foul-end"],
+        ["tc-longwrath-pass", "tc-foul-end"],
+        ["tc-wildwood-return", "tc-arch-mended"],
+        ["tc-peril", "tc-foul-end"]
+      ],
+      "elric-timeline": [
+        ["el-ship", "el-four-who-are-one"],
+        ["el-smiorgan", "el-avan"],
+        ["el-avan", "el-jade-mans-eyes"],
+        ["el-jade-mans-eyes", "el-arioch"],
+        ["el-yyrkoon-usurps", "el-sack-imrryr"],
+        ["el-shaarilla", "el-gods-laugh"],
+        ["el-singing-citadel", "el-myshella-quest"],
+        ["el-myshella-quest", "el-umbda"],
+        ["el-umbda", "el-theft"],
+        ["el-stealer-souls", "el-nikorn"],
+        ["el-nikorn", "el-kings-darkness"],
+        ["el-kings-darkness", "el-org"],
+        ["el-org", "el-karlaak"],
+        ["el-karlaak", "el-flame-bringers"],
+        ["el-flame-bringers", "el-rescue-tanelorn"],
+        ["el-dead-god-home", "el-rescue"],
+        ["el-rescue", "el-chaos-armada"],
+        ["el-chaos-armada", "el-zarozinia-death"],
+        ["el-ships", "el-zarozinia-death"],
+        ["el-horn", "el-end"],
+        ["el-lords", "el-horn-of-fate"]
+      ],
+      "empire-of-salt-timeline": [
+        ["es-legion", "es-daughters"],
+        ["es-stone", "es-gabriel"]
+      ],
+      "green-bone-timeline": [
+        ["gb-jade", "gb-hilo-pillar"],
+        ["gb-hilo-pillar", "gb-spy"],
+        ["gb-graduation", "gb-kaul-sen-dies"],
+        ["gb-zapunyo", "gb-niko"],
+        ["gb-ru", "gb-heir"]
+      ],
+      "wizard-knight-timeline": [
+        ["wk-eterne-pledge", "wk-sir-ravd"],
+        ["wk-sir-ravd", "wk-gylf"],
+        ["wk-western-trader", "wk-sheerwall"],
+        ["wk-sheerwall", "wk-pouk"],
+        ["wk-mani", "wk-beel"],
+        ["wk-beel", "wk-well-eterne"],
+        ["wk-grengarm", "wk-griffin-ascent"],
+        ["wk-utgard", "wk-pass"],
+        ["wk-idnn", "wk-siege"],
+        ["wk-arn", "wk-thortower"],
+        ["wk-council", "wk-greenflood"]
+      ],
+      "sorcerers-house-timeline": [
+        ["sh-ieuan", "sh-triannulus"],
+        ["sh-emlyn-rooms", "sh-triannulus"],
+        ["sh-george-suspects", "sh-lakeshore"],
+        ["sh-mary", "sh-wolves"],
+        ["sh-doris-break", "sh-final-letter"],
+        ["sh-doris-return", "sh-final-letter"],
+        ["sh-bill", "sh-final-letter"]
+      ],
+      "gormenghast-timeline": [
+        ["gh-kitchens", "gh-attic"],
+        ["gh-attic", "gh-twins"],
+        ["gh-keda", "gh-barquentine"],
+        ["gh-twins", "gh-library"],
+        ["gh-flay-exiled", "gh-flay-swelter"],
+        ["gh-school", "gh-irma"],
+        ["gh-master", "gh-twins-dead"],
+        ["gh-twins-clue", "gh-twins-dead"],
+        ["gh-river", "gh-skylight"],
+        ["gh-skylight", "gh-juno"],
+        ["gh-juno", "gh-orb"],
+        ["gh-orb", "gh-under"],
+        ["gh-under", "gh-zoo"],
+        ["gh-zoo", "gh-cheeta"],
+        ["gh-factory", "gh-masquerade"],
+        ["gh-masquerade", "gh-muzzlehatch"]
+      ],
+      "babel-timeline": [
+        ["bab-pelphia-secret", "bab-pell"],
+        ["bab-capstone", "bab-nebos-launch"]
+      ],
+      "piranesi-timeline": [
+        ["pir-perugia", "pir-ritter"],
+        ["pir-early-victims", "pir-ritter"],
+        ["pir-2013-coral", "pir-2014-stars"],
+        ["pir-2017-western", "pir-three-tides"],
+        ["pir-albatross", "pir-three-tides"],
+        ["pir-three-tides", "pir-part3-prophet"],
+        ["pir-part4-fragments", "pir-chalk"],
+        ["pir-pebbles", "pir-part5-truth"],
+        ["pir-warning", "pir-part6-wave"]
+      ],
+      "bas-lag-timeline": [
+        ["bl-suroch", "bl-report"],
+        ["bl-colour", "bl-report"],
+        ["bl-larva", "bl-moth-escape"],
+        ["bl-weaver-pact", "bl-council"],
+        ["bl-lin-rescued", "bl-yag-verdict"],
+        ["bl-terpsichoria", "bl-message"],
+        ["bl-armada-capture", "bl-message"],
+        ["bl-library", "bl-message"],
+        ["bl-anophelii", "bl-message"],
+        ["bl-grindylow", "bl-missing"],
+        ["bl-missing", "bl-survivor"],
+        ["bl-survivor", "bl-scar-mutiny"],
+        ["bl-stiltspear", "bl-tracks"],
+        ["bl-tracks", "bl-trt-mutiny"],
+        ["bl-study", "bl-tesh-war"],
+        ["bl-cutter-quest", "bl-return"],
+        ["bl-collective", "bl-mayor"],
+        ["bl-spiral-jacobs", "bl-time-golem"],
+        ["bl-time-golem", "bl-monument"]
+      ],
+      "little-big-timeline": [
+        ["lb-first-sight", "lb-smoky-walk"],
+        ["lb-barnable-kids", "lb-lilac-stolen"],
+        ["lb-bowery", "lb-memory-palace"],
+        ["lb-eigenblick-wakes", "lb-memory-palace"],
+        ["lb-winter", "lb-lilac-returns"],
+        ["lb-world-elsewhere", "lb-lilac-returns"],
+        ["lb-train", "lb-reunion-wed"],
+        ["lb-smoky-passes", "lb-reunion-wed"],
+        ["lb-parliament", "lb-reunion-wed"],
+        ["lb-reunion-wed", "lb-ruin"]
+      ],
+      "aegypt-timeline": [
+        ["ae-trebon", "ae-gold"],
+        ["ae-trebon-pact", "ae-ball"],
+        ["ae-bruno-burned", "ae-donkey"],
+        ["ae-pierce-bus", "ae-two-roses"],
+        ["ae-pierce-rose-ryder", "ae-treatment"],
+        ["ae-seizures", "ae-treatment"],
+        ["ae-powerhouse-rise", "ae-bobby"],
+        ["ae-bus-ny", "ae-bobby"],
+        ["ae-diesel", "ae-faraway-rescue"],
+        ["ae-petrol", "ae-faraway-rescue"],
+        ["ae-wedding", "ae-double-history"],
+        ["ae-family", "ae-double-history"]
+      ],
+      "between-two-fires-timeline": [
+        ["btf-normandy-rescue", "btf-grave"],
+        ["btf-grave", "btf-matthieu-joins"],
+        ["btf-matthieu-joins", "btf-river"],
+        ["btf-shrine", "btf-belphegor-castle"],
+        ["btf-paris", "btf-spear"],
+        ["btf-raft", "btf-rhone-matthieu"],
+        ["btf-oath", "btf-routiers-duel"],
+        ["btf-betrayal-cyriac", "btf-prison"],
+        ["btf-battle-avignon", "btf-harrowing-hell"],
+        ["btf-awakening", "btf-three-taps"],
+        ["btf-normandy-reborn", "btf-three-taps"]
+      ],
+      "coldfire-timeline": [
+        ["cf-seedship-awake", "cf-halos"],
+        ["cf-halos", "cf-landing"],
+        ["cf-night-attacks", "cf-casca-sacrifice"],
+        ["cf-dominion-amoril", "cf-amoril"],
+        ["cf-dominion-faith", "cf-forest"],
+        ["cf-amoril", "cf-forest"],
+        ["cf-campaign", "cf-treaty"],
+        ["cf-jaggonath", "cf-ciani-attack"],
+        ["cf-inn", "cf-hunters-pact"],
+        ["cf-house-of-storms", "cf-invitation"],
+        ["cf-invitation", "cf-mercia-matria"],
+        ["cf-golden-glory", "cf-blacklands-march"],
+        ["cf-mercia-matria", "cf-blacklands-march"],
+        ["cf-offer", "cf-transfer"],
+        ["cf-hesseth", "cf-crystal-palace"],
+        ["cf-southern-voyage", "cf-jaggonath-siege"],
+        ["cf-unnamed-judgment", "cf-hell-bargain"],
+        ["cf-andrys-hunt", "cf-renunciation"],
+        ["cf-riven-born", "cf-jaxom-reshaping"]
+      ],
+      "dying-earth-timeline": [
+        ["de-witch-war", "de-old-romarth-trip"],
+        ["de-sadlark", "de-morreion-exile"],
+        ["de-twins", "de-mazirian-trap"],
+        ["de-mazirian-trap", "de-tsais-etarr"],
+        ["de-tsais-etarr", "de-liane-chun"],
+        ["de-liane-chun", "de-ulan-dhor"],
+        ["de-first-banish", "de-cil"],
+        ["de-eye", "de-cil"],
+        ["de-cil", "de-pharesm"],
+        ["de-magnatz", "de-pharesm"],
+        ["de-pharesm", "de-back"],
+        ["de-home", "de-botched-spell"],
+        ["de-tustvold-pillars", "de-avventura"],
+        ["de-avventura", "de-virgins"],
+        ["de-spatterlight", "de-murthe-returns"],
+        ["de-murthe-returns", "de-murthe-foiled"],
+        ["de-murthe-foiled", "de-accused"],
+        ["de-accused", "de-faders-waft"]
+      ],
+      "solar-cycle-timeline": [
+        ["sc-conciliator", "sc-prison"],
+        ["sc-prison", "sc-nessus-gate"],
+        ["sc-necropolis", "sc-nessus-gate"],
+        ["sc-valeria", "sc-nessus-gate"],
+        ["sc-silkhorn-visit", "sc-green-man"],
+        ["sc-thecla-exile", "sc-nessus-gate"],
+        ["sc-dorcas", "sc-nessus-gate"],
+        ["sc-alzabo", "sc-typhon-awakes"],
+        ["sc-little-severian", "sc-typhon-awakes"],
+        ["sc-lazaret-ash", "sc-ship-death"],
+        ["sc-ascian-war", "sc-severian-autarch"],
+        ["sc-green-return", "sc-ship-death"],
+        ["sc-tzadkiel-ship", "sc-yesod-trial"],
+        ["sc-ship-death", "sc-yesod-trial"],
+        ["sc-valeria-flood", "sc-ushas-dawn"],
+        ["sc-silk-enlighten", "sc-blood-villa"],
+        ["sc-blood-villa", "sc-orchid-house"],
+        ["sc-orchid-house", "sc-tunnels-mamelta"],
+        ["sc-lake-limna", "sc-tunnels-mamelta"],
+        ["sc-tunnels-mamelta", "sc-airlock-stars"],
+        ["sc-airlock-stars", "sc-lemur"],
+        ["sc-mint", "sc-gondola"],
+        ["sc-mint-airship", "sc-mainframe-pas"],
+        ["sc-gondola", "sc-mainframe-pas"],
+        ["sc-whorl-exodus", "sc-blanko-war"],
+        ["sc-horn-departs", "sc-blanko-war"],
+        ["sc-horn-pit", "sc-blanko-war"],
+        ["sc-pajarocu", "sc-blanko-war"],
+        ["sc-horn-green", "sc-hide-wedding"],
+        ["sc-rajan-gaon", "sc-hide-wedding"],
+        ["sc-blanko-war", "sc-hide-wedding"],
+        ["sc-dream", "sc-cilinia"],
+        ["sc-dorp", "sc-hide-wedding"]
+      ],
+      "sun-eater-timeline": [
+        ["hadrian-born-delos", "escape-delos-fugue"],
+        ["emesh-arena-cat", "count-date"],
+        ["arslan-painted-man", "march-station-enigma"],
+        ["forum-triumph-alexander", "fort-din"],
+        ["dion-worldship-rescue", "battle-berenike"],
+        ["battle-berenike", "eue-torture-massacre"],
+        ["ascalon", "colchis-refuge-gibson"],
+        ["colchis-refuge-gibson", "oliva"],
+        ["gibson-letter", "ganelon-minos-raid"],
+        ["oliva", "perfugium-valka-dies"],
+        ["latarra-alliance-merope", "vorgossos-escape"],
+        ["dragon-dead", "battle-gododdin-sun-eaten"],
+        ["farewell", "colchis-memoirs-written"]
+      ],
+      "broken-earth-timeline": [
+        ["be-rifting-day", "be-tirimo-tragedy"],
+        ["be-found-moon", "be-eitz"],
+        ["be-eitz", "be-antarctic-fulcrum"],
+        ["be-tonkee-shard", "be-antarctic-fulcrum"],
+        ["be-rennanis-siege", "be-antarctic-fulcrum"],
+        ["be-alabaster-stone", "be-obelisk-gate"],
+        ["be-journal", "be-crossing"],
+        ["be-crossing", "be-essun-reborn"],
+        ["be-corepoint-duel", "be-essun-reborn"],
+        ["be-moon-restored", "be-essun-reborn"]
+      ],
+      "dune-timeline": [
+        ["bg-program-begins", "gom-jabbar"],
+        ["paul-born", "gom-jabbar"],
+        ["atreides-arrakis", "water-of-life"],
+        ["jamis", "leto-firstborn"],
+        ["water-of-life", "leto-firstborn"],
+        ["battle-arrakeen", "alia-abomination"],
+        ["edric-plot", "alia-abomination"],
+        ["chani-pregnancy", "jacurutu"],
+        ["stone-burner-blinding", "leto2-ascends"],
+        ["twins-born-paul-exile", "jacurutu-sandtrout"],
+        ["paul-exile", "jacurutu-sandtrout"],
+        ["alia-abomination", "leto2-ascends"],
+        ["jacurutu", "jacurutu-sandtrout"],
+        ["arrakis-terraformed", "siona-journals"],
+        ["siona-journals", "sareer-ordeal"],
+        ["duncan-replacement", "tuono-plan"],
+        ["chapterhouse-desert", "murbella-agony"],
+        ["lampadas-sharing", "battle-junction"],
+        ["scytale-capsule", "young-teg-awakes"],
+        ["murbella-agony", "battle-junction"]
+      ],
+      "foundation-timeline": [
+        ["dahl-wye-breakthrough", "joranum-conspiracy"],
+        ["wanda-gift", "second-found-seeded"],
+        ["seldon-trial", "seldon-death"],
+        ["encyclopedia-exile", "seldon-death"],
+        ["first-seldon-crisis", "second-seldon-crisis"],
+        ["askone-traders", "third-seldon-crisis"],
+        ["mallow-korell", "third-seldon-crisis"],
+        ["riose-barr", "fourth-seldon-crisis"],
+        ["magnifico-kalgan", "fifth-crisis-mule"],
+        ["bayta-kills-mis", "rossem-mule-defeat"],
+        ["channis", "rossem-mule-defeat"],
+        ["arkady-kalgan", "kalgan-war-arkady"],
+        ["sixth-seventh-crises", "eighth-seldon-crisis"],
+        ["sayshell", "alpha"],
+        ["sayshell-gaia-standoff", "lunar-daneel-revelation"],
+        ["comporellon", "alpha"],
+        ["aurora", "alpha"],
+        ["spacer-worlds-odyssey", "alpha"],
+        ["melpomenia", "alpha"]
+      ],
+      "hyperion-timeline": [
+        ["consul-confession", "consul-warns-gladstone"],
+        ["ouster-assault-hyperion", "consul-warns-gladstone"],
+        ["tombs-open-rachel", "moneta-infant"],
+        ["consul-warns-gladstone", "fall-of-farcasters"],
+        ["silenus-commission", "raphael-deaths"],
+        ["river-tethys-flight", "urban-crusade"],
+        ["cat-box", "raul-freecasts"],
+        ["rachel-grown", "kassad-future-battle"]
+      ],
+      "three-body-timeline": [
+        ["ye-zhetai-murder", "red-coast-transmission"],
+        ["red-coast-base", "red-coast-transmission"],
+        ["trisolaran-fleet-sophon", "evans-eto"],
+        ["wang-countdown", "yang-dong-guzheng"],
+        ["eto-raid", "yang-dong-guzheng"],
+        ["cosmic-axioms", "staircase-program"],
+        ["wallfacer-project", "wallbreakers"],
+        ["tianming-star", "wallbreakers"],
+        ["staircase-program", "wallbreakers"],
+        ["luo-wakes", "dark-forest-deterrence"],
+        ["zhang-flight", "gravity-pursuit-launched"],
+        ["zhang-beihai-darkness", "gravity-pursuit-launched"],
+        ["bronze-age", "gravity-pursuit-launched"],
+        ["dx3906-discovered-wade", "swordholder-transfer-fails"],
+        ["dx3906-planet-blue", "planet-gray"],
+        ["stone-message-door-647", "returners-broadcast-exit"]
+      ],
+      "expanse-timeline": [
+        ["eros-hotel", "eros-incident-venus"],
+        ["sol-ring-rises-venus", "holden-station"],
+        ["maneos-passage", "holden-station"],
+        ["holden-station", "slow-zone-1373-rings"],
+        ["inaros-earth-strikes", "pa-breaks"],
+        ["naomi-decoy", "free-navy-dutchman"],
+        ["laconia-magnetars-built", "tempest-conquers-sol"],
+        ["medina-invasion", "tempest-conquers-sol"],
+        ["bobbie-destroys-tempest", "holden-injection"],
+        ["laconia-raid-amos-reborn", "holden-injection"]
+      ],
+      "firefall-timeline": [
+        ["vampire-extinction-pleistocene", "vampires-resurrected"],
+        ["sarasti-captain-proxy", "charybdis"],
+        ["siri-telemetry-earth-signal", "radio"]
+      ],
+      "rifters-timeline": [
+        ["scanlon", "quarantine"],
+        ["quarantine", "behemoth-discovered"],
+        ["cascadia-tsunami-ascent", "meltdown-madonna-outbreak"],
+        ["rowan-board", "alice"],
+        ["spare", "atlantic"],
+        ["seppuku-countermeasure", "clarke-doctor"]
+      ],
+      "red-rising-timeline": [
+        ["eo-hanged-carving", "academy"],
+        ["carving", "academy"],
+        ["mustang", "academy"],
+        ["atlas", "parley"],
+        ["parley", "covenant-returns-mars"]
+      ],
+      "dark-timeline": [
+        ["dk-a1888-arrive", "dk-a1888-orb"],
+        ["dk-a1888-orb", "dk-a1888-watch"],
+        ["dk-a1888-watch", "dk-a1904-silja"],
+        ["dk-a1904-silja", "dk-a1911-hannah"],
+        ["dk-a1911-hannah", "dk-a1921-bartosz"],
+        ["dk-a1921-bartosz", "dk-a1921-adam"],
+        ["dk-a1921-adam", "dk-a1921-noah"],
+        ["dk-a1921-noah", "dk-a1953-bodies"],
+        ["dk-a1953-bodies", "dk-a1953-ulrich"],
+        ["dk-a1953-ulrich", "dk-a1953-tannhaus"],
+        ["dk-a1953-tannhaus", "dk-a1953-helge"],
+        ["dk-a1953-helge", "dk-a1954-claudia"],
+        ["dk-a1954-claudia", "dk-a1954-hannah"],
+        ["dk-a1954-hannah", "dk-a1971-baby"],
+        ["dk-a1986-inc", "dk-a1986-corridor"],
+        ["dk-a1986-corridor", "dk-a1986-mikkel"],
+        ["dk-a1986-chair", "dk-a1987-egon"],
+        ["dk-a1986-mikkel", "dk-a1987-egon"],
+        ["dk-a1986-device", "dk-a1987-reopen"],
+        ["dk-a1987-escape", "dk-a1987-katharina"],
+        ["dk-a1987-egon", "dk-a1987-katharina"],
+        ["dk-a1987-reopen", "dk-a2019-michael"],
+        ["dk-a1987-katharina", "dk-a2019-mikkel"],
+        ["dk-a2019-michael", "dk-a2019-mikkel"],
+        ["dk-a2019-mikkel", "dk-a2019-mads"],
+        ["dk-b2019-arrival", "dk-b2019-origin"],
+        ["dk-a2019-close", "dk-a2020-apoc"],
+        ["dk-a2020-apoc", "dk-a2020-fork"],
+        ["dk-a2020-fork", "dk-a2040-claudia"],
+        ["dk-a2023-noah", "dk-a2040-claudia"],
+        ["dk-a2040-claudia", "dk-a2041-abduct"],
+        ["dk-a2041-abduct", "dk-a2041-silja"],
+        ["dk-a2041-silja", "dk-a2052-jonas"],
+        ["dk-a2052-jonas", "dk-a2053-claudia"],
+        ["dk-a2053-particle", "dk-a2053-claudia"],
+        ["dk-a2053-window", "dk-a2053-claudia"],
+        ["dk-a2053-fail", "dk-a2053-claudia"]
+      ],
+      "odyssey-timeline": [
+        ["od-cicones-lotus", "od-polyphemus"],
+        ["od-lotus", "od-polyphemus"],
+        ["od-nekyia", "od-thrinacia"],
+        ["od-shades", "od-thrinacia"],
+        ["od-burial", "od-thrinacia"],
+        ["od-sirens", "od-thrinacia"],
+        ["od-day34-35-ithaca", "od-hut"],
+        ["od-hut", "od-return-telemachus"],
+        ["od-return-telemachus", "od-argos"],
+        ["od-day36-38-reunion", "od-argos"],
+        ["od-irus", "od-laertes"],
+        ["od-day39-scar", "od-laertes"],
+        ["od-dream", "od-laertes"],
+        ["od-prophet", "od-laertes"],
+        ["od-contest", "od-laertes"],
+        ["od-day40-bow", "od-day41-peace"],
+        ["od-bed", "od-day41-peace"],
+        ["od-shades-suitors", "od-day41-peace"],
+        ["od-laertes", "od-day41-peace"]
+      ],
+      "divine-comedy-timeline": [
+        ["dc-lucifer-fall", "dc-crucifixion"],
+        ["dc-montaperti", "dc-jubilee"],
+        ["dc-dark-wood", "dc-francesca"],
+        ["dc-gate-limbo", "dc-francesca"],
+        ["dc-midnight-dis", "dc-malebolge-7am"],
+        ["dc-gerion", "dc-malebolge-7am"],
+        ["dc-bridge", "dc-moon-underfoot"],
+        ["dc-moon-underfoot", "dc-cocytus-lucifer"],
+        ["dc-purg-dawn", "dc-ante-purgatory"],
+        ["dc-ante-purgatory", "dc-valley"],
+        ["dc-pride", "dc-forese"],
+        ["dc-sloth", "dc-forese"],
+        ["dc-siren", "dc-forese"],
+        ["dc-leah", "dc-eden-beatrice"],
+        ["dc-para-lower", "dc-justinian"],
+        ["dc-eagle", "dc-ladder"],
+        ["dc-fixed-stars", "dc-mobile"],
+        ["dc-mobile", "dc-empyrean"],
+        ["dc-priorate-exile", "dc-ravenna-death"]
+      ],
+      "journey-to-the-west-timeline": [
+        ["jttw-stone-birth", "jttw-staff-hell"],
+        ["stables", "jttw-havoc-heaven"],
+        ["jttw-havoc-heaven", "jttw-five-elements"],
+        ["jttw-sanzang-birth", "jttw-taizong-hell"],
+        ["mother", "jttw-taizong-hell"],
+        ["escorts", "jttw-wukong-freed"],
+        ["jttw-wukong-freed", "jttw-dragon-horse"],
+        ["jttw-black-bear", "wind"],
+        ["wind", "jttw-white-bone"],
+        ["jttw-white-bone", "gourd"],
+        ["jttw-yellow-robe", "king"],
+        ["gourd", "jttw-red-boy"],
+        ["chechi", "jttw-chechi-turtle"],
+        ["jttw-green-ox", "double"],
+        ["scorpion", "jttw-six-eared"],
+        ["double", "jttw-six-eared"],
+        ["jttw-six-eared", "jttw-flaming-mt"],
+        ["jttw-false-paradise", "jttw-lion-camel"],
+        ["spider", "jttw-lion-camel"],
+        ["children", "jttw-81st-trial"],
+        ["jttw-late-trials", "rabbit"],
+        ["rain", "eight"],
+        ["lions", "rabbit"],
+        ["kou", "jttw-81st-trial"],
+        ["boat", "jttw-81st-trial"],
+        ["jttw-vulture-peak", "jttw-apotheosis"],
+        ["eight", "jttw-apotheosis"]
+      ],
+      "moby-dick-timeline": [
+        ["md-spouter-inn", "packet"],
+        ["packet", "md-elijah-sign"],
+        ["md-christmas-sail", "md-quarter-deck"],
+        ["ahab", "md-quarter-deck"],
+        ["md-quarter-deck", "md-fedallah-boat"],
+        ["chart", "md-fedallah-boat"],
+        ["md-gam1-albatross", "md-gam2-townho"],
+        ["md-monkey-rope", "head"],
+        ["leg", "oil"],
+        ["forge", "md-fedallah-prophecy"],
+        ["md-fedallah-prophecy", "quadrant"],
+        ["door", "pip"],
+        ["md-gam8-rachel", "md-gam9-delight"],
+        ["pip", "symphony"],
+        ["md-chase-day1", "md-chase-day3"],
+        ["md-chase-day2", "md-chase-day3"]
+      ],
+      "ulysses-timeline": [
+        ["ul-rudolph", "ul-rudy"],
+        ["ul-ep4", "ul-ep5"],
+        ["ul-ep5", "ul-soap"],
+        ["ul-soap", "ul-ep6"],
+        ["ul-ep10-sync", "ul-rocks-18"],
+        ["ul-rocks-2", "ul-rocks-18"],
+        ["ul-rocks-3", "ul-rocks-7"],
+        ["ul-rocks-4", "ul-rocks-18"],
+        ["ul-rocks-5", "ul-rocks-7"],
+        ["ul-rocks-6", "ul-rocks-13"],
+        ["ul-rocks-8", "ul-rocks-18"],
+        ["ul-rocks-9", "ul-rocks-18"],
+        ["ul-ep10-mid", "ul-ep11-sirens"],
+        ["ul-rocks-11", "ul-rocks-18"],
+        ["ul-rocks-12", "ul-rocks-18"],
+        ["ul-rocks-14", "ul-rocks-18"],
+        ["ul-rocks-15", "ul-rocks-18"],
+        ["ul-rocks-16", "ul-rocks-18"],
+        ["ul-rocks-17", "ul-rocks-19"],
+        ["ul-vision", "ul-ep16"],
+        ["ul-ep16", "ul-ep17"],
+        ["ul-ep17", "ul-bed"]
+      ],
+      "mrs-dalloway-timeline": [
+        ["mdal-bourton-kiss", "mdal-influenza"],
+        ["mdal-railings", "mdal-quarter"],
+        ["mdal-visit-peter", "mdal-stranger"],
+        ["mdal-quarter", "mdal-rest"],
+        ["mdal-1200-bradshaw", "mdal-rest"],
+        ["mdal-1330-lunch", "mdal-letter"],
+        ["mdal-letter", "mdal-1500-roses"],
+        ["mdal-1730-hat", "mdal-papers"],
+        ["mdal-2130-party", "mdal-pm"],
+        ["mdal-sally", "mdal-pm"]
+      ],
+      "zafon-timeline": [
+        ["zf-corelli-pact", "zf-assistant"],
+        ["zf-montjuic", "zf-promise"],
+        ["zf-escape", "zf-isabella-death"],
+        ["zf-1945-dawn", "zf-coubert"],
+        ["zf-clara", "zf-coubert"],
+        ["zf-1959-valls", "zf-clue"],
+        ["zf-report", "zf-sisters"],
+        ["zf-1960-trail", "zf-sisters"],
+        ["zf-1960-elpinar", "zf-sant-jordi"],
+        ["zf-apprentice", "zf-1992-chronicle"]
+      ],
+      "pirate-freedom-timeline": [
+        ["pf-gate-slip", "pf-santa-charita"],
+        ["pf-spain-estrellita", "pf-burt-captures"],
+        ["pf-burt-captures", "pf-prize"],
+        ["pf-portobello", "pf-burt-hoard"],
+        ["pf-maracaibo", "pf-veracruz-wedding"],
+        ["pf-cape-horn", "pf-veracruz-wedding"],
+        ["pf-rio-hato", "pf-veracruz-wedding"],
+        ["pf-burt-hoard", "pf-veracruz-wedding"],
+        ["pf-priest-miami", "pf-ignacio-plan"]
+      ],
+      "blood-meridian-timeline": [
+        ["bm-malpais", "bm-revival"],
+        ["bm-toadvine", "bm-hermit"],
+        ["bm-white-raid", "bm-comanche"],
+        ["bm-trias-contract", "bm-jacksons"],
+        ["bm-gilenos", "bm-chihuahua-return"],
+        ["bm-jesus-maria", "bm-ures"],
+        ["bm-yuma", "bm-ferry-seizure"],
+        ["bm-ferry-seizure", "bm-supplies"],
+        ["bm-supplies", "bm-yuma-massacre"],
+        ["bm-tobin-escape", "bm-san-diego"],
+        ["bm-fort-griffin", "bm-dance"]
+      ],
+      "border-trilogy-timeline": [
+        ["bt-storm", "bt-split"],
+        ["bt-jail", "bt-blevins-shot"],
+        ["bt-saltillo-fight", "bt-release"],
+        ["bt-release", "bt-price"],
+        ["bt-zacatecas", "bt-horses"],
+        ["bt-horses", "bt-thanksgiving-50"],
+        ["bt-church", "bt-parents-slain"],
+        ["bt-army-reject", "bt-search"],
+        ["bt-search", "bt-third-cross"],
+        ["bt-boyd-corrido", "bt-third-cross"],
+        ["bt-third-cross", "bt-plane"],
+        ["bt-white-lake", "bt-offer"],
+        ["bt-papers", "bt-magdalena-slain"],
+        ["bt-river", "bt-magdalena-slain"],
+        ["bt-juarez-duel", "bt-loss"],
+        ["bt-overpass-2002", "bt-dream"],
+        ["bt-dream", "bt-sister"],
+        ["bt-sister", "bt-betty-2002"]
+      ],
+      "suttree-timeline": [
+        ["sut-bridge-suicide", "sut-drinking"],
+        ["sut-cavern-rescue", "sut-smokies-trek"],
+        ["sut-smokies-trek", "sut-return"],
+        ["sut-barge", "sut-mussel-camp"],
+        ["sut-wanda", "sut-wanda-slide"],
+        ["sut-winter", "sut-car"],
+        ["sut-dead-double", "sut-fly-them"]
+      ],
+      "outer-dark-timeline": [
+        ["od-blind-man", "od-dead-swamp"]
+      ],
+      "gravitys-rainbow-timeline": [
+        ["gr-alpdrucken", "gr-leni"],
+        ["gr-leni", "gr-summer-visits"],
+        ["gr-poisson-map", "gr-st-veronicas"],
+        ["gr-st-veronicas", "gr-katje-film"],
+        ["gr-boxing", "gr-pudding"],
+        ["gr-octopus-grigori", "gr-tantivy-vanishes"],
+        ["gr-train", "gr-mittelwerk"],
+        ["gr-brocken-balloon", "gr-potsdam-raid"],
+        ["gr-rocketman", "gr-potsdam-raid"],
+        ["gr-peenemuende", "gr-pig"],
+        ["gr-pig", "gr-marvy"],
+        ["gr-marvy", "gr-harmonica"],
+        ["gr-harmonica", "gr-hiroshima"],
+        ["gr-hiroshima", "gr-slothrop-scatters"]
+      ],
+      "mason-dixon-timeline": [
+        ["md-eleven-days", "md-lost-eleven-detour"],
+        ["md-seahorse-battle", "md-sail"],
+        ["md-duck", "md-zhang-duck"],
+        ["md-visit", "md-grave"],
+        ["md-durham-reunion", "md-dixon-dies"],
+        ["md-grave", "md-mason-dies"]
+      ],
+      "vineland-timeline": [
+        ["vl-24fps-founded", "vl-vond-seduction"],
+        ["vl-vond-seduction", "vl-pr3-secedes"],
+        ["vl-rumor", "vl-weed-murder"],
+        ["vl-zoyd-marries", "vl-trap"],
+        ["vl-cucumber-jump", "vl-card"],
+        ["vl-hector-warning", "vl-camp-seizure"],
+        ["vl-kunoichi-archive", "vl-screening"]
+      ],
+      "inherent-vice-timeline": [
+        ["iv-shasta-visits", "iv-chick-planet"],
+        ["iv-vigilant", "iv-coy-topanga"],
+        ["iv-cartel", "iv-postcard"],
+        ["iv-ojai-chryskylodon", "iv-blatnoyd-slain"],
+        ["iv-las-vegas", "iv-news"],
+        ["iv-site", "iv-news"],
+        ["iv-prussia-shootout", "iv-fenway"],
+        ["iv-heroin-trade", "iv-fang-boarded"],
+        ["iv-sparky", "iv-game7-fog"]
+      ]
+    }
+  },
+  "trials": {
+    "program": "const cartography = require('./atlas/cartography')\nconst canvas = {finalize(){return this}}\nrequire('node:vm').runInNewContext(require('node:fs').readFileSync('atlas/canvas/hit.js', 'utf8'), {_AtlasCanvasInternals:canvas})\nconst bySheet=[]\nfor(const path of require('./data/collection.json').maps){\n const m=require('./data/'+path)\n const geography=require('./data/'+path.replace(/map\\.json$/,m.geography))\n if(geography.chart!=='timeline')continue\n const geom=cartography.prepareWorld({geography},'timeline',{maxLod:0})\n const events=geom.events.filter(e=>(e.minZoom??1)<=1)\n for(const scale of [0.5,1,2]){\n  const wrong=[], labels=[], alternative=[], alternativeLabels=[], ambiguous=[]\n  function sample(e,x,y,misses,remaining){\n   const hit=canvas.hitTest(x,y,scale,undefined,undefined,{geom,zoomRatio:1})\n   if(hit?.event?.id!==e.id)misses.push([e.id,hit?.event?.id??'no-event'])\n   const near=events.map(o=>[Math.hypot(x-o.at[0],y-o.at[1]),o.id]).filter(p=>p[0]<=Math.max(9/scale,6)).sort((a,b)=>a[0]-b[0])\n   const text=events.filter(o=>{const [l,t,r,b]=o._labelBox;return l<=x&&x<=r&&y>=t&&y<=b})\n   const picks=new Set([near[0]?.[1],text[0]?.id].filter(Boolean))\n   if(picks.size>1)ambiguous.push(e.id)\n   const chosen=near[0]?.[1]??text[0]?.id\n   if(chosen!==e.id)remaining.push(e.id)\n  }\n  for(const e of events){\n   const [l,t,r,b]=e._labelBox\n   sample(e,e.at[0],e.at[1],wrong,alternative)\n   sample(e,(l+r)/2,(t+b)/2,labels,alternativeLabels)\n  }\n  bySheet.push({sheet:m.id,scale,n:events.length,wrong:wrong.length,labels:labels.length,alternative:alternative.length,alternativeLabels:alternativeLabels.length,ambiguous:ambiguous.length,examples:wrong.slice(0,2),labelExamples:labels.slice(0,2),residual:alternativeLabels.slice(0,4)})\n }\n}\nconsole.log(JSON.stringify(bySheet))",
+    "measures": "wrong and labels count baseline marker and label errors. alternative and alternativeLabels count errors under the proposed rule. ambiguous counts differing first candidates across the two passes. Examples are truncated to isolate a small test.",
+    "sheets": {
+      "middle-earth-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 21,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 20,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["me-alqualonde", "me-ice"],
+            ["me-huan", "me-tuor-gondolin"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 20,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "wheel-of-time-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 21,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 15,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["wot-eye", "wot-stone"],
+            ["wot-dumais-wells", "wot-illian"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 15,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "asoiaf-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 17,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 13,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["asoiaf-dunk-meets-egg", "asoiaf-ashford"],
+            ["asoiaf-dam", "asoiaf-whitewalls-plot"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 13,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "first-law-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 15,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 13,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["fl-monza-betrayal", "fl-talins-monza"],
+            ["fl-shy", "fl-freedom"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 13,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "elderlings-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 19,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["re-nighteyes-bond", "re-cottage"],
+            ["re-wolf-home", "re-cottage"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "earthsea-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["es-bones-earth", "es-fog"],
+            ["es-therru", "es-ogion-dies"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "banished-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 13,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 13,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bn-evnis-oath", "bn-fair"],
+            ["bn-desolation-omen", "bn-ripa"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 13,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "malazan-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 53,
+          "labels": 14,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 43,
+          "labels": 14,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["mal-forge-darkness", "mal-fall-light"],
+            ["mal-tellann", "mal-curses"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 43,
+          "labels": 14,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "black-company-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 7,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 7,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bc-bomanz-wakes", "bc-beryl-contract"],
+            ["bc-beryl-contract", "bc-shed"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 7,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "second-apocalypse-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 37,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 36,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["sa-arkfall", "sa-sealed"],
+            ["sa-sealed", "sa-breaking-gates"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 36,
+          "labels": 10,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "covenant-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 39,
+          "labels": 15,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 39,
+          "labels": 15,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["tc-foul-warning", "tc-lena"],
+            ["tc-staff-quest", "tc-troy"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 39,
+          "labels": 15,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "elric-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 23,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 21,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["el-yyrkoon-coup", "el-arioch-pact"],
+            ["el-smiorgan", "el-avan"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 21,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "empire-of-salt-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 2,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 2,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["es-stone", "es-gabriel"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 2,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "green-bone-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 5,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 5,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["gb-hilo-pillar", "gb-spy"],
+            ["gb-zapunyo", "gb-niko"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 5,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "wizard-knight-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 11,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 11,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["wk-sir-ravd", "wk-gylf"],
+            ["wk-glennidam", "wk-voyage"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 11,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "sorcerers-house-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["sh-ieuan", "sh-emlyn-rooms"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "gormenghast-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["gh-master", "gh-twins-clue"],
+            ["gh-factory", "gh-muzzlehatch"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "babel-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 2,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 2,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bab-theft", "bab-new-babel-trap"],
+            ["bab-pelphia-secret", "bab-pell"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 2,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "piranesi-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 9,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 9,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 9,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "bas-lag-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 19,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bl-suroch", "bl-report"],
+            ["bl-yagharek", "bl-commission"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "little-big-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 10,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 10,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["lb-first-sight", "lb-library"],
+            ["lb-summer-house", "lb-destiny"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 10,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "aegypt-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 12,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 12,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["ae-seizures", "ae-treatment"],
+            ["ae-family", "ae-double-history"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 12,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "between-two-fires-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 11,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 11,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 11,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "coldfire-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 19,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["cf-seedship-awake", "cf-landing"],
+            ["cf-dominion-amoril", "cf-amoril"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "dying-earth-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 18,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 18,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["de-turjan-pandelume", "de-tsais-etarr"],
+            ["de-twins", "de-mazirian-trap"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 18,
+          "labels": 5,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "solar-cycle-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 38,
+          "labels": 18,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 33,
+          "labels": 18,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["sc-necropolis", "sc-nessus-gate"],
+            ["sc-valeria", "sc-house-absolute"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 33,
+          "labels": 18,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "sun-eater-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 13,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 13,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["hadrian-born-delos", "emesh-arena-cat"],
+            ["ascalon", "colchis-refuge-gibson"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 13,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "broken-earth-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 10,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 10,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["be-garnet-obelisk", "be-antimony"],
+            ["be-eitz", "be-tonkee-shard"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 10,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "dune-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 23,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 20,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["atreides-arrakis", "water-of-life"],
+            ["jamis", "leto-firstborn"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 20,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "foundation-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 21,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["first-seldon-crisis", "second-seldon-crisis"],
+            ["bayta-kills-mis", "channis"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 4,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "hyperion-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 8,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 8,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["tien-shan-reunion", "cat-box"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 8,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "three-body-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 17,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 16,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bronze-age", "gravity-pursuit-launched"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 16,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "expanse-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 11,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 10,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["epstein-drive-invented", "thoth-station-raid"],
+            ["mei-abduction", "bobbie-avasarala"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 10,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "firefall-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 3,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 3,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 3,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "rifters-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 6,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 6,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 6,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "red-rising-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 5,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 5,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["eo-hanged-carving", "martian-institute"],
+            ["mustang", "academy"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 5,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "dark-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 37,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 37,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["dk-a1888-arrive", "dk-a1888-watch"],
+            ["dk-a1888-orb", "dk-a1904-silja"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 37,
+          "labels": 9,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "odyssey-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 19,
+          "labels": 12,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 12,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["od-cicones-lotus", "od-lotus"],
+            ["od-aeolus-laestryg", "od-circe-aeaea"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 12,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "divine-comedy-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 24,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 19,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["dc-midnight-dis", "dc-gerion"],
+            ["dc-bridge", "dc-moon-underfoot"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 19,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "journey-to-the-west-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 28,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 27,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["jttw-wukong-freed", "jttw-dragon-horse"],
+            ["sha", "jttw-yellow-robe"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 27,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "moby-dick-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 18,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["md-quarter-deck", "md-fedallah-boat"],
+            ["door", "pip"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 16,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "ulysses-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 25,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 22,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["ul-ep10-sync", "ul-rocks-16"],
+            ["ul-rocks-2", "ul-rocks-16"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 22,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "mrs-dalloway-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 14,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 10,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["mdal-railings", "mdal-quarter"],
+            ["mdal-2130-party", "mdal-pm"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 10,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "zafon-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 10,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 10,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["zf-1936-fire", "zf-fire"],
+            ["zf-montjuic", "zf-promise"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 10,
+          "labels": 7,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "pirate-freedom-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 9,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 9,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["pf-burt-captures", "pf-prize"],
+            ["pf-rio-hato", "pf-burt-hoard"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 9,
+          "labels": 2,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "blood-meridian-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 12,
+          "labels": 3,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 11,
+          "labels": 3,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bm-trias-contract", "bm-jacksons"],
+            ["bm-ambush", "bm-chihuahua-return"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 11,
+          "labels": 3,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "border-trilogy-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 18,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 18,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["bt-saltillo-fight", "bt-release"],
+            ["bt-zacatecas", "bt-thanksgiving-50"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 18,
+          "labels": 8,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "suttree-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["sut-smokies-trek", "sut-return"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 7,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "outer-dark-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 1,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 1,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["od-blind-man", "od-dead-swamp"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 1,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "gravitys-rainbow-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 15,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 14,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["gr-octopus-grigori", "gr-tantivy-vanishes"],
+            ["gr-teletype", "gr-escape"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 14,
+          "labels": 6,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "mason-dixon-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 8,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 6,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 6,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "vineland-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 7,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 7,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": []
+        },
+        {
+          "scale": 2,
+          "wrong": 7,
+          "labels": 0,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ],
+      "inherent-vice-timeline": [
+        {
+          "scale": 0.5,
+          "wrong": 9,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        },
+        {
+          "scale": 1,
+          "wrong": 9,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0,
+          "labelExamples": [
+            ["iv-site", "iv-news"]
+          ]
+        },
+        {
+          "scale": 2,
+          "wrong": 9,
+          "labels": 1,
+          "alternative": 0,
+          "alternativeLabels": 0,
+          "ambiguous": 0
+        }
+      ]
+    }
+  },
+  "cards": {
+    "program": "const engine=require('./atlas/cartography')\nconst pedigrees=[]\nfor(const path of require('./data/collection.json').maps){\n const m=require('./data/'+path)\n const geography=require('./data/'+path.replace(/map\\.json$/,m.geography))\n if(geography.chart!=='genealogy')continue\n const g=engine.prepareWorld({geography},'genealogy',{maxLod:0})\n const cards=g.nodes.filter(n=>(n.minZoom??1)<=1)\n const edges=g.edges.filter(n=>(n.minZoom??1)<=1)\n const overlaps=[],interiors=[],gaps=[]\n for(const a of cards){\n   const r=a._rect\n   for(const b of cards)if(a.id<b.id){\n     const t=b._rect\n     const width=Math.min(r.x+r.w,t.x+t.w)-Math.max(r.x,t.x)\n     const height=Math.min(r.y+r.h,t.y+t.h)-Math.max(r.y,t.y)\n     gaps.push([a.id,b.id,+Math.hypot(Math.min(width,0),Math.min(height,0)).toFixed(2)])\n     if(width>0.01&&height>0.01)overlaps.push([a.id,b.id,+width.toFixed(2),+height.toFixed(2)])\n   }\n   for(const e of edges){\n     if(e.from===a.id||e.to===a.id)continue\n     const hit=e.pts.find(([x,y])=>x>r.x+2&&x<r.x+r.w-2&&y>r.y+2&&y<r.y+r.h-2)\n     if(hit)interiors.push([e._idx,e.from,e.to,a.id,e._overlay])\n   }\n }\n pedigrees.push({sheet:m.id,cards:cards.length,edges:edges.length,overlaps,interiors,nearest:gaps.sort((a,b)=>a[2]-b[2])[0]})\n}\nconsole.log(JSON.stringify(pedigrees))",
+    "method": "cardRect bounds from the renderer. Count pairwise interior intersections wider and taller than 0.01 world units. Inspect sampled edge points at least two units inside a nonendpoint rectangle. Include overlays. nearest is the closest pair with Euclidean edge gap. Unions and continuous curves between sampled points are outside this diagnostic.",
+    "bySheet": [
+      {
+        "sheet": "middle-earth-genealogy",
+        "cards": 48,
+        "edges": 33,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "merry",
+          "pippin",
+          22.2
+        ]
+      },
+      {
+        "sheet": "wheel-of-time-genealogy",
+        "cards": 34,
+        "edges": 18,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "taringail",
+          "tigraine",
+          25.9
+        ]
+      },
+      {
+        "sheet": "asoiaf-genealogy",
+        "cards": 46,
+        "edges": 51,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "daemon-ii",
+          "maekar",
+          19.9
+        ]
+      },
+      {
+        "sheet": "first-law-genealogy",
+        "cards": 36,
+        "edges": 22,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "jappo",
+          "rikke",
+          7.1
+        ]
+      },
+      {
+        "sheet": "elderlings-genealogy",
+        "cards": 43,
+        "edges": 32,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "fitz",
+          "molly",
+          25.9
+        ]
+      },
+      {
+        "sheet": "malazan-genealogy",
+        "cards": 60,
+        "edges": 45,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "draconus",
+          "mother-dark",
+          21.8
+        ]
+      },
+      {
+        "sheet": "second-apocalypse-genealogy",
+        "cards": 35,
+        "edges": 37,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "moenghus-younger",
+          "serwe",
+          2.8
+        ]
+      },
+      {
+        "sheet": "green-bone-genealogy",
+        "cards": 24,
+        "edges": 12,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "kaul-niko",
+          "kaul-tia",
+          18.9
+        ]
+      },
+      {
+        "sheet": "little-big-genealogy",
+        "cards": 32,
+        "edges": 16,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "lilac",
+          "sylvie",
+          19
+        ]
+      },
+      {
+        "sheet": "solar-cycle-genealogy",
+        "cards": 41,
+        "edges": 27,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "severian_apu_punchau",
+          "severian_flood",
+          16
+        ]
+      },
+      {
+        "sheet": "broken-earth-genealogy",
+        "cards": 21,
+        "edges": 11,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "damaya",
+          "essun",
+          15.8
+        ]
+      },
+      {
+        "sheet": "dune-genealogy",
+        "cards": 42,
+        "edges": 46,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "hasimir_fenring",
+          "margot_fenring",
+          25.9
+        ]
+      },
+      {
+        "sheet": "hyperion-genealogy",
+        "cards": 24,
+        "edges": 13,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "merin_aspic",
+          "paul_dure",
+          19.7
+        ]
+      },
+      {
+        "sheet": "red-rising-genealogy",
+        "cards": 59,
+        "edges": 25,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "claudius_augustus",
+          "daxo_telemanus",
+          6.7
+        ]
+      },
+      {
+        "sheet": "dark-genealogy",
+        "cards": 55,
+        "edges": 31,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "hermann",
+          "ines",
+          14.3
+        ]
+      },
+      {
+        "sheet": "odyssey-genealogy",
+        "cards": 59,
+        "edges": 50,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "cronus",
+          "rhea",
+          26
+        ]
+      },
+      {
+        "sheet": "zafon-genealogy",
+        "cards": 23,
+        "edges": 9,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "julian-carax",
+          "penelope-aldaya",
+          36.8
+        ]
+      },
+      {
+        "sheet": "vineland-genealogy",
+        "cards": 26,
+        "edges": 14,
+        "overlaps": [],
+        "interiors": [],
+        "nearest": [
+          "kit-traverse",
+          "lake-traverse",
+          16.9
+        ]
+      }
+    ]
+  }
+}

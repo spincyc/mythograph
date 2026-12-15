@@ -2,6 +2,14 @@
 
 Spoilers throughout. The [index](INDEX.json) pairs each analytical brief with structured evidence. The audit baseline is [a27137e](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366). This edition contains 53 timelines, 18 genealogies and 74 geographic sheets. The eight studies and the Douay-Rheims reader have separate entry points.
 
+## Where to start
+
+The [engineering backlog](improvements/backlog.md) ranks 41 findings. Its [structured register](improvements/backlog.json) gives each of the 53 collections a failing selection case and a passage to check. Reproduce the [timeline picker](improvements/selection.md) and [book-scoped journey](improvements/companions.md) failures first. The 15 highest-priority entries include both interaction defects and textual corrections.
+
+For cross-sheet work, start with the [record registry](unification/registry.md) for existing sheets and the [import adapter](unification/import.md) for the twelve starters and eight family proposals. The [assertion schema](unification/assertions.md) keeps conflicting testimony attached to its witnesses. All three operate on research data or read-only snapshots.
+
+The 69 paired dossiers cover all seven tracks. Inventory coverage and textual verification differ. The event inventory addresses every stored event. Chapter readings, kinship and gazetteers cover selected passages. Where a text or edition could only be checked indirectly, keep the proposed date, line or location under review.
+
 ## Using the evidence
 
 * **Primary** identifies an observation tied to a work or an edition. A narrator’s utterance attests what was said. Check the stated access limits before making a world fact out of it.
@@ -165,3 +173,15 @@ Use the registry to address live records and the import adapter to check propose
 * [A reproducible cross-sheet registry](unification/registry.md) · [data](unification/registry.json) — 110,244 scoped records and 159,690 directed links resolve in memory. All visits retain their own indices. 1,525 individual route names yield one exact genealogy candidate inside their collection.
 * [One interface for the new research graphs](unification/import.md) · [data](unification/import.json) — The twelve starters resolve 672 selected events, 582 place entries and 335 cards. Eight further family proposals resolve 217 cards with separate association and kin layers.
 * [Five comparative atlases with reversible links](unification/comparisons.md) · [data](unification/comparisons.json) — Five questions connect 23 timeline passages and three Douay-Rheims verses. Compare a mechanism or an observation while retaining the local speaker, calendar and source.
+
+## Wave 7 · Prioritized corrections
+
+### Prioritize 41 atlas corrections and supply reproducible regression cases
+
+Start with 781 incorrect marker selections at unit scale and 54 wrong-book results in the Bible journey tests. Both findings come from isolated code probes. Review citation labels against the passage and geographic estimates against individual route stops before making editorial changes.
+
+* [Improvement registry for the atlas](improvements/backlog.md) · [data](improvements/backlog.json) — 41 prioritized issues across six categories. Start with the destination and record corrections. Each collection has an evidence lead and a reproducible timeline selection failure.
+* [Separate marker distance from label area](improvements/selection.md) · [data](improvements/selection.json) — At scale 1 the current picker misses 781 marker centres and 264 label centres. A separate nearest-marker pass followed by actual label rectangles resolves every sampled centre at all three scales in this isolated test.
+* [Companion search, scoped Bible journeys and eight study handoffs](improvements/companions.md) · [data](improvements/companions.json) — Across 219 route and book combinations, 54 scoped clicks opened a different book. The atlas offers out-of-range verses and no study hits. All 176 Psalm excerpts and raw word codes agree with the bundled edition.
+* [What the citation labels actually cover](improvements/citations.md) · [data](improvements/citations.json) — 191 of 2,338 events on 21 timelines cite a URL labeled primary in the shared register. Every event still has a locator and local reference. Audit the labels and the evidence separately.
+* [Geographic audit of the 74 literary and screen maps](improvements/geographic-audit.md) · [data](improvements/geographic-audit.json) — Of 3,659 place keys, 2,233 carry an estimated position when the whole-sheet flag is included. Twelve passage checks identify cases where the map needs a distinction between location, reported visit and narrative viewpoint.

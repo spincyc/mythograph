@@ -1,0 +1,2908 @@
+{
+  "title": "Improvement registry for the atlas",
+  "targets": [
+    "middle-earth-timeline",
+    "wheel-of-time-timeline",
+    "asoiaf-timeline",
+    "first-law-timeline",
+    "elderlings-timeline",
+    "earthsea-timeline",
+    "banished-timeline",
+    "malazan-timeline",
+    "black-company-timeline",
+    "second-apocalypse-timeline",
+    "covenant-timeline",
+    "elric-timeline",
+    "empire-of-salt-timeline",
+    "green-bone-timeline",
+    "wizard-knight-timeline",
+    "sorcerers-house-timeline",
+    "gormenghast-timeline",
+    "babel-timeline",
+    "piranesi-timeline",
+    "bas-lag-timeline",
+    "little-big-timeline",
+    "aegypt-timeline",
+    "between-two-fires-timeline",
+    "coldfire-timeline",
+    "dying-earth-timeline",
+    "solar-cycle-timeline",
+    "sun-eater-timeline",
+    "broken-earth-timeline",
+    "dune-timeline",
+    "foundation-timeline",
+    "hyperion-timeline",
+    "three-body-timeline",
+    "expanse-timeline",
+    "firefall-timeline",
+    "rifters-timeline",
+    "red-rising-timeline",
+    "dark-timeline",
+    "odyssey-timeline",
+    "divine-comedy-timeline",
+    "journey-to-the-west-timeline",
+    "moby-dick-timeline",
+    "ulysses-timeline",
+    "mrs-dalloway-timeline",
+    "zafon-timeline",
+    "pirate-freedom-timeline",
+    "blood-meridian-timeline",
+    "border-trilogy-timeline",
+    "suttree-timeline",
+    "outer-dark-timeline",
+    "gravitys-rainbow-timeline",
+    "mason-dixon-timeline",
+    "vineland-timeline",
+    "inherent-vice-timeline",
+    "data/citations.json",
+    "data/bible/dra.txt",
+    "studies/index.html",
+    "atlas/canvas/hit.js"
+  ],
+  "confidence": "High for checked data and deterministic probes. Review edition-sensitive, interpretive and simulated findings as marked.",
+  "summary": "41 prioritized issues across six categories. Start with the destination and record corrections. Each collection has an evidence lead and a reproducible timeline selection failure.",
+  "baseline": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "scope": "Findings apply to the baseline. Check the cited IDs before implementing against a later revision. No product files changed. Issue priority is editorial. primary may denote source code, data or the cited work as identified by each locator. Fixes and acceptance criteria are proposals.",
+  "priority": {
+    "P1": "Wrong destination, factual conflict, misleading calibration or access barrier. Verify first.",
+    "P2": "Evidence, presentation or retrieval defect requiring collation or bounded implementation.",
+    "P3": "Comparative or structural improvement with a usable fallback."
+  },
+  "order": [
+    "picker",
+    "companion-local-route",
+    "companion-verse-range",
+    "harbor",
+    "bus",
+    "evnis",
+    "cobbles",
+    "voroshk",
+    "hsien",
+    "geo-earling",
+    "geo-eumaeus",
+    "geo-carvers",
+    "wizard-labels",
+    "mei",
+    "contrast",
+    "companion-route-alias",
+    "mist",
+    "diary",
+    "geo-nestor",
+    "geo-roses",
+    "geo-piranesi",
+    "dark-years",
+    "twin",
+    "registry",
+    "geo-st-helena",
+    "geo-queequeg",
+    "geo-ogion",
+    "ruler",
+    "era-offset",
+    "woolf",
+    "port",
+    "accounts",
+    "geo-menelaus",
+    "companion-study-search",
+    "forms",
+    "companion-psalm-return",
+    "geo-drummer",
+    "geo-albatross",
+    "scope",
+    "crosswalk",
+    "companion-study-context"
+  ],
+  "bySeverity": {
+    "factual-error": [
+      {
+        "id": "harbor",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Restore chapter 12 before 13",
+        "targets": [
+          {
+            "path": "data/broken-earth-timeline/geography.json",
+            "records": [
+              "be-harbor",
+              "be-hoa-tonkee"
+            ],
+            "pointers": [
+              "/events/10",
+              "/events/21"
+            ]
+          }
+        ],
+        "observation": "The chapter 13 introduction currently sorts before the chapter 12 discovery.",
+        "fix": "Set harbor order to 46.5 and Tonkee to 50 under the supplied preconditions. Use the two chapter anchors and retain both story coordinates.",
+        "acceptance": [
+          "Read node station, harbor, Tonkee, garnet. Story values remain 248 and 358 for the middle pair."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/chronology/projections.json",
+          "locator": "correction, Orbit 2015 contents, chapters 12–13 and Katz pp. 113–115",
+          "urls": [
+            "https://openlibrary.org/books/OL25941433M/The_Fifth_Season",
+            "https://etheses.bham.ac.uk/id/eprint/13395/12/Katz2023PhD.pdf#page=115"
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "id": "bus",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Correct the stated bus destination",
+        "targets": [
+          {
+            "path": "data/aegypt-timeline/geography.json",
+            "records": [
+              "ae-bus-ny"
+            ],
+            "pointers": [
+              "/events/31"
+            ]
+          }
+        ],
+        "observation": "Pierce is bound for Conurbana. An evening arrival is still imagined at the watch check. The card currently names New York.",
+        "fix": "Keep the ID. Use A bus to Conurbana and geography source 8. Preserve the ninety-minute interval on board.",
+        "acceptance": [
+          "New York cannot appear as the witnessed terminus of this ride. The event still opens from earlier links."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/dual-histories.json",
+          "locator": "Dæmonomania, River Street and the watch check",
+          "urls": [
+            "https://www.everand.com/book/587272993/D%C3%A6monomania"
+          ]
+        },
+        "rank": 5
+      },
+      {
+        "id": "evnis",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Classify the oath as a pact",
+        "targets": [
+          {
+            "path": "data/banished-timeline/geography.json",
+            "records": [
+              "bn-evnis-oath"
+            ],
+            "pointers": [
+              "/events/2"
+            ]
+          }
+        ],
+        "observation": "The opening agreement is typed birth. The prologue gives Wolf Moon of 1122.",
+        "fix": "Set kind to milestone. Retain the named moon and original year together.",
+        "acceptance": [
+          "The birth filter excludes the oath. Its location and chronology stay intact."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/order-other-fantasy.json",
+          "locator": "Malice, Evnis, Wolf Moon heading and oath",
+          "urls": [
+            "https://www.worldswithoutend.com/novel.asp?ID=7924"
+          ]
+        },
+        "rank": 6
+      },
+      {
+        "id": "cobbles",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Locate the newspaper in the street",
+        "targets": [
+          {
+            "path": "data/gravitys-rainbow-timeline/geography.json",
+            "records": [
+              "gr-hiroshima"
+            ],
+            "pointers": [
+              "/events/39"
+            ]
+          }
+        ],
+        "observation": "The locator places the paper in a bar. The cited passage puts it on the cobbles.",
+        "fix": "Use IV · Streets · newspaper on the cobbles. Keep the existing lower-bound date separate from discovery.",
+        "acceptance": [
+          "A finder query for the street reaches the record. No exact discovery day is assigned."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/clock-pynchon.json",
+          "locator": "Part IV, Streets, passage reproduced in study, PDF p. 134",
+          "urls": [
+            "https://d-scholarship.pitt.edu/downloads/d9dee2b1-590e-4a0f-8eaa-d12e0256d380?locale=en#page=134",
+            "https://muse.jhu.edu/pub/1/article/971370"
+          ]
+        },
+        "rank": 7
+      },
+      {
+        "id": "voroshk",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Check Arkana and Shukrat in Water Sleeps",
+        "targets": [
+          {
+            "path": "data/black-company/bc-09.json",
+            "records": [
+              "Arkana",
+              "Shukrat"
+            ],
+            "pointers": [
+              "/routes/6",
+              "/routes/7"
+            ]
+          }
+        ],
+        "observation": "The later annalists recall meeting the company in their world. The earlier route already carries both from Taglios into Hsien.",
+        "fix": "Quarantine both Water Sleeps itineraries. The later witness places their first encounter on the Voroshk expedition.",
+        "acceptance": [
+          "The named routes have scene-level references or are withheld. A missing visit breaks the line."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/genealogy/new-company.json",
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "urls": [
+            "https://www.everand.com/book/1090979381/Lies-Weeping-Book-One-of-A-Pitiless-Rain-a-Chronicle-of-the-Black-Company",
+            "https://us.macmillan.com/books/9781250397997/liesweeping/"
+          ]
+        },
+        "rank": 8
+      },
+      {
+        "id": "hsien",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Reconstruct the two Soldiers Live starts",
+        "targets": [
+          {
+            "path": "data/black-company/bc-10.json",
+            "records": [
+              "Arkana",
+              "Shukrat"
+            ],
+            "pointers": [
+              "/routes/9",
+              "/routes/10"
+            ]
+          }
+        ],
+        "observation": "Both begin in Hsien. The annalists know it by report before joining on the other leg.",
+        "fix": "Reconstruct both from encounter and capture. Drop the unsupported initial departure from Hsien and distinguish capture order.",
+        "acceptance": [
+          "The named routes have scene-level references or are withheld. A missing visit breaks the line."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/genealogy/new-company.json",
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "urls": [
+            "https://www.everand.com/book/1090979381/Lies-Weeping-Book-One-of-A-Pitiless-Rain-a-Chronicle-of-the-Black-Company",
+            "https://us.macmillan.com/books/9781250397997/liesweeping/"
+          ]
+        },
+        "rank": 9
+      },
+      {
+        "id": "geo-earling",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Move the Earling onto the lake",
+        "targets": [
+          {
+            "path": "data/gormenghast/gh-01.json",
+            "records": [
+              "Titus Groan"
+            ],
+            "pointers": [
+              "/routes/0"
+            ]
+          },
+          {
+            "path": "data/gormenghast-outer/out-01.json",
+            "records": [
+              "Titus Groan"
+            ],
+            "pointers": [
+              "/routes/4"
+            ]
+          }
+        ],
+        "observation": "The men take Titus out on a raft. The proclamation and the dropped emblems belong to the lake scene.",
+        "fix": "Remove the Great Hall attribution to the investiture. Add a schematically placed lake stop to the outer itinerary or leave the scene unplaced until mapped. Link the cutaway to gormenghast-timeline event gh-earling. Recheck any independent Great Hall scene before deleting that anchor.",
+        "acceptance": [
+          "Both Titus cards describe the lake. A linked Earling selection never asserts an indoor investiture."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[0] · The Earling, transfer from Nannie to the two raftmen, proclamation by Barquentine",
+          "urls": [
+            "https://www.fadedpage.com/books/20240108/html.php"
+          ]
+        },
+        "rank": 10
+      },
+      {
+        "id": "geo-eumaeus",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Separate the nurse’s origin from Eumaeus’s departure",
+        "targets": [
+          {
+            "path": "data/odyssey/odyssey-00.json",
+            "records": [
+              "Eumaeus"
+            ],
+            "pointers": [
+              "/routes/10"
+            ]
+          }
+        ],
+        "observation": "The storyteller places his childhood in his father’s island kingdom. The servant identifies Sidon as her own home. The child is carried away and eventually sold in Ithaca.",
+        "fix": "Start his plotted path at Ithaca if the island remains unplaced. Preserve Syra or Syrie as the narrated origin in the note. Keep the nurse’s earlier movement separate and remove the two unsupported personal stops.",
+        "acceptance": [
+          "Eumaeus has no Sidon or Delos visit inherited from the nurse or a comparison island. The Ithacan part stays intact."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[1] · Book XV, Eumaeus names Syra, his father Ctesius and the servant’s conversation with the trader",
+          "urls": [
+            "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap15"
+          ]
+        },
+        "rank": 11
+      },
+      {
+        "id": "geo-carvers",
+        "priority": "P1",
+        "severity": "factual-error",
+        "title": "Separate the carvers’ privilege from the movement of the carvings",
+        "targets": [
+          {
+            "path": "data/gormenghast/gh-01.json",
+            "records": [
+              "The Bright Carvers"
+            ],
+            "pointers": [
+              "/routes/18"
+            ]
+          }
+        ],
+        "observation": "The Earl chooses at most three works. The display describes three survivors. Vellum grants the makers access to battlements on specified full moons.",
+        "fix": "Correct the one-winner note. End the people’s display route at the wall. Give the works their own journey into the Hall if needed, with a separate note on the makers’ recurring privilege.",
+        "acceptance": [
+          "The people’s and objects’ endpoints differ and the maximum selection is three."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[2] · The Hall of the Bright Carvings, annual judging, balcony and scrolls",
+          "urls": [
+            "https://www.fadedpage.com/books/20240108/html.php"
+          ]
+        },
+        "rank": 12
+      },
+      {
+        "id": "mist",
+        "priority": "P2",
+        "severity": "factual-error",
+        "title": "Match the named Earthsea edition",
+        "targets": [
+          {
+            "path": "data/earthsea-timeline/geography.json",
+            "records": [
+              "es-fog"
+            ],
+            "pointers": [
+              "/events/9"
+            ]
+          }
+        ],
+        "observation": "The scene label describes fog. The Penguin chapter heading uses Mist.",
+        "fix": "Change the locator to A Wizard of Earthsea, chapter 1, Warriors in the Mist. Retain the scene name.",
+        "acceptance": [
+          "The search result matches the heading in ISBN 9780241618042."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/diagrams/plates-conflicts.json",
+          "locator": "earthsea-passage, Penguin chapter 1",
+          "urls": [
+            "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf"
+          ]
+        },
+        "rank": 17
+      },
+      {
+        "id": "diary",
+        "priority": "P2",
+        "severity": "factual-error",
+        "title": "Aim the diary citation at the printed page",
+        "targets": [
+          {
+            "path": "data/aegypt-timeline/geography.json",
+            "records": [
+              "ae-continental-flight",
+              "ae-trebon"
+            ],
+            "pointers": [
+              "/events/5",
+              "/events/7"
+            ]
+          },
+          {
+            "path": "data/aegypt-timeline/geography.json",
+            "records": [
+              "/sources/17"
+            ]
+          }
+        ],
+        "observation": "Printed page 21 corresponds to PDF page 27. The current fragment points six pages early.",
+        "fix": "Rebase the two refs to the correct PDF fragment. Check any other consumers before replacing the source in place.",
+        "acceptance": [
+          "The two links open the 1583 departure and 1586 arrival on the same printed leaf."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/dual-histories.json",
+          "locator": "Dee, Private Diary, ed. Halliwell, p. 21",
+          "urls": [
+            "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=27"
+          ]
+        },
+        "rank": 18
+      },
+      {
+        "id": "geo-nestor",
+        "priority": "P2",
+        "severity": "factual-error",
+        "title": "Untangle the duration assigned to Nestor",
+        "targets": [
+          {
+            "path": "data/odyssey/odyssey-00.json",
+            "records": [
+              "Nestor"
+            ],
+            "pointers": [
+              "/routes/6"
+            ]
+          },
+          {
+            "path": "data/odyssey/odyssey-01.json",
+            "records": [
+              "Nestor"
+            ],
+            "pointers": [
+              "/routes/3"
+            ]
+          }
+        ],
+        "observation": "The crossing to Geraestus takes place overnight. The four-day marker attaches to Diomedes’ subsequent arrival at Argos in Butler. Nestor presses on to Pylos.",
+        "fix": "Correct the overview duration. Treat Malea as reconstructed passage geometry or identify the added itinerary inference in both selections. Avoid turning the Diomedes marker into an elapsed-time filter for Nestor.",
+        "acceptance": [
+          "Both Nestor cards preserve an overnight crossing and label the reconstruction consistently."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[3] · Book III, Lesbos deliberation, sacrifices at Geraestus and Diomedes at Argos",
+          "urls": [
+            "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03"
+          ]
+        },
+        "rank": 19
+      },
+      {
+        "id": "geo-roses",
+        "priority": "P2",
+        "severity": "factual-error",
+        "title": "Keep Hugh’s farewell before Richard’s purchase",
+        "targets": [
+          {
+            "path": "data/mrs-dalloway/dalloway-00.json",
+            "records": [
+              "Richard Dalloway"
+            ],
+            "pointers": [
+              "/routes/4"
+            ]
+          },
+          {
+            "path": "data/mrs-dalloway/dalloway-02.json",
+            "records": [
+              "Richard Dalloway"
+            ],
+            "pointers": [
+              "/routes/7"
+            ]
+          }
+        ],
+        "observation": "Richard says farewell to Hugh and then thinks of taking flowers home. The passage moves to Richard holding the roses.",
+        "fix": "Remove the joint purchase claim from both notes. Omit the named florist from Richard’s stops or explicitly label the proposed match on that visit only. Keep Clarissa’s visit.",
+        "acceptance": [
+          "The overview and afternoon route agree. The presentation never infers a meeting with Clarissa from the shared label."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[4] · pp. 173–174, Conduit Street corner and the roses",
+          "urls": [
+            "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_174",
+            "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_17"
+          ]
+        },
+        "rank": 20
+      },
+      {
+        "id": "geo-piranesi",
+        "priority": "P2",
+        "severity": "factual-error",
+        "title": "Restore the distinct approaches of the three tides",
+        "targets": [
+          {
+            "path": "data/piranesi/piranesi.json",
+            "records": [
+              "The Three Tides (Opening Convergence)"
+            ],
+            "pointers": [
+              "/routes/11"
+            ]
+          }
+        ],
+        "observation": "The narrator gives an eight-year interval and a perch fifteen metres above the floor. Water reaches him after he miscalculates volumes. His safety is not assured.",
+        "fix": "Correct the safety note. Attach three labelled incoming branches to the Ninth Vestibule or describe each approach in prose. Preserve the estimated status of the chamber. Retain the height as a local observation.",
+        "acceptance": [
+          "No route describes the observer as safely above the water. The three ordered approaches remain distinguishable."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[5] · Part One, opening lunar observation and sudden immersion",
+          "urls": [
+            "https://www.cbsnews.com/amp/news/book-excerpt-piranesi-by-susanna-clarke/",
+            "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html"
+          ]
+        },
+        "rank": 21
+      }
+    ],
+    "missing-primary-source": [
+      {
+        "id": "wizard-labels",
+        "priority": "P1",
+        "severity": "missing-primary-source",
+        "title": "Remove unsupported precision from the seven worlds",
+        "targets": [
+          {
+            "path": "data/wizard-knight-worlds/places.json",
+            "records": [
+              "titles/∞ Fast",
+              "titles/20 yr ≈ 1 wk",
+              "titles/Stagnant"
+            ]
+          },
+          {
+            "path": "data/wizard-knight-timeline/geography.json",
+            "records": [
+              "wk-skai-battles",
+              "wk-western-trader"
+            ],
+            "pointers": [
+              "/events/17",
+              "/events/8"
+            ]
+          }
+        ],
+        "observation": "The guide gives days below. The cutaway names a week, an infinity and a stopped clock. The timeline explicitly limits the rate.",
+        "fix": "Use qualitative labels pending two local measurements per crossing. Source the Skai and ship gaps separately.",
+        "acceptance": [
+          "No inverse conversion is offered for the unsupported endpoints."
+        ],
+        "evidence": {
+          "level": "secondary",
+          "dossier": "research/chronology/dual-histories.json",
+          "locator": "The Knight 28 and The Wizard 1–5 via chapter guides",
+          "urls": [
+            "https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/"
+          ]
+        },
+        "rank": 13
+      },
+      {
+        "id": "mei",
+        "priority": "P1",
+        "severity": "missing-primary-source",
+        "title": "Resolve Mei’s mother before assigning the journey",
+        "targets": [
+          {
+            "path": "data/expanse/exp-02.json",
+            "records": [
+              "Doris Meng"
+            ],
+            "pointers": [
+              "/routes/18"
+            ]
+          }
+        ],
+        "observation": "The prologue places Mei’s mother on Ceres already. The current Doris Meng route has her fleeing Ganymede for Luna. A secondary guide instead names Nicola.",
+        "fix": "Quarantine the name and route. At preschool Mei remembers her mother already on Ceres. Check Nicola in chapter 24 before linking.",
+        "acceptance": [
+          "The named routes have scene-level references or are withheld. A missing visit breaks the line."
+        ],
+        "evidence": {
+          "level": "disputed",
+          "dossier": "research/genealogy/new-company.json",
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters / Caliban’s War, ch. 24, Prax contacts Nicola. Compare the prologue for the mother’s residence",
+          "urls": [
+            "https://www.hachettebookgroup.com/series/the-expanse/",
+            "https://www.abebooks.co.uk/9780316129060/Calibans-2-Expanse-Corey-James-0316129062/plp",
+            "https://www.supersummary.com/calibans-war/chapters-23-32-summary/"
+          ]
+        },
+        "rank": 14
+      },
+      {
+        "id": "dark-years",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Separate instruction, activation and effect",
+        "targets": [
+          {
+            "path": "data/dark-timeline/geography.json",
+            "records": [
+              "dk-a2019-close"
+            ],
+            "pointers": [
+              "/events/34"
+            ]
+          }
+        ],
+        "observation": "Netflix guide entries O06E3 and O25E4 give 1986 for the operation while C28E17 refers to 2019. The current scene aggregates passage and bunker.",
+        "fix": "Distinguish speaker, action and observer. Verify S1E10 shot order before moving the active event. Show competing years meanwhile.",
+        "acceptance": [
+          "Both guide dates and the unresolved scope of each survive a projection change."
+        ],
+        "evidence": {
+          "level": "disputed",
+          "dossier": "research/chronology/clock-dark.json",
+          "locator": "Guide objects O06E3, O25E4 versus Claudia C28E17",
+          "urls": [
+            "https://dark.netflix.io/version/1653376168543/js/2.js"
+          ]
+        },
+        "rank": 22
+      },
+      {
+        "id": "twin",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Recheck the page attribution for the twin",
+        "targets": [
+          {
+            "path": "data/suttree-timeline/geography.json",
+            "records": [
+              "sut-stillborn"
+            ],
+            "pointers": [
+              "/events/0"
+            ]
+          }
+        ],
+        "observation": "The first division in the cited index spans pp. 7–29. That range alone cannot support pp. 13–14 attributed to it.",
+        "fix": "Cite the river opening and evening family conversation directly. Restore narrower pages only with a named printing.",
+        "acceptance": [
+          "The earlier birth and later recollection remain different anchors."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/chronology/clock-america.json",
+          "locator": "Suttree, river opening, inner address and uncle, compared with Sepich division 1",
+          "urls": [
+            "https://www.everand.com/book/769512366/Suttree",
+            "https://www.johnsepich.com/documents/suttree_content_of_divisions.pdf"
+          ]
+        },
+        "rank": 23
+      },
+      {
+        "id": "registry",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Review registered evidence by exact passage",
+        "targets": [
+          {
+            "path": "data/citations.json",
+            "records": [
+              "type",
+              "url",
+              "label"
+            ]
+          },
+          {
+            "path": "data/sorcerers-house-timeline/geography.json",
+            "records": [
+              "sh-final-letter"
+            ],
+            "pointers": [
+              "/events/26"
+            ]
+          },
+          {
+            "path": "data/aegypt-timeline/geography.json",
+            "records": [
+              "ae-bus-ny"
+            ],
+            "pointers": [
+              "/events/31"
+            ]
+          }
+        ],
+        "observation": "191 events match a URL typed primary. A contents list supports a letter heading without settling authorship. Many real passages have no shared annotation.",
+        "fix": "Process the 53 leads in the companion audit. Annotate direct passages and separate guides, publisher copy and interviews. Preserve local refs and compare before and after.",
+        "acceptance": [
+          "Every recovered label names its edition and scope. A contents entry never certifies the proposed author."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/improvements/citations.json",
+          "locator": "timelines[*].check and genealogies. See chronology/order-late-reports, letter 44.",
+          "urls": []
+        },
+        "rank": 24
+      },
+      {
+        "id": "geo-st-helena",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Stop turning a bearing into a visit",
+        "targets": [
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Ishmael"
+            ],
+            "pointers": [
+              "/routes/0"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Captain Ahab"
+            ],
+            "pointers": [
+              "/routes/1"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Queequeg"
+            ],
+            "pointers": [
+              "/routes/2"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Starbuck"
+            ],
+            "pointers": [
+              "/routes/3"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Stubb"
+            ],
+            "pointers": [
+              "/routes/4"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Flask"
+            ],
+            "pointers": [
+              "/routes/5"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Tashtego"
+            ],
+            "pointers": [
+              "/routes/6"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Daggoo"
+            ],
+            "pointers": [
+              "/routes/7"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Pip"
+            ],
+            "pointers": [
+              "/routes/8"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Fedallah"
+            ],
+            "pointers": [
+              "/routes/9"
+            ]
+          },
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "Crew of the Pequod"
+            ],
+            "pointers": [
+              "/routes/10"
+            ]
+          }
+        ],
+        "observation": "St Helena locates the Carrol Ground by relative position. The ground is one of four cruising areas.",
+        "fix": "Retain St Helena as a reference label and remove the visit unless separately sourced. Review the shared trunk once, then apply to the ten individual routes and crew. Check the different ship on route 11 independently.",
+        "acceptance": [
+          "Within md-02 routes 0–10, the label alone cannot generate a numbered stop. The Albatross is outside this batch."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[7] · Ch. 51, first paragraph",
+          "urls": [
+            "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0051",
+            "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0052"
+          ]
+        },
+        "rank": 25
+      },
+      {
+        "id": "geo-queequeg",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Treat the homeward path as a gap with a textual variant",
+        "targets": [
+          {
+            "path": "data/moby-dick/md-01.json",
+            "records": [
+              "Queequeg"
+            ],
+            "pointers": [
+              "/routes/1"
+            ]
+          }
+        ],
+        "observation": "The account covers the home island, boarding, arrival at Sag Harbor and a subsequent visit to Nantucket. It supplies no sequence of calls at Samoa, Java, the Cape or St Helena.",
+        "fix": "Record the American spelling as a search variant. Retain the unplaced origin qualification. Avoid presenting plausible connecting seas as known shore visits. Add the earlier Nantucket visit without collapsing the later return.",
+        "acceptance": [
+          "Both spellings retrieve the same island. No unsupported transit stop is solid by default."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[8] · Ch. 12, boarding and arrival at Sag Harbor",
+          "urls": [
+            "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/12-biographical",
+            "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0012",
+            "https://melville.electroniclibrary.org/editions/versions-of-moby-dick/changes"
+          ]
+        },
+        "rank": 26
+      },
+      {
+        "id": "geo-ogion",
+        "priority": "P2",
+        "severity": "missing-primary-source",
+        "title": "Distinguish Ogion’s home from the direction of arrival",
+        "targets": [
+          {
+            "path": "data/earthsea/earthsea-01.json",
+            "records": [
+              "Ogion"
+            ],
+            "pointers": [
+              "/routes/1"
+            ]
+          }
+        ],
+        "observation": "The stranger descends from higher forest. Ogion leaves and later returns for the Passage.",
+        "fix": "Repair the climbing description. Mention the descent and the separate return. Avoid a second fabricated round trip to Re Albi. Confirm the chapter heading against the chosen edition.",
+        "acceptance": [
+          "The note preserves two arrivals without claiming an intervening destination."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[9] · Warriors in the Mist, printed pp. 20–22",
+          "urls": [
+            "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf"
+          ]
+        },
+        "rank": 27
+      },
+      {
+        "id": "geo-drummer",
+        "priority": "P3",
+        "severity": "missing-primary-source",
+        "title": "Verify whether a recorded event became a physical departure",
+        "targets": [
+          {
+            "path": "data/expanse/exp-07.json",
+            "records": [
+              "Camina Drummer"
+            ],
+            "pointers": [
+              "/routes/3"
+            ]
+          },
+          {
+            "path": "data/expanse-rings/rings-07.json",
+            "records": [
+              "Camina Drummer"
+            ],
+            "pointers": [
+              "/routes/11"
+            ]
+          }
+        ],
+        "observation": "Drummer is on the Lagrange-5 transfer station. She receives and replays earlier Medina traffic remotely.",
+        "fix": "Add the witnessed initial setting in Sol at system resolution. Request a later chapter locator for the evacuation claim before promoting a physical Medina departure on both maps. Keep the log’s sender and receiver separate.",
+        "acceptance": [
+          "The opening scene cannot establish a gate crossing. Mark the later assertion unresolved pending collation."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[10] · Persepolis Rising, ch. 1, German edition pp. 20–25",
+          "urls": [
+            "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf"
+          ]
+        },
+        "rank": 37
+      }
+    ],
+    "structural-gap": [
+      {
+        "id": "era-offset",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Preserve the two Seldon calendar equations",
+        "targets": [
+          {
+            "path": "data/foundation-timeline/geography.json",
+            "records": [
+              "seldon-death",
+              "seldon-trial"
+            ],
+            "pointers": [
+              "/events/17",
+              "/events/15"
+            ]
+          }
+        ],
+        "observation": "Foundation is repeated in the death selection. The birth and death pairs in the encyclopedia give distinct integer offsets across the epoch.",
+        "fix": "Deduplicate books preserving order. Store both quoted year pairs, retaining a distinction between missing zero and the trial-year convention.",
+        "acceptance": [
+          "Death selects two distinct titles. Subtracting one fixed offset never manufactures a birth date."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/dual-eras.json",
+          "locator": "Foundation, first Seldon entry and trial",
+          "urls": [
+            "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp"
+          ]
+        },
+        "rank": 29
+      },
+      {
+        "id": "woolf",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Retain the second clock’s two-minute lag",
+        "targets": [
+          {
+            "path": "data/mrs-dalloway-timeline/geography.json",
+            "records": [
+              "mdal-1530-window"
+            ],
+            "pointers": [
+              "/events/18"
+            ]
+          }
+        ],
+        "observation": "The present selection ends its support before the second clock. The lag is explicit. The projected hour is inferred.",
+        "fix": "Join pp. 192–194 and provide two linked observations. Do not label the second bell St Margaret’s without evidence.",
+        "acceptance": [
+          "Hiding inferred times removes 15:32 but preserves the two minutes."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/chronology/clock-dalloway.json",
+          "locator": "Woolf pp. 178, 191–194",
+          "urls": [
+            "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_192"
+          ]
+        },
+        "rank": 30
+      },
+      {
+        "id": "port",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Attach the reported gap to the departure",
+        "targets": [
+          {
+            "path": "data/sun-eater-timeline/geography.json",
+            "records": [
+              "emesh-cielcin-departure",
+              "leave-emesh",
+              "pharaoh"
+            ],
+            "pointers": [
+              "/events/5",
+              "/events/6",
+              "/events/7"
+            ]
+          }
+        ],
+        "observation": "The current correspondence starts at a parley. The remembered period is measured from leaving Emesh. The official year labels and the stated interval differ.",
+        "fix": "Inspect warp.correspondences port-1. Retain both endpoints as hypotheses until the departure date is known. Keep 12 remembered years within the reported 48.",
+        "acceptance": [
+          "A six-year final freeze is never expanded to account for all the difference."
+        ],
+        "evidence": {
+          "level": "disputed",
+          "dossier": "research/chronology/dual-hadrian.json",
+          "locator": "Howling Dark 1 and Highmatter biography",
+          "urls": [
+            "https://astrapublishinghouse.com/howling-dark-read-now/",
+            "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe"
+          ]
+        },
+        "rank": 31
+      },
+      {
+        "id": "accounts",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Review five identity edges without explicit certainty",
+        "targets": [
+          {
+            "path": "atlas/reader/journeys-ui.js",
+            "records": [
+              "indexPeople"
+            ]
+          },
+          {
+            "path": "data/dark-genealogy/geography.json",
+            "records": [
+              "/edges/12",
+              "/edges/13",
+              "/edges/16"
+            ]
+          },
+          {
+            "path": "data/solar-cycle-genealogy/geography.json",
+            "records": [
+              "/edges/3",
+              "/edges/4"
+            ]
+          }
+        ],
+        "observation": "These five edges cannot connect accounts under the explicit canonical test. Accepting the unmarked Winden identities also changes descent cycles.",
+        "fix": "Review each pair and world scope individually. Label accepted identities explicitly or retain a qualified nonjoining edge.",
+        "acceptance": [
+          "The Mikkel and Michael sensitivity test adds the Jonas component. Origin Charlotte remains separate. No inferred edge silently merges."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/genealogy/ranks.json",
+          "locator": "conditionalCyclesIncludingUnmarkedIdentity, Dark S1E5 and S2E6, compared with indexPeople",
+          "urls": []
+        },
+        "rank": 32
+      },
+      {
+        "id": "geo-menelaus",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Break apart the fleet before continuing to Egypt",
+        "targets": [
+          {
+            "path": "data/odyssey/odyssey-00.json",
+            "records": [
+              "Menelaus"
+            ],
+            "pointers": [
+              "/routes/4"
+            ]
+          },
+          {
+            "path": "data/odyssey/odyssey-01.json",
+            "records": [
+              "Menelaus"
+            ],
+            "pointers": [
+              "/routes/4"
+            ]
+          }
+        ],
+        "observation": "Nestor describes a divided fleet, wreckage on Crete and five other ships carried to Egypt.",
+        "fix": "Split the Cretan ships from Menelaus’s route. Preserve the initial Egyptian destination as a region and reserve Pharos for the identified episode. Mark any ordering of the catalogue of travels as editorial.",
+        "acceptance": [
+          "The five ships and the Cretan wrecks are alternatives downstream of the same split. The traveller has no automatic second Pharos visit."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[6] · Book III, storm at Malea and the ships off Crete",
+          "urls": [
+            "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap03",
+            "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap04"
+          ]
+        },
+        "rank": 33
+      },
+      {
+        "id": "companion-study-search",
+        "priority": "P2",
+        "severity": "structural-gap",
+        "title": "Index the eight studies in full builds",
+        "targets": [
+          {
+            "path": "tools/data.js",
+            "records": [
+              "30–33"
+            ]
+          },
+          {
+            "path": "tools/studies.js",
+            "records": [
+              "7–15"
+            ]
+          },
+          {
+            "path": "tools/build.js",
+            "records": [
+              "11–14"
+            ]
+          },
+          {
+            "path": "atlas/reader/search.js",
+            "records": [
+              "5–17,222–249,361–365"
+            ]
+          },
+          {
+            "path": "atlas/reader/main.js",
+            "records": [
+              "8–45"
+            ]
+          },
+          {
+            "path": "studies/index.html",
+            "records": [
+              "271–280,346–410"
+            ]
+          }
+        ],
+        "observation": "The atlas ships only a studies flag in the companion index. No study result was generated for any of the eight titles or Visual studies. The packaged top-level gallery supports study hashes. Embedded mode dispatches tile clicks but does not consume an initial study ID.",
+        "fix": "Provide a small catalog with id, title, work and question. Dispatch a Study hit via an allowlisted ID to the existing site hash or an embedded data-start. Use the same catalog for gallery entries.",
+        "acceptance": [
+          "Run every studies.title query in both full builds and open the matching study. Verify Back restores query and focus.",
+          "Keep filtered builds without studies free of dead links. Keep the unbundled gallery’s relative links."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[2] · names, loops, letters, water, voices, jade, whale, psalms",
+          "urls": []
+        },
+        "records": [
+          "names",
+          "loops",
+          "letters",
+          "water",
+          "voices",
+          "jade",
+          "whale",
+          "psalms"
+        ],
+        "rank": 34
+      },
+      {
+        "id": "scope",
+        "priority": "P3",
+        "severity": "structural-gap",
+        "title": "Expose unassigned background events deliberately",
+        "targets": [
+          {
+            "path": "data/wheel-of-time-timeline/geography.json",
+            "records": [
+              "wot-tar-valon",
+              "wot-hawkwing"
+            ],
+            "pointers": [
+              "/events/3",
+              "/events/5"
+            ]
+          },
+          {
+            "path": "data/asoiaf-timeline/geography.json",
+            "records": [
+              "asoiaf-doom",
+              "asoiaf-conquest",
+              "asoiaf-dance"
+            ],
+            "pointers": [
+              "/events/0",
+              "/events/1",
+              "/events/2"
+            ]
+          }
+        ],
+        "observation": "Five events have no books array. Their intended behavior under volume filtering is unspecified.",
+        "fix": "Decide individually whether the event is always visible or tied to a passage. Label always-visible historical context explicitly.",
+        "acceptance": [
+          "Selection changes never silently promote a background event into an occurrence in the selected volume."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/chronology/sequences.json",
+          "locator": "ASOIAF unassigned plus chronology/returns, Wheel of Time unassigned",
+          "urls": []
+        },
+        "rank": 39
+      }
+    ],
+    "visual-clarity": [
+      {
+        "id": "contrast",
+        "priority": "P1",
+        "severity": "visual-clarity",
+        "title": "Make keyboard focus visible on reader paper",
+        "targets": [
+          {
+            "path": "atlas/reader.css",
+            "records": [
+              ":focus-visible",
+              ":root"
+            ]
+          },
+          {
+            "path": "engine/styles/10-parchment.json",
+            "records": [
+              "genealogy, divine token"
+            ]
+          }
+        ],
+        "observation": "Against solid paper the reader outline is 2.37 to 1 and the divine mark 2.98 to 1. Grain, opacity and adjacent colors may change results.",
+        "fix": "Choose a darker focus token on light paper and test the rendered outline. Add non-color differentiation for divine edges.",
+        "acceptance": [
+          "Check the applicable 3 to 1 threshold on actual adjacent colors without rounding up. Retest all three styles and keyboard-only focus."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/ui-presentation/copperplate.json",
+          "locator": "Token measurements and WCAG 2.2, 1.4.11",
+          "urls": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+          ]
+        },
+        "rank": 15
+      },
+      {
+        "id": "ruler",
+        "priority": "P2",
+        "severity": "visual-clarity",
+        "title": "Reflow entire families with the ruler",
+        "targets": [
+          {
+            "path": "atlas/render/genealogy.js",
+            "records": [
+              "prepare",
+              "cardRect"
+            ]
+          },
+          {
+            "path": "data/second-apocalypse-genealogy/geography.json",
+            "records": [
+              "moenghus-younger",
+              "serwe"
+            ]
+          },
+          {
+            "path": "data/dark-genealogy/geography.json",
+            "records": [
+              "elisabeth",
+              "charlotte"
+            ]
+          }
+        ],
+        "observation": "The closest tested card pair is 2.8 world units apart. Repositioning a node alone leaves its union buses and capsule behind.",
+        "fix": "Use the entire visible graph for constraint solving and keep the SCC label separate from numeric generation. Recompute buses, captions and focus outlines in one layout pass.",
+        "acceptance": [
+          "Resting rectangles stay disjoint. Both Doppler cards remain selectable with overlay arrows hidden. Do a phone and print check."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/improvements/selection.json",
+          "locator": "cards.bySheet, geometry and union constraints in methodology/cyclic-genealogies",
+          "urls": []
+        },
+        "rank": 28
+      },
+      {
+        "id": "geo-albatross",
+        "priority": "P3",
+        "severity": "visual-clarity",
+        "title": "Keep the ship’s inferred path visible as an inference",
+        "targets": [
+          {
+            "path": "data/moby-dick/md-02.json",
+            "records": [
+              "The Albatross"
+            ],
+            "pointers": [
+              "/routes/11"
+            ]
+          }
+        ],
+        "observation": "The encounter occurs off the Crozetts.",
+        "fix": "Separate geographic confidence from certainty of visitation. Until per-stop certainty is supported, use one encounter stop and keep the hypothesised homeward path in the note.",
+        "acceptance": [
+          "A solid label can remain on the map without implying that this ship visited it."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/geographic-audit.json",
+          "locator": "findings[11] · Ch. 52, opening sighting and failed hail",
+          "urls": [
+            "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0052",
+            "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0051"
+          ]
+        },
+        "rank": 38
+      }
+    ],
+    "ux-friction": [
+      {
+        "id": "picker",
+        "priority": "P1",
+        "severity": "ux-friction",
+        "title": "Return the intended event at its centre",
+        "targets": [
+          {
+            "path": "atlas/canvas/hit.js",
+            "records": [
+              "hitTest, lines 367–380"
+            ]
+          },
+          {
+            "path": "atlas/render/timeline-layout.js",
+            "records": [
+              "placeEventLabels"
+            ]
+          },
+          {
+            "path": "data/malazan-timeline/geography.json",
+            "records": [
+              "mal-arathan",
+              "mal-forge-darkness"
+            ],
+            "pointers": [
+              "/events/0",
+              "/events/1"
+            ]
+          }
+        ],
+        "observation": "At scale 1 all 53 timelines have at least one mismatch. 781 marker centres and 264 label centres fail. The loop can return the rectangle of a different event.",
+        "fix": "Check eligible markers by nearest distance first. Test actual label rectangles next. Handle ties explicitly. Preserve earlier journey priorities.",
+        "acceptance": [
+          "Replay both sets of 2,338 centres at three scales. Require zero wrong IDs.",
+          "Add edge, keyboard, route, hidden-mark and touch tests before release."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/selection.json",
+          "locator": "trials and markerFailures. All sheet IDs and 781 expected/observed pairs.",
+          "urls": []
+        },
+        "rank": 1
+      },
+      {
+        "id": "companion-local-route",
+        "priority": "P1",
+        "severity": "ux-friction",
+        "title": "Keep the selected book on a route jump",
+        "targets": [
+          {
+            "path": "atlas/bible/reader.js",
+            "records": [
+              "180–207,236–237"
+            ]
+          },
+          {
+            "path": "atlas/bible/travel.js",
+            "records": [
+              "68–89,98–113,127–130,171–178,506–512"
+            ]
+          },
+          {
+            "path": "data/bible/travels/exodus.json",
+            "records": [
+              "46–58,112"
+            ]
+          },
+          {
+            "path": "data/bible/dra.txt",
+            "records": [
+              "1852,5890"
+            ]
+          }
+        ],
+        "observation": "Only Josue with Israel finds exodus but the chip opens EXO 12:37. The book restricts route membership. forSearch supplies no reference to chips, so pickTime falls back to index zero. Across all 219 distinct route and book pairs, 54 scoped clicks opened a different book.",
+        "fix": "Resolve a separate stop per chip within the selected book. Carry the compiled verse index in data-ref and retain the exact step for repeated visits. Preserve the ordinary global start.",
+        "acceptance": [
+          "Only Josue with Israel opens JOS 3:1 on exodus, step 51. Stage 52 in the source is one-based.",
+          "Unscoped Israel keeps exodus at EXO 12:37. Replay every scopedRoutes case.",
+          "Verify a direct reload of bible.html#JOS/3:1/Map/exodus/51/stage restores the same visit with stage view selected."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[0] · exodus, JOS 3:1, EXO 12:37",
+          "urls": []
+        },
+        "records": [
+          "exodus",
+          "JOS 3:1",
+          "EXO 12:37"
+        ],
+        "rank": 2
+      },
+      {
+        "id": "companion-verse-range",
+        "priority": "P1",
+        "severity": "ux-friction",
+        "title": "Reject nonexistent verse destinations",
+        "targets": [
+          {
+            "path": "tools/build.js",
+            "records": [
+              "11–14"
+            ]
+          },
+          {
+            "path": "atlas/reader/search.js",
+            "records": [
+              "222–235,361–365"
+            ]
+          },
+          {
+            "path": "atlas/reader/main.js",
+            "records": [
+              "27–32"
+            ]
+          },
+          {
+            "path": "atlas/bible/reader.js",
+            "records": [
+              "195–207,656–682"
+            ]
+          },
+          {
+            "path": "data/bible/canon.json",
+            "records": [
+              "10–12"
+            ]
+          },
+          {
+            "path": "data/bible/dra.txt",
+            "records": [
+              "7976,9531–9532,16241,30850"
+            ]
+          }
+        ],
+        "observation": "Atlas search accepts syntactic chapter and verse pairs without edition bounds. The Bible reader checks loc, opens the book start and warns on a nonexistent address. Its own search checks loc before offering the hit.",
+        "fix": "Compile chapter lengths alongside the canon. Normalize positive decimal fields and check every candidate before emitting a hit. Apply the same normalization in Bible search. Retain the alert for invalid incoming URLs.",
+        "acceptance": [
+          "Replay verseQueries and check both names on the valid ambiguous case.",
+          "Keep tests/bible_browser.py:389–398 passing for the Tobit alias."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[1] · 1SA, 1KI, PSA, JOH",
+          "urls": []
+        },
+        "records": [
+          "1SA",
+          "1KI",
+          "PSA",
+          "JOH"
+        ],
+        "rank": 3
+      },
+      {
+        "id": "companion-route-alias",
+        "priority": "P2",
+        "severity": "ux-friction",
+        "title": "Disambiguate Saul and Paul",
+        "targets": [
+          {
+            "path": "data/bible/travels/acts.json",
+            "records": [
+              "2–6"
+            ]
+          },
+          {
+            "path": "data/bible/travels/kingdom.json",
+            "records": [
+              "81–84"
+            ]
+          },
+          {
+            "path": "tools/bible.js",
+            "records": [
+              "161–177"
+            ]
+          },
+          {
+            "path": "atlas/reader/search.js",
+            "records": [
+              "236–267"
+            ]
+          },
+          {
+            "path": "atlas/bible/travel.js",
+            "records": [
+              "77–89"
+            ]
+          }
+        ],
+        "observation": "Saul returns the Paul journey before the exact Saul journey. Journey hits retain source order and omit the matched alias. This is a ranking problem. The two records are distinct.",
+        "fix": "Within journey results rank exact display name, exact alias, then prefixes. Use matchedName to explain aliases and include the first reference. Keep all alternatives.",
+        "acceptance": [
+          "Saul first shows saul at 1SA 9:3 and still shows paul at ACT 22:3 with alias Saul.",
+          "Abram still offers abraham at GEN 11:31. Israel still offers exodus and jacob."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[4] · paul, saul, abraham, exodus, jacob",
+          "urls": []
+        },
+        "records": [
+          "paul",
+          "saul",
+          "abraham",
+          "exodus",
+          "jacob"
+        ],
+        "rank": 16
+      }
+    ],
+    "unification-opportunity": [
+      {
+        "id": "forms",
+        "priority": "P2",
+        "severity": "unification-opportunity",
+        "title": "Index appearances independently of card references",
+        "targets": [
+          {
+            "path": "data/odyssey-genealogy/geography.json",
+            "records": [
+              "athena",
+              "odysseus"
+            ]
+          },
+          {
+            "path": "data/broken-earth-genealogy/geography.json",
+            "records": [
+              "essun",
+              "syenite",
+              "damaya"
+            ]
+          }
+        ],
+        "observation": "536 forms inherit their references. Repeated disguises in a single book require several mentions.",
+        "fix": "Use scoped appearance indices and review the local source of each book window. Start with Mentor in II.",
+        "acceptance": [
+          "A filter can find both Mentor appearances around the Telemachus disguise without adding a journey to the human Mentor."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/genealogy/odyssey-appearances.json",
+          "locator": "Book II, assembly, shore, recruitment, departure. See form-windows inventory.",
+          "urls": [
+            "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02"
+          ]
+        },
+        "rank": 35
+      },
+      {
+        "id": "companion-psalm-return",
+        "priority": "P2",
+        "severity": "unification-opportunity",
+        "title": "Link back to the local Psalm",
+        "targets": [
+          {
+            "path": "studies/psalms/index.html",
+            "records": [
+              "151–183,218–246"
+            ]
+          },
+          {
+            "path": "data/bible/dra.txt",
+            "records": [
+              "16066–16241"
+            ]
+          },
+          {
+            "path": "atlas/reader/main.js",
+            "records": [
+              "8–45"
+            ]
+          },
+          {
+            "path": "studies/index.html",
+            "records": [
+              "359–407"
+            ]
+          },
+          {
+            "path": "atlas/bible/reader.js",
+            "records": [
+              "656–676"
+            ]
+          }
+        ],
+        "observation": "The study updates its passage anchor to BibleGateway on selection. The bundled text already contains all 176 matching excerpts.",
+        "fix": "Offer a local Read command in full builds. On the site open bible.html#PSA/118:43/Text for pane 43. For the single file relay the typed address through both iframe boundaries. Validate the sender against the active child and the verse against this edition at each hop. Preserve the original external source.",
+        "acceptance": [
+          "With network disabled in the standalone atlas, open pane 43, read the selected verse, return to the same pane, filter and focus.",
+          "For reverse navigation test verses 1, 43, 176 and a filter excluding the requested pane. Show the requested verse even when the previous filter excluded it."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[3] · psalms, PSA 118:1–176",
+          "urls": []
+        },
+        "records": [
+          "psalms",
+          "PSA 118:1–176"
+        ],
+        "rank": 36
+      },
+      {
+        "id": "crosswalk",
+        "priority": "P3",
+        "severity": "unification-opportunity",
+        "title": "Offer cross-work comparisons as returnable links",
+        "targets": [
+          {
+            "path": "data/bible/canon.json",
+            "records": [
+              "1KI",
+              "1CH"
+            ]
+          },
+          {
+            "path": "data/dune-timeline/geography.json",
+            "records": [
+              "leto2-ascends"
+            ],
+            "pointers": [
+              "/events/27"
+            ]
+          },
+          {
+            "path": "data/bible/dra.txt",
+            "records": [
+              "1KI 1:39",
+              "1CH 29:22"
+            ]
+          }
+        ],
+        "observation": "The two Bible accounts use different language for anointing. Thematic comparisons need a stable edition and an ordinal local to each account.",
+        "fix": "Retain the Douay name alongside the code. Open a comparison with both source keys and a saved origin. Never close equivalence over motif links.",
+        "acceptance": [
+          "Return to the original verse and restore the selected comparison. The 21 comparison links survive a title localization."
+        ],
+        "evidence": {
+          "level": "inferred",
+          "dossier": "research/unification/comparisons.json",
+          "locator": "Succession, 3 Kings 1:39 and 1 Paralipomenon 29:22",
+          "urls": [
+            "https://ebible.org/engDRA/1KI01.htm#V39",
+            "https://ebible.org/engDRA/1CH29.htm#V22"
+          ]
+        },
+        "rank": 40
+      },
+      {
+        "id": "companion-study-context",
+        "priority": "P3",
+        "severity": "unification-opportunity",
+        "title": "Preserve study context on return",
+        "targets": [
+          {
+            "path": "studies/index.html",
+            "records": [
+              "359–407"
+            ]
+          },
+          {
+            "path": "atlas/reader/main.js",
+            "records": [
+              "8–45"
+            ]
+          },
+          {
+            "path": "data/dune-timeline/geography.json",
+            "records": [
+              "517–532"
+            ]
+          },
+          {
+            "path": "data/moby-dick-timeline/geography.json",
+            "records": [
+              "237–243"
+            ]
+          }
+        ],
+        "observation": "The seven literary studies have locally selectable evidence and no shared destination handler. Existing atlas targets offer different levels of precision. 27 dated events cover 24 of 44 letters.",
+        "fix": "Use the studies crosswalk to offer selection-specific targets. Label context-only links, store return state and preserve competing readings.",
+        "acceptance": [
+          "Letter 41 offers three events, letter 3 offers no exact event.",
+          "The water study labels the duel as earlier. The whale study opens an era. The two Felisins remain separately addressable."
+        ],
+        "evidence": {
+          "level": "primary",
+          "dossier": "research/improvements/companions.json",
+          "locator": "issues[5] · names, loops, letters, water, voices, jade, whale",
+          "urls": []
+        },
+        "records": [
+          "names",
+          "loops",
+          "letters",
+          "water",
+          "voices",
+          "jade",
+          "whale"
+        ],
+        "rank": 41
+      }
+    ]
+  },
+  "collections": {
+    "middle-earth-timeline": {
+      "title": "The Lord of the Rings",
+      "timeline": "data/middle-earth-timeline/geography.json",
+      "otherSheets": [
+        "middle-earth",
+        "middle-earth-beleriand",
+        "middle-earth-genealogy"
+      ],
+      "sourceReview": "me-mirror",
+      "evidenceStudy": "research/chronology/order-parallel-books.json",
+      "firstSelectionFailure": [
+        "me-awakening",
+        "me-alqualonde"
+      ],
+      "affectedMarkers": 20,
+      "specificIssues": [],
+      "geographicAudit": [
+        "middle-earth",
+        "middle-earth-beleriand"
+      ]
+    },
+    "wheel-of-time-timeline": {
+      "title": "The Wheel of Time",
+      "timeline": "data/wheel-of-time-timeline/geography.json",
+      "otherSheets": [
+        "wheel-of-time",
+        "wheel-of-time-genealogy"
+      ],
+      "sourceReview": "wot-strike",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "wot-manetheren",
+        "wot-hawkwing"
+      ],
+      "affectedMarkers": 15,
+      "specificIssues": [
+        "scope"
+      ],
+      "geographicAudit": [
+        "wheel-of-time"
+      ]
+    },
+    "asoiaf-timeline": {
+      "title": "A Song of Ice and Fire",
+      "timeline": "data/asoiaf-timeline/geography.json",
+      "otherSheets": [
+        "asoiaf",
+        "asoiaf-genealogy"
+      ],
+      "sourceReview": "asoiaf-kingsmoot",
+      "evidenceStudy": "research/chronology/order-parallel-books.json",
+      "firstSelectionFailure": [
+        "asoiaf-dunk-meets-egg",
+        "asoiaf-dam"
+      ],
+      "affectedMarkers": 13,
+      "specificIssues": [
+        "scope"
+      ],
+      "geographicAudit": [
+        "asoiaf"
+      ]
+    },
+    "first-law-timeline": {
+      "title": "The First Law",
+      "timeline": "data/first-law-timeline/geography.json",
+      "otherSheets": [
+        "first-law",
+        "first-law-theaters",
+        "first-law-genealogy"
+      ],
+      "sourceReview": "fl-river",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "fl-high-places",
+        "fl-black-dow"
+      ],
+      "affectedMarkers": 13,
+      "specificIssues": [],
+      "geographicAudit": [
+        "first-law",
+        "first-law-theaters"
+      ]
+    },
+    "elderlings-timeline": {
+      "title": "The Realm of the Elderlings",
+      "timeline": "data/elderlings-timeline/geography.json",
+      "otherSheets": [
+        "elderlings",
+        "elderlings-genealogy"
+      ],
+      "sourceReview": "re-buckkeep-arrival",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "re-chade",
+        "re-nighteyes-bond"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [],
+      "geographicAudit": [
+        "elderlings"
+      ]
+    },
+    "earthsea-timeline": {
+      "title": "Earthsea",
+      "timeline": "data/earthsea-timeline/geography.json",
+      "otherSheets": [
+        "earthsea"
+      ],
+      "sourceReview": "es-irian",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "es-segoy",
+        "es-vedurnan"
+      ],
+      "affectedMarkers": 16,
+      "specificIssues": [
+        "mist",
+        "geo-ogion"
+      ],
+      "geographicAudit": [
+        "earthsea"
+      ]
+    },
+    "banished-timeline": {
+      "title": "The Faithful and the Fallen",
+      "timeline": "data/banished-timeline/geography.json",
+      "otherSheets": [
+        "banished"
+      ],
+      "sourceReview": "bn-evnis-oath",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "bn-evnis-oath",
+        "bn-fair"
+      ],
+      "affectedMarkers": 13,
+      "specificIssues": [
+        "evnis"
+      ],
+      "geographicAudit": [
+        "banished"
+      ]
+    },
+    "malazan-timeline": {
+      "title": "Malazan",
+      "timeline": "data/malazan-timeline/geography.json",
+      "otherSheets": [
+        "malazan",
+        "kharkanas",
+        "necromancers",
+        "malazan-genealogy"
+      ],
+      "sourceReview": "mal-sword",
+      "evidenceStudy": "research/chronology/order-annalists.json",
+      "firstSelectionFailure": [
+        "mal-arathan",
+        "mal-forge-darkness"
+      ],
+      "affectedMarkers": 43,
+      "specificIssues": [
+        "picker"
+      ],
+      "geographicAudit": [
+        "kharkanas",
+        "malazan",
+        "necromancers"
+      ]
+    },
+    "black-company-timeline": {
+      "title": "The Black Company",
+      "timeline": "data/black-company-timeline/geography.json",
+      "otherSheets": [
+        "black-company"
+      ],
+      "sourceReview": "bc-dejagore-trap",
+      "evidenceStudy": "research/chronology/order-annalists.json",
+      "firstSelectionFailure": [
+        "bc-bomanz-wakes",
+        "bc-beryl-contract"
+      ],
+      "affectedMarkers": 7,
+      "specificIssues": [
+        "voroshk",
+        "hsien"
+      ],
+      "geographicAudit": [
+        "black-company"
+      ]
+    },
+    "second-apocalypse-timeline": {
+      "title": "The Second Apocalypse",
+      "timeline": "data/second-apocalypse-timeline/geography.json",
+      "otherSheets": [
+        "second-apocalypse",
+        "second-apocalypse-genealogy"
+      ],
+      "sourceReview": "sa-sauglish-fall",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "sa-arkfall",
+        "sa-womb-plague"
+      ],
+      "affectedMarkers": 36,
+      "specificIssues": [
+        "ruler"
+      ],
+      "geographicAudit": [
+        "second-apocalypse"
+      ]
+    },
+    "covenant-timeline": {
+      "title": "The Chronicles of Thomas Covenant",
+      "timeline": "data/covenant-timeline/geography.json",
+      "otherSheets": [
+        "covenant"
+      ],
+      "sourceReview": "tc-earth-call",
+      "evidenceStudy": "research/chronology/dual-realms.json",
+      "firstSelectionFailure": [
+        "tc-berek-staff",
+        "tc-earthblood"
+      ],
+      "affectedMarkers": 39,
+      "specificIssues": [],
+      "geographicAudit": [
+        "covenant"
+      ]
+    },
+    "elric-timeline": {
+      "title": "The Elric Saga",
+      "timeline": "data/elric-timeline/geography.json",
+      "otherSheets": [
+        "elric"
+      ],
+      "sourceReview": "el-yyrkoon-coup",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "el-ship",
+        "el-four-who-are-one"
+      ],
+      "affectedMarkers": 21,
+      "specificIssues": [],
+      "geographicAudit": [
+        "elric"
+      ]
+    },
+    "empire-of-salt-timeline": {
+      "title": "Empire of Salt",
+      "timeline": "data/empire-of-salt-timeline/geography.json",
+      "otherSheets": [
+        "empire-of-salt",
+        "empire-of-salt-darien"
+      ],
+      "sourceReview": "es-elias",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "es-legion",
+        "es-daughters"
+      ],
+      "affectedMarkers": 2,
+      "specificIssues": [],
+      "geographicAudit": [
+        "empire-of-salt",
+        "empire-of-salt-darien"
+      ]
+    },
+    "green-bone-timeline": {
+      "title": "The Green Bone Saga",
+      "timeline": "data/green-bone-timeline/geography.json",
+      "otherSheets": [
+        "green-bone-janloon",
+        "green-bone",
+        "green-bone-genealogy"
+      ],
+      "sourceReview": "gb-lan-ambushed",
+      "evidenceStudy": "research/chronology/order-other-fantasy.json",
+      "firstSelectionFailure": [
+        "gb-jade",
+        "gb-hilo-pillar"
+      ],
+      "affectedMarkers": 5,
+      "specificIssues": [],
+      "geographicAudit": [
+        "green-bone",
+        "green-bone-janloon"
+      ]
+    },
+    "wizard-knight-timeline": {
+      "title": "The Wizard Knight",
+      "timeline": "data/wizard-knight-timeline/geography.json",
+      "otherSheets": [
+        "wizard-knight-worlds",
+        "wizard-knight-mythgarthr"
+      ],
+      "sourceReview": "wk-minnesota",
+      "evidenceStudy": "research/chronology/dual-histories.json",
+      "firstSelectionFailure": [
+        "wk-eterne-pledge",
+        "wk-sir-ravd"
+      ],
+      "affectedMarkers": 11,
+      "specificIssues": [
+        "wizard-labels"
+      ],
+      "geographicAudit": [
+        "wizard-knight-mythgarthr",
+        "wizard-knight-worlds"
+      ]
+    },
+    "sorcerers-house-timeline": {
+      "title": "The Sorcerer's House",
+      "timeline": "data/sorcerers-house-timeline/geography.json",
+      "otherSheets": [
+        "sorcerers-house"
+      ],
+      "sourceReview": "sh-arrival",
+      "evidenceStudy": "research/chronology/order-late-reports.json",
+      "firstSelectionFailure": [
+        "sh-ieuan",
+        "sh-triannulus"
+      ],
+      "affectedMarkers": 7,
+      "specificIssues": [
+        "registry"
+      ],
+      "geographicAudit": [
+        "sorcerers-house"
+      ]
+    },
+    "gormenghast-timeline": {
+      "title": "Gormenghast",
+      "timeline": "data/gormenghast-timeline/geography.json",
+      "otherSheets": [
+        "gormenghast",
+        "gormenghast-outer"
+      ],
+      "sourceReview": "gh-birth",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "gh-kitchens",
+        "gh-attic"
+      ],
+      "affectedMarkers": 16,
+      "specificIssues": [
+        "geo-earling",
+        "geo-carvers"
+      ],
+      "geographicAudit": [
+        "gormenghast",
+        "gormenghast-outer"
+      ]
+    },
+    "babel-timeline": {
+      "title": "The Books of Babel",
+      "timeline": "data/babel-timeline/geography.json",
+      "otherSheets": [
+        "babel"
+      ],
+      "sourceReview": "bab-market",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "bab-pelphia-secret",
+        "bab-pell"
+      ],
+      "affectedMarkers": 2,
+      "specificIssues": [],
+      "geographicAudit": [
+        "babel"
+      ]
+    },
+    "piranesi-timeline": {
+      "title": "Piranesi",
+      "timeline": "data/piranesi-timeline/geography.json",
+      "otherSheets": [
+        "piranesi"
+      ],
+      "sourceReview": "pir-ancient",
+      "evidenceStudy": "research/chronology/clock-piranesi.json",
+      "firstSelectionFailure": [
+        "pir-perugia",
+        "pir-ritter"
+      ],
+      "affectedMarkers": 9,
+      "specificIssues": [
+        "geo-piranesi"
+      ],
+      "geographicAudit": [
+        "piranesi"
+      ]
+    },
+    "bas-lag-timeline": {
+      "title": "The Bas-Lag Trilogy",
+      "timeline": "data/bas-lag-timeline/geography.json",
+      "otherSheets": [
+        "bas-lag-new-crobuzon",
+        "bas-lag"
+      ],
+      "sourceReview": "bl-terpsichoria",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "bl-suroch",
+        "bl-report"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [],
+      "geographicAudit": [
+        "bas-lag",
+        "bas-lag-new-crobuzon"
+      ]
+    },
+    "little-big-timeline": {
+      "title": "Little, Big",
+      "timeline": "data/little-big-timeline/geography.json",
+      "otherSheets": [
+        "little-big",
+        "little-big-genealogy"
+      ],
+      "sourceReview": "lb-lilac-stolen",
+      "evidenceStudy": "research/chronology/order-frames.json",
+      "firstSelectionFailure": [
+        "lb-first-sight",
+        "lb-smoky-walk"
+      ],
+      "affectedMarkers": 10,
+      "specificIssues": [],
+      "geographicAudit": [
+        "little-big"
+      ]
+    },
+    "aegypt-timeline": {
+      "title": "The Ægypt Cycle",
+      "timeline": "data/aegypt-timeline/geography.json",
+      "otherSheets": [
+        "aegypt"
+      ],
+      "sourceReview": "ae-continental-flight",
+      "evidenceStudy": "research/chronology/dual-histories.json",
+      "firstSelectionFailure": [
+        "ae-trebon",
+        "ae-gold"
+      ],
+      "affectedMarkers": 12,
+      "specificIssues": [
+        "bus",
+        "diary",
+        "registry"
+      ],
+      "geographicAudit": [
+        "aegypt"
+      ]
+    },
+    "between-two-fires-timeline": {
+      "title": "Between Two Fires",
+      "timeline": "data/between-two-fires-timeline/geography.json",
+      "otherSheets": [
+        "between-two-fires"
+      ],
+      "sourceReview": "btf-normandy-rescue",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "btf-normandy-rescue",
+        "btf-grave"
+      ],
+      "affectedMarkers": 11,
+      "specificIssues": [],
+      "geographicAudit": [
+        "between-two-fires"
+      ]
+    },
+    "coldfire-timeline": {
+      "title": "The Coldfire Trilogy",
+      "timeline": "data/coldfire-timeline/geography.json",
+      "otherSheets": [
+        "coldfire"
+      ],
+      "sourceReview": "cf-seedship-awake",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "cf-seedship-awake",
+        "cf-halos"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [],
+      "geographicAudit": [
+        "coldfire"
+      ]
+    },
+    "dying-earth-timeline": {
+      "title": "The Dying Earth",
+      "timeline": "data/dying-earth-timeline/geography.json",
+      "otherSheets": [
+        "dying-earth"
+      ],
+      "sourceReview": "de-botched-spell",
+      "evidenceStudy": "research/chronology/scene-anchors.json",
+      "firstSelectionFailure": [
+        "de-witch-war",
+        "de-old-romarth-trip"
+      ],
+      "affectedMarkers": 18,
+      "specificIssues": [],
+      "geographicAudit": [
+        "dying-earth"
+      ]
+    },
+    "solar-cycle-timeline": {
+      "title": "The Solar Cycle",
+      "timeline": "data/solar-cycle-timeline/geography.json",
+      "otherSheets": [
+        "urth",
+        "solar-whorl",
+        "solar-blue-green",
+        "solar-cycle-genealogy"
+      ],
+      "sourceReview": "sc-necropolis",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "sc-conciliator",
+        "sc-prison"
+      ],
+      "affectedMarkers": 33,
+      "specificIssues": [
+        "accounts"
+      ],
+      "geographicAudit": [
+        "solar-blue-green",
+        "solar-whorl",
+        "urth"
+      ]
+    },
+    "sun-eater-timeline": {
+      "title": "The Sun Eater",
+      "timeline": "data/sun-eater-timeline/geography.json",
+      "otherSheets": [
+        "sun-eater",
+        "sun-eater-emesh",
+        "sun-eater-worlds"
+      ],
+      "sourceReview": "hadrian-born-delos",
+      "evidenceStudy": "research/chronology/dual-hadrian.json",
+      "firstSelectionFailure": [
+        "hadrian-born-delos",
+        "escape-delos-fugue"
+      ],
+      "affectedMarkers": 13,
+      "specificIssues": [
+        "port"
+      ],
+      "geographicAudit": [
+        "sun-eater",
+        "sun-eater-emesh",
+        "sun-eater-worlds"
+      ]
+    },
+    "broken-earth-timeline": {
+      "title": "The Broken Earth",
+      "timeline": "data/broken-earth-timeline/geography.json",
+      "otherSheets": [
+        "broken-earth",
+        "broken-earth-genealogy"
+      ],
+      "sourceReview": "be-palela-taken",
+      "evidenceStudy": "research/chronology/order-frames.json",
+      "firstSelectionFailure": [
+        "be-rifting-day",
+        "be-tirimo-tragedy"
+      ],
+      "affectedMarkers": 10,
+      "specificIssues": [
+        "harbor",
+        "forms"
+      ],
+      "geographicAudit": [
+        "broken-earth"
+      ]
+    },
+    "dune-timeline": {
+      "title": "Dune",
+      "timeline": "data/dune-timeline/geography.json",
+      "otherSheets": [
+        "dune-arrakis",
+        "dune-imperium",
+        "dune-genealogy"
+      ],
+      "sourceReview": "paul-born",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "bg-program-begins",
+        "gom-jabbar"
+      ],
+      "affectedMarkers": 20,
+      "specificIssues": [
+        "crosswalk",
+        "companion-study-context"
+      ],
+      "geographicAudit": [
+        "dune-arrakis",
+        "dune-imperium"
+      ]
+    },
+    "foundation-timeline": {
+      "title": "Foundation",
+      "timeline": "data/foundation-timeline/geography.json",
+      "otherSheets": [
+        "foundation",
+        "foundation-trantor"
+      ],
+      "sourceReview": "seldon-trial",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "dahl-wye-breakthrough",
+        "joranum-conspiracy"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [
+        "era-offset"
+      ],
+      "geographicAudit": [
+        "foundation",
+        "foundation-trantor"
+      ]
+    },
+    "hyperion-timeline": {
+      "title": "Hyperion Cantos",
+      "timeline": "data/hyperion-timeline/geography.json",
+      "otherSheets": [
+        "hyperion-web",
+        "hyperion",
+        "hyperion-genealogy"
+      ],
+      "sourceReview": "rachel-merlin-sickness",
+      "evidenceStudy": "research/chronology/dual-delay.json",
+      "firstSelectionFailure": [
+        "consul-confession",
+        "consul-warns-gladstone"
+      ],
+      "affectedMarkers": 8,
+      "specificIssues": [],
+      "geographicAudit": [
+        "hyperion",
+        "hyperion-web"
+      ]
+    },
+    "three-body-timeline": {
+      "title": "Remembrance of Earth's Past",
+      "timeline": "data/three-body-timeline/geography.json",
+      "otherSheets": [
+        "three-body-sol",
+        "three-body-galaxy"
+      ],
+      "sourceReview": "4d-ring-gravity-broadcast",
+      "evidenceStudy": "research/chronology/dual-galaxy.json",
+      "firstSelectionFailure": [
+        "ye-zhetai-murder",
+        "red-coast-transmission"
+      ],
+      "affectedMarkers": 16,
+      "specificIssues": [],
+      "geographicAudit": [
+        "three-body-galaxy",
+        "three-body-sol"
+      ]
+    },
+    "expanse-timeline": {
+      "title": "The Expanse",
+      "timeline": "data/expanse-timeline/geography.json",
+      "otherSheets": [
+        "expanse",
+        "expanse-rings"
+      ],
+      "sourceReview": "julie-scorpuli",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "eros-hotel",
+        "eros-incident-venus"
+      ],
+      "affectedMarkers": 10,
+      "specificIssues": [
+        "mei",
+        "geo-drummer"
+      ],
+      "geographicAudit": [
+        "expanse",
+        "expanse-rings"
+      ]
+    },
+    "firefall-timeline": {
+      "title": "Firefall",
+      "timeline": "data/firefall-timeline/geography.json",
+      "otherSheets": [
+        "firefall"
+      ],
+      "sourceReview": "jim-call",
+      "evidenceStudy": "research/chronology/dual-delay.json",
+      "firstSelectionFailure": [
+        "vampire-extinction-pleistocene",
+        "vampires-resurrected"
+      ],
+      "affectedMarkers": 3,
+      "specificIssues": [],
+      "geographicAudit": [
+        "firefall"
+      ]
+    },
+    "rifters-timeline": {
+      "title": "The Rifters Trilogy",
+      "timeline": "data/rifters-timeline/geography.json",
+      "otherSheets": [
+        "rifters-abyss",
+        "rifters"
+      ],
+      "sourceReview": "beebe-nuclear-strike",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "scanlon",
+        "quarantine"
+      ],
+      "affectedMarkers": 6,
+      "specificIssues": [],
+      "geographicAudit": [
+        "rifters",
+        "rifters-abyss"
+      ]
+    },
+    "red-rising-timeline": {
+      "title": "Red Rising",
+      "timeline": "data/red-rising-timeline/geography.json",
+      "otherSheets": [
+        "red-rising",
+        "red-rising-mars",
+        "red-rising-mercury",
+        "red-rising-genealogy"
+      ],
+      "sourceReview": "laurel",
+      "evidenceStudy": "research/chronology/dual-eras.json",
+      "firstSelectionFailure": [
+        "eo-hanged-carving",
+        "academy"
+      ],
+      "affectedMarkers": 5,
+      "specificIssues": [],
+      "geographicAudit": [
+        "red-rising",
+        "red-rising-mars",
+        "red-rising-mercury"
+      ]
+    },
+    "dark-timeline": {
+      "title": "Dark",
+      "timeline": "data/dark-timeline/geography.json",
+      "otherSheets": [
+        "dark-winden",
+        "dark-genealogy"
+      ],
+      "sourceReview": "dk-a1888-arrive",
+      "evidenceStudy": "research/chronology/clock-dark.json",
+      "firstSelectionFailure": [
+        "dk-a1888-arrive",
+        "dk-a1888-orb"
+      ],
+      "affectedMarkers": 37,
+      "specificIssues": [
+        "dark-years",
+        "ruler",
+        "accounts"
+      ],
+      "geographicAudit": [
+        "dark-winden"
+      ]
+    },
+    "odyssey-timeline": {
+      "title": "The Odyssey",
+      "timeline": "data/odyssey-timeline/geography.json",
+      "otherSheets": [
+        "odyssey",
+        "odyssey-genealogy"
+      ],
+      "sourceReview": "od-arete",
+      "evidenceStudy": "research/chronology/order-odyssey.json",
+      "firstSelectionFailure": [
+        "od-cicones-lotus",
+        "od-polyphemus"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [
+        "geo-eumaeus",
+        "geo-nestor",
+        "geo-menelaus",
+        "forms"
+      ],
+      "geographicAudit": [
+        "odyssey"
+      ]
+    },
+    "divine-comedy-timeline": {
+      "title": "The Divine Comedy",
+      "timeline": "data/divine-comedy-timeline/geography.json",
+      "otherSheets": [
+        "divine-comedy"
+      ],
+      "sourceReview": "dc-purg-dawn",
+      "evidenceStudy": "research/chronology/clock-dante.json",
+      "firstSelectionFailure": [
+        "dc-lucifer-fall",
+        "dc-crucifixion"
+      ],
+      "affectedMarkers": 19,
+      "specificIssues": [],
+      "geographicAudit": [
+        "divine-comedy"
+      ]
+    },
+    "journey-to-the-west-timeline": {
+      "title": "Journey to the West",
+      "timeline": "data/journey-to-the-west-timeline/geography.json",
+      "otherSheets": [
+        "journey-to-the-west"
+      ],
+      "sourceReview": "stables",
+      "evidenceStudy": "research/chronology/dual-realms.json",
+      "firstSelectionFailure": [
+        "jttw-stone-birth",
+        "jttw-staff-hell"
+      ],
+      "affectedMarkers": 27,
+      "specificIssues": [],
+      "geographicAudit": [
+        "journey-to-the-west"
+      ]
+    },
+    "moby-dick-timeline": {
+      "title": "Moby-Dick",
+      "timeline": "data/moby-dick-timeline/geography.json",
+      "otherSheets": [
+        "moby-dick"
+      ],
+      "sourceReview": "radney",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "md-spouter-inn",
+        "packet"
+      ],
+      "affectedMarkers": 16,
+      "specificIssues": [
+        "geo-st-helena",
+        "geo-queequeg",
+        "geo-albatross",
+        "companion-study-context"
+      ],
+      "geographicAudit": [
+        "moby-dick"
+      ]
+    },
+    "ulysses-timeline": {
+      "title": "Ulysses",
+      "timeline": "data/ulysses-timeline/geography.json",
+      "otherSheets": [
+        "ulysses"
+      ],
+      "sourceReview": "ul-ep1",
+      "evidenceStudy": "research/chronology/clock-ulysses.json",
+      "firstSelectionFailure": [
+        "ul-rudolph",
+        "ul-rudy"
+      ],
+      "affectedMarkers": 22,
+      "specificIssues": [],
+      "geographicAudit": [
+        "ulysses"
+      ]
+    },
+    "mrs-dalloway-timeline": {
+      "title": "Mrs Dalloway",
+      "timeline": "data/mrs-dalloway-timeline/geography.json",
+      "otherSheets": [
+        "mrs-dalloway"
+      ],
+      "sourceReview": "mdal-fountain",
+      "evidenceStudy": "research/chronology/clock-dalloway.json",
+      "firstSelectionFailure": [
+        "mdal-bourton-kiss",
+        "mdal-influenza"
+      ],
+      "affectedMarkers": 10,
+      "specificIssues": [
+        "geo-roses",
+        "woolf"
+      ],
+      "geographicAudit": [
+        "mrs-dalloway"
+      ]
+    },
+    "zafon-timeline": {
+      "title": "The Cemetery of Forgotten Books",
+      "timeline": "data/zafon-timeline/geography.json",
+      "otherSheets": [
+        "zafon",
+        "zafon-genealogy"
+      ],
+      "sourceReview": "zf-martin-voz",
+      "evidenceStudy": "research/chronology/order-frames.json",
+      "firstSelectionFailure": [
+        "zf-corelli-pact",
+        "zf-assistant"
+      ],
+      "affectedMarkers": 10,
+      "specificIssues": [],
+      "geographicAudit": [
+        "zafon"
+      ]
+    },
+    "pirate-freedom-timeline": {
+      "title": "Pirate Freedom",
+      "timeline": "data/pirate-freedom-timeline/geography.json",
+      "otherSheets": [
+        "pirate-freedom"
+      ],
+      "sourceReview": "pf-nj-cuba",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "pf-gate-slip",
+        "pf-santa-charita"
+      ],
+      "affectedMarkers": 9,
+      "specificIssues": [],
+      "geographicAudit": [
+        "pirate-freedom"
+      ]
+    },
+    "blood-meridian-timeline": {
+      "title": "Blood Meridian",
+      "timeline": "data/blood-meridian-timeline/geography.json",
+      "otherSheets": [
+        "blood-meridian"
+      ],
+      "sourceReview": "bm-leonids",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "bm-malpais",
+        "bm-revival"
+      ],
+      "affectedMarkers": 11,
+      "specificIssues": [],
+      "geographicAudit": [
+        "blood-meridian"
+      ]
+    },
+    "border-trilogy-timeline": {
+      "title": "The Border Trilogy",
+      "timeline": "data/border-trilogy-timeline/geography.json",
+      "otherSheets": [
+        "border-trilogy"
+      ],
+      "sourceReview": "bt-grandfather-dies",
+      "evidenceStudy": "research/chronology/order-late-reports.json",
+      "firstSelectionFailure": [
+        "bt-storm",
+        "bt-split"
+      ],
+      "affectedMarkers": 18,
+      "specificIssues": [],
+      "geographicAudit": [
+        "border-trilogy"
+      ]
+    },
+    "suttree-timeline": {
+      "title": "Suttree",
+      "timeline": "data/suttree-timeline/geography.json",
+      "otherSheets": [
+        "suttree"
+      ],
+      "sourceReview": "sut-stillborn",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "sut-bridge-suicide",
+        "sut-drinking"
+      ],
+      "affectedMarkers": 7,
+      "specificIssues": [
+        "twin"
+      ],
+      "geographicAudit": [
+        "suttree"
+      ]
+    },
+    "outer-dark-timeline": {
+      "title": "Outer Dark",
+      "timeline": "data/outer-dark-timeline/geography.json",
+      "otherSheets": [
+        "outer-dark"
+      ],
+      "sourceReview": "od-eclipse",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "od-blind-man",
+        "od-dead-swamp"
+      ],
+      "affectedMarkers": 1,
+      "specificIssues": [],
+      "geographicAudit": [
+        "outer-dark"
+      ]
+    },
+    "gravitys-rainbow-timeline": {
+      "title": "Gravity's Rainbow",
+      "timeline": "data/gravitys-rainbow-timeline/geography.json",
+      "otherSheets": [
+        "gravitys-rainbow"
+      ],
+      "sourceReview": "gr-banana-breakfast",
+      "evidenceStudy": "research/chronology/clock-pynchon.json",
+      "firstSelectionFailure": [
+        "gr-alpdrucken",
+        "gr-leni"
+      ],
+      "affectedMarkers": 14,
+      "specificIssues": [
+        "cobbles"
+      ],
+      "geographicAudit": [
+        "gravitys-rainbow"
+      ]
+    },
+    "mason-dixon-timeline": {
+      "title": "Mason & Dixon",
+      "timeline": "data/mason-dixon-timeline/geography.json",
+      "otherSheets": [
+        "mason-dixon"
+      ],
+      "sourceReview": "md-eleven-days",
+      "evidenceStudy": "research/chronology/clock-pynchon.json",
+      "firstSelectionFailure": [
+        "md-eleven-days",
+        "md-lost-eleven-detour"
+      ],
+      "affectedMarkers": 6,
+      "specificIssues": [],
+      "geographicAudit": [
+        "mason-dixon"
+      ]
+    },
+    "vineland-timeline": {
+      "title": "Vineland",
+      "timeline": "data/vineland-timeline/geography.json",
+      "otherSheets": [
+        "vineland",
+        "vineland-genealogy"
+      ],
+      "sourceReview": "vl-cucumber-jump",
+      "evidenceStudy": "research/chronology/clock-america.json",
+      "firstSelectionFailure": [
+        "vl-24fps-founded",
+        "vl-vond-seduction"
+      ],
+      "affectedMarkers": 7,
+      "specificIssues": [],
+      "geographicAudit": [
+        "vineland"
+      ]
+    },
+    "inherent-vice-timeline": {
+      "title": "Inherent Vice",
+      "timeline": "data/inherent-vice-timeline/geography.json",
+      "otherSheets": [
+        "inherent-vice"
+      ],
+      "sourceReview": "iv-indelicato-1969",
+      "evidenceStudy": "research/chronology/order-late-reports.json",
+      "firstSelectionFailure": [
+        "iv-shasta-visits",
+        "iv-chick-planet"
+      ],
+      "affectedMarkers": 9,
+      "specificIssues": [],
+      "geographicAudit": [
+        "inherent-vice"
+      ]
+    }
+  }
+}
