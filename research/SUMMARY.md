@@ -20,3 +20,11 @@ Correct the chapter sequence in The Fifth Season first. Test it alongside repeat
 * [Ulysses | Repeated moments in Dublin](chronology/clock-ulysses.md) · [data](chronology/clock-ulysses.json) — Conmee’s watch, M’Coy’s lower bound and the procession identify three different kinds of evidence. Treat each interpolated passage as a reading position before deciding whether it revisits an event.
 * [Mrs Dalloway | Which clock sounded?](chronology/clock-dalloway.md) · [data](chronology/clock-dalloway.json) — The strongest overlooked calibration is a two-minute lag between two clocks. Keep the measured lag even when the precise hour is reconstructed.
 * [Who wears the face in the Odyssey?](genealogy/odyssey-appearances.md) · [data](genealogy/odyssey-appearances.json) — 24 appearances attach a form to a scene. Athena changes into Telemachus between two appearances as Mentor in Book II. A single start and end per form would hide the interruption.
+
+### Distinguish local skies, lived ages and transmission delays
+
+Give the second dial a named quantity and observer. The checks cover Dante’s antipodes, Hadrian’s changing recollection, Rachel’s age and the time required for a reply to Theseus. Each benchmark constrains a particular interval.
+
+* [Dante | Four horizons, one turning point](chronology/clock-dante.md) · [data](chronology/clock-dante.json) — At mountain dawn the Jerusalem dial reads evening. At the wall of fire the relation reverses. These two tests work under either proposed starting date.
+* [Hadrian’s age at waking and in exile](chronology/dual-hadrian.md) · [data](chronology/dual-hadrian.json) — The Pharaoh date resolves to a month. The exact fractions concern one remembered interval. Two later reports on Jadd provide checks on lived age without supplying an ISD date.
+* [How old is the news, how old is the traveler?](chronology/dual-delay.md) · [data](chronology/dual-delay.json) — Blindsight gives independent one-way and feedback estimates. Hyperion gives a planned career cost, a ship’s remaining journey and a child’s decreasing age. The same time readout would answer a different question in each scene.

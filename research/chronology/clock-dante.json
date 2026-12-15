@@ -1,0 +1,344 @@
+{
+  "title": "Dante | Four horizons, one turning point",
+  "summary": "At mountain dawn the Jerusalem dial reads evening. At the wall of fire the relation reverses. These two tests work under either proposed starting date.",
+  "targets": [
+    "divine-comedy-timeline"
+  ],
+  "confidence": "high for phase relations, conditional for hours and dates",
+  "observations": [
+    {
+      "event": "dc-malebolge-7am",
+      "locator": "Inferno XXI · 112–114",
+      "note": "Malacoda gives the anniversary as yesterday, five hours later by the clock.",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "years": 1266,
+      "anniversaryOffsetHours": -19
+    },
+    {
+      "event": "dc-cocytus-lucifer",
+      "locator": "Inferno XXXIV · 68–69",
+      "note": "Virgil announces approaching night.",
+      "refs": [
+        1
+      ],
+      "evidence": "primary"
+    },
+    {
+      "event": "dc-antipodal-flip",
+      "locator": "Inferno XXXIV · 94–96, 103–118",
+      "note": "Middle terce after the turn. Virgil opposes morning here to evening there.",
+      "refs": [
+        1
+      ],
+      "evidence": "primary",
+      "local": "morning",
+      "opposite": "evening"
+    },
+    {
+      "event": "dc-purg-dawn",
+      "locator": "Purgatorio II · 1–9",
+      "note": "Dawn on the mountain when the sun touches the horizon relative to Jerusalem. Night rises at the Ganges.",
+      "refs": [
+        2
+      ],
+      "evidence": "primary",
+      "local": "dawn"
+    },
+    {
+      "event": "dc-ante-purgatory",
+      "locator": "Purgatorio IV · 13–18",
+      "note": "Fifty degrees have escaped Dante’s notice. Keep the angular report without forcing an elapsed climb time.",
+      "refs": [
+        3
+      ],
+      "evidence": "primary",
+      "solarDegrees": 50
+    },
+    {
+      "event": "dc-ante-purgatory",
+      "locator": "Purgatorio IV · 67–75",
+      "note": "Zion and the mountain have a common horizon and opposed hemispheres.",
+      "refs": [
+        3
+      ],
+      "evidence": "primary"
+    },
+    {
+      "event": "dc-ante-purgatory",
+      "locator": "Purgatorio IV · 136–139",
+      "note": "The sun reaches the meridian. Night reaches Morocco.",
+      "refs": [
+        3
+      ],
+      "evidence": "primary",
+      "local": "noon"
+    },
+    {
+      "event": "dc-valley",
+      "locator": "Purgatorio VII · 43–60",
+      "note": "Sordello rules out ascent at night and allows descent or movement around the slope.",
+      "refs": [
+        4
+      ],
+      "evidence": "primary",
+      "nightAscent": false
+    },
+    {
+      "event": "dc-lucia-gate",
+      "locator": "Purgatorio IX · 43–57",
+      "note": "Virgil reports Lucia’s arrival at dawn only after Dante wakes to the sun more than two hours high.",
+      "refs": [
+        5
+      ],
+      "evidence": "primary",
+      "wakeHoursAfterSunriseExclusiveLowerBound": 2
+    },
+    {
+      "event": "dc-sloth",
+      "locator": "Purgatorio XVII · 7–9, 70–72",
+      "note": "The fading sun marks the approach of night.",
+      "refs": [
+        6
+      ],
+      "evidence": "primary",
+      "local": "dusk"
+    },
+    {
+      "event": "dc-siren",
+      "locator": "Purgatorio XIX · 1–7, 37–39",
+      "note": "The dream precedes daybreak. The sun is behind them when they resume walking.",
+      "refs": [
+        7
+      ],
+      "evidence": "primary"
+    },
+    {
+      "event": "dc-wall-of-fire",
+      "locator": "Purgatorio XXVII · 1–6",
+      "note": "The sun rises where the Crucifixion took place as day ends here and the Ganges reaches noon.",
+      "refs": [
+        8
+      ],
+      "evidence": "primary",
+      "local": "sunset",
+      "opposite": "sunrise"
+    },
+    {
+      "event": "dc-leah",
+      "locator": "Purgatorio XXVII · 91–108",
+      "note": "The narrator qualifies his estimate for the dream of Leah.",
+      "refs": [
+        8
+      ],
+      "evidence": "primary"
+    },
+    {
+      "event": "dc-waters",
+      "locator": "Purgatorio XXXIII · 103–108",
+      "note": "The sun holds the meridian before the closing scene.",
+      "refs": [
+        9
+      ],
+      "evidence": "primary",
+      "local": "noon"
+    },
+    {
+      "event": "dc-para-lower",
+      "locator": "Paradiso I · 43–48",
+      "note": "The contrast between two hemispheres persists as Beatrice turns to the sun. Do not derive durations for subsequent spheres.",
+      "refs": [
+        10
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "model": {
+    "unit": "hours on an idealized 24-hour solar dial, modulo one day",
+    "evidence": "inferred",
+    "refs": [
+      1,
+      2,
+      3,
+      8,
+      12
+    ],
+    "offsetsFromMountain": {
+      "mountain": 0,
+      "Jerusalem": 12,
+      "Ganges": 18,
+      "Cadiz": 6
+    },
+    "examples": [
+      {
+        "event": "dc-purg-dawn",
+        "mountain": 6,
+        "Jerusalem": 18,
+        "Ganges": 0,
+        "Cadiz": 12,
+        "refs": [
+          2,
+          12
+        ],
+        "evidence": "secondary"
+      },
+      {
+        "event": "dc-ante-purgatory",
+        "mountain": 12,
+        "Jerusalem": 0,
+        "Ganges": 6,
+        "Cadiz": 18,
+        "refs": [
+          2,
+          3
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "event": "dc-wall-of-fire",
+        "mountain": 18,
+        "Jerusalem": 6,
+        "Ganges": 12,
+        "Cadiz": 0,
+        "refs": [
+          2,
+          8
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "event": "dc-antipodal-flip",
+        "mountain": 7.5,
+        "Jerusalem": 19.5,
+        "Ganges": 1.5,
+        "Cadiz": 13.5,
+        "refs": [
+          1,
+          3
+        ],
+        "evidence": "inferred",
+        "assumption": "Read middle terce halfway between ideal sunrise at six and nine. This is the reported position after the turn."
+      }
+    ],
+    "invariants": [
+      "Every pair of opposite dials differs by 12 modulo 24.",
+      "The turn changes the active reference longitude. Do not add or subtract twelve hours from elapsed journey time.",
+      "Supply the date separately. Daily phase does not specify the relevant midnight.",
+      "Stop automatic hour projection on the transition to Paradiso."
+    ]
+  },
+  "calendar": [
+    {
+      "evidence": "secondary",
+      "refs": [
+        0,
+        11
+      ],
+      "event": "dc-malebolge-7am",
+      "locator": "Inferno XXI.112–114, Princeton commentary",
+      "note": "Assuming the anniversary at noon, five hours earlier on the dial gives 07:00 the following day."
+    },
+    {
+      "evidence": "disputed",
+      "refs": [
+        0,
+        2,
+        11
+      ],
+      "event": "dc-dark-wood",
+      "locator": "Inferno XXI.112–114 and Easter sequence interpreted by the Princeton commentary",
+      "fridayCandidates": [
+        "1300-03-25",
+        "1300-04-08"
+      ],
+      "note": "These date the Friday used for orientation. The atlas uses the second sequence and starts with the preceding night. Do not transfer the historical Good Friday claim to March."
+    }
+  ],
+  "wave": 1,
+  "track": "chronology",
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXI",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Inferno XXI"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Inferno XXXIV"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.II",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio II"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.IV",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio IV"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.VII",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio VII"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.IX",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio IX"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XVII",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio XVII"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XIX",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio XIX"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XXVII",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio XXVII"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XXXIII",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Purgatorio XXXIII"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1003/1003-h/1003-h.htm#CantoIII.I",
+      "type": "primary",
+      "label": "Dante, Commedia, H. W. Longfellow translation, Project Gutenberg, Paradiso I"
+    },
+    {
+      "url": "https://dante.princeton.edu/cgi-bin/dante/DispCommentByTitOrId.pl?EDIT=1&INP_ID=241964",
+      "type": "research",
+      "label": "Princeton Dante Project, commentary on Inferno XXI.112–114"
+    },
+    {
+      "url": "https://dante.princeton.edu/cgi-bin/dante/DispCommentByTitOrId.pl?INP_ID=246534&SMALL=0",
+      "type": "research",
+      "label": "Princeton Dante Project, commentary on Purgatorio II.1–9"
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXI",
+    "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.XXXIV",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.II",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.IV",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.VII",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.IX",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XVII",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XIX",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XXVII",
+    "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm#CantoII.XXXIII",
+    "https://www.gutenberg.org/files/1003/1003-h/1003-h.htm#CantoIII.I",
+    "https://dante.princeton.edu/cgi-bin/dante/DispCommentByTitOrId.pl?EDIT=1&INP_ID=241964",
+    "https://dante.princeton.edu/cgi-bin/dante/DispCommentByTitOrId.pl?INP_ID=246534&SMALL=0"
+  ],
+  "refsScope": "Zero-based into this dossier’s sources. Resolve by URL against each target geography.sources before import. Proposed joins are research annotations, not engine link kinds."
+}

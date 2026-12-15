@@ -1,0 +1,299 @@
+{
+  "title": "Hadrian’s age at waking and in exile",
+  "targets": [
+    "sun-eater-timeline"
+  ],
+  "summary": "The Pharaoh date resolves to a month. The exact fractions concern one remembered interval. Two later reports on Jadd provide checks on lived age without supplying an ISD date.",
+  "confidence": "High for the checked ages and reported intervals, limited for Oliva and the date of departure",
+  "scope": "Read Hadrian’s sequence twice. First preserve how he recovers his memories and learns the date. Then align his account with the Imperial biography. The biography is an official fictional document with its own claims. Its date for an attack need not name the start of his reckoning.",
+  "conventions": {
+    "eventIds": "Ordered anchors in this timeline. A single ID can index a nearby scene. Use the locator for the actual observation.",
+    "refs": "Zero-based into this dossier’s sources. Reconcile by URL with the destination geography and reindex before copying.",
+    "units": "Quantities preserve the named clock, unit and qualifiers. Omitted values are unknown. No global slope or interpolation is implied.",
+    "evidence": "Primary means checked text or explicitly identified paratext. Secondary includes indirect reports. Inferred draws a consequence. Disputed flags conflicting witnesses. Unresolved marks a blocked conversion."
+  },
+  "sources": [
+    "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+    "https://astrapublishinghouse.com/howling-dark-read-now/",
+    "https://thesuneater.com/books/ashes-of-man/read",
+    "https://www.baen.com/the-fangs-of-oannos",
+    "https://www.baen.com/Chapters/A9781982193324/A9781982193324___5.htm",
+    "https://www.baen.com/disquiet-gods.html"
+  ],
+  "citations": [
+    {
+      "url": "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+      "type": "primary",
+      "label": "Highmatter Books, Hadrian Marlowe, Willing Conscript, official lore profile"
+    },
+    {
+      "url": "https://astrapublishinghouse.com/howling-dark-read-now/",
+      "type": "primary",
+      "label": "Christopher Ruocchio, Howling Dark, chapter 1, The Red Company, Astra excerpt"
+    },
+    {
+      "url": "https://thesuneater.com/books/ashes-of-man/read",
+      "type": "secondary",
+      "label": "The Sun Eater Wiki, Ashes of Man, chapter 7 summary"
+    },
+    {
+      "url": "https://www.baen.com/the-fangs-of-oannos",
+      "type": "primary",
+      "label": "Christopher Ruocchio, The Fangs of Oannos, chapter 1, Baen"
+    },
+    {
+      "url": "https://www.baen.com/Chapters/A9781982193324/A9781982193324___5.htm",
+      "type": "primary",
+      "label": "Christopher Ruocchio, Disquiet Gods, Baen eARC, chapter 1"
+    },
+    {
+      "url": "https://www.baen.com/disquiet-gods.html",
+      "type": "secondary",
+      "label": "Baen, Disquiet Gods, publisher description"
+    }
+  ],
+  "analyses": [
+    {
+      "sheet": "sun-eater-timeline",
+      "observations": [
+        {
+          "id": "birth",
+          "eventIds": [
+            "hadrian-born-delos"
+          ],
+          "evidence": "primary",
+          "locator": "Willing Conscript, identity panel",
+          "refs": [
+            0
+          ],
+          "note": "The profile gives Delos and the birth date ISD 16117.09.29.",
+          "isd": {
+            "year": 16117,
+            "month": 9,
+            "day": 29
+          }
+        },
+        {
+          "id": "attack",
+          "eventIds": [
+            "emesh-cielcin-departure"
+          ],
+          "evidence": "primary",
+          "locator": "Willing Conscript, Emesh attack paragraph",
+          "refs": [
+            0
+          ],
+          "note": "The biographer dates the attack and Hadrian’s offer to translate to ISD 16172. The atlas ID names a departure but its card describes the parley.",
+          "isd": {
+            "year": 16172
+          },
+          "eventRole": "attack"
+        },
+        {
+          "id": "first-recall",
+          "eventIds": [
+            "pharaoh"
+          ],
+          "evidence": "primary",
+          "locator": "Howling Dark 1, revival, before Okoyo gives the date",
+          "refs": [
+            1
+          ],
+          "note": "Hadrian first recalls a twelve-year interval from Emesh. Pharos and Gibson intrude during the revival. His later account distinguishes memory from elapsed time.",
+          "readingStep": 1,
+          "livedYears": 12
+        },
+        {
+          "id": "check",
+          "eventIds": [
+            "pharaoh"
+          ],
+          "evidence": "primary",
+          "locator": "Howling Dark 1, date exchange with Okoyo and Hadrian’s response",
+          "refs": [
+            1
+          ],
+          "note": "Okoyo gives a date that Hadrian identifies as November in ISD 16219. Of 48 years since Emesh he remembers living 12.",
+          "readingStep": 2,
+          "isd": {
+            "year": 16219,
+            "month": 11
+          },
+          "elapsedYears": 48,
+          "livedYears": 12,
+          "intervalOrigin": "Emesh as remembered"
+        },
+        {
+          "id": "last-fugue",
+          "eventIds": [
+            "pharaoh"
+          ],
+          "evidence": "primary",
+          "locator": "Howling Dark 1, after the revival drugs make him sick",
+          "refs": [
+            1
+          ],
+          "note": "Okoyo assigns six years to the most recent freeze. This interval falls inside the longer history.",
+          "readingStep": 3,
+          "elapsedYears": 6,
+          "within": "check"
+        },
+        {
+          "id": "approximation",
+          "eventIds": [
+            "pharaoh"
+          ],
+          "evidence": "primary",
+          "locator": "Howling Dark 1, Bassander in Bordelon’s former office",
+          "refs": [
+            1
+          ],
+          "note": "Bassander describes the gap since leaving Emesh as nearly fifty years before rounding to fifty.",
+          "readingStep": 4,
+          "elapsedYears": 50,
+          "qualifier": "rounded"
+        },
+        {
+          "id": "mismatch",
+          "eventIds": [
+            "emesh-cielcin-departure",
+            "leave-emesh",
+            "pharaoh"
+          ],
+          "evidence": "disputed",
+          "locator": "Willing Conscript, Emesh attack vs Howling Dark 1, date exchange",
+          "refs": [
+            0,
+            1
+          ],
+          "note": "The ISD year labels differ by 47, while Hadrian counts 48. Inclusive label counting would fit. Neither account supplies his departure day. Keep both readings.",
+          "yearLabelDifference": 47,
+          "inclusiveLabelCount": 48,
+          "rememberedYears": 48,
+          "withhold": "departure date"
+        },
+        {
+          "id": "fraction",
+          "eventIds": [
+            "pharaoh"
+          ],
+          "evidence": "inferred",
+          "locator": "Howling Dark 1, memory before and after the date check, then Okoyo’s explanation",
+          "refs": [
+            1
+          ],
+          "note": "The reported lived share is 12/48 or 25 percent. The difference of 36 years cannot all describe the last freeze. No source here itemizes the other 30.",
+          "dependsOn": [
+            "check",
+            "last-fugue"
+          ],
+          "livedFraction": {
+            "numerator": 12,
+            "denominator": 48
+          },
+          "differenceYears": 36,
+          "unallocatedYears": 30
+        },
+        {
+          "id": "calendar-age",
+          "eventIds": [
+            "hadrian-born-delos",
+            "pharaoh"
+          ],
+          "evidence": "inferred",
+          "locator": "Birthdate panel and Howling Dark 1, November",
+          "refs": [
+            0,
+            1
+          ],
+          "note": "Reading both dates on the same annual calendar, the September anniversary precedes the November revival. That gives 102 completed calendar years since birth. His full lived age here remains open.",
+          "completedCalendarYears": 102,
+          "dependsOn": [
+            "birth",
+            "check"
+          ]
+        },
+        {
+          "id": "oliva",
+          "eventIds": [
+            "oliva"
+          ],
+          "evidence": "secondary",
+          "locator": "Ashes of Man 7, Past and Future Heroes, Oliva in the cubiculum, via chapter guide",
+          "refs": [
+            2
+          ],
+          "note": "The guide reports 384 years lived and close to a millennium since birth. Check the novel before assigning numeric authority or inferring an ISD year.",
+          "reportedLivedYears": 384,
+          "promotion": "check edition"
+        },
+        {
+          "id": "guest",
+          "eventIds": [
+            "jadd-exile-cassandra"
+          ],
+          "evidence": "primary",
+          "locator": "The Fangs of Oannos 1, arrival of the delegation",
+          "refs": [
+            3
+          ],
+          "note": "Hadrian reflects on his own nearly 600 years after considering an extraordinary age attributed to Aldia. His later narrating self speaks from a different vantage.",
+          "livedYears": 600,
+          "qualifier": "nearly",
+          "subject": "Hadrian at reception"
+        },
+        {
+          "id": "school",
+          "eventIds": [
+            "fire-school"
+          ],
+          "evidence": "primary",
+          "locator": "Disquiet Gods, Baen eARC 1, paragraphs p36, p48, p54",
+          "refs": [
+            4
+          ],
+          "note": "Hadrian gives 616 as his age. He describes more than 200 years in exile and speaks of the school as home over that span.",
+          "statedAgeYears": 616,
+          "exileYears": {
+            "gt": 200
+          }
+        },
+        {
+          "id": "copy",
+          "eventIds": [
+            "fire-school"
+          ],
+          "evidence": "disputed",
+          "locator": "Disquiet Gods, eARC 1 versus Baen sales copy, opening paragraph",
+          "refs": [
+            4,
+            5
+          ],
+          "note": "The chapter puts exile over two centuries. The description places the blow against the emperor nearly two centuries earlier. Treat the prose as the witness for exile and the blurb as approximate promotion. The starting events also differ.",
+          "preferredRef": 4
+        },
+        {
+          "id": "wait",
+          "eventIds": [
+            "fire-school"
+          ],
+          "evidence": "primary",
+          "locator": "Disquiet Gods, Baen eARC 1, paragraphs p95, p115 and p166",
+          "refs": [
+            4
+          ],
+          "note": "Albé spent three years seeking admission. He reports the death of Hadrian’s father more than a century after it occurred. These intervals belong to the messenger and the news.",
+          "accessWaitYears": 3,
+          "newsAgeYears": {
+            "gt": 100
+          }
+        }
+      ],
+      "recommendations": [
+        "Add the Astra excerpt to pharaoh and split its date and duration fields. Preserve the first recall as a reading step. A reader can see the same twelve years gain a denominator.",
+        "Inspect warp.correspondences port-1. It starts at emesh-cielcin-departure, the parley. For the reported departure gap use leave-emesh as a candidate anchor and keep the disputed year count in the label.",
+        "On Jadd, offer a comparison of nearly 600 and 616. Disable exact subtraction, ISD extrapolation and any inverse conversion from appearance to age. Keep the Baen eARC designation visible until collated against print."
+      ]
+    }
+  ]
+}

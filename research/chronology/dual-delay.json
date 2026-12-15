@@ -1,0 +1,434 @@
+{
+  "title": "How old is the news, how old is the traveler?",
+  "targets": [
+    "firefall-timeline",
+    "hyperion-timeline",
+    "hyperion-genealogy"
+  ],
+  "summary": "Blindsight gives independent one-way and feedback estimates. Hyperion gives a planned career cost, a ship’s remaining journey and a child’s decreasing age. The same time readout would answer a different question in each scene.",
+  "confidence": "High for reported values, conditional for projections and predictions",
+  "scope": "Keep transmission delay, ship time, conscious duration, social displacement and biological age separately addressable. In the tables, an event identifies the nearest atlas card. A locator can point immediately before or after the scene that card covers.",
+  "conventions": {
+    "eventIds": "Ordered anchors in this timeline. A single ID can index a nearby scene. Use the locator for the actual observation.",
+    "refs": "Zero-based into this dossier’s sources. Reconcile by URL with the destination geography and reindex before copying.",
+    "units": "Quantities preserve the named clock, unit and qualifiers. Omitted values are unknown. No global slope or interpolation is implied.",
+    "evidence": "Primary means checked text or explicitly identified paratext. Secondary includes indirect reports. Inferred draws a consequence. Disputed flags conflicting witnesses. Unresolved marks a blocked conversion."
+  },
+  "sources": [
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=24",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=12",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=17",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=30",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=80",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=133",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=189",
+    "https://www.everand.com/book/769540419/Hyperion",
+    "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+    "https://doi.org/10.5817/BL2015-2-4"
+  ],
+  "citations": [
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=24",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 24, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=12",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 12, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=17",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 17, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=30",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 30, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=80",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 80, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=133",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 133, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf#page=189",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks PDF, p. 189, Nebraska Library Commission copy"
+    },
+    {
+      "url": "https://www.everand.com/book/769540419/Hyperion",
+      "type": "primary",
+      "label": "Dan Simmons, Hyperion, Prologue and opening chapter, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/769299578/The-Fall-of-Hyperion",
+      "type": "primary",
+      "label": "Dan Simmons, The Fall of Hyperion, opening scenes, Everand excerpt"
+    },
+    {
+      "url": "https://doi.org/10.5817/BL2015-2-4",
+      "type": "secondary",
+      "label": "Mariusz Marszalski, Humanity’s Transhuman Future and the Ethics of the Other in Dan Simmons’ Hyperion Cantos, Bohemica litteraria 18.2 (2015), pp. 44–58"
+    }
+  ],
+  "analyses": [
+    {
+      "sheet": "firefall-timeline",
+      "observations": [
+        {
+          "id": "call",
+          "eventIds": [
+            "jim-call"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight, Feedbooks p. 24, Jim Moore call",
+          "refs": [
+            0
+          ],
+          "note": "Siri notices a response after nearly three seconds and infers a location near the Moon. Jim qualifies the guess. A conversational pause includes the speaker’s response time.",
+          "responseSeconds": 3,
+          "qualifier": "nearly",
+          "locationAuthority": "Siri’s inference"
+        },
+        {
+          "id": "expected",
+          "eventIds": [
+            "wake"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight p. 12, opening of Theseus",
+          "refs": [
+            1
+          ],
+          "note": "The waking account starts with 140 days. The telemetry places the ship in the Oort rather than the expected Kuiper Belt and prompts a clock check.",
+          "apparentDays": 140,
+          "readingStep": 1
+        },
+        {
+          "id": "actual",
+          "eventIds": [
+            "wake"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight p. 12, system clock",
+          "refs": [
+            1
+          ],
+          "note": "The instrument gives 1,800 days. Preserve both numbers as successive states of knowledge about a single sleep.",
+          "shipDays": 1800,
+          "readingStep": 2,
+          "supersedes": "expected"
+        },
+        {
+          "id": "range",
+          "eventIds": [
+            "wake"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight p. 17, Siri in the dome",
+          "refs": [
+            2
+          ],
+          "note": "Siri describes the distance from home as greater than half a light-year. It is a bound on range.",
+          "rangeLightYears": {
+            "gt": 0.5
+          }
+        },
+        {
+          "id": "turn",
+          "eventIds": [
+            "burns-caulfield-reroute",
+            "wake"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight pp. 29–30, post-waking briefing",
+          "refs": [
+            3
+          ],
+          "note": "The ship changed course during sleep after it had barely passed Saturn’s orbit. The explanation appears after the clock check.",
+          "revelationAfter": "wake",
+          "actionBefore": "wake"
+        },
+        {
+          "id": "feedback",
+          "eventIds": [
+            "inside"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight p. 80, Bates after the field assignment, before entry",
+          "refs": [
+            4
+          ],
+          "note": "Bates estimates fourteen months for feedback from Siri’s superiors. Her point concerns who can make decisions now.",
+          "feedbackMonths": 14,
+          "qualifier": "dialogue estimate"
+        },
+        {
+          "id": "one-way",
+          "eventIds": [
+            "bates-scrambler-capture"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight p. 133, Cunningham on reporting to Earth",
+          "refs": [
+            5
+          ],
+          "note": "Cunningham gives seven months in each direction for the Earth link while questioning the utility of sending reports.",
+          "oneWayMonths": 7,
+          "qualifier": "dialogue estimate"
+        },
+        {
+          "id": "round-trip",
+          "eventIds": [
+            "inside",
+            "bates-scrambler-capture"
+          ],
+          "evidence": "inferred",
+          "locator": "Blindsight pp. 80 and 133",
+          "refs": [
+            4,
+            5
+          ],
+          "note": "The two speakers agree within their rounded units. With fixed range and no processing delay, a transmission at mission month m would reach Earth near m + 7 and a reply return near m + 14.",
+          "dependsOn": [
+            "feedback",
+            "one-way"
+          ],
+          "nominalOffsetMonths": {
+            "send": 0,
+            "receive": 7,
+            "replyArrives": 14
+          },
+          "applicability": "stationary approximation near encounter"
+        },
+        {
+          "id": "return",
+          "eventIds": [
+            "siri-telemetry-earth-signal",
+            "radio"
+          ],
+          "evidence": "primary",
+          "locator": "Blindsight pp. 189–190, Charybdis, before and after Jim’s letter",
+          "refs": [
+            6
+          ],
+          "note": "During the return Siri reports one waking hour in every 10,000. He infers a warning from Jim’s message, whose receipt he places in his own present.",
+          "wakingHours": 1,
+          "perHours": 10000,
+          "warning": "Siri’s interpretation"
+        },
+        {
+          "id": "sync",
+          "eventIds": [
+            "siri-telemetry-earth-signal",
+            "radio"
+          ],
+          "evidence": "unresolved",
+          "locator": "Blindsight pp. 133 and 189–192, comparison of frames",
+          "refs": [
+            5,
+            6
+          ],
+          "note": "The outward estimate does not pin the date of Jim’s broadcast or line up the return with an Echopraxia scene. Range can change. Siri also questions his reliability.",
+          "withhold": "Earth emission time"
+        }
+      ],
+      "recommendations": [
+        "Keep the braid. Offer a separate signal ruler for encounter scenes. On inspection, distinguish an estimated feedback interval from an observed reply. Include the fixed-range assumption on print.",
+        "When jumping from wake to burns-caulfield-reroute, preserve the reading cursor at the briefing until the reader selects the earlier action. Show the initial 140-day expectation struck through alongside a text correction.",
+        "The check 1,800 minus 140 equals 1,660 ship days, a difference of readings. Never add the two numbers or use the return duty cycle as a rate for these days."
+      ]
+    },
+    {
+      "sheet": "hyperion-timeline",
+      "observations": [
+        {
+          "id": "dispatch",
+          "eventIds": [
+            "final-pilgrimage-begins"
+          ],
+          "evidence": "primary",
+          "locator": "Hyperion, Prologue, Gladstone’s message to the Consul",
+          "refs": [
+            7
+          ],
+          "note": "Gladstone predicts a little more than three Hyperion years of debt for the evacuation force sent from Parvati. She also estimates three weeks for the Consul to reach the treeship. They describe different journeys.",
+          "evacuationHyperionYears": {
+            "gt": 3
+          },
+          "rendezvousWeeks": 3,
+          "modality": "forecast",
+          "nodeIds": [
+            "the_consul"
+          ]
+        },
+        {
+          "id": "arrival",
+          "eventIds": [
+            "final-pilgrimage-begins"
+          ],
+          "evidence": "primary",
+          "locator": "Hyperion, first chapter, Het Masteen wakes the Consul",
+          "refs": [
+            7
+          ],
+          "note": "Het Masteen gives a range of two light-minutes with five travel hours left. Neither quantity measures the earlier fugue.",
+          "rangeLightMinutes": 2,
+          "remainingTravelHours": 5,
+          "nodeIds": [
+            "the_consul"
+          ]
+        },
+        {
+          "id": "cost",
+          "eventIds": [
+            "final-pilgrimage-begins"
+          ],
+          "evidence": "primary",
+          "locator": "Hyperion, first chapter, empty branches of the Yggdrasill",
+          "refs": [
+            7
+          ],
+          "note": "The Consul estimates a cost of six years of Web time for the round trip. He contrasts ordinary crossings where debt rarely exceeds four or five months.",
+          "roundTripWebYears": 6,
+          "usualThresholdMonths": [
+            4,
+            5
+          ],
+          "modality": "estimate",
+          "nodeIds": [
+            "the_consul"
+          ]
+        },
+        {
+          "id": "sol",
+          "eventIds": [
+            "final-pilgrimage-begins"
+          ],
+          "evidence": "primary",
+          "locator": "Hyperion, first meal, Weintraub on interstellar commuters",
+          "refs": [
+            7
+          ],
+          "note": "Sol gives his age as 68 standard years. He explicitly treats the possibility of spreading them over more than a century of history as hypothetical.",
+          "ageStandardYears": 68,
+          "hypotheticalHistoryYears": {
+            "gt": 100
+          },
+          "nodeIds": [
+            "sol_weintraub"
+          ]
+        },
+        {
+          "id": "hoyt",
+          "eventIds": [
+            "dure-bikura-cruciform"
+          ],
+          "evidence": "primary",
+          "locator": "Hyperion, Priest’s Tale, Hoyt’s orders before the Nadia Oleg voyage",
+          "refs": [
+            7
+          ],
+          "note": "Hoyt anticipates twenty months in fugue, weeks in transit within the systems and a return eight years behind his classmates. The projected professional disadvantage is a separate measure.",
+          "fugueMonths": 20,
+          "careerLagYears": 8,
+          "modality": "assignment prospect",
+          "nodeIds": [
+            "lenar_hoyt"
+          ]
+        },
+        {
+          "id": "report",
+          "eventIds": [
+            "severn-dreams"
+          ],
+          "evidence": "primary",
+          "locator": "The Fall of Hyperion, Gladstone questions Severn about his dream of the pilgrims",
+          "refs": [
+            8
+          ],
+          "note": "Severn checks his memory of the dream, gives Rachel’s age as five days and confirms that her age continues to decrease. Time the report and the witnessed scene independently.",
+          "reportedAgeDays": 5,
+          "ageDirection": "decreasing",
+          "witness": "joseph_severn",
+          "nodeIds": [
+            "rachel_merlin",
+            "joseph_severn"
+          ]
+        },
+        {
+          "id": "sphinx",
+          "eventIds": [
+            "rachel-merlin-sickness",
+            "severn-dreams"
+          ],
+          "evidence": "primary",
+          "locator": "The Fall of Hyperion, pilgrims’ first survey of the Sphinx and surviving equipment",
+          "refs": [
+            8
+          ],
+          "note": "Sol revisits the place where Rachel contracted the condition 26 years earlier. The near-infant present and the retrospective interval use different origins.",
+          "yearsSinceOnset": 26,
+          "nodeIds": [
+            "sol_weintraub",
+            "rachel_merlin"
+          ]
+        },
+        {
+          "id": "memory",
+          "eventIds": [
+            "rachel-merlin-sickness",
+            "tombs-open-rachel"
+          ],
+          "evidence": "secondary",
+          "locator": "Marszalski p. 55, discussing The Fall of Hyperion p. 89 in his edition",
+          "refs": [
+            9
+          ],
+          "note": "The scholarly reading connects the father’s long vigil and Rachel’s progressive loss of memories to the demand for sacrifice. This is a reading of personal loss, with no numerical rate for remembered content.",
+          "nodeIds": [
+            "rachel_merlin",
+            "sol_weintraub"
+          ]
+        },
+        {
+          "id": "sign",
+          "eventIds": [
+            "rachel-merlin-sickness",
+            "severn-dreams",
+            "tombs-open-rachel"
+          ],
+          "evidence": "inferred",
+          "locator": "The Fall of Hyperion, dream interview and Sphinx survey",
+          "refs": [
+            8,
+            9
+          ],
+          "note": "Plot Rachel’s reported age falling as Sol experiences elapsed years. Do not project an exact zero crossing five days after the interview. The dream time, report time and subsequent intervention require distinct anchors.",
+          "dependsOn": [
+            "report",
+            "sphinx"
+          ],
+          "nodeIds": [
+            "rachel_merlin",
+            "sol_weintraub"
+          ],
+          "withhold": "exact zero time"
+        }
+      ],
+      "recommendations": [
+        "Keep the cycle link from rachel-merlin-sickness to tombs-open-rachel. Let the five-day witness open the same trace from severn-dreams. Target hyperion-genealogy/rachel_merlin with an age badge, leaving the separate Rachel / Moneta position intact.",
+        "At the pilgrimage opening display forecasts with their speakers. Avoid converting Hyperion years to Web years, treating the round trip as two equal legs or forcing the time debt of one vessel onto another.",
+        "Contrast Hoyt’s expected career lag with Rachel’s age reversal. Both involve a peer group growing older, but only one witness reports a falling biological age."
+      ],
+      "genealogy": "hyperion-genealogy"
+    }
+  ]
+}
