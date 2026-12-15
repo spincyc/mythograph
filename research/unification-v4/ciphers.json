@@ -1,0 +1,548 @@
+{
+  "id": "ciphers",
+  "number": 32,
+  "title": "Ciphers, Riddles & Misread Signs",
+  "summary": "Trace how answers circulate, from Samson’s riddle to a damaged will. Follow an explicit dream interpretation that fails to persuade and a cipher read from the wrong year’s almanac.",
+  "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+  "confidence": "Direct English texts and local Douay-Rheims verses. Primary labels apply to statements in those witnesses. Comparison states are editorial inferences. No manuscript or original-language collation.",
+  "targets": [
+    "odyssey-timeline",
+    "aeneid-timeline",
+    "monte-cristo-timeline",
+    "bible",
+    "data/comparisons.json"
+  ],
+  "atlas": {
+    "id": "ciphers",
+    "domain": "Reading, Witnesses & Architecture",
+    "title": "Ciphers, Riddles & Misread Signs",
+    "question": "How did the reader get the answer, and who accepts it?",
+    "methodNote": "Distinguish the surviving mark, the route of disclosure and the listener’s response. Keep attributed readings side by side. A correct answer can reach a contestant through someone else, and a dream can explain itself without convincing its dreamer.",
+    "entries": [
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "Penelope’s Dream",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "XIX, Butler · 8820–8835, 8837–8849",
+        "quoteOrFact": "Penelope reports that the eagle explained the geese as the suitors. Ulysses endorses the reading. Penelope doubts that the dream came through the gate of horn.",
+        "deepLinkHash": "#odyssey-timeline?event=od-dream",
+        "evidence": "primary",
+        "facet": "contested dream"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Delos Oracle & Crete Plague",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "III, Dryden · 2488–2513, 2566–2577, 2584–2610",
+        "quoteOrFact": "Anchises takes the ancestral land to mean Crete. The gods brought from Troy direct Aeneas to Italy. Anchises recognizes his error.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-delos-crete",
+        "evidence": "primary",
+        "facet": "revised destination"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Caieta, Tiber & Eating the Tables",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "VII, Dryden · 7075–7099",
+        "quoteOrFact": "Ascanius jokes about eating the plates. Aeneas recalls what Anchises foretold and identifies the place of rest.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-tiber-tables",
+        "evidence": "primary",
+        "facet": "recognition"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cardinal Spada's Testament",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 18 · 8627–8636, 8642–8662, 8710–8736, 8740–8745",
+        "quoteOrFact": "Faria says he lost nearly a third of the sheet. He tells Dantès that he guessed missing words with the aid of the surviving fragment and the line lengths.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-spada-will",
+        "evidence": "primary",
+        "facet": "damaged writing"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Judges 14:14 · challenge",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Judges 14:14",
+        "quoteOrFact": "Samson poses the riddle. Three days pass without an explanation.",
+        "deepLinkHash": "#bible/JDG/14:14",
+        "evidence": "primary",
+        "facet": "challenge",
+        "bibleRef": {
+          "code": "JDG",
+          "cv": "14:14"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Judges 14:17 · transmission",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Judges 14:17",
+        "quoteOrFact": "On the seventh day Samson explains it to his wife. She immediately tells her people.",
+        "deepLinkHash": "#bible/JDG/14:17",
+        "evidence": "primary",
+        "facet": "transmission",
+        "bibleRef": {
+          "code": "JDG",
+          "cv": "14:17"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Judges 14:18 · answer",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Judges 14:18",
+        "quoteOrFact": "Before sunset the men reply with honey and lion. Samson challenges the way they found out.",
+        "deepLinkHash": "#bible/JDG/14:18",
+        "evidence": "primary",
+        "facet": "answer",
+        "bibleRef": {
+          "code": "JDG",
+          "cv": "14:18"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Daniel 5:25 · inscription",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Daniel 5:25",
+        "quoteOrFact": "The inscription is given as MANE, THECEL, PHARES.",
+        "deepLinkHash": "#bible/DAN/5:25",
+        "evidence": "primary",
+        "facet": "inscription",
+        "bibleRef": {
+          "code": "DAN",
+          "cv": "5:25"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Daniel 5:27 · interpretation",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Daniel 5:27",
+        "quoteOrFact": "THECEL receives an interpretation about being weighed and found wanting.",
+        "deepLinkHash": "#bible/DAN/5:27",
+        "evidence": "primary",
+        "facet": "interpretation",
+        "bibleRef": {
+          "code": "DAN",
+          "cv": "5:27"
+        }
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "const": "ciphers"
+      },
+      "domain": {
+        "enum": [
+          "Power & Institutions",
+          "Time & Causality",
+          "Reading, Witnesses & Architecture"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+[?]event=[a-z0-9-]+$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "pattern": "^[A-Z0-9]{3}$",
+                      "type": "string"
+                    },
+                    "cv": {
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "additionalProperties": false
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "bibleRef",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 5,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "links": {
+    "#odyssey-timeline?event=od-dream": {
+      "source": "1727",
+      "ranges": [
+        [
+          8820,
+          8835
+        ],
+        [
+          8837,
+          8849
+        ]
+      ],
+      "state": "doubted",
+      "localMark": "Day 38",
+      "sha256": "6fd8c1af8439fa11f40d67321b16ce16f6f08da7b0be0d41e1627dbf8812d90b"
+    },
+    "#aeneid-timeline?event=aen-delos-crete": {
+      "source": "228",
+      "ranges": [
+        [
+          2488,
+          2513
+        ],
+        [
+          2566,
+          2577
+        ],
+        [
+          2584,
+          2610
+        ]
+      ],
+      "state": "corrected",
+      "localMark": "Years 2–3 · Aegean",
+      "sha256": "60c737bec595ef9d557330508e873172256398dafa517182e5d346a3b927306b"
+    },
+    "#aeneid-timeline?event=aen-tiber-tables": {
+      "source": "228",
+      "ranges": [
+        [
+          7075,
+          7099
+        ]
+      ],
+      "state": "recognized",
+      "localMark": "Book VII",
+      "sha256": "49d8fd6156944a63136f83a6b0afec4c981a086fb97b5bcdc4e30a6a3be9058c"
+    },
+    "#monte-cristo-timeline?event=mc-spada-will": {
+      "source": "1184",
+      "ranges": [
+        [
+          8627,
+          8636
+        ],
+        [
+          8642,
+          8662
+        ],
+        [
+          8710,
+          8736
+        ],
+        [
+          8740,
+          8745
+        ]
+      ],
+      "state": "reconstructed",
+      "localMark": "25 April 1498 (reconstructed)",
+      "sha256": "e8528bc6ed6ec29b0881888a7cba58524d151030ccf78ad977d3f503a71eee49"
+    },
+    "#bible/JDG/14:14": {
+      "source": "dra",
+      "ranges": [
+        [
+          6920,
+          6920
+        ]
+      ],
+      "state": "open",
+      "localMark": "Judges 14:14",
+      "sha256": "b342a656dfded8abebf941e7ad7429c7d6ebc842867a4d3a47378a456d619ec4"
+    },
+    "#bible/JDG/14:17": {
+      "source": "dra",
+      "ranges": [
+        [
+          6923,
+          6923
+        ]
+      ],
+      "state": "relayed",
+      "localMark": "Judges 14:17",
+      "sha256": "51e922c3b23b487d8528e7f111d82aadb643dfa0fa06c19354b36d959ed55cb3"
+    },
+    "#bible/JDG/14:18": {
+      "source": "dra",
+      "ranges": [
+        [
+          6924,
+          6924
+        ]
+      ],
+      "state": "challenged",
+      "localMark": "Judges 14:18",
+      "sha256": "957159c824d89b5932d071b3b18097e351a16e3e02a2fcf16095ddfb2025d76a"
+    },
+    "#bible/DAN/5:25": {
+      "source": "dra",
+      "ranges": [
+        [
+          22134,
+          22134
+        ]
+      ],
+      "state": "inscribed",
+      "localMark": "Daniel 5:25",
+      "sha256": "52c805049b38740a909bbe56620efeee4a3f82d1a60eb22d356438f9a203c6bd"
+    },
+    "#bible/DAN/5:27": {
+      "source": "dra",
+      "ranges": [
+        [
+          22136,
+          22136
+        ]
+      ],
+      "state": "glossed",
+      "localMark": "Daniel 5:27",
+      "sha256": "093a54569574b7c05424dcef9e981732e7c24679a07a5a7e7790c627405164e7"
+    }
+  },
+  "starters": [
+    {
+      "path": "research/expansion-v3/sherlock-holmes.json",
+      "collection": "events",
+      "anchor": "almanac",
+      "claim": "The new almanac gives unhelpful words. Holmes retries page 534 in the old volume and dictates the warning.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/3289/pg3289.txt",
+      "source": "3289",
+      "ranges": [
+        [
+          344,
+          357
+        ],
+        [
+          360,
+          377
+        ]
+      ],
+      "state": "edition",
+      "localMark": "7 January, I.i",
+      "sha256": "14bbcdbf61e8094d1628df3893568b1ae5de9261e55912f5bee3e925766e0226"
+    },
+    {
+      "path": "research/expansion-v6/poe.json",
+      "collection": "chronology",
+      "anchor": "letter814",
+      "claim": "Dupin says the wear on the edges convinced him the sheet had been folded in reverse and addressed again.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2148/pg2148.txt",
+      "source": "2148",
+      "ranges": [
+        [
+          814,
+          828
+        ]
+      ],
+      "state": "surface",
+      "localMark": "First visit, recalled later",
+      "sha256": "9524638e4e4c25e39eeb3a9da48aed4fa49c311eade5e8af84ba1be16d7cbeec"
+    }
+  ],
+  "sources": {
+    "1727": {
+      "title": "Homer, Odyssey, Samuel Butler",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "sha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69"
+    },
+    "228": {
+      "title": "Virgil, Aeneid, John Dryden",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504"
+    },
+    "1184": {
+      "title": "Dumas, The Count of Monte Cristo, English text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    "3289": {
+      "title": "Doyle, The Valley of Fear",
+      "url": "https://www.gutenberg.org/cache/epub/3289/pg3289.txt",
+      "sha256": "380bfdbf3ab3b2a9e1e059a17de187929f3ac91629225daa093d01b6cb348d48"
+    },
+    "2148": {
+      "title": "Poe, Works II, The Purloined Letter",
+      "url": "https://www.gutenberg.org/cache/epub/2148/pg2148.txt",
+      "sha256": "159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e"
+    },
+    "dra": {
+      "title": "Douay-Rheims 1899",
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  },
+  "seal": "0c0153430d11a2552b4c93691aef3c0401e4e4d49e08fbfa608994c3ec8e9e9f",
+  "selfCheck": "import json,hashlib,os,copy\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/ciphers.json')\nsha=lambda x:hashlib.sha256(x).hexdigest()\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\nbooks={r['code']:r['name'] for r in read('data/bible/canon.json')}\ngeo={k:read('data/'+k+'/geography.json') for k in ('aeneid-timeline','odyssey-timeline','monte-cristo-timeline')}\nbible=Path('data/bible/dra.txt').read_bytes()\nassert sha(bible)==d['sources']['dra']['sha256']\ndef check(x):\n a=x['atlas']; validator.validate(a)\n assert x['number']==32 and a['domain'] in read('data/comparisons.json')['domains']\n items=a['entries']\n assert [r['deepLinkHash'] for r in items]==list(x['links']) and len(items)==9\n for r in items:\n    h=r['deepLinkHash'];p=x['links'][h];k=r['worldId']\n    assert r['evidence']=='primary' and all(0<i<=j for i,j in p['ranges'])\n    if k=='engDRA':\n        code,cv=r['bibleRef']['code'],r['bibleRef']['cv']\n        assert h==f'#bible/{code}/{cv}' and r['locator']==books[code]+' '+cv\n        l=p['ranges'][0][0];t=bible.decode().splitlines()[l-1]\n        assert t.startswith(code+' '+cv+' ') and sha(t.encode())==p['sha256']\n        scope='Douay-Rheims 1899'\n    else:\n        assert k in geo and h.startswith('#'+k+'?event=')\n        es=[e for e in geo[k]['events'] if e['id']==h.split('=')[1]]\n        assert len(es)==1 and es[0]['name']==r['targetLabel'] and es[0]['date']==p['localMark']\n        scope=geo[k]['calendar']\n    assert r['localCalendarOrScope']==scope+' · Primary witness'\n assert all(r['state']!='accepted' for r in x['links'].values() if r['source']=='1727')\n assert x['links']['#bible/JDG/14:17']['state']=='relayed'\n assert x['links']['#monte-cristo-timeline?event=mc-spada-will']['state']=='reconstructed'\n assert [z['anchor'] for z in x['starters']]==['almanac','letter814']\n for s in x['starters']:\n    doc=read(s['path']);p=next((r for r in doc[s['collection']] if r['id']==s['anchor']),None)\n    assert p and p.get('status',p.get('evidence'))=='primary'\n    if \"lines\" in p:assert p[\"lines\"]==s[\"ranges\"][-1]\n    else:assert p[\"locator\"].endswith(\"L\"+\"–\".join(map(str,s[\"ranges\"][-1])))\n    assert any(v['url']==x['sources'][s['source']]['url'] for v in doc.get('sources',doc.get('citations',[])))\n assert sha(json.dumps([a,x['links'],x['starters'],x['sources']],sort_keys=True).encode())==x['seal']\ncheck(d)\nif os.getenv('CIPHERS_DIR'):\n for ref in [*d['links'].values(),*d['starters']]:\n    n=ref['source']\n    if n=='dra':continue\n    raw=(Path(os.environ['CIPHERS_DIR'])/(n+'.txt')).read_bytes()\n    assert sha(raw)==d['sources'][n]['sha256']\n    t=raw.decode().splitlines()\n    assert sha('\\n'.join(line for i,j in ref['ranges'] for line in t[i-1:j]).encode())==ref['sha256']\nbad=[('atlas.entries.0.chart','map'),('atlas.entries.1.deepLinkHash','#aeneid-timeline?event=bad'),('atlas.entries.2.evidence','inferred'),('atlas.entries.3.targetLabel','Spada'),('atlas.entries.4.bibleRef.cv','14:17'),('atlas.entries.5.localCalendarOrScope','day seven'),('atlas.entries.7.locator','Daniel 5:27'),('links.#bible/JDG/14:17.state','solved'),('links.#odyssey-timeline?event=od-dream.state','accepted'),('links.#monte-cristo-timeline?event=mc-spada-will.state','intact'),('starters.0.anchor','known'),('starters.1.ranges',[[1,2]])]\nfor path,value in bad:\n x=copy.deepcopy(d);p=x\n *steps,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n for j in steps:p=p[j]\n p[k]=value\n try:check(x)\n except (AssertionError,ValidationError):continue\n raise RuntimeError(path)\nprint('Ciphers: schema, 4 live marks, 5 verses, 2 starter links passed,',len(bad),'mutations rejected')\n"
+}

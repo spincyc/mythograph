@@ -1,0 +1,859 @@
+{
+  "id": "oaths",
+  "number": 31,
+  "title": "Oaths, Contracts & Broken Vows",
+  "summary": "Compare a conditional duel, a guarantee honoured after discovery, a disputed marriage and a missing signature. The plays add rings and a contested surety.",
+  "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+  "targets": [
+    "data/comparisons.json",
+    "tests/canon-oracles.test.js"
+  ],
+  "confidence": "Primary statements in the local Douay-Rheims and English Gutenberg editions. Butler for Homer, Dryden for Virgil, Gutenberg 1184 for Dumas, Shakespeare 1515 and Sharp for Ibsen. No Greek, Latin, French or Norwegian collation. No conclusions about enforceability.",
+  "atlas": {
+    "id": "oaths",
+    "title": "Oaths, Contracts & Broken Vows",
+    "domain": "Power & Institutions",
+    "question": "Which words bind the parties, and whose account makes a breach visible?",
+    "methodNote": "Read a stipulation beside the later report of performance. Retain the speakers of contested claims. Separate the refusal of a title, the interruption of a signature and an allegation of breach. Local dates only.",
+    "entries": [
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 22 · Helen on the Wall & Duel (Day 22 · Morning)",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book III · Agamemnon’s prayer",
+        "quoteOrFact": "Agamemnon asks divine witnesses to guard terms assigning different consequences to each man killing the other.",
+        "deepLinkHash": "#iliad-timeline?event=il-paris-menelaus-duel",
+        "evidence": "primary",
+        "facet": "conditional terms"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 22 · Helen on the Wall & Duel (Day 22 · Morning)",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book III · Venus intervenes",
+        "quoteOrFact": "Venus removes Alexandrus to his bedchamber.",
+        "deepLinkHash": "#iliad-timeline?event=il-paris-menelaus-duel",
+        "evidence": "primary",
+        "facet": "interruption"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 22 · Helen on the Wall & Duel (Day 22 · Morning)",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book III · closing speech",
+        "quoteOrFact": "Agamemnon declares Menelaus victorious and asks for Helen, her wealth and a fine. The Achaeans applaud.",
+        "deepLinkHash": "#iliad-timeline?event=il-paris-menelaus-duel",
+        "evidence": "primary",
+        "facet": "claim of victory"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 22 · Truce Broken & Diomedes' Aristeia (Day 22 · Midday)",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book IV · Agamemnon to Menelaus",
+        "quoteOrFact": "Agamemnon accuses the Trojans of breaking their oaths and predicts punishment.",
+        "deepLinkHash": "#iliad-timeline?event=il-truce-broken-diomedes",
+        "evidence": "primary",
+        "facet": "alleged breach"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 27 · Reconciliation & Return of Briseis (Day 27 · Dawn)",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book XIX · Agamemnon before the Achaeans",
+        "quoteOrFact": "Agamemnon calls witnesses to his account of his conduct toward Briseis and invokes penalties for perjury.",
+        "deepLinkHash": "#iliad-timeline?event=il-reconciliation",
+        "evidence": "primary",
+        "facet": "retrospective oath"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:15 · guarantee",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:15",
+        "quoteOrFact": "Josue promises the other party their lives. The princes swear.",
+        "deepLinkHash": "#bible/JOS/9:15",
+        "evidence": "primary",
+        "facet": "guarantee",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:15"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:16 · discovery",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:16",
+        "quoteOrFact": "Three days after the league, they hear that the other party lives nearby.",
+        "deepLinkHash": "#bible/JOS/9:16",
+        "evidence": "primary",
+        "facet": "discovery",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:16"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:18 · observance",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:18",
+        "quoteOrFact": "The princes’ oath is given as the reason lives were spared. The people protest.",
+        "deepLinkHash": "#bible/JOS/9:18",
+        "evidence": "primary",
+        "facet": "observance",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:18"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:22 · accusation",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:22",
+        "quoteOrFact": "Josue asks why the Gabaonites claimed to come from far away.",
+        "deepLinkHash": "#bible/JOS/9:22",
+        "evidence": "primary",
+        "facet": "accusation",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:22"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:24 · motive",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:24",
+        "quoteOrFact": "The Gabaonites say they feared for their lives.",
+        "deepLinkHash": "#bible/JOS/9:24",
+        "evidence": "primary",
+        "facet": "motive",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:24"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Josue 9:27 · service",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Josue 9:27",
+        "quoteOrFact": "Josue orders service to the people and the altar, cutting wood and carrying water.",
+        "deepLinkHash": "#bible/JOS/9:27",
+        "evidence": "primary",
+        "facet": "service",
+        "bibleRef": {
+          "code": "JOS",
+          "cv": "9:27"
+        }
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Contested Union in the Cave (Year 7 · Carthage Winter)",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book IV · narrated designation",
+        "quoteOrFact": "The narrator reports that the queen calls the union marriage and condemns her use of the name.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-cave-union",
+        "evidence": "primary",
+        "facet": "narrated designation"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Contested Union in the Cave (Year 7 · Carthage Winter)",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book IV · asserted vows",
+        "quoteOrFact": "Dido appeals to vows, the pledge of a hand and the nuptial bed.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-cave-union",
+        "evidence": "primary",
+        "facet": "asserted vows"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Contested Union in the Cave (Year 7 · Carthage Winter)",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book IV · denial",
+        "quoteOrFact": "Aeneas acknowledges Dido’s favours and denies claiming the status of husband.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-cave-union",
+        "evidence": "primary",
+        "facet": "denial"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cavalcanti Exposure & Brussels Flight (Early September 1838)",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 96 · The Contract",
+        "quoteOrFact": "The contract is read. The baron and the representative sign before the baroness.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-contract-collapse",
+        "evidence": "primary",
+        "facet": "announced order"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cavalcanti Exposure & Brussels Flight (Early September 1838)",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 96 · The Contract",
+        "quoteOrFact": "Madame Danglars signs while replying to the count.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-contract-collapse",
+        "evidence": "primary",
+        "facet": "third signature"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cavalcanti Exposure & Brussels Flight (Early September 1838)",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 96 · The Contract",
+        "quoteOrFact": "The notary calls Cavalcanti. Danglars says it is his turn to sign. Police arrive.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-contract-collapse",
+        "evidence": "primary",
+        "facet": "interrupted turn"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cavalcanti Exposure & Brussels Flight (Early September 1838)",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 96 · The Contract",
+        "quoteOrFact": "The commissary reports an accusation against Andrea. The count looks around and finds him gone.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-contract-collapse",
+        "evidence": "primary",
+        "facet": "identification"
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "domain": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "minItems": 5,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^#[a-z0-9-]+\\?event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9]{3}$"
+                    },
+                    "cv": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet",
+                "bibleRef"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "domain",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "anchors": [
+    {
+      "id": "terms",
+      "entry": 0,
+      "clock": {
+        "date": "Day 22 · Morning",
+        "locator": "Book III.121–382",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": [
+        1697,
+        1710
+      ],
+      "excerptSha256": "2c126807e4862ac3aa1f0d1536fbf17b55e079d2c7a15bcc8b387ce7c6229897"
+    },
+    {
+      "id": "removal",
+      "entry": 1,
+      "clock": {
+        "date": "Day 22 · Morning",
+        "locator": "Book III.121–382",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": [
+        1774,
+        1784
+      ],
+      "excerptSha256": "d4c367285f34b3f4f50e323e929f1b6981f353869bcbbc8b849ec973fc1e6bb2"
+    },
+    {
+      "id": "award",
+      "entry": 2,
+      "clock": {
+        "date": "Day 22 · Morning",
+        "locator": "Book III.121–382",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": [
+        1843,
+        1855
+      ],
+      "excerptSha256": "ac208fa5924af6ac482d66144dc665b96aec4c2f8ebc222e187e547cef0ca5d8"
+    },
+    {
+      "id": "breach",
+      "entry": 3,
+      "clock": {
+        "date": "Day 22 · Midday",
+        "locator": "Books IV.85–V.863",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": [
+        1996,
+        2008
+      ],
+      "excerptSha256": "a5dfb6d2cfa73a673732ad9177f7e0b77fc936a8cac2a2e78a24d78225eb98d7"
+    },
+    {
+      "id": "attest",
+      "entry": 4,
+      "clock": {
+        "date": "Day 27 · Dawn",
+        "locator": "Book XIX.40–281",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": [
+        11270,
+        11283
+      ],
+      "excerptSha256": "b1edf73b5f9afd73a8a1bfd655e9f665aa28dd74323543ac2b6f686335c6f4d0"
+    },
+    {
+      "id": "league",
+      "entry": 5,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6050",
+      "lines": [
+        6050,
+        6050
+      ],
+      "excerptSha256": "015223a3af14164bc1c4b032e50f29491d74ad24a89713f976ad5dbeeab4a9f1"
+    },
+    {
+      "id": "news",
+      "entry": 6,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6051",
+      "lines": [
+        6051,
+        6051
+      ],
+      "excerptSha256": "2357b74e416b1eed84db3e912e90e857f92ca1dd84c57fd29aebd967a7d03354"
+    },
+    {
+      "id": "spared",
+      "entry": 7,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6053",
+      "lines": [
+        6053,
+        6053
+      ],
+      "excerptSha256": "68fd6a1a0ff6c4d564214d9b71f160ad976ecd0ae7f0594d24041d2bfb075985"
+    },
+    {
+      "id": "challenge",
+      "entry": 8,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6057",
+      "lines": [
+        6057,
+        6057
+      ],
+      "excerptSha256": "f4d72e3e91aad23b12b9a600c16ef800e3799cb843e5db8ac936c86eb142a6ef"
+    },
+    {
+      "id": "answer",
+      "entry": 9,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6059",
+      "lines": [
+        6059,
+        6059
+      ],
+      "excerptSha256": "e43fc6b046288beb522868f03873f8a9a10184d1c368a34e7292b881afefb144"
+    },
+    {
+      "id": "labour",
+      "entry": 10,
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt#L6062",
+      "lines": [
+        6062,
+        6062
+      ],
+      "excerptSha256": "ec8bd7aed4774b4e8409a378d8e907604b6cf0595fe46929491d3e2719b39c1f"
+    },
+    {
+      "id": "narrator",
+      "entry": 11,
+      "clock": {
+        "date": "Year 7 · Carthage Winter",
+        "locator": "Book IV",
+        "certainty": "disputed"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": [
+        3606,
+        3618
+      ],
+      "excerptSha256": "0240a23c8874cbfdd51dd13e32903ab7e02414646e3770584ac8314e4d886b9a"
+    },
+    {
+      "id": "dido",
+      "entry": 12,
+      "clock": {
+        "date": "Year 7 · Carthage Winter",
+        "locator": "Book IV",
+        "certainty": "disputed"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": [
+        3817,
+        3836
+      ],
+      "excerptSha256": "dfe8afa4b647f76d016bb565360d31bbd36fd128301ed4547c4c3fc0fb6130ca"
+    },
+    {
+      "id": "aeneas",
+      "entry": 13,
+      "clock": {
+        "date": "Year 7 · Carthage Winter",
+        "locator": "Book IV",
+        "certainty": "disputed"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": [
+        3859,
+        3869
+      ],
+      "excerptSha256": "3c557dbaab80ca173f13190be2d785d679b7f1d5f381d2edd4faf2c55706f05d"
+    },
+    {
+      "id": "sign",
+      "entry": 14,
+      "clock": {
+        "date": "Early September 1838",
+        "locator": "Chapter 95 · Chapter 96 · Chapter 97 · Chapter 98",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": [
+        51942,
+        51966
+      ],
+      "excerptSha256": "8b147beb8e75a79153244b03de83a11efb8bb5166a532ebff91a65a5a8fdfdfa"
+    },
+    {
+      "id": "pen",
+      "entry": 15,
+      "clock": {
+        "date": "Early September 1838",
+        "locator": "Chapter 95 · Chapter 96 · Chapter 97 · Chapter 98",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": [
+        51976,
+        51982
+      ],
+      "excerptSha256": "60a2e0021943266462d1a9bc2cf47e610e62ba4d351b314740ed271e480ea7af"
+    },
+    {
+      "id": "summons",
+      "entry": 16,
+      "clock": {
+        "date": "Early September 1838",
+        "locator": "Chapter 95 · Chapter 96 · Chapter 97 · Chapter 98",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": [
+        52037,
+        52058
+      ],
+      "excerptSha256": "06475ade4aa8f4c56d4b8ae7481c29c795a3de6e3aa4153c442a1379126226e8"
+    },
+    {
+      "id": "absence",
+      "entry": 17,
+      "clock": {
+        "date": "Early September 1838",
+        "locator": "Chapter 95 · Chapter 96 · Chapter 97 · Chapter 98",
+        "certainty": "unspecified"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+      "lines": [
+        52065,
+        52082
+      ],
+      "excerptSha256": "a0f2538f82a370ed2e5e999e9276fcca80d525acaddc1570beb284bedc1ac7c6"
+    }
+  ],
+  "starters": [
+    {
+      "id": "merchant-of-venice-ring",
+      "path": "research/expansion-v6/merchant-of-venice.json",
+      "anchor": "ring",
+      "localCalendarOrScope": "III.II",
+      "claim": "Portia gives a ring with a warning. Bassanio declares he will keep it for life.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+      "sha256": "9389e97b1c83bf83895050b0ecd9d771dd5af1a1f3f0cc3b12a7edee77fad78f",
+      "lines": [
+        2298,
+        2319
+      ],
+      "excerptSha256": "f8f97b63fdb43a7c31fe01a13dd9f1261f6eb6ca59eb26569edb234dd0ec9a9f"
+    },
+    {
+      "id": "merchant-of-venice-courier",
+      "path": "research/expansion-v6/merchant-of-venice.json",
+      "anchor": "courier",
+      "localCalendarOrScope": "IV.I",
+      "claim": "Antonio persuades Bassanio to send the ring with Gratiano. The men plan to go to Belmont in the morning.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+      "sha256": "9389e97b1c83bf83895050b0ecd9d771dd5af1a1f3f0cc3b12a7edee77fad78f",
+      "lines": [
+        3615,
+        3629
+      ],
+      "excerptSha256": "bbae4d8869d53574084116b9fe7f6a9a6a16457bfde13e753982012a410cb54c"
+    },
+    {
+      "id": "merchant-of-venice-handover",
+      "path": "research/expansion-v6/merchant-of-venice.json",
+      "anchor": "handover",
+      "localCalendarOrScope": "IV.II",
+      "claim": "Gratiano delivers Bassanio’s ring to the disguised Portia.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+      "sha256": "9389e97b1c83bf83895050b0ecd9d771dd5af1a1f3f0cc3b12a7edee77fad78f",
+      "lines": [
+        3643,
+        3655
+      ],
+      "excerptSha256": "2ce8c59264a4892d59dbb6870ca20a7398ab7856918cca2760828b9b404a8538"
+    },
+    {
+      "id": "merchant-of-venice-surety",
+      "path": "research/expansion-v6/merchant-of-venice.json",
+      "anchor": "surety",
+      "localCalendarOrScope": "V.I",
+      "claim": "Antonio pledges his soul and passes the original ring back to Bassanio.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+      "sha256": "9389e97b1c83bf83895050b0ecd9d771dd5af1a1f3f0cc3b12a7edee77fad78f",
+      "lines": [
+        4112,
+        4127
+      ],
+      "excerptSha256": "9415eb8246daa83a6201976bf3eab094bbf2dc31f0be873cbc317e77ede581a4"
+    },
+    {
+      "id": "dolls-house-loan",
+      "path": "research/expansion-v6/dolls-house.json",
+      "anchor": "loan",
+      "localCalendarOrScope": "Act I",
+      "claim": "Krogstad says Nora sought £250. She acknowledges her own signature on his bond. Her father was to be surety.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f",
+      "lines": [
+        1582,
+        1609
+      ],
+      "excerptSha256": "d07c034dc50357ad70c78ce5466cec35ac2cc68c9168515bf2a45fe7accc683e"
+    },
+    {
+      "id": "dolls-house-date",
+      "path": "research/expansion-v6/dolls-house.json",
+      "anchor": "date",
+      "localCalendarOrScope": "Act I",
+      "claim": "The paper bears 2 October. Krogstad allows another hand might have added the date. Nora pauses twice.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f",
+      "lines": [
+        1671,
+        1688
+      ],
+      "excerptSha256": "4339ea19ef24d329ae1d0d880ba14454f15b214c4ee39a33e5398b2a84b4f552"
+    },
+    {
+      "id": "dolls-house-admit",
+      "path": "research/expansion-v6/dolls-house.json",
+      "anchor": "admit",
+      "localCalendarOrScope": "Act I",
+      "claim": "Nora acknowledges writing her father’s name.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f",
+      "lines": [
+        1688,
+        1699
+      ],
+      "excerptSha256": "fbcee17cf2947853512e26aac04889d842992932b0814f589abd7a6a933339e2"
+    },
+    {
+      "id": "dolls-house-burn",
+      "path": "research/expansion-v6/dolls-house.json",
+      "anchor": "burn",
+      "localCalendarOrScope": "Act III",
+      "claim": "Helmer tears up both letters and the bond and watches them burn in the stove.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f",
+      "lines": [
+        4637,
+        4643
+      ],
+      "excerptSha256": "0f68702986eb67d316af64b24c13f477342db40194b5183e72d5655a00ab228e"
+    },
+    {
+      "id": "dolls-house-rings",
+      "path": "research/expansion-v6/dolls-house.json",
+      "anchor": "rings",
+      "localCalendarOrScope": "Act III",
+      "claim": "Nora requests an exchange of rings and says she has left keys. No specific key is named.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f",
+      "lines": [
+        5124,
+        5146
+      ],
+      "excerptSha256": "15bba33bd812ac74812f9f45063ea7a16a4638d3efd8219bb388b1df8e91c133"
+    }
+  ],
+  "analysis": [
+    {
+      "type": "disputed",
+      "ids": [
+        "dido",
+        "aeneas"
+      ],
+      "reading": "Dido invokes a nuptial commitment that Aeneas denies claiming."
+    },
+    {
+      "type": "inferred",
+      "ids": [
+        "terms",
+        "removal",
+        "award"
+      ],
+      "reading": "The prayer states death conditions. Agamemnon’s subsequent demand relies on victory."
+    },
+    {
+      "type": "inferred",
+      "ids": [
+        "sign",
+        "pen",
+        "summons",
+        "absence"
+      ],
+      "reading": "Three signatures are attested. Leave both intended spouses unconfirmed in this passage."
+    }
+  ],
+  "protocol": "One-based inclusive lines in UTF-8 splitlines from file start. Excerpt digest joins selected lines with LF, no terminal LF. Entry numbers index atlas.entries from zero. Events supply local display dates and chapter context. Several observations can share a destination.",
+  "selfCheck": "from pathlib import Path\nimport json,copy,hashlib\nfrom jsonschema import Draft202012Validator as V,ValidationError\ndef load(f):return json.loads(Path(f).read_text())\nd=load('research/unification-v4/oaths.json')\nV.check_schema(d['schema'])\nvalidator=V(d['schema'])\nb=Path('data/bible/dra.txt').read_text().splitlines()\ncol={m.split('/')[0] for m in load('data/collection.json')['maps']}\ndef check(x):\n a=x['atlas'];validator.validate(a)\n assert x['number']==31 and a['id']=='oaths' and a['domain'] in load('data/comparisons.json')['domains']\n assert len(a['entries'])==len(x['anchors'])==18\n assert len({e['deepLinkHash'] for e in a['entries'] if e['chart']=='timeline'})==5\n for i,(e,r) in enumerate(zip(a['entries'],x['anchors'])):\n  assert i==r['entry'] and r['lines'][0]<=r['lines'][1] and e['evidence']=='primary'\n  w=e['worldId'];link=e['deepLinkHash']\n  if e['chart']=='bible':\n   cv=e['bibleRef']['cv'];v=b[r['lines'][0]-1]\n   assert e['bibleRef']['code']=='JOS' and e['locator']=='Josue '+cv and link=='#bible/JOS/'+cv\n   assert v.startswith('JOS '+cv+' ') and hashlib.sha256(v.encode()).hexdigest()==r['excerptSha256']\n   assert e['localCalendarOrScope']=='Douay-Rheims 1899 · Primary witness'\n  else:\n   assert w in col and link.startswith('#'+w+'?event=')\n   m=load('data/'+w+'/geography.json')\n   rows=[p for p in m['events'] if p['id']==link.split('=')[1]]\n   assert len(rows)==1 and m['chart']==e['chart']\n   v=rows[0];assert e['targetLabel']==v['name']+' ('+v['date']+')'\n   assert e['localCalendarOrScope']==m['calendar']+' · Primary witness' and r['clock']['date']==v['date']\n assert x['analysis'][0]['ids']==['dido','aeneas']\n assert len(x['starters'])==9\n for s in x['starters']:\n  z=load(s['path']);q=[a for a in z['anchors'] if a['id']==s['anchor']]\n  assert len(q)==1 and q[0]['lines']==s['lines'] and s['claim']==q[0]['claim']\n  assert z['source']['sha256']==s['sha256'] and 'deepLinkHash' not in s\ncheck(d)\nfor fn in [lambda x:x['atlas']['entries'][0].update(evidence='inferred'),lambda x:x['atlas']['entries'][0].update(deepLinkHash='#iliad-timeline?event=il-reconciliation'),lambda x:x['atlas']['entries'][5]['bibleRef'].update(cv='9:24'),lambda x:x['atlas']['entries'][6].update(localCalendarOrScope='Day 22'),lambda x:x['starters'][0].update(anchor='surety'),lambda x:x['analysis'][0]['ids'].pop(),lambda x:x['atlas']['entries'][0].update(scope='all')]:\n y=copy.deepcopy(d);fn(y)\n try:check(y)\n except (AssertionError,ValidationError):pass\n else:raise AssertionError('mutation survived')\nprint('Oaths schema, positive and 7 mutation rejections passed')\n"
+}

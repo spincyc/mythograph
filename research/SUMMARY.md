@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 347 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 352 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -102,6 +102,12 @@ Sixteen proposed plates compare translations, interrupted threads, pilgrimage ci
 The five proposals connect 23 timeline observations and 30 Douay-Rheims verses to 17 separate research anchors. Esther 5 and 15 differ on the royal reception. Hold the two Mason & Dixon cards together until the reader can label the inferred halt correctly. The other 25 comparisons are now in `data/comparisons.json`.
 
 [thresholds](unification-v4/thresholds.md) · [islands](unification-v4/islands.md) · [subterranean](unification-v4/subterranean.md) · [frontiers](unification-v4/frontiers.md) · [palaces](unification-v4/palaces.md) · [Baseline b8f2799](https://github.com/spincyc/mythograph/tree/b8f27999285bb0d01b113e7682a4e16c52fc9e47)
+
+### Wave 34 · Comparisons 31–35 · Knowledge, language and law
+
+Thirty timeline cards, 26 verse cards and 24 separate starter references follow what a witness can hear, read or promise. The signature order in Monte Cristo does not prove the spouses signed. The horn in Inferno XXXI has a source reference only. The reader rehearsal checked both the full lists and the primary-only view.
+
+[oaths](unification-v4/oaths.md) · [ciphers](unification-v4/ciphers.md) · [lost-books](unification-v4/lost-books.md) · [mirrors](unification-v4/mirrors.md) · [signals](unification-v4/signals.md) · [Baseline 7f1b0ae](https://github.com/spincyc/mythograph/tree/7f1b0aeff3f696ead53fc133ec9f127291eb0e50)
 
 ## Waves 22–28
 

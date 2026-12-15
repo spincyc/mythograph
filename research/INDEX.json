@@ -7263,6 +7263,94 @@
       ],
       "confidence": "Direct checks in the local Douay-Rheims and five US public-domain Gutenberg texts. The two epics use Butler’s English. Atlas days are local editorial scaffolding. No verse equivalence with Greek, architectural measurements or ruling on historical court practice.",
       "summary": "At court, reaching a ruler, catching a ruler’s eye and being safe in a ruler’s presence are three different achievements. Compare two Esther scenes with two hidden petitioners and one castle guest."
+    },
+    {
+      "path": "research/unification-v4/oaths.json",
+      "brief": "research/unification-v4/oaths.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Oaths, Contracts & Broken Vows",
+      "targets": [
+        "data/comparisons.json",
+        "tests/canon-oracles.test.js"
+      ],
+      "confidence": "Primary statements in the local Douay-Rheims and English Gutenberg editions. Butler for Homer, Dryden for Virgil, Gutenberg 1184 for Dumas, Shakespeare 1515 and Sharp for Ibsen. No Greek, Latin, French or Norwegian collation. No conclusions about enforceability.",
+      "summary": "Compare a conditional duel, a guarantee honoured after discovery, a disputed marriage and a missing signature. The plays add rings and a contested surety."
+    },
+    {
+      "path": "research/unification-v4/ciphers.json",
+      "brief": "research/unification-v4/ciphers.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Ciphers, Riddles & Misread Signs",
+      "targets": [
+        "odyssey-timeline",
+        "aeneid-timeline",
+        "monte-cristo-timeline",
+        "bible",
+        "data/comparisons.json"
+      ],
+      "confidence": "Direct English texts and local Douay-Rheims verses. Primary labels apply to statements in those witnesses. Comparison states are editorial inferences. No manuscript or original-language collation.",
+      "summary": "Trace how answers circulate, from Samson’s riddle to a damaged will. Follow an explicit dream interpretation that fails to persuade and a cipher read from the wrong year’s almanac."
+    },
+    {
+      "path": "research/unification-v4/lost-books.json",
+      "brief": "research/unification-v4/lost-books.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Lost, Burned & Censored Books",
+      "targets": [
+        "data/comparisons.json",
+        "engDRA",
+        "monte-cristo-timeline",
+        "name-of-the-rose-timeline"
+      ],
+      "confidence": "Direct inspection of five local verses, three Gutenberg files and English PDF leaves. No original-language collation. Treat all frame statements as reported within the works.",
+      "summary": "Track an expanded replacement roll, two effects of fire in Dumas, a book lost in transit and the order of the library fire. Compare a review of titles with the selection of Sibylline leaves."
+    },
+    {
+      "path": "research/unification-v4/mirrors.json",
+      "brief": "research/unification-v4/mirrors.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Mirrors, Portraits & Doubles",
+      "targets": [
+        "data/comparisons.json",
+        "ulysses-timeline",
+        "dracula-timeline",
+        "monte-cristo-timeline",
+        "aeneid-timeline",
+        "bible"
+      ],
+      "confidence": "Direct English text and local Douay-Rheims checks. No Latin collation, manuscript comparison or independent dating of the fictional portraits. Primary status applies to the cited observation, never to an inferred timeline hour or year.",
+      "summary": "Harker checks his glass twice. Albert sees a portrait but misses the change in another face. Andromache imagines how old her lost son would be. Separate the image, the beholder and what remains after looking."
+    },
+    {
+      "path": "research/unification-v4/signals.json",
+      "brief": "research/unification-v4/signals.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Songs, Bells & Battlefield Horns",
+      "targets": [
+        "odyssey-timeline",
+        "iliad-timeline",
+        "mrs-dalloway-timeline",
+        "ulysses-timeline",
+        "bible",
+        "data/comparisons.json"
+      ],
+      "confidence": "Primary checks in seven US public-domain Gutenberg files and the local Douay-Rheims text. Homer through Butler, Dante through Longfellow and Roland through Scott-Moncrieff. No collation of original languages, historical sound reconstruction or conversion of poetic distances into physical measurements.",
+      "summary": "When one song reaches a whole hall, the sound that stops it may reach only one person. Compare the listeners at Scheria with two men beneath a Dublin bell and the divided audience for Roland’s horn."
     }
   ],
   "batches": [
@@ -8492,6 +8580,19 @@
         "research/unification-v4/subterranean.json",
         "research/unification-v4/frontiers.json",
         "research/unification-v4/palaces.json"
+      ]
+    },
+    {
+      "wave": 34,
+      "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+      "title": "Comparisons 31–35 · Knowledge, language and law",
+      "findings": "Thirty timeline cards, 26 verse cards and 24 separate starter references follow what a witness can hear, read or promise. The signature order in Monte Cristo does not prove the spouses signed. The horn in Inferno XXXI has a source reference only. The reader rehearsal checked both the full lists and the primary-only view.",
+      "paths": [
+        "research/unification-v4/oaths.json",
+        "research/unification-v4/ciphers.json",
+        "research/unification-v4/lost-books.json",
+        "research/unification-v4/mirrors.json",
+        "research/unification-v4/signals.json"
       ]
     }
   ]

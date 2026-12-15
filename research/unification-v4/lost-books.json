@@ -1,0 +1,604 @@
+{
+  "id": "lost-books",
+  "number": 33,
+  "title": "Lost, Burned & Censored Books",
+  "baseline": "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+  "summary": "Track an expanded replacement roll, two effects of fire in Dumas, a book lost in transit and the order of the library fire. Compare a review of titles with the selection of Sibylline leaves.",
+  "targets": [
+    "data/comparisons.json",
+    "engDRA",
+    "monte-cristo-timeline",
+    "name-of-the-rose-timeline"
+  ],
+  "confidence": "Direct inspection of five local verses, three Gutenberg files and English PDF leaves. No original-language collation. Treat all frame statements as reported within the works.",
+  "atlas": {
+    "id": "lost-books",
+    "domain": "Reading, Witnesses & Architecture",
+    "title": "Lost, Burned & Censored Books",
+    "question": "Which words can be read after a copy has disappeared, and who may possess them?",
+    "methodNote": "Track the physical witness, the surviving text and permission to read it on separate lines. Keep the date written on a document apart from the scene in which it is reconstructed.",
+    "entries": [
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Jeremias 36:4 · dictation",
+        "localCalendarOrScope": "Douay-Rheims 1899 · local verse order",
+        "locator": "Jeremias 36:4",
+        "quoteOrFact": "Baruch writes the words spoken by Jeremias onto a roll.",
+        "deepLinkHash": "#bible/JER/36:4",
+        "evidence": "primary",
+        "facet": "dictation",
+        "bibleRef": {
+          "code": "JER",
+          "cv": "36:4"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Jeremias 36:23 · consumption",
+        "localCalendarOrScope": "Douay-Rheims 1899 · local verse order",
+        "locator": "Jeremias 36:23",
+        "quoteOrFact": "The reading by Judi is interrupted after three or four pages. The volume is consumed at the hearth.",
+        "deepLinkHash": "#bible/JER/36:23",
+        "evidence": "primary",
+        "facet": "consumption",
+        "bibleRef": {
+          "code": "JER",
+          "cv": "36:23"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Jeremias 36:32 · replacement",
+        "localCalendarOrScope": "Douay-Rheims 1899 · local verse order",
+        "locator": "Jeremias 36:32",
+        "quoteOrFact": "Baruch writes on another volume from dictation. Additional words enter this version.",
+        "deepLinkHash": "#bible/JER/36:32",
+        "evidence": "primary",
+        "facet": "replacement",
+        "bibleRef": {
+          "code": "JER",
+          "cv": "36:32"
+        }
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Betrothal Arrest & Letter Burned",
+        "localCalendarOrScope": "28 February 1815 on the live register · interrogation",
+        "locator": "7 · The Examination · lines 3388–3396, 3413–3418",
+        "quoteOrFact": "Villefort burns the letter in front of Dantès and instructs him to deny knowledge of it.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-betrothal-arrest",
+        "evidence": "primary",
+        "facet": "denial"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Cardinal Spada's Testament",
+        "localCalendarOrScope": "25 April 1498 in the reconstructed document · Faria relates the episode much later",
+        "locator": "18 · The Treasure · lines 8622–8636, 8710–8731",
+        "quoteOrFact": "In Faria’s account heat reveals characters while consuming nearly a third of the paper. He supplies the missing sense.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-spada-will",
+        "evidence": "primary",
+        "facet": "reconstruction"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Machabees 1:59 · destruction",
+        "localCalendarOrScope": "Douay-Rheims 1899 · local verse order",
+        "locator": "1 Machabees 1:59",
+        "quoteOrFact": "The books of the law are cut up and burned.",
+        "deepLinkHash": "#bible/1MA/1:59",
+        "evidence": "primary",
+        "facet": "destruction",
+        "bibleRef": {
+          "code": "1MA",
+          "cv": "1:59"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Machabees 1:60 · enforcement",
+        "localCalendarOrScope": "Douay-Rheims 1899 · local verse order",
+        "locator": "1 Machabees 1:60",
+        "quoteOrFact": "The royal edict reaches those found with the books and those observing the law.",
+        "deepLinkHash": "#bible/1MA/1:60",
+        "evidence": "primary",
+        "facet": "enforcement",
+        "bibleRef": {
+          "code": "1MA",
+          "cv": "1:60"
+        }
+      },
+      {
+        "work": "The Name of the Rose",
+        "worldId": "name-of-the-rose-timeline",
+        "chart": "timeline",
+        "targetLabel": "VII Night 2 · Book & Fire",
+        "localCalendarOrScope": "Day VII · second Night rubric · Adso’s account",
+        "locator": "English PDF leaves 251.18–24, 251.38–50 and 252.1–12",
+        "quoteOrFact": "In Y of YSPANIA Jorge tears pages. The lamp falls among books. Jorge later throws the Aristotle into the flames.",
+        "deepLinkHash": "#name-of-the-rose-timeline?event=nr-d7-night2",
+        "evidence": "primary",
+        "facet": "escalation"
+      },
+      {
+        "work": "The Name of the Rose",
+        "worldId": "name-of-the-rose-timeline",
+        "chart": "timeline",
+        "targetLabel": "1968 · Naturally, a Manuscript",
+        "localCalendarOrScope": "16 August 1968 receipt · later travel in the editorial frame",
+        "locator": "Naturally, a Manuscript · English PDF leaf 2.7–35",
+        "quoteOrFact": "The frame narrator translates into notebooks. The departing companion takes Vallet’s book, leaving the notebooks behind.",
+        "deepLinkHash": "#name-of-the-rose-timeline?event=nr-manuscript",
+        "evidence": "primary",
+        "facet": "separation"
+      }
+    ]
+  },
+  "starters": [
+    {
+      "id": "library",
+      "path": "research/expansion-v2/don-quixote.json",
+      "pointer": "/timeline/events/5",
+      "locator": "I.VI · 3822–3859",
+      "localCalendarOrScope": "First part · examination while the owner sleeps",
+      "evidence": "primary",
+      "fact": "The niece wants a general burning. The curate insists on reviewing titles. The barber wins Amadis a provisional reprieve."
+    },
+    {
+      "id": "leaves",
+      "path": "research/expansion-v4/last-man.json",
+      "pointer": "/anchors/1",
+      "locator": "Introduction · 176–197",
+      "localCalendarOrScope": "Introduction · cave visit",
+      "evidence": "primary",
+      "fact": "The visitors take a selection from the writings that at least one can understand."
+    },
+    {
+      "id": "remodel",
+      "path": "research/expansion-v4/last-man.json",
+      "pointer": "/anchors/2",
+      "locator": "Introduction · 215–230",
+      "localCalendarOrScope": "Introduction · later editorial work",
+      "evidence": "primary",
+      "fact": "The decipherer adds links and reflects on the shaping of fragments."
+    }
+  ],
+  "sources": [
+    {
+      "id": "1184",
+      "type": "primary",
+      "label": "Dumas, The Count of Monte Cristo, Gutenberg English edition",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    {
+      "id": "996",
+      "type": "primary",
+      "label": "Cervantes, Don Quixote, tr. John Ormsby",
+      "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+      "sha256": "2864143e9addf498c1c5fd585db4a1ff3e06651c344cddf0931342f1a0ce24d4"
+    },
+    {
+      "id": "18247",
+      "type": "primary",
+      "label": "Mary Shelley, The Last Man",
+      "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+      "sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639"
+    },
+    {
+      "id": "eco",
+      "type": "primary",
+      "label": "Eco, The Name of the Rose, English PDF",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf",
+      "sha256": "0f68cd7f6bb904d1ee8b6573b324f14a95d9df8c7add3e00e980377bc315eaf7"
+    },
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims, local 1899 register",
+      "url": "https://github.com/spincyc/mythograph/blob/7f1b0aeff3f696ead53fc133ec9f127291eb0e50/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "#bible/JER/36:4",
+      "source": "dra",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            20016,
+            20016
+          ],
+          "digest": "73b9b148e2038062311b3e5785673f2b8751b9330bc9f5a6d03acfe123a36c10"
+        }
+      ]
+    },
+    {
+      "id": "#bible/JER/36:23",
+      "source": "dra",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            20035,
+            20035
+          ],
+          "digest": "8b7419e763c701d3f1d83da08ec628e488910c7363a4aa561962f1ab971a53df"
+        }
+      ]
+    },
+    {
+      "id": "#bible/JER/36:32",
+      "source": "dra",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            20044,
+            20044
+          ],
+          "digest": "15065b9ae739fc44aa18eae60f633db6adc5d49925cfe221959efc0c5a6ddd82"
+        }
+      ]
+    },
+    {
+      "id": "#monte-cristo-timeline?event=mc-betrothal-arrest",
+      "source": "1184",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            3388,
+            3396
+          ],
+          "digest": "1a804ede71f8cdfa374cfb1443f872bee30cc506848fedfc31e15c3f2c96634e"
+        },
+        {
+          "leaf": null,
+          "lines": [
+            3413,
+            3418
+          ],
+          "digest": "5bf3899985f69cfc893b5fe52184164c1df5b18721c35c9bdd4db34d2da2e559"
+        }
+      ]
+    },
+    {
+      "id": "#monte-cristo-timeline?event=mc-spada-will",
+      "source": "1184",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            8622,
+            8636
+          ],
+          "digest": "97816cc48337b5df17b1329589715c3b4e4a9e25001044748a48474a2a6608a6"
+        },
+        {
+          "leaf": null,
+          "lines": [
+            8710,
+            8731
+          ],
+          "digest": "127855488f09881e33f8b950c5da967b4a92f922c231fa2bc57e42da2f249933"
+        }
+      ]
+    },
+    {
+      "id": "#bible/1MA/1:59",
+      "source": "dra",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            26432,
+            26432
+          ],
+          "digest": "4050bd8e8e851fe611fe8f1bb5509a289f95a12843a48c381676f7ba4059f45b"
+        }
+      ]
+    },
+    {
+      "id": "#bible/1MA/1:60",
+      "source": "dra",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            26433,
+            26433
+          ],
+          "digest": "b80884c679a54edbe4c6169df8909b3da018ce30af869b44b2e54bc6aa3bd9c8"
+        }
+      ]
+    },
+    {
+      "id": "#name-of-the-rose-timeline?event=nr-d7-night2",
+      "source": "eco",
+      "spans": [
+        {
+          "leaf": 251,
+          "lines": [
+            18,
+            24
+          ],
+          "digest": "cd446cf8c62681abda0847c2ca61f3f202f59969188458c43ee78dad0f5aeb92"
+        },
+        {
+          "leaf": 251,
+          "lines": [
+            38,
+            50
+          ],
+          "digest": "06f108c613a90c1ce7b0da3fd4e58a57a564bc104c475a3b942453c938b081ec"
+        },
+        {
+          "leaf": 252,
+          "lines": [
+            1,
+            12
+          ],
+          "digest": "477513010e223d4353b3e82821513b61358480fe322f38d4a0d31db3ef19bad4"
+        }
+      ]
+    },
+    {
+      "id": "#name-of-the-rose-timeline?event=nr-manuscript",
+      "source": "eco",
+      "spans": [
+        {
+          "leaf": 2,
+          "lines": [
+            7,
+            35
+          ],
+          "digest": "17392f06d1e8839edfae45b92e8178df961855970af4fdf31d5d3e5e3f6c4a04"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "source": "996",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            3822,
+            3859
+          ],
+          "digest": "78f7f79aa5e03c4e1f2ba8341bf61c67b36b321374e50217b2bac74cb00781b0"
+        }
+      ]
+    },
+    {
+      "id": "leaves",
+      "source": "18247",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            176,
+            197
+          ],
+          "digest": "7e19d7ef0c95353292b4a419ceccd0b8688a594780644f0955f504db389ccfde"
+        }
+      ]
+    },
+    {
+      "id": "remodel",
+      "source": "18247",
+      "spans": [
+        {
+          "leaf": null,
+          "lines": [
+            215,
+            230
+          ],
+          "digest": "bc22b52ce14dc801fdc662a0c40ff52d3b05968b5a7f56a3727d877ae934db25"
+        }
+      ]
+    }
+  ],
+  "locator": "One-based inclusive UTF-8 splitlines including headers and blank lines. PDF leaves count from one, pdftotext -layout 26.12.0, split output at form feeds before counting lines. Range hashes join lines with LF without an added terminator. Proof IDs use live hashes or starter IDs.",
+  "model": {
+    "type": "inferred",
+    "rewritten": "expanded",
+    "vallet": "missing",
+    "notebooks": "retained",
+    "initialFire": 251,
+    "deliberateThrow": 252
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "properties": {
+      "id": {
+        "const": "lost-books"
+      },
+      "domain": {
+        "const": "Reading, Witnesses & Architecture"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "minItems": 9,
+        "uniqueItems": true,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet",
+                "bibleRef"
+              ],
+              "properties": {
+                "work": {
+                  "const": "Douay-Rheims Bible"
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/(JER|1MA)/[0-9]+:[0-9]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "JER",
+                        "1MA"
+                      ]
+                    },
+                    "cv": {
+                      "type": "string",
+                      "pattern": "^[0-9]+:[0-9]+$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "enum": [
+                    "monte-cristo-timeline",
+                    "name-of-the-rose-timeline"
+                  ]
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "selfCheck": "import json,hashlib,os,copy,subprocess\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator as V\nload=lambda p:json.loads(Path(p).read_text())\nd=load('research/unification-v4/lost-books.json')\nV.check_schema(d['schema']);v=V(d['schema'])\nsha=lambda b:hashlib.sha256(b).hexdigest()\nb=Path('data/bible/dra.txt').read_bytes()\ndef validate(t):\n a=t['atlas'];assert v.is_valid(a),'schema'\n assert a['domain'] in load('data/comparisons.json')['domains']\n proofs={p['id']:p for p in t['proofs']}\n assert len(proofs)==len(t['proofs'])==12,'proof'\n assert [x['facet'] for x in a['entries']]==['dictation','consumption','replacement','denial','reconstruction','destruction','enforcement','escalation','separation'],'order'\n for x in a['entries']:\n  w=x['worldId'];h=x['deepLinkHash']\n  if w=='engDRA':\n   ref=x['bibleRef'];assert h=='#bible/'+ref['code']+'/'+ref['cv'],'verse'\n   l=proofs[h]['spans'][0]['lines'][0]\n   assert b.decode().splitlines()[l-1].startswith(ref['code']+' '+ref['cv']+' '),'text'\n  else:\n   sheet=load('data/'+w+'/geography.json')\n   assert sheet['chart']==x['chart']\n   rows=[e for e in sheet['events'] if '#'+w+'?event='+e['id']==h]\n   assert len(rows)==1 and rows[0]['name']==x['targetLabel'],'event'\n  assert proofs[h]['source']=={'engDRA':'dra','name-of-the-rose-timeline':'eco','monte-cristo-timeline':'1184'}[w],'edition'\n assert [x['id'] for x in t['starters']]==['library','leaves','remodel']\n for x in t['starters']:\n  z=load(x['path'])\n  for seg in x['pointer'].split('/')[1:]:z=z[int(seg)] if isinstance(z,list) else z[seg]\n  assert x['id']==z['id'] and x['evidence']==z['evidence']=='primary' and 'deepLinkHash' not in x,'starter'\n  if 'lines' in z:assert z['lines']==proofs[x['id']]['spans'][0]['lines']\n m=t['model'];assert m['rewritten']=='expanded' and m['vallet']=='missing' and m['notebooks']=='retained','survival'\n assert m['initialFire']!=m['deliberateThrow'] and m['initialFire']==251 and m['deliberateThrow']==252,'sequence'\nvalidate(d)\nfor s in d['sources']:\n if s['id']!='dra' and not os.getenv('LOST_BOOKS_TEXTS'):continue\n if s['id']=='dra':raw=b\n else:\n  f=Path(os.environ['LOST_BOOKS_TEXTS'])/('abbey.pdf' if s['id']=='eco' else s['id']);raw=f.read_bytes()\n assert sha(raw)==s['sha256']\n if s['id']=='eco':pages=subprocess.check_output(['pdftotext','-layout',str(f),'-']).decode().split(chr(12))\n for p in d['proofs']:\n  if p['source']!=s['id']:continue\n  for r in p['spans']:\n   lines=(pages[r['leaf']-1] if r['leaf'] else raw.decode()).splitlines()\n   l,h=r['lines'];assert sha(chr(10).join(lines[l-1:h]).encode())==r['digest']\nfor steps,val,reason in [(('atlas','entries',0,'bibleRef','cv'),'36:7','verse'),(('atlas','entries',1,'evidence'),'inferred','schema'),(('atlas','entries',3,'deepLinkHash'),'#monte-cristo-timeline?event=lost','event'),(('starters',0,'pointer'),'/timeline/events/0','starter'),(('model','rewritten'),'facsimile','survival'),(('model','vallet'),'burned','survival'),(('model','deliberateThrow'),251,'sequence'),(('proofs',3,'source'),'eco','edition')]:\n t=copy.deepcopy(d);x=t\n for k in steps[:-1]:x=x[k]\n x[steps[-1]]=val\n try:validate(t)\n except AssertionError as e:assert str(e)==reason\n else:raise AssertionError(steps)\nprint('lost-books: 4 events, 5 verses, 3 starter anchors, 8 mutations rejected')\n"
+}
