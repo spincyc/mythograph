@@ -41,6 +41,7 @@ jobs:
         run: |
           node --test tests/*.test.js
           node tools/check.js
+          node tools/lint-canon.js
           node tools/check.js --spec examples/collection.json --engine examples/custom-engine
           python tests/browser_parity.py
       - name: Build the public static sites

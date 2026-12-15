@@ -64,6 +64,7 @@ jobs:
         run: |
           node --test tests/*.test.js
           node tools/check.js
+          node tools/lint-canon.js
       - name: Build vector-only offline reader and per-collection offline bundles
         env:
           PYTHON: python

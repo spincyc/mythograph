@@ -230,6 +230,13 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+function checkContrast(context, foreground, background, threshold) {
+  const fg = luminance(foreground);
+  const bg = luminance(background);
+  const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  assert.ok(ratio >= threshold, `${context} has contrast ${ratio}, requires ${threshold}`);
+}
+
 test("ordinary text and essential marks meet WCAG AA on all 39 solid chart surfaces", () => {
   // Check the installed opaque tokens before rounding, independent of texture and transparency.
   const charts = {
@@ -252,16 +259,62 @@ test("ordinary text and essential marks meet WCAG AA on all 39 solid chart surfa
   for (const [chart, { surfaces, labels, border }] of Object.entries(charts)) {
     for (const [id, style] of Object.entries(styles[chart])) {
       for (const surface of surfaces) {
-        const bg = luminance(style[surface]);
         function check(name, color, threshold) {
-          const fg = luminance(color);
-          const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-          assert.ok(ratio >= threshold, `${chart}/${id} ${name} on ${surface} has contrast ${ratio}`);
+          checkContrast(`${chart}/${id} ${name} on ${surface}`, color, style[surface], threshold);
         }
         for (const key of ["pen", "trim", "accent", "water", "green", ...labels]) check(key, style[key], 4.5);
         style.routes.forEach((color, i) => check("route " + i, color, 4.5));
         for (const key of ["grid", border]) check(key, style[key], 3);
       }
+    }
+  }
+});
+
+test("all 14 live diagram archetypes meet WCAG 2.2 AA for opaque base tokens in Folio, Obsidian and Ink", () => {
+  const { compile } = require("../engine/spec");
+  const diagram = require("../atlas/render/diagram");
+  const { AtlasScene } = require("../atlas/render/diagram-00-scene");
+  const { sheets, thresholds, profiles } = require("../research/craft-v2/theme-proofing-20.json");
+  // The proof also describes six proposed diagrams. Only its live sheets have builders.
+  const { worlds } = compile({ ids: Object.keys(sheets) });
+  const archetypes = new Set(worlds.map(w => w.geography.archetype));
+  assert.equal(worlds.length, 65);
+  assert.equal(archetypes.size, 14);
+  assert.deepEqual([...archetypes].sort(), diagram.registry.list());
+  assert.equal(thresholds.text, 4.5);
+  assert.equal(thresholds.graphic, 3);
+
+  // Some builders also use accents and highlight for text, so retain the stronger text minimum.
+  const labels = ["pen", "trim", "muted", "accent", "accent2", "accent3", "accent4", "highlight"];
+  const marks = ["border", "grid"];
+  for (const world of worlds) {
+    const { archetype } = world.geography;
+    assert.equal(archetype, sheets[world.id].grammar, world.id);
+    for (const id of ["parchment", "relief", "ink"]) {
+      const scene = diagram.buildScene(world.styles[id], world.geography, null, world);
+      assert.equal(scene.c.label, styles.diagram[id].label, `${archetype}/${id}`);
+      const theme = AtlasScene.theme(scene.c);
+      const context = `${world.id}/${scene.c.label}`;
+      const profile = profiles[scene.c.label];
+      assert.deepEqual(Object.keys(profile.roles).sort(), [...labels, ...marks].sort(), context);
+      assert.deepEqual(Object.keys(profile.surfaces).sort(), ["panel", "panelAlt", "paper"], context);
+      for (const surface of Object.keys(profile.surfaces)) {
+        for (const key of labels) checkContrast(`${context} ${key} on ${surface}`, theme[key], theme[surface], thresholds.text);
+        for (const key of marks) checkContrast(`${context} ${key} on ${surface}`, theme[key], theme[surface], thresholds.graphic);
+      }
+
+      // Require a real label and stroke from the palette in the builder's foreground.
+      const commands = scene.cmds.filter(
+        cmd => !["bg", "ornaments", "titles"].includes(cmd.layer) && (cmd.opacity ?? 1) === 1,
+      );
+      const strokes = new Set([...labels, ...marks].map((key) => theme[key]));
+      assert.ok(commands.some((cmd) => cmd.op === "text" && cmd.text && cmd.fill === theme.pen), `${context} label`);
+      assert.ok(
+        commands.some((cmd) =>
+          cmd.op !== "text" && strokes.has(cmd.stroke) && (cmd.sw ?? cmd.width ?? 1) > 0 && (cmd.strokeOp ?? 1) === 1
+        ),
+        `${context} stroke`,
+      );
     }
   }
 });
