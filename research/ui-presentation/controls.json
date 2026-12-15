@@ -1,0 +1,422 @@
+{
+  "title": "Keep one cursor while the question changes",
+  "targets": [
+    "atlas/index.html",
+    "atlas/reader.css",
+    "atlas/reader/compositor.js",
+    "atlas/reader/journeys-ui.js",
+    "atlas/reader/main.js",
+    "covenant-timeline",
+    "broken-earth-timeline",
+    "dark-genealogy",
+    "ulysses-timeline",
+    "malazan-timeline"
+  ],
+  "confidence": "high for code paths and standards, unmeasured for proposed budgets",
+  "summary": "Use a single labelled range for the current task, with previous and next buttons and a direct list. Switch the ruler in place. Put advanced filters behind one reversible control. Preview the cursor at display cadence and commit costly work once per settled gesture.",
+  "wave": 3,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "locator": "SC 1.4.10, 2.1.1, 2.2.2, 2.4.11, 2.5.7, 2.5.8, 2.5.5 and 4.1.3",
+      "finding": "AA addresses dragging alternatives, focus visibility constraints and minimum targets with defined exceptions. A 44 CSS pixel square is an enhanced target under AAA."
+    },
+    {
+      "type": "secondary",
+      "label": "WAI-ARIA APG · Slider pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+      "locator": "warning, keyboard and value text",
+      "finding": "A meaningful value can require a text equivalent. The guide cautions that some touch assistive technologies may have trouble operating custom sliders."
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · requestAnimationFrame",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "locator": "callback cadence, timestamp and background behavior",
+      "finding": "Frame callbacks follow the display, can pause in background tabs and are one-shot."
+    },
+    {
+      "type": "secondary",
+      "label": "web.dev · Rendering performance",
+      "url": "https://web.dev/articles/rendering-performance",
+      "locator": "frame budget and pixel pipeline",
+      "finding": "At 60 Hz the browser has about 16.7 ms for a frame. Browser work consumes some of that time."
+    },
+    {
+      "type": "primary",
+      "label": "W3C · Pointer Events Level 3",
+      "url": "https://www.w3.org/TR/pointerevents3/",
+      "locator": "pointercancel, pointer capture and touch-action",
+      "finding": "A user agent can cancel a pointer sequence. A captured pointer continues to target its capture element until released."
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · prefers-reduced-motion",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "locator": "reduce media query",
+      "finding": "The device preference can select a reduced-motion presentation."
+    },
+    {
+      "type": "secondary",
+      "label": "WAI-ARIA APG · Tabs",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+      "locator": "manual and automatic activation",
+      "finding": "An expensive panel need not activate when the keyboard merely moves focus."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/index.html",
+      "locator": "dock, progress, step, prev and next",
+      "finding": "The journey range already has explicit step buttons. The event list has an independent indexModes group.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader/journeys-ui.js",
+      "locator": "progress, showStop and bindJourneyEvents",
+      "finding": "Range input stops playback and calls showStop without panning. Change can recenter. The full-route state uses current −1 while the slider thumb is at its maximum. Playback uses a 1,150 ms interval.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader/compositor.js",
+      "locator": "visibleRoutes and computePlateKey",
+      "finding": "Sync all scales the active route fraction by each other route length. The plate key includes selected books for timeline emphasis.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader.css",
+      "locator": "dock-pill, step-btn, mobile drawer and reduced-motion rules",
+      "finding": "Step buttons are 28 px squares. The phone drawer occupies 43dvh and shifts the dock. CSS shortens transitions for reduced motion.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader/main.js",
+      "locator": "bindGlobalShortcuts",
+      "finding": "Interactive targets such as native inputs are exempt from the global camera keys. A custom range must preserve that protection.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Expose only meaningful choices",
+      "rule": "Retain the event index and make its selected occurrence the source of the projected view. Offer Reading and Story only when both are supported. Show the two named axes for a dilation sheet. Keep Links a separate disclosure. Use a labelled native select or radios for one view of the same data. Use manual tabs only when switching separate heavy panels. Disable unavailable projections with a short explanation.",
+      "refs": [
+        1,
+        6
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Give the current range a unit",
+      "rule": "Journey means visits, chronology means event slots, a day clock means local time with day offset, a dial has an equivalent ordered list, and a staged journey shows both stage and absolute visit numbers. A three-position cone control can start at one, two and three direct steps, with deeper levels and custom ancestor or descendant counts in Details. Put Full route outside the numeric range. Announce that mode until the first step is chosen.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Preserve the working question",
+      "rule": "On phones use one dock. When the drawer opens, move controls into its sticky header, reserve their height and scroll inside it. Keep the active mark above the measured occlusion rectangle or offer Fit selection. At tablet size choose one side panel or a bottom sheet based on remaining plot width. On wide screens retain the event list beside the chart. All sizes offer a named evidence lens with an explicit active assumption and reset.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Preview cheaply",
+      "rule": "Start on deliberate input and pause playback. Retain only the newest pending logical index. In one scheduled frame repaint the crosshair, highlighted marks and local readout using prepared geometry and cached hit regions. Avoid synchronous layout reads after DOM writes. Suppress expensive recomposition until change or explicit selection. A commit always flushes the latest index, even when a frame callback has yet to fire.",
+      "refs": [
+        2,
+        3,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Make cancellation safe",
+      "rule": "For a custom dial capture the active pointer, ignore extra contacts and cancel on pointercancel or unexpected capture loss. On Escape restore the prior committed selection. A native range keeps its own browser semantics. Explicit number selection and step buttons remain available without dragging. Mark background suspension as paused. Resume only by action. A reduced-motion preference removes easing and camera flights in script as well as CSS.",
+      "refs": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Keep live readings honest",
+      "rule": "Show both clock names and the kind of correspondence. At an unmatched position the opposite rail says “No paired observation”. For Covenant dil-3 show the band totals and qualifier. Never infer equal elapsed time from coinciding pixels. Label Sync all “same fraction of route” in help and accessible text. Update aria-valuetext on input, announce committed summaries in one polite status and avoid narrating every playback frame.",
+      "refs": [
+        0,
+        1
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Invalidate by meaning",
+      "rule": "Include projection, active world, lens, depth, verified scale weights, font version and viewport category in the prepared-layout key. Keep cursor-only updates out of it. Replace geometry, hit tests and accessibility list together after a projection change. Ignore late results from older revisions. Keep logical focus on the same control across narrow and wide layouts.",
+      "refs": [
+        0,
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "viewports": [
+    {
+      "cssPx": [
+        1440,
+        900
+      ],
+      "mode": "wide",
+      "listWidth": 320,
+      "primary": [
+        "projection",
+        "previous",
+        "range",
+        "next",
+        "paired readout"
+      ],
+      "secondary": [
+        "depth",
+        "lenses",
+        "sync",
+        "follow"
+      ],
+      "overflow": "shrink side panel before clipping plot"
+    },
+    {
+      "cssPx": [
+        820,
+        1180
+      ],
+      "mode": "tablet",
+      "minimumPlotWidthForSidePanel": 480,
+      "primary": [
+        "projection",
+        "previous",
+        "range",
+        "next"
+      ],
+      "secondary": [
+        "paired readout in second line",
+        "details"
+      ],
+      "overflow": "switch side panel to bottom sheet"
+    },
+    {
+      "cssPx": [
+        390,
+        844
+      ],
+      "mode": "phone",
+      "edgeInset": 12,
+      "buttonWidth": 44,
+      "numberOfButtonsBesideRange": 3,
+      "gap": 8,
+      "rangeWidth": 210,
+      "calculation": "390 − 24 − 3×44 − 3×8",
+      "primary": [
+        "play",
+        "previous",
+        "range",
+        "next"
+      ],
+      "secondary": [
+        "projection and value above",
+        "details sheet"
+      ],
+      "overflow": "move play into second row when range would be under 140 CSS px"
+    },
+    {
+      "cssPx": [
+        320,
+        568
+      ],
+      "mode": "reflow-check",
+      "primary": [
+        "previous",
+        "range",
+        "next"
+      ],
+      "secondary": [
+        "play",
+        "projection",
+        "list"
+      ],
+      "overflow": "one-column controls and access to equivalent list while plot itself can pan"
+    }
+  ],
+  "lifecycle": [
+    {
+      "event": "begin",
+      "before": "idle or playback",
+      "after": "preview",
+      "actions": [
+        "pause",
+        "save focus and key"
+      ]
+    },
+    {
+      "event": "input",
+      "before": "preview",
+      "after": "preview",
+      "actions": [
+        "replace pending index",
+        "request one frame if absent"
+      ]
+    },
+    {
+      "event": "frame",
+      "before": "preview",
+      "after": "preview",
+      "actions": [
+        "draw pending index once",
+        "clear queued flag"
+      ]
+    },
+    {
+      "event": "change or select",
+      "before": "preview",
+      "after": "settled",
+      "actions": [
+        "flush newest key",
+        "invalidate pending frame",
+        "commit once",
+        "update evidence and camera"
+      ]
+    },
+    {
+      "event": "abort",
+      "before": "preview",
+      "after": "settled",
+      "actions": [
+        "invalidate pending frame",
+        "restore saved key",
+        "restore focus"
+      ]
+    },
+    {
+      "event": "resize or lens change",
+      "before": "any",
+      "after": "settled",
+      "actions": [
+        "end preview",
+        "increment revision",
+        "prepare",
+        "publish latest revision atomically"
+      ]
+    }
+  ],
+  "budget": {
+    "status": "proposed test targets",
+    "refreshRateHz": 60,
+    "frameIntervalMs": 16.666667,
+    "previewMainThreadP95Ms": 8,
+    "minimumPresentedFrameFraction": 0.98,
+    "commitToStableReadoutP95Ms": 100,
+    "method": "Record device, OS, browser, refresh rate, DPR, motion preference and viewport. Measure after initial load. Trace five 10 s forward and reverse scrubs on each sheet. Use compositor presentation traces for presented frames, performance marks for main-thread work and a separate cold-start run. Report missed intervals, p50, p95 and maximum. Do not count callback invocations as painted frames.",
+    "fallback": [
+      "keep step and index responsive",
+      "defer nonselected labels and unselected traces until settled",
+      "use discrete preview markers",
+      "expose the same logical sequence"
+    ]
+  },
+  "checks": [
+    {
+      "id": "keyboard",
+      "action": "Focus the range. Press Home, arrow, End and then Tab.",
+      "expected": "First, next and last steps remain within the range. The global camera stays put during preview. The next focused control is visible.",
+      "fixture": {
+        "sizes": [
+          320,
+          390,
+          820,
+          1440
+        ]
+      }
+    },
+    {
+      "id": "sync",
+      "action": "Synchronize a five-stop journey at its third stop with an eight-stop journey.",
+      "expected": "The existing formula exposes five of the eight stops. The readout says half the active route, with no implication of a meeting.",
+      "fixture": {
+        "mainStops": 5,
+        "current": 2,
+        "otherStops": 8,
+        "expectedOtherCount": 5
+      }
+    },
+    {
+      "id": "cancel",
+      "action": "Cancel the dial before its queued frame fires. Change worlds and wait for old rendering to finish.",
+      "expected": "No stale geometry, repeated announcement, resumed playback or stray navigation appears.",
+      "fixture": {
+        "events": [
+          "begin",
+          "input",
+          "abort",
+          "world-change",
+          "old-frame"
+        ]
+      }
+    },
+    {
+      "id": "lens",
+      "action": "Choose Charlotte, increase ancestor depth from one to three and restore it.",
+      "expected": "Selection persists. The two-person component remains cyclic and traversal terminates.",
+      "fixture": {
+        "sheet": "dark-genealogy",
+        "node": "charlotte",
+        "depths": [
+          1,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "clock",
+      "action": "Scrub across a gap in Covenant and then inspect the late Ulysses event.",
+      "expected": "One reports the named interval or unavailable comparison. The other retains the June 17 day offset.",
+      "fixture": {
+        "keys": [
+          "dil-3",
+          "ul-ep18"
+        ]
+      }
+    },
+    {
+      "id": "density",
+      "action": "Use keyboard, tap and touch assistive technology to navigate Malazan and Broken Earth at 390 px with 200% text.",
+      "expected": "All events reachable in a list, focus unobscured, no surrounding horizontal scroll, no drag requirement. Report performance separately.",
+      "fixture": {
+        "sheets": [
+          "malazan-timeline",
+          "broken-earth-timeline"
+        ]
+      }
+    }
+  ],
+  "limits": "These are interaction and device-test proposals. No runtime frame rate, screen-reader result or conformance grade was measured. The 44 px controls and frame budgets are design targets."
+}

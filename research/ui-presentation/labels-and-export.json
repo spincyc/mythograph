@@ -1,0 +1,884 @@
+{
+  "title": "Check the selected event as carefully as the printed label",
+  "targets": [
+    "atlas/canvas/hit.js",
+    "atlas/render/timeline-layout.js",
+    "atlas/reader/export.js",
+    "atlas/reader/compositor.js",
+    "atlas/cartography.js",
+    "malazan-timeline",
+    "middle-earth-timeline"
+  ],
+  "confidence": "high for repeatable geometry tests, provisional for dynamic layouts and export parity",
+  "summary": "The default 53 timelines have no intersecting event label rectangles in a direct geometry test. Yet probing the centre of each of 2,338 events with the existing hit tester returns a different event 781 times. Reprojection must update the selectable area together with the visible mark. Export should consume that same settled layout.",
+  "wave": 3,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "Been, Daiches and Yap · Dynamic Map Labeling",
+      "url": "https://cs.nyu.edu/~visual/home/pub/infovis06.pdf",
+      "locator": "label consistency desiderata",
+      "finding": "A labelling algorithm for moving views needs continuity over a sequence of scales. A good single frame may still give an unstable sequence."
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · TextMetrics",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics",
+      "locator": "actualBoundingBoxLeft, Right, Ascent and Descent",
+      "finding": "The ink bounds of a run can differ from its advance width."
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · FontFaceSet.ready",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/ready",
+      "locator": "promise resolution",
+      "finding": "The promise resolves when required font loads and layout have completed."
+    },
+    {
+      "type": "primary",
+      "label": "W3C · SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "locator": "descriptive elements title, desc and metadata",
+      "finding": "A human-readable name and description and machine metadata have different roles. Descriptive elements alone do not add printed text."
+    },
+    {
+      "type": "primary",
+      "label": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "locator": "SC 1.1.1, 2.1.1 and 2.5.8",
+      "finding": "An accessible list is useful alongside dense diagram marks. Keyboard use and target size need independent attention."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/render/timeline-layout.js",
+      "locator": "placeEventLabels and commit",
+      "finding": "Labels are measured heuristically and packed against obstacles. The extreme fallback commits without testing overlap. The hit box includes the marker and the entire label within a single rectangle.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader/compositor.js",
+      "locator": "hitOpts and runHoverHit",
+      "finding": "The reader prepares timeline geometry and passes world coordinates, scale and zoomRatio to the renderer.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/canvas/hit.js",
+      "locator": "hitTest, timeline event loop",
+      "finding": "Reverse iteration tests each marker and its bounding rectangle before testing the next marker. One rectangle can win while a different event lies exactly under the pointer.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/malazan-timeline/geography.json",
+      "locator": "mal-arathan and mal-forge-darkness",
+      "finding": "At scale 1 and zoomRatio 1 with no route drawn, a centre probe of mal-arathan returns mal-forge-darkness. The Malazan sheet has 43 mismatches in 73 probes.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/reader/export.js",
+      "locator": "saveFile, tiledOptions and preserveCrop",
+      "finding": "The exporter distinguishes full and partial journeys. It supports SVG, PNG and a tiled fallback. Tiled options use the world box for a timeline region and can report device-capped dimensions.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "engine/atlas.json",
+      "locator": "sizes and layouts",
+      "finding": "The export long edges are 8,400 and 4,096. Interactive and print label bases differ.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Separate candidate tests",
+      "rule": "Collect visible candidates in the neighbourhood of the pointer. Resolve an exact marker before considering another label’s enclosing rectangle. Use the nearest visible marker within its tolerance, then actual text rectangles, then a narrow distance test along leaders and curves. Do not claim the gap between a mark and its label. For a true tie or an ambiguous cluster show a named chooser and a keyboard-accessible list. Treat active route badges and diagram markers as separate actions when they coincide.",
+      "refs": [
+        1,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Measure after projection",
+      "rule": "Await font readiness and verify the intended face or record its fallback. Measure final weight, italics, tracking and line breaks. Expand ink bounds for halo, baseline and clearance. Transform all candidates and obstacles to the same output space. Reserve the occupied drawer, legends, all selected marks, rulers and scale breaks first.",
+      "refs": [
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Guarantee a fallback",
+      "rule": "Rank selected, pinned, major and other labels in that order. Reuse each prior placement while it remains legal. Examine alternatives by displacement, leader length, crossings and stable ID. Reject actual overlap and clipping even at the last fallback. Use a numbered side register for unresolved labels and an extra page for a full printed register. If no tag fits, let the list select and isolate the mark. Maintain an explicit record for every suppressed label.",
+      "refs": [
+        0,
+        1,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Limit movement",
+      "rule": "Build legal intervals over zoom, retaining previous placements with a small hysteresis margin where both versions are valid. While changing projection show a preview of affected points and a fixed selected caption. On settle replace labels, hit geometry, focus order and routes atomically. A reduced-motion view switches directly to the result. Recheck collision constraints at each visible frame.",
+      "refs": [
+        0,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Freeze the represented state",
+      "rule": "Resolve every field of the export snapshot before starting relief or font requests. Use immutable geometry or a revisioned copy for SVG and both raster paths. A current-view export retains the committed crop and selected items. A poster recomputes scale-dependent labels for its requested physical size while preserving the underlying IDs and evidence. Record actual output dimensions, a readable key and the source revision.",
+      "refs": [
+        2,
+        3
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Test the final medium",
+      "rule": "Check exported SVG with descriptive elements and visible legend text. Give PNG a visible caption and offer the same structured selection list beside either download. For a tiled raster, lay out the whole sheet once and paint tiles with overlapping bleed trimmed to exact tile boundaries. Compare IDs and coordinates after normalizing output transforms. Evaluate font appearance separately from geometric parity.",
+      "refs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "probe": {
+    "evidence": "primary",
+    "scope": "repository",
+    "runtime": "Node.js 26 from repository root",
+    "description": "Load the unmodified canvas hit module in a VM with only a finalize shim. Execute the event branch at scale = zoomRatio = 1, settlements on and no routes. Prepare every timeline with the stock cartography module. Compare projected event centres with returned IDs. Label overlaps count positive-area intersections of two _labelBox values on the same sheet. Each example is [expected, returned].",
+    "program": "const cartography = require('./atlas/cartography')\nconst canvas = {finalize(){return this}}\nrequire('node:vm').runInNewContext(require('node:fs').readFileSync('atlas/canvas/hit.js', 'utf8'), {_AtlasCanvasInternals:canvas})\nconst bySheet=[]\nfor(const path of require('./data/collection.json').maps){\n const m=require('./data/'+path)\n const geography=require('./data/'+path.replace(/map\\.json$/,m.geography))\n if(geography.chart!=='timeline')continue\n const geom=cartography.prepareWorld({geography},'timeline',{maxLod:0})\n const events=geom.events.filter(e=>(e.minZoom??1)<=1)\n const wrong=[], coincident=[], insideOtherBox=[], intersections=[]\n for(const event of events){\n  const [x,y,r,b]=event._labelBox\n  for(const other of events)if(other.id>event.id){\n    const [u,v,s,t]=other._labelBox\n    if(x<s&&u<r&&y<t&&v<b)intersections.push([event.id,other.id])\n  }\n  const hit=canvas.hitTest(event.at[0],event.at[1],1,undefined,undefined,{geom,zoomRatio:1})\n  if(hit.event.id!==event.id){\n   wrong.push([event.id,hit.event.id])\n   if(Math.hypot(event.at[0]-hit.event.at[0],event.at[1]-hit.event.at[1])>9)insideOtherBox.push(event.id)\n  }\n  if(events.some(e=>e.id!==event.id && e.at[0]===event.at[0]&&e.at[1]===event.at[1]))coincident.push(event.id)\n }\n bySheet.push({sheet:m.id,probed:events.length,mismatches:wrong.length,outsideRadius:insideOtherBox.length,coincident,labelOverlaps:intersections.length,example:wrong[0] || []})\n}\nconsole.log(JSON.stringify(bySheet))",
+    "expected": {
+      "probed": 2338,
+      "mismatches": 781,
+      "sheetsWithMismatches": 53,
+      "outsideRadius": 773,
+      "coincident": 0,
+      "labelOverlaps": 0
+    },
+    "bySheet": [
+      {
+        "sheet": "middle-earth-timeline",
+        "probed": 63,
+        "mismatches": 20,
+        "outsideRadius": 20,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "me-awakening",
+          "me-alqualonde"
+        ]
+      },
+      {
+        "sheet": "wheel-of-time-timeline",
+        "probed": 60,
+        "mismatches": 15,
+        "outsideRadius": 15,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "wot-manetheren",
+          "wot-hawkwing"
+        ]
+      },
+      {
+        "sheet": "asoiaf-timeline",
+        "probed": 53,
+        "mismatches": 13,
+        "outsideRadius": 13,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "asoiaf-dunk-meets-egg",
+          "asoiaf-dam"
+        ]
+      },
+      {
+        "sheet": "first-law-timeline",
+        "probed": 48,
+        "mismatches": 13,
+        "outsideRadius": 13,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "fl-high-places",
+          "fl-black-dow"
+        ]
+      },
+      {
+        "sheet": "elderlings-timeline",
+        "probed": 59,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "re-chade",
+          "re-nighteyes-bond"
+        ]
+      },
+      {
+        "sheet": "earthsea-timeline",
+        "probed": 35,
+        "mismatches": 16,
+        "outsideRadius": 16,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "es-segoy",
+          "es-vedurnan"
+        ]
+      },
+      {
+        "sheet": "banished-timeline",
+        "probed": 43,
+        "mismatches": 13,
+        "outsideRadius": 13,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bn-evnis-oath",
+          "bn-fair"
+        ]
+      },
+      {
+        "sheet": "malazan-timeline",
+        "probed": 73,
+        "mismatches": 43,
+        "outsideRadius": 43,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "mal-arathan",
+          "mal-forge-darkness"
+        ]
+      },
+      {
+        "sheet": "black-company-timeline",
+        "probed": 41,
+        "mismatches": 7,
+        "outsideRadius": 7,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bc-bomanz-wakes",
+          "bc-beryl-contract"
+        ]
+      },
+      {
+        "sheet": "second-apocalypse-timeline",
+        "probed": 63,
+        "mismatches": 36,
+        "outsideRadius": 36,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "sa-arkfall",
+          "sa-womb-plague"
+        ]
+      },
+      {
+        "sheet": "covenant-timeline",
+        "probed": 58,
+        "mismatches": 39,
+        "outsideRadius": 39,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "tc-berek-staff",
+          "tc-earthblood"
+        ]
+      },
+      {
+        "sheet": "elric-timeline",
+        "probed": 45,
+        "mismatches": 21,
+        "outsideRadius": 21,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "el-ship",
+          "el-four-who-are-one"
+        ]
+      },
+      {
+        "sheet": "empire-of-salt-timeline",
+        "probed": 29,
+        "mismatches": 2,
+        "outsideRadius": 2,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "es-legion",
+          "es-daughters"
+        ]
+      },
+      {
+        "sheet": "green-bone-timeline",
+        "probed": 45,
+        "mismatches": 5,
+        "outsideRadius": 5,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "gb-jade",
+          "gb-hilo-pillar"
+        ]
+      },
+      {
+        "sheet": "wizard-knight-timeline",
+        "probed": 38,
+        "mismatches": 11,
+        "outsideRadius": 11,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "wk-eterne-pledge",
+          "wk-sir-ravd"
+        ]
+      },
+      {
+        "sheet": "sorcerers-house-timeline",
+        "probed": 27,
+        "mismatches": 7,
+        "outsideRadius": 7,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "sh-ieuan",
+          "sh-triannulus"
+        ]
+      },
+      {
+        "sheet": "gormenghast-timeline",
+        "probed": 39,
+        "mismatches": 16,
+        "outsideRadius": 16,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "gh-kitchens",
+          "gh-attic"
+        ]
+      },
+      {
+        "sheet": "babel-timeline",
+        "probed": 43,
+        "mismatches": 2,
+        "outsideRadius": 2,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bab-pelphia-secret",
+          "bab-pell"
+        ]
+      },
+      {
+        "sheet": "piranesi-timeline",
+        "probed": 29,
+        "mismatches": 9,
+        "outsideRadius": 9,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "pir-perugia",
+          "pir-ritter"
+        ]
+      },
+      {
+        "sheet": "bas-lag-timeline",
+        "probed": 40,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bl-suroch",
+          "bl-report"
+        ]
+      },
+      {
+        "sheet": "little-big-timeline",
+        "probed": 41,
+        "mismatches": 10,
+        "outsideRadius": 10,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "lb-first-sight",
+          "lb-smoky-walk"
+        ]
+      },
+      {
+        "sheet": "aegypt-timeline",
+        "probed": 43,
+        "mismatches": 12,
+        "outsideRadius": 11,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "ae-trebon",
+          "ae-gold"
+        ]
+      },
+      {
+        "sheet": "between-two-fires-timeline",
+        "probed": 35,
+        "mismatches": 11,
+        "outsideRadius": 11,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "btf-normandy-rescue",
+          "btf-grave"
+        ]
+      },
+      {
+        "sheet": "coldfire-timeline",
+        "probed": 42,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "cf-seedship-awake",
+          "cf-halos"
+        ]
+      },
+      {
+        "sheet": "dying-earth-timeline",
+        "probed": 37,
+        "mismatches": 18,
+        "outsideRadius": 18,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "de-witch-war",
+          "de-old-romarth-trip"
+        ]
+      },
+      {
+        "sheet": "solar-cycle-timeline",
+        "probed": 57,
+        "mismatches": 33,
+        "outsideRadius": 33,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "sc-conciliator",
+          "sc-prison"
+        ]
+      },
+      {
+        "sheet": "sun-eater-timeline",
+        "probed": 50,
+        "mismatches": 13,
+        "outsideRadius": 13,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "hadrian-born-delos",
+          "escape-delos-fugue"
+        ]
+      },
+      {
+        "sheet": "broken-earth-timeline",
+        "probed": 40,
+        "mismatches": 10,
+        "outsideRadius": 10,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "be-rifting-day",
+          "be-tirimo-tragedy"
+        ]
+      },
+      {
+        "sheet": "dune-timeline",
+        "probed": 52,
+        "mismatches": 20,
+        "outsideRadius": 20,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bg-program-begins",
+          "gom-jabbar"
+        ]
+      },
+      {
+        "sheet": "foundation-timeline",
+        "probed": 46,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "dahl-wye-breakthrough",
+          "joranum-conspiracy"
+        ]
+      },
+      {
+        "sheet": "hyperion-timeline",
+        "probed": 44,
+        "mismatches": 8,
+        "outsideRadius": 8,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "consul-confession",
+          "consul-warns-gladstone"
+        ]
+      },
+      {
+        "sheet": "three-body-timeline",
+        "probed": 45,
+        "mismatches": 16,
+        "outsideRadius": 12,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "ye-zhetai-murder",
+          "red-coast-transmission"
+        ]
+      },
+      {
+        "sheet": "expanse-timeline",
+        "probed": 53,
+        "mismatches": 10,
+        "outsideRadius": 10,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "eros-hotel",
+          "eros-incident-venus"
+        ]
+      },
+      {
+        "sheet": "firefall-timeline",
+        "probed": 36,
+        "mismatches": 3,
+        "outsideRadius": 3,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "vampire-extinction-pleistocene",
+          "vampires-resurrected"
+        ]
+      },
+      {
+        "sheet": "rifters-timeline",
+        "probed": 39,
+        "mismatches": 6,
+        "outsideRadius": 6,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "scanlon",
+          "quarantine"
+        ]
+      },
+      {
+        "sheet": "red-rising-timeline",
+        "probed": 51,
+        "mismatches": 5,
+        "outsideRadius": 5,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "eo-hanged-carving",
+          "academy"
+        ]
+      },
+      {
+        "sheet": "dark-timeline",
+        "probed": 49,
+        "mismatches": 37,
+        "outsideRadius": 37,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "dk-a1888-arrive",
+          "dk-a1888-orb"
+        ]
+      },
+      {
+        "sheet": "odyssey-timeline",
+        "probed": 46,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "od-cicones-lotus",
+          "od-polyphemus"
+        ]
+      },
+      {
+        "sheet": "divine-comedy-timeline",
+        "probed": 46,
+        "mismatches": 19,
+        "outsideRadius": 19,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "dc-lucifer-fall",
+          "dc-crucifixion"
+        ]
+      },
+      {
+        "sheet": "journey-to-the-west-timeline",
+        "probed": 49,
+        "mismatches": 27,
+        "outsideRadius": 26,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "jttw-stone-birth",
+          "jttw-staff-hell"
+        ]
+      },
+      {
+        "sheet": "moby-dick-timeline",
+        "probed": 46,
+        "mismatches": 16,
+        "outsideRadius": 16,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "md-spouter-inn",
+          "packet"
+        ]
+      },
+      {
+        "sheet": "ulysses-timeline",
+        "probed": 48,
+        "mismatches": 22,
+        "outsideRadius": 20,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "ul-rudolph",
+          "ul-rudy"
+        ]
+      },
+      {
+        "sheet": "mrs-dalloway-timeline",
+        "probed": 35,
+        "mismatches": 10,
+        "outsideRadius": 10,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "mdal-bourton-kiss",
+          "mdal-influenza"
+        ]
+      },
+      {
+        "sheet": "zafon-timeline",
+        "probed": 47,
+        "mismatches": 10,
+        "outsideRadius": 10,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "zf-corelli-pact",
+          "zf-assistant"
+        ]
+      },
+      {
+        "sheet": "pirate-freedom-timeline",
+        "probed": 26,
+        "mismatches": 9,
+        "outsideRadius": 9,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "pf-gate-slip",
+          "pf-santa-charita"
+        ]
+      },
+      {
+        "sheet": "blood-meridian-timeline",
+        "probed": 38,
+        "mismatches": 11,
+        "outsideRadius": 11,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bm-malpais",
+          "bm-revival"
+        ]
+      },
+      {
+        "sheet": "border-trilogy-timeline",
+        "probed": 48,
+        "mismatches": 18,
+        "outsideRadius": 18,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "bt-storm",
+          "bt-split"
+        ]
+      },
+      {
+        "sheet": "suttree-timeline",
+        "probed": 38,
+        "mismatches": 7,
+        "outsideRadius": 7,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "sut-bridge-suicide",
+          "sut-drinking"
+        ]
+      },
+      {
+        "sheet": "outer-dark-timeline",
+        "probed": 32,
+        "mismatches": 1,
+        "outsideRadius": 1,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "od-blind-man",
+          "od-dead-swamp"
+        ]
+      },
+      {
+        "sheet": "gravitys-rainbow-timeline",
+        "probed": 45,
+        "mismatches": 14,
+        "outsideRadius": 14,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "gr-alpdrucken",
+          "gr-leni"
+        ]
+      },
+      {
+        "sheet": "mason-dixon-timeline",
+        "probed": 35,
+        "mismatches": 6,
+        "outsideRadius": 6,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "md-eleven-days",
+          "md-lost-eleven-detour"
+        ]
+      },
+      {
+        "sheet": "vineland-timeline",
+        "probed": 32,
+        "mismatches": 7,
+        "outsideRadius": 7,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "vl-24fps-founded",
+          "vl-vond-seduction"
+        ]
+      },
+      {
+        "sheet": "inherent-vice-timeline",
+        "probed": 36,
+        "mismatches": 9,
+        "outsideRadius": 9,
+        "coincident": [],
+        "labelOverlaps": 0,
+        "example": [
+          "iv-shasta-visits",
+          "iv-chick-planet"
+        ]
+      }
+    ]
+  },
+  "exportSnapshot": {
+    "required": [
+      "revision",
+      "sheet",
+      "projection",
+      "scales",
+      "books",
+      "assumptions",
+      "lens",
+      "depths",
+      "selection",
+      "routePrefixes",
+      "crop",
+      "framing",
+      "style",
+      "displayOpts",
+      "fontSignature",
+      "layoutRevision",
+      "legend",
+      "sourceKeys",
+      "requestedSize",
+      "actualSize"
+    ],
+    "orderedFields": [
+      "books",
+      "routePrefixes",
+      "sourceKeys"
+    ],
+    "comparison": {
+      "idParity": "exact for the same mode",
+      "geometry": "map final render positions back to projected units, account for pixel rounding",
+      "crop": "current view preserves visible bounds, poster states adjusted bounds",
+      "fonts": "record loaded family and fallback, reflow on mismatch"
+    }
+  },
+  "checks": [
+    {
+      "id": "hit-centres",
+      "action": "Run the companion probe on the reference revision and on the candidate fix.",
+      "expected": "Reference has 781 mismatches, including 773 outside the returned marker’s nine-unit tolerance. All centres are distinct within each sheet. Target zero incorrect centre hits in this configuration."
+    },
+    {
+      "id": "dense",
+      "action": "Compare Malazan, Covenant and Middle-earth at 390, 820 and 1440 px across projections.",
+      "expected": "Every emitted label has zero overlap and clipping after halos. All deferred labels have a working entry and focus action. Repeat while panning back and forth."
+    },
+    {
+      "id": "dynamic",
+      "action": "Start an export, then change the view while assets resolve.",
+      "expected": "The output keeps the original evidence, route prefix, books, selection, scale breaks, labels and crop. No late mutation appears."
+    },
+    {
+      "id": "formats",
+      "action": "Run a partial itinerary through SVG, 4096 PNG and 8400 PNG with forced tiling and simulated size caps.",
+      "expected": "Legends and selected IDs agree. No seam duplicates a label. A cap reports the actual long edge. An unavailable timeline region is not silently treated as a matching crop."
+    },
+    {
+      "id": "physical-proof",
+      "action": "Choose a 28-inch long edge at 300 pixels per inch.",
+      "expected": "The requested raster needs 8,400 pixels. An adjusted 4,096-pixel export must state the changed resolution or page size.",
+      "fixture": {
+        "inches": 28,
+        "ppi": 300,
+        "longEdge": 8400
+      }
+    }
+  ],
+  "limits": "The probes bypass browser input and actual glyph rendering. They measure source geometry at one scale with route marks absent. The count is neither a user failure rate nor evidence that all painted labels are legible. The export and device cases are test plans."
+}

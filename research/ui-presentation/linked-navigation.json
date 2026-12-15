@@ -1,0 +1,391 @@
+{
+  "title": "Follow a person, a passage or a hypothesis across sheets",
+  "targets": [
+    "malazan-genealogy",
+    "malazan-timeline",
+    "malazan",
+    "dune-genealogy",
+    "dune-timeline",
+    "dune-arrakis",
+    "atlas/reader/main.js",
+    "atlas/bible/reader.js",
+    "studies/index.html",
+    "studies/psalms/index.html"
+  ],
+  "confidence": "high for available IDs, routes and fragments, proposed for the transition protocol",
+  "summary": "A transition needs a typed destination and a way back. Give the reader separate actions to follow a person, inspect a scene or compare a claim. Preserve the source view until the destination is loaded and unambiguous. A repeated verse on Paul’s route shows why a passage alone can be an incomplete address.",
+  "wave": 3,
+  "status": "proposal",
+  "baselineRevision": "a27137ebc4820d3baa693905627d3e682ca89366",
+  "evidenceKey": {
+    "primary": "Direct inspection of an artifact, original paper or specification, scoped to that artifact.",
+    "secondary": "Scholarly or curatorial interpretation.",
+    "inferred": "Atlas design recommendation. Local refs index sources from zero.",
+    "disputed": "Alternative readings or incompatible assertions. Preserve each separately."
+  },
+  "sources": [
+    {
+      "type": "primary",
+      "label": "Esslemont · Dancer’s Lament",
+      "url": "https://reactormag.com/excerpts-malazan-ian-cameron-esslemont-dancers-lament-chapter-1/",
+      "locator": "ch. 1, Dorin’s journey",
+      "finding": "The excerpt supplies Dorin’s name and the Li Heng destination. The atlas resolves later identities separately."
+    },
+    {
+      "type": "primary",
+      "label": "Douay-Rheims · Acts 14",
+      "url": "https://ebible.org/engDRA/ACT14.htm#V20",
+      "locator": "1899 American Edition, 14:20",
+      "finding": "The verse names a return to Lystra, Iconium and Antioch."
+    },
+    {
+      "type": "primary",
+      "label": "Douay-Rheims · Psalm 118",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V1",
+      "locator": "1899 American Edition, 118:1",
+      "finding": "The opening verse, headed ALEPH, uses the term law."
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · Working with the History API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+      "locator": "initial state, pushState, replaceState and popstate",
+      "finding": "A content transition can be added to session history, and changes to the current entry can be distinguished from a new destination."
+    },
+    {
+      "type": "secondary",
+      "label": "WAI-ARIA APG · Modal dialog",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "locator": "keyboard behavior and focus return",
+      "finding": "Focus moves inside an open modal and normally returns to the invoking control when it closes."
+    },
+    {
+      "type": "primary",
+      "label": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "locator": "SC 2.4.3, 2.4.4, 3.2.1 and 4.1.3",
+      "finding": "Focus order, understandable link purpose, predictable changes of context and programmatic status messages are separate concerns."
+    }
+  ],
+  "baseline": [
+    {
+      "path": "atlas/reader/main.js",
+      "locator": "bindCompanions",
+      "finding": "The site opens a companion URL. The single-file edition creates a dialog with an embedded document. MR.openBible accepts code, chapter and verse, and an optional route.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "atlas/bible/reader.js",
+      "locator": "resumeLocation",
+      "finding": "A longer fragment can restore a specific visit and stage or gospel comparison. The embedded Bible can consume data-start.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "studies/index.html",
+      "locator": "display and embedded branch",
+      "finding": "The hosted gallery resolves study hashes. Its embedded branch opens on grid selection and does not consume a starting hash there.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/bible/travels/acts.json",
+      "locator": "paul, stop indices 17 through 19",
+      "finding": "Three successive visits share ACT 14:20. A verse lookup cannot choose the intended row alone.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/malazan-genealogy/geography.json",
+      "locator": "dancer and apsalar",
+      "finding": "Explicit routeNames on dancer include Dancer and Cotillion. The possession edge ends at a different node.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/malazan/path-01.json",
+      "locator": "Dancer’s Lament, routes[0]",
+      "finding": "Dancer goes from Seti Plains to Li Heng. The other local spelling Cotillion appears in fallen-10.json at routes[71].",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "data/dune-arrakis/books/dune-01.json",
+      "locator": "Paul Atreides route",
+      "finding": "Arrakeen recurs at the first and tenth visits. The two stops share a map anchor.",
+      "evidence": "primary",
+      "scope": "repository"
+    },
+    {
+      "path": "studies/water/index.html",
+      "locator": "rings and tears controls",
+      "finding": "The study addresses the aftermath of the duel. The timeline record jamis indexes the duel itself.",
+      "evidence": "primary",
+      "scope": "repository"
+    }
+  ],
+  "rules": [
+    {
+      "id": "Name the destination",
+      "rule": "Place “Follow Dancer on the map”, “Dorin meets Wu on the timeline” and “Compare the names” under the selected card. At 1440 px offer a pinned companion alongside it. At 820 px keep a compact return trail above the target. At 390 px replace the sheet with a single destination and an always reachable Back action. Hover may highlight a reference but activating a labelled control opens it.",
+      "refs": [
+        0,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Distinguish exact and contextual links",
+      "rule": "Prefer an explicit, edition-scoped mapping. Retain the source form, world and locator. Offer a labelled choice whenever several visits or hypotheses survive. Opening a place highlights all its visits until a stop is chosen. A contextual link may illuminate a nearby study or a proposed faction board. It never adds an exact event or descent claim to the source.",
+      "refs": [
+        0,
+        1,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Commit navigation once",
+      "rule": "On the site save the current context before an explicit hop. For same-document hops update the current entry, push a destination after successful resolution, and restore it on popstate without another push. For cross-document hops use the hosted link and native history. In an embedded reader use a local return stack keyed by sheet, focus and panel. Preview and scrub updates replace transient state. Suppress re-emission of the initiating transition when a linked panel acknowledges it.",
+      "refs": [
+        3,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Resolve companion capabilities",
+      "rule": "Check the build manifest before offering a link. Retain exact site fragments. Extend the embedded gallery to accept a known study ID on entry and the embedded Bible launcher to pass validated visit, scope and mode. Limit messages to the active companion frame and a finite action vocabulary. Validate all IDs against the current revision. Until adapters exist, open the gallery or verse with the intended destination explained in text.",
+      "refs": [
+        1,
+        2,
+        4
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Protect state across failures",
+      "rule": "Assign a monotonic navigation token. A completion may populate cache, but only the newest token may switch the sheet. On an unavailable offline target, retain the current sheet and announce the absent resource and source locator. Support retry or cancellation. When Back restores an item no longer visible, put focus on its containing list heading and explain the filter.",
+      "refs": [
+        3,
+        4,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "Link studies to their evidence",
+      "rule": "Carry the verse key from the Psalms study to the Bible. On return preserve the filtered term, selected verse and scroll position. Keep conventional psalm numbers edition-scoped. For a proposed analytical diagram expose both the relationship and the chronology anchor, with distinct labels for title, assignment and physical arrival.",
+      "refs": [
+        1,
+        2,
+        5
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "transition": {
+    "request": [
+      "token",
+      "source",
+      "destination",
+      "relation",
+      "evidence",
+      "returnState"
+    ],
+    "returnState": [
+      "revision",
+      "sheet",
+      "selectedBooks",
+      "projection",
+      "lens",
+      "depths",
+      "viewport",
+      "selectedKey",
+      "routeIndex",
+      "step",
+      "panel",
+      "focusKey",
+      "scrollTop"
+    ],
+    "states": [
+      "resolve",
+      "choose",
+      "load",
+      "commit",
+      "restore",
+      "failed"
+    ],
+    "destinationTypes": [
+      "mapStop",
+      "event",
+      "node",
+      "diagramMark",
+      "verse",
+      "bibleVisit",
+      "study"
+    ],
+    "outcomes": {
+      "none": "explain unavailable and retain source",
+      "many": "offer labelled targets",
+      "one": "load before changing focus",
+      "stale": "ignore completion",
+      "back": "restore without following outgoing links"
+    },
+    "joinForbidden": [
+      "alias alone",
+      "same name across works",
+      "equal screen coordinate",
+      "equal fractional progress",
+      "possession as identity"
+    ]
+  },
+  "journeys": [
+    {
+      "evidence": "inferred",
+      "relation": "identity and selected appearance",
+      "start": {
+        "sheet": "malazan-genealogy",
+        "node": "dancer"
+      },
+      "options": [
+        {
+          "sheet": "malazan",
+          "book": "path-01.json",
+          "route": "Dancer",
+          "stopIndex": 1,
+          "place": "Li Heng"
+        },
+        {
+          "sheet": "malazan",
+          "book": "fallen-10.json",
+          "route": "Cotillion",
+          "stopIndex": 1,
+          "place": "Itko Kan"
+        },
+        {
+          "sheet": "malazan-timeline",
+          "event": "mal-dancers-lament",
+          "relation": "context",
+          "certainty": "inferred"
+        },
+        {
+          "site": "studies.html#names",
+          "relation": "comparison",
+          "embedded": "gallery adapter required"
+        }
+      ],
+      "excludedNode": "apsalar"
+    },
+    {
+      "evidence": "inferred",
+      "start": {
+        "sheet": "dune-genealogy",
+        "node": "paul_atreides"
+      },
+      "options": [
+        {
+          "sheet": "dune-arrakis",
+          "book": "books/dune-01.json",
+          "route": "Paul Atreides",
+          "place": "Arrakeen",
+          "stopIndices": [
+            0,
+            9
+          ]
+        },
+        {
+          "sheet": "dune-timeline",
+          "event": "atreides-arrakis",
+          "relation": "arrival context"
+        },
+        {
+          "kind": "diagramMark",
+          "proposal": "dune-transfer",
+          "mark": "fief",
+          "relation": "legal arrangement preceding arrival",
+          "availability": "proposed"
+        },
+        {
+          "sheet": "dune-timeline",
+          "event": "jamis",
+          "relation": "duel"
+        },
+        {
+          "site": "studies.html#water",
+          "relation": "aftermath"
+        }
+      ]
+    },
+    {
+      "evidence": "primary",
+      "start": {
+        "edition": "engDRA",
+        "verse": "ACT 14:20",
+        "route": "paul"
+      },
+      "options": [
+        {
+          "place": "Lystra",
+          "index": 17,
+          "site": "bible.html#ACT/14:20/Map/paul/17/stage"
+        },
+        {
+          "place": "Iconium",
+          "index": 18,
+          "site": "bible.html#ACT/14:20/Map/paul/18/stage"
+        },
+        {
+          "place": "Antioch in Pisidia",
+          "index": 19,
+          "site": "bible.html#ACT/14:20/Map/paul/19/stage"
+        }
+      ],
+      "embedded": "extend openBible to pass index and stage"
+    },
+    {
+      "evidence": "inferred",
+      "start": {
+        "site": "studies.html#psalms",
+        "verse": 1,
+        "filter": "law"
+      },
+      "options": [
+        {
+          "site": "bible.html#PSA/118:1/Text",
+          "relation": "verse in context"
+        }
+      ],
+      "embedded": "extend gallery to round-trip study state"
+    }
+  ],
+  "checks": [
+    {
+      "id": "worlds",
+      "action": "Open Dancer and follow the possession edge.",
+      "expected": "Apsalar’s own card opens. Back restores the original form and viewport. Identity-following never adds her stops to Dancer’s."
+    },
+    {
+      "id": "duplicate",
+      "action": "Open ACT 14:20 on Paul’s route and select Iconium.",
+      "expected": "The chooser has three visits. The active absolute index is 18 even if stage filtering changes visible numbering."
+    },
+    {
+      "id": "comparison",
+      "action": "Jump from the arrival on Arrakis to its proposed analytical board.",
+      "expected": "Until the board exists the interface explains the unavailable destination. When available it distinguishes legal context from arrival and the first visit from the tenth."
+    },
+    {
+      "id": "cross-build",
+      "action": "Open Psalm 118 verse 1 from the filtered study and return. Repeat in a single-file build.",
+      "expected": "Keep law selected and the verse in focus. A missing adapter has an explicit fallback. A filtered build with no Bible offers no broken link."
+    },
+    {
+      "id": "race",
+      "action": "Throttle the map load then choose the timeline. Complete the first load last.",
+      "expected": "Only the timeline receives focus. One Back action restores the source and no unsolicited switch occurs."
+    }
+  ],
+  "limits": "Sheet and route keys are anchored to a27137e. The proposed diagram slug names a research candidate. Embedded companion extensions and coordinated history are proposals. No browser round-trip is claimed."
+}
