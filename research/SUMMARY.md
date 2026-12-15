@@ -36,6 +36,12 @@ Batch B supplies 142 nodes, 23 union or session records, 170 edges, 39 era marke
 
 [green-bone-genealogy](companions-v2/green-bone-genealogy.md) · [three-body-genealogy](companions-v2/three-body-genealogy.md) · [zafon-genealogy](companions-v2/zafon-genealogy.md) · [elric-genealogy](companions-v2/elric-genealogy.md) · [castle-cutaways](companions-v2/castle-cutaways.md) · [desert-and-cosmos](companions-v2/desert-and-cosmos.md) · [Baseline f210c38](https://github.com/spincyc/mythograph/tree/f210c380ec3b48985408e57bf4a8e2b55d6fe128)
 
+### Wave 18 · Separate affiliations from descent and chart four speculative systems
+
+Batch C supplies 200 nodes, 15 union or session records, 240 edges, 41 era markers and 30 presets across four genealogy proposals. Read the four institutional graphs alongside orbital and gateway studies. Preserve edition, epoch and uncertainty when comparing inhabited moons, realms and transit links.
+
+[bas-lag-genealogy](companions-v2/bas-lag-genealogy.md) · [gravitys-rainbow-genealogy](companions-v2/gravitys-rainbow-genealogy.md) · [mason-dixon-genealogy](companions-v2/mason-dixon-genealogy.md) · [dying-earth-genealogy](companions-v2/dying-earth-genealogy.md) · [orbital-systems](companions-v2/orbital-systems.md) · [outer-worlds](companions-v2/outer-worlds.md) · [Baseline 0f53f66](https://github.com/spincyc/mythograph/tree/0f53f66993ef08c4e0a9971f743a8b31df4bf182)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
