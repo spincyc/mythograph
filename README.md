@@ -30,7 +30,9 @@ Open **Visual studies** to follow the same person through different names in *Ma
 
 ## Douay-Rheims Bible
 
-The complete atlas includes a separate [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the catalogue or search for *John 3:16*. Read the 73 books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
+The complete atlas includes a [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the catalogue or search for *John 3:16*. Read the 73 books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
+
+Choose **Travelers** to follow Abraham, Paul or David, or follow Israel from Exodus to Josue. The map includes 165 itineraries and 425 shorter passage journeys. [Link verses](docs/bible.md#linking-your-own-verses) lets you assemble a path from individual verses and ranges of stops across books.
 
 The text covers all 35,811 numbered verses. The name index, kinship proposals and map locations are selective. Unplaced stops interrupt journeys. The standalone atlas includes the reader and text offline.
 

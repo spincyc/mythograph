@@ -76,6 +76,20 @@ test("map proposals distinguish homonyms and break journeys at unsupported stops
   assert.ok(!person("REV Symbolic Babylon").at);
 });
 
+test("the map distinguishes the two homes in Tobias and leaves doubtful crossings open", () => {
+  assert.equal(place("TOB", "Parents’ house"), "Nineveh@Gen.10.11-Luk");
+  assert.equal(place("TOB", "Home of Sara’s parents"), "Media@2Ki.17.6-Act");
+  for (const code of ["EXO", "NUM", "JOS", "ACT", "HEB"]) assert.equal(place(code,"Red Sea"),null);
+  const kings = books.find(b=>b.code==="2KI");
+  const jordan = kings.journeys.flatMap(([, , stops],i) =>
+    stops.flatMap(([cv, label],j) => label==="Jordan"?[[cv,entities[kings.stations[i][j]]?.key]]:[]));
+  assert.deepEqual(jordan,[["2:7",undefined],["2:13",undefined],["5:14","Jordan@Gen.13.10-Jhn"]]);
+  for (const label of ["Greece","Adria","Asson","Salmone"]) assert.equal(place("ACT",label),null);
+  for(const key of ["Forest_Ephraim@2Sa.18.6","Greece@Isa.66.19-Act","Rithmah@Num.33.18-"]) {
+    assert.ok(!person(key).at, key);
+  }
+});
+
 test("parallel readings resolve in at least two books without coalescing their references", () => {
   const addresses = [...offsets.keys()];
   const compared = new Set(comparisons.flatMap(([,,refs]) => refs.map(i => addresses[i].split(" ")[0])));

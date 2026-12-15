@@ -4,14 +4,32 @@ Open **Douay-Rheims Bible** beside the catalogue heading, or search the library 
 
 The reader uses the 73 books of the Catholic canon in the [Douay-Rheims 1899 American Edition](https://ebible.org/engDRA/). Its 1,334 chapters have 35,811 numbered verses. The reader preserves the transcription, including apparent errors such as “captiveof” at Tobias 7:4. Compare the linked chapter when a reading matters. The source supplies verse text, without a critical apparatus or the full notes of a particular printed volume.
 
-The guides contain 5,167 passage sections, 1,815 annotated relationships and 425 journeys. The 175 selected comparisons link 796 references across all 73 books. Of 1,523 journey stops, 1,073 have a proposed location. Some unplaced stops refer to unnamed rooms or symbolic scenes. In books without a continuous itinerary the map offers an index of named places where possible.
+The guides contain 5,167 passage sections and 1,815 annotated relationships. The 175 selected comparisons link 796 references across all 73 books.
+
+## Following a journey
+
+The map opens at Abraham’s departure from Ur. Step forward to move from Genesis 11:31 to 12:4, or choose **Travelers** (the pin icon on a phone) and search by traveler, other name, place or book. A search for *Abram* in the main atlas also opens Abraham’s journey. The current book tab offers its place index and shorter journeys. **All passages** lists the short journeys across the collection.
+
+- Select a numbered stop in **Explorer**, drag the slider or press play. **Follow** brings each stop into close view. Use **Fit** for context. Select the verse reference to read the passage.
+- Choose a stage under **Full journey** to isolate part of a longer migration. For example, the 57 stops of [Israel’s journey](https://ebible.org/engDRA/EXO12.htm#V37) span Exodus, Numbers, Deuteronomy and Josue. The route continues across book boundaries.
+- A **+** on a marker opens the visits that share it at the current scale. A place can recur and several stops can have the same verse. For example, [Acts 14:20](https://ebible.org/engDRA/ACT14.htm#V20) follows Paul back through Lystra, Iconium and Antioch in Pisidia. Open `bible.html#ACT/14:20/Map/paul/19/stage` to see the twentieth visit within its stage.
+- Arrows show the order of visits. The highlighted segment shows the current move and dashes mark later ones. The curves do not establish roads, distances or elapsed time. An unplaced visit or a break in the account interrupts the line. **Map key** explains individual choices and lists the supporting verses.
+
+The 165 itineraries for travelers, groups and objects include 40 that cross books. Their 1,585 visits have 1,256 proposed locations. Nineteen itineraries have 90 named stages between them. Eleven itineraries lack enough consecutive, distinct sites to draw a line. The 425 shorter passage journeys cover some of the same events, with 1,185 of their 1,523 stops located. Place indexes also include references in speeches and letters that give no evidence of a visit.
+
+### Linking your own verses
+
+1. Open **Link verses**. Select a book, chapter and verse. Read the text, check the proposed site or find another place, then choose **Add verse**. Repeat in any book. Choose **Unplaced** to keep a verse without assigning a location.
+2. To include an existing sequence, open **Append a journey or a range**, choose the journey and its first and last stops, then select **Add stops**. The menu includes the current journey and journeys touching the book you selected.
+3. Reorder or remove visits and mark a break before any disconnected passage. **View path** opens the result with the same playback controls. Use **Edit path** to revise it.
+
+The reader keeps one personal path in this browser when local storage is available. Otherwise it lasts until the reader closes. A link to the page cannot transfer your personal path to another browser.
 
 ## Reading across books
 
 - **Choose book** lists traditional titles alongside the eBible titles. First and Second Kings correspond to 1 and 2 Samuel. Third and Fourth Kings correspond to eBible’s 1 and 2 Kings. A search for *1 Kings* returns both conventions with distinguishing titles. The long alphabetic psalm is 118 in this edition.
 - **Timeline** divides each chapter into consecutive sections. Each verse belongs to one section. The headings, summaries and forms are editorial. Memories, speeches, laws and visions retain their positions in the text. A later chapter can return to an earlier event. The coloured band shows the distribution of verses. **Questions of order & interpretation** explains a difficult point for each book.
 - **Compare passages across books** opens related verses together. Try Matthew 1:16 and Luke 3:23, or the different accounts of the death of Aaron. These comparisons preserve differences in names, dates and event order. Select the verse reference to read the surrounding chapter.
-- **Map** places the book’s geographical references and proposed journey stops against modern coastlines and rivers. A location named in a letter or recollection can appear in the index without being visited. A dashed segment joins two consecutive located stops. Its length and shape say nothing about the road taken, distance travelled or duration. An unplaced stop breaks the line. Select a repeated stop in the itinerary to open that particular visit.
 - **Genealogy** follows one person at a time. The Matthew and Luke comparison reads in the same direction down both columns, reversing Matthew for comparison. The two sequences stand independently. At Matthew 1:16 Joseph and Mary share a card as spouses. Luke 3:23 qualifies the relationship of Joseph to Jesus. Verse-backed links are listed separately from proposed family connections imported from STEP.
 - **Relationships** explains selected connections in each book, including rivalries, succession, changes of name and forms of address. **Charts** shows chapter lengths, passage forms and indexed counts. The places total includes proposed stops. Match counts use the name index alone. Select **Text** on a narrow screen to read the whole chapter.
 - **Search** looks through every verse, including words outside the name index. Search the entire collection or limit results to the current book. The site can open directly at a passage, for example `bible.html#ACT/27:5/Map` or `bible.html#LUK/3:23/Genealogy/Gospels`. Numeric selection IDs in longer URLs are specific to an index snapshot.
@@ -27,11 +45,13 @@ The machine-assisted index is selective. Titles, homonyms, changes in numbering 
 - [1 Paralipomenon 3](https://bible.usccb.org/bible/1chronicles/3) and [Jeremias 22](https://ebible.org/engDRA/JER22.htm) inform the identification of Sellum. [Jeremias 27:1](https://bible.usccb.org/bible/jeremiah/27) presents a disputed heading.
 - [Acts 27:5](https://ebible.org/engDRA/ACT27.htm#V5) says Lystra in Lycia. The map uses [Myra as a proposal](https://bible.usccb.org/bible/acts/27), distinct from Lystra in Acts 14. The [stop assignments](../data/bible/places.json) distinguish the two Antiochs and the two places called Socoth. A null assignment deliberately withholds a pin.
 
-[OpenBible.info](https://www.openbible.info/geo/) via STEP provides approximate geographical candidates under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The index keeps one proposed point where available, rounds coordinates and limits them to the frame. One point may stand for a region. The [Natural Earth](https://www.naturalearthdata.com/) public-domain 1:10m land, lakes and river files supply simplified physical geography. The local equirectangular projection has an approximate scale. Neither ancient frontiers nor a reconstructed shoreline are supplied.
+[OpenBible.info](https://www.openbible.info/geo/) via STEP provides approximate geographical candidates under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The index keeps one proposed point where available, rounds coordinates and limits them to the frame. One point may stand for a region. The [Natural Earth](https://www.naturalearthdata.com/) public-domain 1:10m land, lakes and river files supply simplified physical geography. The [shaded relief](bible-relief.md) uses modern NOAA elevation data. The local equirectangular projection has an approximate scale. Neither ancient frontiers nor a reconstructed shoreline are supplied.
 
 ## Maintenance and checks
 
-[canon.json](../data/bible/canon.json) fixes reading order, reference codes, names and eBible URL stems. The raw file orders some books differently. Global verse indices always follow the canon file. [Book guides](../data/bible/books) use chapter and verse strings local to their book. [Comparisons](../data/bible/parallels) use a book code followed by the chapter and verse. Build and test from the clone root.
+[canon.json](../data/bible/canon.json) fixes reading order, reference codes, names and eBible URL stems. The raw file orders some books differently. Global verse indices always follow the canon file. [Book guides](../data/bible/books) use chapter and verse strings local to their book. [Comparisons](../data/bible/parallels) use a book code followed by the chapter and verse. The [journey files](../data/bible/travels) use the same references. Each stop gives the reference, display label, place key or `null`, and an explanation. An optional fifth field `"gap"` breaks the line before that visit. Stages specify a one-based first stop, its reference and a title. A map URL uses the journey ID and a zero-based stop index to disambiguate repeated verses. For short passage journeys, a `chapter:verse Label` entry in [places.json](../data/bible/places.json) overrides a book-wide `Label` assignment.
+
+Build and test from the clone root.
 
 ```sh
 node tools/bible.js
@@ -42,7 +62,7 @@ node tools/build.js --vector-only --out .scratch/atlas.html
 python3 tests/bible_browser.py --site .scratch/site --standalone .scratch/atlas.html
 ```
 
-The browser checks use Playwright and Chromium. The normal build uses only committed data. To check the exact source or regenerate the derived index, keep the original archives outside the tracked tree.
+The browser checks use Playwright and Chromium. They follow the same journeys in the site and the offline atlas, restore an edited path and check the fit of every published itinerary on the site at 390 and 1,360 pixels. The normal build uses only committed data. To check the exact source or regenerate the derived index, keep the original archives outside the tracked tree.
 
 ```sh
 mkdir -p .scratch/bible

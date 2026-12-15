@@ -25,12 +25,13 @@
       frame.focus();
     }
     if (MR.atlasData.bible) {
-      MR.openBible = (code = "GEN", cv = "1:1") => {
+      MR.openBible = (code = "GEN", cv = "1:1", track = "") => {
         if (!MR.atlasData.bible.some(([id]) => id === code) || !/^\d+:\d+$/.test(cv)) return;
-        open("bible", "Douay-Rheims Bible", code + "/" + cv);
+        if (track && !MR.atlasData.travels?.some(([id]) => id === track)) return;
+        open("bible", "Douay-Rheims Bible", code + "/" + cv + (track ? "/Map/" + track : ""));
       };
       $("openBible").hidden = false;
-      $("openBible").onclick = () => MR.openBible();
+      $("openBible").onclick = () => MR.openBible("GEN", "11:31", "abraham");
     }
     if (MR.atlasData.studies) {
       $("openStudies").hidden = false;

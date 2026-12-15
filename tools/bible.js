@@ -111,8 +111,10 @@ function resolveJourney(book, entities, assignments) {
   const choices = assignments[book.code] || {};
   return book.journeys.map(([, , stops]) =>
     stops.map(([cv, label]) => {
-      if (Object.hasOwn(choices, label)) {
-        const key = choices[label];
+      // The same word can denote different visits within a single book.
+      const choice = Object.hasOwn(choices, cv + " " + label) ? cv + " " + label : label;
+      if (Object.hasOwn(choices, choice)) {
+        const key = choices[choice];
         if (!key) return null;
         const i = entities.findIndex((p) => p.place && p.at && p.key === key);
         ok(i >= 0, key + " is not a mapped place");
@@ -156,6 +158,74 @@ function comparisons(books) {
   );
 }
 
+function travelFiles() {
+  return fs
+    .readdirSync(path.join(root, "travels"))
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .flatMap((f) => json("travels/" + f));
+}
+
+function travelIndex() {
+  return travelFiles().map(({ id, name, title, stops, aliases = [] }) => [
+    id,
+    name,
+    title,
+    stops[0][0],
+    aliases,
+  ]);
+}
+
+function compileTravels(books, entities, routes = travelFiles()) {
+  const offset = new Map();
+  for (const b of books)
+    b.chapters.forEach((ch, c) => ch.forEach((_, v) => offset.set(`${b.code} ${c + 1}:${v + 1}`, offset.size)));
+  const places = new Map(entities.flatMap((e, i) => (e.place && e.at ? [[e.key, i]] : [])));
+  const ids = new Set();
+  const valid = (s) => typeof s === "string" && !!s.trim();
+  return routes.map(({ id, name, title, note, aliases = [], sources = [], stages = [], stops }) => {
+    ok(
+      typeof id === "string" &&
+        /^[a-z][a-z0-9-]+$/.test(id) &&
+        !ids.has(id) &&
+        !["places", "mine"].includes(id),
+      "Invalid or repeated traveler ID " + id,
+    );
+    ids.add(id);
+    ok(Array.isArray(aliases) && Array.isArray(sources), id);
+    ok([name, title, note, ...aliases].every(valid) && sources.every((s) => /^https:\/\//.test(s)), id);
+    ok(Array.isArray(stops) && stops.length > 1, id);
+    const sections = stages.map(([start, ref, label], i) => {
+      ok(
+        Number.isInteger(start) && start >= 1 && stops[start - 1]?.[0] === ref && valid(label),
+        id + " invalid stage",
+      );
+      ok(i ? start > stages[i - 1][0] : start === 1, id + " out-of-order stage");
+      return { from: start - 1, to: (stages[i + 1]?.[0] ?? stops.length + 1) - 1, label };
+    });
+    return {
+      id,
+      name,
+      title,
+      note,
+      aliases,
+      sources,
+      sections,
+      stops: stops.map((row) => {
+        const [ref, label, key, caption, gap] = row;
+        const context = id + " / " + ref + " / " + label;
+        ok(offset.has(ref), context + " invalid verse");
+        ok(key === null || places.has(key), context + " invalid place " + key);
+        ok(
+          valid(caption) && valid(label) && (row.length === 4 || (row.length === 5 && gap === "gap")),
+          context,
+        );
+        return [offset.get(ref), label, key === null ? null : places.get(key), caption, ...(gap ? [gap] : [])];
+      }),
+    };
+  });
+}
+
 function prepareCorpus(books) {
   const index = json("index.json");
   const assignments = json("places.json");
@@ -165,7 +235,8 @@ function prepareCorpus(books) {
     offset += book.chapters.flat().length;
     book.stations = resolveJourney(book, index.entities, assignments);
   }
-  return { books, comparisons: comparisons(books), ...index, terrain: json("terrain.json") };
+  const travels = compileTravels(books, index.entities);
+  return { books, travels, comparisons: comparisons(books), ...index, terrain: json("terrain.json") };
 }
 
 function renderBible(data = collection(), font) {
@@ -174,6 +245,11 @@ function renderBible(data = collection(), font) {
   const parts = {
     FONTS: font ?? require("../engine/assets").sharedAssets().font,
     STYLE: fromAtlas("style.css"),
+    HEADER: fromAtlas("../header.css"),
+    SYMBOLS: fromAtlas("../symbols.svg"),
+    TRAVEL: fromAtlas("path.js") + "\n" + fromAtlas("travel.js"),
+    JOURNEYS: fromAtlas("travel.css"),
+    RELIEF: "data:image/webp;base64," + fs.readFileSync(path.join(root, "relief.webp")).toString("base64"),
     CORPUS: JSON.stringify(data).replaceAll("<", "\\u003c"),
     MAP: fromAtlas("map.js"),
     READER: fromAtlas("reader.js"),
@@ -202,4 +278,14 @@ if (require.main === module) {
   }
 }
 
-module.exports = { collection, checkGuide, readBook, canon, source, prepareCorpus, renderBible };
+module.exports = {
+  travelIndex,
+  compileTravels,
+  collection,
+  checkGuide,
+  readBook,
+  canon,
+  source,
+  prepareCorpus,
+  renderBible,
+};

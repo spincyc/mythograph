@@ -9,7 +9,7 @@
   const fold = (s) => String(s).toLowerCase().replace(/[’']/g, "").trim();
   const count = (n) => n.toLocaleString("en-US");
   const narrow = matchMedia("(max-width:800px)");
-  const { books, entities, kin, terrain, comparisons } = JSON.parse($("corpus").textContent);
+  const { books, entities, kin, terrain, comparisons, travels } = JSON.parse($("corpus").textContent);
   $("corpus").remove();
   const byCode = new Map(books.map((b) => [b.code, b]));
   const verses = [];
@@ -27,22 +27,24 @@
   };
   let current = 0,
     mode = "Timeline",
-    person = null,
-    place = null,
-    route = -1;
+    person = null;
   let indexMode = "Family";
   const active = () => verses[current];
   const reference = (i) => verses[i].book.name + " " + verses[i].cv;
   const anchor = (i, text = reference(i)) => `<button class="link" data-verse="${i}">${esc(text)}</button>`;
   const options = (n, selected) =>
-    Array.from({ length: n }, (_, i) => `<option${i + 1 === selected ? " selected" : ""}>${i + 1}</option>`).join("");
+    Array.from(
+      { length: n },
+      (_, i) => `<option${i + 1 === selected ? " selected" : ""}>${i + 1}</option>`,
+    ).join("");
   const names = (e) => [e.name, ...e.aliases].join(" · ");
   const linked = (e) => !e.place && e.kin.length;
   const inBook = (e, b) => e.refs.filter((i) => verses[i].book === b);
   const range = (s) =>
     verses[s.at].cv +
     (s.last === s.at ? "" : "–" + (verses[s.last].c === verses[s.at].c ? verses[s.last].v : verses[s.last].cv));
-  const jump = (label, ref, attrs = "") => `<button class="chip" ${attrs} data-verse="${ref}">${esc(label)}</button>`;
+  const jump = (label, ref, attrs = "") =>
+    `<button class="chip" ${attrs} data-verse="${ref}">${esc(label)}</button>`;
 
   for (const book of books) {
     book.loc = {};
@@ -108,11 +110,39 @@
   }
   const firstHere = (e, b) => e.links.find((i) => verses[i].book === b);
   function showDialog(heading, html) {
+    journey.pause();
     $("heading").textContent = heading;
     $("dialogBody").innerHTML = html;
     $("dialogBody").scrollTop = 0;
     if (!$("dialog").open) $("dialog").showModal();
   }
+  const journey = createBibleJourneys({
+    $,
+    esc,
+    fold,
+    books,
+    entities,
+    verses,
+    terrain,
+    travels,
+    showDialog,
+    reference,
+    mentions,
+    current: () => current,
+    openMap(i) {
+      mode = "Map";
+      current = i;
+      render();
+    },
+    readText(i) {
+      mode = "Text";
+      current = i;
+      render();
+    },
+    inspect(e) {
+      entity(e.id);
+    },
+  });
   function chooseBook() {
     const book = active().book;
     showDialog(
@@ -142,8 +172,8 @@
       <p>The name index adapts the <a href="https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns" target="_blank" rel="noopener">TIPNR data from STEPBible.org and Tyndale House, Cambridge</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We match selected spellings to this edition, adapt verse numbers and omit unmatched occurrences. That source covers a shorter canon. Supplemental records include people in Tobias and the Machabees.</p>
       <p>Kinship from that index is a proposed reading. “?” marks a further doubt in the source. A name can also refer to a tribe, a region or another person. A shared verse alone does not establish kinship. Compare the Relationships panel and cited passages. Search the complete text to find unindexed occurrences.</p>
       <h3>Geography</h3>
-      <p><a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> via STEP supplies candidate locations under CC BY 4.0. We round these points and use one proposal per site. A single point can represent a region. Geographic context uses simplified public-domain land, lakes and rivers from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Modern shorelines differ from ancient ones.</p>
-      <p>Dashed segments connect successive located stops. They show sequence only. Unknown stops break the line. In <a href="https://bible.usccb.org/bible/acts/27" target="_blank" rel="noopener">Acts 27:5</a> Myra is the location proposed for this edition’s Lystra in Lycia.</p>`,
+      <p><a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> via STEP supplies candidate locations under CC BY 4.0. We round these points and use one proposal per site. A single point can represent a region. Geographic context uses simplified public-domain land, lakes and rivers from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Shaded relief uses the <a href="https://doi.org/10.25921/fd45-gt74" target="_blank" rel="noopener">NOAA ETOPO 2022</a> global relief model. Modern shorelines differ from ancient ones.</p>
+      <p>Travelers follows a person across passages and books. Each visit links to this edition. The lines show sequence between proposed sites. Unplaced visits and breaks in the account interrupt a line. Regional markers stand for broad areas. Link verses saves your own selection and order locally in this browser. In <a href="https://bible.usccb.org/bible/acts/27" target="_blank" rel="noopener">Acts 27:5</a> Myra is the location proposed for this edition’s Lystra in Lycia.</p>`,
     );
   }
 
@@ -177,8 +207,12 @@
         if (at != null) refs.push(jump(reference(at) + (b.title !== b.name ? " · " + b.title : ""), at));
       }
       const people = entities
-        .filter((e) => e.folded.includes(q) && e.links.length && (!local || e.links.some((i) => restrict(verses[i]))))
-        .sort((a, b) => Number(fold(b.name) === q) - Number(fold(a.name) === q) || b.refs.length - a.refs.length);
+        .filter(
+          (e) => e.folded.includes(q) && e.links.length && (!local || e.links.some((i) => restrict(verses[i]))),
+        )
+        .sort(
+          (a, b) => Number(fold(b.name) === q) - Number(fold(a.name) === q) || b.refs.length - a.refs.length,
+        );
       let total = 0;
       const hits = [];
       for (let i = 0; i < verses.length; i++) {
@@ -200,6 +234,7 @@
         <small>${count(1 + p * size)}–${count(Math.min(n, (p + 1) * size))} of ${count(n)}</small>
         <button class="link" data-page="${kind}" value="${p + 1}" ${n <= (p + 1) * size ? "disabled" : ""}>Next →</button></div>`;
       $("results").innerHTML = `<div class="chips">${refs.join("")}</div>
+        ${journey.forSearch(q, local ? active().book : null)}
         ${
           people.length
             ? `<h3>Index · ${people.length}</h3><div class="chips">${people
@@ -221,7 +256,9 @@
     $("switchScope").onclick = () => {
       local = !local;
       $("switchScope").textContent = local ? "All books" : "Only " + active().book.name;
-      $("switchScope").previousElementSibling.textContent = local ? active().book.name : "Search across all 73 books";
+      $("switchScope").previousElementSibling.textContent = local
+        ? active().book.name
+        : "Search across all 73 books";
       filter();
     };
     $("find").oninput = () => filter();
@@ -285,7 +322,8 @@
     const local = comparisons.filter(([, , refs]) => refs.some((i) => verses[i].book === b));
     const all = scope === "all" || local.length === 0;
     const list = all ? comparisons : local;
-    const rank = ([, , refs]) => (atSection(refs) ? -1 : (refs.find((i) => verses[i].book === b) ?? verses.length));
+    const rank = ([, , refs]) =>
+      atSection(refs) ? -1 : (refs.find((i) => verses[i].book === b) ?? verses.length);
     const rows = [...list]
       .sort((a, b) => rank(a) - rank(b))
       .map(
@@ -403,7 +441,11 @@
     person = focus;
     const family = { earlier: [], peers: [], later: [] };
     const proofs = [];
-    const display = (e, rel, main = false) => `<button class="relative ${main ? "sel" : ""}" data-person="${e.id}">
+    const display = (
+      e,
+      rel,
+      main = false,
+    ) => `<button class="relative ${main ? "sel" : ""}" data-person="${e.id}">
       <b>${esc(e.name)}</b>${rel ? `<i>${esc(rel)}</i>` : ""}
       <small>${e.refs.length ? esc(reference(e.refs[0])) : "Index only"}</small></button>`;
     for (const edge of focus.kin) {
@@ -434,52 +476,6 @@
       mentions(focus) +
       `<div class="row"><button class="link" data-related="${esc(focus.name.split(",")[0])}">Find in relationships →</button></div>`
     );
-  }
-
-  function mapView(b) {
-    const selected = b.journeys[route];
-    const points = b.stations[route]?.map((id) => (id == null ? null : entities[id]));
-    const local = b.places;
-    const list = place && !local.includes(place) ? [place, ...local] : local;
-    const mapped = local.filter((e) => e.at);
-    const field = selected
-      ? "Journey · " + points.filter(Boolean).length + " of " + points.length + " stops located"
-      : "Place index · " + mapped.length + " mapped · " + (local.length - mapped.length) + " unplaced";
-    const intro = selected
-      ? selected[1]
-      : "The map shows places named in this book, including mentions in speeches and recollections. Regional markers are approximate.";
-    let html = `<div class="eyebrow">${field}</div>
-      <div class="row"><select id="journey" aria-label="Choose a journey">
-        <option value="-1">All places in ${esc(b.name)}</option>
-        ${b.journeys.map(([name, , stops], i) => `<option value="${i}" ${i === route ? "selected" : ""}>${i + 1} · ${esc(name)} · ${stops[0][0]}</option>`).join("")}
-        </select></div>
-      <p>${esc(intro)}</p><div id="mapbox"></div>
-      <div class="caption">Proposed sites · modern coastline · drag to move${selected ? " · dashed lines show stop order only" : ""}</div>
-      <div class="row">${choices(list, place, "places", "Inspect a place")}<button class="link" data-find>Search</button></div>`;
-    if (!local.length) html += `<p>No individually located sites for this book. The map gives regional context.</p>`;
-    if (place)
-      html +=
-        mentions(place) +
-        (place.key === "Myra@Act.27.5"
-          ? `<p class="caption">The text reads “Lystra” in Lycia. Myra is a proposal from the parallel reading. See Sources.</p>`
-          : "");
-    if (selected) {
-      html +=
-        '<div class="list">' +
-        selected[2]
-          .map(
-            ([cv, name], i) =>
-              `<div class="entry"><span class="r">${i + 1} · ${anchor(b.loc[cv], cv)}</span><span>${
-                points[i]
-                  ? `<button class="link" data-place="${points[i].id}" data-target="${b.loc[cv]}">${esc(name)}${name !== points[i].name ? " · " + esc(points[i].name) : ""}</button>`
-                  : esc(name) + " · unplaced"
-              }</span></div>`,
-          )
-          .join("") +
-        "</div>";
-    } else if (b.journeys.length)
-      html += `<h3>${b.journeys.length} journeys</h3><div class="list">${b.journeys.map(([name, , stops], i) => `<button class="entry" data-route="${i}"><span class="r">${stops[0][0]}</span><span><b>${esc(name)}</b>${esc(stops[0][1] + " → " + stops.at(-1)[1])} · ${stops.length} stops</span></button>`).join("")}</div>`;
-    return { html, points, list };
   }
 
   function charts(b) {
@@ -538,7 +534,7 @@
         return (
           `${i === step.at ? `<h3>${esc(step.name)}</h3>` : ""}<button data-read="${i}" class="verse${current === i ? " sel" : ""}" aria-label="${esc(reference(i) + " " + text)}"><sup>${j + 1}</sup>${esc(text)}</button>` +
           (current === i
-            ? `<div class="tags"><button data-mode="Timeline">Section ↗</button>${comparisons.some(([, , refs]) => atSection(refs)) ? '<button data-parallel="book">Compare ↗</button>' : ""}${tags.map((e) => entityChip(e)).join("")}</div>`
+            ? `<div class="tags"><button data-mode="Timeline">Section ↗</button>${comparisons.some(([, , refs]) => atSection(refs)) ? '<button data-parallel="book">Compare ↗</button>' : ""}${journey.forVerse(i)}<button data-compose>Link verses</button>${tags.map((e) => entityChip(e)).join("")}</div>`
             : "")
         );
       })
@@ -548,7 +544,8 @@
     const target = $("passage").querySelector(".sel");
     if (target) $("reading").scrollTop = v === 1 ? 0 : target.offsetTop - $("reading").offsetTop - 75;
     $("group").textContent = b.part;
-    $("book").textContent = b.name;
+    $("bookName").textContent = b.name;
+    $("quickBook").textContent = b.name;
     $("chapter").innerHTML = options(b.chapters.length, c);
     $("verse").innerHTML = options(b.chapters[c - 1].length, v);
     $("prev").disabled = b.start + v - 1 === current && b.start === 0;
@@ -569,7 +566,8 @@
     const b = active().book;
     if (!narrow.matches && mode === "Text") mode = "Timeline";
     document.querySelector("main").classList.toggle("text", mode === "Text");
-    $("modes").innerHTML = ["Text", "Timeline", "Map", "Genealogy", "Relationships", "Charts"]
+    journey.header(mode === "Map");
+    $("modes").innerHTML = ["Text", "Map", "Timeline", "Genealogy", "Relationships", "Charts"]
       .map((m) => `<button data-mode="${m}" aria-pressed="${mode === m}">${m}</button>`)
       .join("");
     const selected = $("modes").querySelector('[aria-pressed="true"]');
@@ -580,9 +578,7 @@
       $("modes").scrollLeft = selected.offsetLeft - 30;
     const oldTop = $("study").scrollTop;
     if (mode === "Map") {
-      const result = mapView(b);
-      $("detail").innerHTML = result.html;
-      drawBibleMap($("mapbox"), terrain, result.list, result.points, place, esc);
+      journey.render();
     } else if (mode !== "Text") {
       $("detail").innerHTML = {
         Timeline: timeline,
@@ -592,7 +588,10 @@
       }[mode](b);
     }
     if ((mode === "Timeline" || mode === "Relationships") && $("filter")) {
-      $("detail").insertAdjacentHTML("beforeend", '<p id="empty" class="caption" hidden>No matching entries.</p>');
+      $("detail").insertAdjacentHTML(
+        "beforeend",
+        '<p id="empty" class="caption" hidden>No matching entries.</p>',
+      );
       $("filter").oninput = (e) => filterList(e.target.value);
       if (filter) {
         $("filter").value = filter;
@@ -601,10 +600,11 @@
     }
     $("study").scrollTop = reset ? 0 : oldTop;
     passage(b);
-    if (focus && mode === "Timeline") $("detail").querySelector(".entry.sel")?.scrollIntoView({ block: "nearest" });
+    if (focus && mode === "Timeline")
+      $("detail").querySelector(".entry.sel")?.scrollIntoView({ block: "nearest" });
     if (window === window.top) {
       const fragment = [b.code, active().cv, mode];
-      if (mode === "Map") fragment.push(route, place?.id ?? "");
+      if (mode === "Map") fragment.push(...journey.fragment());
       if (mode === "Genealogy") fragment.push(indexMode, person?.id ?? "");
       try {
         history.replaceState(null, "", "#" + fragment.join("/"));
@@ -614,12 +614,15 @@
   function go(i, { showText = false, reset = true, focus = true } = {}) {
     if (!Number.isInteger(i) || !verses[i]) return;
     if (active().book !== verses[i].book) {
-      route = -1;
-      person = place = null;
-      if (mode !== "Genealogy" || indexMode !== "Gospels") mode = "Timeline";
+      person = null;
+      if (mode !== "Map" && (mode !== "Genealogy" || indexMode !== "Gospels")) mode = "Timeline";
+    }
+    if (mode === "Map") {
+      journey.pause();
+      if (reset || active().book !== verses[i].book) journey.locate(i);
     }
     current = i;
-    if (narrow.matches && showText) mode = "Text";
+    if (narrow.matches && showText && mode !== "Map") mode = "Text";
     render({ reset, focus });
   }
   function goChapter(delta) {
@@ -635,38 +638,36 @@
       mode = "Map";
       if (!active().book.places.includes(e) && e.links.length) {
         current = e.links[0];
-        route = -1;
       }
-      place = e;
+      journey.inspectPlace(e);
     } else {
       mode = "Genealogy";
       indexMode = "Family";
       person = e;
       if (!active().book.people.includes(e) && e.refs.length) {
         current = e.links[0];
-        route = -1;
-        place = null;
       }
     }
-    const stop = active().book.stations[route]?.indexOf(id);
-    const ref =
-      stop >= 0 ? active().book.loc[active().book.journeys[route][2][stop][0]] : firstHere(e, active().book);
+    const ref = firstHere(e, active().book);
     if (target != null && verses[target]) current = +target;
     else if (ref != null && !e.links.includes(current)) current = ref;
     render();
   }
   function resumeLocation() {
-    const [code, cv, m, sub, id] = (document.body.dataset.start || location.hash.slice(1)).split("/");
+    const [code, cv, m, sub, id, scope] = (document.body.dataset.start || location.hash.slice(1)).split("/");
     const book = byCode.get(code);
-    if (!book) return render();
+    if (!book) {
+      mode = "Map";
+      current = byCode.get("GEN").loc["11:31"];
+      journey.resume("abraham", 0, current);
+      return render();
+    }
     current = Object.hasOwn(book.loc, cv) ? book.loc[cv] : book.start;
-    person = place = null;
-    route = -1;
+    person = null;
     mode = !m && narrow.matches && cv && cv !== "1:1" ? "Text" : "Timeline";
     if (["Timeline", "Map", "Genealogy", "Relationships", "Charts", "Text"].includes(m)) mode = m;
     if (mode === "Map") {
-      route = book.journeys[+sub] ? +sub : -1;
-      place = entities[id]?.place ? entities[id] : null;
+      journey.resume(sub, id, current, scope);
     }
     if (mode === "Genealogy") {
       indexMode = sub === "Gospels" ? "Gospels" : "Family";
@@ -681,7 +682,7 @@
     }
   }
 
-  $("openBooks").onclick = chooseBook;
+  $("quickBook").onclick = $("openBooks").onclick = chooseBook;
   $("openSearch").onclick = () => find();
   $("openSources").onclick = sourceNotes;
   $("close").onclick = () => $("dialog").close();
@@ -689,38 +690,28 @@
   $("next").onclick = () => goChapter(1);
   $("chapter").onchange = (e) => go(active().book.loc[e.target.value + ":1"]);
   $("verse").onchange = (e) => go(active().book.loc[active().c + ":" + e.target.value], { showText: true });
-  function chooseRoute(i) {
-    route = i;
-    place = null;
-    const stops = active().book.journeys[i]?.[2];
-    if (stops) current = active().book.loc[stops[0][0]];
-    render();
-  }
   document.addEventListener("change", (e) => {
-    if (e.target.id === "journey") {
-      chooseRoute(+e.target.value);
-    } else if (["places", "people"].includes(e.target.id) && e.target.value !== "") {
+    if (["places", "people"].includes(e.target.id) && e.target.value !== "") {
       entity(+e.target.value);
     }
   });
   document.addEventListener("click", (event) => {
-    const el = event.target.closest("button,[data-place]");
+    const el = event.target.closest("button");
     if (!el) return;
     const d = el.dataset;
     const result = $("dialog").open;
     if (d.book || d.verse != null || d.person != null || d.place != null) $("dialog").close();
     if (result && (d.verse != null || d.person != null || d.place != null)) {
-      person = place = null;
-      route = -1;
+      person = null;
       if (d.verse != null) mode = "Timeline";
     }
     if (d.book) {
       indexMode = "Family";
-      person = place = null;
-      route = -1;
-      mode = "Timeline";
+      person = null;
+      if (mode !== "Map") mode = "Timeline";
       go(byCode.get(d.book).start, { focus: false });
     } else if (d.mode) {
+      if (d.mode === "Map" && mode !== "Map") journey.locate(current);
       mode = d.mode;
       render({ focus: mode === "Timeline" && active().book.start !== current });
       $("modes").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
@@ -731,7 +722,6 @@
       $("passage").querySelector(".sel")?.focus({ preventScroll: true });
     } else if (d.at != null) go(+d.at, { reset: false });
     else if (d.verse != null) go(+d.verse, { showText: true, reset: false });
-    else if (d.route != null) chooseRoute(+d.route);
     else if (d.parallel) parallel(d.parallel);
     else if (d.index != null) openMentions(entities[+d.index]);
     else if (d.person != null || d.place != null) entity(+(d.person ?? d.place), d.target);

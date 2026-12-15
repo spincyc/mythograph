@@ -45,6 +45,24 @@ def check_reader(reader, narrow, capture):
         assert not clipped, (label, clipped)
         capture(label)
 
+    # A route is the first sheet. Switching to the text must keep its verse.
+    passage("Genesis 11:31", "Ur of the Chaldees")
+    expect(locate("#mapbox .marks .leg")).not_to_have_count(0)
+    expect(locate("#tripDock")).to_contain_text("Ur of the Chaldees")
+    expect(locate("#itinerary")).to_be_visible(visible=not narrow)
+    fits("overview")
+    locate('[data-shift="1"]').click()
+    expect(locate("#reference")).to_have_text("Genesis 12:4")
+    if not narrow:
+        locate("#readMap").click()
+        expect(locate("#passage .verse.sel")).to_be_in_viewport()
+        locate("#readMap").click()
+    else:
+        locate("#tripDock [data-reading]").click()
+        expect(locate("#passage .verse.sel")).to_be_in_viewport()
+        view("Map")
+    view("Timeline")
+    locate("#chapter").select_option("1")
     passage("Genesis 1:1", "In the beginning God created heaven")
     expect(locate("#reading")).to_be_visible(visible=not narrow)
     locate('#detail [data-parallel="book"]').click()
@@ -101,10 +119,16 @@ def check_reader(reader, narrow, capture):
     passage("Daniel 14:36", "Habacuc cried")
 
     view("Map")
-    locate("[data-route]").filter(has_text="Habacuc").click()
+    locate("#travelers").click()
+    locate('#dialog [data-pick="local"]').click()
+    locate('#dialog [data-track="DAN-1"]').click()
+    if narrow:
+        locate("#showRail").click()
     expect(locate("#detail .eyebrow")).to_contain_text("3 of 3")
     expect(locate("#mapbox .marks path[stroke-dasharray]").first).to_be_visible()
     expect(locate("#detail .entry [data-place]")).to_have_text(["Judea", "Babylon", "Judea"])
+    if narrow:
+        locate("#itinerary [data-rail]").click()
     earth = locate("#mapbox .earth")
     fitted = earth.get_attribute("transform")
     locate('#mapbox [title="Zoom in"]').click()
@@ -112,6 +136,8 @@ def check_reader(reader, narrow, capture):
     locate("#mapbox").get_by_text("Fit", exact=True).click()
     expect(earth).to_have_attribute("transform", fitted)
     fits("journey")
+    if narrow:
+        locate("#showRail").click()
     locate("#detail .entry [data-place]").nth(1).click()
     passage("Daniel 14:35", "set him in Babylon")
 
@@ -149,6 +175,134 @@ def check_reader(reader, narrow, capture):
     passage("John 1:1", "the Word was God")
     expect(locate("#external")).to_have_attribute("href", "https://ebible.org/engDRA/JHN01.htm#V1")
     fits("search-result")
+
+    # Select a journey by an earlier name. All three stops in Acts 14:20
+    # remain distinct and traversable, including the return to Iconium.
+    locate("#travelers").click()
+    locate("#travelerFilter").fill("Saul")
+    locate('#dialog [data-track="paul"]').click()
+    if narrow:
+        locate("#showRail").click()
+    locate("#tripStage").select_option("1")
+    expect(locate("#reference")).to_have_text("Acts 13:1")
+    expect(locate("#mapbox [data-leg='2']")).to_have_count(0)
+    expect(locate("#mapbox [data-leg='10']")).to_have_count(1)
+    locate('#scrub').fill('18')
+    for i, place in enumerate(("Lystra", "Iconium", "Antioch in Pisidia")):
+        if i:
+            locate('[data-shift="1"]').click()
+        expect(locate("#tripDock strong")).to_have_text(place)
+        expect(locate("#reference")).to_have_text("Acts 14:20")
+    locate("#startPath").click()
+    expect(locate("#pathSite option:checked")).to_contain_text("Antioch in Pisidia")
+    locate("#close").click()
+    locate("[data-follow]").click()
+    locate('[data-style="obsidian"]').click()
+    expect(locate("#detail")).to_have_attribute("data-style", "obsidian")
+    fits("regional")
+    locate("#mapbox .visit.focus .bead").click()
+    expect(locate('#dialog [data-step="13"]')).to_have_count(1)
+    locate('#dialog [data-step="19"]').click()
+    expect(locate("#reference")).to_have_text("Acts 14:20")
+    locate("#tripPlay").click()
+    expect(locate("#tripPlay")).to_have_attribute("aria-label", "Pause journey")
+    locate("#tripPlay").click()
+    expect(locate("#tripPlay")).to_have_attribute("aria-label", "Play journey")
+
+    # Check book transitions and that an unlocated crossing stays a break.
+    locate("#travelers").click()
+    locate('#dialog [data-track="exodus"]').click()
+    locate("#scrub").fill("3")
+    expect(locate("#reference")).to_have_text("Exodus 13:20")
+    locate('[data-shift="1"]').click()
+    expect(locate("#reference")).to_have_text("Numbers 33:7")
+    expect(locate("#mapbox [data-leg='3']")).to_have_count(1)
+    expect(locate("#mapbox [data-leg='4'], #mapbox [data-leg='5']")).to_have_count(0)
+    locate('[data-shift="1"]').click()
+    expect(locate("#reference")).to_have_text("Exodus 14:22")
+    expect(locate("#tripDock strong")).to_contain_text("Unplaced")
+
+    # Build a personal path from two books and a range of the same journey.
+    locate("#startPath").click()
+    locate("#pathName").fill("Across books")
+    locate("#pathBook").select_option("GEN")
+    locate("#pathChapter").select_option("12")
+    locate("#pathVerse").select_option("6")
+    expect(locate("#linkText")).to_contain_text("Sichem")
+    locate("#addVisit").click()
+    locate("#pathBook").select_option("ACT")
+    locate("#pathChapter").select_option("28")
+    locate("#pathVerse").select_option("16")
+    locate("#addVisit").click()
+    expect(locate("#draftRows")).to_contain_text("Rome")
+    locate("#append summary").click()
+    locate("#sliceStart").select_option("2")
+    locate("#sliceEnd").select_option("4")
+    locate("#appendStops").click()
+    expect(locate(".draft-stop")).to_have_count(5)
+    locate('[data-remove="4"]').click()
+    locate('[data-up="1"]').click()
+    locate('[data-gap="1"]').click()
+    fits("path")
+    locate("#seePath").click()
+    expect(locate("#scrub")).to_have_attribute("max", "4")
+    expect(locate("#mapbox [data-leg='1']")).to_have_count(0)
+    expect(locate("#reference")).to_have_text("Acts 28:16")
+    locate('[data-shift="1"]').click()
+    expect(locate("#reference")).to_have_text("Genesis 12:6")
+    locate("#travelers").click()
+    locate('#dialog [data-track="mine"]').click()
+    expect(locate("#reference")).to_have_text("Acts 28:16")
+
+
+def check_map_layout(page):
+    """Fit every published itinerary using the actual journey picker buttons."""
+    result = page.evaluate("""async () => {
+        await document.fonts.ready;
+        const one = s => document.querySelector(s);
+        const all = s => [...document.querySelectorAll(s)];
+        const rect = e => e.getBoundingClientRect();
+        const overlaps = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 &&
+            a.top < b.bottom - 1 && a.bottom > b.top + 1;
+        const choices = () => all('#routeMatches [data-track]:not([data-track="mine"])');
+        one('#travelers').click();
+        const routes = choices();
+        one('#dialog [data-pick="all"]').click();
+        routes.push(...choices());
+        one('#close').click();
+
+        // Reuse the picker buttons without rebuilding the entire menu at
+        // each stop. Clicks still run the reader's normal selection code.
+        const errors = [];
+        for (const [i, route] of routes.entries()) {
+            route.hidden = true;
+            document.body.appendChild(route);
+            route.click();
+            route.remove();
+            const fail = issue => errors.push([route.dataset.track, issue]);
+            const stops = all('#itinerary .waypoint');
+            if (!stops.length || (stops.some(s => !s.matches('.unknown')) && !one('.visit')))
+                fail('missing itinerary or pin');
+            for (const leg of all('.marks [data-leg]'))
+                if (stops[+leg.dataset.leg].matches('.broken')) fail('line across a gap');
+            for (const el of all('body, #detail, #tripDock, #itinerary, .trip-steps, #ribbon, header'))
+                if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) fail('overflow in ' + el.id);
+
+            const area = rect(one('#mapbox'));
+            const controls = all('#itinerary:not([hidden]), #tripDock, #mapbox .tools, #showRail:not([hidden])').map(rect);
+            const labels = all('.marks .label').map(rect);
+            for (const box of labels.concat(all('.marks .bead').map(rect))) {
+                if (box.left < area.left || box.top < area.top ||
+                    box.right > area.right || box.bottom > area.bottom) fail('clipped marker or label');
+                if (controls.some(r => overlaps(box, r))) fail('covered by controls');
+                if (labels.some(r => box !== r && overlaps(box, r))) fail('label collision');
+            }
+            if (i % 40 === 39) await new Promise(requestAnimationFrame);
+        }
+        return {count: new Set(routes.map(r => r.dataset.track)).size, errors};
+    }""")
+    assert result["count"] >= 590 and not result["errors"], result
+    print(f"Checked {result['count']} fitted routes at {page.viewport_size['width']}px", flush=True)
 
 
 def run_catalogue(browser, source, narrow, shots):
@@ -204,9 +358,33 @@ def run_catalogue(browser, source, narrow, shots):
             button.click()
             reader = enter_reader()
             check_reader(reader, narrow, capture)
+            # A withdrawn proposal must leave an unplaced verse between
+            # its neighbours when this personal path is next opened.
+            reader.evaluate("""() => {
+                const key = "mythograph.dra.path.1";
+                const record = JSON.parse(localStorage.getItem(key));
+                record.stops[2][2] = "retired-location";
+                localStorage.setItem(key, JSON.stringify(record));
+            }""")
             reader.locator("#home").click()
             expect(button).to_be_visible()
             expect(page.locator("#bibleDialog iframe")).to_have_count(0)
+
+            # A shared alias is a journey result in the main atlas too.
+            page.locator("#searchAll").click()
+            page.locator("#query").fill("Abram")
+            page.locator("#matches [data-hit]").filter(has_text="From Ur to the tents").click()
+            reader = enter_reader()
+            expect(reader.locator("#tripDock")).to_contain_text("Genesis 11:31")
+            reader.locator("#travelers").click()
+            reader.locator('#dialog [data-track="mine"]').click()
+            expect(reader.locator("#scrub")).to_have_attribute("max", "4")
+            reader.locator("#scrub").fill("3")
+            expect(reader.locator("#tripDock")).to_contain_text("Unplaced")
+            expect(reader.locator("#reference")).to_have_text("Exodus 13:20")
+            expect(reader.locator("#mapbox [data-leg]")).to_have_count(0)
+            reader.locator("#home").click()
+            expect(button).to_be_visible()
 
             # Reopen via catalogue search using the modern name for Tobias.
             page.locator("#searchAll").click()
@@ -217,6 +395,7 @@ def run_catalogue(browser, source, narrow, shots):
             expect(reader.locator("#passage .verse.sel")).to_contain_text("a good dinner")
             if site:
                 assert "/bible.html" in requests
+                check_map_layout(page)
             else:
                 assert page.url == source.as_uri() and not requests, requests
         finally:

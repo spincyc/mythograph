@@ -6,10 +6,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
-const { canon, renderBible } = require("./bible");
+const { canon, renderBible, travelIndex } = require("./bible");
 const { renderStudies } = require("./studies");
 const companions = (data) => ({
-  ...(data.bible ? { bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {}),
+  ...(data.bible ? { travels: travelIndex(), bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {}),
   ...(data.studies ? { studies: true } : {}),
 });
 const { cli } = require("./cli");
@@ -1271,7 +1271,7 @@ function decodeReliefDataUri(uri) {
 function renderHTML(data, options = {}) {
   const shouldMinify = options.minify !== false;
   const rawScripts = loadScripts();
-  const rawCss = read("reader.css");
+  const rawCss = read("reader.css").replace("/* HEADER */", read("header.css").trimEnd());
   const compact = deduplicateModel(data);
   const embed = (id, html) =>
     '<script type="application/json" id="' + id + '-data">' +
@@ -1281,6 +1281,7 @@ function renderHTML(data, options = {}) {
     (data.studies ? embed("studies", renderStudies(data.shared.font)) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
+    SYMBOLS: read("symbols.svg").trimEnd(),
     TITLE: esc(data.title),
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(read("icon.svg").trim()),
@@ -1291,7 +1292,7 @@ function renderHTML(data, options = {}) {
   };
   // One pass prevents template-like text inside a map from being interpreted.
   return read("index.html").replace(
-    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC) \*\//g,
+    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS) \*\//g,
     (_, k) => parts[k],
   );
 }
@@ -1421,7 +1422,7 @@ function buildSite(data, dir, options = {}) {
   // URLs inside fonts/fonts.css resolve relative to fonts/, so baseUrl is "".
   fs.writeFileSync(path.join(dir, "fonts", "fonts.css"), fontsCSS({ baseUrl: "" }));
 
-  const rawCss = read("reader.css");
+  const rawCss = read("reader.css").replace("/* HEADER */", read("header.css").trimEnd());
   const rawJs = loadScripts();
   fs.writeFileSync(path.join(dir, "app.css"), shouldMinify ? minifyCSS(rawCss) : rawCss);
   fs.writeFileSync(path.join(dir, "app.js"), shouldMinify ? minifyJS(rawJs) : rawJs);
@@ -1456,6 +1457,7 @@ function buildSite(data, dir, options = {}) {
   );
 
   const parts = {
+    SYMBOLS: read("symbols.svg").trimEnd(),
     TITLE: esc(data.title),
     SUBTITLE: esc(data.subtitle),
     ICON: encodeURIComponent(iconSvg),
@@ -1465,7 +1467,7 @@ function buildSite(data, dir, options = {}) {
     LOGIC: "",
   };
   let html = read("index.html").replace(
-    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC) \*\//g,
+    /\/\* (TITLE|SUBTITLE|ICON|FONTS|STYLES|DATA_TAG|LOGIC|SYMBOLS) \*\//g,
     (_, k) => parts[k],
   );
   html = html

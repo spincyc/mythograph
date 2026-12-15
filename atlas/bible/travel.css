@@ -1,0 +1,1201 @@
+/* The same header, icon set and map controls as the other atlas sheets. */
+:root {
+  --ink-deep: #0c1d1e;
+  --gold: #e4bf74;
+  --line-dark: #ffffff24;
+  --shadow: 0 7px 22px #06121336, 0 2px 6px #0612131a;
+  --glass: #faf8f0fa;
+}
+.sprite {
+  display: none;
+}
+button svg,
+.tags svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: middle;
+}
+button svg {
+  pointer-events: none;
+}
+header button,
+#home,
+#readMap,
+.trip-actions button,
+.main-trip,
+#showRail,
+.tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#home {
+  text-decoration: none;
+}
+#home .brand {
+  flex: none;
+}
+[data-style="parchment"] .swatch {
+  background: linear-gradient(135deg, #b99a69, #f7ebc8);
+}
+[data-style="obsidian"] .swatch {
+  background: linear-gradient(135deg, #102127, #40605e);
+}
+[data-style="ink"] .swatch {
+  background: linear-gradient(135deg, #fff, #cecbbd);
+}
+#ribbon {
+  display: flex;
+  align-items: stretch;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  z-index: 2;
+}
+#toolbar {
+  border: none;
+  flex-wrap: nowrap;
+  gap: 13px;
+  padding: 7px 16px;
+  flex: auto;
+}
+#bookName {
+  font-size: 23px;
+  white-space: nowrap;
+}
+#group {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+#toolbar label {
+  display: flex;
+  align-items: center;
+}
+#toolbar select {
+  padding: 4px;
+  background: #f8f6ed;
+}
+.nav-pair button {
+  padding: 4px 8px;
+}
+#modes {
+  padding: 0 15px;
+  gap: 18px;
+  border: 0;
+  background: none;
+  align-items: stretch;
+}
+#modes button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font-size: 12px;
+}
+#modes button[aria-pressed="true"] {
+  color: var(--pine);
+  border-color: var(--pine);
+}
+#readMap {
+  margin: auto 12px auto 0;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#readMap[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+body.map-view main {
+  display: flex;
+}
+.map-view #study {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.map-view #detail {
+  padding: 0;
+  max-width: none;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.map-view:not(.reading-map) #reading {
+  display: none;
+}
+.reading-map #reading {
+  width: clamp(300px, 28%, 440px);
+}
+.reading-map #passage,
+.reading-map .sourcebar {
+  padding-inline: 22px;
+}
+#mapbox {
+  --sea: #bbd7d5;
+  --coast: #658e89;
+  --river: #6cabc1;
+  --land: #f1e7c9;
+  --map-ink: #342b20;
+  --glow: #fff9e1;
+  --ocean: #446969;
+  --route: #923818;
+  --current: #d04c17;
+  --done: #145754;
+  background: var(--sea);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 90px #4b533f24;
+}
+[data-style="obsidian"] #mapbox {
+  --sea: #102833;
+  --coast: #88a59e;
+  --river: #659db3;
+  --land: #305451;
+  --map-ink: #fff4d9;
+  --glow: #183334;
+  --ocean: #a5c9c6;
+  --route: #fdd895;
+  --current: #ff994d;
+  --done: #a8d4cc;
+}
+[data-style="obsidian"] .earth image {
+  mix-blend-mode: luminosity;
+  opacity: 0.21;
+  filter: contrast(170%) brightness(59%);
+}
+[data-style="ink"] #mapbox {
+  --sea: #e2e3de;
+  --river: #7d8b8c;
+  --coast: #44534d;
+  --land: #fffdf9;
+  --map-ink: #2d2923;
+  --glow: white;
+  --ocean: #505650;
+  --route: #494744;
+  --current: #8b2f20;
+  --done: #172524;
+}
+[data-style="ink"] .earth image {
+  opacity: 0.18;
+  filter: grayscale(1);
+}
+#mapbox > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  color: var(--map-ink);
+  user-select: none;
+}
+#mapbox > svg:active {
+  cursor: grabbing;
+}
+#mapbox .shore {
+  fill: var(--land);
+  stroke: var(--coast);
+  stroke-width: 4;
+  stroke-opacity: 0.35;
+}
+#mapbox .coast {
+  fill: none;
+  stroke: var(--coast);
+  stroke-width: 1;
+}
+#mapbox .lakes {
+  fill: var(--sea);
+  stroke: var(--coast);
+  stroke-width: 0.7;
+}
+#mapbox .rivers {
+  fill: none;
+  stroke: var(--river);
+  stroke-width: 1.15;
+}
+#mapbox text {
+  user-select: none;
+}
+.region {
+  text-anchor: middle;
+  font:
+    italic 13px Georgia,
+    serif;
+  letter-spacing: 3px;
+  fill: var(--ocean);
+  paint-order: stroke;
+  stroke: var(--glow);
+  stroke-width: 2px;
+  stroke-opacity: 0.37;
+}
+.north,
+.scale {
+  color: var(--map-ink);
+  fill: currentColor;
+  font: 600 10px system-ui;
+  pointer-events: none;
+}
+.north {
+  font: 700 13px var(--display);
+  text-anchor: middle;
+  color: var(--done);
+}
+.north text,
+.scale text {
+  stroke: var(--glow);
+  paint-order: stroke;
+  stroke-width: 2px;
+}
+.leg {
+  color: var(--route);
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+}
+.leg .thread {
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+.leg .halo {
+  stroke: var(--glow);
+  stroke-width: 5.8;
+  opacity: 0.89;
+}
+.leg.past {
+  color: var(--done);
+}
+.leg.now {
+  color: var(--current);
+}
+.leg.now .thread {
+  stroke-width: 3.9;
+}
+.leg .arrow {
+  fill: currentColor;
+  stroke: var(--glow);
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+#mapbox [data-cluster] {
+  cursor: pointer;
+}
+.visit {
+  color: #894022;
+}
+.visit.focus,
+.visit:hover {
+  color: #b53910;
+}
+.visit.context {
+  color: #275c55;
+}
+.bead {
+  stroke: #fff8e7;
+  stroke-width: 1.8;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px #2c312857);
+}
+.aura {
+  stroke: var(--current);
+  fill: var(--glow);
+  stroke-width: 2;
+}
+.number {
+  pointer-events: none;
+  fill: #fffaf1;
+  text-anchor: middle;
+  font: 700 10px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.extra {
+  fill: #145754;
+  stroke: #fff9ec;
+  stroke-width: 1;
+}
+.leader {
+  fill: none;
+  stroke: var(--map-ink);
+  opacity: 0.64;
+}
+#mapbox .label {
+  fill: var(--map-ink);
+  stroke: var(--glow);
+  paint-order: stroke;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+#mapbox .label.focus,
+#mapbox .label:hover {
+  fill: var(--route);
+}
+#itinerary,
+#showRail,
+#tripDock,
+.tools {
+  position: absolute;
+  background: var(--glass);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  border: 1px solid #ffffffb8;
+}
+#itinerary {
+  z-index: 3;
+  left: 12px;
+  top: 12px;
+  width: clamp(284px, 23vw, 332px);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 24px);
+  overflow: hidden;
+}
+#showRail {
+  left: 14px;
+  top: 14px;
+  max-width: calc(100% - 28px);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+}
+#showRail span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#showRail small {
+  flex: none;
+  font-size: 11px;
+}
+#itinerary button:hover,
+#tripDock button:hover,
+#showRail:hover,
+.tools button:hover {
+  color: var(--red);
+}
+.rail-top,
+.trip-count,
+.trip-actions,
+.dock-title,
+.playback,
+.travel-tabs,
+.path-selects,
+.path-review,
+.path-compose,
+.path-bottom,
+.pick-stop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.rail-top {
+  border-bottom: 1px solid var(--rule);
+  min-height: 40px;
+  padding: 4px 9px 4px 15px;
+}
+.rail-top strong,
+.trip-book,
+.trip-count .eyebrow {
+  font: 700 10px/1.4 system-ui;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+.rail-top strong {
+  margin-right: auto;
+}
+.rail-top button,
+.trip-count button,
+.trip-actions button {
+  font: 650 12px system-ui;
+  color: var(--pine);
+  padding-block: 7px;
+}
+.collapse-trip {
+  padding: 7px;
+}
+.trip-head {
+  padding: 12px 15px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.choose-trip {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 700 28px/1.05 var(--display);
+  color: #122f30;
+}
+.choose-trip span + span {
+  font: 18px system-ui;
+  color: var(--pine);
+}
+.trip-title {
+  font:
+    italic 14px/1.45 Georgia,
+    serif;
+  margin: 5px 0;
+  color: #644633;
+}
+.trip-count .eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.9px;
+  margin: 0;
+}
+.trip-steps,
+.book-index {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c3b69e transparent;
+  padding: 2px 8px 10px;
+}
+.book-index {
+  padding: 12px;
+}
+.book-index select {
+  width: 100%;
+  margin: 10px 0;
+}
+.book-index .main-trip {
+  margin-top: 12px;
+  width: 100%;
+}
+.trip-book {
+  padding: 10px 7px 6px;
+  color: #89502c;
+  font-size: 10px;
+}
+#itinerary .waypoint {
+  display: block;
+  position: relative;
+  border: 0;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+}
+#itinerary .waypoint.active {
+  background: #f4e5c8;
+  box-shadow: inset 0 0 0 1px #c18d4f69;
+}
+#itinerary .waypoint:hover:not(.active) {
+  background: #eeebdf;
+}
+.waypoint-main {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 4px;
+  display: grid;
+  grid-template-columns: 23px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.waypoint:before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  border-left: 1px solid #a88856;
+  top: -9px;
+  bottom: 50%;
+  pointer-events: none;
+}
+.waypoint:after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  border-left: 1px solid #a88856;
+  bottom: 0;
+  top: 20px;
+  pointer-events: none;
+}
+.trip-book + .waypoint:before,
+.waypoint.broken:before,
+.waypoint:last-child:after,
+.waypoint:has(+ .trip-book):after,
+.waypoint:has(+ .broken):after {
+  display: none;
+}
+.ordinal {
+  font: 700 10.5px system-ui;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #f9f5e8;
+  box-shadow: inset 0 0 0 1px #b18a5f;
+  display: grid;
+  place-items: center;
+  color: #793e23;
+  z-index: 1;
+}
+.active .ordinal {
+  background: #a83c15;
+  color: white;
+  box-shadow: none;
+}
+.location {
+  font-weight: 650;
+  line-height: 1.35;
+}
+.address {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 11px;
+}
+#itinerary .waypoint p,
+.waypoint small {
+  font: 12px/1.52 system-ui;
+  color: #514939;
+  padding: 0 8px 10px 37px;
+  display: block;
+}
+.waypoint small {
+  color: #87462d;
+  font-size: 11px;
+  font-weight: 600;
+}
+.unknown .ordinal {
+  outline: 1px dashed #89502c;
+  outline-offset: -1px;
+  box-shadow: none;
+}
+.trip-actions {
+  padding: 6px 15px;
+  border-top: 1px solid var(--rule);
+}
+#tripBottom {
+  position: absolute;
+  bottom: 14px;
+  left: calc(clamp(284px, 23vw, 332px) + 38px);
+  right: 144px;
+  pointer-events: none;
+}
+#itinerary[hidden] ~ #tripBottom {
+  left: 144px;
+}
+#tripDock {
+  pointer-events: auto;
+  position: relative;
+  max-width: 550px;
+  margin: auto;
+  padding: 12px 16px;
+}
+.dock-title {
+  justify-content: flex-start;
+  margin-bottom: 9px;
+  line-height: 1.2;
+}
+.dock-title strong {
+  font: 700 21px/1.05 var(--display);
+  min-width: 0;
+}
+.ref-link {
+  margin-left: auto;
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.playback {
+  font: 650 12px system-ui;
+  white-space: nowrap;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.playback button,
+.tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 27px;
+  border-radius: 6px;
+}
+.playback [data-shift] {
+  font: 24px/1 Georgia;
+}
+#tripPlay {
+  color: #fffdf5;
+  padding-inline: 8px;
+  background: #155349;
+  border-radius: 50%;
+  width: 31px;
+  height: 31px;
+}
+#tripDock #tripPlay:hover,
+.main-trip:hover,
+#itinerary .main-trip:hover {
+  background: #27665a;
+  color: white;
+}
+#scrub {
+  flex: 1;
+  min-width: 40px;
+  padding: 0;
+  margin: 0 6px;
+  height: 24px;
+  accent-color: #a6441f;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+}
+.playback .follow-trip {
+  background: #ede7d8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 10px;
+  margin-left: 4px;
+}
+#tripDock .follow-trip[aria-pressed="true"] {
+  background: #174d45;
+  color: #fff;
+}
+.tools {
+  right: 13px;
+  bottom: 14px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  align-items: center;
+}
+.tools button {
+  font-weight: 700;
+  font-size: 12px;
+  min-width: 32px;
+}
+.tools button:hover {
+  background: #ede9db;
+}
+.mobile-caption {
+  display: none;
+}
+.main-trip {
+  background: #195950;
+  border-radius: 6px;
+  color: #fff9ea;
+  font: 650 13px system-ui;
+  padding: 10px 14px;
+}
+.travel-tabs {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.travel-tabs button {
+  padding: 6px 10px;
+  background: #ede9db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.travel-tabs button[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+#travelerFilter {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.pick-route {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.pick-route,
+.pick-stop {
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+  padding: 12px 5px;
+}
+.pick-route b,
+.pick-stop strong {
+  font: 700 20px/1.08 var(--display);
+}
+.pick-route span,
+.pick-stop span {
+  font-size: 11px;
+  color: var(--pine);
+  font-weight: 650;
+}
+.pick-route small {
+  grid-column: 1/-1;
+}
+.pick-route:hover,
+.pick-stop:hover {
+  background: var(--pale);
+}
+.path-selects {
+  gap: 12px;
+}
+.path-selects label:first-child {
+  flex: auto;
+}
+.path-selects label:has(#pathSite) {
+  flex: 1 1 55%;
+}
+.path-selects label,
+.path-name {
+  min-width: 0;
+  display: grid;
+  font-weight: 600;
+  gap: 4px;
+}
+.path-selects input,
+.path-selects select,
+#pathName {
+  width: 100%;
+  margin: 0;
+  font: 14px system-ui;
+}
+.path-name {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0;
+}
+#linkText {
+  font:
+    16px/1.45 Georgia,
+    serif;
+  padding: 10px 14px;
+  background: #f6f0df;
+  border-left: 3px solid var(--gold);
+  margin: 12px 0;
+  max-height: 126px;
+  overflow: auto;
+}
+.path-compose {
+  margin: 12px 0;
+}
+#addJourney {
+  width: calc(100% - 96px);
+  margin: 0 8px 10px 0;
+}
+.path-review {
+  margin: 12px 0;
+}
+#draftRows {
+  max-height: 185px;
+  overflow: auto;
+}
+.draft-stop {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) repeat(4, 30px);
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+.draft-stop button {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--pale);
+}
+.draft-stop button[aria-pressed="true"] {
+  background: #d5e9de;
+}
+.draft-stop small {
+  display: block;
+}
+.path-bottom {
+  position: sticky;
+  bottom: -25px;
+  background: var(--paper);
+  padding: 10px 0 20px;
+  border-top: 1px solid var(--rule);
+}
+.path-bottom button {
+  white-space: nowrap;
+}
+#builder {
+  padding: 0 2px;
+}
+@media (max-width: 1120px) {
+  #home span,
+  .hdr-right .icon-btn span,
+  .nav-pair {
+    display: none;
+  }
+  #modes {
+    gap: 13px;
+    padding: 0 9px;
+  }
+  #toolbar {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  #bookName {
+    font-size: 20px;
+  }
+}
+@media (max-width: 935px) {
+  #group {
+    display: none;
+  }
+  #toolbar label {
+    font-size: 0;
+  }
+  #toolbar label select {
+    font-size: 13px;
+  }
+  #modes {
+    gap: 11px;
+  }
+  #realm {
+    font-size: 18px;
+  }
+  #styles button {
+    padding: 0 6px;
+  }
+}
+@container (max-width:915px) {
+  #tripBottom {
+    right: 12px;
+  }
+  .tools {
+    bottom: auto;
+    top: 12px;
+    right: 65px;
+  }
+}
+@container (max-width:760px) {
+  #itinerary {
+    width: min(330px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+  }
+  #tripBottom,
+  #itinerary[hidden] ~ #tripBottom {
+    left: 9px;
+    right: 9px;
+    bottom: 10px;
+  }
+  #tripDock {
+    padding: 11px 12px;
+  }
+  .tools {
+    right: 10px;
+    top: 10px;
+  }
+  .tools button {
+    min-width: 29px;
+  }
+  #showRail {
+    max-width: calc(100% - 140px);
+    left: 10px;
+    top: 10px;
+    padding: 9px;
+  }
+  .dock-title strong {
+    font-size: 19px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-caption {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 7px;
+    max-height: 4.2em;
+    overflow: auto;
+  }
+  .playback {
+    gap: 3px;
+  }
+  .playback .follow-trip {
+    padding: 0 8px;
+  }
+  #scrub {
+    margin-inline: 3px;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    height: auto;
+    min-height: 46px;
+    padding: 6px 9px;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .hdr-left {
+    flex: 1 1 0;
+    gap: 4px;
+  }
+  .hdr-center {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  #home {
+    height: 28px !important;
+    padding: 0 5px 0 0 !important;
+  }
+  #home .brand {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  #realm {
+    font-size: 17px;
+  }
+  .hdr-right {
+    gap: 3px;
+  }
+  .icon-btn {
+    padding: 0 7px;
+  }
+  .accent-btn {
+    padding: 0 9px;
+  }
+  #styles {
+    width: 100%;
+    padding: 2px;
+  }
+  #styles button {
+    flex: auto;
+    height: 24px;
+    font-size: 11px;
+  }
+  #ribbon {
+    display: block;
+  }
+  #toolbar {
+    padding: 6px 12px;
+  }
+  #toolbar label {
+    font-size: 11px;
+  }
+  #toolbar label select {
+    padding: 4px 1px;
+  }
+  #modes {
+    gap: 12px;
+    justify-content: space-between;
+    padding: 0 10px;
+    scrollbar-width: none;
+  }
+  #modes button {
+    font-size: 11.5px;
+    padding: 10px 0 7px;
+  }
+  .map-view #toolbar {
+    display: none;
+  }
+  .map-view #study {
+    width: 100%;
+  }
+  .map-view #reading {
+    display: none;
+  }
+  #dialogBody {
+    padding-inline: 15px;
+  }
+  .path-selects {
+    gap: 6px;
+  }
+  .path-selects label:has(#pathSite),
+  .path-selects label:has(#pathSearch) {
+    flex: 1;
+  }
+  .path-selects select,
+  .path-selects input,
+  .path-name input {
+    font-size: 13px;
+  }
+  .path-compose label,
+  .path-bottom span {
+    max-width: 52%;
+  }
+  .draft-stop {
+    gap: 2px;
+  }
+}
+@media (max-width: 380px) {
+  #startPath svg,
+  #showRail small,
+  #toolbar label {
+    font-size: 0;
+  }
+  #startPath svg,
+  #showRail small {
+    display: none;
+  }
+  #modes {
+    gap: 9px;
+  }
+  #modes button {
+    font-size: 10.7px;
+  }
+}
+@media (max-height: 530px) {
+  #itinerary {
+    overflow: auto;
+  }
+  .trip-steps {
+    flex: none;
+  }
+  .mobile-caption {
+    display: none;
+  }
+}
+
+#itinerary .trip-head {
+  flex: none;
+}
+#itinerary .trip-count .eyebrow {
+  font-weight: 700;
+}
+#tripStage {
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px 8px;
+  font: 600 12px system-ui;
+  background: #faf8f0;
+  border-color: #c9c2ab;
+  color: #234540;
+}
+.part-marker {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 7px 9px 5px;
+  color: var(--pine);
+  font: 600 12px system-ui;
+}
+.part-marker:after {
+  content: "  ↗";
+}
+.part-marker + .waypoint:before,
+.waypoint:has(+ .part-marker):after {
+  display: none;
+}
+#mapbox {
+  background-color: #d0b88d;
+  background-image: linear-gradient(45deg, #4d392214 25%, transparent 25%, transparent 75%, #4d392214 75%);
+  background-size: 6px 6px;
+}
+#mapbox .ocean {
+  fill: var(--sea);
+  stroke: var(--map-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.leg.later {
+  opacity: 0.8;
+}
+.leg.later .thread {
+  stroke-width: 2.2;
+}
+.path-compose label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#dialogBody #breakLine {
+  width: auto;
+  margin: 0;
+}
+#dialogBody #pathName,
+#dialogBody #pathSearch {
+  margin-bottom: 0;
+}
+#append .path-selects label {
+  flex: 1;
+}
+#appendStops {
+  margin: 8px 0;
+}
+#addJourney {
+  width: 100%;
+}
+#mapbox .label.focus {
+  paint-order: stroke;
+  stroke-width: 4.5px;
+}
+@media (max-width: 470px) {
+  #realm {
+    font-size: 0;
+  }
+  #realm:after {
+    content: "Bible";
+    font-size: 18px;
+  }
+}
+@media (max-width: 350px) {
+  #startPath {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .hdr-right {
+    gap: 2px;
+  }
+  .hdr-right .icon-btn {
+    padding: 0 5px;
+  }
+}
+@media (max-height: 600px) {
+  #itinerary {
+    overflow: auto;
+  }
+  .trip-steps {
+    flex: none;
+  }
+}
+
+#quickBook {
+  display: none;
+}
+@media (max-width: 800px) {
+  .map-view #realm {
+    display: none;
+  }
+  .map-view #quickBook {
+    display: block;
+    font: 700 17px var(--display);
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f8f2e4;
+  }
+  #quickBook:after {
+    content: " ⌄";
+    font: 12px system-ui;
+  }
+  .map-view .hdr-title {
+    overflow: hidden;
+  }
+}
+
+#itinerary .waypoint .site-hint {
+  padding: 3px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+@media (max-width: 355px) {
+  #modes {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  #modes button {
+    font-size: 10px;
+  }
+}

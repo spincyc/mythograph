@@ -233,6 +233,15 @@
       if (["douay rheims", "douay-rheims", "bible", "the bible", "scripture"].some((s) => s.startsWith(q))) {
         bible.push({ code: "GEN", cv: "1:1", label: "Douay-Rheims Bible", item: { name: "73 books · 1899" }, type: "Bible" });
       }
+      const travelers = [];
+      if (!match && q.length > 1) {
+        for (const [track, name, title, ref, aliases] of MR.atlasData.travels || []) {
+          if (![name, ...aliases].some((n) => fold(n).startsWith(q))) continue;
+          const [code, cv] = ref.split(" ");
+          travelers.push({ code, cv, track, label: name + " · " + title, item: { name: "Douay-Rheims · Journey" }, type: "Bible" });
+        }
+      }
+      if (travelers.length) MR.searchMatches.unshift(...travelers);
       if (match || q === "bible") MR.searchMatches.unshift(...bible);
       else MR.searchMatches.push(...bible);
     }
@@ -353,7 +362,7 @@
       if (!hit) return;
       $("finder").close();
 
-      if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv);
+      if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv, hit.track);
       const myNav = ++MR.navToken;
       let loaded;
       try {
