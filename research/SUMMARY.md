@@ -49,3 +49,12 @@ Use the two concordances together to resolve all 2,338 events against selection 
 * [Nine local clocks hidden in opening scenes](chronology/scene-anchors.md) · [data](chronology/scene-anchors.json) — A return journey, a deferred credential and two different dynastic counts become test cases for distinguishing elapsed time, reading position and a character’s expectation.
 * [Names, objects and the dates inside books](chronology/order-frames.md) · [data](chronology/order-frames.json) — A later chapter can disclose an earlier identity, revisit a theft or supply a future imprint. Attach the date to the thing being dated before projecting the event.
 * [Letters, broadcasts and the dates of reports](chronology/order-late-reports.md) · [data](chronology/order-late-reports.json) — A document, broadcast or memory can date the telling more securely than the event. Record letter sequence, chapter sequence and historical candidates separately.
+
+### Test object histories and calendar crossings against competing accounts
+
+Keep the two accounts of the Winden closure visible. Test the missing civil dates separately from the story told about them. The Heaven rule has a numerical check. The layered worlds and Renaissance archive require local correspondences.
+
+* [Dark | Seven objects, three orders](chronology/clock-dark.md) · [data](chronology/clock-dark.json) — Follow disclosure, local calendar and custody independently. The official guide distinguishes two visits with the book, two Claudia identities and competing years for closing the passage.
+* [Pynchon | Missing labels and contested dates](chronology/clock-pynchon.md) · [data](chronology/clock-pynchon.json) — Treat the statutory day change, Mason’s story inside it and the critical calendar of Gravity’s Rainbow as three different operations. Two corrections concern the frame year and the location of a newspaper.
+* [A day above, a year below](chronology/dual-realms.md) · [data](chronology/dual-realms.json) — The Jade Emperor supplies a counted thirteen-day test for Wukong’s rule. Donaldson supplies the rate in an interview and a different kind of evidence for Linden’s time travel. Keep the clocks’ directions explicit.
+* [Two rulers can carry more than two histories](chronology/dual-histories.md) · [data](chronology/dual-histories.json) — Wolfe gives a letter with a projected delivery and journeys with missing denominators. Crowley sets reported history beside incompatible retellings. Neither sheet can safely derive an elapsed interval by subtracting its plotted positions.

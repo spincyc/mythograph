@@ -1,0 +1,525 @@
+{
+  "title": "A day above, a year below",
+  "targets": [
+    "journey-to-the-west-timeline",
+    "covenant-timeline"
+  ],
+  "summary": "The Jade Emperor supplies a counted thirteen-day test for Wukong’s rule. Donaldson supplies the rate in an interview and a different kind of evidence for Linden’s time travel. Keep the clocks’ directions explicit.",
+  "confidence": "High for the Chinese chapter checks, Donaldson’s recap and stated design, limited for the first Earth interval",
+  "scope": "Bind conversions to a pair of named frames and an episode. A rate witnessed by characters, a count of scrolls, a rule described by an author and a jump back in time answer four different questions. The tests below prevent a single ruler from absorbing them.",
+  "conventions": {
+    "eventIds": "Ordered anchors in this timeline. A single ID can index a nearby scene. Use the locator for the actual observation.",
+    "refs": "Zero-based into this dossier’s sources. Reconcile by URL with the destination geography and reindex before copying.",
+    "units": "Quantities preserve the named clock, unit and qualifiers. Omitted values are unknown. No global slope or interpolation is implied.",
+    "evidence": "Primary means checked text or explicitly identified paratext. Secondary includes indirect reports. Inferred draws a consequence. Disputed flags conflicting witnesses. Unresolved marks a blocked conversion."
+  },
+  "sources": [
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC004%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC005%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC031%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC039%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC009%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC012%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC098%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+    "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Month=11&Year=2004",
+    "https://www.stephenrdonaldson.com/background/publications/covenant2atext.php",
+    "https://www.penguinrandomhouse.com/books/41840/the-illearth-war-by-stephen-r-donaldson/9780307818676/",
+    "https://en.wikipedia.org/wiki/The_Illearth_War",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=4",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=5",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=7",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8",
+    "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Filter=&Month=02&NewWindow=yes&Year=2004&all=&any=&none=",
+    "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9"
+  ],
+  "citations": [
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC004%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 4"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC005%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 5"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC031%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 31"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC039%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 39"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC009%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 9"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC012%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 12"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC098%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 98"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, Chinese Wikisource text, chapter 100"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Month=11&Year=2004",
+      "type": "secondary",
+      "label": "Stephen R. Donaldson, Gradual Interview, November 2004"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/background/publications/covenant2atext.php",
+      "type": "primary",
+      "label": "The Illearth War, Holt Rinehart Winston jacket in Donaldson’s archive"
+    },
+    {
+      "url": "https://www.penguinrandomhouse.com/books/41840/the-illearth-war-by-stephen-r-donaldson/9780307818676/",
+      "type": "secondary",
+      "label": "Penguin Random House, The Illearth War description"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Illearth_War",
+      "type": "secondary",
+      "label": "The Illearth War, Wikipedia plot guide, indirect lead only"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=4",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 4"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=5",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 5"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=7",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 7"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=8",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 8"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/fromtheauthor/gi_view.php?Filter=&Month=02&NewWindow=yes&Year=2004&all=&any=&none=",
+      "type": "secondary",
+      "label": "Stephen R. Donaldson, Gradual Interview, February 2004"
+    },
+    {
+      "url": "https://www.stephenrdonaldson.com/FatalRevenantWHGB20070909.pdf#page=9",
+      "type": "primary",
+      "label": "Stephen R. Donaldson, Fatal Revenant, What Has Gone Before, final manuscript PDF p. 9"
+    }
+  ],
+  "analyses": [
+    {
+      "sheet": "journey-to-the-west-timeline",
+      "observations": [
+        {
+          "id": "horses",
+          "eventIds": [
+            "stables"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 4, monkey host at Flower-Fruit Mountain",
+          "refs": [
+            0
+          ],
+          "note": "Wukong recalls a little over half a month. The monkeys count more than ten years and explain that a day in Heaven corresponds to a year below.",
+          "heavenDaysPerComparison": 1,
+          "earthYearsPerComparison": 1,
+          "qualifier": "rule in dialogue, endpoints approximate"
+        },
+        {
+          "id": "second-return",
+          "eventIds": [
+            "jttw-havoc-heaven"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 5, second welcome by the four commanders",
+          "refs": [
+            1
+          ],
+          "note": "Wukong recalls about half a year. His officers speak in round terms of a century or more and repeat the rate. Neither estimate fixes a day count.",
+          "heavenMonths": 6,
+          "qualifier": "about",
+          "earthYears": "百十年"
+        },
+        {
+          "id": "absence",
+          "eventIds": [
+            "jttw-yellow-robe"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 31, roll call of lunar mansions and the Jade Emperor’s ruling",
+          "refs": [
+            2
+          ],
+          "note": "The officials count four missed checks at three-day spacing and report thirteen days. The emperor explicitly equates thirteen celestial days to thirteen years below. The absent star’s own account confirms thirteen years of marriage.",
+          "missedChecks": 4,
+          "checkPeriodDays": 3,
+          "heavenDays": 13,
+          "earthYears": 13
+        },
+        {
+          "id": "test",
+          "eventIds": [
+            "stables",
+            "jttw-yellow-robe"
+          ],
+          "evidence": "inferred",
+          "locator": "Chs. 4 and 31, two accounts of the same rate",
+          "refs": [
+            0,
+            2
+          ],
+          "note": "The explicit pair satisfies 13 × 1 = 13. A fourth missed check cannot replace the speaker’s thirteen with the product 4 × 3. The phase of the check schedule is unspecified.",
+          "dependsOn": [
+            "horses",
+            "absence"
+          ],
+          "expectedEarthYears": 13,
+          "rejectEarthYears": 12
+        },
+        {
+          "id": "retribution",
+          "eventIds": [
+            "king"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 39, Mañjuśrī explains the lion and the king",
+          "refs": [
+            3
+          ],
+          "note": "Three days and nights in water are repaid by three years in the well. The two immersions are successive acts of retribution. Do not treat this numerical parallel as a synchronized measurement.",
+          "firstDays": 3,
+          "secondYears": 3,
+          "relation": "retribution"
+        },
+        {
+          "id": "river",
+          "eventIds": [
+            "jttw-sanzang-birth",
+            "mother"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 9, heading note, opening and Jiangliu’s tonsure",
+          "refs": [
+            4
+          ],
+          "note": "The page flags an inserted account. It opens in the thirteenth regnal year before the parents marry and carries their son to age eighteen.",
+          "startRegnalYear": 13,
+          "ageAtTonsure": 18
+        },
+        {
+          "id": "ritual",
+          "eventIds": [
+            "vow"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 12, Xuanzang at Huasheng Temple",
+          "refs": [
+            5
+          ],
+          "note": "The adult monk conducts rites on the third day of the ninth month of Zhenguan 13. Keep this date attached to the ceremony.",
+          "zhenguan": 13,
+          "month": 9,
+          "day": 3
+        },
+        {
+          "id": "collision",
+          "eventIds": [
+            "mother",
+            "vow",
+            "court"
+          ],
+          "evidence": "disputed",
+          "locator": "Chs. 9, 12 and 100, parentage story, rites and travel document",
+          "refs": [
+            4,
+            5,
+            7
+          ],
+          "note": "A child who reaches eighteen after the opening in year 13 is already officiating in that same regnal year elsewhere. The interpolated biography needs its own local order.",
+          "dependsOn": [
+            "river",
+            "ritual",
+            "court"
+          ],
+          "withhold": "birth year"
+        },
+        {
+          "id": "tally",
+          "eventIds": [
+            "eight"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 98, Guanyin petitions the Buddha",
+          "refs": [
+            6
+          ],
+          "note": "Guanyin counts fourteen years as 5,040 days and requests the return circuit within eight days to match the canon.",
+          "years": 14,
+          "days": 5040,
+          "remainingDays": 8
+        },
+        {
+          "id": "court",
+          "eventIds": [
+            "court"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 100, departure record and Taizong’s review of seals",
+          "refs": [
+            7
+          ],
+          "note": "The travel paper dates to three days before the lunar full-moon day in the ninth month of year 13. The monk remembers fourteen cycles of heat and cold. Taizong says it is year 27.",
+          "departure": {
+            "zhenguan": 13,
+            "month": 9,
+            "dayRelativeToWang": -3
+          },
+          "returnZhenguan": 27,
+          "seasonalCycles": 14
+        },
+        {
+          "id": "deadline",
+          "eventIds": [
+            "court",
+            "jttw-apotheosis"
+          ],
+          "evidence": "primary",
+          "locator": "Ch. 100, arrival over Chang’an, scripture tally and return to Spirit Mountain",
+          "refs": [
+            7
+          ],
+          "note": "More than four days have gone by at Chang’an. The return circuit closes within the allotted eight. The scripture count is 5,048 rolls.",
+          "arrivalDays": {
+            "gt": 4
+          },
+          "circuitDays": {
+            "lte": 8
+          },
+          "rolls": 5048
+        },
+        {
+          "id": "concordance",
+          "eventIds": [
+            "eight",
+            "court",
+            "jttw-apotheosis"
+          ],
+          "evidence": "inferred",
+          "locator": "Chs. 98 and 100, comparing the petition and the audience",
+          "refs": [
+            6,
+            7
+          ],
+          "note": "The regnal labels differ by 14 and the symbolic budget implies 360 days per year. Adding the allowance gives 5,048. Neither operation specifies the lengths of actual lunar years or dates arrival to the eighth day.",
+          "dependsOn": [
+            "tally",
+            "court",
+            "deadline"
+          ],
+          "symbolicDaysPerYear": 360,
+          "regnalDifference": 14,
+          "target": 5048
+        }
+      ],
+      "recommendations": [
+        "Add the counted test beside jttw-yellow-robe on the pilgrims’ track, cross-linked to the stables rule. Keep the heavenly administration and the princess’s testimony independently selectable.",
+        "Let the reader compare the two returns to Flower-Fruit Mountain without adding an unreported fractional month. Leave the furnace and mountain spans unconverted.",
+        "Keep the eight-day circuit and the court’s regnal clock as separate counters. A third counter can count rolls. Turning off the inserted chapter must leave all three unchanged."
+      ]
+    },
+    {
+      "sheet": "covenant-timeline",
+      "observations": [
+        {
+          "id": "rule",
+          "eventIds": [
+            "tc-earth-call",
+            "tc-elena"
+          ],
+          "evidence": "secondary",
+          "locator": "Gradual Interview, November 2004, reply to Eaton about the time ratio",
+          "refs": [
+            8
+          ],
+          "note": "Donaldson gives one Earth day to one Land year and describes the emotional continuity it affords Covenant while the Land changes.",
+          "earthDays": 1,
+          "landYears": 1,
+          "scope": "design principle"
+        },
+        {
+          "id": "copy",
+          "eventIds": [
+            "tc-earth-call",
+            "tc-elena"
+          ],
+          "evidence": "primary",
+          "locator": "The Illearth War, Holt Rinehart Winston jacket, opening paragraph",
+          "refs": [
+            9
+          ],
+          "note": "The original promotional wording pairs four days away with forty years in the Land. This is evidence of the jacket’s wording only.",
+          "earthDays": 4,
+          "landYears": 40,
+          "scope": "paratext"
+        },
+        {
+          "id": "publisher",
+          "eventIds": [
+            "tc-earth-call",
+            "tc-elena"
+          ],
+          "evidence": "secondary",
+          "locator": "The Illearth War, Penguin Random House description, compared with plot guide",
+          "refs": [
+            10,
+            11
+          ],
+          "note": "The current copy leaves Earth at a few days and retains forty years in the Land. The guide describes several weeks. The first chapter needs checking before the latter can be attributed to the novel as a measured interval.",
+          "landYears": 40,
+          "promotion": "check chapter"
+        },
+        {
+          "id": "mismatch",
+          "eventIds": [
+            "tc-earth-call",
+            "tc-elena"
+          ],
+          "evidence": "disputed",
+          "locator": "Compare jacket, guide and interview with Eaton",
+          "refs": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "note": "Under Donaldson’s design ratio forty years would correspond to forty days. That prediction differs by a factor of ten from the old jacket. Preserve the disagreement.",
+          "dependsOn": [
+            "rule",
+            "copy",
+            "publisher"
+          ],
+          "predictedEarthDays": 40,
+          "withhold": "exact Earth duration"
+        },
+        {
+          "id": "first-return",
+          "eventIds": [
+            "tc-dilation-1",
+            "tc-wounded-land"
+          ],
+          "evidence": "primary",
+          "locator": "Fatal Revenant, What Has Gone Before, PDF pp. 4–5",
+          "refs": [
+            12,
+            13
+          ],
+          "note": "Covenant’s ten Earth years after The Power that Preserves correspond to several thousand Land years by the start of the Second Chronicles.",
+          "earthYears": 10,
+          "landYears": "several thousand"
+        },
+        {
+          "id": "second-return",
+          "eventIds": [
+            "tc-dilation-2",
+            "tc-runes-caesures"
+          ],
+          "evidence": "primary",
+          "locator": "Fatal Revenant, What Has Gone Before, PDF pp. 7–8",
+          "refs": [
+            14,
+            15
+          ],
+          "note": "Linden also experiences a decade away. Again the recap describes several thousand Land years.",
+          "earthYears": 10,
+          "landYears": "several thousand"
+        },
+        {
+          "id": "interview",
+          "eventIds": [
+            "tc-dilation-1",
+            "tc-dilation-2"
+          ],
+          "evidence": "secondary",
+          "locator": "Gradual Interview, 25 February 2004, reply on elapsed time since White Gold Wielder",
+          "refs": [
+            16
+          ],
+          "note": "Donaldson puts each separate ten-year gap at 3,500-plus Land years. Preserve the plus sign. The author gives no precise common endpoint.",
+          "perGap": {
+            "earthYears": 10,
+            "landYears": {
+              "gte": 3500
+            }
+          },
+          "gapCount": 2
+        },
+        {
+          "id": "staff",
+          "eventIds": [
+            "tc-runes-caesures",
+            "tc-staff-recovered",
+            "tc-demondim"
+          ],
+          "evidence": "primary",
+          "locator": "Fatal Revenant, What Has Gone Before, PDF pp. 8–9, caesure and Waynhim",
+          "refs": [
+            15,
+            17
+          ],
+          "note": "Linden goes back over 3,000 years to recover the Staff. She subsequently returns to her present at Revelstone. The power drawn through a caesure by the Demondim comes from before Covenant’s first visit.",
+          "outboundLandYears": {
+            "lt": -3000
+          },
+          "returnFrame": "Linden’s present",
+          "thirdSourceEpoch": "before first visit"
+        },
+        {
+          "id": "distinction",
+          "eventIds": [
+            "tc-dilation-2",
+            "tc-staff-recovered"
+          ],
+          "evidence": "inferred",
+          "locator": "Fatal Revenant, recap pp. 7–9 and February interview",
+          "refs": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "note": "The gap between series and the jump to the Staff are different intervals. Subtracting their lower bounds cannot date the Staff’s deposit or place it exactly 500 years after the earlier series.",
+          "dependsOn": [
+            "second-return",
+            "interview",
+            "staff"
+          ],
+          "withhold": "deposit year"
+        }
+      ],
+      "recommendations": [
+        "In port-2 distinguish the second summons itself from the gap since the previous visit. The label of forty Land years belongs across visits. Preserve the Earth-side dispute on tc-earth-call.",
+        "Give dil-3 and dil-5 a reference to each respective section of the author’s recap plus the February interview. Decline to generate leap-day adjustments or interpolate points from normalized t.",
+        "Trace tc-staff-recovered backward on the Land axis alone. A second arrow should return to the present. Treat the earlier source of the Demondim’s power as provenance, without drawing a third journey for Linden."
+      ]
+    }
+  ]
+}

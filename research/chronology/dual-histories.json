@@ -1,0 +1,451 @@
+{
+  "title": "Two rulers can carry more than two histories",
+  "targets": [
+    "wizard-knight-timeline",
+    "aegypt-timeline",
+    "wizard-knight-worlds",
+    "aegypt"
+  ],
+  "summary": "Wolfe gives a letter with a projected delivery and journeys with missing denominators. Crowley sets reported history beside incompatible retellings. Neither sheet can safely derive an elapsed interval by subtracting its plotted positions.",
+  "confidence": "High for the checked openings, diary and atlas discrepancies, mixed for the chapter-guide leads",
+  "scope": "The seven tier names and the two historical scales come from the existing atlas. Observations distinguish a checked chapter or historical text from a critic’s reading. Uncalibrated means that the witnesses checked here supply no defensible numeric conversion.",
+  "conventions": {
+    "eventIds": "Ordered anchors in this timeline. A single ID can index a nearby scene. Use the locator for the actual observation.",
+    "refs": "Zero-based into this dossier’s sources. Reconcile by URL with the destination geography and reindex before copying.",
+    "units": "Quantities preserve the named clock, unit and qualifiers. Omitted values are unknown. No global slope or interpolation is implied.",
+    "evidence": "Primary means checked text or explicitly identified paratext. Secondary includes indirect reports. Inferred draws a consequence. Disputed flags conflicting witnesses. Unresolved marks a blocked conversion."
+  },
+  "sources": [
+    "https://us.macmillan.com/books/9781250210401/theknight/",
+    "https://books.google.com/books/about/The_Knight.html?id=6smQ9023eZcC",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/07/wk-commentaries-the-knight-chapters-28-31/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/",
+    "https://mporcius.blogspot.com/2019/05/the-wizard-knight-by-gene-wolfe.html",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-35-37/",
+    "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=27",
+    "https://plato.stanford.edu/entries/bruno/",
+    "https://johncrowleyauthor.com/magic-and-history/",
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/the-fourth-book-of-aegypt-endless-things-by-john-crowley/",
+    "https://www.latimes.com/style/la-bkw-park4nov04-story.html",
+    "https://www.everand.com/book/587272993/D%C3%A6monomania"
+  ],
+  "citations": [
+    {
+      "url": "https://us.macmillan.com/books/9781250210401/theknight/",
+      "type": "primary",
+      "label": "Gene Wolfe, The Knight 1, Macmillan excerpt"
+    },
+    {
+      "url": "https://books.google.com/books/about/The_Knight.html?id=6smQ9023eZcC",
+      "type": "primary",
+      "label": "Gene Wolfe, The Knight, table of contents via Google Books"
+    },
+    {
+      "url": "https://duchyofcumberbatch.wordpress.com/2015/03/07/wk-commentaries-the-knight-chapters-28-31/",
+      "type": "secondary",
+      "label": "Knight Notes, The Knight 28–31, reader commentary"
+    },
+    {
+      "url": "https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/",
+      "type": "secondary",
+      "label": "Knight Notes, The Wizard 1–5, reader commentary"
+    },
+    {
+      "url": "https://mporcius.blogspot.com/2019/05/the-wizard-knight-by-gene-wolfe.html",
+      "type": "secondary",
+      "label": "MPorcius Fiction Log, The Wizard Knight, reader commentary"
+    },
+    {
+      "url": "https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-35-37/",
+      "type": "secondary",
+      "label": "Knight Notes, The Wizard 35–37, reader commentary"
+    },
+    {
+      "url": "https://web.english.upenn.edu/~cavitch/pdf-library/Dee_Private_Diary.pdf#page=27",
+      "type": "primary",
+      "label": "John Dee, Private Diary, ed. J. O. Halliwell, Camden Society, 1842, p. 21"
+    },
+    {
+      "url": "https://plato.stanford.edu/entries/bruno/",
+      "type": "secondary",
+      "label": "Stanford Encyclopedia of Philosophy, Giordano Bruno"
+    },
+    {
+      "url": "https://johncrowleyauthor.com/magic-and-history/",
+      "type": "secondary",
+      "label": "John Crowley, Magic and History, author’s retrospective summaries"
+    },
+    {
+      "url": "https://strangehorizons.com/wordpress/non-fiction/reviews/the-fourth-book-of-aegypt-endless-things-by-john-crowley/",
+      "type": "secondary",
+      "label": "John Clute, Endless Things, Strange Horizons"
+    },
+    {
+      "url": "https://www.latimes.com/style/la-bkw-park4nov04-story.html",
+      "type": "secondary",
+      "label": "Ed Park, Go down, Crowley, Los Angeles Times"
+    },
+    {
+      "url": "https://www.everand.com/book/587272993/D%C3%A6monomania",
+      "type": "primary",
+      "label": "John Crowley, Dæmonomania, ISBN 9781468303971, opening, Everand excerpt"
+    }
+  ],
+  "analyses": [
+    {
+      "sheet": "wizard-knight-timeline",
+      "observations": [
+        {
+          "id": "letter",
+          "eventIds": [
+            "wk-letter",
+            "wk-minnesota"
+          ],
+          "evidence": "primary",
+          "locator": "The Knight 1, Dear Ben, opening paragraphs",
+          "refs": [
+            0
+          ],
+          "note": "Able writes after many years and hopes his account can reach Ben. He anticipates a battlefield recollection before returning to the cabin. The plan for Ben to return the next day gives no duration for Able’s crossing.",
+          "readingSequence": [
+            "writing",
+            "battlefield glimpse",
+            "cabin"
+          ],
+          "plannedWaitDays": 1,
+          "withhold": "receipt date"
+        },
+        {
+          "id": "titles",
+          "eventIds": [
+            "wk-western-trader",
+            "wk-sheerwall"
+          ],
+          "evidence": "primary",
+          "locator": "The Knight, contents, chapters 28 and 30–31",
+          "refs": [
+            1
+          ],
+          "note": "Three Years precedes The Mountain of Fire and Back to Sea. The heading confirms the first numeral alone. It does not specify two elapsed quantities.",
+          "chapters": [
+            28,
+            30,
+            31
+          ],
+          "scope": "contents only"
+        },
+        {
+          "id": "ship",
+          "eventIds": [
+            "wk-garsecg-sea",
+            "wk-western-trader"
+          ],
+          "evidence": "secondary",
+          "locator": "The Knight 28, Western Trader, via Knight Notes",
+          "refs": [
+            1,
+            2
+          ],
+          "note": "The guide assigns the three years to Mythgarthr during the Aelfrice absence. It supplies no equal-precision clock for Able.",
+          "mythgarthrYears": 3,
+          "away": "Aelfrice",
+          "promotion": "check narration and dialogue"
+        },
+        {
+          "id": "muspel",
+          "eventIds": [
+            "wk-western-trader",
+            "wk-sheerwall"
+          ],
+          "evidence": "secondary",
+          "locator": "The Knight 29–31, mountain and return, via Knight Notes",
+          "refs": [
+            1,
+            2
+          ],
+          "note": "A separate descent with Pouk intervenes before Sheerwall. The guide reports a year gone on return from Muspel. Keep this out of the three-year figure.",
+          "mythgarthrYears": 1,
+          "away": "Muspel",
+          "placement": "between anchors",
+          "promotion": "verify chapter 31 before adding event"
+        },
+        {
+          "id": "above",
+          "eventIds": [
+            "wk-griffin-ascent",
+            "wk-skai-battles",
+            "wk-cloud-utgard"
+          ],
+          "evidence": "secondary",
+          "locator": "The Wizard 1–5, return in chapter 3, via two reading guides",
+          "refs": [
+            3,
+            4
+          ],
+          "note": "The guides give roughly twenty years for Able in Skai against a few days for the embassy. The chapter guide places Toug’s news in chapter 1, before the return in chapter 3.",
+          "skaiYears": 20,
+          "qualifier": "about",
+          "mythgarthrDays": "a few",
+          "readingOrder": [
+            "wk-toug-report",
+            "wk-cloud-utgard"
+          ],
+          "promotion": "check reported days in print"
+        },
+        {
+          "id": "escana",
+          "eventIds": [
+            "wk-niflheim",
+            "wk-kingsdoom"
+          ],
+          "evidence": "secondary",
+          "locator": "The Wizard 35–36, via Knight Notes",
+          "refs": [
+            5
+          ],
+          "note": "The guide distinguishes weeks of imprisonment from the later excursion with Escan. It places the descent in Aelfrice and reports a changed Kingsdoom on return. The event ID alone is insufficient evidence for a visit to Niflheim.",
+          "away": "Aelfrice",
+          "withhold": "numeric duration"
+        },
+        {
+          "id": "ruler",
+          "eventIds": [
+            "wk-western-trader",
+            "wk-skai-battles",
+            "wk-kingsdoom"
+          ],
+          "evidence": "unresolved",
+          "locator": "The Knight 28, 30–31 and The Wizard 1–5, 35–36 against the map titles",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "note": "The map labels imply unbounded speed, a week below and a stopped clock. The cited material supplies no such calibration. Neither the elapsed years below nor the guessed days above determine a full ladder.",
+          "map": "wizard-knight-worlds",
+          "path": "data/wizard-knight-worlds/places.json",
+          "field": "titles",
+          "levels": [
+            {
+              "name": "Elysion",
+              "currentLabel": "∞ Fast",
+              "display": "Uncalibrated"
+            },
+            {
+              "name": "Kleos",
+              "currentLabel": "Celestial",
+              "display": "Uncalibrated"
+            },
+            {
+              "name": "Skai",
+              "currentLabel": "20 yr ≈ 1 wk",
+              "display": "About 20 years vs days, reported"
+            },
+            {
+              "name": "Mythgarthr",
+              "currentLabel": "Baseline",
+              "display": "Local comparator"
+            },
+            {
+              "name": "Aelfrice",
+              "currentLabel": "Slower",
+              "display": "Ship waits 3 years, reported"
+            },
+            {
+              "name": "Muspel",
+              "currentLabel": "Deep Slow",
+              "display": "A year away, reported"
+            },
+            {
+              "name": "Niflheim",
+              "currentLabel": "Stagnant",
+              "display": "Uncalibrated"
+            }
+          ]
+        }
+      ],
+      "recommendations": [
+        "Make the change to the seven labels in wizard-knight-worlds an evidence option. The numeric leads depend on guides until verified in the corresponding chapters. No slider should return a rate for a tier with one missing endpoint.",
+        "Expose two return points between ship and Sheerwall if chapter 31 is confirmed. Do not create the extra year merely by stretching the Western Trader event.",
+        "Distinguish letter composition, its projected receipt and Toug’s report. Open the letter frame before chapter 1 when following presentation order, regardless of the ending position of wk-letter."
+      ]
+    },
+    {
+      "sheet": "aegypt-timeline",
+      "observations": [
+        {
+          "id": "departure",
+          "eventIds": [
+            "ae-continental-flight"
+          ],
+          "evidence": "primary",
+          "locator": "Dee, diary ed. Halliwell, printed p. 21, PDF p. 27, 21 September 1583",
+          "refs": [
+            6
+          ],
+          "note": "Dee lists his family, Kelly and Lasky leaving Mortlake for their ships. Preserve the date as printed without silently converting calendar styles.",
+          "dateParts": [
+            1583,
+            9,
+            21
+          ],
+          "frame": "historical diary"
+        },
+        {
+          "id": "trebon",
+          "eventIds": [
+            "ae-trebon"
+          ],
+          "evidence": "primary",
+          "locator": "Dee, diary ed. Halliwell, printed p. 21, PDF p. 27, 14 September 1586",
+          "refs": [
+            6
+          ],
+          "note": "The arrival entry follows an explicit jump of the printed year to 1586. Adjacency on the page gives no evidence of continuous travel from Mortlake.",
+          "dateParts": [
+            1586,
+            9,
+            14
+          ],
+          "frame": "historical diary"
+        },
+        {
+          "id": "hearing",
+          "eventIds": [
+            "ae-bruno-burned"
+          ],
+          "evidence": "secondary",
+          "locator": "Stanford Encyclopedia of Philosophy, Giordano Bruno, §1, final paragraph on trial",
+          "refs": [
+            7
+          ],
+          "note": "The order of 20 January 1600 precedes the appearance at Campo de’ Fiori on 17 February 1600. The label on the historical track should refer to the second date.",
+          "orderDateParts": [
+            1600,
+            1,
+            20
+          ],
+          "executionDateParts": [
+            1600,
+            2,
+            17
+          ],
+          "frame": "historical scholarship"
+        },
+        {
+          "id": "rewrite",
+          "eventIds": [
+            "ae-bruno-burned",
+            "ae-donkey"
+          ],
+          "evidence": "secondary",
+          "locator": "Crowley’s Dæmonomania synopsis, Clute on Endless Things and the Golden Ass",
+          "refs": [
+            8,
+            9
+          ],
+          "note": "Crowley leaves Bruno’s fate open in the third book. Clute locates the transformation before the scheduled execution in the fourth. Read the later telling as a branch before the historical outcome.",
+          "branchBefore": "ae-bruno-burned",
+          "readingLater": "ae-donkey",
+          "frame": "rewritten life"
+        },
+        {
+          "id": "interval",
+          "eventIds": [
+            "ae-pierce-bus",
+            "ae-wedding"
+          ],
+          "evidence": "secondary",
+          "locator": "Ed Park, opening comparison of The Solitudes and Endless Things",
+          "refs": [
+            10
+          ],
+          "note": "Park estimates about one year between the breakdown and wedding against twenty years of publication history. This estimate concerns two scenes. It does not bound later retrospection.",
+          "modernStoryYears": 1,
+          "qualifier": "about",
+          "publicationYears": 20
+        },
+        {
+          "id": "journey",
+          "eventIds": [
+            "ae-bus-ny"
+          ],
+          "evidence": "primary",
+          "locator": "Dæmonomania, opening, River Street departure and river description",
+          "refs": [
+            11
+          ],
+          "note": "Pierce boards in Blackbury Jambs for Conurbana midway between equinox and solstice. He is in his thirty-fifth year. The passage recalls an earlier summer arrival.",
+          "origin": "Blackbury Jambs",
+          "destination": "Conurbana",
+          "ordinalYearOfLife": 35,
+          "frame": "modern journey"
+        },
+        {
+          "id": "watch",
+          "eventIds": [
+            "ae-bus-ny"
+          ],
+          "evidence": "primary",
+          "locator": "Dæmonomania, opening, watch check and imagined station",
+          "refs": [
+            11
+          ],
+          "note": "Pierce’s watch puts him ninety minutes into the ride. He pictures the station in Conurbana in the evening. The imagined meeting is ahead of his present.",
+          "elapsedMinutes": 90,
+          "arrivalStatus": "anticipated"
+        },
+        {
+          "id": "topology",
+          "eventIds": [
+            "ae-bus-ny"
+          ],
+          "evidence": "primary",
+          "locator": "Dæmonomania, opening river description and later Butterman’s account",
+          "refs": [
+            11
+          ],
+          "note": "The Blackbury and Shadow meet in town. The river passes Cascadia before Conurbana. The later recollection lists Conurbana and New York separately. The sequence describes water, with no claim the bus follows it.",
+          "riverOrder": [
+            "Blackbury Jambs",
+            "Cascadia",
+            "Conurbana"
+          ],
+          "map": "aegypt",
+          "mapGap": "Conurbana absent from data/aegypt/places.json"
+        },
+        {
+          "id": "fix",
+          "eventIds": [
+            "ae-bus-ny"
+          ],
+          "evidence": "inferred",
+          "locator": "Dæmonomania, opening river description and watch check against atlas event name",
+          "refs": [
+            11
+          ],
+          "note": "The atlas card calls this a bus to New York. Both the named destination and the imagined station support Conurbana. Keep the old ID for references.",
+          "dependsOn": [
+            "journey",
+            "watch"
+          ],
+          "suggestedFields": {
+            "name": "A bus to Conurbana",
+            "locator": "Dæmonomania · opening bus ride, River Street and the anticipated station",
+            "refs": [
+              11
+            ]
+          },
+          "existingGeographyRef": 8
+        }
+      ],
+      "recommendations": [
+        "Change the ae-bus-ny display name and use geography.sources[8] in the checked atlas version. Keep Conurbana unplaced until the map can distinguish it from New York. The 90 minutes mark elapsed time at the watch check. Do not assign an arrival time.",
+        "Use the corrected diary link with #page=27 for ae-continental-flight and ae-trebon. The current geography.sources[17] targets PDF page 21, which is printed page 15. The two date checks are on printed page 21.",
+        "An x position of 252 after 251 is a reading distinction for ae-donkey and ae-bruno-burned. Switching to history must show the imagined escape on a separate branch originating before the execution, without changing the date of the historical record."
+      ]
+    }
+  ]
+}

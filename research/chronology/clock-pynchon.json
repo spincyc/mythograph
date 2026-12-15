@@ -1,0 +1,262 @@
+{
+  "title": "Pynchon | Missing labels and contested dates",
+  "summary": "Treat the statutory day change, Mason’s story inside it and the critical calendar of Gravity’s Rainbow as three different operations. Two corrections concern the frame year and the location of a newspaper.",
+  "targets": [
+    "mason-dixon-timeline",
+    "gravitys-rainbow-timeline"
+  ],
+  "confidence": "high for statutory dates and excerpted scenes, mixed for festival correspondences",
+  "civil": {
+    "event": "md-eleven-days",
+    "locator": "Calendar Act §1",
+    "refs": [
+      1
+    ],
+    "evidence": "primary",
+    "yearStart": {
+      "previous": "1751-12-31",
+      "next": "1752-01-01"
+    },
+    "september": {
+      "previous": "1752-09-02",
+      "next": "1752-09-14",
+      "omittedDayLabels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "elapsedNaturalDays": 1
+    },
+    "rule": "Use the civil successor function for walking one day in this jurisdiction. A retrospective account can address the omitted labels by a separate key."
+  },
+  "frames": [
+    {
+      "event": "md-frame-opens",
+      "locator": "I · ch. 1 · snow and the LeSpark gathering",
+      "evidence": "primary",
+      "year": 1786,
+      "season": "Christmastide",
+      "place": "Philadelphia",
+      "refs": [
+        0
+      ],
+      "note": "The season and year in the atlas are explicit. No specific day follows. Preserve precision at season."
+    },
+    {
+      "event": "md-frame-opens",
+      "locator": "I · ch. 1 · mirror commemorating the Mischianza",
+      "evidence": "disputed",
+      "refs": [
+        0,
+        2
+      ],
+      "textYear": 1777,
+      "historicalDate": "1778-05-18",
+      "note": "The narrative dates the farewell ball to 1777. The historical celebration is dated a year later. The discrepancy alone does not establish motive or narrator."
+    },
+    {
+      "event": "md-winter",
+      "locator": "II · ch. 56 · winter conversation before ch. 57",
+      "evidence": "inferred",
+      "refs": [
+        3,
+        4
+      ],
+      "seasonCandidate": "winter 1765–66",
+      "note": "Keep this telling in the survey years. The chapter break toward 1766 supports only a seasonal placement."
+    },
+    {
+      "event": "md-lost-eleven-detour",
+      "locator": "II · ch. 56 · library and vanished mark",
+      "evidence": "disputed",
+      "refs": [
+        3,
+        4
+      ],
+      "reportedSetting": "September 1752",
+      "note": "Mason claims access to otherwise unavailable books. Dixon cannot inspect the reported physical evidence. Keep a separate testimony branch."
+    }
+  ],
+  "readingStack": [
+    "md-frame-opens",
+    "md-winter",
+    "md-lost-eleven-detour",
+    "md-winter"
+  ],
+  "stackRule": "The second md-winter is a return cursor, never a duplicate conversation. The statutory cut is external context.",
+  "calendar": [
+    {
+      "event": "gr-banana-breakfast",
+      "locator": "I · opening · Weisenburger calendar as reported in The Excluded Middle",
+      "evidence": "secondary",
+      "candidate": "1944-12-18",
+      "refs": [
+        8
+      ],
+      "role": "critical beginning"
+    },
+    {
+      "event": "gr-evensong",
+      "locator": "I · Roger and Jessica at church, excerpt at GR 136",
+      "evidence": "secondary",
+      "season": "Advent",
+      "refs": [
+        9
+      ],
+      "role": "liturgy and vocal overlap"
+    },
+    {
+      "event": "gr-rocket-00000",
+      "locator": "IV · Gottfried, closing sequence",
+      "evidence": "secondary",
+      "candidate": "1945-04-01",
+      "refs": [
+        9,
+        11
+      ],
+      "role": "Easter reconstruction, displayed in an earlier story band than its Part IV disclosure"
+    },
+    {
+      "event": "gr-hiroshima",
+      "locator": "IV · Streets · newspaper on the cobbles, GR 693 as quoted in scholarship",
+      "evidence": "primary",
+      "refs": [
+        5,
+        6
+      ],
+      "role": "The fragment is on the street in morning fog. Slothrop sits at the curb. Replace the current bar locator."
+    },
+    {
+      "event": "gr-hiroshima",
+      "locator": "IV · fragment compared with the presidential announcement of 6 August",
+      "evidence": "inferred",
+      "refs": [
+        5,
+        6,
+        7
+      ],
+      "earliest": "1945-08-06",
+      "role": "The damaged headline is read as Hiroshima. The date bounds the news, leaving the encounter open."
+    },
+    {
+      "event": "gr-rocket-00001",
+      "locator": "IV · Enzian and the heath, compared with the critical endpoint",
+      "evidence": "disputed",
+      "refs": [
+        8,
+        9,
+        12
+      ],
+      "calendarBoundary": "1945-09-14",
+      "role": "Feast of the Exaltation of the Cross. Steinhilber posits a second firing. The counterreading stops at preparation. Leave launch occurrence undecided."
+    },
+    {
+      "event": "gr-orpheus-theatre",
+      "locator": "IV · final address, GR 760 as quoted in Hardack",
+      "evidence": "primary",
+      "refs": [
+        10
+      ],
+      "role": "The call to the audience is interrupted. End the reading sequence here without assigning an impact time."
+    }
+  ],
+  "integration": [
+    "Filter gr-rocket-00000 by Part IV even while displaying a spring position.",
+    "Removing the critical overlay must remove the December, Easter and September day candidates without deleting narrative events.",
+    "The open lower bound on the newspaper encounter survives removing the festival overlay.",
+    "Primary excerpt readings cover the opening frame, newspaper passage and final address. Ch. 56 details and whole-novel festival dates rely on secondary sources."
+  ],
+  "wave": 1,
+  "track": "chronology",
+  "citations": [
+    {
+      "url": "https://www.everand.com/book/769153173/Mason-Dixon",
+      "type": "primary",
+      "label": "Thomas Pynchon, Mason & Dixon, Part I ch. 1, opening, licensed preview"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+      "type": "primary",
+      "label": "Calendar (New Style) Act 1750, 24 Geo. II c. 23 §1"
+    },
+    {
+      "url": "https://philadelphiaencyclopedia.org/essays/meschianza/",
+      "type": "research",
+      "label": "The Encyclopedia of Greater Philadelphia, Meschianza"
+    },
+    {
+      "url": "https://shipwrecklibrary.com/wp-content/uploads/levy_mason_and_dixon.pdf#page=69",
+      "type": "secondary",
+      "label": "Toby Levy, Mason & Dixon notes, PDF pp. 69–70, ch. 56"
+    },
+    {
+      "url": "https://www.academia.edu/74546706/Childhood_as_a_Metaphor_Motif_and_Narrative_Device_in_Mason_and_Dixon",
+      "type": "research",
+      "label": "Childhood as a Metaphor, discussion and quotation of ch. 56"
+    },
+    {
+      "url": "https://d-scholarship.pitt.edu/downloads/d9dee2b1-590e-4a0f-8eaa-d12e0256d380?locale=en#page=134",
+      "type": "research",
+      "label": "The Apocalypse Archive, §3.2, excerpt from Gravity’s Rainbow, IV, Streets"
+    },
+    {
+      "url": "https://muse.jhu.edu/pub/1/article/971370",
+      "type": "research",
+      "label": "Eric Sandberg, “In Full Holocaust”, Modern Fiction Studies 71.3 (2025), discussion and excerpt of GR p. 693"
+    },
+    {
+      "url": "https://www.trumanlibrary.gov/library/public-papers/93/statement-president-announcing-use-bomb-hiroshima",
+      "type": "primary",
+      "label": "US presidential statement dated 6 August 1945, Harry S. Truman Presidential Library"
+    },
+    {
+      "url": "https://www.academia.edu/110573749/The_Excluded_Middle_Complexity_in_Thomas_Pynchon_s_Gravity_s_Rainbow",
+      "type": "research",
+      "label": "The Excluded Middle, notes to pp. 166–170, on Weisenburger’s calendar"
+    },
+    {
+      "url": "https://www.academia.edu/91126321/Steinhilber_The_American_Epic_Novel_in_the_Ulyssean_Tradition",
+      "type": "research",
+      "label": "Steinhilber, The American Epic Novel in the Ulyssean Tradition, From Mass to Liturgical Calendar and Puritanism and the Church Year"
+    },
+    {
+      "url": "https://www.academia.edu/2146336/Consciousness_without_Borders_Narratology_in_Against_the_Day_and_the_Works_of_Thomas_Pynchon",
+      "type": "research",
+      "label": "Richard Hardack, Consciousness without Borders, A Greater Invisibility Now, quotation of GR p. 760"
+    },
+    {
+      "url": "https://www.esquire.com/uk/culture/books/a43137700/gravitys-rainbow-anniversary/",
+      "type": "secondary",
+      "label": "Esquire, Gravity’s Rainbow anniversary, Easter reconstruction"
+    },
+    {
+      "url": "https://gravitysrainbow.substack.com/p/wrap-up-enter-stage-right-world-war",
+      "type": "secondary",
+      "label": "Reader commentary, Wrap Up, Schwarzkommando section. Counterreading only."
+    }
+  ],
+  "sources": [
+    "https://www.everand.com/book/769153173/Mason-Dixon",
+    "https://www.legislation.gov.uk/apgb/Geo2/24/23/section/1.",
+    "https://philadelphiaencyclopedia.org/essays/meschianza/",
+    "https://shipwrecklibrary.com/wp-content/uploads/levy_mason_and_dixon.pdf#page=69",
+    "https://www.academia.edu/74546706/Childhood_as_a_Metaphor_Motif_and_Narrative_Device_in_Mason_and_Dixon",
+    "https://d-scholarship.pitt.edu/downloads/d9dee2b1-590e-4a0f-8eaa-d12e0256d380?locale=en#page=134",
+    "https://muse.jhu.edu/pub/1/article/971370",
+    "https://www.trumanlibrary.gov/library/public-papers/93/statement-president-announcing-use-bomb-hiroshima",
+    "https://www.academia.edu/110573749/The_Excluded_Middle_Complexity_in_Thomas_Pynchon_s_Gravity_s_Rainbow",
+    "https://www.academia.edu/91126321/Steinhilber_The_American_Epic_Novel_in_the_Ulyssean_Tradition",
+    "https://www.academia.edu/2146336/Consciousness_without_Borders_Narratology_in_Against_the_Day_and_the_Works_of_Thomas_Pynchon",
+    "https://www.esquire.com/uk/culture/books/a43137700/gravitys-rainbow-anniversary/",
+    "https://gravitysrainbow.substack.com/p/wrap-up-enter-stage-right-world-war"
+  ],
+  "refsScope": "Zero-based into this dossier’s sources. Resolve by URL against each target geography.sources before import. Proposed joins are research annotations, not engine link kinds."
+}
