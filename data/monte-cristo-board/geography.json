@@ -2,10 +2,10 @@
   "chart": "diagram",
   "archetype": "faction-board",
   "kicker": "MYTHOGRAPH · CONSPIRACY & VENGEANCE PLATE · 1815 – 1838",
-  "subtitle": "The Four 1815 Conspirators, Their Hidden Crimes & Monte Cristo's Five Reckoning Levers",
+  "subtitle": "Four Implicated Figures, Their Roles in 1815 & Monte Cristo’s Reckoning",
   "edition": "ALEXANDRE DUMAS (1844–1846) · FIVE VOLUMES · CHAPTERS 1–117",
   "preferDark": false,
-  "note": "Analytical evidence board charting the four 1815 Marseille conspirators (Danglars, Fernand Mondego, Gaspard Caderousse, and Gérard de Villefort), their separate hidden crimes (the destroyed Bonapartist letter to Noirtier, Fernand's betrayal of Ali Pasha at Janina, and Villefort's buried newborn at Auteuil), and Edmond Dantès's five 1838 reckoning levers—Spada Treasure, Alias Network, Information & Telegraph, the Paid Cavalcanti Pedigree, and Toxicology & Vampa's Catacomb Ledger—through to the moral limits set by Mercédès's plea, innocent Édouard's death, and Danglars's Roman pardon.",
+  "note": "The four implicated figures play different roles. Danglars drafts the denunciation, Fernand posts it and Caderousse objects without preventing it. Villefort later burns the separate Elba dispatch. The surviving accusation in Boville’s file helps Edmond reconstruct the betrayal.",
   "sources": [
     "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001",
     "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0004",
@@ -55,7 +55,7 @@
         147,
         215
       ],
-      "note": "Drunken witness at La Réserve who confesses to Abbé Busoni in 1829 and is fatally stabbed by Benedetto in Ch. 82–83."
+      "note": "Caderousse protests at La Réserve but fails to prevent the denunciation. He later gives Abbé Busoni his account."
     },
     {
       "name": "Abbé Faria & Boville's File",
@@ -91,7 +91,7 @@
         551
       ],
       "major": true,
-      "note": "Crown Prosecutor who burned Leclère's Elba letter to protect Noirtier and buried his newborn infant alive at Auteuil (Ch. 7, 44, 110)."
+      "note": "Crown Prosecutor who burned the return letter from Elba to protect Noirtier and buried his newborn infant alive at Auteuil (Ch. 7, 44, 110)."
     },
     {
       "name": "Benedetto / Andrea Cavalcanti",
@@ -117,7 +117,7 @@
         1293,
         705
       ],
-      "note": "Roman brigands holding Danglars in Albert's old catacomb cell at 100,000 francs per fowl until five million francs are stripped for charity restitution."
+      "note": "Vampa demands a ransom and charges Danglars for meals in captivity. Edmond reports that five million francs have been restored anonymously to the hospitals. His pardon leaves Danglars 50,000 francs."
     }
   ],
   "spec": {
@@ -197,8 +197,8 @@
       "edgeKeyTitle": "RECKONING KEY · FIVE COMPLICITY & LEVERAGE VECTORS",
       "grammar": {
         "title": "ACTOR STATUS & EVIDENCE GRAMMAR",
-        "confirmedLabel": "CONSPIRATOR",
-        "confirmedDesc": "1815 Marseille plot",
+        "confirmedLabel": "IMPLICATED",
+        "confirmedDesc": "Distinct roles in 1815",
         "altLabel": "MERCY / LIMIT",
         "altDesc": "Rescue or halt (Ch. 89, 111)",
         "altColor": "#1f6a4e",
@@ -308,7 +308,7 @@
             148,
             66
           ],
-          "note": "Controls information asymmetry across Europe: paying the Montlhéry telegrapher 25,000 francs to inflict a 500k–1M franc loss on Danglars while feeding Danglars and Beauchamp the Yanina trail against Morcerf."
+          "note": "Controls information asymmetry across Europe: paying the Montlhéry telegrapher 25,000 francs to inflict a 500,000-franc realized loss on Danglars while feeding Danglars and Beauchamp the Yanina trail against Morcerf."
         },
         {
           "id": "facet_iv",
@@ -344,7 +344,7 @@
             142,
             66
           ],
-          "note": "Teaches Héloïse de Villefort brucine dosing (a lever that catastrophically overshoots onto young Édouard) while using Luigi Vampa's Roman cell to strip Danglars's stolen charity five millions."
+          "note": "Teaches Héloïse de Villefort brucine dosing (a lever that catastrophically overshoots onto young Édouard) while using Luigi Vampa's Roman cell to bring Danglars to the point of starvation."
         }
       ]
     },
@@ -366,7 +366,7 @@
           {
             "id": "caderousse",
             "name": "Gaspard Caderousse",
-            "role": "Drunken Witness · Conspirator #3",
+            "role": "Failed intervention",
             "detail": "Confesses Ch. 27; slain Ch. 83",
             "badge": "DECEASED",
             "badgeTone": "crimson",
@@ -415,7 +415,7 @@
           {
             "id": "elba_letter",
             "name": "Elba Courier Note",
-            "role": "Leclère to Noirtier",
+            "role": "Elba dispatch to Noirtier",
             "detail": "Burned by Villefort (Ch. 7)",
             "badge": "DESTROYED",
             "badgeTone": "crimson",
@@ -463,9 +463,9 @@
           {
             "id": "fernand",
             "name": "Fernand (Morcerf)",
-            "role": "Conspirator #2 · Peer of France",
+            "role": "Posts the accusation",
             "detail": "Betrayed Yanina · suicide Ch. 92",
-            "badge": "CONSPIRATOR",
+            "badge": "IMPLICATED",
             "badgeTone": "target",
             "status": "deceased",
             "canonStamp": "PEERS VERDICT",
@@ -560,9 +560,9 @@
           {
             "id": "villefort",
             "name": "Gérard de Villefort",
-            "role": "Conspirator #4 · Crown Prosecutor",
+            "role": "Judicial concealment",
             "detail": "Buried infant · madness Ch. 111",
-            "badge": "CONSPIRATOR",
+            "badge": "IMPLICATED",
             "badgeTone": "target",
             "status": "detainee",
             "canonStamp": "ASSIZES FALL",
@@ -657,9 +657,9 @@
           {
             "id": "danglars",
             "name": "Baron Danglars",
-            "role": "Conspirator #1 · Banker",
-            "detail": "5M ruin · pardoned Ch. 116",
-            "badge": "CONSP. #1",
+            "role": "Drafts accusation",
+            "detail": "50k left · pardoned Ch. 116",
+            "badge": "IMPLICATED",
             "badgeTone": "target",
             "status": "detainee",
             "canonStamp": "PARDONED",
@@ -707,7 +707,7 @@
             "id": "telegraph_op",
             "name": "Montlhéry Telegraph",
             "role": "Bribed Operator (Ch. 61)",
-            "detail": "25k bribe → 500k–1M loss",
+            "detail": "25k bribe · 500k realized loss",
             "badge": "FALSE SIGNAL",
             "badgeTone": "amber",
             "status": "active",
@@ -739,7 +739,7 @@
             "id": "vampa_peppino",
             "name": "Vampa & Peppino",
             "role": "Roman Catacomb Captors",
-            "detail": "100k/fowl · strips 5M Ch. 115",
+            "detail": "Ransom & meal charges",
             "badge": "FINAL BILL",
             "badgeTone": "crimson",
             "status": "active",
@@ -749,7 +749,7 @@
               128,
               86
             ],
-            "note": "Hold fleeing Danglars in Albert's old San Sebastiano cell, charging 100,000 francs per fowl and 25,000 per flask until his five million stolen hospital funds are recovered for restitution (Ch. 114–116)."
+            "note": "Vampa demands a ransom and charges Danglars for meals in captivity. Edmond reports that five million francs have been restored anonymously to the hospitals. His pardon leaves Danglars 50,000 francs. (Ch. 114–116)"
           }
         ]
       }
@@ -1246,7 +1246,7 @@
         "from": "telegraph_op",
         "to": "danglars",
         "kind": "financial",
-        "label": "500k–1M loss",
+        "label": "500k realized loss · 1M including missed gain",
         "points": [
           [
             1013,
@@ -1408,7 +1408,7 @@
         "to": "danglars",
         "kind": "financial",
         "step": "5",
-        "label": "Catacomb bill strips 5M · Edmond forgives & restores charity",
+        "label": "Ransom & meals · 5M restored to hospitals · 50k left",
         "points": [
           [
             1293,
@@ -1470,7 +1470,7 @@
         ],
         "lines": [
           "Faria's prison deduction (Ch. 17) is verified against Boville's saved 1815 accusation",
-          "(Ch. 28). Each conspirator falls through his own hidden crime—Janina treason, the",
+          "(Ch. 28). The reckoning exposes earlier crimes including treason at Janina, the",
           "buried Auteuil infant, and charity speculation—before Édouard's death halts vengeance."
         ],
         "footer": "CONFIRMED CHAIN · FIVE VOLUMES · 24 FEB 1815 – 5 OCT 1838",
@@ -1495,7 +1495,7 @@
         "lines": [
           "The paid Cavalcanti pedigree (Ch. 55–56) runs on a distinct layer from Corsican foster",
           "care and Assizes testimony—testing Danglars's greed without ever completing a marriage",
-          "to Eugénie, while keeping realized (500k) and missed-gain (1M) bond losses unadded."
+          "to Eugénie. The 1M total includes both 500k realized and 500k in missed gains."
         ],
         "footer": "EVIDENCE AUDIT · CH. 4, 7, 28, 44, 55–56, 61, 86, 110",
         "relatedIds": [
@@ -1598,7 +1598,7 @@
           "value": 4,
           "id": "step-5",
           "label": "Step 5 · Catacomb Bill & Pardon",
-          "detail": "Vampa strips Danglars's stolen charity five millions; Edmond forgives"
+          "detail": "5M restored to hospitals · pardon leaves Danglars 50,000 francs"
         }
       ]
     },
@@ -1713,7 +1713,7 @@
       {
         "id": "conspiracy-1815-era",
         "label": "1815 Conspiracy & Hidden Crimes",
-        "note": "Isolates the four Marseille conspirators alongside their buried crimes at Elba, Yanina, and Auteuil.",
+        "note": "Separate Danglars’s authorship, Fernand’s posting, Caderousse’s failed intervention and Villefort’s later concealment.",
         "mode": "conspiracy-1815"
       },
       {

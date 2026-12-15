@@ -5,7 +5,7 @@
   "kicker": "MYTHOGRAPH · TRANSFER & CONSEQUENCE LEDGER · PLATE II",
   "subtitle": "Fonda Lee (2017–2021) · Clan Jade Custody, Grave Robbery, Truce Surrenders & the Foiled Euman Deal",
   "edition": "Jade City · Jade War · Jade Legacy",
-  "note": "Trilogy-spanning resource and blood-debt ledger tracking bioenergetic jade transfers, clandestine seizures, ceremonial refusals, truce surrenders, medical-jade legal petitions, and the Mountain's foiled Anorco/Euman acquisition across No Peak, the Mountain, Kaul Anden, street smugglers, and foreign states. Distinguishes executed custody transfers and forfeitures from unconsummated deals and political claims.",
+  "note": "Trilogy-spanning resource and blood-debt ledger tracking bioenergetic jade transfers, clandestine seizures, ceremonial refusals, truce surrenders, medical-jade legal petitions, and the Mountain's foiled Anorco/Euman acquisition across No Peak, the Mountain, Emery Anden, street smugglers, and foreign states. Distinguishes executed custody transfers and forfeitures from unconsummated deals and political claims.",
   "sources": [
     "https://www.fondalee.com/books/jade-city/",
     "https://www.fondalee.com/wp-content/uploads/2019/07/List-of-Principal-Characters-in-Jade-City.pdf#page=1",
@@ -13,12 +13,13 @@
     "https://www.fondalee.com/wp-content/uploads/2022/05/List-of-Principal-Characters-in-Jade-Legacy.pdf#page=1",
     "https://en.wikipedia.org/wiki/Jade_City_(novel)",
     "https://en.wikipedia.org/wiki/Jade_War",
-    "https://en.wikipedia.org/wiki/Jade_Legacy"
+    "https://en.wikipedia.org/wiki/Jade_Legacy",
+    "https://www.supersummary.com/jade-city/summary/"
   ],
   "stops": [
     { "name": "No Peak Clan (Kaul Pillarship)", "at": [108, 224], "major": true, "note": "Kaul Lan, Hilo, Shae, Wen, and Niko administering Janloon's No Peak jade treasury." },
     { "name": "The Mountain Clan (Ayt Mada)", "at": [108, 286], "major": true, "note": "Rival Kekonese clan seeking independent foreign jade supply under Ayt Mada and Ato." },
-    { "name": "Kaul Anden (Emery & Physician)", "at": [108, 348], "note": "Refuses Academy jade after killing Gont Asch, then lobbies Espenia for legal medical jade." },
+    { "name": "Emery Anden (Physician)", "at": [108, 348], "note": "Refuses Academy jade after killing Gont Asch, then lobbies Espenia for legal medical jade." },
     { "name": "Bero & Smugglers", "at": [108, 410], "note": "Thieves and smugglers who rob Kaul Lan's grave at Widow's Park sixteen months after burial." },
     { "name": "Espenia & KJA (Foreign Markets)", "at": [108, 472], "note": "International arena of medical petitions, KJA alliance meetings, and the foiled Euman deal." },
     { "name": "Widow's Park Grave Robbery", "at": [590, 410], "major": true, "note": "Bero and Mudt exhume Lan's funerary jade on the eve of Kaul Sen's funeral (Jade War)." },
@@ -45,7 +46,7 @@
     "accounts": [
       { "id": "no-peak", "name": "No Peak Clan", "role": "Kaul Pillar & Weather Man", "color": "#2b6144", "note": "Stewards of Janloon's No Peak districts under Lan, Hilo, Shae, and Niko." },
       { "id": "mountain", "name": "The Mountain Clan", "role": "Ayt Mada & Ato", "color": "#9c2f24", "note": "Rival clan led by Ayt Mada through the slow war until her exile under Ato." },
-      { "id": "anden", "name": "Kaul Anden", "role": "Academy Heir & Doctor", "color": "#1f5a7a", "note": "Refuses warrior jade at graduation, uses Rohn's gloves to save Wen, and champions medical jade." },
+      { "id": "anden", "name": "Emery Anden", "role": "Kaul Adoptee & Physician", "color": "#1f5a7a", "note": "Refuses warrior jade at graduation, uses Rohn's gloves to save Wen, and champions medical jade." },
       { "id": "bero-smugglers", "name": "Bero & Smugglers", "role": "Street Thieves & Syndicate", "color": "#7c4d1a", "note": "Bero, Mudt, and offshore smugglers preying on clan jade and funerary burials." },
       { "id": "foreign-kja", "name": "Espenia & KJA", "role": "States, Anorco & Alliance", "color": "#6a3a7a", "note": "Foreign regulators, KJA council, and Anorco/Euman financiers outside traditional clan custom." }
     ],
@@ -83,16 +84,16 @@
         "id": "anden-refusal",
         "order": 3,
         "asset": "Academy Graduate Jade",
-        "kind": "forfeited",
-        "actor": "Kaul Anden",
+        "kind": "consequence",
+        "actor": "Emery Anden",
         "object": "No Peak Clan",
         "qualitative": "Ceremonial allocation refused",
         "condition": "After killing Mountain Horn Gont Asch, Anden declines jade at Academy graduation; exiled to Port Massy.",
         "locator": "Jade City · Academy Graduation",
-        "note": "Voluntary surrender of warrior entitlement that Hilo reads as a breach of clan debt.",
+        "note": "Anden refuses the allocation before receiving any jade. Hilo reads his refusal as a breach of clan debt.",
         "predecessor": "duel-jade",
-        "evidence": "primary",
-        "refs": [1, 4]
+        "evidence": "secondary",
+        "refs": [2, 7]
       },
       {
         "id": "lan-grave-robbery",
@@ -130,7 +131,7 @@
         "order": 6,
         "asset": "Legal Medical Jade",
         "kind": "claim",
-        "actor": "Kaul Anden",
+        "actor": "Emery Anden",
         "object": "Espenia & KJA",
         "qualitative": "Clinical licensing petition",
         "condition": "Now a physician, Anden lobbies Espenian authorities to authorize regulated medical jade abroad.",
@@ -192,7 +193,7 @@
       "stops": [
         { "value": 0, "id": "duel-jade", "label": "1 · Lan's Duel Jade", "detail": "Jade City · Lawful transfer" },
         { "value": 1, "id": "doru-leak", "label": "2 · Doru's Supply Leak", "detail": "Jade City · Diverted jade" },
-        { "value": 2, "id": "anden-refusal", "label": "3 · Anden Refuses Jade", "detail": "Jade City · Academy forfeiture" },
+        { "value": 2, "id": "anden-refusal", "label": "3 · Emery Anden Refuses Jade", "detail": "Jade City · Allocation declined at graduation" },
         { "value": 3, "id": "lan-grave-robbery", "label": "4 · Widow's Park Robbery", "detail": "Jade War · Burial jade seized" },
         { "value": 4, "id": "doru-surrender", "label": "5 · Doru Surrendered", "detail": "Jade War · 1 captive transfer" },
         { "value": 5, "id": "medical-jade-claim", "label": "6 · Medical Jade Lobbying", "detail": "Jade Legacy · Espenian claim" },
@@ -204,7 +205,7 @@
       { "id": "all", "label": "All Accounts", "group": "Accounts" },
       { "id": "no-peak", "label": "No Peak Clan", "group": "Accounts" },
       { "id": "mountain", "label": "The Mountain Clan", "group": "Accounts" },
-      { "id": "anden", "label": "Kaul Anden", "group": "Accounts" },
+      { "id": "anden", "label": "Emery Anden", "group": "Accounts" },
       { "id": "bero-smugglers", "label": "Bero & Smugglers", "group": "Accounts" },
       { "id": "foreign-kja", "label": "Espenia & KJA", "group": "Accounts" }
     ],
@@ -213,7 +214,7 @@
       {
         "id": "observed-jade-custody",
         "label": "Observed Transfers & Seizures",
-        "note": "Isolates actual custody shifts—Lan's duel, Doru's leak and surrender, Widow's Park robbery, Anden's refusal, and Ayt's stripping.",
+        "note": "Isolates actual custody shifts—Lan's duel, Doru's leak and surrender, Widow's Park robbery, and Ayt's stripping.",
         "mode": "verified-transfers"
       },
       {
@@ -225,12 +226,12 @@
       {
         "id": "coercive-and-disputed",
         "label": "Thefts, Betrayals & Forfeitures",
-        "note": "Highlights Doru's leak, Anden's refusal, the Widow's Park grave robbery, Euman's contested deal, and Ayt's exile.",
+        "note": "Highlights Doru's leak, the Widow's Park grave robbery, Euman's contested deal, and Ayt's exile.",
         "mode": "disputed"
       },
       {
         "id": "anden-jade-arc",
-        "label": "Kaul Anden's Account",
+        "label": "Emery Anden's Account",
         "note": "Isolates Anden's refusal of warrior jade at Academy graduation and his later advocacy for legal medical jade in Espenia.",
         "lens": "anden"
       },

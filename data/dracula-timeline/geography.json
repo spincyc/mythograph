@@ -5,7 +5,7 @@
     290,
     36
   ],
-  "calendar": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later",
+  "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
   "sources": [
     "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
     "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap02",
@@ -38,17 +38,21 @@
   "note": "Distinguishes Document/Event Date (primary horizontal axis) from Stoker’s Epistolary Print Order (Reading Order projection) and Witness Receipt / Compilation Dates (tAlt toggle), with a dedicated time break isolating Jonathan Harker’s seven-years-later Final Note.",
   "chronology": {
     "basis": "Bram Stoker dates 27 chapters by month and day (3 May through 6 November, conventionally mapped to 1893 though the text omits the year) followed by a closing Note set seven years later. Document/Event Date governs the canonical story axis; Reading Order restores Stoker’s epistolary disclosure sequence; and Variant Dates shift delayed texts to witness receipt or publication.",
-    "uncertainty": "Stoker prints no calendar year and states the Final Note only as a relative seven-year interval. The 8 August Dailygraph clipping embeds the Demeter’s older 6 July cargo log; Harker’s May–June shorthand diary stays sealed until 25 September; Dracula dictates future-dated June letters on 19 May; and Chapter 22 alternates Bermondsey and Walworth when debating the southern earth-box cache.",
-    "travel": "Continental rail connects London, Paris, Munich, Vienna, Buda-Pesth, Varna, and Galatz in days, whereas the Demeter (6 July – 8 August) and Czarina Catherine (12–28 October) traverse the Black Sea, Dardanelles, Gibraltar, and English Channel over weeks.",
+    "uncertainty": "The final Note comes seven years later. Dracula coerces three June postdates on 19 May. The Dailygraph cutting dated 8 August includes a 9 August follow-up with the Demeter’s 18 July retrospective account of the 6 July cargo. Mina seals the shorthand on 24 August, reads it on 23 September, plans to type it on the 24th and hands over a copy on the 25th. Chapter 22 alternates Bermondsey and Walworth for one southern cache.",
+    "travel": "The Demeter sails from Varna on 6 July and wrecks at Whitby on 8 August. The 5 October meeting reports the Czarina Catherine already at sea. The hunters leave Charing Cross on 12 October. News of the Galatz arrival reaches Varna on 28 October.",
     "refs": [
       0,
       3,
       6,
+      7,
       8,
+      12,
       13,
       16,
       21,
+      23,
       24,
+      25,
       26
     ]
   },
@@ -75,13 +79,13 @@
       {
         "id": "seg-london",
         "t0": 123,
-        "t1": 162,
+        "t1": 157,
         "weight": 3.1,
         "mode": "linear"
       },
       {
         "id": "seg-pursuit",
-        "t0": 162,
+        "t0": 157,
         "t1": 194,
         "weight": 2.35,
         "mode": "linear",
@@ -194,7 +198,7 @@
       "yTop": 72,
       "yBottom": 922,
       "t0": 123,
-      "t1": 162,
+      "t1": 157,
       "segment": "seg-london",
       "kind": "apocalypse"
     },
@@ -206,7 +210,7 @@
       "xRight": 1252.6,
       "yTop": 72,
       "yBottom": 922,
-      "t0": 162,
+      "t0": 157,
       "t1": 194,
       "segment": "seg-pursuit",
       "kind": "epoch"
@@ -318,12 +322,12 @@
       "label": "Shorthand Diary Sealed & Unread",
       "track": "tr-archive",
       "t0": 116,
-      "t1": 148,
+      "t1": 146,
       "kind": "hibernation",
       "books": [
         "Part II: Whitby, Carfax & London"
       ],
-      "note": "Mina seals Jonathan’s notebook at Buda-Pesth (24 Aug) and leaves it unopened until the Piccadilly sighting prompts transcription on 25 Sept.",
+      "note": "Mina seals the notebook at Buda-Pesth on 24 August and opens it after the Piccadilly sighting, reading it on 23 September.",
       "actors": [
         "mina",
         "jonathan"
@@ -361,20 +365,20 @@
       "id": "sp-czarina",
       "label": "Czarina Catherine (London → Galatz)",
       "track": "tr-maritime",
-      "t0": 165,
+      "t0": 158,
       "t1": 181,
       "segment": "seg-pursuit",
       "kind": "voyage",
       "books": [
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
-      "note": "Declared for Varna from Doolittle’s Wharf, yet runs directly through Gibraltar and the Dardanelles into Galatz on 28 October.",
+      "note": "The first bound marks the 5 October report of a sailing ship already at sea. Cleared for Varna, the Czarina Catherine reaches Galatz on 28 October.",
       "actors": [
         "dracula"
       ],
       "readingRange": [
-        27,
-        29
+        29,
+        31
       ]
     },
     {
@@ -388,7 +392,7 @@
       "books": [
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
-      "note": "Nearly two weeks waiting at Varna before the late Galatz telegram sends launch, horsemen, and carriage racing to Castle Dracula by 6 November.",
+      "note": "The hunters receive the Galatz wire on 28 October at Varna. Seward writes on the train on 29 October and records the Galatz inquiry on 30 October. Three parties converge below Castle Dracula by 6 November.",
       "actors": [
         "mina",
         "jonathan",
@@ -398,8 +402,8 @@
         "quincey"
       ],
       "readingRange": [
-        28,
-        32
+        30,
+        34
       ]
     }
   ],
@@ -419,7 +423,7 @@
         "Part I: Transylvania & the Demeter"
       ],
       "major": true,
-      "note": "Jonathan Harker travels by rail from Munich through Vienna, Buda-Pesth, and Klausenburgh to Bistritz, recording his shorthand diary; the notebook remains sealed until Buda-Pesth (24 Aug) and unread until Exeter (25 Sept).",
+      "note": "Jonathan Harker keeps a shorthand diary as he travels from Munich through Vienna, Buda-Pesth and Klausenburgh to Bistritz. Mina seals the notebook on 24 August and reads it on 23 September.",
       "locator": "Chapter 1 · 3 May, Bistritz (Jonathan Harker’s Journal)",
       "refs": [
         0,
@@ -521,7 +525,7 @@
       "name": "Coerced Post-Dated Letters",
       "t": 19,
       "tAlt": 50,
-      "altDate": "Post-dated 12, 19 & 29 June",
+      "altDate": "19 June representative · also 12 & 29 June",
       "segment": "seg-transylvania",
       "date": "19 May",
       "era": "era-transylvania",
@@ -605,7 +609,7 @@
       "name": "50 Boxes in Chapel",
       "t": 56,
       "tAlt": 148,
-      "altDate": "Transcribed for Van Helsing · 25 Sept",
+      "altDate": "Typescript delivered · 25 Sept",
       "segment": "seg-transylvania",
       "date": "25–30 June",
       "era": "era-transylvania",
@@ -618,7 +622,8 @@
       "note": "Descending to the castle chapel, Harker finds Dracula lying gorged inside one of fifty earth-filled wooden boxes packed by Szgany workmen for shipment to England before Harker flees on 30 June.",
       "locator": "Chapter 4 · 25–30 June, Castle Dracula chapel",
       "refs": [
-        3
+        3,
+        13
       ],
       "readingOrder": 5,
       "readingSegment": "Part I · Ch. 1–8",
@@ -633,8 +638,8 @@
       "id": "dr-demeter-load",
       "name": "Demeter Loads",
       "t": 67,
-      "tAlt": 100,
-      "altDate": "Published 8 Aug · Dailygraph clipping",
+      "tAlt": 101,
+      "altDate": "9 Aug · Whitby follow-up",
       "segment": "seg-whitby",
       "date": "6 July",
       "era": "era-whitby",
@@ -644,10 +649,11 @@
         "Part I: Transylvania & the Demeter"
       ],
       "major": true,
-      "note": "The Russian schooner Demeter finishes taking on fifty boxes of earth at Varna and clears the Bosphorus; this 6 July ship’s log reaches readers only inside the 8 August Whitby newspaper clipping.",
-      "locator": "Chapter 7 · Log of the Demeter, 6 July entry (embedded in 8 Aug clipping)",
+      "note": "The Demeter loads and sails from Varna on 6 July. The captain’s 18 July account puts the Bosphorus on 11 July and the Dardanelles on 12 July. The correspondence in Chapter 8 counts fifty boxes.",
+      "locator": "Chapters 7–8 · 18 July log in the 9 August follow-up to the 8 August cutting, then cargo letters",
       "refs": [
-        6
+        6,
+        7
       ],
       "readingOrder": 11,
       "readingSegment": "Part I · Ch. 1–8",
@@ -739,53 +745,58 @@
     {
       "id": "dr-carfax-order",
       "name": "50 Boxes → Carfax",
-      "t": 104,
+      "t": 109,
       "segment": "seg-whitby",
-      "date": "12 August",
+      "date": "17 August",
       "era": "era-whitby",
       "track": "tr-maritime",
       "kind": "milestone",
       "books": [
         "Part I: Transylvania & the Demeter"
       ],
-      "note": "Billington & Son receive written consignment instructions to forward all fifty wooden earth-boxes from Whitby directly to Carfax at Purfleet, adjoining Dr. Seward’s asylum.",
-      "locator": "Chapter 8 · Delivery correspondence, Whitby to Carfax",
+      "note": "Billington & Son instruct Carter, Paterson & Co. to forward fifty boxes to Carfax. The carrier confirms delivery on 21 August without fixing its hour.",
+      "locator": "Chapter 8 · 17 and 21 August, Whitby and Carfax correspondence",
       "refs": [
         7
       ],
       "readingOrder": 13,
       "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "12 Aug",
+      "axisLabel": "17 Aug",
       "actors": [
         "dracula"
       ],
-      "narrativeRole": "main"
+      "narrativeRole": "main",
+      "tAlt": 113,
+      "altDate": "21 Aug · Carrier confirms delivery"
     },
     {
       "id": "dr-sister-agatha",
       "name": "Sister Agatha’s Letter",
-      "t": 111,
+      "t": 104,
       "segment": "seg-whitby",
-      "date": "19 August",
+      "date": "12 August",
       "era": "era-whitby",
       "track": "tr-archive",
       "kind": "milestone",
       "books": [
         "Part I: Transylvania & the Demeter"
       ],
-      "note": "Sister Agatha writes from the Hospital of St. Joseph and Ste. Mary in Buda-Pesth that Jonathan has been ill with brain fever after escaping Transylvania; Mina immediately departs via Hull and Hamburg.",
-      "locator": "Chapter 8 · 19 August, Letter from Sister Agatha, Buda-Pesth",
+      "note": "Sister Agatha writes from Buda-Pesth that Jonathan is recovering from brain fever. Mina learns on 19 August and plans to leave the following morning.",
+      "locator": "Chapters 8–9 · 12 August hospital letter and Mina’s news on 19 August",
       "refs": [
-        7
+        7,
+        8
       ],
       "readingOrder": 14,
       "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "19 Aug",
+      "axisLabel": "12 Aug",
       "actors": [
         "mina",
         "jonathan"
       ],
-      "narrativeRole": "main"
+      "narrativeRole": "main",
+      "tAlt": 111,
+      "altDate": "19 Aug · Mina learns"
     },
     {
       "id": "dr-renfield-chapel",
@@ -799,9 +810,10 @@
       "books": [
         "Part II: Whitby, Carfax & London"
       ],
-      "note": "Renfield escapes Seward’s asylum and kneels outside the locked Carfax chapel invoking his Master; Stoker prints this 23 August diary entry after Mina’s 24 August marriage letter.",
-      "locator": "Chapter 9 · 23 August entry, Dr. Seward’s Diary, Carfax",
+      "note": "Seward follows Renfield to the Carfax chapel door on his second escape. The address to his Master belongs to the earlier account in Chapter 8.",
+      "locator": "Chapters 8–9 · Seward’s earlier account and 23 August diary",
       "refs": [
+        7,
         8
       ],
       "readingOrder": 16,
@@ -952,8 +964,58 @@
       "narrativeRole": "main"
     },
     {
+      "id": "dr-mina-reads",
+      "name": "Mina Reads the Journal",
+      "t": 146,
+      "segment": "seg-london",
+      "date": "23 Sept",
+      "era": "era-london",
+      "track": "tr-archive",
+      "kind": "revelation",
+      "books": [
+        "Part II: Whitby, Carfax & London"
+      ],
+      "note": "Mina opens and reads Jonathan’s shorthand account of his captivity.",
+      "locator": "Chapter 14 · 23 September, Mina Harker’s journal",
+      "refs": [
+        13
+      ],
+      "readingOrder": 21,
+      "readingSegment": "Part II · Ch. 9–23",
+      "axisLabel": "23 Sept",
+      "actors": [
+        "mina"
+      ],
+      "narrativeRole": "main"
+    },
+    {
+      "id": "dr-mina-types",
+      "name": "Mina Plans to Type",
+      "t": 147,
+      "segment": "seg-london",
+      "date": "24 Sept",
+      "era": "era-london",
+      "track": "tr-archive",
+      "kind": "revelation",
+      "books": [
+        "Part II: Whitby, Carfax & London"
+      ],
+      "note": "Mina declares her intention to transcribe Jonathan’s journal. The typescript is ready by the next day.",
+      "locator": "Chapter 14 · 24 September, Mina Harker’s journal",
+      "refs": [
+        13
+      ],
+      "readingOrder": 22,
+      "readingSegment": "Part II · Ch. 9–23",
+      "axisLabel": "24 Sept",
+      "actors": [
+        "mina"
+      ],
+      "narrativeRole": "main"
+    },
+    {
       "id": "dr-shorthand-read",
-      "name": "Shorthand Unsealed",
+      "name": "Typescript to Van Helsing",
       "t": 148,
       "segment": "seg-london",
       "date": "25 Sept",
@@ -964,12 +1026,12 @@
         "Part II: Whitby, Carfax & London"
       ],
       "major": true,
-      "note": "At Exeter, Mina breaks the Buda-Pesth wax seal, types Jonathan’s May–June shorthand journal, and places it in Van Helsing’s hands—proving Jonathan’s sanity and revealing Dracula’s fifty earth-boxes.",
+      "note": "Mina hands Van Helsing the typed journal in Exeter. By 6 p.m. he confirms that he has read it.",
       "locator": "Chapter 14 · 25 September, Exeter (Mina Harker & Van Helsing)",
       "refs": [
         13
       ],
-      "readingOrder": 21,
+      "readingOrder": 23,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "25 Sept",
       "actors": [
@@ -998,7 +1060,7 @@
         14,
         15
       ],
-      "readingOrder": 22,
+      "readingOrder": 24,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "29 Sept",
       "actors": [
@@ -1029,7 +1091,7 @@
         16,
         17
       ],
-      "readingOrder": 23,
+      "readingOrder": 25,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "29–30 Sept",
       "actors": [
@@ -1055,9 +1117,10 @@
       "locator": "Chapters 19–20 · 1–2 October, Carfax & London Carriers",
       "refs": [
         18,
-        19
+        19,
+        21
       ],
-      "readingOrder": 24,
+      "readingOrder": 26,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "1–2 Oct",
       "actors": [
@@ -1085,7 +1148,7 @@
       "refs": [
         20
       ],
-      "readingOrder": 25,
+      "readingOrder": 27,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "3 Oct AM",
       "actors": [
@@ -1100,7 +1163,7 @@
     {
       "id": "dr-piccadilly-eight",
       "name": "347 Piccadilly: 8/9",
-      "t": 158.5,
+      "t": 156.75,
       "segment": "seg-london",
       "date": "3 Oct PM",
       "era": "era-london",
@@ -1116,7 +1179,7 @@
         21,
         22
       ],
-      "readingOrder": 26,
+      "readingOrder": 28,
       "readingSegment": "Part II · Ch. 9–23",
       "axisLabel": "3 Oct PM",
       "actors": [
@@ -1132,9 +1195,9 @@
     {
       "id": "dr-czarina-sails",
       "name": "Czarina → Varna",
-      "t": 165,
+      "t": 158,
       "segment": "seg-pursuit",
-      "date": "5–12 Oct",
+      "date": "5 Oct · report",
       "era": "era-pursuit",
       "track": "tr-maritime",
       "kind": "divergence",
@@ -1142,14 +1205,14 @@
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
       "major": true,
-      "note": "Van Helsing learns that a tall foreigner shipped one great wooden box from Doolittle’s Wharf aboard the Czarina Catherine with Varna as its announced destination, launching the committee’s overland pursuit.",
-      "locator": "Chapter 24 · Doolittle’s Wharf & Lloyd’s shipping inquiry",
+      "note": "At the 5 October meeting Van Helsing reports the Czarina Catherine already under sail. The ship cleared for Varna carrying a box from Doolittle’s Wharf.",
+      "locator": "Chapter 24 · 5 October meeting and Lloyd’s inquiry",
       "refs": [
         23
       ],
-      "readingOrder": 27,
+      "readingOrder": 29,
       "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "12 Oct",
+      "axisLabel": "5 Oct",
       "actors": [
         "dracula",
         "van-helsing"
@@ -1168,12 +1231,12 @@
       "books": [
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
-      "note": "Racing from Charing Cross via Paris, the hunters arrive at Varna ahead of the steamer and wait nearly two weeks on the docks while Mina’s dawn-and-dusk hypnotic trances report lapping water and dark planking.",
+      "note": "Leaving Charing Cross on 12 October, the hunters travel via Paris to Varna ahead of the sailing ship and wait nearly two weeks on the docks while Mina’s dawn-and-dusk hypnotic trances report lapping water and dark planking.",
       "locator": "Chapter 25 · 15 October entry, Varna",
       "refs": [
         24
       ],
-      "readingOrder": 28,
+      "readingOrder": 30,
       "readingSegment": "Part III · Ch. 24–27",
       "axisLabel": "15 Oct",
       "actors": [
@@ -1188,10 +1251,8 @@
     },
     {
       "id": "dr-galatz-redirect",
-      "name": "Galatz & Late Wire",
+      "name": "Galatz wire at Varna",
       "t": 181,
-      "tAlt": 183,
-      "altDate": "Telegram received 30 Oct at Varna",
       "segment": "seg-pursuit",
       "date": "28 Oct",
       "era": "era-pursuit",
@@ -1201,17 +1262,18 @@
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
       "major": true,
-      "note": "Driven by supernatural wind and fog, the Czarina Catherine bypasses Varna and docks at Galatz on 28 October; the delayed telegram reaches Varna only after Immanuel Hildesheim has already handed the box to Petrof Skinsky.",
-      "locator": "Chapters 25–26 · 28–30 October, Varna & 16 Burgen-strasse, Galatz",
+      "note": "On 28 October Rufus Smith wires Lord Godalming at Varna that the ship entered Galatz at one. Seward records their response that day. The receipt hour and its relation to the box handoff remain open. He writes on the train on 29 October and investigates at Galatz on the 30th.",
+      "locator": "Chapters 25–26 · 28 October wire, 29 October train and 30 October inquiry",
       "refs": [
         24,
         25
       ],
-      "readingOrder": 29,
+      "readingOrder": 31,
       "readingSegment": "Part III · Ch. 24–27",
       "axisLabel": "28 Oct",
       "actors": [
-        "dracula",
+        "arthur",
+        "seward",
         "mina",
         "van-helsing"
       ],
@@ -1235,7 +1297,7 @@
         25,
         26
       ],
-      "readingOrder": 30,
+      "readingOrder": 32,
       "readingSegment": "Part III · Ch. 24–27",
       "axisLabel": "30–31 Oct",
       "actors": [
@@ -1255,17 +1317,17 @@
       "segment": "seg-pursuit",
       "date": "5–6 Nov",
       "era": "era-pursuit",
-      "track": "tr-london",
+      "track": "tr-transylvania",
       "kind": "battle",
       "books": [
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
-      "note": "After protecting Mina inside a sacred ring of crumbled Host against the three vampire women near Borgo Pass, Van Helsing climbs to Castle Dracula at daybreak and destroys the three sisters and every sanctuary inside the chapel.",
+      "note": "Van Helsing protects Mina on the approach to the castle. At daybreak he enters Castle Dracula, destroys the three vampire women and cleanses the chapel.",
       "locator": "Chapter 27 · 5–6 November, Borgo Pass & Castle Dracula chapel",
       "refs": [
         26
       ],
-      "readingOrder": 31,
+      "readingOrder": 33,
       "readingSegment": "Part III · Ch. 24–27",
       "axisLabel": "5–6 Nov",
       "actors": [
@@ -1292,7 +1354,7 @@
       "refs": [
         26
       ],
-      "readingOrder": 32,
+      "readingOrder": 34,
       "readingSegment": "Part III · Ch. 24–27",
       "axisLabel": "6 Nov",
       "actors": [
@@ -1324,7 +1386,7 @@
       "refs": [
         26
       ],
-      "readingOrder": 33,
+      "readingOrder": 35,
       "readingSegment": "Epilogue · Note",
       "axisLabel": "+7 Years",
       "actors": [
@@ -1355,7 +1417,7 @@
     },
     {
       "from": "dr-buda-wedding",
-      "to": "dr-shorthand-read",
+      "to": "dr-mina-reads",
       "kind": "causal",
       "certainty": "canonical",
       "label": "Wax seal broken",
@@ -1363,7 +1425,7 @@
       "books": [
         "Part II: Whitby, Carfax & London"
       ],
-      "note": "Jonathan’s 22 September Piccadilly shock prompts Mina to unseal and transcribe his shorthand journal for Van Helsing on 25 September.",
+      "note": "After the 22 September sighting, Mina opens the notebook and reads it on 23 September.",
       "locator": "Chapter 9 → Chapter 14",
       "refs": [
         8,
@@ -1391,13 +1453,13 @@
       "to": "dr-demeter-load",
       "kind": "retrograde",
       "certainty": "canonical",
-      "label": "8 Aug clipping embeds 6 July log",
+      "label": "9 Aug follow-up embeds voyage log",
       "shortLabel": "Embedded log",
       "books": [
         "Part I: Transylvania & the Demeter"
       ],
-      "note": "The Whitby Dailygraph prints the dead captain’s 6 July – 4 August logbook retroactively inside its 8 August shipwreck report.",
-      "locator": "Chapter 7 · 8 August → 6 July",
+      "note": "The 8 August Dailygraph cutting includes a 9 August follow-up. The log dated 18 July looks back to loading on 6 July.",
+      "locator": "Chapter 7 · 9 August → 18 July → 6 July",
       "refs": [
         6
       ]
@@ -1413,7 +1475,7 @@
         "Part I: Transylvania & the Demeter",
         "Part II: Whitby, Carfax & London"
       ],
-      "note": "All fifty boxes consigned to Carfax on 12 August shrink to 29 by 1 October as Dracula disperses 21 boxes across London.",
+      "note": "Billington orders delivery of fifty boxes on 17 August, confirmed on the 21st. On 1 October the hunters count 29 at Carfax.",
       "locator": "Chapter 8 → Chapter 19",
       "refs": [
         7,
@@ -1482,7 +1544,7 @@
       "books": [
         "Part III: Varna, Galatz & Borgo Pass Pursuit"
       ],
-      "note": "The vessel cleared for Varna bypasses the pursuers waiting there and docks at Galatz on 28 October before the late telegram arrives.",
+      "note": "The Galatz arrival and the committee’s receipt of the news at Varna both fall on 28 October.",
       "locator": "Chapter 24 → Chapter 25",
       "refs": [
         23,
@@ -1604,14 +1666,14 @@
       {
         "id": "dr-epistolary-print-order",
         "label": "Epistolary Print Order (Ch. 1–27)",
-        "note": "Re-projects the calendar into Stoker’s printed disclosure sequence, revealing how May letters, Renfield’s June notes, the 6 July Demeter log, and the 23 August escape appear out of date order.",
+        "note": "Re-projects the calendar into Stoker’s printed disclosure sequence, revealing how May letters, Renfield’s June notes, the 18 July retrospective log, and the 23 August escape appear out of date order.",
         "projection": "reading",
         "fitAxes": false
       },
       {
         "id": "dr-receipt-dates",
         "label": "Witness Receipt & Compilation Dates",
-        "note": "Flips delayed documents (tAlt) from Document Date to Witness Receipt/Publication Date—shifting Harker’s shorthand to 24 Aug / 25 Sept, the Demeter log to 8 Aug, and Galatz to the 30 Oct Varna wire.",
+        "note": "Compare writing with later access, including the 9 August Whitby follow-up, Mina’s news on 19 August and the carrier’s confirmation on 21 August. The Galatz dispatch and receipt share 28 October.",
         "projection": "story",
         "variantDate": true,
         "fitAxes": true
@@ -1629,7 +1691,7 @@
       {
         "id": "dr-cargo-shipping",
         "label": "Fifty Boxes, Ships & Archive Lag",
-        "note": "Isolates the Maritime Cargo and Archive swimlanes to compare cargo movements (Demeter, Carfax 29/50, Piccadilly 8/9, Czarina Catherine) against delayed letters, clippings, and telegrams.",
+        "note": "Isolates the Maritime Cargo and Archive swimlanes to compare cargo movements (Demeter, Carfax 29/50, Piccadilly 8/9, Czarina Catherine) against letters, clippings and shipping telegrams.",
         "projection": "story",
         "trackIds": [
           "tr-maritime",
@@ -1646,7 +1708,7 @@
           "Part III: Varna, Galatz & Borgo Pass Pursuit"
         ],
         "domain": [
-          162,
+          158,
           194
         ],
         "fitAxes": true

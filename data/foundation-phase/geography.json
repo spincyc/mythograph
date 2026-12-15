@@ -23,7 +23,7 @@
     { "name": "Resisted Oversight", "at": [518, 428], "major": true, "note": "c. 376 F.E.: Political conflict occupies the same exposed recovery regime as the rescue; First Foundation resents mentalic supervision." },
     { "name": "Apparent Defeat of the Second", "at": [710, 230], "major": true, "note": "377 F.E.: First Speaker Preem Palver stages a fake purge on Terminus, restoring cover under new historical conditions." },
     { "name": "Eighth Crisis & Official Calm", "at": [758, 272], "note": "498 F.E.: Foundation's Edge framing era — Terminus orthodoxy believes the Plan runs uninterrupted without hidden overseers." },
-    { "name": "The Doubter (Golan Trevize)", "at": [806, 452], "major": true, "note": "498 F.E.: The Prologue's closing paragraph explicitly introduces a doubter who suspects the Plan's smoothness proves the Second Foundation endures." }
+    { "name": "The Unnamed Doubter", "at": [806, 452], "major": true, "note": "At 498 years the Prologue ends with one unnamed man questioning appearances." }
   ],
   "spec": {
     "title": "FOUNDATION: SELDON CRISES & THE COST OF A RESCUE",
@@ -194,7 +194,7 @@
         "color": "coral",
         "dash": "dashed",
         "curve": 18,
-        "label": "Too smooth: doubt",
+        "label": "Doubt returns",
         "labelPos": [92, 60]
       }
     ],
@@ -337,7 +337,7 @@
       },
       {
         "id": "trevize-doubt",
-        "name": "The Doubter (Golan Trevize)",
+        "name": "The Unnamed Doubter",
         "shortRole": "Prologue closing · Suspicion returns",
         "x": 92,
         "y": 40,
@@ -350,7 +350,7 @@
         "anchor": "end",
         "era": "Cover Crisis",
         "relatedIds": ["eighth-crisis", "conceal"],
-        "note": "Apparent victory belongs to a viewpoint: the final paragraph of Foundation's Edge Prologue explicitly introduces a doubter who infers hidden supervision from the Plan's uncanny smoothness."
+        "note": "At 498 years the Prologue ends with one unnamed man questioning appearances."
       }
     ],
     "legend": [
@@ -399,8 +399,8 @@
               "code": "C2",
               "tone": "violet",
               "title": "Viewpoint & The Doubter",
-              "text": "Palver's fake defeat restores secrecy under changed conditions — until a lone doubter questions perfection.",
-              "note": "The Prologue's final paragraph refuses permanent closure, introducing Golan Trevize's suspicion."
+              "text": "Palver's fake defeat restores secrecy under changed conditions — until one man questions appearances.",
+              "note": "The Prologue leaves the doubter unnamed. The link to Golan Trevize is editorial. In Foundation’s Edge, chapter 1, after the Vault appearance, he suspects the Plan has worked too perfectly."
             }
           ]
         },
@@ -450,7 +450,7 @@
               "value": 82,
               "tone": "violet",
               "relatedIds": ["conceal", "trevize-doubt"],
-              "note": "Qualitative category: secrecy returns under new political conditions, yet remains vulnerable to Trevize's doubt."
+              "note": "Qualitative category: secrecy returns under new political conditions, yet remains vulnerable to doubt."
             }
           ]
         },
@@ -560,9 +560,9 @@
           "lines": [
             "Palver stages apparent",
             "defeat; a lone doubter",
-            "questions smooth victory."
+            "questions appearances."
           ],
-          "note": "Secrecy returns under different historical conditions, but the Prologue ends with Trevize's skepticism."
+          "note": "At 498 years the Prologue ends with one unnamed man questioning appearances."
         }
       ]
     }
@@ -594,7 +594,7 @@
         { "value": 5, "id": "conflict", "label": "Resisted Oversight", "detail": "c. 376 F.E. · Cover layer · First resents Second's watch" },
         { "value": 6, "id": "conceal", "label": "Apparent Defeat of the Second", "detail": "377 F.E. · Preem Palver restores secrecy cover" },
         { "value": 7, "id": "eighth-crisis", "label": "Eighth Crisis Orthodoxy", "detail": "498 F.E. · First Foundation trusts restored appearance" },
-        { "value": 8, "id": "trevize-doubt", "label": "The Doubter (Golan Trevize)", "detail": "498 F.E. · Prologue's final turn reopens covert oversight" }
+        { "value": 8, "id": "trevize-doubt", "label": "The Unnamed Doubter", "detail": "498 F.E. · Prologue's final turn reopens covert oversight" }
       ]
     },
     "lenses": [
@@ -629,7 +629,7 @@
       {
         "id": "trevize-doubter-turn",
         "label": "498 F.E. · Cover Layer & The Doubter",
-        "note": "Highlights covert-oversight dashed arcs from Resisted Oversight through Palver's mask to Golan Trevize's closing skepticism.",
+        "note": "Highlights covert-oversight dashed arcs from Resisted Oversight through Palver's mask to the unnamed doubter at the close of the Prologue.",
         "mode": "hidden-strings",
         "focusId": "trevize-doubt"
       },

@@ -3,9 +3,9 @@
   "archetype": "concordance",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MOTIF & LEXICAL CONCORDANCE GRID · PLATE II",
-  "subtitle": "Susanna Clarke (2020) · Parts 1–7 Structural Motif Recurrence, Lemma Plurals & Excised Journal 2 Exclusion",
+  "subtitle": "Susanna Clarke (2020) · Motifs in Parts 1–7 and the missing Journal 2",
   "edition": "Bloomsbury (2020) · Parts 1–7 Structural Motif Index",
-  "note": "Structural motif concordance across the seven parts of Susanna Clarke's Piranesi (2020), tracking Tides, Albatross, Statues, Journals, and Erasure Traces alongside paired singular/plural lemmas (tide/tides, statue/statues). Explicitly models Journal 2 (torn and shredded by Valentine Ketterley in late 2012) as an unavailable crosshatched unit excluded from the active corpus denominator until its gull-nest scraps are reconstructed in Parts 4–5.",
+  "note": "Follow tides, statues, the albatross and traces of erasure through the seven parts of Piranesi. The scene locators are inferred. Journal 2 is a damaged object in the story, separate from the published parts. Lexical counts and rates require a complete text for each part, an edition digest and a reproducible tokenizer.",
   "sources": [
     "https://en.wikipedia.org/wiki/Piranesi_(novel)",
     "https://en.wikipedia.org/wiki/Susanna_Clarke",
@@ -15,7 +15,7 @@
   ],
   "stops": [
     { "name": "Part 1 · The Man Who Is Called Piranesi", "at": [260, 188], "major": true, "note": "Ninth Vestibule three-tide convergence, Journals 1–10, and statue galleries." },
-    { "name": "Journal 2 · Excised (Unavailable)", "at": [380, 188], "major": true, "note": "Shredded 2012 entries scattered to gull nests; crosshatched and excluded from active denominator." },
+    { "name": "Journal 2 · Excised (Unavailable)", "at": [380, 188], "major": true, "note": "The gull-nest scraps belong to a journal within the story. The index keeps it separate from the seven published parts." },
     { "name": "Part 3 · The Prophet", "at": [624, 188], "note": "Laurence Arne-Sayles names Ketterley; 'Ovenden' under O exposes altered Journal 21 numbering." },
     { "name": "Part 4 · 16 & Gull-Nest Scraps", "at": [746, 188], "major": true, "note": "Torn Journal 2 pages recovered; yellow vs white chalk and pebble question restore Matthew's name." },
     { "name": "Part 6 · Four-Tide Flood", "at": [990, 188], "major": true, "note": "Day 27 Month 9 convergence drowns Ketterley while Piranesi and Raphael climb the Horned Giant." },
@@ -24,9 +24,9 @@
   "spec": {
     "work": "Piranesi",
     "edition": "Bloomsbury (2020) · Parts 1–7 Structural Index",
-    "tokenizer": "Curated structural motif index (estimated part lengths; Journal 2 excluded as unavailable)",
-    "scope": "7 published Parts (55,600 est. tok) + excised Journal 2 excluded until Part 4–5 recovery",
-    "summary": "Reversible motif matrix separating exact base terms, inflected plurals, thematic erasure traces, and excised Journal 2",
+    "tokenizer": "Unavailable for this edition",
+    "scope": "Seven uncollated parts · Journal 2 is a separate narrative object",
+    "summary": "Inferred scene locators for motifs and traces of erasure in seven parts.",
     "anchors": [
       "data/piranesi-timeline/geography.json#pir-three-tides",
       "data/piranesi-timeline/geography.json#pir-index",
@@ -35,10 +35,10 @@
       "data/piranesi-timeline/geography.json#pir-city"
     ],
     "header": {
-      "title": "Piranesi — Tides, Albatross, Statues & Journal Lexical Concordance",
-      "subtitle": "Parts 1–7 structural motif distribution · Singular/Plural Lemma Merges, Erasure Traces & Excised Journal 2",
+      "title": "Piranesi — Tides, Albatross, Statues & Journals",
+      "subtitle": "Inferred motif locations · Lexical counts and rates unavailable for all seven parts",
       "kicker": "MYTHOGRAPH · LEXICAL CONCORDANCE",
-      "footerLeft": "Solid = Base Term · Hatched = Inflected Plural · Dotted = Thematic Erasure Trace · Crosshatch = Excised Journal 2",
+      "footerLeft": "Crosshatching marks unavailable text. All zeros reflect the absence of processed text.",
       "footerRight": "Piranesi (2020) · Curated Structural Index"
     },
     "motifs": [
@@ -51,80 +51,81 @@
       { "id": "erasure", "term": "erasure", "label": "erasure / trace", "rule": "thematic", "color": "#6a3a7a", "note": "Thematic audit of torn gull-nest scraps, altered numbering, yellow chalk, and erased flood warning." }
     ],
     "units": [
-      { "id": "part-1", "shortLabel": "Pt. 1", "label": "Part 1 · Piranesi", "locator": "Part One · First Day of the Fifth Month", "tokens": 6800, "evidence": "primary" },
+      { "id": "part-1", "shortLabel": "Pt. 1", "label": "Part 1 · Piranesi", "locator": "Part One · First Day of the Fifth Month", "tokens": 0, "evidence": "inferred", "unavailable": true },
       { "id": "j2-excised", "shortLabel": "J.2 (N/A)", "label": "Journal 2 (Excised)", "locator": "Nov–Dec 2012 · Torn by Ketterley (excluded)", "tokens": 0, "unavailable": true, "evidence": "primary" },
-      { "id": "part-2", "shortLabel": "Pt. 2", "label": "Part 2 · The Other", "locator": "Part Two · Warning of 16 & Albatross", "tokens": 7200, "evidence": "primary" },
-      { "id": "part-3", "shortLabel": "Pt. 3", "label": "Part 3 · Prophet", "locator": "Part Three · Arne-Sayles & Ovenden Index", "tokens": 8400, "evidence": "primary" },
-      { "id": "part-4", "shortLabel": "Pt. 4", "label": "Part 4 · 16", "locator": "Part Four · Gull Nest, Yellow Chalk & Pebbles", "tokens": 8900, "evidence": "primary" },
-      { "id": "part-5", "shortLabel": "Pt. 5", "label": "Part 5 · Matthew", "locator": "Part Five · Events of 15 November 2012", "tokens": 9400, "evidence": "primary" },
-      { "id": "part-6", "shortLabel": "Pt. 6", "label": "Part 6 · Flood", "locator": "Part Six · Day 27 Month 9 Four-Tide Wave", "tokens": 9100, "evidence": "primary" },
-      { "id": "part-7", "shortLabel": "Pt. 7", "label": "Part 7 · Return", "locator": "Part Seven · 26 November 2018 & London", "tokens": 5800, "evidence": "primary" }
+      { "id": "part-2", "shortLabel": "Pt. 2", "label": "Part 2 · The Other", "locator": "Part Two · Warning of 16 & Albatross", "tokens": 0, "evidence": "inferred", "unavailable": true },
+      { "id": "part-3", "shortLabel": "Pt. 3", "label": "Part 3 · Prophet", "locator": "Part Three · Arne-Sayles & Ovenden Index", "tokens": 0, "evidence": "inferred", "unavailable": true },
+      { "id": "part-4", "shortLabel": "Pt. 4", "label": "Part 4 · 16", "locator": "Part Four · Gull Nest, Yellow Chalk & Pebbles", "tokens": 0, "evidence": "inferred", "unavailable": true },
+      { "id": "part-5", "shortLabel": "Pt. 5", "label": "Part 5 · Matthew", "locator": "Part Five · Events of 15 November 2012", "tokens": 0, "evidence": "inferred", "unavailable": true },
+      { "id": "part-6", "shortLabel": "Pt. 6", "label": "Part 6 · Flood", "locator": "Part Six · Day 27 Month 9 Four-Tide Wave", "tokens": 0, "evidence": "inferred", "unavailable": true },
+      { "id": "part-7", "shortLabel": "Pt. 7", "label": "Part 7 · Return", "locator": "Part Seven · 26 November 2018 & London", "tokens": 0, "evidence": "inferred", "unavailable": true }
     ],
     "cells": [
-      { "motifId": "tide", "unitId": "part-1", "exactOffsets": [180, 620, 1240, 2150, 3420, 4880, 5910], "locator": "Part 1 · Ninth Vestibule" },
-      { "motifId": "tides", "unitId": "part-1", "inflectedOffsets": [210, 1290, 2240, 4950], "locator": "Part 1 · Three Tides" },
-      { "motifId": "albatross", "unitId": "part-1", "exactOffsets": [410, 1850, 3920, 5600], "locator": "Part 1 · Year of the Albatross" },
-      { "motifId": "statue", "unitId": "part-1", "exactOffsets": [320, 940, 1680, 2890, 4120, 5340], "locator": "Part 1 · Faun & Beehive" },
-      { "motifId": "statues", "unitId": "part-1", "inflectedOffsets": [360, 1740, 3010, 5420], "locator": "Part 1 · Vestibules" },
-      { "motifId": "journal", "unitId": "part-1", "exactOffsets": [780, 1920, 3150, 4640, 6120], "locator": "Part 1 · My Journals" },
-      { "motifId": "erasure", "unitId": "part-1", "thematicOffsets": [4710], "locator": "Part 1 · Forgotten calendar shift" },
+      { "motifId": "tide", "unitId": "part-1", "locator": "Part 1 · Ninth Vestibule", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Ninth Vestibule" },
+      { "motifId": "tides", "unitId": "part-1", "locator": "Part 1 · Three Tides", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Three Tides" },
+      { "motifId": "albatross", "unitId": "part-1", "locator": "Part 1 · Year of the Albatross", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Year of the Albatross" },
+      { "motifId": "statue", "unitId": "part-1", "locator": "Part 1 · Faun & Beehive", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Faun & Beehive" },
+      { "motifId": "statues", "unitId": "part-1", "locator": "Part 1 · Vestibules", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Vestibules" },
+      { "motifId": "journal", "unitId": "part-1", "locator": "Part 1 · My Journals", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · My Journals" },
+      { "motifId": "erasure", "unitId": "part-1", "locator": "Part 1 · Forgotten calendar shift", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Forgotten calendar shift" },
 
-      { "motifId": "tide", "unitId": "part-2", "exactOffsets": [640, 2410, 4820], "locator": "Part 2 · Tide schedules" },
-      { "motifId": "tides", "unitId": "part-2", "inflectedOffsets": [710, 4900], "locator": "Part 2 · Lower halls" },
-      { "motifId": "albatross", "unitId": "part-2", "exactOffsets": [920, 1480, 2120, 2890, 3540, 5410], "locator": "Part 2 · White cross recollection" },
-      { "motifId": "statue", "unitId": "part-2", "exactOffsets": [510, 2740, 4390, 6180], "locator": "Part 2 · Statues & niches" },
-      { "motifId": "statues", "unitId": "part-2", "inflectedOffsets": [580, 4460], "locator": "Part 2 · Marble corridors" },
-      { "motifId": "journal", "unitId": "part-2", "exactOffsets": [1120, 3320, 5890], "locator": "Part 2 · Index entries" },
-      { "motifId": "erasure", "unitId": "part-2", "thematicOffsets": [3410, 6240], "locator": "Part 2 · Warning of 16" },
+      { "motifId": "tide", "unitId": "part-2", "locator": "Part 2 · Tide schedules", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Tide schedules" },
+      { "motifId": "tides", "unitId": "part-2", "locator": "Part 2 · Lower halls", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Lower halls" },
+      { "motifId": "albatross", "unitId": "part-2", "locator": "Part 2 · White cross recollection", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · White cross recollection" },
+      { "motifId": "statue", "unitId": "part-2", "locator": "Part 2 · Statues & niches", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Statues & niches" },
+      { "motifId": "statues", "unitId": "part-2", "locator": "Part 2 · Marble corridors", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Marble corridors" },
+      { "motifId": "journal", "unitId": "part-2", "locator": "Part 2 · Index entries", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Index entries" },
+      { "motifId": "erasure", "unitId": "part-2", "locator": "Part 2 · Warning of 16", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 2 · Warning of 16" },
 
-      { "motifId": "tide", "unitId": "part-3", "exactOffsets": [1520, 5140], "locator": "Part 3 · Hall crossings" },
-      { "motifId": "tides", "unitId": "part-3", "inflectedOffsets": [1610], "locator": "Part 3 · Sea cadence" },
-      { "motifId": "albatross", "unitId": "part-3", "exactOffsets": [2340, 6420], "locator": "Part 3 · South-western halls" },
-      { "motifId": "statue", "unitId": "part-3", "exactOffsets": [890, 3420, 6910], "locator": "Part 3 · First Vestibule" },
-      { "motifId": "statues", "unitId": "part-3", "inflectedOffsets": [940, 3510], "locator": "Part 3 · Ritter's description" },
-      { "motifId": "journal", "unitId": "part-3", "exactOffsets": [1940, 3210, 4680, 5890, 6720, 7480, 7980], "locator": "Part 3 · Ovenden under O & J.21" },
-      { "motifId": "erasure", "unitId": "part-3", "thematicOffsets": [4720, 5940, 6810, 7610, 8120], "locator": "Part 3 · Altered journal numbers" },
+      { "motifId": "tide", "unitId": "part-3", "locator": "Part 3 · Hall crossings", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · Hall crossings" },
+      { "motifId": "tides", "unitId": "part-3", "locator": "Part 3 · Sea cadence", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · Sea cadence" },
+      { "motifId": "albatross", "unitId": "part-3", "locator": "Part 3 · South-western halls", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · South-western halls" },
+      { "motifId": "statue", "unitId": "part-3", "locator": "Part 3 · First Vestibule", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · First Vestibule" },
+      { "motifId": "statues", "unitId": "part-3", "locator": "Part 3 · Ritter's description", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · Ritter's description" },
+      { "motifId": "journal", "unitId": "part-3", "locator": "Part 3 · Ovenden under O & J.21", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · Ovenden under O & J.21" },
+      { "motifId": "erasure", "unitId": "part-3", "locator": "Part 3 · Altered journal numbers", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 3 · Altered journal numbers" },
 
-      { "motifId": "tide", "unitId": "part-4", "exactOffsets": [1280, 3910, 6420], "locator": "Part 4 · Flooding risk" },
-      { "motifId": "tides", "unitId": "part-4", "inflectedOffsets": [1340, 6510], "locator": "Part 4 · Western halls" },
-      { "motifId": "albatross", "unitId": "part-4", "exactOffsets": [1820, 4920], "locator": "Part 4 · Nesting birds" },
-      { "motifId": "statue", "unitId": "part-4", "exactOffsets": [1120, 3640, 7180], "locator": "Part 4 · Chalk directions" },
-      { "motifId": "statues", "unitId": "part-4", "inflectedOffsets": [3710, 7250], "locator": "Part 4 · Plinths & walls" },
-      { "motifId": "journal", "unitId": "part-4", "exactOffsets": [640, 1980, 3420, 5120, 6840, 8190], "locator": "Part 4 · Scraps in gull's nest" },
-      { "motifId": "erasure", "unitId": "part-4", "thematicOffsets": [720, 2060, 3510, 5240, 6910, 7820, 8340], "locator": "Part 4 · Yellow chalk & pebbles" },
+      { "motifId": "tide", "unitId": "part-4", "locator": "Part 4 · Flooding risk", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Flooding risk" },
+      { "motifId": "tides", "unitId": "part-4", "locator": "Part 4 · Western halls", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Western halls" },
+      { "motifId": "albatross", "unitId": "part-4", "locator": "Part 4 · Nesting birds", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Nesting birds" },
+      { "motifId": "statue", "unitId": "part-4", "locator": "Part 4 · Chalk directions", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Chalk directions" },
+      { "motifId": "statues", "unitId": "part-4", "locator": "Part 4 · Plinths & walls", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Plinths & walls" },
+      { "motifId": "journal", "unitId": "part-4", "locator": "Part 4 · Scraps in gull's nest", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Scraps in gull's nest" },
+      { "motifId": "erasure", "unitId": "part-4", "locator": "Part 4 · Yellow chalk & pebbles", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 4 · Yellow chalk & pebbles" },
 
-      { "motifId": "tide", "unitId": "part-5", "exactOffsets": [7910], "locator": "Part 5 · Threshold crossing" },
-      { "motifId": "tides", "unitId": "part-5", "inflectedOffsets": [], "locator": "Part 5 · London interview (measured zero)" },
-      { "motifId": "albatross", "unitId": "part-5", "exactOffsets": [], "locator": "Part 5 · Battersea 2012 (measured zero)" },
-      { "motifId": "statue", "unitId": "part-5", "exactOffsets": [6840, 8420], "locator": "Part 5 · First sight of House" },
-      { "motifId": "statues", "unitId": "part-5", "inflectedOffsets": [6920, 8510], "locator": "Part 5 · Threshold galleries" },
-      { "motifId": "journal", "unitId": "part-5", "exactOffsets": [540, 1890, 3640, 5420, 7210, 8840], "locator": "Part 5 · Reconstructed Matthew entries" },
-      { "motifId": "erasure", "unitId": "part-5", "thematicOffsets": [610, 2940, 5580, 7420, 8920], "locator": "Part 5 · Restored Battersea trap" },
+      { "motifId": "tide", "unitId": "part-5", "locator": "Part 5 · Threshold crossing", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · Threshold crossing" },
+      { "motifId": "tides", "unitId": "part-5", "locator": "Part 5 · London interview", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · London interview" },
+      { "motifId": "albatross", "unitId": "part-5", "locator": "Part 5 · Battersea 2012", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · Battersea 2012" },
+      { "motifId": "statue", "unitId": "part-5", "locator": "Part 5 · First sight of House", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · First sight of House" },
+      { "motifId": "statues", "unitId": "part-5", "locator": "Part 5 · Threshold galleries", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · Threshold galleries" },
+      { "motifId": "journal", "unitId": "part-5", "locator": "Part 5 · Reconstructed Matthew entries", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · Reconstructed Matthew entries" },
+      { "motifId": "erasure", "unitId": "part-5", "locator": "Part 5 · Restored Battersea trap", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 5 · Restored Battersea trap" },
 
-      { "motifId": "tide", "unitId": "part-6", "exactOffsets": [420, 1280, 2140, 3190, 4280, 5410, 6290, 7180, 8120], "locator": "Part 6 · Day 27 Month 9 Flood" },
-      { "motifId": "tides", "unitId": "part-6", "inflectedOffsets": [480, 2210, 4340, 5490, 7260], "locator": "Part 6 · Four converging tides" },
-      { "motifId": "albatross", "unitId": "part-6", "exactOffsets": [6840], "locator": "Part 6 · Upper sanctuary" },
-      { "motifId": "statue", "unitId": "part-6", "exactOffsets": [1840, 3620, 4920, 5810, 7640], "locator": "Part 6 · Horned Giant climb" },
-      { "motifId": "statues", "unitId": "part-6", "inflectedOffsets": [1910, 5890, 7710], "locator": "Part 6 · Submerged halls" },
-      { "motifId": "journal", "unitId": "part-6", "exactOffsets": [1120, 6920, 8540], "locator": "Part 6 · Preservation & departure" },
-      { "motifId": "erasure", "unitId": "part-6", "thematicOffsets": [980, 1540, 3420, 8680], "locator": "Part 6 · Ketterley erases flood warning" },
+      { "motifId": "tide", "unitId": "part-6", "locator": "Part 6 · Day 27 Month 9 Flood", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Day 27 Month 9 Flood" },
+      { "motifId": "tides", "unitId": "part-6", "locator": "Part 6 · Four converging tides", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Four converging tides" },
+      { "motifId": "albatross", "unitId": "part-6", "locator": "Part 6 · Upper sanctuary", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Upper sanctuary" },
+      { "motifId": "statue", "unitId": "part-6", "locator": "Part 6 · Horned Giant climb", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Horned Giant climb" },
+      { "motifId": "statues", "unitId": "part-6", "locator": "Part 6 · Submerged halls", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Submerged halls" },
+      { "motifId": "journal", "unitId": "part-6", "locator": "Part 6 · Preservation & departure", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Preservation & departure" },
+      { "motifId": "erasure", "unitId": "part-6", "locator": "Part 6 · Ketterley erases flood warning", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 6 · Ketterley erases flood warning" },
 
-      { "motifId": "tide", "unitId": "part-7", "exactOffsets": [1940, 4120], "locator": "Part 7 · Memory of the House" },
-      { "motifId": "tides", "unitId": "part-7", "inflectedOffsets": [2020], "locator": "Part 7 · Ritter's return" },
-      { "motifId": "albatross", "unitId": "part-7", "exactOffsets": [3640], "locator": "Part 7 · Recalled House year" },
-      { "motifId": "statue", "unitId": "part-7", "exactOffsets": [840, 2410, 3890, 4720, 5380], "locator": "Part 7 · Passers-by as statues" },
-      { "motifId": "statues", "unitId": "part-7", "inflectedOffsets": [920, 2490, 4810, 5460], "locator": "Part 7 · City & House blended" },
-      { "motifId": "journal", "unitId": "part-7", "exactOffsets": [320, 1480, 3120], "locator": "Part 7 · 26 November 2018 entry" },
-      { "motifId": "erasure", "unitId": "part-7", "thematicOffsets": [1560, 4940], "locator": "Part 7 · Dual-life reconciliation" }
+      { "motifId": "tide", "unitId": "part-7", "locator": "Part 7 · Memory of the House", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Memory of the House" },
+      { "motifId": "tides", "unitId": "part-7", "locator": "Part 7 · Ritter's return", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Ritter's return" },
+      { "motifId": "albatross", "unitId": "part-7", "locator": "Part 7 · Recalled House year", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Recalled House year" },
+      { "motifId": "statue", "unitId": "part-7", "locator": "Part 7 · Passers-by as statues", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Passers-by as statues" },
+      { "motifId": "statues", "unitId": "part-7", "locator": "Part 7 · City & House blended", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · City & House blended" },
+      { "motifId": "journal", "unitId": "part-7", "locator": "Part 7 · 26 November 2018 entry", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · 26 November 2018 entry" },
+      { "motifId": "erasure", "unitId": "part-7", "locator": "Part 7 · Dual-life reconciliation", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Dual-life reconciliation" }
     ],
     "excerpts": [
       {
         "id": "ex-p1-tides",
         "motifId": "tide",
         "unitId": "part-1",
-        "rule": "exact",
+        "rule": "thematic",
         "locator": "Part 1 · First Day of the Fifth Month · Ninth Vestibule",
-        "text": "Piranesi opens his journals testing tidal calculations as three tides converge—establishing the House's rhythm before the Flood."
+        "text": "Paraphrase · Piranesi opens his journals testing tidal calculations as three tides converge—establishing the House's rhythm before the Flood.",
+        "evidence": "inferred"
       },
       {
         "id": "ex-p4-erasure",
@@ -132,23 +133,26 @@
         "unitId": "part-4",
         "rule": "thematic",
         "locator": "Part 4 · 88th Western Hall gull nest & yellow chalk",
-        "text": "Peak thematic erasure cluster: shredded Journal 2 scraps, yellow vs white chalk replies, and stones spelling Matthew Rose Sorensen."
+        "text": "Paraphrase · Shredded Journal 2 scraps, replies in yellow and white chalk, and stones spelling Matthew Rose Sorensen reveal traces of erasure.",
+        "evidence": "inferred"
       },
       {
         "id": "ex-p6-flood",
         "motifId": "tide",
         "unitId": "part-6",
-        "rule": "exact",
+        "rule": "thematic",
         "locator": "Part 6 · Day 27 Month 9 · Four-Tide Convergence",
-        "text": "Tide density peaks in Part 6 (9 singular + 5 plural = 14 merged) as four tides drown Ketterley while Piranesi and Raphael climb the Horned Giant."
+        "text": "Paraphrase · Four tides converge and drown Ketterley while Piranesi and Raphael climb the Horned Giant.",
+        "evidence": "inferred"
       },
       {
         "id": "ex-p7-statues",
         "motifId": "statue",
         "unitId": "part-7",
-        "rule": "exact",
+        "rule": "thematic",
         "locator": "Part 7 · Closing entry · London streets",
-        "text": "Back in Gregorian London, the narrator recognizes ordinary strangers through memories of the House's marble statues—merging both worlds."
+        "text": "Paraphrase · Back in Gregorian London, the narrator recognizes ordinary strangers through memories of the House's marble statues—merging both worlds.",
+        "evidence": "inferred"
       }
     ]
   },
@@ -158,7 +162,7 @@
       { "id": "all", "label": "All Rules" },
       { "id": "exact", "label": "Exact Base" },
       { "id": "thematic", "label": "Merged & Erasure" },
-      { "id": "density-sort", "label": "Density (/1k)" }
+      { "id": "density-sort", "label": "Density unavailable" }
     ],
     "scrubber": {
       "kind": "stage",
@@ -195,25 +199,25 @@
       {
         "id": "exact-base-only",
         "label": "Exact Base Terms Only",
-        "note": "Drops inflected plurals (tides, statues) and thematic erasure traces to reveal the strict exact-lemma baseline.",
+        "note": "Shows the base terms selected for study. Their frequencies remain unavailable.",
         "mode": "exact"
       },
       {
         "id": "merged-plurals-erasure",
         "label": "Merge Plurals + Erasure Traces",
-        "note": "Reversibly unions tide+tides and statue+statues while highlighting the Part 3–5 erasure arc.",
+        "note": "Groups tide with tides and statue with statues alongside erasure in Parts 3–5.",
         "mode": "thematic"
       },
       {
         "id": "density-rank-parts",
-        "label": "Rank Motifs by Density (/1k)",
-        "note": "Sorts all seven motifs by rate per 1,000 tokens across the seven processed Parts while excluding excised Journal 2.",
+        "label": "Part Densities Unavailable",
+        "note": "All seven parts lack verified token streams. The rows stay in index order.",
         "mode": "density-sort"
       },
       {
         "id": "part6-flood-surge",
-        "label": "Part 6 · Four-Tide Flood Peak",
-        "note": "Focuses Part 6's column where tidal convergence peaks and Ketterley's erased warning plays out.",
+        "label": "Part 6 · Four-Tide Flood",
+        "note": "Focuses Part 6, where four tides converge after Ketterley erases the warning.",
         "step": 6,
         "focusId": "part-6"
       },

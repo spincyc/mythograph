@@ -73,12 +73,11 @@
         "clock": "Normandy days",
         "unit": "day",
         "position": 0,
-        "end": 1,
-        "kind": "dwell",
-        "label": "1 d · Barn & grave",
+        "kind": "report",
+        "label": "Barn to burial, overnight",
         "locator": "Chs. 1–2 · Parsnip and the broken cross",
-        "note": "Thomas defends Delphine from Godefroy's brigands, spares Jacquot, and oversees her father's burial at dawn.",
-        "evidence": "primary",
+        "note": "Thomas defends Delphine from Godefroy's brigands, spares Jacquot, and oversees her father's burial. The overnight interval is inferred from the evening and burial scenes.",
+        "evidence": "inferred",
         "refs": [0, 1]
       },
       {
@@ -382,7 +381,7 @@
       "nullable": true,
       "nullLabel": "All 16 Stops",
       "stops": [
-        { "value": 0, "id": "btf-barn-stay", "label": "1 · Norman Barn (1 d)", "detail": "Chs. 1–2 · Rescue & burial" },
+        { "value": 0, "id": "btf-barn-stay", "label": "1 · Barn to burial, overnight", "detail": "Chs. 1–2 · Rescue & burial" },
         { "value": 1, "id": "btf-commission", "label": "2 · Paris & Avignon Named", "detail": "Ch. 3 · Looted church" },
         { "value": 2, "id": "btf-monastery-stay", "label": "3 · Saint-Martin (1 d)", "detail": "Chs. 4–5 · Matthieu joins" },
         { "value": 3, "id": "btf-shrine-heal", "label": "4 · White Rock Healing (2 d)", "detail": "Chs. 6–7 · Plague cured" },
@@ -413,7 +412,7 @@
       {
         "id": "confirmed-road-dwells",
         "label": "Confirmed Plague-Road Dwells",
-        "note": "Isolates the six verified stays from Normandy to Avignon while excluding Bel-phegor's dawn-dissolving castle and unmeasured Hell.",
+        "note": "Shows measured stays along the road. The overnight burial report, Bel-phegor’s castle and the descent into Hell have no measured duration.",
         "mode": "dwells"
       },
       {

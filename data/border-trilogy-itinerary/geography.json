@@ -11,11 +11,12 @@
     "https://en.wikipedia.org/wiki/All_the_Pretty_Horses_(novel)",
     "https://en.wikipedia.org/wiki/The_Crossing_(McCarthy_novel)",
     "https://en.wikipedia.org/wiki/Cities_of_the_Plain_(novel)",
-    "https://www.cormacmccarthysociety.com/"
+    "https://www.cormacmccarthysociety.com/",
+    "https://scholarworks.montana.edu/server/api/core/bitstreams/6ad62fb0-b0b5-4797-80b8-9861297a17e1/content#page=79"
   ],
-  "note": "Marey space-time itinerary uniting Billy Parham's three Mexican crossings (The Crossing, pre-WWII to July 1945), John Grady Cole's Coahuila ride (All the Pretty Horses, autumn 1949 to 1951), their 1952 convergence on Mac McGovern's Cross Fours Ranch (Cities of the Plain), and Billy's 2002 epilogue. Strictly enforces Marey invariants: ordinal north-to-south station sequence (no false speed scale), explicit scale breaks separating the trilogy's distinct clock windows and the fifty-year epilogue jump, and visual separation of sightings (Animas winter wolves after one hour and the Trinity false dawn), secondhand reports (Boyd's corridos), confirmed dwells (La Purísima, Saltillo prison, Cross Fours), requested freedom (Billy's rejected offer to Eduardo), and Magdalena's unwitnessed final gap.",
+  "note": "Marey space-time itinerary uniting Billy Parham's three Mexican crossings (The Crossing, pre-WWII to July 1945), John Grady Cole's Coahuila ride (All the Pretty Horses, autumn 1949 to 1951), their 1952 convergence on Mac McGovern's Cross Fours Ranch (Cities of the Plain), and Billy's 2002 epilogue. Strictly enforces Marey invariants: ordinal north-to-south station sequence (no false speed scale), explicit scale breaks separating the trilogy's distinct clock windows and the fifty-year epilogue jump, and visual separation of sightings (Animas winter wolves and the Trinity false dawn), secondhand reports (Boyd's corridos), confirmed dwells (La Purísima, Saltillo prison, Cross Fours), requested freedom (Billy's rejected offer to Eduardo), and Magdalena's unwitnessed final gap.",
   "stops": [
-    { "name": "Animas Peaks / Hidalgo County, NM", "at": [210, 190], "major": true, "note": "The Crossing I: Billy reads wolf tracks in sand and snow after an hour's walk and sights wolves chasing antelope below the Animas Peaks." },
+    { "name": "Animas Peaks / Hidalgo County, NM", "at": [210, 190], "major": true, "note": "The Crossing I: Billy reads wolf tracks in sand and snow and sights wolves chasing antelope below the Animas Peaks." },
     { "name": "San Angelo, Texas", "at": [590, 260], "major": true, "note": "All the Pretty Horses I & IV: Grandfather's funeral (autumn 1949), departure south, and Abuela's funeral after Thanksgiving 1950 return." },
     { "name": "Cross Fours Ranch / El Paso (1952)", "at": [845, 340], "major": true, "note": "Cities of the Plain: John Grady Cole and Billy Parham converge working for Mac McGovern under threat of military expropriation." },
     { "name": "Ciudad Juárez", "at": [905, 415], "major": true, "note": "Cities of the Plain: White Lake, Billy's rejected buyout offer to Eduardo, Magdalena's missed crossing, and John Grady's fatal duel." },
@@ -72,10 +73,10 @@
         "unit": "year",
         "position": 0.2,
         "kind": "sighting",
-        "evidence": "primary",
+        "evidence": "inferred",
         "label": "First Winter Wolf Sighting",
-        "locator": "The Crossing I · Animas Peaks (plates-public-records)",
-        "note": "Waking to a western wolf call, Billy walks an hour to read tracks in sand and snow and sights wolves pursuing antelope below Animas Peaks (sighting, not a later route)."
+        "locator": "The Crossing I · Animas Peaks · Western American Spectral Studies, p. 79",
+        "note": "Billy sees wolves pursuing antelope below the Animas Peaks. Position 0.2 on the year scale is editorial."
       },
       {
         "id": "s02-first-crossing",
@@ -320,7 +321,7 @@
       "nullable": true,
       "nullLabel": "All 15 Border Beats (1939–2002)",
       "stops": [
-        { "value": 0, "id": "s01-wolf-sighting", "label": "1 · Winter Wolf Sighting", "detail": "The Crossing I · Animas Peaks after 1h track" },
+        { "value": 0, "id": "s01-wolf-sighting", "label": "1 · Winter Wolf Sighting", "detail": "The Crossing I · Animas Peaks" },
         { "value": 1, "id": "s02-first-crossing", "label": "2 · 1st Crossing (Wolf)", "detail": "The Crossing I · Wolf buried in mountains" },
         { "value": 2, "id": "s03-second-crossing", "label": "3 · 2nd Crossing (Boyd)", "detail": "The Crossing II–III · Casas Grandes & parting" },
         { "value": 3, "id": "s04-boyd-corridos", "label": "4 · 3rd Crossing & Corridos", "detail": "The Crossing IV · Spring 1944 reports & bones" },

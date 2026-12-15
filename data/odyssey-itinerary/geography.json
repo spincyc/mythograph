@@ -5,7 +5,7 @@
   "kicker": "MYTHOGRAPH · MAREY SPACE-TIME ITINERARY · PLATE I",
   "subtitle": "Homer (Books I–XVI) · Calibrated Local Clocks, Confirmed Dwells, Offshore Sightings & Declined Invitations",
   "edition": "Samuel Butler (Gutenberg 1727) · Perseus Odyssey",
-  "note": "Marey space-time itinerary separating Homer's distinct temporal regimes across four aligned panels divided by explicit scale breaks: retrospective Apologoi months on Aeaea and Thrinacia, Ogygia's four-day raft construction clock, the eighteen-day open-sea sighting of Scheria versus Odysseus's twenty-day retrospective speech to Nausicaa, and the Telemachy-to-Ithaca convergence. Ordinal stop spacing suppresses fabricated sailing speeds, and offshore sightings or unaccepted invitations never inflate confirmed dwell totals.",
+  "note": "Marey space-time itinerary separating Homer's distinct temporal regimes across four aligned panels divided by explicit scale breaks: retrospective Apologoi months on Aeaea and Thrinacia, Ogygia's four-day raft construction clock, the sighting of Scheria on day eighteen and Odysseus's later account of twenty days at sea, and the Telemachy-to-Ithaca convergence. Ordinal stop spacing suppresses fabricated sailing speeds, and offshore sightings or unaccepted invitations never inflate confirmed dwell totals.",
   "sources": [
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap05",
     "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap06",
@@ -19,7 +19,7 @@
   "stops": [
     { "name": "Ithaca (Palace & Eumaeus)", "at": [124, 212], "major": true, "note": "Homeward terminus where Odysseus (Day 35) and Telemachus (Day 37) finally converge." },
     { "name": "Pylos (Nestor's Shore)", "at": [124, 296], "note": "Telemachus's first confirmed overnight dwell on Days 3–4 (Book III)." },
-    { "name": "Sparta (Menelaus's Hall)", "at": [124, 380], "major": true, "note": "Site of Proteus's Ogygia report and Menelaus's declined 11–12 day invitation (Book IV)." },
+    { "name": "Sparta (Menelaus's Hall)", "at": [124, 380], "major": true, "note": "Menelaus reports Proteus's news of Ogygia and invites Telemachus to stay ten or twelve days (Book IV, Butler). Telemachus declines." },
     { "name": "Aeaea (Circe's Isle)", "at": [124, 464], "note": "One full year confirmed retrospective dwell before the Nekyia (Book X)." },
     { "name": "Thrinacia (Sun's Isle)", "at": [124, 548], "note": "One full month pinned by contrary south and east winds (Book XII)." },
     { "name": "Ogygia (Calypso's Isle)", "at": [124, 632], "major": true, "note": "Seven-year captivity reported; four local raft-building days and fifth-day departure (Book V)." },
@@ -40,13 +40,13 @@
     "notes": [
       "Book V separates Ogygia's four-day raft build and fifth-day departure from the open-sea count.",
       "Day 18 on Scheria's horizon is an offshore sighting before Poseidon's storm, not a confirmed landing.",
-      "Day 20 is Odysseus's retrospective voyage tally spoken to Nausicaa in Book VI.",
-      "Alcinous's invitation on Scheria and Menelaus's eleven-day offer in Sparta stay outside confirmed dwell totals."
+      "In Book VI, Odysseus tells Nausicaa that by the previous day he had spent twenty days at sea.",
+      "Confirmed stays exclude Alcinous's invitation on Scheria and Menelaus's offer of ten or twelve days in Sparta (Book IV, Butler)."
     ],
     "stations": [
       { "id": "ithaca", "name": "Ithaca (Palace)", "row": 1, "sublabel": "Home & Eumaeus", "note": "Departure of Telemachus (Day 2) and convergence of father and son (Days 35–37)." },
       { "id": "pylos", "name": "Pylos", "row": 2, "sublabel": "Nestor's Shore", "note": "Telemachus's first confirmed embassy stay (Book III, Days 3–4)." },
-      { "id": "sparta", "name": "Sparta", "row": 3, "sublabel": "Menelaus's Hall", "note": "Confirmed feast (Days 5–6) plus Menelaus's politely declined eleven-day invitation (Book IV)." },
+      { "id": "sparta", "name": "Sparta", "row": 3, "sublabel": "Menelaus's Hall", "note": "The feast marks a confirmed stay (Days 5–6). Telemachus declines another ten or twelve days (Book IV, Butler)." },
       { "id": "aeaea", "name": "Aeaea", "row": 4, "sublabel": "Circe's Isle", "note": "Retrospective Apologoi stay of one full year recounted at Scheria (Book X)." },
       { "id": "thrinacia", "name": "Thrinacia", "row": 5, "sublabel": "Cattle of the Sun", "note": "One full month detained by contrary winds before the crew slaughters Helios's cattle (Book XII)." },
       { "id": "ogygia", "name": "Ogygia", "row": 6, "sublabel": "Calypso's Isle", "note": "Seven-year reported detention, four-day raft construction dwell, and fifth-day launch (Book V)." },
@@ -192,7 +192,7 @@
         "kind": "report",
         "label": "20 d · Recalled",
         "locator": "Book VI · retrospective voyage duration in speech to Nausicaa",
-        "note": "After two days and nights swimming in Ino's veil, Odysseus tells Nausicaa the sea carried him twenty days.",
+        "note": "Speaking to Nausicaa, Odysseus counts twenty days at sea through the previous day.",
         "evidence": "primary",
         "refs": [1]
       },
@@ -303,11 +303,10 @@
         "clock": "Poem Day (I–XVI)",
         "unit": "day",
         "position": 6,
-        "end": 17,
         "kind": "requested-dwell",
-        "label": "Req. 11–12 d",
-        "locator": "Book IV · Menelaus invites Telemachus to linger eleven or twelve days",
-        "note": "Telemachus declines the eleven-day invitation citing his waiting crew at Pylos, though he remains offstage until Book XV.",
+        "label": "Requested 10 or 12 d",
+        "locator": "Book IV · Butler · Menelaus offers ten or twelve days after the Proteus story",
+        "note": "Telemachus declines the invitation to stay ten or twelve days, citing his waiting crew at Pylos.",
         "evidence": "primary",
         "refs": [3]
       },
@@ -372,13 +371,13 @@
         { "value": 3, "id": "ogygia-build", "label": "4 · Ogygia Raft (4 d dwell)", "detail": "Book V · Building days 0–4" },
         { "value": 4, "id": "ogygia-depart", "label": "5 · Ogygia Launch (Day 5)", "detail": "Book V · Fifth-day departure" },
         { "value": 5, "id": "scheria-sighting", "label": "6 · Scheria Sighting (Day 18)", "detail": "Book V · Offshore view only" },
-        { "value": 6, "id": "scheria-report", "label": "7 · Nausicaa Speech (Day 20)", "detail": "Book VI · Recalled 20 sea-days" },
+        { "value": 6, "id": "scheria-report", "label": "7 · Twenty days at sea recalled", "detail": "Book VI · Odysseus counts through yesterday in his appeal to Nausicaa" },
         { "value": 7, "id": "scheria-stay", "label": "8 · Scheria Court (2 d dwell)", "detail": "Books VI–XIII · Phaeacian stay" },
         { "value": 8, "id": "alcinous-invite", "label": "9 · Alcinous Invitation", "detail": "Books VII & XI · Requested stay" },
         { "value": 9, "id": "tel-depart", "label": "10 · Ithaca Sail (Day 2)", "detail": "Book II · Telemachus departs" },
         { "value": 10, "id": "tel-pylos", "label": "11 · Pylos Stay (Days 3–4)", "detail": "Book III · Nestor's hospitality" },
         { "value": 11, "id": "tel-sparta", "label": "12 · Sparta Stay (Days 5–6)", "detail": "Book IV · Menelaus & Proteus" },
-        { "value": 12, "id": "sparta-request", "label": "13 · Sparta Offer (11–12 d)", "detail": "Book IV · Declined invitation" },
+        { "value": 12, "id": "sparta-request", "label": "13 · Sparta Offer (10 or 12 days)", "detail": "Book IV · Telemachus declines the invitation" },
         { "value": 13, "id": "od-ithaca-land", "label": "14 · Bay of Phorcys (Day 35)", "detail": "Book XIII · Odysseus lands" },
         { "value": 14, "id": "tel-return", "label": "15 · Ithaca Reunion (Day 37)", "detail": "Books XV–XVI · Eumaeus's farm" }
       ]
@@ -403,7 +402,7 @@
       {
         "id": "verified-landfalls",
         "label": "Verified Stops & Landfalls",
-        "note": "Dims Day 18's offshore Scheria sighting, Odysseus's retrospective Day 20 speech, and declined stay offers.",
+        "note": "Dims the day 18 offshore sighting, the later report of twenty days at sea and the declined invitations.",
         "mode": "verified-only"
       },
       {
@@ -416,7 +415,7 @@
       {
         "id": "telemachus-embassy",
         "label": "Telemachus's Pylos–Sparta Embassy",
-        "note": "Isolates Telemachus's trajectory from Ithaca through Pylos and Sparta's declined eleven-day invitation to the Day 37 reunion.",
+        "note": "Follows Telemachus through Pylos and Sparta to the Day 37 reunion. In Sparta he declines an invitation to stay ten or twelve days.",
         "lens": "telemachus"
       },
       {

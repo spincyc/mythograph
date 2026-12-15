@@ -104,7 +104,7 @@
   "note": "Traces Alexandre Dumas's The Count of Monte Cristo across four parallel tracks—Marseille & Mediterranean, Château d'If & Identities, Italy/Corsica/Epirus, and Paris Households—from the reconstructed 1498 Spada testament and the 24 February 1815 arrival of the Pharaon through fourteen years of imprisonment, the 1829 disguises, and the 1838 reckoning. Contradictory witness dates in Dumas's text are preserved explicitly via disputed markers and the Variant Dates toggle.",
   "chronology": {
     "basis": "Anchored on historical 1815 dates (Pharaon reaches Marseille 24 February 1815; Napoleon lands 1 March 1815), fourteen years in Château d'If ending 28 February 1829, Morrel's rescue on 5 September 1829, and the 1838 Roman Carnival and Paris reckoning closing on 5 October.",
-    "uncertainty": "Preserves four genuine textual date conflicts in Dumas's five-volume witness without silently erasing them: (1) Chapter 8 dates detention to 1 March while Chapter 14 recalls 28 February 1815; (2) Chapter 35 prints a 23 February Roman execution notice before Chapter 38's 21 February appointment; (3) Benedetto's birth/burial carries three dates—end of September (Ch. 44), 20 September (Ch. 67), and 27 September 1817 (Ch. 110); (4) Chapter 105 claims a ten-year anniversary from 5 September 1829 while remaining inside the 1838 Paris frame. The prison transition between Conciergerie (Ch. 98) and La Force (Ch. 107) is likewise left uninvented.",
+    "uncertainty": "Chapter 14 recalls arrest on 28 February, while Chapter 8 dates detention to 1 March. Chapter 35 prints a 23 February notice before Chapter 38’s 21 February conversation. Bertuccio recalls late September, Villefort reports hospital intake on 20 September and Benedetto claims birth on 27 September 1817. At Rue Meslay the ten-year anniversary from 1829 implies 1839 by arithmetic, in tension with the 1838 frame. The transfer from the Conciergerie to La Force remains unshown.",
     "travel": "Toggle between Story Chronology and Novel Chapter Order (Reading) to watch Dumas's major retrospectives—Spada's 1498 will (Ch. 18), Auteuil's 1817 burial (Ch. 44), Noirtier's 1815 duel (Ch. 75), and Haydée's Yanina account (Ch. 77)—re-project into exact chapter disclosure sequence.",
     "refs": [
       2,
@@ -382,14 +382,14 @@
       "books": [
         "Part I · Marseille, Betrayal & Château d'If (1815–1829)"
       ],
-      "note": "Edmond's fourteen-year imprisonment from 28 Feb / 1 Mar 1815 to his escape on 28 Feb 1829.",
+      "note": "Arrest on 28 February and confinement on 1 March 1815 precede Edmond’s escape on 28 February 1829.",
       "actors": [
         "dantes",
         "faria"
       ],
       "readingRange": [
         5,
-        11
+        12
       ]
     },
     {
@@ -407,8 +407,8 @@
         "dantes"
       ],
       "readingRange": [
-        17,
-        18
+        18,
+        19
       ]
     },
     {
@@ -428,7 +428,7 @@
         "dantes"
       ],
       "readingRange": [
-        29,
+        30,
         32
       ]
     },
@@ -474,7 +474,7 @@
       "refs": [
         0
       ],
-      "readingOrder": 14,
+      "readingOrder": 11,
       "readingSegment": "Vol. I · Château d'If",
       "axisLabel": "1498 · Spada",
       "actors": [
@@ -500,7 +500,7 @@
       "refs": [
         1
       ],
-      "readingOrder": 28,
+      "readingOrder": 29,
       "readingSegment": "Vol. IV · Paris Reckoning",
       "axisLabel": "5 Feb 1815",
       "actors": [
@@ -520,10 +520,11 @@
       "books": [
         "Part I · Marseille, Betrayal & Château d'If (1815–1829)"
       ],
-      "note": "Obeying dying Captain Leclère's final order, Edmond Dantès anchors at Porto-Ferrajo on Elba and receives Marshal Bertrand's sealed letter addressed to Noirtier in Paris—watched closely by purser Danglars.",
-      "locator": "Chapter 1",
+      "note": "Edmond completes Leclère’s commission at Elba. He takes a separate return letter for Noirtier in Paris, which Villefort later burns.",
+      "locator": "Chapters 1, 7",
       "refs": [
-        2
+        2,
+        8
       ],
       "readingOrder": 1,
       "readingSegment": "Vol. I · Marseille",
@@ -568,29 +569,34 @@
       "name": "La Réserve Denunciation",
       "t": 124,
       "segment": "mc-1815",
-      "date": "27 February 1815",
+      "date": "Day before betrothal · disputed",
       "era": "mc-1815",
-      "track": "mc-paris",
+      "track": "mc-port",
       "kind": "divergence",
       "major": true,
       "books": [
         "Part I · Marseille, Betrayal & Château d'If (1815–1829)"
       ],
-      "note": "While Edmond embraces Mercédès at Les Catalans, Danglars drafts an anonymous left-handed Bonapartist accusation at La Réserve, Caderousse protests in drink, and jealous Fernand mails it to the prosecutor.",
-      "locator": "Chapter 3 · Chapter 4",
+      "note": "Danglars drafts the accusation at La Réserve, Caderousse objects and Fernand posts it. The recalled arrest suggests 27 February for the plot, but Chapter 5 puts the arrival only a day earlier and Chapter 1 dates it to 24 February.",
+      "locator": "Chapters 1, 3–5, 14, 27",
       "refs": [
+        2,
         4,
-        5
+        5,
+        6,
+        10,
+        16
       ],
       "readingOrder": 3,
       "readingSegment": "Vol. I · Marseille",
-      "axisLabel": "27 Feb · Plot",
+      "axisLabel": "Before betrothal",
       "actors": [
         "danglars",
         "fernand",
         "mercedes"
       ],
-      "narrativeRole": "main"
+      "narrativeRole": "main",
+      "certainty": "disputed"
     },
     {
       "id": "mc-betrothal-arrest",
@@ -606,11 +612,12 @@
         "Part I · Marseille, Betrayal & Château d'If (1815–1829)"
       ],
       "note": "Officers interrupt Edmond and Mercédès's betrothal feast at La Réserve. At the Palais de Justice, Gérard de Villefort reads the Elba letter's address to his own father Noirtier and burns the courier letter in the grate.",
-      "locator": "Chapter 5 · Chapter 7",
+      "locator": "Chapters 5–7, 14",
       "refs": [
         6,
         7,
-        8
+        8,
+        10
       ],
       "readingOrder": 4,
       "readingSegment": "Vol. I · Marseille",
@@ -624,10 +631,10 @@
     },
     {
       "id": "mc-detention",
-      "name": "Château d'If Transfer (Disputed Date)",
+      "name": "Arrest & Detention",
       "t": 156,
       "tAlt": 148,
-      "altDate": "28 Feb 1815 (Dantès's recall, Ch. 14)",
+      "altDate": "28 Feb 1815 · arrest recalled in Ch. 14",
       "segment": "mc-1815",
       "date": "1 March 1815, 4 p.m. (Ch. 8)",
       "era": "mc-1815",
@@ -637,11 +644,13 @@
       "books": [
         "Part I · Marseille, Betrayal & Château d'If (1815–1829)"
       ],
-      "note": "Chronology conflict preserved verbatim: Chapter 8's narrator dates detention beside the Palais to 1 March at four o'clock before the boat row to Château d'If, whereas Chapter 14 records Dantès's recalled arrest and incarceration as 28 February 1815 at half past two.",
-      "locator": "Chapter 8 · Chapter 14",
+      "note": "Dantès recalls his arrest on 28 February 1815. The narrator dates confinement beside the Palais to 1 March at four. The recalled arrest gives no hour for the later boat trip to Château d’If.",
+      "locator": "Chapters 5, 8, 14, 21",
       "refs": [
+        6,
         9,
-        10
+        10,
+        26
       ],
       "readingOrder": 5,
       "readingSegment": "Vol. I · Marseille",
@@ -752,7 +761,7 @@
       "refs": [
         16
       ],
-      "readingOrder": 19,
+      "readingOrder": 16,
       "readingSegment": "Vol. I · Pont du Gard",
       "axisLabel": "Late 1816 · Wedding",
       "actors": [
@@ -766,9 +775,9 @@
       "name": "Auteuil Buried Infant (Triple Witness)",
       "t": 238,
       "tAlt": 244,
-      "altDate": "20 Sept (asylum) / 27 Sept 1817 (trial)",
+      "altDate": "20 Sept intake / 27 Sept 1817 birth testimony",
       "segment": "mc-prison",
-      "date": "Late Sept 1817 (disputed day)",
+      "date": "Late September · Bertuccio",
       "era": "mc-prison",
       "track": "mc-paris",
       "kind": "birth",
@@ -777,7 +786,7 @@
       "books": [
         "Part III · The Paris Reckoning & Departure (1838)"
       ],
-      "note": "Single birth preserved with all three incompatible witness dates: Bertuccio recalls stabbing Villefort and rescuing the buried newborn at 'end of September' (Ch. 44), Villefort's foundling register reads 20 September (Ch. 67), and Benedetto testifies 27 September 1817 at the Assizes (Ch. 110).",
+      "note": "Bertuccio recalls rescuing the buried infant in late September, a window that can include the 27th. Villefort reports a hospital intake on 20 September. At trial Benedetto gives his birth date as 27 September 1817. All three accounts concern one child.",
       "locator": "Chapter 44 · Chapter 67 · Chapter 110",
       "refs": [
         15,
@@ -786,7 +795,7 @@
       ],
       "readingOrder": 24,
       "readingSegment": "Vol. II · Auteuil Confession",
-      "axisLabel": "Sept 1817 · Auteuil",
+      "axisLabel": "Sept · Auteuil",
       "actors": [
         "villefort",
         "danglars"
@@ -813,7 +822,7 @@
         19,
         20
       ],
-      "readingOrder": 29,
+      "readingOrder": 30,
       "readingSegment": "Vol. IV · Paris Reckoning",
       "axisLabel": "c. 1822 · Yanina",
       "actors": [
@@ -851,7 +860,7 @@
     },
     {
       "id": "mc-faria-deduction",
-      "name": "Faria Deduces the Four Conspirators",
+      "name": "Faria Reconstructs the Plot",
       "t": 282,
       "segment": "mc-prison",
       "date": "Before Feb 1829",
@@ -900,7 +909,7 @@
         25,
         26
       ],
-      "readingOrder": 11,
+      "readingOrder": 12,
       "readingSegment": "Vol. I · Château d'If",
       "axisLabel": "28 Feb 1829 · Escape",
       "actors": [
@@ -929,7 +938,7 @@
         28,
         29
       ],
-      "readingOrder": 12,
+      "readingOrder": 13,
       "readingSegment": "Vol. I · Monte Cristo",
       "axisLabel": "Spring 1829 · Spada",
       "actors": [
@@ -954,7 +963,7 @@
       "refs": [
         30
       ],
-      "readingOrder": 13,
+      "readingOrder": 14,
       "readingSegment": "Vol. I · Return",
       "axisLabel": "May 1829 · Yacht",
       "actors": [
@@ -1012,7 +1021,7 @@
         33,
         34
       ],
-      "readingOrder": 16,
+      "readingOrder": 17,
       "readingSegment": "Vol. II · Marseille Rescue",
       "axisLabel": "1829 · Accusation",
       "actors": [
@@ -1039,7 +1048,7 @@
       "refs": [
         35
       ],
-      "readingOrder": 17,
+      "readingOrder": 18,
       "readingSegment": "Vol. II · Marseille Rescue",
       "axisLabel": "5 Sept 1829 · Morrel",
       "actors": [
@@ -1066,7 +1075,7 @@
         36,
         37
       ],
-      "readingOrder": 18,
+      "readingOrder": 19,
       "readingSegment": "Vol. II · Rome Carnival",
       "axisLabel": "Early 1838 · Sinbad",
       "actors": [
@@ -1109,7 +1118,7 @@
       "name": "Paris Breakfast Fixed (Date Inversion)",
       "t": 434,
       "tAlt": 416,
-      "altDate": "21 Feb printed before 23 Feb notice (Ch. 38)",
+      "altDate": "21 Feb · printed later in Ch. 38",
       "segment": "mc-rome-paris",
       "date": "21 Feb (printed) → 21 May 1838",
       "era": "mc-rome-paris",
@@ -1119,9 +1128,11 @@
       "books": [
         "Part II · Monte Cristo, Disguises & Rome (1829–1838)"
       ],
-      "note": "Chronology inversion preserved verbatim: following the 23 February execution notice (Ch. 35) and Albert's capture, Chapter 38 prints the farewell conversation at Hôtel de Londres as 21 February, fixing a Paris breakfast for 21 May at 10:30 a.m.",
-      "locator": "Chapter 38",
+      "note": "Chapter 35 gives a 23 February execution notice. The conversation printed later in Chapter 38 is dated 21 February and fixes a Paris breakfast on 21 May. The alternate marker follows the calendar.",
+      "locator": "Chapters 31, 35, 38",
       "refs": [
+        36,
+        39,
         42
       ],
       "readingOrder": 21,
@@ -1306,7 +1317,7 @@
         62,
         63
       ],
-      "readingOrder": 30,
+      "readingOrder": 28,
       "readingSegment": "Vol. IV · Paris Reckoning",
       "axisLabel": "Aug · Poisons",
       "actors": [
@@ -1447,13 +1458,17 @@
       "books": [
         "Part III · The Paris Reckoning & Departure (1838)"
       ],
-      "note": "Monte Cristo saves Valentine via a death-like soporific and draws Danglars's final five million in hospital charity funds. At Père-Lachaise he calls 5 September the ten-year anniversary of saving Morrel (1829), colliding with the 1838 Paris frame.",
-      "locator": "Chapter 100 · Chapter 101 · Chapter 102 · Chapter 104 · Chapter 105",
+      "note": "After Valentine’s funeral at Père-Lachaise, Monte Cristo interrupts Maximilien’s suicide attempt at Rue Meslay. He calls 5 September the tenth anniversary of saving Morrel. Counting from 1829 implies 1839, in tension with the 1838 frame.",
+      "locator": "Chapters 21, 29–31, 44, 100–102, 104–105",
       "refs": [
+        26,
+        34,
+        35,
+        36,
+        15,
         77,
         78,
         79,
-        80,
         81,
         82
       ],
@@ -1538,7 +1553,7 @@
       "books": [
         "Part III · The Paris Reckoning & Departure (1838)"
       ],
-      "note": "Fleeing bankruptcy to Rome, Danglars is abducted by Vampa into Albert's former cell, billed 100,000 francs per fowl until his stolen 5,000,000 charity funds are stripped for restitution, and forgiven by Edmond Dantès.",
+      "note": "Vampa demands a ransom and charges Danglars for meals in captivity. Edmond reports that five million francs have been restored anonymously to the hospitals. His pardon leaves Danglars 50,000 francs.",
       "locator": "Chapter 114 · Chapter 115 · Chapter 116",
       "refs": [
         89,
@@ -1567,7 +1582,7 @@
       "books": [
         "Part III · The Paris Reckoning & Departure (1838)"
       ],
-      "note": "On 5 October aboard Monte Cristo, Valentine is restored alive to Maximilien Morrel; Edmond deeds his island fortune to the lovers, sails east with Haydée, and leaves his farewell maxim: 'Wait and hope.'",
+      "note": "On the evening of 5 October, Valentine and Maximilien reunite on Monte Cristo. At dawn the next morning a white sail is visible. The exact departure time and heading of Edmond and Haydée remain open.",
       "locator": "Chapter 117",
       "refs": [
         92
@@ -1696,10 +1711,12 @@
         "Part II · Monte Cristo, Disguises & Rome (1829–1838)",
         "Part III · The Paris Reckoning & Departure (1838)"
       ],
-      "note": "On 5 September at Père-Lachaise, Monte Cristo tells Maximilien ten years have passed since he saved Pierre Morrel on 5 September 1829—an explicit date tension with the 1838 frame.",
-      "locator": "Chapter 30 · Chapter 105",
+      "note": "At Rue Meslay after the funeral, Monte Cristo recalls saving Morrel ten years earlier. Counting from 1829 puts the anniversary outside the 1838 frame.",
+      "locator": "Chapters 30–31, 44, 105",
       "refs": [
         35,
+        36,
+        15,
         82
       ]
     },
@@ -1827,7 +1844,7 @@
       {
         "id": "disputed-dumas-dates",
         "label": "Disputed Dates & Variant Testimony",
-        "note": "Shifts the four contradictory witness dates (Feb 28 vs Mar 1, Feb 23 vs 21, Sept 1817 triple witness, and 5 Sept ten-year anniversary) onto their variant markers.",
+        "note": "Compare arrest with confinement, the Roman calendar with printed order, the Auteuil accounts and the ten-year anniversary at Rue Meslay.",
         "projection": "story",
         "variantDate": true,
         "fitAxes": false

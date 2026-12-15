@@ -10,7 +10,7 @@
     "https://fadedpage.com/showbook.php?pid=20131222",
     "https://mappingmrsdalloway.com/"
   ],
-  "note": "Canon verified against Virginia Woolf's 1925 first edition (Hogarth Press): uniform 18 deg/hr Westminster clock contrasting mechanical time against interior duree.",
+  "note": "The Westminster dial advances 18 degrees per hour. Woolf gives the noon parallel explicitly. The opening, afternoon half-hour and party times are reconstructed.",
   "stops": [
     {
       "name": "Big Ben Westminster Chimes",
@@ -52,7 +52,7 @@
       "name": "Harley Street & Noon Simultaneity",
       "at": [618, 434],
       "major": true,
-      "note": "At exact noon (12:00 PM), Clarissa lays her torn green silk dress on her attic bed while Sir William Bradshaw sentences Septimus to forced seclusion."
+      "note": "At exact noon (12:00 PM), Clarissa lays her torn green silk dress on her attic bed as Septimus and Rezia walk down Harley Street."
     },
     {
       "name": "Septimus's Leap (6:00 PM)",
@@ -120,7 +120,7 @@
           "t1": 930,
           "color": "#c99b3b",
           "textColor": "#6e4c10",
-          "note": "Noon to 3:30 PM: Sir William Bradshaw decrees seclusion on Harley Street, Lady Bruton hosts lunch, and Richard Dalloway buys Clarissa red and white roses."
+          "note": "After noon, Sir William Bradshaw orders seclusion for Septimus, Lady Bruton hosts lunch, and Richard Dalloway buys Clarissa red and white roses."
         },
         {
           "id": "afternoon",
@@ -138,22 +138,22 @@
           "t1": 1620,
           "color": "#4f6d82",
           "textColor": "#233a47",
-          "note": "8:30 PM to 3:00 AM: Clarissa hosts her Westminster party, hears of the young man's suicide from the Bradshaws, experiences her midnight epiphany, and returns to her guests."
+          "note": "8:30 PM to 3:00 AM: Clarissa hosts her Westminster party, hears of the young man's suicide from the Bradshaws, withdraws to a small room, and returns to her guests."
         }
       ],
       "ticks": [
         { "id": "h10", "t": 600, "label": "10 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "10:00 AM · Westminster Morning", "note": "Clarissa steps out into the fresh June air to buy flowers herself; the hinges of the French windows plunge her 33 years back to Bourton." },
         { "id": "h11", "t": 660, "label": "11", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "11:00 AM · Big Ben Strikes Eleven", "note": "Peter Walsh visits Clarissa unexpectedly in Dean's Yard while she mends her green silk evening dress." },
         { "id": "c1130", "t": 690, "major": false, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "11:30 AM · Big Ben Half-Hour", "note": "Big Ben strikes half-past eleven as Peter leaves Clarissa's house and walks up Whitehall past marching boys at the Cenotaph." },
-        { "id": "c1132", "t": 692, "major": false, "chime": "secondary", "color": "#8f6517", "hitTitle": "11:32 AM · St. Margaret's Lag", "note": "St. Margaret's church bell glides in two minutes late like a hostess entering her drawing-room, evoking Clarissa's mortality." },
+        { "id": "c1132", "deg": -35, "major": false, "chime": "secondary", "color": "#8f6517", "hitTitle": "After 11:30 AM · St. Margaret's", "note": "St. Margaret's bell follows Big Ben like a hostess entering her drawing-room. The interval is unstated." },
         { "id": "c1145", "t": 705, "major": false, "chime": "quarter", "color": "#c6922c", "hitTitle": "11:45 AM · Quarter to Twelve", "note": "Regent's Park convergence: Peter wakes from his bench dream and walks past Septimus and Rezia." },
-        { "id": "h12", "t": 720, "label": "12 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "12:00 PM · Exact Noon Simultaneity", "note": "Twelve o'clock strikes simultaneously over Clarissa laying her green dress on her bed and Septimus entering Sir William Bradshaw's Harley Street consulting room." },
+        { "id": "h12", "t": 720, "label": "12 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "12:00 PM · Exact Noon Simultaneity", "note": "At the stroke of twelve, Clarissa lays her green dress on the bed as Septimus and Rezia walk down Harley Street." },
         { "id": "h13", "t": 780, "label": "1", "major": false },
         { "id": "c1330", "t": 810, "major": false, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "1:30 PM · Commercial Clocks", "note": "Clocks down Oxford Street shred and slice the June afternoon while Richard Dalloway and Hugh Whitbread dine with Lady Bruton." },
         { "id": "h14", "t": 840, "label": "2", "major": false },
         { "id": "h15", "t": 900, "label": "3 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "3:00 PM · Big Ben Strikes Three", "note": "Richard brings Clarissa red and white roses from an unnamed Bond Street florist; though unable to say 'I love you', she understands." },
-        { "id": "c1530", "t": 930, "major": false, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "3:30 PM · Half-Past Three", "note": "Clarissa watches the old lady in the room opposite as Elizabeth takes tea with Doris Kilman at the Army & Navy Stores." },
-        { "id": "c1532", "t": 932, "major": false, "chime": "secondary", "color": "#8f6517", "hitTitle": "3:32 PM · Rival Chime", "note": "Late bells chime across Westminster two minutes after Big Ben." },
+        { "id": "c1530", "t": 930, "major": false, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "~3:30 PM · Big Ben", "note": "Big Ben strikes the half hour as Clarissa watches the old lady opposite. The afternoon hour is estimated." },
+        { "id": "c1532", "t": 932, "major": false, "chime": "secondary", "color": "#8f6517", "hitTitle": "~3:32 PM · Second Clock", "note": "An unnamed clock strikes two minutes after Big Ben. The interval is explicit and the hour is estimated." },
         { "id": "h16", "t": 960, "label": "4", "major": false },
         { "id": "h17", "t": 1020, "label": "5", "major": false },
         { "id": "h18", "t": 1080, "label": "6 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "6:00 PM · Big Ben Strikes Six", "note": "As Dr. Holmes forces his way up Mrs. Filmer's Bloomsbury stairs, Septimus flings himself onto the area railings; his conscious track ends." },
@@ -162,7 +162,7 @@
         { "id": "h21", "t": 1260, "label": "9", "major": false },
         { "id": "h22", "t": 1320, "label": "10", "major": true, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "10:00 PM · Westminster Party Gathers", "note": "Guests assemble at Dean's Yard: Peter Walsh, Sally Seton (Lady Rosseter), Aunt Helena Parry, and the Prime Minister." },
         { "id": "h23", "t": 1380, "label": "11", "major": false },
-        { "id": "h24", "t": 1440, "label": "12 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "12:00 AM · Midnight Over Westminster", "note": "Midnight tolls after the Bradshaws deliver news of the young veteran's suicide; Clarissa retreats to the small empty room." },
+        { "id": "h24", "t": 1440, "label": "12 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "~12:00 AM · Party Clock", "note": "Clarissa hears a clock strike in the small room after the Bradshaws bring news of the suicide. Midnight is inferred." },
         { "id": "h25", "t": 1500, "label": "1", "major": false },
         { "id": "h26", "t": 1560, "label": "2", "major": false },
         { "id": "h27", "t": 1620, "label": "3 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "3:00 AM · Small Hours", "note": "The party winds down; Peter feels extraordinary terror and ecstasy as Clarissa enters the doorway: 'For there she was.'" }
@@ -300,16 +300,16 @@
       { "id": "p-1145", "track": "peter", "t": 705, "kind": "catalyst", "label": "Bench Dream & Near-Miss", "note": "11:45 AM: Wakes from his Solitary Traveller dream and mistakes the Smiths for quarreling lovers." },
       { "id": "sep-1145", "track": "septimus", "t": 705, "kind": "catalyst", "label": "Hallucinates Evans", "note": "11:45 AM: Sees dead officer Evans walking through Regent's Park behind the railings." },
       { "id": "rez-1145", "track": "rezia", "t": 705, "kind": "catalyst", "label": "Hears Singing Beggar", "note": "11:45 AM: Rezia pities the ancient beggar woman outside Regent's Park tube station." },
-      { "id": "c-1200", "track": "clarissa", "t": 720, "kind": "major", "label": "Green Dress on Attic Bed", "note": "12:00 PM: Clarissa retires to her narrow attic bed as Big Ben tolls twelve." },
-      { "id": "sep-1200", "track": "septimus", "t": 720, "kind": "major", "label": "Harley Street Decree", "note": "12:00 PM: Sir William Bradshaw diagnoses loss of proportion and orders seclusion in the country." },
-      { "id": "rez-1200", "track": "rezia", "t": 720, "kind": "minor", "label": "Rezia Protests Separation", "note": "12:00 PM: Rezia realizes Bradshaw offers no mercy, only authority." },
-      { "id": "soc-1200", "track": "society", "t": 720, "kind": "major", "label": "Bradshaw's Proportion", "note": "12:00 PM: Sir William Bradshaw worships the goddesses Proportion and Conversion on unnumbered Harley Street." },
+      { "id": "c-1200", "track": "clarissa", "t": 720, "kind": "major", "label": "Green Dress on Attic Bed", "note": "At noon Clarissa lays her green dress on the bed." },
+      { "id": "sep-1200", "track": "septimus", "t": 720, "kind": "major", "label": "Walking Down Harley Street", "note": "Septimus walks down Harley Street with Rezia as twelve strikes." },
+      { "id": "rez-1200", "track": "rezia", "t": 720, "kind": "minor", "label": "Rezia on Harley Street", "note": "Rezia walks with Septimus down Harley Street at noon, before the consultation." },
+      { "id": "soc-1200", "track": "society", "deg": -20, "kind": "major", "label": "Bradshaw's Proportion", "note": "After noon, Bradshaw diagnoses a loss of proportion and orders seclusion for Septimus. Rezia protests the separation. The consultation and the commentary on Proportion and Conversion follow the walk." },
       { "id": "re-1330", "track": "richard-elizabeth", "t": 810, "kind": "major", "label": "Richard at Bruton Lunch", "note": "1:30 PM: Richard Dalloway dines with Lady Bruton and Hugh Whitbread." },
       { "id": "soc-1330", "track": "society", "t": 810, "kind": "major", "label": "Lady Bruton's Letter", "note": "1:30 PM: Hugh helps Lady Bruton compose her emigration letter to The Times." },
       { "id": "re-1500", "track": "richard-elizabeth", "t": 900, "kind": "major", "label": "Red & White Roses", "note": "3:00 PM: Richard buys roses from an unnamed Bond Street florist to tell Clarissa he loves her." },
       { "id": "c-1500", "track": "clarissa", "t": 900, "kind": "major", "label": "Receives Richard's Roses", "note": "3:00 PM: Clarissa holds the roses and reflects on the privacy of marriage." },
-      { "id": "c-1530", "track": "clarissa", "t": 930, "kind": "minor", "label": "Watches Old Lady Opposite", "note": "3:30 PM: Clarissa meditates on the solitary dignity of the old woman in the facing window." },
-      { "id": "re-1530", "track": "richard-elizabeth", "t": 930, "kind": "minor", "label": "Elizabeth & Kilman Tea", "note": "3:30 PM: Elizabeth grows restless under Doris Kilman's possessive gloom." },
+      { "id": "c-1530", "track": "clarissa", "t": 930, "kind": "minor", "label": "Watches Old Lady Opposite", "note": "Around 3:30 PM, Clarissa meditates on the solitary dignity of the old woman in the facing window." },
+      { "id": "re-1530", "track": "richard-elizabeth", "t": 930, "kind": "minor", "label": "Elizabeth & Kilman Tea", "note": "Around 3:30 PM, Elizabeth grows restless under Doris Kilman's possessive gloom." },
       { "id": "re-1630", "track": "richard-elizabeth", "t": 990, "kind": "major", "label": "Strand & Fleet St. Omnibus", "note": "4:30 PM: Elizabeth rides atop an omnibus into the City, imagining a modern profession." },
       { "id": "sep-1730", "track": "septimus", "t": 1050, "kind": "major", "label": "Hat-Making Lucidity", "note": "5:30 PM: Septimus laughs tenderly while designing Mrs. Peters's hat with Rezia." },
       { "id": "rez-1730", "track": "rezia", "t": 1050, "kind": "major", "label": "Trims Hat with Septimus", "note": "5:30 PM: Rezia feels her husband has returned to her moments before Holmes arrives." },
@@ -458,7 +458,7 @@
         "doubleLine": true,
         "angleBow": 3.4,
         "title": "Exact Noon Mirror (12:00 PM)",
-        "note": "At exact noon, Clarissa spreads her green silk dress upon her bed in Dean's Yard at the very moment Septimus enters Bradshaw's Harley Street room."
+        "note": "At exact noon, Clarissa spreads her green silk dress upon her bed in Dean's Yard as Septimus and Rezia walk down Harley Street."
       }
     ],
     "callouts": [
@@ -467,10 +467,10 @@
       { "t": 660, "side": "right", "yHint": 224, "xMin": 666, "time": "11:00 AM", "title": "Big Ben XI · Peter Visits", "sub": "Green silk dress · pocketknife & tears", "color": "#9a5d18" },
       { "t": 690, "side": "right", "yHint": 280, "xMin": 696, "time": "11:30 AM", "title": "Big Ben & St. Margaret's", "sub": "Peter departs · boys at the Cenotaph", "color": "#8f6517" },
       { "t": 705, "side": "right", "yHint": 334, "xMin": 710, "time": "11:45 AM", "title": "Regent's Park · Catalyst 3", "sub": "Peter passes Smiths · beggar's song", "color": "#2b5c86" },
-      { "t": 720, "side": "right", "yHint": 392, "xMin": 722, "time": "12:00 PM", "title": "Harley St. & Green Dress", "sub": "Bradshaw's decree · Clarissa's bed", "color": "#6e2e4a" },
+      { "t": 720, "side": "right", "yHint": 392, "xMin": 722, "time": "12:00 PM", "title": "Harley St. & Green Dress", "sub": "The couple’s walk · Clarissa’s bed", "color": "#6e2e4a" },
       { "t": 810, "side": "right", "yHint": 504, "xMin": 738, "time": "1:30 PM", "title": "Lady Bruton's Lunch", "sub": "Richard & Hugh · Times letter", "color": "#3c4b5c" },
       { "t": 900, "side": "right", "yHint": 612, "xMin": 724, "time": "3:00 PM", "title": "Big Ben III · Red Roses", "sub": "Bond St. florist · silent love", "color": "#215a5f" },
-      { "t": 930, "side": "right", "yHint": 670, "xMin": 704, "time": "3:30 PM", "title": "St. Margaret's · Old Lady", "sub": "Window opposite · Kilman tea", "color": "#8f6517" },
+      { "t": 930, "side": "right", "yHint": 670, "xMin": 704, "time": "~3:30 PM", "title": "The Window Opposite", "sub": "Big Ben · unnamed clock two minutes later", "color": "#8f6517" },
       { "t": 990, "side": "right", "yHint": 732, "xMin": 656, "time": "4:30 PM", "title": "Strand & Fleet St. Omnibus", "sub": "Elizabeth imagines a modern career", "color": "#215a5f" },
       { "t": 1050, "side": "right", "yHint": 792, "xMin": 594, "time": "5:30 PM", "title": "Rezia's Hat · Final Lucidity", "sub": "Brief Bloomsbury calm before Holmes", "color": "#8f3f48" },
       { "t": 1080, "side": "bottom-right", "yHint": 856, "dx": 22, "cardW": 218, "time": "6:00 PM", "title": "Septimus's Leap (Ceases)", "sub": "Dr. Holmes enters · Bloomsbury railings", "color": "#6e2e4a" },
@@ -541,25 +541,25 @@
         "rows": [
           {
             "motif": "Cymbeline Dirge",
-            "meta": "10:00 · 17:30 · 00:30",
-            "clarissa": "Reads “Fear no more the heat o’ the sun” in Hatchards’ window; echoes it at midnight.",
+            "meta": "~10:00 · 17:30 · ~00:30",
+            "clarissa": "Reads “Fear no more the heat o’ the sun” in Hatchards’ window and echoes it at the party.",
             "septimus": "Recalls the same dirge in Bloomsbury sunlight minutes before Dr. Holmes ascends."
           },
           {
             "motif": "Noon Simultaneity",
             "meta": "12:00 PM Exact",
             "clarissa": "Lays her torn green silk dress on the narrow attic bed as Big Ben tolls twelve.",
-            "septimus": "Enters Sir William Bradshaw’s Harley Street room; sentenced to forced seclusion."
+            "septimus": "Walks down Harley Street with Rezia before the consultation."
           },
           {
             "motif": "Proportion & Soul",
-            "meta": "12:00 / 00:30",
+            "meta": "After noon / ~00:30",
             "clarissa": "Intuitively dreads Bradshaw as “obscurely evil” — forcing the privacy of the soul.",
             "septimus": "Crushed by Bradshaw’s Proportion & Conversion and Dr. Holmes’s bluff coercion."
           },
           {
             "motif": "Plunge & Epiphany",
-            "meta": "18:00 / 00:30",
+            "meta": "18:00 / ~00:30",
             "clarissa": "Feels his leap in her own body, affirms life, and rejoins her guests (“there she was”).",
             "septimus": "Flings himself onto Mrs. Filmer’s railings (“I’ll give it you!”) to keep his soul whole."
           }
@@ -575,7 +575,7 @@
       "colophon": "WOOLF (1925) · HARLEY ST. UNNUMBERED · BOND ST. FLORIST · PHONE DELAY",
       "encodings": [
         { "glyph": "chime", "color": "#c6922c", "label": "Big Ben Major Chime", "sub": "Brass pip + leaden-circle meridian" },
-        { "glyph": "secondary-chime", "color": "#8f6517", "label": "St. Margaret’s Chime", "sub": "Hollow brass lag (+2 min hostess)" },
+        { "glyph": "secondary-chime", "color": "#8f6517", "label": "Secondary Chimes", "sub": "St. Margaret’s or an unnamed clock" },
         { "glyph": "bridge", "color": "#2b5c86", "label": "Focalization Baton-Pass", "sub": "Radial cobalt bridge + badge 1–5" },
         { "glyph": "chord", "color": "#6e2e4a", "secondaryColor": "#c6922c", "label": "Unmet-Double Resonance", "sub": "Interior plum & gilded brass chord" },
         { "glyph": "tunnel", "color": "#3d6e62", "secondaryColor": "#6e2e4a", "label": "Bourton & WWI Tunnels", "sub": "Sage (1890) & plum (1918) chords" },
@@ -643,7 +643,7 @@
           "value": 720,
           "id": "h12",
           "label": "12:00 PM · Exact Noon Simultaneity",
-          "detail": "Noon Double chord: Clarissa's attic dress vs Bradshaw's Harley St decree"
+          "detail": "Clarissa lays down her dress as Septimus and Rezia walk down Harley Street"
         },
         {
           "value": 810,
@@ -660,8 +660,8 @@
         {
           "value": 930,
           "id": "c-1530",
-          "label": "3:30 PM · Old Lady Opposite",
-          "detail": "St. Margaret's echoes; Clarissa watches her neighbor across the street"
+          "label": "~3:30 PM · Old Lady Opposite",
+          "detail": "Clarissa watches her neighbor. An unnamed clock follows Big Ben by two minutes."
         },
         {
           "value": 1050,
@@ -764,7 +764,7 @@
       {
         "id": "exact-noon-double",
         "label": "12:00 PM · Exact Noon Simultaneity",
-        "note": "Fires the Noon Double chord as Clarissa lays her green dress on the attic bed while Sir William Bradshaw decrees seclusion on Harley Street.",
+        "note": "Fires the Noon Double chord as Clarissa lays her green dress on the attic bed while Septimus and Rezia walk down Harley Street.",
         "step": 720
       },
       {
@@ -776,7 +776,7 @@
       {
         "id": "clarissa-septimus-doubles",
         "label": "Clarissa & Septimus · Unmet Doubles",
-        "note": "Solos Clarissa and Septimus's concentric tracks to expose Woolf's double-mirror geometry across noon and midnight.",
+        "note": "Solos Clarissa and Septimus's concentric tracks to expose Woolf's double-mirror geometry across noon and the party.",
         "mode": "doubles"
       },
       {

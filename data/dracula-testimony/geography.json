@@ -19,9 +19,11 @@
     "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25",
     "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap26",
     "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap27",
-    "https://www.w3.org/TR/prov-o/"
+    "https://www.w3.org/TR/prov-o/",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap11",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12"
   ],
-  "note": "Traces Dracula’s epistolary evidence across six material media carriers using PROV-O separation of proposition, physical carrier, activity, and witness access: keeping Seward’s wax recording separate from Mina’s hearing and typed derivation, preserving coerced post-dated letters and carried-only custody without forging read edges, and exposing the Varna–Galatz telegram lag and Jonathan’s seven-years-later archive audit.",
+  "note": "Separate records trace custody and reading, Jonathan’s journal and its typescript, and the later composite archive. The Galatz wire reaches Varna on 28 October. The final steps revisit the documented 22-hour delay in Van Helsing’s September warning and the separate sources of the Whitby report.",
   "stops": [
     {
       "name": "Jonathan's Shorthand Journal",
@@ -30,7 +32,7 @@
         244
       ],
       "major": true,
-      "note": "Pitman shorthand notebook kept at Castle Dracula (May–June), sealed unread at Buda-Pesth (24 Aug), and transcribed at Exeter (25 Sept)."
+      "note": "Jonathan’s shorthand notebook, sealed 24 August, read by Mina on 23 September and delivered in typescript on the 25th."
     },
     {
       "name": "Dr. Seward's Phonograph Cylinders",
@@ -55,16 +57,16 @@
         224,
         328
       ],
-      "note": "6 July – 4 August captain’s log carried in a bottle on the wrecked schooner and embedded inside the 8 August Whitby Dailygraph clipping."
+      "note": "The captain’s 18 July account looks back to the 6 July loading. A separate bottled addendum accompanies the log in the 9 August Whitby digest."
     },
     {
-      "name": "Lloyd's Shipping Telegrams",
+      "name": "Galatz Telegram",
       "at": [
         224,
         356
       ],
       "major": true,
-      "note": "Telegraph manifests naming Varna as destination while the Czarina Catherine lands at Galatz on 28 October before the late cable arrives."
+      "note": "Rufus Smith wires Lord Godalming in Varna on 28 October. The hour given concerns the ship’s arrival at Galatz."
     },
     {
       "name": "Mina's Manifold Typescript",
@@ -109,15 +111,15 @@
         520
       ],
       "major": true,
-      "note": "Reads Jonathan’s typed journal and Mina’s dossier, leads the council, and coordinates shipping wires across Varna and Galatz."
+      "note": "Reads Jonathan’s typed journal on 25 September and helps direct the pursuit."
     },
     {
-      "name": "Varna Watch",
+      "name": "Lord Godalming",
       "at": [
         710,
         520
       ],
-      "note": "Pursuit committee waiting in Varna while the Czarina Catherine slips into Galatz—illustrating delayed and inferred telegraph receipt."
+      "note": "Receives the Galatz telegram at Varna on 28 October. No hour of receipt is given."
     },
     {
       "name": "Post & Cargo Carriers",
@@ -125,7 +127,63 @@
         950,
         520
       ],
-      "note": "Physical carriers of coerced post-dated letters, the Demeter bottle log, and fifty earth-boxes—custody without any attested read edge."
+      "note": "Custody of letters, the logbook, the bottled addendum or freight provides no evidence of reading."
+    },
+    {
+      "name": "Rufus Smith",
+      "at": [
+        1070,
+        520
+      ],
+      "note": "Sends the 28 October telegram from London."
+    },
+    {
+      "name": "Post-Dated Letters",
+      "at": [
+        224,
+        412
+      ],
+      "note": "The coerced departure letters bear the dates 12 June, 19 June and 29 June. Their account of departure is unreliable."
+    },
+    {
+      "name": "Jonathan’s Typescript",
+      "at": [
+        224,
+        440
+      ],
+      "note": "Mina announces her plan on 24 September. Van Helsing has read the copy by 6 p.m. on the 25th."
+    },
+    {
+      "name": "Bottled Addendum",
+      "at": [
+        224,
+        468
+      ],
+      "note": "The bottle holds the captain’s addendum. The logbook survives separately."
+    },
+    {
+      "name": "Whitby Digest",
+      "at": [
+        224,
+        496
+      ],
+      "note": "A translated digest of the log and addendum appears in the 9 August follow-up within the 8 August cutting."
+    },
+    {
+      "name": "Dardanelles Wire",
+      "at": [
+        224,
+        524
+      ],
+      "note": "The earlier telegram reports passage through the Dardanelles."
+    },
+    {
+      "name": "Carfax Warning",
+      "at": [
+        224,
+        552
+      ],
+      "note": "The misaddressed Antwerp warning to Seward goes via Sussex and arrives 22 hours late."
     }
   ],
   "spec": {
@@ -158,7 +216,7 @@
         "id": "prop:maritime-cargo",
         "key": "maritime-cargo",
         "label": "Demeter Log & Czarina Course",
-        "summary": "Ship logs and Lloyd’s wires tracking Dracula’s two sea voyages and the Varna-vs-Galatz diversion (Ch. 7, 24–26).",
+        "summary": "The captain’s log and bottled addendum, Lloyd’s inquiry and the separate Dardanelles and Galatz telegrams.",
         "locator": "Chapters 7, 24–26",
         "evidence": "primary"
       },
@@ -175,12 +233,12 @@
       {
         "id": "shorthand",
         "label": "Jonathan's Shorthand Journal",
-        "medium": "Pitman shorthand",
+        "medium": "shorthand",
         "contentKey": "castle-captivity",
-        "locator": "Ch. 1–4, 9, 14 · sealed 24 Aug, typed 25 Sept",
+        "locator": "Ch. 1–4, 9, 14 · sealed 24 Aug, read 23 Sept",
         "evidence": "primary",
         "color": "#1f5a7a",
-        "note": "Unreadable to Count Dracula; remains sealed in wax by Mina for a month after Buda-Pesth before Exeter transcription."
+        "note": "Jonathan’s shorthand notebook, sealed 24 August, read by Mina on 23 September and delivered in typescript on the 25th."
       },
       {
         "id": "phonograph",
@@ -205,22 +263,22 @@
       {
         "id": "demeter-log",
         "label": "Demeter Ship's Log",
-        "medium": "log & clipping",
+        "medium": "ship’s logbook",
         "contentKey": "maritime-cargo",
-        "locator": "Ch. 7 · 6 July log inside 8 Aug Dailygraph",
+        "locator": "Ch. 7 · 18 July retrospective log",
         "evidence": "primary",
         "color": "#7c4d1a",
-        "note": "Older 6 July – 4 August Varna voyage log translated and printed retroactively inside the Whitby newspaper report."
+        "note": "The captain’s 18 July account looks back to the 6 July loading. A separate bottled addendum accompanies the log in the 9 August Whitby digest."
       },
       {
         "id": "lloyds-wires",
-        "label": "Lloyd's Shipping Telegrams",
+        "label": "Galatz Telegram",
         "medium": "shipping cables",
         "contentKey": "maritime-cargo",
-        "locator": "Ch. 24–26 · Varna clearance vs 28 Oct Galatz",
+        "locator": "Ch. 25 · London to Varna, 28 Oct",
         "evidence": "primary",
         "color": "#9c2f24",
-        "note": "Separates announced clearance (Varna) from actual arrival (Galatz) and delayed telegraph receipt (30 Oct)."
+        "note": "The Chapter 24 Lloyd’s inquiry establishes the declared destination of Varna. Smith reports the actual arrival at Galatz on 28 October."
       },
       {
         "id": "typescript",
@@ -232,6 +290,62 @@
         "evidence": "primary",
         "color": "#3a5f6b",
         "note": "Derived textual copy making dates portable and searchable across the committee while stripping vocal tone and original autographs."
+      },
+      {
+        "id": "postdated-letters",
+        "label": "Post-Dated Letters",
+        "medium": "three letters",
+        "contentKey": "castle-captivity",
+        "locator": "Ch. 4 · 19 May",
+        "evidence": "primary",
+        "note": "The coerced departure letters bear the dates 12 June, 19 June and 29 June. Their account of departure is unreliable."
+      },
+      {
+        "id": "jonathan-typescript",
+        "label": "Jonathan’s Typescript",
+        "medium": "typed journal",
+        "contentKey": "castle-captivity",
+        "locator": "Ch. 14 · 24–25 Sept",
+        "evidence": "primary",
+        "note": "Mina announces her plan on 24 September. Van Helsing has read the copy by 6 p.m. on the 25th.",
+        "derivedFrom": "shorthand"
+      },
+      {
+        "id": "demeter-addendum",
+        "label": "Bottled Addendum",
+        "medium": "paper in bottle",
+        "contentKey": "maritime-cargo",
+        "locator": "Ch. 7 · Whitby, 9 Aug",
+        "evidence": "primary",
+        "note": "The bottle holds the captain’s addendum. The logbook survives separately."
+      },
+      {
+        "id": "demeter-digest",
+        "label": "Whitby Digest",
+        "medium": "translated report",
+        "contentKey": "maritime-cargo",
+        "locator": "Ch. 7 · Whitby, 9 Aug",
+        "evidence": "primary",
+        "note": "A translated digest of the log and addendum appears in the 9 August follow-up within the 8 August cutting.",
+        "derivedFrom": "demeter-log"
+      },
+      {
+        "id": "lloyds-dardanelles",
+        "label": "Dardanelles Wire",
+        "medium": "shipping cable",
+        "contentKey": "maritime-cargo",
+        "locator": "Ch. 25 · 24 Oct",
+        "evidence": "primary",
+        "note": "The earlier telegram reports passage through the Dardanelles."
+      },
+      {
+        "id": "carfax-warning",
+        "label": "Carfax Warning",
+        "medium": "telegram",
+        "contentKey": "seward-lucy-case",
+        "locator": "Ch. 11–12 · 17–18 Sept",
+        "evidence": "primary",
+        "note": "The misaddressed Antwerp warning to Seward goes via Sussex and arrives 22 hours late."
       }
     ],
     "witnesses": [
@@ -245,7 +359,7 @@
         "id": "w:jonathan-harker",
         "name": "Jonathan Harker",
         "role": "Primary Diarist",
-        "note": "Composes the Pitman shorthand journal, writes coerced post-dated letters on 19 May, and audits the archive seven years later."
+        "note": "Composes the shorthand journal, writes coerced post-dated letters on 19 May, and audits the archive seven years later."
       },
       {
         "id": "w:dr-seward",
@@ -257,13 +371,13 @@
         "id": "w:van-helsing",
         "name": "Van Helsing",
         "role": "Investigator & Lead",
-        "note": "Verifies Jonathan’s typed journal, briefs the 30 Sept council, and dispatches shipping cables."
+        "note": "Reads Jonathan’s typescript and briefs the council. His Antwerp warning to Seward goes astray."
       },
       {
         "id": "w:varna-watch",
-        "name": "Varna Watch",
-        "role": "Delayed Recipients",
-        "note": "Pursuers waiting in Varna under the announced destination; Galatz telegram arrives after Dracula’s box has already landed."
+        "name": "Lord Godalming",
+        "role": "Recipient at Varna",
+        "note": "Receives the Galatz telegram at Varna on 28 October. No hour of receipt is given."
       },
       {
         "id": "w:lucy-westenra",
@@ -276,6 +390,12 @@
         "name": "Cargo Carriers",
         "role": "Physical Custody Only",
         "note": "Dead Demeter captain, shipping clerks, and postal carriers move documents and cargo without any attested read edge."
+      },
+      {
+        "id": "w:rufus-smith",
+        "name": "Rufus Smith",
+        "role": "London correspondent",
+        "note": "Reports the Galatz arrival on 28 October."
       }
     ],
     "actions": [
@@ -285,7 +405,7 @@
         "actor": "Jonathan Harker",
         "kind": "compose",
         "carrier": "shorthand",
-        "claim": "Records Castle Dracula captivity and fifty earth-boxes in Pitman shorthand.",
+        "claim": "Records Castle Dracula captivity and fifty earth-boxes in shorthand.",
         "locator": "Ch. 1–4 · 3 May – 30 June",
         "evidence": "primary",
         "refs": [
@@ -299,12 +419,12 @@
         "actor": "Lucy Westenra",
         "kind": "compose",
         "carrier": "lucy-papers",
-        "claim": "Writes letters to Mina and keeps a diary at Whitby and Hillingham.",
-        "locator": "Ch. 5–12 · May – Sept",
+        "claim": "Lucy writes to Mina in May. After their separation she follows Mina’s example and starts a diary at Hillingham.",
+        "locator": "Ch. 5, 9 · May letters and Hillingham diary",
         "evidence": "primary",
         "refs": [
           2,
-          4
+          5
         ]
       },
       {
@@ -313,11 +433,11 @@
         "actor": "Jonathan Harker",
         "recipient": "Cargo Carriers",
         "kind": "forged",
-        "carrier": "shorthand",
+        "carrier": "postdated-letters",
         "transmission": "forged",
-        "claim": "Coerced by Dracula into writing three post-dated June departure letters.",
-        "locator": "Ch. 4 · 19 May entry",
-        "evidence": "disputed",
+        "claim": "Dracula coerces Harker on 19 May to write letters feigning safe departure.",
+        "locator": "Ch. 4 · 19 May → 12 June, 19 June, 29 June",
+        "evidence": "primary",
         "refs": [
           1
         ]
@@ -329,8 +449,8 @@
         "kind": "carry",
         "carrier": "demeter-log",
         "transmission": "dispatch",
-        "claim": "Dead captain’s bottle carries 6 July Varna log to 8 Aug Dailygraph print.",
-        "locator": "Ch. 7 · 6 July → 8 Aug",
+        "claim": "The Demeter carries the separate logbook to Whitby. The 18 July entry looks back to 6 July.",
+        "locator": "Ch. 7 · 18 July log → 9 Aug digest",
         "evidence": "primary",
         "refs": [
           3
@@ -356,9 +476,9 @@
         "actor": "Mina Harker",
         "kind": "transcribe",
         "carrier": "shorthand",
-        "output": "typescript",
-        "claim": "Unseals Buda-Pesth notebook (24 Aug) and types Jonathan’s shorthand.",
-        "locator": "Ch. 9, 14 · 24 Aug → 25 Sept",
+        "output": "jonathan-typescript",
+        "claim": "Mina seals the journal on 24 August, reads it on 23 September, plans to type it on the 24th and delivers the typescript on the 25th.",
+        "locator": "Ch. 9, 14 · 24 Aug, 23–25 Sept",
         "evidence": "primary",
         "refs": [
           5,
@@ -370,13 +490,12 @@
         "order": 7,
         "actor": "Van Helsing",
         "kind": "read",
-        "carrier": "typescript",
-        "claim": "Verifies Jonathan’s typed journal at Exeter and briefs the 30 Sept council.",
-        "locator": "Ch. 14, 18 · 25–30 Sept",
+        "carrier": "jonathan-typescript",
+        "claim": "Van Helsing confirms by 6 p.m. that he has read Jonathan’s typed journal.",
+        "locator": "Ch. 14 · 25 Sept, Exeter",
         "evidence": "primary",
         "refs": [
-          6,
-          8
+          6
         ]
       },
       {
@@ -424,32 +543,88 @@
       {
         "id": "act-lloyds-dispatch",
         "order": 11,
-        "actor": "Van Helsing",
-        "recipient": "Varna Watch",
+        "actor": "Rufus Smith",
+        "recipient": "Lord Godalming",
         "kind": "dispatch",
         "carrier": "lloyds-wires",
-        "transmission": "delayed",
-        "claim": "Lloyd’s wire names Varna as destination while Dracula diverts to Galatz.",
-        "locator": "Ch. 24–25 · Oct",
+        "claim": "The London telegram reports that the Czarina Catherine entered Galatz at one.",
+        "locator": "Ch. 25 · 28 Oct, London to Varna",
         "evidence": "primary",
         "refs": [
-          9,
           10
         ]
       },
       {
         "id": "act-varna-receive",
         "order": 12,
-        "actor": "Varna Watch",
+        "actor": "Lord Godalming",
         "kind": "receive",
         "carrier": "lloyds-wires",
-        "transmission": "delayed",
-        "claim": "Galatz landfall telegram arrives late at Varna after the box is ashore.",
-        "locator": "Ch. 25–26 · 28 → 30 Oct",
-        "evidence": "inferred",
+        "claim": "Seward records the Varna response on 28 October. The hour of receipt is unknown. The train and Galatz inquiry follow on 29 and 30 October.",
+        "locator": "Ch. 25–26 · 28 Oct, Varna",
+        "evidence": "primary",
         "refs": [
           10,
           11
+        ]
+      },
+      {
+        "id": "act-carfax-dispatch",
+        "order": 13,
+        "actor": "Van Helsing",
+        "kind": "dispatch",
+        "carrier": "carfax-warning",
+        "transmission": "delayed",
+        "claim": "Van Helsing sends a warning from Antwerp to Seward.",
+        "locator": "Ch. 11–12 · 17 Sept, Antwerp",
+        "evidence": "primary",
+        "refs": [
+          14,
+          15
+        ],
+        "recipient": "Dr. Seward"
+      },
+      {
+        "id": "act-carfax-receive",
+        "order": 14,
+        "actor": "Dr. Seward",
+        "kind": "receive",
+        "carrier": "carfax-warning",
+        "transmission": "delayed",
+        "claim": "The warning arrives 22 hours late after misrouting via Sussex.",
+        "locator": "Ch. 11–12 · 18 Sept, Seward",
+        "evidence": "primary",
+        "refs": [
+          14,
+          15
+        ]
+      },
+      {
+        "id": "act-digest-demeter-log",
+        "order": 15,
+        "actor": "Whitby correspondent",
+        "kind": "report",
+        "carrier": "demeter-log",
+        "output": "demeter-digest",
+        "claim": "The translated report incorporates the ship’s log.",
+        "locator": "Ch. 7 · 9 Aug, Whitby",
+        "evidence": "primary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "act-digest-demeter-addendum",
+        "order": 16,
+        "actor": "Whitby correspondent",
+        "kind": "report",
+        "carrier": "demeter-addendum",
+        "output": "demeter-digest",
+        "claim": "The digest also includes the separate addendum from the bottle.",
+        "locator": "Ch. 7 · 9 Aug, Whitby",
+        "evidence": "primary",
+        "refs": [
+          3
         ]
       }
     ],
@@ -467,19 +642,19 @@
         "id": "attr-coerced-postdate",
         "label": "Coerced Letters (19 May)",
         "speaker": "Ch. 4 · Forged Provenance",
-        "carrier": "shorthand",
+        "carrier": "postdated-letters",
         "status": "disputed",
         "locator": "Chapter 4 · 19 May entry",
-        "note": "June-dated letters coerced on 19 May feign safe departure."
+        "note": "Coercion is attested. The departure story in the three letters is unreliable."
       },
       {
         "id": "attr-varna-galatz-lag",
-        "label": "Varna Wire vs Galatz Landfall",
-        "speaker": "Ch. 24–26 · Telegraph Gap",
+        "label": "Galatz Arrival & Varna Receipt",
+        "speaker": "Ch. 25 · Seward",
         "carrier": "lloyds-wires",
-        "status": "inferred",
-        "locator": "Chapters 24–26 · 28 → 30 Oct",
-        "note": "Varna wire holds pursuers while ship docks at Galatz."
+        "status": "primary",
+        "locator": "Chapter 25 · 28 Oct",
+        "note": "The reported port entry at one gives no hour for receipt or the handoff to Skinsky."
       },
       {
         "id": "attr-final-note-audit",
@@ -516,11 +691,11 @@
       "kind": "stage",
       "label": "Disclosure Step",
       "min": 0,
-      "max": 11,
+      "max": 15,
       "step": 1,
       "playable": true,
       "nullable": true,
-      "nullLabel": "All 12 Steps",
+      "nullLabel": "All 16 Steps",
       "stops": [
         {
           "value": 0,
@@ -532,19 +707,19 @@
           "value": 1,
           "id": "act-lucy-compose",
           "label": "#2 · Lucy Westenra (compose)",
-          "detail": "Ch. 5–12 · May – Sept · primary"
+          "detail": "Ch. 5, 9 · May letters and Hillingham diary · primary"
         },
         {
           "value": 2,
           "id": "act-forged-letters",
           "label": "#3 · Jonathan Harker (forged)",
-          "detail": "Ch. 4 · 19 May entry · disputed"
+          "detail": "Ch. 4 · 19 May → 12 June, 19 June, 29 June · primary"
         },
         {
           "value": 3,
           "id": "act-demeter-carry",
           "label": "#4 · Cargo Carriers (carry)",
-          "detail": "Ch. 7 · 6 July → 8 Aug · primary"
+          "detail": "Ch. 7 · 18 July log → 9 Aug digest · primary"
         },
         {
           "value": 4,
@@ -556,13 +731,13 @@
           "value": 5,
           "id": "act-mina-unseal",
           "label": "#6 · Mina Harker (transcribe)",
-          "detail": "Ch. 9, 14 · 24 Aug → 25 Sept · primary"
+          "detail": "Ch. 9, 14 · 24 Aug, 23–25 Sept · primary"
         },
         {
           "value": 6,
           "id": "act-vh-read",
           "label": "#7 · Van Helsing (read)",
-          "detail": "Ch. 14, 18 · 25–30 Sept · primary"
+          "detail": "Ch. 14 · 25 Sept, Exeter · primary"
         },
         {
           "value": 7,
@@ -585,14 +760,38 @@
         {
           "value": 10,
           "id": "act-lloyds-dispatch",
-          "label": "#11 · Van Helsing (dispatch)",
-          "detail": "Ch. 24–25 · Oct · primary"
+          "label": "#11 · Rufus Smith (dispatch)",
+          "detail": "Ch. 25 · 28 Oct, London to Varna · primary"
         },
         {
           "value": 11,
           "id": "act-varna-receive",
-          "label": "#12 · Varna Watch (receive)",
-          "detail": "Ch. 25–26 · 28 → 30 Oct · inferred"
+          "label": "#12 · Lord Godalming (receive)",
+          "detail": "Ch. 25–26 · 28 Oct, Varna · primary"
+        },
+        {
+          "value": 12,
+          "id": "act-carfax-dispatch",
+          "label": "#13 · Van Helsing (dispatch)",
+          "detail": "Ch. 11–12 · 17 Sept, Antwerp · primary"
+        },
+        {
+          "value": 13,
+          "id": "act-carfax-receive",
+          "label": "#14 · Dr. Seward (receive)",
+          "detail": "Ch. 11–12 · 18 Sept, Seward · primary"
+        },
+        {
+          "value": 14,
+          "id": "act-digest-demeter-log",
+          "label": "#15 · Whitby correspondent (report)",
+          "detail": "Ch. 7 · 9 Aug, Whitby · primary"
+        },
+        {
+          "value": 15,
+          "id": "act-digest-demeter-addendum",
+          "label": "#16 · Whitby correspondent (report)",
+          "detail": "Ch. 7 · 9 Aug, Whitby · primary"
         }
       ]
     },
@@ -624,7 +823,7 @@
       },
       {
         "id": "lloyds-wires",
-        "label": "Lloyd's Telegrams",
+        "label": "Galatz Telegram",
         "group": "carrier"
       },
       {
@@ -639,7 +838,42 @@
       },
       {
         "id": "w:varna-watch",
-        "label": "Varna Watch (Delayed)",
+        "label": "Lord Godalming at Varna",
+        "group": "witness"
+      },
+      {
+        "id": "postdated-letters",
+        "label": "Post-Dated Letters",
+        "group": "carrier"
+      },
+      {
+        "id": "jonathan-typescript",
+        "label": "Jonathan’s Typescript",
+        "group": "carrier"
+      },
+      {
+        "id": "demeter-addendum",
+        "label": "Bottled Addendum",
+        "group": "carrier"
+      },
+      {
+        "id": "demeter-digest",
+        "label": "Whitby Digest",
+        "group": "carrier"
+      },
+      {
+        "id": "lloyds-dardanelles",
+        "label": "Dardanelles Wire",
+        "group": "carrier"
+      },
+      {
+        "id": "carfax-warning",
+        "label": "Carfax Warning",
+        "group": "carrier"
+      },
+      {
+        "id": "w:rufus-smith",
+        "label": "Rufus Smith",
         "group": "witness"
       }
     ],
@@ -648,13 +882,13 @@
       {
         "id": "dr-attested-access",
         "label": "Attested Firsthand Access Only",
-        "note": "Filters to directly attested composing, hearing, reading, and transcribing—dimming coerced post-dated letters, carried-only custody, and delayed shipping wires.",
+        "note": "Filters to directly attested composing, hearing, reading, and transcribing—dimming coerced post-dated letters, carried-only custody, and the misrouted Carfax warning.",
         "mode": "firsthand-only"
       },
       {
         "id": "dr-gaps-and-coercion",
-        "label": "Coerced Letters & Delayed Wires",
-        "note": "Spotlights epistemic fractures: Dracula’s coerced 19 May post-dated letters, carried-only Demeter bottle custody, and the Varna–Galatz telegraph lag.",
+        "label": "Coerced Letters & Delayed Warning",
+        "note": "Highlights the coerced postdates and the Antwerp warning delivered 22 hours late after a detour via Sussex.",
         "mode": "disputed-highlight"
       },
       {
@@ -667,13 +901,13 @@
       {
         "id": "dr-shorthand-provenance",
         "label": "Jonathan’s Shorthand Provenance",
-        "note": "Follows Jonathan’s Pitman shorthand notebook from Castle Dracula captivity and coerced letters through Buda-Pesth sealing to Mina’s 25 Sept transcription.",
+        "note": "Follow Jonathan’s shorthand from the 24 August seal to Mina’s 23 September reading, 24 September plan and 25 September handoff.",
         "focusId": "shorthand"
       },
       {
         "id": "dr-late-galatz-wire",
-        "label": "Step 12 · Late Galatz Telegram",
-        "note": "Scrubs the disclosure cursor to Step 12 and isolates Lloyd’s Shipping Telegrams, exposing why pursuers wait at Varna while the ship docks at Galatz.",
+        "label": "Step 12 · Galatz wire",
+        "note": "Rufus Smith reports the Galatz arrival to Lord Godalming at Varna. Dispatch and receipt both fall on 28 October.",
         "step": 11,
         "focusId": "lloyds-wires"
       }

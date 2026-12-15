@@ -21,7 +21,7 @@
     "opening": "unknown",
     "colophon": "Only attested custody rows post double-entry transfers; Chryses' rejected Book I ransom and Agamemnon's unaccepted Book IX Embassy offer stay open brackets excluded from totals.",
     "anchors": [
-      "Book I.12–348 (Chryseis & Briseis)",
+      "Book I.12–461 (Chryseis & Briseis)",
       "Book IX.120–387 (Embassy Offer)",
       "Books XVI–XVII (Armor of Peleus)",
       "Book XIX.243–281 (Reconciliation)",
@@ -55,6 +55,13 @@
         "note": "Loses Briseis by seizure, declines the Book IX Embassy, loses his loaned armor via Patroclus, receives Book XIX gifts, and accepts Priam's ransom."
       },
       {
+        "id": "patroclus",
+        "name": "Patroclus",
+        "role": "Companion of Achilles · Myrmidons",
+        "color": "#7d5a3a",
+        "note": "Borrows Achilles' armor in Book XVI and loses it to Hector in Book XVII."
+      },
+      {
         "id": "hector",
         "name": "Hector / Troy",
         "role": "Trojan Defender · Spoils",
@@ -85,35 +92,35 @@
         "note": "Chryses brings boundless ransom and Apollo's golden staff to the ships; Agamemnon dismisses him harshly, so no custody changes."
       },
       {
-        "id": "e2-chryseis-return",
-        "order": 2,
-        "kind": "transfer",
-        "actor": "Agamemnon",
-        "object": "Chryses",
-        "asset": "Chryseis & Hecatomb",
-        "qualitative": "Daughter + 100 oxen",
-        "predecessor": "e1-chryses-offer",
-        "locator": "Book I.430–446",
-        "condition": "Bk I · Restored unransomed via Odysseus to halt plague",
-        "evidence": "primary",
-        "refs": [0, 1],
-        "note": "Calchas announces Apollo requires unransomed restoration plus a hecatomb; Odysseus sails to Chryse and places Chryseis in her father's hands."
-      },
-      {
         "id": "e3-briseis-seized",
-        "order": 3,
+        "order": 2,
         "kind": "seized",
         "actor": "Achilles",
         "object": "Agamemnon",
         "asset": "Briseis (Geras)",
         "qualitative": "1 captive honour-prize",
-        "predecessor": "e2-chryseis-return",
+        "predecessor": "e1-chryses-offer",
         "disputed": true,
         "locator": "Book I.320–348",
         "condition": "Bk I · Confiscated by heralds; ignites Achilles' wrath",
         "evidence": "primary",
         "refs": [0, 1],
         "note": "To replace Chryseis, Agamemnon dispatches heralds Talthybius and Eurybates to take Briseis from Achilles' tent."
+      },
+      {
+        "id": "e2-chryseis-return",
+        "order": 3,
+        "kind": "transfer",
+        "actor": "Agamemnon",
+        "object": "Chryses",
+        "asset": "Chryseis",
+        "qualitative": "Daughter returned unransomed",
+        "predecessor": "e3-briseis-seized",
+        "locator": "Book I.430–461",
+        "condition": "Bk I · Restored unransomed via Odysseus to halt plague",
+        "evidence": "primary",
+        "refs": [0, 1],
+        "note": "Odysseus sails before the seizure of Briseis but returns Chryseis to her father afterward. The Achaeans offer the hecatomb to Apollo."
       },
       {
         "id": "e4-embassy-offer",
@@ -124,7 +131,7 @@
         "asset": "Embassy Gifts & Briseis",
         "amount": 10,
         "unit": "talent",
-        "predecessor": "e3-briseis-seized",
+        "predecessor": "e2-chryseis-return",
         "locator": "Book IX.120–387",
         "condition": "Bk IX · Unaccepted offer (10 talents, 7 tripods, 7 cities); no transfer",
         "evidence": "primary",
@@ -132,24 +139,39 @@
         "note": "Odysseus recites Agamemnon's lavish promise of 10 talents gold, 7 tripods, 20 cauldrons, 12 horses, Briseis, and 7 cities; Achilles refuses, so zero custody transfers."
       },
       {
-        "id": "e5-armor-stripped",
+        "id": "e5-loan",
         "order": 5,
-        "kind": "seized",
+        "kind": "transfer",
         "actor": "Achilles",
-        "object": "Hector / Troy",
+        "object": "Patroclus",
         "asset": "Armor of Peleus",
         "qualitative": "Divine bronze panoply",
         "predecessor": "e4-embassy-offer",
-        "disputed": true,
-        "locator": "Books XVI–XVII",
-        "condition": "Bks XVI–XVII · Loaned to Patroclus, stripped on field by Hector",
+        "locator": "Book XVI.130–144",
+        "condition": "Bk XVI · Loan to Patroclus",
         "evidence": "primary",
-        "refs": [0, 3, 4],
-        "note": "Achilles lends his divine panoply to Patroclus (Book XVI.130); after Apollo strikes Patroclus, Hector slays him and strips the armor (Book XVII.122–214)."
+        "refs": [0, 3],
+        "note": "Patroclus puts on Achilles' armor but leaves the heavy spear behind."
+      },
+      {
+        "id": "e5-armor-stripped",
+        "order": 6,
+        "kind": "seized",
+        "actor": "Patroclus",
+        "object": "Hector / Troy",
+        "asset": "Armor of Peleus",
+        "qualitative": "Divine bronze panoply",
+        "predecessor": "e5-loan",
+        "disputed": true,
+        "locator": "Book XVII.122–131, 183–214",
+        "condition": "Bk XVII · Hector strips the armor from Patroclus",
+        "evidence": "primary",
+        "refs": [0, 4],
+        "note": "Hector takes the armor from fallen Patroclus and puts it on."
       },
       {
         "id": "e6-reconcile-gifts",
-        "order": 6,
+        "order": 7,
         "kind": "transfer",
         "actor": "Agamemnon",
         "object": "Achilles",
@@ -161,11 +183,11 @@
         "condition": "Bk XIX · 10 talents gold, 7 tripods, horses & Briseis delivered",
         "evidence": "primary",
         "refs": [0, 5],
-        "note": "After Patroclus's death and Achilles' renunciation of anger, Odysseus weighs out the 10 talents of gold and delivers Briseis and the gifts under oath."
+        "note": "Odysseus weighs out the ten talents of gold and leads the party. The young Achaeans bring the other gifts, and Agamemnon swears his oath concerning Briseis."
       },
       {
         "id": "e7-priam-ransom",
-        "order": 7,
+        "order": 8,
         "kind": "transfer",
         "actor": "Priam",
         "object": "Achilles",
@@ -173,15 +195,15 @@
         "amount": 10,
         "unit": "talent",
         "predecessor": "e6-reconcile-gifts",
-        "locator": "Book XXIV.228–237",
+        "locator": "Book XXIV.228–237, 576–581",
         "condition": "Bk XXIV · 10 talents gold, 12 robes, tripods & Thracian cup",
         "evidence": "primary",
         "refs": [0, 6, 7],
-        "note": "Priam loads 10 weighed talents of gold, 12 robes, 12 cloaks, 2 tripods, 4 cauldrons, and a Thracian cup; Achilles accepts the ransom at his tent."
+        "note": "Priam selects ten weighed talents of gold, garments, tripods, cauldrons and a Thracian cup. The ransom is unloaded at Achilles' tent, with two mantles and a shirt set aside."
       },
       {
         "id": "e8-hector-restored",
-        "order": 8,
+        "order": 9,
         "kind": "transfer",
         "actor": "Achilles",
         "object": "Priam",
@@ -192,7 +214,7 @@
         "condition": "Bk XXIV · Washed, anointed, shrouded & returned for burial",
         "evidence": "primary",
         "refs": [0, 6, 7],
-        "note": "Achilles orders Hector's body washed, anointed, and wrapped in two robes, lifts him onto Priam's wagon, and swears an eleven-day burial truce."
+        "note": "Achilles orders Hector's body washed, anointed, and dressed in a mantle and a shirt, lifts him onto Priam's wagon, and swears an eleven-day burial truce."
       }
     ]
   },
@@ -202,7 +224,7 @@
       {
         "id": "all",
         "label": "Full Ledger",
-        "note": "Displays all eight chronological postings across all five accounts alongside the segregated custody audit."
+        "note": "Displays all nine chronological postings across all six accounts alongside the segregated custody audit."
       },
       {
         "id": "verified-transfers",
@@ -224,18 +246,19 @@
       "kind": "stage",
       "label": "Ledger Step",
       "min": 0,
-      "max": 7,
+      "max": 8,
       "step": 1,
       "nullable": true,
       "stops": [
         { "value": 0, "id": "e1-chryses-offer", "label": "#01 · Chryses' Offer (Rejected)", "detail": "Book I.12–32" },
-        { "value": 1, "id": "e2-chryseis-return", "label": "#02 · Chryseis Restored", "detail": "Book I.430–446" },
-        { "value": 2, "id": "e3-briseis-seized", "label": "#03 · Briseis Seized", "detail": "Book I.320–348" },
+        { "value": 1, "id": "e3-briseis-seized", "label": "#02 · Briseis Seized", "detail": "Book I.320–348" },
+        { "value": 2, "id": "e2-chryseis-return", "label": "#03 · Chryseis Restored", "detail": "Book I.430–461" },
         { "value": 3, "id": "e4-embassy-offer", "label": "#04 · Book IX Embassy Offer", "detail": "Book IX.120–387" },
-        { "value": 4, "id": "e5-armor-stripped", "label": "#05 · Armor Stripped by Hector", "detail": "Books XVI–XVII" },
-        { "value": 5, "id": "e6-reconcile-gifts", "label": "#06 · Book XIX Settlement", "detail": "Book XIX.243–281" },
-        { "value": 6, "id": "e7-priam-ransom", "label": "#07 · Priam's Ransom Hoard", "detail": "Book XXIV.228–237" },
-        { "value": 7, "id": "e8-hector-restored", "label": "#08 · Hector's Body Returned", "detail": "Book XXIV.580–670" }
+        { "value": 4, "id": "e5-loan", "label": "#05 · Loan to Patroclus", "detail": "Book XVI.130–144" },
+        { "value": 5, "id": "e5-armor-stripped", "label": "#06 · Armor Stripped by Hector", "detail": "Book XVII.122–131, 183–214" },
+        { "value": 6, "id": "e6-reconcile-gifts", "label": "#07 · Book XIX Settlement", "detail": "Book XIX.243–281" },
+        { "value": 7, "id": "e7-priam-ransom", "label": "#08 · Priam's Ransom Hoard", "detail": "Book XXIV.228–237, 576–581" },
+        { "value": 8, "id": "e8-hector-restored", "label": "#09 · Hector's Body Returned", "detail": "Book XXIV.580–670" }
       ]
     },
     "lenses": [
@@ -243,6 +266,7 @@
       { "id": "chryses", "label": "Chryses", "group": "account" },
       { "id": "agamemnon", "label": "Agamemnon", "group": "account" },
       { "id": "achilles", "label": "Achilles", "group": "account" },
+      { "id": "patroclus", "label": "Patroclus", "group": "account" },
       { "id": "hector", "label": "Hector / Troy", "group": "account" },
       { "id": "priam", "label": "Priam", "group": "account" }
     ],
@@ -251,7 +275,7 @@
       {
         "id": "verified-custody-only",
         "label": "Observed Custody Transfers Only",
-        "note": "Dims Books I and IX unaccepted offers so observed gold totals stay strictly at 20 talents plus four qualitative custody movements.",
+        "note": "Dims Books I and IX unaccepted offers so observed gold totals stay strictly at 20 talents plus five qualitative custody movements.",
         "mode": "verified-transfers"
       },
       {
@@ -269,7 +293,7 @@
       {
         "id": "achilles-swimlane",
         "label": "Achilles' Account (Book I → Book XXIV)",
-        "note": "Filters to every seizure, refused offer, settlement, and accepted ransom crossing Achilles' swimlane.",
+        "note": "Filters to every seizure, loan, refused offer, settlement, and accepted ransom crossing Achilles' swimlane.",
         "lens": "achilles"
       },
       {
@@ -281,8 +305,8 @@
       {
         "id": "book-xxiv-ransom-step",
         "label": "Scrub to Book XXIV · Priam's Ransom & Return",
-        "note": "Advances to Step #08: Priam's 10 talents and robes are accepted and Hector's shrouded body returns to Troy under an eleven-day truce.",
-        "step": 7
+        "note": "Advances to Step #09: Priam's 10 talents and robes are accepted and Hector's shrouded body returns to Troy under an eleven-day truce.",
+        "step": 8
       }
     ]
   }

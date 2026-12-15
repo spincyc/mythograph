@@ -25,8 +25,8 @@
   ],
   "note": "Books I–XII unfold left to right in Virgil's reading order; story chronology ascends bottom to top from Tyre and Troy's fall through seven years of wandering, Carthage, Sicily, Cumae, Latium, and the prospective Roman horizon of Jupiter's prophecy, Anchises's Parade of Heroes, and Vulcan's shield.",
   "chronology": {
-    "basis": "Book divisions and episode sequence follow Virgil's Aeneid in John Dryden's translation (Project Gutenberg 228) cross-checked against J. B. Greenough's Perseus Latin text. The seventh summer opens Book I; Books II–III recount Years 0–7 retrospectively at Carthage before Books IV–XII advance through Year 8.",
-    "uncertainty": "Virgil gives explicit anchors for the seventh summer (Book I), the first anniversary of Anchises's death (Book V), and the nine-day Sicilian funeral festival, while spacing between intermediate Book III voyage stops is ordinal rather than measured in days. Dido's cave union in Book IV is contested between Dido and Aeneas, and the Ivory Gate exit in Book VI leaves the vision's epistemic status open.",
+    "basis": "Book divisions and episode sequence follow Virgil's Aeneid in John Dryden's translation (Project Gutenberg 228) cross-checked against J. B. Greenough's Perseus Latin text. Both Dido at Carthage (I.755–756) and Iris in disguise in Sicily (V.626) refer to a seventh summer of wandering. The numbered years and spacing between episodes are editorial reconstructions.",
+    "uncertainty": "After the second Sicilian landing, Aeneas announces the anniversary of his father’s death. The games open on the ninth dawn. The nine days of feasting follow Acesta’s foundation (Book V). The poem gives no total length for this stay. Dido and Aeneas dispute the meaning of their cave encounter, and the Ivory Gate leaves the vision’s reliability open.",
     "travel": "Book I's African arrival and Book III's concluding lines join at a single Carthaginian landfall rather than two visits. Book V's return to Sicily stays separate from Book III's Drepanum stop, and Book VIII's shield vision of Actium stays distinct from the Book III Actian voyage stop.",
     "refs": [
       0,
@@ -34,6 +34,8 @@
       2,
       3,
       5,
+      6,
+      7,
       8,
       10
     ]
@@ -138,7 +140,7 @@
       {
         "t": 350,
         "segment": "st-italy",
-        "label": "Sicily, Cumae & Latium (Yr 8)",
+        "label": "Sicily, Cumae & Latium",
         "major": true
       },
       {
@@ -187,7 +189,7 @@
     {
       "id": "part-2",
       "label": "Books V–VI · Sicily, Cumae & the Underworld",
-      "dates": "Years 7–8",
+      "dates": "After Carthage",
       "t0": 200,
       "t1": 300,
       "xLeft": 662,
@@ -198,7 +200,7 @@
     {
       "id": "part-3",
       "label": "Books VII–XII · War in Latium",
-      "dates": "Year 8 & Future Rome",
+      "dates": "Latium & Future Rome",
       "t0": 300,
       "t1": 400,
       "xLeft": 925,
@@ -333,12 +335,12 @@
         "aeneas",
         "ascanius"
       ],
-      "locator": "Book I",
+      "locator": "Book I.257–274",
       "refs": [
         0,
         3
       ],
-      "note": "Answering Venus's grief, Jupiter unrolls fate: three years in Lavinium, thirty under Ascanius (Iulus) at Alba Longa, three hundred before Romulus, and empire without bound under Caesar."
+      "note": "Jupiter promises Venus that Aeneas will rule in Latium until the third summer and three winters have passed since the Rutulians’ defeat. After thirty years of rule Ascanius transfers the seat from Lavinium to Alba Longa. Three hundred years of Alban rule follow, then Romulus and an empire without bound."
     },
     {
       "id": "aen-dido-tyre",
@@ -614,7 +616,7 @@
         0,
         5
       ],
-      "note": "In Chaonian Epirus, Helenus and Andromache rule a miniature replica of Troy with a dry Simois; Helenus instructs Aeneas to round Sicily, consult the Cumaean Sibyl, and watch for the white sow."
+      "note": "In Epirus, Helenus and Andromache rule a miniature Troy with a replica Simois and Xanthus. The Latin describes a dry Xanthus (III.349–351), while Dryden makes it flow. Helenus instructs Aeneas to round Sicily, consult the Cumaean Sibyl and watch for the white sow."
     },
     {
       "id": "aen-etna-achaemenides",
@@ -826,12 +828,12 @@
         "ascanius",
         "anchises"
       ],
-      "locator": "Book V",
+      "locator": "Book V.42–50, 64–71, 104–114, 755–766",
       "refs": [
         0,
         7
       ],
-      "note": "Stormy north winds bring the fleet back to Sicily on the first anniversary of Anchises's death—a distinct second Sicilian visit—where Aeneas holds nine days of athletic and equestrian games."
+      "note": "After the fleet returns to Sicily, Aeneas announces the anniversary of Anchises’s death. The games open on the ninth dawn. The later nine days of feasting follow Acesta’s foundation."
     },
     {
       "id": "aen-ships-acesta",
@@ -857,12 +859,12 @@
         "ascanius",
         "olympians"
       ],
-      "locator": "Book V",
+      "locator": "Book V.659–766",
       "refs": [
         0,
         7
       ],
-      "note": "Goaded by Iris in disguise, weary Trojan women fire four ships until Jupiter sends rain; Anchises's shade bids Aeneas leave the elders in the new city of Acesta and seek him in Elysium."
+      "note": "Goaded by Iris, the Trojan women set the fleet ablaze. The fire spreads until Jupiter sends rain. Four ships are lost. Anchises’s shade bids Aeneas leave the elders at Acesta and seek him in Elysium."
     },
     {
       "id": "aen-palinurus-lost",
@@ -903,7 +905,7 @@
       "order": 248,
       "orderSegment": "part-2",
       "readingOrder": 22,
-      "date": "Year 8 · Book VI",
+      "date": "Book VI",
       "axisLabel": "Bk VI · Cumae",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -923,7 +925,7 @@
         0,
         8
       ],
-      "note": "Landing at Cumae, Aeneas consults Apollo's Sibyl, buries Misenus, follows Venus's doves to pluck the Golden Bough, and descends beside Lake Avernus."
+      "note": "At Cumae, Aeneas consults the Sibyl. While the Trojans prepare Misenus’s funeral, Venus’s doves guide him to the Golden Bough. He plucks it, completes the rites and then descends beside Lake Avernus."
     },
     {
       "id": "aen-dido-shades",
@@ -934,7 +936,7 @@
       "order": 260,
       "orderSegment": "part-2",
       "readingOrder": 23,
-      "date": "Year 8 · Book VI",
+      "date": "Book VI",
       "axisLabel": "Bk VI · Shades",
       "era": "st-italy",
       "track": "aen-carthage-latium",
@@ -953,7 +955,7 @@
         0,
         8
       ],
-      "note": "At Charon's river Palinurus recounts his murder ashore; in the Mourning Fields Dido turns away in stony silence toward Sychaeus, and the Sibyl describes walled Tartarus from outside."
+      "note": "At Charon’s river Palinurus recalls three nights afloat with the broken helm before his murder ashore. In the Mourning Fields Dido turns away toward Sychaeus, and the Sibyl describes Tartarus from outside."
     },
     {
       "id": "aen-parade-heroes",
@@ -995,7 +997,7 @@
       "order": 288,
       "orderSegment": "part-2",
       "readingOrder": 25,
-      "date": "Year 8 · Book VI",
+      "date": "Book VI",
       "axisLabel": "Bk VI · Ivory Gate",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -1025,7 +1027,7 @@
       "order": 308,
       "orderSegment": "part-3",
       "readingOrder": 26,
-      "date": "Year 8 · Book VII",
+      "date": "Book VII",
       "axisLabel": "Bk VII · Tiber",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -1056,7 +1058,7 @@
       "order": 317,
       "orderSegment": "part-3",
       "readingOrder": 27,
-      "date": "Year 8 · Book VII",
+      "date": "Book VII",
       "axisLabel": "Bk VII · War Spark",
       "era": "st-italy",
       "track": "aen-carthage-latium",
@@ -1087,7 +1089,7 @@
       "order": 326,
       "orderSegment": "part-3",
       "readingOrder": 28,
-      "date": "Year 8 · Book VIII",
+      "date": "Book VIII",
       "axisLabel": "Bk VIII · Evander",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -1149,7 +1151,7 @@
       "order": 345,
       "orderSegment": "part-3",
       "readingOrder": 30,
-      "date": "Year 8 · Book IX",
+      "date": "Book IX",
       "axisLabel": "Bk IX · Night Raid",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -1179,7 +1181,7 @@
       "order": 355,
       "orderSegment": "part-3",
       "readingOrder": 31,
-      "date": "Year 8 · Book X",
+      "date": "Book X",
       "axisLabel": "Bk X · Pallas",
       "era": "st-italy",
       "track": "aen-carthage-latium",
@@ -1211,7 +1213,7 @@
       "order": 363,
       "orderSegment": "part-3",
       "readingOrder": 32,
-      "date": "Year 8 · Book X",
+      "date": "Book X",
       "axisLabel": "Bk X · Lausus",
       "era": "st-italy",
       "track": "aen-trojans",
@@ -1240,7 +1242,7 @@
       "order": 372,
       "orderSegment": "part-3",
       "readingOrder": 33,
-      "date": "Year 8 · Book XI",
+      "date": "Book XI",
       "axisLabel": "Bk XI · Camilla",
       "era": "st-italy",
       "track": "aen-carthage-latium",
@@ -1260,18 +1262,18 @@
         0,
         13
       ],
-      "note": "Pallas's body returns to grieving Evander at Pallanteum; after a brief truce, Volscian warrior-maiden Camilla dominates the cavalry battle before Laurentum until Arruns's javelin fells her."
+      "note": "Pallas's body returns to grieving Evander at Pallanteum; after a twelve-day truce, Volscian warrior-maiden Camilla dominates the cavalry battle before Laurentum until Arruns's javelin fells her."
     },
     {
       "id": "aen-truce-broken",
-      "name": "Juturna Breaks the Latin Truce",
+      "name": "Juturna’s Sign & Tolumnius’s Spear",
       "shortName": "Truce Broken",
       "t": 394,
       "segment": "st-italy",
       "order": 380,
       "orderSegment": "part-3",
       "readingOrder": 34,
-      "date": "Year 8 · Book XII",
+      "date": "Book XII",
       "axisLabel": "Bk XII · Truce",
       "era": "st-italy",
       "track": "aen-carthage-latium",
@@ -1291,7 +1293,7 @@
         0,
         14
       ],
-      "note": "Disguised as Camers, Turnus's divine sister Juturna shatters the single-combat oath sworn by Aeneas and Latinus; Aeneas is wounded by a stray arrow until Venus heals him with dittany."
+      "note": "Disguised as Camers, Juturna stirs up the crowd and sends a sign. Tolumnius throws the spear that breaks the truce (XII.222–282). A stray arrow wounds Aeneas, and Venus heals him with dittany."
     },
     {
       "id": "aen-juno-compact",
@@ -1331,7 +1333,7 @@
       "order": 395,
       "orderSegment": "part-3",
       "readingOrder": 36,
-      "date": "Year 8 · Book XII",
+      "date": "Book XII",
       "axisLabel": "Bk XII · Duel",
       "era": "st-italy",
       "track": "aen-trojans",
