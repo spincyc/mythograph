@@ -1,0 +1,223 @@
+{
+  "id": "stephenson/seveneves",
+  "title": "Seveneves · How long it takes to see the Moon",
+  "summary": "Follow a family signal from Alaska to orbit, then test what an orbital account of survival leaves out over five millennia.",
+  "confidence": "Primary readings end with selected scenes in the author’s preview. Later survival paths and the reading of selection politics rely on one review. No orbital simulation, complete ancestry or biological classification is asserted.",
+  "targets": [
+    "seveneves",
+    "seveneves-epistemic",
+    "seveneves-itinerary",
+    "seveneves-ledger"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Neal Stephenson",
+    "book": "Seveneves",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. Page references apply to the named edition only."
+  },
+  "sources": [
+    {
+      "id": "book",
+      "title": "Neal Stephenson · Seveneves",
+      "url": "https://www.nealstephenson.com/seveneves.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "opening",
+      "title": "Part One · author’s 26-page excerpt",
+      "url": "https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/",
+      "scope": "text"
+    },
+    {
+      "id": "crit",
+      "title": "Sydney Review of Books · Moon Made of Cheese",
+      "url": "https://sydneyreviewofbooks.netlify.app/reviews/moon-made-of-cheese-seveneves-by-neal-stephenson",
+      "scope": "critical"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "zero",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Age of the One Moon · first paragraph",
+      "claim": "The breakup receives the later designation A+0.0.0. The clock is UTC, with no calendar conversion attempted.",
+      "book": "v1",
+      "utc": "05:03:12",
+      "epoch": "A+0.0.0"
+    },
+    {
+      "id": "priority",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Age of the One Moon · Utah observer",
+      "claim": "The first observer interprets dust near Reiner Gamma as a possible impact. His attempt to secure priority by posting costs him a view through his telescope.",
+      "book": "v1",
+      "causeConfirmed": false
+    },
+    {
+      "id": "orbit",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Age of the One Moon · account of the Agent",
+      "claim": "The debris remains bound. Seven major bodies and much smaller pieces move about a common centre that continues around Earth.",
+      "book": "v1",
+      "large": 7,
+      "total": null
+    },
+    {
+      "id": "visibility",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Age of the One Moon · clearing dust",
+      "claim": "Asia sees a blur. Europe and then America get a clearer view. Preserve the earlier Utah observation before this regional sequence.",
+      "book": "v1",
+      "clear": [
+        "Europe",
+        "America"
+      ]
+    },
+    {
+      "id": "signal",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Seven Sisters · Brooks Range and receiver",
+      "claim": "Rufus MacQuarie transmits from Alaska to the ISS. At this pass the station is 260 miles up and 2,000 miles to his south. His daughter recognises his call sign.",
+      "book": "v1",
+      "mode": "radio",
+      "southMiles": 2000,
+      "altitudeMiles": 260
+    },
+    {
+      "id": "family",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Seven Sisters · Dinah’s education",
+      "claim": "Rufus and Catherine raise Dinah with four brothers. Family mining locations include Alaska, the Karoo and the Pilbara. At twelve Dinah goes to school on the US East Coast.",
+      "book": "v1",
+      "brothers": 4,
+      "orderedMines": false
+    },
+    {
+      "id": "station",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Seven Sisters · ends of Izzy",
+      "claim": "Ivy Xiao commands from the torus. Dinah works near the attached asteroid Amalthea. Staff mistake differences of manner and location for a quarrel.",
+      "book": "v1",
+      "quarrel": false
+    },
+    {
+      "id": "meeting",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Seven Sisters · Banana meeting",
+      "claim": "Four hours after Zero, twelve crew members gather in the rotating section. Ivy treats the explanation involving a primordial singularity as provisional.",
+      "book": "v1",
+      "hours": 4,
+      "crew": 12
+    },
+    {
+      "id": "private",
+      "source": "opening",
+      "evidence": "primary",
+      "locator": "The Seven Sisters · Ivy’s office",
+      "claim": "The women use private shorthand modelled on the radio conventions Dinah learned from her father. Their versions can drop the conventional initial letter.",
+      "book": "v1"
+    },
+    {
+      "id": "deadline",
+      "source": "crit",
+      "evidence": "secondary",
+      "locator": "discussion of the plot puzzle and Sean Probst",
+      "claim": "The estimated interval to Hard Rain is about two years. The Cloud Ark project concentrates resources in orbit.",
+      "book": "v1",
+      "years": 2,
+      "forecast": true
+    },
+    {
+      "id": "selection",
+      "source": "crit",
+      "evidence": "secondary",
+      "locator": "paragraphs on the King of Bhutan and rebellion",
+      "claim": "The critic questions the advertised fairness of selection and reads the conflict aboard the Ark as political argument.",
+      "book": "v1",
+      "randomVerified": false
+    },
+    {
+      "id": "future",
+      "source": "crit",
+      "evidence": "secondary",
+      "locator": "final section and Council discussion",
+      "claim": "After a five-millennium jump, orbital descendants distinguish seven founding lines as Earth resettlement begins.",
+      "book": "v1",
+      "jumpYears": 5000,
+      "lines": 7
+    },
+    {
+      "id": "others",
+      "source": "crit",
+      "evidence": "secondary",
+      "locator": "last chapters · miners and Pingers",
+      "claim": "Underground and underwater survival histories complicate the orbital genealogy. The review traces one through a miner and the other through a submariner.",
+      "book": "v1",
+      "orbitalExhaustive": false
+    }
+  ],
+  "books": [
+    {
+      "id": "v1",
+      "title": "Seveneves",
+      "source": "book",
+      "locator": "author’s book page",
+      "evidence": "secondary"
+    }
+  ],
+  "plates": [
+    {
+      "title": "How fast does certainty travel?",
+      "id": "p-epistemic",
+      "grammar": "epistemic",
+      "anchors": [
+        "priority",
+        "visibility",
+        "signal",
+        "meeting"
+      ],
+      "design": "Give Utah, Asia, the Brooks Range and Izzy separate knowledge tracks. Align them to Zero and distinguish a mark in the eyepiece from an explanation.",
+      "counterexample": "Dinah can recognise a sender while the Agent’s identity remains undetermined.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Two ends of Izzy",
+      "id": "p-itinerary",
+      "grammar": "itinerary",
+      "anchors": [
+        "signal",
+        "station",
+        "meeting",
+        "private"
+      ],
+      "design": "Use a station plan with the asteroid end, rotating section, Banana and office. Separate a radio hop from a person moving inside.",
+      "counterexample": "An edge from the pickup to the workshop marks transmission. Rufus stays on the ground.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Which seven?",
+      "id": "p-ledger",
+      "grammar": "ledger",
+      "anchors": [
+        "orbit",
+        "family",
+        "future",
+        "others",
+        "selection"
+      ],
+      "design": "Give large fragments, orbital founding lines and other survivor communities separate registers. Expand a family record before adding an ancestor connection.",
+      "counterexample": "Seven lunar labels offer no correspondence to the seven founding lines. The orbital register also omits the Pingers.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/stephenson/seveneves.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='stephenson/seveneves'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()} | {b['source'] for b in x['books']}\n    b=unique(x['books'])\n    assert [row[\"title\"] for row in b.values()]==[\"Seveneves\"]\n    assert all(row[\"locator\"] and row[\"evidence\"] in {\"secondary\",\"primary\"} for row in b.values())\n    assert len(a)==13 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed','inferred')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert a['zero']['utc']=='05:03:12'\n    assert a['priority']['causeConfirmed']==False\n    assert a['orbit']['total']==None\n    assert a['signal']['altitudeMiles']==260\n    assert a['station']['quarrel']==False\n    assert a['family']['brothers']==4\n    assert a['meeting']['crew']==12\n    assert a['deadline']['forecast']==True\n    assert a['future']['jumpYears']==5000\n    assert a['others']['orbitalExhaustive']==False\n    assert a['others']['evidence']=='secondary'\ncheck(d)\nedits=[('zero','utc','00:00:00'),('priority','causeConfirmed',True),('orbit','total',7),('signal','altitudeMiles',2000),('station','quarrel',True),('family','brothers',3),('meeting','crew',10),('deadline','forecast',False),('future','jumpYears',2),('others','orbitalExhaustive',True),('others','evidence','primary')]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=unique(y['anchors']+y['plates']+y['books'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

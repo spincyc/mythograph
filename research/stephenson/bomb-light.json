@@ -1,0 +1,273 @@
+{
+  "id": "stephenson/bomb-light",
+  "title": "Bomb Light · A change of witness in 1934",
+  "summary": "Both US volumes published by 15 December 2026. Dawn’s names and movements lead into Owen’s reporting career at the 1934 handoff. The cycle remains open.",
+  "confidence": "Primary labels cover the four signed Graphomane essays only. No direct novel excerpt was verified. Plot and kinship rely on publisher descriptions and reviews, with uncertain identifications flagged. These are fictional settings alongside historical figures.",
+  "targets": [
+    "bomb-light",
+    "bomb-light-phase",
+    "bomb-light-testimony",
+    "bomb-light-itinerary"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Neal Stephenson",
+    "book": "Bomb Light",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. Page references apply to the named edition only."
+  },
+  "sources": [
+    {
+      "id": "launch",
+      "title": "Neal Stephenson · Polostan launch",
+      "url": "https://nealstephenson.substack.com/p/polostan",
+      "scope": "text"
+    },
+    {
+      "id": "scope",
+      "title": "Neal Stephenson · What I’ve been up to",
+      "url": "https://nealstephenson.substack.com/p/what-ive-been-up-to",
+      "scope": "text"
+    },
+    {
+      "id": "tour",
+      "title": "Neal Stephenson · D book tour",
+      "url": "https://nealstephenson.substack.com/p/d",
+      "scope": "text"
+    },
+    {
+      "id": "model",
+      "title": "Neal Stephenson · Peter Fleming",
+      "url": "https://nealstephenson.substack.com/p/peter-fleming",
+      "scope": "text"
+    },
+    {
+      "id": "pol",
+      "title": "Author site · Polostan synopsis",
+      "url": "https://nealstephenson.com/polostan.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "hns",
+      "title": "Historical Novel Society · Polostan",
+      "url": "https://historicalnovelsociety.org/reviews/polostan-bomb-light-1/",
+      "scope": "critical"
+    },
+    {
+      "id": "post",
+      "title": "Paul Di Filippo · Washington Post",
+      "url": "https://www.washingtonpost.com/books/2024/10/15/polostan-neal-stephenson-review/",
+      "scope": "critical"
+    },
+    {
+      "id": "apple",
+      "title": "Apple Books US · D",
+      "url": "https://books.apple.com/us/book/d/id6757749752",
+      "scope": "paratext"
+    },
+    {
+      "id": "hns2",
+      "title": "Historical Novel Society · D",
+      "url": "https://historicalnovelsociety.org/reviews/d-heavy-water/",
+      "scope": "critical"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "plan",
+      "source": "launch",
+      "evidence": "primary",
+      "locator": "opening and series format discussion",
+      "claim": "On the first book’s release day Stephenson explains the decision to centre each volume on a different principal character.",
+      "book": "v1",
+      "scope": "author statement"
+    },
+    {
+      "id": "daughter",
+      "source": "pol",
+      "evidence": "secondary",
+      "locator": "synopsis · first paragraph",
+      "claim": "Dawn Rae Bjornberg has family roots in the American West. Her Russian father calls her Aurora in her Leningrad childhood.",
+      "book": "v1",
+      "alias": "Aurora",
+      "renamer": "father"
+    },
+    {
+      "id": "moves",
+      "source": "pol",
+      "evidence": "secondary",
+      "locator": "synopsis · second paragraph",
+      "claim": "The teenage years in Montana precede Washington and a return to Russia under pressure from American authorities.",
+      "book": "v1",
+      "order": [
+        "Montana",
+        "Washington, DC",
+        "Russia"
+      ]
+    },
+    {
+      "id": "variant",
+      "source": "post",
+      "evidence": "disputed",
+      "locator": "protagonist introduction, compare author synopsis",
+      "claim": "The review foregrounds O’Faolain and gives other names. Preserve Bjornberg as the author page’s display form and defer any legal-name chronology.",
+      "book": "v1",
+      "splitPerson": false
+    },
+    {
+      "id": "years",
+      "source": "hns",
+      "evidence": "secondary",
+      "locator": "chapter alternation and historical scenes",
+      "claim": "The review puts the Bonus Army scenes in Washington in 1932 and the Chicago fair in 1933. Chapters alternate between the earlier years and 1934.",
+      "book": "v1",
+      "washington": 1932,
+      "chicago": 1933,
+      "present": 1934
+    },
+    {
+      "id": "polo",
+      "source": "post",
+      "evidence": "secondary",
+      "locator": "Washington and Chicago paragraphs",
+      "claim": "Riding gives Dawn access to Washington society. The review locates a meeting with a physics student called Dick in the Chicago narrative.",
+      "book": "v1"
+    },
+    {
+      "id": "guess",
+      "source": "post",
+      "evidence": "inferred",
+      "locator": "Chicago paragraph · reviewer’s speculation",
+      "claim": "The critic suggests Richard Feynman for Dick. Keep the proposed identification searchable but unmerged.",
+      "book": "v1",
+      "merged": false
+    },
+    {
+      "id": "span",
+      "source": "scope",
+      "evidence": "primary",
+      "locator": "31 October 2025 · discussion of the next book",
+      "claim": "Stephenson describes a handoff at 1934 and an endpoint in mid-1940. He also anticipates further work in the series.",
+      "book": "v2",
+      "start": 1934,
+      "end": "mid-1940",
+      "complete": false
+    },
+    {
+      "id": "date",
+      "source": "tour",
+      "evidence": "primary",
+      "locator": "10 October 2026 · opening",
+      "claim": "The author distinguishes early Comic Con signing from the 13 October release.",
+      "book": "v2",
+      "releaseDay": 13,
+      "earlySigningDay": 10
+    },
+    {
+      "id": "assignment",
+      "source": "apple",
+      "evidence": "secondary",
+      "locator": "Publisher Description · Europe, 1934",
+      "claim": "British journalist Owen Crisp-Upjohn takes a Moscow posting. His cultural remit broadens and both the Earl of Suffolk and Aurora enter his orbit.",
+      "book": "v2",
+      "posting": "Moscow"
+    },
+    {
+      "id": "places",
+      "source": "apple",
+      "evidence": "secondary",
+      "locator": "Publisher Description · mission paragraph",
+      "claim": "London, Barcelona during the Spanish Civil War, Soviet airfields and occupied Norway appear as settings. The synopsis leaves the connecting legs open.",
+      "book": "v2",
+      "continuousRoute": false
+    },
+    {
+      "id": "couple",
+      "source": "hns2",
+      "evidence": "secondary",
+      "locator": "opening plot discussion",
+      "claim": "The reviewer identifies Aurora as Owen’s wife and connects their Norwegian story to Jacques Allier. The wedding date remains open.",
+      "book": "v2",
+      "spouse": "Aurora",
+      "weddingYear": null
+    },
+    {
+      "id": "inspiration",
+      "source": "model",
+      "evidence": "primary",
+      "locator": "13 October 2026 · paragraphs on Owen and Fleming",
+      "claim": "Stephenson cites Peter Fleming as a precedent for Owen. He aimed at a knowing humour for a socially privileged readership in the opening before the register grows more serious.",
+      "book": "v2",
+      "person": "Owen Crisp-Upjohn",
+      "model": "Peter Fleming",
+      "samePerson": false
+    }
+  ],
+  "books": [
+    {
+      "id": "v1",
+      "title": "Polostan",
+      "source": "launch",
+      "locator": "15 October 2024 · opening",
+      "evidence": "secondary",
+      "usRelease": "2024-10-15",
+      "status": "published"
+    },
+    {
+      "id": "v2",
+      "title": "D: Heavy Water",
+      "source": "apple",
+      "locator": "Released · US digital edition",
+      "evidence": "secondary",
+      "usRelease": "2026-10-13",
+      "status": "published"
+    }
+  ],
+  "plates": [
+    {
+      "title": "Two returns to 1934",
+      "id": "p-phase",
+      "grammar": "phase",
+      "anchors": [
+        "plan",
+        "years",
+        "span",
+        "date"
+      ],
+      "design": "Align the first volume’s alternating strands to the second volume’s opening. Keep editions on their own axis. Leave the 1940 endpoint at midyear precision.",
+      "counterexample": "The two-year US publication interval inserts no story gap at the handoff.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Whose name is on the record?",
+      "id": "p-testimony",
+      "grammar": "testimony",
+      "anchors": [
+        "daughter",
+        "variant",
+        "guess",
+        "inspiration",
+        "couple"
+      ],
+      "design": "Distinguish naming by a parent, a reviewer’s preferred surname, a tentative identification and an acknowledged literary influence. Show the later marriage as a distinct relation.",
+      "counterexample": "Fleming helps explain the voice Owen uses. Assigning Fleming’s travels to Owen would erase the difference between model and character.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Access to a room",
+      "id": "p-itinerary",
+      "grammar": "itinerary",
+      "anchors": [
+        "moves",
+        "years",
+        "polo",
+        "assignment",
+        "places"
+      ],
+      "design": "Pair Washington riding circles with Moscow cultural reporting. Connect the dated American stops and mark the second volume’s other settings individually.",
+      "counterexample": "A list containing Barcelona and Norway does not establish a direct trip between them.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/stephenson/bomb-light.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='stephenson/bomb-light'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()} | {b['source'] for b in x['books']}\n    b=unique(x['books'])\n    assert [row[\"title\"] for row in b.values()]==[\"Polostan\",\"D: Heavy Water\"]\n    assert all(row[\"locator\"] and row[\"evidence\"] in {\"secondary\",\"primary\"} for row in b.values())\n    assert len(a)==13 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed','inferred')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert b['v1']['usRelease']=='2024-10-15'\n    assert b['v2']['status']=='published'\n    assert b['v2']['usRelease']=='2026-10-13'\n    assert a['daughter']['renamer']=='father'\n    assert a['variant']['splitPerson']==False\n    assert a['years']['chicago']==1933\n    assert a['guess']['merged']==False\n    assert a['span']['start']==1934\n    assert a['span']['complete']==False\n    assert a['places']['continuousRoute']==False\n    assert a['couple']['weddingYear']==None\n    assert a['inspiration']['samePerson']==False\n    assert a['assignment']['evidence']=='secondary'\ncheck(d)\nedits=[('v1','usRelease','2024-10-13'),('v2','status','forthcoming'),('v2','usRelease','2026-10-10'),('daughter','renamer','husband'),('variant','splitPerson',True),('years','chicago',1934),('guess','merged',True),('span','start',1936),('span','complete',True),('places','continuousRoute',True),('couple','weddingYear',1934),('inspiration','samePerson',True),('assignment','evidence','primary')]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=unique(y['anchors']+y['plates']+y['books'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

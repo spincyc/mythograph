@@ -1,0 +1,222 @@
+{
+  "id": "stephenson/termination-shock",
+  "title": "Termination Shock · Two journeys to Houston",
+  "summary": "A diversion to Waco joins Saskia’s story to Rufus’s. The Fraser River introduces a second geography of family, water and political risk.",
+  "confidence": "Primary locators refer to Goldmann’s German edition. The US original appeared in 2021 according to the sample’s copyright page. Later political developments use a review. Weather and consequences belong to the fiction.",
+  "targets": [
+    "termination-shock",
+    "termination-shock-itinerary",
+    "termination-shock-testimony",
+    "termination-shock-board"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Neal Stephenson",
+    "book": "Termination Shock",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. Page references apply to the named edition only."
+  },
+  "sources": [
+    {
+      "id": "novel",
+      "title": "Neal Stephenson · Termination Shock",
+      "url": "https://www.nealstephenson.com/termination-shock.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "de",
+      "title": "Goldmann · 2023 German sample, 9783442316816",
+      "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf",
+      "scope": "text"
+    },
+    {
+      "id": "review",
+      "title": "Brett Milam · review, 7 February 2022",
+      "url": "https://brettmilam.com/2022/02/07/book-review-termination-shock/",
+      "scope": "critical"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "flight",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · p. 9",
+      "claim": "Queen Frederika Mathilde Louisa Saskia has flown from Schiphol. Houston’s heat would prevent a safe departure with a full fuel load in the scene. She could still land.",
+      "book": "v1",
+      "from": "Schiphol",
+      "planned": "Houston",
+      "landingPossible": true
+    },
+    {
+      "id": "diversion",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · pp. 10–11",
+      "claim": "Willem brings weather information to the cockpit. A storm has cooled Waco to 45 °C. Lennert considers the airport suitable for a discreet arrival.",
+      "book": "v1",
+      "alternate": "Waco",
+      "celsius": 45
+    },
+    {
+      "id": "metaphor",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · pp. 11–12",
+      "claim": "Her father’s account of flying invites a comparison between the aircraft and a country kept habitable through constant human attention.",
+      "book": "v1"
+    },
+    {
+      "id": "runway",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · pp. 18–23",
+      "claim": "The view below the nose is poor. A camera supplies another angle. After the impacts the queen and a companion have different animals in mind when discussing what awaits them outside.",
+      "book": "v1",
+      "arrival": "Waco",
+      "hazards": [
+        "pigs",
+        "possible alligator"
+      ]
+    },
+    {
+      "id": "adele",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · pp. 27–29",
+      "claim": "The story turns back to Adele’s affectionate name for the pig, Schnauz in this edition. Rufus grew up in Lawton and left the Army at Fort Sill.",
+      "book": "v1",
+      "nameInGerman": "Schnauz"
+    },
+    {
+      "id": "loss",
+      "source": "review",
+      "evidence": "secondary",
+      "locator": "Rufus and the queen paragraph",
+      "claim": "The reviewer identifies the child lost to a hog as Rufus’s daughter.",
+      "book": "v1",
+      "kin": "daughter"
+    },
+    {
+      "id": "reading",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · p. 45",
+      "claim": "Dr Rutledge compares Rufus to Ahab. Rufus tries print and audio copies of Moby Dick and notices disparities of earnings and status on the ship.",
+      "book": "v1",
+      "reader": "Rufus",
+      "analogy": "Ahab"
+    },
+    {
+      "id": "boat",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · p. 49",
+      "claim": "Rufus has a loose partnership with Beau Boskey of Louisiana. Beau can help on water.",
+      "book": "v1"
+    },
+    {
+      "id": "request",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Texas · pp. 72–73 and 85",
+      "claim": "Saskia asks to reach Houston and explains the intended discretion. Rufus expects a hurricane delay of two or three days and suggests Beau’s pontoon boat.",
+      "book": "v1",
+      "days": [
+        2,
+        3
+      ],
+      "reached": false
+    },
+    {
+      "id": "river",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Pentapotamien · pp. 100–101",
+      "claim": "Deep grows up in Richmond, British Columbia between branches of the Fraser. He uses the family network to plan fishing trips with his father.",
+      "book": "v1",
+      "province": "British Columbia"
+    },
+    {
+      "id": "nickname",
+      "source": "de",
+      "evidence": "primary",
+      "locator": "Pentapotamien · pp. 101–102",
+      "claim": "A joke about smoked salmon gives Deep Singh a nickname. Laks takes temporary work on fishing boats.",
+      "book": "v1",
+      "person": "Deep Singh",
+      "alias": "Laks"
+    },
+    {
+      "id": "stakes",
+      "source": "review",
+      "evidence": "secondary",
+      "locator": "solar geoengineering and concluding India paragraphs",
+      "claim": "T.R. Schmidt’s project draws Dutch interest amid rising water. The reviewer contrasts this with Indian concerns about monsoon dependence.",
+      "book": "v1"
+    },
+    {
+      "id": "border",
+      "source": "review",
+      "evidence": "secondary",
+      "locator": "Laks discussion after the royal family",
+      "claim": "Laks becomes known through the India–China frontier dispute, then becomes involved in opposition to the Texas project.",
+      "book": "v1",
+      "region": "Line of Actual Control"
+    }
+  ],
+  "books": [
+    {
+      "id": "v1",
+      "title": "Termination Shock",
+      "source": "novel",
+      "locator": "author’s synopsis",
+      "evidence": "secondary"
+    }
+  ],
+  "plates": [
+    {
+      "title": "Where is Houston?",
+      "id": "p-itinerary",
+      "grammar": "itinerary",
+      "anchors": [
+        "flight",
+        "diversion",
+        "runway",
+        "request"
+      ],
+      "design": "Show Schiphol, the intended airport, the Waco landing and a requested onward leg. Split the flight from the road proposal.",
+      "counterexample": "A request for a ride to Houston cannot close the route while the hurricane intervenes.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Who reads Ahab?",
+      "id": "p-testimony",
+      "grammar": "testimony",
+      "anchors": [
+        "adele",
+        "loss",
+        "reading",
+        "boat"
+      ],
+      "design": "Give Adele’s naming, Rutledge’s analogy and Rufus’s rereading separate voices. Compare his later practical reliance on Beau.",
+      "counterexample": "Rufus’s attention to how a crew shares earnings complicates an account confined to obsession.",
+      "evidence": "inferred"
+    },
+    {
+      "title": "Who bears the cost?",
+      "id": "p-board",
+      "grammar": "board",
+      "anchors": [
+        "metaphor",
+        "river",
+        "stakes",
+        "border"
+      ],
+      "design": "Switch among Dutch water management, Fraser childhood, the Texas initiative and monsoon concerns. Give residence and political commitments separate markers.",
+      "counterexample": "A childhood on a Canadian river supplies no automatic position on the Texas project.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/stephenson/termination-shock.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='stephenson/termination-shock'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()} | {b['source'] for b in x['books']}\n    b=unique(x['books'])\n    assert [row[\"title\"] for row in b.values()]==[\"Termination Shock\"]\n    assert all(row[\"locator\"] and row[\"evidence\"] in {\"secondary\",\"primary\"} for row in b.values())\n    assert len(a)==13 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed','inferred')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert a['flight']['landingPossible']==True\n    assert a['diversion']['alternate']=='Waco'\n    assert a['runway']['arrival']=='Waco'\n    assert a['loss']['kin']=='daughter'\n    assert a['reading']['reader']=='Rufus'\n    assert a['request']['reached']==False\n    assert a['request']['days']==[2,3]\n    assert a['river']['province']=='British Columbia'\n    assert a['nickname']['person']=='Deep Singh'\n    assert a['border']['evidence']=='secondary'\ncheck(d)\nedits=[('flight','landingPossible',False),('diversion','alternate','Houston'),('runway','arrival','Houston'),('loss','kin','sister'),('reading','reader','Saskia'),('request','reached',True),('request','days',[2,4]),('river','province','Virginia'),('nickname','person','Rufus'),('border','evidence','primary')]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=unique(y['anchors']+y['plates']+y['books'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

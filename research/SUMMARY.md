@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 448 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 454 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -115,6 +115,12 @@ Ten novels from the Plex to Fall include eight internal books across the Baroque
 Tchaikovsky’s series guide joins 69 records and 202 observations across twelve dossiers, including the Service Model prequel, linked novellas and licensed work. Three announced titles for 2027 are marked pending. The guide distinguishes recurring settings from thematic series.
 
 [tyrant-philosophers](tchaikovsky/tyrant-philosophers.md) · [expert-system](tchaikovsky/expert-system.md) · [elder-race](tchaikovsky/elder-race.md) · [terrible-worlds](tchaikovsky/terrible-worlds.md) · [made-things](tchaikovsky/made-things.md) · [service-model](tchaikovsky/service-model.md) · [shared-worlds](tchaikovsky/shared-worlds.md) · [series-guide](tchaikovsky/series-guide.md)
+
+### Wave 39 · Connect Stephenson’s later worlds, collaborations and shorter writing
+
+The Stephenson reading guide connects 15 solo novels, reusing the existing Anathem dossier. Seven collaborative records and 17 examples of shorter writing distinguish author credits from related titles, reappearances in collections and audio performances.
+
+[seveneves](stephenson/seveneves.md) · [termination-shock](stephenson/termination-shock.md) · [bomb-light](stephenson/bomb-light.md) · [collaborations](stephenson/collaborations.md) · [shorter-works](stephenson/shorter-works.md) · [reading-paths](stephenson/reading-paths.md)
 
 ## Waves 29–35
 
