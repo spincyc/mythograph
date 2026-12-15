@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 317 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 321 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -54,6 +54,12 @@ Grammars 21–26 supply eighteen Draft 2020-12 datasets. Replay nested voices, t
 Four starters cover five plays in 239 anchors. Trace a handkerchief, distinguish offers from payments in the bond ledger, replay a letter behind glass and compare two accounts of action beyond the stage. Exact file lines refer to the named English editions.
 
 [othello](expansion-v6/othello.md) · [merchant-of-venice](expansion-v6/merchant-of-venice.md) · [dolls-house](expansion-v6/dolls-house.md) · [euripides](expansion-v6/euripides.md) · [Baseline 0c072fc](https://github.com/spincyc/mythograph/tree/0c072fc5f17d77ea0df2f41479109a8dea889fd2)
+
+### Wave 31 · Follow intercepted letters, locked rooms and disputed sightings
+
+Read all 175 letters in the French Laclos witness, follow the stair in Udolpho and test what a second observer can see at Bly. The Poe index spans the four tales, Pym and its frame. Twelve plates connect the nine texts.
+
+[liaisons](expansion-v6/liaisons.md) · [udolpho](expansion-v6/udolpho.md) · [carmilla-screw](expansion-v6/carmilla-screw.md) · [poe](expansion-v6/poe.md) · [Baseline 0e0270e](https://github.com/spincyc/mythograph/tree/0e0270e139ed1ba5d1565f19de6b436400ab8957)
 
 ## Waves 22–28
 

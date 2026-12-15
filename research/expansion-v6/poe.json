@@ -1,0 +1,1396 @@
+{
+  "id": "poe",
+  "title": "Edgar Allan Poe | What a closed room can prove",
+  "baseline": "0e0270e139ed1ba5d1565f19de6b436400ab8957",
+  "targets": [
+    "poe",
+    "poe-testimony",
+    "poe-topology",
+    "poe-recursion"
+  ],
+  "summary": "Two Dupin cases, two collapsing interiors and a voyage cut short. Trace the distance between a sound, its supposed source and the later account.",
+  "confidence": "High for text, attribution and local order in three complete Gutenberg files. Architecture, identity joins and recovered chronology are editorial. No first-print collation.",
+  "policy": {
+    "primary": "Passage directly inspected. Verifies what the narrator or character says.",
+    "secondary": "GeoNames metadata and transcription notes.",
+    "inferred": "Suggested joins, diagrams and narrative ordering.",
+    "disputed": "Keep rival identifications and incompatible attributions side by side."
+  },
+  "locator": "Public domain US per Project Gutenberg. One-based inclusive UTF-8 splitlines, headers and blanks counted. Chapter IDs follow transcription order. Opening narrative has no printed I.",
+  "sources": [
+    {
+      "id": "2147",
+      "title": "The Works of Edgar Allan Poe I",
+      "url": "https://www.gutenberg.org/cache/epub/2147/pg2147.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/2147",
+      "sha256": "c8d5fec040f1dc29be8d4e9cb7d3279b65bf894adea50544d99d400b2d587386",
+      "bytes": 606476
+    },
+    {
+      "id": "2148",
+      "title": "The Works of Edgar Allan Poe II",
+      "url": "https://www.gutenberg.org/cache/epub/2148/pg2148.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/2148",
+      "sha256": "159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e",
+      "bytes": 638474
+    },
+    {
+      "id": "51060",
+      "title": "The Narrative of Arthur Gordon Pym of Nantucket",
+      "url": "https://www.gutenberg.org/cache/epub/51060/pg51060.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/51060",
+      "sha256": "9a7c69515f99774465b1f3eadd3bf4439c2ea3c859cec49be26e88a164a6be3d",
+      "bytes": 429545
+    }
+  ],
+  "readingIndex": [
+    {
+      "id": "rue",
+      "source": "2147",
+      "title": "The Murders in the Rue Morgue",
+      "lines": [
+        5050,
+        6491
+      ]
+    },
+    {
+      "id": "letter",
+      "source": "2148",
+      "title": "The Purloined Letter",
+      "lines": [
+        73,
+        891
+      ]
+    },
+    {
+      "id": "usher",
+      "source": "2148",
+      "title": "The Fall of the House of Usher",
+      "lines": [
+        3734,
+        4499
+      ]
+    },
+    {
+      "id": "masque",
+      "source": "2148",
+      "title": "The Masque of the Red Death",
+      "lines": [
+        4645,
+        4883
+      ]
+    },
+    {
+      "id": "pref",
+      "source": "51060",
+      "title": "Preface",
+      "lines": [
+        69,
+        144
+      ]
+    },
+    {
+      "id": "p1",
+      "source": "51060",
+      "title": "NARRATIVE OF A. GORDON PYM.",
+      "lines": [
+        149,
+        469
+      ]
+    },
+    {
+      "id": "p2",
+      "source": "51060",
+      "title": "CHAPTER II.",
+      "lines": [
+        474,
+        966
+      ]
+    },
+    {
+      "id": "p3",
+      "source": "51060",
+      "title": "CHAPTER III.",
+      "lines": [
+        971,
+        1259
+      ]
+    },
+    {
+      "id": "p4",
+      "source": "51060",
+      "title": "CHAPTER IV.",
+      "lines": [
+        1264,
+        1501
+      ]
+    },
+    {
+      "id": "p5",
+      "source": "51060",
+      "title": "CHAPTER V.",
+      "lines": [
+        1506,
+        1757
+      ]
+    },
+    {
+      "id": "p6",
+      "source": "51060",
+      "title": "CHAPTER VI.",
+      "lines": [
+        1762,
+        2066
+      ]
+    },
+    {
+      "id": "p7",
+      "source": "51060",
+      "title": "CHAPTER VII.",
+      "lines": [
+        2071,
+        2305
+      ]
+    },
+    {
+      "id": "p8",
+      "source": "51060",
+      "title": "CHAPTER VIII.",
+      "lines": [
+        2310,
+        2595
+      ]
+    },
+    {
+      "id": "p9",
+      "source": "51060",
+      "title": "CHAPTER IX.",
+      "lines": [
+        2600,
+        2867
+      ]
+    },
+    {
+      "id": "p10",
+      "source": "51060",
+      "title": "CHAPTER X.",
+      "lines": [
+        2872,
+        3033
+      ]
+    },
+    {
+      "id": "p11",
+      "source": "51060",
+      "title": "CHAPTER XI.",
+      "lines": [
+        3038,
+        3278
+      ]
+    },
+    {
+      "id": "p12",
+      "source": "51060",
+      "title": "CHAPTER XII.",
+      "lines": [
+        3283,
+        3583
+      ]
+    },
+    {
+      "id": "p13",
+      "source": "51060",
+      "title": "CHAPTER XIII.",
+      "lines": [
+        3588,
+        3952
+      ]
+    },
+    {
+      "id": "p14",
+      "source": "51060",
+      "title": "CHAPTER XIV.",
+      "lines": [
+        3957,
+        4254
+      ]
+    },
+    {
+      "id": "p15",
+      "source": "51060",
+      "title": "CHAPTER XV.",
+      "lines": [
+        4259,
+        4422
+      ]
+    },
+    {
+      "id": "p16",
+      "source": "51060",
+      "title": "CHAPTER XVI.",
+      "lines": [
+        4427,
+        4607
+      ]
+    },
+    {
+      "id": "p17",
+      "source": "51060",
+      "title": "CHAPTER XVII.",
+      "lines": [
+        4612,
+        4791
+      ]
+    },
+    {
+      "id": "p18",
+      "source": "51060",
+      "title": "CHAPTER XVIII.",
+      "lines": [
+        4796,
+        5028
+      ]
+    },
+    {
+      "id": "p19",
+      "source": "51060",
+      "title": "CHAPTER XIX.",
+      "lines": [
+        5033,
+        5208
+      ]
+    },
+    {
+      "id": "p20",
+      "source": "51060",
+      "title": "CHAPTER XX.",
+      "lines": [
+        5213,
+        5437
+      ]
+    },
+    {
+      "id": "p21",
+      "source": "51060",
+      "title": "CHAPTER XXI.",
+      "lines": [
+        5442,
+        5587
+      ]
+    },
+    {
+      "id": "p22",
+      "source": "51060",
+      "title": "CHAPTER XXII.",
+      "lines": [
+        5592,
+        5819
+      ]
+    },
+    {
+      "id": "p23",
+      "source": "51060",
+      "title": "CHAPTER XXIII.",
+      "lines": [
+        5824,
+        6005
+      ]
+    },
+    {
+      "id": "p24",
+      "source": "51060",
+      "title": "CHAPTER XXIV.",
+      "lines": [
+        6010,
+        6246
+      ]
+    },
+    {
+      "id": "p25",
+      "source": "51060",
+      "title": "CHAPTER XXV.",
+      "lines": [
+        6251,
+        6434
+      ]
+    },
+    {
+      "id": "note",
+      "source": "51060",
+      "title": "Note",
+      "lines": [
+        6439,
+        6537
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "rue5179",
+      "unit": "rue",
+      "lines": [
+        5179,
+        5198
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Spring and early summer in Paris, shared book search brings Dupin and narrator together."
+    },
+    {
+      "id": "rue5381",
+      "unit": "rue",
+      "lines": [
+        5381,
+        5402
+      ],
+      "voice": "Gazette",
+      "status": "primary",
+      "claim": "About 3 am. Madame L’Espanaye and daughter Camille occupy fourth storey. Voices cease on ascent. Rear room locked within."
+    },
+    {
+      "id": "rue5654",
+      "unit": "rue",
+      "lines": [
+        5654,
+        5659
+      ],
+      "voice": "Postscript",
+      "status": "primary",
+      "claim": "Adolphe Le Bon arrested."
+    },
+    {
+      "id": "rue5836",
+      "unit": "rue",
+      "lines": [
+        5836,
+        5850
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Higher voice assigned six languages by different witnesses."
+    },
+    {
+      "id": "rue5907",
+      "unit": "rue",
+      "lines": [
+        5907,
+        5919
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Two windows, one partly behind bed."
+    },
+    {
+      "id": "rue5964",
+      "unit": "rue",
+      "lines": [
+        5964,
+        5977
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Fracture behind bed appears old."
+    },
+    {
+      "id": "rue6361",
+      "unit": "rue",
+      "lines": [
+        6361,
+        6372
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Sailor’s account takes captured animal from Borneo to Paris."
+    },
+    {
+      "id": "rue6459",
+      "unit": "rue",
+      "lines": [
+        6459,
+        6463
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Animal cry alongside French sailor."
+    },
+    {
+      "id": "rue6465",
+      "unit": "rue",
+      "lines": [
+        6465,
+        6471
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Recapture and release. Name printed Le Don here."
+    },
+    {
+      "id": "letter78",
+      "unit": "letter",
+      "lines": [
+        78,
+        90
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Autumn evening in Paris. Recalls Rue Morgue."
+    },
+    {
+      "id": "letter163",
+      "unit": "letter",
+      "lines": [
+        163,
+        175
+      ],
+      "voice": "Prefect",
+      "status": "primary",
+      "claim": "Infers continued possession from absence of consequences."
+    },
+    {
+      "id": "letter190",
+      "unit": "letter",
+      "lines": [
+        190,
+        213
+      ],
+      "voice": "Prefect",
+      "status": "primary",
+      "claim": "Earlier, minister D— leaves own letter and takes original before owner and unwitting third person."
+    },
+    {
+      "id": "letter408",
+      "unit": "letter",
+      "lines": [
+        408,
+        425
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Memorandum read. Return about a month later."
+    },
+    {
+      "id": "letter470",
+      "unit": "letter",
+      "lines": [
+        470,
+        483
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Check for fifty thousand francs exchanged for letter."
+    },
+    {
+      "id": "letter778",
+      "unit": "letter",
+      "lines": [
+        778,
+        793
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Recounts earlier visit. Creased black-sealed item in card rack beneath mantel."
+    },
+    {
+      "id": "letter814",
+      "unit": "letter",
+      "lines": [
+        814,
+        828
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Infers original refolded, redirected and resealed. Leaves snuffbox."
+    },
+    {
+      "id": "letter830",
+      "unit": "letter",
+      "lines": [
+        830,
+        840
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Next morning swaps in exterior replica."
+    },
+    {
+      "id": "letter879",
+      "unit": "letter",
+      "lines": [
+        879,
+        891
+      ],
+      "voice": "Dupin",
+      "status": "primary",
+      "claim": "Interior allusion recalls Vienna slight."
+    },
+    {
+      "id": "usher3781",
+      "unit": "usher",
+      "lines": [
+        3781,
+        3796
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Boyhood friend Roderick summons him by letter."
+    },
+    {
+      "id": "usher3856",
+      "unit": "usher",
+      "lines": [
+        3856,
+        3864
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Possible fissure from roof to tarn near approach."
+    },
+    {
+      "id": "usher4194",
+      "unit": "usher",
+      "lines": [
+        4194,
+        4204
+      ],
+      "voice": "Roderick",
+      "status": "primary",
+      "claim": "Reports Madeline dead and proposes fortnight in vault."
+    },
+    {
+      "id": "usher4212",
+      "unit": "usher",
+      "lines": [
+        4212,
+        4228
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Helps place body below area of sleeping chamber."
+    },
+    {
+      "id": "usher4230",
+      "unit": "usher",
+      "lines": [
+        4230,
+        4244
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Learns they are twins. Notices colour."
+    },
+    {
+      "id": "usher4269",
+      "unit": "usher",
+      "lines": [
+        4269,
+        4276
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Seventh or eighth night after placement."
+    },
+    {
+      "id": "usher4451",
+      "unit": "usher",
+      "lines": [
+        4451,
+        4468
+      ],
+      "voice": "Roderick",
+      "status": "primary",
+      "claim": "Matches Ethelred sounds to house and claims living burial."
+    },
+    {
+      "id": "usher4470",
+      "unit": "usher",
+      "lines": [
+        4470,
+        4482
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Madeline at threshold. Twins fall dead."
+    },
+    {
+      "id": "usher4484",
+      "unit": "usher",
+      "lines": [
+        4484,
+        4499
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Escapes by causeway as fissure widens and tarn takes house."
+    },
+    {
+      "id": "masque4651",
+      "unit": "masque",
+      "lines": [
+        4651,
+        4656
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Disease runs half an hour."
+    },
+    {
+      "id": "masque4658",
+      "unit": "masque",
+      "lines": [
+        4658,
+        4675
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Prospero retreats with a thousand friends."
+    },
+    {
+      "id": "masque4677",
+      "unit": "masque",
+      "lines": [
+        4677,
+        4680
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Ball late in fifth or sixth month."
+    },
+    {
+      "id": "masque4682",
+      "unit": "masque",
+      "lines": [
+        4682,
+        4694
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Seven rooms turn frequently. Corridor windows, limited sight."
+    },
+    {
+      "id": "masque4694",
+      "unit": "masque",
+      "lines": [
+        4694,
+        4707
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "East to west colours. Western panes scarlet."
+    },
+    {
+      "id": "masque4722",
+      "unit": "masque",
+      "lines": [
+        4722,
+        4734
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Western clock interrupts music hourly."
+    },
+    {
+      "id": "masque4787",
+      "unit": "masque",
+      "lines": [
+        4787,
+        4801
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Figure noticed during midnight strokes. Arrival unknown."
+    },
+    {
+      "id": "masque4851",
+      "unit": "masque",
+      "lines": [
+        4851,
+        4875
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Pursuit ends with Prospero dead in black room and empty costume."
+    },
+    {
+      "id": "masque4877",
+      "unit": "masque",
+      "lines": [
+        4877,
+        4883
+      ],
+      "voice": "Narrator",
+      "status": "primary",
+      "claim": "Clock stops with last reveller."
+    },
+    {
+      "id": "pref72",
+      "unit": "pref",
+      "lines": [
+        72,
+        85
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "On return in Richmond acknowledges journal gaps."
+    },
+    {
+      "id": "pref98",
+      "unit": "pref",
+      "lines": [
+        98,
+        120
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Mr Poe presents early adventures as fiction in January and February 1837."
+    },
+    {
+      "id": "pref134",
+      "unit": "pref",
+      "lines": [
+        134,
+        144
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Signs New York July 1838."
+    },
+    {
+      "id": "p1152",
+      "unit": "p1",
+      "lines": [
+        152,
+        168
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Nantucket youth, New Bedford reference and friendship with Augustus, Captain Barnard’s son."
+    },
+    {
+      "id": "p2505",
+      "unit": "p2",
+      "lines": [
+        505,
+        518
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "About eighteen months after Ariel disaster Barnard commands Grampus."
+    },
+    {
+      "id": "p3974",
+      "unit": "p3",
+      "lines": [
+        974,
+        976
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Assumes paper from Augustus."
+    },
+    {
+      "id": "p41267",
+      "unit": "p4",
+      "lines": [
+        1267,
+        1277
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "June 20 departure after three days in hold."
+    },
+    {
+      "id": "p51537",
+      "unit": "p5",
+      "lines": [
+        1537,
+        1544
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Tiger follows Peters below to Augustus."
+    },
+    {
+      "id": "p61765",
+      "unit": "p6",
+      "lines": [
+        1765,
+        1773
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Fuller account from Augustus learned later."
+    },
+    {
+      "id": "p72074",
+      "unit": "p7",
+      "lines": [
+        2074,
+        2076
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "July 10 brig encounter and Rogers death."
+    },
+    {
+      "id": "p82313",
+      "unit": "p8",
+      "lines": [
+        2313,
+        2315
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Sees reflection in fragment."
+    },
+    {
+      "id": "p92603",
+      "unit": "p9",
+      "lines": [
+        2603,
+        2606
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Four at windlass before night."
+    },
+    {
+      "id": "p102875",
+      "unit": "p10",
+      "lines": [
+        2875,
+        2885
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Augustus pales during discussion on deck."
+    },
+    {
+      "id": "p113041",
+      "unit": "p11",
+      "lines": [
+        3041,
+        3049
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Vessel lost in dark."
+    },
+    {
+      "id": "p123423",
+      "unit": "p12",
+      "lines": [
+        3423,
+        3432
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Parker doomed by lot and killed."
+    },
+    {
+      "id": "p133724",
+      "unit": "p13",
+      "lines": [
+        3724,
+        3737
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "August 1 Augustus dies about noon."
+    },
+    {
+      "id": "p133897",
+      "unit": "p13",
+      "lines": [
+        3897,
+        3921
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "August 7 rescue by Liverpool vessel Jane Guy under Captain Guy."
+    },
+    {
+      "id": "p144070",
+      "unit": "p14",
+      "lines": [
+        4070,
+        4076
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "October 18 at Christmas Harbour."
+    },
+    {
+      "id": "p154262",
+      "unit": "p15",
+      "lines": [
+        4262,
+        4267
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Departure on twelfth, Tristan in fifteen days."
+    },
+    {
+      "id": "p164430",
+      "unit": "p16",
+      "lines": [
+        4430,
+        4436
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Change of plan southward."
+    },
+    {
+      "id": "p174625",
+      "unit": "p17",
+      "lines": [
+        4625,
+        4633
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "January 1 1828 ice then open water."
+    },
+    {
+      "id": "p184834",
+      "unit": "p18",
+      "lines": [
+        4834,
+        4845
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "January 19 islands, reported latitude 83°20′."
+    },
+    {
+      "id": "p195036",
+      "unit": "p19",
+      "lines": [
+        5036,
+        5040
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Nearly three hours to village with Too-wit."
+    },
+    {
+      "id": "p205243",
+      "unit": "p20",
+      "lines": [
+        5243,
+        5253
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Agreement between Guy and Too-wit."
+    },
+    {
+      "id": "p215445",
+      "unit": "p21",
+      "lines": [
+        5445,
+        5455
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Hears Peters calling from loose earth."
+    },
+    {
+      "id": "p225778",
+      "unit": "p22",
+      "lines": [
+        5778,
+        5789
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Estimates casualties after explosion. Biased description, no verified tally."
+    },
+    {
+      "id": "p235928",
+      "unit": "p23",
+      "lines": [
+        5928,
+        5937
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Pocketbook and chasm sketch reference."
+    },
+    {
+      "id": "p246013",
+      "unit": "p24",
+      "lines": [
+        6013,
+        6021
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Descent on twentieth."
+    },
+    {
+      "id": "p256254",
+      "unit": "p25",
+      "lines": [
+        6254,
+        6260
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "Canoe passes reported latitude 84°."
+    },
+    {
+      "id": "p256332",
+      "unit": "p25",
+      "lines": [
+        6332,
+        6346
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "March 2 captive Nu-Nu names Tsalal."
+    },
+    {
+      "id": "p256425",
+      "unit": "p25",
+      "lines": [
+        6425,
+        6434
+      ],
+      "voice": "Pym",
+      "status": "primary",
+      "claim": "March 22 Nu-Nu dead. White figure at break."
+    },
+    {
+      "id": "note6442",
+      "unit": "note",
+      "lines": [
+        6442,
+        6468
+      ],
+      "voice": "Editor",
+      "status": "primary",
+      "claim": "Reports Pym dead and Peters unavailable. Fears two or three chapters lost. Polar destination speculative."
+    }
+  ],
+  "apparatus": {
+    "source": "51060",
+    "lines": [
+      6542,
+      6545
+    ],
+    "status": "secondary",
+    "limit": "Transcriber reports repeated XXIII then XXIV. Keep normalized XXIII–XXV distinct. Plain text has figure markers at 5934, 5956, 5968, 5970 and 5993. No geometry recovered."
+  },
+  "geoCredit": "GeoNames contributors CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • https://download.geonames.org/export/dump/cities1000.zip • WGS84 modern locality controls only. No geocoding invented buildings, reported polar positions or Tsalal.",
+  "gazetteer": [
+    {
+      "id": "gn2761369",
+      "name": "Vienna",
+      "country": "AT",
+      "lonLat": [
+        16.37208,
+        48.20849
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/2761369/",
+      "inferredRefs": [
+        "letter879"
+      ]
+    },
+    {
+      "id": "gn2988507",
+      "name": "Paris",
+      "country": "FR",
+      "lonLat": [
+        2.3488,
+        48.85341
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/2988507/",
+      "inferredRefs": [
+        "rue5179",
+        "letter78"
+      ]
+    },
+    {
+      "id": "gn2644210",
+      "name": "Liverpool",
+      "country": "GB",
+      "lonLat": [
+        -2.97794,
+        53.41058
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/2644210/",
+      "inferredRefs": [
+        "p133897"
+      ]
+    },
+    {
+      "id": "gn4781708",
+      "name": "Richmond",
+      "country": "US",
+      "lonLat": [
+        -77.46026,
+        37.55376
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/4781708/",
+      "inferredRefs": [
+        "pref72"
+      ]
+    },
+    {
+      "id": "gn4944903",
+      "name": "Nantucket",
+      "country": "US",
+      "lonLat": [
+        -70.09946,
+        41.28346
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/4944903/",
+      "inferredRefs": [
+        "p1152"
+      ]
+    },
+    {
+      "id": "gn4945121",
+      "name": "New Bedford",
+      "country": "US",
+      "lonLat": [
+        -70.92701,
+        41.63526
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/4945121/",
+      "inferredRefs": [
+        "p1152"
+      ]
+    },
+    {
+      "id": "gn5128581",
+      "name": "New York City",
+      "country": "US",
+      "lonLat": [
+        -74.00597,
+        40.71427
+      ],
+      "status": "secondary",
+      "url": "https://www.geonames.org/5128581/",
+      "inferredRefs": [
+        "pref134"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "dupin",
+      "relation": "befriends",
+      "object": "witness",
+      "evidence": "rue5179",
+      "status": "primary"
+    },
+    {
+      "subject": "madame",
+      "relation": "mother",
+      "object": "camille",
+      "evidence": "rue5381",
+      "status": "primary"
+    },
+    {
+      "subject": "minister",
+      "relation": "displaces",
+      "object": "owner",
+      "evidence": "letter190",
+      "status": "primary"
+    },
+    {
+      "subject": "dupin",
+      "relation": "exchanges",
+      "object": "prefect",
+      "evidence": "letter470",
+      "status": "primary"
+    },
+    {
+      "subject": "roderick",
+      "relation": "summons",
+      "object": "visitor",
+      "evidence": "usher3781",
+      "status": "primary"
+    },
+    {
+      "subject": "roderick",
+      "relation": "twin",
+      "object": "madeline",
+      "evidence": "usher4230",
+      "status": "primary"
+    },
+    {
+      "subject": "prospero",
+      "relation": "hosts",
+      "object": "guests",
+      "evidence": "masque4658",
+      "status": "primary"
+    },
+    {
+      "subject": "barnard",
+      "relation": "father",
+      "object": "augustus",
+      "evidence": "p1152",
+      "status": "primary"
+    },
+    {
+      "subject": "pym",
+      "relation": "befriends",
+      "object": "augustus",
+      "evidence": "p1152",
+      "status": "primary"
+    },
+    {
+      "subject": "pym",
+      "relation": "hears",
+      "object": "peters",
+      "evidence": "p215445",
+      "status": "primary"
+    },
+    {
+      "subject": "guy",
+      "relation": "bargains",
+      "object": "too-wit",
+      "evidence": "p205243",
+      "status": "primary"
+    },
+    {
+      "subject": "nu-nu",
+      "relation": "informs",
+      "object": "pym",
+      "evidence": "p256332",
+      "status": "primary"
+    }
+  ],
+  "cast": [
+    "augustus",
+    "barnard",
+    "camille",
+    "dupin",
+    "guests",
+    "guy",
+    "madame",
+    "madeline",
+    "minister",
+    "nu-nu",
+    "owner",
+    "peters",
+    "prefect",
+    "prospero",
+    "pym",
+    "roderick",
+    "too-wit",
+    "visitor",
+    "witness"
+  ],
+  "rivals": {
+    "status": "disputed",
+    "evidence": "rue5836",
+    "languages": [
+      "Spanish",
+      "French",
+      "German",
+      "English",
+      "Russian",
+      "Italian"
+    ],
+    "witnesses": [
+      "French A",
+      "Dutch",
+      "English",
+      "Spanish",
+      "Italian",
+      "French B"
+    ],
+    "resolvedLanguage": null
+  },
+  "plates": [
+    {
+      "id": "poe-testimony",
+      "grammar": "testimony-graph",
+      "title": "An unfamiliar voice, a familiar hand",
+      "refs": [
+        "rue5836",
+        "rue6459",
+        "letter190",
+        "letter778",
+        "letter814",
+        "letter830",
+        "letter470"
+      ],
+      "objects": [
+        "original",
+        "minister-substitute",
+        "dupin-replica"
+      ],
+      "render": "Separate witness rows point to guessed languages. Toggle later explanation as a dotted edge. In adjacent custody lanes rotate the original at refolding, then add an outlined replica. Switch between report and event order.",
+      "reject": "Six opinions do not prove human speech. A changed seal does not create a fourth object."
+    },
+    {
+      "id": "poe-topology",
+      "grammar": "topology",
+      "title": "What the guests cannot see",
+      "refs": [
+        "masque4682",
+        "masque4694",
+        "masque4722",
+        "masque4787",
+        "masque4851",
+        "usher4212",
+        "usher4451",
+        "usher4470"
+      ],
+      "rooms": [
+        "blue",
+        "purple",
+        "green",
+        "orange",
+        "white",
+        "violet",
+        "black"
+      ],
+      "panes": [
+        "blue",
+        "purple",
+        "green",
+        "orange",
+        "white",
+        "violet",
+        "scarlet"
+      ],
+      "render": "Number east to west. Bend between rooms. Step through pursuit and pause at clock strokes. Separate Usher section links sleeping quarter above vault by a dotted hearing relation.",
+      "reject": "No straight seven-room sightline, traversable acoustic edge or known time of arrival."
+    },
+    {
+      "id": "poe-recursion",
+      "grammar": "recursion",
+      "title": "Who can complete the log?",
+      "refs": [
+        "pref98",
+        "pref134",
+        "p61765",
+        "p174625",
+        "p256425",
+        "note6442"
+      ],
+      "missing": [
+        2,
+        3
+      ],
+      "arrival": null,
+      "render": "Stack preface, first-person voyage and embedded retrospective account. Pop to editorial note in separate margin. Toggle report date and travel date with open ends.",
+      "reject": "No dated authorial handoff, confirmed polar arrival or surviving final chapter."
+    }
+  ],
+  "interaction": "All plates inferred. Provide ordered evidence rows matching numbered marks in ink, keyboard previous and next, Enter to inspect voice and lines, Escape to return. Never use colour alone.",
+  "selfCheck": "import copy,json,pathlib\nd=json.loads(pathlib.Path('research/expansion-v6/poe.json').read_text())\ndef check(x):\n    units={u['id']:u for u in x['readingIndex']}\n    assert list(units)==['rue','letter','usher','masque','pref']+['p'+str(n) for n in range(1,26)]+['note']\n    a=x['chronology']\n    keys={e['id'] for e in a}\n    assert len(keys)==len(a) and set(units)=={e['unit'] for e in a}\n    for e in a:\n        i,j=units[e['unit']]['lines']\n        assert i<=e['lines'][0]<=e['lines'][1]<=j\n    for r in x['relationships']:\n        assert r['evidence'] in keys and {r['subject'],r['object']}<=set(x['cast'])\n    assert len(x['gazetteer'])==7\n    for g in x['gazetteer']:\n        lon,lat=g['lonLat']\n        assert -80<lon<17 and 37<lat<54 and set(g['inferredRefs'])<=keys\n    t,p,f=x['plates']\n    assert all(set(q['refs'])<=keys for q in (t,p,f))\n    assert len(set(t['objects']))==3 and x['rivals']['resolvedLanguage'] is None\n    assert p['rooms']==['blue','purple','green','orange','white','violet','black']\n    assert p['panes']==p['rooms'][:-1]+['scarlet']\n    assert f['arrival'] is None and f['missing']==[2,3]\ncheck(d)\ncases=[('chronology',0,'lines',[1,2]),('relationships',0,'evidence','ghost'),('gazetteer',0,'lonLat',[48,16]),('plates',0,'objects',['original']),('plates',1,'panes',d['plates'][1]['rooms']),('plates',2,'arrival','Pole')]\nfor field,index,key,value in cases:\n    bad=copy.deepcopy(d)\n    bad[field][index][key]=value\n    try: check(bad)\n    except AssertionError: continue\n    raise AssertionError(field)\nprint('poe positive',len(d['chronology']),'anchors, mutations rejected',len(cases))\n"
+}
