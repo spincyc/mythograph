@@ -60,6 +60,12 @@ Preserve local dates and reported histories through nested voyages, testimony an
 
 [gulliver](expansion-v3/gulliver.md) · [les-miserables](expansion-v3/les-miserables.md) · [crime-and-punishment](expansion-v3/crime-and-punishment.md) · [wuthering-heights](expansion-v3/wuthering-heights.md) · [moonstone](expansion-v3/moonstone.md) · [eighty-days](expansion-v3/eighty-days.md) · [Baseline fa36846](https://github.com/spincyc/mythograph/tree/fa368466f5161039c6f36e1a4d91e61c720c3c8f)
 
+### Wave 19 · Households, frame narratives and the Holmes canon
+
+Use bounded editions to index household ties, changes of narrator and the four Holmes novels alongside the short fiction. This batch indexes 216 reading units, 155 event anchors, 89 places, 108 cast cards, 82 relations and 9 proposed plates.
+
+[red-chamber](expansion-v3/red-chamber.md) · [thousand-nights](expansion-v3/thousand-nights.md) · [sherlock-holmes](expansion-v3/sherlock-holmes.md) · [Baseline 845e0c2](https://github.com/spincyc/mythograph/tree/845e0c2250b3dc1181ff37943705db8fc5fad8f4)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
