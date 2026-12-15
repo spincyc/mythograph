@@ -1,0 +1,640 @@
+{
+  "id": "digression",
+  "title": "The Mathematics of Digression & Interlace",
+  "ordinal": 23,
+  "summary": "Five parentheses, two lengths of beach and twelve chapters test how a reader measures a story’s attention.",
+  "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+  "targets": [
+    "studies/digression/index.html",
+    "studies/index.html",
+    "tools/studies.js"
+  ],
+  "confidence": "Primary electronic witnesses for three samples. Editorial assignments are inferred. No competing manuscript or secondary account used. Sterne’s line descriptions supply labels only.",
+  "sources": [
+    {
+      "id": "S",
+      "title": "Sterne, Tristram Shandy",
+      "file": "1079.txt",
+      "url": "https://www.gutenberg.org/cache/epub/1079/pg1079.txt",
+      "sha256": "267f318e2b8095769aee0ba984bb9273ec380bb415ea25c1bad9358cc0f7b493"
+    },
+    {
+      "id": "A",
+      "title": "Ariosto, Orlando Furioso, William Stewart Rose",
+      "file": "615.txt",
+      "url": "https://www.gutenberg.org/cache/epub/615/pg615.txt",
+      "sha256": "875202b305ce36c698f0e1f994c2006f09a12d6266d0f7ce125d43c1887514c3"
+    },
+    {
+      "id": "B",
+      "title": "Dickens, Bleak House",
+      "file": "1023.txt",
+      "url": "https://www.gutenberg.org/cache/epub/1023/pg1023.txt",
+      "sha256": "27e002dee487817b00ba884f3d5ffd8dbb821f82353e914cdc22bf33c413ba16"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 29,
+        "maxItems": 29,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "enum": [
+                "S",
+                "A",
+                "B"
+              ]
+            },
+            "type": {
+              "const": "primary"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "uniqueItems": true
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim": {
+              "type": "string",
+              "minLength": 1
+            },
+            "weight": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "type",
+            "lines",
+            "locator",
+            "claim",
+            "weight",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "plates": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grammar": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "series": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alternate": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "draw": {
+              "type": "string",
+              "minLength": 1
+            },
+            "control": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counterexample": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "grammar",
+            "title",
+            "refs",
+            "series",
+            "alternate",
+            "draw",
+            "control",
+            "counterexample"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "rows",
+      "plates"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "fixture": {
+    "rows": [
+      {
+        "id": "S1",
+        "source": "S",
+        "lines": [
+          2075,
+          2094
+        ],
+        "locator": "XXII",
+        "type": "primary",
+        "claim": "Tristram claims Toby’s portrait keeps advancing during the detour.",
+        "weight": null,
+        "sha256": "27f2a49c4225e413318bf8dc705f167353f4c1e797413e80a66a7fce2b37d949"
+      },
+      {
+        "id": "S2",
+        "source": "S",
+        "lines": [
+          2096,
+          2106
+        ],
+        "locator": "XXII",
+        "type": "primary",
+        "claim": "Two simultaneous motions prompt a planetary analogy.",
+        "weight": null,
+        "sha256": "a9b60d6c325b016bd1d39d9f71fa3f49772eb67056045efedb18ab45bbc97add"
+      },
+      {
+        "id": "S3",
+        "source": "S",
+        "lines": [
+          14201,
+          14213
+        ],
+        "locator": "LXXXIII",
+        "type": "primary",
+        "claim": "The description lists eight lettered occurrences for volume V.",
+        "weight": null,
+        "sha256": "5057a0b5790de61242f80ae4c61a2500b867ad7d6d682762670685801d980597"
+      },
+      {
+        "id": "S4",
+        "source": "S",
+        "lines": [
+          14215,
+          14223
+        ],
+        "locator": "LXXXIII",
+        "type": "primary",
+        "claim": "The narrator discounts the parentheses.",
+        "weight": null,
+        "sha256": "cb3aeea1cffd8b4a05069d8e9ba6f4e2e40dddd2488dc0fe6fe8eecb09a866f1"
+      },
+      {
+        "id": "S5",
+        "source": "S",
+        "lines": [
+          14229,
+          14235
+        ],
+        "locator": "LXXXIII",
+        "type": "primary",
+        "claim": "He imagines a straight course and mentions the borrowed ruler.",
+        "weight": null,
+        "sha256": "3f23ba03a55d97d0a7de31f7d27741f6fb2b7ae5481c57fe967c18bd2df9fdab"
+      },
+      {
+        "id": "A1",
+        "source": "A",
+        "lines": [
+          8024,
+          8033
+        ],
+        "locator": "X.XXXIII",
+        "type": "primary",
+        "claim": "Olympia fears capture.",
+        "weight": null,
+        "sha256": "7d597fb83039cb898ae68674d9b0d3ad15760a207aca621537f90c8ad38afd24"
+      },
+      {
+        "id": "A2",
+        "source": "A",
+        "lines": [
+          8034,
+          8043
+        ],
+        "locator": "X.XXXIV",
+        "type": "primary",
+        "claim": "Her gaze fixes on the sea.",
+        "weight": null,
+        "sha256": "322902e34b01a308660d48db29cf3a160f539305a86af6cc37a221f5126f5a85"
+      },
+      {
+        "id": "A3",
+        "source": "A",
+        "lines": [
+          8044,
+          8053
+        ],
+        "locator": "X.XXXV",
+        "type": "primary",
+        "claim": "The poet leaves her. Rogero walks in the heat.",
+        "weight": null,
+        "sha256": "be6a791129f32e76e24b52775b4e46440dad63579c9052f6ebcb60e2f4a90994"
+      },
+      {
+        "id": "A4",
+        "source": "A",
+        "lines": [
+          8054,
+          8063
+        ],
+        "locator": "X.XXXVI",
+        "type": "primary",
+        "claim": "He finds three ladies by the beach.",
+        "weight": null,
+        "sha256": "61c9ae7b5cd436085a46044dbb73a827fb3c9e17ca88905df78029270cd6a76b"
+      },
+      {
+        "id": "A5",
+        "source": "A",
+        "lines": [
+          8064,
+          8073
+        ],
+        "locator": "X.XXXVII",
+        "type": "primary",
+        "claim": "Their provisions and waiting boat occupy the stanza.",
+        "weight": null,
+        "sha256": "ffd08590197ff581f226755723d6774a32ed888f1e3db4d06ebffc5bc69f00d9"
+      },
+      {
+        "id": "A6",
+        "source": "A",
+        "lines": [
+          8074,
+          8083
+        ],
+        "locator": "X.XXXVIII",
+        "type": "primary",
+        "claim": "They read his thirst and invite him to rest.",
+        "weight": null,
+        "sha256": "fab627e29a2c773dc6c753df2f9f0c7f43b93fc32eb18081dcf6032c2961a09b"
+      },
+      {
+        "id": "A7",
+        "source": "A",
+        "lines": [
+          8084,
+          8093
+        ],
+        "locator": "X.XXXIX",
+        "type": "primary",
+        "claim": "He calculates the danger of stopping.",
+        "weight": null,
+        "sha256": "aef9276da666a9fc49d45259f832d5a746594a2ef7e94956db72feb5bc8f3a98"
+      },
+      {
+        "id": "A8",
+        "source": "A",
+        "lines": [
+          8094,
+          8103
+        ],
+        "locator": "X.XL",
+        "type": "primary",
+        "claim": "A third lady takes offense.",
+        "weight": null,
+        "sha256": "a5a95e62e73572ee655bf5df8ec87bd90f91726199ceb7356b92b5fa99b74093"
+      },
+      {
+        "id": "A9",
+        "source": "A",
+        "lines": [
+          8104,
+          8113
+        ],
+        "locator": "X.XLI",
+        "type": "primary",
+        "claim": "She condemns him aloud.",
+        "weight": null,
+        "sha256": "9741781478dc061d154e9154144019bbbffd878e2adb3817c371de190a9ec1c5"
+      },
+      {
+        "id": "A10",
+        "source": "A",
+        "lines": [
+          8114,
+          8123
+        ],
+        "locator": "X.XLII",
+        "type": "primary",
+        "claim": "The ladies pursue him by water.",
+        "weight": null,
+        "sha256": "5bebe9f7a572c83b290ca79ca0a4d6ce72ffd0c1062bbe43abfbc43daa851540"
+      },
+      {
+        "id": "A11",
+        "source": "A",
+        "lines": [
+          8124,
+          8133
+        ],
+        "locator": "X.XLIII",
+        "type": "primary",
+        "claim": "A ferryman appears as abuse continues.",
+        "weight": null,
+        "sha256": "db2e156f526d5199d230b14f0c9add7f7a302f3d0516a84db1686608071aa21f"
+      },
+      {
+        "id": "A12",
+        "source": "A",
+        "lines": [
+          8134,
+          8143
+        ],
+        "locator": "X.XLIV",
+        "type": "primary",
+        "claim": "Rogero crosses with the pilot.",
+        "weight": null,
+        "sha256": "6b5a552cd0db901e359b20330a072c64764641ffa914027ca9fb3e24c27733d7"
+      },
+      {
+        "id": "B1",
+        "source": "B",
+        "lines": [
+          212,
+          484
+        ],
+        "locator": "CHAPTER I",
+        "type": "primary",
+        "claim": "In Chancery · 217–224 opening",
+        "weight": 2586,
+        "sha256": "5e313aeff29fc5d81ea74ccac25a51ba874addf653a9010ee590684ece6ed00f"
+      },
+      {
+        "id": "B2",
+        "source": "B",
+        "lines": [
+          485,
+          785
+        ],
+        "locator": "CHAPTER II",
+        "type": "primary",
+        "claim": "In Fashion · 490–497 opening",
+        "weight": 2875,
+        "sha256": "ca135c4c46d6242501a907530954cc23fdffaaab1f84b5815b5921f79d333826"
+      },
+      {
+        "id": "B3",
+        "source": "B",
+        "lines": [
+          786,
+          1671
+        ],
+        "locator": "CHAPTER III",
+        "type": "primary",
+        "claim": "A Progress · 791–798 opening",
+        "weight": 7826,
+        "sha256": "94c4559ca0d7c273410e7bc12fe07a45ec6ee2619cf91ed346c3eab99e44da97"
+      },
+      {
+        "id": "B4",
+        "source": "B",
+        "lines": [
+          1672,
+          2239
+        ],
+        "locator": "CHAPTER IV",
+        "type": "primary",
+        "claim": "Telescopic Philanthropy · 1677–1684 opening",
+        "weight": 4867,
+        "sha256": "887b2cc0e343249829130731da543b58c2279fb70221dea41c8300a4b9b334df"
+      },
+      {
+        "id": "B5",
+        "source": "B",
+        "lines": [
+          2240,
+          2847
+        ],
+        "locator": "CHAPTER V",
+        "type": "primary",
+        "claim": "A Morning Adventure · 2245–2252 opening",
+        "weight": 5663,
+        "sha256": "a6160bfe64f3d3bddf69b8643f59cc0c8598248ac9c409305bbc5d0c352b62f2"
+      },
+      {
+        "id": "B6",
+        "source": "B",
+        "lines": [
+          2848,
+          3798
+        ],
+        "locator": "CHAPTER VI",
+        "type": "primary",
+        "claim": "Quite at Home · 2853–2860 opening",
+        "weight": 8652,
+        "sha256": "3cb08def052ca5ab2ecacba7f8c823f44380e89ed288b296a44ce5c6cc433341"
+      },
+      {
+        "id": "B7",
+        "source": "B",
+        "lines": [
+          3799,
+          4258
+        ],
+        "locator": "CHAPTER VII",
+        "type": "primary",
+        "claim": "The Ghost’s Walk · 3804–3811 opening",
+        "weight": 4214,
+        "sha256": "7b3b06f40eba94677c3397768cd74932570ad7d2f30c3409a0609c3eeb0f4b15"
+      },
+      {
+        "id": "B8",
+        "source": "B",
+        "lines": [
+          4259,
+          5107
+        ],
+        "locator": "CHAPTER VIII",
+        "type": "primary",
+        "claim": "Covering a Multitude of Sins · 4264–4271 opening",
+        "weight": 8266,
+        "sha256": "2e6196dbd9d406a3594c0c25088ff07208361aa172cfa445a8498fa041c66046"
+      },
+      {
+        "id": "B9",
+        "source": "B",
+        "lines": [
+          5108,
+          5782
+        ],
+        "locator": "CHAPTER IX",
+        "type": "primary",
+        "claim": "Signs and Tokens · 5113–5120 opening",
+        "weight": 6228,
+        "sha256": "27b60ba265e1960537ef2dc6aa9e99a2b7ee96092929b2d5067cd2d5ecbb3a97"
+      },
+      {
+        "id": "B10",
+        "source": "B",
+        "lines": [
+          5783,
+          6245
+        ],
+        "locator": "CHAPTER X",
+        "type": "primary",
+        "claim": "The Law-Writer · 5788–5795 opening",
+        "weight": 4185,
+        "sha256": "1d38b7f195bf2293579b39b97bfc4551f37911e5ef8c70ef3a13b8c4cb23157a"
+      },
+      {
+        "id": "B11",
+        "source": "B",
+        "lines": [
+          6246,
+          6893
+        ],
+        "locator": "CHAPTER XI",
+        "type": "primary",
+        "claim": "Our Dear Brother · 6251–6258 opening",
+        "weight": 5827,
+        "sha256": "98169e53c763b8009c46b2789718c9e74b12d1ce668218a7c8229dbc2d48d1a7"
+      },
+      {
+        "id": "B12",
+        "source": "B",
+        "lines": [
+          6894,
+          7546
+        ],
+        "locator": "CHAPTER XII",
+        "type": "primary",
+        "claim": "On the Watch · 6899–6906 opening",
+        "weight": 5517,
+        "sha256": "ac9825bdee550785034e302245ee0acf31e67b2b6b784f1282d6dfc40c04238d"
+      }
+    ],
+    "plates": [
+      {
+        "id": "exceptions",
+        "grammar": "concordance",
+        "title": "Five little exceptions",
+        "refs": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "series": "ABCCCCCD",
+        "alternate": null,
+        "draw": "Eight equal circles, one per mark in S3. Keep each C independently focusable.",
+        "control": "Cycle through narrator, all marks and distinct labels. Group the Cs with a bracket. Show 3 of 8, 8 of 8 or 4 classes with units attached.",
+        "counterexample": "Discarding the five parentheses from the denominator turns an excuse into a perfect score."
+      },
+      {
+        "id": "shores",
+        "grammar": "interlace",
+        "title": "Two shores",
+        "refs": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "series": "OORRRRRRRRRR",
+        "alternate": "OORRLLRLLLRR",
+        "draw": "Twelve stanza columns. O means Olympia, R Rogero and L the ladies. Label every row. A connector joins successive owners.",
+        "control": "Switch from quest to local focus. Select a return for intervening stanzas. Keep the eleven possible boundaries visible when filtering.",
+        "counterexample": "The change inside XXXV contributes a single boundary under this rule. XLIII contains a meanwhile during the same pursuit."
+      },
+      {
+        "id": "rain",
+        "grammar": "interlace",
+        "title": "Who has the page?",
+        "refs": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "series": "NNEEEENEENNN",
+        "alternate": null,
+        "draw": "Two aligned strips span equal total width. Above, one cell per chapter. Below, cumulative widths follow file counts. E denotes Esther, N the other voice.",
+        "control": "Select VII to show one intervening chapter and 4,214 text units. Change the endpoint to any chapter k and recompute on the prefix.",
+        "counterexample": "A mention of Esther cannot move VII to her voice. At XII her next return lies outside the sample."
+      }
+    ]
+  },
+  "seal": "17d10be5c6c63622e42ffd6bb0371ab93c394afa52ab4993ef518ea6c5aa2927",
+  "rules": {
+    "share": "Sum displayed owner weights / sum all weights in prefix. Default one per unit. Bleak House length mode splits on whitespace after excluding the first five rows of each indexed chapter.",
+    "switch": "Count adjacent unequal letters. Divide by n−1 for n>1. Otherwise unmeasured.",
+    "pause": "Between consecutive runs of one owner count all original units strictly inside the gap. Omit unfinished returns.",
+    "offline": "Bundle inline under studies/digression. #rain/7/length selects the seventh chapter on the full strip. Validate against plate, step and mode. Reset invalid state to #exceptions/1/narrator."
+  },
+  "selfCheck": "from pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nfrom collections import Counter\nimport hashlib,json,copy,os\nd=json.loads(Path('research/studies-v3/digression.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\ndef metrics(s):\n    prior={};gap=[]\n    for i,k in enumerate(s):\n        if k in prior and prior[k]!=i-1:gap.append([k,i-prior[k]-1])\n        prior[k]=i\n    return [sum(l!=r for l,r in zip(s,s[1:])),len(s)-1,gap]\ndef check(f):\n    v.validate(f)\n    s,a,b=f['plates']\n    r={x['id']:x for x in f['rows']}\n    assert list(r)==[k+str(n+1) for k,length in [('S',5),('A',12),('B',12)] for n in range(length)]\n    assert len(f['rows'])==29 and len(f['plates'])==3\n    for plate,k in zip(f['plates'],'SAB'):\n        assert plate['refs']==[i for i in r if i[0]==k]\n        rows=[r[i] for i in plate['refs']]\n        assert all(x['source']==k and x['lines'][0]<=x['lines'][1] for x in rows)\n        if k!='S':assert all(x['lines'][1]+1==y['lines'][0] for x,y in zip(rows,rows[1:]))\n    labels=s['series']\n    assert labels=='ABCCCCCD' and [sum(c!='C' for c in labels),len(labels),len(set(labels))]==[3,8,4]\n    assert metrics(a['series'])==[1,11,[]]\n    assert metrics(a['alternate'])==[5,11,[['R',2],['L',1],['R',3]]]\n    assert Counter(a['alternate'])==dict(O=2,R=5,L=5)\n    assert metrics(b['series'])==[4,11,[['N',4],['E',1],['N',2]]]\n    weights=[r[i]['weight'] for i in b['refs']]\n    assert b['series'].count('E')==6 and sum(weights)==66706 and sum(w for w,c in zip(weights,b['series']) if c=='E')==41502\n    assert all(not x['weight'] for x in r.values() if x['source']!='B')\n    assert sha(json.dumps(f,sort_keys=True).encode())==d['seal']\ncheck(d['fixture'])\nif os.getenv('DIGRESSION_DIR'):\n    for src in d['sources']:\n        raw=(Path(os.environ['DIGRESSION_DIR'])/src['file']).read_bytes()\n        assert sha(raw)==src['sha256']\n        t=raw.decode().splitlines()\n        for r in d['fixture']['rows']:\n            if r['source']!=src['id']:continue\n            lo,hi=r['lines']\n            assert sha('\\n'.join(t[lo-1:hi]).encode())==r['sha256']\n            if src['id']=='B':assert sum(len(line.split()) for line in t[lo+4:hi])==r['weight']\nbad=[('rows.0.type','inferred'),('rows.1.lines',[3,1]),('rows.5.id','A2'),('rows.8.lines',[8054,8059]),('rows.11.source','B'),('rows.17.weight',0),('plates.0.series','ABCD'),('plates.1.alternate','OORRRRRRRRRR'),('plates.1.series','OORRLLRLLLRR'),('plates.2.refs.0','S1'),('plates.2.series','NNEEEEEEEEEE')]\nfor path,z in bad:\n    f=copy.deepcopy(d['fixture']);p=f\n    *steps,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n    for i in steps:p=p[i]\n    p[k]=z\n    try:check(f)\n    except (AssertionError,ValidationError):continue\n    raise RuntimeError(path)\nprint('Digression: Draft 2020-12, 29 evidence rows and 3 metric replays passed,',len(bad),'mutations rejected')\n",
+  "integration": {
+    "number": 23,
+    "route": "studies.html#digression",
+    "schemaInstance": "/fixture",
+    "rows": "/fixture/rows",
+    "plates": "/fixture/plates"
+  }
+}

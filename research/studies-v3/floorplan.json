@@ -1,0 +1,766 @@
+{
+  "id": "floorplan",
+  "number": 26,
+  "title": "Room by Room | The Theatrical Floorplan",
+  "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+  "summary": "Move a table to the centre, interrupt a lesson for tea and separate two maps in a crowded bedroom. Three plays make changing furniture a record of changing obligations.",
+  "targets": [
+    "studies/floorplan/index.html",
+    "studies/index.html",
+    "tools/studies.js"
+  ],
+  "confidence": "Three English witnesses checked directly. No original-language collation or production archive. Directions and dialogue are evidence. Prop continuity, slots and stage orientation are inferred.",
+  "sources": [
+    {
+      "id": "2542",
+      "type": "primary",
+      "label": "Henrik Ibsen, A Doll’s House, R. Farquharson Sharp",
+      "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+      "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f"
+    },
+    {
+      "id": "844",
+      "type": "primary",
+      "label": "Oscar Wilde, The Importance of Being Earnest",
+      "url": "https://www.gutenberg.org/cache/epub/844/pg844.txt",
+      "sha256": "1b8a58099bb1cdef6a845277a4bacf2f4a268702c165bde30124d4b5105d1851"
+    },
+    {
+      "id": "1756",
+      "type": "primary",
+      "label": "Anton Chekhov, Uncle Vanya, English Gutenberg witness, translator uncredited in the file",
+      "url": "https://www.gutenberg.org/cache/epub/1756/pg1756.txt",
+      "sha256": "5222a152ac25437fbe47d8aed83d43e23b3243e9ce2147fdfaacca9528591698"
+    }
+  ],
+  "locator": "Raw UTF-8 splitlines from one including header and blank lines. Inclusive passage digest joins lines with LF and no terminal LF. File SHA256 uses raw bytes.",
+  "disputed": [
+    {
+      "id": "room-name",
+      "type": "disputed",
+      "readings": [
+        [
+          "list",
+          "Drawing-Room"
+        ],
+        [
+          "window",
+          "Morning-room"
+        ]
+      ],
+      "resolution": null
+    }
+  ],
+  "fixture": {
+    "rows": [
+      {
+        "id": "room",
+        "source": "2542",
+        "locator": "I",
+        "lines": [
+          71,
+          81
+        ],
+        "digest": "fbc16630716462dad4493fa1c1870752759b9f19ed615be40d01e265d973f7a4",
+        "form": "direction",
+        "slot": 0,
+        "action": "place",
+        "primary": "A round table stands near the window and a smaller table between the stove and a door.",
+        "inferred": "Two differently identified playing surfaces."
+      },
+      {
+        "id": "parcels",
+        "source": "2542",
+        "locator": "I",
+        "lines": [
+          83,
+          93
+        ],
+        "digest": "ef0d92949c9a36bd2602e10d7a000cc65dc8bf36ee64fad5e71f65bc6ce1e92d",
+        "form": "mixed",
+        "slot": 1,
+        "action": "place",
+        "primary": "Nora puts parcels on the right. A porter hands the maid a tree. Nora asks that it be hidden.",
+        "inferred": "The small right table is a plausible prop match."
+      },
+      {
+        "id": "candles",
+        "source": "2542",
+        "locator": "II",
+        "lines": [
+          2043,
+          2047
+        ],
+        "digest": "6d52d3e13425a24787ccf8aa83d4898345f8edb3bac00bd4d956090f8d9eba4f",
+        "form": "direction",
+        "slot": 2,
+        "action": "reset",
+        "primary": "The tree stands stripped by the piano. Nora picks up her cloak.",
+        "inferred": "The audience can reconstruct part of the interval through the changed decoration."
+      },
+      {
+        "id": "reader",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          3674,
+          3685
+        ],
+        "digest": "b50b7c0f710ec3baafddfb313f3b6e4516be4f082b12cddd8235b1a382d47e33",
+        "form": "mixed",
+        "slot": 3,
+        "action": "reset",
+        "primary": "A table now stands in the middle. Mrs Linde listens and moves to the hall.",
+        "inferred": "The previous identity of this table is unassigned."
+      },
+      {
+        "id": "seats",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          4717,
+          4736
+        ],
+        "digest": "503d4e0f789cee10e6b8c348fc8cf5dc622ba162a7711fecac888bdb8a264e66",
+        "form": "mixed",
+        "slot": 3,
+        "action": "face",
+        "primary": "Nora sits and asks Torvald to sit. He takes the opposite side.",
+        "inferred": "Seat opposition precedes the dispute over who may interrupt."
+      },
+      {
+        "id": "eight",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          4741,
+          4767
+        ],
+        "digest": "bd7509e834831697865475333a0e9d19dee3c80f54a6163596552b44bcce1ff8",
+        "form": "speech",
+        "slot": 3,
+        "action": "claim",
+        "primary": "Nora characterizes their talk as a first in eight years.",
+        "inferred": "Record this as her appraisal."
+      },
+      {
+        "id": "bag",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          5094,
+          5103
+        ],
+        "digest": "065c61e554e272c53f616158ef5bd3938a815451eb1f25bdd004f958051b0382",
+        "form": "mixed",
+        "slot": 4,
+        "action": "place",
+        "primary": "Nora returns with outdoor clothes and a bag, putting it on a chair by the table.",
+        "inferred": "The chair has a new use."
+      },
+      {
+        "id": "leave",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          5175,
+          5196
+        ],
+        "digest": "8525311aa6f04edfe8bc66eaf9f0de1fdfd6ad7f4e8c5f280b823f1f3b55fc3b",
+        "form": "mixed",
+        "slot": 5,
+        "action": "exit",
+        "primary": "Nora takes the bag and goes through the hall. Helmer remains and speaks.",
+        "inferred": "Visible exit and subsequent door cue have different positions."
+      },
+      {
+        "id": "below",
+        "source": "2542",
+        "locator": "III",
+        "lines": [
+          5198,
+          5198
+        ],
+        "digest": "1f18493b06bc6047c81121dfe232ee5e86026583da4f6f292a35b705ae9a1ceb",
+        "form": "direction",
+        "slot": 6,
+        "action": "sound",
+        "primary": "The sound of a door closing comes from below.",
+        "inferred": "No visible door is selected."
+      },
+      {
+        "id": "list",
+        "source": "844",
+        "locator": "Scene list",
+        "lines": [
+          47,
+          55
+        ],
+        "digest": "f3c1e589259082dd4efa02d46b2f0c2dab4173f7272df9e8673fb1ead0323d32",
+        "form": "heading",
+        "slot": 0,
+        "action": "label",
+        "primary": "The scene list assigns Act III to a drawing-room.",
+        "inferred": "Retain the label alongside the act heading."
+      },
+      {
+        "id": "lesson",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          1418,
+          1431
+        ],
+        "digest": "49adb227d2fbe636cb55f13375c0638ff40659736852e0526a98954f596a3e0b",
+        "form": "mixed",
+        "slot": 1,
+        "action": "place",
+        "primary": "The table lies under a yew. Miss Prism directs Cecily to the grammar.",
+        "inferred": "A teaching position faces a pupil still at the back."
+      },
+      {
+        "id": "books",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          1580,
+          1586
+        ],
+        "digest": "2cbc5f115a9c690e5478f6df0e3fc086ada57cac4535673f1c5fa3e62b709684",
+        "form": "mixed",
+        "slot": 1,
+        "action": "place",
+        "primary": "Cecily throws the books back. Merriman enters with a card.",
+        "inferred": "Keep their landing distinct from the later clearing."
+      },
+      {
+        "id": "linen",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          2675,
+          2689
+        ],
+        "digest": "014acee720b9b81153fb3533eaeae3af1e31f0197d8787854775518b2b03cf5e",
+        "form": "mixed",
+        "slot": 2,
+        "action": "reset",
+        "primary": "The servants enter. Merriman clears the table and begins laying the cloth. A pause and hostile looks follow.",
+        "inferred": "Test a shared surface with the lesson without asserting physical prop continuity."
+      },
+      {
+        "id": "sugar",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          2729,
+          2735
+        ],
+        "digest": "46782e05749e0eaae102705b0d4e820a6df427fd6c610d0847f0c161d22f993d",
+        "form": "mixed",
+        "slot": 2,
+        "action": "prepare",
+        "primary": "Gwendolen declines sugar. Cecily puts four lumps in the cup.",
+        "inferred": "Delay the guest’s response."
+      },
+      {
+        "id": "cake",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          2737,
+          2746
+        ],
+        "digest": "c6b5a21588f6e045c9c38f7bf48a4c9d54915782c049accb6f161afc263476ca",
+        "form": "mixed",
+        "slot": 3,
+        "action": "prepare",
+        "primary": "Gwendolen requests bread and butter. Cecily cuts cake for the tray.",
+        "inferred": "Distinguish request and preparation."
+      },
+      {
+        "id": "taste",
+        "source": "844",
+        "locator": "II",
+        "lines": [
+          2748,
+          2757
+        ],
+        "digest": "6533f96f1168b8d27ececc7eb228605dab84461bf9d2ad944e9d8a1df319e80e",
+        "form": "mixed",
+        "slot": 3,
+        "action": "detect",
+        "primary": "The servants leave. Gwendolen reacts to the tea and recognizes the cake before objecting.",
+        "inferred": "Recognition follows the transfer."
+      },
+      {
+        "id": "window",
+        "source": "844",
+        "locator": "III",
+        "lines": [
+          3100,
+          3127
+        ],
+        "digest": "ad836956bdb538737f6cd4c23b04a5fb053e48f92b81a5dadc640feb17d7eff4",
+        "form": "mixed",
+        "slot": 4,
+        "action": "label",
+        "primary": "The scene opens in a morning-room with the women looking out into the garden.",
+        "inferred": "The previous stage is now viewed from inside."
+      },
+      {
+        "id": "whistle",
+        "source": "844",
+        "locator": "III",
+        "lines": [
+          3129,
+          3150
+        ],
+        "digest": "63edc993cb53b4faea9a69c9caee17810a378401f354c1b2425f54420127da81",
+        "form": "mixed",
+        "slot": 5,
+        "action": "enter",
+        "primary": "Jack enters followed by Algernon. They whistle. Gwendolen asks a question after promising silence.",
+        "inferred": "The room’s audience has changed."
+      },
+      {
+        "id": "doors",
+        "source": "1756",
+        "locator": "III",
+        "lines": [
+          1181,
+          1188
+        ],
+        "digest": "3b077f4aef8ce59fbea5549cc80e49cdc6cfc7511585445e637d53e058bdb28b",
+        "form": "direction",
+        "slot": 0,
+        "action": "place",
+        "primary": "The drawing-room has three doors. Voitski and Sonia are seated.",
+        "inferred": "Do not carry the centre door into the office."
+      },
+      {
+        "id": "sketch",
+        "source": "1756",
+        "locator": "III",
+        "lines": [
+          1346,
+          1353
+        ],
+        "digest": "0217363dbe10aee23be4f6c06e4fb413601907d71eab56749bddf4cbd2d99122",
+        "form": "mixed",
+        "slot": 0,
+        "action": "place",
+        "primary": "Astroff fastens a sketch to a table. Helena helps.",
+        "inferred": "No physical table identity across acts is given."
+      },
+      {
+        "id": "office",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          1804,
+          1813
+        ],
+        "digest": "177d27b99285460b9146d3a962ba60a2bcd65adf3756ef422d89f0f874371c1e",
+        "form": "direction",
+        "slot": 1,
+        "action": "reset",
+        "primary": "Bedroom and office share space. Ledgers stand near the window, art materials on a smaller table, an Africa map on a wall.",
+        "inferred": "Keep the two workplaces and the wall separate."
+      },
+      {
+        "id": "pencil",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2054,
+          2064
+        ],
+        "digest": "607cc7b5246ab628b71ee1a5efab4c1ecf52e86b37dddac4b9a2dba347a689f4",
+        "form": "mixed",
+        "slot": 2,
+        "action": "remove",
+        "primary": "Helena conceals a pencil from Astroff’s table for remembrance.",
+        "inferred": "The first departure can be represented by a small object."
+      },
+      {
+        "id": "packing",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2107,
+          2118
+        ],
+        "digest": "f15fd999211971b921616fcb262aab3f54a56adbb68114da2959364211f0b4ac",
+        "form": "mixed",
+        "slot": 2,
+        "action": "remove",
+        "primary": "Astroff packs supplies as Voitski turns to his papers. They hear departing horses.",
+        "inferred": "The doctor is still in the room at this first bell cue."
+      },
+      {
+        "id": "ink",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2133,
+          2148
+        ],
+        "digest": "d766b924fbda41470ff952d8b7e4184b47bb689d35b0e8af4f4cbdcf5ccf485e",
+        "form": "mixed",
+        "slot": 4,
+        "action": "refill",
+        "primary": "Sonia lights the table lamp, fills the inkstand at the cupboard, and divides the accounts.",
+        "inferred": "The workplace requires provisioning before writing."
+      },
+      {
+        "id": "portfolio",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2152,
+          2157
+        ],
+        "digest": "85594d095da00b748c4dce02ab2d8161943043d4dcdde1591f8251fa26e00323",
+        "form": "mixed",
+        "slot": 2,
+        "action": "remove",
+        "primary": "Astroff hears pens and a cricket. Bells announce his carriage. He puts a map in his portfolio.",
+        "inferred": "The map is portable. Its identity with the earlier sketch remains unproved."
+      },
+      {
+        "id": "africa",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2198,
+          2202
+        ],
+        "digest": "172712f8c4c802eb3ef4baf131d2686fe8d8e51d09ad2edaff0a8fc8a8158a1e",
+        "form": "mixed",
+        "slot": 3,
+        "action": "look",
+        "primary": "He looks at the Africa map on the wall.",
+        "inferred": "Keep this map visible after packing."
+      },
+      {
+        "id": "carriage",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2213,
+          2229
+        ],
+        "digest": "9e22e9707ed2a459a3abcfdbea78466ab1df135c10db94772f7591e0d26a5426",
+        "form": "mixed",
+        "slot": 5,
+        "action": "exit",
+        "primary": "Astroff leaves. Sonia follows with a candle. Voitski reads accounts before bells sound. Sonia comes back.",
+        "inferred": "The departure is separate from the earlier arrival of his carriage."
+      },
+      {
+        "id": "curtain",
+        "source": "1756",
+        "locator": "IV",
+        "lines": [
+          2251,
+          2264
+        ],
+        "digest": "6f3390f97c8f7f159f9c71f3981477c0a3cb78bd46c2709e6ffcecd2022158c3",
+        "form": "mixed",
+        "slot": 6,
+        "action": "sound",
+        "primary": "Sonia anticipates rest as playing, writing and knitting continue, with a watchman’s rattle in the garden.",
+        "inferred": "Keep work visible through the final words."
+      }
+    ],
+    "plates": [
+      {
+        "id": "centre",
+        "source": "2542",
+        "title": "Which table moved?",
+        "slots": [
+          "Window table",
+          "Small table",
+          "Piano",
+          "Central table",
+          "Chair by table",
+          "Hall",
+          "Below"
+        ],
+        "grammar": "blocking",
+        "marks": "Two outlines flank the playing area. Crossfade at act breaks, with separate candidate links to the central mark.",
+        "interaction": "Toggle round, small and unassigned. Advance to the bag and then the final door cue. Keep the below strip outside the room.",
+        "counterexample": "Reject a fixed source for the new centre, and never put the last sound on the visible hall door.",
+        "cues": [
+          "room",
+          "parcels",
+          "candles",
+          "reader",
+          "seats",
+          "eight",
+          "bag",
+          "leave",
+          "below"
+        ]
+      },
+      {
+        "id": "cloth",
+        "source": "844",
+        "title": "What does the cloth change?",
+        "slots": [
+          "Manor House",
+          "Yew table",
+          "Tea service",
+          "Tray",
+          "Garden viewed from window",
+          "Morning-room"
+        ],
+        "grammar": "blocking",
+        "marks": "Split each row into request, preparation and recognition. Apply a linen overlay while service is in progress.",
+        "interaction": "Scrub from teaching to service. Toggle request against delivery, then cut to the interior window in III. Retain both names for the room.",
+        "counterexample": "Never give Gwendolen the requested bread as the delivered food. The different room labels do not imply a second scene change.",
+        "cues": [
+          "list",
+          "lesson",
+          "books",
+          "linen",
+          "sugar",
+          "cake",
+          "taste",
+          "window",
+          "whistle"
+        ]
+      },
+      {
+        "id": "accounts",
+        "source": "1756",
+        "title": "Who leaves a desk behind?",
+        "slots": [
+          "Drawing-room",
+          "Window desk",
+          "Small drawing table",
+          "Wall map",
+          "Cupboard",
+          "Offstage",
+          "Work and music"
+        ],
+        "grammar": "blocking",
+        "marks": "Pair the desks with separate object ledgers. Draw a removable map card and a fixed wall mark. Place sound cues on a rail.",
+        "interaction": "Switch to object history. Step from the pencil to the packed materials and inspect the wall after the portfolio closes.",
+        "counterexample": "Reject packing Africa into the portfolio or combining all bells into one departure.",
+        "cues": [
+          "doors",
+          "sketch",
+          "office",
+          "pencil",
+          "packing",
+          "ink",
+          "portfolio",
+          "africa",
+          "carriage",
+          "curtain"
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "rows",
+      "plates"
+    ],
+    "properties": {
+      "rows": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "source",
+            "locator",
+            "lines",
+            "digest",
+            "form",
+            "slot",
+            "action",
+            "primary",
+            "inferred"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z-]+$"
+            },
+            "source": {
+              "enum": [
+                "2542",
+                "844",
+                "1756"
+              ]
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "form": {
+              "enum": [
+                "heading",
+                "direction",
+                "speech",
+                "mixed"
+              ]
+            },
+            "slot": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "action": {
+              "enum": [
+                "place",
+                "reset",
+                "face",
+                "claim",
+                "exit",
+                "sound",
+                "label",
+                "prepare",
+                "detect",
+                "enter",
+                "remove",
+                "refill",
+                "look"
+              ]
+            },
+            "primary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inferred": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "plates": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "source",
+            "title",
+            "slots",
+            "grammar",
+            "marks",
+            "interaction",
+            "counterexample",
+            "cues"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z-]+$"
+            },
+            "source": {
+              "enum": [
+                "2542",
+                "844",
+                "1756"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slots": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "grammar": {
+              "const": "blocking"
+            },
+            "marks": {
+              "type": "string",
+              "minLength": 1
+            },
+            "interaction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counterexample": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cues": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z-]+$"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "projection": {
+    "type": "inferred",
+    "address": "plate ID / cue ID / overlay / prop choice",
+    "initial": [
+      "centre",
+      "reader",
+      "both",
+      "unassigned"
+    ],
+    "overlay": [
+      "printed",
+      "inferred",
+      "both"
+    ],
+    "choices": [
+      "unassigned",
+      "round",
+      "small"
+    ],
+    "slot": "Index into local slots from zero. This is a focus target, independent of actor position.",
+    "offline": "Inline fixture, source register, text and SVG. Arrow keys move one cue. Print all rows with both names for Wilde’s final room."
+  },
+  "selfCheck": "import os,json,copy,hashlib\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator as V\nd=json.loads(Path('research/studies-v3/floorplan.json').read_text())\nV.check_schema(d['schema'])\nv=V(d['schema'])\ndef check(t):\n assert v.is_valid(t),'schema'\n r={s['id']:s for s in t['rows']}\n assert len(r)==len(t['rows'])==28 and len(t['plates'])==3,'size'\n assert list(r)==[k for p in t['plates'] for k in p['cues']],'join'\n for p in t['plates']:\n  last=0\n  for k in p['cues']:\n   s=r[k];a,b=s['lines']\n   assert s['source']==p['source'] and last<a<=b,'source'\n   assert s['slot']<len(p['slots']),'bounds'\n   last=b\n assert [r[k]['slot'] for k in ['room','parcels','reader','seats','leave','below']]==[0,1,3,3,5,6],'room'\n assert r['eight']['form']=='speech' and r['below']['action']=='sound','voice'\n assert [r[k]['action'] for k in ['sugar','cake','taste']]==['prepare','prepare','detect'],'service'\n assert [r[k]['slot'] for k in ['pencil','packing','portfolio','africa']]==[2,2,2,3],'maps'\n assert [r[k]['action'] for k in ['packing','portfolio','carriage']]==['remove','remove','exit'],'bells'\nf=d['fixture'];check(f)\nif os.getenv('FLOORPLAN_TEXTS'):\n for src in d['sources']:\n  b=(Path(os.environ['FLOORPLAN_TEXTS'])/src['id']).read_bytes()\n  assert hashlib.sha256(b).hexdigest()==src['sha256']\n  for r in f['rows']:\n   if r['source']==src['id']:\n    l,h=r['lines'];assert hashlib.sha256(chr(10).join(b.decode().splitlines()[l-1:h]).encode()).hexdigest()==r['digest']\nfor k,field,value,why in [('reader','slot',0,'room'),('below','slot',5,'room'),('eight','form','direction','voice'),('cake','action','detect','service'),('africa','slot',2,'maps'),('carriage','action','remove','bells'),('ink','slot',99,'bounds'),('office','source','844','source'),('linen','form','legend','schema')]:\n y=copy.deepcopy(f);next(u for u in y['rows'] if u['id']==k)[field]=value\n try:check(y)\n except AssertionError as e:assert str(e)==why\n else:raise AssertionError(k)\nprint('floorplan: 28 cues, 3 plates, 9 mutations rejected')\n",
+  "integration": {
+    "number": 26,
+    "route": "studies.html#floorplan",
+    "schemaInstance": "/fixture",
+    "rows": "/fixture/rows",
+    "plates": "/fixture/plates"
+  }
+}

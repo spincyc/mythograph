@@ -7090,6 +7090,92 @@
       ],
       "confidence": "Four Gutenberg texts checked directly in English, including two translations. No French collation, acoustical measurement or archaeological survey. All encodings are editorial.",
       "summary": "What travels through a barrier before a person can? Compare a silent gate, two series of twenty calls, three coffin inspections and bells that outlast a voice."
+    },
+    {
+      "path": "research/studies-v3/translators.json",
+      "brief": "research/studies-v3/translators.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "How Translators Move Mountains (and Ships)",
+      "targets": [
+        "studies/translators/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#translators",
+        "tools/build.js",
+        "tests/studies_browser.py"
+      ],
+      "confidence": "Direct local comparisons of nine electronic witnesses. The selected Greek, Latin and Italian texts are comparison bases. No claim that an English translator worked from these editions. Line numbers are raw one-based inclusive file lines with headers, including TEI markup where present. English verse is credited at edition level. No claim about the authorship of individual lines in collaborative translations.",
+      "summary": "A stone seems to sail. A fleet changes course. Ulysses watches the mountain that will be his last sight of land. Read nine witnesses to decide which parts of a voyage move when the English changes."
+    },
+    {
+      "path": "research/studies-v3/digression.json",
+      "brief": "research/studies-v3/digression.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "The Mathematics of Digression & Interlace",
+      "targets": [
+        "studies/digression/index.html",
+        "studies/index.html",
+        "tools/studies.js"
+      ],
+      "confidence": "Primary electronic witnesses for three samples. Editorial assignments are inferred. No competing manuscript or secondary account used. Sterne’s line descriptions supply labels only.",
+      "summary": "Five parentheses, two lengths of beach and twelve chapters test how a reader measures a story’s attention."
+    },
+    {
+      "path": "research/studies-v3/pilgrimage.json",
+      "brief": "research/studies-v3/pilgrimage.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "Sacred Geographies & Pilgrimage Circuits",
+      "targets": [
+        "studies/pilgrimage/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#pilgrimage",
+        "mandeville"
+      ],
+      "confidence": "Direct English readings in four Gutenberg witnesses. No manuscript collation, verification of historical travel or claims about current religious practice. An imagined gesture at the Tabard and the fan as a reminder of home are readings.",
+      "summary": "A supper at the Tabard, two first sights of Jerusalem, seven turns at Mecca and the vegetables that tell a ship’s company it has reached home."
+    },
+    {
+      "path": "research/studies-v3/counting-the-dead.json",
+      "brief": "research/studies-v3/counting-the-dead.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "Counting the Dead: Catalogues, Rosters & Attrition",
+      "targets": [
+        "studies/counting-the-dead/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#counting-the-dead"
+      ],
+      "confidence": "Primary denotes statements in these English files. The totals computed from weekly rows, the net change and all visual arrangements are editorial. This is a literary reading. No Greek or print collation, archival reconstruction or claim about historical mortality.",
+      "summary": "Add nine weeks of mortality bills, trace a party that escapes and is recaptured, and compare three unanswered names with a death outside the roll."
+    },
+    {
+      "path": "research/studies-v3/floorplan.json",
+      "brief": "research/studies-v3/floorplan.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "Room by Room | The Theatrical Floorplan",
+      "targets": [
+        "studies/floorplan/index.html",
+        "studies/index.html",
+        "tools/studies.js"
+      ],
+      "confidence": "Three English witnesses checked directly. No original-language collation or production archive. Directions and dialogue are evidence. Prop continuity, slots and stage orientation are inferred.",
+      "summary": "Move a table to the centre, interrupt a lesson for tea and separate two maps in a crowded bedroom. Three plays make changing furniture a record of changing obligations."
     }
   ],
   "batches": [
@@ -8293,6 +8379,19 @@
         "research/studies-v3/ghost-ships.json",
         "research/studies-v3/ordeals.json",
         "research/studies-v3/underground.json"
+      ]
+    },
+    {
+      "wave": 33,
+      "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+      "title": "Visual Studies 22–26 · What changes when the unit changes?",
+      "findings": "Sixteen proposed plates compare translations, interrupted threads, pilgrimage circuits, mortality counts and stage directions. The nine weekly plague figures in the Defoe witness total 49,755. The printed sum is 49,705. Preserve both and give readers the addends.",
+      "paths": [
+        "research/studies-v3/translators.json",
+        "research/studies-v3/digression.json",
+        "research/studies-v3/pilgrimage.json",
+        "research/studies-v3/counting-the-dead.json",
+        "research/studies-v3/floorplan.json"
       ]
     }
   ]

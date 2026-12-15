@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 337 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 342 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -90,6 +90,12 @@ Each future `studies/<slug>/index.html` needs a local `../index.html` return lin
 Five essays and seventeen offline plate designs use 127 primary evidence rows. Follow an intercepted message, a plea at a wall, a vessel recovered without its crew, the interrupted testing of a claim and a descent below street level. Each integration record locates its evidence and schema instance.
 
 [intercepted-mail](studies-v3/intercepted-mail.md) · [sieges](studies-v3/sieges.md) · [ghost-ships](studies-v3/ghost-ships.md) · [ordeals](studies-v3/ordeals.md) · [underground](studies-v3/underground.md) · [Baseline 0631e9d](https://github.com/spincyc/mythograph/tree/0631e9d9f5d239444a4dec9884223ea6aa268bc1)
+
+### Wave 33 · Visual Studies 22–26 · What changes when the unit changes?
+
+Sixteen proposed plates compare translations, interrupted threads, pilgrimage circuits, mortality counts and stage directions. The nine weekly plague figures in the Defoe witness total 49,755. The printed sum is 49,705. Preserve both and give readers the addends.
+
+[translators](studies-v3/translators.md) · [digression](studies-v3/digression.md) · [pilgrimage](studies-v3/pilgrimage.md) · [counting-the-dead](studies-v3/counting-the-dead.md) · [floorplan](studies-v3/floorplan.md) · [Baseline ee3ed1c](https://github.com/spincyc/mythograph/tree/ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3)
 
 ## Waves 22–28
 

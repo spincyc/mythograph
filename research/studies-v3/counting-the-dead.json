@@ -1,0 +1,1001 @@
+{
+  "id": "counting-the-dead",
+  "title": "Counting the Dead: Catalogues, Rosters & Attrition",
+  "summary": "Add nine weeks of mortality bills, trace a party that escapes and is recaptured, and compare three unanswered names with a death outside the roll.",
+  "baseline": "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+  "targets": [
+    "studies/counting-the-dead/index.html",
+    "studies/index.html",
+    "tools/studies.js",
+    "studies.html#counting-the-dead"
+  ],
+  "gallery": 25,
+  "confidence": "Primary denotes statements in these English files. The totals computed from weekly rows, the net change and all visual arrangements are editorial. This is a literary reading. No Greek or print collation, archival reconstruction or claim about historical mortality.",
+  "citations": [
+    {
+      "id": "D",
+      "title": "Daniel Defoe, A Journal of the Plague Year",
+      "url": "https://www.gutenberg.org/cache/epub/376/pg376.txt",
+      "sha256": "7e891b79a891e65ca4c1e16a78ff7f30d0e1c6c0c6c7d9bcf26d53cd2920da0d"
+    },
+    {
+      "id": "T",
+      "title": "Thucydides, History of the Peloponnesian War, Richard Crawley translation",
+      "url": "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+      "sha256": "b7df28eabde17b252e38e808c5d9c287ac69d9503e2958ba74bd316922963b14"
+    },
+    {
+      "id": "S",
+      "title": "Mary Wollstonecraft Shelley, The Last Man",
+      "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+      "sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639"
+    }
+  ],
+  "locators": "Raw UTF-8 splitlines, one-based inclusive including header. Browser reflow may renumber lines.",
+  "sections": [
+    "The fifty people who appear when you add",
+    "Which week was worst?",
+    "The voices outside the column",
+    "Three names at nightfall",
+    "What the roll can do"
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 34,
+        "maxItems": 34,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "part": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "lines",
+            "part",
+            "observation",
+            "values",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "plates": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "modes": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "share": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "audit": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "count",
+                  "share",
+                  "audit"
+                ],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              },
+              "audit": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "printed": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "recomputed": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "denominator": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "difference": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "peak": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "type",
+                  "printed",
+                  "recomputed",
+                  "denominator",
+                  "difference",
+                  "peak"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "modes",
+              "rows",
+              "counterexample",
+              "audit"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "modes": {
+                "type": "object",
+                "properties": {
+                  "bounds": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "party": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fates": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "bounds",
+                  "party",
+                  "fates"
+                ],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bounds": {
+                "type": "object",
+                "properties": {
+                  "marchingMin": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "takenMin": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "deaths": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "marchingMin",
+                  "takenMin",
+                  "deaths"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "modes",
+              "rows",
+              "counterexample",
+              "bounds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "modes": {
+                "type": "object",
+                "properties": {
+                  "advance": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "procession": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "dates": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "advance",
+                  "procession",
+                  "dates"
+                ],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              },
+              "audit": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "dates": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "advanceMissing": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "confirmedAmongMissing": {
+                    "type": "null"
+                  },
+                  "netDecline": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "deaths": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "type",
+                  "dates",
+                  "advanceMissing",
+                  "confirmedAmongMissing",
+                  "netDecline",
+                  "deaths"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "modes",
+              "rows",
+              "counterexample",
+              "audit"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "minItems": 3,
+        "items": false
+      }
+    },
+    "required": [
+      "rows",
+      "plates"
+    ],
+    "additionalProperties": false
+  },
+  "fixture": {
+    "rows": [
+      {
+        "id": "D0",
+        "source": "D",
+        "lines": [
+          3758,
+          3767
+        ],
+        "part": "Weekly bills",
+        "observation": "The narrator describes carts operating in darkness and missing clerks.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "D1",
+        "source": "D",
+        "lines": [
+          3771,
+          3771
+        ],
+        "part": "8–15 Aug",
+        "observation": "All 5319, plague 3880.",
+        "values": [
+          5319,
+          3880
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D2",
+        "source": "D",
+        "lines": [
+          3772,
+          3772
+        ],
+        "part": "15–22 Aug",
+        "observation": "All 5568, plague 4237.",
+        "values": [
+          5568,
+          4237
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D3",
+        "source": "D",
+        "lines": [
+          3773,
+          3773
+        ],
+        "part": "22–29 Aug",
+        "observation": "All 7496, plague 6102.",
+        "values": [
+          7496,
+          6102
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D4",
+        "source": "D",
+        "lines": [
+          3774,
+          3774
+        ],
+        "part": "29 Aug–5 Sep",
+        "observation": "All 8252, plague 6988.",
+        "values": [
+          8252,
+          6988
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D5",
+        "source": "D",
+        "lines": [
+          3775,
+          3775
+        ],
+        "part": "5–12 Sep",
+        "observation": "All 7690, plague 6544.",
+        "values": [
+          7690,
+          6544
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D6",
+        "source": "D",
+        "lines": [
+          3776,
+          3776
+        ],
+        "part": "12–19 Sep",
+        "observation": "All 8297, plague 7165.",
+        "values": [
+          8297,
+          7165
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D7",
+        "source": "D",
+        "lines": [
+          3777,
+          3777
+        ],
+        "part": "19–26 Sep",
+        "observation": "All 6460, plague 5533.",
+        "values": [
+          6460,
+          5533
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D8",
+        "source": "D",
+        "lines": [
+          3778,
+          3778
+        ],
+        "part": "26 Sep–3 Oct",
+        "observation": "All 5720, plague 4979.",
+        "values": [
+          5720,
+          4979
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D9",
+        "source": "D",
+        "lines": [
+          3779,
+          3779
+        ],
+        "part": "3–10 Oct",
+        "observation": "All 5068, plague 4327.",
+        "values": [
+          5068,
+          4327
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D10",
+        "source": "D",
+        "lines": [
+          3781,
+          3781
+        ],
+        "part": "Total",
+        "observation": "Printed totals of 59,870 and 49,705.",
+        "values": [
+          59870,
+          49705
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D11",
+        "source": "D",
+        "lines": [
+          3783,
+          3788
+        ],
+        "part": "Rounding",
+        "observation": "Narrator reports 295 short of 50,000.",
+        "values": [
+          295,
+          50000
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "D12",
+        "source": "D",
+        "lines": [
+          3790,
+          3801
+        ],
+        "part": "Clerks",
+        "observation": "Officers could themselves die before reporting.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "D13",
+        "source": "D",
+        "lines": [
+          3811,
+          3824
+        ],
+        "part": "Year",
+        "observation": "The 68,590 registered plague deaths and personal estimate of at least 100,000 have distinct standing. Those outside the boundary are discussed separately.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "D14",
+        "source": "D",
+        "lines": [
+          3830,
+          3845
+        ],
+        "part": "Fields",
+        "observation": "The narrator thinks he could identify graves.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "D15",
+        "source": "D",
+        "lines": [
+          3847,
+          3853
+        ],
+        "part": "Fields",
+        "observation": "He qualifies his access and credits informants.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "T1",
+        "source": "T",
+        "lines": [
+          7006,
+          7013
+        ],
+        "part": "III, ch. XI",
+        "observation": "Heavy infantry and cavalry losses appear beside an unascertained remainder of plague deaths.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "T2",
+        "source": "T",
+        "lines": [
+          16267,
+          16277
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "Living sick and wounded call after those leaving camp.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "T3",
+        "source": "T",
+        "lines": [
+          16282,
+          16289
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "At least 40,000 march. Servants desert.",
+        "values": [
+          40000
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "T4",
+        "source": "T",
+        "lines": [
+          16475,
+          16480
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "About 300 pass the guards by night.",
+        "values": [
+          300
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "T5",
+        "source": "T",
+        "lines": [
+          16502,
+          16514
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "The party is captured. Many other captives are kept out of the public collection.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "T6",
+        "source": "T",
+        "lines": [
+          16515,
+          16519
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "Some escape immediately, others after enslavement.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "T7",
+        "source": "T",
+        "lines": [
+          16543,
+          16559
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "Quarry deaths are described. Total prisoners taken estimated at no fewer than 7,000.",
+        "values": [
+          7000
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "T8",
+        "source": "T",
+        "lines": [
+          16561,
+          16567
+        ],
+        "part": "VII, ch. XXIII",
+        "observation": "Few return home amid collective destruction.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S1",
+        "source": "S",
+        "lines": [
+          13956,
+          13964
+        ],
+        "part": "III.6",
+        "observation": "Muster of 1,400, about 50 French join and Lionel goes ahead with 100.",
+        "values": [
+          1400,
+          50,
+          100
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "S2",
+        "source": "S",
+        "lines": [
+          13965,
+          13979
+        ],
+        "part": "III.6",
+        "observation": "Officers carry rolls for daily musters. Morning waiting and regrouping are planned.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S3",
+        "source": "S",
+        "lines": [
+          14139,
+          14143
+        ],
+        "part": "III.6",
+        "observation": "Three missing at Fontainebleau. The informant collapses.",
+        "values": [
+          3
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "S4",
+        "source": "S",
+        "lines": [
+          14151,
+          14156
+        ],
+        "part": "III.6",
+        "observation": "Several die while the troop waits four days.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S5",
+        "source": "S",
+        "lines": [
+          14387,
+          14392
+        ],
+        "part": "III.7",
+        "observation": "Six bring news that the rest went ahead.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S6",
+        "source": "S",
+        "lines": [
+          14394,
+          14401
+        ],
+        "part": "III.7",
+        "observation": "Narrator dates Dijon entry by the end of July.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S7",
+        "source": "S",
+        "lines": [
+          14412,
+          14421
+        ],
+        "part": "III.7",
+        "observation": "Versailles departure on 18 June with 1,500.",
+        "values": [
+          1500
+        ],
+        "type": "primary"
+      },
+      {
+        "id": "S8",
+        "source": "S",
+        "lines": [
+          14423,
+          14432
+        ],
+        "part": "III.7",
+        "observation": "Small additions accompany deaths. The troop stays with the sick.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S9",
+        "source": "S",
+        "lines": [
+          14500,
+          14513
+        ],
+        "part": "III.7",
+        "observation": "The dying French follower had feared joining.",
+        "values": [],
+        "type": "primary"
+      },
+      {
+        "id": "S10",
+        "source": "S",
+        "lines": [
+          14518,
+          14530
+        ],
+        "part": "III.7",
+        "observation": "Eighty enter Dijon on 1 August. The narrator questions the extent of the remnant.",
+        "values": [
+          80
+        ],
+        "type": "primary"
+      }
+    ],
+    "plates": [
+      {
+        "id": "bills",
+        "grammar": "census",
+        "type": "inferred",
+        "layout": "Nine weekly columns on fixed zero baselines. Print each value and denominator. Mark the maximum with a diamond. Place the annual estimate in its own margin and show the clerk and field notes beside the table.",
+        "modes": {
+          "count": "Plot plague deaths on 0–8,000. Peak D6.",
+          "share": "Plot plague divided by same-week recorded deaths on 0–100%. Peak D8. Round only the displayed percent to two decimals.",
+          "audit": "Keep both column footings. Toggle printed or recomputed plague numerator over 59,870. Underline the gap to 50,000."
+        },
+        "rows": [
+          "D0",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15"
+        ],
+        "counterexample": "A share of recorded deaths cannot measure the fraction of London residents lost.",
+        "audit": {
+          "type": "disputed",
+          "printed": 49705,
+          "recomputed": 49755,
+          "denominator": 59870,
+          "difference": 50,
+          "peak": [
+            "D6",
+            "D8"
+          ]
+        }
+      },
+      {
+        "id": "retreat",
+        "grammar": "census",
+        "type": "inferred",
+        "layout": "Draw equal-width rows for separate populations, with ≥ before each floor. No tapered link. A triangle denotes a sighting of the same party, hollow circle an unquantified report. Each mark has a text label.",
+        "modes": {
+          "bounds": "Show T3 and T7 on distinct lines. Keep deaths unknown.",
+          "party": "Add T4–T5 as two sightings of one party.",
+          "fates": "Reveal all T rows, with T1 in a separate Athens panel. Allow multiple fates over time."
+        },
+        "rows": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "counterexample": "The party of about 300 cannot remain an escape count after recapture.",
+        "bounds": {
+          "marchingMin": 40000,
+          "takenMin": 7000,
+          "deaths": null
+        }
+      },
+      {
+        "id": "roll",
+        "grammar": "census",
+        "type": "inferred",
+        "layout": "Place the advance party and the later procession on separate rows with labelled stops. Hollow ring for missing, cross for reported death and square for present. Print a question mark for an unknown quantity.",
+        "modes": {
+          "advance": "S1–S5 show three unanswered places separate from subsequent deaths.",
+          "procession": "S7–S10 show start, additions unquantified, outsider and arrival. Label net decline only.",
+          "dates": "Keep both date labels S6 and S10 beside the same gate. Select one to focus its context. Never duplicate the eighty."
+        },
+        "rows": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "counterexample": "The follower dies outside the roster. Counting every observed death against it changes its membership.",
+        "audit": {
+          "type": "disputed",
+          "dates": [
+            "S6",
+            "S10"
+          ],
+          "advanceMissing": 3,
+          "confirmedAmongMissing": null,
+          "netDecline": 1420,
+          "deaths": null
+        }
+      }
+    ]
+  },
+  "implementation": "Bundle all data and scripts with static HTML. Inline SVG mirrors HTML tables. No runtime requests. Start each plate in the first mode. Native radio groups use arrow keys and preserve focus. Store #plate/mode/row in the fragment, accepting only listed combinations. Invalid state resets. Row buttons reveal the cited observation and highlight its mark. Announce changes through a polite status. Use #172533 on white, 3 px focus and 44 px controls. Keep symbols labelled. Stack at 640 px without animation. Print all states and render full tables without script.",
+  "selfCheck": "from pathlib import Path\nimport json,copy\nfrom fractions import Fraction\nd=json.loads(Path('research/studies-v3/counting-the-dead.json').read_text())\ndef check(x):\n r={v['id']:v for v in x['rows']}\n assert len(r)==len(x['rows'])==34\n assert all(v['type']=='primary' and v['source']==v['id'][0] and 0<v['lines'][0]<=v['lines'][1] for v in r.values())\n a,b,c=x['plates']\n for k,p in zip('DTS',x['plates']):assert set(p['rows'])=={key for key in r if key[0]==k}\n w={f'D{i}':r[f'D{i}']['values'] for i in range(1,10)}\n u,v=map(sum,zip(*w.values()));f=a['audit']\n assert u==f['denominator']==r['D10']['values'][0]==59870\n assert v==f['recomputed']==49755 and v-f['printed']==f['difference']==50\n assert f['printed']==r['D10']['values'][1]==49705 and sum([f['printed'],r['D11']['values'][0]])==50000\n assert f['peak']==[max(w,key=lambda k:w[k][1]),max(w,key=lambda k:Fraction(w[k][1],w[k][0]))]==['D6','D8']\n assert b['bounds']==dict(marchingMin=40000,takenMin=7000,deaths=None)\n assert c['audit']==dict(type='disputed',dates=['S6','S10'],advanceMissing=3,confirmedAmongMissing=None,netDecline=1420,deaths=None)\n assert r['S7']['values'][0]-r['S10']['values'][0]==1420 and r['S3']['values']==[3]\ncheck(d['fixture'])\nfor fn in [lambda z:z['rows'][1]['values'].__setitem__(1,3830),lambda z:z['plates'][0]['audit'].update(printed=49755),lambda z:z['plates'][1]['bounds'].update(deaths=33000),lambda z:z['plates'][2]['audit'].update(confirmedAmongMissing=3),lambda z:z['plates'][2]['audit'].update(deaths=1420),lambda z:z['plates'][2]['audit']['dates'].pop()]:\n y=copy.deepcopy(d['fixture']);fn(y)\n try:check(y)\n except AssertionError:pass\n else:raise AssertionError('mutation survived')\nprint('Counting the Dead positive and 6 mutations passed')\n",
+  "integration": {
+    "number": 25,
+    "route": "studies.html#counting-the-dead",
+    "schemaInstance": "/fixture",
+    "rows": "/fixture/rows",
+    "plates": "/fixture/plates"
+  }
+}
