@@ -1,0 +1,759 @@
+{
+  "title": "Six American narratives | When an interval has two endpoints",
+  "targets": [
+    "vineland-timeline",
+    "suttree-timeline",
+    "outer-dark-timeline",
+    "blood-meridian-timeline",
+    "pirate-freedom-timeline",
+    "moby-dick-timeline"
+  ],
+  "confidence": "high for cited sequences, open for calendar extrapolation",
+  "summary": "A deadline, a recovered body, a spasm and a shipboard revelation each require their own event boundary. The six passage maps preserve the extent of what the narration measures.",
+  "works": [
+    {
+      "sheet": "vineland-timeline",
+      "title": "A deadline is an upper bound",
+      "passages": [
+        {
+          "key": "wake",
+          "event": "vl-cucumber-jump",
+          "order": 1,
+          "locator": "Ch. 1 · blue jays, disability notice",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "note": "Zoyd wakes on a summer morning. His annual demonstration is due in less than a week.",
+          "year": 1984,
+          "season": "summer",
+          "deadlineDaysExclusiveUpperBound": 7
+        },
+        {
+          "key": "appointment",
+          "event": "vl-cucumber-jump",
+          "order": 2,
+          "locator": "Ch. 1 · phone call to television station",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "note": "The Cucumber Lounge is announced as the destination of the cameras."
+        },
+        {
+          "key": "log-jam",
+          "event": "vl-cucumber-jump",
+          "order": 3,
+          "locator": "Ch. 1 · arrival at the Log Jam",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "note": "Zoyd reaches the Log Jam well into lunchtime, despite the routing message."
+        },
+        {
+          "key": "hector",
+          "event": "vl-cucumber-jump",
+          "order": 4,
+          "locator": "Ch. 1 · Hector’s invitation before the jump",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "note": "Hector proposes lunch at Vineland Lanes the following day. Acceptance is conditional.",
+          "appointmentOffsetDays": 1
+        },
+        {
+          "key": "glass",
+          "event": "vl-cucumber-jump",
+          "order": 5,
+          "locator": "Ch. 1 · performance before cameras",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "note": "Zoyd feels the difference in the glass on contact."
+        }
+      ],
+      "constraints": [
+        {
+          "from": "appointment",
+          "to": "log-jam",
+          "relation": "before",
+          "note": "Separate schedule from realized itinerary. Do not plot the Cucumber as a first visit at the phone call.",
+          "refs": [
+            0
+          ],
+          "evidence": "primary"
+        },
+        {
+          "from": "hector",
+          "to": "glass",
+          "relation": "before",
+          "note": "Hector is here before the jump. The proposed lunch supplies no date for the later warning at vl-hector-warning.",
+          "refs": [
+            0
+          ],
+          "evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "sheet": "suttree-timeline",
+      "title": "A single summer day contains a remembered birth",
+      "passages": [
+        {
+          "key": "bridge",
+          "event": "sut-bridge-suicide",
+          "order": 1,
+          "locator": "First river section · drift under bridge",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "The skiff passes under the bridge in morning light."
+        },
+        {
+          "key": "noon",
+          "event": "sut-bridge-suicide",
+          "order": 2,
+          "locator": "First river section · second fishing line",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "The summer forenoon ends with the second line and an explicit noon at completion.",
+          "hour": 12
+        },
+        {
+          "key": "body",
+          "event": "sut-bridge-suicide",
+          "order": 3,
+          "locator": "First river section · rescue boats",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "Suttree sees a dead man taken aboard. This locates the recovery, leaving time and manner of death open."
+        },
+        {
+          "key": "sunday",
+          "event": "sut-bridge-suicide",
+          "order": 4,
+          "locator": "First river section · return and rest",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "The day is named Sunday.",
+          "weekday": "Sunday"
+        },
+        {
+          "key": "twin",
+          "event": "sut-stillborn",
+          "order": 5,
+          "locator": "First river section · internal address to the stillborn",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "Reflection on a birth interrupts the river day."
+        },
+        {
+          "key": "uncle",
+          "event": "sut-stillborn",
+          "order": 6,
+          "locator": "First river section · late evening awakening, uncle and questions about a brother",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "note": "The visiting uncle confirms the stillbirth and prematurity after Suttree presses him."
+        }
+      ],
+      "constraints": [
+        {
+          "from": "noon",
+          "to": "body",
+          "relation": "before",
+          "note": "Do not display noon as the recovery time.",
+          "refs": [
+            1
+          ],
+          "evidence": "primary"
+        },
+        {
+          "from": "twin",
+          "to": "bridge",
+          "relation": "story-before",
+          "note": "The birth predates the river scene. Retain the later clarification by the uncle as another telling.",
+          "refs": [
+            1
+          ],
+          "evidence": "inferred"
+        }
+      ],
+      "divisionCheck": {
+        "evidence": "secondary",
+        "refs": [
+          2
+        ],
+        "event": "sut-workhouse",
+        "locator": "Sepich, entries for pp. 30–35, 36–44 and 50–54",
+        "note": "The current pp. 30–60 locator includes the arrest. Narrow the meeting itself to pp. 36–44 and the defense to pp. 50–54. The index gives no separate pp. 13–14 entry for the twin."
+      }
+    },
+    {
+      "sheet": "outer-dark-timeline",
+      "title": "An eclipse in a dream and three waking days",
+      "passages": [
+        {
+          "key": "wake",
+          "event": "od-eclipse",
+          "order": 1,
+          "locator": "First cabin scene · Rinthy wakes Culla",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "note": "The narration first presents waking."
+        },
+        {
+          "key": "dream",
+          "event": "od-eclipse",
+          "order": 2,
+          "locator": "First cabin scene · prophet and darkening sun",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "note": "The dream is then narrated retrospectively. Its internal hour cannot date the cabin."
+        },
+        {
+          "key": "visitor",
+          "event": "od-visitor",
+          "order": 3,
+          "locator": "First cabin scene · sound of the tinker in the morning",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "note": "The tinker comes to the clearing.",
+          "place": "Holme Cabin & Hollow"
+        },
+        {
+          "key": "spasm",
+          "event": "od-birth",
+          "order": 4,
+          "locator": "Next division · onset of pain",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "note": "The first spasm is measured from the visit."
+        },
+        {
+          "key": "delivery",
+          "event": "od-birth",
+          "order": 5,
+          "locator": "Next division · late afternoon departure and return to the bed",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "note": "Delivery follows the onset of pain."
+        }
+      ],
+      "constraints": [
+        {
+          "from": "dream",
+          "to": "wake",
+          "relation": "story-before",
+          "note": "The order of disclosure reverses the experience.",
+          "refs": [
+            3
+          ],
+          "evidence": "primary"
+        },
+        {
+          "from": "visitor",
+          "to": "spasm",
+          "relation": "elapsed",
+          "note": "The measured endpoint is onset, before delivery.",
+          "refs": [
+            3
+          ],
+          "evidence": "primary",
+          "days": 3
+        },
+        {
+          "from": "spasm",
+          "to": "delivery",
+          "relation": "before",
+          "note": "Month attribution from the later doctor scene must stay a separate claim.",
+          "refs": [
+            3
+          ],
+          "evidence": "primary"
+        }
+      ],
+      "divisionCheck": {
+        "evidence": "secondary",
+        "refs": [
+          4
+        ],
+        "event": "od-birth",
+        "locator": "Sepich, entries for pp. 6–9, 10–11 and 11–15",
+        "note": "Split the existing birth event into onset and delivery observations under one parent card."
+      }
+    },
+    {
+      "sheet": "blood-meridian-timeline",
+      "title": "Travel time and convalescence inside chapter I",
+      "passages": [
+        {
+          "key": "birth",
+          "event": "bm-leonids",
+          "order": 1,
+          "locator": "I · father’s account of the Leonids",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "His father recalls the birth night and gives the year in abbreviated form.",
+          "yearAsSpoken": 33
+        },
+        {
+          "key": "flight",
+          "event": "bm-runaway",
+          "order": 2,
+          "locator": "I · departure for Memphis",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "The boy leaves at fourteen.",
+          "ageYears": 14
+        },
+        {
+          "key": "louis",
+          "event": "bm-orleans",
+          "order": 3,
+          "locator": "I · arrival in Saint Louis",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "The narration advances one year to Saint Louis after the westward wandering. The start of this interval has no stated day."
+        },
+        {
+          "key": "boat",
+          "event": "bm-orleans",
+          "order": 4,
+          "locator": "I · flatboat for New Orleans",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "The river trip lasts forty-two days. Keep Saint Louis as textual provenance outside the current sheet.",
+          "place": "New Orleans (East Margin)",
+          "durationDays": 42
+        },
+        {
+          "key": "recovery",
+          "event": "bm-orleans",
+          "order": 5,
+          "locator": "I · cot above the tavern",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "He spends two weeks in bed after being shot.",
+          "durationWeeks": 2
+        },
+        {
+          "key": "spring",
+          "event": "bm-revival",
+          "order": 6,
+          "locator": "I · mule and arrival in Nacogdoches",
+          "evidence": "primary",
+          "refs": [
+            5
+          ],
+          "note": "There is an explicit season and year on entry into town.",
+          "year": 1849,
+          "season": "spring",
+          "place": "Nacogdoches"
+        }
+      ],
+      "constraints": [
+        {
+          "from": "boat",
+          "to": "recovery",
+          "relation": "before",
+          "note": "These durations occupy at least 56 days altogether. The intervening time in the city remains open.",
+          "refs": [
+            5
+          ],
+          "evidence": "inferred",
+          "combinedLowerBoundDays": 56
+        },
+        {
+          "from": "recovery",
+          "to": "spring",
+          "relation": "before",
+          "note": "Allow unsized gaps for waiting, the sea passage and subsequent work.",
+          "refs": [
+            5
+          ],
+          "evidence": "primary"
+        }
+      ]
+    },
+    {
+      "sheet": "pirate-freedom-timeline",
+      "title": "Changes appear before the gate",
+      "passages": [
+        {
+          "key": "arrival",
+          "event": "pf-nj-cuba",
+          "order": 1,
+          "locator": "Ch. 1 · father and the move to Cuba",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "Chris estimates his age at the move. An unspecified number of years passes before school.",
+          "reportedAge": 10,
+          "precision": "approximate"
+        },
+        {
+          "key": "novice",
+          "event": "pf-monastery",
+          "order": 2,
+          "locator": "Ch. 1 · the end of the school",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "Schooling lasts approximately three or four years before the novitiate.",
+          "durationYearAlternatives": [
+            3,
+            4
+          ]
+        },
+        {
+          "key": "holidays",
+          "event": "pf-monastery",
+          "order": 3,
+          "locator": "Ch. 1 · narrator corrects his sequence after describing the novitiate",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "He returns to earlier holidays. The summer stays at home ran to eight weeks.",
+          "durationWeeks": 8
+        },
+        {
+          "key": "changes",
+          "event": "pf-monastery",
+          "order": 4,
+          "locator": "Ch. 1 · after the description of music classes",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "Watches disappear and the language of Mass changes before the conversation with the abbot.",
+          "place": "Our Lady of Bethlehem"
+        },
+        {
+          "key": "vows",
+          "event": "pf-monastery",
+          "order": 5,
+          "locator": "Ch. 1 · conversation with the abbot",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "Easter is the occasion of the proposed vows. Chris decides to leave."
+        },
+        {
+          "key": "road",
+          "event": "pf-gate-slip",
+          "order": 6,
+          "locator": "Ch. 1 · road, farmer, town and missing house",
+          "evidence": "primary",
+          "refs": [
+            6
+          ],
+          "note": "Chris recognizes change on the way to Havana and cannot find the family home.",
+          "place": "Havana"
+        }
+      ],
+      "constraints": [
+        {
+          "from": "holidays",
+          "to": "novice",
+          "relation": "story-before",
+          "note": "This is an explicit self-correction by the narrator.",
+          "refs": [
+            6
+          ],
+          "evidence": "primary"
+        },
+        {
+          "from": "changes",
+          "to": "road",
+          "relation": "before",
+          "note": "Anomalies precede the exit. Leave the time of transfer unresolved even if the map needs a transition marker.",
+          "refs": [
+            6
+          ],
+          "evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "sheet": "moby-dick-timeline",
+      "title": "One chapter has multiple recipients and clocks",
+      "passages": [
+        {
+          "key": "gam",
+          "event": "md-gam2-townho",
+          "order": 1,
+          "locator": "Ch. 54 · opening, after the Goney",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "note": "The vessels meet and share a public account."
+        },
+        {
+          "key": "secret",
+          "event": "md-gam2-townho",
+          "order": 2,
+          "locator": "Ch. 54 · Tashtego’s sleep",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "note": "A private version comes out in sleep the following night. Ahab and his mates remain outside this transmission."
+        },
+        {
+          "key": "lima",
+          "event": "lima",
+          "order": 3,
+          "locator": "Ch. 54 · Golden Inn introduction",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "note": "Ishmael recalls a performance at Lima on an unspecified saint’s eve. The hearers interrupt."
+        },
+        {
+          "key": "radney",
+          "event": "radney",
+          "order": 4,
+          "locator": "Ch. 54 · opening address to the listeners, then Radney’s fate",
+          "evidence": "primary",
+          "refs": [
+            7
+          ],
+          "note": "About two years separate the start of the events told and Ishmael’s first learning of them. The interval does not precisely date the death."
+        },
+        {
+          "key": "rachel",
+          "event": "md-gam8-rachel",
+          "order": 5,
+          "locator": "Ch. 128 · first questions between ships",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "note": "The report makes the whale sighting relative to the previous day."
+        },
+        {
+          "key": "chase1",
+          "event": "md-chase-day1",
+          "order": 6,
+          "locator": "Ch. 133 · pursuit day heading",
+          "evidence": "primary",
+          "refs": [
+            9
+          ],
+          "note": "Pursuit day number 1.",
+          "clock": "chase",
+          "day": 1
+        },
+        {
+          "key": "chase2",
+          "event": "md-chase-day2",
+          "order": 7,
+          "locator": "Ch. 134 · pursuit day heading",
+          "evidence": "primary",
+          "refs": [
+            10
+          ],
+          "note": "Pursuit day number 2.",
+          "clock": "chase",
+          "day": 2
+        },
+        {
+          "key": "chase3",
+          "event": "md-chase-day3",
+          "order": 8,
+          "locator": "Ch. 135 · pursuit day heading",
+          "evidence": "primary",
+          "refs": [
+            11
+          ],
+          "note": "Pursuit day number 3.",
+          "clock": "chase",
+          "day": 3
+        },
+        {
+          "key": "rescue",
+          "event": "md-epilogue",
+          "order": 9,
+          "locator": "Epilogue · coffin and returning Rachel",
+          "evidence": "primary",
+          "refs": [
+            12
+          ],
+          "note": "The rescuing sail appears on the second day of the survivor sequence.",
+          "clock": "afloat",
+          "day": 2
+        }
+      ],
+      "constraints": [
+        {
+          "from": "gam",
+          "to": "secret",
+          "relation": "following-night",
+          "note": "The closed audience is relevant when projecting knowledge onto Ahab’s route.",
+          "refs": [
+            7
+          ],
+          "evidence": "primary"
+        },
+        {
+          "from": "radney",
+          "to": "gam",
+          "relation": "story-before",
+          "note": "Apply the approximate two-year interval to the narrated episode, never a calendar year or the Lima telling.",
+          "refs": [
+            7
+          ],
+          "evidence": "inferred"
+        },
+        {
+          "from": "gam",
+          "to": "lima",
+          "relation": "story-before",
+          "note": "The performance and later writing are distinct levels.",
+          "refs": [
+            7
+          ],
+          "evidence": "inferred"
+        },
+        {
+          "from": "chase3",
+          "to": "rescue",
+          "relation": "before",
+          "note": "Reset the day counter for the rescue. Do not equate the two second days.",
+          "refs": [
+            11,
+            12
+          ],
+          "evidence": "inferred"
+        }
+      ]
+    }
+  ],
+  "scope": "Direct checks of opening passages and selected Melville chapters. Order numbers are local ranks of passages within this selection, independent of calendar and existing t. Event IDs attach finer observations to atlas cards. A place key resolves on the corresponding geographic sheet. No coordinates added.",
+  "wave": 1,
+  "track": "chronology",
+  "citations": [
+    {
+      "url": "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+      "type": "primary",
+      "label": "Thomas Pynchon, Vineland, Penguin preview, ch. 1"
+    },
+    {
+      "url": "https://www.everand.com/book/769512366/Suttree",
+      "type": "primary",
+      "label": "Cormac McCarthy, Suttree, opening river sequence and visit from the uncle, licensed preview"
+    },
+    {
+      "url": "https://johnsepich.com/documents/suttree_content_of_divisions.pdf#page=1",
+      "type": "research",
+      "label": "John Emil Sepich, Contents of Divisions in Cormac McCarthy’s Suttree (2009), first sheet"
+    },
+    {
+      "url": "https://www.everand.com/book/769510658/Outer-Dark",
+      "type": "primary",
+      "label": "Cormac McCarthy, Outer Dark, opening cabin sequences, licensed preview"
+    },
+    {
+      "url": "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1",
+      "type": "research",
+      "label": "John Emil Sepich, Contents of Divisions in Cormac McCarthy’s Outer Dark (2009), first sheet"
+    },
+    {
+      "url": "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+      "type": "primary",
+      "label": "Cormac McCarthy, Blood Meridian, Vintage edition, ch. I, licensed preview after introduction"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+      "type": "primary",
+      "label": "Gene Wolfe, Pirate Freedom, Tor Books, publisher’s excerpt, ch. 1"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0054",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 54, The Town-Ho’s Story"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0128",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 128, The Pequod Meets the Rachel"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 133, The Chase, First Day"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0134",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 134, The Chase, Second Day"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0135",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, ch. 135, The Chase, Third Day"
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2H_EPIL",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, Epilogue"
+    }
+  ],
+  "sources": [
+    "https://www.everand.com/book/769196257/Vineland-The-inspiration-for-One-Battle-After-Another",
+    "https://www.everand.com/book/769512366/Suttree",
+    "https://johnsepich.com/documents/suttree_content_of_divisions.pdf#page=1",
+    "https://www.everand.com/book/769510658/Outer-Dark",
+    "https://johnsepich.com/documents/contents_of_divisions_outer_dark.pdf#page=1",
+    "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+    "https://us.macmillan.com/books/9780765318794/piratefreedom/",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0054",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0128",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0133",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0134",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0135",
+    "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2H_EPIL"
+  ],
+  "refsScope": "Zero-based into this dossier’s sources. Resolve by URL against each target geography.sources before import. Proposed joins are research annotations, not engine link kinds."
+}

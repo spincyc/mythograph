@@ -1,0 +1,1626 @@
+{
+  "title": "McCarthy’s households, contracts and embedded testimony",
+  "summary": "Separate two government contracts and the ferry takeover from kinship. Preserve the missing generation in the Grady household and competing labels for Alfonsa.",
+  "targets": [
+    "blood-meridian",
+    "blood-meridian-timeline",
+    "border-trilogy",
+    "border-trilogy-timeline"
+  ],
+  "confidence": "High for novel passages. Later Border Trilogy episodes with only secondary checks are marked individually.",
+  "scope": "Documented families and named relationships in selected passages. No claim of exhaustive series coverage.",
+  "contract": [
+    "Proposed genealogy records. Assign at coordinates during layout. All new IDs are local to one graph. Cross-sheet routeNames match individuals literally. Timeline IDs are navigation anchors, not evidence of event dates or an exact onset of kinship.",
+    "Resolve evidenceKey in the graph’s evidence table, with zero-based refs into that graph’s sources and citations. Primary denotes the named work or an attributed passage, secondary denotes commentary or an official supplement. A catalogue link identifies an edition only where explicitly marked. Inferred and disputed readings retain the locators under review.",
+    "Keep associations on a separate analytical sheet. Before rendering, move evidenceKey and generationHints to a side table. Use unions for marriages and explicit edges for descent. Generation hints are optional editorial ranks local to each connected family. House tags group displays without implying a shared ancestor or legal status."
+  ],
+  "graphs": [
+    {
+      "collection": "blood-meridian",
+      "targets": [
+        "blood-meridian",
+        "blood-meridian-timeline"
+      ],
+      "sources": [
+        "https://www.penguinrandomhouse.com/books/110472/blood-meridian-by-cormac-mccarthy/9780679641049/",
+        "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West",
+        "https://utpress.utexas.edu/9780292749603/",
+        "https://www.tshaonline.org/handbook/entries/glanton-john-joel"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Cormac McCarthy, Blood Meridian, publisher edition record for chapter references",
+          "url": "https://www.penguinrandomhouse.com/books/110472/blood-meridian-by-cormac-mccarthy/9780679641049/"
+        },
+        {
+          "type": "primary",
+          "label": "McCarthy, Blood Meridian, opening excerpt",
+          "url": "https://www.everand.com/book/769250292/Blood-Meridian-Or-the-Evening-Redness-in-the-West"
+        },
+        {
+          "type": "secondary",
+          "label": "John Sepich, Notes on Blood Meridian, University of Texas Press, historical collation reference",
+          "url": "https://utpress.utexas.edu/9780292749603/"
+        },
+        {
+          "type": "secondary",
+          "label": "Texas State Historical Association, biography of the historical Glanton, comparison only",
+          "url": "https://www.tshaonline.org/handbook/entries/glanton-john-joel"
+        }
+      ],
+      "evidence": {
+        "B1": {
+          "evidence": "primary",
+          "locator": "I, opening family vignette and later hotel episode",
+          "refs": [
+            0,
+            1
+          ],
+          "timelineEvents": [
+            "bm-leonids",
+            "bm-toadvine"
+          ]
+        },
+        "B2": {
+          "evidence": "primary",
+          "locator": "III, interview with White. V, walk with Sproule after the expedition breaks up",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-white-raid",
+            "bm-sproule"
+          ]
+        },
+        "B3": {
+          "evidence": "primary",
+          "locator": "VI, Toadvine reports Glanton’s terms at the jail and the three men ride out",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-trias-contract"
+          ]
+        },
+        "B4": {
+          "evidence": "primary",
+          "locator": "VII, introduction of two John Jacksons. VIII, violence at the fire",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-jacksons"
+          ]
+        },
+        "B5": {
+          "evidence": "primary",
+          "locator": "X, Tobin tells the kid how the judge came to ride with Glanton",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-malpais",
+            "bm-tobin"
+          ]
+        },
+        "B6": {
+          "evidence": "primary",
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-hueco"
+          ]
+        },
+        "B7": {
+          "evidence": "primary",
+          "locator": "XIII, Trías at the banquet, the bursar and Glanton. Later, at Presidio, Glanton looks east",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-chihuahua-return",
+            "bm-ride-out"
+          ]
+        },
+        "B8": {
+          "evidence": "primary",
+          "locator": "XV, separate Sonora contract, Carroll and Sanford leave, Sloat joins",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-shelby"
+          ]
+        },
+        "B9": {
+          "evidence": "primary",
+          "locator": "XVIII–XIX, talks at the crossing and with Lincoln, appropriation of the ferry and the supply party",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-yuma",
+            "bm-ferry-seizure",
+            "bm-supplies"
+          ]
+        },
+        "B10": {
+          "evidence": "primary",
+          "locator": "XXIII, the man, Elrod and later Fort Griffin",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bm-elrod-1878",
+            "bm-fort-griffin"
+          ]
+        },
+        "B11": {
+          "evidence": "inferred",
+          "locator": "VII, the Brown brothers at Zuloaga’s, XIII, Charlie at the funeral procession, XVIII, David leaving his brother in Tucson",
+          "refs": [
+            0
+          ]
+        },
+        "B12": {
+          "evidence": "secondary",
+          "locator": "Sepich’s historical research and the historical Glanton in the Texas State Historical Association. No biographical imports",
+          "refs": [
+            2,
+            3
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "judge-s-tale",
+          "name": "Judge’s tale"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "kid",
+          "name": "The kid",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "I, opening family vignette and later hotel episode",
+          "evidenceKey": "B1",
+          "routeNames": [
+            "The Kid (The Man)"
+          ],
+          "forms": [
+            {
+              "name": "The kid",
+              "kind": "name",
+              "context": "Opening in Tennessee.",
+              "refs": [
+                0,
+                1
+              ],
+              "evidenceKey": "B1"
+            },
+            {
+              "name": "The man",
+              "kind": "name",
+              "context": "The later Texas episodes.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "B10"
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "name": "The kid’s father",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "I, opening family vignette and later hotel episode",
+          "evidenceKey": "B1"
+        },
+        {
+          "id": "mother",
+          "name": "The kid’s mother",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "I, opening family vignette and later hotel episode",
+          "evidenceKey": "B1"
+        },
+        {
+          "id": "sister",
+          "name": "The kid’s sister",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "I, opening family vignette and later hotel episode",
+          "evidenceKey": "B1"
+        },
+        {
+          "id": "white",
+          "name": "Captain White",
+          "refs": [
+            0
+          ],
+          "locator": "III, interview with White. V, walk with Sproule after the expedition breaks up",
+          "evidenceKey": "B2",
+          "routeNames": [
+            "Captain White"
+          ]
+        },
+        {
+          "id": "sproule",
+          "name": "Sproule",
+          "refs": [
+            0
+          ],
+          "locator": "III, interview with White. V, walk with Sproule after the expedition breaks up",
+          "evidenceKey": "B2",
+          "routeNames": [
+            "Sproule"
+          ]
+        },
+        {
+          "id": "toadvine",
+          "name": "Toadvine",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "I, opening family vignette and later hotel episode",
+          "evidenceKey": "B1",
+          "routeNames": [
+            "Louis Toadvine"
+          ]
+        },
+        {
+          "id": "vet",
+          "name": "The veteran in jail",
+          "refs": [
+            0
+          ],
+          "locator": "VI, Toadvine reports Glanton’s terms at the jail and the three men ride out",
+          "evidenceKey": "B3"
+        },
+        {
+          "id": "glanton",
+          "name": "Glanton",
+          "refs": [
+            0
+          ],
+          "locator": "VI, Toadvine reports Glanton’s terms at the jail and the three men ride out",
+          "evidenceKey": "B3",
+          "routeNames": [
+            "John Joel Glanton"
+          ]
+        },
+        {
+          "id": "wife",
+          "name": "Glanton’s wife",
+          "refs": [
+            0
+          ],
+          "locator": "XIII, Trías at the banquet, the bursar and Glanton. Later, at Presidio, Glanton looks east",
+          "evidenceKey": "B7"
+        },
+        {
+          "id": "child",
+          "name": "Glanton’s child",
+          "refs": [
+            0
+          ],
+          "locator": "XIII, Trías at the banquet, the bursar and Glanton. Later, at Presidio, Glanton looks east",
+          "evidenceKey": "B7"
+        },
+        {
+          "id": "trias",
+          "name": "Ángel Trías",
+          "refs": [
+            0
+          ],
+          "locator": "XIII, Trías at the banquet, the bursar and Glanton. Later, at Presidio, Glanton looks east",
+          "evidenceKey": "B7",
+          "routeNames": [
+            "General Ángel Trías"
+          ]
+        },
+        {
+          "id": "sonora",
+          "name": "Governor of Sonora",
+          "refs": [
+            0
+          ],
+          "locator": "XV, separate Sonora contract, Carroll and Sanford leave, Sloat joins",
+          "evidenceKey": "B8"
+        },
+        {
+          "id": "sloat",
+          "name": "Sloat",
+          "refs": [
+            0
+          ],
+          "locator": "XV, separate Sonora contract, Carroll and Sanford leave, Sloat joins",
+          "evidenceKey": "B8"
+        },
+        {
+          "id": "carroll",
+          "name": "Carroll",
+          "refs": [
+            0
+          ],
+          "locator": "XV, separate Sonora contract, Carroll and Sanford leave, Sloat joins",
+          "evidenceKey": "B8"
+        },
+        {
+          "id": "sanford",
+          "name": "Sanford",
+          "refs": [
+            0
+          ],
+          "locator": "XV, separate Sonora contract, Carroll and Sanford leave, Sloat joins",
+          "evidenceKey": "B8"
+        },
+        {
+          "id": "black",
+          "name": "John Jackson (Black)",
+          "refs": [
+            0
+          ],
+          "locator": "VII, introduction of two John Jacksons. VIII, violence at the fire",
+          "evidenceKey": "B4",
+          "routeNames": [
+            "John Jackson (Black)"
+          ]
+        },
+        {
+          "id": "white-j",
+          "name": "John Jackson (White)",
+          "refs": [
+            0
+          ],
+          "locator": "VII, introduction of two John Jacksons. VIII, violence at the fire",
+          "evidenceKey": "B4",
+          "routeNames": [
+            "John Jackson (White)"
+          ]
+        },
+        {
+          "id": "judge",
+          "name": "Judge Holden",
+          "refs": [
+            0
+          ],
+          "locator": "X, Tobin tells the kid how the judge came to ride with Glanton",
+          "evidenceKey": "B5",
+          "routeNames": [
+            "Judge Holden"
+          ]
+        },
+        {
+          "id": "tobin",
+          "name": "Tobin",
+          "refs": [
+            0
+          ],
+          "locator": "X, Tobin tells the kid how the judge came to ride with Glanton",
+          "evidenceKey": "B5",
+          "routeNames": [
+            "Ben Tobin (The Expriest)"
+          ]
+        },
+        {
+          "id": "brown",
+          "name": "David Brown",
+          "refs": [
+            0
+          ],
+          "locator": "XVIII–XIX, talks at the crossing and with Lincoln, appropriation of the ferry and the supply party",
+          "evidenceKey": "B9",
+          "routeNames": [
+            "David Brown"
+          ]
+        },
+        {
+          "id": "charlie",
+          "name": "Charlie Brown",
+          "refs": [
+            0
+          ],
+          "locator": "VII, the Brown brothers at Zuloaga’s, XIII, Charlie at the funeral procession, XVIII, David leaving his brother in Tucson",
+          "evidenceKey": "B11",
+          "status": "inferred"
+        },
+        {
+          "id": "lincoln",
+          "name": "Doctor Lincoln",
+          "refs": [
+            0
+          ],
+          "locator": "XVIII–XIX, talks at the crossing and with Lincoln, appropriation of the ferry and the supply party",
+          "evidenceKey": "B9",
+          "routeNames": [
+            "Doctor Lincoln"
+          ]
+        },
+        {
+          "id": "webster",
+          "name": "Long Webster",
+          "refs": [
+            0
+          ],
+          "locator": "XVIII–XIX, talks at the crossing and with Lincoln, appropriation of the ferry and the supply party",
+          "evidenceKey": "B9"
+        },
+        {
+          "id": "maker",
+          "name": "Harnessmaker",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        },
+        {
+          "id": "maker-wife",
+          "name": "Harnessmaker’s wife",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        },
+        {
+          "id": "son",
+          "name": "Harnessmaker’s son",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        },
+        {
+          "id": "traveler",
+          "name": "Traveler",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        },
+        {
+          "id": "bride",
+          "name": "Traveler’s bride",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        },
+        {
+          "id": "unborn",
+          "name": "Traveler’s unborn son",
+          "refs": [
+            0
+          ],
+          "locator": "XI, the judge’s harnessmaker narrative, deathbed confession and rider about the traveler’s bride",
+          "evidenceKey": "B6",
+          "house": "judge-s-tale"
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "glanton",
+            "wife"
+          ],
+          "kind": "marriage",
+          "label": "absent wife",
+          "evidenceKey": "B7"
+        },
+        {
+          "partners": [
+            "maker",
+            "maker-wife"
+          ],
+          "kind": "marriage",
+          "label": "spouses within tale",
+          "evidenceKey": "B6"
+        }
+      ],
+      "edges": [
+        {
+          "from": "father",
+          "to": "kid",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "mother",
+          "to": "kid",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "kid",
+          "to": "sister",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "glanton",
+          "to": "child",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "child left behind",
+          "evidenceKey": "B7"
+        },
+        {
+          "from": "brown",
+          "to": "charlie",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "probable brothers",
+          "evidenceKey": "B11",
+          "certainty": "inferred"
+        },
+        {
+          "from": "maker",
+          "to": "son",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "confession to son",
+          "evidenceKey": "B6"
+        },
+        {
+          "from": "traveler",
+          "to": "unborn",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "posthumous son in rider",
+          "evidenceKey": "B6"
+        },
+        {
+          "from": "bride",
+          "to": "unborn",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "carries the son",
+          "evidenceKey": "B6"
+        }
+      ],
+      "associations": [
+        {
+          "from": "kid",
+          "to": "toadvine",
+          "relation": "alliance",
+          "label": "antagonists become collaborators",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "white",
+          "to": "kid",
+          "relation": "recruitment",
+          "label": "earlier expedition",
+          "evidenceKey": "B2"
+        },
+        {
+          "from": "kid",
+          "to": "sproule",
+          "relation": "companions",
+          "label": "survivors on foot",
+          "evidenceKey": "B2"
+        },
+        {
+          "from": "toadvine",
+          "to": "kid",
+          "relation": "brokerage",
+          "label": "negotiates exit",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "toadvine",
+          "to": "vet",
+          "relation": "brokerage",
+          "label": "third rider",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "trias",
+          "to": "glanton",
+          "relation": "contract",
+          "label": "Chihuahua agreement reported by Toadvine",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "trias",
+          "to": "glanton",
+          "relation": "payment",
+          "label": "banquet and state payment",
+          "evidenceKey": "B7"
+        },
+        {
+          "from": "glanton",
+          "to": "kid",
+          "relation": "recruitment",
+          "label": "jail party",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "glanton",
+          "to": "toadvine",
+          "relation": "recruitment",
+          "label": "jail party",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "glanton",
+          "to": "vet",
+          "relation": "recruitment",
+          "label": "jail party",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "glanton",
+          "to": "black",
+          "relation": "company",
+          "label": "member at first roll",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "glanton",
+          "to": "white-j",
+          "relation": "company",
+          "label": "member at first roll",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "black",
+          "to": "white-j",
+          "relation": "conflict",
+          "label": "fire dispute",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "tobin",
+          "to": "kid",
+          "relation": "testimony",
+          "label": "late telling of an earlier scene",
+          "evidenceKey": "B5"
+        },
+        {
+          "from": "glanton",
+          "to": "judge",
+          "relation": "alliance",
+          "label": "reported by Tobin",
+          "evidenceKey": "B5"
+        },
+        {
+          "from": "judge",
+          "to": "maker",
+          "relation": "narration",
+          "label": "speaker of embedded story",
+          "evidenceKey": "B6"
+        },
+        {
+          "from": "sonora",
+          "to": "glanton",
+          "relation": "contract",
+          "label": "new agreement after Chihuahua",
+          "evidenceKey": "B8"
+        },
+        {
+          "from": "glanton",
+          "to": "sloat",
+          "relation": "recruitment",
+          "label": "replacement",
+          "evidenceKey": "B8"
+        },
+        {
+          "from": "carroll",
+          "to": "glanton",
+          "relation": "defection",
+          "label": "departure",
+          "evidenceKey": "B8"
+        },
+        {
+          "from": "sanford",
+          "to": "glanton",
+          "relation": "defection",
+          "label": "departure",
+          "evidenceKey": "B8"
+        },
+        {
+          "from": "lincoln",
+          "to": "glanton",
+          "relation": "authorization",
+          "label": "limited permission at the ferry",
+          "evidenceKey": "B9"
+        },
+        {
+          "from": "glanton",
+          "to": "lincoln",
+          "relation": "usurpation",
+          "label": "control of the crossing changes hands",
+          "evidenceKey": "B9"
+        },
+        {
+          "from": "brown",
+          "to": "webster",
+          "relation": "companions",
+          "label": "supply party",
+          "evidenceKey": "B9"
+        },
+        {
+          "from": "brown",
+          "to": "toadvine",
+          "relation": "companions",
+          "label": "supply party",
+          "evidenceKey": "B9"
+        }
+      ],
+      "generationHints": {
+        "kid": 1,
+        "father": 0,
+        "mother": 0,
+        "sister": 1,
+        "glanton": 0,
+        "wife": 0,
+        "child": 1,
+        "brown": 0,
+        "charlie": 0,
+        "maker": 0,
+        "maker-wife": 0,
+        "son": 1,
+        "traveler": 0,
+        "bride": 0,
+        "unborn": 1
+      },
+      "limits": [
+        "B6 is a separate story world. The harnessmaker’s wife calls the person in the grave her son. The narration both qualifies and invites this reading. Do not collapse the traveler, the harnessmaker’s son and the unborn son into one person.",
+        "B11 does not depend on an assumed blood tie from generic brother language. B5 compares Glanton and the judge to brothers, a different claim. The Jacksons share a complete name and require distinct route matches.",
+        "B9 says Long Webster. Withhold the Marcus Webster route join until a name authority is established. Other route spellings are navigation labels, not proof of expanded legal names. B12 is an external check, never the source for a novel edge."
+      ],
+      "embedded": [
+        {
+          "evidenceKey": "B6",
+          "speaker": "judge",
+          "nodes": [
+            "maker",
+            "maker-wife",
+            "son",
+            "traveler",
+            "bride",
+            "unborn"
+          ],
+          "excludedFromRouteMatching": true,
+          "householdChildren": 2
+        }
+      ],
+      "claims": [
+        {
+          "from": "maker-wife",
+          "to": "traveler",
+          "evidence": "disputed",
+          "evidenceKey": "B6",
+          "claim": "son buried at the grave",
+          "defaultTraversal": false
+        }
+      ],
+      "collectives": [
+        {
+          "evidenceKey": "B9",
+          "name": "Supply party to San Diego",
+          "memberIds": [
+            "brown",
+            "webster",
+            "toadvine"
+          ]
+        },
+        {
+          "evidenceKey": "B3",
+          "name": "Three riders from jail",
+          "memberIds": [
+            "vet",
+            "kid",
+            "toadvine"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "border-trilogy",
+      "targets": [
+        "border-trilogy",
+        "border-trilogy-timeline"
+      ],
+      "sources": [
+        "https://www.everand.com/book/769873993/All-the-Pretty-Horses-Border-Trilogy-1-National-Book-Award-Winner",
+        "https://www.esquire.com/entertainment/books/a41711906/all-the-pretty-horses-cormac-mccarthy/",
+        "https://www.everand.com/book/769880583/The-Crossing-Book-2-of-The-Border-Trilogy",
+        "https://www.everand.com/book/769872292/Cities-of-the-Plain-Book-3-of-Border-Trilogy",
+        "https://www.penguinrandomhouse.com/books/110470/all-the-pretty-horses-by-cormac-mccarthy/teachers-guide/",
+        "https://api.drum.lib.umd.edu/server/api/core/bitstreams/7d016686-4213-4e4b-861d-17e374f9a0d3/content#page=65",
+        "https://www.penguinrandomhouse.com/books/110474/cities-of-the-plain-by-cormac-mccarthy/readers-guide/",
+        "https://www.bloomsbury.com/ca/lost-in-the-new-west-9781501372230/",
+        "https://www.supersummary.com/cities-of-the-plain/chapter-2-summary/",
+        "https://www.supersummary.com/cities-of-the-plain/epilogue-summary/"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Cormac McCarthy, All the Pretty Horses, licensed opening excerpt",
+          "url": "https://www.everand.com/book/769873993/All-the-Pretty-Horses-Border-Trilogy-1-National-Book-Award-Winner"
+        },
+        {
+          "type": "primary",
+          "label": "McCarthy, All the Pretty Horses, hacienda excerpt, Esquire",
+          "url": "https://www.esquire.com/entertainment/books/a41711906/all-the-pretty-horses-cormac-mccarthy/"
+        },
+        {
+          "type": "primary",
+          "label": "McCarthy, The Crossing, opening excerpt",
+          "url": "https://www.everand.com/book/769880583/The-Crossing-Book-2-of-The-Border-Trilogy"
+        },
+        {
+          "type": "primary",
+          "label": "McCarthy, Cities of the Plain, opening excerpt",
+          "url": "https://www.everand.com/book/769872292/Cities-of-the-Plain-Book-3-of-Border-Trilogy"
+        },
+        {
+          "type": "secondary",
+          "label": "Penguin Random House, All the Pretty Horses teacher’s guide, II question 10",
+          "url": "https://www.penguinrandomhouse.com/books/110470/all-the-pretty-horses-by-cormac-mccarthy/teachers-guide/"
+        },
+        {
+          "type": "secondary",
+          "label": "Caroline Louise Egan, Sum of the Parts, Maryland dissertation, discussion of the release",
+          "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/7d016686-4213-4e4b-861d-17e374f9a0d3/content#page=65"
+        },
+        {
+          "type": "secondary",
+          "label": "Penguin Random House, Cities of the Plain reader’s guide",
+          "url": "https://www.penguinrandomhouse.com/books/110474/cities-of-the-plain-by-cormac-mccarthy/readers-guide/"
+        },
+        {
+          "type": "secondary",
+          "label": "Mark Asquith, Lost in the New West, discussion of the two Margarets, publisher record",
+          "url": "https://www.bloomsbury.com/ca/lost-in-the-new-west-9781501372230/"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Cities of the Plain, chapter 2 account of the offer",
+          "url": "https://www.supersummary.com/cities-of-the-plain/chapter-2-summary/"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Cities of the Plain, epilogue",
+          "url": "https://www.supersummary.com/cities-of-the-plain/epilogue-summary/"
+        }
+      ],
+      "evidence": {
+        "T1": {
+          "evidence": "primary",
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bt-grandfather-dies"
+          ]
+        },
+        "T2": {
+          "evidence": "primary",
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "bt-purisima"
+          ]
+        },
+        "T3": {
+          "evidence": "disputed",
+          "locator": "Compare the narrator’s explicit grandaunt and godmother in II with teacher’s guide II question 10, which calls the chess player a grandmother",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        "T4": {
+          "evidence": "secondary",
+          "locator": "All the Pretty Horses IV, conditions of release as reconstructed by Egan",
+          "refs": [
+            5
+          ],
+          "timelineEvents": [
+            "bt-price",
+            "bt-zacatecas"
+          ]
+        },
+        "T5": {
+          "evidence": "primary",
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "bt-wolf-trapped"
+          ]
+        },
+        "T6": {
+          "evidence": "primary",
+          "locator": "Cities of the Plain, opening conversation between the cowboys about Mac, the survey and the Las Cruces meeting",
+          "refs": [
+            3
+          ],
+          "timelineEvents": [
+            "bt-cross-fours"
+          ]
+        },
+        "T7": {
+          "evidence": "secondary",
+          "locator": "Asquith, McCarthy discussion of Mac’s late wife and Billy’s sister in relation to the search for the grave",
+          "refs": [
+            7
+          ],
+          "timelineEvents": [
+            "bt-sister"
+          ]
+        },
+        "T8": {
+          "evidence": "secondary",
+          "locator": "Cities of the Plain I–II, first visit to Juárez and the offer conveyed by Billy to Eduardo",
+          "refs": [
+            6,
+            8
+          ],
+          "timelineEvents": [
+            "bt-first-sight",
+            "bt-offer"
+          ]
+        },
+        "T9": {
+          "evidence": "secondary",
+          "locator": "Cities of the Plain, epilogue, the family that takes Billy in",
+          "refs": [
+            9
+          ],
+          "timelineEvents": [
+            "bt-betty-2002"
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "grady",
+          "name": "Grady"
+        },
+        {
+          "id": "cole",
+          "name": "Cole"
+        },
+        {
+          "id": "rocha",
+          "name": "Rocha"
+        },
+        {
+          "id": "parham",
+          "name": "Parham"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "great",
+          "name": "Ranch builder, John Grady’s great-grandfather",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "grady"
+        },
+        {
+          "id": "grand",
+          "name": "John Grady’s grandfather",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "grady"
+        },
+        {
+          "id": "first",
+          "name": "First wife of the Grady grandfather",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "grady"
+        },
+        {
+          "id": "second",
+          "name": "Her older sister",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "grady"
+        },
+        {
+          "id": "mother",
+          "name": "John Grady’s mother",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "grady"
+        },
+        {
+          "id": "father",
+          "name": "John Grady’s father",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "cole"
+        },
+        {
+          "id": "john",
+          "name": "John Grady Cole",
+          "refs": [
+            0
+          ],
+          "locator": "All the Pretty Horses I, ranch history after funeral, the two marriages and surname, later conversation with father",
+          "evidenceKey": "T1",
+          "house": "cole",
+          "routeNames": [
+            "John Grady Cole"
+          ]
+        },
+        {
+          "id": "rawlins",
+          "name": "Lacey Rawlins",
+          "refs": [
+            1
+          ],
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "evidenceKey": "T2",
+          "routeNames": [
+            "Lacey Rawlins"
+          ]
+        },
+        {
+          "id": "hector",
+          "name": "Don Héctor Rocha y Villareal",
+          "refs": [
+            1
+          ],
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "evidenceKey": "T2",
+          "house": "rocha",
+          "routeNames": [
+            "Don Héctor Rocha y Villareal"
+          ]
+        },
+        {
+          "id": "mom",
+          "name": "Alejandra’s mother",
+          "refs": [
+            1
+          ],
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "evidenceKey": "T2"
+        },
+        {
+          "id": "alfonsa",
+          "name": "Dueña Alfonsa",
+          "refs": [
+            1
+          ],
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "evidenceKey": "T2",
+          "house": "rocha",
+          "routeNames": [
+            "Dueña Alfonsa"
+          ]
+        },
+        {
+          "id": "alejandra",
+          "name": "Alejandra Rocha",
+          "refs": [
+            1
+          ],
+          "locator": "All the Pretty Horses II, horse work, the trough conversation, introduction to Alfonsa before the chess game, Rawlins’s warning",
+          "evidenceKey": "T2",
+          "house": "rocha",
+          "routeNames": [
+            "Alejandra Rocha"
+          ]
+        },
+        {
+          "id": "parham",
+          "name": "Billy’s father",
+          "refs": [
+            2
+          ],
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "evidenceKey": "T5",
+          "house": "parham"
+        },
+        {
+          "id": "wife",
+          "name": "Billy’s mother",
+          "refs": [
+            2
+          ],
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "evidenceKey": "T5",
+          "house": "parham"
+        },
+        {
+          "id": "grandmother",
+          "name": "Maternal grandmother left in Grant County",
+          "refs": [
+            2
+          ],
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "evidenceKey": "T5"
+        },
+        {
+          "id": "billy",
+          "name": "Billy Parham",
+          "refs": [
+            2
+          ],
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "evidenceKey": "T5",
+          "house": "parham",
+          "routeNames": [
+            "Billy Parham"
+          ]
+        },
+        {
+          "id": "boyd",
+          "name": "Boyd Parham",
+          "refs": [
+            2
+          ],
+          "locator": "The Crossing I, departure from Grant County, sleeping arrangements, family meals and the trapping expedition",
+          "evidenceKey": "T5",
+          "house": "parham",
+          "routeNames": [
+            "Boyd Parham"
+          ]
+        },
+        {
+          "id": "sister",
+          "name": "Margaret, Billy’s sister",
+          "refs": [
+            7
+          ],
+          "locator": "Asquith, McCarthy discussion of Mac’s late wife and Billy’s sister in relation to the search for the grave",
+          "evidenceKey": "T7",
+          "house": "parham"
+        },
+        {
+          "id": "mac",
+          "name": "Mac McGovern",
+          "refs": [
+            3
+          ],
+          "locator": "Cities of the Plain, opening conversation between the cowboys about Mac, the survey and the Las Cruces meeting",
+          "evidenceKey": "T6",
+          "routeNames": [
+            "Mac McGovern"
+          ]
+        },
+        {
+          "id": "margaret",
+          "name": "Margaret, Mac’s wife",
+          "refs": [
+            7
+          ],
+          "locator": "Asquith, McCarthy discussion of Mac’s late wife and Billy’s sister in relation to the search for the grave",
+          "evidenceKey": "T7"
+        },
+        {
+          "id": "johnson",
+          "name": "Mr Johnson",
+          "refs": [
+            7
+          ],
+          "locator": "Asquith, McCarthy discussion of Mac’s late wife and Billy’s sister in relation to the search for the grave",
+          "evidenceKey": "T7",
+          "routeNames": [
+            "Mr. Johnson (Old Ranch Hand)"
+          ]
+        },
+        {
+          "id": "magdalena",
+          "name": "Magdalena",
+          "refs": [
+            6,
+            8
+          ],
+          "locator": "Cities of the Plain I–II, first visit to Juárez and the offer conveyed by Billy to Eduardo",
+          "evidenceKey": "T8",
+          "routeNames": [
+            "Magdalena"
+          ]
+        },
+        {
+          "id": "eduardo",
+          "name": "Eduardo",
+          "refs": [
+            6,
+            8
+          ],
+          "locator": "Cities of the Plain I–II, first visit to Juárez and the offer conveyed by Billy to Eduardo",
+          "evidenceKey": "T8",
+          "routeNames": [
+            "Eduardo"
+          ]
+        },
+        {
+          "id": "tiburcio",
+          "name": "Tiburcio",
+          "refs": [
+            6,
+            8
+          ],
+          "locator": "Cities of the Plain I–II, first visit to Juárez and the offer conveyed by Billy to Eduardo",
+          "evidenceKey": "T8",
+          "routeNames": [
+            "Tiburcio"
+          ]
+        },
+        {
+          "id": "betty",
+          "name": "Betty",
+          "refs": [
+            9
+          ],
+          "locator": "Cities of the Plain, epilogue, the family that takes Billy in",
+          "evidenceKey": "T9"
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "grand",
+            "first"
+          ],
+          "kind": "marriage",
+          "label": "first union in 1898, no children",
+          "evidenceKey": "T1"
+        },
+        {
+          "partners": [
+            "grand",
+            "second"
+          ],
+          "kind": "marriage",
+          "label": "after the first wife’s death",
+          "evidenceKey": "T1"
+        },
+        {
+          "partners": [
+            "mac",
+            "margaret"
+          ],
+          "kind": "marriage",
+          "label": "deceased spouse",
+          "evidenceKey": "T7"
+        }
+      ],
+      "edges": [
+        {
+          "from": "great",
+          "to": "john",
+          "kind": "ancestor",
+          "layer": "structural",
+          "label": "great-grandfather",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "first",
+          "to": "second",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "second wife was first wife’s older sister",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "grand",
+          "to": "mother",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "second",
+          "to": "mother",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "mother",
+          "to": "john",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "father",
+          "to": "john",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "hector",
+          "to": "alejandra",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "mom",
+          "to": "alejandra",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "alfonsa",
+          "to": "alejandra",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "grandaunt",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "grandmother",
+          "to": "wife",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "maternal line",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "parham",
+          "to": "billy",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "wife",
+          "to": "billy",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "parham",
+          "to": "boyd",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "wife",
+          "to": "boyd",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "billy",
+          "to": "sister",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "T5"
+        },
+        {
+          "from": "johnson",
+          "to": "margaret",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "uncle and niece per Asquith",
+          "evidenceKey": "T7"
+        }
+      ],
+      "associations": [
+        {
+          "from": "alfonsa",
+          "to": "alejandra",
+          "relation": "sponsorship",
+          "label": "godmother",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "hector",
+          "to": "john",
+          "relation": "employment",
+          "label": "work at the hacienda",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "john",
+          "to": "rawlins",
+          "relation": "coworkers",
+          "label": "horse work",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "john",
+          "to": "alejandra",
+          "relation": "courtship",
+          "label": "warned against by Rawlins",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "alfonsa",
+          "to": "john",
+          "relation": "release",
+          "label": "family buys release",
+          "evidenceKey": "T4"
+        },
+        {
+          "from": "alfonsa",
+          "to": "rawlins",
+          "relation": "release",
+          "label": "same release",
+          "evidenceKey": "T4"
+        },
+        {
+          "from": "alejandra",
+          "to": "alfonsa",
+          "relation": "promise",
+          "label": "condition concerning contact with John Grady",
+          "evidenceKey": "T4"
+        },
+        {
+          "from": "billy",
+          "to": "john",
+          "relation": "coworkers",
+          "label": "working together in the last novel",
+          "evidenceKey": "T6"
+        },
+        {
+          "from": "mac",
+          "to": "billy",
+          "relation": "employment",
+          "label": "ranch",
+          "evidenceKey": "T6"
+        },
+        {
+          "from": "mac",
+          "to": "john",
+          "relation": "employment",
+          "label": "ranch",
+          "evidenceKey": "T6"
+        },
+        {
+          "from": "john",
+          "to": "magdalena",
+          "relation": "courtship",
+          "label": "proposed future",
+          "evidenceKey": "T8"
+        },
+        {
+          "from": "eduardo",
+          "to": "magdalena",
+          "relation": "coercion",
+          "label": "control over her movements",
+          "evidenceKey": "T8"
+        },
+        {
+          "from": "tiburcio",
+          "to": "eduardo",
+          "relation": "service",
+          "label": "intermediary",
+          "evidenceKey": "T8"
+        },
+        {
+          "from": "billy",
+          "to": "eduardo",
+          "relation": "negotiation",
+          "label": "offer refused",
+          "evidenceKey": "T8"
+        },
+        {
+          "from": "betty",
+          "to": "billy",
+          "relation": "shelter",
+          "label": "late hospitality",
+          "evidenceKey": "T9"
+        }
+      ],
+      "generationHints": {
+        "great": 0,
+        "grand": 1,
+        "first": 1,
+        "second": 1,
+        "mother": 2,
+        "father": 2,
+        "john": 3,
+        "hector": 1,
+        "mom": 1,
+        "alfonsa": 0,
+        "alejandra": 2,
+        "parham": 1,
+        "wife": 1,
+        "grandmother": 0,
+        "billy": 2,
+        "boyd": 2,
+        "sister": 2,
+        "mac": 1,
+        "margaret": 1,
+        "johnson": 0
+      },
+      "limits": [
+        "T1 makes the grandmother the older sister of the first wife. Retain the first marriage as childless. T3 gives textual priority to the narrator over the teacher’s guide.",
+        "T5 explicitly leaves the dead sister and maternal grandmother behind. T7 supplies the sister’s given name and the Johnson relationship secondarily. Treat these as leads for checking the final novel.",
+        "The two Margarets remain separate. Coworkers addressing one another as cousin in T6 do not thereby acquire a descent path. The epilogue’s hosting family and other minor relationships await fuller collation."
+      ],
+      "collectives": [
+        {
+          "evidenceKey": "T1",
+          "of": "grand",
+          "relation": "younger brothers",
+          "count": 7,
+          "note": "Only the eldest of eight sons lives beyond twenty-five."
+        }
+      ],
+      "claims": [
+        {
+          "from": "alfonsa",
+          "to": "alejandra",
+          "evidence": "disputed",
+          "evidenceKey": "T3",
+          "claim": "grandmother in the teaching guide",
+          "defaultTraversal": false
+        }
+      ]
+    }
+  ]
+}

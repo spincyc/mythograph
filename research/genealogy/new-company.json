@@ -1,0 +1,1492 @@
+{
+  "title": "Who belongs to the household and who keeps the record",
+  "summary": "Model two group marriages, chosen surnames, ritual affiliation and a four-generation Nyueng Bao line. Flag five suspect route records across two collections.",
+  "targets": [
+    "expanse",
+    "expanse-rings",
+    "expanse-timeline",
+    "black-company",
+    "black-company-timeline"
+  ],
+  "confidence": "High for the collective rosters and direct narration. Secondary and alias checks are isolated.",
+  "scope": "Documented families and named relationships in selected passages. No claim of exhaustive series coverage.",
+  "contract": [
+    "Proposed genealogy records. Assign at coordinates during layout. All new IDs are local to one graph. Cross-sheet routeNames match individuals literally. Timeline IDs are navigation anchors, not evidence of event dates or an exact onset of kinship.",
+    "Resolve evidenceKey in the graph’s evidence table, with zero-based refs into that graph’s sources and citations. Primary denotes the named work or an attributed passage, secondary denotes commentary or an official supplement. A catalogue link identifies an edition only where explicitly marked. Inferred and disputed readings retain the locators under review.",
+    "Keep associations on a separate analytical sheet. Before rendering, move evidenceKey and generationHints to a side table. Use unions for marriages and explicit edges for descent. Generation hints are optional editorial ranks local to each connected family. House tags group displays without implying a shared ancestor or legal status."
+  ],
+  "graphs": [
+    {
+      "collection": "expanse",
+      "targets": [
+        "expanse",
+        "expanse-rings",
+        "expanse-timeline"
+      ],
+      "sources": [
+        "https://www.hachettebookgroup.com/series/the-expanse/",
+        "https://www.abebooks.co.uk/9780316129060/Calibans-2-Expanse-Corey-James-0316129062/plp",
+        "https://www.supersummary.com/calibans-war/chapters-23-32-summary/",
+        "https://www.supersummary.com/abaddons-gate/summary/",
+        "https://www.jamessacorey.com/books/tiamats-wrath/",
+        "https://www.supersummary.com/babylons-ashes/chapter-45-epilogue-summary/"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "James S. A. Corey, The Expanse, Orbit catalogue for the novels cited by chapter",
+          "url": "https://www.hachettebookgroup.com/series/the-expanse/"
+        },
+        {
+          "type": "primary",
+          "label": "Corey, Caliban’s War, licensed prologue",
+          "url": "https://www.abebooks.co.uk/9780316129060/Calibans-2-Expanse-Corey-James-0316129062/plp"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Caliban’s War, Prax in ch. 24",
+          "url": "https://www.supersummary.com/calibans-war/chapters-23-32-summary/"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Abaddon’s Gate, Clarissa’s cover",
+          "url": "https://www.supersummary.com/abaddons-gate/summary/"
+        },
+        {
+          "type": "secondary",
+          "label": "Corey, author site synopsis of Tiamat’s Wrath",
+          "url": "https://www.jamessacorey.com/books/tiamats-wrath/"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Babylon’s Ashes, late Filip sequence",
+          "url": "https://www.supersummary.com/babylons-ashes/chapter-45-epilogue-summary/"
+        }
+      ],
+      "evidence": {
+        "H1": {
+          "evidence": "primary",
+          "locator": "Leviathan Wakes, ch. 11, Holden answers Lopez about the five fathers, three mothers, genetic mix and gestation",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "canterbury-donnager"
+          ]
+        },
+        "H2": {
+          "evidence": "primary",
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "refs": [
+            0
+          ]
+        },
+        "H3": {
+          "evidence": "primary",
+          "locator": "Babylon’s Ashes, family reunion and ch. 12 farewell to the parents, spelling Cesar",
+          "refs": [
+            0
+          ]
+        },
+        "H4": {
+          "evidence": "inferred",
+          "locator": "Compare the Tom and Caesar pair in Caliban’s War ch. 39 with Tom and Cesar at the door in Babylon’s Ashes ch. 12",
+          "refs": [
+            0
+          ]
+        },
+        "P1": {
+          "evidence": "primary",
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "pa-breaks"
+          ]
+        },
+        "V1": {
+          "evidence": "primary",
+          "locator": "Babylon’s Ashes, prologue, Namono collects relief and returns to Nami and Anna",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "inaros-earth-strikes"
+          ]
+        },
+        "F1": {
+          "evidence": "primary",
+          "locator": "Babylon’s Ashes, ch. 2, Filip remembers his mother and father aboard the Pella, then learns she survived",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "naomi-filip"
+          ]
+        },
+        "F2": {
+          "evidence": "primary",
+          "locator": "Babylon’s Ashes, ch. 47, the last entry on the employment form",
+          "refs": [
+            0,
+            5
+          ],
+          "timelineEvents": [
+            "free-navy-dutchman"
+          ]
+        },
+        "M1": {
+          "evidence": "primary",
+          "locator": "Leviathan Wakes, Miller receives the Mao assignment from Shaddid and later asks about Juliette by both names",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "julie-scorpuli",
+            "eros-hotel"
+          ]
+        },
+        "M2": {
+          "evidence": "secondary",
+          "locator": "Abaddon’s Gate, Melba’s operation on the Cerisier, secondary check only",
+          "refs": [
+            3
+          ],
+          "timelineEvents": [
+            "clarissa-frame"
+          ]
+        },
+        "C1": {
+          "evidence": "primary",
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters",
+          "refs": [
+            0,
+            1
+          ],
+          "timelineEvents": [
+            "mei-abduction"
+          ]
+        },
+        "C2": {
+          "evidence": "secondary",
+          "locator": "Caliban’s War, ch. 24, Prax contacts Nicola. Compare the prologue for the mother’s residence",
+          "refs": [
+            1,
+            2
+          ],
+          "timelineEvents": [
+            "mei-abduction"
+          ]
+        },
+        "D1": {
+          "evidence": "secondary",
+          "locator": "Tiamat’s Wrath, author’s account of the emperor and his daughter on Laconia",
+          "refs": [
+            4
+          ],
+          "timelineEvents": [
+            "avasarala-funeral"
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "montana",
+          "name": "Montana"
+        },
+        {
+          "id": "connaught",
+          "name": "Connaught"
+        },
+        {
+          "id": "volovodov",
+          "name": "Volovodov"
+        },
+        {
+          "id": "mao",
+          "name": "Mao"
+        },
+        {
+          "id": "meng",
+          "name": "Meng"
+        },
+        {
+          "id": "duarte",
+          "name": "Duarte"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "jim",
+          "name": "James Holden",
+          "refs": [
+            0
+          ],
+          "locator": "Leviathan Wakes, ch. 11, Holden answers Lopez about the five fathers, three mothers, genetic mix and gestation",
+          "evidenceKey": "H1",
+          "house": "montana",
+          "routeNames": [
+            "James Holden"
+          ]
+        },
+        {
+          "id": "elise",
+          "name": "Elise",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "sophie",
+          "name": "Sophie",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "tamara",
+          "name": "Tamara",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "tom",
+          "name": "Tom",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "caesar",
+          "name": "Caesar",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana",
+          "forms": [
+            {
+              "name": "Caesar",
+              "kind": "name",
+              "context": "Caliban’s War, Holden’s account of Tom’s partner.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "H2"
+            },
+            {
+              "name": "Cesar",
+              "kind": "alias",
+              "context": "Babylon’s Ashes, transcription variant, same pairing. Check against print before indexing.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "H4",
+              "certainty": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "anton",
+          "name": "Anton",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "joseph",
+          "name": "Joseph",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "dimitri",
+          "name": "Dimitri, Holden’s father",
+          "refs": [
+            0
+          ],
+          "locator": "Caliban’s War, ch. 39, Holden explains the farm partnership, earlier households and Dimitri’s arrival to the crew",
+          "evidenceKey": "H2",
+          "house": "montana"
+        },
+        {
+          "id": "pa",
+          "name": "Michio Pa",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught",
+          "routeNames": [
+            "Michio Pa"
+          ]
+        },
+        {
+          "id": "josep",
+          "name": "Josep",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "bertold",
+          "name": "Bertold",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "laura",
+          "name": "Laura",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "evans",
+          "name": "Evans",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "oksana",
+          "name": "Oksana",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 5, Pa reviews the ketubah. Ch. 11, Josep asks whether she speaks as wife or captain",
+          "evidenceKey": "P1",
+          "house": "connaught"
+        },
+        {
+          "id": "anna",
+          "name": "Anna Volovodov",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, prologue, Namono collects relief and returns to Nami and Anna",
+          "evidenceKey": "V1",
+          "house": "volovodov",
+          "routeNames": [
+            "Anna Volovodov"
+          ]
+        },
+        {
+          "id": "namono",
+          "name": "Namono",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, prologue, Namono collects relief and returns to Nami and Anna",
+          "evidenceKey": "V1",
+          "house": "volovodov",
+          "forms": [
+            {
+              "name": "Nono",
+              "kind": "alias",
+              "context": "Babylon’s Ashes prologue, home with Anna.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "V1"
+            }
+          ]
+        },
+        {
+          "id": "nami",
+          "name": "Nami",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, prologue, Namono collects relief and returns to Nami and Anna",
+          "evidenceKey": "V1",
+          "house": "volovodov"
+        },
+        {
+          "id": "naomi",
+          "name": "Naomi Nagata",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 2, Filip remembers his mother and father aboard the Pella, then learns she survived",
+          "evidenceKey": "F1",
+          "routeNames": [
+            "Naomi Nagata"
+          ]
+        },
+        {
+          "id": "marco",
+          "name": "Marco Inaros",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 2, Filip remembers his mother and father aboard the Pella, then learns she survived",
+          "evidenceKey": "F1",
+          "routeNames": [
+            "Marco Inaros"
+          ]
+        },
+        {
+          "id": "filip",
+          "name": "Filip Inaros",
+          "refs": [
+            0
+          ],
+          "locator": "Babylon’s Ashes, ch. 2, Filip remembers his mother and father aboard the Pella, then learns she survived",
+          "evidenceKey": "F1",
+          "routeNames": [
+            "Filip Inaros"
+          ],
+          "forms": [
+            {
+              "name": "Filip Inaros",
+              "kind": "name",
+              "context": "Babylon’s Ashes, aboard Marco’s ship.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "F1"
+            },
+            {
+              "name": "Filip Nagata",
+              "kind": "name",
+              "context": "Babylon’s Ashes, chosen surname on the employment application.",
+              "refs": [
+                0,
+                5
+              ],
+              "evidenceKey": "F2"
+            }
+          ]
+        },
+        {
+          "id": "julie",
+          "name": "Julie Mao",
+          "refs": [
+            0
+          ],
+          "locator": "Leviathan Wakes, Miller receives the Mao assignment from Shaddid and later asks about Juliette by both names",
+          "evidenceKey": "M1",
+          "house": "mao",
+          "routeNames": [
+            "Julie Mao"
+          ],
+          "forms": [
+            {
+              "name": "Juliette Mao",
+              "kind": "name",
+              "context": "Leviathan Wakes, Miller’s inquiry.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "M1"
+            },
+            {
+              "name": "Julie Mao",
+              "kind": "alias",
+              "context": "Leviathan Wakes, name in use.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "M1"
+            }
+          ]
+        },
+        {
+          "id": "jules",
+          "name": "Jules-Pierre Mao",
+          "refs": [
+            0
+          ],
+          "locator": "Leviathan Wakes, Miller receives the Mao assignment from Shaddid and later asks about Juliette by both names",
+          "evidenceKey": "M1",
+          "house": "mao",
+          "routeNames": [
+            "Jules-Pierre Mao"
+          ]
+        },
+        {
+          "id": "ariadne",
+          "name": "Ariadne Mao",
+          "refs": [
+            0
+          ],
+          "locator": "Leviathan Wakes, Miller receives the Mao assignment from Shaddid and later asks about Juliette by both names",
+          "evidenceKey": "M1",
+          "house": "mao"
+        },
+        {
+          "id": "clarissa",
+          "name": "Clarissa Mao",
+          "refs": [
+            3
+          ],
+          "locator": "Abaddon’s Gate, Melba’s operation on the Cerisier, secondary check only",
+          "evidenceKey": "M2",
+          "house": "mao",
+          "routeNames": [
+            "Clarissa Mao"
+          ],
+          "forms": [
+            {
+              "name": "Melba Koh",
+              "kind": "disguise",
+              "context": "Abaddon’s Gate, cover identity on the Cerisier.",
+              "refs": [
+                3
+              ],
+              "evidenceKey": "M2"
+            }
+          ]
+        },
+        {
+          "id": "prax",
+          "name": "Praxidike Meng",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters",
+          "evidenceKey": "C1",
+          "house": "meng",
+          "routeNames": [
+            "Praxidike Meng"
+          ]
+        },
+        {
+          "id": "mei",
+          "name": "Mei Meng",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters",
+          "evidenceKey": "C1",
+          "house": "meng",
+          "routeNames": [
+            "Mei Meng"
+          ]
+        },
+        {
+          "id": "natalia",
+          "name": "Natalia",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters",
+          "evidenceKey": "C1",
+          "house": "meng"
+        },
+        {
+          "id": "djuna",
+          "name": "Djuna",
+          "refs": [
+            0,
+            1
+          ],
+          "locator": "Caliban’s War, prologue, preschool pickup and Mei’s memories of her father. Babylon’s Ashes, ch. 13, Prax speaks to Karvonides then eats with Djuna and the stepsisters",
+          "evidenceKey": "C1",
+          "house": "meng"
+        },
+        {
+          "id": "nicola",
+          "name": "Nicola",
+          "refs": [
+            1,
+            2
+          ],
+          "locator": "Caliban’s War, ch. 24, Prax contacts Nicola. Compare the prologue for the mother’s residence",
+          "evidenceKey": "C2"
+        },
+        {
+          "id": "winston",
+          "name": "Winston Duarte",
+          "refs": [
+            4
+          ],
+          "locator": "Tiamat’s Wrath, author’s account of the emperor and his daughter on Laconia",
+          "evidenceKey": "D1",
+          "house": "duarte",
+          "routeNames": [
+            "Winston Duarte"
+          ]
+        },
+        {
+          "id": "teresa",
+          "name": "Teresa Duarte",
+          "refs": [
+            4
+          ],
+          "locator": "Tiamat’s Wrath, author’s account of the emperor and his daughter on Laconia",
+          "evidenceKey": "D1",
+          "house": "duarte",
+          "routeNames": [
+            "Teresa Duarte"
+          ]
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "anna",
+            "namono"
+          ],
+          "kind": "marriage",
+          "label": "wives",
+          "evidenceKey": "V1"
+        },
+        {
+          "partners": [
+            "tom",
+            "caesar",
+            "elise",
+            "sophie",
+            "joseph",
+            "anton",
+            "tamara",
+            "dimitri"
+          ],
+          "kind": "marriage",
+          "label": "Joint civil union on the farm",
+          "evidenceKey": "H2",
+          "note": "Legal partnership. Pairwise intimacy must not be inferred."
+        },
+        {
+          "partners": [
+            "pa",
+            "josep",
+            "nadia",
+            "bertold",
+            "laura",
+            "evans",
+            "oksana"
+          ],
+          "kind": "marriage",
+          "label": "Connaught marriage group",
+          "evidenceKey": "P1"
+        }
+      ],
+      "edges": [
+        {
+          "from": "anna",
+          "to": "nami",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "V1"
+        },
+        {
+          "from": "namono",
+          "to": "nami",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "V1"
+        },
+        {
+          "from": "naomi",
+          "to": "filip",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "F1"
+        },
+        {
+          "from": "marco",
+          "to": "filip",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "F1"
+        },
+        {
+          "from": "jules",
+          "to": "julie",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "M1"
+        },
+        {
+          "from": "ariadne",
+          "to": "julie",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "M1"
+        },
+        {
+          "from": "jules",
+          "to": "clarissa",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "prax",
+          "to": "mei",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "C1"
+        },
+        {
+          "from": "mei",
+          "to": "natalia",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "stepsisters in Babylon’s Ashes",
+          "evidenceKey": "C1"
+        },
+        {
+          "from": "nicola",
+          "to": "mei",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother, check given name against ch. 24",
+          "evidenceKey": "C2"
+        },
+        {
+          "from": "winston",
+          "to": "teresa",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "D1"
+        },
+        {
+          "from": "elise",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother and gestational carrier per H1",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "sophie",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "tamara",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "tom",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "caesar",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "anton",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "joseph",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        },
+        {
+          "from": "dimitri",
+          "to": "jim",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "co-parent",
+          "evidenceKey": "H2"
+        }
+      ],
+      "associations": [
+        {
+          "from": "prax",
+          "to": "djuna",
+          "relation": "household",
+          "label": "share a household in Babylon’s Ashes",
+          "evidenceKey": "C1"
+        }
+      ],
+      "generationHints": {
+        "jim": 1,
+        "elise": 0,
+        "sophie": 0,
+        "tamara": 0,
+        "tom": 0,
+        "caesar": 0,
+        "anton": 0,
+        "joseph": 0,
+        "dimitri": 0,
+        "pa": 0,
+        "josep": 0,
+        "nadia": 0,
+        "bertold": 0,
+        "laura": 0,
+        "evans": 0,
+        "oksana": 0,
+        "anna": 0,
+        "namono": 0,
+        "nami": 1,
+        "naomi": 0,
+        "marco": 0,
+        "filip": 1,
+        "julie": 1,
+        "jules": 0,
+        "ariadne": 0,
+        "clarissa": 1,
+        "prax": 0,
+        "mei": 1,
+        "natalia": 1,
+        "djuna": 0,
+        "nicola": 0,
+        "winston": 0,
+        "teresa": 1
+      },
+      "limits": [
+        "H1–H4 identify all eight parents without assigning genetic fractions or conflating Father Dimitri with Dimitri Havelock. Preserve distinct household formation steps, including the earlier four-person unit.",
+        "P1 names seven members at that scene. An ordinary crew member cannot enter the union by signing on. V1 supports two mothers without requiring a genetic model.",
+        "M2, C2 and D1 remain secondary pending primary checks. The Bisset family, other Laconian households and the extended Mao family need further primary collation."
+      ],
+      "earlierHouseholds": [
+        {
+          "members": [
+            "tom",
+            "caesar"
+          ],
+          "relation": "partners",
+          "evidenceKey": "H2"
+        },
+        {
+          "members": [
+            "joseph",
+            "anton",
+            "elise",
+            "sophie"
+          ],
+          "relation": "civil unit",
+          "evidenceKey": "H2"
+        },
+        {
+          "members": [
+            "tamara",
+            "dimitri"
+          ],
+          "relation": "Dimitri joins later while dating Tamara",
+          "evidenceKey": "H2"
+        }
+      ],
+      "review": [
+        {
+          "path": "data/expanse/exp-02.json",
+          "route": "Doris Meng",
+          "evidenceKeys": [
+            "C1",
+            "C2"
+          ],
+          "action": "Quarantine the name and route. At preschool Mei remembers her mother already on Ceres. Check Nicola in chapter 24 before linking."
+        }
+      ]
+    },
+    {
+      "collection": "black-company",
+      "targets": [
+        "black-company",
+        "black-company-timeline"
+      ],
+      "sources": [
+        "https://www.everand.com/book/1090984728/Soldiers-Live",
+        "https://www.everand.com/book/1090979381/Lies-Weeping-Book-One-of-A-Pitiless-Rain-a-Chronicle-of-the-Black-Company",
+        "https://us.macmillan.com/books/9781250397997/liesweeping/",
+        "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/",
+        "https://blackcompany.fandom.com/wiki/Ky_Sahra"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Glen Cook, Soldiers Live, licensed opening excerpt",
+          "url": "https://www.everand.com/book/1090984728/Soldiers-Live"
+        },
+        {
+          "type": "primary",
+          "label": "Cook, Lies Weeping, licensed excerpt, including the visit to Tobo",
+          "url": "https://www.everand.com/book/1090979381/Lies-Weeping-Book-One-of-A-Pitiless-Rain-a-Chronicle-of-the-Black-Company"
+        },
+        {
+          "type": "primary",
+          "label": "Cook, Lies Weeping, Macmillan opening excerpt and separate jacket description",
+          "url": "https://us.macmillan.com/books/9781250397997/liesweeping/"
+        },
+        {
+          "type": "secondary",
+          "label": "Black Gate, Dreams of Steel, the sisters and the abduction",
+          "url": "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/"
+        },
+        {
+          "type": "research",
+          "label": "Reader index of Ky Sahra, for the spelling lead only",
+          "url": "https://blackcompany.fandom.com/wiki/Ky_Sahra"
+        }
+      ],
+      "evidence": {
+        "B1": {
+          "evidence": "primary",
+          "locator": "Soldiers Live, Tobo approaches Croaker about One-Eye, then the visit to the hut and Gota’s funeral arrangements",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bc-hsien-expedition"
+          ]
+        },
+        "B2": {
+          "evidence": "primary",
+          "locator": "Soldiers Live, Sleepy and Croaker discuss the name Booboo, Croaker reflects on his wife and the child’s account of Kina",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "bc-booboo-abduction",
+            "bc-daughter"
+          ]
+        },
+        "B3": {
+          "evidence": "primary",
+          "locator": "Soldiers Live, Croaker names Soulcatcher as his sister-in-law when considering new recruits. Compare Dreams of Steel, Lady’s captors and kin",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        "B4": {
+          "evidence": "primary",
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "refs": [
+            1,
+            2
+          ],
+          "timelineEvents": [
+            "bc-khatovar-return",
+            "bc-kina-skulls"
+          ]
+        },
+        "B5": {
+          "evidence": "primary",
+          "locator": "Lies Weeping, Shukrat’s View, Arkana reports seeing Pop. Publisher synopsis explicitly identifies adoption",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        "B6": {
+          "evidence": "primary",
+          "locator": "Lies Weeping, visit to Tobo, the three women identified as maternal ancestors. Compare B1 for the living household",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "bc-tobo-shadows"
+          ]
+        },
+        "B7": {
+          "evidence": "inferred",
+          "locator": "Compare the Gota household in Soldiers Live, the parentage recalled in Lies Weeping and the alternate spellings in bc-07 and bc-09",
+          "refs": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "voroshk",
+          "name": "Voroshk"
+        },
+        {
+          "id": "nyueng-bao",
+          "name": "Nyueng Bao"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "lady",
+          "name": "The Lady",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Sleepy and Croaker discuss the name Booboo, Croaker reflects on his wife and the child’s account of Kina",
+          "evidenceKey": "B2",
+          "routeNames": [
+            "The Lady"
+          ]
+        },
+        {
+          "id": "croaker",
+          "name": "Croaker",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Sleepy and Croaker discuss the name Booboo, Croaker reflects on his wife and the child’s account of Kina",
+          "evidenceKey": "B2",
+          "routeNames": [
+            "Croaker"
+          ],
+          "forms": [
+            {
+              "name": "Steadfast Guardian",
+              "kind": "title",
+              "context": "Lies Weeping, opening retrospective.",
+              "refs": [
+                1,
+                2
+              ],
+              "evidenceKey": "B4"
+            }
+          ]
+        },
+        {
+          "id": "catcher",
+          "name": "Soulcatcher",
+          "refs": [
+            0,
+            3
+          ],
+          "locator": "Soldiers Live, Croaker names Soulcatcher as his sister-in-law when considering new recruits. Compare Dreams of Steel, Lady’s captors and kin",
+          "evidenceKey": "B3",
+          "routeNames": [
+            "Soulcatcher"
+          ]
+        },
+        {
+          "id": "daughter",
+          "name": "Daughter of Night",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Sleepy and Croaker discuss the name Booboo, Croaker reflects on his wife and the child’s account of Kina",
+          "evidenceKey": "B2",
+          "forms": [
+            {
+              "name": "Booboo",
+              "kind": "alias",
+              "context": "Soldiers Live, Croaker’s usage.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "B2"
+            },
+            {
+              "name": "Daughter of Night",
+              "kind": "title",
+              "context": "Soldiers Live, religious office.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "B2"
+            }
+          ]
+        },
+        {
+          "id": "kina",
+          "name": "Kina",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Sleepy and Croaker discuss the name Booboo, Croaker reflects on his wife and the child’s account of Kina",
+          "evidenceKey": "B2",
+          "routeNames": [
+            "Kina"
+          ],
+          "kind": "god"
+        },
+        {
+          "id": "arkana",
+          "name": "Arkana Voroshk",
+          "refs": [
+            1,
+            2
+          ],
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "evidenceKey": "B4",
+          "house": "voroshk"
+        },
+        {
+          "id": "shukrat",
+          "name": "Shukrat Voroshk",
+          "refs": [
+            1,
+            2
+          ],
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "evidenceKey": "B4",
+          "house": "voroshk"
+        },
+        {
+          "id": "gromovol",
+          "name": "Gromovol",
+          "refs": [
+            1,
+            2
+          ],
+          "locator": "Lies Weeping, opening of the Book of Arkana and Shukrat Voroshk, origins and retrospective on taking up the Annals",
+          "evidenceKey": "B4",
+          "house": "voroshk"
+        },
+        {
+          "id": "hong",
+          "name": "Hong Tray",
+          "refs": [
+            1
+          ],
+          "locator": "Lies Weeping, visit to Tobo, the three women identified as maternal ancestors. Compare B1 for the living household",
+          "evidenceKey": "B6",
+          "house": "nyueng-bao"
+        },
+        {
+          "id": "gota",
+          "name": "Ky Gota",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Tobo approaches Croaker about One-Eye, then the visit to the hut and Gota’s funeral arrangements",
+          "evidenceKey": "B1",
+          "house": "nyueng-bao"
+        },
+        {
+          "id": "sahra",
+          "name": "Ky Sahra",
+          "refs": [
+            1
+          ],
+          "locator": "Lies Weeping, visit to Tobo, the three women identified as maternal ancestors. Compare B1 for the living household",
+          "evidenceKey": "B6",
+          "house": "nyueng-bao",
+          "routeNames": [
+            "Sahra"
+          ],
+          "forms": [
+            {
+              "name": "Sarie",
+              "kind": "alias",
+              "context": "Candidate alias from Bleak Seasons. Check before route merger.",
+              "refs": [
+                0,
+                1,
+                4
+              ],
+              "evidenceKey": "B7",
+              "certainty": "inferred"
+            },
+            {
+              "name": "Ky Sahra",
+              "kind": "name",
+              "context": "Lies Weeping names Tobo’s mother.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "B6"
+            }
+          ]
+        },
+        {
+          "id": "murgen",
+          "name": "Murgen",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Tobo approaches Croaker about One-Eye, then the visit to the hut and Gota’s funeral arrangements",
+          "evidenceKey": "B1",
+          "routeNames": [
+            "Murgen"
+          ]
+        },
+        {
+          "id": "tobo",
+          "name": "Tobo",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Tobo approaches Croaker about One-Eye, then the visit to the hut and Gota’s funeral arrangements",
+          "evidenceKey": "B1",
+          "house": "nyueng-bao",
+          "routeNames": [
+            "Tobo"
+          ]
+        },
+        {
+          "id": "one",
+          "name": "One-Eye",
+          "refs": [
+            0
+          ],
+          "locator": "Soldiers Live, Tobo approaches Croaker about One-Eye, then the visit to the hut and Gota’s funeral arrangements",
+          "evidenceKey": "B1",
+          "routeNames": [
+            "One-Eye"
+          ]
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "lady",
+            "croaker"
+          ],
+          "kind": "marriage",
+          "label": "spouses",
+          "evidenceKey": "B2"
+        },
+        {
+          "partners": [
+            "sahra",
+            "murgen"
+          ],
+          "kind": "marriage",
+          "label": "spouses",
+          "evidenceKey": "B6"
+        }
+      ],
+      "edges": [
+        {
+          "from": "lady",
+          "to": "catcher",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters",
+          "evidenceKey": "B3"
+        },
+        {
+          "from": "lady",
+          "to": "daughter",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "B2"
+        },
+        {
+          "from": "croaker",
+          "to": "daughter",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "B2"
+        },
+        {
+          "from": "croaker",
+          "to": "arkana",
+          "kind": "adoptive",
+          "layer": "structural",
+          "label": "adopted daughter",
+          "evidenceKey": "B5"
+        },
+        {
+          "from": "croaker",
+          "to": "shukrat",
+          "kind": "adoptive",
+          "layer": "structural",
+          "label": "adopted daughter",
+          "evidenceKey": "B5"
+        },
+        {
+          "from": "arkana",
+          "to": "shukrat",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "cousins",
+          "evidenceKey": "B5"
+        },
+        {
+          "from": "arkana",
+          "to": "gromovol",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "cousins",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "hong",
+          "to": "gota",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "B6"
+        },
+        {
+          "from": "gota",
+          "to": "sahra",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "sahra",
+          "to": "tobo",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "B6"
+        },
+        {
+          "from": "murgen",
+          "to": "tobo",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "B1"
+        },
+        {
+          "from": "gota",
+          "to": "one",
+          "kind": "liaison",
+          "layer": "structural",
+          "label": "partners in Hsien",
+          "evidenceKey": "B1"
+        }
+      ],
+      "associations": [
+        {
+          "from": "daughter",
+          "to": "kina",
+          "relation": "spiritual-claim",
+          "label": "daughter’s attribution of spiritual motherhood",
+          "evidenceKey": "B2"
+        },
+        {
+          "from": "croaker",
+          "to": "arkana",
+          "relation": "annals",
+          "label": "co-successor as chronicler",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "croaker",
+          "to": "shukrat",
+          "relation": "annals",
+          "label": "co-successor as chronicler",
+          "evidenceKey": "B4"
+        },
+        {
+          "from": "lady",
+          "to": "tobo",
+          "relation": "teaching",
+          "label": "one of Tobo’s teachers",
+          "evidenceKey": "B1"
+        }
+      ],
+      "generationHints": {
+        "lady": 0,
+        "croaker": 0,
+        "catcher": 0,
+        "daughter": 1,
+        "arkana": 1,
+        "shukrat": 1,
+        "gromovol": 1,
+        "hong": 0,
+        "gota": 1,
+        "sahra": 2,
+        "murgen": 2,
+        "tobo": 3,
+        "one": 1
+      },
+      "limits": [
+        "B4–B6 use the later novel strictly as retrospective testimony. Its narration falls beyond the atlas’s ten mapped books. The identity of maternal ancestors and the literal presence of ghosts are different questions.",
+        "B2 reports Croaker’s unbestowed name suggestion for the child. Do not index Chana as a name in use. Keep spiritual allegiance separate from parentage.",
+        "Skip automatic cross-sheet matching for both Voroshk women until the routes are corrected. Sarie is a candidate crosswalk only. Earlier Taken and Rebel families remain outside this extract."
+      ],
+      "review": [
+        {
+          "path": "data/black-company/bc-09.json",
+          "routes": [
+            "Arkana",
+            "Shukrat"
+          ],
+          "evidenceKeys": [
+            "B4"
+          ],
+          "action": "Quarantine both Water Sleeps itineraries. The later witness places their first encounter on the Voroshk expedition."
+        },
+        {
+          "path": "data/black-company/bc-10.json",
+          "routes": [
+            "Arkana",
+            "Shukrat"
+          ],
+          "evidenceKeys": [
+            "B4"
+          ],
+          "action": "Reconstruct both from encounter and capture. Drop the unsupported initial departure from Hsien and distinguish capture order."
+        }
+      ]
+    }
+  ]
+}

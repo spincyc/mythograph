@@ -67,3 +67,13 @@ Use the gaps between the three Halo measurements as separate scales. For new fam
 * [The Groan household and the names of Earthsea](genealogy/new-households.md) · [data](genealogy/new-households.json) — Separate the ways a child enters a household from the ways an office, a name or a duty passes on.
 * [Sun Eater inheritance across suspended lives](genealogy/new-empire.md) · [data](genealogy/new-empire.json) — Trace the Marlowes, House Kephalos, Avent succession and Mataro household with a separate record of gestation and imperial ordinal.
 * [Foundation families, namesakes and inherited offices](genealogy/new-succession.md) · [data](genealogy/new-succession.json) — Keep Seldon adoption distinct from genetic transmission, separate the two Torans and preserve the explicit long descent from Stettin to Preem.
+
+### Connect remaining scene anchors and distinguish households from contracts
+
+The additional extracts put local temporal constraints on the remaining collections. Eight proposed genealogy and network studies across this wave supply 217 named or role cards. They cover selected lines. Only promote sourced relations after resolving the flagged route conflicts.
+
+* [Six American narratives | When an interval has two endpoints](chronology/clock-america.md) · [data](chronology/clock-america.json) — A deadline, a recovered body, a spasm and a shipboard revelation each require their own event boundary. The six passage maps preserve the extent of what the narration measures.
+* [Which year is it for whom?](chronology/dual-eras.md) · [data](chronology/dual-eras.json) — Six opening sequences show how precise testimony can be lost in broad chronology labels. Seldon’s dates resist a single offset. Julie’s escape and Darrow’s return gain meaning when the reader can change the order of the evidence.
+* [Six tests for dates, memory and office](chronology/order-other-fantasy.md) · [data](chronology/order-other-fantasy.json) — A local reading sequence can preserve things a continuous calendar loses, including conditional memories, repeated headings, differently dated reports and succession within a volume.
+* [Who belongs to the household and who keeps the record](genealogy/new-company.md) · [data](genealogy/new-company.json) — Model two group marriages, chosen surnames, ritual affiliation and a four-generation Nyueng Bao line. Flag five suspect route records across two collections.
+* [McCarthy’s households, contracts and embedded testimony](genealogy/new-borderlands.md) · [data](genealogy/new-borderlands.json) — Separate two government contracts and the ferry takeover from kinship. Preserve the missing generation in the Grady household and competing labels for Alfonsa.

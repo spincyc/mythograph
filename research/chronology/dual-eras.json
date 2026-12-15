@@ -1,0 +1,605 @@
+{
+  "title": "Which year is it for whom?",
+  "targets": [
+    "dune-timeline",
+    "foundation-timeline",
+    "expanse-timeline",
+    "red-rising-timeline",
+    "rifters-timeline",
+    "solar-cycle-timeline"
+  ],
+  "summary": "Six opening sequences show how precise testimony can be lost in broad chronology labels. Seldon’s dates resist a single offset. Julie’s escape and Darrow’s return gain meaning when the reader can change the order of the evidence.",
+  "confidence": "High for the cited readings in these witnesses, conditional for calendar extensions and alignments beyond them",
+  "scope": "These are scene-level refinements for existing cards. Keep their broad positions intact when zooming into local chronologies. A primary flag establishes what a text says, including a character’s estimate or claim. The suggested interactions are editorial proposals.",
+  "conventions": {
+    "eventIds": "Ordered anchors in this timeline. A single ID can index a nearby scene. Use the locator for the actual observation.",
+    "refs": "Zero-based into this dossier’s sources. Reconcile by URL with the destination geography and reindex before copying.",
+    "units": "Quantities preserve the named clock, unit and qualifiers. Omitted values are unknown. No global slope or interpolation is implied.",
+    "evidence": "Primary means checked text or explicitly identified paratext. Secondary includes indirect reports. Inferred draws a consequence. Disputed flags conflicting witnesses. Unresolved marks a blocked conversion."
+  },
+  "sources": [
+    "https://www.everand.com/book/768014327/Dune",
+    "https://www.everand.com/book/766608125/Dune-Messiah",
+    "https://www.everand.com/book/766527096/Heretics-of-Dune",
+    "https://www.penguinrandomhouse.com/series/AU8/dune/",
+    "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp",
+    "https://www.worldswithoutend.com/novel.asp?ID=2988",
+    "https://www.everand.com/book/769546524/Red-Rising",
+    "https://www.everand.com/book/769887304/Iron-Gold",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=10",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=117",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=14",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=31",
+    "https://us.macmillan.com/books/9781250827043/shadowclaw/"
+  ],
+  "citations": [
+    {
+      "url": "https://www.everand.com/book/768014327/Dune",
+      "type": "primary",
+      "label": "Frank Herbert, Dune, Book I, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/766608125/Dune-Messiah",
+      "type": "primary",
+      "label": "Frank Herbert, Dune Messiah, conspirators, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/766527096/Heretics-of-Dune",
+      "type": "primary",
+      "label": "Frank Herbert, Heretics of Dune, opening Gammu scene, Everand excerpt"
+    },
+    {
+      "url": "https://www.penguinrandomhouse.com/series/AU8/dune/",
+      "type": "secondary",
+      "label": "Penguin Random House, Dune series descriptions"
+    },
+    {
+      "url": "https://www.abebooks.com/9780553803716/Foundation-Asimov-Isaac-0553803719/plp",
+      "type": "primary",
+      "label": "Isaac Asimov, Foundation, ISBN 9780553803716, licensed excerpt via AbeBooks"
+    },
+    {
+      "url": "https://www.worldswithoutend.com/novel.asp?ID=2988",
+      "type": "primary",
+      "label": "James S. A. Corey, Leviathan Wakes, Prologue, excerpt via Worlds Without End"
+    },
+    {
+      "url": "https://www.everand.com/book/769546524/Red-Rising",
+      "type": "primary",
+      "label": "Pierce Brown, Red Rising 1, Everand excerpt"
+    },
+    {
+      "url": "https://www.everand.com/book/769887304/Iron-Gold",
+      "type": "primary",
+      "label": "Pierce Brown, Iron Gold, opening and Part I, Everand excerpt"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=10",
+      "type": "primary",
+      "label": "Peter Watts, Maelstrom, Feedbooks PDF p. 10"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Maelstrom.pdf#page=117",
+      "type": "primary",
+      "label": "Peter Watts, Maelstrom, Feedbooks PDF p. 117"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=11",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 11"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=14",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 14"
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Behemoth.pdf#page=31",
+      "type": "primary",
+      "label": "Peter Watts, βehemoth, Feedbooks PDF p. 31"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781250827043/shadowclaw/",
+      "type": "primary",
+      "label": "Gene Wolfe, Shadow & Claw, The Shadow of the Torturer, Macmillan excerpt"
+    }
+  ],
+  "analyses": [
+    {
+      "sheet": "dune-timeline",
+      "observations": [
+        {
+          "id": "irulan",
+          "eventIds": [
+            "paul-born"
+          ],
+          "evidence": "primary",
+          "locator": "Dune, Book I, first Irulan epigraph",
+          "refs": [
+            0
+          ],
+          "note": "Irulan puts the birth in Shaddam IV’s fifty-seventh year. She insists on Arrakis as the interpretive setting while acknowledging fifteen years of life on Caladan.",
+          "imperialOrdinal": 57,
+          "caladanYears": 15,
+          "birthplace": "Caladan",
+          "withhold": "AG conversion from ordinal"
+        },
+        {
+          "id": "visit",
+          "eventIds": [
+            "gom-jabbar",
+            "atreides-arrakis"
+          ],
+          "evidence": "primary",
+          "locator": "Dune, Book I, bedside visit followed by the morning test",
+          "refs": [
+            0
+          ],
+          "note": "The visit begins in the week before departure. The visitor remarks on Paul being fifteen. The ordeal follows in daylight on Caladan.",
+          "ageYears": 15,
+          "window": "week before departure",
+          "reference": "departure, not arrival"
+        },
+        {
+          "id": "consort",
+          "eventIds": [
+            "edric-plot"
+          ],
+          "evidence": "primary",
+          "locator": "Dune Messiah, conspiracy scene, Edric to Irulan",
+          "refs": [
+            1
+          ],
+          "note": "Edric invokes twelve years of Irulan’s position as Princess Consort. The stated duration belongs to the office, with no AG day assigned in this exchange.",
+          "yearsAsConsort": 12
+        },
+        {
+          "id": "copies",
+          "eventIds": [
+            "duncan-replacement",
+            "teg-globe"
+          ],
+          "evidence": "primary",
+          "locator": "Heretics of Dune, Gammu courtyard, Lucilla watching the child",
+          "refs": [
+            2
+          ],
+          "note": "The child appears about twelve, with a warning that appearance can deceive. Lucilla’s outlook spans successive ghola lives across roughly 3,500 years of service to Leto II.",
+          "apparentAgeStandardYears": 12,
+          "successiveLivesYears": 3500,
+          "qualifier": "approximate",
+          "withhold": "birth year of this ghola"
+        },
+        {
+          "id": "gaps",
+          "eventIds": [
+            "paul-exile",
+            "idaho-river-ambush",
+            "teg-globe"
+          ],
+          "evidence": "secondary",
+          "locator": "Publisher series descriptions of Children and Heretics",
+          "refs": [
+            3
+          ],
+          "note": "Separate the publisher’s nine years since Paul disappeared at the opening of Children from the 1,500 years after Leto II’s death at the opening of Heretics.",
+          "sincePaulDisappearedYears": 9,
+          "sinceLetoDiedYears": 1500,
+          "intervals": "independent book openings"
+        }
+      ],
+      "recommendations": [
+        "Display the birth ordinal as Irulan’s wording. A year of the emperor needs an independently established origin before use as a reign year.",
+        "Keep the three opening measures on their respective subjects. One character’s apparent age, a title’s tenure and successive bodies in service should never sum into a lifetime."
+      ]
+    },
+    {
+      "sheet": "foundation-timeline",
+      "observations": [
+        {
+          "id": "encyclopedia",
+          "eventIds": [
+            "seldon-death"
+          ],
+          "evidence": "primary",
+          "locator": "Foundation I, The Psychohistorians, prefatory Seldon entry",
+          "refs": [
+            4
+          ],
+          "note": "This witness pairs birth in 11,988 G.E. with −79 and death in 12,069 G.E. with 1 F.E. Both endpoints belong to a single encyclopedia entry.",
+          "birth": {
+            "ge": 11988,
+            "fe": -79
+          },
+          "death": {
+            "ge": 12069,
+            "fe": 1
+          }
+        },
+        {
+          "id": "gaal",
+          "eventIds": [
+            "seldon-trial",
+            "seldon-death"
+          ],
+          "evidence": "primary",
+          "locator": "Foundation I, closing sentence of the entry and opening of section 1",
+          "refs": [
+            4
+          ],
+          "note": "The entry calls Gaal a biographer and places his first meeting with Seldon two years before the death. Section 1 then presents Gaal as a young visitor approaching Trantor for the first time.",
+          "yearsBeforeDeath": 2,
+          "readingOrder": [
+            "death notice",
+            "Gaal as biographer",
+            "Gaal’s first journey to Trantor"
+          ]
+        },
+        {
+          "id": "arrival",
+          "eventIds": [
+            "seldon-trial"
+          ],
+          "evidence": "inferred",
+          "locator": "Foundation I, death date and final sentence of encyclopedia entry",
+          "refs": [
+            4
+          ],
+          "note": "Subtracting two from 12,069 supports the atlas’s 12,067 as a year-level estimate for meeting Gaal. The relation directly dates the meeting, not every step of the trial.",
+          "dependsOn": [
+            "encyclopedia",
+            "gaal"
+          ],
+          "estimatedGE": 12067
+        },
+        {
+          "id": "offset",
+          "eventIds": [
+            "seldon-death"
+          ],
+          "evidence": "disputed",
+          "locator": "Foundation I, paired birth and death labels in the same entry",
+          "refs": [
+            4
+          ],
+          "note": "Fitting FE = GE − 12,068 to the death predicts −80 at birth. Fitting birth instead predicts 2 at death. A single integer offset fails this witness. Different year boundaries or conventions remain possible.",
+          "birthOffset": 12067,
+          "deathOffset": 12068,
+          "withhold": "global FE conversion"
+        }
+      ],
+      "recommendations": [
+        "Use two separate dated assertions with a source-edition field. A test should keep the two printed pairs unchanged when toggling calendars and reject any affine translation with slope one that claims to satisfy both.",
+        "Show the encyclopedia death notice as a reading occurrence before Gaal’s arrival. It can select seldon-death without moving that event before the meeting in story time."
+      ]
+    },
+    {
+      "sheet": "expanse-timeline",
+      "observations": [
+        {
+          "id": "locker",
+          "eventIds": [
+            "julie-scorpuli"
+          ],
+          "evidence": "primary",
+          "locator": "Leviathan Wakes, Prologue, Julie, first paragraph through escape",
+          "refs": [
+            5
+          ],
+          "note": "The prologue opens eight days after the Scopuli was taken. It returns to the first two days, then day three for the water, day four for the contact decision, the capture itself, the quiet after six days, shouting on day seven and escape on day eight.",
+          "steps": [
+            {
+              "order": 1,
+              "scene": "opening assessment",
+              "day": 8
+            },
+            {
+              "order": 2,
+              "scene": "initial stillness",
+              "day": "1–2"
+            },
+            {
+              "order": 3,
+              "scene": "water",
+              "day": 3
+            },
+            {
+              "order": 4,
+              "scene": "contact decision",
+              "day": 4
+            },
+            {
+              "order": 5,
+              "scene": "capture recalled",
+              "day": "origin"
+            },
+            {
+              "order": 6,
+              "scene": "quiet",
+              "day": "after 6"
+            },
+            {
+              "order": 7,
+              "scene": "shouting",
+              "day": 7
+            },
+            {
+              "order": 8,
+              "scene": "escape",
+              "day": 8
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "eventIds": [
+            "julie-scorpuli"
+          ],
+          "evidence": "primary",
+          "locator": "Leviathan Wakes, Prologue, Julie, before the shouting",
+          "refs": [
+            5
+          ],
+          "note": "By day seven Julie has heard no one in range for twenty-four hours. This is a listening interval bounded by her senses.",
+          "noAudibleMovementHours": 24
+        },
+        {
+          "id": "pass",
+          "eventIds": [
+            "julie-scorpuli"
+          ],
+          "evidence": "inferred",
+          "locator": "Compare prologue opening with the repeated day-eight formulation at escape",
+          "refs": [
+            5
+          ],
+          "note": "Treat the two day-eight occurrences as a return to the opening interval. The reference date is capture. The available narration does not establish an exact instant for the Canterbury crew’s actions.",
+          "dependsOn": [
+            "locker",
+            "silence"
+          ],
+          "withhold": "synchrony with Canterbury"
+        }
+      ],
+      "recommendations": [
+        "Index local steps under julie-scorpuli, preserving the stored spelling. A reading scrub should visit day eight twice. A story scrub should show two observations within that day and one capture.",
+        "Distinguish the captured ship from the vessel holding Julie in the prologue. A route jump must preserve that change of setting."
+      ]
+    },
+    {
+      "sheet": "red-rising-timeline",
+      "observations": [
+        {
+          "id": "shift",
+          "eventIds": [
+            "laurel"
+          ],
+          "evidence": "primary",
+          "locator": "Red Rising 1, mine, Darrow’s description of the work",
+          "refs": [
+            6
+          ],
+          "note": "Darrow describes three years in the mines, beginning at thirteen. He and Eo are sixteen. The marriage lies six months in the past.",
+          "startAge": 13,
+          "yearsInMines": 3,
+          "ageYears": 16,
+          "eoAgeYears": 16,
+          "monthsMarried": 6
+        },
+        {
+          "id": "fall",
+          "eventIds": [
+            "mercury-iron-rain"
+          ],
+          "evidence": "primary",
+          "locator": "Iron Gold, The Fall of Mercury, closing descent",
+          "refs": [
+            7
+          ],
+          "note": "The fall is placed in the tenth year of war and the thirty-third year of the descending Reaper’s life. These are ordinals.",
+          "ordinalWarYear": 10,
+          "ordinalLifeYear": 33
+        },
+        {
+          "id": "procession",
+          "eventIds": [
+            "earth-mars-liberation",
+            "mercury-iron-rain"
+          ],
+          "evidence": "primary",
+          "locator": "Iron Gold, Part I, Darrow, Via Triumphia",
+          "refs": [
+            7
+          ],
+          "note": "Darrow recalls ten years of fighting and a two-year siege of Mercury on the fourth Liberation Day. The procession follows the capture and recalls the war.",
+          "warYears": 10,
+          "siegeYears": 2,
+          "liberationDayOrdinal": 4
+        },
+        {
+          "id": "comparison",
+          "eventIds": [
+            "mercury-iron-rain"
+          ],
+          "evidence": "inferred",
+          "locator": "Iron Gold, fall and Via Triumphia",
+          "refs": [
+            7
+          ],
+          "note": "The siege fits inside the war. Adding two to ten would double count. The fourth celebration cannot establish a fourth year of peace.",
+          "dependsOn": [
+            "fall",
+            "procession"
+          ],
+          "relation": "siege within war"
+        }
+      ],
+      "recommendations": [
+        "Add a second reading occurrence to mercury-iron-rain for Darrow’s retrospective at the procession. Keep the war-year ordinal separate from elapsed years and the numbered celebration."
+      ]
+    },
+    {
+      "sheet": "rifters-timeline",
+      "observations": [
+        {
+          "id": "day-after",
+          "eventIds": [
+            "beebe-nuclear-strike",
+            "rowan-next"
+          ],
+          "evidence": "primary",
+          "locator": "Maelstrom, Prelude, Messiah, PDF pp. 10–11",
+          "refs": [
+            8
+          ],
+          "note": "The next-day frame includes a sixteen-hour reckoning amid preliminary loss estimates. Rowan then invokes fifteen hours of harm when challenging Murphy.",
+          "snapshotHours": 16,
+          "reportedDamageWindowHours": 15,
+          "withhold": "exact origin of each count"
+        },
+        {
+          "id": "wait",
+          "eventIds": [
+            "lubin-surfaces-west-coast"
+          ],
+          "evidence": "primary",
+          "locator": "Maelstrom, Warhorse opening, PDF p. 117",
+          "refs": [
+            9
+          ],
+          "note": "Lubin has waited more than a month. A following reflection on symptoms rounds the duration to a month.",
+          "waitMonths": {
+            "gt": 1
+          }
+        },
+        {
+          "id": "land",
+          "eventIds": [
+            "cascadia-tsunami-ascent",
+            "quarantined-continent"
+          ],
+          "evidence": "primary",
+          "locator": "βehemoth, β-Max, ’lawbreaker, PDF p. 11",
+          "refs": [
+            10
+          ],
+          "note": "Desjardins’s continental frame looks back five years to Clarke’s ascent.",
+          "yearsSinceAscent": 5
+        },
+        {
+          "id": "sea",
+          "eventIds": [
+            "atlantic",
+            "atlantis-truce"
+          ],
+          "evidence": "primary",
+          "locator": "βehemoth, β-Max, Counterstrike and Outgroup, PDF pp. 14 and 31",
+          "refs": [
+            11,
+            12
+          ],
+          "note": "The narrative gives Clarke five years on the Mid-Atlantic Ridge. Rowan later speaks of five years building the armistice.",
+          "ridgeYears": 5,
+          "armisticeBuildingYears": 5
+        },
+        {
+          "id": "scale",
+          "eventIds": [
+            "rowan-next",
+            "lubin-surfaces-west-coast",
+            "atlantis-truce"
+          ],
+          "evidence": "inferred",
+          "locator": "Maelstrom, Messiah and Warhorse, then β-Max opening accounts",
+          "refs": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "note": "The two five-year retrospectives use different beginnings. A common coarse band is defensible. An exact shared anniversary or two consecutive five-year waits would obscure the separate points of reference.",
+          "dependsOn": [
+            "land",
+            "sea"
+          ],
+          "withhold": "exact anniversary"
+        }
+      ],
+      "recommendations": [
+        "Label rowan-next with the following calendar day and the sixteen-hour marker together. The chapter supplies no warrant to convert “next day” automatically to 24 elapsed hours.",
+        "Let the reader pin the continental and ridge accounts independently when compressing the break between volumes."
+      ]
+    },
+    {
+      "sheet": "solar-cycle-timeline",
+      "observations": [
+        {
+          "id": "gate",
+          "eventIds": [
+            "sc-necropolis"
+          ],
+          "evidence": "primary",
+          "locator": "The Shadow of the Torturer, chapter 1, opening paragraph",
+          "refs": [
+            13
+          ],
+          "note": "Severian begins with the locked gate after a near drowning. He looks toward his future and explains the choice of opening from the standpoint of a writer for whom the gate symbolizes exile.",
+          "sceneOrder": [
+            "near drowning",
+            "wet apprentices at the gate"
+          ],
+          "writingAct": "retrospective"
+        },
+        {
+          "id": "recall",
+          "eventIds": [
+            "sc-necropolis",
+            "sc-thecla-exile"
+          ],
+          "evidence": "primary",
+          "locator": "The Shadow of the Torturer 1, wait by the gate and Eata’s entry",
+          "refs": [
+            13
+          ],
+          "note": "The writer claims complete retention while describing the apprentices still wet from the Gyoll. The locked barrier then opens and Eata darts through.",
+          "sequence": [
+            "wait",
+            "opening",
+            "Eata enters"
+          ],
+          "memoryStatus": "narrator claim"
+        },
+        {
+          "id": "projection",
+          "eventIds": [
+            "sc-necropolis",
+            "sc-thecla-exile",
+            "sc-autarch-memoir"
+          ],
+          "evidence": "inferred",
+          "locator": "Compare the opening anticipation and the waiting scene in chapter 1",
+          "refs": [
+            13
+          ],
+          "note": "Read the gate as a retrospective pointer to exile. The claim about memory and the hint of foresight belong to the narrator. Neither establishes a measured jump from the necropolis to the act of writing.",
+          "dependsOn": [
+            "gate",
+            "recall"
+          ],
+          "proposedLink": {
+            "kind": "foreshadow",
+            "from": "sc-necropolis",
+            "to": "sc-thecla-exile",
+            "certainty": "inferred"
+          }
+        }
+      ],
+      "recommendations": [
+        "The account’s writing frame can be read before the swim. In story order keep the swim before the wet apprentices. Check any proposed foreshadow link for an existing endpoint pair before importing.",
+        "Distinguish this barrier from sc-nessus-gate. The shared noun alone cannot establish the same place or time."
+      ]
+    }
+  ]
+}
