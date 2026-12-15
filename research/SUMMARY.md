@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 253 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 258 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -71,6 +71,12 @@ Synchronize sixteen Elderlings novels by location, news and age. The First Law c
 The first five starters index 745 reading units and 307 selected passages across six complete Gutenberg files. Four blocking datasets pass the Wave 17 schema. The Rizal pair retains both accounts of the lake escape. Fielding gives Books XI and XII a shared time window. Use the 76 GeoNames controls at the resolution specified for each location.
 
 [anna-karenina](expansion-v4/anna-karenina.md) · [betrothed](expansion-v4/betrothed.md) · [burnt-njal](expansion-v4/burnt-njal.md) · [rizal](expansion-v4/rizal.md) · [tom-jones](expansion-v4/tom-jones.md) · [Baseline 2ad535e](https://github.com/spincyc/mythograph/tree/2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432)
+
+### Wave 25 · From the shaft at Montsou to the parish register
+
+Replay 374 passages across Dead Souls, Germinal, The Golden Ass, Middlemarch and The Woman in White. Compare the spoken and calculated prices in Gogol, distinguish the three mine depths in Zola and test the altered register against its copy in Collins. Six sample datasets pass the Wave 17 schemas.
+
+[dead-souls](expansion-v4/dead-souls.md) · [germinal](expansion-v4/germinal.md) · [golden-ass](expansion-v4/golden-ass.md) · [middlemarch](expansion-v4/middlemarch.md) · [woman-in-white](expansion-v4/woman-in-white.md) · [Baseline 470c465](https://github.com/spincyc/mythograph/tree/470c4655218c9e1405b0cdec11593f8bb841244e)
 
 ## Waves 15–21
 

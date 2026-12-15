@@ -1,0 +1,2981 @@
+{
+  "id": "germinal",
+  "title": "Germinal | How deep is the last gallery?",
+  "summary": "Read forty chapters from Étienne’s March approach to his April departure. Cut three shafts to separate depths, follow the strike through the pits and test two incompatible readings of the timbering tariff.",
+  "confidence": "Direct primary checks in Havelock Ellis’s English translation, PG 56528. Reports and estimates remain attributed to their speakers. No French collation or mine survey. Modern town controls are secondary. Pit layouts, diagram coordinates and route joins are editorial.",
+  "targets": [
+    "germinal",
+    "germinal-timeline",
+    "germinal-genealogy",
+    "germinal-section",
+    "germinal-tariff",
+    "germinal-strike"
+  ],
+  "baseline": "470c4655218c9e1405b0cdec11593f8bb841244e",
+  "rank": {
+    "source": "research/expansion-v3/ranking.md",
+    "position": 7,
+    "score": 44
+  },
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Émile Zola, Germinal, translated by Havelock Ellis. PG 56528, English narrative lines 147–19290.",
+      "url": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt"
+    }
+  ],
+  "edition": {
+    "id": "pg56528",
+    "evidence": "primary",
+    "url": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt",
+    "sha256": "5419b224014248f2fb4682a89365bf65559c65e31872a3fc535d6d4e2436b4e8",
+    "bytes": 1040454,
+    "lines": 19647,
+    "rule": "One-based physical lines from UTF-8 splitlines, including header. Inclusive chapter spans end at the last nonblank line before the next heading. Ellis introduction excluded. Raw bytes hashed without normalization. Passage digests join the indicated lines with LF and no terminal newline."
+  },
+  "geography": {
+    "evidence": "secondary",
+    "credit": "GeoNames CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://download.geonames.org/export/dump/cities1000.zip",
+    "member": "cities1000.txt",
+    "memberSHA256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8",
+    "scope": "Modern settlement centres in decimal degrees. Pad labels by 4 km at regional scale and 10 km in the wider inset. These are layout decisions. No building, mine, concession, or historical boundary inferred from a point."
+  },
+  "readingIndex": [
+    {
+      "id": "germinal-01",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        152,
+        537
+      ],
+      "editorialTitle": "March road",
+      "anchors": [
+        "road",
+        "coal",
+        "lineage"
+      ]
+    },
+    {
+      "id": "germinal-02",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        542,
+        918
+      ],
+      "editorialTitle": "The four strokes",
+      "anchors": [
+        "clock",
+        "beds"
+      ]
+    },
+    {
+      "id": "germinal-03",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        923,
+        1436
+      ],
+      "editorialTitle": "One minute down",
+      "anchors": [
+        "engine",
+        "levels",
+        "hire",
+        "diameter",
+        "first",
+        "bottom",
+        "hall",
+        "chimney"
+      ]
+    },
+    {
+      "id": "germinal-04",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        1441,
+        1902
+      ],
+      "editorialTitle": "A seam barely wider than a body",
+      "anchors": [
+        "face",
+        "lesson"
+      ]
+    },
+    {
+      "id": "germinal-05",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        1907,
+        2319
+      ],
+      "editorialTitle": "The demand for timber",
+      "anchors": [
+        "props",
+        "sump"
+      ]
+    },
+    {
+      "id": "germinal-06",
+      "part": 1,
+      "partLine": 147,
+      "chapter": 6,
+      "heading": "CHAPTER VI",
+      "lines": [
+        2324,
+        2704
+      ],
+      "editorialTitle": "A room and a prospect",
+      "anchors": [
+        "lodging",
+        "bearings"
+      ]
+    },
+    {
+      "id": "germinal-07",
+      "part": 2,
+      "partLine": 2709,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        2714,
+        3120
+      ],
+      "editorialTitle": "The Grégoires’ estate",
+      "anchors": [
+        "piolaine",
+        "capital"
+      ]
+    },
+    {
+      "id": "germinal-08",
+      "part": 2,
+      "partLine": 2709,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        3125,
+        3577
+      ],
+      "editorialTitle": "Refused money",
+      "anchors": [
+        "denial"
+      ]
+    },
+    {
+      "id": "germinal-09",
+      "part": 2,
+      "partLine": 2709,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        3582,
+        4099
+      ],
+      "editorialTitle": "A company tour",
+      "anchors": [
+        "visit"
+      ]
+    },
+    {
+      "id": "germinal-10",
+      "part": 2,
+      "partLine": 2709,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        4104,
+        4465
+      ],
+      "editorialTitle": "Bread on credit",
+      "anchors": [
+        "credit"
+      ]
+    },
+    {
+      "id": "germinal-11",
+      "part": 2,
+      "partLine": 2709,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        4470,
+        4971
+      ],
+      "editorialTitle": "A partial view",
+      "anchors": [
+        "glimpse"
+      ]
+    },
+    {
+      "id": "germinal-12",
+      "part": 3,
+      "partLine": 4976,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        4981,
+        5433
+      ],
+      "editorialTitle": "The International",
+      "anchors": [
+        "association"
+      ]
+    },
+    {
+      "id": "germinal-13",
+      "part": 3,
+      "partLine": 4976,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        5438,
+        5972
+      ],
+      "editorialTitle": "Feast day",
+      "anchors": [
+        "feast"
+      ]
+    },
+    {
+      "id": "germinal-14",
+      "part": 3,
+      "partLine": 4976,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        5977,
+        6356
+      ],
+      "editorialTitle": "A changed household",
+      "anchors": [
+        "move"
+      ]
+    },
+    {
+      "id": "germinal-15",
+      "part": 3,
+      "partLine": 4976,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        6361,
+        6804
+      ],
+      "editorialTitle": "A disputed tariff",
+      "anchors": [
+        "tariff",
+        "reckoning"
+      ]
+    },
+    {
+      "id": "germinal-16",
+      "part": 3,
+      "partLine": 4976,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        6809,
+        7234
+      ],
+      "editorialTitle": "Jeanlin’s legs",
+      "anchors": [
+        "injury"
+      ]
+    },
+    {
+      "id": "germinal-17",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        7244,
+        7825
+      ],
+      "editorialTitle": "The empty shaft",
+      "anchors": [
+        "strike"
+      ]
+    },
+    {
+      "id": "germinal-18",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        7830,
+        8198
+      ],
+      "editorialTitle": "Delegates",
+      "anchors": [
+        "delegates"
+      ]
+    },
+    {
+      "id": "germinal-19",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        8203,
+        8613
+      ],
+      "editorialTitle": "Seven pits",
+      "anchors": [
+        "spread"
+      ]
+    },
+    {
+      "id": "germinal-20",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        8618,
+        9249
+      ],
+      "editorialTitle": "The interrupted meeting",
+      "anchors": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "germinal-21",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        9254,
+        9759
+      ],
+      "editorialTitle": "Three days of bread",
+      "anchors": [
+        "relief"
+      ]
+    },
+    {
+      "id": "germinal-22",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 6,
+      "heading": "CHAPTER VI",
+      "lines": [
+        9764,
+        10289
+      ],
+      "editorialTitle": "The abandoned pit",
+      "anchors": [
+        "connection",
+        "follow",
+        "landing"
+      ]
+    },
+    {
+      "id": "germinal-23",
+      "part": 4,
+      "partLine": 7239,
+      "chapter": 7,
+      "heading": "CHAPTER VII",
+      "lines": [
+        10294,
+        10747
+      ],
+      "editorialTitle": "The vote",
+      "anchors": [
+        "vote"
+      ]
+    },
+    {
+      "id": "germinal-24",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        10757,
+        11136
+      ],
+      "editorialTitle": "Jean-Bart refitted",
+      "anchors": [
+        "refit",
+        "checked"
+      ]
+    },
+    {
+      "id": "germinal-25",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        11141,
+        11607
+      ],
+      "editorialTitle": "Catherine climbs",
+      "anchors": [
+        "desiree",
+        "ladders",
+        "ascent"
+      ]
+    },
+    {
+      "id": "germinal-26",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        11612,
+        11990
+      ],
+      "editorialTitle": "The cages stop",
+      "anchors": [
+        "halt"
+      ]
+    },
+    {
+      "id": "germinal-27",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        11995,
+        12451
+      ],
+      "editorialTitle": "Toward Mirou",
+      "anchors": [
+        "mirou",
+        "madeleine",
+        "diversion",
+        "victoire",
+        "gaston"
+      ]
+    },
+    {
+      "id": "germinal-28",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        12456,
+        13020
+      ],
+      "editorialTitle": "Calls for help",
+      "anchors": [
+        "telegrams"
+      ]
+    },
+    {
+      "id": "germinal-29",
+      "part": 5,
+      "partLine": 10752,
+      "chapter": 6,
+      "heading": "CHAPTER VI",
+      "lines": [
+        13025,
+        13618
+      ],
+      "editorialTitle": "Maigrat falls",
+      "anchors": [
+        "maigrat"
+      ]
+    },
+    {
+      "id": "germinal-30",
+      "part": 6,
+      "partLine": 13623,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        13628,
+        14049
+      ],
+      "editorialTitle": "The occupation",
+      "anchors": [
+        "occupation"
+      ]
+    },
+    {
+      "id": "germinal-31",
+      "part": 6,
+      "partLine": 13623,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        14054,
+        14550
+      ],
+      "editorialTitle": "Alzire",
+      "anchors": [
+        "alzire"
+      ]
+    },
+    {
+      "id": "germinal-32",
+      "part": 6,
+      "partLine": 13623,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        14555,
+        14974
+      ],
+      "editorialTitle": "Étienne relents",
+      "anchors": [
+        "restraint"
+      ]
+    },
+    {
+      "id": "germinal-33",
+      "part": 6,
+      "partLine": 13623,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        14979,
+        15426
+      ],
+      "editorialTitle": "Jules",
+      "anchors": [
+        "jules"
+      ]
+    },
+    {
+      "id": "germinal-34",
+      "part": 6,
+      "partLine": 13623,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        15431,
+        15947
+      ],
+      "editorialTitle": "The last shot",
+      "anchors": [
+        "shot"
+      ]
+    },
+    {
+      "id": "germinal-35",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "lines": [
+        15957,
+        16423
+      ],
+      "editorialTitle": "A concession changes hands",
+      "anchors": [
+        "news",
+        "sale"
+      ]
+    },
+    {
+      "id": "germinal-36",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "lines": [
+        16428,
+        16876
+      ],
+      "editorialTitle": "The lining",
+      "anchors": [
+        "tubbing"
+      ]
+    },
+    {
+      "id": "germinal-37",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "lines": [
+        16881,
+        17458
+      ],
+      "editorialTitle": "An expanding crater",
+      "anchors": [
+        "water",
+        "crater",
+        "lake"
+      ]
+    },
+    {
+      "id": "germinal-38",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "lines": [
+        17463,
+        18028
+      ],
+      "editorialTitle": "Two bereavements",
+      "anchors": [
+        "rescue",
+        "cecile"
+      ]
+    },
+    {
+      "id": "germinal-39",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "lines": [
+        18033,
+        18835
+      ],
+      "editorialTitle": "Water and rescue",
+      "anchors": [
+        "higher",
+        "chaval",
+        "catherine",
+        "surface"
+      ]
+    },
+    {
+      "id": "germinal-40",
+      "part": 7,
+      "partLine": 15952,
+      "chapter": 6,
+      "heading": "CHAPTER VI",
+      "lines": [
+        18840,
+        19290
+      ],
+      "editorialTitle": "The spring road",
+      "anchors": [
+        "letter",
+        "morning",
+        "woman",
+        "next",
+        "fields"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "road",
+      "chapterId": "germinal-01",
+      "lines": [
+        155,
+        164
+      ],
+      "passageSHA256": "c1939ec00f108339b67c9cd8f94590fd7f590f1c76cbaca4ccae1d91b737f026",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Étienne sets out from Marchiennes about two in the morning. The road to Montsou runs ten kilometres through the fields in a March wind."
+    },
+    {
+      "id": "coal",
+      "chapterId": "germinal-01",
+      "lines": [
+        418,
+        430
+      ],
+      "passageSHA256": "f56f4ee8ef9dcf6f8758fd0c15c477bf2aad85b24a634214bf4596417fd7277b",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Bonnemort identifies what he coughs up as coal five years after he last worked below."
+    },
+    {
+      "id": "lineage",
+      "chapterId": "germinal-01",
+      "lines": [
+        437,
+        454
+      ],
+      "passageSHA256": "3ebf1d58106e9df7cf67504bbb1d57be493045bfb190db53800d34a06dde6fee",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Vincent Maheu remembers the discovery by his grandfather Guillaume, his father Nicolas’s death in a slide and his son Toussaint’s work."
+    },
+    {
+      "id": "clock",
+      "chapterId": "germinal-02",
+      "lines": [
+        545,
+        566
+      ],
+      "passageSHA256": "e6813b16f567e51d4f4844981115f198cce719d6cb9ee500d41fb000faf0203f",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "At four Catherine gets up in house 16 of the second block at Deux-Cent-Quarante."
+    },
+    {
+      "id": "beds",
+      "chapterId": "germinal-02",
+      "lines": [
+        571,
+        590
+      ],
+      "passageSHA256": "53e2a6cbae248c967a9dc72f980d922a3a7f8d3ff673fb9aedc7ce48eaf7b19a",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Six children share three beds. The youngest, Estelle, sleeps by the parents in the adjoining recess."
+    },
+    {
+      "id": "engine",
+      "chapterId": "germinal-03",
+      "lines": [
+        981,
+        989
+      ],
+      "passageSHA256": "6c82399c3021b8e85585fc5587a1a0a3f03489c8e7eaaa9972533e3616555193",
+      "evidence": "primary",
+      "mode": "capacity",
+      "scene": "The narrator gives a lifting capacity of twelve thousand kilograms at ten metres per second."
+    },
+    {
+      "id": "levels",
+      "chapterId": "germinal-03",
+      "lines": [
+        1024,
+        1029
+      ],
+      "passageSHA256": "f9ecd79c25009087db69092f1153cac4874d8b83d102f328f836729ee1a21d3f",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "A miner gives the shaft depth and counts four levels. The first lies at 320 metres."
+    },
+    {
+      "id": "hire",
+      "chapterId": "germinal-03",
+      "lines": [
+        1121,
+        1127
+      ],
+      "passageSHA256": "29eb9af962d269bd3c32a4e9963459fef460341d35e8c31f4ce85e67cc849098",
+      "evidence": "primary",
+      "mode": "decision",
+      "scene": "The captain grants permission to engage a man subject to Négrel’s approval."
+    },
+    {
+      "id": "diameter",
+      "chapterId": "germinal-03",
+      "lines": [
+        1260,
+        1269
+      ],
+      "passageSHA256": "b2c6dcaa8aba73d58589b0df6790edab567404b686a002d91ee67ea90802af85",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Maheu gives the diameter as four metres and calls attention to water coming through the lining."
+    },
+    {
+      "id": "first",
+      "chapterId": "germinal-03",
+      "lines": [
+        1270,
+        1282
+      ],
+      "passageSHA256": "14c87ae3b36c43c7db9ff9ee011740f24d7b0a28f012cb0c7944f245365c6c4d",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The first main level at 320 metres flashes past. Three further flashes follow."
+    },
+    {
+      "id": "bottom",
+      "chapterId": "germinal-03",
+      "lines": [
+        1286,
+        1293
+      ],
+      "passageSHA256": "512a9c23d20a179d0410a1db25c8240b251377f27bcd9c638537259747630215",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The cage stops at 554 metres after one minute. The subjective duration is much longer."
+    },
+    {
+      "id": "hall",
+      "chapterId": "germinal-03",
+      "lines": [
+        1305,
+        1318
+      ],
+      "passageSHA256": "b0e8ffb08d9b46e8643615661f120df31f9f52eaa11fc7d2292e421d771f1eab",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Four gallery mouths open off the pit-eye. Maheu tells Étienne there are still two kilometres to go."
+    },
+    {
+      "id": "chimney",
+      "chapterId": "germinal-03",
+      "lines": [
+        1376,
+        1393
+      ],
+      "passageSHA256": "30c3202180345f85e07f26259a48f7c9894725be1bf92c8de9ab9e2fc8840473",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The first secondary passage lies fifteen metres up the chimney. Maheu’s team works at the sixth. The interval repeats every fifteen metres."
+    },
+    {
+      "id": "face",
+      "chapterId": "germinal-04",
+      "lines": [
+        1444,
+        1452
+      ],
+      "passageSHA256": "1469031c59566178b6015bcdc32d134ae82d7261b4a52182e42f4b4294f5ead4",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Four men work one above the other at the face. The seam here barely exceeds fifty centimetres."
+    },
+    {
+      "id": "lesson",
+      "chapterId": "germinal-04",
+      "lines": [
+        1504,
+        1509
+      ],
+      "passageSHA256": "b5b7ba3a9e2e2bf9b3692eba3cc99de01f9fc1214bc838f25f13bda5b436249c",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Catherine is teaching Étienne to shovel when he is asked for wood."
+    },
+    {
+      "id": "props",
+      "chapterId": "germinal-05",
+      "lines": [
+        2001,
+        2007
+      ],
+      "passageSHA256": "c82e95661dc0219fc125b10ca764165d61482f781441710d0ac484f9226cd749",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "An inspector objects to the spacing of the props and demands twice the timbering."
+    },
+    {
+      "id": "sump",
+      "chapterId": "germinal-05",
+      "lines": [
+        2161,
+        2169
+      ],
+      "passageSHA256": "c3ddb1bd47a4bb4eb8a9a46acd04f87041c5522d80e2ed56ec98f1f0bb98594a",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "At the foot of the Voreux the narrator distinguishes a ten-metre sump beneath the traffic of trams."
+    },
+    {
+      "id": "lodging",
+      "chapterId": "germinal-06",
+      "lines": [
+        2632,
+        2643
+      ],
+      "passageSHA256": "f5741aef43404c68e33069408cdbadf71cb351f6a495da39cc821f94704ae304",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Madame Rasseneur offers to show Étienne his room. He still hesitates over staying."
+    },
+    {
+      "id": "bearings",
+      "chapterId": "germinal-06",
+      "lines": [
+        2665,
+        2676
+      ],
+      "passageSHA256": "944d51cebbd36b2dd424088cd637179cda78a1882c90fe4a17f336ad28465ed5",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "From the pit Marchiennes lies north, Montsou south and the Vandame forest east. A canal runs to Marchiennes."
+    },
+    {
+      "id": "piolaine",
+      "chapterId": "germinal-07",
+      "lines": [
+        2717,
+        2725
+      ],
+      "passageSHA256": "66c385654bd8e01a0a277ec6dc30688d22e7534a75a0411ea7f31f6070bcbeb7",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Piolaine stands two kilometres east of Montsou along the Joiselle road."
+    },
+    {
+      "id": "capital",
+      "chapterId": "germinal-07",
+      "lines": [
+        3062,
+        3070
+      ],
+      "passageSHA256": "fac0e5a3a1344d1a7993fc9680dd094f866a02f8ea0c1b424ee6be75afd234e6",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The neighbouring concessions keep their workings apart. Deneulin resists the idea of Montsou acquiring Vandame."
+    },
+    {
+      "id": "denial",
+      "chapterId": "germinal-08",
+      "lines": [
+        3546,
+        3555
+      ],
+      "passageSHA256": "2efd8eb81e82b92d907e82ca4bb82089ac134fedb238889cad41e7423cd737b8",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Maheude asks for five francs. Cécile’s father refuses cash."
+    },
+    {
+      "id": "visit",
+      "chapterId": "germinal-09",
+      "lines": [
+        3955,
+        3966
+      ],
+      "passageSHA256": "fae203bc22a6ab560535b524b04e2b2e910094713de6d78969c89c60ba1864aa",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Visitors from Paris admire the garden. Madame Hennebeau makes a claim about the quantity of coal supplied."
+    },
+    {
+      "id": "credit",
+      "chapterId": "germinal-10",
+      "lines": [
+        4319,
+        4325
+      ],
+      "passageSHA256": "676be8b890a73d366bc25e283f77c6167c5f58f0b2c45cab94397f8549be7ced",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Maheude reports a five-franc loan and bread until Saturday. Keep this distinct from the earlier refusal."
+    },
+    {
+      "id": "glimpse",
+      "chapterId": "germinal-11",
+      "lines": [
+        4779,
+        4784
+      ],
+      "passageSHA256": "3e955e8132b714f2a69e09e6f49dabf3cb080596a1dafa8849765d1dd6bd62a0",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "The narrator identifies Chaval and Catherine while Étienne watches without recognizing them. Separate his assumption from her experience."
+    },
+    {
+      "id": "association",
+      "chapterId": "germinal-12",
+      "lines": [
+        5240,
+        5249
+      ],
+      "passageSHA256": "662f2d103f6b92855986be48c234174e2699e3795560dd0350f2773f1696a574",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "Étienne imagines the organizing potential of the International founded in London."
+    },
+    {
+      "id": "feast",
+      "chapterId": "germinal-13",
+      "lines": [
+        5441,
+        5447
+      ],
+      "passageSHA256": "5e480ba6ba05a96684d68a29808e1cc6feb17cc17bbbf01308e5b9d3f52be3ca",
+      "evidence": "primary",
+      "mode": "date",
+      "scene": "Montsou feast day falls on the final Sunday in July."
+    },
+    {
+      "id": "move",
+      "chapterId": "germinal-14",
+      "lines": [
+        5980,
+        5986
+      ],
+      "passageSHA256": "03d3f5e2d0615e76b0d14806a67d26a874b434dba00c6c3f795029e4876fd603",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Around mid-August Étienne moves into the Maheu household after Zacharie marries and moves out with Philoméne and their two children."
+    },
+    {
+      "id": "tariff",
+      "chapterId": "germinal-15",
+      "lines": [
+        6602,
+        6616
+      ],
+      "passageSHA256": "1df9274b657b190e8951017f76e58ed3d3074ca7bce6015920ac438f05d29803",
+      "evidence": "primary",
+      "mode": "notice",
+      "scene": "The company announces a separate payment for timbering from 1 December. It claims the change compensates a ten-centime reduction per tub."
+    },
+    {
+      "id": "reckoning",
+      "chapterId": "germinal-15",
+      "lines": [
+        6629,
+        6636
+      ],
+      "passageSHA256": "910f1a3b6442e14a502e3d1f85c00e36d8c7fe0205aa97cf236b5bc517771908",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "The men reckon the new payment will recoup at most eight centimes of ten before time costs."
+    },
+    {
+      "id": "injury",
+      "chapterId": "germinal-16",
+      "lines": [
+        7169,
+        7174
+      ],
+      "passageSHA256": "7108e248d60273504eded58dfbc3b2ccac0f9243e806ed778d253f7c2f525427",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "After three weeks Jeanlin keeps both legs but remains lame. The company gives fifty francs and promises surface work."
+    },
+    {
+      "id": "strike",
+      "chapterId": "germinal-17",
+      "lines": [
+        7254,
+        7267
+      ],
+      "passageSHA256": "5869c536242a384a713edbbce7e94dce665a745718bc0c2c6f4d60b94ea68e57",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The strike starts at four on Monday after the first pay cycle on the new terms. At five Dansaert reports an empty descent."
+    },
+    {
+      "id": "delegates",
+      "chapterId": "germinal-18",
+      "lines": [
+        7833,
+        7843
+      ],
+      "passageSHA256": "32b6ba3a97a30d2f2015349c009f1eaf02a5cea3962eb7c17af468c8d3d50633",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The previous day the meeting chose delegates. Maheude fears eviction when she learns Maheu is among them."
+    },
+    {
+      "id": "spread",
+      "chapterId": "germinal-19",
+      "lines": [
+        8206,
+        8213
+      ],
+      "passageSHA256": "692bef67d16cee73f66f9dbb1370b6afa7278fe5c67543c77d98abb63b97213e",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "On the third Monday four pits are idle. At two others only about a quarter of the workforce descends. Saint-Thomas is affected too."
+    },
+    {
+      "id": "meeting",
+      "chapterId": "germinal-20",
+      "lines": [
+        9191,
+        9196
+      ],
+      "passageSHA256": "a7b430e386ec44472b5f4ad624aec69e320e9ce62b5efc6c6bc4282664a8b222",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The commissioner and four gendarmes arrive to break up the meeting after a delay at the door."
+    },
+    {
+      "id": "relief",
+      "chapterId": "germinal-21",
+      "lines": [
+        9257,
+        9265
+      ],
+      "passageSHA256": "cc23aca0273ef754645a393961f3323bea89875e9928cdb42a760f1e5ae66506",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "By early January the four thousand francs sent from London have scarcely supplied bread for three days."
+    },
+    {
+      "id": "connection",
+      "chapterId": "germinal-22",
+      "lines": [
+        9930,
+        9943
+      ],
+      "passageSHA256": "5e77a41d9d4a3619d97c6c8e9571553f752e69a8ba7a5259941f000b63eaa444",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Réquillart shares ventilation with the Voreux. A working air connection alone cannot establish a walking route."
+    },
+    {
+      "id": "follow",
+      "chapterId": "germinal-22",
+      "lines": [
+        9949,
+        9965
+      ],
+      "passageSHA256": "60b3db2eb122946acd8bfa40319829ece947c060f14d38a29073cd2a0e5f0634",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne follows Jeanlin into Réquillart. He fears the full 580-metre drop."
+    },
+    {
+      "id": "landing",
+      "chapterId": "germinal-22",
+      "lines": [
+        9980,
+        9985
+      ],
+      "passageSHA256": "6db804ac9bd6dc83527ccd47243d6559cfad197b59d350713c140d55f1237cc7",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "After thirty ladders Étienne reaches a gallery about 210 metres down."
+    },
+    {
+      "id": "vote",
+      "chapterId": "germinal-23",
+      "lines": [
+        10640,
+        10651
+      ],
+      "passageSHA256": "e6c6d6beee91d74139a5719dc2b230ec691fb8fd379bb9c49c63bf484dd7b463",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Those assembled acclaim continuation of the strike. The next question brings threats against workers intending to descend."
+    },
+    {
+      "id": "refit",
+      "chapterId": "germinal-24",
+      "lines": [
+        10872,
+        10878
+      ],
+      "passageSHA256": "9d3e974a944f50e54ee84558b688cf0a900fa9adecf7a1a21bec75a654ff9650",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "Jean-Bart has been deepened to 708 metres and re-equipped."
+    },
+    {
+      "id": "checked",
+      "chapterId": "germinal-24",
+      "lines": [
+        11076,
+        11082
+      ],
+      "passageSHA256": "7330da31800dec98135974ac1cb33d7679fc69e98a313d2cd934a5cea8c5a998",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "Deneulin reports that resistance at Jean-Bart has been checked."
+    },
+    {
+      "id": "desiree",
+      "chapterId": "germinal-25",
+      "lines": [
+        11160,
+        11167
+      ],
+      "passageSHA256": "e1d30c37615fa2235ca68237586a0b4b9dc481d0d361524c50ca51d959bee028",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "The first passage of the Désirée seam is three kilometres from the pit-eye. The northward wording here cannot supply a new vertical measurement."
+    },
+    {
+      "id": "ladders",
+      "chapterId": "germinal-25",
+      "lines": [
+        11494,
+        11504
+      ],
+      "passageSHA256": "7b355aefa29000cde94f61efac70366b0125fe7385882a10b82a51bf4c124a14",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "The emergency ascent at Jean-Bart has 102 ladders of about seven metres. A strong climber might take twenty-five minutes."
+    },
+    {
+      "id": "ascent",
+      "chapterId": "germinal-25",
+      "lines": [
+        11597,
+        11607
+      ],
+      "passageSHA256": "d0807931ae96d1baf70f60a1413f63c57934a31b8cd94b89c642af96d48d66cf",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Catherine falls near the top. Nearly an hour has elapsed with five ladders remaining. Others carry her into daylight."
+    },
+    {
+      "id": "halt",
+      "chapterId": "germinal-26",
+      "lines": [
+        11810,
+        11821
+      ],
+      "passageSHA256": "6e893c10a8e5ae6d6a63edb840bb5a402d23b2992944ed920ceb106da22a0837",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne brings the cages up as the crowd stops the winding operation."
+    },
+    {
+      "id": "mirou",
+      "chapterId": "germinal-27",
+      "lines": [
+        12054,
+        12062
+      ],
+      "passageSHA256": "7edcb0eb5025c99e3f26488eef233601888a9831a44aba155d361dfcf780042a",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The crowd changes direction, sparing Gaston-Marie for the moment and covering the four kilometres toward Mirou in half an hour."
+    },
+    {
+      "id": "madeleine",
+      "chapterId": "germinal-27",
+      "lines": [
+        12172,
+        12185
+      ],
+      "passageSHA256": "f04b99036226c6b6adcf12738d17974e2c8366432847a63f2a9789847cb72542",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "At least fifteen hundred reach Madeleine. Crévecoeur lies another half kilometre on."
+    },
+    {
+      "id": "diversion",
+      "chapterId": "germinal-27",
+      "lines": [
+        12205,
+        12222
+      ],
+      "passageSHA256": "55f9bd15299cf71317954935f2d838c37a9a63585a54d00da0f60cfdb286359c",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "A rumour about soldiers diverts the march before arrival at Feutry-Cantel."
+    },
+    {
+      "id": "victoire",
+      "chapterId": "germinal-27",
+      "lines": [
+        12232,
+        12238
+      ],
+      "passageSHA256": "e327dad1defde30096352f26d74f610fe7af4e4449a3b8c715f14130cceff655",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "The crowd has grown to two thousand by the Victoire after five kilometres."
+    },
+    {
+      "id": "gaston",
+      "chapterId": "germinal-27",
+      "lines": [
+        12344,
+        12349
+      ],
+      "passageSHA256": "8286945472e8a292d9c94e376a7ae5756b2196f935a311730df062f7bba4ad54",
+      "evidence": "primary",
+      "mode": "estimate",
+      "scene": "More than twenty-five hundred arrive at Gaston-Marie after the police have gone."
+    },
+    {
+      "id": "telegrams",
+      "chapterId": "germinal-28",
+      "lines": [
+        12690,
+        12694
+      ],
+      "passageSHA256": "342b7dbd0c34977d12d9dde7a42cee8f8c5cfc2653e291910876e642694d5a66",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Separate messages go to Lille, Douai and Marchiennes."
+    },
+    {
+      "id": "maigrat",
+      "chapterId": "germinal-29",
+      "lines": [
+        13457,
+        13473
+      ],
+      "passageSHA256": "3adc12e4f2632a6b0127a4c3355b75dccbee684e96ceff1e9be15932639ab5ae",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Seen on the roof by the crowd, Maigrat falls and dies."
+    },
+    {
+      "id": "occupation",
+      "chapterId": "germinal-30",
+      "lines": [
+        13631,
+        13642
+      ],
+      "passageSHA256": "b27390a39796a8107ea00ba3f138412863e9d36ebf89a830d17cbb07ec7fae63",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "By mid-February the military occupies Montsou and patrols guard the pits."
+    },
+    {
+      "id": "alzire",
+      "chapterId": "germinal-31",
+      "lines": [
+        14530,
+        14543
+      ],
+      "passageSHA256": "f53cb9f360e4163f33881161cf2bfda5207f8ee6be6fa48f4a6eb18d11cb9b55",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Examining the dying Alzire, the doctor names hunger and the lack of food."
+    },
+    {
+      "id": "restraint",
+      "chapterId": "germinal-32",
+      "lines": [
+        14932,
+        14949
+      ],
+      "passageSHA256": "163c4685e6f1437efe66fc4744ab8421cd8eee9e1ee00188ec0128c9feadfb48",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne overpowers Chaval but lets him go."
+    },
+    {
+      "id": "jules",
+      "chapterId": "germinal-33",
+      "lines": [
+        15203,
+        15209
+      ],
+      "passageSHA256": "cdec59268c36e4e0fa2c7b11f2654a9ac672c5c8133e65fe3324be8635b5bbfa",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Étienne recognizes the young soldier as Jules, whom he had met before."
+    },
+    {
+      "id": "shot",
+      "chapterId": "germinal-34",
+      "lines": [
+        15906,
+        15915
+      ],
+      "passageSHA256": "75f07d051e8f39da61461ebc180efe100cc97ee42ab77c99ad3f744b622c1243",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "An isolated last shot hits Maheu. Maheude shifts Estelle to turn him over."
+    },
+    {
+      "id": "news",
+      "chapterId": "germinal-35",
+      "lines": [
+        15960,
+        15972
+      ],
+      "passageSHA256": "42c446ce6f6f00704f0adccdd88b0a6a06fe8e41d3334661ed9aef282c301f31",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "Opposition papers report twenty-five wounded and fourteen dead. The company receives instructions to quiet the affair."
+    },
+    {
+      "id": "sale",
+      "chapterId": "germinal-35",
+      "lines": [
+        16397,
+        16406
+      ],
+      "passageSHA256": "2ce5a8283735b199777923992732cd8619508339c6ba0fcc7057830aa3487671",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "Deneulin has signed over Vandame and accepted salaried employment with the buyer."
+    },
+    {
+      "id": "tubbing",
+      "chapterId": "germinal-36",
+      "lines": [
+        16623,
+        16629
+      ],
+      "passageSHA256": "79308dbbafcbfc508078ee8bb51c0b74cecb72f6acf0c97b1a082109ab750a3f",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Souvarine locates the lower shaft lining at 374 metres by counting fifty-four ladders."
+    },
+    {
+      "id": "water",
+      "chapterId": "germinal-37",
+      "lines": [
+        17015,
+        17023
+      ],
+      "passageSHA256": "717e778056defdb9cb7f30125f773521a9b106c854b1b44f843d3ac02cfe71d9",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Pierron sees the ten-metre sump filling and water covering the plates at the bottom."
+    },
+    {
+      "id": "crater",
+      "chapterId": "germinal-37",
+      "lines": [
+        17420,
+        17430
+      ],
+      "passageSHA256": "71f29ddcbc1061750128e35cbc85f5c31fc9094813c7e940f68b5bf2cd79da77",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "After collapse a fifteen-metre-deep crater extends at least forty metres across the surface."
+    },
+    {
+      "id": "lake",
+      "chapterId": "germinal-37",
+      "lines": [
+        17438,
+        17445
+      ],
+      "passageSHA256": "1863aa5071ee4a04011bfd6adc1fb42ffd1e8c70c9de15763bd9dcbc3970f476",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Canal water pours through a crack. A lake occupies the former site."
+    },
+    {
+      "id": "rescue",
+      "chapterId": "germinal-38",
+      "lines": [
+        17752,
+        17757
+      ],
+      "passageSHA256": "c42ed00b6d6ea71b1439b0d25123b864e9b17ff687033cec86df925058c53b87",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Zacharie’s body is brought out after the explosion during rescue work."
+    },
+    {
+      "id": "cecile",
+      "chapterId": "germinal-38",
+      "lines": [
+        17964,
+        17980
+      ],
+      "passageSHA256": "700a80c4aa45367bd6ed1cf94b13eaa8f01b5b501d70a3c3bb3a622586fa2923",
+      "evidence": "primary",
+      "mode": "qualified",
+      "scene": "The Grégoires find Cécile strangled and Bonnemort fallen beside her. The narrator explicitly leaves the exact sequence uncertain."
+    },
+    {
+      "id": "higher",
+      "chapterId": "germinal-39",
+      "lines": [
+        18166,
+        18181
+      ],
+      "passageSHA256": "9480a762d2f824e75b46bae7999faf4db58875b7b195b05d323d50c4c682c898",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne helps Catherine up the chimney. The flood follows them to the sixth, seventh, eighth and last galleries."
+    },
+    {
+      "id": "chaval",
+      "chapterId": "germinal-39",
+      "lines": [
+        18418,
+        18430
+      ],
+      "passageSHA256": "318b352505033d641ca31098a8ee8fdca0ffdaf0fb58a0f4abec5aa7e23fda51",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne kills Chaval underground. Compare the earlier restraint at the inn."
+    },
+    {
+      "id": "catherine",
+      "chapterId": "germinal-39",
+      "lines": [
+        18790,
+        18796
+      ],
+      "passageSHA256": "44f451a1709cdc15f818097e11354157372b9bccec794f943d25f11b61f6f425",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne realizes Catherine has died beside him."
+    },
+    {
+      "id": "surface",
+      "chapterId": "germinal-39",
+      "lines": [
+        18825,
+        18835
+      ],
+      "passageSHA256": "1158925a5e0b17a84e332d3816cbfe3888ffb92c72dd2d246073f0db7cd6b3a1",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "On the surface Chaval’s death is attributed to a slide. Étienne is extracted alive."
+    },
+    {
+      "id": "letter",
+      "chapterId": "germinal-40",
+      "lines": [
+        18852,
+        18861
+      ],
+      "passageSHA256": "1481bdd43b8e3af45e261598f93644b9e2a3baa0d8723b38de3b966576b4f7c6",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "Étienne refuses the hundred francs. Pluchart sends money for travel to Paris. Étienne plans to catch the eight o’clock train at Marchiennes."
+    },
+    {
+      "id": "morning",
+      "chapterId": "germinal-40",
+      "lines": [
+        18904,
+        18909
+      ],
+      "passageSHA256": "320d17a6f47ff3edeb90f4f60ad08c24f24c5d23db8de7050e4754cab9c46235",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Étienne reaches Jean-Bart at dawn for a farewell."
+    },
+    {
+      "id": "woman",
+      "chapterId": "germinal-40",
+      "lines": [
+        18988,
+        18997
+      ],
+      "passageSHA256": "98243fb4a208dcc87eced3c505dfbcf11705f4ace9a07b17d4f0e5229232a129",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Maheude has returned to work underground at forty and tends a ventilator."
+    },
+    {
+      "id": "next",
+      "chapterId": "germinal-40",
+      "lines": [
+        19145,
+        19154
+      ],
+      "passageSHA256": "5f2e7a65de3d15ba58ffa75e4e9ac6464d58178f0687ea1f9fb7ebad99c9dcea",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Maheude descends by cage as Étienne leaves. Jeanlin works above ground sorting coal."
+    },
+    {
+      "id": "fields",
+      "chapterId": "germinal-40",
+      "lines": [
+        19266,
+        19290
+      ],
+      "passageSHA256": "446d75ff10dde6dbf7b24f07809cd28adc3502cdc21b4104cd765721cf60f87e",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Six kilometres remain to the train. The imagined sound of work under the fields becomes the germination image in April."
+    }
+  ],
+  "gazetteer": [
+    {
+      "id": "marchiennes",
+      "name": "Marchiennes",
+      "country": "FR",
+      "geoNames": 2995991,
+      "url": "https://www.geonames.org/2995991/",
+      "lat": 50.4,
+      "lon": 3.28333,
+      "feature": "PPL",
+      "role": "origin",
+      "pgLine": 156
+    },
+    {
+      "id": "lille",
+      "name": "Lille",
+      "country": "FR",
+      "geoNames": 2998324,
+      "url": "https://www.geonames.org/2998324/",
+      "lat": 50.63391,
+      "lon": 3.05512,
+      "feature": "PPLA",
+      "role": "prior-employment",
+      "pgLine": 254
+    },
+    {
+      "id": "anzin",
+      "name": "Anzin",
+      "country": "FR",
+      "geoNames": 3037397,
+      "url": "https://www.geonames.org/3037397/",
+      "lat": 50.37201,
+      "lon": 3.50387,
+      "feature": "PPL",
+      "role": "comparison",
+      "pgLine": 1122
+    },
+    {
+      "id": "valenciennes",
+      "name": "Valenciennes",
+      "country": "FR",
+      "geoNames": 2971041,
+      "url": "https://www.geonames.org/2971041/",
+      "lat": 50.35909,
+      "lon": 3.52506,
+      "feature": "PPLA3",
+      "role": "regional-history",
+      "pgLine": 2841
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "FR",
+      "geoNames": 2988507,
+      "url": "https://www.geonames.org/2988507/",
+      "lat": 48.85341,
+      "lon": 2.3488,
+      "feature": "PPLC",
+      "role": "destination",
+      "pgLine": 18857
+    },
+    {
+      "id": "arras",
+      "name": "Arras",
+      "country": "FR",
+      "geoNames": 3036784,
+      "url": "https://www.geonames.org/3036784/",
+      "lat": 50.29301,
+      "lon": 2.78186,
+      "feature": "PPLA2",
+      "role": "family-history",
+      "pgLine": 7322
+    },
+    {
+      "id": "calais",
+      "name": "Calais",
+      "country": "FR",
+      "geoNames": 3029162,
+      "url": "https://www.geonames.org/3029162/",
+      "lat": 50.95194,
+      "lon": 1.85635,
+      "feature": "PPLA3",
+      "role": "regional-geology",
+      "pgLine": 16635
+    },
+    {
+      "id": "douai",
+      "name": "Douai",
+      "country": "FR",
+      "geoNames": 3021000,
+      "url": "https://www.geonames.org/3021000/",
+      "lat": 50.37069,
+      "lon": 3.07922,
+      "feature": "PPLA3",
+      "role": "telegram",
+      "pgLine": 12692
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "country": "FR",
+      "geoNames": 2995469,
+      "url": "https://www.geonames.org/2995469/",
+      "lat": 43.29695,
+      "lon": 5.38107,
+      "feature": "PPLA",
+      "role": "example",
+      "pgLine": 14706
+    },
+    {
+      "id": "ostend",
+      "name": "Ostend",
+      "country": "BE",
+      "geoNames": 2789786,
+      "url": "https://www.geonames.org/2789786/",
+      "lat": 51.21551,
+      "lon": 2.927,
+      "feature": "PPLA3",
+      "role": "trade",
+      "pgLine": 7510
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "GB",
+      "geoNames": 2643743,
+      "url": "https://www.geonames.org/2643743/",
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "feature": "PPLC",
+      "role": "aid",
+      "pgLine": 9261
+    }
+  ],
+  "cast": [
+    {
+      "id": "guillaume",
+      "name": "Guillaume Maheu"
+    },
+    {
+      "id": "nicolas",
+      "name": "Nicolas Maheu (Le Rouge)"
+    },
+    {
+      "id": "vincent",
+      "name": "Vincent Maheu (Bonnemort)"
+    },
+    {
+      "id": "maheu",
+      "name": "Toussaint Maheu"
+    },
+    {
+      "id": "maheude",
+      "name": "Maheude"
+    },
+    {
+      "id": "zacharie",
+      "name": "Zacharie"
+    },
+    {
+      "id": "catherine",
+      "name": "Catherine"
+    },
+    {
+      "id": "jeanlin",
+      "name": "Jeanlin"
+    },
+    {
+      "id": "alzire",
+      "name": "Alzire"
+    },
+    {
+      "id": "lenore",
+      "name": "Lénore"
+    },
+    {
+      "id": "henri",
+      "name": "Henri"
+    },
+    {
+      "id": "estelle",
+      "name": "Estelle"
+    },
+    {
+      "id": "philomene",
+      "name": "Philoméne Levaque"
+    },
+    {
+      "id": "etienne",
+      "name": "Étienne Lantier"
+    },
+    {
+      "id": "chaval",
+      "name": "Chaval"
+    },
+    {
+      "id": "gregoire",
+      "name": "M. Grégoire"
+    },
+    {
+      "id": "wife",
+      "name": "Mme Grégoire"
+    },
+    {
+      "id": "cecile",
+      "name": "Cécile"
+    },
+    {
+      "id": "deneulin",
+      "name": "Deneulin"
+    },
+    {
+      "id": "lucie",
+      "name": "Lucie"
+    },
+    {
+      "id": "jeanne",
+      "name": "Jeanne"
+    },
+    {
+      "id": "manager",
+      "name": "M. Hennebeau"
+    },
+    {
+      "id": "aunt",
+      "name": "Mme Hennebeau"
+    },
+    {
+      "id": "negrel",
+      "name": "Paul Négrel"
+    },
+    {
+      "id": "souvarine",
+      "name": "Souvarine"
+    },
+    {
+      "id": "pluchart",
+      "name": "Pluchart"
+    },
+    {
+      "id": "jules",
+      "name": "Jules"
+    },
+    {
+      "id": "maigrat",
+      "name": "Maigrat"
+    }
+  ],
+  "edges": [
+    {
+      "id": "guillaume-grandfather-vincent",
+      "left": "guillaume",
+      "right": "vincent",
+      "relation": "grandfather",
+      "lines": [
+        437,
+        445
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "nicolas-father-vincent",
+      "left": "nicolas",
+      "right": "vincent",
+      "relation": "father",
+      "lines": [
+        445,
+        453
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "vincent-father-maheu",
+      "left": "vincent",
+      "right": "maheu",
+      "relation": "father",
+      "lines": [
+        449,
+        454
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-spouse-maheude",
+      "left": "maheu",
+      "right": "maheude",
+      "relation": "spouse",
+      "lines": [
+        7835,
+        7843
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "zacharie-spouse-philomene",
+      "left": "zacharie",
+      "right": "philomene",
+      "relation": "spouse",
+      "lines": [
+        5980,
+        5985
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "etienne-lodges-with-maheu",
+      "left": "etienne",
+      "right": "maheu",
+      "relation": "lodges-with",
+      "lines": [
+        5980,
+        5986
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "catherine-teaches-etienne",
+      "left": "catherine",
+      "right": "etienne",
+      "relation": "teaches",
+      "lines": [
+        1504,
+        1509
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "etienne-kills-chaval",
+      "left": "etienne",
+      "right": "chaval",
+      "relation": "kills",
+      "lines": [
+        18418,
+        18430
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "etienne-recognizes-jules",
+      "left": "etienne",
+      "right": "jules",
+      "relation": "recognizes",
+      "lines": [
+        15203,
+        15209
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pluchart-invites-etienne",
+      "left": "pluchart",
+      "right": "etienne",
+      "relation": "invites",
+      "lines": [
+        18856,
+        18861
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "gregoire-spouse-wife",
+      "left": "gregoire",
+      "right": "wife",
+      "relation": "spouse",
+      "lines": [
+        2915,
+        2925
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "gregoire-cousin-deneulin",
+      "left": "gregoire",
+      "right": "deneulin",
+      "relation": "cousin",
+      "lines": [
+        2968,
+        2970
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "gregoire-parent-cecile",
+      "left": "gregoire",
+      "right": "cecile",
+      "relation": "parent",
+      "lines": [
+        17964,
+        17967
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "wife-parent-cecile",
+      "left": "wife",
+      "right": "cecile",
+      "relation": "parent",
+      "lines": [
+        17964,
+        17967
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "deneulin-parent-lucie",
+      "left": "deneulin",
+      "right": "lucie",
+      "relation": "parent",
+      "lines": [
+        16397,
+        16412
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "deneulin-parent-jeanne",
+      "left": "deneulin",
+      "right": "jeanne",
+      "relation": "parent",
+      "lines": [
+        16397,
+        16412
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "manager-spouse-aunt",
+      "left": "manager",
+      "right": "aunt",
+      "relation": "spouse",
+      "lines": [
+        7315,
+        7326
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "manager-uncle-negrel",
+      "left": "manager",
+      "right": "negrel",
+      "relation": "uncle",
+      "lines": [
+        7384,
+        7391
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "manager-employs-negrel",
+      "left": "manager",
+      "right": "negrel",
+      "relation": "employs",
+      "lines": [
+        7384,
+        7391
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "aunt-aunt-by-marriage-negrel",
+      "left": "aunt",
+      "right": "negrel",
+      "relation": "aunt-by-marriage",
+      "lines": [
+        7387,
+        7395
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "souvarine-observes-etienne",
+      "left": "souvarine",
+      "right": "etienne",
+      "relation": "observes",
+      "lines": [
+        16875,
+        16876
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-zacharie",
+      "left": "maheude",
+      "right": "zacharie",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-zacharie",
+      "left": "maheu",
+      "right": "zacharie",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-catherine",
+      "left": "maheude",
+      "right": "catherine",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-catherine",
+      "left": "maheu",
+      "right": "catherine",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-jeanlin",
+      "left": "maheude",
+      "right": "jeanlin",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-jeanlin",
+      "left": "maheu",
+      "right": "jeanlin",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-alzire",
+      "left": "maheude",
+      "right": "alzire",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-alzire",
+      "left": "maheu",
+      "right": "alzire",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-lenore",
+      "left": "maheude",
+      "right": "lenore",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-lenore",
+      "left": "maheu",
+      "right": "lenore",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-henri",
+      "left": "maheude",
+      "right": "henri",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-henri",
+      "left": "maheu",
+      "right": "henri",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheude-parent-estelle",
+      "left": "maheude",
+      "right": "estelle",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maheu-parent-estelle",
+      "left": "maheu",
+      "right": "estelle",
+      "relation": "parent",
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "plates": [
+    {
+      "id": "germinal-section",
+      "grammar": "plan-section",
+      "schema": "research/diagrams-v3/plan-section.json#/schema",
+      "dataset": {
+        "id": "germinal-section",
+        "work": "Germinal",
+        "unit": "schematic",
+        "axis": "Increasing depth down the page. Crosscut x=4. Longitudinal intervals are editorial.",
+        "access": "PG 56528, English. Diagram bands carry ranks only. The independent ruler holds attested depths. Water does not confer access.",
+        "claims": [
+          {
+            "id": "first",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 1270–1282",
+            "scope": "The first main level at 320 metres flashes past. Three further flashes follow."
+          },
+          {
+            "id": "bottom",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 1286–1293",
+            "scope": "The cage stops at 554 metres after one minute. The subjective duration is much longer."
+          },
+          {
+            "id": "tubbing",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 16623–16629",
+            "scope": "Souvarine locates the lower shaft lining at 374 metres by counting fifty-four ladders."
+          },
+          {
+            "id": "hall",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 1305–1318",
+            "scope": "Four gallery mouths open off the pit-eye. Maheu tells Étienne there are still two kilometres to go."
+          },
+          {
+            "id": "chimney",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 1376–1393",
+            "scope": "The first secondary passage lies fifteen metres up the chimney. Maheu’s team works at the sixth. The interval repeats every fifteen metres."
+          },
+          {
+            "id": "water",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 17015–17023",
+            "scope": "Pierron sees the ten-metre sump filling and water covering the plates at the bottom."
+          },
+          {
+            "id": "lake",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 17438–17445",
+            "scope": "Canal water pours through a crack. A lake occupies the former site."
+          },
+          {
+            "id": "higher",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 18166–18181",
+            "scope": "Étienne helps Catherine up the chimney. The flood follows them to the sixth, seventh, eighth and last galleries."
+          },
+          {
+            "id": "crater",
+            "type": "primary",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 17420–17430",
+            "scope": "After collapse a fifteen-metre-deep crater extends at least forty metres across the surface."
+          },
+          {
+            "id": "compression",
+            "type": "inferred",
+            "source": [
+              0
+            ],
+            "locator": "PG 56528 lines 1276–1318 and 1376–1393",
+            "scope": "One cage leg from pit mouth to pit-eye. Flash and tubbing are marks without passenger stops. Compress intervening galleries to one pass."
+          }
+        ],
+        "levels": [
+          {
+            "id": "surface",
+            "label": "Surface",
+            "rank": 0,
+            "support": "bottom"
+          },
+          {
+            "id": "first",
+            "label": "First main level",
+            "rank": -1,
+            "support": "first"
+          },
+          {
+            "id": "lining",
+            "label": "Lining marker",
+            "rank": -2,
+            "support": "tubbing"
+          },
+          {
+            "id": "floor",
+            "label": "Cage bottom",
+            "rank": -3,
+            "support": "bottom"
+          },
+          {
+            "id": "sump",
+            "label": "Sump below",
+            "rank": -4,
+            "support": "water"
+          }
+        ],
+        "sites": [
+          {
+            "id": "mouth",
+            "label": "Pit mouth",
+            "level": "surface",
+            "domain": "site",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "bottom"
+          },
+          {
+            "id": "canal",
+            "label": "Canal",
+            "level": "surface",
+            "domain": "site",
+            "box": [
+              3,
+              8,
+              4,
+              3
+            ],
+            "support": "lake"
+          },
+          {
+            "id": "flash",
+            "label": "320 m",
+            "level": "first",
+            "domain": "site",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "first"
+          },
+          {
+            "id": "lining",
+            "label": "374 m",
+            "level": "lining",
+            "domain": "site",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "tubbing"
+          },
+          {
+            "id": "eye",
+            "label": "Pit-eye 554 m",
+            "level": "floor",
+            "domain": "site",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "hall"
+          },
+          {
+            "id": "left",
+            "label": "Left gallery entrance",
+            "level": "floor",
+            "domain": "site",
+            "box": [
+              3,
+              6,
+              4,
+              3
+            ],
+            "support": "hall"
+          },
+          {
+            "id": "sump",
+            "label": "Sump",
+            "level": "sump",
+            "domain": "site",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "water"
+          },
+          {
+            "id": "foot",
+            "label": "Chimney foot",
+            "level": null,
+            "domain": "margin",
+            "box": [
+              3,
+              0,
+              4,
+              3
+            ],
+            "support": "chimney"
+          },
+          {
+            "id": "cut",
+            "label": "Sixth passage",
+            "level": null,
+            "domain": "margin",
+            "box": [
+              3,
+              6,
+              4,
+              3
+            ],
+            "support": "chimney"
+          }
+        ],
+        "edges": [
+          {
+            "id": "mouth-eye",
+            "src": "mouth",
+            "dst": "eye",
+            "kind": "pass",
+            "reverse": false,
+            "support": "compression"
+          },
+          {
+            "id": "eye-left",
+            "src": "eye",
+            "dst": "left",
+            "kind": "pass",
+            "reverse": false,
+            "support": "hall"
+          },
+          {
+            "id": "left-foot",
+            "src": "left",
+            "dst": "foot",
+            "kind": "pass",
+            "reverse": false,
+            "support": "compression"
+          },
+          {
+            "id": "foot-cut",
+            "src": "foot",
+            "dst": "cut",
+            "kind": "climb",
+            "reverse": false,
+            "support": "chimney"
+          },
+          {
+            "id": "sump-eye",
+            "src": "sump",
+            "dst": "eye",
+            "kind": "water",
+            "reverse": false,
+            "support": "water"
+          },
+          {
+            "id": "canal-mouth",
+            "src": "canal",
+            "dst": "mouth",
+            "kind": "water",
+            "reverse": false,
+            "support": "lake"
+          }
+        ],
+        "scenes": [
+          {
+            "id": "shift",
+            "label": "First descent",
+            "viewer": "Étienne",
+            "origin": "mouth",
+            "probe": "cut",
+            "usable": [
+              "mouth-eye",
+              "eye-left",
+              "left-foot",
+              "foot-cut"
+            ],
+            "blocked": [],
+            "hazard": [],
+            "support": "compression",
+            "expect": "reachable"
+          },
+          {
+            "id": "surge",
+            "label": "Water reaches the floor",
+            "viewer": "Pierron",
+            "origin": "sump",
+            "probe": "eye",
+            "usable": [
+              "sump-eye"
+            ],
+            "blocked": [],
+            "hazard": [
+              "sump",
+              "eye"
+            ],
+            "support": "water",
+            "expect": "unavailable"
+          },
+          {
+            "id": "lake",
+            "label": "Lake above the shaft",
+            "viewer": "Narrator",
+            "origin": "canal",
+            "probe": "mouth",
+            "usable": [
+              "canal-mouth"
+            ],
+            "blocked": [],
+            "hazard": [
+              "mouth"
+            ],
+            "support": "lake",
+            "expect": "unavailable"
+          }
+        ],
+        "defaultScene": "shift",
+        "defaultCut": 4
+      },
+      "evidence": "inferred",
+      "ruler": {
+        "unit": "metre below each pit mouth",
+        "pixels": "y = 40 + depthM, x = 120, 360, 600 for Voreux, Réquillart, Jean-Bart. Independent local zeroes. Use the calibrated strip beside the schematic rank bands.",
+        "pits": [
+          {
+            "id": "voreux",
+            "depthM": 554,
+            "diameterM": 4,
+            "seconds": 60,
+            "capacityMps": 10,
+            "mainCount": 4,
+            "mainDepthM": [
+              320,
+              null,
+              null,
+              null
+            ],
+            "tubbingM": 374,
+            "liningLadders": 54,
+            "sumpHeightM": 10,
+            "craterDepthM": 15,
+            "craterMinSpanM": 40,
+            "anchors": [
+              "engine",
+              "levels",
+              "diameter",
+              "first",
+              "bottom",
+              "tubbing",
+              "sump",
+              "crater"
+            ]
+          },
+          {
+            "id": "requillart",
+            "depthM": 580,
+            "laddersDescended": 30,
+            "ladderLengthM": 7,
+            "observedDescentApproxM": 210,
+            "anchors": [
+              "connection",
+              "follow",
+              "landing"
+            ]
+          },
+          {
+            "id": "jean-bart",
+            "depthM": 708,
+            "ladders": 102,
+            "ladderApproxM": 7,
+            "benchmarkMin": 25,
+            "remainingAtNearlyOneHour": 5,
+            "anchors": [
+              "refit",
+              "desiree",
+              "ladders",
+              "ascent"
+            ]
+          }
+        ]
+      },
+      "workings": {
+        "anchors": [
+          "hall",
+          "chimney",
+          "face"
+        ],
+        "galleryMouths": 4,
+        "approachKm": 2,
+        "secondaryStepM": 15,
+        "targetOrdinal": 6,
+        "absoluteDepthM": null,
+        "seamApproxCm": 50
+      },
+      "escape": {
+        "anchor": "higher",
+        "observed": [
+          "first",
+          "sixth",
+          "seventh",
+          "eighth",
+          "last"
+        ],
+        "absoluteDepthM": null,
+        "joinMain": false,
+        "joinShift": false
+      },
+      "rule": "Draw three unlocated main-level labels in a bracket after 320 m. Do not pin to the lining or cage bottom. Keep the sump as a local extent and the crater as a later overlay. Detached rails show the sixth work passage and the flood escape independently."
+    },
+    {
+      "id": "germinal-strike",
+      "grammar": "minard",
+      "schema": "research/diagrams-v3/minard.json#/schema",
+      "dataset": {
+        "id": "germinal-strike",
+        "grammar": "minard",
+        "target": "germinal",
+        "clock": "Part V, chapter IV. Ordinal route only.",
+        "access": "PG 56528, lines 12054–12349. The crowd grows by accession. No fixed cohort or precise headcounts.",
+        "routes": [
+          {
+            "id": "march",
+            "caption": "The march changes direction",
+            "stops": [
+              {
+                "id": "mirou",
+                "label": "Mirou",
+                "position": {
+                  "space": "ordinal"
+                }
+              },
+              {
+                "id": "madeleine",
+                "label": "Madeleine",
+                "position": {
+                  "space": "ordinal"
+                }
+              },
+              {
+                "id": "crevecoeur",
+                "label": "Crévecoeur",
+                "position": {
+                  "space": "ordinal"
+                }
+              },
+              {
+                "id": "victoire",
+                "label": "Victoire",
+                "position": {
+                  "space": "ordinal"
+                }
+              },
+              {
+                "id": "gaston",
+                "label": "Gaston-Marie",
+                "position": {
+                  "space": "ordinal"
+                }
+              }
+            ],
+            "series": [
+              {
+                "id": "crowd",
+                "cohort": "People present at the named arrival",
+                "metric": "stock",
+                "unit": "people",
+                "points": [
+                  {
+                    "stop": "mirou",
+                    "value": {
+                      "kind": "unknown"
+                    },
+                    "witnesses": [
+                      "pg56528"
+                    ],
+                    "locator": "PG 56528 lines 12054–12062",
+                    "evidence": "primary",
+                    "scope": "Four kilometres in half an hour."
+                  },
+                  {
+                    "stop": "madeleine",
+                    "value": {
+                      "kind": "atLeast",
+                      "amount": 1500
+                    },
+                    "witnesses": [
+                      "pg56528"
+                    ],
+                    "locator": "PG 56528 lines 12172–12176",
+                    "evidence": "primary",
+                    "scope": "Lower bound by arrival."
+                  },
+                  {
+                    "stop": "crevecoeur",
+                    "value": {
+                      "kind": "unknown"
+                    },
+                    "witnesses": [
+                      "pg56528"
+                    ],
+                    "locator": "PG 56528 lines 12184–12185",
+                    "evidence": "primary",
+                    "scope": "Half a kilometre from Madeleine."
+                  },
+                  {
+                    "stop": "victoire",
+                    "value": {
+                      "kind": "estimate",
+                      "amount": 2000
+                    },
+                    "witnesses": [
+                      "pg56528"
+                    ],
+                    "locator": "PG 56528 lines 12232–12238",
+                    "evidence": "primary",
+                    "scope": "Narrator’s round figure after new arrivals."
+                  },
+                  {
+                    "stop": "gaston",
+                    "value": {
+                      "kind": "gt",
+                      "amount": 2500
+                    },
+                    "witnesses": [
+                      "pg56528"
+                    ],
+                    "locator": "PG 56528 lines 12344–12349",
+                    "evidence": "primary",
+                    "scope": "Strict lower bound on the return."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "id": "rise",
+            "route": "march",
+            "series": "crowd",
+            "stop": "madeleine",
+            "projection": "sequence"
+          }
+        ]
+      },
+      "evidence": "inferred",
+      "unvisited": "Feutry-Cantel",
+      "anchor": "diversion",
+      "rule": "Use a dotted branch off Crévecoeur for the proposed destination. Plot an open cap for strict lower bounds, a square cap for inclusive bounds and an empty slot at unknowns. Do not interpolate through a missing count."
+    },
+    {
+      "id": "germinal-tariff",
+      "grammar": "paired ledger",
+      "evidence": "inferred",
+      "unit": "centimes per tub, example terms only",
+      "anchors": [
+        "tariff",
+        "reckoning",
+        "strike"
+      ],
+      "before": 50,
+      "after": 40,
+      "witnesses": [
+        {
+          "id": "company",
+          "offset": 10,
+          "relation": "claimed",
+          "total": 50
+        },
+        {
+          "id": "workers",
+          "offset": 8,
+          "relation": "atMost",
+          "total": 48
+        }
+      ],
+      "disagreement": "disputed",
+      "rule": "Draw equal axes with one 10 px cell per centime. Reveal the company example before the miners’ ceiling. Hatched recovery is the tub-equivalent of a payment per cubic metre of timber. Show the remaining gap as at least two, with labour time unpriced. Keep the effective date distinct from strike day."
+    }
+  ],
+  "localFrame": {
+    "evidence": "inferred",
+    "coordinates": null,
+    "units": "editorial pixels, north up. Dashed alignments, no ground projection.",
+    "anchors": [
+      "road",
+      "bearings",
+      "piolaine",
+      "connection"
+    ],
+    "nodes": [
+      {
+        "id": "marchiennes",
+        "x": 160,
+        "y": 20
+      },
+      {
+        "id": "voreux",
+        "x": 160,
+        "y": 170
+      },
+      {
+        "id": "montsou",
+        "x": 160,
+        "y": 320
+      },
+      {
+        "id": "piolaine",
+        "x": 260,
+        "y": 320
+      },
+      {
+        "id": "vandame-forest",
+        "x": 355,
+        "y": 170
+      }
+    ],
+    "rule": "The approach is ten kilometres, but the position of the pit between the towns is schematic. Link the canal to Marchiennes. Keep the actual town inset separate. No site GPS for Montsou or any pit."
+  },
+  "households": [
+    {
+      "id": "sixteen",
+      "people": [
+        "maheu",
+        "maheude",
+        "vincent",
+        "zacharie",
+        "catherine",
+        "jeanlin",
+        "alzire",
+        "lenore",
+        "henri",
+        "estelle"
+      ],
+      "lines": [
+        553,
+        742
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "new",
+      "people": [
+        "zacharie",
+        "philomene"
+      ],
+      "lines": [
+        5980,
+        5985
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "piolaine",
+      "people": [
+        "gregoire",
+        "wife",
+        "cecile"
+      ],
+      "lines": [
+        2915,
+        2925
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "villa",
+      "people": [
+        "manager",
+        "aunt",
+        "negrel"
+      ],
+      "lines": [
+        7384,
+        7396
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "vandame",
+      "people": [
+        "deneulin",
+        "lucie",
+        "jeanne"
+      ],
+      "lines": [
+        16397,
+        16412
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "move": {
+    "anchor": "move",
+    "house": "sixteen",
+    "outgoing": "zacharie",
+    "incoming": "etienne",
+    "role": "lodger",
+    "sharesWith": "jeanlin",
+    "otherHouse": "new",
+    "unnamedChildren": 2
+  },
+  "variants": [
+    {
+      "id": "surface-story",
+      "evidence": "disputed",
+      "witnesses": [
+        {
+          "anchor": "chaval",
+          "basis": "narrated action",
+          "reading": "Étienne kills Chaval."
+        },
+        {
+          "anchor": "surface",
+          "basis": "surface attribution",
+          "reading": "A landslip is assumed."
+        }
+      ],
+      "rule": "Reveal to readers at the underground scene. Never backfill witnesses above ground with that knowledge."
+    }
+  ],
+  "selfCheck": "import copy, os, json, hashlib, re\nfrom pathlib import Path as P\ndigest=lambda x:hashlib.sha256(x).hexdigest()\ndef verify(d,replay=False):\n    ri=d[\"readingIndex\"]\n    assert len(ri)==40 and [(x[\"part\"],x[\"chapter\"]) for x in ri]==[(p,c) for p,n in enumerate((6,5,5,7,6,5,6),1) for c in range(1,n+1)],\"index\"\n    ev={e[\"id\"]:e for e in d[\"chronology\"]}\n    assert len(ev)==len(d[\"chronology\"])==75\n    for r in ri:\n        a,b=r[\"lines\"]\n        assert r[\"anchors\"] and r[\"anchors\"]==[k for k,x in ev.items() if x[\"chapterId\"]==r[\"id\"]]\n        for k in r[\"anchors\"]:\n            x,y=ev[k][\"lines\"]\n            assert a<=x<=y<=b and ev[k][\"evidence\"]==\"primary\",\"span\"\n    g={x[\"id\"]:x for x in d[\"gazetteer\"]}\n    assert len(g)==len(set(x[\"geoNames\"] for x in g.values()))==11 and d[\"localFrame\"][\"coordinates\"] is None,\"map\"\n    ids={x[\"id\"] for x in d[\"cast\"]}\n    assert len(ids)==28 and len(d[\"edges\"])==35 and all({e[\"left\"],e[\"right\"]}<=ids for e in d[\"edges\"])\n    assert all({e[\"right\"] for e in d[\"edges\"] if e[\"left\"]==k and e[\"relation\"]==\"parent\"}==set(\"zacharie catherine jeanlin alzire lenore henri estelle\".split()) for k in (\"maheu\",\"maheude\")) and d[\"move\"][\"role\"]==\"lodger\",\"family\"\n    section,march,ledger=d[\"plates\"]\n    v,r,j=section[\"ruler\"][\"pits\"]\n    assert [v[\"depthM\"],r[\"depthM\"],j[\"depthM\"]]==[554,580,708] and 554/60<v[\"capacityMps\"] and v[\"seconds\"]==60,\"pits\"\n    assert v[\"mainCount\"]==4 and v[\"mainDepthM\"]==[320,None,None,None] and v[\"tubbingM\"]==374,\"lining\"\n    assert section[\"escape\"][\"observed\"]==[\"first\",\"sixth\",\"seventh\",\"eighth\",\"last\"] and not section[\"escape\"][\"joinMain\"] and not section[\"escape\"][\"joinShift\"] and section[\"workings\"][\"absoluteDepthM\"] is None,\"escape\"\n    assert r[\"laddersDescended\"]*r[\"ladderLengthM\"]==r[\"observedDescentApproxM\"]==210 and j[\"ladders\"]*j[\"ladderApproxM\"]!=j[\"depthM\"],\"ladders\"\n    p=section[\"dataset\"]\n    nodes={x[\"id\"] for x in p[\"sites\"]}\n    claims={x[\"id\"] for x in p[\"claims\"]}\n    assert all(x[\"support\"] in claims for k in (\"sites\",\"levels\",\"edges\",\"scenes\") for x in p[k])\n    for scene in p[\"scenes\"]:\n        reach={scene[\"origin\"]}\n        for _ in nodes:\n            for e in p[\"edges\"]:\n                assert e[\"src\"] in nodes and e[\"dst\"] in nodes\n                if e[\"id\"] in scene[\"usable\"] and e[\"kind\"] in (\"pass\",\"climb\") and e[\"src\"] in reach: reach.add(e[\"dst\"])\n        assert (scene[\"probe\"] in reach)==(scene[\"expect\"]==\"reachable\"),\"route\"\n    series=march[\"dataset\"][\"routes\"][0][\"series\"][0]\n    assert [(x[\"stop\"],x[\"value\"][\"kind\"],x[\"value\"].get(\"amount\")) for x in series[\"points\"]]==[(\"mirou\",\"unknown\",None),(\"madeleine\",\"atLeast\",1500),(\"crevecoeur\",\"unknown\",None),(\"victoire\",\"estimate\",2000),(\"gaston\",\"gt\",2500)],\"march\"\n    assert ledger[\"before\"]==50 and ledger[\"after\"]==40 and [(x[\"relation\"],ledger[\"after\"]+x[\"offset\"],x[\"total\"]) for x in ledger[\"witnesses\"]]==[(\"claimed\",50,50),(\"atMost\",48,48)],\"tariff\"\n    assert ev[\"chaval\"][\"mode\"]==\"action\" and ev[\"surface\"][\"mode\"]==\"report\",\"witness\"\n    if replay:\n        folder=P(os.environ[\"MYTHOGRAPH_PG_DIR\"])\n        raw=(folder/\"56528.txt\").read_bytes()\n        assert digest(raw)==d[\"edition\"][\"sha256\"],\"edition hash\"\n        lines=[\"\"]+raw.decode().splitlines()\n        assert [(i,s) for i,s in enumerate(lines) if re.fullmatch(\"CHAPTER [IVXL]+\",s)]==[(r[\"lines\"][0],r[\"heading\"]) for r in ri]\n        for x in ev.values():\n            a,b=x[\"lines\"]\n            assert digest(chr(10).join(lines[a:b+1]).encode())==x[\"passageSHA256\"],\"passage\"\n        for x in g.values(): assert x[\"name\"].split(\" d'\")[0] in lines[x[\"pgLine\"]]\n        db=folder/\"cities1000.txt\"\n        if db.exists():\n            assert digest(db.read_bytes())==d[\"geography\"][\"memberSHA256\"]\n            wanted={str(x[\"geoNames\"]):x for x in g.values()}\n            with db.open(encoding=\"utf8\") as file:\n                for row in file:\n                    k=row.split(chr(9),1)[0]\n                    if k not in wanted: continue\n                    x=wanted.pop(k)\n                    f=row.split(chr(9))\n                    assert (f[1],float(f[4]),float(f[5]),f[7],f[8])==(x[\"name\"],x[\"lat\"],x[\"lon\"],x[\"feature\"],x[\"country\"])\n            assert not wanted\n    assert digest(json.dumps({k:v for k,v in d.items() if k!=\"selfCheck\"},sort_keys=True).encode())==\"a04f5be3da178148b63ddf9cf3bdd15aa576712fd029ac438f65b3b5d4c372c3\",\"snapshot\"\nd=json.loads(P(\"research/expansion-v4/germinal.json\").read_text())\nverify(d,bool(os.getenv(\"MYTHOGRAPH_PG_DIR\")))\ncases=[(\"index\",lambda d:d[\"readingIndex\"].pop()),(\"span\",lambda d:d[\"chronology\"][0].update(lines=[1,2])),(\"map\",lambda d:d[\"localFrame\"].update(coordinates=[50,3])),(\"family\",lambda d:d[\"move\"].update(role=\"son\")),(\"pits\",lambda d:d[\"plates\"][0][\"ruler\"][\"pits\"][2].update(depthM=714)),(\"lining\",lambda d:d[\"plates\"][0][\"ruler\"][\"pits\"][0][\"mainDepthM\"].__setitem__(1,374)),(\"escape\",lambda d:d[\"plates\"][0][\"escape\"].update(joinMain=True)),(\"ladders\",lambda d:d[\"plates\"][0][\"ruler\"][\"pits\"][1].update(observedDescentApproxM=580)),(\"route\",lambda d:d[\"plates\"][0][\"dataset\"][\"edges\"][-1].update(kind=\"pass\")),(\"march\",lambda d:d[\"plates\"][1][\"dataset\"][\"routes\"][0][\"series\"][0][\"points\"][-1][\"value\"].update(kind=\"count\")),(\"tariff\",lambda d:d[\"plates\"][2][\"witnesses\"][1].update(offset=10)),(\"witness\",lambda d:next(x for x in d[\"chronology\"] if x[\"id\"]==\"surface\").update(mode=\"action\"))]\nfor reason,mutate in cases:\n    bad=copy.deepcopy(d)\n    mutate(bad)\n    try: verify(bad)\n    except AssertionError as err: assert str(err)==reason,(reason,err)\n    else: raise AssertionError(reason)\nprint(\"germinal\",len(cases),\"mutations rejected\")\n"
+}
