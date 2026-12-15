@@ -1,0 +1,791 @@
+{
+  "chart": "diagram",
+  "archetype": "flow",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · ARCHIVAL CAMPAIGN & PROVENANCE PLATE",
+  "subtitle": "Minard Campaign Attrition Flow, Scalp Ledger & Historical-Literary Transmutation Mirror (1849-1850 · 1878)",
+  "edition": "CORMAC McCARTHY (1985)",
+  "note": "Minard-style attrition ribbon and source-provenance mirror tracing the Kid, Captain White's ill-fated filibusters, and John Joel Glanton's scalp-hunting company across the pre-Gadsden US-Mexico borderlands (1849-1850) and across the 28-year temporal rift to Fort Griffin (1878). Cross-referenced to Samuel Chamberlain's My Confession, Chihuahua's May 1849 Ley Quinta decrees, William Carr's 1850 Yuma deposition, and John Sepich's Notes on Blood Meridian.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Blood_Meridian",
+    "https://archive.org/details/SepichJohnNotesOnBloodMeridianUniversityOfTexasPress2008",
+    "https://www.tshaonline.org/handbook/entries/chamberlain-samuel-emery",
+    "https://en.wikipedia.org/wiki/John_Joel_Glanton",
+    "https://en.wikipedia.org/wiki/Yuma_Crossing",
+    "https://en.wikipedia.org/wiki/Fort_Griffin",
+    "https://en.wikipedia.org/wiki/Hueco_Tanks"
+  ],
+  "stops": [
+    { "name": "Nacogdoches", "at": [169, 622], "major": true, "note": "Spring 1849 (Ch. 1): The Kid fights Toadvine and first witnesses Judge Holden at Reverend Green's revival tent." },
+    { "name": "The Hermit's Hut", "at": [232, 622], "note": "Spring 1849 (Ch. 2): Before Bexar, an ex-slaver hermit feeds the Kid and displays a shriveled human heart." },
+    { "name": "San Antonio (Bexar)", "at": [300, 622], "major": true, "note": "Spring 1849 (Ch. 3): After the Mennonite's warning, the Kid joins Captain White's 45-man unlawful filibuster expedition." },
+    { "name": "Bolson de Mapimi", "at": [381, 622], "major": true, "note": "June 1849 (Ch. 4-5): Comanche lancers annihilate White's filibusters (45 down to 8, then Kid and Sproule alone)." },
+    { "name": "Chihuahua Contract", "at": [461, 622], "major": true, "note": "Early July 1849 (Ch. 6-7): Governor Angel Trias contracts Glanton's 24-rider company under Ley Quinta at 100 pesos per Apache scalp." },
+    { "name": "Corralitos & Janos", "at": [541, 622], "note": "Mid-July 1849 (Ch. 7-10): Delaware scouts lift the company to its peak of 26; Black Jackson decapitates White Jackson; Tobin tells the Malpais volcano tale." },
+    { "name": "Lake Guzman", "at": [623, 622], "major": true, "note": "Mid-July 1849 (Ch. 12): Gileño Apache encampment slaughtered on the dry lake bed; scout McGill slain; 120+ scalps harvested." },
+    { "name": "Chihuahua Triumph", "at": [705, 622], "major": true, "note": "July 21-August 15, 1849 (Ch. 13): Verified historical gold banquet and ride-out before indiscriminate slaughter triggers an 8,000-peso bounty." },
+    { "name": "Gallego & Hueco Tanks", "at": [783, 622], "note": "Autumn 1849 (Ch. 13-14): Judge Holden sketches ancient rock art into his ledger and scrapes it from the stone." },
+    { "name": "Jesus Maria", "at": [857, 622], "major": true, "note": "December 1849 (Ch. 14): High Sierra Madre silver town (7,450 ft); drunken slaughter and quicksilver carnage shrink the outlaw band to 20." },
+    { "name": "Sierra Madre Burning Tree", "at": [930, 622], "note": "Winter 1849-50 (Ch. 15): General Elias's cavalry ambushes the gang; the Kid spares wounded Dick Shelby during arrow-lot executions." },
+    { "name": "Santa Cruz & Tucson", "at": [1005, 622], "note": "February-March 1850 (Ch. 16-17): Outrider Bathcat is slain by Apaches; Webster refuses Holden's portrait; Holden delivers his War is God sermon." },
+    { "name": "Yuma Crossing", "at": [1084, 622], "major": true, "note": "April 23, 1850 (Ch. 18-19): Caballo en Pelo's Quechan warriors wipe out Glanton, Black Jackson, and Dr. Lincoln at dawn; 3 fugitives flee." },
+    { "name": "Alamo Mucho & San Diego", "at": [1158, 622], "note": "May 1850 (Ch. 20-21): Naked Holden under a rawhide parasol hunts the desert well; Toadvine sells his hat and splits north; Tobin vanishes." },
+    { "name": "Los Angeles", "at": [1222, 622], "major": true, "note": "June 11, 1850 (Ch. 22): Davy Brown and Louis Toadvine hang on the Los Angeles gallows; the Kid acquires Brown's dried human ear-scapular." },
+    { "name": "Fort Griffin", "at": [1346, 622], "major": true, "note": "Winter 1878 (Ch. 23): Across a 28-year rift during the bison bone harvest, the Man shoots Elrod and meets unaged Judge Holden in the Beehive jakes." }
+  ],
+  "spec": {
+    "title": "BLOOD MERIDIAN",
+    "colophon": "Canonical sequence verified: Hermit (Ch. 2) precedes Bexar (Ch. 3); Lake Guzman slaughter (Ch. 12) precedes Jul 21, 1849 Chihuahua Triumph (Ch. 13); Brown's ear-scapular passes to the Kid at LA gallows (Ch. 22).",
+    "calendar": "Gregorian Borderlands Chronology (1849-1850 · 28-Yr Rift · 1878)",
+    "spanTag": "1849-50 to 1878",
+    "spineLabel": "ROUTE SPINE",
+    "spineSublabel": "Place · Date · Ch.",
+    "spineRange": "Ch. 1 to Ch. 23",
+    "casualtyRailTitle": "DROP-TICKS",
+    "casualtyRailSubtitle": "Named casualties & departures",
+    "phases": {
+      "drift": { "label": "Solitary Drift", "color": "#6b5744" },
+      "filibuster": { "label": "White's Filibusters", "color": "#a86828" },
+      "collapse": { "label": "Comanche Rout", "color": "#8b4b2a" },
+      "glanton": { "label": "Glanton Contract", "color": "#9a2a22" },
+      "outlaw": { "label": "Outlaw Flight", "color": "#761c17" }
+    },
+    "legendEvents": [
+      { "icon": "cross", "label": "Slain / Hanged", "color": "#8b271e" },
+      { "icon": "ring", "label": "Spared / Vanished", "color": "#784a1e" },
+      { "icon": "diamond", "label": "Custody Relic", "color": "#1d4a63" }
+    ],
+    "stages": [
+      {
+        "id": "nacogdoches",
+        "place": "Nacogdoches",
+        "placeLines": ["Nacogdoches"],
+        "date": "Spr 1849",
+        "chapter": "Ch. 1",
+        "weight": 1.0,
+        "strength": 1,
+        "phase": "drift",
+        "metric": 300,
+        "secondaryMetric": 0,
+        "major": true,
+        "note": "The runaway Kid brawls with Toadvine and first witnesses Judge Holden ruin Reverend Green's revival tent."
+      },
+      {
+        "id": "hermit",
+        "place": "The Hermit's Hut",
+        "placeLines": ["Hermit's", "Hut"],
+        "date": "Spr 1849",
+        "chapter": "Ch. 2",
+        "weight": 0.9,
+        "strength": 1,
+        "phase": "drift",
+        "metric": 520,
+        "secondaryMetric": 0,
+        "major": false,
+        "note": "On the road west to Bexar, an ex-slaver hermit displays a shriveled human heart."
+      },
+      {
+        "id": "bexar",
+        "place": "San Antonio (Bexar)",
+        "placeLines": ["San Antonio", "(Bexar)"],
+        "date": "Spr 1849",
+        "chapter": "Ch. 3",
+        "weight": 0.95,
+        "strength": 45,
+        "phase": "filibuster",
+        "metric": 650,
+        "secondaryMetric": 0,
+        "major": true,
+        "note": "Ignoring the Mennonite's apocalyptic warning, the Kid enlists in Captain White's 45-man unlawful filibuster troop."
+      },
+      {
+        "id": "comanche",
+        "place": "Bolson de Mapimi",
+        "placeLines": ["Bolson de", "Mapimi"],
+        "date": "Jun 1849",
+        "chapter": "Ch. 4-5",
+        "weight": 1.15,
+        "strength": 8,
+        "phase": "collapse",
+        "metric": 4100,
+        "secondaryMetric": 0,
+        "major": true,
+        "note": "A screaming Comanche war party annihilates Captain White's filibusters in minutes; only 8 escape the field, then Kid and Sproule wander alone."
+      },
+      {
+        "id": "chihuahua-jail",
+        "place": "Chihuahua Contract",
+        "placeLines": ["Chihuahua", "Contract"],
+        "date": "Early Jul '49",
+        "chapter": "Ch. 6-7",
+        "weight": 1.12,
+        "strength": 24,
+        "phase": "glanton",
+        "metric": 4650,
+        "secondaryMetric": 0,
+        "major": true,
+        "note": "Released from Chihuahua prison alongside Toadvine, the Kid rides into John Joel Glanton's state-contracted scalp company (24 men)."
+      },
+      {
+        "id": "corralitos-janos",
+        "place": "Corralitos & Janos",
+        "placeLines": ["Corralitos", "& Janos"],
+        "date": "Mid-Jul '49",
+        "chapter": "Ch. 7-10",
+        "weight": 1.12,
+        "strength": 26,
+        "phase": "glanton",
+        "metric": 4520,
+        "secondaryMetric": 20,
+        "major": false,
+        "note": "Delaware scouts boost the company to its peak of 26; Black Jackson beheads White Jackson; Tobin recounts Holden's Malpais volcano gunpowder alchemy."
+      },
+      {
+        "id": "lake-guzman",
+        "place": "Lake Guzman",
+        "placeLines": ["Lake", "Guzman"],
+        "date": "Mid-Jul '49",
+        "chapter": "Ch. 12",
+        "weight": 1.15,
+        "strength": 25,
+        "phase": "glanton",
+        "metric": 3950,
+        "secondaryMetric": 148,
+        "major": true,
+        "note": "Glanton's company slaughters an entire peaceful Gileno Apache camp on the dry lake bed, taking 120+ scalps while scout McGill falls."
+      },
+      {
+        "id": "chihuahua-triumph",
+        "place": "Chihuahua Triumph",
+        "placeLines": ["Chihuahua", "Triumph"],
+        "date": "Jul 21-Aug 15",
+        "chapter": "Ch. 13",
+        "weight": 1.15,
+        "strength": 24,
+        "phase": "glanton",
+        "metric": 4650,
+        "secondaryMetric": 160,
+        "major": true,
+        "note": "Historically verified July 21, 1849 scalp parade and Governor Trias banquet; by mid-August the drunken riders turn on Mexican towns."
+      },
+      {
+        "id": "gallego-hueco",
+        "place": "Gallego & Hueco Tanks",
+        "placeLines": ["Gallego &", "Hueco Tanks"],
+        "date": "Aut 1849",
+        "chapter": "Ch. 13-14",
+        "weight": 1.1,
+        "strength": 22,
+        "phase": "outlaw",
+        "metric": 4850,
+        "secondaryMetric": 178,
+        "major": false,
+        "note": "Outlawed by Chihuahua with an 8,000-peso price on Glanton's head; Holden sketches and erases prehistoric pictographs at Hueco Tanks."
+      },
+      {
+        "id": "jesus-maria",
+        "place": "Jesus Maria",
+        "placeLines": ["Jesus", "Maria"],
+        "date": "Dec 1849",
+        "chapter": "Ch. 14",
+        "weight": 1.05,
+        "strength": 20,
+        "phase": "outlaw",
+        "metric": 7450,
+        "secondaryMetric": 205,
+        "major": true,
+        "note": "High Sierra Madre silver town (7,450 ft); drunken cantina rampage and mountain ambush erode the gang to 20 riders."
+      },
+      {
+        "id": "sierra-elias",
+        "place": "Sierra Madre Burning Tree",
+        "placeLines": ["Sierra Madre", "Burning Tree"],
+        "date": "Win '49-50",
+        "chapter": "Ch. 15",
+        "weight": 1.02,
+        "strength": 16,
+        "phase": "outlaw",
+        "metric": 6900,
+        "secondaryMetric": 215,
+        "major": false,
+        "note": "Harried by General Elias's Sonoran lancers; the Kid draws Dick Shelby's arrow-lot and secretly spares him before passing the lone winter burning tree."
+      },
+      {
+        "id": "santa-cruz-tucson",
+        "place": "Santa Cruz & Tucson",
+        "placeLines": ["Santa Cruz", "& Tucson"],
+        "date": "Feb-Mar '50",
+        "chapter": "Ch. 16-17",
+        "weight": 1.06,
+        "strength": 15,
+        "phase": "outlaw",
+        "metric": 2400,
+        "secondaryMetric": 222,
+        "major": false,
+        "note": "Outrider Bathcat is mutilated by Apaches; Webster refuses Holden's ledger sketch; Holden preaches 'War is God' by the desert campfire."
+      },
+      {
+        "id": "yuma-ferry",
+        "place": "Yuma Crossing",
+        "placeLines": ["Yuma", "Crossing"],
+        "date": "Apr 23, 1850",
+        "chapter": "Ch. 18-19",
+        "weight": 1.1,
+        "strength": 3,
+        "phase": "outlaw",
+        "metric": 140,
+        "secondaryMetric": 228,
+        "major": true,
+        "note": "Glanton muscles over Dr. Lincoln's Colorado River ferry; on April 23, 1850 Caballo en Pelo's Quechan warriors massacre 12 at dawn."
+      },
+      {
+        "id": "alamo-san-diego",
+        "place": "Alamo Mucho & San Diego",
+        "placeLines": ["Alamo Mucho", "& San Diego"],
+        "date": "May 1850",
+        "chapter": "Ch. 20-21",
+        "weight": 1.04,
+        "strength": 1,
+        "phase": "outlaw",
+        "metric": 110,
+        "secondaryMetric": 228,
+        "major": false,
+        "note": "Naked Judge Holden under a rawhide parasol hunts the Kid, Toadvine, and Tobin across the desert well; Toadvine turns north; Tobin vanishes in San Diego."
+      },
+      {
+        "id": "los-angeles",
+        "place": "Los Angeles",
+        "placeLines": ["Los", "Angeles"],
+        "date": "Jun 11, 1850",
+        "chapter": "Ch. 22",
+        "weight": 0.9,
+        "strength": 1,
+        "phase": "outlaw",
+        "metric": 20,
+        "secondaryMetric": 228,
+        "major": true,
+        "note": "Davy Brown and Louis Toadvine are publicly hanged on June 11, 1850; the Kid acquires Brown's dried human ear-scapular."
+      },
+      {
+        "id": "fort-griffin",
+        "place": "Fort Griffin",
+        "placeLines": ["Fort", "Griffin"],
+        "date": "Win 1878",
+        "chapter": "Ch. 23",
+        "weight": 1.38,
+        "breakBefore": true,
+        "breakGap": 26,
+        "breakLabel": "28-YR RIFT",
+        "strength": 0,
+        "phase": "drift",
+        "metric": 1240,
+        "major": true,
+        "note": "During the 1878 bison bone harvest, the Man shoots young Elrod on the plains and meets unaged Judge Holden in the Beehive saloon jakes."
+      }
+    ],
+    "ribbon": {
+      "keyTitle": "HEADCOUNT",
+      "railTitle": "MINARD ATTRITION RIBBON",
+      "railSubtitle": "Width scales active company",
+      "maxHalfHeight": 58,
+      "minHeight": 4.4,
+      "maxValue": 45,
+      "gaugeTicks": [45, 25, 10],
+      "legendSamples": [
+        { "phase": "filibuster", "swatchH": 16, "label": "45 Filibusters" },
+        { "phase": "glanton", "swatchH": 10, "label": "25 Glanton Peak" },
+        { "phase": "drift", "swatchH": 4, "label": "1 Rider" }
+      ],
+      "profile": [
+        { "stage": "nacogdoches", "value": 1, "phase": "drift", "label": "1", "labelDx": 32 },
+        { "stage": "hermit", "value": 1, "phase": "drift" },
+        { "stage": "bexar", "dx": -12, "value": 1, "phase": "drift" },
+        { "stage": "bexar", "dx": 4, "value": 45, "phase": "filibuster", "label": "45", "labelDx": 34 },
+        { "stage": "comanche", "dx": -6, "value": 45, "phase": "filibuster", "fracture": true },
+        { "stage": "comanche", "dx": 5, "value": 8, "phase": "collapse", "label": "8", "labelDx": 15 },
+        { "stage": "comanche", "dx": 36, "value": 2, "phase": "drift", "label": "2", "labelDx": 14 },
+        { "stage": "chihuahua-jail", "dx": -10, "value": 1, "phase": "drift" },
+        { "stage": "chihuahua-jail", "dx": 5, "value": 24, "phase": "glanton", "label": "24", "labelDx": 34 },
+        { "stage": "corralitos-janos", "dx": -6, "value": 23, "phase": "glanton" },
+        { "stage": "corralitos-janos", "dx": 10, "value": 26, "phase": "glanton", "label": "26", "labelDx": 36 },
+        { "stage": "lake-guzman", "dx": -5, "value": 26, "phase": "glanton" },
+        { "stage": "lake-guzman", "dx": 5, "value": 25, "phase": "glanton", "label": "25", "labelDx": 38 },
+        { "stage": "chihuahua-triumph", "dx": -5, "value": 25, "phase": "glanton" },
+        { "stage": "chihuahua-triumph", "dx": 6, "value": 24, "phase": "outlaw", "label": "24", "labelDx": 36 },
+        { "stage": "gallego-hueco", "dx": -4, "value": 22, "phase": "outlaw", "label": "22", "labelDx": 40 },
+        { "stage": "jesus-maria", "dx": -4, "value": 20, "phase": "outlaw", "label": "20", "labelDx": 38 },
+        { "stage": "sierra-elias", "dx": -6, "value": 20, "phase": "outlaw" },
+        { "stage": "sierra-elias", "dx": 5, "value": 16, "phase": "outlaw", "label": "16", "labelDx": 36 },
+        { "stage": "santa-cruz-tucson", "dx": -5, "value": 16, "phase": "outlaw" },
+        { "stage": "santa-cruz-tucson", "dx": 5, "value": 15, "phase": "outlaw", "label": "15", "labelDx": 36 },
+        { "stage": "yuma-ferry", "dx": -4, "value": 12, "phase": "outlaw", "fracture": true, "fractureStyle": "solid" }
+      ],
+      "banners": [
+        { "stage": "bexar", "dx": 38, "yOffset": 19, "phase": "filibuster", "lines": ["Capt. White's", "Filibusters"] },
+        { "stage": "lake-guzman", "dx": 2, "yOffset": 18, "phase": "glanton", "lines": ["Glanton Scalp Company"] },
+        { "stage": "jesus-maria", "dx": 2, "yOffset": 15, "phase": "outlaw", "lines": ["Outlaw Flight West"] }
+      ]
+    },
+    "strands": [
+      {
+        "id": "fugitives",
+        "title": "Post-Yuma Fugitives (Kid, Toadvine & Tobin)",
+        "subtitle": "3 survivors down to 1 across the Colorado Desert",
+        "badges": ["Fugitive Strand"],
+        "note": "Escaping Caballo en Pelo's dawn strike, the Kid, Toadvine, and wounded Tobin cross the desert wells at Alamo Mucho before Toadvine turns north and Tobin vanishes in San Diego.",
+        "color": "#6b261d",
+        "minHalf": 2.2,
+        "waypoints": [
+          { "stage": "yuma-ferry", "dx": 0, "yOffset": -12, "value": 3 },
+          { "stage": "yuma-ferry", "dx": 40, "yOffset": -16, "value": 3 },
+          { "stage": "alamo-san-diego", "dx": 0, "yOffset": -14, "value": 2 },
+          { "stage": "los-angeles", "dx": -34, "yOffset": -10, "value": 1 },
+          { "stage": "los-angeles", "dx": 0, "yOffset": -8, "value": 1 },
+          { "stage": "los-angeles", "dx": 24, "yOffset": -8, "value": 1 }
+        ],
+        "labels": [
+          { "stage": "yuma-ferry", "dx": 38, "yOffset": -25, "text": "3 fugitives" },
+          { "stage": "los-angeles", "dx": -24, "yOffset": -17, "text": "1 (Kid)" }
+        ]
+      },
+      {
+        "id": "detached",
+        "title": "Davy Brown & Webster Detachment -> LA Gallows",
+        "subtitle": "Detached before Yuma; joined by Toadvine on the gallows",
+        "badges": ["Detached Strand"],
+        "note": "Sent west to San Diego for powder before the Yuma uprising, Brown is jailed after brawling, breaks out, and is recaptured and hanged beside Toadvine in Los Angeles on June 11, 1850.",
+        "color": "#9b502c",
+        "minHalf": 2.2,
+        "waypoints": [
+          { "stage": "yuma-ferry", "dx": -22, "yOffset": 18, "value": 3 },
+          { "stage": "yuma-ferry", "dx": 36, "yOffset": 26, "value": 3 },
+          { "stage": "alamo-san-diego", "dx": 2, "yOffset": 28, "value": 2 },
+          { "stage": "los-angeles", "dx": 0, "yOffset": 28, "value": 2 }
+        ],
+        "terminal": { "kind": "cross" },
+        "labels": [
+          { "stage": "yuma-ferry", "dx": 52, "yOffset": 43, "text": "Brown & Webster detached", "italic": true }
+        ]
+      },
+      {
+        "id": "epilogue-man",
+        "title": "The Man at Fort Griffin (1878)",
+        "subtitle": "Last surviving rider (1 to 0)",
+        "badges": ["Epilogue"],
+        "note": "Twenty-eight years after California, the middle-aged Man shoots belligerent bonepicker Elrod on the Llano Estacado and meets Judge Holden in the Fort Griffin Beehive jakes.",
+        "color": "#4f2d21",
+        "minHalf": 2.4,
+        "waypoints": [
+          { "stage": "fort-griffin", "dx": -52, "yOffset": -8, "value": 1 },
+          { "stage": "fort-griffin", "dx": 0, "yOffset": -8, "value": 1 }
+        ],
+        "terminal": { "kind": "zero", "text": "0" },
+        "labels": [
+          { "stage": "fort-griffin", "dx": -24, "yOffset": -18, "text": "1 (Man)" }
+        ]
+      }
+    ],
+    "crossovers": [
+      { "fromStage": "alamo-san-diego", "fromDx": 0, "fromYOffset": -12, "toStage": "los-angeles", "toDx": -4, "toYOffset": 26, "color": "#9b502c" }
+    ],
+    "counterThreads": [
+      {
+        "id": "judge-holden",
+        "label": "Judge Holden · Ageless Thread",
+        "keyLabel": "Judge Holden (Ageless)",
+        "color": "#c7912a",
+        "outerColor": "#342a21",
+        "badges": ["Ageless Antagonist"],
+        "note": "Hairless seven-foot polymath and avatar of war who appears at Nacogdoches, rescues Glanton with volcanic gunpowder on the Malpais, hunts the Kid across the Colorado Desert, and dances unaged at Fort Griffin in 1878.",
+        "nodes": [
+          { "stage": "nacogdoches", "yOffset": -30, "style": "solid" },
+          { "stage": "hermit", "yOffset": -54, "style": "dashed" },
+          { "stage": "bexar", "dx": 42, "yOffset": -74, "style": "dashed" },
+          { "stage": "chihuahua-jail", "yOffset": -44, "style": "solid" },
+          { "stage": "corralitos-janos", "dx": 10, "yOffset": -48, "style": "solid" },
+          { "stage": "chihuahua-triumph", "yOffset": -44, "style": "solid" },
+          { "stage": "jesus-maria", "yOffset": -39, "style": "solid" },
+          { "stage": "santa-cruz-tucson", "yOffset": -33, "style": "solid" },
+          { "stage": "yuma-ferry", "yOffset": -36, "style": "solid" },
+          { "stage": "alamo-san-diego", "yOffset": -44, "style": "solid" },
+          { "stage": "los-angeles", "yOffset": -44, "style": "dashed" },
+          { "stage": "los-angeles", "dx": 22, "yOffset": -44, "style": "dashed" },
+          { "stage": "fort-griffin", "dx": -52, "yOffset": -44, "style": "solid" },
+          { "stage": "fort-griffin", "yOffset": -44, "style": "solid" }
+        ],
+        "notes": [
+          { "stage": "bexar", "dx": 56, "yOffset": -81, "text": "Holden · Malpais (Ch. 10)" },
+          { "stage": "alamo-san-diego", "dx": -18, "yOffset": -53, "text": "Holden, parasol & idiot" }
+        ],
+        "finale": {
+          "stage": "fort-griffin",
+          "yOffset": -44,
+          "glyph": "starburst",
+          "innerGlyph": "infinity",
+          "title": "JUDGE HOLDEN",
+          "quote": "\"He will never die\"",
+          "align": "end",
+          "textDx": 20,
+          "textDy": -26
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art-ears",
+        "label": "TROPHY PROVENANCE · EAR-SCAPULAR",
+        "badgeStage": "nacogdoches",
+        "badgeDx": -6,
+        "color": "#8b271e",
+        "stops": [
+          { "stage": "corralitos-janos", "text": "Bathcat & Davy Brown wear dried human ears (Ch. 7-21)", "align": "start", "labelDx": 9, "note": "Both Bathcat and Davy Brown wear necklaces of dried human ears across the Chihuahuan and Sonoran campaigns." },
+          { "stage": "los-angeles", "text": "Kid takes Brown's scapular (LA)", "align": "end", "labelDx": -9, "note": "After Brown hangs in Los Angeles (Ch. 22), the Kid acquires the dried ear-scapular and carries it for twenty-eight years." },
+          { "stage": "fort-griffin", "text": "Elrod mocks ('78)", "align": "end", "labelDx": 18, "labelDy": -8, "note": "On the 1878 Llano Estacado bone plains, young Elrod mocks the ear-scapular before trying to ambush the Man." }
+        ]
+      },
+      {
+        "id": "art-ledger",
+        "label": "ARTIFACT PROVENANCE · HOLDEN'S LEDGER",
+        "badgeStage": "chihuahua-jail",
+        "badgeDx": 34,
+        "color": "#1d4a63",
+        "stops": [
+          { "stage": "gallego-hueco", "text": "Sketches & erases Hueco Tanks art (Ch. 13-14)", "align": "start", "labelDx": 9, "note": "Judge Holden copies prehistoric pictographs into his leather ledger and scrapes the original stone clean." },
+          { "stage": "santa-cruz-tucson", "text": "Webster refuses portrait ('all the world in a book')", "align": "start", "labelDx": 9, "note": "Marcus Webster forbids Holden from sketching him, insisting no man can put all the world in a book." }
+        ]
+      }
+    ],
+    "upperCallouts": [
+      {
+        "id": "up-nacogdoches",
+        "stage": "nacogdoches",
+        "yOffset": -94,
+        "targetYOffset": -4,
+        "align": "start",
+        "title": "The Kid (1) · Toadvine",
+        "lines": ["Revival riot; Toadvine's", "cropped ears & H-T-F brand"],
+        "note": "In muddy Nacogdoches, the Kid fights earless felon Louis Toadvine and burns a hotel before drifting west."
+      },
+      {
+        "id": "up-bexar",
+        "stage": "bexar",
+        "yOffset": -114,
+        "targetYOffset": -58,
+        "icon": "plus",
+        "title": "44 Filibusters",
+        "lines": ["Bexar muster (Ch. 3)"],
+        "note": "Captain White raises an unlawful 45-man filibustering expedition in San Antonio de Bexar to invade Sonora."
+      },
+      {
+        "id": "up-chihuahua",
+        "stage": "chihuahua-jail",
+        "yOffset": -84,
+        "targetYOffset": -31,
+        "icon": "plus",
+        "title": "23 Glanton Gang",
+        "lines": ["Jail release & contract"],
+        "note": "The Kid and Toadvine are sprung from Chihuahua prison to enlist under John Joel Glanton's Ley Quinta scalp contract."
+      },
+      {
+        "id": "up-delawares",
+        "stage": "corralitos-janos",
+        "dx": 42,
+        "yOffset": -84,
+        "targetYOffset": -34,
+        "icon": "plus",
+        "title": "Delaware Scouts",
+        "lines": ["Company peak: 26"],
+        "note": "Experienced Delaware Indian scouts join the company, lifting Glanton's strength to its campaign peak of 26."
+      },
+      {
+        "id": "up-alamo",
+        "stage": "alamo-san-diego",
+        "yOffset": -96,
+        "targetYOffset": -17,
+        "icon": "ring",
+        "title": "Tobin Vanishes",
+        "lines": ["Toadvine sells hat ($100);", "Tobin lost in San Diego"],
+        "note": "After buying Toadvine's hat and boots at the well, Holden stalks the Kid and wounded Tobin to San Diego where the expriest vanishes."
+      }
+    ],
+    "casualties": [
+      {
+        "id": "cas-white-sproule",
+        "stage": "comanche",
+        "kind": "slain",
+        "tier": 0,
+        "major": true,
+        "delta": "-37",
+        "pillSide": "right",
+        "title": "Capt. White & Sproule",
+        "lines": ["White beheaded (mescal jar);", "Sproule dies of gangrene"],
+        "note": "Comanche lancers wipe out 37 filibusters in minutes; White's pickled head is displayed in Chihuahua; Sproule dies after a vampire bat bite and gangrene."
+      },
+      {
+        "id": "cas-white-jackson",
+        "stage": "corralitos-janos",
+        "kind": "slain",
+        "tier": 1,
+        "delta": "-1",
+        "pillSide": "right",
+        "title": "White Jackson",
+        "lines": ["Decapitated by Black Jackson", "at campfire (Ch. 8)"],
+        "note": "After threatening his namesake with a pistol over sharing a campfire, White Jackson is silently beheaded by Black Jackson."
+      },
+      {
+        "id": "cas-mcgill",
+        "stage": "lake-guzman",
+        "kind": "slain",
+        "tier": 0,
+        "delta": "-1",
+        "pillSide": "right",
+        "title": "McGill (Scout)",
+        "lines": ["Slain in Gileno raid;", "120+ scalps harvested"],
+        "note": "Delaware scout McGill is killed during the Lake Guzman dry lake bed slaughter of peaceful Gilenos."
+      },
+      {
+        "id": "cas-shelby-tate",
+        "stage": "sierra-elias",
+        "kind": "spared",
+        "tier": 1,
+        "delta": "-4",
+        "pillSide": "right",
+        "title": "Dick Shelby · Tate",
+        "lines": ["Arrow-lot execution; Kid", "spares wounded Shelby"],
+        "note": "Under pursuit by General Elias, the gang draws arrow lots to shoot wounded riders; the Kid secretly spares Dick Shelby with a canteen."
+      },
+      {
+        "id": "cas-bathcat",
+        "stage": "santa-cruz-tucson",
+        "kind": "slain",
+        "tier": 0,
+        "delta": "-1",
+        "pillSide": "right",
+        "title": "Bathcat",
+        "lines": ["Vandiemenlander outrider", "mutilated by Apaches"],
+        "note": "Welsh ex-convict and Tasmanian hunter Bathcat is ambushed while scouting ahead and discovered hung from roadside trees."
+      },
+      {
+        "id": "cas-yuma",
+        "stage": "yuma-ferry",
+        "kind": "slain",
+        "tier": 1,
+        "major": true,
+        "delta": "-12",
+        "pillSide": "left",
+        "pillYOffset": 12,
+        "title": "Glanton · Black Jackson",
+        "lines": ["Dr. Lincoln & ferry crew", "slain by Quechan at dawn"],
+        "note": "At dawn on April 23, 1850, Quechan chief Caballo en Pelo cleaves Glanton's skull and burns 12 slain ferrymen on a riverbank pyre."
+      },
+      {
+        "id": "cas-la-gallows",
+        "stage": "los-angeles",
+        "labelDx": -26,
+        "anchorYOffset": 31,
+        "kind": "hanged",
+        "tier": 0,
+        "delta": "-2",
+        "pillSide": "left",
+        "pillYOffset": 14,
+        "title": "Davy Brown & Toadvine",
+        "lines": ["Hanged in Los Angeles;", "Kid takes ear-scapular"],
+        "note": "Publicly executed on the Los Angeles gallows on June 11, 1850; the Kid obtains Brown's dried human ear-scapular."
+      },
+      {
+        "id": "cas-griffin",
+        "stage": "fort-griffin",
+        "anchorYOffset": -5,
+        "kind": "slain",
+        "tier": 1,
+        "align": "end",
+        "delta": "-1 to 0",
+        "pillSide": "left",
+        "pillXOffset": 8,
+        "pillYOffset": 10,
+        "title": "Elrod · The Man",
+        "lines": ["Elrod shot on plains;", "Man slain in jakes"],
+        "note": "In 1878, the Man shoots young Elrod on the Llano Estacado and is embraced and obliterated by Judge Holden in the Fort Griffin jakes."
+      }
+    ],
+    "metricSeries": {
+      "label": "RELIEF & SCALPS",
+      "unit": "ft",
+      "domain": [0, 8400],
+      "ticks": [8000, 4000, 0],
+      "color": "#8f6b3e",
+      "fillColor": "#dec79c",
+      "biomes": [
+        { "snapLeft": true, "toStage": "bexar", "toDx": 16, "label": "TEXAS PLAINS", "color": "#e4d8b3" },
+        { "fromStage": "bexar", "fromDx": 16, "toStage": "gallego-hueco", "toDx": 28, "label": "CHIHUAHUAN DESERT & BOLSON", "color": "#e8d2a4" },
+        { "fromStage": "gallego-hueco", "fromDx": 28, "toStage": "sierra-elias", "toDx": 38, "label": "SIERRA MADRE", "color": "#d7c4a0" },
+        { "fromStage": "sierra-elias", "fromDx": 38, "toStage": "alamo-san-diego", "toDx": 28, "label": "SONORAN & COLORADO DESERT", "color": "#e6c396" },
+        { "fromStage": "alamo-san-diego", "fromDx": 28, "beforeBreak": 0, "label": "PACIFIC", "color": "#d4ddd8" },
+        { "afterBreak": 0, "snapRight": true, "label": "PLAINS", "color": "#e6d8b5" }
+      ],
+      "callouts": [
+        { "stage": "nacogdoches", "value": 300, "label": "300 ft", "dy": -6, "align": "start" },
+        { "stage": "chihuahua-jail", "value": 4650, "label": "4,650 ft", "dy": -7 },
+        { "stage": "jesus-maria", "value": 7450, "label": "7,450 ft · Sierra snow", "dy": 16 },
+        { "stage": "yuma-ferry", "value": 140, "label": "140 ft · 115F furnace", "dy": -8 },
+        { "stage": "los-angeles", "value": 20, "label": "Sea lvl", "dy": -7 },
+        { "stage": "fort-griffin", "value": 1240, "label": "1,240 ft", "dy": -7 }
+      ],
+      "secondary": {
+        "label": "Cumulative Scalps",
+        "shortLabel": "Scalp tally",
+        "domain": [0, 260],
+        "color": "#9c2f24",
+        "callouts": [
+          { "stage": "lake-guzman", "value": 148, "label": "120+ scalps", "dy": -7 },
+          { "stage": "santa-cruz-tucson", "value": 222, "label": "~225 total", "dy": 14 }
+        ]
+      }
+    },
+    "ledger": {
+      "label": "SCALP LEDGER",
+      "sublabel": "Bounty & Outlawry",
+      "phases": [
+        {
+          "snapLeft": true,
+          "toStage": "chihuahua-jail",
+          "toDx": -10,
+          "label": "RUNAWAY DRIFT & UNLAWFUL FILIBUSTER",
+          "sub": "No state sanction · Treaty of Guadalupe Hidalgo defied",
+          "fill": "#e7d8b5",
+          "stroke": "#8f714c",
+          "text": "#4b351e"
+        },
+        {
+          "fromStage": "chihuahua-jail",
+          "fromDx": -10,
+          "toStage": "chihuahua-triumph",
+          "toDx": 26,
+          "label": "LEY QUINTA · 100 PESOS / SCALP",
+          "sub": "Gov. Trias gold payout · Chihuahua contract",
+          "labelStage": "corralitos-janos",
+          "labelDx": 24,
+          "badge": { "stage": "chihuahua-triumph", "dx": -2, "text": "Jul 21" },
+          "fill": "#d9b672",
+          "stroke": "#855718",
+          "text": "#2a1d11"
+        },
+        {
+          "fromStage": "chihuahua-triumph",
+          "fromDx": 26,
+          "toStage": "yuma-ferry",
+          "toDx": -28,
+          "label": "OUTLAWED · 8,000-PESO BOUNTY ON GLANTON'S HEAD",
+          "sub": "Slaughter of Tiguas & Mexican towns · Pursued by Gen. Elias",
+          "fill": "#d9a296",
+          "stroke": "#7f231b",
+          "text": "#4c120d",
+          "hatched": true
+        },
+        {
+          "fromStage": "yuma-ferry",
+          "fromDx": -28,
+          "beforeBreak": 0,
+          "label": "FERRY EXTORTION TO GALLOWS",
+          "sub": "Gold Rush tolls · Jun 11 LA hanging",
+          "fill": "#d9be98",
+          "stroke": "#7c4724",
+          "text": "#392010"
+        },
+        {
+          "afterBreak": 0,
+          "snapRight": true,
+          "label": "BISON BONES",
+          "sub": "$8/ton ('78)",
+          "fill": "#dfd3b8",
+          "stroke": "#6d5b46",
+          "text": "#3a2d1f"
+        }
+      ]
+    },
+    "mirror": {
+      "upperTrack": { "label": "HISTORICAL ARCHIVE", "sublabel": "Chamberlain, Decrees & Sepich", "color": "#1d4a63" },
+      "lowerTrack": { "label": "LITERARY TRANSMUTATION", "sublabel": "Cormac McCarthy (1985)", "color": "#8b271e" },
+      "lowerCardTag": "TRANSMUTATION",
+      "relationStyles": {
+        "anchored": { "label": "ANCHORED", "icon": "bars", "color": "#1d4a63" },
+        "transmuted": { "label": "TRANSMUTED", "icon": "swap", "color": "#9a661a" },
+        "invented": { "label": "INVENTED", "icon": "star", "color": "#8b271e" }
+      },
+      "pairs": [
+        {
+          "id": "pm-1",
+          "anchors": ["nacogdoches", "hermit"],
+          "relation": "transmuted",
+          "heading": "I · Texas & Judge Origin",
+          "upperSource": "Chamberlain, My Confession",
+          "upperText": "Documents 'Judge Holden of Texas' - giant, hairless rogue who disrupts a Texas revival.",
+          "lowerText": "Invents The Kid, Hermit (Ch. 2 before Bexar) & Toadvine; turns prank into mythic genesis."
+        },
+        {
+          "id": "pm-2",
+          "anchors": ["bexar", "comanche"],
+          "relation": "transmuted",
+          "heading": "II · Filibusters & Raid",
+          "upperSource": "1848-50 Border Archives",
+          "upperText": "Post-treaty filibusters & Comanche raids; frontier tales of heads pickled in liquor.",
+          "lowerText": "Composite fanatic Capt. White slain by 'legion of horribles'; head pickled in mescal jar."
+        },
+        {
+          "id": "pm-3",
+          "anchors": ["chihuahua-jail", "corralitos-janos"],
+          "relation": "anchored",
+          "heading": "III · Glanton Contract",
+          "upperSource": "Chihuahua Ley Quinta (1849)",
+          "upperText": "Real John Joel Glanton hired by Gov. Angel Trias (May '49) at state Apache scalp bounties.",
+          "lowerText": "Kid & Toadvine hired from jail; Tobin's Malpais tale (Ch. 10) casts Holden as brimstone mage."
+        },
+        {
+          "id": "pm-4",
+          "anchors": ["lake-guzman", "chihuahua-triumph"],
+          "relation": "anchored",
+          "heading": "IV · Guzman & Jul 21",
+          "upperSource": "Sepich · Mexican Press",
+          "upperText": "Verified dates: Jul 21, 1849 Chihuahua triumph & Aug 15 ride-out; peaceful bands hit.",
+          "lowerText": "Lake Guzman slaughter (Ch. 12) precedes Jul 21 gold banquet; Black Jackson kills White (Ch. 8)."
+        },
+        {
+          "id": "pm-5",
+          "anchors": ["gallego-hueco", "jesus-maria"],
+          "relation": "transmuted",
+          "heading": "V · Outlawry & Ledger",
+          "upperSource": "Chamberlain · Chihuahua",
+          "upperText": "Holden sketches flora & ruins; Chihuahua sets 8,000-peso bounty on Glanton's head.",
+          "lowerText": "Holden sketches then effaces Hueco Tanks art ('without my consent'); Jesus Maria carnage."
+        },
+        {
+          "id": "pm-6",
+          "anchors": ["sierra-elias", "santa-cruz-tucson"],
+          "relation": "anchored",
+          "heading": "VI · Sonoran Pursuit",
+          "upperSource": "Gen. Elias Dispatches",
+          "upperText": "Sonoran cavalry under Elias harries Glanton's outlaws westward toward Tucson.",
+          "lowerText": "Arrow-lot spares Shelby & winter Burning Tree (Ch. 15); Holden's 'War is God' sermon."
+        },
+        {
+          "id": "pm-7",
+          "anchors": ["yuma-ferry", "alamo-san-diego"],
+          "relation": "anchored",
+          "heading": "VII · Yuma Massacre",
+          "upperSource": "Wm. Carr Deposition (1850)",
+          "upperText": "Apr 23, 1850: Caballo en Pelo slays Glanton, Dr. Lincoln & ferry crew on Colorado River.",
+          "lowerText": "Kid, Toadvine & Tobin flee to Alamo Mucho; naked Holden buys Toadvine's hat & stalks well."
+        },
+        {
+          "id": "pm-8",
+          "anchors": ["los-angeles", "fort-griffin"],
+          "relation": "invented",
+          "heading": "VIII · Gallows & 1878",
+          "upperSource": "1878 Plains Bone Trade",
+          "upperText": "Historical Judge vanishes after Yuma; Fort Griffin thrives on bison bone harvest (1878).",
+          "lowerText": "Brown & Toadvine hang (Jun 11); Kid keeps Brown's ears; unaged Holden slays Man & dances."
+        }
+      ]
+    }
+  }
+}

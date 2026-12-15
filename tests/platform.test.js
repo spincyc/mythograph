@@ -1433,3 +1433,264 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
   const pBook1 = map.plate(darkData, "relief", { activeBooks: new Set([darkTl.worlds[0].books[0].title]) });
   assert.match(pBook1.ground, /opacity="\.20"/, "activeBooks must dim off-volume timeline events");
 });
+
+test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-aware display, navigation & companion hooks", (t) => {
+  const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
+  assert.equal(collection.maps.length, 161, "collection.json ships all 161 sheets across 53 collections");
+
+  const { dir } = fixture(t);
+  const model = library({
+    ids: ["middle-earth", "middle-earth-beleriand", "middle-earth-genealogy", "middle-earth-timeline"],
+    reliefTier: "none",
+  });
+  const siteDir = path.join(dir, "lotr-site");
+  buildSite(model, siteDir, { vectorOnly: true });
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data", "manifest.json"), "utf8"));
+  assert.equal(manifest.worlds.length, 4, "manifest includes all 4 selected Middle-earth sheets");
+  assert.equal(manifest.stats.sheets, 4, "manifest records exact sheet count");
+  assert.ok(manifest.stats.books >= 8, "manifest records volume/selection count");
+  assert.deepEqual(
+    manifest.shelfCounts["The Lord of the Rings"],
+    { book: 8 },
+    "manifest.shelfCounts deduplicates unique volumes across maps, genealogy, and timeline",
+  );
+  if (manifest.worlds[0]._shelfBooks !== undefined) {
+    assert.equal(manifest.worlds[0]._shelfBooks, 8, "primary collection sheet stores deduplicated volume count");
+    assert.equal(manifest.worlds[1]._shelfBooks, undefined, "companion sheets avoid duplicating _shelfBooks");
+  }
+
+  const html = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
+  assert.match(html, /id="openBible"/, "catalogue exposes Douay-Rheims Bible companion trigger");
+  assert.match(html, /id="openStudies"/, "catalogue exposes Visual studies companion trigger");
+  assert.match(html, /id="diagramIndex"/, "drawer exposes genealogy and timeline index");
+  assert.match(html, /id="catalogStatus"/, "catalogue exposes active filter status and reset controls");
+  assert.match(html, /id="regionsHeading"/, "regions popover exposes chart-aware heading target");
+  assert.match(html, /id="(?:unitLabel|booksHeading)"/, "drawer exposes chart-aware volume/unit heading target");
+  assert.match(html, /id="allLevelsState"/, "elevation quick pill separates status badge from label");
+  assert.doesNotMatch(html, /<small>All levels<\/small>/, "duplicated All levels pill suffix stays removed");
+  assert.match(html, /id="displayPresets"/, "Display configurator exposes chart-aware presets");
+  assert.match(html, /id="displayGroups"/, "Display configurator exposes granular layer toggles");
+  assert.match(html, /id="displayReset"/, "Display configurator exposes reset control");
+
+  const readerSrc = fs
+    .readdirSync(path.join(root, "atlas/reader"))
+    .filter((f) => f.endsWith(".js"))
+    .sort()
+    .map((f) => fs.readFileSync(path.join(root, "atlas/reader", f), "utf8"))
+    .join("\n");
+  assert.match(readerSrc, /diagram:\s*"Diagrams"/, "catalogue chart filter includes Diagrams mode");
+  assert.match(readerSrc, /function sectionTermsFor\(/, "reader adapts Regions/Sectors/Tiers/Zones/Eras labels per chart");
+  assert.match(readerSrc, /MR\.updateUrlHash\s*=/, "reader syncs URL hash for world/sheet deep-linking");
+  assert.match(readerSrc, /prevTitle !== item\.title/, "display preferences persist across companion sheets of same work");
+  assert.match(readerSrc, /c\.diagram/, "Display configurator and reader chrome recognize diagram charts");
+  assert.match(readerSrc, /openBible/, "reader wires Douay-Rheims Bible companion");
+  assert.match(readerSrc, /openStudies/, "reader wires Visual studies companion");
+});
+
+test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-theme SVG/Canvas2D parity, style inheritance, hits, and clean site budgets", (t) => {
+  const vm = require("node:vm");
+  const { AtlasScene, AtlasDiagramRegistry } = require("../atlas/render/diagram-00-scene");
+  const AtlasDiagram = require("../atlas/render/diagram");
+
+  const expectedArchetypes = [
+    "cast-hierarchy",
+    "cosmology",
+    "epistemic",
+    "faction-board",
+    "flow",
+    "mandala",
+    "matrix",
+    "phase-space",
+  ];
+  assert.deepEqual(AtlasDiagramRegistry.list(), expectedArchetypes, "all 8 v3 diagram archetypes are registered");
+
+  const diagramIds = [
+    "ulysses-matrix",
+    "moby-dick-matrix",
+    "blood-meridian-flow",
+    "malazan-chain-flow",
+    "malazan-cosmology",
+    "second-apocalypse-cosmology",
+    "solar-cycle-epistemic",
+    "piranesi-epistemic",
+    "inherent-vice-board",
+    "first-law-board",
+    "firefall-phase",
+    "three-body-phase",
+    "mrs-dalloway-mandala",
+    "dark-mandala",
+    "red-rising-hierarchy",
+    "journey-to-the-west-hierarchy",
+  ];
+
+  const model = library({ ids: diagramIds, reliefTier: "none" });
+  assert.equal(model.worlds.length, 16, "all 16 v3 diagram sheets compile cleanly");
+
+  // Strict Canvas2D execution harness verifying finite coordinates, balanced save/restore, and Display Configurator filtering
+  const canvasDiagramSrc = fs.readFileSync(path.join(root, "atlas/canvas/diagram.js"), "utf8");
+  const AC = {
+    diagramMod: AtlasDiagram,
+    sceneMod: AtlasScene,
+    world: map.world,
+    blitTextureLayer: () => {},
+    getPath2D: (d) => ({ _d: d }),
+    onClearCaches: () => {},
+  };
+  const makeCtx = () => {
+    let depth = 0;
+    let ops = 0;
+    const finite = (label, ...vals) => {
+      for (const v of vals) assert.ok(Number.isFinite(v), `Canvas2D non-finite ${label}: ${v}`);
+    };
+    return {
+      letterSpacing: "0px",
+      save() { depth++; },
+      restore() { depth--; assert.ok(depth >= 0, "Canvas2D unbalanced restore()"); },
+      scale(x, y) { finite("scale", x, y); },
+      translate(x, y) { finite("translate", x, y); },
+      rotate(a) { finite("rotate", a); },
+      beginPath() {},
+      closePath() {},
+      clip() {},
+      moveTo(x, y) { finite("moveTo", x, y); },
+      lineTo(x, y) { finite("lineTo", x, y); },
+      rect(x, y, w, h) { finite("rect", x, y, w, h); },
+      roundRect(x, y, w, h, r) { finite("roundRect", x, y, w, h, Array.isArray(r) ? r[0] : r); },
+      arc(x, y, r, a0, a1) { finite("arc", x, y, r, a0, a1); },
+      ellipse(x, y, rx, ry, rot, a0, a1) { finite("ellipse", x, y, rx, ry, rot, a0, a1); },
+      setLineDash() {},
+      fill() { ops++; },
+      stroke() { ops++; },
+      fillText(txt, x, y) { assert.equal(typeof txt, "string"); finite("fillText", x, y); ops++; },
+      strokeText(txt, x, y) { assert.equal(typeof txt, "string"); finite("strokeText", x, y); ops++; },
+      createLinearGradient(x1, y1, x2, y2) { finite("linearGrad", x1, y1, x2, y2); return { addColorStop() {} }; },
+      createRadialGradient(x0, y0, r0, x1, y1, r1) { finite("radialGrad", x0, y0, r0, x1, y1, r1); return { addColorStop() {} }; },
+      createPattern() { return { setTransform() {} }; },
+      get depth() { return depth; },
+      get ops() { return ops; },
+    };
+  };
+  vm.runInNewContext(canvasDiagramSrc, {
+    _AtlasCanvasInternals: AC,
+    document: { createElement: () => ({ width: 0, height: 0, getContext: makeCtx }) },
+    DOMMatrix: undefined,
+    Math,
+    Map,
+    WeakMap,
+    Set,
+    Array,
+    Object,
+    Number,
+    String,
+    Boolean,
+  });
+
+  const archCounts = Object.create(null);
+  for (const w of model.worlds) {
+    assert.equal(w.geography.chart, "diagram");
+    archCounts[w.geography.archetype] = (archCounts[w.geography.archetype] || 0) + 1;
+    const data = { ...w, assets: model.shared };
+    for (const styleId of ["parchment", "relief", "ink"]) {
+      const p = map.plate(data, styleId);
+      const svg = journeys.sheet(data, p, map.world, w.name, [], 2800);
+      assert.doesNotMatch(svg, /[a-z-]+="(?:NaN|undefined|Infinity|null)"/i, `${w.id}/${styleId} has invalid SVG attr`);
+      assert.doesNotMatch(svg, />(?:NaN|undefined|Infinity)</, `${w.id}/${styleId} has invalid SVG text`);
+      assert.equal(p.labelsLayout(map.world, 1).settlements.length, 0, `${w.id} suppresses duplicate default pins`);
+      assert.ok((p.geom?.hits?.length || 0) >= 15, `${w.id}/${styleId} registers rich interactive hit regions`);
+
+      const ctx = makeCtx();
+      AC.drawDiagramBase(ctx, w.styles[styleId], data, p.geom, map.world);
+      assert.equal(ctx.depth, 0, `${w.id}/${styleId} Canvas2D save/restore depth must balance`);
+      assert.ok(ctx.ops > 50, `${w.id}/${styleId} Canvas2D executes rich draw stream`);
+      const hctx = makeCtx();
+      AC.drawDiagramHover(hctx, w.styles[styleId], { item: p.geom.hits[0] }, 1);
+      assert.equal(hctx.depth, 0, `${w.id}/${styleId} Canvas2D hover save/restore depth must balance`);
+      assert.ok(hctx.ops >= 2, `${w.id}/${styleId} Canvas2D hover draws halo + accent ring`);
+    }
+    // Verify Display Configurator toggles filter layers cleanly in both SVG and Canvas2D
+    const pFull = map.plate(data, "parchment");
+    const pMin = map.plate(data, "parchment", { displayOpts: { ornaments: false, networks: false, titles: false } });
+    assert.ok(pMin.ground.length < pFull.ground.length, `${w.id} SVG responds to Display Configurator layer toggles`);
+    const cFull = makeCtx();
+    AC.drawDiagramBase(cFull, w.styles.parchment, data, pFull.geom, map.world);
+    const cMin = makeCtx();
+    AC.drawDiagramBase(cMin, w.styles.parchment, data, pFull.geom, map.world, {
+      displayOpts: { ornaments: false, networks: false, titles: false },
+    });
+    assert.ok(cMin.ops < cFull.ops, `${w.id} Canvas2D responds to Display Configurator layer toggles`);
+  }
+  for (const arch of expectedArchetypes) {
+    assert.equal(archCounts[arch], 2, `archetype ${arch} ships 2 distinct canonical plates`);
+  }
+
+  // Verify custom diagram style inheritance through compile() and SVG rendering
+  const { dir, write } = fixture(t);
+  const customEngine = path.join(dir, "diag-engine");
+  fs.mkdirSync(path.join(customEngine, "styles"), { recursive: true });
+  fs.writeFileSync(
+    path.join(customEngine, "styles", "40-slate.json"),
+    JSON.stringify({
+      id: "slate",
+      extends: "parchment",
+      diagram: {
+        label: "Slate Folio",
+        palette: { accent: "#225577" },
+        layers: { grid: false },
+      },
+    }),
+  );
+  const inherited = compile({ ids: ["ulysses-matrix"], engine: customEngine }).worlds[0];
+  assert.equal(inherited.styles.slate.diagram, true);
+  assert.equal(inherited.styles.slate.label, "Slate Folio");
+  assert.equal(inherited.styles.slate.accent, "#225577");
+  assert.equal(inherited.styles.slate.layers.grid, false);
+  assert.equal(inherited.styles.slate.layers.nodes, true);
+  const pSlate = map.plate({ ...inherited, assets: model.shared }, "slate");
+  assert.doesNotMatch(pSlate.ground, /[a-z-]+="(?:NaN|undefined|Infinity|null)"/i, "inherited diagram style renders clean SVG");
+
+  // Verify lazy site build, thumbnails < 14 KB, manifest metadata, and shelfCounts preservation with diagram sheets
+  const siteModel = library({
+    ids: ["ulysses", "ulysses-timeline", "ulysses-matrix", "malazan", "malazan-cosmology", "malazan-chain-flow"],
+    reliefTier: "none",
+  });
+  const siteDir = path.join(dir, "diagram-site");
+  buildSite(siteModel, siteDir, { vectorOnly: true });
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "data", "manifest.json"), "utf8"));
+  assert.equal(manifest.styles.diagram.parchment.label, "Folio");
+  assert.equal(manifest.styles.diagram.relief.label, "Obsidian");
+  assert.equal(manifest.styles.diagram.ink.label, "Ink");
+  assert.deepEqual(manifest.shelfCounts.Ulysses, { overview: 1, part: 5 }, "diagram sheets do not distort shelfCounts");
+  const malCos = manifest.worlds.find((w) => w.id === "malazan-cosmology");
+  assert.equal(malCos.chart, "diagram");
+  assert.equal(malCos.archetype, "cosmology");
+  assert.equal(malCos.preferDark, true);
+  for (const id of ["ulysses-matrix", "malazan-cosmology", "malazan-chain-flow"]) {
+    const thumb = fs.readFileSync(path.join(siteDir, "thumbs", id + ".svg"), "utf8");
+    assert.match(thumb, /<svg/);
+    assert.ok(thumb.length < 14000, `${id} thumbnail stays under 14 KB`);
+  }
+
+  // Validation rejects unknown diagram archetype and terrain on diagram charts
+  const badArchPath = write(
+    {
+      version: 1,
+      id: "bad-diag",
+      name: "Bad Diagram",
+      geography: { chart: "diagram", archetype: "nonexistent", spec: {} },
+    },
+    "bad-diag.json",
+  );
+  assert.throws(() => compile({ spec: badArchPath }), /invalid diagram archetype/);
+
+  const badLandPath = write(
+    {
+      version: 1,
+      id: "bad-diag-land",
+      name: "Bad Diagram Terrain",
+      geography: { chart: "diagram", archetype: "matrix", spec: {} },
+      land: { coast: [[[0, 0], [100, 0], [50, 100]]] },
+    },
+    "bad-diag-land.json",
+  );
+  assert.throws(() => compile({ spec: badLandPath }), /terrain cannot appear on a diagram chart/);
+});

@@ -1,7 +1,33 @@
 const AtlasOrnament = ((base) => {
   const { circle, group, move, path, rect, repeat, round, text } = base;
 
-  function compass(c, [cx, cy]) {
+  function isPolar(geo) {
+    return Boolean(geo && geo.polar === true);
+  }
+
+  // Cartographically honest Polar Azimuthal Graticule Index Rosette (no misleading upward "N" arrow!).
+  function polarRosette(c, [cx, cy]) {
+    const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="2.8" stroke-opacity=".84"`;
+    const spokes = repeat(8, (i) =>
+      path(
+        `M0,-22V-5`,
+        `transform="rotate(${i * 45})" stroke="${c.pen}" stroke-width="${i % 2 === 0 ? ".95" : ".55"}" opacity="${i % 2 === 0 ? ".85" : ".55"}"`,
+      ),
+    );
+    return group(
+      move(cx, cy),
+      circle(0, 0, 26, `fill="${c.paper}" fill-opacity=".88" stroke="${c.pen}" stroke-width="1.15"`) +
+        circle(0, 0, 22, `fill="none" stroke="${c.trim}" stroke-width=".6" opacity=".75"`) +
+        circle(0, 0, 13, `fill="none" stroke="${c.pen}" stroke-width=".55" stroke-dasharray="2.5 2.5" opacity=".6"`) +
+        spokes +
+        circle(0, 0, 5, `fill="${c.paper}" stroke="${c.pen}" stroke-width=".9"`) +
+        circle(0, 0, 2.2, `fill="${c.trim}"`) +
+        text("POLAR INDEX", 0, 38, 8.2, `fill="${c.trim}" letter-spacing="1.4" ${halo}`),
+    );
+  }
+
+  function compass(c, [cx, cy], geo = null) {
+    if (isPolar(geo)) return polarRosette(c, [cx, cy]);
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3" stroke-opacity=".8"`;
     const star = repeat(16, (i) => {
       const n = i % 4 === 0 ? 58 : i % 2 === 0 ? 40 : 25,
@@ -73,9 +99,11 @@ const AtlasOrnament = ((base) => {
     const maxFit = Math.floor((boxW - 28) / Math.max(1, name.length * (c.modern ? 0.65 : 0.55)));
     const titleSize = Math.max(9, Math.min(rawSize, maxFit));
     const halfW = round(boxW / 2);
-    const topY = hasThe ? -44 : -26;
-    const boxH = hasThe ? 174 : 156;
-    return { name, hasThe, titleSize, boxW, halfW, topY, boxH };
+    const titleY = 21;
+    const theY = round(Math.max(-24, Math.min(-4, titleY - titleSize * 0.85 - 9)));
+    const topY = hasThe ? Math.min(-26, Math.floor(theY - 21)) : -26;
+    const boxH = 130 - topY;
+    return { name, hasThe, titleSize, titleY, theY, boxW, halfW, topY, boxH };
   }
 
   function neatline(c) {
@@ -152,7 +180,7 @@ const AtlasOrnament = ((base) => {
       circle(midDot.cx, midDot.cy, midDot.r, `fill="${midDot.fill}"`) +
       circle(leftDot.cx, leftDot.cy, leftDot.r) +
       circle(rightDot.cx, rightDot.cy, rightDot.r);
-    const { name, hasThe, titleSize, boxW, halfW, topY, boxH } = cartoucheMetrics(c, data);
+    const { name, hasThe, titleSize, titleY, theY, boxW, halfW, topY, boxH } = cartoucheMetrics(c, data);
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="3.5" stroke-opacity=".88"`;
 
     let block = "";
@@ -164,18 +192,20 @@ const AtlasOrnament = ((base) => {
       block = group(
         move(...xy),
         plaque +
-          (hasThe ? text("T H E", 0, -21, 12.5, `fill="${c.trim}" letter-spacing="2.5" ${halo}`) : "") +
-          text(c.modern ? name.toUpperCase() : name, 0, 21, titleSize, halo) +
+          (hasThe ? text("T H E", 0, theY, 12.5, `fill="${c.trim}" letter-spacing="2.5" ${halo}`) : "") +
+          text(c.modern ? name.toUpperCase() : name, 0, titleY, titleSize, halo) +
           group(move(0, 43), ornament) +
           text(data.title.toUpperCase(), 0, 72, 11.2, `letter-spacing="2.1" ${halo}`) +
           (data.author ? text(data.author, 0, 93, 15, `font-style="italic" ${halo}`) : "") +
           group(move(0, 108), scaleBar(c, data.geography)),
       );
     }
-    return (c.layers.compass && rose ? compass(c, rose) : "") + block + (c.layers.frame ? neatline(c) : "");
+    return (c.layers.compass && rose ? compass(c, rose, data.geography) : "") + block + (c.layers.frame ? neatline(c) : "");
   }
 
   cartouche.compass = compass;
+  cartouche.polarRosette = polarRosette;
+  cartouche.isPolar = isPolar;
   cartouche.neatline = neatline;
   cartouche.scaleBar = scaleBar;
   cartouche.scaleNote = scaleNote;

@@ -19,53 +19,52 @@
     <div class="library-brand">
       <svg aria-hidden="true"><use href="#compass"/></svg>
       <span id="libraryTitle"></span>
+      <span class="kicker"></span>
     </div>
     <span id="total"></span>
     <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache all worlds for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
-    <button id="searchAll" class="pill-btn" type="button"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
+    <button id="searchAll" class="pill-btn" type="button" title="Search all worlds, travelers, books and places (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
+    <button id="heroSearch" hidden type="button" aria-hidden="true"></button>
   </div>
   <div class="library-body">
     <div class="hero">
-      <div class="hero-copy">
-        <div class="kicker"></div>
-        <div class="catalog-title">
+      <div class="hero-top">
+        <div class="hero-title-group">
           <h1>Atlas catalogue</h1>
-          <div class="companions">
-            <button id="openStudies" type="button" hidden>Visual studies <span>8 essays →</span></button>
-            <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
-          </div>
+          <p class="spoilers">Contains spoilers for entire works and series.</p>
         </div>
-        <p class="spoilers">Contains spoilers for entire works and series.</p>
+        <div class="companions">
+          <button id="openStudies" type="button" hidden>Visual studies <span>8 essays →</span></button>
+          <button id="openBible" type="button" hidden><svg aria-hidden="true"><use href="#book"/></svg>Douay-Rheims Bible <span>73 books →</span></button>
+        </div>
       </div>
-      <div class="hero-tools">
-        <div class="hero-search-row">
-          <div class="catalog-filter-wrap">
-            <svg><use href="#search"/></svg>
-            <input id="catalogFilter" type="search" placeholder="Filter worlds, authors, regions…" aria-label="Filter worlds in catalogue">
-          </div>
-          <button id="heroSearch" class="hero-search" type="button" title="Search across all travelers, books and places">
-            <span>All journeys</span>
-            <kbd>Ctrl K</kbd>
-          </button>
+      <div class="hero-bar">
+        <div class="catalog-filter-wrap">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input id="catalogFilter" type="search" placeholder="Filter worlds, authors, regions…" aria-label="Filter worlds in catalogue">
         </div>
-        <div class="catalog-controls">
-          <div id="categories" aria-label="Filter collection">
-            <button aria-pressed="true">All worlds</button>
+        <div class="hero-bar-right">
+          <select id="catalogSort" class="catalog-sort" aria-label="Sort catalogue">
+            <option value="curated">Curated</option>
+            <option value="title">Title A–Z</option>
+            <option value="author">Author</option>
+            <option value="volumes">Most titles or parts</option>
+            <option value="entries">Most entries</option>
+          </select>
+          <div id="viewMode" class="view-toggle" role="group" aria-label="Catalogue layout">
+            <button data-mode="index" aria-pressed="true" title="Scalable index with live plate preview">Index</button>
+            <button data-mode="plates" aria-pressed="false" title="Compact visual plate grid">Plates</button>
           </div>
-          <div class="catalog-right">
-            <div id="chartFilters" class="chart-filters" aria-label="Filter by chart type" hidden></div>
-            <select id="catalogSort" class="catalog-sort" aria-label="Sort catalogue">
-              <option value="curated">Curated</option>
-              <option value="title">Title A–Z</option>
-              <option value="author">Author</option>
-              <option value="volumes">Most titles or parts</option>
-              <option value="entries">Most entries</option>
-            </select>
-            <div id="viewMode" class="view-toggle" role="group" aria-label="Catalogue layout">
-              <button data-mode="index" aria-pressed="true" title="Scalable index with live plate preview">Index</button>
-              <button data-mode="plates" aria-pressed="false" title="Compact visual plate grid">Plates</button>
-            </div>
-          </div>
+        </div>
+      </div>
+      <div class="catalog-controls">
+        <div id="categories" aria-label="Filter collection">
+          <button type="button" data-cat="" aria-pressed="true">All</button>
+        </div>
+        <div id="chartFilters" class="chart-filters" aria-label="Filter by chart type" hidden></div>
+        <div id="catalogStatus" class="catalog-status" hidden>
+          <span id="catalogMatchCount"></span>
+          <button id="catalogReset" class="catalog-reset" type="button">Reset</button>
         </div>
       </div>
     </div>
@@ -74,7 +73,7 @@
       <aside id="spotlight" class="spotlight" aria-label="Selected atlas preview">
         <div class="spot-plate">
           <img id="spotThumb" class="spot-thumb" alt="" hidden>
-          <canvas id="spotCanvas" width="640" height="360"></canvas>
+          <canvas id="spotCanvas" width="640" height="320"></canvas>
           <div id="spotStyles" class="spot-styles" role="group" aria-label="Preview map style"></div>
         </div>
         <div class="spot-body">
@@ -88,7 +87,7 @@
           <div id="spotSeries" class="spot-series"></div>
           <div id="spotStats" class="spot-stats"></div>
           <button id="spotOpen" class="spot-open" type="button">
-            <span>Open atlas</span>
+            <span id="spotOpenLabel">Open atlas</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -118,7 +117,7 @@
       </button>
       <div id="regionsMenu" class="popover regions-popover" hidden role="dialog" aria-label="Regions">
         <div class="pop-head">
-          <h4>Regions <span id="regionsCount" class="pop-count"></span></h4>
+          <h4><span id="regionsHeading">Regions</span> <span id="regionsCount" class="pop-count"></span></h4>
           <button id="regionsAll" class="quiet" type="button">All regions</button>
         </div>
         <div id="regionFilterWrap" class="filter-wrap pop-filter" hidden>
@@ -194,15 +193,13 @@
       <div class="drawer-scroll">
         <section id="mapSwitch" class="drawer-sec" hidden aria-label="Atlas sheets">
           <div class="sec-head">
-            <h2>Atlas sheet</h2>
-            <span id="mapCount" class="muted-meta"></span>
+            <h2>Sheets <span id="mapCount" class="sec-count"></span></h2>
           </div>
           <div id="mapTabs" class="seg-tabs" role="tablist"></div>
         </section>
         <section id="seriesSwitch" class="drawer-sec" hidden aria-label="Series">
           <div class="sec-head">
-            <h2>Series</h2>
-            <span id="seriesMeta" class="muted-meta"></span>
+            <h2>Series <span id="seriesMeta" class="sec-count"></span></h2>
           </div>
           <div id="seriesTabs" class="series-pills" role="tablist"></div>
         </section>
@@ -210,7 +207,7 @@
           <button id="allLevelsBtn" class="levels-quick-pill" type="button" aria-pressed="false">
             <span class="levels-pill-dot" aria-hidden="true"></span>
             <span id="allLevelsLabel">All levels</span>
-            <small>All levels</small>
+            <small id="allLevelsState">Off</small>
           </button>
         </section>
         <details id="diagramIndex" hidden>
@@ -251,15 +248,15 @@
           <div id="picker" hidden>
             <div id="activeTray" hidden>
               <div class="sec-head">
-                <h2>Active routes <span id="activeCount" class="sec-count"></span></h2>
-                <button id="clearRoutes" class="quiet" type="button">Clear routes</button>
+                <h2><span id="activeHeading">Active routes</span> <span id="activeCount" class="sec-count"></span></h2>
+                <button id="clearRoutes" class="quiet" type="button">Clear</button>
               </div>
               <div id="routeChips"></div>
             </div>
 
             <div class="roster-box">
               <div class="sec-head">
-                <label for="rosterFilter">Travelers &amp; groups</label>
+                <label id="rosterLabel" for="rosterFilter">Travelers &amp; groups</label>
                 <span id="rosterCount" class="muted-meta"></span>
               </div>
               <div class="types" id="types">

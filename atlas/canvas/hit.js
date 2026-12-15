@@ -13,8 +13,10 @@
     drawElevationBase,
     drawGenealogyBase,
     drawTimelineBase,
+    drawDiagramBase,
     drawGenealogyHover,
     drawTimelineHover,
+    drawDiagramHover,
     drawLabelsLayer,
     drawJourneysLayer,
     drawSettlementMarker,
@@ -23,15 +25,17 @@
 
   function renderBasePlate(canvas, data, styleId, reliefImg, opts = {}) {
     const c = data.styles[styleId];
-    const chart = c.genealogy
-      ? "genealogy"
-      : c.timeline
-        ? "timeline"
-        : c.elevation
-          ? "elevation"
-          : c.star
-            ? "stars"
-            : data.geography?.chart || "land";
+    const chart = c.diagram
+      ? "diagram"
+      : c.genealogy
+        ? "genealogy"
+        : c.timeline
+          ? "timeline"
+          : c.elevation
+            ? "elevation"
+            : c.star
+              ? "stars"
+              : data.geography?.chart || "land";
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
     const geom = map.prepareWorld(data, chart, { maxLod: targetLod });
@@ -55,6 +59,7 @@
     else if (chart === "elevation") drawElevationBase(ctx, c, data, geom, view, drawOpts);
     else if (chart === "genealogy" && drawGenealogyBase) drawGenealogyBase(ctx, c, data, geom, view, drawOpts);
     else if (chart === "timeline" && drawTimelineBase) drawTimelineBase(ctx, c, data, geom, view, drawOpts);
+    else if (chart === "diagram" && drawDiagramBase) drawDiagramBase(ctx, c, data, geom, view, drawOpts);
     else drawLandBase(ctx, c, data, geom, view, reliefImg, drawOpts);
     ctx.restore();
   }
@@ -68,7 +73,7 @@
       skipOrnaments: true,
     });
     const c = data.styles[styleId];
-    const chart = c.genealogy ? "genealogy" : c.timeline ? "timeline" : c.elevation ? "elevation" : c.star ? "stars" : data.geography?.chart || "land";
+    const chart = c.diagram ? "diagram" : c.genealogy ? "genealogy" : c.timeline ? "timeline" : c.elevation ? "elevation" : c.star ? "stars" : data.geography?.chart || "land";
     const geom = map.prepareWorld(data, chart, { maxLod: 0 });
     const box = cropBox || data.preview || world;
     const ctx = canvas.getContext("2d");
@@ -78,7 +83,12 @@
     const scale = Math.min(1, 0.85 * (box[2] / 720));
     const clampedScale = Math.max(0.45, Math.min(0.95, scale));
     const survey = !!data.geography?.survey;
-    const laid = labelsMod.layout(c, data.places, box, clampedScale, { survey, diagramStops: geom?.diagramStops });
+    const laid = labelsMod.layout(c, data.places, box, clampedScale, {
+      survey,
+      lanes: geom?.laneGeoms,
+      lines: geom?.lineGeoms,
+      diagramStops: geom?.diagramStops,
+    });
     drawLabelsLayer(
       ctx,
       c,
@@ -151,6 +161,8 @@
       drawGenealogyHover(ctx, c, hit, unit, opts);
     } else if ((hit?.kind === "tevent" || hit?.kind === "tlink" || hit?.kind === "tspan" || hit?.kind === "tribbon") && drawTimelineHover) {
       drawTimelineHover(ctx, c, hit, unit, opts);
+    } else if (hit?.kind === "ditem" && drawDiagramHover) {
+      drawDiagramHover(ctx, c, hit, unit, opts);
     } else if (hit?.kind === "stop") {
       const b = hit.badge;
       ctx.lineJoin = "round";
@@ -200,7 +212,19 @@
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.scale(labelScale, labelScale);
-      if (c.layers.markers) drawSettlementMarker(ctx, c, s.fort, true, isSurvey, s.kind);
+      if (c.layers.markers) {
+        if (!s.suppressMarker) {
+          drawSettlementMarker(ctx, c, s.fort, true, isSurvey, s.kind);
+        } else {
+          ctx.strokeStyle = c.trim;
+          ctx.lineWidth = 1.4;
+          ctx.globalAlpha = 0.88;
+          ctx.beginPath();
+          ctx.arc(0, 0, ((s.bodyR || 10) + 4.5) / Math.max(0.25, labelScale), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
       if (s.label) {
         ctx.textBaseline = "alphabetic";
         ctx.lineJoin = "round";
@@ -209,7 +233,7 @@
         ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
         ctx.strokeStyle = c.paper;
-        ctx.lineWidth = c.elevation ? 4.8 : 3.0;
+        ctx.lineWidth = c.elevation ? 3.6 : 3.0;
         ctx.globalAlpha = 0.96;
         ctx.strokeText(s.name, s.label.ox, s.label.oy);
         ctx.globalAlpha = 1;
@@ -420,6 +444,20 @@
             }
           }
         }
+      } else if (diagramGeom._chart === "diagram" && Array.isArray(diagramGeom.hits)) {
+        const pad = Math.max(2.5 / scale, 1.5);
+        for (let i = diagramGeom.hits.length - 1; i >= 0; i--) {
+          const h = diagramGeom.hits[i];
+          if (h.shape === "circle") {
+            const dx = wx - h.cx, dy = wy - h.cy;
+            const rr = h.r + pad;
+            if (dx * dx + dy * dy <= rr * rr) return { kind: "ditem", item: h, geom: diagramGeom };
+          } else {
+            if (wx >= h.x - pad && wx <= h.x + h.w + pad && wy >= h.y - pad && wy <= h.y + h.h + pad) {
+              return { kind: "ditem", item: h, geom: diagramGeom };
+            }
+          }
+        }
       }
     }
 
@@ -461,15 +499,17 @@
   async function exportTiledPNG(data, styleId, opts = {}) {
     const c = data.styles[styleId];
     if (!c) throw new Error(`Unknown style ${styleId}`);
-    const chart = c.genealogy
-      ? "genealogy"
-      : c.timeline
-        ? "timeline"
-        : c.elevation
-          ? "elevation"
-          : c.star
-            ? "stars"
-            : data.geography?.chart || "land";
+    const chart = c.diagram
+      ? "diagram"
+      : c.genealogy
+        ? "genealogy"
+        : c.timeline
+          ? "timeline"
+          : c.elevation
+            ? "elevation"
+            : c.star
+              ? "stars"
+              : data.geography?.chart || "land";
     const box = opts.box || world;
     const bw = Math.max(1, box[2]);
     const bh = Math.max(1, box[3]);
@@ -539,6 +579,7 @@
         else if (chart === "elevation") drawElevationBase(ctx, c, data, geom, stripeView, drawOpts);
         else if (chart === "genealogy" && drawGenealogyBase) drawGenealogyBase(ctx, c, data, geom, stripeView, drawOpts);
         else if (chart === "timeline" && drawTimelineBase) drawTimelineBase(ctx, c, data, geom, stripeView, drawOpts);
+        else if (chart === "diagram" && drawDiagramBase) drawDiagramBase(ctx, c, data, geom, stripeView, drawOpts);
         else drawLandBase(ctx, c, data, geom, stripeView, opts.reliefImg || null, drawOpts);
         ctx.restore();
       }

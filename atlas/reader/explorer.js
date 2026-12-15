@@ -5,6 +5,11 @@
   function styleSwatch(c) {
     if (c.star) return c.sky;
     if (c.ink) return "#ffffff";
+    if (c.diagram) {
+      return c.dark
+        ? `linear-gradient(135deg,${c.paper} 0%,${c.panelAlt} 55%,${c.trim} 100%)`
+        : `linear-gradient(135deg,${c.paper} 0%,${c.panelAlt} 60%,${c.accent} 100%)`;
+    }
     if (c.genealogy) {
       return c.dark
         ? `linear-gradient(135deg,${c.paper} 0%,${c.card} 55%,${c.trim} 100%)`
@@ -69,37 +74,43 @@
     const survey = !!MR.data.geography?.survey;
     const orbital = !!c.star && !!(MR.data.geography?.orbits && MR.data.geography.orbits.length);
 
-    $("key").querySelector(".keep").textContent = c.genealogy
-      ? "∞"
-      : c.timeline
-        ? "✶"
-        : c.elevation
-          ? "◈"
-          : c.star || c.modern || survey
-            ? "◉"
-            : "♜";
-    $("major").textContent = c.genealogy
-      ? "Major figure · ✶ god · ⊕ fusion · ◎ clone · ∞ paradox"
-      : c.timeline
-        ? "Major event · ✶ apocalypse · ◈ divergence / jump"
-        : c.elevation
-          ? "Major tier or hub"
-          : c.star
-            ? "Charted body or system"
-            : survey
-              ? "Major civic landmark"
-              : "Major stronghold";
-    $("minor").textContent = c.genealogy
-      ? "Edges: = union · ? secret · ≡ identity · ↻ reincarnation · ⑂ world split"
-      : c.timeline
-        ? "Arcs: ↻ time jump · ∞ loop · ⑂ world hop · ↺ retrograde · // scale break"
-        : c.elevation
-          ? "Chamber, dock or station"
-          : c.star
-            ? "Inferred placement"
-            : survey
-              ? "Address or local site"
-              : "Settlement or landmark";
+    $("key").querySelector(".keep").textContent = c.diagram
+      ? "❖"
+      : c.genealogy
+        ? "∞"
+        : c.timeline
+          ? "✶"
+          : c.elevation
+            ? "◈"
+            : c.star || c.modern || survey
+              ? "◉"
+              : "♜";
+    $("major").textContent = c.diagram
+      ? "Interactive plate element — hover or click to inspect notes"
+      : c.genealogy
+        ? "Major figure · ✶ god · ⊕ fusion · ◎ clone · ∞ paradox"
+        : c.timeline
+          ? "Major event · ✶ apocalypse · ◈ divergence / jump"
+          : c.elevation
+            ? "Major tier or hub"
+            : c.star
+              ? "Charted body or system"
+              : survey
+                ? "Major civic landmark"
+                : "Major stronghold";
+    $("minor").textContent = c.diagram
+      ? "Use Display controls to toggle bands, vectors, labels & legend"
+      : c.genealogy
+        ? "Edges: = union · ? secret · ≡ identity · ↻ reincarnation · ⑂ world split"
+        : c.timeline
+          ? "Arcs: ↻ time jump · ∞ loop · ⑂ world hop · ↺ retrograde · // scale break"
+          : c.elevation
+            ? "Chamber, dock or station"
+            : c.star
+              ? "Inferred placement"
+              : survey
+                ? "Address or local site"
+                : "Settlement or landmark";
 
     const keyLand = $("keyLandPath");
     const keyArc = $("keyArcPath");
@@ -107,7 +118,10 @@
       for (const row of $("journeyKey").children) {
         row.hidden = !!(c.timeline || c.genealogy) && !row.contains(keyLand);
       }
-      if (c.genealogy) {
+      if (c.diagram) {
+        keyLand.textContent = "Primary structural trace or sequence";
+        keyArc.textContent = "Secondary vector, cross-reference or arc";
+      } else if (c.genealogy) {
         keyLand.textContent = "Highlighted relationships · badges give tour order";
         keyArc.textContent = "Curved bloodline, fusion or temporal loop";
       } else if (c.timeline) {
@@ -167,9 +181,55 @@
     $("library").hidden = false;
     MR.dom.header.hidden = MR.dom.main.hidden = true;
     document.title = MR.atlasData.title;
+    MR.updateUrlHash("");
     if (MR.resumeThumbPump) MR.resumeThumbPump();
     if (MR.catalogMode === "index" && MR.spotlightShelf) {
       MR.renderSpotlight(MR.spotlightShelf, MR.spotlightStyle);
+    }
+  }
+
+  function sectionTermsFor(worldObj) {
+    const ch = worldObj?.geography?.chart || "land";
+    if (ch === "stars") return { plural: "Sectors", singular: "sector", all: "All sectors", find: "Find a sector…" };
+    if (ch === "elevation") return { plural: "Tiers", singular: "tier", all: "All tiers", find: "Find a tier…" };
+    if (ch === "genealogy") return { plural: "Zones", singular: "zone", all: "All zones", find: "Find a zone…" };
+    if (ch === "timeline") return { plural: "Eras", singular: "era", all: "All eras", find: "Find an era…" };
+    if (ch === "diagram") return { plural: "Zones", singular: "zone", all: "All zones", find: "Find a zone…" };
+    return { plural: "Regions", singular: "region", all: "All regions", find: "Find a region…" };
+  }
+
+  function syncDrawerCopy() {
+    const ch = MR.data?.geography?.chart || "land";
+    const warning = $("warning");
+    const activeHeading = $("activeHeading");
+    const rosterLabel = $("rosterLabel");
+    const rosterFilter = $("rosterFilter");
+    const rosterEl = $("roster");
+
+    if (ch === "genealogy") {
+      if (warning) warning.textContent = "Select a tour to highlight relationships & loops. This atlas contains spoilers for the entire series.";
+      if (activeHeading) activeHeading.textContent = "Active tours";
+      if (rosterLabel) rosterLabel.textContent = "Chains & loops";
+      if (rosterFilter) rosterFilter.placeholder = "Filter chains & loops…";
+      rosterEl?.setAttribute("aria-label", "Chains and loops");
+    } else if (ch === "timeline") {
+      if (warning) warning.textContent = "Select a title to highlight events & lifelines. This atlas contains spoilers for the entire series.";
+      if (activeHeading) activeHeading.textContent = "Active lifelines";
+      if (rosterLabel) rosterLabel.textContent = "Lifelines";
+      if (rosterFilter) rosterFilter.placeholder = "Filter lifelines…";
+      rosterEl?.setAttribute("aria-label", "Lifelines");
+    } else if (ch === "diagram") {
+      if (warning) warning.textContent = "Hover or click any diagram element to inspect canonical notes. Contains spoilers for the entire work.";
+      if (activeHeading) activeHeading.textContent = "Active overlays";
+      if (rosterLabel) rosterLabel.textContent = "Threads";
+      if (rosterFilter) rosterFilter.placeholder = "Filter threads…";
+      rosterEl?.setAttribute("aria-label", "Threads");
+    } else {
+      if (warning) warning.textContent = "Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.";
+      if (activeHeading) activeHeading.textContent = "Active routes";
+      if (rosterLabel) rosterLabel.textContent = "Travelers & groups";
+      if (rosterFilter) rosterFilter.placeholder = "Filter by name…";
+      rosterEl?.setAttribute("aria-label", "Travelers and groups");
     }
   }
 
@@ -182,13 +242,13 @@
     sec.hidden = !hasLevels;
     if (!hasLevels) return;
     const lbl = levelsMeta.label || "All levels";
-    btn.setAttribute("aria-pressed", String(Boolean(MR.displayOpts.allLevels)));
+    const on = Boolean(MR.displayOpts.allLevels);
+    btn.setAttribute("aria-pressed", String(on));
     const lblSpan = $("allLevelsLabel");
     if (lblSpan) lblSpan.textContent = lbl;
-    btn.setAttribute(
-      "aria-label",
-      (MR.displayOpts.allLevels ? "Hide " : "Show ") + lbl,
-    );
+    const stateEl = $("allLevelsState");
+    if (stateEl) stateEl.textContent = on ? "On" : "Off";
+    btn.setAttribute("aria-label", (on ? "Hide " : "Show ") + lbl);
   }
 
   function selectWorld(item) {
@@ -201,6 +261,7 @@
     }
 
     const prevId = MR.data?.id;
+    const prevTitle = MR.data?.title;
     const nextHasRelief = Boolean(item.relief || item._reliefUrl);
     if (!nextHasRelief || (MR.activeRelief.worldId && MR.activeRelief.worldId !== item.id)) {
       MR.releaseActiveRelief();
@@ -220,15 +281,18 @@
     MR.lastTooltipKey = "";
     MR.expandedGroup = null;
 
-    // Reset display options cleanly on world switch and initialize allLevels from geography metadata
+    // Preserve user Display settings across companion sheets of the same work;
+    // reset standard display options only when switching to a different work/collection.
+    if (prevTitle !== item.title || MR.dom.main.hidden) {
+      Object.assign(MR.displayOpts, MR.DEFAULT_DISPLAY);
+    }
     if (prevId !== item.id || MR.dom.main.hidden) {
-      Object.assign(MR.displayOpts, MR.DEFAULT_DISPLAY, {
-        allLevels: Boolean(item.geography?.allLevels),
-      });
+      MR.displayOpts.allLevels = Boolean(item.geography?.allLevels);
     }
 
     $("library").hidden = true;
     MR.dom.header.hidden = MR.dom.main.hidden = false;
+    MR.updateUrlHash(item.id);
     MR.updateViewMetrics();
 
     $("realm").textContent = MR.data.name;
@@ -236,16 +300,21 @@
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
     $("stage").classList.toggle("genealogy", MR.data.geography.chart === "genealogy");
     $("stage").classList.toggle("timeline", MR.data.geography.chart === "timeline");
+    $("stage").classList.toggle("diagram", MR.data.geography.chart === "diagram");
     document.title = MR.data.name + " · " + MR.atlasData.title;
     document.querySelector(".series").textContent = MR.data.title;
     $("geoNote").textContent = MR.data.geography.note || "";
     $("geoNote").hidden = !MR.data.geography.note;
-    MR.renderDiagramIndex();
     $("geoLinks").innerHTML = (MR.data.geography.sources || []).map(link).join("");
     $("geographyNotes").hidden = !MR.data.geography.note && !MR.data.geography.chronology && !(MR.data.geography.sources || []).length;
 
     const styles = map.stylesFor(MR.data);
-    if (MR.style === undefined || !Object.hasOwn(styles, MR.style)) MR.style = Object.keys(styles)[0];
+    if (MR.data.geography?.chart === "diagram" && prevId !== item.id) {
+      MR.style = MR.data.geography.preferDark && Object.hasOwn(styles, "relief") ? "relief" : Object.keys(styles)[0];
+    } else if (MR.style === undefined || !Object.hasOwn(styles, MR.style)) {
+      MR.style = Object.keys(styles)[0];
+    }
+    MR.renderDiagramIndex();
     $("styles").replaceChildren();
     for (const [id, label] of Object.entries(styles)) {
       const button = document.createElement("button");
@@ -260,6 +329,7 @@
     MR.activeRegion = "";
     MR.regionQuery = "";
     if ($("regionFilter")) $("regionFilter").value = "";
+    syncDrawerCopy();
     syncRegionsButton();
     renderRegionsMenu();
     syncLevelsQuickPill();
@@ -282,10 +352,13 @@
   function syncRegionsButton() {
     const btn = $("regionsBtn");
     if (!btn) return;
+    const terms = sectionTermsFor(MR.data);
     btn.classList.toggle("is-active", !!MR.activeRegion);
-    $("regionsLabel").textContent = MR.activeRegion || "Regions";
+    $("regionsLabel").textContent = MR.activeRegion || terms.plural;
     $("regionsDot").hidden = !MR.activeRegion;
-    const label = MR.activeRegion ? "Region: " + MR.activeRegion + " (click to change)" : "Jump to region";
+    const label = MR.activeRegion
+      ? `${terms.singular[0].toUpperCase() + terms.singular.slice(1)}: ${MR.activeRegion} (click to change)`
+      : `Jump to ${terms.singular}`;
     btn.title = label;
     btn.setAttribute("aria-label", label);
   }
@@ -294,12 +367,21 @@
     const areas = Object.keys(MR.data?.places?.regions || {}).sort();
     $("regions").hidden = !areas.length;
     if (!areas.length) return;
+    const terms = sectionTermsFor(MR.data);
+    const headEl = $("regionsHeading");
+    if (headEl) headEl.textContent = terms.plural;
+    $("regionsMenu").setAttribute("aria-label", terms.plural);
+    $("regionsList").setAttribute("aria-label", terms.plural);
+    if ($("regionFilter")) {
+      $("regionFilter").placeholder = terms.find;
+      $("regionFilter").setAttribute("aria-label", `Filter ${terms.plural.toLowerCase()}`);
+    }
     $("regionsCount").textContent = String(areas.length);
     $("regionsMenu").classList.toggle("wide", areas.length > 10);
     $("regionFilterWrap").hidden = areas.length <= 8;
     const allBtn = $("regionsAll");
     allBtn.setAttribute("aria-pressed", String(!MR.activeRegion));
-    allBtn.textContent = MR.activeRegion ? "Reset · All" : "All regions";
+    allBtn.textContent = MR.activeRegion ? `Reset · ${terms.all}` : terms.all;
 
     const q = fold(MR.regionQuery);
     const filtered = q ? areas.filter((name) => fold(name).includes(q)) : areas;
@@ -313,7 +395,7 @@
             <span>${esc(name)}</span>${sel ? '<svg aria-hidden="true"><use href="#check"/></svg>' : ""}
           </button>`;
         })
-        .join("") || '<div class="roster-empty">No matching regions.</div>';
+        .join("") || `<div class="roster-empty">No matching ${esc(terms.plural.toLowerCase())}.</div>`;
   }
 
   function setRegion(name, { fitView = true, close = true } = {}) {
@@ -341,7 +423,7 @@
     }
     MR.cycles = MR.activeSeries ? MR.data.books.filter((b) => b.series === MR.activeSeries) : [];
     $("travel").hidden = $("journeyKey").hidden = !MR.cycles.length;
-    $("journeyNotes").hidden = !MR.cycles.length || ["timeline", "genealogy"].includes(MR.data.geography.chart);
+    $("journeyNotes").hidden = !MR.cycles.length || ["timeline", "genealogy", "diagram"].includes(MR.data.geography.chart);
     MR.bookQuery = "";
     if ($("bookFilter")) $("bookFilter").value = "";
     MR.booksCollapsed = false;
@@ -375,7 +457,7 @@
     seriesTabs.replaceChildren();
     $("seriesSwitch").hidden = seriesList.length < 2;
     if (seriesList.length >= 2) {
-      $("seriesMeta").textContent = count(seriesList.length, "cycle");
+      $("seriesMeta").textContent = String(seriesList.length);
       for (const s of seriesList) {
         const n = item.books.filter((b) => b.series === s).length;
         const btn = document.createElement("button");
@@ -426,7 +508,7 @@
     mapTabs.replaceChildren();
     $("mapSwitch").hidden = MR.shelfItems.length < 2;
     if (MR.shelfItems.length >= 2) {
-      $("mapCount").textContent = count(MR.shelfItems.length, "sheet");
+      $("mapCount").textContent = String(MR.shelfItems.length);
       for (const w of MR.shelfItems) {
         const ck = MR.chartKeyFor(w);
         const sel = w.id === target.id;
@@ -454,15 +536,48 @@
     if (!worldObj || !c) return [];
     const geo = worldObj.geography || {};
     const places = worldObj.places || {};
-    const chart = c.genealogy
-      ? "genealogy"
-      : c.timeline
-        ? "timeline"
-        : c.elevation
-          ? "elevation"
-          : c.star
-            ? "stars"
-            : "land";
+    const chart = c.diagram
+      ? "diagram"
+      : c.genealogy
+        ? "genealogy"
+        : c.timeline
+          ? "timeline"
+          : c.elevation
+            ? "elevation"
+            : c.star
+              ? "stars"
+              : "land";
+    if (chart === "diagram") {
+      const sections = [
+        {
+          title: "Labels",
+          items: [
+            { key: "settlements", label: "Element labels & values" },
+            { key: "titles", label: "Titles & scholarly notes" },
+          ],
+        },
+        {
+          title: "Layers",
+          items: [
+            { key: "terrain", label: "Drafting grid & texture" },
+            { key: "networks", label: "Vectors, links & flows" },
+            { key: "boundaries", label: "Zones, rings & bands" },
+            { key: "ornaments", label: "Frame, colophon & legend" },
+          ],
+        },
+      ];
+      if ((worldObj.books || []).length > 0 && MR.routes.length > 0) {
+        sections.push({
+          title: "Active traces",
+          items: [
+            { key: "routes", label: "Overlay traces" },
+            { key: "chevrons", label: "Direction arrows", subOf: "routes" },
+            { key: "badges", label: "Stop badges", subOf: "routes" },
+          ],
+        });
+      }
+      return sections;
+    }
     const survey = chart === "land" && !!geo.survey;
     const orbital = chart === "stars" && !!(geo.orbits && geo.orbits.length);
     const relief = chart === "land" && !!c.usesRelief;
@@ -666,10 +781,18 @@
       });
     }
 
+    if (chart === "timeline" && (worldObj.books || []).length > 1) {
+      carto.push({
+        key: "focusActiveBooks",
+        label: "Dim unselected events",
+        subtitle: "Highlight the selection. All events stay visible.",
+      });
+    }
+
     const sections = [];
-    if (typo.length) sections.push({ title: "Typography", items: typo });
-    if (carto.length) sections.push({ title: "Cartography", items: carto });
-    if (hasBooks) {
+    if (typo.length) sections.push({ title: "Labels", items: typo });
+    if (carto.length) sections.push({ title: "Layers", items: carto });
+    if (hasBooks && MR.routes.length > 0) {
       const journeyItems = [
         {
           key: "routes",
@@ -693,16 +816,8 @@
       if (chart === "timeline" || chart === "genealogy") {
         journeyItems.splice(1, 3, { key: "badges", label: "Tour badges", subOf: "routes" });
       }
-      if (chart === "timeline" && (worldObj.books || []).length > 1) {
-        journeyItems.push({
-          key: "focusActiveBooks",
-          label: "Dim unselected events",
-          subtitle: "Highlight the selection. All events stay visible.",
-        });
-      }
       sections.push({
-        title: chart === "genealogy" ? "Lineage traces" : chart === "timeline" ? "Lifelines" : "Journeys",
-        hint: MR.routes.length ? "" : "Choose a volume",
+        title: "Active traces",
         items: journeyItems,
       });
     }
@@ -752,8 +867,8 @@
     if (!MR.data || !MR.style) return;
     const c = MR.data.styles[MR.style];
     const schema = displaySchemaFor(MR.data, c);
-    const hasBooks = (MR.data.books || []).length > 0;
-    const presets = hasBooks ? MR.DISPLAY_PRESETS : MR.DISPLAY_PRESETS.filter((p) => !p.requiresBooks);
+    const hasActiveRoutes = MR.routes.length > 0;
+    const presets = hasActiveRoutes ? MR.DISPLAY_PRESETS : MR.DISPLAY_PRESETS.filter((p) => !p.requiresBooks);
 
     const presetEl = $("displayPresets");
     if (presetEl) {
@@ -800,7 +915,7 @@
     }
     if (levelsChanged) {
       MR.clearPlateCache();
-    } else if (baseChanged) {
+    } else if (baseChanged || (labelChanged && MR.data?.geography?.chart === "diagram")) {
       MR.plateKey = "";
       MR.sharpBox = null;
     }
@@ -820,6 +935,7 @@
     }
     const allLevelsInp = $("displayGroups")?.querySelector('input[data-disp="allLevels"]');
     if (allLevelsInp) allLevelsInp.checked = Boolean(MR.displayOpts.allLevels);
+    if (changedKeys.includes("focusActiveBooks")) MR.renderBooks?.();
     updateDisplayBadge();
     MR.schedule(true);
   }

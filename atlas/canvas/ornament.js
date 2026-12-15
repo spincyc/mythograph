@@ -2,7 +2,85 @@
 ((AC) => {
   const { ornamentMod, execCommands } = AC;
 
-  function drawCompass(ctx, c, [cx, cy]) {
+  function isPolarGeo(geo) {
+    if (ornamentMod && typeof ornamentMod.isPolar === "function") return ornamentMod.isPolar(geo);
+    return Boolean(geo && geo.polar === true);
+  }
+
+  function drawPolarRosette(ctx, c, [cx, cy]) {
+    const hasLS = "letterSpacing" in ctx;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    ctx.fillStyle = c.paper;
+    ctx.globalAlpha = 0.88;
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = c.pen;
+    ctx.lineWidth = 1.15;
+    ctx.stroke();
+
+    ctx.strokeStyle = c.trim;
+    ctx.lineWidth = 0.6;
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = c.pen;
+    ctx.lineWidth = 0.55;
+    ctx.globalAlpha = 0.6;
+    ctx.setLineDash([2.5, 2.5]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 13, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      ctx.strokeStyle = c.pen;
+      ctx.lineWidth = i % 2 === 0 ? 0.95 : 0.55;
+      ctx.globalAlpha = i % 2 === 0 ? 0.85 : 0.55;
+      ctx.beginPath();
+      ctx.moveTo(Math.sin(ang) * 5, -Math.cos(ang) * 5);
+      ctx.lineTo(Math.sin(ang) * 22, -Math.cos(ang) * 22);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = c.paper;
+    ctx.strokeStyle = c.pen;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = c.trim;
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `700 8.2px ${c.font.face}`;
+    if (hasLS) ctx.letterSpacing = "1.4px";
+    ctx.strokeStyle = c.paper;
+    ctx.lineWidth = 2.8;
+    ctx.globalAlpha = 0.84;
+    ctx.strokeText("POLAR INDEX", 0, 38);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = c.trim;
+    ctx.fillText("POLAR INDEX", 0, 38);
+    if (hasLS) ctx.letterSpacing = "0px";
+    ctx.restore();
+  }
+
+  function drawCompass(ctx, c, [cx, cy], geo = null) {
+    if (isPolarGeo(geo)) return drawPolarRosette(ctx, c, [cx, cy]);
     ctx.save();
     ctx.translate(cx, cy);
     ctx.textAlign = "center";
@@ -170,9 +248,12 @@
             const boxW = Math.min(340, Math.max(264, name.length * rawSize * 0.62 + 54));
             const maxFit = Math.floor((boxW - 28) / Math.max(1, name.length * (c.modern ? 0.65 : 0.55)));
             const titleSize = Math.max(9, Math.min(rawSize, maxFit));
-            return { name, hasThe, titleSize, boxW, halfW: boxW / 2, topY: hasThe ? -44 : -26, boxH: hasThe ? 174 : 156 };
+            const titleY = 21;
+            const theY = Math.max(-24, Math.min(-4, titleY - titleSize * 0.85 - 9));
+            const topY = hasThe ? Math.min(-26, Math.floor(theY - 21)) : -26;
+            return { name, hasThe, titleSize, titleY, theY, boxW, halfW: boxW / 2, topY, boxH: 130 - topY };
           })();
-    const { name, hasThe, titleSize, boxW, halfW, topY, boxH } = m;
+    const { name, hasThe, titleSize, titleY = 21, theY = -21, boxW, halfW, topY, boxH } = m;
     const hasLS = "letterSpacing" in ctx;
 
     ctx.save();
@@ -227,9 +308,9 @@
     };
 
     if (hasThe) {
-      haloText("T H E", 0, -21, `700 12.5px ${c.font.face}`, c.trim, "2.5px");
+      haloText("T H E", 0, theY, `700 12.5px ${c.font.face}`, c.trim, "2.5px");
     }
-    haloText(c.modern ? name.toUpperCase() : name, 0, 21, `700 ${titleSize}px ${c.font.face}`, c.pen, "0px");
+    haloText(c.modern ? name.toUpperCase() : name, 0, titleY, `700 ${titleSize}px ${c.font.face}`, c.pen, "0px");
 
     // Engraved divider scrollwork & end-cap dots matching AtlasOrnament.scrollworkCommands(c)
     ctx.save();

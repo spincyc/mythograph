@@ -152,6 +152,18 @@ const AtlasSymbols = ((base) => {
       waterline: "M-40 -6Q-10 -1 37 -8",
       wake: "M-58 11q7 -4 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0M-34 16q7 -3.5 14 0t14 0t14 0t14 0M-14 21h28",
     },
+    steamer: {
+      smoke: "M-5 -42Q4 -48 16 -46Q28 -49 38 -44M10 -41Q20 -45 31 -41",
+      masts: "M-30 -12V-36M-30 -33L-16 -25M28 -12V-34M28 -30L14 -24M-30 -36L-38 -13",
+      funnels: "M-13 -26L-10 -41H-3L-5 -26ZM3 -26L6 -40H13L11 -26Z",
+      funnelBands: "M-10.8 -37H-3.6M5.2 -36H12.4",
+      bridge: "M-18 -26H14V-19H-18Z",
+      deckhouse: "M-30 -19H24V-10H-30Z",
+      portholes: "M-25 -15H-21M-17 -15H-13M-9 -15H-5M-1 -15H3M7 -15H11M15 -15H19M-13 -22.5H-9M-5 -22.5H-1M3 -22.5H7",
+      hull: "M-46 -11L-32 -10H31L46 -15L42 2L34 8H-34L-42 3Z",
+      waterline: "M-40 -2H39",
+      wake: "M-54 11q7 -3 14 0t14 0t14 0t14 0t14 0t14 0t14 0M-30 16q7 -2.5 14 0t14 0t14 0t14 0",
+    },
     markers: {
       keepBody: "M-4 1V-9L0 -13L4 -9V1ZM-7 -6H7V1H-7Z",
       keepRoof: "M-3 -10L0 -15L3 -10ZM-8 -8H-4V1H-8ZM4 -8H8V1H4ZM-9 -8L-6 -12L-3 -8ZM3 -8L6 -12L9 -8ZM-2 1V-2Q0 -5 2 -2V1Z",
@@ -256,6 +268,24 @@ const AtlasSymbols = ((base) => {
       { type: "path", d: sh.wake, fill: "none", stroke: c.pen, width: 0.7, join: "round" },
     ];
     return withMeta(cmds, s, "ship");
+  }
+
+  // Modern 20th-c. harbor steamship / ferry / coastal freighter for urban surveys (Dublin 1904, Janloon, Knoxville).
+  function steamerCommands(c, s = 1) {
+    const st = SYM_DEFS.steamer;
+    const cmds = [
+      { type: "path", d: st.smoke, fill: "none", stroke: c.pen, width: 1.15, opacity: 0.42, cap: "round", join: "round" },
+      { type: "path", d: st.masts, fill: "none", stroke: c.pen, width: 0.95, cap: "round" },
+      { type: "path", d: st.funnels, fill: c.trim, stroke: c.pen, width: 1.0, join: "round" },
+      { type: "path", d: st.funnelBands, fill: "none", stroke: c.paper, width: 1.35 },
+      { type: "path", d: st.bridge, fill: c.paper, stroke: c.pen, width: 1.0, join: "round" },
+      { type: "path", d: st.deckhouse, fill: c.paper, stroke: c.pen, width: 1.0, join: "round" },
+      { type: "path", d: st.portholes, fill: "none", stroke: c.pen, width: 1.35, cap: "butt" },
+      { type: "path", d: st.hull, fill: c.pen, stroke: c.pen, width: 1.0, join: "round" },
+      { type: "path", d: st.waterline, fill: "none", stroke: c.paper, width: 0.9, opacity: 0.85 },
+      { type: "path", d: st.wake, fill: "none", stroke: c.water || c.pen, width: 0.85, opacity: 0.78, cap: "round" },
+    ];
+    return withMeta(cmds, s, "steamer");
   }
 
   function keepCommands(c, s = 1) {
@@ -639,6 +669,7 @@ const AtlasSymbols = ((base) => {
   const hill = (c, kind) => commandsToSVG(hillCommands(c, kind), `id="hill${kind}"`);
   const tree = (c, kind) => commandsToSVG(treeCommands(c, kind), `id="tree${kind}"`);
   const ship = (c) => commandsToSVG(shipCommands(c), 'id="ship"');
+  const steamer = (c) => commandsToSVG(steamerCommands(c), 'id="steamer"');
   const keep = (c) => commandsToSVG(keepCommands(c), 'id="keep"');
   const capital = (c) => commandsToSVG(capitalCommands(c), 'id="capital"');
 
@@ -652,6 +683,7 @@ const AtlasSymbols = ((base) => {
       out += commandsToSVG(pictorialMarkerCommands(c, id), `id="${id}"`);
     }
     out += ship(c);
+    out += steamer(c);
     out += path(SYM_DEFS.wave, `id="wave" fill="none" stroke="${c.water}" stroke-width=".7"`);
     out += path(SYM_DEFS.grass, `id="grass" stroke="${c.green}" stroke-width=".6"`);
     return out;
@@ -663,6 +695,7 @@ const AtlasSymbols = ((base) => {
   symbols.hillCommands = hillCommands;
   symbols.treeCommands = treeCommands;
   symbols.shipCommands = shipCommands;
+  symbols.steamerCommands = steamerCommands;
   symbols.keepCommands = keepCommands;
   symbols.capitalCommands = capitalCommands;
   symbols.pictorialMarkerCommands = pictorialMarkerCommands;
@@ -674,6 +707,7 @@ const AtlasSymbols = ((base) => {
   symbols.hill = hill;
   symbols.tree = tree;
   symbols.ship = ship;
+  symbols.steamer = steamer;
   symbols.keep = keep;
   symbols.capital = capital;
 

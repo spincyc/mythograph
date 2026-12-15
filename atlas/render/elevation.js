@@ -13,11 +13,41 @@ const AtlasElevation = ((base, elevObjs) => {
     };
   }
 
+  // Build SVG path for an elevation structure, supporting optional `curve` (upward arc sagitta on horizontal spans).
+  function structurePath(s) {
+    const pts = s.points || [];
+    if (!pts.length) return "";
+    const curve = Number.isFinite(s.curve) ? s.curve : 0;
+    if (!curve) return pointsToPath(pts, true);
+    let d = `M${round(pts[0][0])},${round(pts[0][1])}`;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const cx = (a[0] + b[0]) * 0.5;
+        const cy = (a[1] + b[1]) * 0.5 - 2 * curve;
+        d += `Q${round(cx)},${round(cy)} ${round(b[0])},${round(b[1])}`;
+      } else {
+        d += `L${round(b[0])},${round(b[1])}`;
+      }
+    }
+    return d + "Z";
+  }
+
+  function structureBox(s) {
+    const box = polyBox(s.points);
+    const curve = Number.isFinite(s.curve) ? s.curve : 0;
+    if (!curve) return box;
+    return [box[0], box[1] - Math.max(0, curve), box[2], box[3] + Math.max(0, -curve)];
+  }
+
   function prepare(geo) {
     const structures = (geo.structures || []).map((s) => ({
       ...s,
-      d: pointsToPath(s.points, true),
-      box: polyBox(s.points),
+      d: structurePath(s),
+      box: structureBox(s),
     }));
     const lineGeoms = (geo.lines || []).map((l) => {
       const pts = l.points;
@@ -45,6 +75,8 @@ const AtlasElevation = ((base, elevObjs) => {
       flip: Boolean(o.flip),
       minZoom: o.minZoom ?? 1,
     }));
+    // Attach objects non-enumerably onto lineGeoms so AtlasLabels.layout() avoids stamping room labels over engravings.
+    Object.defineProperty(lineGeoms, "_objects", { value: objects });
     return {
       horizon: geo.horizon ?? 860,
       cartouche: geo.cartouche || null,
@@ -107,8 +139,10 @@ const AtlasElevation = ((base, elevObjs) => {
                   : 0.3
               : isBlock
                 ? c.ink
-                  ? 0.14
-                  : 0.085
+                  ? 0.24
+                  : hatch === "cross"
+                    ? 0.18
+                    : 0.165
                 : hatch === "cross"
                   ? c.dark
                     ? 0.14
@@ -135,15 +169,15 @@ const AtlasElevation = ((base, elevObjs) => {
             ? [24, 5]
             : hatch === "horizontal"
               ? isBlock
-                ? [9, 7]
+                ? [7, 5.5]
                 : [10, 8]
               : hatch === "diagonal"
                 ? isBlock
-                  ? [13, 13]
+                  ? [9.2, 9.2]
                   : [15, 15]
                 : hatch === "cross"
                   ? isBlock
-                    ? [10, 10]
+                    ? [7.5, 7.5]
                     : [12, 12]
                   : hatch === "brick"
                     ? [16, 9]
@@ -435,6 +469,7 @@ const AtlasElevation = ((base, elevObjs) => {
     const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks;
     const showBoundaries = disp ? disp.boundaries !== false : true;
     const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    const showVesselOrn = disp ? disp.ornaments !== false && disp.ornament !== false : true;
     const zoomRatio = opts.zoomRatio ?? 1;
 
     const needWave = geom.structures.some((s) => s.hatch === "wave");
@@ -442,7 +477,8 @@ const AtlasElevation = ((base, elevObjs) => {
     const waterClipMap = new Map();
     if (layers.structures) {
       geom.structures.forEach((s, idx) => {
-        if (s.kind === "water" && s.points.length > 4) {
+        // Clip ALL water structures (including 4-vertex trapezoids!) to prevent ripple leak.
+        if (s.kind === "water") {
           const cid = `elevWaterClip${idx}`;
           waterClipMap.set(idx, cid);
           waterClips += `<clipPath id="${cid}"><path d="${s.d}"/></clipPath>`;
@@ -572,9 +608,9 @@ const AtlasElevation = ((base, elevObjs) => {
     const showAllLevels = disp && disp.allLevels !== undefined ? Boolean(disp.allLevels) : Boolean(geom.allLevels);
     const levelsLayer = layers.structures ? levelsMarkup(c, geom, showAllLevels, zoomRatio) : "";
 
-    // 7. Engraved airships / vessels
+    // 7. Engraved airships / vessels (parity with Canvas2D ornaments toggle)
     const vesselLayer =
-      layers.vessels && showTerrain && geom.vessels.length
+      layers.vessels && showTerrain && showVesselOrn && geom.vessels.length
         ? geom.vessels.map((v) => vesselMarkup(c, v)).join("")
         : "";
 
@@ -598,6 +634,23 @@ const AtlasElevation = ((base, elevObjs) => {
     return [label || "ARCHITECTURAL SCHEMATIC", "POSITIONS ESTIMATED"];
   }
 
+  function cartoucheMetrics(c, data) {
+    const geo = data.geography || {};
+    const name = (data.name || "").replace(/^The /, "");
+    const hasThe = (data.name || "").startsWith("The ");
+    const rawSize = Math.min(28, Math.round(310 / Math.max(8, name.length)));
+    const boxW = Math.min(340, Math.max(248, Math.ceil(name.length * (rawSize * 0.72 + 1.8) + 40)));
+    const maxFit = Math.floor((boxW - 32) / Math.max(1, name.length * 0.68 + 1.6));
+    const titleSize = Math.max(10, Math.min(rawSize, maxFit));
+    const halfW = round(boxW / 2);
+    const titleY = 12;
+    const theY = round(Math.max(-20, Math.min(-4, titleY - titleSize * 0.86 - 7)));
+    const topY = hasThe ? Math.min(-24, Math.floor(theY - 17)) : Math.min(-24, Math.floor(titleY - titleSize - 13));
+    const boxH = 94 - topY;
+    const notes = scaleNotes(geo);
+    return { name, hasThe, titleSize, titleY, theY, boxW, halfW, topY, boxH, notes, scaleNote: notes[0] };
+  }
+
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || opts.display || null;
     const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
@@ -608,18 +661,13 @@ const AtlasElevation = ((base, elevObjs) => {
     // Architectural drafting title block
     if (c.layers.cartouche && geo.cartouche) {
       const [cx, cy] = geo.cartouche;
-      const name = data.name.replace(/^The /, "");
-      const hasThe = data.name.startsWith("The ");
-      const titleSize = Math.min(28, Math.round(288 / Math.max(8, name.length)));
-      const boxW = Math.min(316, Math.max(244, Math.ceil(name.length * (titleSize * 0.72 + 1.8) + 40)));
-      const halfW = round(boxW / 2);
-      const notes = scaleNotes(geo);
+      const { name, hasThe, titleSize, titleY, theY, boxW, halfW, topY, boxH, notes } = cartoucheMetrics(c, data);
       out += group(
         move(cx, cy),
-        rect(-halfW, -38, boxW, 132, `rx="2" fill="${c.paper}" fill-opacity="${c.dark ? 0.88 : 0.92}" stroke="${c.pen}" stroke-width="1.35"`) +
-          rect(-halfW + 4, -34, boxW - 8, 124, `fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".78"`) +
-          (hasThe ? text("T H E", 0, -18, 10.5, `fill="${c.trim}" letter-spacing="2.4"`) : "") +
-          text(name.toUpperCase(), 0, 12, titleSize, `fill="${c.pen}" letter-spacing="1.8"`) +
+        rect(-halfW, topY, boxW, boxH, `rx="2" fill="${c.paper}" fill-opacity="${c.dark ? 0.88 : 0.92}" stroke="${c.pen}" stroke-width="1.35"`) +
+          rect(-halfW + 4, topY + 4, boxW - 8, boxH - 8, `fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".78"`) +
+          (hasThe ? text("T H E", 0, theY, 10.5, `fill="${c.trim}" letter-spacing="2.4"`) : "") +
+          text(name.toUpperCase(), 0, titleY, titleSize, `fill="${c.pen}" letter-spacing="1.8"`) +
           path(`M${-halfW + 22},24H${halfW - 22}`, `stroke="${c.trim}" stroke-width=".85" opacity=".8"`) +
           circle(0, 24, 2.4, `fill="${c.trim}"`) +
           text((data.title || "").toUpperCase(), 0, 44, 10.2, `fill="${c.pen}" letter-spacing="1.8"`) +
@@ -665,6 +713,8 @@ const AtlasElevation = ((base, elevObjs) => {
   elevation.prepare = prepare;
   elevation.scaleNotes = scaleNotes;
   elevation.ornament = ornament;
+  elevation.cartoucheMetrics = cartoucheMetrics;
+  elevation.structurePath = structurePath;
   elevation.structureStyle = structureStyle;
   elevation.cloudCommands = cloudCommands;
   elevation.airshipCommands = airshipCommands;

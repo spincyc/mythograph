@@ -60,12 +60,14 @@ function normalizeTarget(target, options = {}) {
   if (!target || typeof target !== "object") return null;
   let land = target;
   let climate = options.climate;
+  let survey = options.survey;
   if (target.land && typeof target.land === "object") {
     if (target.styles && !Object.values(target.styles).some((style) => style.usesRelief)) {
       return null;
     }
     land = target.land;
     if (climate === undefined) climate = target.geography?.climate;
+    if (survey === undefined) survey = Boolean(target.geography?.survey);
   }
   const {
     ridges = [],
@@ -87,6 +89,7 @@ function normalizeTarget(target, options = {}) {
     ...(deserts?.length ? { deserts } : {}),
     ...(marshes?.length ? { marshes } : {}),
     ...(normClimate && normClimate !== "north" ? { climate: normClimate } : {}),
+    ...(survey ? { survey: true } : {}),
   });
 }
 

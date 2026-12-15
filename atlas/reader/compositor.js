@@ -321,11 +321,14 @@
 
   function computePlateKey(reliefBmp, plateW = targetPlateWidth()) {
     const relTier = reliefBmp ? (MR.activeRelief.isHd ? 2 : 1) : 0;
+    const chart = MR.data?.geography?.chart;
     const bookKey =
-      MR.data?.geography?.chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
+      chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
         ? MR.selectedBooks.map((b) => b.title).join(",")
         : "";
-    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey].join("|");
+    const diagLblMask =
+      chart === "diagram" ? (MR.displayOpts.settlements ? 2 : 0) | (MR.displayOpts.titles ? 1 : 0) : "";
+    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask].join("|");
   }
 
   function getBasePlateCanvas() {
@@ -622,15 +625,17 @@
       MR.displayOpts.zoomLandmarks ? 1 : 0,
     ].join("|");
     if (MR.lastLabelKey !== lblKey) {
-      const chart = c.genealogy
-        ? "genealogy"
-        : c.timeline
-          ? "timeline"
-          : c.elevation
-            ? "elevation"
-            : c.star
-              ? "stars"
-              : "land";
+      const chart = c.diagram
+        ? "diagram"
+        : c.genealogy
+          ? "genealogy"
+          : c.timeline
+            ? "timeline"
+            : c.elevation
+              ? "elevation"
+              : c.star
+                ? "stars"
+                : "land";
       const geom = map.prepareWorld(MR.data, chart);
       MR.lastLabelLayout = anyLabels
         ? labelsMod.layout(c, MR.data.places, world, labelScale, {
@@ -884,6 +889,7 @@
     if (hit.kind === "tlink") return "tlink:" + (hit.link?._idx ?? "");
     if (hit.kind === "tspan") return "tspan:" + (hit.span?._idx ?? "");
     if (hit.kind === "tribbon") return "tribbon:" + (hit.ribbon?.id ?? "");
+    if (hit.kind === "ditem") return "ditem:" + (hit.item?.id ?? "");
     if (hit.kind === "stop") return "stop:" + (hit.badge?.name ?? "");
     if (hit.kind === "leg") {
       const rIdx = hit.leg?.route?._origIdx ?? hit.leg?.routeIdx ?? "";
@@ -938,6 +944,10 @@
       } else if (hit.kind === "tribbon") {
         const rb = hit.ribbon;
         tip.innerHTML = `<strong>${esc(rb.label)}</strong><small>Story thread (click to inspect)</small>`;
+      } else if (hit.kind === "ditem") {
+        const it = hit.item;
+        const sub = [it.subtitle, it.badges?.[0]].filter(Boolean).join(" · ");
+        tip.innerHTML = `<strong>${esc(it.title)}</strong><small>${esc(sub || "Diagram element")} (click to inspect)</small>`;
       } else if (hit.kind === "stop") {
         const b = hit.badge;
         const visitors = [...new Set(b.visits.map((v) => v.route.name))].join(", ");
@@ -993,7 +1003,10 @@
 
   function hitOpts() {
     const chart = MR.data?.geography?.chart || "land";
-    const geom = chart === "genealogy" || chart === "timeline" ? map.prepareWorld(MR.data, chart, { maxLod: 0 }) : null;
+    const geom =
+      chart === "genealogy" || chart === "timeline" || chart === "diagram"
+        ? map.prepareWorld(MR.data, chart, { maxLod: 0 })
+        : null;
     const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
     return geom ? { ...MR.displayOpts, geom, zoomRatio } : MR.displayOpts;
   }
@@ -1096,7 +1109,7 @@
       }
     };
 
-    const DIAG_HIT_KINDS = new Set(["gnode", "gedge", "gunion", "tevent", "tlink", "tspan", "tribbon"]);
+    const DIAG_HIT_KINDS = new Set(["gnode", "gedge", "gunion", "tevent", "tlink", "tspan", "tribbon", "ditem"]);
     view.onpointerup = (e) => {
       if (MR.tap && MR.pointers.has(e.pointerId)) {
         if (DIAG_HIT_KINDS.has(MR.tap.hit?.kind)) {

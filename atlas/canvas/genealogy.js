@@ -95,25 +95,30 @@
                     ? "◌"
                     : "";
     if (badgeGlyph) {
-      ctx.font = `${c.font.weight} 7.6px ${c.font.face}`;
+      ctx.save();
+      ctx.globalAlpha *= 0.94;
+      ctx.font = `700 9.2px ${c.font.face}`;
       ctx.textAlign = "center";
       if (hasLS) ctx.letterSpacing = "0px";
       ctx.fillStyle = accent;
-      ctx.fillText(badgeGlyph, r.x + r.w - 8.5, r.y + 9.5);
+      ctx.fillText(badgeGlyph, r.x + r.w - 9, r.y + 10.5);
+      ctx.restore();
     }
 
-    const nameY = r.sub ? r.y + (n.major ? 14.5 : 13.5) : r.cy + 3.4;
-    const nameSize = n.major ? 10.2 : 9.2;
+    const nameY = r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6;
+    const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
+    const subSize = r.subSize || 8.8;
+    const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
     ctx.font = `${n.major ? 700 : 600} ${nameSize}px ${c.font.face}`;
     ctx.textAlign = "center";
     if (hasLS) ctx.letterSpacing = "0px";
     ctx.fillStyle = c.pen;
     ctx.fillText(r.displayName || n.name, r.cx + 1.5, nameY);
     if (r.sub) {
-      ctx.font = `italic ${c.font.weight} 7.4px ${c.font.face}`;
-      ctx.fillStyle = c.trim;
-      ctx.globalAlpha *= 0.92;
-      ctx.fillText(r.sub, r.cx + 1.5, r.y + r.h - 6.5);
+      ctx.font = `italic ${c.font.weight} ${subSize}px ${c.font.face}`;
+      ctx.fillStyle = subCol;
+      ctx.globalAlpha *= 0.96;
+      ctx.fillText(r.sub, r.cx + 1.5, r.y + r.h - 5.6);
     }
     ctx.restore();
   }
@@ -183,28 +188,33 @@
     }
     const [ux, uy] = u.at;
     const gCh = u.certainty === "false-belief" ? "×" : genealogyMod.UNION_GLYPH[u.kind] || "=";
+    ctx.globalAlpha = 0.86;
+    ctx.beginPath();
+    ctx.arc(ux, uy, 8.9 + boost * 0.6, 0, Math.PI * 2);
+    ctx.fillStyle = c.paper;
+    ctx.fill();
     ctx.globalAlpha = op;
     ctx.beginPath();
-    ctx.arc(ux, uy, 6.2 + boost * 0.6, 0, Math.PI * 2);
+    ctx.arc(ux, uy, 7.6 + boost * 0.6, 0, Math.PI * 2);
     ctx.fillStyle = c.card;
     ctx.fill();
     ctx.strokeStyle = col;
-    ctx.lineWidth = 1.2 + boost * 0.4;
+    ctx.lineWidth = 1.35 + boost * 0.4;
     ctx.setLineDash([]);
     ctx.stroke();
     ctx.fillStyle = col;
-    ctx.font = `700 8.2px ${c.font.face}`;
+    ctx.font = `700 9.8px ${c.font.face}`;
     ctx.textAlign = "center";
     if (hasLS) ctx.letterSpacing = "0px";
-    ctx.fillText(gCh, ux, uy + 2.8);
+    ctx.fillText(gCh, ux, uy + 3.4);
     if (u.label && (showLabel || u.pinLabel)) {
-      ctx.font = `italic ${c.font.weight} 7.2px ${c.font.face}`;
+      ctx.font = `italic ${c.font.weight} 7.8px ${c.font.face}`;
       ctx.strokeStyle = c.paper;
       ctx.lineWidth = 2.6;
-      ctx.globalAlpha = 0.88;
-      ctx.strokeText(u.label, ux, uy - 9);
+      ctx.globalAlpha = 0.9;
+      ctx.strokeText(u.label, ux, uy - 10.5);
       ctx.fillStyle = col;
-      ctx.fillText(u.label, ux, uy - 9);
+      ctx.fillText(u.label, ux, uy - 10.5);
     }
     ctx.restore();
   }
@@ -257,30 +267,35 @@
     }
     const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
     if (glyph) {
+      ctx.globalAlpha = 0.86;
+      ctx.beginPath();
+      ctx.arc(e.mid[0], e.mid[1], 8.8 + boost * 0.6, 0, Math.PI * 2);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
       ctx.globalAlpha = op;
       ctx.beginPath();
-      ctx.arc(e.mid[0], e.mid[1], 6.0 + boost * 0.6, 0, Math.PI * 2);
+      ctx.arc(e.mid[0], e.mid[1], 7.5 + boost * 0.6, 0, Math.PI * 2);
       ctx.fillStyle = c.card;
       ctx.fill();
       ctx.strokeStyle = col;
-      ctx.lineWidth = 1.15 + boost * 0.4;
+      ctx.lineWidth = 1.3 + boost * 0.4;
       ctx.stroke();
       ctx.fillStyle = col;
-      ctx.font = `${c.font.weight} 8.0px ${c.font.face}`;
+      ctx.font = `700 9.6px ${c.font.face}`;
       ctx.textAlign = "center";
       if (hasLS) ctx.letterSpacing = "0px";
-      ctx.fillText(glyph, e.mid[0], e.mid[1] + 2.7);
+      ctx.fillText(glyph, e.mid[0], e.mid[1] + 3.3);
     }
     if (showLabel || e.pinLabel) {
       const lbl = e.label || (e.certainty === "inferred" ? "inferred" : e.certainty === "disputed" ? "disputed" : "");
       if (lbl) {
-        const ly = glyph ? e.mid[1] - 9.2 : e.mid[1] - 4.5;
-        ctx.font = `italic ${c.font.weight} 7.2px ${c.font.face}`;
+        const ly = glyph ? e.mid[1] - 10.5 : e.mid[1] - 5;
+        ctx.font = `italic ${c.font.weight} 7.8px ${c.font.face}`;
         ctx.textAlign = "center";
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = 2.6;
-        ctx.globalAlpha = 0.9;
+        ctx.globalAlpha = 0.92;
         ctx.strokeText(lbl, e.mid[0], ly);
         ctx.fillStyle = col;
         ctx.fillText(lbl, e.mid[0], ly);
@@ -565,18 +580,18 @@
         ctx.restore();
       }
       const houses = geom.houses || [];
-      if (houses.length && c.layers.frame) {
+      if (c.layers.frame) {
         ctx.save();
         ctx.font = `${c.font.weight} 7.9px ${c.font.face}`;
         ctx.textAlign = "left";
         if (hasLS) ctx.letterSpacing = "0px";
-        let x = 24;
+        let houseEnd = 24;
         const y = 937;
         for (const h of houses) {
-          const w = Math.round(ctx.measureText(h.name).width + 21);
-          if (x + w > 1376) break;
+          const w = Math.round(genealogyMod.estWidth ? genealogyMod.estWidth(h.name, 7.9) + 21 : ctx.measureText(h.name).width + 21);
+          if (houseEnd + w > 1376) break;
           const col = !c.ink && h.color ? h.color : c.trim;
-          roundRectPath(ctx, x, y - 11, w, 15, 3);
+          roundRectPath(ctx, houseEnd, y - 11, w, 15, 3);
           ctx.fillStyle = c.card;
           ctx.globalAlpha = 0.94;
           ctx.fill();
@@ -585,12 +600,55 @@
           ctx.lineWidth = 0.65;
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(x + 7.5, y - 3.5, 3.1, 0, Math.PI * 2);
+          ctx.arc(houseEnd + 7.5, y - 3.5, 3.1, 0, Math.PI * 2);
           ctx.fillStyle = col;
           ctx.fill();
           ctx.fillStyle = c.pen;
-          ctx.fillText(h.name, x + 14.5, y - 0.8);
-          x += w + 5.5;
+          ctx.fillText(h.name, houseEnd + 14.5, y - 0.8);
+          houseEnd += w + 5.5;
+        }
+        const keyItems = genealogyMod.activeLegendItems
+          ? genealogyMod.activeLegendItems(c, data.geography, { displayOpts: disp })
+          : [];
+        if (keyItems.length) {
+          const minKeyX = houses.length ? houseEnd + 10 : 24;
+          const fitted = [];
+          let totalW = 0;
+          for (const it of keyItems) {
+            const pw = Math.round((genealogyMod.estWidth ? genealogyMod.estWidth(it.label, 7.7) : ctx.measureText(it.label).width) + 23);
+            const nextW = totalW + (fitted.length ? 4.5 : 0) + pw;
+            if (1376 - nextW < minKeyX) break;
+            fitted.push({ ...it, w: pw });
+            totalW = nextW;
+          }
+          let kx = Math.round(1376 - totalW);
+          for (const it of fitted) {
+            roundRectPath(ctx, kx, y - 11, it.w, 15, 3);
+            ctx.fillStyle = c.card;
+            ctx.globalAlpha = 0.94;
+            ctx.fill();
+            ctx.strokeStyle = it.color;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(kx + 8.5, y - 3.5, 5.1, 0, Math.PI * 2);
+            ctx.fillStyle = c.paper;
+            ctx.fill();
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+            ctx.fillStyle = it.color;
+            ctx.font = `700 7.3px ${c.font.face}`;
+            ctx.textAlign = "center";
+            ctx.fillText(it.glyph, kx + 8.5, y - 1.1);
+            ctx.fillStyle = c.pen;
+            ctx.font = `${c.font.weight} 7.7px ${c.font.face}`;
+            ctx.textAlign = "left";
+            ctx.fillText(it.label, kx + 16.5, y - 0.8);
+            kx += it.w + 4.5;
+          }
         }
         ctx.restore();
       }

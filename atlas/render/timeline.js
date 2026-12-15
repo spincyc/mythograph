@@ -127,16 +127,21 @@ const AtlasTimeline = ((base, layout) => {
     return out + circle(x, y, r, `fill="${col}" stroke="${c.paper}" stroke-width="1.5"`) + (ev.major ? circle(x, y, 2.1, `fill="${c.paper}"`) : "");
   }
 
+  function dateColor(c) {
+    return !c.dark && !c.ink ? "#5c3914" : c.trim;
+  }
+
   function renderAxisSVG(c, ax, breaks, crop) {
     if (!ax) return "";
+    const dCol = dateColor(c);
     let axSvg =
       path(`M${ax.xLeft} ${ax.y}H${ax.xRight}`, `stroke="${c.axis}" stroke-width="2"`) +
       path(`M${ax.xLeft} ${ax.y + 3.2}H${ax.xRight}`, `stroke="${c.axis}" stroke-width=".55" opacity=".55"`);
     if (ax.label) {
       const ly = ax.isBottom ? ax.y + 24 : ax.y - 20;
       const lx = crop ? Math.max(ax.xLeft, crop[0] + 4) : ax.xLeft;
-      const size = crop ? Math.min(7.8, (crop[2] - 8) / (ax.label.length * 0.8)) : 7.8;
-      axSvg += text(ax.label.toUpperCase(), lx, ly, size, `text-anchor="start" fill="${c.trim}" letter-spacing="${crop ? 0.5 : 1.1}"`);
+      const size = crop ? Math.min(8.0, (crop[2] - 8) / (ax.label.length * 0.8)) : 8.0;
+      axSvg += text(ax.label.toUpperCase(), lx, ly, size, `text-anchor="start" fill="${dCol}" letter-spacing="${crop ? 0.5 : 1.1}"`);
     }
     const fits = (t) => {
       if (!crop) return true;
@@ -162,12 +167,12 @@ const AtlasTimeline = ((base, layout) => {
         );
       }
       if (t.sublabel && fits(t)) {
-        axSvg += text(t.sublabel, t.x, ax.y + 15, 7.2, `fill="${c.trim}" font-style="italic"`);
+        axSvg += text(t.sublabel, t.x, ax.y + 15.5, 8.0, `fill="${dCol}" font-style="italic"`);
       }
     }
     for (const st of ax.secondaryTicks || []) {
       if (st._showLabel === false || !fits(st)) continue;
-      axSvg += text(st.label, st.x, ax.y + 14.5, 7.2, `fill="${c.trim}" font-style="italic" opacity=".92"`);
+      axSvg += text(st.label, st.x, ax.y + 15.5, 8.0, `fill="${dCol}" font-style="italic" opacity=".95"`);
     }
     for (const br of breaks || []) {
       if (br.x === undefined) continue;
@@ -245,6 +250,8 @@ const AtlasTimeline = ((base, layout) => {
     // 1. Vertical Era Columns (or Clock Sky Phase Band + Prologue Margin)
     if (geom.clockMeta) {
       const cm = geom.clockMeta;
+      const isDiurnal = cm.format === "HH:MM";
+      const dCol = dateColor(c);
       let ckSvg = "";
       if (cm.proj?.hasPrologue) {
         const px0 = cm.proj.proX0, pw = cm.proj.proX1 - px0;
@@ -255,12 +262,26 @@ const AtlasTimeline = ((base, layout) => {
           ckSvg += text(ln, round(px0 + pw / 2), cm.phaseTop + 12 + li * 9.5, pHdr.fontSize, `fill="${c.pen}" letter-spacing="${pHdr.tracking}"`);
         });
         if (cm.prologue.dates) {
-          ckSvg += text(cm.prologue.dates, round(px0 + pw / 2), cm.phaseBot + 16, 7.0, `fill="${c.trim}" font-style="italic"`);
+          ckSvg += text(cm.prologue.dates, round(px0 + pw / 2), cm.phaseBot + 16, 8.0, `fill="${dCol}" font-style="italic"`);
         }
       }
-      for (const ph of cm.phases || []) {
+      const phases = cm.phases || [];
+      for (let pi = 0; pi < phases.length; pi++) {
+        const ph = phases[pi];
         const w = Math.max(4, ph.x1 - ph.x0);
-        ckSvg += rect(ph.x0, cm.phaseTop, w, cm.phaseBot - cm.phaseTop, `fill="${phaseColor(c, ph.tone)}" stroke="${c.grid}" stroke-width=".5" opacity="${c.dark ? ".88" : ".82"}"`);
+        // Only apply diurnal dawn/dusk/night sky tinting on true HH:MM clocks (unless an explicit tint was authored!)
+        const phFill = ph.tint
+          ? ph.tint
+          : isDiurnal
+            ? phaseColor(c, ph.tone)
+            : pi % 2
+              ? c.bandAlt
+              : c.band;
+        const phOp = ph.tint ? (c.dark ? ".24" : ".22") : isDiurnal ? (c.dark ? ".88" : ".82") : c.dark ? ".62" : ".58";
+        ckSvg += rect(ph.x0, cm.phaseTop, w, cm.phaseBot - cm.phaseTop, `fill="${phFill}" stroke="${c.grid}" stroke-width=".5" opacity="${phOp}"`);
+        if (!isDiurnal) {
+          ckSvg += rect(ph.x0, cm.phaseTop, w, 2.6, `fill="${ph.tint || c.trim}" opacity=".82"`);
+        }
         if (inColumn((ph.x0 + ph.x1) / 2)) {
           ckSvg += text(ph.label.toUpperCase(), round((ph.x0 + ph.x1) / 2), round(cm.phaseTop + 15.5), 7.8, `fill="${c.pen}" letter-spacing=".9"`);
         }
@@ -443,9 +464,9 @@ const AtlasTimeline = ((base, layout) => {
           );
         });
         if (era.dates && !geom.channels) {
-          const dtY = hdr.lines.length > 1 ? top + 31 : top + 28;
-          const dtSize = layout.measureText(era.dates, 7.1, { italic: true }) > w - 6 ? 6.3 : 7.1;
-          eraTxt += text(era.dates, cx, dtY, dtSize, `fill="${c.trim}" font-style="italic" opacity=".9"`);
+          const dtY = hdr.lines.length > 1 ? top + 31.5 : top + 28.5;
+          const dtSize = layout.measureText(era.dates, 8.0, { italic: true }) > w - 6 ? 7.6 : 8.0;
+          eraTxt += text(era.dates, cx, dtY, dtSize, `fill="${dateColor(c)}" font-style="italic" opacity=".95"`);
         }
       }
       if (eraTxt) out += group("", eraTxt);
@@ -520,18 +541,36 @@ const AtlasTimeline = ((base, layout) => {
           item += rect(s.x1, y0, fw, s.h, `rx="3" fill="${col}" fill-opacity="${c.ink ? ".06" : ".10"}" stroke="${col}" stroke-width=".75" stroke-dasharray="2 2.5"`);
         }
         item += rect(s.x0, y0, w, s.h, `rx="${Math.min(4.5, s.h / 2)}" fill="${col}" fill-opacity="${c.ink ? ".14" : c.dark ? ".28" : ".20"}" stroke="${col}" stroke-width="1.0"${dash}`);
+        const sLines = s._labelLines || [s.label];
+        const sSz = s._labelSize || 8.0;
+        const sStep = round(sSz + 1.4);
         if (crop && s._box && (s._box[0] < crop[0] || s._box[2] > crop[0] + crop[2])) {
           const left = Math.max(crop[0], s.x0), right = Math.min(crop[0] + crop[2], s.x1);
-          if (right - left >= layout.measureText(s.label, 7.5, { bold: true }) + 8) {
-            item += text(s.label, (left + right) / 2, s.y + 2.8, 7.5, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
+          const cropSz = right - left >= layout.measureText(s.label, sSz, { bold: true }) + 8 ? sSz : 7.5;
+          if (right - left >= layout.measureText(s.label, cropSz, { bold: true }) + 8) {
+            item += text(s.label, (left + right) / 2, s.y + 2.8, cropSz, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
           }
         } else if (s._labelMode === "outside-right") {
-          item += text(s.label, round(s.x1 + 5), round(s.y + 2.8), 7.5, `text-anchor="start" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+          const baseY = round(s.y + 2.8 - ((sLines.length - 1) * sStep) / 2);
+          sLines.forEach((ln, li) => {
+            item += text(ln, round(s.x1 + 5), round(baseY + li * sStep), sSz, `text-anchor="start" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+          });
         } else if (s._labelMode === "outside-left") {
-          item += text(s.label, round(s.x0 - 5), round(s.y + 2.8), 7.5, `text-anchor="end" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+          const baseY = round(s.y + 2.8 - ((sLines.length - 1) * sStep) / 2);
+          sLines.forEach((ln, li) => {
+            item += text(ln, round(s.x0 - 5), round(baseY + li * sStep), sSz, `text-anchor="end" fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+          });
+        } else if (s._labelMode === "above") {
+          const lx = s._labelX ?? round((s.x0 + s.x1) / 2);
+          const firstY = round(y0 - 3 - (sLines.length - 1) * sStep);
+          sLines.forEach((ln, li) => {
+            item += text(ln, lx, round(firstY + li * sStep), sSz, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+          });
         } else {
-          const sz = s._labelMode === "inside-fit" ? 6.6 : 7.5;
-          item += text(s.label, round((s.x0 + s.x1) / 2), round(s.y + 2.8), sz, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
+          const baseY = round(s.y + 2.8 - ((sLines.length - 1) * sStep) / 2);
+          sLines.forEach((ln, li) => {
+            item += text(ln, round((s.x0 + s.x1) / 2), round(baseY + li * sStep), sSz, `fill="${c.pen}" font-weight="600" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
+          });
         }
         spSvg += dim ? group('opacity=".20"', item) : item;
       }
@@ -604,9 +643,10 @@ const AtlasTimeline = ((base, layout) => {
         }
         item += eventMarkerSVG(c, ev);
         const lines = ev._lines || [ev.name];
-        const fSize = ev._fontSize || (ev.major ? 9.1 : 8.2);
-        const lH = ev._lineH || (ev.major ? 10.2 : 9.3);
-        const dSize = round(fSize * 0.8);
+        const fSize = ev._fontSize || (ev.major ? 9.4 : 8.6);
+        const lH = ev._lineH || round(fSize + 1.3);
+        const dSize = ev._dateSize || Math.max(8.0, round(fSize * 0.88));
+        const dCol = dateColor(c);
         lines.forEach((ln, li) => {
           item += text(
             ln,
@@ -622,7 +662,7 @@ const AtlasTimeline = ((base, layout) => {
             ev._lx,
             round(ev._ly + (lines.length - 1) * lH + dSize + 2),
             dSize,
-            `text-anchor="${ev._align}" fill="${c.trim}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4" stroke-opacity=".88"`,
+            `text-anchor="${ev._align}" fill="${dCol}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" stroke-opacity=".94"`,
           );
         }
         evSvg += dim ? group('opacity=".20"', item) : item;
@@ -661,6 +701,51 @@ const AtlasTimeline = ((base, layout) => {
     return (defs ? `<defs>${defs}</defs>` : "") + out;
   }
 
+  function activeLegendItems(c, geo) {
+    if (!geo) return [];
+    const items = [];
+    const seen = new Set();
+    const push = (id, kind, label, col, extra = {}) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      items.push({ id, kind, label, color: col, ...extra });
+    };
+    const evs = geo.events || [];
+    const lks = geo.links || [];
+    const ers = geo.eras || [];
+    const hasEv = (k) => evs.some((e) => e.kind === k);
+    const hasLk = (k) => lks.some((l) => l.kind === k);
+
+    if (geo.archetype === "warp" && geo.warp?.mode === "narrative") {
+      push("sc-fwd", "line", "Forward reading", c.ink ? c.pen : c.jump, { dash: null });
+      push("sc-back", "line", "Flashback", c.ink ? c.pen : c.retrograde || c.loop, { dash: [4, 2.5] });
+    }
+    if (geo.archetype === "warp" && geo.warp?.mode === "dilation") {
+      push("wd-band", "swatch", "Time dilation", c.ink ? c.pen : c.jump || c.trim);
+      if ((geo.warp.correspondences || []).some((cw) => cw.kind === "portal" || cw.from)) {
+        push("wd-portal", "line", "Portal chord", c.ink ? c.pen : c.worldHop || c.accent, { dash: [4, 2.5] });
+      }
+    }
+    if ((geo.synchronies || []).length) {
+      push("ck-sync", "bar", "Synchrony", c.ink ? c.pen : c.synchrony || c.accent);
+    }
+    if (ers.some((e) => e.kind === "contested")) {
+      push("era-contested", "hatch", "Contested era", c.grid);
+    }
+    if (hasLk("time-jump")) push("lk-jump", "glyph", "Time jump", linkColor(c, "time-jump"), { glyph: "↻" });
+    if (hasLk("time-loop") || hasLk("bootstrap")) push("lk-loop", "glyph", "Time loop", linkColor(c, "bootstrap"), { glyph: "∞" });
+    if (hasLk("world-hop")) push("lk-hop", "glyph", "World hop", linkColor(c, "world-hop"), { glyph: "⑂" });
+    if (hasLk("retrograde")) push("lk-retro", "glyph", "Retrograde", linkColor(c, "retrograde"), { glyph: "↺" });
+    if (hasLk("hibernation")) push("lk-stasis", "glyph", "Stasis leap", linkColor(c, "hibernation"), { glyph: "❄" });
+    if (hasEv("apocalypse")) push("ev-apoc", "apocalypse", "Apocalypse", eventColor(c, "apocalypse"));
+    if (hasEv("paradox")) push("ev-paradox", "diamond", "Paradox", eventColor(c, "paradox"));
+    if (hasEv("jump") && !seen.has("lk-jump")) push("ev-jump", "diamond", "Jump", eventColor(c, "jump"));
+    if (hasEv("divergence") || hasEv("convergence")) push("ev-split", "diamond", "Split / Merge", eventColor(c, "divergence"));
+    if (hasEv("discovery") || hasEv("revelation")) push("ev-disc", "star4", "Discovery", eventColor(c, "discovery"));
+    if (hasEv("death")) push("ev-death", "death", "Death", eventColor(c, "death"));
+    return items;
+  }
+
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
@@ -690,15 +775,76 @@ const AtlasTimeline = ((base, layout) => {
           text(cal.toUpperCase(), tcx, y + 34.5, 7.8, `fill="${c.trim}" letter-spacing="1.15"`),
       );
     }
+    // Compact Auto-Generated Active-Symbol Legend Strip inside bottom neatline (y = 928..942)
+    if (c.layers.frame && data.geography) {
+      const items = activeLegendItems(c, data.geography);
+      if (items.length) {
+        let kx = 24;
+        const cy = 935.5;
+        let pills = "";
+        for (const it of items) {
+          const iconW = it.kind === "line" ? 16 : 12;
+          const pw = round(layout.measureText(it.label, 7.8) + iconW + 12);
+          if (kx + pw > 1376) break;
+          const ix = round(kx + 4 + iconW / 2);
+          pills += rect(kx, cy - 7, pw, 14, `rx="3" fill="${c.track}" fill-opacity=".94" stroke="${c.grid}" stroke-width=".65"`);
+          if (it.kind === "glyph") {
+            pills +=
+              circle(ix, cy, 4.8, `fill="${c.paper}" stroke="${it.color}" stroke-width=".95"`) +
+              text(it.glyph, ix, cy + 2.4, 7.0, `fill="${it.color}" font-weight="700"`);
+          } else if (it.kind === "line") {
+            const da = it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : "";
+            pills += path(`M${round(kx + 5)} ${cy}H${round(kx + 5 + iconW - 2)}`, `fill="none" stroke="${it.color}" stroke-width="1.9"${da}`);
+          } else if (it.kind === "bar") {
+            pills +=
+              path(`M${ix} ${cy - 4.5}V${cy + 4.5}`, `stroke="${it.color}" stroke-width="2"`) +
+              circle(ix, cy - 4.2, 1.8, `fill="${it.color}"`) +
+              circle(ix, cy + 4.2, 1.8, `fill="${it.color}"`);
+          } else if (it.kind === "swatch") {
+            pills += rect(ix - 5, cy - 3.8, 10, 7.6, `rx="1.5" fill="${it.color}" fill-opacity=".22" stroke="${it.color}" stroke-width=".9"`);
+          } else if (it.kind === "hatch") {
+            pills +=
+              rect(ix - 5, cy - 3.8, 10, 7.6, `rx="1.5" fill="${c.band}" stroke="${c.grid}" stroke-width=".8"`) +
+              path(`M${ix - 4} ${cy + 3}L${ix + 2} ${cy - 3}M${ix - 1} ${cy + 3.5}L${ix + 4.5} ${cy - 2}`, `stroke="${c.grid}" stroke-width=".85"`);
+          } else if (it.kind === "apocalypse") {
+            let d = "";
+            for (let i = 0; i < 8; i++) {
+              const ang = (i * Math.PI) / 4;
+              const rad = i % 2 === 0 ? 4.8 : 2.3;
+              d += (i === 0 ? "M" : "L") + `${round(ix + Math.cos(ang) * rad)},${round(cy + Math.sin(ang) * rad)}`;
+            }
+            pills += path(d + "Z", `fill="${it.color}" stroke="${c.paper}" stroke-width=".7"`);
+          } else if (it.kind === "diamond") {
+            pills +=
+              path(`M${ix},${cy - 4.5}L${ix + 4.5},${cy}L${ix},${cy + 4.5}L${ix - 4.5},${cy}Z`, `fill="${c.paper}" stroke="${it.color}" stroke-width="1.3"`) +
+              circle(ix, cy, 1.5, `fill="${it.color}"`);
+          } else if (it.kind === "star4") {
+            pills += path(
+              `M${ix},${cy - 4.8}L${ix + 1.6},${cy - 1.6}L${ix + 4.8},${cy}L${ix + 1.6},${cy + 1.6}L${ix},${cy + 4.8}L${ix - 1.6},${cy + 1.6}L${ix - 4.8},${cy}L${ix - 1.6},${cy - 1.6}Z`,
+              `fill="${it.color}"`,
+            );
+          } else if (it.kind === "death") {
+            pills +=
+              circle(ix, cy, 4.0, `fill="${c.paper}" stroke="${it.color}" stroke-width="1.2"`) +
+              path(`M${ix - 1.9},${cy - 1.9}L${ix + 1.9},${cy + 1.9}M${ix + 1.9},${cy - 1.9}L${ix - 1.9},${cy + 1.9}`, `stroke="${it.color}" stroke-width="1.1"`);
+          }
+          pills += text(it.label, round(kx + iconW + 7.5), round(cy + 2.7), 7.8, `text-anchor="start" fill="${c.pen}"`);
+          kx += pw + 5;
+        }
+        if (pills) out += group("", pills);
+      }
+    }
     return out;
   }
 
   return Object.assign(render, {
     prepare,
     ornament,
+    activeLegendItems,
     LINK_META,
     linkColor,
     eventColor,
+    dateColor,
     phaseColor,
     bookDimmed,
     layout,

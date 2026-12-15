@@ -38,7 +38,7 @@ Open the resulting file offline. Look for **Dusk** on a land map and **Twilight*
 ## Inheritance and validation
 
 - An `id` starts with a lowercase ASCII letter and may include lowercase letters, digits and hyphens. Each ID is unique across the loaded files.
-- Supply `land`, `stars`, `elevation`, `genealogy`, `timeline`, or any combination. Omitting a chart skips that option entirely. Each declared chart inherits from the matching chart of `extends`. Parent files may occur later in sort order. Unresolved parents and cycles fail the build.
+- Supply `land`, `stars`, `elevation`, `genealogy`, `timeline`, `diagram`, or any combination. Omitting a chart skips that option entirely. Each declared chart inherits from the matching chart of `extends`. Parent files may occur later in sort order. Unresolved parents and cycles fail the build.
 - Nested objects merge by field. Arrays replace the parent's entire array. Set a layer to `false` to hide it. A style without a parent supplies every field. [10-parchment.json](../engine/styles/10-parchment.json) shows the full vocabulary for both charts.
 - A `label` is the reader's button text and determines the export folder. Use ASCII letters and digits with single spaces or hyphens between words. Within a chart, labels must be distinct after conversion to lowercase hyphenated names.
 - Colors accept `#RGB`, `#RRGGBB` or `black`. Unknown fields, malformed values and raw markup fail validation.

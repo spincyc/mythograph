@@ -14,6 +14,7 @@
     "Detail",
     "Person",
     "Event",
+    "Entry",
   ];
 
   function ensureSearchIndex() {
@@ -139,7 +140,14 @@
           }
         }
         const itemChart = item.geography?.chart || "land";
-        const settleLabel = itemChart === "genealogy" ? "Person" : itemChart === "timeline" ? "Event" : "Landmark";
+        const settleLabel =
+          itemChart === "genealogy"
+            ? "Person"
+            : itemChart === "timeline"
+              ? "Event"
+              : itemChart === "diagram"
+                ? "Entry"
+                : "Landmark";
         const people = new Map((item.geography?.nodes || []).map((n) => [n.name, AtlasGenealogy.otherNames(n)]));
         for (const name of Object.keys(item.places?.settlements || {})) {
           if (settleLabel !== "Landmark" || !visited.has(name)) {
@@ -386,15 +394,41 @@
 
       if (hit.type === "Region") {
         MR.setRegion(hit.label, { fitView: true, close: true });
-      } else if (hit.type === "Landmark" || hit.type === "Detail" || hit.type === "Person" || hit.type === "Event") {
+      } else if (
+        hit.type === "Landmark" ||
+        hit.type === "Detail" ||
+        hit.type === "Person" ||
+        hit.type === "Event" ||
+        hit.type === "Entry"
+      ) {
         const g = MR.data.geography;
-        const entry = (g.nodes || g.events)?.find((e) => e.name === hit.label);
-        if (entry && MR.focusDiagramEntry(g.nodes ? { diagNode: entry.id } : { diagEvent: entry.id })) return;
+        if (g.chart === "diagram") {
+          const geom = MR.map.prepareWorld(MR.data, "diagram", { maxLod: 0 });
+          if (typeof AtlasDiagram !== "undefined" && !geom.hits?.length) {
+            const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
+            if (c) AtlasDiagram.buildScene(c, g, geom, MR.data);
+          }
+          const ditem = geom.hits?.find((h) => h.title === hit.label);
+          if (ditem && MR.focusDiagramEntry({ diagItem: ditem.id })) return;
+        } else {
+          const entry = (g.nodes || g.events)?.find((e) => e.name === hit.label);
+          if (entry && MR.focusDiagramEntry(g.nodes ? { diagNode: entry.id } : { diagEvent: entry.id })) return;
+        }
         const dEntry = MR.data.places.details?.[hit.label];
         const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(MR.data, hit.label);
         const [a, y0] = pt;
-        const spanX = hit.type === "Detail" ? 72 : hit.type === "Person" || hit.type === "Event" ? 180 : 95;
-        const spanY = hit.type === "Detail" ? 48 : hit.type === "Person" || hit.type === "Event" ? 120 : 65;
+        const spanX =
+          hit.type === "Detail"
+            ? 72
+            : hit.type === "Person" || hit.type === "Event" || hit.type === "Entry"
+              ? 180
+              : 95;
+        const spanY =
+          hit.type === "Detail"
+            ? 48
+            : hit.type === "Person" || hit.type === "Event" || hit.type === "Entry"
+              ? 120
+              : 65;
         MR.frame = MR.clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
         MR.fit(MR.frame, true);
       } else if (b) {
@@ -409,7 +443,8 @@
       }
     };
 
-    $("searchAll").onclick = $("heroSearch").onclick = $("searchWorld").onclick = find;
+    $("searchAll").onclick = $("searchWorld").onclick = find;
+    if ($("heroSearch")) $("heroSearch").onclick = find;
   }
 
   MR.ensureSearchIndex = ensureSearchIndex;

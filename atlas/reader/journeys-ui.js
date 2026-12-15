@@ -56,7 +56,7 @@
   function appearances(name, person) {
     const results = [];
     for (const mapItem of MR.shelfItems.length ? MR.shelfItems : [MR.data]) {
-      if (["timeline", "genealogy"].includes(mapItem.geography?.chart)) continue;
+      if (["timeline", "genealogy", "diagram"].includes(mapItem.geography?.chart)) continue;
       mapItem.books.forEach((book, bookIdx) => {
         for (const r of book.routes) {
           if (person ? traveler(r)?.account === person.account : r.name === name) {
@@ -172,6 +172,7 @@
 
   function selectionLabel() {
     if (MR.data?.geography?.chart === "genealogy") return "Tours";
+    if (MR.data?.geography?.chart === "diagram") return "Reading overlays";
     if (MR.cycles.some((b) => b.unit === "part")) return "Parts";
     if (MR.cycles.some((b) => b.unit === "season")) return "Seasons";
     return "Volumes";
@@ -246,8 +247,19 @@
     booksEl.innerHTML = rows.join("") || '<div class="roster-empty">No matching titles.</div>';
     booksEl.scrollTop = prevScroll;
 
+    const chart = MR.data?.geography?.chart || "land";
     const hint = $("volHint");
-    if (total <= 1) {
+    if (chart === "genealogy") {
+      hint.hidden = true;
+    } else if (chart === "timeline" && selCount > 0 && MR.displayOpts.focusActiveBooks !== false) {
+      const ranges = formatIndexRanges(MR.selectedBooks.map((b) => parts.indexOf(b)).filter((n) => n >= 0));
+      hint.hidden = false;
+      hint.className = "vol-hint multi";
+      hint.textContent =
+        selCount >= 2
+          ? `Highlighting ${selCount} ${label.toLowerCase()} (${ranges}) · unselected events dimmed`
+          : "Highlighting selection · unselected events dimmed";
+    } else if (total <= 1) {
       hint.hidden = true;
     } else if (selCount >= 2) {
       const ranges = formatIndexRanges(MR.selectedBooks.map((b) => parts.indexOf(b)));
@@ -285,6 +297,15 @@
 
     $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
     const activeNames = new Set(MR.routes.map((r) => r.name));
+    const ch = MR.data?.geography?.chart || "land";
+    const emptyMsg =
+      ch === "genealogy"
+        ? "No matching chains or loops."
+        : ch === "timeline"
+          ? "No matching lifelines."
+          : ch === "diagram"
+            ? "No matching threads."
+            : "No matching travelers or groups.";
     rosterEl.innerHTML =
       filtered
         .map((r) => {
@@ -307,7 +328,7 @@
             <button type="button" class="roster-add${isAdded ? " added" : ""}" data-toggle="${esc(r.name)}" aria-label="${isAdded ? "Remove " + esc(r.name) + " from overlay" : "Overlay " + esc(r.name) + " on map"}" title="${isAdded ? "Remove from overlay" : "Overlay on map (up to 8)"}">${isAdded ? "✓" : "+"}</button>
           </div>`;
         })
-        .join("") || '<div class="roster-empty">No matching travelers or groups.</div>';
+        .join("") || `<div class="roster-empty">${emptyMsg}</div>`;
     rosterEl.scrollTop = prevScroll;
   }
 
@@ -385,7 +406,8 @@
       const lookup = (name) => MR.mergedCatalog.routes.find((r) =>
         r.name === name || (people.get(name) && traveler(r)?.account === people.get(name).account));
       const kept = [...new Set(keepNames.map(lookup).filter(Boolean))].slice(0, MR.MAX_ROUTES);
-      MR.routes = (kept.length ? kept : [MR.mergedCatalog.routes[0]]).map((r) => ({ ...r }));
+      const fallback = MR.mergedCatalog.routes.length ? [MR.mergedCatalog.routes[0]] : [];
+      MR.routes = (kept.length ? kept : fallback).map((r) => ({ ...r }));
       const nextActiveIdx = MR.routes.findIndex((r) => r.name === lookup(prevActiveName)?.name);
       MR.activeRoute = nextActiveIdx >= 0 ? nextActiveIdx : 0;
     } else {
@@ -396,7 +418,8 @@
       MR.activeRoute = 0;
     }
 
-    $("picker").hidden = $("record").hidden = !MR.mergedCatalog;
+    $("picker").hidden = !MR.mergedCatalog;
+    $("record").hidden = !MR.routes.length;
     $("warning").hidden = !!MR.mergedCatalog;
     $("limits").innerHTML = MR.selectedBooks
       .filter((b) => b.limits)
@@ -472,6 +495,7 @@
     renderRoster();
     renderActiveTray();
     renderFollow();
+    $("record").hidden = !MR.routes.length;
     renderNotes();
     MR.renderDisplayMenu();
     progress();
@@ -719,11 +743,21 @@
     indexTrigger = null;
     const g = MR.data.geography;
     const timeline = g.chart === "timeline";
-    const entries = timeline ? g.events : g.chart === "genealogy" ? g.nodes : null;
+    const diagram = g.chart === "diagram";
+    let diagHits = null;
+    if (diagram) {
+      const geom = MR.map.prepareWorld(MR.data, "diagram", { maxLod: 0 });
+      if (typeof AtlasDiagram !== "undefined" && !geom.hits?.length) {
+        const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
+        if (c) AtlasDiagram.buildScene(c, g, geom, MR.data);
+      }
+      diagHits = geom.hits || null;
+    }
+    const entries = timeline ? g.events : g.chart === "genealogy" ? g.nodes : diagHits;
     const index = $("diagramIndex");
     index.hidden = !entries?.length;
-    index.open = !index.hidden && window.innerWidth <= 720;
-    if (index.open) {
+    index.open = !index.hidden && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
+    if (index.open && window.innerWidth <= 720) {
       setDrawerCollapsed(false);
       MR.dom.drawer.querySelector(".drawer-scroll").scrollTop = 0;
     }
@@ -746,25 +780,38 @@
     $("indexChronology").innerHTML = $("sheetChronology").innerHTML = explanation;
     if (index.hidden) return;
 
-    $("indexTitle").textContent = (timeline ? "Event index" : "People & entities") + " · " + entries.length;
-    input.placeholder = timeline ? "Find an event, date or passage…" : "Find a name, alias or date…";
-    const narrative = g.warp?.mode === "narrative";
+    $("indexTitle").textContent =
+      (timeline ? "Event index" : diagram ? "Plate elements" : "People & entities") + " · " + entries.length;
+    input.placeholder = timeline
+      ? "Find an event, date or passage…"
+      : diagram
+        ? "Filter plate elements…"
+        : "Find a name, alias or date…";
+    const narrative = timeline && g.warp?.mode === "narrative";
     const byId = new Map(entries.map((e) => [e.id, e]));
     const displayRow = (attr, name, meta, extra) => ({
       text: fold([name, meta, ...extra].join(" ")),
       html: `<button type="button" ${attr}>${esc(name)}${meta ? "<small>" + esc(meta) + "</small>" : ""}</button>`,
     });
-    const events = entries.map((entry) => {
-      const meta = [entry.date || entry.dates, entry.locator || entry.epithet, confidence(entry)].filter(Boolean).join(" · ");
-      const attr = timeline ? "data-diag-event" : "data-diag-node";
-      return {
-        entry,
-        ...displayRow(`${attr}="${esc(entry.id)}"`, entry.name, meta, [
-          ...(timeline ? entry.books || [] : AtlasGenealogy.otherNames(entry)),
-          timeline ? MR.eventEraLabel(entry) : entry.era, entry.note, entry.altDate,
-        ]),
-      };
-    });
+    const events = diagram
+      ? entries.map((it) => {
+          const meta = [it.subtitle, ...(it.badges || []).slice(0, 2)].filter(Boolean).join(" · ");
+          return {
+            entry: it,
+            ...displayRow(`data-diag-item="${esc(it.id)}"`, it.title || it.id, meta, [it.note, ...(it.badges || [])]),
+          };
+        })
+      : entries.map((entry) => {
+          const meta = [entry.date || entry.dates, entry.locator || entry.epithet, confidence(entry)].filter(Boolean).join(" · ");
+          const attr = timeline ? "data-diag-event" : "data-diag-node";
+          return {
+            entry,
+            ...displayRow(`${attr}="${esc(entry.id)}"`, entry.name, meta, [
+              ...(timeline ? entry.books || [] : AtlasGenealogy.otherNames(entry)),
+              timeline ? MR.eventEraLabel(entry) : entry.era, entry.note, entry.altDate,
+            ]),
+          };
+        });
     // Use the projected reading and story axes. A dual-clock sheet does not
     // establish a single chronology across its two frames of reference.
     if (narrative) events.sort((a, b) => b.entry.at[1] - a.entry.at[1]);
@@ -817,29 +864,41 @@
   }
 
   function focusIndexItem(e) {
-    const btn = e.target.closest("[data-diag-node], [data-diag-event], [data-diag-link]");
+    const btn = e.target.closest("[data-diag-node], [data-diag-event], [data-diag-link], [data-diag-item]");
     if (!btn) return false;
     if ($("indexItems").contains(btn)) indexTrigger = btn;
     return focusDiagramEntry(btn.dataset);
   }
 
-  function focusDiagramEntry({ diagNode, diagEvent, diagLink }) {
+  function focusDiagramEntry({ diagNode, diagEvent, diagLink, diagItem }) {
     const chart = MR.data.geography.chart;
     const geom = MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
+    if (chart === "diagram" && typeof AtlasDiagram !== "undefined" && !geom.hitById?.size) {
+      const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
+      if (c) AtlasDiagram.buildScene(c, MR.data.geography, geom, MR.data);
+    }
     const node = geom.nodeById?.get(diagNode);
     const event = geom.eventById?.get(diagEvent);
     const relation = geom.links?.find((l) => l._idx === Number(diagLink));
-    if (!node && !event && !relation) return false;
-    const hit = node ? { kind: "gnode", node, geom }
-      : event ? { kind: "tevent", event, geom } : { kind: "tlink", link: relation, geom };
-    const [a, b] = relation ? relation.mid || relation.fromEv.at : (node || event).at;
+    const item = geom.hitById?.get(diagItem);
+    if (!node && !event && !relation && !item) return false;
+    const hit = node
+      ? { kind: "gnode", node, geom }
+      : event
+        ? { kind: "tevent", event, geom }
+        : relation
+          ? { kind: "tlink", link: relation, geom }
+          : { kind: "ditem", item, geom };
+    const [a, b] = relation ? relation.mid || relation.fromEv.at : (node || event || item).at || [700, 480];
     const mobile = window.innerWidth <= 720;
     if (mobile) {
       setDrawerCollapsed(true);
     }
     MR.selectedDiagHit = hit;
-    const width = Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
-    const height = width * 2 / 3;
+    const width = item
+      ? Math.min(480, Math.max(240, (MR.viewW - MR.drawerInsetLeft()) / 1.65))
+      : Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
+    const height = (width * 2) / 3;
     const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
     MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
     MR.drawHover?.();
@@ -1042,6 +1101,30 @@
       pt = rb.pts?.[Math.floor((rb.pts.length || 1) / 2)] || pt;
       items.push(`<div class="diag-meta"><span class="diag-badge">Storyline Thread</span></div>`);
       if (rb.note) items.push(`<p class="diag-note">${esc(rb.note)}</p>`);
+    } else if (hit.kind === "ditem") {
+      const it = hit.item;
+      title = it.title;
+      pt = it.at || pt;
+      if (it.badges?.length) {
+        items.push(`<div class="diag-meta">${it.badges.map((b) => `<span class="diag-badge">${esc(b)}</span>`).join("")}</div>`);
+      }
+      if (it.subtitle) items.push(`<div class="diag-meta">${esc(it.subtitle)}</div>`);
+      if (it.note) items.push(`<p class="diag-note">${esc(it.note)}</p>`);
+      if (it.locator || it.refs?.length) items.push(claimLinks(it));
+      if (it.relatedIds?.length && hit.geom?.hitById) {
+        const relBtns = [];
+        for (const rid of it.relatedIds) {
+          const target = hit.geom.hitById.get(rid);
+          if (!target) continue;
+          const col = target.color || c.trim || "#6b4319";
+          relBtns.push(
+            `<button type="button" data-diag-item="${esc(target.id)}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(target.title)}</span></button>`,
+          );
+        }
+        if (relBtns.length) {
+          items.push(`<div class="diag-rel-head">Related (${relBtns.length})</div>` + relBtns.join(""));
+        }
+      }
     }
 
     $("visitName").textContent = title;
@@ -1055,8 +1138,10 @@
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
     const maxTop = Math.max(12, MR.viewH - ch - 12);
-    const margin = hit.node?._rect ? hit.node._rect.h * MR.scale / 2 + 12 : 28;
-    const offset = hit.node?._rect ? hit.node._rect.w * MR.scale / 2 + 12 : 20;
+    const rect = hit.node?._rect || (hit.item && hit.item.shape !== "circle" ? hit.item : null);
+    const rad = hit.item?.shape === "circle" ? hit.item.r : 0;
+    const margin = rect ? (rect.h * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 28;
+    const offset = rect ? (rect.w * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 20;
     const right = sx + offset;
     const left = sx - offset - cw;
     const beside = right <= maxLeft || left >= minLeft;

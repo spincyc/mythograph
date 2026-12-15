@@ -177,9 +177,10 @@
     }
     drawEventMarker(ctx, c, ev);
     const lines = ev._lines || [ev.name];
-    const fSize = ev._fontSize || (ev.major ? 9.1 : 8.2);
-    const lH = ev._lineH || (ev.major ? 10.2 : 9.3);
-    const dSize = Math.round(fSize * 8) / 10;
+    const fSize = ev._fontSize || (ev.major ? 9.4 : 8.6);
+    const lH = ev._lineH || Math.round((fSize + 1.3) * 10) / 10;
+    const dSize = ev._dateSize || Math.max(8.0, Math.round(fSize * 8.8) / 10);
+    const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
     ctx.textAlign = ev._align === "start" ? "left" : ev._align === "end" ? "right" : "center";
     if (hasLS) ctx.letterSpacing = "0px";
     ctx.font = `${ev.major ? 700 : 600} ${fSize}px ${c.font.face}`;
@@ -197,10 +198,10 @@
       const dy = ev._ly + (lines.length - 1) * lH + dSize + 2;
       ctx.font = `italic ${c.font.weight} ${dSize}px ${c.font.face}`;
       ctx.strokeStyle = c.paper;
-      ctx.lineWidth = 2.4;
-      ctx.globalAlpha = alpha * 0.88;
+      ctx.lineWidth = 2.6;
+      ctx.globalAlpha = alpha * 0.94;
       ctx.strokeText(ev.date, ev._lx, dy);
-      ctx.fillStyle = c.trim;
+      ctx.fillStyle = dCol;
       ctx.globalAlpha = alpha;
       ctx.fillText(ev.date, ev._lx, dy);
     }
@@ -250,24 +251,43 @@
     if (hasLS) ctx.letterSpacing = "0px";
     ctx.strokeStyle = c.paper;
     ctx.lineWidth = 2.4;
+    const sLines = s._labelLines || [s.label];
+    const sSz = s._labelSize || 8.0;
+    const sStep = sSz + 1.4;
+    ctx.font = `600 ${sSz}px ${c.font.face}`;
     if (s._labelMode === "outside-right") {
       ctx.textAlign = "left";
-      ctx.font = `600 7.5px ${c.font.face}`;
-      ctx.strokeText(s.label, s.x1 + 5, s.y + 2.8);
-      ctx.fillStyle = c.pen;
-      ctx.fillText(s.label, s.x1 + 5, s.y + 2.8);
+      const baseY = s.y + 2.8 - ((sLines.length - 1) * sStep) / 2;
+      for (let li = 0; li < sLines.length; li++) {
+        ctx.strokeText(sLines[li], s.x1 + 5, baseY + li * sStep);
+        ctx.fillStyle = c.pen;
+        ctx.fillText(sLines[li], s.x1 + 5, baseY + li * sStep);
+      }
     } else if (s._labelMode === "outside-left") {
       ctx.textAlign = "right";
-      ctx.font = `600 7.5px ${c.font.face}`;
-      ctx.strokeText(s.label, s.x0 - 5, s.y + 2.8);
-      ctx.fillStyle = c.pen;
-      ctx.fillText(s.label, s.x0 - 5, s.y + 2.8);
+      const baseY = s.y + 2.8 - ((sLines.length - 1) * sStep) / 2;
+      for (let li = 0; li < sLines.length; li++) {
+        ctx.strokeText(sLines[li], s.x0 - 5, baseY + li * sStep);
+        ctx.fillStyle = c.pen;
+        ctx.fillText(sLines[li], s.x0 - 5, baseY + li * sStep);
+      }
+    } else if (s._labelMode === "above") {
+      ctx.textAlign = "center";
+      const lx = s._labelX ?? (s.x0 + s.x1) / 2;
+      const firstY = y0 - 3 - (sLines.length - 1) * sStep;
+      for (let li = 0; li < sLines.length; li++) {
+        ctx.strokeText(sLines[li], lx, firstY + li * sStep);
+        ctx.fillStyle = c.pen;
+        ctx.fillText(sLines[li], lx, firstY + li * sStep);
+      }
     } else {
       ctx.textAlign = "center";
-      ctx.font = `600 ${s._labelMode === "inside-fit" ? 6.6 : 7.5}px ${c.font.face}`;
-      ctx.strokeText(s.label, (s.x0 + s.x1) / 2, s.y + 2.8);
-      ctx.fillStyle = c.pen;
-      ctx.fillText(s.label, (s.x0 + s.x1) / 2, s.y + 2.8);
+      const baseY = s.y + 2.8 - ((sLines.length - 1) * sStep) / 2;
+      for (let li = 0; li < sLines.length; li++) {
+        ctx.strokeText(sLines[li], (s.x0 + s.x1) / 2, baseY + li * sStep);
+        ctx.fillStyle = c.pen;
+        ctx.fillText(sLines[li], (s.x0 + s.x1) / 2, baseY + li * sStep);
+      }
     }
     ctx.restore();
   }
@@ -288,11 +308,12 @@
     ctx.lineTo(ax.xRight, ax.y + 3.2);
     ctx.stroke();
     ctx.globalAlpha = 1;
+    const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
     if (ax.label) {
       ctx.textAlign = "left";
-      ctx.font = `${c.font.weight} 7.8px ${c.font.face}`;
+      ctx.font = `${c.font.weight} 8.0px ${c.font.face}`;
       if (hasLS) ctx.letterSpacing = "1.1px";
-      ctx.fillStyle = c.trim;
+      ctx.fillStyle = dCol;
       ctx.fillText(ax.label.toUpperCase(), ax.xLeft, ax.isBottom ? ax.y + 24 : ax.y - 20);
     }
     ctx.textAlign = "center";
@@ -329,17 +350,17 @@
         ctx.fillText(t.label, t.x, lblY);
       }
       if (t.sublabel) {
-        ctx.font = `italic ${c.font.weight} 7.2px ${c.font.face}`;
-        ctx.fillStyle = c.trim;
-        ctx.fillText(t.sublabel, t.x, ax.y + 15);
+        ctx.font = `italic ${c.font.weight} 8.0px ${c.font.face}`;
+        ctx.fillStyle = dCol;
+        ctx.fillText(t.sublabel, t.x, ax.y + 15.5);
       }
     }
     for (const st of ax.secondaryTicks || []) {
       if (st._showLabel === false) continue;
-      ctx.font = `italic ${c.font.weight} 7.2px ${c.font.face}`;
-      ctx.fillStyle = c.trim;
-      ctx.globalAlpha = 0.92;
-      ctx.fillText(st.label, st.x, ax.y + 14.5);
+      ctx.font = `italic ${c.font.weight} 8.0px ${c.font.face}`;
+      ctx.fillStyle = dCol;
+      ctx.globalAlpha = 0.95;
+      ctx.fillText(st.label, st.x, ax.y + 15.5);
     }
     ctx.globalAlpha = 1;
     for (const br of breaks || []) {
@@ -477,6 +498,8 @@
     // 1. Era Columns / Clock Sky Band
     if (geom.clockMeta) {
       const cm = geom.clockMeta;
+      const isDiurnal = cm.format === "HH:MM";
+      const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
       ctx.save();
       if (cm.proj?.hasPrologue) {
         const px0 = cm.proj.proX0, pw = cm.proj.proX1 - px0;
@@ -494,20 +517,35 @@
         if (hasLS) ctx.letterSpacing = `${pHdr.tracking}px`;
         pHdr.lines.forEach((ln, li) => ctx.fillText(ln, px0 + pw / 2, cm.phaseTop + 12 + li * 9.5));
         if (cm.prologue.dates) {
-          ctx.font = `italic ${c.font.weight} 7px ${c.font.face}`;
+          ctx.font = `italic ${c.font.weight} 8.0px ${c.font.face}`;
           if (hasLS) ctx.letterSpacing = "0px";
-          ctx.fillStyle = c.trim;
+          ctx.fillStyle = dCol;
           ctx.fillText(cm.prologue.dates, px0 + pw / 2, cm.phaseBot + 16);
         }
       }
-      for (const ph of cm.phases || []) {
+      const phases = cm.phases || [];
+      for (let pi = 0; pi < phases.length; pi++) {
+        const ph = phases[pi];
         const w = Math.max(4, ph.x1 - ph.x0);
-        ctx.fillStyle = timelineMod.phaseColor(c, ph.tone);
-        ctx.globalAlpha = c.dark ? 0.88 : 0.82;
+        const phFill = ph.tint
+          ? ph.tint
+          : isDiurnal
+            ? timelineMod.phaseColor(c, ph.tone)
+            : pi % 2
+              ? c.bandAlt
+              : c.band;
+        const phOp = ph.tint ? (c.dark ? 0.24 : 0.22) : isDiurnal ? (c.dark ? 0.88 : 0.82) : c.dark ? 0.62 : 0.58;
+        ctx.fillStyle = phFill;
+        ctx.globalAlpha = phOp;
         ctx.fillRect(ph.x0, cm.phaseTop, w, cm.phaseBot - cm.phaseTop);
         ctx.strokeStyle = c.grid;
         ctx.lineWidth = 0.5;
         ctx.strokeRect(ph.x0, cm.phaseTop, w, cm.phaseBot - cm.phaseTop);
+        if (!isDiurnal) {
+          ctx.fillStyle = ph.tint || c.trim;
+          ctx.globalAlpha = 0.82;
+          ctx.fillRect(ph.x0, cm.phaseTop, w, 2.6);
+        }
         ctx.globalAlpha = 1;
         ctx.textAlign = "center";
         ctx.font = `${c.font.weight} 7.8px ${c.font.face}`;
@@ -529,6 +567,25 @@
         ctx.fillStyle = fill;
         ctx.globalAlpha = op;
         ctx.fillRect(era.xLeft, top, w, h);
+        // Contested-era 45° diagonal hatching (100% parity with SVG #tContested 12×12 pattern!)
+        if (era.kind === "contested") {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(era.xLeft, top, w, h);
+          ctx.clip();
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 0.6;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          const sStart = Math.floor((era.xLeft + top) / 12) * 12;
+          const sEnd = era.xRight + bot;
+          for (let s = sStart; s <= sEnd; s += 12) {
+            ctx.moveTo(era.xLeft, s - era.xLeft);
+            ctx.lineTo(era.xRight, s - era.xRight);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
         const topBarCol = era.kind === "apocalypse" ? c.loop : era.kind === "dilation" ? c.worldHop : era.tint || c.trim;
         ctx.fillStyle = topBarCol;
         ctx.globalAlpha = c.ink ? 0.7 : 0.85;
@@ -856,12 +913,13 @@
           ctx.fillText(ln, cx, ly);
         });
         if (era.dates && !geom.channels) {
-          const dtY = hdr.lines.length > 1 ? top + 31 : top + 28;
-          const dtSize = layout.measureText(era.dates, 7.1, { italic: true }) > w - 6 ? 6.3 : 7.1;
+          const dtY = hdr.lines.length > 1 ? top + 31.5 : top + 28.5;
+          const dtSize = layout.measureText(era.dates, 8.0, { italic: true }) > w - 6 ? 7.6 : 8.0;
+          const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
           ctx.font = `italic ${c.font.weight} ${dtSize}px ${c.font.face}`;
           if (hasLS) ctx.letterSpacing = "0px";
-          ctx.fillStyle = c.trim;
-          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = dCol;
+          ctx.globalAlpha = 0.95;
           ctx.fillText(era.dates, cx, dtY);
         }
         ctx.restore();
@@ -1148,6 +1206,152 @@
         ctx.fillStyle = c.trim;
         ctx.fillText(cal.toUpperCase(), tcx, y + 34.5);
         ctx.restore();
+      }
+      // Compact Auto-Generated Active-Symbol Legend Strip inside bottom neatline (100% parity with SVG)
+      if (c.layers.frame && data.geography && timelineMod.activeLegendItems) {
+        const items = timelineMod.activeLegendItems(c, data.geography);
+        if (items.length) {
+          ctx.save();
+          if (hasLS) ctx.letterSpacing = "0px";
+          let kx = 24;
+          const cy = 935.5;
+          for (const it of items) {
+            const iconW = it.kind === "line" ? 16 : 12;
+            const pw = Math.round(layout.measureText(it.label, 7.8) + iconW + 12);
+            if (kx + pw > 1376) break;
+            const ix = kx + 4 + iconW / 2;
+            roundRectPath(ctx, kx, cy - 7, pw, 14, 3);
+            ctx.fillStyle = c.track;
+            ctx.globalAlpha = 0.94;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = c.grid;
+            ctx.lineWidth = 0.65;
+            ctx.stroke();
+
+            if (it.kind === "glyph") {
+              ctx.beginPath();
+              ctx.arc(ix, cy, 4.8, 0, Math.PI * 2);
+              ctx.fillStyle = c.paper;
+              ctx.fill();
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 0.95;
+              ctx.stroke();
+              ctx.fillStyle = it.color;
+              ctx.font = `700 7.0px ${c.font.face}`;
+              ctx.textAlign = "center";
+              ctx.fillText(it.glyph, ix, cy + 2.4);
+            } else if (it.kind === "line") {
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 1.9;
+              ctx.setLineDash(it.dash || []);
+              ctx.beginPath();
+              ctx.moveTo(kx + 5, cy);
+              ctx.lineTo(kx + 5 + iconW - 2, cy);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            } else if (it.kind === "bar") {
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(ix, cy - 4.5);
+              ctx.lineTo(ix, cy + 4.5);
+              ctx.stroke();
+              ctx.fillStyle = it.color;
+              ctx.beginPath();
+              ctx.arc(ix, cy - 4.2, 1.8, 0, Math.PI * 2);
+              ctx.arc(ix, cy + 4.2, 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (it.kind === "swatch") {
+              roundRectPath(ctx, ix - 5, cy - 3.8, 10, 7.6, 1.5);
+              ctx.fillStyle = it.color;
+              ctx.globalAlpha = 0.22;
+              ctx.fill();
+              ctx.globalAlpha = 1;
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            } else if (it.kind === "hatch") {
+              roundRectPath(ctx, ix - 5, cy - 3.8, 10, 7.6, 1.5);
+              ctx.fillStyle = c.band;
+              ctx.fill();
+              ctx.strokeStyle = c.grid;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(ix - 4, cy + 3);
+              ctx.lineTo(ix + 2, cy - 3);
+              ctx.moveTo(ix - 1, cy + 3.5);
+              ctx.lineTo(ix + 4.5, cy - 2);
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            } else if (it.kind === "apocalypse") {
+              ctx.beginPath();
+              for (let i = 0; i < 8; i++) {
+                const ang = (i * Math.PI) / 4;
+                const rad = i % 2 === 0 ? 4.8 : 2.3;
+                if (i === 0) ctx.moveTo(ix + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+                else ctx.lineTo(ix + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+              }
+              ctx.closePath();
+              ctx.fillStyle = it.color;
+              ctx.fill();
+              ctx.strokeStyle = c.paper;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            } else if (it.kind === "diamond") {
+              ctx.beginPath();
+              ctx.moveTo(ix, cy - 4.5);
+              ctx.lineTo(ix + 4.5, cy);
+              ctx.lineTo(ix, cy + 4.5);
+              ctx.lineTo(ix - 4.5, cy);
+              ctx.closePath();
+              ctx.fillStyle = c.paper;
+              ctx.fill();
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 1.3;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(ix, cy, 1.5, 0, Math.PI * 2);
+              ctx.fillStyle = it.color;
+              ctx.fill();
+            } else if (it.kind === "star4") {
+              ctx.beginPath();
+              ctx.moveTo(ix, cy - 4.8);
+              ctx.lineTo(ix + 1.6, cy - 1.6);
+              ctx.lineTo(ix + 4.8, cy);
+              ctx.lineTo(ix + 1.6, cy + 1.6);
+              ctx.lineTo(ix, cy + 4.8);
+              ctx.lineTo(ix - 1.6, cy + 1.6);
+              ctx.lineTo(ix - 4.8, cy);
+              ctx.lineTo(ix - 1.6, cy - 1.6);
+              ctx.closePath();
+              ctx.fillStyle = it.color;
+              ctx.fill();
+            } else if (it.kind === "death") {
+              ctx.beginPath();
+              ctx.arc(ix, cy, 4.0, 0, Math.PI * 2);
+              ctx.fillStyle = c.paper;
+              ctx.fill();
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(ix - 1.9, cy - 1.9);
+              ctx.lineTo(ix + 1.9, cy + 1.9);
+              ctx.moveTo(ix + 1.9, cy - 1.9);
+              ctx.lineTo(ix - 1.9, cy + 1.9);
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+            }
+            ctx.fillStyle = c.pen;
+            ctx.font = `${c.font.weight} 7.8px ${c.font.face}`;
+            ctx.textAlign = "left";
+            ctx.fillText(it.label, kx + iconW + 7.5, cy + 2.7);
+            kx += pw + 5;
+          }
+          ctx.restore();
+        }
       }
     }
 

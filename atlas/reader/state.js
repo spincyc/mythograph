@@ -227,6 +227,7 @@ var _MR = (() => {
 
     // Navigation & active world state
     navToken: 0,
+    _syncingHash: false,
     data: null,
     shelfItems: [],
     activeSeries: "",
@@ -319,6 +320,7 @@ var _MR = (() => {
     spotlightRelief: { id: null, img: null, gen: 0 },
     spotlightCache: new Map(),
     spotlightRaf: 0,
+    spotlightHoverTimer: 0,
     pendingSpotlight: null,
     resumeThumbPump: null,
 
@@ -392,8 +394,56 @@ var _MR = (() => {
   };
 
   MR.shortMapLabel = function shortMapLabel(w) {
-    const raw = w.name || w.id;
-    return raw.replace(/^The\s+/i, "");
+    let raw = String(w.name || w.id || "").trim();
+    const title = String(w.title || "").trim();
+    if (title && raw.length > title.length) {
+      const lowRaw = raw.toLowerCase();
+      const lowTitle = title.toLowerCase();
+      const prefixes = [lowTitle, lowTitle.replace(/^the\s+/, "")].filter(Boolean);
+      for (const p of prefixes) {
+        if (lowRaw.startsWith(p)) {
+          const tail = raw.slice(p.length);
+          if (/^\s*[·•—–:-]/.test(tail)) {
+            const rest = tail.replace(/^\s*[·•—–:-]\s*/, "").trim();
+            if (rest) {
+              raw = rest;
+              break;
+            }
+          }
+        }
+      }
+    }
+    return raw.split(/\s+/).length > 2 ? raw.replace(/^The\s+/i, "") : raw;
+  };
+
+  MR.parseHashWorldId = function parseHashWorldId() {
+    if (typeof location === "undefined") return "";
+    const raw = String(location.hash || "").replace(/^#\/?/, "").trim();
+    if (!raw) return "";
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  };
+
+  MR.updateUrlHash = function updateUrlHash(worldId, { replace = false } = {}) {
+    if (MR._syncingHash || typeof location === "undefined") return;
+    const nextId = worldId ? String(worldId) : "";
+    if (MR.parseHashWorldId() === nextId) return;
+    const targetUrl = nextId
+      ? "#" + encodeURIComponent(nextId)
+      : (location.pathname || "") + (location.search || "");
+    try {
+      if (typeof history !== "undefined" && typeof history.pushState === "function") {
+        if (replace) history.replaceState(null, "", targetUrl || "#");
+        else history.pushState(null, "", targetUrl || "#");
+        return;
+      }
+    } catch {
+      // Fallback for restricted origins
+    }
+    location.hash = nextId ? encodeURIComponent(nextId) : "";
   };
 
   MR.link = function link(source, index) {

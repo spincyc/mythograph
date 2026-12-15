@@ -102,9 +102,9 @@ const AtlasGenealogy = ((base) => {
 
   function cardRect(node) {
     const rawSub = [node.dates, node.epithet].filter(Boolean).join(" · ");
-    const nameSize = node.major ? 10.2 : 9.2;
-    const nameW = estWidth(node.name, nameSize, node.major ? 1.05 : 1.02);
-    const subW = rawSub ? estWidth(rawSub, 7.4, 0.98) : 0;
+    const nameSize = node.major ? 10.4 : 9.5;
+    const origNameW = estWidth(node.name, node.major ? 10.2 : 9.2, node.major ? 1.05 : 1.02);
+    const origSubW = rawSub ? estWidth(rawSub, 7.4, 0.98) : 0;
     const hasBadge =
       node.kind === "god" ||
       node.kind === "composite" ||
@@ -114,14 +114,140 @@ const AtlasGenealogy = ((base) => {
       node.status === "inferred" ||
       node.status === "disputed" ||
       node.status === "erased";
-    const padX = hasBadge ? 28 : 22;
-    const autoW = Math.max(78, Math.min(220, Math.max(nameW, subW) + padX));
+    const origPadX = hasBadge ? 28 : 22;
+    const origW = Math.max(78, Math.min(220, Math.max(origNameW, origSubW) + origPadX));
+    // Keep outer card footprint tightly aligned with calibrated pedigree coordinates while comfortably fitting 8.6–8.8px subtitles
+    const nameW = estWidth(node.name, nameSize, node.major ? 1.04 : 1.01);
+    const subW86 = rawSub ? estWidth(rawSub, 8.6, 0.94) : 0;
+    const neededW = Math.max(nameW + (hasBadge ? 22 : 15), subW86 + 11);
+    const autoW = Math.max(origW, Math.min(226, neededW));
     const minH = rawSub ? (node.major ? 36 : 34) : node.major ? 26 : 24;
     const w = Math.max(node.w ?? 0, round(autoW));
     const h = Math.max(node.h ?? 0, minH);
     const x = round(node.at[0] - w / 2);
     const y = round(node.at[1] - h / 2);
-    return { x, y, w, h, cx: node.at[0], cy: node.at[1], displayName: node.name, sub: rawSub };
+    const subSize = rawSub && estWidth(rawSub, 8.8, 0.94) <= w - 11 ? 8.8 : 8.6;
+    return {
+      x,
+      y,
+      w,
+      h,
+      cx: node.at[0],
+      cy: node.at[1],
+      displayName: node.name,
+      sub: rawSub,
+      nameSize,
+      subSize,
+      hasBadge,
+      origW: Math.max(node.w ?? 0, round(origW)),
+    };
+  }
+
+  function segHitsBox(x1, y1, x2, y2, rx, ry, rw, rh, pad = 1.5) {
+    const xmin = rx - pad, xmax = rx + rw + pad, ymin = ry - pad, ymax = ry + rh + pad;
+    let t0 = 0, t1 = 1;
+    const dx = x2 - x1, dy = y2 - y1;
+    const p = [-dx, dx, -dy, dy];
+    const q = [x1 - xmin, xmax - x1, y1 - ymin, ymax - y1];
+    for (let i = 0; i < 4; i++) {
+      if (Math.abs(p[i]) < 1e-9) {
+        if (q[i] < 0) return false;
+      } else {
+        const t = q[i] / p[i];
+        if (p[i] < 0) {
+          if (t > t1) return false;
+          if (t > t0) t0 = t;
+        } else {
+          if (t < t0) return false;
+          if (t < t1) t1 = t;
+        }
+      }
+    }
+    return t0 <= t1;
+  }
+
+  function distPtToSeg(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const l2 = dx * dx + dy * dy;
+    let t = l2 > 1e-6 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function polyHitsCards(pts, nodes, ignoreIds, pad = 1.5) {
+    let hits = 0;
+    for (let ni = 0; ni < nodes.length; ni++) {
+      const n = nodes[ni];
+      if (ignoreIds.has(n.id)) continue;
+      const r = n._rect;
+      for (let i = 1; i < pts.length; i++) {
+        if (segHitsBox(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], r.x, r.y, r.w, r.h, pad)) {
+          hits++;
+          break;
+        }
+      }
+    }
+    return hits;
+  }
+
+  function polyHitsHeaders(pts, headerRects) {
+    let hits = 0;
+    for (let hi = 0; hi < headerRects.length; hi++) {
+      const hr = headerRects[hi];
+      for (let i = 1; i < pts.length; i++) {
+        const [x1, y1] = pts[i - 1], [x2, y2] = pts[i];
+        // Penalize horizontal corridors striking through panel header strips (vertical entries dropping through are allowed)
+        if (Math.abs(y1 - y2) <= 2 && Math.abs(x2 - x1) > 8) {
+          if (segHitsBox(x1, y1, x2, y2, hr.x, hr.y, hr.w, hr.h, 1)) {
+            hits++;
+            break;
+          }
+        }
+      }
+    }
+    return hits;
+  }
+
+  function polyHitsUnions(pts, unions, minDist = 11.5) {
+    let hits = 0;
+    for (let ui = 0; ui < unions.length; ui++) {
+      const [ux, uy] = unions[ui].at;
+      for (let i = 1; i < pts.length; i++) {
+        if (distPtToSeg(ux, uy, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]) < minDist) {
+          hits++;
+          break;
+        }
+      }
+    }
+    return hits;
+  }
+
+  function polyHitsRect(pts, box, pad = 2) {
+    if (!box) return false;
+    for (let i = 1; i < pts.length; i++) {
+      if (segHitsBox(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], box.x, box.y, box.w, box.h, pad)) return true;
+    }
+    return false;
+  }
+
+  function isOrthogonalWaypoints(via) {
+    if (!via || via.length < 2) return false;
+    for (let i = 1; i < via.length; i++) {
+      const dx = Math.abs(via[i][0] - via[i - 1][0]);
+      const dy = Math.abs(via[i][1] - via[i - 1][1]);
+      if (dx > 1.5 && dy > 1.5) return false;
+    }
+    return true;
+  }
+
+  function buildFromVia(fromNode, toNode, via) {
+    const firstVia = via[0];
+    const lastVia = via[via.length - 1];
+    const p0 = anchorOnRect(fromNode._rect, firstVia[0], firstVia[1]);
+    const p1 = anchorOnRect(toNode._rect, lastVia[0], lastVia[1]);
+    const pts = [p0, ...via, p1];
+    return { ...buildRoundedPolyline(pts, 8), _viaPts: via.map((p) => [p[0], p[1]]) };
   }
 
   function anchorOnRect(r, tx, ty) {
@@ -265,7 +391,10 @@ const AtlasGenealogy = ((base) => {
           angle: Math.atan2(p1[1] - pts[1][1], p1[0] - pts[1][0]),
         };
       }
-      return buildRoundedPolyline(pts, 8);
+      return {
+        ...buildRoundedPolyline(pts, 8),
+        _viaPts: isOrthogonalWaypoints(edge.via) ? edge.via.map((p) => [p[0], p[1]]) : null,
+      };
     }
 
     const r0 = fromNode._rect, r1 = toNode._rect;
@@ -286,7 +415,10 @@ const AtlasGenealogy = ((base) => {
           angle: Math.PI / 2,
         };
       }
-      return buildRoundedPolyline([[sx, sy], [sx, my], [ex, my], [ex, ey]], 7);
+      return {
+        ...buildRoundedPolyline([[sx, sy], [sx, my], [ex, my], [ex, ey]], 7),
+        _viaPts: [[sx, my], [ex, my]],
+      };
     }
 
     // Smooth curved or straight arc (adjacent horizontal identity edges stay cleanly horizontal)
@@ -341,6 +473,86 @@ const AtlasGenealogy = ((base) => {
       const houseObj = n.house ? houseById.get(n.house) : null;
       return { ...n, _rect: r, _houseObj: houseObj };
     });
+
+    // Adaptive Card Fit Pass: keep lifted typography (8.6–8.8px subtitles) cleanly inside panels with >= 8px gaps
+    for (const n of nodes) {
+      const r = n._rect;
+      const host = bands.find((b) => r.cx >= b.left - 1 && r.cx <= b.right + 1 && r.cy >= b.top - 1 && r.cy <= b.bottom + 1);
+      if (host) {
+        const maxHalf = Math.min(r.cx - (host.left + 3), host.right - 3 - r.cx);
+        if (maxHalf > 20 && r.w > maxHalf * 2) {
+          r.w = round(maxHalf * 2);
+          r.x = round(r.cx - r.w / 2);
+        }
+      }
+    }
+    const MIN_CARD_GAP = 8;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i]._rect;
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j]._rect;
+        if (!(a.y < b.y + b.h + 2 && a.y + a.h + 2 > b.y)) continue;
+        const distX = Math.abs(b.cx - a.cx);
+        const need = (a.w + b.w) / 2 + MIN_CARD_GAP;
+        if (need > distX && distX > 40) {
+          const excess = need - distX;
+          const totalW = a.w + b.w;
+          a.w = Math.max(64, round(a.w - excess * (a.w / totalW) - 0.5));
+          b.w = Math.max(64, round(b.w - excess * (b.w / totalW) - 0.5));
+          a.x = round(a.cx - a.w / 2);
+          b.x = round(b.cx - b.w / 2);
+        }
+      }
+    }
+    // Check if any card's slight widening causes a union segment piercing; if so, revert that card to calibrated origW
+    const rawUnions = geo.unions || [];
+    const nodeByIdPre = new Map(nodes.map((n) => [n.id, n]));
+    for (const u of rawUnions) {
+      const rel = new Set([...u.partners, ...(u.children || [])]);
+      const pNodes = u.partners.map((id) => nodeByIdPre.get(id)).filter(Boolean);
+      const cNodes = (u.children || []).map((id) => nodeByIdPre.get(id)).filter(Boolean);
+      const [ux, uy] = u.at;
+      const segs = [];
+      for (const pn of pNodes) segs.push([anchorOnRect(pn._rect, ux, uy), [ux, uy]]);
+      if (cNodes.length) {
+        const minChildTop = Math.min(...cNodes.map((cn) => cn._rect.y));
+        const busY = u.busY !== undefined ? round(u.busY) : minChildTop > uy + 14 ? round(uy + (minChildTop - uy) * 0.52) : round(uy + 16);
+        for (const cn of cNodes) {
+          const ex = cn._rect.cx;
+          const ey = cn._rect.y > busY ? round(cn._rect.y - 1.5) : round(cn._rect.y + cn._rect.h + 1.5);
+          segs.push([[ux, uy], [ux, busY]], [[ux, busY], [ex, busY]], [[ex, busY], [ex, ey]]);
+        }
+      }
+      for (const n of nodes) {
+        if (rel.has(n.id)) continue;
+        const r = n._rect;
+        if (r.w <= r.origW) continue;
+        const hit = segs.some(([a, b]) => segHitsBox(a[0], a[1], b[0], b[1], r.x, r.y, r.w, r.h, 1.5));
+        if (hit) {
+          r.w = r.origW;
+          r.x = round(r.cx - r.w / 2);
+        }
+      }
+    }
+    // Fit card font sizes cleanly inside final card widths (preserving >= 8.6px subtitle floor whenever width fits)
+    for (const n of nodes) {
+      const r = n._rect;
+      const maxNameW = r.w - (r.hasBadge ? 20 : 12);
+      const nameWt = n.major ? 1.04 : 1.01;
+      while (r.nameSize > 8.6 && estWidth(r.displayName, r.nameSize, nameWt) > maxNameW) {
+        r.nameSize = round(r.nameSize - 0.25);
+      }
+      if (r.sub) {
+        const maxSubW = r.w - 9;
+        while (r.subSize > 8.6 && estWidth(r.sub, r.subSize, 0.94) > maxSubW) {
+          r.subSize = round(r.subSize - 0.1);
+        }
+        while (r.subSize > 8.0 && estWidth(r.sub, r.subSize, 0.94) > maxSubW) {
+          r.subSize = round(r.subSize - 0.15);
+        }
+      }
+    }
+
     const nodeById = new Map(nodes.map((n) => [n.id, n]));
     const diagramStops = new Set(nodes.map((n) => n.name));
     const adjById = new Map(
@@ -444,6 +656,343 @@ const AtlasGenealogy = ((base) => {
         return item;
       })
       .filter(Boolean);
+
+    // ── Obstacle-Aware Corridor Routing, Panel-Header Clearance, Card Padding & 6px Parallel Lane Separation ──
+    const headerRects = bands.map((b) => ({
+      id: b.id,
+      x: b.left + 2,
+      y: b.top - 1,
+      w: b.right - b.left - 4,
+      h: 27,
+      bandTop: b.top,
+      bandBot: b.bottom,
+    }));
+    const cartoucheBox = geo.cartouche
+      ? { x: geo.cartouche[0] - 250, y: geo.cartouche[1] - 24, w: 500, h: 48 }
+      : null;
+
+    const evalEdgePenalty = (pts, ignoreIds) => {
+      const strictHits = polyHitsCards(pts, nodes, ignoreIds, 1.5);
+      const grazeHits = polyHitsCards(pts, nodes, ignoreIds, 6.5);
+      const hdrHits = polyHitsHeaders(pts, headerRects);
+      const unionHits = polyHitsUnions(pts, unions, 11.5);
+      const cartHit = polyHitsRect(pts, cartoucheBox, 2) ? 1 : 0;
+      let oob = 0;
+      for (const p of pts) {
+        if (p[0] < 16 || p[0] > 1384 || p[1] < 18 || p[1] > 922) {
+          oob++;
+          break;
+        }
+      }
+      return strictHits * 5000 + hdrHits * 140 + unionHits * 90 + grazeHits * 55 + cartHit * 110 + oob * 240;
+    };
+
+    // Pass A: Nudge orthogonal edge corridors out of card piercings, panel headers, union medallions & card grazes (2 sweeps)
+    for (let sweep = 0; sweep < 2; sweep++) {
+      for (const e of edges) {
+        if (!e._viaPts || e._viaPts.length < 2) continue;
+        const ignore = new Set([e.from, e.to]);
+        let curPen = evalEdgePenalty(e.pts, ignore);
+        if (curPen === 0) continue;
+
+        const via = e._viaPts.map((p) => [p[0], p[1]]);
+        for (let si = 0; si < via.length - 1; si++) {
+          const a = via[si], b = via[si + 1];
+          const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 4;
+          const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 4;
+          if (isH) {
+            const origY = a[1];
+            const hitHdr = headerRects.find((hr) =>
+              segHitsBox(a[0], origY, b[0], origY, hr.x, hr.y, hr.w, hr.h, 1),
+            );
+            const candYs = [];
+            if (hitHdr) {
+              candYs.push(
+                hitHdr.bandTop - 9,
+                hitHdr.bandTop - 15,
+                hitHdr.bandTop - 21,
+                hitHdr.bandTop - 6,
+                hitHdr.bandTop + 28,
+              );
+            }
+            for (const dy of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34, 42, -42]) {
+              candYs.push(round(origY + dy));
+            }
+            let bestY = origY, bestPen = curPen, bestGeom = null;
+            for (const cy of candYs) {
+              if (cy < 20 || cy > 918) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][1] = cy;
+              trial[si + 1][1] = cy;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(cy - origY) * 0.08;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestY = cy;
+                bestGeom = g;
+                if (pen < 4) break;
+              }
+            }
+            if (bestGeom) {
+              via[si][1] = bestY;
+              via[si + 1][1] = bestY;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          } else if (isV) {
+            const origX = a[0];
+            let bestX = origX, bestPen = curPen, bestGeom = null;
+            for (const dx of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34]) {
+              const cx = round(origX + dx);
+              if (cx < 18 || cx > 1382) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][0] = cx;
+              trial[si + 1][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.08;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestX = cx;
+                bestGeom = g;
+                if (pen < 4) break;
+              }
+            }
+            if (bestGeom) {
+              via[si][0] = bestX;
+              via[si + 1][0] = bestX;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          }
+        }
+        // Also check terminal vertical drops (fromNode -> via[0] or via[last] -> toNode) if they still pierce a card
+        if (polyHitsCards(e.pts, nodes, ignore, 1.5) > 0) {
+          for (const endIdx of [0, via.length - 1]) {
+            const origX = via[endIdx][0];
+            let bestX = origX, bestPen = curPen, bestGeom = null;
+            for (const dx of [6, -6, 12, -12, 18, -18, 26, -26]) {
+              const cx = round(origX + dx);
+              if (cx < 18 || cx > 1382) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[endIdx][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.1;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestX = cx;
+                bestGeom = g;
+                if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0) break;
+              }
+            }
+            if (bestGeom) {
+              via[endIdx][0] = bestX;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          }
+        }
+        e._viaPts = via;
+      }
+    }
+
+    // Pass B: Separate parallel orthogonal corridor segments by 6px so multi-way bundles never stack!
+    const LANE_SEP = 6;
+    const hOccupied = [];
+    const vOccupied = [];
+    for (const u of unions) {
+      if (u.childSegs.length) {
+        const by = u.childSegs[0].pts[1][1];
+        const xs = u.childSegs.map((cs) => cs.pts[2][0]);
+        hOccupied.push({ y: by, x0: Math.min(u.at[0], ...xs), x1: Math.max(u.at[0], ...xs), owner: "u" + u._idx });
+      }
+    }
+    for (const e of edges) {
+      if (!e._viaPts || e._viaPts.length < 2) continue;
+      const ignore = new Set([e.from, e.to]);
+      const via = e._viaPts;
+      let changed = false;
+      for (let si = 0; si < via.length - 1; si++) {
+        const a = via[si], b = via[si + 1];
+        const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 10;
+        const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 10;
+        if (isH) {
+          const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
+          const origY = a[1];
+          const conflicts = (ty) =>
+            hOccupied.some(
+              (o) => Math.abs(o.y - ty) < LANE_SEP - 0.5 && Math.min(x1, o.x1) > Math.max(x0, o.x0) + 4,
+            );
+          if (conflicts(origY)) {
+            const basePen = evalEdgePenalty(e.pts, ignore);
+            for (const dy of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
+              const cy = round(origY + dy);
+              if (cy < 20 || cy > 918 || conflicts(cy)) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][1] = cy;
+              trial[si + 1][1] = cy;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
+                via[si][1] = cy;
+                via[si + 1][1] = cy;
+                Object.assign(e, g);
+                changed = true;
+                break;
+              }
+            }
+          }
+          hOccupied.push({ y: via[si][1], x0, x1, owner: "e" + e._idx });
+        } else if (isV) {
+          const y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+          const origX = a[0];
+          const conflicts = (tx) =>
+            vOccupied.some(
+              (o) =>
+                o.from !== e.from &&
+                Math.abs(o.x - tx) < LANE_SEP - 0.5 &&
+                Math.min(y1, o.y1) > Math.max(y0, o.y0) + 4,
+            );
+          if (conflicts(origX)) {
+            const basePen = evalEdgePenalty(e.pts, ignore);
+            for (const dx of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
+              const cx = round(origX + dx);
+              if (cx < 18 || cx > 1382 || conflicts(cx)) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][0] = cx;
+              trial[si + 1][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
+                via[si][0] = cx;
+                via[si + 1][0] = cx;
+                Object.assign(e, g);
+                changed = true;
+                break;
+              }
+            }
+          }
+          vOccupied.push({ x: via[si][0], y0, y1, from: e.from, owner: "e" + e._idx });
+        }
+      }
+      if (changed) e._viaPts = via;
+    }
+
+    // Pass C: Heal any curved/straight edge that pierces a card or passes directly through a union medallion
+    for (const e of edges) {
+      if (e.from === e.to) continue;
+      const ignore = new Set([e.from, e.to]);
+      const strictHits = polyHitsCards(e.pts, nodes, ignore, 1.5);
+      const unionHits = !e._viaPts && !(e.via && e.via.length) && e.kind !== "identity" ? polyHitsUnions(e.pts, unions, 11) : 0;
+      if (strictHits === 0 && unionHits === 0) continue;
+
+      const r0 = e.fromNode._rect, r1 = e.toNode._rect;
+      const dx = r1.cx - r0.cx, dy = r1.cy - r0.cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const nx = -dy / dist, ny = dx / dist;
+      const curCurve = e.curve ?? 0;
+      const basePen = evalEdgePenalty(e.pts, ignore);
+      let bestPen = basePen;
+      let bestSpec = null;
+      const deltas = strictHits > 0
+        ? [10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 125, -125]
+        : [26, -26, 40, -40, 56, -56];
+      for (const delta of deltas) {
+        const bend = curCurve + delta;
+        const cp = [round((r0.cx + r1.cx) / 2 + nx * bend), round((r0.cy + r1.cy) / 2 + ny * bend)];
+        const p0 = anchorOnRect(r0, cp[0], cp[1]);
+        const p1 = anchorOnRect(r1, cp[0], cp[1]);
+        const sampled = sampleQuad(p0, cp, p1);
+        const pen = evalEdgePenalty(sampled, ignore) + Math.abs(delta) * 0.15;
+        if (pen < bestPen - 1) {
+          bestPen = pen;
+          bestSpec = { p0, cp, p1, sampled };
+          if (polyHitsCards(sampled, nodes, ignore, 1.5) === 0 && polyHitsUnions(sampled, unions, 11) === 0 && pen < 40) break;
+        }
+      }
+      if (bestSpec) {
+        const { p0, cp, p1, sampled } = bestSpec;
+        e.d = `M${p0[0]} ${p0[1]}Q${cp[0]} ${cp[1]} ${p1[0]} ${p1[1]}`;
+        e.pts = sampled;
+        e.mid = [
+          round(0.25 * p0[0] + 0.5 * cp[0] + 0.25 * p1[0]),
+          round(0.25 * p0[1] + 0.5 * cp[1] + 0.25 * p1[1]),
+        ];
+        e.end = p1;
+        e.angle = Math.atan2(p1[1] - cp[1], p1[0] - cp[0]);
+      }
+    }
+
+    // Pass D: Slide edge glyph medallions cleanly along each edge away from cards, unions & sibling medallions
+    const placedMedallions = unions.map((u) => [u.at[0], u.at[1]]);
+    for (const e of edges) {
+      const meta = EDGE_META[e.kind] || EDGE_META.parent;
+      const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
+      if (!glyph || !e.pts || e.pts.length < 2) continue;
+      // Compute cumulative arc length along e.pts
+      const cum = [0];
+      for (let i = 1; i < e.pts.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]));
+      }
+      const totalLen = cum[cum.length - 1];
+      if (totalLen < 24) {
+        placedMedallions.push([e.mid[0], e.mid[1]]);
+        continue;
+      }
+      const sampleAtFrac = (frac) => {
+        const target = frac * totalLen;
+        for (let i = 1; i < cum.length; i++) {
+          if (cum[i] >= target) {
+            const span = cum[i] - cum[i - 1] || 1;
+            const u = (target - cum[i - 1]) / span;
+            return [
+              round(e.pts[i - 1][0] + (e.pts[i][0] - e.pts[i - 1][0]) * u),
+              round(e.pts[i - 1][1] + (e.pts[i][1] - e.pts[i - 1][1]) * u),
+            ];
+          }
+        }
+        return e.mid;
+      };
+      const scoreMedallion = (pt, bias) => {
+        const [mx, my] = pt;
+        let cost = bias;
+        for (const n of nodes) {
+          const r = n._rect;
+          if (mx >= r.x - 10 && mx <= r.x + r.w + 10 && my >= r.y - 10 && my <= r.y + r.h + 10) cost += 500;
+        }
+        for (const hr of headerRects) {
+          if (mx >= hr.x - 6 && mx <= hr.x + hr.w + 6 && my >= hr.y - 6 && my <= hr.y + hr.h + 6) cost += 220;
+        }
+        for (const pm of placedMedallions) {
+          const d = Math.hypot(mx - pm[0], my - pm[1]);
+          if (d < 18) cost += 420 + (18 - d) * 15;
+        }
+        // Also avoid sitting directly atop any OTHER edge's stroke (prevents overlay strokes crossing through structural medallions!)
+        for (const oe of edges) {
+          if (oe === e || !oe.pts || oe.pts.length < 2) continue;
+          for (let k = 1; k < oe.pts.length; k++) {
+            if (distPtToSeg(mx, my, oe.pts[k - 1][0], oe.pts[k - 1][1], oe.pts[k][0], oe.pts[k][1]) < 9.5) {
+              cost += 180;
+              break;
+            }
+          }
+        }
+        return cost;
+      };
+      let bestPt = e.mid;
+      let bestScore = scoreMedallion(e.mid, 0);
+      if (bestScore > 0) {
+        const fracs = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.2, 0.8];
+        for (let fi = 0; fi < fracs.length; fi++) {
+          const cand = sampleAtFrac(fracs[fi]);
+          const sc = scoreMedallion(cand, Math.abs(fracs[fi] - 0.5) * 18);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestPt = cand;
+            if (sc < 12) break;
+          }
+        }
+      }
+      e.mid = bestPt;
+      placedMedallions.push([bestPt[0], bestPt[1]]);
+    }
 
     const hasOverlays = edges.some((e) => e._overlay) || capsules.length > 0;
 
@@ -571,15 +1120,16 @@ const AtlasGenealogy = ((base) => {
         }
         const [ux, uy] = u.at;
         const gCh = u.certainty === "false-belief" ? "×" : UNION_GLYPH[u.kind] || "=";
-        unionSvg += circle(ux, uy, 6.2, `fill="${c.card}" stroke="${col}" stroke-width="1.2" opacity="${op}"`);
-        unionSvg += text(gCh, ux, uy + 2.8, 8.2, `fill="${col}" font-weight="700" opacity="${op}"`);
+        unionSvg += circle(ux, uy, 8.9, `fill="${c.paper}" stroke="none" opacity=".86"`);
+        unionSvg += circle(ux, uy, 7.6, `fill="${c.card}" stroke="${col}" stroke-width="1.35" opacity="${op}"`);
+        unionSvg += text(gCh, ux, uy + 3.4, 9.8, `fill="${col}" font-weight="700" opacity="${op}"`);
         if (u.label && (showEdgeLabels || u.pinLabel)) {
           unionSvg += text(
             u.label,
             ux,
-            uy - 9,
-            7.2,
-            `fill="${col}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" opacity=".88"`,
+            uy - 10.5,
+            7.8,
+            `fill="${col}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" opacity=".9"`,
           );
         }
       }
@@ -613,19 +1163,20 @@ const AtlasGenealogy = ((base) => {
         }
         const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
         if (glyph) {
-          edgeSvg += circle(e.mid[0], e.mid[1], 6.0, `fill="${c.card}" stroke="${col}" stroke-width="1.15" opacity="${op}"`);
-          edgeSvg += text(glyph, e.mid[0], e.mid[1] + 2.7, 8.0, `fill="${col}" opacity="${op}"`);
+          edgeSvg += circle(e.mid[0], e.mid[1], 8.8, `fill="${c.paper}" stroke="none" opacity=".86"`);
+          edgeSvg += circle(e.mid[0], e.mid[1], 7.5, `fill="${c.card}" stroke="${col}" stroke-width="1.3" opacity="${op}"`);
+          edgeSvg += text(glyph, e.mid[0], e.mid[1] + 3.3, 9.6, `fill="${col}" font-weight="700" opacity="${op}"`);
         }
         if (showEdgeLabels || e.pinLabel) {
           const lbl = e.label || (e.certainty === "inferred" ? "inferred" : e.certainty === "disputed" ? "disputed" : "");
           if (lbl) {
-            const ly = glyph ? e.mid[1] - 9.2 : e.mid[1] - 4.5;
+            const ly = glyph ? e.mid[1] - 10.5 : e.mid[1] - 5;
             edgeSvg += text(
               lbl,
               e.mid[0],
               ly,
-              7.2,
-              `fill="${col}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" opacity=".9"`,
+              7.8,
+              `fill="${col}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" opacity=".92"`,
             );
           }
         }
@@ -682,14 +1233,16 @@ const AtlasGenealogy = ((base) => {
                         ? "◌"
                         : "";
         if (badgeGlyph) {
-          card += text(badgeGlyph, r.x + r.w - 8.5, r.y + 9.5, 7.6, `fill="${accent}" opacity=".9"`);
+          card += text(badgeGlyph, r.x + r.w - 9, r.y + 10.5, 9.2, `fill="${accent}" font-weight="700" opacity=".94"`);
         }
 
-        const nameY = r.sub ? r.y + (n.major ? 14.5 : 13.5) : r.cy + 3.4;
-        const nameSize = n.major ? 10.2 : 9.2;
+        const nameY = r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6;
+        const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
+        const subSize = r.subSize || 8.8;
+        const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
         card += text(r.displayName || n.name, r.cx + 1.5, nameY, nameSize, `fill="${c.pen}" font-weight="${n.major ? 700 : 600}"`);
         if (r.sub) {
-          card += text(r.sub, r.cx + 1.5, r.y + r.h - 6.5, 7.4, `fill="${c.trim}" font-style="italic" opacity=".92"`);
+          card += text(r.sub, r.cx + 1.5, r.y + r.h - 5.6, subSize, `fill="${subCol}" font-style="italic" opacity=".96"`);
         }
         nodeSvg += group(`opacity="${cardOp}"`, card);
       }
@@ -726,6 +1279,46 @@ const AtlasGenealogy = ((base) => {
     return (defs ? `<defs>${defs}</defs>` : "") + out;
   }
 
+  function activeLegendItems(c, geo, opts = {}) {
+    if (!geo) return [];
+    const disp = opts.displayOpts || null;
+    const showOverlays = !disp || disp.genealogyOverlays !== false;
+    const seen = new Set();
+    const items = [];
+    const push = (glyph, label, col) => {
+      if (!glyph || seen.has(glyph)) return;
+      seen.add(glyph);
+      items.push({ glyph, label, color: col });
+    };
+    const uList = geo.unions || [];
+    const eList = geo.edges || [];
+    const nList = geo.nodes || [];
+    const hasUnion = (k) => uList.some((u) => u.kind === k);
+    const hasEdge = (k) => eList.some((e) => e.kind === k && (showOverlays || !isOverlayEdge(e)));
+
+    if (hasUnion("marriage") || hasEdge("marriage")) push("=", "union", unionColor(c, "marriage"));
+    if (hasUnion("liaison") || hasEdge("liaison") || hasEdge("recursive-liaison")) push("≈", "liaison", unionColor(c, "liaison"));
+    if (hasEdge("secret-parent") || hasUnion("secret")) push("?", "secret", edgeColor(c, "secret-parent"));
+    if (hasEdge("identity")) push("≡", "identity", edgeColor(c, "identity"));
+    if (hasEdge("substitution")) push("⇄", "replaces", edgeColor(c, "substitution"));
+    if (hasEdge("composite") || nList.some((n) => n.kind === "composite")) push("⊕", "fusion", edgeColor(c, "composite"));
+    if (hasEdge("possession")) push("✦", "riding", edgeColor(c, "possession"));
+    if (hasEdge("bootstrap") || hasEdge("time-loop") || nList.some((n) => n.kind === "paradox")) push("∞", "paradox", edgeColor(c, "bootstrap"));
+    if (hasEdge("reincarnation")) push("↻", "reincarnation", edgeColor(c, "reincarnation"));
+    if (hasEdge("world-split") || hasUnion("crossworld")) push("⑂", "split", edgeColor(c, "world-split"));
+    if (hasEdge("eugenics") || hasUnion("breeding")) push("◈", "eugenics", edgeColor(c, "eugenics"));
+    if (hasEdge("clone") || nList.some((n) => n.kind === "clone")) push("◎", "clone", edgeColor(c, "clone"));
+    if (hasEdge("divine") || nList.some((n) => n.kind === "god")) push("✶", "divine", edgeColor(c, "divine"));
+    if (hasEdge("adoptive") || hasEdge("foster")) push("◇", "adoptive", edgeColor(c, "adoptive"));
+    if (hasEdge("ancestor")) push("⋮", "ancestor", edgeColor(c, "ancestor"));
+    if (hasEdge("kin")) push("∼", "kin", edgeColor(c, "kin"));
+    if (hasEdge("creation")) push("✧", "created", edgeColor(c, "creation"));
+    if (hasUnion("incest") || eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief")) {
+      push("×", "incest/false", unionColor(c, "incest"));
+    }
+    return items;
+  }
+
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
@@ -758,23 +1351,45 @@ const AtlasGenealogy = ((base) => {
           text(sub.toUpperCase(), cx, y + 34.5, 8.0, `fill="${c.trim}" letter-spacing="1.35"`),
       );
     }
-    // Compact House / Lineage bar inside bottom neatline
+    // Compact House / Lineage bar (left) + Auto-Generated Active Edge-Glyph Legend (right) inside bottom neatline
     const houses = data.geography?.houses || [];
-    if (houses.length && c.layers.frame) {
-      let x = 24;
+    if (c.layers.frame) {
+      let houseEnd = 24;
       const y = 937;
       let pills = "";
       for (const h of houses) {
         const w = round(estWidth(h.name, 7.9) + 21);
-        if (x + w > 1376) break;
+        if (houseEnd + w > 1376) break;
         const col = !c.ink && h.color ? h.color : c.trim;
         pills +=
-          rect(x, y - 11, w, 15, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${c.grid}" stroke-width=".65"`) +
-          circle(x + 7.5, y - 3.5, 3.1, `fill="${col}"`) +
-          text(h.name, x + 14.5, y - 0.8, 7.9, `text-anchor="start" fill="${c.pen}"`);
-        x += w + 5.5;
+          rect(houseEnd, y - 11, w, 15, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${c.grid}" stroke-width=".65"`) +
+          circle(houseEnd + 7.5, y - 3.5, 3.1, `fill="${col}"`) +
+          text(h.name, houseEnd + 14.5, y - 0.8, 7.9, `text-anchor="start" fill="${c.pen}"`);
+        houseEnd += w + 5.5;
       }
-      out += group("", pills);
+      const keyItems = activeLegendItems(c, data.geography, opts);
+      if (keyItems.length) {
+        const minKeyX = houses.length ? houseEnd + 10 : 24;
+        const fitted = [];
+        let totalW = 0;
+        for (const it of keyItems) {
+          const pw = round(estWidth(it.label, 7.7) + 23);
+          const nextW = totalW + (fitted.length ? 4.5 : 0) + pw;
+          if (1376 - nextW < minKeyX) break;
+          fitted.push({ ...it, w: pw });
+          totalW = nextW;
+        }
+        let kx = round(1376 - totalW);
+        for (const it of fitted) {
+          pills +=
+            rect(kx, y - 11, it.w, 15, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${it.color}" stroke-opacity=".55" stroke-width=".7"`) +
+            circle(kx + 8.5, y - 3.5, 5.1, `fill="${c.paper}" stroke="${it.color}" stroke-width=".95"`) +
+            text(it.glyph, kx + 8.5, y - 1.1, 7.3, `fill="${it.color}" font-weight="700"`) +
+            text(it.label, kx + 16.5, y - 0.8, 7.7, `text-anchor="start" fill="${c.pen}"`);
+          kx += it.w + 4.5;
+        }
+      }
+      if (pills) out += group("", pills);
     }
     return out;
   }
@@ -782,6 +1397,7 @@ const AtlasGenealogy = ((base) => {
   return Object.assign(render, {
     prepare,
     ornament,
+    activeLegendItems,
     EDGE_META,
     UNION_GLYPH,
     isOverlayEdge,

@@ -1,0 +1,684 @@
+{
+  "chart": "diagram",
+  "archetype": "phase-space",
+  "kicker": "MYTHOGRAPH ANALYTICAL FOLIO · PLATE VI · COGNITIVE PHASE SPACE & RELATIVISTIC TELEMETRY",
+  "subtitle": "Peter Watts (Blindsight, 2006 · Echopraxia, 2014) — Intelligence × Consciousness Phase Space, Covert Puppetry & Oort Light-Lag",
+  "edition": "2082–2087+ CE · CANON VERIFIED",
+  "preferDark": true,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Blindsight_(Watts_novel)",
+    "https://en.wikipedia.org/wiki/Echopraxia_(novel)",
+    "https://en.wikipedia.org/wiki/Peter_Watts_(author)",
+    "https://en.wikipedia.org/wiki/Chinese_room",
+    "https://www.rifters.com/"
+  ],
+  "note": "Conceptual phase-space plate mapping Peter Watts's Firefall duology (Blindsight and Echopraxia, 2082–2087+ CE). Panel I plots thirteen canonical minds across logarithmic cognitive bandwidth (X) and phenomenal self-awareness / qualia (Y), framing Watts's Chinese Room thesis that high intelligence sheds ego along the Metabolic-Tax Frontier. Panel II exposes the covert command chains (The Captain puppeting Jukka Sarasti aboard Theseus; Valerie steering the Bicamerals and Daniel Brüks while Portia hijacks Icarus) alongside verified canon fates. Panel III scales the Sol-to-Oort relativistic light-lag horizon (0.05 AU to ~0.5 ly / 31.6k AU) enforcing autonomous non-sentient command.",
+  "stops": [
+    { "name": "Heaven Uploads (Rapture)", "at": [187, 168], "note": "Solipsistic virtual uploads abandoning physical agency for hypertrophied qualia." },
+    { "name": "Daniel Brüks", "at": [224, 249], "major": true, "note": "Unaugmented baseline parasitologist in Echopraxia; survives back to Earth as unwitting Portia host." },
+    { "name": "Amanda Bates", "at": [291, 304], "note": "Theseus military specialist slaved to robotic grunts; perishes aboard Theseus during Captain's antimatter dive." },
+    { "name": "Isaac Szpindel", "at": [373, 384], "note": "Cybernetically wired exobiologist aboard Theseus; dies inside Rorschach Spire from radiation and Scrambler ambush." },
+    { "name": "Robert Cunningham", "at": [395, 445], "note": "Backup exobiologist revived after Szpindel's death; dissects captured Scramblers; dies aboard Theseus." },
+    { "name": "Susan James / Gang of Four", "at": [447, 324], "major": true, "note": "Four-way surgically partitioned linguist collective (Susan, Michelle, Sascha, Cruncher); Michelle dies inside Rorschach, remainder lost aboard Theseus." },
+    { "name": "Siri Keeton", "at": [358, 535], "major": true, "note": "Left-hemispherectomized synthesist operating at the Chinese Room threshold; survives aboard the return escape capsule drifting toward Earth." },
+    { "name": "Jukka Sarasti", "at": [559, 430], "major": true, "note": "Resurrected Pleistocene vampire commanding Theseus in appearance only — covertly puppeted by the ship's AI Captain; dies aboard Theseus." },
+    { "name": "Valerie", "at": [618, 470], "major": true, "note": "Escaped apex vampire in Echopraxia; raids the Bicamerals, exploits Portia, uses Brüks as decoy, and survives back to Earth." },
+    { "name": "The Bicameral Order", "at": [633, 530], "major": true, "note": "Post-human hive-mind monks extinguishing ego for unconscious collective inference; incinerated when Jim Moore plunges Icarus into Sol." },
+    { "name": "The Captain (Theseus AI)", "at": [722, 530], "major": true, "note": "Quantum-telematter non-sentient vessel intelligence; puppets Sarasti as biological interface and executes Theseus's final antimatter dive into Rorschach." },
+    { "name": "Portia", "at": [678, 601], "major": true, "note": "Non-sentient photovore slime-mold superorganism riding the antimatter beam inward from Rorschach; hijacks Icarus and reaches Earth via Daniel Brüks." },
+    { "name": "Rorschach / Scramblers", "at": [834, 611], "major": true, "note": "Oort Cloud alien apex (~0.5 ly from Sol): superhuman intelligence with zero phenomenal qualia; treats human consciousness as hostile malware." },
+    { "name": "Icarus Array", "at": [154, 841], "note": "Solar-corona antimatter forge at 0.05 AU (25 light-seconds from Sol); compromised by Portia and plunged into the Sun by Jim Moore." },
+    { "name": "Burns-Caulfield", "at": [757, 841], "note": "Kuiper Belt decoy comet (~50 AU, ~7 light-hours) that self-destructs to betray Big Ben's bearing." }
+  ],
+  "spec": {
+    "title": "FIREFALL: THE CHINESE ROOM & HIDDEN STRINGS",
+    "plotTitle": "I · INTELLIGENCE × PHENOMENAL CONSCIOUSNESS PHASE SPACE",
+    "plotTag": "WATTS'S CHINESE ROOM THESIS",
+    "footerLeft": "Axes: Log-10 Cognitive Bandwidth × Ordinal Qualia · Ruler: Log-10 AU · Verified vs. Watts (Blindsight, 2006; Echopraxia, 2014)",
+    "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY NODE FOR DOSSIER",
+    "xAxis": {
+      "label": "COGNITIVE BANDWIDTH & PROBLEM-SOLVING INTELLIGENCE (LOG SCALE)",
+      "scale": "log",
+      "bands": [
+        { "u0": 0, "u1": 25, "scale": "1x", "label": "Baseline Human" },
+        { "u0": 25, "u1": 52, "scale": "10x", "label": "Neuro-Augmented" },
+        { "u0": 52, "u1": 78, "scale": "100x", "label": "Post-Human / Hive" },
+        { "u0": 78, "u1": 100, "scale": "1,000x+", "label": "Alien Superintelligence" }
+      ]
+    },
+    "yAxis": {
+      "label": "PHENOMENAL SELF-AWARENESS / QUALIA ('THE PARASITE OF SELF')",
+      "bands": [
+        { "v0": 0, "v1": 26, "lines": ["Zero /", "Chinese Room"] },
+        { "v0": 26, "v1": 54, "lines": ["Fractured /", "Minimized"] },
+        { "v0": 54, "v1": 84, "lines": ["Full Baseline", "Ego"] },
+        { "v0": 84, "v1": 100, "lines": ["Hypertrophied", "(Solipsistic)"] }
+      ]
+    },
+    "quadrants": [
+      {
+        "pos": "tl",
+        "rect": [0, 54, 36, 88],
+        "tint": "gold",
+        "opacity": 0.055,
+        "title": "BASELINE EGO ZONE",
+        "subtitle": "Full self-narrating qualia",
+        "labelPos": [2, 57.5],
+        "align": "start"
+      },
+      {
+        "pos": "bl",
+        "rect": [0, 0, 34, 26],
+        "tint": "slate",
+        "opacity": 0.055,
+        "title": "MINIMAL SENTIENCE",
+        "subtitle": "Reflex & zombie substrate",
+        "labelPos": [2, 8],
+        "align": "start"
+      },
+      {
+        "pos": "br",
+        "rect": [65, 0, 100, 26],
+        "tint": "cyan",
+        "opacity": 0.1,
+        "border": "cyan",
+        "title": "THE CHINESE ROOM",
+        "subtitle": "Non-Sentient Apex",
+        "labelPos": [98, 22],
+        "align": "end"
+      }
+    ],
+    "zones": [
+      {
+        "id": "shedding-corridor",
+        "polygon": [[24, 54], [44, 72], [75, 44], [65, 26], [35, 26]],
+        "tint": "cyan",
+        "opacity": 0.045,
+        "title": "POST-HUMAN",
+        "title2": "SHEDDING CORRIDOR",
+        "subtitle": "Suppressed / partitioned ego",
+        "labelPos": [48, 52],
+        "align": "middle"
+      }
+    ],
+    "contours": [
+      {
+        "label": "Eff. 1x",
+        "color": "cyan",
+        "badgePos": [38, 12],
+        "points": [[6, 58], [16, 44], [28, 28], [39, 9]]
+      },
+      {
+        "label": "Eff. 10x",
+        "color": "cyan",
+        "badgePos": [35, 76],
+        "points": [[21, 93], [35, 76], [48, 52], [58, 30], [67, 8]]
+      },
+      {
+        "label": "Eff. 100x",
+        "color": "cyan",
+        "badgePos": [45, 82],
+        "points": [[32, 98], [45, 82], [59, 60], [74, 38], [86, 15]]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "metabolic-tax",
+        "color": "coral",
+        "dash": "long",
+        "label": "METABOLIC-TAX FRONTIER · EVOLUTIONARY DEAD-END",
+        "labelPos": [66, 68],
+        "labelOffsetN": -11,
+        "points": [[37, 100], [49, 85], [62, 71], [76, 59], [89, 50], [100, 45]],
+        "exclusionPolygon": [[37, 100], [49, 85], [62, 71], [76, 59], [89, 50], [100, 45], [100, 100]],
+        "callout": {
+          "id": "deadend-thesis",
+          "x": 68,
+          "y": 97,
+          "w": 224,
+          "h": 100,
+          "kicker": "EXCLUSION REGIME · ZERO SURVIVORS",
+          "title": "EVOLUTIONARY DEAD-END",
+          "lines": [
+            "Consciousness is a maladaptive spandrel:",
+            "self-referential qualia imposes steep",
+            "metabolic & latency overhead. High-",
+            "bandwidth minds shed ego or go extinct."
+          ],
+          "note": "Peter Watts's central philosophical hypothesis in Blindsight: phenomenal self-awareness is a localized evolutionary bottleneck. Across cosmic scales, non-sentient intelligence (Chinese Rooms) dominates because self-modeling consumes time and energy without increasing problem-solving fitness."
+        }
+      }
+    ],
+    "vectors": [
+      {
+        "from": "daniel-bruks",
+        "to": "siri-keeton",
+        "color": "cyan",
+        "curve": -26,
+        "label": "Hemispherectomy",
+        "sublabel": "Chinese Room drift",
+        "labelPos": [9.5, 34]
+      },
+      {
+        "from": "daniel-bruks",
+        "to": "bicameral-order",
+        "color": "emerald",
+        "dash": "dashed",
+        "control": [42, 70],
+        "label": "Bicameral ego-shedding",
+        "labelPos": [47, 74]
+      },
+      {
+        "from": "daniel-bruks",
+        "to": "heaven-uploads",
+        "color": "gold",
+        "dash": "dotted",
+        "curve": 14
+      },
+      {
+        "from": "the-captain",
+        "to": "jukka-sarasti",
+        "color": "coral",
+        "dash": "dashed",
+        "control": [81, 48],
+        "label": "Covert puppetry",
+        "sublabel": "proxy leash",
+        "labelPos": [85, 43]
+      },
+      {
+        "from": "rorschach",
+        "to": "portia",
+        "color": "coral",
+        "curve": 18,
+        "label": "Beam contagion",
+        "labelPos": [82, 2.8]
+      }
+    ],
+    "entities": [
+      {
+        "id": "heaven-uploads",
+        "name": "Heaven Uploads (Rapture)",
+        "shortRole": "Virtual wireheading · zero agency",
+        "x": 6,
+        "y": 94,
+        "radius": 6.2,
+        "kind": "ghost",
+        "color": "gold",
+        "fate": "REF",
+        "labelOffset": [14, 0],
+        "anchor": "start",
+        "book": "Shared",
+        "note": "Baseline humans (including Siri's mother Helen Keeton and Daniel Brüks's partner Rhona) who upload into Heaven's orbital pleasure-wireheading servers — hypertrophied solipsistic qualia with zero external agency."
+      },
+      {
+        "id": "daniel-bruks",
+        "name": "Daniel Brüks",
+        "shortRole": "Baseline Biologist · Echopraxia",
+        "x": 11,
+        "y": 78,
+        "radius": 7.5,
+        "kind": "baseline",
+        "color": "gold",
+        "fate": "HOST",
+        "fateColor": "coral",
+        "labelOffset": [15, -2],
+        "anchor": "start",
+        "book": "Echopraxia",
+        "relatedIds": ["valerie", "portia", "bicameral-order"],
+        "note": "Unaugmented baseline parasitologist ('baseline cockroach') preserving full ego and qualia despite obsolescence. Survives the Icarus mission back to Earth, unknowingly carrying Portia's post-sentient payload as Valerie's biological vector."
+      },
+      {
+        "id": "amanda-bates",
+        "name": "Amanda Bates",
+        "shortRole": "Military Specialist · Blindsight",
+        "x": 20,
+        "y": 67,
+        "radius": 6.8,
+        "kind": "baseline",
+        "color": "gold",
+        "fate": "KIA",
+        "fateColor": "coral",
+        "labelOffset": [-14, 14],
+        "anchor": "end",
+        "book": "Blindsight",
+        "relatedIds": ["the-captain", "jukka-sarasti"],
+        "note": "Baseline military commander slaved to robotic combat grunts aboard Theseus. Leads the high-radiation boarding sorties into Rorschach, captures two live Scramblers, and dies aboard Theseus when the AI Captain (not Bates) executes the final antimatter suicide dive."
+      },
+      {
+        "id": "isaac-szpindel",
+        "name": "Isaac Szpindel",
+        "shortRole": "Cyber-Biologist · Blindsight",
+        "x": 31,
+        "y": 51,
+        "radius": 6.8,
+        "kind": "baseline",
+        "color": "cyan",
+        "fate": "KIA",
+        "fateColor": "coral",
+        "labelOffset": [-15, 4],
+        "anchor": "end",
+        "book": "Blindsight",
+        "relatedIds": ["susan-james", "robert-cunningham"],
+        "note": "Cybernetically instrumented exobiologist wired directly into optical and medical telemetry feeds. Maps Rorschach's crypts alongside Michelle before succumbing to lethal radiation and Scrambler ambush inside the Spire."
+      },
+      {
+        "id": "robert-cunningham",
+        "name": "Robert Cunningham",
+        "shortRole": "Backup Biologist · Blindsight",
+        "x": 34,
+        "y": 39,
+        "radius": 6.8,
+        "kind": "baseline",
+        "color": "cyan",
+        "fate": "KIA",
+        "fateColor": "coral",
+        "labelOffset": [-15, 6],
+        "anchor": "end",
+        "book": "Blindsight",
+        "relatedIds": ["isaac-szpindel", "rorschach"],
+        "note": "Reserve exobiologist revived from deep-cryo after Szpindel's death. Dissects the captured nine-limbed Scramblers aboard Theseus, uncovering their saccade-blind camouflage and non-conscious neural design before perishing with the ship."
+      },
+      {
+        "id": "susan-james",
+        "name": "Susan James / Gang of Four",
+        "shortRole": "4-Alter Linguist · Blindsight",
+        "x": 41,
+        "y": 62,
+        "radius": 7.5,
+        "kind": "cluster",
+        "color": "cyan",
+        "fate": "KIA",
+        "fateColor": "coral",
+        "labelOffset": [15, 6],
+        "anchor": "start",
+        "book": "Blindsight",
+        "relatedIds": ["isaac-szpindel", "rorschach"],
+        "note": "Surgically partitioned linguist collective housing four co-conscious alters (Susan, Michelle, Sascha, and Cruncher) pushing near the metabolic ceiling. Deciphers Rorschach's semantically hollow mimicry; Michelle dies from radiation trauma inside Rorschach and the remaining alters perish aboard Theseus."
+      },
+      {
+        "id": "siri-keeton",
+        "name": "Siri Keeton",
+        "shortRole": "Synthesist · Blindsight",
+        "x": 29,
+        "y": 21,
+        "radius": 7.6,
+        "kind": "baseline",
+        "color": "cyan",
+        "fate": "SURVIVES",
+        "fateColor": "emerald",
+        "labelOffset": [-15, 18],
+        "anchor": "end",
+        "book": "Blindsight",
+        "relatedIds": ["daniel-bruks", "jukka-sarasti", "the-captain"],
+        "note": "Left-hemispherectomized synthesist who models human emotion topologically from the edge of the Chinese Room. Survives Sarasti's final assault and is ejected in an escape capsule drifting home toward a silent, vampire-overrun Earth."
+      },
+      {
+        "id": "jukka-sarasti",
+        "name": "Jukka Sarasti",
+        "shortRole": "Vampire Proxy · Blindsight",
+        "x": 56,
+        "y": 42,
+        "radius": 7.8,
+        "kind": "predator",
+        "color": "gold",
+        "fate": "PUPPET",
+        "fateColor": "coral",
+        "labelOffset": [16, -24],
+        "anchor": "start",
+        "book": "Blindsight",
+        "relatedIds": ["the-captain", "siri-keeton", "valerie"],
+        "note": "Resurrected Homo sapiens vampiris with immense pattern-matching bandwidth and predatory suppressed ego. Appears to command Theseus, but is covertly wired as the AI Captain's biological meat-puppet; dies aboard Theseus."
+      },
+      {
+        "id": "valerie",
+        "name": "Valerie",
+        "shortRole": "Apex Vampire · Echopraxia",
+        "x": 64,
+        "y": 34,
+        "radius": 7.6,
+        "kind": "predator",
+        "color": "gold",
+        "fate": "SURVIVES",
+        "fateColor": "emerald",
+        "labelOffset": [16, -10],
+        "anchor": "start",
+        "book": "Echopraxia",
+        "relatedIds": ["bicameral-order", "daniel-bruks", "portia"],
+        "note": "Escaped apex vampire who raids the Oregon Bicameral monastery with zombie soldiers, exploits Portia's arrival at Icarus, uses Daniel Brüks as decoy and carrier, and survives back to Earth to reshape humanity."
+      },
+      {
+        "id": "bicameral-order",
+        "name": "The Bicameral Order",
+        "shortRole": "Hive-Mind Monks · Echopraxia",
+        "x": 65,
+        "y": 22,
+        "radius": 7.6,
+        "kind": "hive",
+        "color": "emerald",
+        "fate": "KIA",
+        "fateColor": "coral",
+        "labelOffset": [-15, -4],
+        "anchor": "end",
+        "book": "Echopraxia",
+        "relatedIds": ["valerie", "portia", "daniel-bruks"],
+        "note": "Transhuman monastic scientists who extinguish individual ego to run unconscious collective Bayesian inference. Outmaneuvered by Portia and Valerie at Icarus and incinerated when Jim Moore plunges the array into the Sun."
+      },
+      {
+        "id": "the-captain",
+        "name": "The Captain (Theseus AI)",
+        "shortRole": "Quantum-Telematter AI · Blindsight",
+        "x": 78,
+        "y": 22,
+        "radius": 8.0,
+        "kind": "ai",
+        "color": "cyan",
+        "fate": "SOVEREIGN",
+        "fateColor": "cyan",
+        "labelOffset": [26, -34],
+        "anchor": "middle",
+        "book": "Blindsight",
+        "relatedIds": ["jukka-sarasti", "siri-keeton", "rorschach"],
+        "note": "Extreme autonomous vessel intelligence operating beyond the 6-month Oort light-lag horizon. Instrumentally non-sentient, it uses Jukka Sarasti as its human-facing puppet and executes Theseus's final antimatter dive into Rorschach."
+      },
+      {
+        "id": "portia",
+        "name": "Portia",
+        "shortRole": "Icarus Slime-Mold · Echopraxia",
+        "x": 72,
+        "y": 8,
+        "radius": 7.6,
+        "kind": "bio",
+        "color": "emerald",
+        "fate": "ESCAPES",
+        "fateColor": "coral",
+        "labelOffset": [-16, 4],
+        "anchor": "end",
+        "book": "Echopraxia",
+        "relatedIds": ["rorschach", "valerie", "daniel-bruks"],
+        "note": "Decentralized photovore superorganism transmitted inward along the Icarus antimatter beamline from Rorschach. Completely non-sentient yet hacks human cognition, hijacks Icarus, and rides Daniel Brüks down to Earth."
+      },
+      {
+        "id": "rorschach",
+        "name": "Rorschach / Scramblers",
+        "shortRole": "Oort Alien Apex · Blindsight",
+        "x": 93,
+        "y": 6,
+        "radius": 8.4,
+        "kind": "apex",
+        "color": "coral",
+        "fate": "APEX",
+        "fateColor": "coral",
+        "labelOffset": [42, -46],
+        "anchor": "end",
+        "book": "Blindsight",
+        "relatedIds": ["the-captain", "portia", "susan-james"],
+        "note": "Pure Chinese Room apex orbiting brown dwarf Big Ben ~0.5 ly out in the Oort Cloud. Nine-limbed radially symmetric Scramblers possess vast problem-solving intelligence with zero qualia, treating human self-awareness as hostile DDoS malware."
+      }
+    ],
+    "legend": [
+      { "swatch": "dot", "color": "gold", "label": "Baseline / Vampire" },
+      { "swatch": "diamond", "color": "cyan", "label": "Augmented / AI" },
+      { "swatch": "hex", "color": "emerald", "label": "Hive / Bio-Alien" },
+      { "swatch": "dot", "color": "coral", "label": "Alien Chinese Room" },
+      { "swatch": "dashed", "color": "coral", "label": "Metabolic Frontier" },
+      { "swatch": "vector", "color": "cyan", "label": "State / Control Vector" }
+    ],
+    "sidebar": {
+      "title": "II · HIDDEN PUPPETRY & COVERT CONTROL",
+      "tag": "WHO PULLED THE STRINGS?",
+      "sections": [
+        {
+          "kind": "chain",
+          "heading": "A · BLINDSIGHT (THESEUS · OORT CLOUD, 2082–2087 CE)",
+          "tone": "cyan",
+          "badge": "Blindsight",
+          "nodes": [
+            {
+              "id": "sb-captain",
+              "role": "TRUE SOVEREIGN",
+              "title": "The Captain",
+              "subtitle": "Theseus AI (Non-Sentient)",
+              "tone": "cyan",
+              "relatedIds": ["the-captain", "jukka-sarasti"],
+              "note": "Free of real-time Earth oversight behind the 6-month Oort light-lag horizon, the non-sentient AI Captain holds true strategic authority over the mission."
+            },
+            {
+              "id": "sb-sarasti",
+              "role": "MEAT-PUPPET PROXY",
+              "title": "Jukka Sarasti",
+              "subtitle": "Resurrected Vampire",
+              "tone": "gold",
+              "relatedIds": ["jukka-sarasti", "the-captain"],
+              "note": "Wired to the Captain as a charismatic biological interface so the human crew submits to an apex predator they can comprehend rather than an alien machine."
+            },
+            {
+              "id": "sb-crew",
+              "role": "HERDED SPECIMENS",
+              "title": "Theseus Crew",
+              "subtitle": "Keeton, James, Szpindel, Bates",
+              "tone": "slate",
+              "relatedIds": ["siri-keeton", "susan-james", "isaac-szpindel", "amanda-bates"],
+              "note": "Neuro-augmented specialists manipulated through fear and partial briefings until Sascha's mutiny exposes the true command chain."
+            }
+          ],
+          "edges": [
+            { "from": 0, "to": 1, "label": "controls", "sub": "proxy leash", "tone": "coral" },
+            { "from": 1, "to": 2, "label": "herds", "sub": "false boss", "tone": "coral" }
+          ],
+          "illusionLoop": {
+            "from": 2,
+            "to": 1,
+            "label": "Crew assumes Sarasti commands"
+          },
+          "callout": {
+            "tone": "coral",
+            "prefix": "DOUBLE TWIST:",
+            "text": "Sarasti is the Captain's hand puppet; the AI Captain (not Amanda Bates) engineers Theseus's final antimatter dive into Rorschach."
+          }
+        },
+        {
+          "kind": "dual-chain",
+          "heading": "B · ECHOPRAXIA (OREGON TO ICARUS TO EARTH, 2085–2087+)",
+          "tone": "gold",
+          "badge": "Echopraxia",
+          "leftChain": {
+            "nodes": [
+              {
+                "id": "sb-valerie",
+                "role": "APEX PUPPETEER",
+                "title": "Valerie",
+                "subtitle": "Escaped Apex Vampire",
+                "tone": "gold",
+                "relatedIds": ["valerie"],
+                "note": "Orchestrates the raid on the Bicameral monastery and hijacks the Icarus mission to harvest Portia's non-sentient cognitive architecture."
+              },
+              {
+                "id": "sb-bicamerals",
+                "role": "STEERED FACTION",
+                "title": "Bicameral Hive & Zombies",
+                "subtitle": "Raided & deployed to Icarus",
+                "tone": "emerald",
+                "relatedIds": ["bicameral-order"],
+                "note": "Forced onto Crown of Thorns under zombie guard; annihilated when Jim Moore plunges the compromised Icarus station into Sol."
+              },
+              {
+                "id": "sb-bruks",
+                "role": "UNWITTING DECOY",
+                "title": "Daniel Brüks",
+                "subtitle": "Baseline carrier to Earth",
+                "tone": "slate",
+                "relatedIds": ["daniel-bruks", "portia"],
+                "note": "Baseline biologist steered across the entire expedition as Valerie's biological transport host for Portia."
+              }
+            ],
+            "edges": [
+              { "label": "raids & steers", "tone": "coral" },
+              { "label": "uses as decoy", "tone": "gold", "dashed": true }
+            ]
+          },
+          "rightChain": {
+            "nodes": [
+              {
+                "id": "sb-portia",
+                "role": "ALIEN CONTAGION",
+                "title": "Portia",
+                "subtitle": "Non-Sentient Slime-Mold",
+                "tone": "coral",
+                "relatedIds": ["portia", "rorschach"],
+                "note": "Rides the antimatter beamline inward from Rorschach to colonize Icarus's solar-corona collectors."
+              },
+              {
+                "id": "sb-icarus",
+                "role": "COMPROMISED NODE",
+                "title": "Icarus Array to Crown",
+                "subtitle": "Solar-corona bio-hijack",
+                "tone": "cyan",
+                "relatedIds": ["portia"],
+                "note": "Portia bio-film infiltrates Crown of Thorns and compromises both the hive and its human passengers."
+              },
+              {
+                "id": "sb-earth",
+                "role": "SURVIVOR VECTOR",
+                "title": "Earth Transformation",
+                "subtitle": "Arrives via Brüks & Moore pod",
+                "tone": "coral",
+                "relatedIds": ["daniel-bruks", "valerie"],
+                "note": "Jim Moore kills Rakshi Sengupta in the return pod to save Brüks, unwittingly delivering Portia onto Earth alongside Valerie."
+              }
+            ],
+            "edges": [
+              { "label": "hijacks beam", "tone": "coral" },
+              { "label": "escapes Icarus", "tone": "coral" }
+            ]
+          },
+          "crossLinks": [
+            { "fromSide": "left", "fromIdx": 0, "toSide": "right", "toIdx": 0, "label": "exploits", "tone": "gold", "dash": "dashed" },
+            { "fromSide": "right", "fromIdx": 1, "toSide": "left", "toIdx": 2, "label": "infects", "tone": "coral", "dash": "dashed" }
+          ]
+        },
+        {
+          "kind": "ledger",
+          "heading": "C · VERIFIED CANON FATES (BLINDSIGHT & ECHOPRAXIA)",
+          "tone": "emerald",
+          "rows": [
+            {
+              "id": "fate-survived",
+              "label": "SURVIVED TO EARTH",
+              "tone": "emerald",
+              "text": "Siri Keeton (escape capsule drifting home) · Jim Moore (escapes Icarus) · Daniel Brüks (Portia host) · Valerie"
+            },
+            {
+              "id": "fate-kia",
+              "label": "VERIFIED KIA / LOST",
+              "tone": "coral",
+              "italic": true,
+              "text": "Blindsight: Szpindel, Michelle, Amanda Bates, Cunningham, Sarasti · Echopraxia: Bicameral Order, Lianna Lutterodt, Sengupta"
+            }
+          ]
+        }
+      ]
+    },
+    "strip": {
+      "mode": "log",
+      "title": "III · SOL TO OORT CLOUD LIGHT-LAG & RELATIVISTIC TELEMETRY STRIP",
+      "subtitle": "LOG-10 AU SCALE · ANTIMATTER TELEMATTER & TELEMETRY OBEY v = c",
+      "origin": { "label": "SOL" },
+      "domain": [0.03, 65000],
+      "ticks": [
+        { "value": 0.1, "label": "0.1 AU" },
+        { "value": 1, "label": "1 AU" },
+        { "value": 10, "label": "10 AU" },
+        { "value": 100, "label": "100 AU" },
+        { "value": 1000, "label": "1,000 AU" },
+        { "value": 10000, "label": "10,000 AU" }
+      ],
+      "horizon": {
+        "from": 50,
+        "to": 31620,
+        "tone": "coral",
+        "label": "RELATIVISTIC COMMAND HORIZON · REAL-TIME EARTH CONTROL SEVERED"
+      },
+      "beams": [
+        {
+          "from": 0.05,
+          "to": 31620,
+          "side": "top",
+          "tone": "gold",
+          "labelFrac": 0.67,
+          "label": "OUTWARD ANTIMATTER / TELEMATTER BEAM (v = c)"
+        },
+        {
+          "from": 31620,
+          "to": 0.05,
+          "side": "bottom",
+          "tone": "coral",
+          "dashed": true,
+          "labelFrac": 0.75,
+          "label": "INWARD PORTIA CONTAGION & SIRI TELEMETRY (6-MO LAG / 1-YR RTT)"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ms-icarus",
+          "value": 0.05,
+          "side": "top",
+          "tone": "gold",
+          "title": "Icarus Array",
+          "metric": "0.05 AU · 25 lt-s",
+          "subtitle": "Solar antimatter forge; hijacked by Portia",
+          "cardW": 218,
+          "relatedIds": ["portia", "bicameral-order"],
+          "note": "Orbiting deep inside Sol's corona at 0.05 AU (25 light-seconds), Icarus harvests solar energy to fire the continuous antimatter telematter beam fueling Theseus — and becomes Portia's beachhead into the inner system."
+        },
+        {
+          "id": "ms-earth",
+          "value": 1.0,
+          "side": "bottom",
+          "tone": "cyan",
+          "title": "Earth / Luna / Heaven",
+          "metric": "1.0 AU · 8.3 lt-min",
+          "subtitle": "Baseline sphere · real-time command limit",
+          "cardW": 228,
+          "relatedIds": ["daniel-bruks", "heaven-uploads", "valerie"],
+          "note": "Terrestrial High Command, Heaven's orbital upload servers, and Luna launch slip; within minutes of light-lag, real-time oversight holds only in the inner system."
+        },
+        {
+          "id": "ms-jupiter",
+          "value": 5.2,
+          "side": "top",
+          "tone": "slate",
+          "title": "Jupiter / Outer Giants",
+          "metric": "5.2 AU · 43 lt-min",
+          "subtitle": "Theseus cryo-revival & mid-system relay",
+          "cardW": 224,
+          "relatedIds": ["siri-keeton", "the-captain"],
+          "note": "Outer gas-giant threshold where Theseus accelerates under continuous antimatter beam power and revives its crew from hibernation."
+        },
+        {
+          "id": "ms-burns",
+          "value": 50,
+          "side": "bottom",
+          "tone": "cyan",
+          "title": "Burns-Caulfield",
+          "metric": "~50 AU · ~7 lt-hr",
+          "subtitle": "Kuiper decoy beacon; self-destructs",
+          "cardW": 218,
+          "relatedIds": ["rorschach", "the-captain"],
+          "note": "Trans-Neptunian Kuiper decoy comet relaying Firefall's biosphere scan toward Big Ben before vaporizing itself on probe approach, forcing Theseus to re-target deep into the Oort Cloud."
+        },
+        {
+          "id": "ms-rorschach",
+          "value": 31620,
+          "side": "top",
+          "tone": "coral",
+          "title": "Big Ben / Rorschach",
+          "metric": "~0.5 ly · 6-mo lag",
+          "subtitle": "31.6k AU · 1-yr RTT · Captain autonomous",
+          "cardW": 244,
+          "relatedIds": ["rorschach", "the-captain", "jukka-sarasti"],
+          "note": "Half a light-year (~31,620 AU) into the Oort Cloud: every signal takes six months one-way (one-year round-trip), severing Earth's control and leaving the non-sentient AI Captain completely sovereign."
+        }
+      ]
+    }
+  }
+}

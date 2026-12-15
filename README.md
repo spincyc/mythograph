@@ -10,16 +10,16 @@ To create a map, try the [example atlas](https://spincyc.github.io/mythograph/ex
 
 **Expect spoilers throughout.** Names, relationships, annotations, search results and sources can reveal the end of a work. Volume selection changes the emphasis of a sheet.
 
-[![Mythograph library of literary, classical, fantasy, historical, and science-fiction worlds](docs/library.jpg)](https://spincyc.github.io/mythograph/)
+[![Mythograph library of fifty-three literary, classical, fantasy, historical, and science-fiction worlds](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 
 ## Finding your way
 
-- **Browse** the catalogue in Index or Plates view. Filter by collection, author, region or chart type.
-- **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Search within an open world or the whole library. Select a person or event to open its card and inspect its sources.
-- **Explore** with the arrow keys, pinch or scroll to zoom, and use `Home` to fit the view. Toggle the explorer drawer with `B`.
-- **Select** companion sheets, a series and one or more books, parts or seasons. A whole-work overview already includes the parts. The reader keeps these selections separate.
+- **Browse** the catalogue in master-detail **Index** or **Plates** view with instant crisp SVG thumbnails. Filter live by collection, author, series, category, region, or chart mode (**Land**, **Urban Survey**, **Orbital & Star**, **Elevation**, **Genealogy**, **Timeline**, **Diagrams** — matching across companion sheets too), sort by curated order, title, author, volumes/parts, or entries, and preview styles inside the live spotlight plate.
+- **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Search within an open world or the whole library. Select a person, event, or diagram stop to open its card and inspect its sources.
+- **Explore** edge-to-edge at native HiDPI resolution with the arrow keys, pinch or scroll to zoom, and `Home` to fit the view. Toggle the explorer drawer with `B`. Use the unified top toolbar for **Map Style** (**Relief**, **Parchment**, **Ink**, **Starlight**, **Blueprint**, **Pedigree**, **Chronicle**, **Folio**, **Obsidian**), the chart-aware searchable **Regions / Zones** popover, **Display** configurator presets (`Full`, `Routes`, `Atlas`, `Minimal`) and layer toggles, the live **All levels** toggle on multi-tier cutaways, and the **Key** popover. URL hashes deep-link directly to individual worlds and companion sheets.
+- **Select** companion sheets, a series and one or more books, parts or seasons. A whole-work overview already includes the parts. The reader keeps these selections separate, while persisting display preferences as you switch companion sheets within the same work.
 - **Follow** one traveler across their appearances. For verified alternate identities the reader keeps the local spelling on each segment. Select **Identity & kin** to inspect changes, family, hosts and related figures.
-- **Compare** up to eight routes with `+`. Step through individual stops, press `Space` for playback, or use **Sync all** to compare progress. A shared step number does not imply a simultaneous meeting.
+- **Compare** up to eight routes with `+`, or click **Expand** on a group to display its shared trunk alongside member branches. Step through individual stops (`[` / `]`), press `Space` for playback, or use **Sync all** to compare progress. A shared step number does not imply a simultaneous meeting.
 - **Export map** saves the whole world, a region, a framed journey or your current view. Choose SVG for scalable linework or PNG at 4,096 or 8,400 pixels on the long edge. During a journey, choose the part already covered or the full itinerary.
 
 ![Comparing Corban and Veradis in Malice](docs/journeys.jpg)
@@ -38,7 +38,7 @@ The text covers all 35,811 numbered verses. The name index, kinship proposals an
 
 ## Collection
 
-The 53 literary and screen collections have 145 sheets and 1,128 regional or diagram views. The 651 records include 349 geographical selections, 18 genealogy guides and 284 timeline selections. These counts include companion sheets, overviews, parts and seasons. The table covers the 74 geographical sheets. See the [representation index](docs/representations.md) for genealogies and the [chronology guide](docs/chronology.md) for individual timelines.
+The 53 literary and screen collections have **161 sheets** and **1,208 regional or diagram views** across **284 unique titles** (651 compiled selection records: 349 geographical selections, 18 genealogy guides, and 284 timeline selections, plus 16 analytical diagram plates). These counts include companion sheets, overviews, parts and seasons. Alongside the 74 geographical sheets tabulated below, Mythograph ships **18 genealogies**, **53 timelines** across 5 visual archetypes, and **16 interactive analytical diagrams (`diagram`)** across **8 generalized v3 visual archetypes** (`matrix`, `flow`, `cosmology`, `epistemic`, `faction-board`, `phase-space`, `mandala`, `cast-hierarchy`) rendered in **Folio**, **Obsidian**, and **Ink** themes. See the [representation index](docs/representations.md) for genealogies and analytical diagrams, and the [chronology guide](docs/chronology.md) for individual timelines.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -122,9 +122,10 @@ The geographic table counts each book, season, part or overview once per map. A 
 
 ### Beyond continental fantasy
 
-- The **People & entities** index on 18 genealogies traces named identities, kinship, adoption, host relationships, composites and alternate worlds. A shared name alone cannot establish an identity. Diagram tours highlight entries without adding invented relationships.
-- **Event index** opens the 53 timelines by scene. For a narrative plot, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes. Open the chronology note for the scale and its limits.
-- Charts of buildings, oceans, cities, planets and stars use the same selection controls. Open the vertical view of the station in *Starfish*, compare three seasons in Winden, or follow the forty-four letters of *The Sorcerer’s House*.
+- **Analytical diagrams (`diagram` — Folio, Obsidian, Ink):** Powered by the shared `AtlasScene` declarative SVG/Canvas2D engine (`atlas/render/diagram-00-scene.js` + `atlas/canvas/diagram.js`), delivering vector-identical SVG export and 60fps HiDPI Canvas2D rendering with interactive hover highlights, clickable scholarly callouts, `preferDark` dark-default plates, and Display Configurator layer toggles across **8 generalized archetypes × 2 canonical plates (16 live sheets)**: **Schema Matrix** (*Ulysses* 18-Episode Linati/Gilbert + *Wandering Rocks*, *Moby-Dick* 9-Ship Gam & Cetology), **Attrition Flow** (*Blood Meridian* Glanton Gang Minard Flow, *Malazan* Coltaine's Chain of Dogs), **Cosmology & Deck** (*Malazan* Warrens & Deck of Dragons, *The Second Apocalypse* Metaphysics & Sorcery), **Epistemic Containment** (*The Solar Cycle* Consciousness & Confidence Ledger, *Piranesi* The Sixteen & Memory Ledger), **Evidence & Faction Board** (*Inherent Vice* Golden Fang 5-Facet Web, *The First Law* Valint & Balk Debt Board), **Phase Space** (*Firefall* Intelligence × Consciousness, *Remembrance of Earth's Past* Dark Forest Deterrence & 10D→0D Collapse), **Cyclical & Focalization Mandala** (*Mrs Dalloway* Big Ben 18-Hour Relay, *Dark* 33-Year Triquetra & Bootstrap Objects), and **Stratified Caste Hierarchy** (*Red Rising* 14-Color Pyramid & Eidmi, *Journey to the West* Three-Realm Celestial Bureaucracy & Wuxing Alchemy).
+- **Genealogies (`genealogy` — Pedigree, Obsidian, Ink):** The **People & entities** index on 18 genealogies (708 cards, 558 named forms) traces named identities, kinship, adoption, host relationships, composites and alternate worlds, separating structural pedigrees from toggleable ontological and temporal overlays. A shared name alone cannot establish an identity. Diagram tours highlight entries without adding invented relationships.
+- **Timelines (`timeline` — Chronicle, Blueprint, Ink):** **Event index** opens the 53 timelines (2,338 events, 591 links) by scene across five archetypes (`chronicle`, `braid`, `clock`, `warp`, `cycle`). For a narrative plot, switch between **Reading order** and **Story order**. Select **Links** to trace journeys through time, causation and alternate outcomes. Open the chronology note for the scale and its limits.
+- **Elevations, urban surveys, and orbital/star charts (`elevation`, `land` with `survey: true`, `stars`):** Charts of buildings, oceans, cities, planets and stars use the same selection controls. Open the vertical view of the station in *Starfish* (**Folio**, **Blueprint**, **Ink**), compare three seasons in Winden, or follow the forty-four letters of *The Sorcerer’s House*.
 
 ## Evidence and uncertainty
 
@@ -139,8 +140,8 @@ Public previews, chapter guides, rereads, fan indexes, reviews and reader report
 This repository is **source-only** — generated HTML readers, rendered relief rasters and high-resolution raster plates are built by CI and published as release artifacts rather than checked into Git:
 
 - **Live PWA:** [spincyc.github.io/mythograph](https://spincyc.github.io/mythograph/) serves a fast lazy-loaded web app with SVG thumbnails, compact search, cacheable external WOFF2 fonts, dual-tier WebP relief (2,800 × 1,920 overview + 5,600 × 3,840 HD zoom), and offline PWA caching.
-- [Standalone offline readers](https://github.com/spincyc/mythograph/releases) include a vector edition and individual collections with relief where available.
-- **8,400 × 5,760 print plate packs ([Releases](https://github.com/spincyc/mythograph/releases)):** Each `plates-<id>.tar.zst` contains three 8,400 × 5,760 world plates (Parchment/Relief/Ink for land & urban; Starlight/Survey/Ink for stars; Folio/Blueprint/Ink for elevation, with lossless 8-bit grayscale `ink.png`). For any single regional or character journey sheet, use the reader's **Export** button or `node tools/export.js`.
+- [Standalone offline readers](https://github.com/spincyc/mythograph/releases) include a vector edition (`mythograph-vector.html`, covering all 53 collections / 161 sheets plus the Douay-Rheims Bible companion and Visual studies) and individual collections with relief where available.
+- **8,400 × 5,760 print plate packs ([Releases](https://github.com/spincyc/mythograph/releases)):** Each `plates-<id>.tar.zst` contains three 8,400 × 5,760 world plates (Parchment/Relief/Ink for land & urban; Starlight/Survey/Ink for stars; Folio/Blueprint/Ink for elevation; Pedigree/Obsidian/Ink for genealogy; Chronicle/Blueprint/Ink for timelines; Folio/Obsidian/Ink for analytical diagrams, with lossless 8-bit grayscale `ink.png`). For any single regional or character journey sheet, use the reader's **Export** button or `node tools/export.js`.
 
 ## Build your own atlas
 
@@ -153,7 +154,7 @@ node tools/build.js --spec examples/island.json --out .scratch/island.html
 # Add a second map and an engine that supplies a fourth style (Indigo).
 node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out .scratch/coast.html
 
-# Build the complete vector reader with Node alone.
+# Build the complete vector reader (all 53 collections / 161 sheets) with Node alone.
 node tools/build.js --vector-only --out .scratch/mythograph-vector.html
 
 # Build a single-collection full-relief offline reader (or select specific map IDs).

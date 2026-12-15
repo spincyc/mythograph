@@ -62,11 +62,12 @@ function geometry(spec, file, origin = file, options = {}) {
     stars = chart === "stars",
     elevation = chart === "elevation",
     genealogy = chart === "genealogy",
-    timeline = chart === "timeline";
+    timeline = chart === "timeline",
+    diagram = chart === "diagram";
   expect(
-    stars || elevation || genealogy || timeline || chart === "land",
+    stars || elevation || genealogy || timeline || diagram || chart === "land",
     at + ".chart",
-    "expected land, stars, elevation, genealogy or timeline",
+    "expected land, stars, elevation, genealogy, timeline or diagram",
   );
   const allowed = stars
     ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies"]
@@ -112,7 +113,9 @@ function geometry(spec, file, origin = file, options = {}) {
               "links",
               "annotations",
             ]
-          : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey"];
+          : diagram
+            ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations"]
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey", "polar"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -150,6 +153,9 @@ function geometry(spec, file, origin = file, options = {}) {
   }
   if (Object.hasOwn(g, "survey")) {
     geography.survey = boolean(g.survey, at + ".survey");
+  }
+  if (Object.hasOwn(g, "polar")) {
+    geography.polar = boolean(g.polar, at + ".polar");
   }
   if (!timeline && Object.hasOwn(g, "scale")) {
     record(g.scale, at + ".scale", ["label", "units", "width"]);
@@ -1081,6 +1087,58 @@ function geometry(spec, file, origin = file, options = {}) {
       }
     }
   }
+  if (diagram) {
+    const diagramArchetypes = [
+      "matrix",
+      "flow",
+      "cosmology",
+      "epistemic",
+      "faction-board",
+      "phase-space",
+      "mandala",
+      "cast-hierarchy",
+    ];
+    const arch = string(g.archetype, at + ".archetype");
+    expect(diagramArchetypes.includes(arch), at + ".archetype", "invalid diagram archetype " + arch);
+    geography.archetype = arch;
+    if (Object.hasOwn(g, "subtitle")) geography.subtitle = string(g.subtitle, at + ".subtitle");
+    if (Object.hasOwn(g, "kicker")) geography.kicker = string(g.kicker, at + ".kicker");
+    if (Object.hasOwn(g, "edition")) geography.edition = string(g.edition, at + ".edition");
+    if (Object.hasOwn(g, "preferDark")) geography.preferDark = boolean(g.preferDark, at + ".preferDark");
+    const sanitizeValue = (v, loc, depth = 0) => {
+      expect(depth <= 16, loc, "diagram spec nesting exceeds depth 16");
+      if (v === null || typeof v === "boolean" || typeof v === "string") return v;
+      if (typeof v === "number") {
+        expect(Number.isFinite(v), loc, "expected a finite number");
+        return v;
+      }
+      if (Array.isArray(v)) return v.map((el, i) => sanitizeValue(el, loc + "[" + i + "]", depth + 1));
+      if (typeof v === "object") {
+        expect(Object.getPrototypeOf(v) === Object.prototype, loc, "expected plain object");
+        const out = {};
+        for (const [k, val] of Object.entries(v)) out[k] = sanitizeValue(val, loc + "." + k, depth + 1);
+        return out;
+      }
+      throw Error(loc + ": unsupported diagram spec value");
+    };
+    record(g.spec, at + ".spec");
+    geography.spec = sanitizeValue(g.spec, at + ".spec", 0);
+    if (Object.hasOwn(g, "stops")) {
+      geography.stops = list(g.stops, at + ".stops").map((item, i) => {
+        const sLoc = at + ".stops[" + i + "]";
+        record(item, sLoc, ["name", "at", "major", "note"]);
+        return {
+          name: string(item.name, sLoc + ".name"),
+          at: vertex(item.at, sLoc + ".at"),
+          ...(item.major ? { major: boolean(item.major, sLoc + ".major") } : {}),
+          ...(item.note !== undefined ? { note: string(item.note, sLoc + ".note") } : {}),
+        };
+      });
+    }
+    if (Object.hasOwn(g, "annotations")) {
+      geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
+  }
   if (Object.hasOwn(g, "strata")) {
     const strataKinds = ["sky", "cloud", "tier", "ground", "subterranean"];
     geography.strata = list(g.strata, at + ".strata").map((item, i) => {
@@ -1126,16 +1184,18 @@ function geometry(spec, file, origin = file, options = {}) {
     const hatchKinds = ["none", "horizontal", "diagonal", "cross", "brick", "wave"];
     geography.structures = list(g.structures, at + ".structures").map((item, i) => {
       const loc = at + ".structures[" + i + "]";
-      record(item, loc, ["points", "kind", "hatch", "tint"]);
+      record(item, loc, ["points", "kind", "hatch", "tint", "curve"]);
       const kind = item.kind === undefined ? "masonry" : string(item.kind, loc + ".kind");
       expect(structKinds.includes(kind), loc + ".kind", "invalid structure kind " + kind);
       const hatch = item.hatch === undefined ? "none" : string(item.hatch, loc + ".hatch");
       expect(hatchKinds.includes(hatch), loc + ".hatch", "invalid hatch kind " + hatch);
+      const curve = item.curve === undefined ? undefined : number(item.curve, loc + ".curve", -400, 400);
       return {
         points: line(item.points, loc + ".points", 3, true),
         kind,
         ...(hatch !== "none" ? { hatch } : {}),
         ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+        ...(curve !== undefined && curve !== 0 ? { curve } : {}),
       };
     });
   }
@@ -1330,7 +1390,7 @@ function geometry(spec, file, origin = file, options = {}) {
   const blockKinds = ["district", "civic", "cemetery"];
   const blockHatches = ["none", "diagonal", "cross", "horizontal"];
   parts("land", Object.keys(land), (key, arr, label) => {
-    expect((!stars && !elevation && !genealogy && !timeline) || !arr.length, label, "terrain cannot appear on a " + chart + " chart");
+    expect((!stars && !elevation && !genealogy && !timeline && !diagram) || !arr.length, label, "terrain cannot appear on a " + chart + " chart");
     if (key === "blocks") {
       list(arr, label).forEach((v, i) => {
         const loc = label + "[" + i + "]";
@@ -1488,6 +1548,12 @@ function geometry(spec, file, origin = file, options = {}) {
         const mz = ev.minZoom ?? 1;
         places.settlements[ev.name] =
           mz > 1 ? [ev.at[0], ev.at[1], dx, dy, ev.major ? 1 : 0, mz] : [ev.at[0], ev.at[1], dx, dy, ...(ev.major ? [1] : [])];
+      }
+    }
+  } else if (diagram && Array.isArray(geography.stops)) {
+    for (const st of geography.stops) {
+      if (!hasStop(st.name)) {
+        places.settlements[st.name] = [st.at[0], st.at[1], 9, 4, ...(st.major ? [1] : [])];
       }
     }
   }

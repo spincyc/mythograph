@@ -227,7 +227,7 @@ const Journeys = ((map, labelsMod) => {
   }
 
   function legs(data, route) {
-    if (data.geography.chart === "genealogy" || data.geography.chart === "timeline") return [];
+    if (data.geography.chart === "genealogy" || data.geography.chart === "timeline" || data.geography.chart === "diagram") return [];
     const entry = getSegCacheEntry(data);
     return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route._stopNames?.[i + 1] || route.name, entry));
   }
@@ -251,9 +251,9 @@ const Journeys = ((map, labelsMod) => {
 
   function bounds(data, routes) {
     if (!routes.length) return world;
-    // Timeline coordinates only have meaning with their scales, track labels
-    // and (for cycles) the channels above and below the events.
-    if (data.geography.chart === "timeline") return world;
+    // Timeline and schematic diagram coordinates only have meaning with their
+    // full frame, scales, labels and (for cycles) channels around the plot.
+    if (data.geography.chart === "timeline" || data.geography.chart === "diagram") return world;
     const pedigree = data.geography.chart === "genealogy" ? map.prepareWorld(data) : null;
     const points = pedigree
       ? routes.flatMap((route) => {
@@ -561,7 +561,7 @@ const Journeys = ((map, labelsMod) => {
           });
         }
       });
-    } else {
+    } else if (c.timeline) {
       for (const event of geom.events) {
         if (event._labelBox) boxes.push(event._labelBox);
         const [x, y] = event.at;
@@ -569,6 +569,11 @@ const Journeys = ((map, labelsMod) => {
       }
       for (const span of geom.spans) if (span._box) boxes.push(span._box);
       if (geom.isV2) boxes.push([0, 0, geom.plotLeft, world[3]]);
+    } else if (c.diagram) {
+      for (const st of data.geography.stops || []) {
+        const [x, y] = st.at;
+        boxes.push([x - 7, y - 7, x + 7, y + 7]);
+      }
     }
     return { cards, boxes, highlights };
   }
@@ -583,7 +588,7 @@ const Journeys = ((map, labelsMod) => {
     const labelScale = options.labelScale ?? Math.min(1, (data.layout?.printLabelBase ?? 0.25) + box[2] / 1250);
     const badgeMode = options.badgeMode || (routes.length === 1 && !options.forceLetters ? "numbers" : "letters");
     const buildSvgPaths = options.buildSvgPaths !== false;
-    const diagram = c.genealogy || c.timeline ? diagramLayout(data, routes, c) : null;
+    const diagram = c.genealogy || c.timeline || c.diagram ? diagramLayout(data, routes, c) : null;
     if (diagram) unit = Math.min(1, Math.max(0.64, unit));
     const cacheEntry = getSegCacheEntry(data);
 
@@ -901,7 +906,7 @@ const Journeys = ((map, labelsMod) => {
     }
 
     // Dense event labels occasionally occupy the entire first five rings.
-    const radiiBuf = new Float64Array(c.timeline ? 8 : 5);
+    const radiiBuf = new Float64Array(c.timeline || c.diagram ? 8 : 5);
 
     for (let si = 0; si < stopList.length; si++) {
       const s = stopList[si];
@@ -938,7 +943,7 @@ const Journeys = ((map, labelsMod) => {
       const minY = clampBox[1] + halfH + 3 * unit, maxY = clampBox[1] + clampBox[3] - halfH - 3 * unit;
 
       const card = diagram?.cards.get(s.name);
-      const extraR = c.timeline ? 8 : s.isRingAnchored ? s.ringRadius * 0.72 : 0;
+      const extraR = c.timeline || c.diagram ? 8 : s.isRingAnchored ? s.ringRadius * 0.72 : 0;
       let bestU = Math.min(maxX, Math.max(minX, x + 1.9 * r + extraR));
       let bestV = Math.min(maxY, Math.max(minY, y - 1.5 * r));
       let bestScore = Infinity;
@@ -948,7 +953,7 @@ const Journeys = ((map, labelsMod) => {
       radiiBuf[2] = 3.35 * r + extraR;
       radiiBuf[3] = 4.25 * r + extraR;
       radiiBuf[4] = 5.2 * r + extraR;
-      if (c.timeline) {
+      if (c.timeline || c.diagram) {
         radiiBuf[5] = 6.2 * r + extraR;
         radiiBuf[6] = 7.2 * r + extraR;
         radiiBuf[7] = 8.2 * r + extraR;
@@ -1040,10 +1045,10 @@ const Journeys = ((map, labelsMod) => {
             : "#1c2422";
 
       let anchorX = x, anchorY = y;
-      if (s.isRingAnchored || c.timeline) {
+      if (s.isRingAnchored || c.timeline || c.diagram) {
         const dx = bestU - x, dy = bestV - y;
         const d = Math.hypot(dx, dy) || 1;
-        const radius = c.timeline ? 9 : s.ringRadius;
+        const radius = c.timeline || c.diagram ? 9 : s.ringRadius;
         anchorX = round(x + (dx / d) * radius);
         anchorY = round(y + (dy / d) * radius);
       }
@@ -1144,7 +1149,7 @@ const Journeys = ((map, labelsMod) => {
           path(lead, `stroke="${strokeEdge}" stroke-width="${round(unit * 1.15)}" opacity=".85"`);
       }
 
-      if (b.card || c.timeline) {
+      if (b.card || c.timeline || c.diagram) {
         const ring = `fill="none" stroke="${b.chosen ? b.activeColor : b.fill}" stroke-width="${b.chosen ? 3.2 : 1.9}"`;
         if (b.card) {
           const { x, y, w, h } = b.card;
@@ -1171,7 +1176,7 @@ const Journeys = ((map, labelsMod) => {
         }
       }
 
-      if (b.chosen && !b.isRingAnchored && !b.card && !c.timeline) {
+      if (b.chosen && !b.isRingAnchored && !b.card && !c.timeline && !c.diagram) {
         const ringColor = c.dark ? "#ffffff" : b.activeColor;
         pins +=
           circle(b.x, b.y, unit * 10.5, `fill="none" stroke="${haloColor}" stroke-width="${round(unit * 3.6)}" opacity=".85"`) +
@@ -1266,11 +1271,11 @@ const Journeys = ((map, labelsMod) => {
         const est = estimated(data, name);
         if (est) hasApprox = true;
         const idx = nameIndex.has(name) ? nameIndex.get(name) : -1;
-        const label = (c.genealogy || c.timeline) && routes.length === 1 ? step + 1 : letter(idx >= 0 ? idx : 0);
+        const label = (c.genealogy || c.timeline || c.diagram) && routes.length === 1 ? step + 1 : letter(idx >= 0 ? idx : 0);
         return label + "  " + name + (est ? " *" : "");
       });
       const rColor = route.color || color(i, c);
-      const dash = c.genealogy || c.timeline ? [] : dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
+      const dash = c.genealogy || c.timeline || c.diagram ? [] : dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
       body +=
         path(
           `M25,${height + 9}h26`,
@@ -1301,6 +1306,7 @@ const Journeys = ((map, labelsMod) => {
       if (hasMultiStop) {
         if (c.genealogy) notes.push("The list gives tour order. Lines show the relationships recorded in the family tree.");
         else if (c.timeline) notes.push("The list gives tour order. The axes show how the events fit the timeline.");
+        else if (c.diagram) notes.push("The list gives tour order across the diagram.");
         else notes.push("Arrows follow the sequence of stops in each route.");
       }
       body += text(notes.join(" "), 25, height + 3, 13, 'text-anchor="start" opacity=".82"');
@@ -1386,6 +1392,7 @@ const Journeys = ((map, labelsMod) => {
       roads: p.geom?.roadGeoms,
       lanes: p.geom?.laneGeoms,
       lines: p.geom?.lineGeoms,
+      diagramStops: p.geom?.diagramStops,
     };
 
     const labelLayout =
@@ -1401,7 +1408,7 @@ const Journeys = ((map, labelsMod) => {
           labelScale: scale,
           labelLayout,
           zoomRatio,
-          badgeMode: (p.c.genealogy || p.c.timeline) && activeRoutes.length === 1 ? "numbers" : "letters",
+          badgeMode: (p.c.genealogy || p.c.timeline || p.c.diagram) && activeRoutes.length === 1 ? "numbers" : "letters",
           forceLetters: true,
           displayOpts,
         })
@@ -1411,7 +1418,7 @@ const Journeys = ((map, labelsMod) => {
     const footer = full ? { height: 0, body: "" } : caption(data, page, p.c, title, activeRoutes, names);
     const print = [...page];
     print[3] += footer.height;
-    const terrainMarkup = full || (whole && (p.c.timeline || p.c.genealogy))
+    const terrainMarkup = full || (whole && (p.c.timeline || p.c.genealogy || p.c.diagram))
       ? p.ground
       : p.terrainAt
         ? p.terrainAt(box, zoomRatio, slice)

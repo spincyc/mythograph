@@ -253,6 +253,42 @@
     }
   }
 
+  async function syncFromHash() {
+    const id = MR.parseHashWorldId();
+    if (!id) {
+      if ($("library").hidden) {
+        MR._syncingHash = true;
+        try {
+          MR.library();
+        } finally {
+          MR._syncingHash = false;
+        }
+      }
+      return;
+    }
+    const target = MR.worldsById.get(id);
+    if (!target) return;
+    if (!MR.dom.main.hidden && MR.data?.id === target.id) return;
+    MR._syncingHash = true;
+    try {
+      if (
+        !MR.dom.main.hidden &&
+        MR.data?.title === target.title &&
+        MR.shelfItems.some((w) => w.id === target.id)
+      ) {
+        const myToken = ++MR.navToken;
+        await MR.ensureWorldLoaded(target);
+        if (myToken !== MR.navToken) return;
+        const curBookTitles = MR.selectedBooks.map((b) => b.title);
+        MR.selectMap(target, MR.activeSeries, curBookTitles);
+      } else {
+        await MR.openShelf(target);
+      }
+    } finally {
+      MR._syncingHash = false;
+    }
+  }
+
   async function boot() {
     MR.initDomRefs();
 
@@ -298,6 +334,12 @@
     bindLifecycleObservers();
     setupPwa();
     MR.buildLibrary();
+
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+    if (MR.parseHashWorldId()) {
+      await syncFromHash();
+    }
   }
 
   MR.boot = boot;

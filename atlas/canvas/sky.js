@@ -240,15 +240,28 @@
         ctx.save();
         if (b.kind === "star") {
           if (!ink) {
-            ctx.fillStyle = fill;
-            ctx.globalAlpha = dark ? 0.16 : 0.22;
+            // Smooth multi-stop continuous radial solar corona matching SVG starCorona
+            ctx.save();
+            const c1 = ctx.createRadialGradient(bx, by, 0, bx, by, r * 3.6);
+            c1.addColorStop(0, "#fff9e6");
+            c1.addColorStop(0.26, fill);
+            c1.addColorStop(0.52, fill);
+            c1.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.globalAlpha = dark ? 0.24 : 0.26;
+            ctx.fillStyle = c1;
             ctx.beginPath();
-            ctx.arc(bx, by, r * 2.8, 0, Math.PI * 2);
+            ctx.arc(bx, by, r * 3.6, 0, Math.PI * 2);
             ctx.fill();
-            ctx.globalAlpha = dark ? 0.34 : 0.38;
+            const c2 = ctx.createRadialGradient(bx, by, 0, bx, by, r * 2.15);
+            c2.addColorStop(0, "#fff9e6");
+            c2.addColorStop(0.45, fill);
+            c2.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.globalAlpha = dark ? 0.56 : 0.52;
+            ctx.fillStyle = c2;
             ctx.beginPath();
-            ctx.arc(bx, by, r * 1.65, 0, Math.PI * 2);
+            ctx.arc(bx, by, r * 2.15, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
           } else {
             ctx.strokeStyle = c.pen;
             ctx.globalAlpha = 0.75;
@@ -262,20 +275,24 @@
             }
           }
           ctx.globalAlpha = 1;
-          ctx.fillStyle = ink ? "#ffffff" : fill;
-          ctx.strokeStyle = rim;
-          ctx.lineWidth = (ink ? 1.4 : 0.9) * strokeScale;
+          if (!ink) {
+            const disc = ctx.createRadialGradient(bx - r * 0.24, by - r * 0.28, r * 0.08, bx, by, r * 1.05);
+            disc.addColorStop(0, "#fffce8");
+            disc.addColorStop(0.52, fill);
+            disc.addColorStop(1, c.trim);
+            ctx.fillStyle = disc;
+          } else {
+            ctx.fillStyle = "#ffffff";
+          }
           ctx.beginPath();
           ctx.arc(bx, by, r, 0, Math.PI * 2);
           ctx.fill();
+          ctx.strokeStyle = rim;
+          ctx.lineWidth = (ink ? 1.4 : 0.75) * strokeScale;
+          ctx.globalAlpha = ink ? 1 : 0.65;
           ctx.stroke();
-          if (!ink) {
-            ctx.fillStyle = "#fff9e6";
-            ctx.globalAlpha = 0.68;
-            ctx.beginPath();
-            ctx.arc(bx - r * 0.22, by - r * 0.22, r * 0.45, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
+          ctx.globalAlpha = 1;
+          if (ink) {
             // Ink star inner dashed solar disk matching AtlasSky bodySVG
             ctx.strokeStyle = c.pen;
             ctx.lineWidth = 0.6 * strokeScale;
@@ -431,34 +448,40 @@
       ctx.restore();
 
       if (data.name) {
+        const scaleLabel = data.geography?.scale?.label || "";
+        const estNote = data.geography?.allEstimated
+          ? /schematic/i.test(scaleLabel)
+            ? "POSITIONS ESTIMATED"
+            : "SCHEMATIC · POSITIONS ESTIMATED"
+          : "";
         const m =
           skyMod && typeof skyMod.plaqueMetrics === "function"
             ? skyMod.plaqueMetrics(data)
             : {
                 w: 238,
-                h: 62,
+                h: scaleLabel && estNote ? 90 : estNote ? 80 : scaleLabel ? 76 : 62,
                 cx: 119,
                 ruleInset: 24,
                 titleText: data.name.toUpperCase(),
                 subText: (data.title || "").toUpperCase() + (data.author ? " · " + data.author : ""),
+                scaleText: scaleLabel,
+                note: estNote,
                 titleSize: 14.5,
                 titleTrack: 2.2,
                 subSize: 9.2,
                 subTrack: 1.2,
+                scaleSize: 8.0,
+                scaleTrack: 0.85,
               };
         ctx.save();
         ctx.translate(26, 24);
         ctx.lineJoin = "round";
         const hasLS = "letterSpacing" in ctx;
-        ctx.font = `700 ${m.titleSize}px ${c.font.face}`;
-        if (hasLS) ctx.letterSpacing = m.titleTrack + "px";
-        const measuredTitle = ctx.measureText(m.titleText).width;
-        ctx.font = `700 ${m.subSize}px ${c.font.face}`;
-        if (hasLS) ctx.letterSpacing = m.subTrack + "px";
-        const measuredSub = m.subText ? ctx.measureText(m.subText).width : 0;
-        const plaqueW = Math.min(760, Math.max(m.w, Math.ceil((Math.max(measuredTitle, measuredSub) + 38) / 2) * 2));
-        const plaqueCx = plaqueW / 2;
+        // Exact plaque geometry parity with SVG AtlasSky.plaqueMetrics(data)
+        const plaqueW = m.w;
+        const plaqueCx = m.cx;
         const ruleInset = m.ruleInset;
+        const maxTextW = Math.max(40, plaqueW - 24);
 
         ctx.fillStyle = c.paper;
         ctx.globalAlpha = dark ? 0.84 : 0.9;
@@ -475,7 +498,7 @@
         ctx.fillStyle = c.pen;
         ctx.font = `700 ${m.titleSize}px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = m.titleTrack + "px";
-        ctx.fillText(m.titleText, plaqueCx, 25);
+        ctx.fillText(m.titleText, plaqueCx, 25, maxTextW);
         ctx.strokeStyle = c.trim;
         ctx.globalAlpha = 0.7;
         ctx.lineWidth = 0.65;
@@ -487,12 +510,20 @@
         ctx.fillStyle = c.trim;
         ctx.font = `700 ${m.subSize}px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = m.subTrack + "px";
-        ctx.fillText(m.subText, plaqueCx, 49);
+        ctx.fillText(m.subText, plaqueCx, 49, maxTextW);
+        if (m.scaleText) {
+          ctx.fillStyle = dark ? dust : c.trim;
+          ctx.globalAlpha = 0.78;
+          ctx.font = `700 ${m.scaleSize || 8.0}px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = (m.scaleTrack ?? 0.85) + "px";
+          ctx.fillText(m.scaleText, plaqueCx, m.note ? 63 : 64, maxTextW);
+          ctx.globalAlpha = 1;
+        }
         if (m.note) {
           ctx.fillStyle = c.pen;
           ctx.font = `700 9px ${c.font.face}`;
           if (hasLS) ctx.letterSpacing = "1px";
-          ctx.fillText(m.note, plaqueCx, 67);
+          ctx.fillText(m.note, plaqueCx, m.scaleText ? 77 : 67, maxTextW);
         }
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.restore();

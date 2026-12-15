@@ -92,6 +92,17 @@ const schemas = {
       ...fields("eras tracks grid spans links events axis annotations cartouche texture", boolean),
     },
   },
+  diagram: {
+    ...common,
+    palette: {
+      ...palette,
+      ...fields("panel panelAlt border accent accent2 accent3 accent4 muted highlight grid fade", color),
+    },
+    layers: {
+      ...layers,
+      ...fields("bands grid links nodes annotations legend cartouche texture", boolean),
+    },
+  },
 };
 
 // Merge only declared fields. Arrays replace their parent value and false is a real override.
@@ -117,12 +128,12 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
       .filter((f) => f.endsWith(".json"))
       .sort()) {
       const source = path.join(dir, file);
-      const spec = record(readJSON(source), source, ["id", "extends", "land", "stars", "elevation", "genealogy", "timeline"]);
+      const spec = record(readJSON(source), source, ["id", "extends", "land", "stars", "elevation", "genealogy", "timeline", "diagram"]);
       expect(id(spec.id), source, "invalid style id");
       expect(!specs.has(spec.id), source, "duplicate style id " + spec.id);
       if ("extends" in spec) expect(id(spec.extends), source, "invalid parent id");
       expect(
-        "land" in spec || "stars" in spec || "elevation" in spec || "genealogy" in spec || "timeline" in spec,
+        "land" in spec || "stars" in spec || "elevation" in spec || "genealogy" in spec || "timeline" in spec || "diagram" in spec,
         source,
         "missing chart",
       );
@@ -130,7 +141,7 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
     }
   }
 
-  const styles = { land: {}, stars: {}, elevation: {}, genealogy: {}, timeline: {} };
+  const styles = { land: {}, stars: {}, elevation: {}, genealogy: {}, timeline: {}, diagram: {} };
   for (const [chart, schema] of Object.entries(schemas)) {
     const cache = new Map();
     const labels = new Set();
@@ -158,6 +169,7 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
         elevation: chart === "elevation",
         genealogy: chart === "genealogy",
         timeline: chart === "timeline",
+        diagram: chart === "diagram",
         usesRelief: style.base === "raster",
       };
     }

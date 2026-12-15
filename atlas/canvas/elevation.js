@@ -4,12 +4,38 @@
     elevationMod,
     elevObjsMod,
     blitTextureLayer,
+    getPath2D,
     tracePoly,
     boxIntersectsView,
     ensurePath2DCache,
     getHatchPattern,
     drawPanelSeparators,
   } = AC;
+
+  function traceStructure(ctx, s) {
+    const pts = s.points || [];
+    if (!pts.length) return;
+    const curve = Number.isFinite(s.curve) ? s.curve : 0;
+    if (!curve) {
+      tracePoly(ctx, pts, true);
+      return;
+    }
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const cx = (a[0] + b[0]) * 0.5;
+        const cy = (a[1] + b[1]) * 0.5 - 2 * curve;
+        ctx.quadraticCurveTo(cx, cy, b[0], b[1]);
+      } else {
+        ctx.lineTo(b[0], b[1]);
+      }
+    }
+    ctx.closePath();
+  }
 
   function objectInView(kind, x, y, scale, flip, view) {
     const bounds = elevObjsMod?.objectBounds ? elevObjsMod.objectBounds(kind) : [-40, -55, 40, 20];
@@ -200,6 +226,7 @@
     const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks && opts.showGrid !== false;
     const showBoundaries = disp ? disp.boundaries !== false : true;
     const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    const showVesselOrn = disp ? disp.ornaments !== false && disp.ornament !== false : true;
     const showAllLevels = disp && disp.allLevels !== undefined ? Boolean(disp.allLevels) : Boolean(geom.allLevels);
     const activeView = opts.viewBox || view;
     const p2d = ensurePath2DCache(geom, "elevation");
@@ -336,10 +363,10 @@
         const s = geom.structures[si];
         if (!boxIntersectsView(s.box, activeView, 10)) continue;
         const st = styleFn(c, s.kind, s.tint);
-        const sp = p2d?.structP2D?.[si];
+        const sp = s.curve ? getPath2D(s.d) : p2d?.structP2D?.[si];
         if (!sp) {
           ctx.beginPath();
-          tracePoly(ctx, s.points, true);
+          traceStructure(ctx, s);
         }
         if (st.fill && st.fill !== "none") {
           ctx.fillStyle = st.fill;
@@ -357,14 +384,14 @@
           }
         }
         if (st.ripples && showTerrain) {
-          // Clipped continuous horizontal water ripples matching AtlasElevation (lines 533-542)
+          // Clipped continuous horizontal water ripples matching AtlasElevation
           const [x0, y0, x1, y1] = s.box;
           ctx.save();
           if (sp) {
             ctx.clip(sp);
           } else {
             ctx.beginPath();
-            tracePoly(ctx, s.points, true);
+            traceStructure(ctx, s);
             ctx.clip();
           }
           ctx.strokeStyle = c.water;
@@ -380,7 +407,7 @@
           // Restore path if falling back without Path2D
           if (!sp) {
             ctx.beginPath();
-            tracePoly(ctx, s.points, true);
+            traceStructure(ctx, s);
           }
         }
         ctx.globalAlpha = 1;
@@ -550,8 +577,8 @@
       drawAllLevelsLayer(ctx, c, geom, activeView, zoomRatio, strokeScale);
     }
 
-    // 7. Engraved vessels (dirigible, skiff, ship, locomotive with flip support)
-    if (layers.vessels && showTerrain && showOrnaments && geom.vessels?.length && elevObjsMod?.drawVesselCanvas) {
+    // 7. Engraved vessels (dirigible, skiff, ship, locomotive, cutter, submersible with flip support)
+    if (layers.vessels && showTerrain && showVesselOrn && geom.vessels?.length && elevObjsMod?.drawVesselCanvas) {
       const normFn =
         elevationMod?.normVessel ||
         ((v) =>
@@ -632,12 +659,33 @@
     if (showOrnaments) {
       if (layers.cartouche && geo.cartouche) {
         const [cx, cy] = geo.cartouche;
-        const name = data.name.replace(/^The /, "");
-        const hasThe = data.name.startsWith("The ");
-        const titleSize = Math.min(28, Math.round(288 / Math.max(8, name.length)));
-        const boxW = Math.min(316, Math.max(244, Math.ceil(name.length * (titleSize * 0.72 + 1.8) + 40)));
-        const halfW = boxW / 2;
-        const notes = elevationMod.scaleNotes(geo);
+        const cm =
+          elevationMod && typeof elevationMod.cartoucheMetrics === "function"
+            ? elevationMod.cartoucheMetrics(c, data)
+            : (() => {
+                const name = (data.name || "").replace(/^The /, "");
+                const hasThe = (data.name || "").startsWith("The ");
+                const rawSize = Math.min(28, Math.round(310 / Math.max(8, name.length)));
+                const boxW = Math.min(340, Math.max(248, Math.ceil(name.length * (rawSize * 0.72 + 1.8) + 40)));
+                const maxFit = Math.floor((boxW - 32) / Math.max(1, name.length * 0.68 + 1.6));
+                const titleSize = Math.max(10, Math.min(rawSize, maxFit));
+                const titleY = 12;
+                const theY = Math.max(-20, Math.min(-4, titleY - titleSize * 0.86 - 7));
+                const topY = hasThe ? Math.min(-24, Math.floor(theY - 17)) : Math.min(-24, Math.floor(titleY - titleSize - 13));
+                const notes =
+                  elevationMod && typeof elevationMod.scaleNotes === "function"
+                    ? elevationMod.scaleNotes(geo)
+                    : geo.allEstimated
+                      ? [geo.scale?.label || "ARCHITECTURAL SCHEMATIC", "POSITIONS ESTIMATED"]
+                      : [geo.scale?.label || "ARCHITECTURAL CROSS-SECTION"];
+                return { name, hasThe, titleSize, titleY, theY, boxW, halfW: boxW / 2, topY, boxH: 94 - topY, notes };
+              })();
+        const { name, hasThe, titleSize, titleY, theY, boxW, halfW, topY, boxH } = cm;
+        const notes =
+          cm.notes ||
+          (elevationMod && typeof elevationMod.scaleNotes === "function"
+            ? elevationMod.scaleNotes(geo)
+            : [cm.scaleNote || "ARCHITECTURAL CROSS-SECTION"]);
         ctx.save();
         ctx.translate(cx, cy);
         ctx.textAlign = "center";
@@ -646,8 +694,8 @@
         ctx.fillStyle = c.paper;
         ctx.globalAlpha = c.dark ? 0.88 : 0.92;
         ctx.beginPath();
-        if (typeof ctx.roundRect === "function") ctx.roundRect(-halfW, -38, boxW, 132, 2);
-        else ctx.rect(-halfW, -38, boxW, 132);
+        if (typeof ctx.roundRect === "function") ctx.roundRect(-halfW, topY, boxW, boxH, 2);
+        else ctx.rect(-halfW, topY, boxW, boxH);
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.strokeStyle = c.pen;
@@ -656,18 +704,18 @@
         ctx.strokeStyle = c.trim;
         ctx.globalAlpha = 0.78;
         ctx.lineWidth = 0.65;
-        ctx.strokeRect(-halfW + 4, -34, boxW - 8, 124);
+        ctx.strokeRect(-halfW + 4, topY + 4, boxW - 8, boxH - 8);
         ctx.globalAlpha = 1;
         if (hasThe) {
           ctx.fillStyle = c.trim;
           ctx.font = `700 10.5px ${c.font.face}`;
           if (hasLS) ctx.letterSpacing = "2.4px";
-          ctx.fillText("T H E", 0, -18);
+          ctx.fillText("T H E", 0, theY);
         }
         ctx.fillStyle = c.pen;
         ctx.font = `700 ${titleSize}px ${c.font.face}`;
         if (hasLS) ctx.letterSpacing = "1.8px";
-        ctx.fillText(name.toUpperCase(), 0, 12);
+        ctx.fillText(name.toUpperCase(), 0, titleY);
         ctx.strokeStyle = c.trim;
         ctx.lineWidth = 0.85;
         ctx.globalAlpha = 0.8;

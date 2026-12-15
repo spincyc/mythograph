@@ -1,0 +1,489 @@
+{
+  "chart": "diagram",
+  "archetype": "cast-hierarchy",
+  "kicker": "THE SOCIETY OF THE SOLAR SYSTEM · 0–755 PCE",
+  "subtitle": "Pierce Brown's Red Rising — Fourteen-Color Genetic Caste Pyramid, Carving & Subversion Vectors, Core–Rim Schism & Eidmi Kill-Switch Matrix",
+  "edition": "BOOKS I–VI · RED RISING TO LIGHT BRINGER",
+  "preferDark": false,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Red_Rising",
+    "https://en.wikipedia.org/wiki/Golden_Son",
+    "https://en.wikipedia.org/wiki/Morning_Star_(Brown_novel)",
+    "https://en.wikipedia.org/wiki/Iron_Gold",
+    "https://en.wikipedia.org/wiki/Dark_Age_(novel)",
+    "https://en.wikipedia.org/wiki/Light_Bringer_(novel)"
+  ],
+  "note": "Maps the seven-century eugenic caste architecture of Pierce Brown's Red Rising saga (Books I–VI, 0–755 PCE): all fourteen engineered Colors arranged into HighColors, MidColors, and LowColors with canonical chemical element infixes (au, ag, cu, xe, si, ti) and LowRed O' clan prefixes; the four primary subversion vectors breaching genetic apartheid (Darrow & Titus's Carving, Fitchner & Bryn's forbidden union producing Sevro, Quicksilver's cross-Color shadow syndicate, and the Obsidian Awakening); the post-Rising tri-bloc fracture between Core Society Remnant, Spartan Rim Dominion, and Mustang's Solar Republic; and Silenius au Lune's fourteen-key Eidmi bioweapon seized by Lysander au Lune at Hangar 17B.",
+  "stops": [
+    { "name": "Gold Apex (Peerless Scarred)", "at": [504, 210], "major": true, "note": "Tier I apex rulers of the Society (infix: au): Peerless Scarred, Iron Golds, and Pixies." },
+    { "name": "Silver, White & Copper", "at": [504, 306], "major": true, "note": "Tier II HighColors: financiers (ag), BQC arbiters & clergy (White), and imperial bureaucrats (cu)." },
+    { "name": "Blue, Yellow, Green & Violet", "at": [504, 424], "major": true, "note": "Tier III MidColors: astrogators (xe), medics/scientists (Yellow), programmers (si), and genetic Carvers (Violet)." },
+    { "name": "Orange & Gray", "at": [504, 520], "major": true, "note": "Tier IV MidColors: master engineers/tacticians (Orange) and legions/lurchers (ti)." },
+    { "name": "Brown, Obsidian & Pink", "at": [504, 636], "major": true, "note": "Tier V LowColors: domestic servants (Brown), conditioned Asgard shock-troops (Obsidian), and enslaved Roses/spies (Pink)." },
+    { "name": "Red Foundation (HighReds & LowReds)", "at": [504, 738], "major": true, "note": "Tier VI demographic base (LowRed O' clan prefixes): subterranean Martian Helldivers deceived 700 years as Pioneers." },
+    { "name": "The Carving Vector (Darrow & Titus)", "at": [172, 420], "major": true, "note": "LowReds surgically rebuilt by Mickey of the Violet under Ares into Golds infiltrating the Martian Institute." },
+    { "name": "Forbidden Union (Sevro au Barca)", "at": [188, 490], "major": false, "note": "Fitchner au Barca (Gold) and Carved Red Bryn of Cryssos birth Sevro; Bryn's BQC execution ignites the Sons of Ares." },
+    { "name": "Obsidian Dark Revolt & Awakening", "at": [155, 628], "major": true, "note": "Ragnar Volarus and Sefi shatter Gold's Asgard mythos; hijacked by Volsung Fa until slain at Hades, Europa (755 PCE)." },
+    { "name": "Core vs. Rim Society Schism", "at": [1110, 224], "major": true, "note": "Core Society Remnant (Atalantia, Lysander) vs. Spartan Rim Dominion (House Raa) and Mustang's Solar Republic." },
+    { "name": "The Eidmi (14-Color Bioweapon)", "at": [1110, 560], "major": true, "note": "Silenius au Lune's fourteen Color-specific viral cubes seized by Lysander au Lune at Hangar 17B (755 PCE)." }
+  ],
+  "spec": {
+    "title": "THE FOURTEEN-COLOR CASTE PYRAMID",
+    "subtitle": "Pierce Brown's Red Rising — Genetic Stratification, Subversion Vectors, Core–Rim Schism & Eidmi Kill-Switch",
+    "kicker": "THE SOCIETY OF THE SOLAR SYSTEM · 0–755 PCE",
+    "edition": "BOOKS I–VI · RED RISING TO LIGHT BRINGER",
+    "pyramidTitle": "I · GENETIC CASTE PYRAMID & SUBVERSION VECTORS",
+    "pyramidSubtitle": "14 Engineered Colors · 3 Macro-Strata · 6 Ranked Tiers",
+    "pyramidAccent": "#b8860b",
+    "footerLeft": "Canon verified Books I–VI (Red Rising – Light Bringer): House Minerva (Pax au Telemanus), Hades/Europa (Volsung Fa), Silenius au Lune (Eidmi). Book VII (Red God) unpublished.",
+    "footerRight": "MYTHOGRAPH · CAST-HIERARCHY PLATE",
+    "scaleNote": "Schematic rank geometry (not census scale): Golds comprise <1% of ~18B Solar citizens while LowReds & Browns form the vast demographic foundation.",
+    "capstone": {
+      "label": "THE COMPACT · 0 PCE",
+      "accent": "#c48d10"
+    },
+    "groups": [
+      {
+        "id": "highcolors",
+        "fromTier": 1,
+        "toTier": 2,
+        "label": "HighColors",
+        "sublabel": "Ruling & Judicial Apex",
+        "accent": "#b8860b",
+        "stepOut": 0,
+        "note": "Apex governing castes of the Solar Society: Gold sovereign houses, Silver corporate magnates, White arbiters, and Copper ministries."
+      },
+      {
+        "id": "midcolors",
+        "fromTier": 3,
+        "toTier": 4,
+        "label": "MidColors",
+        "sublabel": "Technical, Creative & Martial",
+        "accent": "#3e586e",
+        "stepOut": 22,
+        "note": "Specialized guilds operating fleets, labs, cyber-networks, genetic carving, foundries, and imperial legions."
+      },
+      {
+        "id": "lowcolors",
+        "fromTier": 5,
+        "toTier": 6,
+        "label": "LowColors",
+        "sublabel": "Subjugated Labor & Shock-Troops",
+        "accent": "#9e2a2b",
+        "stepOut": 14,
+        "note": "Subjugated demographic foundation denied political sovereignty: domestic Browns, Asgard-conditioned Obsidians, enslaved Pinks, and mining Reds."
+      }
+    ],
+    "tiers": [
+      {
+        "rank": 1,
+        "roman": "I",
+        "layout": "apex",
+        "heightWeight": 1.0,
+        "cells": [
+          {
+            "id": "gold",
+            "name": "GOLD",
+            "infix": "au",
+            "sigilKind": "gold",
+            "color": "#c48d10",
+            "domain": "TIER I · APEX",
+            "subcastes": ["Peerless Scarred", "Iron Golds", "Pixies"],
+            "role": "Apex eugenic rulers, fleet commanders & dynastic houses",
+            "exemplars": "Octavia au Lune · Virginia au Augustus · Cassius au Bellona",
+            "note": "Less than 1% of the Solar population yet commanding absolute military, genetic, and legislative supremacy since the Conquering (0 PCE). Divided between battle-forged Peerless Scarred, austere Iron Golds, and decadent Pixies."
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "roman": "II",
+        "layout": "columns",
+        "heightWeight": 1.0,
+        "cells": [
+          {
+            "id": "silver",
+            "name": "SILVER",
+            "infix": "ag",
+            "sigilKind": "silver",
+            "color": "#768491",
+            "role": "Financiers & Corporate Magnates",
+            "exemplars": "Quicksilver (Regulus ag Sun)",
+            "note": "Master capitalists controlling banking syndicates and orbital industry; Quicksilver secretly bankrolls the Sons of Ares to break Gold feudalism."
+          },
+          {
+            "id": "white",
+            "name": "WHITE",
+            "sigilKind": "white",
+            "color": "#c9c1b0",
+            "role": "Clergy, Judges & BQC Arbiters",
+            "exemplars": "Xenophon (Logos) · Justice Arbiters",
+            "note": "Ritual magistrates and high priests administering the Board of Quality Control, legal oaths, and the Society's civic liturgy. No element infix."
+          },
+          {
+            "id": "copper",
+            "name": "COPPER",
+            "infix": "cu",
+            "sigilKind": "copper",
+            "color": "#b56538",
+            "role": "Imperial Politicos & Bureaucrats",
+            "exemplars": "Publius cu Caraval · Ministries",
+            "note": "Administrative lawyers, tax collectors, and planetary clerks; in the Solar Republic, Publius cu Caraval leads the Vox Populi coup on the Day of Red Doves."
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "roman": "III",
+        "layout": "columns",
+        "heightWeight": 1.02,
+        "cells": [
+          {
+            "id": "blue",
+            "name": "BLUE",
+            "infix": "xe",
+            "sigilKind": "blue",
+            "color": "#235c8f",
+            "role": "Astrogators & Ship Pilots",
+            "exemplars": "Orion xe Aquarii · Colloway xe Char",
+            "note": "Synaptically linked fleet pilots and void navigators raised in monastic crèches; indispensable to every armada from Mars to the Rim."
+          },
+          {
+            "id": "yellow",
+            "name": "YELLOW",
+            "sigilKind": "yellow",
+            "color": "#d4b218",
+            "role": "Scientists & Doctors",
+            "exemplars": "Dr. Virany · Medical Corps",
+            "note": "Physicians, biochemists, and research scholars maintaining longevity therapies, trauma surgery, and planetary science. No element infix."
+          },
+          {
+            "id": "green",
+            "name": "GREEN",
+            "infix": "si",
+            "sigilKind": "green",
+            "color": "#2c754b",
+            "role": "Programmers & Engineers",
+            "exemplars": "Cyra si Lamensis · Holo-Architects",
+            "note": "Silicon-age cyberneticists, coders, and automated systems architects; often allied with Quicksilver's industrial monopolies."
+          },
+          {
+            "id": "violet",
+            "name": "VIOLET",
+            "sigilKind": "violet",
+            "color": "#6c3b8e",
+            "role": "Artists & Genetic Carvers",
+            "exemplars": "Mickey of the Violet (Yorkton)",
+            "note": "Six-fingered aesthetic visionaries and bio-sculptors; Mickey of the Violet performs the forbidden Carving that transforms LowRed Darrow into a Gold."
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "roman": "IV",
+        "layout": "columns",
+        "heightWeight": 0.94,
+        "cells": [
+          {
+            "id": "orange",
+            "name": "ORANGE",
+            "sigilKind": "orange",
+            "color": "#c76222",
+            "role": "Master Mechanics, Fleet Engineers & Tacticians",
+            "exemplars": "Glirastes (Mercury) · Imperator Harnassus",
+            "note": "Artificers, shipyard masters, and siege engineers who build dreadnoughts, cities, and logistics networks; no element infix."
+          },
+          {
+            "id": "gray",
+            "name": "GRAY",
+            "infix": "ti",
+            "sigilKind": "gray",
+            "color": "#5a636c",
+            "role": "Legionnaires, Lurchers & Security Enforcers",
+            "exemplars": "Holiday & Trigg ti Nakamura · Ephraim ti Horn",
+            "note": "The disciplined martial backbone of both Society legions and Republic armies (infix: ti); Lurchers serve as elite anti-Gold shock squads."
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "roman": "V",
+        "layout": "columns",
+        "heightWeight": 1.0,
+        "cells": [
+          {
+            "id": "brown",
+            "name": "BROWN",
+            "sigilKind": "brown",
+            "color": "#7a5337",
+            "weight": 0.88,
+            "role": "Domestic Servants, Cooks & Custodians",
+            "exemplars": "Citadel Stewards (denied surnames)",
+            "note": "Ubiquitous domestic laborers, farmers, and estate custodians stripped of house lineages under the Compact."
+          },
+          {
+            "id": "obsidian",
+            "name": "OBSIDIAN",
+            "sigilKind": "obsidian",
+            "color": "#26303a",
+            "darkHeader": true,
+            "weight": 1.24,
+            "role": "Conditioned Shock-Troops & Valkyries",
+            "exemplars": "Ragnar Volarus · Sefi · Volga · Volsung Fa",
+            "note": "Eight-fingered giant warriors kept pre-industrial since the Dark Revolt (c. 220 PCE) via Gold's fabricated Asgard religion; Volsung Fa is slain at Hades, Europa (755 PCE)."
+          },
+          {
+            "id": "pink",
+            "name": "PINK",
+            "sigilKind": "pink",
+            "color": "#b85272",
+            "weight": 0.94,
+            "role": "Engineered Pleasure & Espionage Slaves",
+            "exemplars": "Matteo · Theodora · Evey",
+            "note": "Bred in brutal Gardens with fragile bone density and neural pain locks; emancipated Pinks become indispensable Republic spymasters and diplomats."
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "roman": "VI",
+        "layout": "base-split",
+        "heightWeight": 1.18,
+        "cells": [
+          {
+            "id": "red",
+            "name": "RED",
+            "infix": "O' clan prefix",
+            "sigilKind": "red",
+            "color": "#9e2a2b",
+            "banner": "WIDEST DEMOGRAPHIC BASE · MANUAL & SUBTERRANEAN LABOR",
+            "subdivisions": [
+              {
+                "name": "HighReds",
+                "tag": "Surface Labor",
+                "lines": [
+                  "Urban foundry crews, guilds & surface laborers;",
+                  "aware of the terraformed Solar cities above."
+                ]
+              },
+              {
+                "name": "LowReds",
+                "tag": "Helium-3 Helldivers · Lykos",
+                "lines": [
+                  "Subterranean miners deceived 700 yrs as Pioneers.",
+                  "Darrow of Lykos · Eo · Dancer · Lyria of Lagalos"
+                ],
+                "exemplarLineIndex": 1
+              }
+            ],
+            "note": "Demographic bedrock of the Solar System (LowReds carry Irish/Scottish O' clan prefixes rather than chemical infixes). Mars's subterranean LowReds mine Helium-3 believing humanity has not yet terraformed the surface."
+          }
+        ]
+      }
+    ],
+    "vectors": [
+      {
+        "id": "carving",
+        "index": "I",
+        "tag": "BIOLOGICAL BREACH",
+        "title": "Carving Vector (Darrow & Titus)",
+        "style": "ascent",
+        "lane": 3,
+        "color": "#9e2a2b",
+        "accent": "#6c3b8e",
+        "fromTier": 6,
+        "fromYFrac": 0.66,
+        "viaTier": 3,
+        "viaYFrac": 0.5,
+        "viaLabel": "Mickey (Violet)",
+        "toTier": 1,
+        "toYFrac": 0.36,
+        "badgeYFrac": 0.16,
+        "route": [
+          { "label": "RED", "color": "#9e2a2b" },
+          { "label": "VIOLET", "color": "#6c3b8e" },
+          { "label": "GOLD", "color": "#c48d10" }
+        ],
+        "joiner": "arrow",
+        "summary": "LowRed Helldiver Darrow of Lykos (and fellow Carved Red Titus) rebuilt bone-by-bone by Mickey into Golds infiltrating the Institute.",
+        "note": "Darrow of Lykos survives Mickey of the Violet's lethal bone-density and genetic Carving under Dancer and Ares, entering the Martian Institute as Darrow au Andromedus alongside a second Carved Red, Titus (House Mars)."
+      },
+      {
+        "id": "forbidden-union",
+        "index": "II",
+        "tag": "GENETIC TABOO",
+        "title": "Forbidden Union (Sevro)",
+        "style": "union",
+        "lane": 2,
+        "color": "#b8860b",
+        "accent": "#9e2a2b",
+        "fromTier": 1,
+        "fromYFrac": 0.72,
+        "toTier": 6,
+        "toYFrac": 0.32,
+        "meetYFrac": 0.54,
+        "route": [
+          { "label": "GOLD", "color": "#c48d10" },
+          { "label": "RED", "color": "#9e2a2b" },
+          { "label": "SEVRO", "color": "#5b6e2d" }
+        ],
+        "joiner": "plus",
+        "lastJoiner": "arrow",
+        "summary": "Fitchner au Barca (Ares) & Carved Red Bryn of Cryssos birth half-Red Sevro; Bryn's BQC execution sparks the Sons of Ares.",
+        "note": "Gold Fitchner au Barca secretly marries Carved Red Bryn of Cryssos to sire Sevro ('Goblin'). When the Board of Quality Control discovers and executes Bryn, Fitchner founds the Sons of Ares."
+      },
+      {
+        "id": "shadow-economy",
+        "index": "III",
+        "tag": "COVERT SYNDICATE",
+        "title": "Shadow Economy & Reform",
+        "style": "manifold",
+        "lane": 1,
+        "color": "#3d5e7a",
+        "accent": "#768491",
+        "taps": [
+          { "tier": 2, "yFrac": 0.5, "color": "#768491" },
+          { "tier": 4, "yFrac": 0.54, "color": "#5a636c" },
+          { "tier": 5, "yFrac": 0.72, "color": "#b85272" },
+          { "tier": 6, "yFrac": 0.18, "color": "#9e2a2b" }
+        ],
+        "route": [
+          { "label": "SILVER", "color": "#768491" },
+          { "label": "GRAY", "color": "#5a636c" },
+          { "label": "PINK", "color": "#b85272" },
+          { "label": "RED", "color": "#9e2a2b" }
+        ],
+        "joiner": "plus",
+        "summary": "Quicksilver funds Dancer's Rising with Gray agents (Holiday, Trigg) & Pink tutors/spies (Matteo, Theodora) before Mustang's Senate.",
+        "note": "Regulus ag Sun (Quicksilver) secretly bankrolls the Sons of Ares across strata alongside Gray soldiers (Holiday, Trigg) and Pink operatives (Matteo, Theodora), laying the coalition behind Virginia au Augustus's Solar Republic."
+      },
+      {
+        "id": "obsidian-revolt",
+        "index": "IV",
+        "tag": "MYTHOS RUPTURE",
+        "title": "Obsidian Dark Revolt & Volk",
+        "style": "breakout",
+        "lane": 0,
+        "color": "#26303a",
+        "accent": "#28546c",
+        "fromTier": 5,
+        "fromYFrac": 0.42,
+        "route": [
+          { "label": "OBSIDIAN", "color": "#26303a" },
+          { "label": "FREE ALLTRIBE", "color": "#28546c" }
+        ],
+        "joiner": "arrow",
+        "summary": "Echoing the Dark Revolt (220 PCE), Ragnar & Sefi break Gold's Asgard lie; Volsung Fa hijacks the Volk until slain at Hades, Europa.",
+        "note": "After the ancient Dark Revolt (c. 220 PCE) led Golds to impose the Asgard god-mythos, Ragnar Volarus and Sefi the Quiet liberate the Obsidians. Atlas au Raa deploys Volsung Fa to hijack the Alltribe until Darrow and Volga slay Fa at Hades, Europa (755 PCE)."
+      }
+    ],
+    "threatRail": {
+      "label": "EIDMI · ALL 14 TIERS",
+      "title": "Eidmi 14-Tier Extinction Lock",
+      "subtitle": "Right-Flank Bioweapon Kill-Switch",
+      "color": "#9e2a2b",
+      "targetTiers": [1, 2, 3, 4, 5, 6],
+      "connectAt": "bottom",
+      "note": "Silenius au Lune's Eidmi holds fourteen distinct Color-specific viral cubes capable of exterminating any chosen stratum of the pyramid on a planetary scale."
+    },
+    "splitPanel": {
+      "title": "II · CORE VS. RIM SCHISM & SOLAR REPUBLIC",
+      "subtitle": "Post-Rising Institutional Fracture (753–755 PCE)",
+      "accent": "#b8860b",
+      "columns": [
+        {
+          "id": "core-remnant",
+          "name": "Core Society Remnant",
+          "worlds": "Venus · Mercury",
+          "accent": "#b8860b",
+          "pips": ["#c48d10", "#5a636c", "#26303a", "#b56538"],
+          "points": [
+            { "k": "Doctrine", "v": "Absolute 14-Color restorationist apartheid enforcing the Compact." },
+            { "k": "Rivalry", "v": "Riven between Dictator Atalantia au Grimmus & Heir Lysander au Lune." },
+            { "k": "Campaign", "v": "Recaptures Mercury (754); attacks Phobos & sacks Demeter's Garter on Io." }
+          ],
+          "status": "Lysander seizes Eidmi at Hangar 17B (755 PCE)",
+          "note": "The Core Iron Gold restorationist regime headquartered on Venus and Mercury, blending ruthless realpolitik with total genetic hierarchy."
+        },
+        {
+          "id": "rim-dominion",
+          "name": "The Rim Dominion",
+          "worlds": "Io · Europa · Saturn",
+          "accent": "#28546c",
+          "pips": ["#c48d10", "#235c8f", "#2c754b", "#c9c1b0"],
+          "points": [
+            { "k": "Doctrine", "v": "Austere Spartan feudalism of House Raa (Romulus, Gaia, Diomedes)." },
+            { "k": "Ethos", "v": "Scornful of Core Pixie decadence; stricter reciprocal duty toward LowColors." },
+            { "k": "Rupture", "v": "Betrayed when Lysander burns Io's food-basket Demeter's Garter." }
+          ],
+          "status": "Joins Daughters & Republic Covenant (755 PCE)",
+          "note": "Outer-system Moon Lords led by House Raa who prized austere honor and self-reliance until Lysander's betrayal on Io drove Diomedes into alliance with Darrow and Athena's Daughters of Ares."
+        }
+      ],
+      "synthesis": {
+        "id": "solar-republic",
+        "name": "The Solar Republic · Mustang's Demokracy Reform",
+        "worlds": "Mars · Luna · Earth",
+        "accent": "#9e2a2b",
+        "pips": ["#9e2a2b", "#c48d10", "#768491", "#235c8f"],
+        "text": "Sovereign Virginia au Augustus (Mustang) abolishes formal Color chains via a multi-Color Senate, yet stalls in bitter deadlock between Vox Populi (LowColor populists under Dancer & Publius cu Caraval) and Optimates (Gold/Silver moderates), fractured by the Day of Red Doves on Luna (754 PCE).",
+        "status": "Rebuilding on Mars alongside Rim Dominion & Daughters of Ares",
+        "note": "The constitutional experiment replacing the 700-year Compact; beset by syndicate sabotage, the Abomination's coup on Luna, and war fatigue."
+      }
+    },
+    "matrixPanel": {
+      "title": "III · EIDMI BIOWEAPON & DEMOKRACY MATRIX",
+      "subtitle": "14 Viral Keys · Control Locks",
+      "accent": "#9e2a2b",
+      "columns": 2,
+      "rowIcon": "cube",
+      "colHeaders": ["COLOR KEY", "DEMOKRACY / EIDMI"],
+      "banner": {
+        "title": "THE EIDMI · SILENIUS'S BIOWEAPON CUBE",
+        "badge": "EXTINCTION LOCK · 14 KEYS",
+        "accent": "#9e2a2b",
+        "text": "Forged by Silenius au Lune (c. 5 PCE), recovered by Atlas au Raa, and seized by Lysander au Lune at Hangar 17B (755 PCE): fourteen Color-specific viral keys able to sterilize or erase any caste.",
+        "note": "Ultimate eugenic fail-safe hidden for seven centuries; Lysander contemplates deploying either the Gold or Red key on Mars."
+      },
+      "rows": [
+        { "id": "m_gold", "color": "#c48d10", "label": "Gold", "sublabel": "au", "role": "Civil war: Core vs Rim vs Republic", "status": "TARGET?", "statusColor": "#9e2a2b", "relatedId": "gold", "note": "Lysander debates using the Gold Eidmi key against Martian/Rim loyalists." },
+        { "id": "m_silver", "color": "#768491", "label": "Silver", "sublabel": "ag", "role": "Quicksilver builds deep-space Tabula Rasa", "status": "KEYED", "statusColor": "#768491", "relatedId": "silver", "note": "Corporate financiers dominate Republic credit while Quicksilver prepares to depart the Solar System." },
+        { "id": "m_white", "color": "#c9c1b0", "label": "White", "role": "BQC disbanded in Republic; active in Core", "status": "KEYED", "statusColor": "#5f5950", "relatedId": "white", "note": "Xenophon manipulates Sefi's Obsidians for Atlas au Raa." },
+        { "id": "m_copper", "color": "#b56538", "label": "Copper", "sublabel": "cu", "role": "Publius leads Day of Red Doves coup", "status": "VOX", "statusColor": "#b56538", "relatedId": "copper", "note": "Copper tribunes hold Senate administration before the Syndicate's Luna coup." },
+        { "id": "m_blue", "color": "#235c8f", "label": "Blue", "sublabel": "xe", "role": "Free Fleet & Rim armadas; Orion's toll", "status": "KEYED", "statusColor": "#235c8f", "relatedId": "blue", "note": "Blue pilots bear crushing attrition in the Mercurian and Phobos orbital battles." },
+        { "id": "m_yellow", "color": "#d4b218", "label": "Yellow", "role": "Pandemic triage & wartime med-corps", "status": "KEYED", "statusColor": "#8c7206", "relatedId": "yellow", "note": "Dr. Virany and Yellow clinicians struggle against bioweapons and trauma." },
+        { "id": "m_green", "color": "#2c754b", "label": "Green", "sublabel": "si", "role": "Automated mines displace LowReds", "status": "KEYED", "statusColor": "#2c754b", "relatedId": "green", "note": "Green automation enriches Silver syndicates while fueling LowRed unemployment." },
+        { "id": "m_violet", "color": "#6c3b8e", "label": "Violet", "role": "Carvers freed; Mickey's illicit legacy", "status": "KEYED", "statusColor": "#6c3b8e", "relatedId": "violet", "note": "Former bio-sculptors pivot to Republic design, media, and covert medicine." },
+        { "id": "m_orange", "color": "#c76222", "label": "Orange", "role": "Glirastes (Mercury) & Harnassus's fleets", "status": "KEYED", "statusColor": "#c76222", "relatedId": "orange", "note": "Orange master builders sustain Martian dockyards and Mercurian siege defenses." },
+        { "id": "m_gray", "color": "#5a636c", "label": "Gray", "sublabel": "ti", "role": "Republic Legions vs Core Praetorians", "status": "SPLIT", "statusColor": "#5a636c", "relatedId": "gray", "note": "Holiday ti Nakamura serves Mustang's Republic while Core legions remain fiercely loyal." },
+        { "id": "m_brown", "color": "#7a5337", "label": "Brown", "role": "Emancipated civic & agrarian labor", "status": "KEYED", "statusColor": "#7a5337", "relatedId": "brown", "note": "Newly freed Browns hold voting blocs in the Senate alongside Reds." },
+        { "id": "m_obsidian", "color": "#26303a", "label": "Obsidian", "role": "Volk shattered by Fa; Volga leads peace", "status": "FREE", "statusColor": "#28546c", "relatedId": "obsidian", "note": "Volga Fjorgan unites surviving Obsidians with Mars after Volsung Fa's death on Europa." },
+        { "id": "m_pink", "color": "#b85272", "label": "Pink", "role": "Gardens outlawed; intel & Rose guilds", "status": "KEYED", "statusColor": "#87334e", "relatedId": "pink", "note": "Emancipated Pinks run Mustang's intelligence apparatus despite lingering neural trauma." },
+        { "id": "m_red", "color": "#9e2a2b", "label": "Red", "sublabel": "O'", "role": "Refugee camps, Vox base & Mars defense", "status": "TARGET?", "statusColor": "#9e2a2b", "relatedId": "red", "note": "Lysander weighs deploying the Red Eidmi key on Mars to break Republic resistance." }
+      ],
+      "locks": [
+        {
+          "id": "bqc",
+          "title": "Board of Quality Control",
+          "badge": "GENETIC POLICE",
+          "accent": "#5f5950",
+          "text": "White arbiters & Gold geneticists enforcing strict Color purity; culls deviant infants & executes cross-Color unions (Bryn of Cryssos)."
+        },
+        {
+          "id": "institute",
+          "title": "The Martian Institute",
+          "badge": "GOLD CRUCIBLE",
+          "accent": "#b8860b",
+          "text": "Valles Marineris war-school forging Peerless Scarred via the lethal Passage & 12 Houses (Minerva [Pax], Mars, Diana, Apollo…)."
+        },
+        {
+          "id": "sigils-lock",
+          "title": "Sigils & Conditioning",
+          "badge": "SOMATIC LOCKS",
+          "accent": "#87334e",
+          "text": "Bio-metal hand sigils enforce caste identity; Pinks endure neural Garden locks while Obsidians stay pre-industrial via Asgard mythos."
+        }
+      ]
+    }
+  }
+}

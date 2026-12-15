@@ -77,6 +77,8 @@ const AtlasSky = ((base) => {
     const orbits = geo.orbits || [];
     const belts = geo.belts || [];
     const bodies = geo.bodies || [];
+    // Attach bodies non-enumerably onto laneGeoms so AtlasLabels.layout() can suppress redundant bullseye dots on planets.
+    Object.defineProperty(laneGeoms, "_bodies", { value: bodies });
     const beltDots = [[], []]; // [fine dust, larger asteroids]
     if (belts.length) {
       const beltRand = random(4289);
@@ -172,7 +174,7 @@ const AtlasSky = ((base) => {
     return { bx, by, r, fill, rim, ring, bands, crescent };
   }
 
-  function bodySVG(c, b) {
+  function bodySVG(c, b, idx = 0) {
     const { bx, by, r, fill, rim, ring, bands: bandList, crescent } = bodyGeometry(c, b);
     const ink = !!c.ink;
     const dark = !!c.dark;
@@ -188,11 +190,10 @@ const AtlasSky = ((base) => {
         : "";
       return group(
         "",
-        (!ink ? circle(bx, by, r * 2.8, `fill="${fill}" opacity="${dark ? 0.16 : 0.22}"`) : "") +
-          (!ink ? circle(bx, by, r * 1.65, `fill="${fill}" opacity="${dark ? 0.34 : 0.38}"`) : "") +
+        (!ink ? circle(bx, by, r * 3.6, `fill="url(#starCorona${idx})"`) : "") +
           rays +
-          circle(bx, by, r, `fill="${ink ? "#fff" : fill}" stroke="${rim}" stroke-width="${ink ? 1.4 : 0.9}"`) +
-          (!ink ? circle(bx - r * 0.22, by - r * 0.22, r * 0.45, `fill="#fff9e6" opacity=".68"`) : circle(bx, by, r * 0.42, `fill="none" stroke="${c.pen}" stroke-width=".6" stroke-dasharray="2 2"`)),
+          circle(bx, by, r, `fill="${ink ? "#fff" : `url(#starDisc${idx})`}" stroke="${rim}" stroke-width="${ink ? 1.4 : 0.75}" stroke-opacity="${ink ? 1 : 0.65}"`) +
+          (ink ? circle(bx, by, r * 0.42, `fill="none" stroke="${c.pen}" stroke-width=".6" stroke-dasharray="2 2"`) : ""),
       );
     }
 
@@ -248,26 +249,52 @@ const AtlasSky = ((base) => {
   function plaqueMetrics(data) {
     const titleText = (data?.name || "").toUpperCase();
     const subText = (data?.title || "").toUpperCase() + (data?.author ? " · " + data.author : "");
+    const scaleText = data?.geography?.scale?.label || "";
+    const note = data?.geography?.allEstimated
+      ? /schematic/i.test(scaleText)
+        ? "POSITIONS ESTIMATED"
+        : "SCHEMATIC · POSITIONS ESTIMATED"
+      : "";
     let titleSize = 14.5;
     let titleTrack = 2.2;
     const subSize = 9.2;
     const subTrack = 1.2;
+    const scaleSize = 8.0;
+    const scaleTrack = 0.85;
     const padX = 36; // 18px balanced padding on each side
     const maxW = 760;
     let titleW = estimatePlaqueTextWidth(titleText, titleSize, titleTrack);
     const subW = estimatePlaqueTextWidth(subText, subSize, subTrack);
+    // Mixed-case Cartographer bold serif runs ~1.22x wider per lowercase glyph than condensed heuristic;
+    // scale the optional scale-bar line cleanly without disturbing legacy title-only widths (238px).
+    const scaleW = scaleText ? estimatePlaqueTextWidth(scaleText, scaleSize, scaleTrack) * 1.24 : 0;
+    const noteW = note ? estimatePlaqueTextWidth(note, 9, 1) : 0;
     if (titleW + padX > maxW) {
       const shrink = (maxW - padX) / Math.max(1, titleW);
       titleSize = round(Math.max(10.5, titleSize * shrink));
       titleTrack = round(Math.max(1.0, titleTrack * shrink));
       titleW = estimatePlaqueTextWidth(titleText, titleSize, titleTrack);
     }
-    const w = Math.min(maxW, Math.max(238, Math.ceil((Math.max(titleW, subW) + padX) / 2) * 2));
-    const note = data?.geography?.allEstimated ? "SCHEMATIC · POSITIONS ESTIMATED" : "";
-    const h = note ? 80 : 62;
+    const w = Math.min(maxW, Math.max(238, Math.ceil((Math.max(titleW, subW, scaleW, noteW) + padX) / 2) * 2));
+    const h = scaleText && note ? 90 : note ? 80 : scaleText ? 76 : 62;
     const cx = round(w / 2);
     const ruleInset = 24;
-    return { w, h, cx, ruleInset, titleText, subText, titleSize, titleTrack, subSize, subTrack, note };
+    return {
+      w,
+      h,
+      cx,
+      ruleInset,
+      titleText,
+      subText,
+      scaleText,
+      note,
+      titleSize,
+      titleTrack,
+      subSize,
+      subTrack,
+      scaleSize,
+      scaleTrack,
+    };
   }
 
   function galaxy(c, geo, precomputed, data, opts = {}) {
@@ -283,6 +310,27 @@ const AtlasSky = ((base) => {
     const zoomRatio = opts.zoomRatio ?? 1;
     const ss = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.54) : 1;
 
+    let starDefs = "";
+    if (!c.ink && geom.bodies && geom.bodies.length) {
+      geom.bodies.forEach((b, idx) => {
+        if (b.kind !== "star") return;
+        const col = b.tint || c.core;
+        starDefs +=
+          `<radialGradient id="starCorona${idx}">` +
+          `<stop offset="0" stop-color="#fff9e6" stop-opacity="${dark ? 0.92 : 0.85}"/>` +
+          `<stop offset=".28" stop-color="${col}" stop-opacity="${dark ? 0.58 : 0.55}"/>` +
+          `<stop offset=".54" stop-color="${col}" stop-opacity="${dark ? 0.22 : 0.24}"/>` +
+          `<stop offset=".78" stop-color="${col}" stop-opacity="${dark ? 0.065 : 0.08}"/>` +
+          `<stop offset="1" stop-color="${col}" stop-opacity="0"/>` +
+          `</radialGradient>` +
+          `<radialGradient id="starDisc${idx}" cx=".38" cy=".36" r=".65">` +
+          `<stop offset="0" stop-color="#fffce8"/>` +
+          `<stop offset=".52" stop-color="${col}"/>` +
+          `<stop offset="1" stop-color="${c.trim}"/>` +
+          `</radialGradient>`;
+      });
+    }
+
     const defs =
       "<defs>" +
       `<radialGradient id="skyBg" cx="${round(x / 1400)}" cy="${round(y / 960)}" r=".85">` +
@@ -292,6 +340,7 @@ const AtlasSky = ((base) => {
       "</radialGradient>" +
       `<radialGradient id="coreOuter"><stop stop-color="${c.core}" stop-opacity="${dark ? 0.52 : 0.42}"/><stop offset=".45" stop-color="${c.core}" stop-opacity="${dark ? 0.18 : 0.14}"/><stop offset="1" stop-color="${c.core}" stop-opacity="0"/></radialGradient>` +
       `<radialGradient id="coreInner"><stop stop-color="${dark ? "#fff7df" : "#fff9e8"}" stop-opacity="${dark ? 0.92 : 0.85}"/><stop offset=".35" stop-color="${c.core}" stop-opacity="${dark ? 0.65 : 0.55}"/><stop offset="1" stop-color="${c.core}" stop-opacity="0"/></radialGradient>` +
+      starDefs +
       "</defs>";
 
     const hasOrbits = geom.orbits && geom.orbits.length > 0;
@@ -418,7 +467,7 @@ const AtlasSky = ((base) => {
 
     const bodyLayer =
       geom.bodies && geom.bodies.length
-        ? group("", geom.bodies.map((b) => bodySVG(c, b)).join(""))
+        ? group("", geom.bodies.map((b, idx) => bodySVG(c, b, idx)).join(""))
         : "";
 
     // Galactic hyperlanes & frontier corridors (matches Canvas2D atlas/canvas.js:1317-1341)
@@ -465,7 +514,10 @@ const AtlasSky = ((base) => {
             text(m.titleText, m.cx, 25, m.titleSize, `fill="${c.pen}" letter-spacing="${m.titleTrack}"`) +
             path(`M${m.ruleInset} 34H${m.w - m.ruleInset}`, `stroke="${c.trim}" stroke-width=".65" opacity=".7"`) +
             text(m.subText, m.cx, 49, m.subSize, `fill="${c.trim}" letter-spacing="${m.subTrack}"`) +
-            (m.note ? text(m.note, m.cx, 67, 9, `fill="${c.pen}" letter-spacing="1"`) : ""),
+            (m.scaleText
+              ? text(m.scaleText, m.cx, m.note ? 63 : 64, m.scaleSize, `fill="${dark ? c.dust : c.trim}" opacity=".78" letter-spacing="${m.scaleTrack}"`)
+              : "") +
+            (m.note ? text(m.note, m.cx, m.scaleText ? 77 : 67, 9, `fill="${c.pen}" letter-spacing="1"`) : ""),
         )
       : "";
 

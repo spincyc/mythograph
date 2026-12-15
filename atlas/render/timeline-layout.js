@@ -165,6 +165,98 @@ const AtlasTimelineLayout = ((base) => {
     return { add, hasOverlap, boxes };
   }
 
+  // Weighted soft-obstacle spatial grid (ribbons, curves, risers, sync beams, portal chords, scale breaks)
+  function createSoftGrid(cellSize = 32) {
+    const cells = new Map();
+    const boxes = [];
+    const seen = [];
+    let stamp = 0;
+    const keyOf = (cx, cy) => cx * 256 + cy;
+
+    function add(x0, y0, x1, y1, weight = 100) {
+      if (x1 <= x0 || y1 <= y0) return;
+      const idx = boxes.length;
+      boxes.push([x0, y0, x1, y1, weight]);
+      seen.push(0);
+      const gx0 = Math.floor(x0 / cellSize), gx1 = Math.floor(x1 / cellSize);
+      const gy0 = Math.floor(y0 / cellSize), gy1 = Math.floor(y1 / cellSize);
+      for (let cx = gx0; cx <= gx1; cx++) {
+        for (let cy = gy0; cy <= gy1; cy++) {
+          const k = keyOf(cx, cy);
+          let arr = cells.get(k);
+          if (!arr) {
+            arr = [];
+            cells.set(k, arr);
+          }
+          arr.push(idx);
+        }
+      }
+    }
+
+    function addPolyline(pts, halfThick = 3, weight = 140, trimEnds = 11) {
+      if (!pts || pts.length < 2) return;
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      }
+      const total = cum[cum.length - 1];
+      if (total <= trimEnds * 2 + 2) return;
+      for (let i = 1; i < pts.length; i++) {
+        const s0 = cum[i - 1], s1 = cum[i];
+        if (s1 <= trimEnds || s0 >= total - trimEnds) continue;
+        const p0 = pts[i - 1], p1 = pts[i];
+        const segLen = s1 - s0 || 1;
+        const tStart = Math.max(0, (trimEnds - s0) / segLen);
+        const tEnd = Math.min(1, (total - trimEnds - s0) / segLen);
+        if (tEnd <= tStart) continue;
+        const ax = p0[0] + (p1[0] - p0[0]) * tStart;
+        const ay = p0[1] + (p1[1] - p0[1]) * tStart;
+        const bx = p0[0] + (p1[0] - p0[0]) * tEnd;
+        const by = p0[1] + (p1[1] - p0[1]) * tEnd;
+        const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 14));
+        for (let k = 0; k < steps; k++) {
+          const u0 = k / steps, u1 = (k + 1) / steps;
+          const x0 = ax + (bx - ax) * u0, y0 = ay + (by - ay) * u0;
+          const x1 = ax + (bx - ax) * u1, y1 = ay + (by - ay) * u1;
+          add(
+            Math.min(x0, x1) - halfThick,
+            Math.min(y0, y1) - halfThick,
+            Math.max(x0, x1) + halfThick,
+            Math.max(y0, y1) + halfThick,
+            weight,
+          );
+        }
+      }
+    }
+
+    function penalty(b) {
+      if (!boxes.length) return 0;
+      stamp++;
+      const bx0 = b[0], by0 = b[1], bx1 = b[2], by1 = b[3];
+      const gx0 = Math.floor(bx0 / cellSize), gx1 = Math.floor(bx1 / cellSize);
+      const gy0 = Math.floor(by0 / cellSize), gy1 = Math.floor(by1 / cellSize);
+      let total = 0;
+      for (let cx = gx0; cx <= gx1; cx++) {
+        for (let cy = gy0; cy <= gy1; cy++) {
+          const arr = cells.get(keyOf(cx, cy));
+          if (!arr) continue;
+          for (let i = 0; i < arr.length; i++) {
+            const idx = arr[i];
+            if (seen[idx] === stamp) continue;
+            seen[idx] = stamp;
+            const o = boxes[idx];
+            if (bx0 < o[2] && bx1 > o[0] && by0 < o[3] && by1 > o[1]) {
+              total += o[4];
+            }
+          }
+        }
+      }
+      return total;
+    }
+
+    return { add, addPolyline, penalty };
+  }
+
   function segmentsIntersect(a, b, c, d) {
     const ccw = (p, q, r) => (r[1] - p[1]) * (q[0] - p[0]) > (q[1] - p[1]) * (r[0] - p[0]);
     const ab = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]);
@@ -426,50 +518,140 @@ const AtlasTimelineLayout = ((base) => {
     return pts;
   }
 
-  // ── Greedy Interval-Graph Span Sub-Lane Packer ──
-  function packTrackSpans(spans, track, xMin = 160, xMax = 1368) {
+  // ── Greedy Interval-Graph Span Sub-Lane Packer (Zero Scale-Break Overflow & Clean Wrapping) ──
+  function packTrackSpans(spans, track, xMin = 160, xMax = 1368, scaleBreaks = []) {
     if (!spans.length) return 0;
-    const LANE_H = 13;
+    const LANE_H1 = 14;
+    const LANE_H2 = 22;
     const LANE_GAP = 5;
+    const BASE_SZ = 8.0;
+    const MIN_SZ = 7.8;
+
     for (const s of spans) {
       const barW = Math.max(8, s.x1 - s.x0);
-      const lblW = measureText(s.label, 7.6, { bold: true });
+      // Keep span labels & fuzzy wings strictly clear of // scale breaks whenever the core pill doesn't straddle the break
+      let segMinX = xMin;
+      let segMaxX = xMax;
+      for (const br of scaleBreaks || []) {
+        if (br.x === undefined) continue;
+        if (br.x < s.x0 - 2) segMinX = Math.max(segMinX, br.x + 10);
+        else if (br.x > s.x1 + 2) segMaxX = Math.min(segMaxX, br.x - 10);
+      }
+      if (s.x0Early !== undefined && s.x0Early < segMinX) s.x0Early = round(segMinX);
+      if (s.x1Late !== undefined && s.x1Late > segMaxX) s.x1Late = round(segMaxX);
+      const rawOccX0 = s.x0Early ?? s.x0;
+      const rawOccX1 = s.x1Late ?? s.x1;
+
+      const lblW80 = measureText(s.label, BASE_SZ, { bold: true });
+      const lblW78 = measureText(s.label, MIN_SZ, { bold: true });
       let mode = "inside";
-      let occX0 = s.x0Early ?? s.x0;
-      let occX1 = s.x1Late ?? s.x1;
-      if (barW < lblW + 12) {
-        if (occX1 + 5 + lblW <= xMax) {
+      let fontSize = BASE_SZ;
+      let lines = [s.label];
+      let pillH = LANE_H1;
+      let occX0 = rawOccX0;
+      let occX1 = rawOccX1;
+
+      if (lblW80 + 8 <= barW) {
+        mode = "inside";
+        fontSize = BASE_SZ;
+        lines = [s.label];
+      } else if (lblW78 + 7 <= barW) {
+        mode = "inside";
+        fontSize = MIN_SZ;
+        lines = [s.label];
+      } else {
+        // Try balanced 2-line wrap cleanly inside the pill width first
+        const wrappedIn = barW >= 46 ? wrapBalanced(s.label, barW - 7, MIN_SZ, { bold: true }) : null;
+        const maxInW = wrappedIn ? Math.max(...wrappedIn.map((l) => measureText(l, MIN_SZ, { bold: true }))) : Infinity;
+        if (wrappedIn && wrappedIn.length <= 2 && maxInW + 6 <= barW) {
+          mode = "inside";
+          fontSize = MIN_SZ;
+          lines = wrappedIn;
+          pillH = wrappedIn.length > 1 ? LANE_H2 : LANE_H1;
+        } else if (rawOccX1 + 5 + lblW80 <= segMaxX) {
           mode = "outside-right";
-          occX1 = occX1 + 5 + lblW;
-        } else if (occX0 - 5 - lblW >= xMin) {
+          fontSize = BASE_SZ;
+          lines = [s.label];
+          occX1 = rawOccX1 + 5 + lblW80;
+        } else if (rawOccX0 - 5 - lblW80 >= segMinX) {
           mode = "outside-left";
-          occX0 = occX0 - 5 - lblW;
+          fontSize = BASE_SZ;
+          lines = [s.label];
+          occX0 = rawOccX0 - 5 - lblW80;
         } else {
-          mode = "inside-fit";
+          // Try 2-line wrapped outside-right or outside-left strictly within [segMinX, segMaxX] (zero break overflow!)
+          const availR = segMaxX - (rawOccX1 + 5);
+          const availL = rawOccX0 - 5 - segMinX;
+          const trySide = (avail, sideMode) => {
+            if (avail < 44) return false;
+            const wl = wrapBalanced(s.label, avail, MIN_SZ, { bold: true });
+            const ww = Math.max(...wl.map((l) => measureText(l, MIN_SZ, { bold: true })));
+            if (ww <= avail + 1) {
+              mode = sideMode;
+              fontSize = MIN_SZ;
+              lines = wl;
+              pillH = wl.length > 1 ? LANE_H2 : LANE_H1;
+              if (sideMode === "outside-right") occX1 = rawOccX1 + 5 + ww;
+              else occX0 = rawOccX0 - 5 - ww;
+              return true;
+            }
+            return false;
+          };
+          if (!trySide(availR, "outside-right") && !trySide(availL, "outside-left")) {
+            // Cleanly centered above/over pill clamped strictly inside [segMinX, segMaxX]
+            const segAvail = Math.max(40, segMaxX - segMinX - 4);
+            const wl = wrapBalanced(s.label, Math.min(segAvail, Math.max(barW + 40, 96)), MIN_SZ, { bold: true });
+            const ww = Math.max(...wl.map((l) => measureText(l, MIN_SZ, { bold: true })));
+            const cx = clamp((s.x0 + s.x1) / 2, segMinX + ww / 2 + 2, segMaxX - ww / 2 - 2);
+            mode = "above";
+            fontSize = MIN_SZ;
+            lines = wl;
+            s._labelX = round(cx);
+            pillH = LANE_H1;
+            occX0 = Math.min(rawOccX0, cx - ww / 2 - 2);
+            occX1 = Math.max(rawOccX1, cx + ww / 2 + 2);
+          }
         }
       }
       s._labelMode = mode;
+      s._labelSize = fontSize;
+      s._labelLines = lines;
+      s._pillH = pillH;
+      s._aboveH = mode === "above" ? lines.length * (fontSize + 1.5) + 3 : 0;
       s._occ = [round(occX0), round(occX1)];
     }
+
     const sorted = [...spans].sort((a, b) => a._occ[0] - b._occ[0] || (b._occ[1] - b._occ[0]) - (a._occ[1] - a._occ[0]));
     const laneEnds = [];
+    const laneHeights = [];
     for (const s of sorted) {
       let lane = laneEnds.findIndex((endX) => endX + 8 <= s._occ[0]);
+      const neededH = s._pillH + s._aboveH;
       if (lane < 0) {
         lane = laneEnds.length;
         laneEnds.push(s._occ[1]);
+        laneHeights.push(neededH);
       } else {
         laneEnds[lane] = Math.max(laneEnds[lane], s._occ[1]);
+        laneHeights[lane] = Math.max(laneHeights[lane], neededH);
       }
       s._lane = lane;
     }
-    const laneCount = laneEnds.length;
-    for (const s of sorted) {
-      s.h = LANE_H;
-      s.y = round(track.yBottom - 6 - LANE_H / 2 - s._lane * (LANE_H + LANE_GAP));
-      s._box = [round(s._occ[0] - 1), round(s.y - LANE_H / 2 - 1), round(s._occ[1] + 1), round(s.y + LANE_H / 2 + 1)];
+    const laneBottomY = [];
+    let cursorY = track.yBottom - 6;
+    for (let li = 0; li < laneHeights.length; li++) {
+      laneBottomY.push(cursorY);
+      cursorY -= laneHeights[li] + LANE_GAP;
     }
-    return laneCount * (LANE_H + LANE_GAP) + 8;
+    for (const s of sorted) {
+      s.h = s._pillH;
+      const botY = laneBottomY[s._lane];
+      s.y = round(botY - s.h / 2);
+      const boxTop = s.y - s.h / 2 - s._aboveH - 1;
+      const boxBot = s.y + s.h / 2 + 1;
+      s._box = [round(s._occ[0] - 1), round(boxTop), round(s._occ[1] + 1), round(boxBot)];
+    }
+    return round(track.yBottom - 6 - cursorY + 4);
   }
 
   // ── Bekos Orthogonal po-Leader Builder ──
@@ -502,8 +684,8 @@ const AtlasTimelineLayout = ((base) => {
     return [[sx, round(ey)], [tx, ty]];
   }
 
-  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer ──
-  function placeEventLabels(events, obstacles, plotBounds, linkSegments) {
+  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Curve/Ribbon/Riser-Aware + Strict Track Bounds) ──
+  function placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid = null) {
     const hardGrid = createBoxGrid(32);
     const labelGrid = createBoxGrid(32);
     const stems = [];
@@ -518,14 +700,15 @@ const AtlasTimelineLayout = ((base) => {
       (a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
     );
 
-    const DY_TIERS = [-12, 14, -28, 30, -45, 47, -62, 64, -80, 82, -98, 100];
-    const DX_NUDGE = [0, 18, -18, 40, -40, 68, -68, 98, -98];
+    const DY_TIERS = [-12, 14, -26, 28, -42, 44, -58, 60, -76, 78, -94, 96];
+    const DX_NUDGE = [0, 14, -14, 28, -28, 48, -48, 74, -74, 108, -108, 148, -148];
     const PAD = 2.5;
     const unresolved = [];
 
     function commit(ev, choice) {
       ev._lines = choice.lines;
       ev._fontSize = choice.fontSize;
+      ev._dateSize = choice.dateSize;
       ev._lineH = choice.lineH;
       ev._lx = round(choice.lx);
       ev._ly = round(choice.y0 + PAD + choice.fontSize * 0.85);
@@ -542,12 +725,12 @@ const AtlasTimelineLayout = ((base) => {
       if (choice.stem) stems.push(choice.stem);
     }
 
-    function measureLabel(ev, scale = 1) {
-      const fontSize = round((ev.major ? 9.1 : 8.2) * scale);
-      const lineH = round((ev.major ? 10.2 : 9.3) * scale);
-      const dateSize = round(7.1 * scale);
-      const maxW = (ev.major ? 148 : 132) * scale;
-      const lines = wrapBalanced(ev.name, maxW, fontSize, { bold: !!ev.major });
+    function measureLabel(ev, scale = 1, singleLine = false) {
+      const fontSize = Math.max(8.2, round((ev.major ? 9.4 : 8.6) * scale));
+      const lineH = round(fontSize + 1.3);
+      const dateSize = Math.max(8.0, round(8.3 * scale));
+      const maxW = singleLine ? 420 : (ev.major ? 154 : 138) * Math.max(0.86, scale);
+      const lines = singleLine ? [String(ev.name || "").trim()] : wrapBalanced(ev.name, maxW, fontSize, { bold: !!ev.major });
       const textW = Math.max(
         ...lines.map((l) => measureText(l, fontSize, { bold: !!ev.major })),
         ev.date ? measureText(ev.date, dateSize, { italic: true }) : 0,
@@ -564,22 +747,27 @@ const AtlasTimelineLayout = ((base) => {
       const cands = [
         { dx: 0, dy: -12, align: "middle", above: true, tier: 0 },
         { dx: 0, dy: 14, align: "middle", above: false, tier: 0 },
-        { dx: r + 6, dy: -m.boxH / 2, align: "start", above: null, tier: 0.35 },
-        { dx: -(r + 6), dy: -m.boxH / 2, align: "end", above: null, tier: 0.45 },
+        { dx: r + 7, dy: -m.boxH / 2, align: "start", above: null, tier: 0.25 },
+        { dx: -(r + 7), dy: -m.boxH / 2, align: "end", above: null, tier: 0.35 },
+        // Immediate off-axis side-above / side-below slots (dodge vertical risers, sync pillars & steep ribbons!)
+        { dx: r + 7, dy: -11, align: "start", above: true, tier: 0.35 },
+        { dx: -(r + 7), dy: -11, align: "end", above: true, tier: 0.4 },
+        { dx: r + 7, dy: 13, align: "start", above: false, tier: 0.35 },
+        { dx: -(r + 7), dy: 13, align: "end", above: false, tier: 0.4 },
       ];
+      for (const dx of [18, -18, 34, -34, 58, -58, 88, -88, 124, -124]) {
+        const align = dx > 0 ? "start" : "end";
+        cands.push({ dx, dy: -12, align, above: true, tier: 0.65 });
+        cands.push({ dx, dy: 14, align, above: false, tier: 0.65 });
+        cands.push({ dx, dy: -m.boxH / 2, align, above: null, tier: 0.75 });
+      }
       for (let ti = 2; ti < DY_TIERS.length; ti++) {
         const dy = DY_TIERS[ti];
         const above = dy < 0;
         for (const dx of DX_NUDGE) {
-          const align = dx > 16 ? "start" : dx < -16 ? "end" : "middle";
+          const align = dx > 12 ? "start" : dx < -12 ? "end" : "middle";
           cands.push({ dx, dy, align, above, tier: Math.floor(ti / 2) });
         }
-      }
-      // Also allow side-shifted vertical placements at Tier 0/1
-      for (const dx of [24, -24, 52, -52, 84, -84]) {
-        const align = dx > 0 ? "start" : "end";
-        cands.push({ dx, dy: -12, align, above: true, tier: 0.8 });
-        cands.push({ dx, dy: 14, align, above: false, tier: 0.8 });
       }
 
       let best = null;
@@ -596,20 +784,22 @@ const AtlasTimelineLayout = ((base) => {
         const box = [x0, y0, x1, y1];
         if (labelGrid.hasOverlap(box, 1.5) || hardGrid.hasOverlap(box, 1)) continue;
 
+        const softPen = softGrid ? softGrid.penalty(box) : 0;
         const stem = buildLeaderStem(ex, ey, r, box, c.above);
         const stemCross = stem ? polylineCrossesList(stem, stems) : 0;
         const linkCross = stem ? polylineCrossesList(stem, linkSegments) : 0;
         const actualDx = lx - ex;
-        const cost = Math.abs(c.dy) + Math.abs(actualDx) * 2.1 + stemCross * 120 + linkCross * 12 + c.tier * 7;
+        const wanderPen = Math.abs(actualDx) > 95 ? (Math.abs(actualDx) - 95) * 2.5 : 0;
+        const cost = Math.abs(c.dy) + Math.abs(actualDx) * 2.0 + wanderPen + stemCross * 120 + linkCross * 12 + c.tier * 6 + softPen;
         if (!best || cost < best.cost) {
-          best = { lx, y0, box, align: c.align, ...m, stem, cost };
-          if (cost < 17 && stemCross === 0) break;
+          best = { lx, y0, box, align: c.align, ...m, stem, cost, softPen };
+          if (cost < 17 && stemCross === 0 && softPen === 0) break;
         }
       }
       return best;
     }
 
-    // Stage 2: Scoped to track/band envelope at 100% font size
+    // Stage 2: Scoped to track+segment envelope at 100% font size
     for (const ev of ordered) {
       const env = ev._labelEnv || plotBounds;
       const best = tryPlace(ev, env, 1);
@@ -617,49 +807,68 @@ const AtlasTimelineLayout = ((base) => {
       else unresolved.push(ev);
     }
 
-    // Stage 3: Relax to full plot bounds & slight compact scale (0.9) before shelf fallback
+    // Stage 3: Relax horizontally & within parent track ONLY (NEVER cross track yTop/yBottom borders!)
     const stillUnresolved = [];
     for (const ev of unresolved) {
-      let best = tryPlace(ev, ev._labelEnv || plotBounds, 0.88);
-      if (!best) best = tryPlace(ev, plotBounds, 0.92);
-      if (!best) best = tryPlace(ev, plotBounds, 0.84);
+      const segEnv = ev._labelEnv || plotBounds;
+      const trackEnv = ev._trackEnv || plotBounds;
+      let best = tryPlace(ev, segEnv, 0.90);
+      if (!best) best = tryPlace(ev, trackEnv, 0.96);
+      if (!best) best = tryPlace(ev, trackEnv, 0.88);
       if (best) commit(ev, best);
       else stillUnresolved.push(ev);
     }
 
-    // Stage 4: Guaranteed zero-overlap monotonic shelf scan across plotBounds
+    // Stage 4: Guaranteed zero-overlap shelf scan strictly inside parent track first (trying wrapped + single-line), never leaking across tracks!
     stillUnresolved.sort((a, b) => a.at[0] - b.at[0]);
     for (const ev of stillUnresolved) {
       const [ex, ey] = ev.at;
-      const m = measureLabel(ev, 0.82);
+      const trackEnv = ev._trackEnv || plotBounds;
       let placed = null;
-      const yRows = [];
-      for (let dy = 14; dy <= 280; dy += 14) {
-        yRows.push(ey - dy - m.boxH);
-        yRows.push(ey + dy);
-      }
-      outer: for (const y0 of yRows) {
-        if (y0 < plotBounds[1] || y0 + m.boxH > plotBounds[3]) continue;
-        for (let dx = 0; dx <= 280; dx += 18) {
-          for (const dir of dx === 0 ? [1] : [1, -1]) {
-            const x0 = clamp(ex + dx * dir - m.boxW / 2, plotBounds[0], plotBounds[2] - m.boxW);
-            const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-            if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-              const above = y0 + m.boxH < ey;
-              const stem = buildLeaderStem(ex, ey, ev.major ? 6.5 : 4.8, box, above);
-              placed = { lx: x0 + m.boxW / 2, y0, box, align: "middle", ...m, stem };
-              break outer;
+
+      const scanInEnv = (env, m) => {
+        const minY = env[1];
+        const maxY = env[3] - m.boxH;
+        if (maxY < minY) return null;
+        const yCandidates = [];
+        const baseAbove = clamp(ey - m.boxH - 8, minY, maxY);
+        const baseBelow = clamp(ey + 8, minY, maxY);
+        yCandidates.push(baseAbove, baseBelow);
+        for (let y = minY; y <= maxY; y += 3) yCandidates.push(y);
+        yCandidates.sort((a, b) => Math.abs(a + m.boxH / 2 - ey) - Math.abs(b + m.boxH / 2 - ey));
+        let bestCand = null;
+        for (const y0 of yCandidates) {
+          for (let dx = 0; dx <= 640; dx += 10) {
+            for (const dir of dx === 0 ? [1] : [1, -1]) {
+              const x0 = clamp(ex + dx * dir - m.boxW / 2, env[0], env[2] - m.boxW);
+              const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+              if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                const softPen = softGrid ? softGrid.penalty(box) : 0;
+                const distCost = Math.abs(y0 + m.boxH / 2 - ey) + Math.abs(x0 + m.boxW / 2 - ex) * 1.4;
+                const sc = distCost + softPen;
+                if (!bestCand || sc < bestCand.sc) {
+                  const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                  const stem = buildLeaderStem(ex, ey, ev.major ? 6.5 : 4.8, box, above);
+                  bestCand = { lx: x0 + m.boxW / 2, y0, box, align: "middle", ...m, stem, sc };
+                  if (softPen === 0 && distCost < 80) return bestCand;
+                }
+              }
             }
           }
         }
-      }
+        return bestCand;
+      };
+
+      const mWrap = measureLabel(ev, 0.86, false);
+      const mSingle = measureLabel(ev, 0.86, true);
+      placed = scanInEnv(trackEnv, mWrap) || scanInEnv(trackEnv, mSingle);
+      if (!placed && trackEnv !== plotBounds) placed = scanInEnv(plotBounds, mWrap) || scanInEnv(plotBounds, mSingle);
       if (placed) {
         commit(ev, placed);
       } else {
-        // Extreme fallback: attach compact label directly without overlap check
-        const x0 = clamp(ex - m.boxW / 2, plotBounds[0], plotBounds[2] - m.boxW);
-        const y0 = clamp(ey - m.boxH - 10, plotBounds[1], plotBounds[3] - m.boxH);
-        commit(ev, { lx: x0 + m.boxW / 2, y0, box: [x0, y0, x0 + m.boxW, y0 + m.boxH], align: "middle", ...m, stem: null });
+        const x0 = clamp(ex - mSingle.boxW / 2, trackEnv[0], Math.max(trackEnv[0], trackEnv[2] - mSingle.boxW));
+        const y0 = clamp(ey - mSingle.boxH - 8, trackEnv[1], Math.max(trackEnv[1], trackEnv[3] - mSingle.boxH));
+        commit(ev, { lx: x0 + mSingle.boxW / 2, y0, box: [x0, y0, x0 + mSingle.boxW, y0 + mSingle.boxH], align: "middle", ...mSingle, stem: null });
       }
     }
   }
@@ -702,7 +911,7 @@ const AtlasTimelineLayout = ((base) => {
     const rawSessions = geo.sessions || [];
     const regById = new Map(regions.map((r) => [r.id, r]));
 
-    // 1. Project sessions onto X (strictly inside their scale segment!) and stack concurrent sessions inside each region band
+    // 1. Project sessions onto X (strictly monotonic cx inside segment; trim pill half-widths so consecutive transitions flow forward!)
     const sessions = rawSessions.map((s, idx) => {
       const rx0 = s.t0 !== undefined && scale ? scale.project(s.t0, s.segment) : s.x0 ?? plotLeft + 80;
       const rx1 = s.t1 !== undefined && scale ? scale.project(s.t1, s.segment) : s.x1 ?? rx0 + 22;
@@ -710,9 +919,9 @@ const AtlasTimelineLayout = ((base) => {
       const segMin = seg ? seg.p0 + 4 : plotLeft + 8;
       const segMax = seg ? seg.p1 - 4 : plotRight - 8;
       const cx = round((rx0 + rx1) / 2);
-      const w = Math.max(16, Math.min(Math.abs(rx1 - rx0), Math.max(16, segMax - segMin)));
+      const w = Math.max(12, Math.min(Math.abs(rx1 - rx0), Math.max(12, segMax - segMin)));
       const x0 = round(clamp(cx - w / 2, segMin, Math.max(segMin, segMax - w)));
-      const x1 = round(clamp(x0 + w, x0 + 16, segMax));
+      const x1 = round(clamp(x0 + w, x0 + 12, segMax));
       const reg = regById.get(s.region) || regions[0];
       return {
         ...s,
@@ -720,10 +929,39 @@ const AtlasTimelineLayout = ((base) => {
         x0,
         x1,
         cx: round((x0 + x1) / 2),
+        _segMin: segMin,
+        _segMax: segMax,
         reg,
         members: [...(s.members || [])],
       };
     });
+
+    // Prevent consecutive session pills from overlapping horizontally in dense narrative columns (keeps exact monotonic cx!)
+    const globalSorted = [...sessions].sort((a, b) => a.cx - b.cx);
+    for (let i = 0; i < globalSorted.length; i++) {
+      const s = globalSorted[i];
+      let minDx = Infinity;
+      for (let j = i - 1; j >= 0; j--) {
+        const d = s.cx - globalSorted[j].cx;
+        if (d > 2) {
+          minDx = Math.min(minDx, d);
+          break;
+        }
+      }
+      for (let j = i + 1; j < globalSorted.length; j++) {
+        const d = globalSorted[j].cx - s.cx;
+        if (d > 2) {
+          minDx = Math.min(minDx, d);
+          break;
+        }
+      }
+      if (minDx < 36) {
+        const curHalf = (s.x1 - s.x0) / 2;
+        const maxHalf = Math.max(5.5, Math.min(curHalf, minDx * 0.28));
+        s.x0 = round(clamp(s.cx - maxHalf, s._segMin, s.cx - 4));
+        s.x1 = round(clamp(s.cx + maxHalf, s.cx + 4, s._segMax));
+      }
+    }
 
     // Assign vertical centers per region avoiding horizontal overlap among simultaneous sessions
     const sessionsByReg = new Map(regions.map((r) => [r.id, []]));
@@ -732,10 +970,12 @@ const AtlasTimelineLayout = ((base) => {
     }
     for (const reg of regions) {
       const list = (sessionsByReg.get(reg.id) || []).sort((a, b) => a.x0 - b.x0);
-      const regH = reg.yBottom - reg.yTop;
+      const usableTop = reg.yTop + 14;
+      const usableBot = Math.max(usableTop + 28, reg.yBottom - (reg._spanZoneH || 0) - 14);
+      const regH = usableBot - usableTop;
       const lanes = [];
       for (const s of list) {
-        let lane = lanes.findIndex((endX) => endX + 18 <= s.x0);
+        let lane = lanes.findIndex((endX) => endX + 14 <= s.x0);
         if (lane < 0) {
           lane = lanes.length;
           lanes.push(s.x1);
@@ -746,7 +986,39 @@ const AtlasTimelineLayout = ((base) => {
       }
       const nLanes = Math.max(1, lanes.length);
       for (const s of list) {
-        s.cy = round(reg.yTop + ((s._regLane + 0.5) / nLanes) * regH);
+        s._laneMinY = round(usableTop + (s._regLane / nLanes) * regH + 10);
+        s._laneMaxY = round(usableTop + ((s._regLane + 1) / nLanes) * regH - 10);
+        s.cy = round(usableTop + ((s._regLane + 0.5) / nLanes) * regH);
+      }
+    }
+
+    // Gently pull sessions inside their own region lane toward connected neighbor sessions to dampen vertical plunges
+    const timeSortedPre = [...sessions].sort((a, b) => a.cx - b.cx);
+    const ribbonSeqMap = new Map(rawRibbons.map((r) => [r.id, []]));
+    for (const s of timeSortedPre) {
+      for (const rid of s.members) ribbonSeqMap.get(rid)?.push(s);
+    }
+    for (let iter = 0; iter < 2; iter++) {
+      for (const s of timeSortedPre) {
+        if (s._laneMaxY <= s._laneMinY + 6) continue;
+        let sumY = 0, cnt = 0;
+        for (const rid of s.members) {
+          const seq = ribbonSeqMap.get(rid);
+          if (!seq) continue;
+          const idx = seq.indexOf(s);
+          if (idx > 0) {
+            sumY += seq[idx - 1].cy;
+            cnt++;
+          }
+          if (idx >= 0 && idx < seq.length - 1) {
+            sumY += seq[idx + 1].cy;
+            cnt++;
+          }
+        }
+        if (cnt > 0) {
+          const avgNeighborY = sumY / cnt;
+          s.cy = round(clamp(s.cy * 0.52 + avgNeighborY * 0.48, s._laneMinY, s._laneMaxY));
+        }
       }
     }
 
@@ -800,8 +1072,8 @@ const AtlasTimelineLayout = ((base) => {
       });
     }
 
-    // 4. Construct smooth horizontal-tangent cubic Bézier S-ribbons
-    const ribbons = rawRibbons.map((r, idx) => {
+    // 4. Construct smooth, laterally-staggered horizontal-tangent cubic Bézier S-ribbons
+    const fullWpsByRibbon = rawRibbons.map((r, idx) => {
       const wp = waypointsByRibbon.get(r.id) || [];
       const fallbackReg = regById.get(r.region) || regions[idx % Math.max(1, regions.length)];
       const fallbackY = fallbackReg
@@ -819,7 +1091,53 @@ const AtlasTimelineLayout = ((base) => {
         for (const p of wp) fullWp.push(p);
         if (xEnd > wp[wp.length - 1].x + 10) fullWp.push({ x: xEnd, y: wp[wp.length - 1].y });
       }
+      return fullWp;
+    });
 
+    // Stagger parallel vertical ribbon transitions laterally (±4px) so bundled threads weave cleanly without stacking!
+    const transitions = [];
+    for (let rIdx = 0; rIdx < fullWpsByRibbon.length; rIdx++) {
+      const fwp = fullWpsByRibbon[rIdx];
+      for (let i = 1; i < fwp.length; i++) {
+        const a = fwp[i - 1], b = fwp[i];
+        if (Math.abs(a.y - b.y) >= 10) {
+          transitions.push({
+            rIdx,
+            segIdx: i,
+            xm: (a.x + b.x) / 2,
+            y0: Math.min(a.y, b.y),
+            y1: Math.max(a.y, b.y),
+            stagger: 0,
+          });
+        }
+      }
+    }
+    const assigned = new Set();
+    for (let ti = 0; ti < transitions.length; ti++) {
+      if (assigned.has(ti)) continue;
+      const base = transitions[ti];
+      const cluster = [base];
+      assigned.add(ti);
+      for (let tj = ti + 1; tj < transitions.length; tj++) {
+        if (assigned.has(tj)) continue;
+        const other = transitions[tj];
+        if (Math.abs(other.xm - base.xm) <= 10 && Math.min(other.y1, base.y1) > Math.max(other.y0, base.y0) + 8) {
+          cluster.push(other);
+          assigned.add(tj);
+        }
+      }
+      if (cluster.length > 1) {
+        cluster.sort((a, b) => a.rIdx - b.rIdx);
+        const step = Math.min(5.4, 24 / cluster.length);
+        for (let k = 0; k < cluster.length; k++) {
+          cluster[k].stagger = round((k - (cluster.length - 1) / 2) * step);
+        }
+      }
+    }
+    const staggerMap = new Map(transitions.map((t) => [`${t.rIdx}:${t.segIdx}`, t.stagger]));
+
+    const ribbons = rawRibbons.map((r, idx) => {
+      const fullWp = fullWpsByRibbon[idx];
       let d = `M${round(fullWp[0].x)} ${round(fullWp[0].y)}`;
       const pts = [[fullWp[0].x, fullWp[0].y]];
       for (let i = 1; i < fullWp.length; i++) {
@@ -828,9 +1146,16 @@ const AtlasTimelineLayout = ((base) => {
           d += `L${round(b.x)} ${round(b.y)}`;
           pts.push([round(b.x), round(b.y)]);
         } else {
-          const xm = round((a.x + b.x) / 2);
-          d += `C${xm} ${round(a.y)} ${xm} ${round(b.y)} ${round(b.x)} ${round(b.y)}`;
-          const sampled = sampleCubic([a.x, a.y], [xm, a.y], [xm, b.y], [b.x, b.y], 10);
+          const dx = b.x - a.x;
+          const stag = staggerMap.get(`${idx}:${i}`) || 0;
+          const xMid = (a.x + b.x) / 2 + stag;
+          // Widened horizontal ease-in/out handles soften steep vertical plunges into graceful diagonal S-braids
+          const easeOffset = dx > 6 ? Math.min(10, dx * 0.22) : 0;
+          const loX = Math.min(a.x, b.x), hiX = Math.max(a.x, b.x);
+          const c1x = round(clamp(xMid - easeOffset, loX, hiX));
+          const c2x = round(clamp(xMid + easeOffset, c1x, hiX));
+          d += `C${c1x} ${round(a.y)} ${c2x} ${round(b.y)} ${round(b.x)} ${round(b.y)}`;
+          const sampled = sampleCubic([a.x, a.y], [c1x, a.y], [c2x, b.y], [b.x, b.y], 12);
           for (let k = 1; k < sampled.length; k++) pts.push(sampled[k]);
         }
       }
@@ -1105,7 +1430,7 @@ const AtlasTimelineLayout = ((base) => {
         };
       });
 
-      // Build continuous Story Curve ordered strictly by reading order
+      // Build continuous Story Curve ordered strictly by reading order (storing sampled pts for label avoidance!)
       const byOrder = [...events].sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
       for (let i = 1; i < byOrder.length; i++) {
         const a = byOrder[i - 1], b = byOrder[i];
@@ -1113,7 +1438,8 @@ const AtlasTimelineLayout = ((base) => {
         const slope = dy > 22 ? "flashback" : dy < -22 ? "forward" : "linear";
         const xm = round((a.at[0] + b.at[0]) / 2);
         const d = `M${a.at[0]} ${a.at[1]}C${xm} ${a.at[1]} ${xm} ${b.at[1]} ${b.at[0]} ${b.at[1]}`;
-        storyCurve.push({ from: a, to: b, slope, track: b._trackObj, d });
+        const pts = sampleCubic(a.at, [xm, a.at[1]], [xm, b.at[1]], b.at, 14);
+        storyCurve.push({ from: a, to: b, slope, track: b._trackObj, d, pts });
       }
 
       warpMeta = {
@@ -1243,7 +1569,8 @@ const AtlasTimelineLayout = ((base) => {
       }
       for (const tr of tracks) {
         const spList = spansByTrack.get(tr.id) || [];
-        const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT);
+        const brs = tr._axisTag === "A" ? (scaleA?.breaks || []) : (scaleB?.breaks || []);
+        const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, brs);
         tr._spineY = round(tr.yTop + (tr.yBottom - spH - tr.yTop) * 0.54);
         for (const s of spList) obstacles.push(s._box);
       }
@@ -1255,6 +1582,7 @@ const AtlasTimelineLayout = ((base) => {
         const y = tr ? tr._spineY : ev.at?.[1] ?? 200;
         const xRange = ev.tRange && sc ? [sc.project(ev.tRange[0], ev.segment), sc.project(ev.tRange[1], ev.segment)] : null;
         const xAlt = ev.tAlt !== undefined && sc ? sc.project(ev.tAlt, ev.segment) : null;
+        const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
         return {
           ...ev,
           _idx: idx,
@@ -1262,7 +1590,8 @@ const AtlasTimelineLayout = ((base) => {
           _xRange: xRange,
           _xAlt: xAlt,
           _trackObj: tr,
-          _labelEnv: tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds,
+          _labelEnv: tEnv,
+          _trackEnv: tEnv,
         };
       });
 
@@ -1291,6 +1620,7 @@ const AtlasTimelineLayout = ((base) => {
           const p0 = fromEv.at, p1 = toEv.at;
           const ym = round((aBot + bTop) / 2);
           const d = `M${p0[0]} ${p0[1]}C${p0[0]} ${ym} ${p1[0]} ${ym} ${p1[0]} ${p1[1]}`;
+          const pts = sampleCubic(p0, [p0[0], ym], [p1[0], ym], p1, 16);
           return {
             ...cw,
             _idx: idx,
@@ -1298,6 +1628,7 @@ const AtlasTimelineLayout = ((base) => {
             fromEv,
             toEv,
             d,
+            pts,
             labelAt: [round((p0[0] + p1[0]) / 2), ym],
           };
         }
@@ -1565,7 +1896,7 @@ const AtlasTimelineLayout = ((base) => {
 
       for (const tr of tracks) {
         const spList = spansByTrack.get(tr.id) || [];
-        const reservedSpanH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT);
+        const reservedSpanH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, scaleBreaks);
         tr._spanZoneH = reservedSpanH;
         const usableBot = Math.max(tr.yTop + 26, tr.yBottom - reservedSpanH);
         tr._spineY = round(tr.yTop + (usableBot - tr.yTop) * 0.52);
@@ -1608,6 +1939,9 @@ const AtlasTimelineLayout = ((base) => {
           _trackObj: tr,
           _labelEnv: tr
             ? [segXEnv[0], Math.max(tracksTop + 2, tr.yTop + 2), segXEnv[1], Math.min(tracksBot - 2, tr.yBottom - (tr._spanZoneH || 0) - 2)]
+            : plotBounds,
+          _trackEnv: tr
+            ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)]
             : plotBounds,
         };
         if (tr) evByTrack.get(tr.id).push(item);
@@ -1703,9 +2037,103 @@ const AtlasTimelineLayout = ((base) => {
       return { ...a, width, h, lines };
     });
 
+    // ── Seed Curve-, Ribbon-, Riser-, Sync-, & Portal-Aware Soft Obstacles before 4-Stage Label Placement ──
+    const softGrid = createSoftGrid(32);
+
+    // 1. Scale-break vertical veils & narrative horizontal breaks
+    for (const br of scaleBreaks || []) {
+      if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
+    }
+    for (const sax of secondaryAxes || []) {
+      for (const br of sax.breaks || []) {
+        if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
+      }
+    }
+    if (warpMeta?.mode === "narrative") {
+      for (const yb of warpMeta.yBreaks || []) {
+        if (yb.y !== undefined) softGrid.add(PLOT_LEFT, yb.y - 7, PLOT_RIGHT, yb.y + 7, 150);
+      }
+      for (const seg of storyCurve || []) {
+        if (seg.pts) softGrid.addPolyline(seg.pts, 3.5, 210, 11);
+      }
+    }
+
+    // 2. StoryFlow braid ribbons (emphasize steep vertical transition segments while keeping immediate session margins clean!)
+    for (const s of sessions || []) {
+      if ((s.members?.length || 0) >= 2 && s._box) {
+        softGrid.add(s._box[0], s._box[1], s._box[2], s._box[3], 65);
+      }
+    }
+    const sessionCenters = (sessions || []).map((s) => [s.cx, s.cy]);
+    for (const rb of ribbons || []) {
+      const rpts = rb.pts;
+      if (!rpts || rpts.length < 2) continue;
+      for (let i = 1; i < rpts.length; i++) {
+        const a = rpts[i - 1], b = rpts[i];
+        const mx = (a[0] + b[0]) * 0.5, my = (a[1] + b[1]) * 0.5;
+        // Don't penalize the immediate 13px halo around session dots so labels can sit cleanly right above/below their own session!
+        let nearSession = false;
+        for (let si = 0; si < sessionCenters.length; si++) {
+          const sc = sessionCenters[si];
+          if (Math.hypot(mx - sc[0], my - sc[1]) < 13) {
+            nearSession = true;
+            break;
+          }
+        }
+        if (nearSession) continue;
+        const dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
+        const steep = dy > 6 && dy > dx * 0.45;
+        const halfT = steep ? 3.8 : 2.2;
+        const wt = steep ? 230 : 70;
+        softGrid.add(
+          Math.min(a[0], b[0]) - halfT,
+          Math.min(a[1], b[1]) - halfT,
+          Math.max(a[0], b[0]) + halfT,
+          Math.max(a[1], b[1]) + halfT,
+          wt,
+        );
+      }
+    }
+
+    // 3. Clock synchrony pillars & major chimes
+    for (const sy of synchronies || []) {
+      softGrid.add(sy.x - 3.5, sy.y0 + 10, sy.x + 3.5, sy.y1 - 10, 190);
+    }
+    for (const ch of clockMeta?.chimes || []) {
+      if (ch.major) softGrid.add(ch.x - 2.5, clockMeta.phaseBot, ch.x + 2.5, 920, 85);
+    }
+
+    // 4. Warp dilation portal chords
+    for (const cw of correspondences || []) {
+      if (cw.kind === "portal" && cw.pts) softGrid.addPolyline(cw.pts, 3.5, 190, 12);
+    }
+
+    // 5. Cycle highway vertical risers & inline temporal/causal links
+    for (const l of links || []) {
+      if (l._highway && l.pts && l.pts.length >= 2) {
+        const pStart = l.pts[0], pEnd = l.pts[l.pts.length - 1];
+        const yBus = l._yBus;
+        if (yBus !== undefined) {
+          const syTop = Math.min(pStart[1], yBus), syBot = Math.max(pStart[1], yBus);
+          const eyTop = Math.min(pEnd[1], yBus), eyBot = Math.max(pEnd[1], yBus);
+          if (syBot - syTop > 14) {
+            const trimStart = l._highway === "top" ? [syTop, syBot - 10] : [syTop + 10, syBot];
+            softGrid.add(pStart[0] - 3.5, trimStart[0], pStart[0] + 3.5, trimStart[1], 195);
+          }
+          if (eyBot - eyTop > 14) {
+            const trimEnd = l._highway === "top" ? [eyTop, eyBot - 10] : [eyTop + 10, eyBot];
+            softGrid.add(pEnd[0] - 3.5, trimEnd[0], pEnd[0] + 3.5, trimEnd[1], 195);
+          }
+        }
+      } else if (l.pts && l.pts.length >= 2) {
+        const wt = l.kind === "causal" || l.kind === "foreshadow" ? 55 : 115;
+        softGrid.addPolyline(l.pts, 2.8, wt, 13);
+      }
+    }
+
     // ── Run 4-Stage 2D Anti-Collision Label Placer across ALL events! ──
     const linkSegments = links.map((l) => l.pts).filter((p) => p && p.length >= 2);
-    placeEventLabels(events, obstacles, plotBounds, linkSegments);
+    placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid);
 
     return {
       archetype,

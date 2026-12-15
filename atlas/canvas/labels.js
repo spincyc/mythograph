@@ -140,8 +140,8 @@
       ctx.restore();
     }
 
-    const haloLW = c.elevation ? 4.8 : c.ink ? 3.8 : 3.1;
-    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.86;
+    const haloLW = c.elevation ? 3.6 : c.ink ? 3.8 : 3.1;
+    const haloOp = c.elevation ? (c.dark ? 0.9 : 0.92) : c.ink ? 0.98 : 0.86;
     for (const s of labelLayout.settlements || []) {
       if (!inView(s.x, s.y, 120 * scale, view)) continue;
       const isHover = hoveredSettlement === s.name;
@@ -149,7 +149,19 @@
       ctx.translate(s.x, s.y);
       ctx.scale(scale, scale);
 
-      if (c.layers.markers) drawSettlementMarker(ctx, c, s.fort, isHover, isSurvey, s.kind);
+      if (c.layers.markers) {
+        if (!s.suppressMarker) {
+          drawSettlementMarker(ctx, c, s.fort, isHover, isSurvey, s.kind);
+        } else if (isHover) {
+          ctx.strokeStyle = c.trim;
+          ctx.lineWidth = 1.4;
+          ctx.globalAlpha = 0.88;
+          ctx.beginPath();
+          ctx.arc(0, 0, ((s.bodyR || 10) + 4.5) / Math.max(0.25, scale), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
 
       if (s.label) {
         ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;

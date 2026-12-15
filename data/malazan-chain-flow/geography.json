@@ -1,0 +1,642 @@
+{
+  "chart": "diagram",
+  "archetype": "flow",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · SEVEN CITIES CAMPAIGN & CHRONICLE PLATE",
+  "subtitle": "Coltaine's Seventh Army Attrition, Refugee Evacuation & Aren Betrayal Mirror (Deadhouse Gates · 1164 BS)",
+  "edition": "STEVEN ERIKSON (2000)",
+  "note": "Dual-ribbon Minard attrition plate and witness mirror charting Fist Coltaine's Chain of Dogs across Seven Cities in 1164 BS (Deadhouse Gates). Compares the fighting Malazan 7th Army and Wickan clans (~10,000 down to 0) against the shielded column of ~38,000 imperial refugees (~30,000 delivered alive inside Aren), synchronized to leagues remaining to Aren, pursuing Whirlwind rebel strength (Kamist Reloe to Korbolo Dom), and High Fist Pormqual's catastrophic Aren Way surrender.",
+  "sources": [
+    "https://malazan.fandom.com/wiki/Malaz_7th_Army",
+    "https://malazan.fandom.com/wiki/Coltaine",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates",
+    "https://malazan.fandom.com/wiki/Kamist_Reloe",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates/Chapter_10",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates/Chapter_13",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates/Chapter_16",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates/Chapter_21",
+    "https://malazan.fandom.com/wiki/Deadhouse_Gates/Chapter_22"
+  ],
+  "stops": [
+    { "name": "Hissar", "at": [169, 622], "major": true, "note": "Ch. 7-8 (1164 BS): Whirlwind erupts; Fist Coltaine marches ~10,000 7th Army and Wickan warriors out of Hissar shielding ~38,000 imperial refugees." },
+    { "name": "Bat'rol & Dryj Spring", "at": [274, 622], "note": "Ch. 8-10: Early skirmishes and water-hole raids as Kamist Reloe's rebel host gathers behind the column." },
+    { "name": "Sekala Crossing", "at": [385, 622], "major": true, "note": "Ch. 10-11: First river defense; Seventh Army holds the Sekala ford against 60,000+ rebels while refugees cross under sorcerous fire." },
+    { "name": "Samon Tel & P'atha", "at": [494, 622], "note": "Ch. 12-13: Arid plains attrition and P'atha River skirmishes; Lostara Yil, Pearl, and Apt intervene nearby at Samon Tel." },
+    { "name": "Gelor Ridge", "at": [605, 622], "major": true, "note": "Ch. 13-14: Coltaine's feigned retreat lures Kamist Reloe into a crushing Wickan cavalry ambush; Lull wounded; Nil and Nether sustain the charge." },
+    { "name": "Vathar Crossing", "at": [722, 622], "major": true, "note": "Ch. 16-17: Sappers bridge the flooded Vathar with drowned wagons; Sormo E'nath dies unleashing his spirit storm; Silanda evacuates wounded marines." },
+    { "name": "Vathar Forest", "at": [828, 622], "note": "Ch. 18: Haunted woods ambush where Corporal List hears ghosts of an ancient Jaghut-Imass battle; rations collapse." },
+    { "name": "Sanimon & Geleen", "at": [942, 622], "major": true, "note": "Ch. 19-20: The Great Division - Coltaine gives Duiker the glass soul-bottle and sends ~30,200 refugees toward Aren while 2,200 fighters turn south." },
+    { "name": "Tathimon Ridge", "at": [1051, 622], "note": "Ch. 20: Starving rearguard holds Korbolo Dom's vanguard through Tathimon while Nethpara and Pullyk Alar challenge Duiker on the refugee road." },
+    { "name": "Gates of Aren", "at": [1163, 622], "major": true, "note": "Ch. 21: ~30,000 refugees pour safely into Aren; Pormqual locks the gates; Bult, Lull, List, and Coltaine fall on the barrow; Squint's mercy arrow; crows claim Coltaine." },
+    { "name": "Aren Way", "at": [1346, 622], "major": true, "note": "Ch. 22-24: Poisoned by Mallick Rel, Pormqual marches 10,000 fresh Aren garrison troops out and surrenders; Korbolo Dom crucifies all 10,000 plus Duiker." }
+  ],
+  "spec": {
+    "title": "THE CHAIN OF DOGS",
+    "colophon": "Canon sequence verified against Deadhouse Gates (1164 BS): Hissar to Sekala, Samon Tel, Gelor Ridge, Vathar Crossing (Sormo falls), Sanimon split, Tathimon rearguard, Aren Barrow, and Aren Way.",
+    "calendar": "Burn's Sleep 1164 · Seven Cities Whirlwind Campaign (Deadhouse Gates)",
+    "spanTag": "Hissar to Aren (1164 BS)",
+    "spineLabel": "CAMPAIGN SPINE",
+    "spineSublabel": "Battle · Week · Ch.",
+    "spineRange": "Ch. 7 to Ch. 24",
+    "casualtyRailTitle": "FALLEN & LOSSES",
+    "casualtyRailSubtitle": "Named heroes & force erosion",
+    "phases": {
+      "breakout": { "label": "Hissar Breakout", "color": "#8f4e22" },
+      "reloe": { "label": "Reloe Pursuit", "color": "#a63829" },
+      "vathar": { "label": "Korbolo Dom Siege", "color": "#85211c" },
+      "rearguard": { "label": "Rearguard Sacrifice", "color": "#5e1815" }
+    },
+    "legendEvents": [
+      { "icon": "cross", "label": "Fallen / Crucified", "color": "#9c2f24" },
+      { "icon": "shield", "label": "Saved / Sanctuary", "color": "#2b6144" },
+      { "icon": "diamond", "label": "Soul-Bottle Relic", "color": "#1f5a7a" }
+    ],
+    "stages": [
+      {
+        "id": "hissar",
+        "place": "Hissar",
+        "placeLines": ["Hissar", "Evacuation"],
+        "date": "Day 1",
+        "chapter": "Ch. 7-8",
+        "weight": 1.0,
+        "strength": 10000,
+        "phase": "breakout",
+        "metric": 800,
+        "secondaryMetric": 18,
+        "major": true,
+        "note": "As the Whirlwind erupts across Seven Cities, Fist Coltaine leads ~10,000 Seventh Army marines, heavies, and Wickan clans out of Hissar escorting ~38,000 imperial civilians."
+      },
+      {
+        "id": "batrol-dryj",
+        "place": "Bat'rol & Dryj Spring",
+        "placeLines": ["Bat'rol &", "Dryj Spring"],
+        "date": "Week 2",
+        "chapter": "Ch. 8-10",
+        "weight": 1.0,
+        "strength": 9400,
+        "phase": "breakout",
+        "metric": 710,
+        "secondaryMetric": 36,
+        "major": false,
+        "note": "Running vanguard skirmishes for scarce water while High Mage Kamist Reloe rallies the tribal levies behind the refugees."
+      },
+      {
+        "id": "sekala",
+        "place": "Sekala Crossing",
+        "placeLines": ["Sekala", "Crossing"],
+        "date": "Week 4",
+        "chapter": "Ch. 10-11",
+        "weight": 1.05,
+        "strength": 8000,
+        "phase": "reloe",
+        "metric": 600,
+        "secondaryMetric": 62,
+        "major": true,
+        "note": "First brutal river defense: Seventh Army holds the Sekala south bank against 60,000+ rebels while sappers and refugees ford under sorcery."
+      },
+      {
+        "id": "samon-patha",
+        "place": "Samon Tel & P'atha",
+        "placeLines": ["Samon Tel", "& P'atha"],
+        "date": "Week 6",
+        "chapter": "Ch. 12-13",
+        "weight": 1.02,
+        "strength": 7100,
+        "phase": "reloe",
+        "metric": 490,
+        "secondaryMetric": 58,
+        "major": false,
+        "note": "Parched overland march across the P'atha River; Wickan cattle-dog clans and Marines bleed to screen the endless wagon train."
+      },
+      {
+        "id": "gelor-ridge",
+        "place": "Gelor Ridge",
+        "placeLines": ["Gelor", "Ridge"],
+        "date": "Week 8",
+        "chapter": "Ch. 13-14",
+        "weight": 1.05,
+        "strength": 6100,
+        "phase": "reloe",
+        "metric": 390,
+        "secondaryMetric": 74,
+        "major": true,
+        "note": "Coltaine's tactical masterpiece: feigned flight lures Kamist Reloe's host into a devastating Wickan flank trap; Captain Lull survives a grave wound."
+      },
+      {
+        "id": "vathar-crossing",
+        "place": "Vathar Crossing",
+        "placeLines": ["Vathar", "Crossing"],
+        "date": "Week 10",
+        "chapter": "Ch. 16-17",
+        "weight": 1.1,
+        "strength": 4500,
+        "phase": "vathar",
+        "metric": 280,
+        "secondaryMetric": 100,
+        "major": true,
+        "note": "Korbolo Dom takes command with 100,000+ fresh rebels. Sappers drown wagons to bridge the Vathar; Sormo E'nath dies; Silanda evacuates wounded marines."
+      },
+      {
+        "id": "vathar-forest",
+        "place": "Vathar Forest",
+        "placeLines": ["Vathar", "Forest"],
+        "date": "Week 11",
+        "chapter": "Ch. 18",
+        "weight": 1.0,
+        "strength": 3800,
+        "phase": "vathar",
+        "metric": 210,
+        "secondaryMetric": 96,
+        "major": false,
+        "note": "Ambush lines through the ancient woods where Corporal List hears ghostly armies; food and mounts are nearly gone."
+      },
+      {
+        "id": "sanimon-geleen",
+        "place": "Sanimon & Geleen",
+        "placeLines": ["Sanimon", "& Geleen"],
+        "date": "Week 13",
+        "chapter": "Ch. 19-20",
+        "weight": 1.08,
+        "strength": 2200,
+        "phase": "rearguard",
+        "metric": 110,
+        "secondaryMetric": 104,
+        "major": true,
+        "note": "The Great Division: Coltaine hands Duiker the glass soul-bottle and frees ~30,200 civilians toward Aren while 2,200 fighters turn south."
+      },
+      {
+        "id": "tathimon",
+        "place": "Tathimon Ridge",
+        "placeLines": ["Tathimon", "Ridge"],
+        "date": "Week 14",
+        "chapter": "Ch. 20",
+        "weight": 1.02,
+        "strength": 1100,
+        "phase": "rearguard",
+        "metric": 45,
+        "secondaryMetric": 108,
+        "major": false,
+        "note": "Starving Seventh Army rearguard buys precious days through Tathimon while Nethpara and Pullyk Alar challenge Duiker ahead."
+      },
+      {
+        "id": "aren-barrow",
+        "place": "Gates of Aren",
+        "placeLines": ["Gates of", "Aren"],
+        "date": "Final Day",
+        "chapter": "Ch. 21",
+        "weight": 1.06,
+        "strength": 0,
+        "phase": "rearguard",
+        "metric": 0,
+        "secondaryMetric": 110,
+        "major": true,
+        "note": "~30,000 refugees reach sanctuary inside Aren, but High Fist Pormqual locks the gates. Bult, Lull, List, and Coltaine perish on the barrow; Squint looses the mercy arrow."
+      },
+      {
+        "id": "aren-way",
+        "place": "Aren Way",
+        "placeLines": ["Aren Way", "Aftermath"],
+        "date": "Days Later",
+        "chapter": "Ch. 22-24",
+        "weight": 1.48,
+        "breakBefore": true,
+        "breakGap": 26,
+        "breakLabel": "GATES BARRED",
+        "strength": 0,
+        "phase": "rearguard",
+        "metric": 0,
+        "major": true,
+        "note": "Counselled by Jhistal priest Mallick Rel, Pormqual marches 10,000 fresh Aren garrison troops out and surrenders; Korbolo Dom crucifies all 10,000 and Duiker."
+      }
+    ],
+    "ribbon": {
+      "keyTitle": "7TH ARMY",
+      "railTitle": "SEVENTH ARMY & REFUGEES",
+      "railSubtitle": "Fighting shield vs shielded column",
+      "midY": 318,
+      "maxHalfHeight": 42,
+      "minHeight": 4.4,
+      "maxValue": 10000,
+      "gaugeTicks": [10000, 5000, 2000],
+      "legendSamples": [
+        { "phase": "breakout", "swatchH": 15, "label": "10k 7th Army" },
+        { "phase": "vathar", "swatchH": 8, "label": "4.5k Vathar" },
+        { "phase": "rearguard", "swatchH": 4, "label": "1.1k Rearguard" }
+      ],
+      "profile": [
+        { "stage": "hissar", "value": 10000, "phase": "breakout", "label": "10,000", "labelDx": 44 },
+        { "stage": "batrol-dryj", "value": 9400, "phase": "breakout" },
+        { "stage": "sekala", "dx": -6, "value": 9100, "phase": "breakout", "fracture": true },
+        { "stage": "sekala", "dx": 8, "value": 8000, "phase": "reloe", "label": "8,000", "labelDx": 52 },
+        { "stage": "samon-patha", "value": 7100, "phase": "reloe", "label": "7,100", "labelDx": 48 },
+        { "stage": "gelor-ridge", "dx": -6, "value": 6800, "phase": "reloe" },
+        { "stage": "gelor-ridge", "dx": 8, "value": 6100, "phase": "reloe", "label": "6,100", "labelDx": 52 },
+        { "stage": "vathar-crossing", "dx": -6, "value": 5800, "phase": "reloe", "fracture": true },
+        { "stage": "vathar-crossing", "dx": 8, "value": 4500, "phase": "vathar", "label": "4,500", "labelDx": 46 },
+        { "stage": "vathar-forest", "value": 3800, "phase": "vathar", "label": "3,800", "labelDx": 48 },
+        { "stage": "sanimon-geleen", "dx": -6, "value": 3200, "phase": "vathar", "fracture": true },
+        { "stage": "sanimon-geleen", "dx": 8, "value": 2200, "phase": "rearguard", "label": "2,200", "labelDx": 48 },
+        { "stage": "tathimon", "value": 1100, "phase": "rearguard", "label": "1,100", "labelDx": 48 },
+        { "stage": "aren-barrow", "dx": -4, "value": 400, "phase": "rearguard", "fracture": true, "fractureStyle": "solid" }
+      ],
+      "banners": [
+        { "stage": "batrol-dryj", "dx": 10, "yOffset": 21, "phase": "breakout", "lines": ["7th Army & Wickan Clans"] },
+        { "stage": "gelor-ridge", "dx": -48, "yOffset": 17, "phase": "reloe", "lines": ["River & Ridge Screens"] }
+      ]
+    },
+    "secondaryRibbon": {
+      "label": "Malazan Refugee Column",
+      "keyLabel": "Refugees (38k to 30k)",
+      "railShort": "Refugees",
+      "color": "#c99446",
+      "maxHeight": 50,
+      "minHeight": 8,
+      "seamGap": 3.5,
+      "maxValue": 38000,
+      "profile": [
+        { "stage": "hissar", "value": 38000, "label": "38,000", "labelDx": 44 },
+        { "stage": "batrol-dryj", "value": 36500 },
+        { "stage": "sekala", "value": 34500, "label": "34,500", "labelDx": 52 },
+        { "stage": "samon-patha", "value": 33000 },
+        { "stage": "gelor-ridge", "value": 32500, "label": "32,500", "labelDx": 52 },
+        { "stage": "vathar-crossing", "value": 31500 },
+        { "stage": "vathar-forest", "value": 30800, "label": "30,800", "labelDx": 42 },
+        { "stage": "sanimon-geleen", "dx": -4, "value": 30200 }
+      ],
+      "banner": { "stage": "samon-patha", "dx": -4, "dy": 4, "value": 33500, "text": "Malazan Refugee Train (Shielded Column)" }
+    },
+    "strands": [
+      {
+        "id": "refugee-sanctuary",
+        "title": "Refugee Sanctuary Column (~30,000 Saved)",
+        "subtitle": "Led into Aren by Duiker, Nil, Nether & Temul",
+        "badges": ["Sanctuary Achieved"],
+        "note": "Freed by Coltaine's rearguard split after Sanimon, roughly 30,000 imperial civilians reach Aren via Balahn and pour safely inside the city walls.",
+        "color": "#2f6b47",
+        "scaleMode": "secondary",
+        "maxHalf": 20,
+        "minHalf": 12,
+        "waypoints": [
+          { "stage": "sanimon-geleen", "dx": -4, "yOffset": -44, "value": 30200 },
+          { "stage": "tathimon", "dx": 0, "yOffset": -76, "value": 30000 },
+          { "stage": "aren-barrow", "dx": 4, "yOffset": -86, "value": 30000 }
+        ],
+        "terminal": { "kind": "saved" },
+        "labels": [
+          { "stage": "tathimon", "dx": 14, "yOffset": -73, "text": "~30,000 SAVED", "onRibbon": true, "size": 9.0 },
+          { "stage": "aren-barrow", "dx": -14, "yOffset": -111, "text": "Refugees reach Aren Gates", "italic": true }
+        ]
+      },
+      {
+        "id": "barrow-zero",
+        "title": "Coltaine's Final Stand on the Barrow (0 Survivors)",
+        "subtitle": "Within bowshot of Aren's closed gates",
+        "badges": ["Annihilation"],
+        "note": "Refused aid by High Fist Pormqual, the last Seventh Army and Wickan defenders die to the last fighter on the burial barrow; Bent and Roach survive via Mappo's elixirs.",
+        "color": "#5e1815",
+        "minHalf": 2.4,
+        "waypoints": [
+          { "stage": "aren-barrow", "dx": -4, "yOffset": 0, "value": 400 },
+          { "stage": "aren-barrow", "dx": 12, "yOffset": 0, "value": 200 }
+        ],
+        "terminal": { "kind": "zero", "text": "0" }
+      },
+      {
+        "id": "pormqual-sally",
+        "title": "Pormqual's Aren Garrison Betrayal (10,000 to 0)",
+        "subtitle": "Surrendered without a blow on Mallick Rel's counsel",
+        "badges": ["Aren Way Crucifixion"],
+        "note": "Days after letting Coltaine die outside the walls, High Fist Pormqual marches 10,000 fresh Malazan troops out of Aren and surrenders them to Korbolo Dom for mass crucifixion.",
+        "color": "#7b261e",
+        "hatched": true,
+        "maxHalf": 22,
+        "waypoints": [
+          { "stage": "aren-way", "dx": -64, "yOffset": -4, "value": 10000 },
+          { "stage": "aren-way", "dx": -24, "yOffset": -4, "value": 10000 },
+          { "stage": "aren-way", "dx": 4, "yOffset": -4, "value": 300 }
+        ],
+        "terminal": { "kind": "cross" },
+        "labels": [
+          { "stage": "aren-way", "dx": -40, "yOffset": -1, "text": "10,000", "onRibbon": true, "size": 9.4 },
+          { "stage": "aren-way", "dx": -34, "yOffset": -33, "text": "Pormqual's Sally", "size": 8.6 }
+        ]
+      }
+    ],
+    "counterThreads": [
+      {
+        "id": "coltaine-crows",
+        "label": "Coltaine's Soul-Crows (Wickan Rebirth)",
+        "keyLabel": "Coltaine's Crows (Rebirth)",
+        "color": "#d49a2a",
+        "outerColor": "#241d17",
+        "badges": ["Wickan Rebirth"],
+        "note": "A vast flock of crows shadows the Chain of Dogs across Seven Cities; at Squint's mercy arrow, ten thousand crows storm the barrow to bear Coltaine's soul back to the Wickan Plains.",
+        "nodes": [
+          { "stage": "hissar", "yOffset": -110, "style": "dashed" },
+          { "stage": "sekala", "yOffset": -108, "style": "dashed" },
+          { "stage": "gelor-ridge", "yOffset": -102, "style": "solid" },
+          { "stage": "vathar-crossing", "yOffset": -94, "style": "solid" },
+          { "stage": "sanimon-geleen", "yOffset": -76, "style": "solid" },
+          { "stage": "tathimon", "yOffset": -36, "style": "solid" },
+          { "stage": "aren-barrow", "dx": 14, "yOffset": -30, "style": "solid" }
+        ],
+        "notes": [
+          { "stage": "batrol-dryj", "dx": 42, "yOffset": -116, "text": "Wickan Crow-Omen gathers" },
+          { "stage": "tathimon", "dx": 14, "yOffset": -22, "text": "Squint's mercy arrow" }
+        ],
+        "finale": {
+          "stage": "aren-barrow",
+          "dx": 14,
+          "yOffset": -30,
+          "glyph": "crow-star",
+          "innerGlyph": "infinity",
+          "title": "CROW REBIRTH",
+          "quote": "Soul borne to Wickan Plains",
+          "align": "end",
+          "textDx": 28,
+          "textDy": -24
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art-bottle",
+        "label": "RELIC CUSTODY · GLASS SOUL-BOTTLE",
+        "badgeStage": "hissar",
+        "badgeDx": -6,
+        "color": "#1f5a7a",
+        "stops": [
+          { "stage": "vathar-crossing", "text": "Silanda evacuates wounded (Gesler, Stormy & Truth)", "align": "end", "labelDx": -10, "note": "Coastal marines Gesler, Stormy, and Truth bring the Silanda up the Vathar to pull wounded Seventh Army survivors off the riverbank." },
+          { "stage": "sanimon-geleen", "text": "Coltaine gives bottle to Duiker", "align": "middle", "labelDx": 0, "labelDy": -8, "note": "Before turning south to die with the rearguard, Coltaine hangs the soul-catching glass bottle around Imperial Historian Duiker's neck." },
+          { "stage": "aren-way", "text": "Irp & Rudd save soul", "align": "end", "labelDx": 20, "labelDy": -8, "note": "Baruk's servants Irp and Rudd retrieve Duiker's corpse and glass bottle from the crucified line along the Aren Way." }
+        ]
+      }
+    ],
+    "upperCallouts": [
+      {
+        "id": "up-gelor",
+        "stage": "gelor-ridge",
+        "yOffset": -130,
+        "targetYOffset": -85,
+        "icon": "star",
+        "title": "Gelor Ambush Victory",
+        "lines": ["Wickans & Nil/Nether shatter", "Kamist Reloe's rebel flank"],
+        "note": "Coltaine's tactical masterpiece breaks Kamist Reloe's pursuit and buys the column precious days toward the Vathar."
+      },
+      {
+        "id": "up-sanimon",
+        "stage": "sanimon-geleen",
+        "yOffset": -118,
+        "targetYOffset": -62,
+        "icon": "shield",
+        "title": "The Great Division",
+        "lines": ["Duiker leads civilians north;", "Coltaine turns south"],
+        "note": "Coltaine divides the Chain across the Geleen Plain so the 30,000 refugees can sprint to Aren while the 7th Army absorbs Korbolo Dom."
+      }
+    ],
+    "casualties": [
+      {
+        "id": "cas-sekala",
+        "stage": "sekala",
+        "kind": "slain",
+        "tier": 0,
+        "major": true,
+        "delta": "-1,400",
+        "pillSide": "right",
+        "title": "Sekala River Ford",
+        "lines": ["7th Army holds south bank;", "sappers blow the crossing"],
+        "note": "Heavy casualties among infantry and civilians as Coltaine holds Kamist Reloe's 60,000 rebels at the Sekala ford."
+      },
+      {
+        "id": "cas-gelor",
+        "stage": "gelor-ridge",
+        "kind": "spared",
+        "tier": 1,
+        "delta": "-1,000",
+        "pillSide": "right",
+        "title": "Capt. Lull Wounded",
+        "lines": ["Marines hold the ridge;", "Kamist Reloe stripped of command"],
+        "note": "Captain Lull survives a grave wound at Gelor Ridge while Korbolo Dom supersedes the disgraced Kamist Reloe."
+      },
+      {
+        "id": "cas-vathar",
+        "stage": "vathar-crossing",
+        "kind": "slain",
+        "tier": 0,
+        "major": true,
+        "delta": "-1,600",
+        "pillSide": "right",
+        "title": "Sormo E'nath Falls",
+        "lines": ["Wickan warlock spent holding", "drowned-wagon bridge"],
+        "note": "Senior Wickan warlock Sormo E'nath unleashes his final spirit storm against Korbolo Dom's demon hounds and dies on the Vathar bank."
+      },
+      {
+        "id": "cas-forest",
+        "stage": "vathar-forest",
+        "kind": "slain",
+        "tier": 1,
+        "delta": "-700",
+        "pillSide": "right",
+        "title": "Vathar Woods & List",
+        "lines": ["Ghost-haunted ambushes;", "Corporal List refuses safety"],
+        "note": "Corporal List hears the ghosts of ancient Jaghut-Imass battles in the forest and later declines a place with the departing refugees."
+      },
+      {
+        "id": "cas-tathimon",
+        "stage": "tathimon",
+        "kind": "slain",
+        "tier": 0,
+        "delta": "-1,100",
+        "pillSide": "left",
+        "title": "Tathimon Bleed-Off",
+        "lines": ["Rearguard halved without water;", "nobles challenge Duiker"],
+        "note": "Coltaine's rearguard loses half its remaining fighters holding Korbolo Dom's vanguard while refugees race across Balahn."
+      },
+      {
+        "id": "cas-barrow",
+        "stage": "aren-barrow",
+        "kind": "slain",
+        "tier": 1,
+        "major": true,
+        "delta": "-1,100 to 0",
+        "pillSide": "left",
+        "pillYOffset": 10,
+        "title": "Coltaine · Bult · Lull · List",
+        "lines": ["Last stand beneath Aren walls;", "Coltaine crucified, Squint shoots"],
+        "note": "Under Blistig's horrified gaze from Aren's battlements, Uncle Bult, Captain Lull, Corporal List, and Coltaine fall; Squint delivers a single mercy arrow."
+      },
+      {
+        "id": "cas-aren-way",
+        "stage": "aren-way",
+        "anchorYOffset": 18,
+        "kind": "slain",
+        "tier": 0,
+        "major": true,
+        "align": "end",
+        "delta": "-10,000",
+        "pillSide": "left",
+        "pillXOffset": -6,
+        "pillYOffset": 10,
+        "title": "Aren Garrison & Duiker",
+        "lines": ["Pormqual surrenders 10k;", "crucified on Aren Way"],
+        "note": "Betrayed by Mallick Rel's counsel, High Fist Pormqual surrenders Aren's 10,000 fresh soldiers without a battle; all are crucified along the Aren Way alongside Duiker."
+      }
+    ],
+    "metricSeries": {
+      "label": "LEAGUES & HOST",
+      "unit": "lg",
+      "domain": [0, 840],
+      "ticks": [800, 400, 0],
+      "color": "#8f6b3e",
+      "fillColor": "#dec79c",
+      "biomes": [
+        { "snapLeft": true, "toStage": "sekala", "toDx": -16, "label": "HISSAR COAST", "color": "#e4d8b3" },
+        { "fromStage": "sekala", "fromDx": -16, "toStage": "gelor-ridge", "toDx": 40, "label": "SEKALA & P'ATHA BASIN", "color": "#e8d2a4" },
+        { "fromStage": "gelor-ridge", "fromDx": 40, "toStage": "vathar-forest", "toDx": 44, "label": "VATHAR WILDERNESS", "color": "#d4d8c4" },
+        { "fromStage": "vathar-forest", "fromDx": 44, "beforeBreak": 0, "label": "GELEEN PLAIN & AREN WALLS", "color": "#e6c396" },
+        { "afterBreak": 0, "snapRight": true, "label": "AREN WAY", "color": "#dfc0b8" }
+      ],
+      "callouts": [
+        { "stage": "hissar", "value": 800, "label": "800 lg to Aren", "dy": 14, "align": "start" },
+        { "stage": "gelor-ridge", "value": 390, "label": "390 lg", "dy": 14 },
+        { "stage": "aren-barrow", "value": 0, "label": "0 lg · Aren Gates", "dy": -7 }
+      ],
+      "secondary": {
+        "label": "Pursuing Rebel Host",
+        "shortLabel": "Rebel host",
+        "domain": [0, 120],
+        "color": "#9c2f24",
+        "callouts": [
+          { "stage": "sekala", "value": 62, "label": "60k Reloe", "dy": 14 },
+          { "stage": "vathar-crossing", "value": 100, "label": "100k+ Korbolo Dom", "dy": 14 }
+        ]
+      }
+    },
+    "ledger": {
+      "label": "PURSUIT LEDGER",
+      "sublabel": "Enemy Host & Command",
+      "phases": [
+        {
+          "snapLeft": true,
+          "toStage": "sekala",
+          "toDx": -16,
+          "label": "WHIRLWIND ERUPTION",
+          "sub": "Hissar garrison cut off · 800-league march",
+          "fill": "#e7d8b5",
+          "stroke": "#8f714c",
+          "text": "#4b351e"
+        },
+        {
+          "fromStage": "sekala",
+          "fromDx": -16,
+          "toStage": "vathar-crossing",
+          "toDx": -18,
+          "label": "KAMIST RELOE · 60,000 REBELS",
+          "sub": "High Mage pursuit broken at Gelor Ridge",
+          "badge": { "stage": "gelor-ridge", "dx": 42, "text": "Gelor" },
+          "fill": "#d9b672",
+          "stroke": "#855718",
+          "text": "#2a1d11"
+        },
+        {
+          "fromStage": "vathar-crossing",
+          "fromDx": -18,
+          "beforeBreak": 0,
+          "label": "KORBOLO DOM'S 100,000+ HOST · NO RELIEF FROM AREN",
+          "sub": "Vathar drowned-wagon bridge · Sanimon division · Barrow last stand",
+          "fill": "#d9a296",
+          "stroke": "#7f231b",
+          "text": "#4c120d",
+          "hatched": true
+        },
+        {
+          "afterBreak": 0,
+          "snapRight": true,
+          "label": "PORMQUAL BETRAYAL",
+          "sub": "Mallick Rel's trap",
+          "fill": "#cfa09a",
+          "stroke": "#6e1a15",
+          "text": "#3d0e0b",
+          "hatched": true
+        }
+      ]
+    },
+    "mirror": {
+      "upperTrack": { "label": "DUIKER'S CHRONICLE", "sublabel": "Imperial Witness Record", "color": "#1f5a7a" },
+      "lowerTrack": { "label": "BETRAYAL & SACRIFICE", "sublabel": "Pormqual, Rel & Wickan Myth", "color": "#8b271e" },
+      "lowerCardTag": "COUNTER-RECORD",
+      "relationStyles": {
+        "witnessed": { "label": "WITNESSED", "icon": "bars", "color": "#1f5a7a" },
+        "contested": { "label": "CONTESTED", "icon": "swap", "color": "#9a661a" },
+        "sacrifice": { "label": "SACRIFICE", "icon": "shield", "color": "#2b6144" },
+        "betrayal": { "label": "BETRAYAL", "icon": "bolt", "color": "#8b271e" },
+        "mythic": { "label": "MYTHIC", "icon": "star", "color": "#6a3a7a" }
+      },
+      "pairs": [
+        {
+          "id": "mc-1",
+          "anchors": ["hissar", "batrol-dryj"],
+          "relation": "witnessed",
+          "heading": "I · Hissar & The Train",
+          "upperSource": "Duiker's Field Notes (Ch. 7-8)",
+          "upperText": "Records Coltaine binding 10,000 soldiers to 38,000 Malazan civilians instead of racing light to Aren.",
+          "lowerText": "Malazan nobles Nethpara & Pullyk Alar hoard wagons; Jhistal priest Mallick Rel watches from Hissar."
+        },
+        {
+          "id": "mc-2",
+          "anchors": ["sekala", "samon-patha"],
+          "relation": "sacrifice",
+          "heading": "II · Sekala River Line",
+          "upperSource": "Witness of the Ford (Ch. 10-12)",
+          "upperText": "Seventh Army holds the south bank under sorcery while sappers, marines, and families ford the bloodied river.",
+          "lowerText": "Wickan cattle-dog clans bleed for imperial strangers who scorned them before the Whirlwind."
+        },
+        {
+          "id": "mc-3",
+          "anchors": ["gelor-ridge"],
+          "relation": "witnessed",
+          "heading": "III · Gelor Masterstroke",
+          "upperSource": "Duiker & Temul (Ch. 13-14)",
+          "upperText": "Documents feigned retreat, Foolish Dog charges, and Nil & Nether shattering Kamist Reloe's host.",
+          "lowerText": "Reloe's humiliation hands supreme rebel command to ruthless renegade Malazan Fist Korbolo Dom."
+        },
+        {
+          "id": "mc-4",
+          "anchors": ["vathar-crossing", "vathar-forest"],
+          "relation": "sacrifice",
+          "heading": "IV · Vathar & Sormo",
+          "upperSource": "Drowned-Wagon Bridge (Ch. 16-18)",
+          "upperText": "Sappers build a submerged bridge under 100,000 eyes; Gesler & Stormy pull wounded off the bank on Silanda.",
+          "lowerText": "Sormo E'nath expends his life-spirit against demon hounds; ancient dead whisper to List in Vathar woods."
+        },
+        {
+          "id": "mc-5",
+          "anchors": ["sanimon-geleen", "tathimon"],
+          "relation": "contested",
+          "heading": "V · The Great Division",
+          "upperSource": "Coltaine's Parting Gift (Ch. 19-20)",
+          "upperText": "Coltaine presses his own soul-saving glass bottle upon Duiker so the historian survives to record the Chain.",
+          "lowerText": "Nobles try to seize civilian command while Lull, List, and Bult choose certain death on the Tathimon road."
+        },
+        {
+          "id": "mc-6",
+          "anchors": ["aren-barrow"],
+          "relation": "mythic",
+          "heading": "VI · Barrow & Crows",
+          "upperSource": "Blistig & Squint on the Wall (Ch. 21)",
+          "upperText": "30,000 civilians reach Aren alive; outside the locked gates, Bult, Lull, List, and Coltaine fall to the last man.",
+          "lowerText": "Squint looses one mercy arrow into crucified Coltaine; ten thousand crows storm down to carry his soul to rebirth."
+        },
+        {
+          "id": "mc-7",
+          "anchors": ["aren-way"],
+          "relation": "betrayal",
+          "heading": "VII · Pormqual's Infamy",
+          "upperSource": "The Line of Crosses (Ch. 22-24)",
+          "upperText": "Duiker rides out with Pormqual's 10,000 fresh troops; Korbolo Dom crucifies every surrendered man on Aren Way.",
+          "lowerText": "Mallick Rel engineers the surrender and escapes to Unta; Irp & Rudd save Duiker's bottled soul; Tavore arrives."
+        }
+      ]
+    }
+  }
+}

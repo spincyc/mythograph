@@ -7,7 +7,7 @@
     "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
     "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 1, "placeScale": 1 },
     "palette": {
-      "pen": "#312212", "trim": "#74471c", "paper": "#f7e9c4",
+      "pen": "#312212", "trim": "#5e3814", "paper": "#f7e9c4",
       "sea": "#9ec0bf", "water": "#224a59", "green": "#21402a",
       "oceanCenter": "#d4dcc6", "oceanEdge": "#7fa6a8", "shore": "#fff6da", "foam": "#f3ecd4",
       "landCenter": "#fdf0cb", "landMiddle": "#eedaa9", "landEdge": "#dec18c",
@@ -49,7 +49,7 @@
     "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
     "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.94, "placeScale": 0.9 },
     "palette": {
-      "pen": "#2d2014", "trim": "#7b4e24", "paper": "#f6ead0",
+      "pen": "#2d2014", "trim": "#5e3814", "paper": "#f6ead0",
       "sea": "#9ec0bf", "water": "#2a5d72", "green": "#2b4e34",
       "skyTop": "#d2dfe2", "skyBottom": "#f5e9cd", "ground": "#d8c096",
       "stone": "#e6d2aa", "stoneShade": "#c2a57a", "cutaway": "#f8f0dc", "interior": "#ece0c3",
@@ -68,10 +68,10 @@
     "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
     "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.92, "placeScale": 0.88 },
     "palette": {
-      "pen": "#2d2014", "trim": "#8a5a24", "paper": "#f6ead0",
+      "pen": "#2d2014", "trim": "#5e3814", "paper": "#f6ead0",
       "sea": "#9ec0bf", "water": "#22536b", "green": "#2a563b",
       "card": "#fbf4e2", "cardBorder": "#846846", "band": "#ebd9b4", "bandAlt": "#e3cea4",
-      "accent": "#9c3224", "blood": "#473322", "union": "#8a5a24",
+      "accent": "#9c3224", "blood": "#473322", "union": "#663d16",
       "special": "#6a2e82", "loop": "#b52332", "divine": "#b57d18",
       "grid": "#a88f6a", "fade": "#6a4726"
     },
@@ -88,7 +88,7 @@
     "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
     "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.92, "placeScale": 0.88 },
     "palette": {
-      "pen": "#2d2014", "trim": "#8a5a24", "paper": "#f6ead0",
+      "pen": "#2d2014", "trim": "#5e3814", "paper": "#f6ead0",
       "sea": "#9ec0bf", "water": "#22536b", "green": "#2a563b",
       "band": "#eddcb9", "bandAlt": "#e4cf9f", "track": "#fbf4e2", "trackBorder": "#a0845c",
       "axis": "#3b2919", "accent": "#9c3224", "jump": "#185a9d",
@@ -99,6 +99,25 @@
     "layers": {
       "eras": true, "tracks": true, "grid": true, "spans": true, "links": true,
       "events": true, "axis": true, "annotations": true, "cartouche": true, "texture": true,
+      "frame": true, "titles": true, "markers": true, "names": true
+    }
+  },
+  "diagram": {
+    "label": "Folio",
+    "format": "jpg",
+    "modern": false, "ink": false, "dark": false,
+    "routes": ["#b52332", "#1652b8", "#0c7c66", "#c4680c", "#742c94", "#a8336e", "#5b6d16", "#236e8a"],
+    "font": { "face": "Cartographer, Georgia, serif", "weight": 700, "titleScale": 0.94, "placeScale": 0.88 },
+    "palette": {
+      "pen": "#261b11", "trim": "#6b4319", "paper": "#f6efe0",
+      "sea": "#9ec0bf", "water": "#1f5a7a", "green": "#2b6144",
+      "panel": "#fbf6ea", "panelAlt": "#efe5cf", "border": "#bda986",
+      "accent": "#9c2f24", "accent2": "#1f5a7a", "accent3": "#2b6144", "accent4": "#6a3a7a",
+      "muted": "#5f4e3a", "highlight": "#c68924", "grid": "#cbb998", "fade": "#6a4726"
+    },
+    "layers": {
+      "bands": true, "grid": true, "links": true, "nodes": true,
+      "annotations": true, "legend": true, "cartouche": true, "texture": true,
       "frame": true, "titles": true, "markers": true, "names": true
     }
   }

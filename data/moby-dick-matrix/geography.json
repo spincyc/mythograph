@@ -1,0 +1,400 @@
+{
+  "chart": "diagram",
+  "archetype": "matrix",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · STRUCTURAL CORRESPONDENCE & ENCOUNTER MATRIX · PLATE II",
+  "subtitle": "Herman Melville (1851) · The Nine Whaleships Spoken by the Pequod & Ishmael's Structural Anatomy to the Three-Day Chase",
+  "note": "Synoptic structural matrix of the nine gams (mid-ocean meetings between whaleships) across Herman Melville's Moby-Dick (1851), from the ghostly Albatross off Good Hope (Ch. 52) to the splintered Delight on the Equatorial Line (Ch. 131). Charts each vessel's oceanic theatre, home port provenance (Nantucket vs. foreign flags [DE]/[FR]/[UK]), emblematic relic, White Whale sighting freshness meter, Ahab's escalating hubris, and Melville's alternating Casualties (M1–M5) vs. Moral Foils (F1–F4) architecture, paired with four tension ribbons, four circulating relics, and a 12-stage progression from Cetology to the Three-Day Chase and Epilogue.",
+  "sources": [
+    "https://www.gutenberg.org/ebooks/2701",
+    "https://melville.electroniclibrary.org/",
+    "https://www.britannica.com/topic/Moby-Dick-novel",
+    "https://en.wikipedia.org/wiki/Moby-Dick",
+    "https://en.wikipedia.org/wiki/Essex_(whaleship)",
+    "https://en.wikipedia.org/wiki/Mocha_Dick"
+  ],
+  "stops": [
+    { "name": "Gam I · The Albatross (Ch. 52)", "at": [234, 196], "major": true, "note": "South Atlantic off Good Hope · Mute bleached Nantucket whaler; captain drops speaking-trumpet." },
+    { "name": "Gam II · The Town-Ho (Ch. 54)", "at": [365, 196], "note": "Off Good Hope (tale near Samoa) · Steelkilt's mutiny and Moby Dick killing tyrant mate Radney." },
+    { "name": "Gam III · The Jeroboam (Ch. 71)", "at": [508, 196], "major": true, "note": "Indian Ocean · Plague ship ruled by mad Shaker prophet Gabriel; Macey killed by Moby Dick." },
+    { "name": "Gam IV · The Jungfrau (Ch. 81)", "at": [639, 196], "note": "Indian Ocean · Empty Bremen whaler ('The Virgin'); begs lamp oil and races for a blind whale." },
+    { "name": "Gam V · The Rose-Bud (Ch. 91)", "at": [770, 196], "note": "Near Java Head · French whaler towing foul carcasses; Stubb tricks her captain out of ambergris." },
+    { "name": "Gam VI · The Samuel Enderby (Ch. 100)", "at": [901, 196], "major": true, "note": "East Indies Sea · One-armed London Capt. Boomer clasps ivory with Ahab: 'he's best let alone'." },
+    { "name": "Gam VII · The Bachelor (Ch. 115)", "at": [1044, 196], "note": "Japanese Ground · Jubilant full Nantucket whaler sailing home; disbelieves in Moby Dick." },
+    { "name": "Gam VIII · The Rachel (Ch. 128)", "at": [1175, 196], "major": true, "note": "Equatorial Pacific · Capt. Gardiner begs help finding his lost son; Ahab refuses; later saves Ishmael." },
+    { "name": "Gam IX · The Delight (Ch. 131)", "at": [1306, 196], "major": true, "note": "Season-on-the-Line · Shattered hull burying dead sailor slain hours earlier by Moby Dick." },
+    { "name": "Three-Day Chase & Epilogue Strip", "at": [1190, 848], "major": true, "note": "12-stage progression from Cetology (Ch. 32) and Quarter-Deck (Ch. 36) through Try-Works, Forge, Candles, Symphony, and the Three-Day Chase (Ch. 133–135) to Rachel's rescue." }
+  ],
+  "spec": {
+    "title": "Moby-Dick — The Nine Gams of the Pequod",
+    "railWidth": 134,
+    "railTitle": "GAM AXIS",
+    "colophon": {
+      "left": "SOURCES: Herman Melville, Moby-Dick; or, The Whale (1851); Melville Electronic Library; historical logs of the Essex (1820) & Mocha Dick (1839).",
+      "right": "MYTHOGRAPH · ARCHETYPE: MATRIX (ENCOUNTER & STRUCTURAL ANATOMY)"
+    },
+    "legend": {
+      "title": "KEY TO GAM ENCODINGS & OCEANIC PROGRESSION",
+      "rows": [
+        [
+          { "kind": "swatch", "color": "#30496b", "label": "Nantucket ship" },
+          { "kind": "swatch-inset", "color": "#286482", "label": "Foreign flag [DE/FR/UK]" },
+          { "kind": "meter", "color": "#9c3224", "label": "Whale freshness" },
+          { "kind": "break", "breakKind": "threshold", "color": "#286d8a", "label": "Ocean threshold" },
+          { "kind": "pill", "color": "#9c3224", "label": "M / F Foil" }
+        ],
+        [
+          { "kind": "ribbon", "color": "#9c3224", "label": "Ahab" },
+          { "kind": "ribbon", "color": "#286d8a", "label": "Moby Dick" },
+          { "kind": "ribbon", "color": "#2b7a57", "label": "Starbuck" },
+          { "kind": "ribbon", "color": "#b57d18", "label": "Ishmael" },
+          { "kind": "text", "label": "Lower strip: 12-stage Cetology to 3-Day Chase", "italic": true, "align": "end" }
+        ]
+      ],
+      "footnote": "Nine mid-ocean gams (Ch. 52–131) track Moby Dick closing from rumour to hours away as Ahab rejects every human warning."
+    },
+    "groups": [
+      {
+        "id": "atlantic",
+        "label": "PART I · ATLANTIC & CAPE",
+        "subtitle": "Ch. 52–54 · Early Omens",
+        "columns": [0, 1],
+        "accent": "#286d8a",
+        "note": "Rounding the Cape of Good Hope, the Pequod meets two Nantucket whalers — the mute spectral Albatross and the secret-bearing Town-Ho — heralding unseen judgement."
+      },
+      {
+        "id": "indian",
+        "label": "PART II · INDIAN OCEAN & EAST INDIES",
+        "subtitle": "Ch. 71–100 · Plague, Folly, Comedy & Sane Double",
+        "columns": [2, 5],
+        "accent": "#b57d18",
+        "note": "Across the Indian Ocean and Sunda Strait, Ahab confronts fanaticism (Jeroboam), empty ignorance (Jungfrau), worldly comedy (Rose-Bud), and his sanest mirror (Captain Boomer of the Samuel Enderby)."
+      },
+      {
+        "id": "pacific",
+        "label": "PART III · PACIFIC & EQUATORIAL LINE",
+        "subtitle": "Ch. 115–131 · Final Escalation",
+        "columns": [6, 8],
+        "accent": "#9c3224",
+        "note": "On the Japanese ground and Season-on-the-Line, every warning narrows to hours: joyous denial (Bachelor), desperate mercy refused (Rachel), and blood-wet catastrophe (Delight)."
+      }
+    ],
+    "breaks": [
+      {
+        "afterColumn": 1,
+        "kind": "threshold",
+        "label": "Cape of Good Hope Threshold (Atlantic to Indian Ocean)",
+        "color": "#286d8a",
+        "note": "Past the Cape of Good Hope and Crozet Islands, the Pequod enters the warm Indian Ocean grounds where Moby Dick's recent violence first meets Ahab face-to-face."
+      },
+      {
+        "afterColumn": 5,
+        "kind": "threshold",
+        "label": "Bashee & Pacific Threshold (East Indies to Japan & Line)",
+        "color": "#9c3224",
+        "note": "After cracking his ivory leg leaving the Samuel Enderby, Ahab sails past the Bashee Isles and Formosa into the Pacific for the typhoon and final equatorial convergence."
+      }
+    ],
+    "columns": [
+      {
+        "id": "g01", "index": 1, "roman": "I", "group": "atlantic",
+        "numeral": "GAM I · CH. 52",
+        "title": ["The Albatross"], "sublabel": "Gaunt Captain · Nantucket",
+        "location": "South Atlantic · Off Cape of Good Hope",
+        "accentColor": "#5b7382",
+        "badges": ["Ch. 52", "Nantucket", "Foil F1"],
+        "note": "First gam: a ghostly, weather-bleached Nantucket whaler four years at sea bound homeward. Her silent captain drops his speaking-trumpet into the waves before answering Ahab, and shoals of fish desert the Pequod to follow her."
+      },
+      {
+        "id": "g02", "index": 2, "roman": "II", "group": "atlantic",
+        "numeral": "GAM II · CH. 54",
+        "title": ["The Town-Ho"], "sublabel": "Steelkilt & Radney · Nantucket",
+        "location": "Off Cape of Good Hope (Tale set near Samoa)",
+        "accentColor": "#45637a",
+        "badges": ["Ch. 54", "Nantucket", "Casualty M1"],
+        "note": "Second gam: Nantucket whaler whose secret forecastle story Ishmael later tells in Lima — Lakeman Steelkilt's mutiny against cruel mate Radney ends when Moby Dick rises near Samoa and snatches Radney alone from his whaleboat."
+      },
+      {
+        "id": "g03", "index": 3, "roman": "III", "group": "indian",
+        "numeral": "GAM III · CH. 71",
+        "title": ["The Jeroboam"], "sublabel": "Capt. Mayhew & Gabriel",
+        "location": "Indian Ocean Cruising Ground",
+        "accentColor": "#9c4824",
+        "badges": ["Ch. 71", "Nantucket", "Casualty M2"],
+        "note": "Third gam: plague-quarantined Nantucket ship under the spell of mad Shaker prophet Gabriel, who declares Moby Dick the Shaker God incarnate after the whale kills chief mate Macey with a single fluke-blow."
+      },
+      {
+        "id": "g04", "index": 4, "roman": "IV", "group": "indian",
+        "numeral": "GAM IV · CH. 81",
+        "title": ["The Jungfrau"], "sublabel": "Capt. De Deer · Bremen",
+        "location": "Indian Ocean · Approaching Java",
+        "accentColor": "#7c7768",
+        "badges": ["Ch. 81", "Bremen [DE]", "Foil F2"],
+        "note": "Fourth gam: oil-empty German ship ('The Virgin') whose captain begs lamp oil from Ahab, knows nothing of Moby Dick, loses a cruel race for a blind ulcerated bull whale that sinks, and sails off chasing an uncatchable fin-back."
+      },
+      {
+        "id": "g05", "index": 5, "roman": "V", "group": "indian",
+        "numeral": "GAM V · CH. 91",
+        "title": ["The Rose-Bud"], "sublabel": "French Perfumer Captain",
+        "location": "Near Java Head & Sunda Strait",
+        "accentColor": "#6a7538",
+        "badges": ["Ch. 91", "France [FR]", "Foil F3"],
+        "note": "Fifth gam: French whaler Bouton-de-Rose moored to two putrid blasted whale carcasses near Java; Stubb gulls her ignorant captain into cutting them adrift and quietly digs six handfuls of priceless fragrant ambergris from the rot."
+      },
+      {
+        "id": "g06", "index": 6, "roman": "VI", "group": "indian", "highlight": true,
+        "numeral": "GAM VI · CH. 100",
+        "title": ["Samuel Enderby"], "sublabel": "Capt. Boomer · London",
+        "location": "East Indies Sea · Pivotal Mirror",
+        "accentColor": "#286482",
+        "badges": ["Ch. 100", "London [UK]", "Casualty M3", "Pivotal Foil"],
+        "note": "Sixth gam — Ahab's true double: jovial London captain Boomer lost his arm to Moby Dick on the Line the prior season, clasps ivory arm to Ahab's ivory leg, and laughs with Dr. Bunger: 'Ain't one limb enough? He's best let alone.'"
+      },
+      {
+        "id": "g07", "index": 7, "roman": "VII", "group": "pacific",
+        "numeral": "GAM VII · CH. 115",
+        "title": ["The Bachelor"], "sublabel": "Merry Captain · Nantucket",
+        "location": "Japanese Whaling Ground (Homeward)",
+        "accentColor": "#c48422",
+        "badges": ["Ch. 115", "Nantucket", "Foil F4"],
+        "note": "Seventh gam: jubilant Nantucket ship brimming with sperm oil, bunting snapping and sailors dancing with island girls; her captain cheerfully disbelieves in Moby Dick as Ahab turns grimly away toward the typhoon."
+      },
+      {
+        "id": "g08", "index": 8, "roman": "VIII", "group": "pacific",
+        "numeral": "GAM VIII · CH. 128",
+        "title": ["The Rachel"], "sublabel": "Capt. Gardiner · Nantucket",
+        "location": "Equatorial Pacific · Near the Line",
+        "accentColor": "#2e4b73",
+        "badges": ["Ch. 128", "Nantucket", "Casualty M4", "Epilogue Rescuer"],
+        "note": "Eighth gam: weeping Nantucket ship searching for Captain Gardiner's 12-year-old son, whose boat Moby Dick dragged away yesterday. Ahab refuses Gardiner's plea; in the Epilogue, the devious-cruising Rachel rescues Ishmael."
+      },
+      {
+        "id": "g09", "index": 9, "roman": "IX", "group": "pacific",
+        "numeral": "GAM IX · CH. 131",
+        "title": ["The Delight"], "sublabel": "Shattered Crew · Nantucket",
+        "location": "Season-on-the-Line · Equatorial Pacific",
+        "accentColor": "#9c2824",
+        "badges": ["Ch. 131", "Nantucket", "Casualty M5", "Final Omen"],
+        "note": "Ninth and final gam: splintered Nantucket ship with her stove whaleboat lashed alongside, committing a sailor slain hours ago by Moby Dick to the sea as the white funeral splash wets the Pequod's hull."
+      }
+    ],
+    "rows": [
+      { "id": "phase", "type": "phase", "label": "OCEAN & SKY", "sublabel": "Waters & omen light", "height": 42 },
+      { "id": "header", "type": "header", "label": "WHALESHIP", "sublabel": "Gam · Chapter · Master", "height": 52 },
+      { "id": "swatch", "type": "swatch", "label": "OMEN & PORT", "sublabel": "Tone · Foreign flag", "height": 44 },
+      { "id": "relic", "type": "emblem", "label": "GAM RELIC", "sublabel": "Physical emblem", "height": 58 },
+      { "id": "freshness", "type": "meter", "label": "WHALE TRAIL", "sublabel": "Sighting freshness", "height": 42 },
+      { "id": "ahab", "type": "text", "label": "AHAB'S ACTION", "sublabel": "Deck response & hubris", "height": 38 },
+      {
+        "id": "foil",
+        "type": "pill",
+        "label": "MORAL FOIL",
+        "sublabel": "Casualty (M) vs. Foil (F)",
+        "height": 70,
+        "symmetryTitle": "GAM ARCHITECTURE:",
+        "symmetries": [
+          { "id": "M", "label": "M1–M5 White Whale Casualties (Killed or Maimed)", "color": "#9c3224", "columns": [1, 2, 5, 7, 8] },
+          { "id": "F", "label": "F1–F4 Contrast Foils (Silence · Folly · Comedy · Denial)", "color": "#286d8a", "columns": [0, 3, 4, 6] }
+        ]
+      }
+    ],
+    "cells": {
+      "phase": [
+        { "label": "S. Atlantic", "sublabel": "Off Good Hope", "fill": "#cfd8db", "curveValue": 0.45, "emblem": "fog", "note": "Misty South Atlantic swell off the Cape of Good Hope — ghostly bleached stillness." },
+        { "label": "Cape Ground", "sublabel": "Tale: Samoa", "fill": "#d7cfb8", "curveValue": 0.56, "note": "High Cape rollers where the Town-Ho's crew whisper their South Pacific mutiny tale." },
+        { "label": "Indian Ocean", "sublabel": "Plague Haze", "fill": "#e4cb96", "curveValue": 0.72, "note": "Humid Indian Ocean swells; boats kept at arm's length due to epidemic aboard the Jeroboam." },
+        { "label": "Indian Ocean", "sublabel": "Harsh Glare", "fill": "#f2e4bf", "curveValue": 0.88, "note": "Bright windless glare across the Indian cruising grounds approaching Java." },
+        { "label": "Java Head", "sublabel": "Sunda Strait", "fill": "#e6d8a8", "curveValue": 0.76, "note": "Calm equatorial air near Java Head thick with the stench of blasted whale carcasses." },
+        { "label": "East Indies", "sublabel": "High Meridian", "fill": "#d4e3e8", "curveValue": 0.64, "emblem": "compass", "note": "Clear East Indies meridian where English good humour crosses Ahab's brooding course." },
+        { "label": "Japan Ground", "sublabel": "Pre-Typhoon", "fill": "#e2bd7d", "curveValue": 0.42, "emblem": "sun", "note": "Golden Pacific breeze on the Japanese whaling ground just before the candles typhoon." },
+        { "label": "Equatorial", "sublabel": "Dusk Squall", "fill": "#465a7a", "curveValue": 0.16, "emblem": "moon", "note": "Gathering dusk along the Equatorial Pacific as the Rachel cruises back and forth in grief." },
+        { "label": "The Line", "sublabel": "Midnight Doom", "fill": "#26283f", "curveValue": 0.0, "emblem": "stars", "note": "Darkened Season-on-the-Line horizon — one day before Ahab sights Moby Dick's white hump." }
+      ],
+      "swatch": [
+        { "kind": "split", "swatches": ["#ebe4d2", "#7d807c"], "label": "Spectral Ash", "note": "Nantucket · Bleached white wood and grey oceanic silence." },
+        { "kind": "solid", "swatches": ["#4b5d6c"], "label": "Storm Slate", "note": "Nantucket · Secret rebellion and dark providential reckoning." },
+        { "kind": "split", "swatches": ["#b89234", "#922c24"], "label": "Plague & Fire", "note": "Nantucket · Yellow quarantine flag and apocalyptic Shaker prophecy." },
+        { "kind": "solid", "swatches": ["#ccc5b4"], "label": "Empty Tin", "secondary": true, "badge": "DE", "note": "Bremen, Germany [DE] · Clean, unstained, oil-empty innocence." },
+        { "kind": "split", "swatches": ["#5f6b3c", "#c89432"], "label": "Rot / Amber", "secondary": true, "badge": "FR", "note": "France [FR] · Putrid green bloat concealing golden ambergris perfume." },
+        { "kind": "split", "swatches": ["#f5efe0", "#286482"], "label": "Ivory / Sea", "secondary": true, "badge": "UK", "note": "London, England [UK] · White bone prosthetic paired with clear maritime sanity." },
+        { "kind": "split", "swatches": ["#d69a28", "#b2382c"], "label": "Festival Gold", "note": "Nantucket · Gleaming full oil casks and scarlet homeward bunting." },
+        { "kind": "solid", "swatches": ["#2e496e"], "label": "Mourning Blue", "note": "Nantucket · Weeping indigo of Rachel refusing to be comforted for her children." },
+        { "kind": "split", "swatches": ["#8f1e1e", "#1e2433"], "label": "Blood / Abyss", "note": "Nantucket · Crimson slaughter and black shroud slipping into the Pacific." }
+      ],
+      "relic": [
+        { "glyph": "trumpet", "label": "Dropped Trumpet", "variant": "Hail unanswered", "note": "The Albatross captain drops his speaking-trumpet into the sea before a single word reaches Ahab." },
+        { "glyph": "chains", "label": "Mutiny Chains", "variant": "Radney judged", "note": "Steelkilt's forecastle revolt ends when Moby Dick executes the cruel mate Radney as if by heaven's decree." },
+        { "glyph": "letter", "label": "Dead Man's Letter", "variant": "Flung back on deck", "note": "Ahab reaches Macey's sealed Nantucket letter across on a lance-pole; Gabriel throws it back at Ahab's feet." },
+        { "glyph": "lamp", "label": "Empty Oil Can", "variant": "Begs lamp oil", "note": "Derick De Deer begs a little oil for his cabin lamp, symbolizing commercial and spiritual emptiness." },
+        { "glyph": "ambergris", "label": "Ambergris Core", "variant": "Gold from decay", "note": "Six handfuls of fragrant ambergris dug from the bowels of a diseased whale — comic counterpoint to Ahab's gloom." },
+        { "glyph": "ivory-arm", "label": "Ivory Arm & Leg", "variant": "Boomer clasps Ahab", "note": "Capt. Boomer's whalebone arm crosses Ahab's ivory leg — twin scars producing opposite philosophies." },
+        { "glyph": "flag", "label": "Homeward Bunting", "variant": "Full casks, dancing", "note": "Every spar dressed in celebratory flags — the happy commercial voyage the Pequod surrendered." },
+        { "glyph": "whaleboat", "label": "Lost Son's Boat", "variant": "48-hr search plea", "note": "Gardiner offers every dollar of his voyage if Ahab will join the search for his twelve-year-old boy." },
+        { "glyph": "harpoon", "label": "Shattered Boat", "variant": "Burial splash", "note": "Splintered planks lashed to the bulwarks and a sailor's shrouded corpse splashing the Pequod's bow." }
+      ],
+      "freshness": [
+        { "value": 0.12, "label": "Unanswered", "sublabel": "Mute omen", "color": "#6b7d8a", "note": "The Albatross answers nothing; shoals of Pequod fish silently abandon Ahab's ship." },
+        { "value": 0.38, "label": "Prior Season", "sublabel": "Near Samoa", "color": "#45637a", "note": "Moby Dick slew mate Radney on the Town-Ho in South Pacific waters months before the gam." },
+        { "value": 0.56, "label": "Months Ago", "sublabel": "Indian Ocean", "color": "#a85424", "note": "Moby Dick killed chief mate Macey cleanly out of his boat in these very waters." },
+        { "value": 0.04, "label": "Never Heard", "sublabel": "Total ignorance", "color": "#8a8272", "note": "Captain De Deer has never even heard of the White Whale." },
+        { "value": 0.05, "label": "Unaware", "sublabel": "No sighting", "color": "#6a7538", "note": "The French whaler knows nothing of Moby Dick and is consumed with her foul carcasses." },
+        { "value": 0.72, "label": "Line · Last Year", "sublabel": "Sighted east", "color": "#286482", "note": "Took Boomer's arm on the Equatorial Line and was later sighted swimming into the Pacific." },
+        { "value": 0.10, "label": "Disbelieves", "sublabel": "Mocks legend", "color": "#c48422", "note": "'Only heard of him; but don't believe in him at all' — jovial denial on the Japanese ground." },
+        { "value": 0.90, "label": "Yesterday!", "sublabel": "On the Line", "color": "#2e4b73", "note": "Moby Dick struck and dragged off Captain Gardiner's son's whaleboat less than 24 hours earlier." },
+        { "value": 0.98, "label": "Hours Ago!", "sublabel": "5 men slain", "color": "#9c2824", "note": "Yesterday evening Moby Dick stove the Delight's boat and killed five crewmen right on this ground." }
+      ],
+      "ahab": [
+        { "text": ["Hails into silence;", "fish desert ship"], "note": "Ahab shouts 'Hast seen the White Whale?' as the Albatross glides silently past and the Pequod's pilot-fish abandon her." },
+        { "text": ["Kept from Ahab;", "told in forecastle"], "note": "Only Tashtego and the common sailors learn the Town-Ho's secret tale; Ahab remains blind to its warning of divine justice." },
+        { "text": ["Defies Gabriel;", "takes cursed letter"], "note": "Ahab laughs off Gabriel's warning ('Soon to join Macey!') and pockets the dead mate's returned letter." },
+        { "text": ["Lends oil; races", "for blind bull"], "note": "Ahab supplies lamp oil, beats the Germans to a dying blind sperm whale, and watches them chase a fin-back." },
+        { "text": ["Stays aloof;", "Stubb gulls French"], "note": "Ahab refuses to waste a breath on the putrid French ship while Stubb cleverly harvests ambergris." },
+        { "text": ["Cracks ivory leg", "fleeing Boomer"], "note": "Enraged by Boomer's sane refusal to pursue vengeance, Ahab demands his boat and splinters his ivory leg." },
+        { "text": ["'Too damned jolly';", "steers to gloom"], "note": "Ahab turns his back on the dancing homeward ship and drives the Pequod straight toward the Japanese typhoon." },
+        { "text": ["Refuses search:", "'I lose time'"], "note": "Ignoring fellow-Nantucketer Gardiner's fatherly agony, Ahab refuses to delay the hunt for a single hour." },
+        { "text": ["Brandishes lance;", "drives to chase"], "note": "Holding up his blood-baptized harpoon, Ahab vows to sink Moby Dick and sails through the dead sailor's spray." }
+      ],
+      "foil": [
+        { "text": ["Spectral Silence", "Ghostly mirror"], "tag": { "group": "F", "code": "F1 · Silence" }, "note": "Foil F1: The mute homeward ghost foreshadows the Pequod's own unreturning doom." },
+        { "text": ["Divine Judgement", "Tyrant struck down"], "tag": { "group": "M", "code": "M1 · Radney" }, "note": "Casualty M1: Moby Dick acts as inscrutable nemesis striking down a tyrannical officer." },
+        { "text": ["Mad Prophecy", "Fanatic mirror"], "tag": { "group": "M", "code": "M2 · Macey" }, "note": "Casualty M2: Mad prophet Gabriel mirrors Ahab's own monomania from the theological pole." },
+        { "text": ["Empty Innocence", "Blind pursuit"], "tag": { "group": "F", "code": "F2 · Folly" }, "note": "Foil F2: Commercial barrenness and foolish chasing of an uncatchable fin-back." },
+        { "text": ["Comic Worldliness", "Treasure in rot"], "tag": { "group": "F", "code": "F3 · Comedy" }, "note": "Foil F3: Earthy mercantile wit contrasts Ahab's metaphysical tragedy." },
+        { "text": ["Sane Acceptance", "True double"], "tag": { "group": "M", "code": "M3 · Boomer" }, "note": "Casualty M3: Boomer suffers Ahab's exact wound yet chooses life, humour, and restraint." },
+        { "text": ["Euphoric Denial", "Happy blindness"], "tag": { "group": "F", "code": "F4 · Denial" }, "note": "Foil F4: Untroubled prosperity that refuses to believe evil exists at all." },
+        { "text": ["Kinship Refused", "Mercy & grief"], "tag": { "group": "M", "code": "M4 · Lost Son" }, "note": "Casualty M4: Ahab's final moral test — abandoning human fatherhood seals his damnation, yet Rachel saves Ishmael." },
+        { "text": ["Final Death-Omen", "Ironic 'Delight'"], "tag": { "group": "M", "code": "M5 · 5 Slain" }, "note": "Casualty M5: The ironically named wreck delivers the last warning before the Three-Day Chase." }
+      ]
+    },
+    "ribbons": {
+      "title": "TENSION THREADS",
+      "tracks": [
+        {
+          "id": "ahab", "label": "Ahab's Monomania", "sublabel": "Vengeance drive", "color": "#9c3224",
+          "weights": [2.2, 1.8, 2.6, 2.0, 1.5, 3.0, 2.8, 3.3, 3.5],
+          "note": "Ahab's obsession intensifies across the voyage, snapping against sanity at the Samuel Enderby and hardening past human pity at the Rachel and Delight."
+        },
+        {
+          "id": "whale", "label": "Moby Dick's Shadow", "sublabel": "Proximity & dread", "color": "#286d8a",
+          "weights": [0.9, 2.1, 2.5, 0.4, 0.4, 2.6, 0.8, 3.2, 3.6],
+          "note": "Absent from the comic/ignorant foils (Jungfrau, Rose-Bud, Bachelor) while surging violently across Town-Ho, Jeroboam, Enderby, Rachel, and Delight."
+        },
+        {
+          "id": "starbuck", "label": "Starbuck's Dissent", "sublabel": "Conscience & home", "color": "#2b7a57",
+          "weights": [1.4, 1.2, 1.8, 1.2, 1.0, 2.2, 2.5, 2.7, 2.0],
+          "note": "Chief mate Starbuck's moral horror peaks as the happy homeward Bachelor and grieving Rachel highlight Ahab's madness, culminating in 'The Symphony' (Ch. 132)."
+        },
+        {
+          "id": "ishmael", "label": "Ishmael's Grace", "sublabel": "Witness & comedy", "color": "#b57d18",
+          "weights": [1.8, 3.0, 2.2, 2.0, 2.6, 2.4, 1.6, 2.2, 1.8],
+          "note": "Ishmael's philosophical detachment, storytelling (Town-Ho), comedic irony (Rose-Bud), and humane sympathy prepare him to survive as lone witness rescued by the Rachel."
+        }
+      ],
+      "clasps": [
+        { "col": 5, "tracks": [0, 3], "kind": "sync", "position": "top", "label": "Sanity Foil (Ivory Crossed)", "color": "#286482", "note": "Aboard the Samuel Enderby (Ch. 100), Boomer offers the exact sane alternative to Ahab's monomania — Ahab rejects it and cracks his own ivory leg." },
+        { "col": 7, "tracks": [0, 2], "kind": "split", "label": "Mercy Refused", "color": "#9c3224", "note": "Refusing Captain Gardiner's plea aboard the Rachel (Ch. 128) severs Ahab's last bond with human kinship, appalling Starbuck." }
+      ],
+      "envelopes": [
+        {
+          "from": 6, "to": 8, "tracks": [0, 1],
+          "label": "EQUATORIAL DOOM ESCALATION (CH. 115–131)",
+          "color": "#7b3424",
+          "note": "Across the final three gams (Bachelor, Rachel, Delight), the voyage narrows from joyous denial through bereavement to open grave on the Line."
+        }
+      ],
+      "coda": { "col": 8, "track": 3, "label": "“Alone to tell thee”", "color": "#b57d18" }
+    },
+    "motifs": {
+      "title": "CIRCULATING RELICS",
+      "subtitle": "Four structural artefacts & prophecies linking the Pequod's nine gams to the final catastrophe",
+      "lanes": [
+        {
+          "id": "doubloon", "label": "Spanish Doubloon", "color": "#b57d18",
+          "note": "The gold Ecuadorian ounce nailed to the mainmast in Ch. 36 mirrors every observer's soul (Ch. 99) until Ahab claims it himself on Day 1.",
+          "stops": [
+            { "col": 0, "tag": "Oath sworn", "note": "Quarter-Deck doubloon gleams on the mainmast as Ahab hails the mute Albatross." },
+            { "col": 2, "tag": "Gabriel's curse", "note": "Gabriel's wrath on the Jeroboam mocks Ahab's gold-bought vengeance." },
+            { "col": 5, "tag": "Ch. 99 Mirror", "note": "Directly before the Samuel Enderby (Ch. 100), each mate reads his own fate in the doubloon's zodiac." },
+            { "col": 8, "tag": "Ahab sights", "note": "Hours after the Delight, Ahab himself sights Moby Dick first and claims his own gold coin." }
+          ]
+        },
+        {
+          "id": "prophecy", "label": "Omens & Prophecy", "color": "#6a3a7a",
+          "note": "From deserting fish and Gabriel's warnings to Fedallah's riddle of the two hearses, every prophecy turns literally true.",
+          "stops": [
+            { "col": 0, "tag": "Fish flee", "note": "Gurry-fish desert the Pequod's hull to follow the homeward Albatross." },
+            { "col": 2, "tag": "Gabriel warns", "note": "Shaker prophet Gabriel warns Ahab: 'Beware of the blasphemer's end!'" },
+            { "col": 6, "tag": "2 Hearses (Ch.117)", "note": "Between the Bachelor and Rachel, Fedallah prophesies two hearses and death only by hemp." },
+            { "col": 8, "tag": "Shroud splash", "note": "The Delight's shrouded sailor splashes the Pequod — prelude to the wooden hearse." }
+          ]
+        },
+        {
+          "id": "ivory", "label": "Ivory & Harpoon", "color": "#9c3224",
+          "note": "Ahab's whalebone leg and blood-baptized harpoon materialize his physical and spiritual war against Leviathan.",
+          "stops": [
+            { "col": 0, "tag": "Ivory tread", "note": "Ahab paces the quarter-deck on his sperm-whale bone leg." },
+            { "col": 5, "tag": "Leg broken", "note": "Splinters his ivory leg storming off the Samuel Enderby; orders a new bone leg from the carpenter." },
+            { "col": 6, "tag": "Blood-forged", "note": "In Ch. 113 ('The Forge'), Ahab tempers his lance in the three harpooneers' blood." },
+            { "col": 8, "tag": "Lance raised", "note": "Ahab shakes his blood-baptized lance at the weeping Delight." }
+          ]
+        },
+        {
+          "id": "coffin", "label": "Coffin & Mercy", "color": "#2b7a57",
+          "note": "Queequeg's tattooed coffin and the Rachel's maternal search weave the counter-thread of fellowship that saves Ishmael.",
+          "stops": [
+            { "col": 1, "tag": "Ishmael witness", "note": "Ishmael preserves the Town-Ho's moral tale for listeners in Lima." },
+            { "col": 5, "tag": "Fellowship", "note": "Boomer and Dr. Bunger model humane mirth and bodily survival." },
+            { "col": 7, "tag": "Lost son", "note": "Capt. Gardiner's Rachel keeps cruising for her lost children across the Line." },
+            { "col": 8, "tag": "Coffin buoy", "note": "Queequeg's caulked coffin (Ch. 126) hangs astern, ready to shoot up from the vortex." }
+          ]
+        }
+      ]
+    },
+    "substrip": {
+      "bridgeLabel": "ISHMAEL'S STRUCTURAL ANATOMY & THE THREE-DAY CHASE · 12 KEYSTONE CHAPTERS (CH. 32 – EPILOGUE)",
+      "label": "ANATOMY & CHASE",
+      "sublabel": "Cetology to Vortex",
+      "meta": "12 Stages · Ch. 32–End",
+      "accentColor": "#9c3224",
+      "summaryLines": [
+        "Balances Ishmael's",
+        "cetological essays",
+        "& 3-Day Catastrophe."
+      ],
+      "items": [
+        { "id": "md01", "index": "Ch.32", "meta": "Essay", "title": ["Cetology", "Taxonomy"], "sublabel": "Folio · Octavo", "track": "ishmael", "bookend": true, "badge": "SYSTEM", "note": "Ch. 32 ('Cetology'): Ishmael classifies whales as books (Folio, Octavo, Duodecimo), declaring any grand system must remain a deliberate draft." },
+        { "id": "md02", "index": "Ch.36", "meta": "Atlantic", "title": ["Quarter-", "Deck Oath"], "sublabel": "Gold Doubloon", "track": "ahab", "note": "Ch. 36 ('The Quarter-Deck'): Ahab nails the $16 Ecuadorian gold doubloon to the mainmast and binds the crew in fiery grog to hunt Moby Dick." },
+        { "id": "md03", "index": "Ch.42", "meta": "Essay", "title": ["Whiteness", "of Whale"], "sublabel": "Albino Abyss", "track": "whale", "note": "Ch. 42 ('The Whiteness of the Whale'): Ishmael probes why blank whiteness — the colorless all-color of atheism and the void — terrifies more than blood." },
+        { "id": "md04", "index": "Ch.72", "meta": "Indian", "title": ["Monkey-", "Rope Bond"], "sublabel": "Queequeg", "track": "ishmael", "note": "Ch. 72 ('The Monkey-Rope'): Tied waist-to-waist while Queequeg flenses in shark-filled waters, Ishmael learns his fate is wedded to another mortal's." },
+        { "id": "md05", "index": "Ch.93", "meta": "E. Indies", "title": ["Pip the", "Castaway"], "sublabel": "Immensity", "track": "starbuck", "note": "Ch. 93 ('The Castaway'): Left alone in the shoreless East Indies sea after leaping from Stubb's boat, Pip's wits drown into 'heaven's sense' of divine madness." },
+        { "id": "md06", "index": "Ch.96", "meta": "Night", "title": ["The", "Try-Works"], "sublabel": "Hellfire Deck", "track": "ahab", "note": "Ch. 96 ('The Try-Works'): Staring into the blazing whale-oil furnaces at midnight, Ishmael nods at the tiller and nearly capsizes the ship — 'Look not too long in the face of the fire.'" },
+        { "id": "md07", "index": "Ch.110", "meta": "Pacific", "title": ["Queequeg's", "Coffin"], "sublabel": "Tattoo Relic", "track": "ishmael", "note": "Ch. 110 & 126: Thinking himself dying, Queequeg carves his sacred cosmological tattoos onto a canoe-coffin, wills himself well, and lets it become the ship's caulked life-buoy." },
+        { "id": "md08", "index": "Ch.113", "meta": "Pacific", "title": ["The", "Forge"], "sublabel": "Blood Lance", "track": "ahab", "note": "Ch. 113 ('The Forge'): Perth welds razor-steel stubs into Ahab's private harpoon; Ahab tempers the barbs in the blood of Queequeg, Tashtego, and Daggoo: 'Ego non baptizo te in nomine patris...'" },
+        { "id": "md09", "index": "Ch.119", "meta": "Japan", "title": ["The", "Candles"], "sublabel": "St. Elmo Fire", "track": "ahab", "note": "Ch. 119 ('The Candles'): In a Japanese typhoon, St. Elmo's corpusants ignite all three masts; Ahab grasps the lightning chains, defies fire, and later smashes his quadrant." },
+        { "id": "md10", "index": "Ch.132", "meta": "Line", "title": ["The", "Symphony"], "sublabel": "Final Plea", "track": "starbuck", "note": "Ch. 132 ('The Symphony'): On a crystalline equatorial morning, Ahab drops a single tear into the Pacific as Starbuck begs him to turn home to Nantucket — and Ahab cannot." },
+        { "id": "md11", "index": "Ch.133–5", "meta": "3 Days", "title": ["Three-Day", "Chase"], "sublabel": "Pequod Sunk", "track": "whale", "center": true, "badge": "CLIMAX", "note": "Ch. 133–135: Day 1 Moby Dick bites Ahab's boat in two; Day 2 Fedallah vanishes in the lines; Day 3 Fedallah rises lashed to the whale, Moby Dick staves the Pequod's bow, and a flying hemp loop drags Ahab into the depths." },
+        { "id": "md12", "index": "Epil.", "meta": "Rescue", "title": ["Rachel", "Survivor"], "sublabel": "Coffin Buoy", "track": "ishmael", "bookend": true, "badge": "EPILOGUE", "note": "Epilogue ('And I only am escaped alone to tell thee'): Flung clear on Day 3, Ishmael floats atop Queequeg's risen coffin until the weeping Rachel picks up 'only another orphan'." }
+      ],
+      "threads": [
+        {
+          "id": "ahab-damnation",
+          "label": "Ahab's Damnation Arc · Quarter-Deck · Try-Works · Forge · Candles · 3-Day Chase",
+          "color": "#9c3224",
+          "items": [2, 6, 8, 9, 11],
+          "dashed": false,
+          "labelPos": "between-first",
+          "note": "The fiery sequence of vows, furnace visions, blood-forged steel, and typhoon defiance driving Ahab inevitably into the three-day wreck."
+        },
+        {
+          "id": "coffin-mercy",
+          "label": "Fellowship & Survival Thread · Monkey-Rope · Coffin · Symphony · Rachel Rescue",
+          "color": "#2b7a57",
+          "items": [4, 7, 10, 12],
+          "dashed": true,
+          "labelPos": "between-first",
+          "note": "Queequeg's lifelines and carved coffin counterbalance Ahab's fire, delivering Ishmael safely out of the closing vortex into the Rachel's boat."
+        }
+      ]
+    }
+  }
+}

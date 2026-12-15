@@ -148,7 +148,7 @@
       }
 
       // Pin at exact stop coordinate (skip duplicate solid pin for ring-anchored area badges)
-      if (b.card || c.timeline) {
+      if (b.card || c.timeline || c.diagram) {
         ctx.beginPath();
         if (b.card) {
           const { x, y, w, h } = b.card;
@@ -196,7 +196,7 @@
         }
       }
 
-      if ((b.chosen || isHover) && !b.isRingAnchored && !b.card && !c.timeline) {
+      if ((b.chosen || isHover) && !b.isRingAnchored && !b.card && !c.timeline && !c.diagram) {
         const ringColor = isHover ? "#e09c2b" : c.dark ? "#ffffff" : b.activeColor;
         ctx.beginPath();
         ctx.arc(b.x, b.y, unit * 10.5, 0, Math.PI * 2);

@@ -9,6 +9,14 @@ const AtlasLabels = ((base) => {
     return cachedSymbols;
   }
 
+  let cachedElevObjs = null;
+  function getElevObjs() {
+    if (cachedElevObjs) return cachedElevObjs;
+    if (typeof AtlasElevationObjects !== "undefined") cachedElevObjs = AtlasElevationObjects;
+    else if (typeof module !== "undefined") cachedElevObjs = require("./elevation-objects");
+    return cachedElevObjs;
+  }
+
   const NARROW_CHARS = new Set("ilI1|.,:;'!jtfr()[] /·`");
   const WIDE_CHARS = new Set("MWmw@#%&QGOD");
   function estimateTextWidth(str, fontSize, factor = 0.5, tracking = 0) {
@@ -205,6 +213,27 @@ const AtlasLabels = ((base) => {
     }
 
     const placedSettlements = [];
+    // Elevation architectural engraving obstacle grid so room labels lift cleanly above buildings/objects.
+    const elevObjects = c.elevation ? (opts.objects || opts.lines?._objects || null) : null;
+    const objGrid = elevObjects && elevObjects.length ? createBoxGrid() : null;
+    if (objGrid) {
+      const eo = getElevObjs();
+      const maxObjZ = Math.max(1.35, zoomRatio);
+      for (let i = 0; i < elevObjects.length; i++) {
+        const o = elevObjects[i];
+        if ((o.minZoom ?? 1) > maxObjZ || !o.at) continue;
+        const b = eo && typeof eo.objectBounds === "function" ? eo.objectBounds(o.kind) : [-26, -38, 26, 2];
+        const s = o.scale ?? 1;
+        const [ox, oy] = o.at;
+        const x0 = ox + (o.flip ? -b[2] : b[0]) * s;
+        const x1 = ox + (o.flip ? -b[0] : b[2]) * s;
+        const y0 = oy + b[1] * s;
+        const y1 = oy + b[3] * s;
+        objGrid.add([x0 + 1, y0 + 1, x1 - 1, y1 - 1]);
+      }
+    }
+    const bodies = c.star ? (opts.bodies || opts.lanes?._bodies || null) : null;
+
     // Lightweight terrain ink-density grid nudges labels off heavy mountain/tree clusters when open space is adjacent.
     let inkDensity = null;
     if (!c.modern && !c.star && !c.elevation && !survey && (opts.peaks?.length || opts.trees?.length)) {
@@ -248,35 +277,76 @@ const AtlasLabels = ((base) => {
         const [x, y, dx, dy, fort, minZoom, kind] = tuple;
         if (minZoom && minZoom > 1 && zoomRatio < minZoom) continue;
         if (x - 8 * scale < left || x + 8 * scale > right || y - 13 * scale < top || y + 13 * scale > bottom) continue;
+        const hostBody = bodies
+          ? bodies.find((b) => b.at && Math.hypot(b.at[0] - x, b.at[1] - y) <= Math.max(4, (b.r || 0) + 2))
+          : null;
         const tallIcon = !c.modern && !c.star && !c.elevation && !survey && (fort || kind === "capital" || kind === "fortress" || kind === "temple" || kind === "camp" || kind === "ruin");
-        const r = (fort || kind === "capital" ? 6.8 : 4.4) * scale;
-        const mBox = [x - r, y - (tallIcon ? 14.5 * scale : r), x + r, y + r];
+        const r = hostBody ? (hostBody.r + 2) * scale : (fort || kind === "capital" ? 6.8 : 4.4) * scale;
+        const mBox = hostBody
+          ? [hostBody.at[0] - r, hostBody.at[1] - r, hostBody.at[0] + r, hostBody.at[1] + r]
+          : [x - r, y - (tallIcon ? 14.5 * scale : r), x + r, y + r];
         markerGrid.add(mBox);
-        visibleEntries.push({ name, x, y, dx, dy, fort: !!fort, kind: kind || "", tallIcon, mBox });
+        visibleEntries.push({
+          name,
+          x,
+          y,
+          dx,
+          dy,
+          fort: !!fort,
+          kind: kind || "",
+          tallIcon,
+          mBox,
+          suppressMarker: Boolean(hostBody),
+          bodyR: hostBody ? hostBody.r : 0,
+        });
       }
       // Sort major strongholds & capitals ahead of minor settlements so capitals win clean placement.
       visibleEntries.sort((a, b) => ((b.kind === "capital" ? 2 : b.fort ? 1 : 0) - (a.kind === "capital" ? 2 : a.fort ? 1 : 0)));
 
       for (const item of visibleEntries) {
-        const { name, x, y, dx, dy, fort, kind, tallIcon, mBox } = item;
+        const { name, x, y, dx, dy, fort, kind, tallIcon, mBox, suppressMarker, bodyR } = item;
         const fontSize = (kind === "capital" ? 15.6 : fort ? 14.8 : 12.2) * c.font.placeScale;
-        const estW = estimateTextWidth(name, fontSize, fort || kind === "capital" ? 0.54 : 0.50);
+        const widthFactor = c.elevation
+          ? fort || kind === "capital"
+            ? 0.62
+            : 0.56
+          : fort || kind === "capital"
+            ? 0.54
+            : 0.5;
+        const estW = estimateTextWidth(name, fontSize, widthFactor);
         const estH = fontSize * 0.95;
 
         let chosen = null;
         if (c.layers.names) {
           const candidates = [[dx, dy]];
-          // Standard cardinal/diagonal fallback offsets if authored position collides or clips.
-          const fallbacks = [
-            [9, 4],
-            [-9, 4],
-            [0, tallIcon ? -17 : -9],
-            [0, 14],
-            [9, -7],
-            [-9, -7],
-            [9, 12],
-            [-9, 12],
-          ];
+          // Standard cardinal/diagonal fallback offsets (+ headroom lift options above architectural engravings on elevations).
+          const fallbacks = c.elevation
+            ? [
+                [10, -8],
+                [-10, -8],
+                [0, -13],
+                [12, 4],
+                [-12, 4],
+                [14, -16],
+                [-14, -16],
+                [0, -21],
+                [22, -6],
+                [-22, -6],
+                [0, -27],
+                [0, 14],
+                [14, 13],
+                [-14, 13],
+              ]
+            : [
+                [9, 4],
+                [-9, 4],
+                [0, tallIcon ? -17 : -9],
+                [0, 14],
+                [9, -7],
+                [-9, -7],
+                [9, 12],
+                [-9, 12],
+              ];
           for (const f of fallbacks) {
             if (Math.hypot(f[0] - dx, f[1] - dy) > 3) candidates.push(f);
           }
@@ -313,6 +383,7 @@ const AtlasLabels = ((base) => {
             score += labelGrid.overlapScore(lb, 220, 4, null);
             score += markerGrid.overlapScore(lb, 160, 3, mBox);
             score += titleGrid.overlapScore(lb, 85, 1.6, null);
+            if (objGrid) score += objGrid.overlapScore(lb, 90, 1.8, null);
             score += densityPenalty(lb);
             if (score < bestScore) {
               bestScore = score;
@@ -321,7 +392,11 @@ const AtlasLabels = ((base) => {
             if (ci === 0 && score === 0) break;
           }
           if (chosen && chosen.fits) {
-            labelGrid.add(chosen.lb);
+            labelGrid.add(
+              c.elevation
+                ? [chosen.lb[0] - 4, chosen.lb[1] - 1, chosen.lb[2] + 4, chosen.lb[3] + 1]
+                : chosen.lb,
+            );
           } else {
             chosen = null;
           }
@@ -333,6 +408,7 @@ const AtlasLabels = ((base) => {
           y,
           fort,
           kind,
+          ...(suppressMarker ? { suppressMarker: true, bodyR } : {}),
           label: chosen,
         });
       }
@@ -540,8 +616,8 @@ const AtlasLabels = ((base) => {
       content += text(t.display, t.x, t.y, st.fontSize, attrs);
     }
     if (!c.layers.markers && !c.layers.names) return content;
-    const haloW = c.elevation ? "4.8" : c.ink ? "3.8" : "3.1";
-    const haloOp = c.elevation ? (c.dark ? 0.94 : 0.96) : c.ink ? 0.98 : 0.86;
+    const haloW = c.elevation ? "3.6" : c.ink ? "3.8" : "3.1";
+    const haloOp = c.elevation ? (c.dark ? 0.9 : 0.92) : c.ink ? 0.98 : 0.86;
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="${haloW}" stroke-opacity="${haloOp}"`;
     for (const d of placed.details) {
       let mark = c.layers.markers ? detailMarker(c, d.x, d.y, d.kind) : "";
@@ -564,7 +640,7 @@ const AtlasLabels = ((base) => {
       }
     }
     for (const s of placed.settlements) {
-      let mark = c.layers.markers ? marker(c, s.x, s.y, s.fort, survey, s.kind) : "";
+      let mark = c.layers.markers && !s.suppressMarker ? marker(c, s.x, s.y, s.fort, survey, s.kind) : "";
       if (s.label) {
         mark += text(
           s.name,

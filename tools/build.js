@@ -30,6 +30,7 @@ const CANVAS_MODULES = [
   "elevation.js",
   "genealogy.js",
   "timeline.js",
+  "diagram.js",
   "labels.js",
   "journeys.js",
   "hit.js",
@@ -546,13 +547,14 @@ function renderThumbSVG(world) {
   const [vx, vy, vw, vh] = world.preview || [0, 0, 1400, 960];
   const chart = world.geography?.chart || "land";
   const styleList = world.styles ? Object.values(world.styles) : [];
-  const c = styleList[0] || {};
+  const preferDark = chart === "diagram" && Boolean(world.geography?.preferDark);
+  const c = (preferDark && world.styles?.relief) || styleList[0] || {};
   const pad = Math.max(vw, vh) * 0.08;
   const bx0 = vx - pad,
     by0 = vy - pad,
     bx1 = vx + vw + pad,
     by1 = vy + vh + pad;
-  const eps = Math.max(2.2, vw / 180);
+  const eps = Math.max(2.4, vw / 170);
   const fine = vw < 320;
   const r = (v) => (fine ? Math.round(v * 10) / 10 : Math.round(v));
   const pathFrom = (pts, closed) => {
@@ -561,88 +563,154 @@ function renderThumbSVG(world) {
     for (let i = 1; i < pts.length; i++) d += `L${r(pts[i][0])},${r(pts[i][1])}`;
     return closed ? d + "Z" : d;
   };
-  const sw = (k) => Math.round(Math.max(0.8, (vw / 360) * k) * 100) / 100;
+  // Smooth midpoint quadratic spline path (gives organic hand-drawn map curves at ~same byte size as polylines).
+  const smoothPath = (pts, closed) => {
+    const n = pts.length;
+    if (n < 3) return pathFrom(pts, closed);
+    if (closed) {
+      const mx0 = (pts[n - 1][0] + pts[0][0]) * 0.5;
+      const my0 = (pts[n - 1][1] + pts[0][1]) * 0.5;
+      let d = `M${r(mx0)},${r(my0)}`;
+      for (let i = 0; i < n; i++) {
+        const p = pts[i], q = pts[(i + 1) % n];
+        d += `Q${r(p[0])},${r(p[1])} ${r((p[0] + q[0]) * 0.5)},${r((p[1] + q[1]) * 0.5)}`;
+      }
+      return d + "Z";
+    }
+    let d = `M${r(pts[0][0])},${r(pts[0][1])}`;
+    for (let i = 1; i < n - 1; i++) {
+      const p = pts[i], q = pts[i + 1];
+      d += `Q${r(p[0])},${r(p[1])} ${r((p[0] + q[0]) * 0.5)},${r((p[1] + q[1]) * 0.5)}`;
+    }
+    return d + `L${r(pts[n - 1][0])},${r(pts[n - 1][1])}`;
+  };
+  const sw = (k) => Math.round(Math.max(0.75, (vw / 360) * k) * 100) / 100;
+  // Deterministic PRNG seeded by world.id for consistent mountain/star micro-variation.
+  let seed = 0x811c9dc5;
+  for (let i = 0; i < (world.id || "m").length; i++) seed = Math.imul(seed ^ world.id.charCodeAt(i), 0x01000193) >>> 0;
+  const rand = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
 
   let defs = "";
   let body = "";
 
   if (chart === "stars") {
-    const bg0 = c.paper || "#0e2234";
-    const bg1 = c.sky || "#071320";
+    const bg0 = c.paper || "#102338";
+    const bg1 = c.sky || "#050d18";
     const core = world.geography?.core || [vx + vw * 0.5, vy + vh * 0.5];
-    const hasStarBody = (world.geography?.bodies || []).some((b) => b.kind === "star");
+    const bodies = world.geography?.bodies || [];
+    const hasStarBody = bodies.some((b) => b.kind === "star");
     defs +=
-      `<radialGradient id="bg" cx="50%" cy="50%" r="72%"><stop offset="0%" stop-color="${esc(bg0)}"/><stop offset="100%" stop-color="${esc(bg1)}"/></radialGradient>` +
-      `<radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${esc(c.core || "#f7cf86")}" stop-opacity=".52"/><stop offset="55%" stop-color="${esc(c.cloud || "#6bb4bc")}" stop-opacity=".14"/><stop offset="100%" stop-color="${esc(bg1)}" stop-opacity="0"/></radialGradient>`;
+      `<radialGradient id="bg" cx="50%" cy="50%" r="76%"><stop offset="0%" stop-color="${esc(bg0)}"/><stop offset="65%" stop-color="${esc(bg1)}"/><stop offset="100%" stop-color="#030912"/></radialGradient>` +
+      `<radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff8e0" stop-opacity=".82"/><stop offset="32%" stop-color="${esc(c.core || "#f7cf86")}" stop-opacity=".46"/><stop offset="66%" stop-color="${esc(c.cloud || "#6bb4bc")}" stop-opacity=".12"/><stop offset="100%" stop-color="${esc(bg1)}" stop-opacity="0"/></radialGradient>`;
     body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="url(#bg)"/>`;
     if (!hasStarBody) {
-      const gr = Math.min(vw, vh) * 0.42;
+      const gr = Math.min(vw, vh) * 0.44;
       body += `<circle cx="${r(core[0])}" cy="${r(core[1])}" r="${r(gr)}" fill="url(#cg)"/>`;
     }
-    // Deterministic subtle starfield
-    let seed = 0x811c9dc5;
-    for (let i = 0; i < world.id.length; i++) seed = Math.imul(seed ^ world.id.charCodeAt(i), 0x01000193) >>> 0;
-    const rand = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
-    let dust = "";
-    for (let i = 0; i < 36; i++) {
+    // Two-tier astronomical starfield (faint dust + bright warm stars)
+    let dust = "", bright = "";
+    for (let i = 0; i < 48; i++) {
       const sx = vx + rand() * vw;
       const sy = vy + rand() * vh;
-      const sr = sw(0.35 + rand() * 0.55);
-      dust += `<circle cx="${r(sx)}" cy="${r(sy)}" r="${sr}"/>`;
+      const sr = sw(0.3 + rand() * 0.48);
+      if (i < 38) dust += `<circle cx="${r(sx)}" cy="${r(sy)}" r="${sr}"/>`;
+      else bright += `<circle cx="${r(sx)}" cy="${r(sy)}" r="${sw(0.6 + rand() * 0.55)}"/>`;
     }
-    body += `<g fill="${esc(c.dust || "#d2e6ff")}" opacity=".38">${dust}</g>`;
+    body +=
+      `<g fill="${esc(c.dust || "#d2e6ff")}" opacity=".34">${dust}</g>` +
+      `<g fill="${esc(c.core || "#fff0c8")}" opacity=".74">${bright}</g>`;
 
-    // Spiral arms
+    // Layered glowing spiral arms (defined once & reused via <use>)
     const arms = (world.geography?.arms || []).filter((a) => ptsInBox(a, bx0, by0, bx1, by1));
     if (arms.length) {
-      const ad = arms.map((a) => pathFrom(simplifyLine(a, eps * 1.4), false)).join("");
-      body += `<path d="${ad}" fill="none" stroke="${esc(c.cloud || "#6bb4bc")}" stroke-width="${r(vw * 0.045)}" stroke-linecap="round" opacity=".16"/>`;
+      const ad = arms.map((a) => smoothPath(simplifyLine(a, eps * 1.5), false)).join("");
+      defs += `<path id="am" d="${ad}"/>`;
+      body +=
+        `<use href="#am" fill="none" stroke="${esc(c.cloud || "#6bb4bc")}" stroke-width="${r(vw * 0.06)}" stroke-linecap="round" opacity=".11"/>` +
+        `<use href="#am" fill="none" stroke="${esc(c.cloud || "#8fd0dc")}" stroke-width="${r(vw * 0.022)}" stroke-linecap="round" opacity=".2"/>`;
     }
-    // Belts
+    // Asteroid / dust belts (translucent dust ring + scattered seeded micro-particles)
+    let beltDots = "";
     for (const b of world.geography?.belts || []) {
       const rm = (b.inner + b.outer) * 0.5;
-      const thick = Math.max(sw(2), b.outer - b.inner);
+      const asp = b.aspect ?? 1;
+      const thick = Math.max(sw(2.5), b.outer - b.inner);
+      const ang = ((b.angle || 0) * Math.PI) / 180;
+      const cosA = Math.cos(ang), sinA = Math.sin(ang);
       const tf = b.angle ? ` transform="rotate(${r(b.angle)} ${r(b.center[0])} ${r(b.center[1])})"` : "";
-      body += `<ellipse cx="${r(b.center[0])}" cy="${r(b.center[1])}" rx="${r(rm)}" ry="${r(rm * (b.aspect ?? 1))}" fill="none" stroke="${esc(c.dust || "#d2e6ff")}" stroke-width="${r(thick)}" stroke-dasharray="${sw(1.8)} ${sw(3.2)}" opacity=".22"${tf}/>`;
+      body +=
+        `<ellipse cx="${r(b.center[0])}" cy="${r(b.center[1])}" rx="${r(rm)}" ry="${r(rm * asp)}" fill="none" stroke="${esc(c.cloud || "#6bb4bc")}" stroke-width="${r(thick)}" opacity=".13"${tf}/>` +
+        `<ellipse cx="${r(b.center[0])}" cy="${r(b.center[1])}" rx="${r(rm)}" ry="${r(rm * asp)}" fill="none" stroke="${esc(c.dust || "#d2e6ff")}" stroke-width="${sw(0.65)}" stroke-dasharray="${sw(2.5)} ${sw(3.5)}" opacity=".28"${tf}/>`;
+      for (let i = 0; i < 34; i++) {
+        const theta = (i / 34) * Math.PI * 2 + (rand() - 0.5) * 0.16;
+        const rr = b.inner + rand() * Math.max(1, b.outer - b.inner);
+        const lx = Math.cos(theta) * rr;
+        const ly = Math.sin(theta) * rr * asp;
+        const px = b.center[0] + lx * cosA - ly * sinA;
+        const py = b.center[1] + lx * sinA + ly * cosA;
+        if (px < bx0 || px > bx1 || py < by0 || py > by1) continue;
+        beltDots += `<circle cx="${r(px)}" cy="${r(py)}" r="${sw(0.55 + rand() * 0.55)}"/>`;
+      }
     }
-    // Orbits
-    let orbMarkup = "";
+    if (beltDots) body += `<g fill="${esc(c.dust || "#d2e6ff")}" opacity=".56">${beltDots}</g>`;
+    // Orbits (distinguish planetary solid vs zone dashed vs moon dotted)
+    let orbSolid = "", orbDash = "";
     for (const o of (world.geography?.orbits || []).slice(0, 48)) {
       if ((o.minZoom ?? 1) > 2.2) continue;
       const tf = o.angle ? ` transform="rotate(${r(o.angle)} ${r(o.center[0])} ${r(o.center[1])})"` : "";
-      const dash = o.kind === "zone" ? ` stroke-dasharray="${sw(3)} ${sw(2.5)}"` : "";
-      orbMarkup += `<ellipse cx="${r(o.center[0])}" cy="${r(o.center[1])}" rx="${r(o.rx)}" ry="${r(o.ry)}"${dash}${tf}/>`;
+      const tag = `<ellipse cx="${r(o.center[0])}" cy="${r(o.center[1])}" rx="${r(o.rx)}" ry="${r(o.ry)}"${tf}/>`;
+      if (o.kind === "zone") orbDash += tag;
+      else orbSolid += tag;
     }
-    if (orbMarkup) {
-      body += `<g fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(0.75)}" opacity=".36">${orbMarkup}</g>`;
-    }
-    // Hyperlanes
+    if (orbSolid) body += `<g fill="none" stroke="${esc(c.dust || "#9ec8dc")}" stroke-width="${sw(0.7)}" opacity=".34">${orbSolid}</g>`;
+    if (orbDash) body += `<g fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(0.85)}" stroke-dasharray="${sw(4)} ${sw(3)}" opacity=".46">${orbDash}</g>`;
+    // Hyperlanes / transit corridors
     const lanes = (world.geography?.lanes || [])
       .filter((l) => ptsInBox(l.points, bx0, by0, bx1, by1))
       .slice(0, 64);
     if (lanes.length) {
-      const ld = lanes.map((l) => pathFrom(simplifyLine(l.points, eps * 1.2), false)).join("");
-      body += `<path d="${ld}" fill="none" stroke="${esc(c.water || "#8fd0dc")}" stroke-width="${sw(0.85)}" opacity=".36"/>`;
+      const ld = lanes.map((l) => smoothPath(simplifyLine(l.points, eps * 1.2), false)).join("");
+      body += `<path d="${ld}" fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(0.85)}" stroke-dasharray="${sw(3.2)} ${sw(2.2)}" opacity=".42"/>`;
     }
-    // Celestial bodies
-    for (const b of (world.geography?.bodies || []).slice(0, 32)) {
+    // Shaded celestial bodies (smooth solar corona, planet crescent terminator, gas bands & rings)
+    for (const b of bodies.slice(0, 32)) {
       const [bx, by] = b.at;
-      if (bx + b.r < bx0 || bx - b.r > bx1 || by + b.r < by0 || by - b.r > by1) continue;
+      const rad = Math.max(sw(2.2), b.r);
+      if (bx + rad * 3 < bx0 || bx - rad * 3 > bx1 || by + rad * 3 < by0 || by - rad * 3 > by1) continue;
       const fill = b.tint || (b.kind === "star" ? c.core || "#f7cf86" : c.water || "#8fd0dc");
       if (b.kind === "star") {
-        body += `<circle cx="${r(bx)}" cy="${r(by)}" r="${r(b.r * 2.2)}" fill="url(#cg)"/>`;
+        body += `<circle cx="${r(bx)}" cy="${r(by)}" r="${r(rad * 3.1)}" fill="url(#cg)"/>`;
       }
-      body += `<circle cx="${r(bx)}" cy="${r(by)}" r="${r(Math.max(sw(2), b.r))}" fill="${esc(fill)}" stroke="${esc(c.pen || "#f6e8c8")}" stroke-width="${sw(0.6)}" opacity=".92"/>`;
-      if (b.rings) {
-        const tf = b.rings.angle ? ` transform="rotate(${r(b.rings.angle)} ${r(bx)} ${r(by)})"` : "";
-        body += `<ellipse cx="${r(bx)}" cy="${r(by)}" rx="${r(b.rings.rx)}" ry="${r(b.rings.ry)}" fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(1.1)}" opacity=".72"${tf}/>`;
+      const ring = b.rings || (b.kind === "ringed" ? { rx: rad * 2.1, ry: rad * 0.6, angle: -18 } : null);
+      if (ring) {
+        const tf = ring.angle ? ` transform="rotate(${r(ring.angle)} ${r(bx)} ${r(by)})"` : "";
+        body += `<path d="M${r(bx - ring.rx)},${r(by)}A${r(ring.rx)},${r(ring.ry)} 0 0 0 ${r(bx + ring.rx)},${r(by)}" fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(1.2)}" opacity=".62"${tf}/>`;
+      }
+      body += `<circle cx="${r(bx)}" cy="${r(by)}" r="${r(rad)}" fill="${esc(fill)}" stroke="${esc(c.pen || "#f6e8c8")}" stroke-width="${sw(0.55)}" opacity=".95"/>`;
+      if (b.kind !== "star") {
+        // Crescent night-side terminator + sunlit specular highlight
+        body +=
+          `<path d="M${r(bx + rad * 0.18)},${r(by - rad * 0.98)}A${r(rad)},${r(rad)} 0 0 1 ${r(bx - rad * 0.82)},${r(by + rad * 0.57)}A${r(rad * 0.85)},${r(rad * 0.96)} 0 0 0 ${r(bx + rad * 0.18)},${r(by - rad * 0.98)}Z" fill="#040b14" opacity=".4"/>` +
+          `<circle cx="${r(bx - rad * 0.28)}" cy="${r(by - rad * 0.28)}" r="${r(rad * 0.26)}" fill="#fff" opacity=".24"/>`;
+      } else {
+        body += `<circle cx="${r(bx - rad * 0.2)}" cy="${r(by - rad * 0.2)}" r="${r(rad * 0.45)}" fill="#fffce8" opacity=".62"/>`;
+      }
+      if (ring) {
+        const tf = ring.angle ? ` transform="rotate(${r(ring.angle)} ${r(bx)} ${r(by)})"` : "";
+        body += `<path d="M${r(bx - ring.rx)},${r(by)}A${r(ring.rx)},${r(ring.ry)} 0 0 1 ${r(bx + ring.rx)},${r(by)}" fill="none" stroke="${esc(c.trim || "#e7c178")}" stroke-width="${sw(1.2)}" opacity=".78"${tf}/>`;
       }
     }
-    // Major settlements/systems
-    const stars = Object.values(world.places?.settlements || [])
-      .filter((s) => s[0] >= vx && s[0] <= vx + vw && s[1] >= vy && s[1] <= vy + vh);
+    // Major stations/systems not already represented by a rendered body sphere
+    const stars = Object.values(world.places?.settlements || []).filter(
+      (s) =>
+        s[0] >= vx &&
+        s[0] <= vx + vw &&
+        s[1] >= vy &&
+        s[1] <= vy + vh &&
+        !bodies.some((b) => Math.hypot(b.at[0] - s[0], b.at[1] - s[1]) <= b.r + 3),
+    );
     const majors = stars.filter((s) => s[4] === 1);
-    const picked = (majors.length ? majors : stars).slice(0, 36);
+    const picked = (majors.length ? majors : stars).slice(0, 32);
     if (picked.length) {
       const pts = picked.map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(s[4] === 1 ? 2.1 : 1.3)}"/>`).join("");
       body += `<g fill="${esc(c.core || "#f7cf86")}" opacity=".88">${pts}</g>`;
@@ -652,11 +720,14 @@ function renderThumbSVG(world) {
     const skyTop = c.skyTop || "#d2dfe2";
     const skyBot = c.skyBottom || "#f5e9cd";
     const ground = c.ground || "#d8c096";
-    defs += `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${esc(skyTop)}"/><stop offset="100%" stop-color="${esc(skyBot)}"/></linearGradient>`;
+    const groundBot = c.stoneShade || "#bfa277";
+    defs +=
+      `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${esc(skyTop)}"/><stop offset="100%" stop-color="${esc(skyBot)}"/></linearGradient>` +
+      `<linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${esc(ground)}"/><stop offset="100%" stop-color="${esc(groundBot)}"/></linearGradient>`;
     body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="url(#sky)"/>`;
     if (horizon < vy + vh) {
       const gy = Math.max(vy, horizon);
-      body += `<rect x="${r(vx)}" y="${r(gy)}" width="${r(vw)}" height="${r(vy + vh - gy)}" fill="${esc(ground)}"/>`;
+      body += `<rect x="${r(vx)}" y="${r(gy)}" width="${r(vw)}" height="${r(vy + vh - gy)}" fill="url(#grd)"/>`;
     }
     // Strata
     for (const s of (world.geography?.strata || []).slice(0, 32)) {
@@ -666,28 +737,46 @@ function renderThumbSVG(world) {
       const fill = s.tint || (s.kind === "cloud" ? c.cloud || "#fcf7ea" : s.kind === "subterranean" ? c.stoneShade || "#c2a57a" : c.paper || "#f6ead0");
       const op = s.tint ? 0.24 : s.kind === "cloud" ? 0.35 : 0.14;
       body += `<rect x="${r(sx)}" y="${r(s.top)}" width="${r(Math.max(1, sr - sx))}" height="${r(s.bottom - s.top)}" fill="${esc(fill)}" opacity="${op}"/>`;
-      body += `<line x1="${r(sx)}" y1="${r(s.top)}" x2="${r(sr)}" y2="${r(s.top)}" stroke="${esc(c.grid || "#9d8462")}" stroke-width="${sw(0.55)}" opacity=".35"/>`;
+      body += `<line x1="${r(sx)}" y1="${r(s.top)}" x2="${r(sr)}" y2="${r(s.top)}" stroke="${esc(c.grid || "#9d8462")}" stroke-width="${sw(0.5)}" stroke-dasharray="${sw(3)} ${sw(3)}" opacity=".36"/>`;
     }
-    // Background clouds
+    // Soft sculpted cloud silhouettes
     let bgClouds = "";
-    for (const cl of (world.geography?.clouds || []).slice(0, 24)) {
+    for (const cl of (world.geography?.clouds || []).slice(0, 20)) {
       if (cl[3]) continue;
       const [cx, cy, cs = 1] = cl;
       if (cx < bx0 || cx > bx1 || cy < by0 || cy > by1) continue;
-      bgClouds += `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(34 * cs)}" ry="${r(11 * cs)}"/>`;
+      bgClouds +=
+        `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(34 * cs)}" ry="${r(10 * cs)}"/>` +
+        `<ellipse cx="${r(cx - 10 * cs)}" cy="${r(cy - 6 * cs)}" rx="${r(16 * cs)}" ry="${r(8 * cs)}"/>` +
+        `<ellipse cx="${r(cx + 10 * cs)}" cy="${r(cy - 5 * cs)}" rx="${r(14 * cs)}" ry="${r(7 * cs)}"/>`;
     }
-    if (bgClouds) body += `<g fill="${esc(c.cloud || "#fcf7ea")}" opacity=".62">${bgClouds}</g>`;
-    // Architectural structures (preserve draw order!)
+    if (bgClouds) body += `<g fill="${esc(c.cloud || "#fcf7ea")}" opacity=".68">${bgClouds}</g>`;
+    // Architectural structures (preserve draw order & honor optional `curve` celestial arches!)
     const structFills = {
       foundation: c.stoneShade || "#c2a57a",
       masonry: c.stone || "#e6d2aa",
       cutaway: c.cutaway || "#f8f0dc",
       interior: c.interior || "#ece0c3",
-      roof: c.trim || "#7b4e24",
+      roof: c.trim || "#5e3814",
       metal: c.stoneShade || "#a69276",
-      water: c.water || "#2a5d72",
+      water: c.sea || "#8cb8bd",
       glass: c.skyTop || "#c7dfe3",
       scaffold: c.stoneShade || "#b9a17e",
+    };
+    const structPathCurved = (s) => {
+      const pts = s.curve ? s.points : simplifyPoly(s.points, eps * 0.85);
+      if (!s.curve) return pathFrom(pts, true);
+      let d = `M${r(pts[0][0])},${r(pts[0][1])}`;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          d += `Q${r((a[0] + b[0]) * 0.5)},${r((a[1] + b[1]) * 0.5 - 2 * s.curve)} ${r(b[0])},${r(b[1])}`;
+        } else {
+          d += `L${r(b[0])},${r(b[1])}`;
+        }
+      }
+      return d + "Z";
     };
     const minStructArea = vw * vh * 0.00004;
     const visStructs = (world.geography?.structures || []).filter(
@@ -697,209 +786,522 @@ function renderThumbSVG(world) {
     let structMarkup = "";
     for (let i = 0; i < visStructs.length; i += structStep) {
       const s = visStructs[i];
-      const simp = simplifyPoly(s.points, eps * 0.85);
       const fill = s.tint || structFills[s.kind] || c.stone || "#e6d2aa";
-      const op = s.kind === "water" ? ' opacity=".65"' : s.kind === "glass" ? ' opacity=".7"' : "";
-      structMarkup += `<path d="${pathFrom(simp, true)}" fill="${esc(fill)}"${op}/>`;
+      const op = s.kind === "water" ? ' opacity=".74"' : s.kind === "glass" ? ' opacity=".72"' : "";
+      structMarkup += `<path d="${structPathCurved(s)}" fill="${esc(fill)}"${op}/>`;
     }
     if (structMarkup) {
       body += `<g stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.8)}" stroke-linejoin="round">${structMarkup}</g>`;
     }
-    // Primary structural lines (decks, walls, shafts, cables, rails)
+    // Primary structural lines
     const visLines = (world.geography?.lines || [])
       .filter((l) => (l.minZoom ?? 1) <= 1.5 && ptsInBox(l.points, bx0, by0, bx1, by1))
       .slice(0, 80);
     if (visLines.length) {
       const ld = visLines.map((l) => pathFrom(simplifyLine(l.points, eps), false)).join("");
-      body += `<path d="${ld}" fill="none" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.75)}" opacity=".6"/>`;
+      body += `<path d="${ld}" fill="none" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.75)}" opacity=".62"/>`;
+    }
+    // Architectural tier silhouettes for grounded objects (domes, towers, palaces, rigs)
+    let objSil = "";
+    for (const o of (world.geography?.objects || []).slice(0, 48)) {
+      if ((o.minZoom ?? 1) > 1.5 || !o.at) continue;
+      const [ox, oy] = o.at;
+      if (ox < bx0 || ox > bx1 || oy < by0 || oy > by1) continue;
+      const s = (o.scale ?? 1) * 0.85;
+      if (o.kind === "cathedral" || o.kind === "lighthouse" || o.kind === "watchtower" || o.kind === "rig") {
+        objSil += `M${r(ox - 10 * s)},${r(oy)}V${r(oy - 24 * s)}L${r(ox)},${r(oy - 38 * s)}L${r(ox + 10 * s)},${r(oy - 24 * s)}V${r(oy)}Z`;
+      } else if (o.kind === "rotunda" || o.kind === "observatory" || o.kind === "bathhouse" || o.kind === "conservatory") {
+        objSil += `M${r(ox - 16 * s)},${r(oy)}V${r(oy - 14 * s)}Q${r(ox)},${r(oy - 34 * s)} ${r(ox + 16 * s)},${r(oy - 14 * s)}V${r(oy)}Z`;
+      } else {
+        objSil += `M${r(ox - 16 * s)},${r(oy)}V${r(oy - 18 * s)}L${r(ox)},${r(oy - 26 * s)}L${r(ox + 16 * s)},${r(oy - 18 * s)}V${r(oy)}Z`;
+      }
+    }
+    if (objSil) {
+      body += `<path d="${objSil}" fill="${esc(c.trim || "#5e3814")}" fill-opacity=".36" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.65)}"/>`;
+    }
+    // Vessels (dirigibles, ships, cutters, submersibles)
+    let vMarkup = "";
+    for (const v of (world.geography?.vessels || []).slice(0, 16)) {
+      const pt = Array.isArray(v) ? [v[0], v[1]] : v.at;
+      const sc = Array.isArray(v) ? (v[2] ?? 1) : (v.scale ?? 1);
+      if (!pt || pt[0] < bx0 || pt[0] > bx1 || pt[1] < by0 || pt[1] > by1) continue;
+      vMarkup += `<ellipse cx="${r(pt[0])}" cy="${r(pt[1])}" rx="${r(18 * sc)}" ry="${r(6.5 * sc)}"/>`;
+    }
+    if (vMarkup) {
+      body += `<g fill="${esc(c.paper || "#f6ead0")}" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.75)}">${vMarkup}</g>`;
     }
     // Horizon line
     if (horizon >= vy && horizon <= vy + vh) {
-      body += `<line x1="${r(vx)}" y1="${r(horizon)}" x2="${r(vx + vw)}" y2="${r(horizon)}" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(1.1)}" opacity=".55"/>`;
+      body += `<line x1="${r(vx)}" y1="${r(horizon)}" x2="${r(vx + vw)}" y2="${r(horizon)}" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(1.25)}" opacity=".68"/>`;
     }
   } else if (chart === "genealogy") {
     body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${esc(c.paper || "#f6ead0")}"/>`;
     for (let i = 0; i < (world.geography?.bands || []).length; i++) {
       const b = world.geography.bands[i];
-      body += `<rect x="${r(b.left)}" y="${r(b.top)}" width="${r(b.right - b.left)}" height="${r(b.bottom - b.top)}" rx="${sw(4)}" fill="${esc(b.tint || (i % 2 ? c.bandAlt : c.band) || "#ebd9b4")}" opacity=".35"/>`;
+      const bw = b.right - b.left, bh = b.bottom - b.top;
+      const col = b.tint || (i % 2 ? c.bandAlt : c.band) || "#ebd9b4";
+      body +=
+        `<rect x="${r(b.left)}" y="${r(b.top)}" width="${r(bw)}" height="${r(bh)}" rx="${sw(4)}" fill="${esc(col)}" opacity=".34" stroke="${esc(c.cardBorder || "#846846")}" stroke-width="${sw(0.55)}" stroke-opacity=".42"/>` +
+        `<rect x="${r(b.left)}" y="${r(b.top)}" width="${r(bw)}" height="${r(Math.min(20, bh * 0.14))}" rx="${sw(3)}" fill="${esc(col)}" opacity=".52"/>`;
     }
     const nodePos = new Map((world.geography?.nodes || []).map((n) => [n.id, n.at]));
     let ePath = "", loopPath = "";
     for (const u of world.geography?.unions || []) {
       for (const pid of u.partners) {
         const p = nodePos.get(pid);
-        if (p) ePath += `M${r(p[0])},${r(p[1])}L${r(u.at[0])},${r(u.at[1])}`;
+        if (p) ePath += `M${r(p[0])},${r(p[1])}V${r(u.at[1])}H${r(u.at[0])}`;
       }
       for (const cid of u.children || []) {
         const p = nodePos.get(cid);
-        if (p) ePath += `M${r(u.at[0])},${r(u.at[1])}L${r(p[0])},${r(p[1])}`;
+        if (p) {
+          const my = (u.at[1] + p[1]) * 0.5;
+          ePath += `M${r(u.at[0])},${r(u.at[1])}V${r(my)}H${r(p[0])}V${r(p[1])}`;
+        }
       }
     }
     for (const e of world.geography?.edges || []) {
       const a = nodePos.get(e.from), b = nodePos.get(e.to);
       if (!a || !b) continue;
-      const seg = `M${r(a[0])},${r(a[1])}L${r(b[0])},${r(b[1])}`;
-      if (e.kind === "time-loop" || e.kind === "bootstrap" || e.kind === "world-split") loopPath += seg;
-      else ePath += seg;
+      if (e.kind === "time-loop" || e.kind === "bootstrap" || e.kind === "world-split") {
+        const mx = (a[0] + b[0]) * 0.5, my = (a[1] + b[1]) * 0.5 - 32;
+        loopPath += `M${r(a[0])},${r(a[1])}Q${r(mx)},${r(my)} ${r(b[0])},${r(b[1])}`;
+      } else {
+        const my = (a[1] + b[1]) * 0.5;
+        ePath += `M${r(a[0])},${r(a[1])}V${r(my)}H${r(b[0])}V${r(b[1])}`;
+      }
     }
-    if (ePath) body += `<path d="${ePath}" fill="none" stroke="${esc(c.blood || c.pen || "#473322")}" stroke-width="${sw(1.1)}" opacity=".65"/>`;
-    if (loopPath) body += `<path d="${loopPath}" fill="none" stroke="${esc(c.loop || "#b52332")}" stroke-width="${sw(1.6)}" opacity=".88"/>`;
+    if (ePath) body += `<path d="${ePath}" fill="none" stroke="${esc(c.blood || c.pen || "#473322")}" stroke-width="${sw(1.1)}" opacity=".62"/>`;
+    if (loopPath) body += `<path d="${loopPath}" fill="none" stroke="${esc(c.loop || "#b52332")}" stroke-width="${sw(1.5)}" stroke-dasharray="${sw(3.5)} ${sw(2)}" opacity=".88"/>`;
     const houseCol = new Map((world.geography?.houses || []).map((h) => [h.id, h.color]));
+    const crx = sw(3), srx = sw(1.5);
+    let cardBase = "", cardStripes = "", cardLines = "";
     for (const n of (world.geography?.nodes || []).slice(0, 72)) {
       const nw = n.w ?? 96, nh = n.h ?? 26;
-      const col = (n.house && houseCol.get(n.house)) || c.trim || "#8a5a24";
-      body += `<rect x="${r(n.at[0] - nw / 2)}" y="${r(n.at[1] - nh / 2)}" width="${r(nw)}" height="${r(nh)}" rx="${sw(3)}" fill="${esc(c.card || "#fbf4e2")}" stroke="${esc(col)}" stroke-width="${sw(1.1)}"/>`;
+      const nx = n.at[0] - nw / 2, ny = n.at[1] - nh / 2;
+      const col = esc((n.house && houseCol.get(n.house)) || c.trim || "#5e3814");
+      cardBase += `<rect x="${r(nx)}" y="${r(ny)}" width="${r(nw)}" height="${r(nh)}" rx="${crx}" stroke="${col}"/>`;
+      cardStripes += `<rect x="${r(nx)}" y="${r(ny)}" width="${r(Math.max(4, nw * 0.06))}" height="${r(nh)}" rx="${srx}" fill="${col}"/>`;
+      cardLines += `M${r(nx + nw * 0.14)},${r(ny + nh * 0.42)}H${r(nx + nw * 0.78)}M${r(nx + nw * 0.14)},${r(ny + nh * 0.68)}H${r(nx + nw * 0.56)}`;
+    }
+    if (cardBase) {
+      body +=
+        `<g fill="${esc(c.card || "#fbf4e2")}" stroke-width="${sw(1.0)}">${cardBase}</g>` +
+        `<g opacity=".85">${cardStripes}</g>` +
+        `<path d="${cardLines}" fill="none" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(1.1)}" opacity=".32" stroke-linecap="round"/>`;
     }
   } else if (chart === "timeline") {
     body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${esc(c.paper || "#f6ead0")}"/>`;
     for (let i = 0; i < (world.geography?.eras || []).length; i++) {
       const era = world.geography.eras[i];
       const top = era.yTop ?? 86, bot = era.yBottom ?? 918;
-      body += `<rect x="${r(era.xLeft)}" y="${r(top)}" width="${r(era.xRight - era.xLeft)}" height="${r(bot - top)}" fill="${esc(era.tint || (i % 2 ? c.bandAlt : c.band) || "#eddcb9")}" opacity=".38"/>`;
+      const col = era.tint || (i % 2 ? c.bandAlt : c.band) || "#eddcb9";
+      body +=
+        `<rect x="${r(era.xLeft)}" y="${r(top)}" width="${r(era.xRight - era.xLeft)}" height="${r(bot - top)}" fill="${esc(col)}" opacity=".38"/>` +
+        `<rect x="${r(era.xLeft)}" y="${r(top)}" width="${r(era.xRight - era.xLeft)}" height="${r(Math.min(22, (bot - top) * 0.08))}" fill="${esc(col)}" opacity=".62"/>`;
     }
     for (const tr of world.geography?.tracks || []) {
       const xL = tr.xLeft ?? 24, xR = tr.xRight ?? 1376;
-      body += `<rect x="${r(xL)}" y="${r(tr.yTop)}" width="${r(xR - xL)}" height="${r(tr.yBottom - tr.yTop)}" rx="${sw(3)}" fill="${esc(tr.tint || c.track || "#fbf4e2")}" stroke="${esc(c.trackBorder || "#a0845c")}" stroke-width="${sw(0.75)}" opacity=".52"/>`;
+      body += `<rect x="${r(xL)}" y="${r(tr.yTop)}" width="${r(xR - xL)}" height="${r(tr.yBottom - tr.yTop)}" rx="${sw(3)}" fill="${esc(tr.tint || c.track || "#fbf4e2")}" stroke="${esc(c.trackBorder || "#a0845c")}" stroke-width="${sw(0.75)}" opacity=".55"/>`;
     }
+    // Timeline span bars
+    let spanMarkup = "";
+    for (const sp of (world.geography?.spans || []).slice(0, 36)) {
+      if (sp.xLeft == null || sp.xRight == null || sp.y == null) continue;
+      spanMarkup += `<rect x="${r(sp.xLeft)}" y="${r(sp.y - 5)}" width="${r(Math.max(6, sp.xRight - sp.xLeft))}" height="10" rx="4" fill="${esc(sp.tint || c.scenePill || "#e7d4ab")}" stroke="${esc(c.trim || "#5e3814")}" stroke-width="${sw(0.6)}" opacity=".72"/>`;
+    }
+    if (spanMarkup) body += spanMarkup;
     const ax = world.geography?.axis;
     if (ax) {
-      body += `<line x1="${r(ax.xLeft)}" y1="${r(ax.y)}" x2="${r(ax.xRight)}" y2="${r(ax.y)}" stroke="${esc(c.axis || c.pen || "#3b2919")}" stroke-width="${sw(2)}"/>`;
+      body += `<line x1="${r(ax.xLeft)}" y1="${r(ax.y)}" x2="${r(ax.xRight)}" y2="${r(ax.y)}" stroke="${esc(c.axis || c.pen || "#3b2919")}" stroke-width="${sw(2.0)}"/>`;
     }
     const evPos = new Map((world.geography?.events || []).map((ev) => [ev.id, ev.at]));
-    let lPath = "";
+    let lPath = "", loopPath = "";
     for (const l of world.geography?.links || []) {
       const a = evPos.get(l.from), b = evPos.get(l.to);
       if (!a || !b) continue;
       const mx = (a[0] + b[0]) / 2;
       const my = (a[1] + b[1]) / 2 + (b[0] < a[0] ? -55 : 35);
-      lPath += `M${r(a[0])},${r(a[1])}Q${r(mx)},${r(my)} ${r(b[0])},${r(b[1])}`;
+      const seg = `M${r(a[0])},${r(a[1])}Q${r(mx)},${r(my)} ${r(b[0])},${r(b[1])}`;
+      if (l.kind === "time-loop" || l.kind === "bootstrap" || l.kind === "retrograde") loopPath += seg;
+      else lPath += seg;
     }
-    if (lPath) body += `<path d="${lPath}" fill="none" stroke="${esc(c.jump || c.accent || "#185a9d")}" stroke-width="${sw(1.3)}" opacity=".75"/>`;
+    if (lPath) body += `<path d="${lPath}" fill="none" stroke="${esc(c.jump || c.accent || "#185a9d")}" stroke-width="${sw(1.3)}" opacity=".72"/>`;
+    if (loopPath) body += `<path d="${loopPath}" fill="none" stroke="${esc(c.loop || "#b52332")}" stroke-width="${sw(1.4)}" stroke-dasharray="${sw(3.5)} ${sw(2.2)}" opacity=".82"/>`;
+    let evDots = "", evHot = "";
     for (const ev of (world.geography?.events || []).slice(0, 64)) {
-      body += `<circle cx="${r(ev.at[0])}" cy="${r(ev.at[1])}" r="${sw(ev.major ? 4.2 : 2.8)}" fill="${esc(ev.kind === "apocalypse" || ev.kind === "paradox" ? c.loop || "#b52332" : c.pen || "#2d2014")}"/>`;
+      if (!ev.at) continue;
+      const tag = `<circle cx="${r(ev.at[0])}" cy="${r(ev.at[1])}" r="${sw(ev.major ? 4.4 : 2.9)}"/>`;
+      if (ev.kind === "apocalypse" || ev.kind === "paradox" || ev.kind === "catastrophe") evHot += tag;
+      else evDots += tag;
     }
-    // Vessels
-    let vMarkup = "";
-    for (const v of (world.geography?.vessels || []).slice(0, 16)) {
-      const pt = Array.isArray(v) ? [v[0], v[1]] : v.at;
-      const sc = Array.isArray(v) ? (v[2] ?? 1) : (v.scale ?? 1);
-      if (pt[0] < bx0 || pt[0] > bx1 || pt[1] < by0 || pt[1] > by1) continue;
-      vMarkup += `<ellipse cx="${r(pt[0])}" cy="${r(pt[1])}" rx="${r(14 * sc)}" ry="${r(6 * sc)}"/>`;
-    }
-    if (vMarkup) {
-      body += `<g fill="${esc(c.paper || "#f6ead0")}" stroke="${esc(c.pen || "#2d2014")}" stroke-width="${sw(0.7)}">${vMarkup}</g>`;
-    }
-    // Major landmarks
-    const pts = Object.values(world.places?.settlements || {})
-      .filter((s) => s[4] === 1 && s[0] >= vx && s[0] <= vx + vw && s[1] >= vy && s[1] <= vy + vh)
-      .slice(0, 20);
-    if (pts.length) {
-      body += `<g fill="${esc(c.accent || c.trim || "#8f4a22")}" stroke="${esc(c.paper || "#f6ead0")}" stroke-width="${sw(0.6)}">${pts
-        .map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(2.0)}"/>`)
-        .join("")}</g>`;
+    if (evDots) body += `<g fill="${esc(c.pen || "#2d2014")}" stroke="${esc(c.paper || "#f6ead0")}" stroke-width="${sw(0.8)}">${evDots}</g>`;
+    if (evHot) body += `<g fill="${esc(c.loop || "#b52332")}" stroke="${esc(c.paper || "#f6ead0")}" stroke-width="${sw(0.8)}">${evHot}</g>`;
+  } else if (chart === "diagram") {
+    const arch = world.geography?.archetype || "matrix";
+    const bg = c.paper || "#f6efe0";
+    const pan = c.panel || "#fbf6ea";
+    const pan2 = c.panelAlt || "#efe5cf";
+    const bdr = c.border || "#bda986";
+    const pen = c.pen || "#261b11";
+    const trim = c.trim || "#6b4319";
+    const a1 = c.accent || "#9c2f24";
+    const a2 = c.accent2 || "#1f5a7a";
+    const a3 = c.accent3 || "#2b6144";
+    const a4 = c.accent4 || "#6a3a7a";
+    const hi = c.highlight || "#c68924";
+    body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${esc(bg)}"/>`;
+    // Masthead bar silhouette
+    body += `<line x1="${r(vx + vw * 0.04)}" y1="${r(vy + vh * 0.14)}" x2="${r(vx + vw * 0.96)}" y2="${r(vy + vh * 0.14)}" stroke="${esc(bdr)}" stroke-width="${sw(0.9)}" opacity=".75"/>`;
+    body += `<rect x="${r(vx + vw * 0.04)}" y="${r(vy + vh * 0.05)}" width="${r(vw * 0.36)}" height="${r(vh * 0.035)}" rx="${sw(2)}" fill="${esc(pen)}" opacity=".7"/>`;
+    body += `<rect x="${r(vx + vw * 0.04)}" y="${r(vy + vh * 0.095)}" width="${r(vw * 0.24)}" height="${r(vh * 0.02)}" rx="${sw(1)}" fill="${esc(trim)}" opacity=".45"/>`;
+    if (arch === "matrix") {
+      const cols = 12, rows = 6;
+      const gx = vx + vw * 0.11, gy = vy + vh * 0.19, gw = vw * 0.85, gh = vh * 0.72;
+      const cw = gw / cols, rh = gh / rows;
+      const tints = [a1, a2, a3, a4, hi, trim];
+      for (let rr = 0; rr < rows; rr++) {
+        body += `<rect x="${r(vx + vw * 0.04)}" y="${r(gy + rr * rh + 2)}" width="${r(vw * 0.06)}" height="${r(rh - 4)}" rx="${sw(1.5)}" fill="${esc(pan2)}" stroke="${esc(bdr)}" stroke-width="${sw(0.5)}"/>`;
+        for (let cc = 0; cc < cols; cc++) {
+          const fill = (cc + rr) % 3 === 0 ? tints[(cc + rr) % tints.length] : pan;
+          const op = (cc + rr) % 3 === 0 ? ".28" : ".85";
+          body += `<rect x="${r(gx + cc * cw + 1.5)}" y="${r(gy + rr * rh + 1.5)}" width="${r(cw - 3)}" height="${r(rh - 3)}" rx="${sw(1.5)}" fill="${esc(fill)}" fill-opacity="${op}" stroke="${esc(bdr)}" stroke-width="${sw(0.45)}"/>`;
+        }
+      }
+    } else if (arch === "flow") {
+      const x0 = vx + vw * 0.06, x1 = vx + vw * 0.94, ym = vy + vh * 0.44;
+      body +=
+        `<path d="M${r(x0)},${r(ym - vh * 0.14)} C${r(vx + vw * 0.35)},${r(ym - vh * 0.12)} ${r(vx + vw * 0.65)},${r(ym - vh * 0.04)} ${r(x1)},${r(ym - vh * 0.015)} L${r(x1)},${r(ym + vh * 0.015)} C${r(vx + vw * 0.65)},${r(ym + vh * 0.04)} ${r(vx + vw * 0.35)},${r(ym + vh * 0.12)} ${r(x0)},${r(ym + vh * 0.14)} Z" fill="${esc(a1)}" fill-opacity=".35" stroke="${esc(a1)}" stroke-width="${sw(1.3)}"/>` +
+        `<path d="M${r(x0)},${r(vy + vh * 0.72)} L${r(vx + vw * 0.3)},${r(vy + vh * 0.78)} L${r(vx + vw * 0.62)},${r(vy + vh * 0.69)} L${r(x1)},${r(vy + vh * 0.82)}" fill="none" stroke="${esc(a2)}" stroke-width="${sw(1.5)}" stroke-dasharray="${sw(3)} ${sw(2)}"/>`;
+    } else if (arch === "cosmology") {
+      const cx = vx + vw * 0.34, cy = vy + vh * 0.56, mr = Math.min(vw, vh) * 0.34;
+      for (const f of [1, 0.74, 0.48, 0.24]) {
+        body += `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(mr * f)}" fill="${f === 0.24 ? esc(hi) : esc(pan)}" fill-opacity="${f === 0.24 ? ".35" : ".32"}" stroke="${esc(f === 1 ? trim : bdr)}" stroke-width="${sw(f === 1 ? 1.3 : 0.8)}"/>`;
+      }
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI) / 4;
+        body += `<line x1="${r(cx + Math.cos(ang) * mr * 0.24)}" y1="${r(cy + Math.sin(ang) * mr * 0.24)}" x2="${r(cx + Math.cos(ang) * mr)}" y2="${r(cy + Math.sin(ang) * mr)}" stroke="${esc(trim)}" stroke-width="${sw(0.7)}" opacity=".6"/>`;
+      }
+      const gx = vx + vw * 0.64, gy = vy + vh * 0.22, gw = vw * 0.31, gh = vh * 0.66;
+      for (let rr = 0; rr < 5; rr++) {
+        body += `<rect x="${r(gx)}" y="${r(gy + rr * (gh / 5))}" width="${r(gw)}" height="${r(gh / 5 - 4)}" rx="${sw(2)}" fill="${esc(pan2)}" stroke="${esc(bdr)}" stroke-width="${sw(0.6)}"/>`;
+      }
+    } else if (arch === "epistemic") {
+      const cx = vx + vw * 0.38, cy = vy + vh * 0.55;
+      const rings = [
+        [vw * 0.24, vh * 0.31, a2],
+        [vw * 0.17, vh * 0.22, a4],
+        [vw * 0.11, vh * 0.14, hi],
+        [vw * 0.05, vh * 0.065, a1],
+      ];
+      for (const [rx, ry, col] of rings) {
+        body += `<ellipse cx="${r(cx)}" cy="${r(cy)}" rx="${r(rx)}" ry="${r(ry)}" fill="${esc(col)}" fill-opacity=".16" stroke="${esc(col)}" stroke-width="${sw(1.1)}"/>`;
+      }
+      const lx = vx + vw * 0.67, lw = vw * 0.28;
+      for (let i = 0; i < 4; i++) {
+        body += `<rect x="${r(lx)}" y="${r(vy + vh * (0.21 + i * 0.17))}" width="${r(lw)}" height="${r(vh * 0.13)}" rx="${sw(2.5)}" fill="${esc(pan)}" stroke="${esc(bdr)}" stroke-width="${sw(0.7)}"/>`;
+      }
+    } else if (arch === "faction-board") {
+      const cx = vx + vw * 0.5, cy = vy + vh * 0.53;
+      const pts = [
+        [vx + vw * 0.2, vy + vh * 0.32, a1],
+        [vx + vw * 0.8, vy + vh * 0.32, a2],
+        [vx + vw * 0.22, vy + vh * 0.78, a3],
+        [vx + vw * 0.78, vy + vh * 0.78, a4],
+        [vx + vw * 0.5, vy + vh * 0.82, hi],
+      ];
+      for (const [px, py, col] of pts) {
+        body += `<line x1="${r(cx)}" y1="${r(cy)}" x2="${r(px)}" y2="${r(py)}" stroke="${esc(col)}" stroke-width="${sw(1.2)}" opacity=".65"/>`;
+        body += `<rect x="${r(px - vw * 0.09)}" y="${r(py - vh * 0.06)}" width="${r(vw * 0.18)}" height="${r(vh * 0.12)}" rx="${sw(2.5)}" fill="${esc(pan)}" stroke="${esc(col)}" stroke-width="${sw(1.0)}"/>`;
+      }
+      body += `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(Math.min(vw, vh) * 0.12)}" fill="${esc(pan2)}" stroke="${esc(a1)}" stroke-width="${sw(1.5)}"/>`;
+    } else if (arch === "phase-space") {
+      const gx = vx + vw * 0.1, gy = vy + vh * 0.2, gw = vw * 0.58, gh = vh * 0.66;
+      body +=
+        `<rect x="${r(gx)}" y="${r(gy)}" width="${r(gw)}" height="${r(gh)}" fill="${esc(pan)}" stroke="${esc(bdr)}" stroke-width="${sw(0.9)}"/>` +
+        `<line x1="${r(gx + gw * 0.5)}" y1="${r(gy)}" x2="${r(gx + gw * 0.5)}" y2="${r(gy + gh)}" stroke="${esc(bdr)}" stroke-width="${sw(0.8)}" stroke-dasharray="${sw(3)} ${sw(3)}"/>` +
+        `<line x1="${r(gx)}" y1="${r(gy + gh * 0.5)}" x2="${r(gx + gw)}" y2="${r(gy + gh * 0.5)}" stroke="${esc(bdr)}" stroke-width="${sw(0.8)}" stroke-dasharray="${sw(3)} ${sw(3)}"/>`;
+      const dots = [
+        [0.2, 0.25, a2], [0.78, 0.22, a1], [0.74, 0.76, hi], [0.28, 0.72, a3], [0.56, 0.44, a4],
+      ];
+      for (const [fx, fy, col] of dots) {
+        body += `<circle cx="${r(gx + gw * fx)}" cy="${r(gy + gh * fy)}" r="${sw(4.2)}" fill="${esc(col)}" stroke="${esc(bg)}" stroke-width="${sw(0.8)}"/>`;
+      }
+      body += `<rect x="${r(gx + gw + vw * 0.04)}" y="${r(gy)}" width="${r(vw * 0.23)}" height="${r(gh)}" rx="${sw(2.5)}" fill="${esc(pan2)}" stroke="${esc(bdr)}" stroke-width="${sw(0.75)}"/>`;
+    } else if (arch === "mandala") {
+      const cx = vx + vw * 0.45, cy = vy + vh * 0.55, mr = Math.min(vw, vh) * 0.35;
+      const cols = [a1, a2, a3, a4, hi];
+      for (let i = 0; i < 4; i++) {
+        body += `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(mr * (1 - i * 0.2))}" fill="none" stroke="${esc(cols[i % cols.length])}" stroke-width="${sw(1.6)}" opacity=".65"/>`;
+      }
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * Math.PI) / 6;
+        body += `<line x1="${r(cx + Math.cos(ang) * mr * 0.25)}" y1="${r(cy + Math.sin(ang) * mr * 0.25)}" x2="${r(cx + Math.cos(ang) * mr)}" y2="${r(cy + Math.sin(ang) * mr)}" stroke="${esc(bdr)}" stroke-width="${sw(0.6)}" opacity=".55"/>`;
+      }
+      body += `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(mr * 0.18)}" fill="${esc(pan2)}" stroke="${esc(trim)}" stroke-width="${sw(1.2)}"/>`;
+    } else {
+      // cast-hierarchy pyramid
+      const cx = vx + vw * 0.38, topY = vy + vh * 0.21, botY = vy + vh * 0.87;
+      const tiers = 7;
+      const th = (botY - topY) / tiers;
+      const cols = [hi, a2, a4, a3, trim, a1, pen];
+      for (let i = 0; i < tiers; i++) {
+        const f = 0.14 + (i / (tiers - 1)) * 0.48;
+        const tw = vw * f;
+        body += `<rect x="${r(cx - tw * 0.5)}" y="${r(topY + i * th + 1.5)}" width="${r(tw)}" height="${r(th - 3)}" rx="${sw(2)}" fill="${esc(cols[i % cols.length])}" fill-opacity=".28" stroke="${esc(cols[i % cols.length])}" stroke-width="${sw(0.9)}"/>`;
+      }
+      body += `<rect x="${r(vx + vw * 0.71)}" y="${r(topY)}" width="${r(vw * 0.24)}" height="${r(botY - topY)}" rx="${sw(2.5)}" fill="${esc(pan2)}" stroke="${esc(bdr)}" stroke-width="${sw(0.75)}"/>`;
     }
   } else {
-    // land & urban survey
+    // Land & Urban Survey — refined storybook / ordnance survey cartographic thumbnail
     const land = world.land || {};
     const survey = Boolean(world.geography?.survey);
     const hasCoast = (land.coast || []).length > 0;
-    const oc0 = c.oceanCenter || c.sea || "#9ec0bf";
+    const oc0 = c.oceanCenter || c.sea || "#c4d7ce";
     const oc1 = c.oceanEdge || c.sea || "#7fa6a8";
-    const lc0 = c.landCenter || c.paper || "#f7e9c4";
-    const lc1 = c.landEdge || c.paper || "#dec18c";
+    const lc0 = c.landCenter || c.paper || "#fbf0cc";
+    const lc1 = c.landMiddle || "#ecd7a6";
+    const lc2 = c.landEdge || c.paper || "#dac08d";
+    const patStep = Math.max(8, r(vw / 38));
     defs +=
-      `<radialGradient id="sea" cx="50%" cy="46%" r="70%"><stop offset="0%" stop-color="${esc(oc0)}"/><stop offset="100%" stop-color="${esc(oc1)}"/></radialGradient>` +
-      `<linearGradient id="lnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${esc(lc0)}"/><stop offset="100%" stop-color="${esc(lc1)}"/></linearGradient>`;
+      `<radialGradient id="sea" cx="48%" cy="45%" r="74%"><stop offset="0%" stop-color="${esc(oc0)}"/><stop offset="100%" stop-color="${esc(oc1)}"/></radialGradient>` +
+      `<radialGradient id="lnd" cx="50%" cy="48%" r="68%"><stop offset="0%" stop-color="${esc(lc0)}"/><stop offset="72%" stop-color="${esc(lc1)}"/><stop offset="100%" stop-color="${esc(lc2)}"/></radialGradient>` +
+      `<radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="65%" stop-color="${esc(c.fade || "#6a4726")}" stop-opacity="0"/><stop offset="100%" stop-color="${esc(c.fade || "#6a4726")}" stop-opacity=".22"/></radialGradient>`;
+    if ((land.forests || []).length) {
+      defs +=
+        `<pattern id="fp" width="${patStep}" height="${r(patStep * 0.85)}" patternUnits="userSpaceOnUse">` +
+        `<ellipse cx="${r(patStep * 0.24)}" cy="${r(patStep * 0.30)}" rx="${r(patStep * 0.20)}" ry="${r(patStep * 0.14)}" fill="${esc(c.green || "#21402a")}" opacity=".09"/>` +
+        `<ellipse cx="${r(patStep * 0.74)}" cy="${r(patStep * 0.62)}" rx="${r(patStep * 0.22)}" ry="${r(patStep * 0.15)}" fill="${esc(c.green || "#21402a")}" opacity=".08"/>` +
+        `<ellipse cx="${r(patStep * 0.50)}" cy="${r(patStep * 0.16)}" rx="${r(patStep * 0.15)}" ry="${r(patStep * 0.11)}" fill="${esc(c.forest || "#6d8c52")}" opacity=".10"/></pattern>`;
+    }
+    if (survey && (land.blocks || []).length) {
+      const bStep = Math.max(5, r(vw / 56));
+      defs += `<pattern id="bh" width="${bStep}" height="${bStep}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 ${r(bStep / 2)}H${bStep}" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.42)}" opacity=".22"/></pattern>`;
+    }
 
     body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="${hasCoast ? "url(#sea)" : "url(#lnd)"}"/>`;
 
     let coastPath = "";
     if (hasCoast) {
-      const visCoasts = land.coast.filter((p) => ptsInBox(p, bx0, by0, bx1, by1));
-      coastPath = visCoasts.map((p) => pathFrom(simplifyPoly(p, eps), true)).join("");
+      let visCoasts = land.coast.filter((p) => ptsInBox(p, bx0, by0, bx1, by1));
+      const minIsletArea = vw * vh * 0.0001;
+      if (visCoasts.length > 24) {
+        visCoasts = visCoasts
+          .map((p) => ({ p, area: polyArea(p) }))
+          .filter((x) => x.area >= minIsletArea)
+          .sort((a, b) => b.area - a.area)
+          .slice(0, 72)
+          .map((x) => x.p);
+      }
+      const buildCoast = (tol, useSmooth) =>
+        visCoasts
+          .map((p) => (useSmooth ? smoothPath(simplifyPoly(p, tol), true) : pathFrom(simplifyPoly(p, tol), true)))
+          .join("");
+      coastPath = buildCoast(eps, !survey);
+      if (coastPath.length > 5600) coastPath = buildCoast(eps * 1.5, !survey);
+      if (coastPath.length > 5600) coastPath = buildCoast(eps * 2.2, !survey);
+      if (coastPath.length > 5600) coastPath = buildCoast(eps * 3.0, false);
       if (coastPath) {
-        defs += `<clipPath id="cl"><path d="${coastPath}"/></clipPath>`;
-        body += `<path d="${coastPath}" fill="none" stroke="${esc(c.shore || c.foam || "#fff6da")}" stroke-width="${sw(4.5)}" stroke-linejoin="round" opacity=".45"/>`;
-        body += `<path d="${coastPath}" fill="url(#lnd)"/>`;
+        defs += `<path id="c" d="${coastPath}"/><clipPath id="cl"><use href="#c"/></clipPath>`;
+        // Layered coastal bathymetry glow & water contour ring (reusing single #c path!)
+        body +=
+          `<use href="#c" fill="none" stroke="${esc(c.shore || c.foam || "#fff6da")}" stroke-width="${sw(11)}" stroke-linejoin="round" opacity=".2"/>` +
+          `<use href="#c" fill="none" stroke="${esc(c.shore || c.foam || "#fff6da")}" stroke-width="${sw(5.2)}" stroke-linejoin="round" opacity=".38"/>` +
+          `<use href="#c" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(3.6)}" stroke-linejoin="round" opacity=".16"/>` +
+          `<use href="#c" fill="url(#lnd)"/>`;
       }
     }
 
     let inland = "";
-    // Biomes: deserts, marshes, forests
-    const deserts = (land.deserts || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 32);
-    if (deserts.length) {
-      inland += `<path d="${deserts.map((p) => pathFrom(simplifyPoly(p, eps * 1.4), true)).join("")}" fill="#d8b982" opacity=".46"/>`;
-    }
-    const marshes = (land.marshes || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 32);
-    if (marshes.length) {
-      inland += `<path d="${marshes.map((p) => pathFrom(simplifyPoly(p, eps * 1.4), true)).join("")}" fill="#859f87" opacity=".42"/>`;
-    }
-    const forests = (land.forests || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 48);
-    if (forests.length) {
-      inland += `<path d="${forests.map((p) => pathFrom(simplifyPoly(p, eps * 1.5), true)).join("")}" fill="${esc(c.forest || c.green || "#8d9c63")}" opacity="${survey ? ".36" : ".44"}"/>`;
+    if (hasCoast && coastPath && !survey) {
+      // Soft interior parchment coastal wash
+      inland += `<use href="#c" fill="none" stroke="${esc(c.wash || "#b28446")}" stroke-width="${sw(7.5)}" stroke-linejoin="round" opacity=".18"/>`;
     }
 
-    // Urban survey city blocks
+    // Biomes: deserts, marshes, lush layered forests (define once & reuse via <use>!)
+    const deserts = (land.deserts || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 24);
+    if (deserts.length) {
+      const dd = deserts.map((p) => pathFrom(simplifyPoly(p, eps * 1.5), true)).join("");
+      defs += `<path id="dd" d="${dd}"/>`;
+      inland +=
+        `<use href="#dd" fill="#dfb87a" opacity=".36"/>` +
+        `<use href="#dd" fill="none" stroke="#dfb87a" stroke-width="${sw(6)}" stroke-linejoin="round" opacity=".18"/>`;
+    }
+    const marshes = (land.marshes || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 24);
+    if (marshes.length) {
+      const md = marshes.map((p) => pathFrom(simplifyPoly(p, eps * 1.5), true)).join("");
+      inland += `<path d="${md}" fill="#7f9c7f" opacity=".36"/>`;
+    }
+    const forests = (land.forests || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 40);
+    if (forests.length) {
+      let fd = forests.map((p) => (survey ? pathFrom(simplifyPoly(p, eps * 1.4), true) : smoothPath(simplifyPoly(p, eps * 1.5), true))).join("");
+      if (fd.length > 2600) fd = forests.map((p) => pathFrom(simplifyPoly(p, eps * 2.2), true)).join("");
+      defs += `<path id="fd" d="${fd}"/>`;
+      inland +=
+        `<use href="#fd" fill="${esc(c.forest || c.green || "#8d9c63")}" opacity="${survey ? ".36" : ".44"}"/>` +
+        `<use href="#fd" fill="url(#fp)"/>` +
+        `<use href="#fd" fill="none" stroke="${esc(survey ? c.green || "#21402a" : c.forest || "#8d9c63")}" stroke-width="${sw(survey ? 0.85 : 4.2)}" stroke-linejoin="round" opacity="${survey ? ".55" : ".22"}"/>`;
+    }
+
+    // Urban survey city blocks (differentiated hatched districts & darker framed civic footprints!)
     if ((land.blocks || []).length) {
       const visBlocks = land.blocks
-        .filter((b) => (b.minZoom ?? 1) <= 2.2 && ptsInBox(b.points, bx0, by0, bx1, by1))
-        .map((b) => ({ pts: b.points, area: polyArea(b.points) }))
+        .filter((b) => (b.minZoom ?? 1) <= 2.4 && ptsInBox(b.points, bx0, by0, bx1, by1))
+        .map((b) => ({ pts: b.points, kind: b.kind || "district", area: polyArea(b.points) }))
         .sort((a, b) => b.area - a.area)
-        .slice(0, 84);
-      if (visBlocks.length) {
-        const bd = visBlocks.map((b) => pathFrom(simplifyPoly(b.pts, eps * 0.8), true)).join("");
-        inland += `<path d="${bd}" fill="${esc(c.landEdge || c.trim || "#dec18c")}" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.45)}" opacity=".42"/>`;
+        .slice(0, 72);
+      const distD = visBlocks.filter((b) => b.kind !== "civic").map((b) => pathFrom(simplifyPoly(b.pts, eps * 0.9), true)).join("");
+      const civicD = visBlocks.filter((b) => b.kind === "civic").map((b) => pathFrom(simplifyPoly(b.pts, eps * 0.9), true)).join("");
+      if (distD) {
+        if (survey) {
+          defs += `<path id="bd" d="${distD}"/>`;
+          inland +=
+            `<use href="#bd" fill="${esc(c.wash || c.landEdge || "#dec18c")}" fill-opacity=".3" stroke="${esc(c.trim || "#5e3814")}" stroke-width="${sw(0.55)}" stroke-opacity=".5"/>` +
+            `<use href="#bd" fill="url(#bh)"/>`;
+        } else {
+          inland += `<path d="${distD}" fill="${esc(c.wash || c.landEdge || "#dec18c")}" fill-opacity=".3" stroke="${esc(c.trim || "#5e3814")}" stroke-width="${sw(0.55)}" stroke-opacity=".5"/>`;
+        }
+      }
+      if (civicD) {
+        inland += `<path d="${civicD}" fill="${esc(c.shadow || c.trim || "#a9815d")}" fill-opacity=".52" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.75)}" stroke-opacity=".75"/>`;
       }
     }
 
-    // Lakes
-    const lakes = (land.lakes || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 48);
-    if (lakes.length) {
-      inland += `<path d="${lakes.map((p) => pathFrom(simplifyPoly(p, eps), true)).join("")}" fill="${esc(oc0)}" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(0.75)}"/>`;
+    // Primary roads / cased urban avenues / streets / rails / canals / walls
+    const visRoads = (land.roads || []).filter(
+      (rd) => (rd.minZoom ?? 1) <= (survey ? 2.2 : 1.5) && rd.kind !== "sealane" && ptsInBox(rd.points, bx0, by0, bx1, by1),
+    );
+    if (visRoads.length) {
+      const avD = visRoads.filter((rd) => rd.kind === "avenue").slice(0, 28).map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
+      const stD = visRoads.filter((rd) => rd.kind === "street").slice(0, 48).map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
+      const cnD = visRoads.filter((rd) => rd.kind === "canal").slice(0, 16).map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
+      const rlD = visRoads.filter((rd) => rd.kind === "rail" || rd.kind === "tram").slice(0, 20).map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
+      const wlD = visRoads.filter((rd) => rd.kind === "wall").slice(0, 16).map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
+      const otD = visRoads
+        .filter((rd) => !["avenue", "street", "canal", "rail", "tram", "wall", "lane"].includes(rd.kind))
+        .slice(0, 40)
+        .map((rd) => pathFrom(simplifyLine(rd.points, eps * 1.2), false))
+        .join("");
+      if (cnD) inland += `<path d="${cnD}" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(1.8)}" opacity=".75"/>`;
+      if (avD) {
+        defs += `<path id="ad" d="${avD}"/>`;
+        inland +=
+          `<use href="#ad" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.9)}" opacity=".6"/>` +
+          `<use href="#ad" fill="none" stroke="${esc(c.paper || "#f7e9c4")}" stroke-width="${sw(0.95)}" opacity=".92"/>`;
+      }
+      if (stD) inland += `<path d="${stD}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.7)}" opacity=".38"/>`;
+      if (rlD) inland += `<path d="${rlD}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.95)}" stroke-dasharray="${sw(2.4)} ${sw(2.0)}" opacity=".62"/>`;
+      if (wlD) inland += `<path d="${wlD}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.5)}" stroke-dasharray="${sw(1.4)} ${sw(2.2)}" opacity=".78"/>`;
+      if (otD) inland += `<path d="${otD}" fill="none" stroke="${esc(c.trim || "#5e3814")}" stroke-width="${sw(0.85)}" stroke-dasharray="${sw(3.5)} ${sw(2.2)}" opacity=".46"/>`;
     }
 
-    // Rivers
-    const rivers = (land.rivers || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 80);
+    // Smooth curved rivers with subtle paper halo (defined once & reused via <use>)
+    const rivers = (land.rivers || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 64);
     if (rivers.length) {
-      const rd = rivers.map((p) => pathFrom(simplifyLine(p, eps * 1.1), false)).join("");
-      inland += `<path d="${rd}" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(1.15)}" stroke-linecap="round" opacity=".76"/>`;
-    }
-
-    // Primary roads / urban streets / walls
-    const roads = (land.roads || [])
-      .filter((rd) => (rd.minZoom ?? 1) <= (survey ? 1.85 : 1.5) && rd.kind !== "sealane" && ptsInBox(rd.points, bx0, by0, bx1, by1))
-      .slice(0, 84);
-    if (roads.length) {
-      const rdPath = roads.map((rd) => pathFrom(simplifyLine(rd.points, eps), false)).join("");
-      inland += `<path d="${rdPath}" fill="none" stroke="${esc(c.trim || c.pen || "#74471c")}" stroke-width="${sw(survey ? 0.85 : 0.75)}" opacity="${survey ? ".52" : ".38"}"/>`;
-    }
-
-    // Mountain ridges & hills
-    const ridges = (land.ridges || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 72);
-    if (ridges.length) {
-      const md = ridges.map((p) => pathFrom(simplifyLine(p, eps * 1.2), false)).join("");
+      let rd = rivers.map((p) => (survey ? pathFrom(simplifyLine(p, eps * 1.1), false) : smoothPath(simplifyLine(p, eps * 1.3), false))).join("");
+      if (rd.length > 2200) rd = rivers.map((p) => pathFrom(simplifyLine(p, eps * 1.8), false)).join("");
+      defs += `<path id="rd" d="${rd}"/>`;
       inland +=
-        `<path d="${md}" fill="none" stroke="${esc(c.shadow || "#a9815d")}" stroke-width="${sw(4.2)}" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>` +
-        `<path d="${md}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.1)}" stroke-linecap="round" opacity=".56"/>`;
+        `<use href="#rd" fill="none" stroke="${esc(c.paper || "#f7e9c4")}" stroke-width="${sw(2.1)}" stroke-linecap="round" opacity=".48"/>` +
+        `<use href="#rd" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(1.2)}" stroke-linecap="round" opacity=".82"/>`;
     }
-    const hills = (land.hills || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 48);
-    if (hills.length) {
-      const hd = hills.map((p) => pathFrom(simplifyLine(p, eps * 1.3), false)).join("");
-      inland += `<path d="${hd}" fill="none" stroke="${esc(c.shadow || "#a9815d")}" stroke-width="${sw(2.6)}" stroke-linecap="round" opacity=".32"/>`;
+
+    // Smooth organic lakes with shoreline highlight (defined once & reused via <use>)
+    const lakes = (land.lakes || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 36);
+    if (lakes.length) {
+      const ld = lakes.map((p) => pathFrom(simplifyPoly(p, eps * 1.2), true)).join("");
+      defs += `<path id="ld" d="${ld}"/>`;
+      inland +=
+        `<use href="#ld" fill="${esc(oc0)}" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(0.85)}"/>` +
+        `<use href="#ld" fill="none" stroke="${esc(c.shore || "#fff6da")}" stroke-width="${sw(2.2)}" opacity=".34"/>`;
+    }
+
+    // Soft rolling hills (miniature curved domes batched into 1 path!)
+    const hills = (land.hills || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 32);
+    if (hills.length && !survey) {
+      const hStep = Math.max(18, vw * 0.048);
+      const hW = Math.max(7, vw * 0.017);
+      const hH = hW * 0.52;
+      let hillD = "";
+      let hCnt = 0;
+      for (const hline of hills) {
+        if (hCnt >= 36) break;
+        const pts = simplifyLine(hline, eps * 1.5);
+        for (let i = 1; i < pts.length && hCnt < 36; i++) {
+          const a = pts[i - 1], b = pts[i];
+          const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const n = Math.max(1, Math.floor(len / hStep));
+          for (let k = 0; k < n && hCnt < 36; k++) {
+            const t = (k + 0.5) / n;
+            const hx = a[0] + (b[0] - a[0]) * t;
+            const hy = a[1] + (b[1] - a[1]) * t;
+            if (hx < bx0 || hx > bx1 || hy < by0 || hy > by1) continue;
+            hillD += `M${r(hx - hW)},${r(hy)}Q${r(hx)},${r(hy - hH * 2)} ${r(hx + hW)},${r(hy)}`;
+            hCnt++;
+          }
+        }
+      }
+      if (hillD) {
+        inland += `<path d="${hillD}" fill="${esc(c.shadow || "#a9815d")}" fill-opacity=".24" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.6)}" stroke-opacity=".46" stroke-linecap="round"/>`;
+      }
+    }
+
+    // Stylized two-tone shaded copperplate mountain peak chains (compact open-base silhouette + east shade!)
+    const ridges = (land.ridges || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 64);
+    if (ridges.length) {
+      if (survey) {
+        const md = ridges.map((p) => pathFrom(simplifyLine(p, eps * 1.3), false)).join("");
+        inland += `<path d="${md}" fill="none" stroke="${esc(c.shadow || "#a9815d")}" stroke-width="${sw(3.2)}" stroke-linecap="round" opacity=".32"/>`;
+      } else {
+        const pStep = Math.max(15, vw * 0.036);
+        const baseW = Math.max(7, vw * 0.018);
+        const baseH = baseW * 1.18;
+        const peaks = [];
+        for (const ridge of ridges) {
+          if (peaks.length >= 60) break;
+          const pts = simplifyLine(ridge, eps * 1.3);
+          for (let i = 1; i < pts.length && peaks.length < 60; i++) {
+            const a = pts[i - 1], b = pts[i];
+            const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const n = Math.max(1, Math.round(len / pStep));
+            for (let k = 0; k < n && peaks.length < 60; k++) {
+              const t = (k + 0.35 + rand() * 0.3) / n;
+              const px = a[0] + (b[0] - a[0]) * t + (rand() - 0.5) * baseW * 0.45;
+              const py = a[1] + (b[1] - a[1]) * t + (rand() - 0.5) * baseW * 0.35;
+              if (px < bx0 || px > bx1 || py < by0 || py > by1) continue;
+              const sc = 0.78 + rand() * 0.48;
+              peaks.push([px, py, baseW * sc, baseH * sc]);
+            }
+          }
+        }
+        peaks.sort((a, b) => a[1] - b[1]);
+        let mLit = "", mShade = "";
+        for (const [px, py, pw, ph] of peaks) {
+          const xL = r(px - pw), xR = r(px + pw), xC = r(px);
+          const yB = r(py + ph * 0.12), yT = r(py - ph);
+          // Open bottom edge fills triangle while stroking ONLY the two angled mountain slopes!
+          mLit += `M${xL},${yB}L${xC},${yT}L${xR},${yB}`;
+          mShade += `M${xC},${yT}L${xR},${yB}L${r(px + pw * 0.06)},${yB}Z`;
+        }
+        if (mLit) {
+          inland +=
+            `<path d="${mLit}" fill="${esc(c.peak || "#f6e7be")}" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.65)}" stroke-linecap="round" stroke-linejoin="round"/>` +
+            `<path d="${mShade}" fill="${esc(c.shadow || "#a9815d")}" opacity=".76"/>`;
+        }
+      }
     }
 
     // Boundaries
-    const bounds = (world.geography?.boundaries || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 32);
+    const bounds = (world.geography?.boundaries || []).filter((p) => ptsInBox(p, bx0, by0, bx1, by1)).slice(0, 24);
     if (bounds.length) {
-      const bnd = bounds.map((p) => pathFrom(simplifyLine(p, eps * 1.2), false)).join("");
-      inland += `<path d="${bnd}" fill="none" stroke="${esc(c.boundary || "#653d54")}" stroke-width="${sw(0.95)}" stroke-dasharray="${sw(3.5)} ${sw(2.5)}" opacity=".48"/>`;
+      const bnd = bounds.map((p) => pathFrom(simplifyLine(p, eps * 1.3), false)).join("");
+      inland += `<path d="${bnd}" fill="none" stroke="${esc(c.boundary || "#653d54")}" stroke-width="${sw(1.0)}" stroke-dasharray="${sw(3.5)} ${sw(2.2)}" opacity=".52"/>`;
     }
 
     if (inland) {
       body += hasCoast && coastPath ? `<g clip-path="url(#cl)">${inland}</g>` : inland;
     }
     if (coastPath) {
-      body += `<path d="${coastPath}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.25)}" stroke-linejoin="round" opacity=".88"/>`;
+      body += `<use href="#c" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.25)}" stroke-linejoin="round" opacity=".88"/>`;
     }
 
     // Sea lanes (outside land clip)
@@ -907,19 +1309,29 @@ function renderThumbSVG(world) {
       .filter((rd) => rd.kind === "sealane" && ptsInBox(rd.points, bx0, by0, bx1, by1))
       .slice(0, 24);
     if (seaLanes.length) {
-      const sld = seaLanes.map((rd) => pathFrom(simplifyLine(rd.points, eps * 1.3), false)).join("");
-      body += `<path d="${sld}" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(0.8)}" stroke-dasharray="${sw(3)} ${sw(3)}" opacity=".42"/>`;
+      const sld = seaLanes.map((rd) => smoothPath(simplifyLine(rd.points, eps * 1.3), false)).join("");
+      body += `<path d="${sld}" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(0.8)}" stroke-dasharray="${sw(2.5)} ${sw(3)}" opacity=".44"/>`;
     }
 
-    // Major settlements
+    // Warm parchment vignette polish
+    body += `<rect x="${r(vx)}" y="${r(vy)}" width="${r(vw)}" height="${r(vh)}" fill="url(#vig)"/>`;
+
+    // Two-tier settlements (ringed major capitals + crisp minor pins)
     const allTowns = Object.values(world.places?.settlements || {}).filter(
       (s) => (s[5] ?? 1) <= 1.5 && s[0] >= vx && s[0] <= vx + vw && s[1] >= vy && s[1] <= vy + vh,
     );
-    const majorTowns = allTowns.filter((s) => s[4] === 1);
-    const dots = (majorTowns.length ? majorTowns : allTowns).slice(0, 24);
-    if (dots.length) {
-      body += `<g fill="${esc(c.pen || "#312212")}" stroke="${esc(c.paper || "#f7e9c4")}" stroke-width="${sw(0.85)}">${dots
-        .map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(s[4] === 1 ? 2.2 : 1.5)}"/>`)
+    const majorTowns = allTowns.filter((s) => s[4] === 1).slice(0, 18);
+    const minorTowns = (majorTowns.length ? allTowns.filter((s) => s[4] !== 1) : allTowns).slice(0, 14);
+    if (minorTowns.length) {
+      body += `<g fill="${esc(c.pen || "#312212")}" stroke="${esc(c.paper || "#f7e9c4")}" stroke-width="${sw(0.75)}">${minorTowns
+        .map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(1.45)}"/>`)
+        .join("")}</g>`;
+    }
+    if (majorTowns.length) {
+      body += `<g fill="${esc(c.paper || "#f7e9c4")}" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.0)}">${majorTowns
+        .map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(2.55)}"/>`)
+        .join("")}</g><g fill="${esc(c.trim || "#5e3814")}">${majorTowns
+        .map((s) => `<circle cx="${r(s[0])}" cy="${r(s[1])}" r="${sw(1.15)}"/>`)
         .join("")}</g>`;
     }
   }
@@ -934,6 +1346,10 @@ function renderThumbSVG(world) {
       body += `<path d="${pd}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(1.3)}" opacity=".6"/>`;
     }
   }
+
+  // Subtle archival inner neatline framing on every plate card
+  const inset = Math.max(2, vw * 0.012);
+  body += `<rect x="${r(vx + inset)}" y="${r(vy + inset)}" width="${r(vw - inset * 2)}" height="${r(vh - inset * 2)}" fill="none" stroke="${esc(c.pen || "#312212")}" stroke-width="${sw(0.65)}" opacity=".34"/>`;
 
   const defTag = defs ? `<defs>${defs}</defs>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="${r(vx)} ${r(vy)} ${r(vw)} ${r(vh)}" preserveAspectRatio="xMidYMid slice">${defTag}${body}</svg>`;
@@ -975,7 +1391,7 @@ function readerCitations(data) {
 function shelfCounts(worlds) {
   const shelves = new Map();
   for (const w of worlds) {
-    if (w.geography?.chart === "genealogy") continue;
+    if (w.geography?.chart === "genealogy" || w.geography?.chart === "diagram") continue;
     if (!shelves.has(w.title)) shelves.set(w.title, new Map());
     const titles = shelves.get(w.title);
     for (const b of w.books) titles.set(b.title, b.unit || "book");
@@ -1020,7 +1436,8 @@ function deduplicateModel(data) {
 // p: [worldIdx, nodeNameIdx, ...otherNameIndices]
 // entityRows: [worldIdx, labelIdx, typeCode, bookIdx?]
 //   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
-//             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail
+//             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail,
+//             9=Figure, 10=Event, 11=Diagram Stop
 // groupedVisits: [worldIdx, bookIdx, routeIdx, stopIdx1, stopIdx2, ...]
 function buildCompactSearch(worlds) {
   const entries = [];
@@ -1064,7 +1481,8 @@ function buildCompactSearch(worlds) {
       }
     }
     const itemChart = item.geography?.chart || "land";
-    const settleType = itemChart === "genealogy" ? 9 : itemChart === "timeline" ? 10 : 7;
+    const settleType =
+      itemChart === "genealogy" ? 9 : itemChart === "timeline" ? 10 : itemChart === "diagram" ? 11 : 7;
     for (const name of Object.keys(item.places.settlements)) {
       if (settleType >= 9 || !visited.has(name)) rawR.push([wi, intern(name), settleType]);
     }
@@ -1308,8 +1726,30 @@ function buildSite(data, dir, options = {}) {
   const defLayout = pickMostCommon(data.worlds.map((w) => w.layout));
   const defJourneys = pickMostCommon(data.worlds.map((w) => w.journeys));
   const manifestWorlds = [];
-  let totalBooks = 0,
-    totalEntries = 0;
+  let totalEntries = 0;
+
+  // Deduplicate canonical volume titles per collection so genealogy/timeline/diagram/multi-sheet maps do not inflate counts.
+  const shelfBookSets = new Map();
+  for (const w of data.worlds) {
+    const ch = w.geography?.chart || "land";
+    let rec = shelfBookSets.get(w.title);
+    if (!rec) {
+      rec = { geo: new Set(), all: new Set() };
+      shelfBookSets.set(w.title, rec);
+    }
+    for (const b of w.books || []) {
+      rec.all.add(b.title);
+      if (ch !== "genealogy" && ch !== "timeline" && ch !== "diagram") rec.geo.add(b.title);
+    }
+  }
+  const shelfBookCounts = new Map();
+  let totalUniqueBooks = 0;
+  for (const [title, rec] of shelfBookSets) {
+    const n = rec.geo.size || rec.all.size;
+    shelfBookCounts.set(title, n);
+    totalUniqueBooks += n;
+  }
+  const seenShelfTitles = new Set();
 
   for (const w of data.worlds) {
     const chart = w.geography?.chart || "land";
@@ -1319,8 +1759,9 @@ function buildSite(data, dir, options = {}) {
 
     const bookCount = w.books.length;
     const entryCount = w.books.reduce((n, b) => n + b.routes.length, 0);
-    totalBooks += bookCount;
     totalEntries += entryCount;
+    const isFirstInShelf = !seenShelfTitles.has(w.title);
+    if (isFirstInShelf) seenShelfTitles.add(w.title);
 
     // Emit pure-Node SVG cover thumbnail (< 10 KB, crisp at all DPRs).
     const thumbFile = `thumbs/${w.id}.svg`;
@@ -1378,6 +1819,8 @@ function buildSite(data, dir, options = {}) {
       category: w.category,
       preview: w.preview,
       chart,
+      ...(w.geography?.archetype ? { archetype: w.geography.archetype } : {}),
+      ...(w.geography?.preferDark ? { preferDark: true } : {}),
       survey: Boolean(w.geography?.survey),
       ...(w.geography?.orbits?.length ? { orbital: true } : {}),
       hasLevels: Boolean(w.geography?.levels?.levels?.length),
@@ -1385,6 +1828,7 @@ function buildSite(data, dir, options = {}) {
       ...(w.geography?.note ? { note: w.geography.note } : {}),
       regions: regionNames,
       _bookCount: bookCount,
+      ...(isFirstInShelf ? { _shelfBooks: shelfBookCounts.get(w.title) || 0 } : {}),
       _entryCount: entryCount,
       _regionCount: regionNames.length,
       _series: [...new Set(w.books.map((b) => b.series))],
@@ -1408,7 +1852,7 @@ function buildSite(data, dir, options = {}) {
       ...readerCitations(data),
       ...companions(data),
       shelfCounts: shelfCounts(data.worlds),
-      stats: { books: totalBooks, entries: totalEntries },
+      stats: { books: totalUniqueBooks, sheets: data.worlds.length, entries: totalEntries },
       _searchUrl: "data/search.json",
       _pwa: true,
       worlds: manifestWorlds,

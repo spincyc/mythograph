@@ -95,6 +95,18 @@
     ctx.restore();
   }
 
+  function drawSteamer(ctx, c, x, y, s = 1) {
+    const cmds =
+      typeof symbolsMod.steamerCommands === "function"
+        ? symbolsMod.steamerCommands(c, 1)
+        : symbolsMod.shipCommands(c, 1);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    execCommands(ctx, cmds, 1);
+    ctx.restore();
+  }
+
   function getGlyphSprites(c, oversample = 4) {
     const key = `${getStyleUid(c)}|${oversample}`;
     const hit = spriteAtlasCache.get(key);
@@ -166,5 +178,6 @@
   AC.drawKeep = drawKeep;
   AC.drawCapital = drawCapital;
   AC.drawShip = drawShip;
+  AC.drawSteamer = drawSteamer;
   AC.getGlyphSprites = getGlyphSprites;
 })(_AtlasCanvasInternals);

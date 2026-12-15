@@ -163,6 +163,32 @@ test("genealogy and timeline styles inherit cleanly across all stock themes", (t
   assert.equal(loaded.timeline.vellum.layers.spans, false);
 });
 
+test("diagram v3 styles expose Folio, Obsidian, and Ink themes and inherit cleanly", (t) => {
+  assert.equal(styles.diagram.parchment.label, "Folio");
+  assert.equal(styles.diagram.parchment.diagram, true);
+  assert.equal(styles.diagram.parchment.dark, false);
+  assert.equal(styles.diagram.relief.label, "Obsidian");
+  assert.equal(styles.diagram.relief.dark, true);
+  assert.equal(styles.diagram.ink.label, "Ink");
+  assert.equal(styles.diagram.ink.ink, true);
+  for (const theme of ["parchment", "relief", "ink"]) {
+    const dg = styles.diagram[theme];
+    assert.ok(dg.panel && dg.panelAlt && dg.border && dg.accent && dg.highlight, `diagram.${theme} defines palette tokens`);
+  }
+
+  const { write, load } = overrides(t);
+  write("slate", {
+    id: "slate",
+    extends: first,
+    diagram: { label: "Slate Folio", palette: { accent: "#225577" }, layers: { grid: false } },
+  });
+  const loaded = load();
+  assert.equal(loaded.diagram.slate.diagram, true);
+  assert.equal(loaded.diagram.slate.accent, "#225577");
+  assert.equal(loaded.diagram.slate.layers.grid, false);
+  assert.equal(loaded.diagram.slate.layers.nodes, true);
+});
+
 test("raster styles use paper for flat terrain", () => {
   const id = Object.keys(styles.land).find((k) => styles.land[k].usesRelief);
   const p = render(styles.land, id);

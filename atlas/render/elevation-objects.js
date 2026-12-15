@@ -5,7 +5,7 @@ const AtlasElevationObjects = ((base) => {
   const { esc, round } = base;
   const r = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : 0);
 
-  const VESSEL_KINDS = ["dirigible", "skiff", "ship", "locomotive"];
+  const VESSEL_KINDS = ["dirigible", "skiff", "ship", "locomotive", "cutter", "submersible"];
   const ARCH_KINDS = [
     // Dwellings & civic (8)
     "house",
@@ -16,7 +16,7 @@ const AtlasElevationObjects = ((base) => {
     "rotunda",
     "colosseum",
     "pavilion",
-    // Industrial & engineering (10)
+    // Industrial & engineering (12)
     "bathhouse",
     "factory",
     "foundry",
@@ -27,6 +27,8 @@ const AtlasElevationObjects = ((base) => {
     "aqueduct",
     "bridge",
     "clockwork",
+    "rig",
+    "sensor",
     // Organic, monumental & mythic (6)
     "conservatory",
     "statue",
@@ -404,6 +406,85 @@ const AtlasElevationObjects = ((base) => {
         ...wheel(30.5, 2.2),
         L(9.8, -3.5, 20.5, -3.5, { stroke: p.brass, width: 1.0, cap: "round" }),
         L(-39, 0, 39, 0, { stroke: p.pen, width: 0.9, cap: "round" }),
+      ];
+    },
+
+    // 5) Modern Oceanographic Research / Patrol Surface Cutter (waterline at y=0)
+    cutter(p) {
+      const hull = "M-30,-8.5H20L27,-11.5L34,-12L28,0H-28L-30,-3.5Z";
+      const boot = "M-29.2,-3.2H29.8L28,0H-28Z";
+      const deckhouse = "M-16,-8.5V-15.5H8L12,-8.5Z";
+      const bridge = "M-9,-15.5V-21H5L8.5,-15.5Z";
+      const windows =
+        "M-6.5,-19.4H-3.2V-17.2H-6.5ZM-2,-19.4H1.3V-17.2H-2ZM2.5,-19.4H5.6L6.6,-17.2H2.5Z";
+      const mast =
+        "M-3,-21L-1.5,-32H0.5L2,-21M-5.5,-28.5H4.5M-3.5,-25.2H2.8M-0.5,-32V-35.5";
+      const aftFrame = "M-27,-8.5L-24.5,-17.5H-21.5L-19,-8.5M-24.5,-14.5H-20.5";
+      const wake =
+        "M-35,1.2Q-29,-0.5 -23,1.2T-11,1.2T1,1.2T13,1.2T25,1.2T36,1.2M-22,3.5Q-16,2.2 -10,3.5T2,3.5T14,3.5";
+      return [
+        // Lattice radar mast, yardarm & satcom radome
+        P(mast, { fill: "none", stroke: p.pen, width: 0.72, cap: "round", join: "round" }),
+        C(4.8, -21.8, 2.2, { fill: p.hull, stroke: p.pen, width: 0.58 }),
+        P("M-4.5,-30.5Q-0.5,-32.5 3.5,-30.5", { fill: "none", stroke: p.brass, width: 0.75, cap: "round" }),
+        // Aft oceanographic A-frame winch gantry & exhaust stack
+        P(aftFrame, { fill: "none", stroke: p.pen, width: 0.78, join: "round" }),
+        P("M-14.5,-15.5L-13,-22.5H-9.8L-9.5,-15.5Z", { fill: p.roof, stroke: p.pen, width: 0.7, join: "round" }),
+        L(-13.4, -20.5, -9.8, -20.5, { stroke: p.accent, width: 1.05 }),
+        // Multi-tier raked bridge & deckhouse
+        P(deckhouse, { fill: p.hull, stroke: p.pen, width: 0.85, join: "round" }),
+        P(bridge, { fill: p.hull, stroke: p.pen, width: 0.82, join: "round" }),
+        P(windows, { fill: p.glass, fillOp: p.glassOp, stroke: p.pen, width: 0.42 }),
+        P("M-12,-12.6H-9.2M-7,-12.6H-4.2M-2,-12.6H0.8M3,-12.6H5.8", { fill: "none", stroke: p.pen, width: 0.95 }),
+        // Steel hull, sheer stripe & dark waterline boot-top
+        P(hull, { fill: p.metal, stroke: p.pen, width: 0.95, join: "round" }),
+        P(boot, { fill: p.deep, fillOp: 0.72, stroke: "none" }),
+        L(-29, -5.8, 29.5, -7.2, { stroke: p.paper, width: 0.55, op: 0.75 }),
+        // Foredeck winch & safety bow rail
+        R(15, -10.8, 4.5, 2.3, { fill: p.brass, stroke: p.pen, width: 0.5 }),
+        L(12, -10.4, 31, -13.2, { stroke: p.pen, width: 0.42, op: 0.7 }),
+        // Waterline ripples
+        P(wake, { fill: "none", stroke: p.water, width: 0.58, op: 0.8, cap: "round" }),
+      ];
+    },
+
+    // 6) Deep-Sea Research Bathysphere / DSV Submersible (centered at 0,0)
+    submersible(p) {
+      const hull =
+        "M-20,0C-20,-7.8 -11,-11 2,-10.5C13,-10 21,-5.5 22,0C21,5.5 13,10 2,10.5C-11,11 -20,7.8 -20,0Z";
+      const belly =
+        "M-19,1.2C-16,7.5 -8,10.4 2,10.2C12,9.8 19.5,5.8 21.5,0.8C15,4.8 6,6.4 -5,6.2C-13,6 -17.5,3.8 -19,1.2Z";
+      const conning = "M-6,-9.8L-4.5,-16.5H4.5L7,-9.8Z";
+      const viewport = "M15,-5.8C19.8,-4.2 22,-2.2 22,0C22,2.2 19.8,4.2 15,5.8C16.8,2.6 16.8,-2.6 15,-5.8Z";
+      const beams = "M22.5,-2L37,-8M22.8,0H38.5M22.5,2L37,8";
+      const manipulator = "M13,7.5L19.5,11.5L25,9.8M25,9.8L27.5,8.2M25,9.8L27.2,11.6";
+      return [
+        // Forward deep-sea floodlight beams
+        P(beams, { fill: "none", stroke: p.brass, width: 0.65, op: p.dark ? 0.68 : 0.48, dash: [2.8, 2.2], cap: "round" }),
+        // Shrouded stern thruster nozzle & stabilizer fins
+        P("M-18,-5.5L-25,-9.5V9.5L-18,5.5Z", { fill: p.roof, stroke: p.pen, width: 0.72, join: "round" }),
+        R(-26.5, -5.2, 3.6, 10.4, { fill: p.metal, stroke: p.pen, width: 0.65 }),
+        L(-27.6, -4.4, -27.6, 4.4, { stroke: p.brass, width: 0.9, cap: "round" }),
+        // Dorsal conning sail, acoustic beacon & hatch
+        P(conning, { fill: p.metal, stroke: p.pen, width: 0.82, join: "round" }),
+        L(0, -16.5, 0, -20.5, { stroke: p.pen, width: 0.7, cap: "round" }),
+        C(0, -21, 1.3, { fill: p.accent, stroke: p.pen, width: 0.42 }),
+        L(-4.5, -13.2, 5.2, -13.2, { stroke: p.brass, width: 0.65 }),
+        // Titanium pressure hull + frame ribs + bottom sled skids
+        P(hull, { fill: p.hull, stroke: p.pen, width: 0.95, join: "round" }),
+        P(belly, { fill: p.shade, fillOp: 0.56, stroke: "none" }),
+        P("M-9,-10.2C-7.5,-3 -7.5,3 -9,10.2M2,-10.4C3.5,-3 3.5,3 2,10.4M11,-8.4C12,-3 12,3 11,8.4", {
+          fill: "none",
+          stroke: p.pen,
+          width: 0.45,
+          op: 0.62,
+        }),
+        // Hemispherical acrylic nose viewport & side porthole
+        P(viewport, { fill: p.glass, fillOp: p.glassOp, stroke: p.pen, width: 0.72, join: "round" }),
+        C(6.5, -1.2, 2.3, { fill: p.glass, fillOp: p.glassOp, stroke: p.pen, width: 0.58 }),
+        // Landing sled skids & articulated robotic manipulator claw
+        P("M-12,10.5L-10,13.5H13L15,10.5M-13.5,13.5H15.5", { fill: "none", stroke: p.pen, width: 0.82, cap: "round" }),
+        P(manipulator, { fill: "none", stroke: p.brass, width: 0.8, cap: "round", join: "round" }),
       ];
     },
   };
@@ -1121,6 +1202,70 @@ const AtlasElevationObjects = ((base) => {
       ];
     },
 
+    // 18b) Offshore Deep-Sea Platform / Hydrothermal Geothermal Rig Array (grounded at y=0)
+    rig(p) {
+      const jacket =
+        "M-22,0L-19,-18M-6,0L-6,-18M6,0L6,-18M22,0L19,-18" +
+        "M-21.5,-3L-6,-15M-19.5,-15L-6,-3M-6,-3L6,-15M-6,-15L6,-3M6,-3L19.5,-15M6,-15L21.5,-3";
+      const derrick =
+        "M-7,-29L-3.2,-52H3.2L7,-29M-6.4,-33L5.6,-37M6.4,-33L-5.6,-37M-5.4,-38L4.6,-43M5.4,-38L-4.6,-43M-4.3,-44L3.7,-49M4.3,-44L-3.7,-49";
+      const wins =
+        "M-21,-25.5H-18.2V-23.2H-21ZM-16.8,-25.5H-14V-23.2H-16.8ZM-12.6,-25.5H-9.8V-23.2H-12.6Z";
+      return [
+        // Heavy cross-braced steel jacket legs & seabed caissons
+        P(jacket, { fill: "none", stroke: p.pen, width: 0.85, cap: "round" }),
+        R(-24.5, -3, 5, 3, { fill: p.shade, stroke: p.pen, width: 0.72 }),
+        R(-8.5, -3, 5, 3, { fill: p.shade, stroke: p.pen, width: 0.72 }),
+        R(3.5, -3, 5, 3, { fill: p.shade, stroke: p.pen, width: 0.72 }),
+        R(19.5, -3, 5, 3, { fill: p.shade, stroke: p.pen, width: 0.72 }),
+        // Main grated working deck & cantilever helipad (right)
+        R(-26, -20.5, 52, 2.8, { fill: p.metal, stroke: p.pen, width: 0.9 }),
+        P("M26,-19.8H35L31,-16H26", { fill: "none", stroke: p.pen, width: 0.78, join: "round" }),
+        L(26.5, -21.2, 35.5, -21.2, { stroke: p.brass, width: 1.0 }),
+        // Armored habitat / control module (left) & turbine generator housing (right)
+        R(-23, -29, 15.5, 8.5, { fill: p.wall, stroke: p.pen, width: 0.88 }),
+        P(wins, { fill: p.glass, fillOp: p.glassOp, stroke: p.pen, width: 0.42 }),
+        R(8.5, -27.5, 14.5, 7, { fill: p.wallMid, stroke: p.pen, width: 0.85 }),
+        P(vLines([11.5, 14.5, 17.5, 20.5], -27.5, -20.5), { fill: "none", stroke: p.pen, width: 0.42, op: 0.65 }),
+        // Central lattice geothermal/drilling derrick + crown block + vertical riser pipe
+        L(0, 0, 0, -51, { stroke: p.brass, width: 1.25 }),
+        P(derrick, { fill: "none", stroke: p.pen, width: 0.75, join: "round" }),
+        R(-4.2, -53.8, 8.4, 2.2, { fill: p.brass, stroke: p.pen, width: 0.6 }),
+        L(0, -53.8, 0, -57, { stroke: p.pen, width: 0.65 }),
+        // Side deck crane jib (left)
+        P("M-23,-29L-32,-38L-30,-35L-22,-27", { fill: "none", stroke: p.pen, width: 0.7, join: "round" }),
+        L(-32, -38, -32, -26, { stroke: p.trim, width: 0.55 }),
+        ...plinthLine(p, 26),
+      ];
+    },
+
+    // 18c) Abyssal Acoustic / Telemetry Benthic Sensor Beacon (grounded at y=0)
+    sensor(p) {
+      const pings =
+        "M-5.5,-35.5Q0,-39.5 5.5,-35.5M-9,-38.8Q0,-44.5 9,-38.8M-12.5,-42Q0,-49.5 12.5,-42";
+      return [
+        // Radiating acoustic sonar / telemetry ping waves
+        P(pings, { fill: "none", stroke: p.brass, width: 0.72, op: p.dark ? 0.78 : 0.66, cap: "round" }),
+        // Weighted benthic lander tripod legs & anchor pads
+        P("M-12,0L-4.5,-13.5M12,0L4.5,-13.5M0,0V-13.5M-9,-5H9", { fill: "none", stroke: p.pen, width: 0.9, cap: "round" }),
+        R(-14, -2.2, 4.2, 2.2, { fill: p.shade, stroke: p.pen, width: 0.65 }),
+        R(9.8, -2.2, 4.2, 2.2, { fill: p.shade, stroke: p.pen, width: 0.65 }),
+        R(-2.2, -2.2, 4.4, 2.2, { fill: p.shade, stroke: p.pen, width: 0.65 }),
+        // Bolted titanium pressure-sphere electronics housing
+        C(0, -18.5, 6.4, { fill: p.metal, stroke: p.pen, width: 0.92 }),
+        L(-6.8, -18.5, 6.8, -18.5, { stroke: p.brass, width: 1.15 }),
+        C(0, -18.5, 2.2, { fill: p.glass, fillOp: p.glassOp, stroke: p.pen, width: 0.52 }),
+        // Syntactic foam buoyancy collar & hydrophone transducer mast
+        L(0, -24.9, 0, -34.5, { stroke: p.pen, width: 0.95, cap: "round" }),
+        R(-4.2, -28.8, 8.4, 3.2, { fill: p.accent, stroke: p.pen, width: 0.62 }),
+        L(-5.5, -31.8, 5.5, -31.8, { stroke: p.pen, width: 0.72 }),
+        C(-5.5, -31.8, 1.1, { fill: p.brass, stroke: p.pen, width: 0.4 }),
+        C(5.5, -31.8, 1.1, { fill: p.brass, stroke: p.pen, width: 0.4 }),
+        C(0, -35.2, 1.6, { fill: p.brass, stroke: p.pen, width: 0.55 }),
+        ...plinthLine(p, 14.5),
+      ];
+    },
+
     // 19) Victorian Crystal Palace glass-and-iron arboretum dome with interior foliage
     conservatory(p) {
       const mullions = vLines([-25, -21, -17, -13, 13, 17, 21, 25], -16, -4.5);
@@ -1379,6 +1524,8 @@ const AtlasElevationObjects = ((base) => {
     aqueduct: [-35, -30, 35, 2],
     bridge: [-37, -34, 37, 2],
     clockwork: [-24, -37, 24, 2],
+    rig: [-34, -58, 36, 2],
+    sensor: [-15, -49, 15, 2],
     conservatory: [-31, -38, 31, 2],
     statue: [-12, -44, 12, 2],
     observatory: [-22, -46, 22, 2],
@@ -1389,6 +1536,8 @@ const AtlasElevationObjects = ((base) => {
     skiff: [-21, -31, 21, 22],
     ship: [-35, -47, 29, 5],
     locomotive: [-40, -32, 40, 2],
+    cutter: [-36, -36, 37, 5],
+    submersible: [-28, -22, 39, 15],
     cloud: [-60, -28, 60, 18],
   };
 

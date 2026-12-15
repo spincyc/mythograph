@@ -400,11 +400,41 @@ const AtlasTerrain = ((base) => {
     const marshPath = marshPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
     const marshMask = marshPolys.length ? buildPolyMask(marshPolys) : null;
 
-    const blockGeoms = (land.blocks || []).map((b) => ({
-      ...b,
-      d: pointsToPath(b.points, true),
-      box: polyBox(b.points),
-    }));
+    function computeInsetQuad(pts, margin) {
+      if (!pts || pts.length !== 4) return null;
+      let cx = 0, cy = 0;
+      for (let i = 0; i < 4; i++) {
+        cx += pts[i][0];
+        cy += pts[i][1];
+      }
+      cx *= 0.25;
+      cy *= 0.25;
+      let sign = 0, minEdge = Infinity;
+      for (let i = 0; i < 4; i++) {
+        const a = pts[i], b = pts[(i + 1) % 4], d = pts[(i + 2) % 4];
+        const eLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (eLen < minEdge) minEdge = eLen;
+        const cross = (b[0] - a[0]) * (d[1] - b[1]) - (b[1] - a[1]) * (d[0] - b[0]);
+        if (Math.abs(cross) < 1e-3) return null;
+        const s = cross > 0 ? 1 : -1;
+        if (sign && s !== sign) return null;
+        sign = s;
+      }
+      if (minEdge < margin * 3.8) return null;
+      const shrink = Math.min(0.32, (margin * 1.55) / minEdge);
+      return pts.map(([px, py]) => [round(px + (cx - px) * shrink), round(py + (cy - py) * shrink)]);
+    }
+
+    const blockGeoms = (land.blocks || []).map((b) => {
+      const insetPts = computeInsetQuad(b.points, b.kind === "civic" ? 2.2 : 3.2);
+      return {
+        ...b,
+        d: pointsToPath(b.points, true),
+        box: polyBox(b.points),
+        insetPts,
+        insetD: insetPts ? pointsToPath(insetPts, true) : "",
+      };
+    });
 
     // Smooth curved Catmull-Rom boundaries (or crisp straight polylines on survey maps).
     const boundaryCurves = (geo.boundaries || []).map(boundaryCurve).filter((b) => b.cubics.length);
@@ -689,15 +719,28 @@ const AtlasTerrain = ((base) => {
     return d;
   }
 
-  function definitions(c, assets, symbols, coastPath, panels, hasBlocks) {
+  function definitions(c, assets, symbols, coastPath, panels, hasBlocks, survey, hasForests) {
     const fade = c.fade || "#6a4726";
     const cells = panelCells(panels);
     const panelClips = cells ? cells.map((box, i) => `<clipPath id="panel${i}">${rect(...box)}</clipPath>`).join("") : "";
     const blockDefs = hasBlocks
-      ? `<pattern id="blkDiag" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 4.5H9" stroke="${c.pen}" stroke-width=".42" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>` +
-        `<pattern id="blkCross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="${c.pen}" stroke-width=".4" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>` +
-        `<pattern id="blkHoriz" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5H9" stroke="${c.pen}" stroke-width=".42" opacity="${c.ink ? 0.14 : 0.085}"/></pattern>`
+      ? `<pattern id="blkDiag" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3.25H6.5" stroke="${c.pen}" stroke-width=".46" opacity="${c.ink ? 0.24 : 0.165}"/></pattern>` +
+        `<pattern id="blkCross" width="7.5" height="7.5" patternUnits="userSpaceOnUse"><path d="M0 0L7.5 7.5M7.5 0L0 7.5" stroke="${c.pen}" stroke-width=".44" opacity="${c.ink ? 0.24 : 0.18}"/></pattern>` +
+        `<pattern id="blkHoriz" width="7" height="5.5" patternUnits="userSpaceOnUse"><path d="M0 2.75H7" stroke="${c.pen}" stroke-width=".44" opacity="${c.ink ? 0.22 : 0.16}"/></pattern>`
       : "";
+    const canopyPatterns =
+      hasForests && c.modern && !survey
+        ? `<pattern id="reliefForest" width="12" height="10" patternUnits="userSpaceOnUse">` +
+          `<circle cx="2.5" cy="2.6" r="1.25" fill="${c.green}" opacity=".22"/>` +
+          `<circle cx="8.5" cy="7.4" r="1.35" fill="${c.green}" opacity=".20"/>` +
+          `<circle cx="9.2" cy="2.2" r=".85" fill="${c.green}" opacity=".16"/>` +
+          `<circle cx="3.2" cy="7.8" r=".8" fill="${c.green}" opacity=".16"/></pattern>`
+        : hasForests && survey && !c.ink
+          ? `<pattern id="surveyPark" width="14" height="12" patternUnits="userSpaceOnUse">` +
+            `<circle cx="3" cy="3.2" r="1.0" fill="${c.green}" opacity=".24"/>` +
+            `<circle cx="10" cy="8.6" r="1.15" fill="${c.green}" opacity=".22"/>` +
+            `<circle cx="10.8" cy="2.8" r=".7" fill="${c.green}" opacity=".18"/></pattern>`
+          : "";
     const inkPatterns = c.ink
       ? `<pattern id="inkWater" width="14" height="3.6" patternUnits="userSpaceOnUse"><path d="M0 1.8H14" stroke="${c.water}" stroke-width=".44" opacity=".25"/></pattern>` +
         `<pattern id="inkForest" width="10" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2.2" r=".42" fill="${c.pen}" opacity=".14"/><circle cx="7" cy="6.6" r=".42" fill="${c.pen}" opacity=".14"/></pattern>`
@@ -706,7 +749,7 @@ const AtlasTerrain = ((base) => {
       ${symbols}
       ${path(coastPath, 'id="land"')}
       <clipPath id="clipLand"><use href="#land"/></clipPath>
-      ${panelClips}${blockDefs}${inkPatterns}
+      ${panelClips}${blockDefs}${canopyPatterns}${inkPatterns}
       <radialGradient id="landTint"><stop stop-color="${c.landCenter}"/><stop offset=".78" stop-color="${c.landMiddle}"/><stop offset="1" stop-color="${c.landEdge}"/></radialGradient>
       <radialGradient id="ocean" cx=".47" cy=".45" r=".76"><stop stop-color="${c.oceanCenter}"/><stop offset="1" stop-color="${c.oceanEdge}"/></radialGradient>
       <radialGradient id="fade"><stop offset=".68" stop-color="${fade}" stop-opacity="0"/><stop offset="1" stop-color="${fade}" stop-opacity=".26"/></radialGradient>
@@ -841,33 +884,55 @@ const AtlasTerrain = ((base) => {
   function blocksMarkup(c, geom, zoomRatio = 1, box = null) {
     if (!geom.blockGeoms?.length) return "";
     const maxMinZ = Math.max(1.5, zoomRatio);
+    const civicMaxMinZ = geom.survey ? Math.max(2.4, zoomRatio) : maxMinZ;
     const x0 = box ? box[0] - 20 : -Infinity;
     const y0 = box ? box[1] - 20 : -Infinity;
     const x1 = box ? box[0] + box[2] + 20 : Infinity;
     const y1 = box ? box[1] + box[3] + 20 : Infinity;
     let out = "";
     for (const b of geom.blockGeoms) {
-      if ((b.minZoom ?? 1) > maxMinZ) continue;
+      const lim = b.kind === "civic" ? civicMaxMinZ : maxMinZ;
+      if ((b.minZoom ?? 1) > lim) continue;
       if (box && (b.box[2] < x0 || b.box[0] > x1 || b.box[3] < y0 || b.box[1] > y1)) continue;
-      const fill =
-        b.kind === "civic"
+      const isCivic = b.kind === "civic";
+      const isCem = b.kind === "cemetery";
+      const fill = isCivic
+        ? c.ink
+          ? "#d4d4d4"
+          : c.shadow || c.trim
+        : isCem
           ? c.ink
-            ? "#d4d4d4"
-            : c.shadow || c.trim
-          : b.kind === "cemetery"
-            ? c.ink
-              ? "#efefef"
-              : c.forest
-            : c.ink
-              ? "#f3f3f3"
-              : c.wash || c.landEdge;
-      const fillOp = b.kind === "civic" ? (c.ink ? 0.9 : 0.44) : b.kind === "cemetery" ? 0.22 : c.ink ? 0.85 : 0.24;
-      const stroke = b.kind === "civic" ? c.pen : c.trim;
-      const sw = b.kind === "civic" ? 0.7 : 0.45;
-      out += path(b.d, `fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${b.kind === "civic" ? 0.72 : 0.35}"`);
-      if (b.hatch && b.hatch !== "none") {
-        const pat = b.hatch === "cross" ? "blkCross" : b.hatch === "horizontal" ? "blkHoriz" : "blkDiag";
+            ? "#efefef"
+            : c.forest
+          : c.ink
+            ? "#f3f3f3"
+            : c.wash || c.landEdge;
+      const fillOp = isCivic ? (c.ink ? 0.9 : 0.48) : isCem ? 0.24 : c.ink ? 0.85 : 0.26;
+      const stroke = isCivic ? c.pen : c.trim;
+      const sw = isCivic ? 0.92 : 0.54;
+      out += path(b.d, `fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${isCivic ? 0.82 : 0.44}"`);
+      // Architectural engraving hatch (civic landmarks get cross-hatch automatically on surveys!)
+      const effHatch =
+        b.hatch && b.hatch !== "none"
+          ? b.hatch
+          : geom.survey
+            ? isCivic
+              ? "cross"
+              : isCem
+                ? "cross"
+                : "diagonal"
+            : "none";
+      if (effHatch !== "none") {
+        const pat = effHatch === "cross" ? "blkCross" : effHatch === "horizontal" ? "blkHoriz" : "blkDiag";
         out += path(b.d, `fill="url(#${pat})" stroke="none"`);
+      }
+      // Ordnance Survey / Baedeker block-inset architectural courtyard or plinth framing
+      if (geom.survey && b.insetD) {
+        if (isCivic) {
+          out += path(b.insetD, `fill="none" stroke="${c.pen}" stroke-width=".45" stroke-opacity=".46"`);
+        } else if (!isCem) {
+          out += path(b.insetD, `fill="${c.paper}" fill-opacity="${c.ink ? 0.55 : 0.34}" stroke="${c.trim}" stroke-width=".42" stroke-opacity=".36"`);
+        }
       }
     }
     return out;
@@ -932,22 +997,22 @@ const AtlasTerrain = ((base) => {
     const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= streetMaxZ).map((r) => r.d).join("");
     if (streets) {
       out +=
-        path(streets, `stroke="${c.pen}" stroke-width="${round(0.95 * ss)}" opacity="${c.ink ? 0.45 : 0.34}"`) +
-        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(0.42 * ss)}" opacity=".75"`);
+        path(streets, `stroke="${c.pen}" stroke-width="${round(1.15 * ss)}" opacity="${c.ink ? 0.54 : 0.44}"`) +
+        path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(0.55 * ss)}" opacity=".84"`);
     }
     const lanes =
       geom.survey || zoomRatio >= 2.2
         ? geom.roadGeoms.filter((r) => r.kind === "lane" && (geom.survey || r.minZoom <= zoomRatio)).map((r) => r.d).join("")
         : "";
     if (lanes) {
-      out += path(lanes, `stroke="${c.pen}" stroke-width="${round(0.36 * ss)}" opacity="${c.ink ? 0.28 : 0.22}"`);
+      out += path(lanes, `stroke="${c.pen}" stroke-width="${round(0.46 * ss)}" opacity="${c.ink ? 0.36 : 0.3}"`);
     }
-    const tramMaxZ = Math.max(2.0, zoomRatio);
+    const tramMaxZ = Math.max(2.2, zoomRatio);
     const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= tramMaxZ).map((r) => r.d).join("");
     if (trams) {
       out += path(
         trams,
-        `stroke="${c.ink ? c.pen : c.water}" stroke-width="${round(0.75 * ss)}" stroke-dasharray="${round(3 * ss)} ${round(2.5 * ss)}" opacity=".68"`,
+        `stroke="${c.ink ? c.pen : c.water}" stroke-width="${round(0.8 * ss)}" stroke-dasharray="${round(3 * ss)} ${round(2.4 * ss)}" opacity=".72"`,
       );
     }
     const rails = geom.roadGeoms.filter((r) => r.kind === "rail").map((r) => r.d).join("");
@@ -959,9 +1024,10 @@ const AtlasTerrain = ((base) => {
     const walls = geom.roadGeoms.filter((r) => r.kind === "wall").map((r) => r.d).join("");
     if (walls) {
       out +=
-        path(walls, `stroke="${c.paper}" stroke-width="${round(3.6 * ss)}" opacity=".65"`) +
-        path(walls, `stroke="${c.pen}" stroke-width="${round(1.65 * ss)}" opacity=".9"`) +
-        path(walls, `stroke="${c.pen}" stroke-width="${round(4.2 * ss)}" stroke-dasharray="${round(1.5 * ss)} ${round(4.8 * ss)}" opacity=".78"`);
+        path(walls, `stroke="${c.paper}" stroke-width="${round(3.4 * ss)}" stroke-linecap="butt" stroke-linejoin="miter" opacity=".64"`) +
+        path(walls, `stroke="${c.pen}" stroke-width="${round(2.1 * ss)}" stroke-linecap="butt" stroke-linejoin="miter" opacity=".88"`) +
+        path(walls, `stroke="${c.paper}" stroke-width="${round(0.75 * ss)}" stroke-linecap="butt" stroke-linejoin="miter" opacity=".82"`) +
+        path(walls, `stroke="${c.pen}" stroke-width="${round(3.3 * ss)}" stroke-dasharray="${round(1.25 * ss)} ${round(3.75 * ss)}" stroke-linecap="butt" stroke-linejoin="miter" opacity=".86"`);
     }
     return out ? group('fill="none" stroke-linecap="round" stroke-linejoin="round"', out) : "";
   }
@@ -1051,13 +1117,15 @@ const AtlasTerrain = ((base) => {
         if (layers.forest) {
           if (geom.survey) {
             body +=
-              path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.38}"`) +
-              path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".7" opacity=".65" stroke-linejoin="round"`);
+              path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.36}"`) +
+              (!c.ink ? path(fPath, 'fill="url(#surveyPark)" stroke="none"') : "") +
+              path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".78" opacity=".68" stroke-linejoin="round"`);
           } else if (c.modern) {
             body +=
-              path(fPath, `fill="${c.forest}" opacity=".14"`) +
-              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="6.5" opacity=".07" stroke-linejoin="round"`) +
-              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="14" opacity=".035" stroke-linejoin="round"`);
+              path(fPath, `fill="${c.forest}" opacity=".32"`) +
+              path(fPath, 'fill="url(#reliefForest)" stroke="none"') +
+              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="5.2" opacity=".14" stroke-linejoin="round"`) +
+              path(fPath, `fill="none" stroke="${c.green}" stroke-width=".7" opacity=".34" stroke-linejoin="round"`);
           } else {
             body +=
               path(fPath, `fill="${c.forest}" opacity=".36"`) +
@@ -1112,7 +1180,16 @@ const AtlasTerrain = ((base) => {
     const box = opts.box && opts.box !== world ? opts.box : null;
     const zoomRatio = opts.zoomRatio ?? (box ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
 
-    let body = definitions(c, assets, symbols, geom.coastPath, geo.panels, !!(geom.blockGeoms && geom.blockGeoms.length));
+    let body = definitions(
+      c,
+      assets,
+      symbols,
+      geom.coastPath,
+      geo.panels,
+      !!(geom.blockGeoms && geom.blockGeoms.length),
+      geom.survey,
+      geom.forestPolys.length > 0,
+    );
     let surface =
       ocean(c, geo, geom, flags) +
       shoreline(c, geom, flags) +
@@ -1139,7 +1216,8 @@ const AtlasTerrain = ((base) => {
       surface += rect(...world, 'fill="url(#fade)"');
     }
     if (layers.ships && flags.showTerrain) {
-      for (const args of geo.ships || []) surface += use("ship", ...args);
+      const vesselId = geom.survey ? "steamer" : "ship";
+      for (const args of geo.ships || []) surface += use(vesselId, ...args);
     }
     body += surface;
     return body;

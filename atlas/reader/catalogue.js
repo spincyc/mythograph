@@ -2,6 +2,36 @@
 ((MR) => {
   const { map, renderer, esc, $, clamp, count, fold } = MR;
 
+  const CHART_ORDER = ["land", "survey", "stars", "elevation", "genealogy", "timeline", "diagram"];
+  const CHART_NAMES = {
+    land: "Land",
+    survey: "Urban Survey",
+    stars: "Orbital & Star",
+    elevation: "Elevation",
+    genealogy: "Genealogy",
+    timeline: "Timeline",
+    diagram: "Diagrams",
+  };
+  const CHART_SHORT = {
+    land: "Land",
+    survey: "Urban",
+    stars: "Stars",
+    elevation: "Elev",
+    genealogy: "Gen",
+    timeline: "Time",
+    diagram: "Diag",
+  };
+  const DIAGRAM_ARCH_LABELS = {
+    matrix: "Schema Matrix",
+    flow: "Attrition Flow",
+    cosmology: "Cosmology",
+    epistemic: "Epistemic Map",
+    "faction-board": "Evidence Board",
+    "phase-space": "Phase Space",
+    mandala: "Mandala",
+    "cast-hierarchy": "Hierarchy",
+  };
+
   function chartKeyFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
     const isSurvey = Boolean(item.geography?.survey ?? item.survey);
@@ -10,12 +40,40 @@
 
   function chartLabelFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
+    if (ch === "diagram") {
+      const arch = item.geography?.archetype || item.archetype || "";
+      return DIAGRAM_ARCH_LABELS[arch] || "Diagram";
+    }
     if (ch === "elevation") return "Elevation";
     if (ch === "genealogy") return "Genealogy";
     if (ch === "timeline") return "Timeline";
     if (ch === "stars") return item.geography?.orbits?.length || item.orbital ? "Orbital" : "Star Chart";
     if (item.geography?.survey ?? item.survey) return "Urban Survey";
     return "Land";
+  }
+
+  function uniqueVolumesFor(items) {
+    if (items.some((w) => Array.isArray(w.books))) {
+      const geo = new Set();
+      const all = new Set();
+      for (const w of items) {
+        const ch = w.geography?.chart || w.chart || "land";
+        for (const b of w.books || []) {
+          all.add(b.title);
+          if (ch !== "genealogy" && ch !== "timeline" && ch !== "diagram") geo.add(b.title);
+        }
+      }
+      return geo.size || all.size;
+    }
+    const pre = items.find((w) => typeof w._shelfBooks === "number");
+    if (pre) return pre._shelfBooks;
+    const geoSum = items
+      .filter((w) => {
+        const ch = w.geography?.chart || w.chart || "land";
+        return ch !== "genealogy" && ch !== "timeline" && ch !== "diagram";
+      })
+      .reduce((n, w) => n + (w._bookCount ?? 0), 0);
+    return geoSum || items.reduce((n, w) => n + (w._bookCount ?? 0), 0);
   }
 
   function isSpotlightVisible() {
@@ -28,9 +86,9 @@
   function spotlightPixelSize(cv) {
     const dpr = MR.currentDpr();
     const r = cv.getBoundingClientRect();
-    const cssW = r.width > 40 ? r.width : 560;
+    const cssW = r.width > 40 ? r.width : 540;
     const w = clamp(Math.ceil((cssW * dpr) / 160) * 160, 640, 1920);
-    const h = Math.round((w * 9) / 16);
+    const h = Math.round((w * 8) / 16);
     return [w, h];
   }
 
@@ -44,6 +102,10 @@
 
   function releaseCatalogueMemory() {
     MR.spotlightGen++;
+    if (MR.spotlightHoverTimer) {
+      clearTimeout(MR.spotlightHoverTimer);
+      MR.spotlightHoverTimer = 0;
+    }
     if (MR.spotlightRaf) {
       cancelAnimationFrame(MR.spotlightRaf);
       MR.spotlightRaf = 0;
@@ -153,7 +215,9 @@
     MR.hydrateWorld(item);
     const availStyles = item.styles ? map.stylesFor(item) : {};
     const styleIds = Object.keys(availStyles);
-    MR.spotlightStyle = chosenStyle && Object.hasOwn(availStyles, chosenStyle) ? chosenStyle : styleIds[0];
+    const preferDark = Boolean(item.geography?.preferDark ?? item.preferDark);
+    const defaultSpotStyle = preferDark && Object.hasOwn(availStyles, "relief") ? "relief" : styleIds[0];
+    MR.spotlightStyle = chosenStyle && Object.hasOwn(availStyles, chosenStyle) ? chosenStyle : defaultSpotStyle;
     const targetStyle = MR.spotlightStyle;
     const myGen = ++MR.spotlightGen;
 
@@ -179,7 +243,11 @@
     if (rec.items.length > 1) {
       seriesEl.hidden = false;
       seriesEl.innerHTML = rec.items
-        .map((subItem) => `<button type="button" data-spot-id="${esc(subItem.id)}">${esc(MR.shortMapLabel(subItem))}</button>`)
+        .map((subItem) => {
+          const ck = chartKeyFor(subItem);
+          const isPrev = subItem.id === item.id;
+          return `<button type="button" class="${isPrev ? "is-preview" : ""}" data-spot-id="${esc(subItem.id)}" title="Open ${esc(subItem.name || subItem.id)}"><span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span>${esc(MR.shortMapLabel(subItem))}</span></button>`;
+        })
         .join("");
     } else if (rec.seriesList.length > 1) {
       seriesEl.hidden = false;
@@ -200,6 +268,11 @@
     if (rec.entries) stats.push(count(rec.entries, "entry", "entries"));
     $("spotStats").innerHTML = stats.map((s) => `<span>${esc(s)}</span>`).join("");
 
+    const openLbl = $("spotOpenLabel");
+    if (openLbl) {
+      openLbl.textContent = MR.activeChart && item !== rec.item ? `Open ${MR.shortMapLabel(item)}` : "Open atlas";
+    }
+
     const cv = $("spotCanvas");
     const thumbImg = $("spotThumb");
     if (item.places && item.geography) {
@@ -216,7 +289,19 @@
           .then((loaded) => {
             if (myGen !== MR.spotlightGen || !isSpotlightVisible() || MR.spotlightShelf !== rec) return;
             updateSpotlightNote(loaded);
-            renderSpotlightCanvasForLoaded(rec, loaded, targetStyle, myGen);
+            const loadedStyle =
+              !chosenStyle && loaded.geography?.preferDark && Object.hasOwn(loaded.styles || {}, "relief")
+                ? "relief"
+                : targetStyle;
+            if (loadedStyle !== MR.spotlightStyle) {
+              MR.spotlightStyle = loadedStyle;
+              if (styEl) {
+                for (const b of styEl.children) {
+                  b.setAttribute("aria-pressed", String(b.dataset.spotStyle === loadedStyle));
+                }
+              }
+            }
+            renderSpotlightCanvasForLoaded(rec, loaded, loadedStyle, myGen);
           })
           .catch(() => {
             // Keep crisp _thumbUrl preview visible if offline or network failed
@@ -245,11 +330,16 @@
       rec.coverItem = item;
       const chart = chartKeyFor(item);
       const pill = rec.el.querySelector(".folio-chart-pill");
-      pill.textContent = chartLabelFor(item);
-      pill.className = "folio-chart-pill " + chart;
+      if (pill) {
+        pill.textContent = chartLabelFor(item);
+        pill.className = "folio-chart-pill " + chart;
+      }
       rec.el.dataset.chart = chart;
       if (rec.thumbCanvas) rec.thumbDone = false;
-      else rec.el.querySelector(".cover-img").src = item._thumbUrl;
+      else {
+        const img = rec.el.querySelector(".cover-img");
+        if (img && item._thumbUrl) img.src = item._thumbUrl;
+      }
     }
     const sorted = [...matching];
     if (MR.catalogSort === "title") sorted.sort((a, b) => a.title.localeCompare(b.title));
@@ -275,7 +365,8 @@
 
       emptyBannerEl = document.createElement("div");
       emptyBannerEl.className = "catalog-empty";
-      emptyBannerEl.textContent = "No worlds match the current filter.";
+      emptyBannerEl.innerHTML =
+        '<span>No worlds match the current filter.</span><button type="button" class="catalog-reset" data-reset-catalog="1">Reset filters</button>';
       emptyBannerEl.hidden = sorted.length > 0;
       container.append(emptyBannerEl);
 
@@ -346,6 +437,23 @@
       }
     }
 
+    // Highlight matching chart badge when a chart filter is active
+    for (const r of MR.shelfRecords) {
+      for (const tag of r.el.querySelectorAll(".folio-sheet-tag")) {
+        tag.classList.toggle("is-matched", Boolean(MR.activeChart && tag.dataset.chart === MR.activeChart));
+      }
+    }
+
+    // Active filter status & one-click reset pill
+    const statusEl = $("catalogStatus");
+    if (statusEl) {
+      const hasFilter = Boolean(MR.activeCat || MR.activeChart || q);
+      statusEl.hidden = !hasFilter;
+      if (hasFilter) {
+        $("catalogMatchCount").textContent = `${sorted.length} of ${MR.shelfRecords.length}`;
+      }
+    }
+
     const spot = $("spotlight");
     if (spot) {
       spot.hidden = !sorted.length;
@@ -365,45 +473,47 @@
     if (MR.resumeThumbPump) MR.resumeThumbPump();
   }
 
+  function resetCatalogFilters() {
+    MR.activeCat = "";
+    MR.activeChart = "";
+    MR.catalogQuery = "";
+    if ($("catalogFilter")) $("catalogFilter").value = "";
+    for (const b of $("categories").children) b.setAttribute("aria-pressed", String(!b.dataset.cat));
+    for (const b of $("chartFilters").children) b.setAttribute("aria-pressed", String(!b.dataset.chart));
+    applyCatalogView();
+  }
+
   function buildLibrary() {
     const { atlasData, worlds, shelves } = MR;
     document.title = $("libraryTitle").textContent = atlasData.title;
     const kicker = document.querySelector(".kicker");
-    kicker.textContent = atlasData.subtitle;
-    kicker.hidden = !atlasData.subtitle;
-    const totalBooks = atlasData.stats?.books ?? worlds.reduce((n, w) => n + (w.books?.length || 0), 0);
+    if (kicker) {
+      kicker.textContent = atlasData.subtitle;
+      kicker.hidden = !atlasData.subtitle;
+    }
     const worldCount = shelves.size;
+    const sheetCount = atlasData.stats?.sheets ?? worlds.length;
+    const totalBooks =
+      atlasData.stats?.books ?? [...shelves.values()].reduce((n, items) => n + uniqueVolumesFor(items), 0);
     $("total").textContent = totalBooks
-      ? count(worldCount, "world") + " · " + count(worlds.length, "sheet") + " · " + count(totalBooks, "record")
-      : count(worlds.length, "map");
+      ? count(worldCount, "world") + " · " + count(sheetCount, "sheet") + " · " + count(totalBooks, "record")
+      : count(sheetCount, "sheet");
 
-    for (const category of new Set(worlds.map((item) => item.category))) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = category;
-      button.setAttribute("aria-pressed", "false");
-      $("categories").append(button);
+    // Build category filter pills with accurate world count badges
+    const catCounts = new Map();
+    for (const [, items] of shelves) {
+      const cat = items[0].category;
+      catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
     }
-
-    const chartOrder = ["land", "survey", "stars", "elevation", "genealogy", "timeline"];
-    const chartKinds = chartOrder.filter((k) => worlds.some((w) => chartKeyFor(w) === k));
-    const chartBox = $("chartFilters");
-    if (chartKinds.length > 1) {
-      chartBox.hidden = false;
-      const chartNames = {
-        land: "Land",
-        survey: "Urban Survey",
-        stars: "Orbital & Star",
-        elevation: "Elevation",
-        genealogy: "Genealogy",
-        timeline: "Timeline",
-      };
-      chartBox.innerHTML =
-        `<button type="button" data-chart="" aria-pressed="true">All charts</button>` +
-        chartKinds
-          .map((ch) => `<button type="button" data-chart="${esc(ch)}" aria-pressed="false">${esc(chartNames[ch] || ch)}</button>`)
-          .join("");
-    }
+    const catEl = $("categories");
+    catEl.innerHTML =
+      `<button type="button" data-cat="" aria-pressed="true">All <span class="pill-n">${worldCount}</span></button>` +
+      [...catCounts.entries()]
+        .map(
+          ([cat, n]) =>
+            `<button type="button" data-cat="${esc(cat)}" aria-pressed="false">${esc(cat)} <span class="pill-n">${n}</span></button>`,
+        )
+        .join("");
 
     // Compact fallback canvas sizing for offline builds without _thumbUrl SVGs
     const thumbPixelSize = () => {
@@ -417,9 +527,15 @@
     let order = 0;
     for (const [title, items] of shelves) {
       const item = items[0];
-      const counts = atlasData.shelfCounts?.[title] || {};
-      const volumes = (counts.book || 0) + (counts.part || 0) + (counts.season || 0);
-      const units = ["book", "season", "part", "overview"].filter((k) => counts[k]).map((k) => count(counts[k], k));
+      const counts = atlasData.shelfCounts?.[title];
+      const volumes = counts
+        ? (counts.book || 0) + (counts.part || 0) + (counts.season || 0)
+        : uniqueVolumesFor(items);
+      const units = counts
+        ? ["book", "season", "part", "overview"].filter((k) => counts[k]).map((k) => count(counts[k], k))
+        : volumes
+          ? [count(volumes, "volume")]
+          : [];
       const entries = items.reduce(
         (n, w) => n + (w._entryCount ?? (w.books || []).reduce((m, b) => m + b.routes.length, 0)),
         0,
@@ -442,6 +558,16 @@
       const chart = chartKeyFor(item);
       const cLabel = chartLabelFor(item);
       const compactStat = badge;
+      const charts = new Set(items.map(chartKeyFor));
+      const orderedCharts = CHART_ORDER.filter((k) => charts.has(k));
+      const hasOrbital = items.some((w) => chartKeyFor(w) === "stars" && (w.geography?.orbits?.length || w.orbital));
+      const sheetTagsHtml = orderedCharts
+        .map((ck) => {
+          const shortLbl = ck === "stars" && hasOrbital ? "Orbital" : CHART_SHORT[ck] || ck;
+          const fullLbl = ck === "stars" && hasOrbital ? "Orbital" : CHART_NAMES[ck] || ck;
+          return `<span class="folio-sheet-tag ${esc(ck)}" data-chart="${esc(ck)}" title="Includes ${esc(fullLbl)} sheet"><span class="chart-dot ${esc(ck)}" aria-hidden="true"></span>${esc(shortLbl)}</span>`;
+        })
+        .join("");
 
       const coverVisual = item._thumbUrl
         ? `<img class="cover-img" loading="lazy" decoding="async" alt="" src="${esc(item._thumbUrl)}">`
@@ -457,16 +583,16 @@
           <div class="folio-main">
             <strong>${esc(title)}</strong>
             <small>${esc(item.author)}</small>
+            <div class="folio-plate-sheets">${sheetTagsHtml}<span class="folio-mobile-stat">${esc(compactStat)}</span></div>
             ${meta ? `<span class="folio-stats">${esc(meta)}</span>` : ""}
           </div>
           <div class="folio-meta-pills">
-            <span class="folio-chart-pill ${esc(chart)}">${esc(cLabel)}</span>
+            <div class="folio-sheets">${sheetTagsHtml}</div>
             <span class="folio-stat-pill">${esc(compactStat)}</span>
           </div>
           <span class="go" aria-hidden="true">→</span>
         </div>`;
 
-      const charts = new Set(items.map(chartKeyFor));
       const chartLabels = [...new Set(items.map(chartLabelFor))];
       const rec = {
         order: order++,
@@ -500,21 +626,50 @@
         thumbDone: Boolean(item._thumbUrl),
         thumbW: 0,
       };
-      card.onclick = () => MR.openShelf(activeItemFor(rec));
-      const queueSpot = () => {
-        if (MR.catalogMode !== "index" || MR.spotlightShelf === rec) return;
-        MR.pendingSpotlight = rec;
-        if (!MR.spotlightRaf) {
-          MR.spotlightRaf = requestAnimationFrame(() => {
-            MR.spotlightRaf = 0;
-            if (MR.pendingSpotlight && !$("library").hidden) renderSpotlight(MR.pendingSpotlight);
-            MR.pendingSpotlight = null;
-          });
+      card.onclick = () => {
+        if (MR.spotlightHoverTimer) {
+          clearTimeout(MR.spotlightHoverTimer);
+          MR.spotlightHoverTimer = 0;
         }
+        MR.openShelf(activeItemFor(rec));
       };
-      card.onpointerenter = queueSpot;
-      card.onfocus = queueSpot;
+      const scheduleSpotlight = (immediate = false) => {
+        if (MR.catalogMode !== "index" || MR.spotlightShelf === rec) return;
+        if (MR.spotlightHoverTimer) {
+          clearTimeout(MR.spotlightHoverTimer);
+          MR.spotlightHoverTimer = 0;
+        }
+        const fire = () => {
+          MR.pendingSpotlight = rec;
+          if (!MR.spotlightRaf) {
+            MR.spotlightRaf = requestAnimationFrame(() => {
+              MR.spotlightRaf = 0;
+              if (MR.pendingSpotlight && !$("library").hidden) renderSpotlight(MR.pendingSpotlight);
+              MR.pendingSpotlight = null;
+            });
+          }
+        };
+        if (immediate) fire();
+        else MR.spotlightHoverTimer = setTimeout(() => { MR.spotlightHoverTimer = 0; fire(); }, 70);
+      };
+      card.onpointerenter = () => scheduleSpotlight(false);
+      card.onfocus = () => scheduleSpotlight(true);
       MR.shelfRecords.push(rec);
+    }
+
+    // Build chart filter pills with colored dots and per-chart world counts
+    const chartKinds = CHART_ORDER.filter((k) => MR.shelfRecords.some((r) => r.charts.has(k)));
+    const chartBox = $("chartFilters");
+    if (chartKinds.length > 1) {
+      chartBox.hidden = false;
+      chartBox.innerHTML =
+        `<button type="button" data-chart="" aria-pressed="true">All charts</button>` +
+        chartKinds
+          .map((ch) => {
+            const n = MR.shelfRecords.filter((r) => r.charts.has(ch)).length;
+            return `<button type="button" data-chart="${esc(ch)}" aria-pressed="false"><span class="chart-dot ${esc(ch)}" aria-hidden="true"></span>${esc(CHART_NAMES[ch] || ch)} <span class="pill-n">${n}</span></button>`;
+          })
+          .join("");
     }
 
     // Lazy fallback canvas thumbnail pump (only active for offline worlds lacking _thumbUrl!)
@@ -534,7 +689,10 @@
           cv.width = tw;
           cv.height = th;
         }
-        const firstStyle = Object.keys(map.stylesFor(item))[0];
+        const firstStyle =
+          (item.geography?.preferDark ?? item.preferDark) && Object.hasOwn(map.stylesFor(item), "relief")
+            ? "relief"
+            : Object.keys(map.stylesFor(item))[0];
         renderer.renderThumbnail(cv, { ...item, assets: MR.shared }, firstStyle, null, tw, th, item.preview);
       };
       const pumpThumbs = (deadline) => {
@@ -613,7 +771,7 @@
       const button = e.target.closest("button");
       if (!button) return;
       for (const b of $("categories").children) b.setAttribute("aria-pressed", String(b === button));
-      MR.activeCat = button === $("categories").firstElementChild ? "" : button.textContent;
+      MR.activeCat = button.dataset.cat || "";
       applyCatalogView();
     };
     $("chartFilters").onclick = (e) => {
@@ -627,6 +785,12 @@
       MR.catalogQuery = $("catalogFilter").value;
       applyCatalogView();
     };
+    if ($("catalogReset")) {
+      $("catalogReset").onclick = resetCatalogFilters;
+    }
+    $("shelves").addEventListener("click", (e) => {
+      if (e.target.closest("[data-reset-catalog]")) resetCatalogFilters();
+    });
     $("catalogSort").onchange = () => {
       MR.catalogSort = $("catalogSort").value;
       applyCatalogView();

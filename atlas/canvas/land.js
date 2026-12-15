@@ -17,11 +17,68 @@
     drawHill,
     drawTree,
     drawShip,
+    drawSteamer,
     drawCompass,
     drawCartouche,
     drawNeatline,
     drawPanelSeparators,
+    onClearCaches,
   } = AC;
+
+  // Cached canopy/park micro-texture tiles matching AtlasTerrain SVG <pattern id="reliefForest" / "surveyPark">.
+  const canopyTileCache = new Map();
+  if (typeof onClearCaches === "function") {
+    onClearCaches(() => {
+      for (const t of canopyTileCache.values()) {
+        if (t) {
+          t.width = 0;
+          t.height = 0;
+        }
+      }
+      canopyTileCache.clear();
+    });
+  }
+  function getCanopyPattern(ctx, c, mode) {
+    if (typeof document === "undefined") return null;
+    const col = c.green || "#133b28";
+    const key = mode + "|" + col;
+    let tile = canopyTileCache.get(key);
+    if (!tile) {
+      const isRelief = mode === "relief";
+      const w = isRelief ? 12 : 14, h = isRelief ? 10 : 12;
+      const sc = 4;
+      tile = document.createElement("canvas");
+      tile.width = w * sc;
+      tile.height = h * sc;
+      const tctx = tile.getContext("2d");
+      tctx.scale(sc, sc);
+      tctx.fillStyle = col;
+      const dots = isRelief
+        ? [
+            [2.5, 2.6, 1.25, 0.22],
+            [8.5, 7.4, 1.35, 0.2],
+            [9.2, 2.2, 0.85, 0.16],
+            [3.2, 7.8, 0.8, 0.16],
+          ]
+        : [
+            [3, 3.2, 1.0, 0.24],
+            [10, 8.6, 1.15, 0.22],
+            [10.8, 2.8, 0.7, 0.18],
+          ];
+      for (const [dx, dy, dr, op] of dots) {
+        tctx.globalAlpha = op;
+        tctx.beginPath();
+        tctx.arc(dx, dy, dr, 0, Math.PI * 2);
+        tctx.fill();
+      }
+      canopyTileCache.set(key, tile);
+    }
+    const pat = ctx.createPattern(tile, "repeat");
+    if (pat && typeof DOMMatrix !== "undefined") {
+      pat.setTransform(new DOMMatrix().scale(0.25, 0.25));
+    }
+    return pat;
+  }
 
   function drawLandBase(ctx, c, data, geom, view, reliefImg, opts = {}) {
     const { layers, weights } = c;
@@ -324,24 +381,28 @@
 
       if (geom.blockGeoms?.length && showTerrain) {
         const blockHatchAlpha = zoomRatio > 2.2 ? Math.max(0.32, 1 - (zoomRatio - 2.2) * 0.18) : 1;
+        const maxMinZ = Math.max(1.5, zoomRatio);
+        const civicMaxMinZ = geom.survey ? Math.max(2.4, zoomRatio) : maxMinZ;
         for (let bi = 0; bi < geom.blockGeoms.length; bi++) {
           const b = geom.blockGeoms[bi];
-          if (b.minZoom > 1.5 && zoomRatio < b.minZoom) continue;
+          const lim = b.kind === "civic" ? civicMaxMinZ : maxMinZ;
+          if ((b.minZoom ?? 1) > lim) continue;
           if (!boxIntersectsView(b.box, activeView, 10)) continue;
+          const isCivic = b.kind === "civic";
+          const isCem = b.kind === "cemetery";
           const bp = p2d?.blockP2D?.[bi];
-          ctx.fillStyle =
-            b.kind === "civic"
+          ctx.fillStyle = isCivic
+            ? c.ink
+              ? "#d4d4d4"
+              : c.shadow || c.trim
+            : isCem
               ? c.ink
-                ? "#d4d4d4"
-                : c.shadow || c.trim
-              : b.kind === "cemetery"
-                ? c.ink
-                  ? "#efefef"
-                  : c.forest
-                : c.ink
-                  ? "#f3f3f3"
-                  : c.wash || c.landEdge;
-          const baseOp = b.kind === "civic" ? (c.ink ? 0.9 : 0.44) : b.kind === "cemetery" ? 0.22 : c.ink ? 0.85 : 0.22;
+                ? "#efefef"
+                : c.forest
+              : c.ink
+                ? "#f3f3f3"
+                : c.wash || c.landEdge;
+          const baseOp = isCivic ? (c.ink ? 0.9 : 0.48) : isCem ? 0.24 : c.ink ? 0.85 : 0.26;
           ctx.globalAlpha = b.kind === "district" ? baseOp * Math.max(0.55, blockHatchAlpha) : baseOp;
           if (bp) {
             ctx.fill(bp);
@@ -350,8 +411,16 @@
             tracePoly(ctx, b.points, true);
             ctx.fill();
           }
-          if (b.hatch && b.hatch !== "none" && opts.showHatch !== false) {
-            const pat = getHatchPattern(ctx, c, b.hatch, pxPerWorld, true);
+          const effHatch =
+            b.hatch && b.hatch !== "none"
+              ? b.hatch
+              : geom.survey
+                ? isCivic || isCem
+                  ? "cross"
+                  : "diagonal"
+                : "none";
+          if (effHatch !== "none" && opts.showHatch !== false) {
+            const pat = getHatchPattern(ctx, c, effHatch, pxPerWorld, true);
             if (pat) {
               ctx.fillStyle = pat;
               ctx.globalAlpha = blockHatchAlpha;
@@ -359,11 +428,30 @@
               else ctx.fill();
             }
           }
-          ctx.strokeStyle = b.kind === "civic" ? c.pen : c.trim;
-          ctx.lineWidth = (b.kind === "civic" ? 0.7 : 0.42) * strokeScale;
-          ctx.globalAlpha = b.kind === "civic" ? 0.72 : 0.3 * blockHatchAlpha;
+          ctx.strokeStyle = isCivic ? c.pen : c.trim;
+          ctx.lineWidth = (isCivic ? 0.92 : 0.54) * strokeScale;
+          ctx.globalAlpha = isCivic ? 0.82 : 0.44 * blockHatchAlpha;
           if (bp) ctx.stroke(bp);
           else ctx.stroke();
+
+          if (geom.survey && b.insetPts && b.insetPts.length >= 3) {
+            ctx.beginPath();
+            tracePoly(ctx, b.insetPts, true);
+            if (isCivic) {
+              ctx.strokeStyle = c.pen;
+              ctx.lineWidth = 0.45 * strokeScale;
+              ctx.globalAlpha = 0.46;
+              ctx.stroke();
+            } else if (!isCem) {
+              ctx.fillStyle = c.paper;
+              ctx.globalAlpha = (c.ink ? 0.55 : 0.34) * blockHatchAlpha;
+              ctx.fill();
+              ctx.strokeStyle = c.trim;
+              ctx.lineWidth = 0.42 * strokeScale;
+              ctx.globalAlpha = 0.36 * blockHatchAlpha;
+              ctx.stroke();
+            }
+          }
         }
         ctx.globalAlpha = 1;
       }
@@ -496,27 +584,44 @@
           if (layers.forest) {
             if (geom.survey) {
               ctx.fillStyle = c.ink ? "#eaeaea" : c.forest;
-              ctx.globalAlpha = c.ink ? 0.72 : 0.38;
+              ctx.globalAlpha = c.ink ? 0.72 : 0.36;
               if (fp) ctx.fill(fp);
               else ctx.fill();
+              if (!c.ink) {
+                const spPat = getCanopyPattern(ctx, c, "survey");
+                if (spPat) {
+                  ctx.fillStyle = spPat;
+                  ctx.globalAlpha = 1;
+                  if (fp) ctx.fill(fp);
+                  else ctx.fill();
+                }
+              }
               ctx.strokeStyle = c.ink ? c.pen : c.green;
-              ctx.lineWidth = 0.7 * strokeScale;
-              ctx.globalAlpha = 0.65;
+              ctx.lineWidth = 0.78 * strokeScale;
+              ctx.globalAlpha = 0.68;
               if (fp) ctx.stroke(fp);
               else ctx.stroke();
             } else if (c.modern) {
               ctx.fillStyle = c.forest;
-              ctx.globalAlpha = 0.14;
+              ctx.globalAlpha = 0.32;
               if (fp) ctx.fill(fp);
               else ctx.fill();
+              const rfPat = getCanopyPattern(ctx, c, "relief");
+              if (rfPat) {
+                ctx.fillStyle = rfPat;
+                ctx.globalAlpha = 1;
+                if (fp) ctx.fill(fp);
+                else ctx.fill();
+              }
               ctx.strokeStyle = c.forest;
               ctx.lineJoin = "round";
-              ctx.lineWidth = 6.5 * strokeScale;
-              ctx.globalAlpha = 0.07;
+              ctx.lineWidth = 5.2 * strokeScale;
+              ctx.globalAlpha = 0.14;
               if (fp) ctx.stroke(fp);
               else ctx.stroke();
-              ctx.lineWidth = 14 * strokeScale;
-              ctx.globalAlpha = 0.035;
+              ctx.strokeStyle = c.green;
+              ctx.lineWidth = 0.7 * strokeScale;
+              ctx.globalAlpha = 0.34;
               if (fp) ctx.stroke(fp);
               else ctx.stroke();
             } else {
@@ -546,6 +651,8 @@
 
       // Physical z-order: roads -> rivers -> lakes -> hills -> trees -> peaks
       if (showNetworks && geom.roadGeoms?.length) {
+        const streetMaxZ = Math.max(2.4, zoomRatio);
+        const tramMaxZ = Math.max(2.2, zoomRatio);
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -553,16 +660,46 @@
           const r = geom.roadGeoms[ri];
           if (r.kind === "sealane") continue;
           const minZ = r.minZoom ?? 1.8;
-          const alwaysShown = r.kind === "highway" || r.kind === "avenue" || r.kind === "rail" || r.kind === "canal" || r.kind === "wall";
-          if (zoomRatio < minZ && !alwaysShown) continue;
+          // Exact SVG parity (AtlasTerrain roadsMarkup): Dublin/Janloon streets, lanes, trams & regional roads stay visible at 1x!
+          let visible = false;
+          if (
+            r.kind === "highway" ||
+            r.kind === "road" ||
+            r.kind === "track" ||
+            r.kind === "avenue" ||
+            r.kind === "rail" ||
+            r.kind === "canal" ||
+            r.kind === "wall"
+          ) {
+            visible = true;
+          } else if (r.kind === "street") {
+            visible = minZ <= streetMaxZ;
+          } else if (r.kind === "tram") {
+            visible = minZ <= tramMaxZ;
+          } else if (r.kind === "lane") {
+            visible = geom.survey || (zoomRatio >= 2.2 && minZ <= zoomRatio);
+          } else {
+            visible = zoomRatio >= minZ;
+          }
+          if (!visible) continue;
           const rBox = p2d?.roadBoxes?.[ri];
           if (usePolyCulling && rBox && !boxIntersectsView(rBox, activeView, 12)) continue;
           const alpha =
-            alwaysShown && zoomRatio < minZ
-              ? r.kind === "highway"
-                ? 0.42
-                : 0.85
-              : Math.min(0.92, 0.38 + (zoomRatio - minZ) * 0.55);
+            r.kind === "highway"
+              ? zoomRatio > 1.45
+                ? Math.min(0.88, 0.48 + (zoomRatio - 1.45) * 0.32)
+                : 0.48
+              : r.kind === "road"
+                ? zoomRatio > 1.45
+                  ? Math.min(0.88, 0.52 + (zoomRatio - 1.45) * 0.32)
+                  : 0.52
+                : r.kind === "track"
+                  ? zoomRatio > 1.45
+                    ? Math.min(0.82, 0.44 + (zoomRatio - 1.45) * 0.3)
+                    : 0.44
+                  : zoomRatio >= minZ
+                    ? Math.min(0.95, 0.68 + (zoomRatio - minZ) * 0.25)
+                    : 0.85;
 
           const rp = p2d?.roadP2D?.[ri];
           const strokeRoad = () => {
@@ -585,24 +722,43 @@
             ctx.lineWidth = 1.25 * strokeScale;
             ctx.globalAlpha = 1;
             strokeRoad();
-          } else if (r.kind === "avenue" || r.kind === "street" || r.kind === "lane") {
-            const outerW = (r.kind === "avenue" ? 2.15 : r.kind === "street" ? 1.25 : 0.78) * strokeScale;
+          } else if (r.kind === "avenue") {
             ctx.setLineDash([]);
             ctx.strokeStyle = c.pen;
-            ctx.lineWidth = outerW;
-            ctx.globalAlpha = alpha * (r.kind === "avenue" ? (c.ink ? 0.75 : 0.56) : r.kind === "street" ? 0.46 : 0.4);
+            ctx.lineWidth = 2.15 * strokeScale;
+            ctx.globalAlpha = c.ink ? 0.72 : 0.56;
             strokeRoad();
-            if (r.kind !== "lane" || zoomRatio >= 4.0) {
+            ctx.strokeStyle = c.ink ? "#ffffff" : c.paper;
+            ctx.lineWidth = 1.15 * strokeScale;
+            ctx.globalAlpha = 1;
+            strokeRoad();
+          } else if (r.kind === "street") {
+            ctx.setLineDash([]);
+            ctx.strokeStyle = c.pen;
+            ctx.lineWidth = 1.15 * strokeScale;
+            ctx.globalAlpha = c.ink ? 0.54 : 0.44;
+            strokeRoad();
+            ctx.strokeStyle = c.ink ? "#ffffff" : c.paper;
+            ctx.lineWidth = 0.55 * strokeScale;
+            ctx.globalAlpha = 0.84;
+            strokeRoad();
+          } else if (r.kind === "lane") {
+            ctx.setLineDash([]);
+            ctx.strokeStyle = c.pen;
+            ctx.lineWidth = (zoomRatio >= 3.2 ? 0.68 : 0.46) * strokeScale;
+            ctx.globalAlpha = c.ink ? 0.36 : 0.3;
+            strokeRoad();
+            if (zoomRatio >= 4.0) {
               ctx.strokeStyle = c.ink ? "#ffffff" : c.paper;
-              ctx.lineWidth = outerW * (r.kind === "lane" ? 0.46 : 0.54);
-              ctx.globalAlpha = r.kind === "lane" ? alpha * 0.82 : alpha;
+              ctx.lineWidth = 0.34 * strokeScale;
+              ctx.globalAlpha = 0.78;
               strokeRoad();
             }
           } else if (r.kind === "rail") {
             ctx.setLineDash([]);
             ctx.strokeStyle = c.pen;
             ctx.lineWidth = 1.05 * strokeScale;
-            ctx.globalAlpha = 0.84;
+            ctx.globalAlpha = 0.82;
             strokeRoad();
             ctx.lineWidth = 2.8 * strokeScale;
             ctx.setLineDash([1.0 * strokeScale, 4.2 * strokeScale]);
@@ -610,25 +766,36 @@
             strokeRoad();
             ctx.setLineDash([]);
           } else if (r.kind === "wall") {
+            const prevCap = ctx.lineCap;
+            const prevJoin = ctx.lineJoin;
+            ctx.lineCap = "butt";
+            ctx.lineJoin = "miter";
             ctx.setLineDash([]);
             ctx.strokeStyle = c.paper;
-            ctx.lineWidth = 3.6 * strokeScale;
-            ctx.globalAlpha = 0.65;
+            ctx.lineWidth = 3.4 * strokeScale;
+            ctx.globalAlpha = 0.64;
             strokeRoad();
             ctx.strokeStyle = c.pen;
-            ctx.lineWidth = 1.65 * strokeScale;
-            ctx.globalAlpha = 0.9;
+            ctx.lineWidth = 2.1 * strokeScale;
+            ctx.globalAlpha = 0.88;
             strokeRoad();
-            ctx.lineWidth = 4.2 * strokeScale;
-            ctx.setLineDash([1.5 * strokeScale, 4.8 * strokeScale]);
-            ctx.globalAlpha = 0.78;
+            ctx.strokeStyle = c.paper;
+            ctx.lineWidth = 0.75 * strokeScale;
+            ctx.globalAlpha = 0.82;
+            strokeRoad();
+            ctx.strokeStyle = c.pen;
+            ctx.lineWidth = 3.3 * strokeScale;
+            ctx.setLineDash([1.25 * strokeScale, 3.75 * strokeScale]);
+            ctx.globalAlpha = 0.86;
             strokeRoad();
             ctx.setLineDash([]);
+            ctx.lineCap = prevCap;
+            ctx.lineJoin = prevJoin;
           } else if (r.kind === "tram") {
             ctx.strokeStyle = c.ink ? c.pen : c.water;
-            ctx.lineWidth = 0.82 * strokeScale;
-            ctx.setLineDash([3.2 * strokeScale, 2.5 * strokeScale]);
-            ctx.globalAlpha = alpha * 0.75;
+            ctx.lineWidth = 0.8 * strokeScale;
+            ctx.setLineDash([3.0 * strokeScale, 2.4 * strokeScale]);
+            ctx.globalAlpha = 0.72;
             strokeRoad();
             ctx.setLineDash([]);
           } else {
@@ -917,14 +1084,15 @@
       for (const s of geo.ships || []) {
         const sc = s[2] ?? 1;
         if (!inView(s[0], s[1], 80 * sc, activeView)) continue;
-        drawShip(ctx, c, s[0], s[1], sc);
+        if (geom.survey && typeof drawSteamer === "function") drawSteamer(ctx, c, s[0], s[1], sc);
+        else drawShip(ctx, c, s[0], s[1], sc);
       }
     }
 
     if (geo.panels) drawPanelSeparators(ctx, c, geo.panels, showOrnaments);
 
     if (showOrnaments) {
-      if (layers.compass && geo.compass) drawCompass(ctx, c, geo.compass);
+      if (layers.compass && geo.compass) drawCompass(ctx, c, geo.compass, geo);
       drawCartouche(ctx, c, data);
       drawNeatline(ctx, c);
     }

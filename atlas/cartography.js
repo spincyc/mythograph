@@ -1,5 +1,5 @@
 // The plate, the browser and every exported crop use the same 1400 × 960 grid.
-const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols, terrain, timeline) => {
+const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky, symbols, terrain, timeline) => {
   const { world, group, path } = base;
 
   function stylesFor(data) {
@@ -87,7 +87,9 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
               ? genealogy.prepare(data.geography)
               : chart === "timeline"
                 ? timeline.prepare(data.geography)
-                : terrain.prepare(data, { maxLod: targetLod });
+                : chart === "diagram"
+                  ? diagram.prepare(data.geography)
+                  : terrain.prepare(data, { maxLod: targetLod });
       byChart[chart]._chart = chart;
     } else if (chart === "land" && targetLod > (byChart[chart]._maxLod ?? 2)) {
       terrain.ensureLod(byChart[chart], targetLod);
@@ -138,15 +140,17 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
   function plate(data, id, opts = {}) {
     if (!Object.hasOwn(data.styles, id)) throw Error(`Unknown style ${id}`);
     const c = data.styles[id];
-    const chart = c.genealogy
-      ? "genealogy"
-      : c.timeline
-        ? "timeline"
-        : c.elevation
-          ? "elevation"
-          : c.star
-            ? "stars"
-            : "land";
+    const chart = c.diagram
+      ? "diagram"
+      : c.genealogy
+        ? "genealogy"
+        : c.timeline
+          ? "timeline"
+          : c.elevation
+            ? "elevation"
+            : c.star
+              ? "stars"
+              : "land";
     const displayOpts = extractDisplayOpts(opts);
     const attrs = `font-family="${c.font.face}" fill="${c.pen}" font-weight="${c.font.weight}" text-anchor="middle" stroke-linejoin="round"`;
     const needsSymbols =
@@ -163,7 +167,9 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
             ? genealogy(c, data.geography, geom, data, renderOpts)
             : chart === "timeline"
               ? timeline(c, data.geography, geom, data, renderOpts)
-              : terrain(c, data, marks, geom, renderOpts);
+              : chart === "diagram"
+                ? diagram(c, data.geography, geom, data, renderOpts)
+                : terrain(c, data, marks, geom, renderOpts);
 
     const activeBooks = opts.activeBooks || null;
     const background = renderBackground({ displayOpts, activeBooks });
@@ -220,7 +226,9 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
             ? group(attrs, genealogy.ornament(c, data, { displayOpts }))
             : chart === "timeline"
               ? group(attrs, timeline.ornament(c, data, { displayOpts }))
-              : group(attrs, ornament(c, data, { displayOpts }));
+              : chart === "diagram"
+                ? group(attrs, diagram.ornament(c, data, { displayOpts }))
+                : group(attrs, ornament(c, data, { displayOpts }));
 
     return {
       ground: terrainLayer + extras,
@@ -251,6 +259,7 @@ const Cartography = ((base, elevation, genealogy, labels, ornament, sky, symbols
   };
 })(
   typeof module !== "undefined" ? require("./render/base") : AtlasBase,
+  typeof module !== "undefined" ? require("./render/diagram") : AtlasDiagram,
   typeof module !== "undefined" ? require("./render/elevation") : AtlasElevation,
   typeof module !== "undefined" ? require("./render/genealogy") : AtlasGenealogy,
   typeof module !== "undefined" ? require("./render/labels") : AtlasLabels,
