@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 429 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 434 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -97,6 +97,12 @@ Mark Lawrence’s map and excerpts establish where the characters can go at spec
 The three novels and the guide keep Jorg’s chronology, Katherine’s journal and the imperial election separate. The story register reconciles the ten and fourteen story editions of Road Brothers and flags a conflicting attribution.
 
 [prince-of-thorns](broken-empire/prince-of-thorns.md) · [king-of-thorns](broken-empire/king-of-thorns.md) · [emperor-of-thorns](broken-empire/emperor-of-thorns.md) · [series-guide](broken-empire/series-guide.md)
+
+### Wave 39 · Trace Tchaikovsky’s kinden, generations and interstellar crossings
+
+Ten Apt novels, four Tales collections and the three Echoes novels share a documented connection. The other guides separate generations, conflicting clocks and archival material, including a deleted Children of Time chapter and the Final Architecture graphic novel. An extended German sample is now available here only through its recorded search extract.
+
+[shadows-of-the-apt](tchaikovsky/shadows-of-the-apt.md) · [echoes-of-the-fall](tchaikovsky/echoes-of-the-fall.md) · [children-of-time](tchaikovsky/children-of-time.md) · [final-architecture](tchaikovsky/final-architecture.md) · [dogs-of-war](tchaikovsky/dogs-of-war.md)
 
 ## Waves 29–35
 

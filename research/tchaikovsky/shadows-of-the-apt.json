@@ -1,0 +1,561 @@
+{
+  "id": "tchaikovsky/shadows-of-the-apt",
+  "title": "Shadows of the Apt · What the observer can see",
+  "summary": "Ten novels and four Tales volumes. Follow the shift from rooftop intelligence to imperial politics and competing names for the forest. Track 37 shorter works by container.",
+  "confidence": "Primary readings cover selected scenes in six publisher extracts. Volume summaries, contents, reading order and the shared world rest on secondary material. Contents count fiction titles only. No whole-series travel dates or absolute distances.",
+  "targets": [
+    "shadows-of-the-apt",
+    "shadows-of-the-apt-itinerary",
+    "shadows-of-the-apt-testimony",
+    "shadows-of-the-apt-ledger"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Adrian Tchaikovsky",
+    "book": "Shadows of the Apt",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. Read each series in order. Printed and digital editions need independent pagination."
+  },
+  "sources": [
+    {
+      "id": "faq",
+      "title": "Adrian Tchaikovsky · FAQ",
+      "url": "https://adriantchaikovsky.com/faq.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "series",
+      "title": "Pan Macmillan · numbered catalogue",
+      "url": "https://www.panmacmillan.com/series/shadows-of-the-apt/s103368171821",
+      "scope": "paratext"
+    },
+    {
+      "id": "author",
+      "title": "Adrian Tchaikovsky · volume descriptions",
+      "url": "https://adriantchaikovsky.com/shadows-of-the-apt-series.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "x1",
+      "title": "Pan Macmillan · Empire in Black and Gold · 9780230736450",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230736450",
+      "scope": "text"
+    },
+    {
+      "id": "x2",
+      "title": "Pan Macmillan · Dragonfly Falling · 9780230739581",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230739581",
+      "scope": "text"
+    },
+    {
+      "id": "x3",
+      "title": "Pan Macmillan · Blood of the Mantis · 9780230746954",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230746954",
+      "scope": "text"
+    },
+    {
+      "id": "x4",
+      "title": "Pan Macmillan · Salute the Dark · 9780330521260",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780330521260",
+      "scope": "text"
+    },
+    {
+      "id": "x8",
+      "title": "Pan Macmillan · The Air War · 9780230766068",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230766068",
+      "scope": "text"
+    },
+    {
+      "id": "x9",
+      "title": "Pan Macmillan · War Master’s Gate · 9780230771406",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230771406",
+      "scope": "text"
+    },
+    {
+      "id": "wmg",
+      "title": "Pan Macmillan · War Master’s Gate",
+      "url": "https://www.panmacmillan.com/authors/adrian-tchaikovsky/war-masters-gate/9780230771406",
+      "scope": "paratext"
+    },
+    {
+      "id": "sw",
+      "title": "Pan Macmillan · Seal of the Worm",
+      "url": "https://www.panmacmillan.com/authors/adrian-tchaikovsky/seal-of-the-worm/9781529050448",
+      "scope": "paratext"
+    },
+    {
+      "id": "tales",
+      "title": "Adrian Tchaikovsky · Tales of the Apt",
+      "url": "https://adriantchaikovsky.com/tales-of-the-apt-series.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "newcon",
+      "title": "NewCon Press · NCP147",
+      "url": "https://www.newconpress.co.uk/info/book.asp?id=106&referer=Catalogue",
+      "scope": "paratext"
+    },
+    {
+      "id": "toc",
+      "title": "Worlds Without End · novella contents",
+      "url": "https://www.worldswithoutend.com/novel.asp?id=29089",
+      "scope": "paratext"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "bridge",
+      "source": "faq",
+      "evidence": "secondary",
+      "locator": "Same universe question, opening answer",
+      "claim": "The author names these two series as sharing a world and identifies the novella For Love of Distant Shores in its namesake volume as the link.",
+      "kind": "novella"
+    },
+    {
+      "id": "sequence",
+      "source": "faq",
+      "evidence": "secondary",
+      "locator": "Reading order question, Shadows, Echoes and Tales paragraphs",
+      "claim": "The author recommends internal sequence in each series, permits starting with Echoes and gives pause points after Shadows 4 and 7. Tales ranges across both sides of the ten novels in time.",
+      "pauses": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "arc1",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "Empire in Black and Gold · title synopsis",
+      "claim": "Stenwold Maker sees a danger to the Lowlands city states in the growth of the Wasp Empire. His task is to persuade others.",
+      "book": "v1"
+    },
+    {
+      "id": "myna",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "opening · telescope through street scene",
+      "claim": "At Myna the group hears the assault from above street level. Stenwold and his companions descend and set out for the airfield. Wasps fly the same way.",
+      "book": "v1",
+      "route": [
+        "Myna lookout",
+        "street",
+        "toward airfield"
+      ],
+      "arrival": false
+    },
+    {
+      "id": "accusation",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "opening · failed plan at gate",
+      "claim": "Mantis-kinden Tisamon blames Atryssa. Marius leaves other explanations open. Stenwold identifies himself with the Beetles as he moves among his distant kindred.",
+      "book": "v1",
+      "accuser": "Tisamon",
+      "settled": false
+    },
+    {
+      "id": "arc2",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "Dragonfly Falling · title synopsis",
+      "claim": "Salma and Totho share the Ant defence of Tark. Collegium and Stenwold face imperial attention on another front.",
+      "book": "v2"
+    },
+    {
+      "id": "court",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "One · waking through audience",
+      "claim": "The death of his father eight years earlier frames Alvdan’s office. The Emperor faces forward as the advisers sit to the sides below him.",
+      "book": "v2",
+      "elapsedYears": 8
+    },
+    {
+      "id": "arc3",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "Blood of the Mantis · title synopsis",
+      "claim": "Achaeos pursues the stolen Shadow Box against time. Stenwold needs allies. The Emperor’s acquisition remains a risk.",
+      "book": "v3",
+      "emperorHasBox": null
+    },
+    {
+      "id": "sea",
+      "source": "x3",
+      "evidence": "primary",
+      "locator": "One · opening above ships",
+      "claim": "Taki looks down at two vessels locked together on the Exalsee. At first she cannot tell how the crew is faring. Her return over the Ruinous reveals continued fighting.",
+      "book": "v3",
+      "observer": "Taki",
+      "water": "Exalsee"
+    },
+    {
+      "id": "arc4",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "Salute the Dark · title synopsis",
+      "claim": "Uctebri has the box. The Emperor expects a way past death. Tisamon wants to face him.",
+      "book": "v4",
+      "holder": "Uctebri"
+    },
+    {
+      "id": "ward",
+      "source": "x4",
+      "evidence": "primary",
+      "locator": "One · opening conversation and diplomatic visit",
+      "claim": "Stenwold sees fear in his ward Tynisa and remembers Sperra. His later question about Spider support leaves the commitment open at the instant he asks.",
+      "book": "v4",
+      "relation": "ward"
+    },
+    {
+      "id": "arc5",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "The Scarab Path · title synopsis",
+      "claim": "Stalemate leaves Collegium with wounded veterans, including a haunted Cheerwell Maker. Seda consolidates control with Thalric as consort. Khanaphes lies across the Nem desert.",
+      "book": "v5"
+    },
+    {
+      "id": "arc6",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "The Sea Watch · title synopsis",
+      "claim": "Peace coexists with attacks on Collegium shipping. Some ships disappear and Stenwold anticipates another imperial threat.",
+      "book": "v6",
+      "unexplainedLosses": true
+    },
+    {
+      "id": "arc7",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "Heirs of the Blade · title synopsis",
+      "claim": "Tynisa travels in the divided Dragonfly Commonweal with her father’s ghost in pursuit. Imperial attention turns to Khanaphes.",
+      "book": "v7",
+      "region": "Dragonfly Commonweal"
+    },
+    {
+      "id": "arc8",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "The Air War · title synopsis",
+      "claim": "Espionage in Solarno, danger near Myna and student discussion in Collegium supply separate vantage points on renewed war.",
+      "book": "v8"
+    },
+    {
+      "id": "capital",
+      "source": "x8",
+      "evidence": "primary",
+      "locator": "One · city planning and descent",
+      "claim": "Taki recalls Solarno beside the Exalsee while considering urban design for flyers. The imperial city she enters is Capitas.",
+      "book": "v8",
+      "present": "Capitas",
+      "recalled": "Solarno"
+    },
+    {
+      "id": "arc9",
+      "source": "wmg",
+      "evidence": "secondary",
+      "locator": "War Master’s Gate · title synopsis",
+      "claim": "The imperial advance threatens Collegium. Rival searches by Seda and Cheerwell take the reader into a forest divided by conflict between Mantis clans.",
+      "book": "v9"
+    },
+    {
+      "id": "holds",
+      "source": "x9",
+      "evidence": "primary",
+      "locator": "One · Amnon at the trees",
+      "claim": "Recorded Mantis strongholds orient the reader. The forest’s own name remains uncertain.",
+      "book": "v9",
+      "west": "Etheryon",
+      "east": "Nethyon",
+      "forestName": null
+    },
+    {
+      "id": "envoy",
+      "source": "x9",
+      "evidence": "primary",
+      "locator": "One · Sarn and the camp",
+      "claim": "Amnon has come from Collegium to guard a diplomat at the forest margin. His thoughts connect the shadows with Khanaphes.",
+      "book": "v9",
+      "route": [
+        "Collegium",
+        "camp at forest edge"
+      ],
+      "association": "Khanaphes"
+    },
+    {
+      "id": "arc10",
+      "source": "sw",
+      "evidence": "secondary",
+      "locator": "Seal of the Worm · title synopsis",
+      "claim": "Imperial victory opens a different crisis as the broken Seal releases the Worm after a millennium.",
+      "book": "v10"
+    },
+    {
+      "id": "early",
+      "source": "faq",
+      "evidence": "secondary",
+      "locator": "Reading order · Tales paragraph",
+      "claim": "Most of these stories precede the first novel. The author leaves room for exceptions.",
+      "book": "t1",
+      "allBefore": false
+    },
+    {
+      "id": "grief",
+      "source": "tales",
+      "evidence": "secondary",
+      "locator": "A Time for Grief · contents",
+      "claim": "Ten fiction entries follow the introduction. Keep the namesake story distinct from the collection.",
+      "book": "t2"
+    },
+    {
+      "id": "voyage",
+      "source": "newcon",
+      "evidence": "secondary",
+      "locator": "NCP147 · synopsis",
+      "claim": "Fosse records Doctor Ludweg Phinagler’s expeditions. Collegium’s academic disputes help explain his departures. Three of four novellas were new here.",
+      "book": "t3",
+      "recorder": "Fosse"
+    },
+    {
+      "id": "anthology",
+      "source": "tales",
+      "evidence": "secondary",
+      "locator": "The Scent of Tears · contents and bylines",
+      "claim": "Tchaikovsky opens and closes this anthology. Keris McDonald wrote its title story.",
+      "book": "t4"
+    }
+  ],
+  "books": [
+    {
+      "id": "v1",
+      "title": "Empire in Black and Gold",
+      "source": "series",
+      "locator": "Shadows 1",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v2",
+      "title": "Dragonfly Falling",
+      "source": "series",
+      "locator": "Shadows 2",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v3",
+      "title": "Blood of the Mantis",
+      "source": "series",
+      "locator": "Shadows 3",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v4",
+      "title": "Salute the Dark",
+      "source": "series",
+      "locator": "Shadows 4",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v5",
+      "title": "The Scarab Path",
+      "source": "series",
+      "locator": "Shadows 5",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v6",
+      "title": "The Sea Watch",
+      "source": "series",
+      "locator": "Shadows 6",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v7",
+      "title": "Heirs of the Blade",
+      "source": "series",
+      "locator": "Shadows 7",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v8",
+      "title": "The Air War",
+      "source": "series",
+      "locator": "Shadows 8",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v9",
+      "title": "War Master’s Gate",
+      "source": "series",
+      "locator": "Shadows 9",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v10",
+      "title": "Seal of the Worm",
+      "source": "series",
+      "locator": "Shadows 10",
+      "evidence": "secondary"
+    },
+    {
+      "id": "t1",
+      "title": "Spoils of War",
+      "source": "tales",
+      "locator": "Tales 1 · contents",
+      "contents": [
+        "To Own the Sky",
+        "Ironclads",
+        "Spoils of War",
+        "Camouflage",
+        "The Shadows of Their Lamps",
+        "The Dreams of Avaris",
+        "The Prince",
+        "Shadow Hunters",
+        "Sword and Circle",
+        "Idle Hands",
+        "An Old Man in a Harsh Season",
+        "Brass Mantis"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "t2",
+      "title": "A Time for Grief",
+      "source": "tales",
+      "locator": "Tales 2 · contents",
+      "contents": [
+        "Loyalties",
+        "Bones",
+        "Queen of the Night",
+        "Fallen Heroes",
+        "The Price of Salt",
+        "The Naturalist",
+        "The Last Ironclad",
+        "Alicaea’s Children",
+        "A Time for Grief",
+        "The Peacemongers"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "t3",
+      "title": "For Love of Distant Shores",
+      "source": "toc",
+      "locator": "Tales 3 · contents",
+      "contents": [
+        "Cities of Silver",
+        "Written in Sand",
+        "Masters of the Spire",
+        "For Love of Distant Shores"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "t4",
+      "title": "The Scent of Tears",
+      "source": "tales",
+      "locator": "Tales 4 · contents",
+      "contents": [
+        {
+          "title": "Old Blood",
+          "author": "Adrian Tchaikovsky"
+        },
+        {
+          "title": "The Scent of Tears",
+          "author": "Keris McDonald"
+        },
+        {
+          "title": "Wonder",
+          "author": "Frances Hardinge"
+        },
+        {
+          "title": "The Promise of a Threat",
+          "author": "David Tallerman"
+        },
+        {
+          "title": "The Unforeseen Path",
+          "author": "Juliet E. McKenna"
+        },
+        {
+          "title": "The Message",
+          "author": "John Gwynne"
+        },
+        {
+          "title": "The Mantis Way",
+          "author": "Peter Newman"
+        },
+        {
+          "title": "Poor Little Earwig Girl",
+          "author": "Tom Lloyd"
+        },
+        {
+          "title": "Forwards, Up, Back, Down",
+          "author": "Joff Leader"
+        },
+        {
+          "title": "Recipes for Good Living",
+          "author": "Justina Robson"
+        },
+        {
+          "title": "God of Profound Things",
+          "author": "Adrian Tchaikovsky"
+        }
+      ],
+      "evidence": "secondary"
+    }
+  ],
+  "crosswalk": {
+    "otherBook": "tchaikovsky/echoes-of-the-fall",
+    "bridge": "For Love of Distant Shores",
+    "prerequisite": false,
+    "samePersonIds": [],
+    "fixedYearOffset": null,
+    "historicalCoordinates": false
+  },
+  "plates": [
+    {
+      "id": "p-itinerary",
+      "title": "Sight lines above water and streets",
+      "grammar": "itinerary",
+      "anchors": [
+        "myna",
+        "sea",
+        "capital",
+        "envoy"
+      ],
+      "design": "Draw each vantage as a stop and use an inset for the remembered city. Give Taki two passes over the ships and Amnon a separate land route.",
+      "counterexample": "A label for Solarno beside a present descent does not establish the flight’s origin.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "p-testimony",
+      "title": "Who can call it betrayal?",
+      "grammar": "testimony",
+      "anchors": [
+        "accusation",
+        "sea",
+        "ward",
+        "arc6"
+      ],
+      "design": "Put observation, attribution and requested confirmation in separate columns. Delay Taki’s update until her return.",
+      "counterexample": "The ships that disappear in the peace cannot all be charged to pirates from evidence of attacks on other ships.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "p-ledger",
+      "title": "Power and possession",
+      "grammar": "ledger",
+      "anchors": [
+        "court",
+        "arc3",
+        "arc4",
+        "arc10"
+      ],
+      "design": "Track office, possession of the box, desired benefit and the state of the Seal separately. Keep elapsed time local to the recollection.",
+      "counterexample": "An Emperor can expect immortality while somebody else holds the box.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/tchaikovsky/shadows-of-the-apt.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='tchaikovsky/shadows-of-the-apt'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()} | {b['source'] for b in x['books']}\n    b=unique(x['books'])\n    assert [row[\"title\"] for row in b.values()]==[\"Empire in Black and Gold\",\"Dragonfly Falling\",\"Blood of the Mantis\",\"Salute the Dark\",\"The Scarab Path\",\"The Sea Watch\",\"Heirs of the Blade\",\"The Air War\",\"War Master’s Gate\",\"Seal of the Worm\",\"Spoils of War\",\"A Time for Grief\",\"For Love of Distant Shores\",\"The Scent of Tears\"]\n    assert all(row[\"locator\"] and row[\"evidence\"] in {\"secondary\",\"primary\"} for row in b.values())\n    assert len(a)==24 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert x['crosswalk']['samePersonIds']==[] and x['crosswalk']['fixedYearOffset'] is None\n    assert x['crosswalk']['historicalCoordinates'] is False\n    assert x['crosswalk']['bridge']=='For Love of Distant Shores' and x['crosswalk']['prerequisite'] is False\n    assert a['myna']['arrival'] is False and not a['accusation']['settled']\n    assert a['arc4']['holder']=='Uctebri' and a['arc3']['emperorHasBox'] is None\n    assert a['capital']['present']=='Capitas' and a['capital']['recalled']=='Solarno'\n    assert a['holds']['west']=='Etheryon' and a['holds']['east']=='Nethyon'\n    assert a['ward']['relation']=='ward' and a['voyage']['recorder']=='Fosse'\n    assert [len(b[k]['contents']) for k in ('t1','t2','t3','t4')]==[12,10,4,11]\n    assert b['t3']['contents'][-1]==x['crosswalk']['bridge']\n    assert b['t4']['contents'][1]['author']=='Keris McDonald' and not a['early']['allBefore']\n    assert a['sequence']['pauses']==[4,7] and a['bridge']['kind']=='novella'\ncheck(d)\nedits=[('arc4','holder','Emperor'),('capital','present','Solarno'),('holds','east','Etheryon'),('myna','arrival',True),('accusation','settled',True),('ward','relation','daughter'),('voyage','recorder','Phinagler'),('early','allBefore',True),('t3','contents',['Cities of Silver']*4),('sequence','pauses',[5]),('crosswalk','prerequisite',True),('arc5','evidence','primary')]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=y['crosswalk'] if node=='crosswalk' else unique(y['anchors']+y['plates']+y['books'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

@@ -1,0 +1,311 @@
+{
+  "id": "tchaikovsky/children-of-time",
+  "title": "Children of Time · Who inherits a world?",
+  "summary": "Two human departures from Earth frame four quite different problems of arrival. Trace who prepared each destination, who reached it, and what evidence survives when a settlement exists only in memory.",
+  "confidence": "Spoilers through the third novel and the supplementary story. The author’s recap is primary commentary but supplies secondary plot summaries here. Direct novel evidence covers the opening of Strife. The author’s deleted chapter has its own chronology and cannot supply missing novel scenes.",
+  "targets": [
+    "children-of-time",
+    "children-of-time-arrivals",
+    "children-of-time-history",
+    "children-of-time-ages"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "books": [
+    {
+      "id": "time",
+      "title": "Children of Time",
+      "year": 2015,
+      "kind": "novel"
+    },
+    {
+      "id": "ruin",
+      "title": "Children of Ruin",
+      "year": 2019,
+      "kind": "novel"
+    },
+    {
+      "id": "memory",
+      "title": "Children of Memory",
+      "year": 2022,
+      "kind": "novel"
+    },
+    {
+      "id": "strife",
+      "title": "Children of Strife",
+      "year": 2026,
+      "kind": "novel"
+    },
+    {
+      "id": "war",
+      "title": "Marduk’s Long War",
+      "year": null,
+      "kind": "deleted chapter · online companion"
+    }
+  ],
+  "sources": [
+    {
+      "id": "se",
+      "label": "The Encyclopedia of Science Fiction · Tchaikovsky, Adrian · sequence bibliographies",
+      "evidence": "secondary",
+      "url": "https://sf-encyclopedia.com/entry/tchaikovsky_adrian"
+    },
+    {
+      "id": "tr",
+      "label": "Adrian Tchaikovsky · recap at Pan Macmillan",
+      "evidence": "secondary",
+      "url": "https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap"
+    },
+    {
+      "id": "tx",
+      "label": "Pan Macmillan · Children of Strife synopsis",
+      "evidence": "secondary",
+      "url": "https://www.panmacmillan.com/authors/adrian-tchaikovsky/children-of-strife/9781035057788"
+    },
+    {
+      "id": "cs",
+      "label": "Orbit · Children of Strife excerpt",
+      "evidence": "primary",
+      "url": "https://www.hachettebookgroup.com/orbit-books/excerpt-children-of-strife-by-adrian-tchaikovsky/"
+    },
+    {
+      "id": "tc",
+      "label": "Author · series page and editorial note on cut material",
+      "evidence": "primary",
+      "url": "https://adriantchaikovsky.com/children-of-time-children-of-ruin-children-of-memory.html"
+    },
+    {
+      "id": "tm",
+      "label": "Author · Marduk’s Long War",
+      "evidence": "primary",
+      "url": "https://adriantchaikovsky.com/marduk_long_war.html"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "shutdown",
+      "book": "time",
+      "source": "tr",
+      "locator": "Opening historical recap, first two paragraphs",
+      "claim": "War ends the first terraforming programme. A technology shutdown spreads from Earth. Later ark crews inherit charts of worlds at different stages of readiness.",
+      "relation": "signal",
+      "from": "Earth",
+      "to": "terraforming sites",
+      "evidence": "secondary"
+    },
+    {
+      "id": "orbit",
+      "book": "time",
+      "source": "tr",
+      "locator": "Children of Time · Kern in suspension",
+      "claim": "Kern survives in conjunction with an AI. The planned monkeys never arrive. Portiids on the surface interpret the satellite as divine before bringing Kern into their own technology.",
+      "relation": "communication",
+      "from": "Portiids",
+      "to": "Kern satellite",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ark",
+      "book": "time",
+      "source": "tr",
+      "locator": "Children of Time · Gilgamesh and its crew",
+      "claim": "Gilgamesh brings humans from Earth to Kern’s World. Holsten Mason and Isa Lain repeatedly emerge from suspension as shipboard society changes around them.",
+      "relation": "travel",
+      "from": "Earth",
+      "to": "Kern’s World",
+      "evidence": "secondary"
+    },
+    {
+      "id": "bridge",
+      "book": "time",
+      "source": "tr",
+      "locator": "Children of Time · closing paragraph",
+      "claim": "Portiids repurpose the uplift virus to let the humans empathize with them. The eventual home they share opens the possibility of joint exploration.",
+      "relation": "cooperation",
+      "from": "Portiids",
+      "to": "humans",
+      "evidence": "secondary"
+    },
+    {
+      "id": "split",
+      "book": "ruin",
+      "source": "tr",
+      "locator": "Children of Ruin · first paragraph",
+      "claim": "Returning to the earlier programme, Yusuf Baltiel investigates Nod’s native biosphere while Senkovi develops octopus intelligence for work at oceanic Damascus.",
+      "relation": "parallel projects",
+      "from": "Nod",
+      "to": "Damascus",
+      "evidence": "secondary"
+    },
+    {
+      "id": "hosts",
+      "book": "ruin",
+      "source": "tr",
+      "locator": "Children of Ruin · Baltiel’s team",
+      "claim": "A Nodan colonial organism acquires host personalities. Senkovi’s isolation of Nod ends communication, yet the organism eventually reaches Damascus after his death.",
+      "relation": "travel",
+      "from": "Nod",
+      "to": "Damascus",
+      "evidence": "secondary"
+    },
+    {
+      "id": "search",
+      "book": "ruin",
+      "source": "tr",
+      "locator": "Children of Ruin · final paragraph",
+      "claim": "A later human and Portiid expedition follows radio traces. A shipboard instance of Kern negotiates with the Nodan organism by appealing to its appetite for experience.",
+      "relation": "communication",
+      "from": "Kern instance",
+      "to": "Nodan organism",
+      "evidence": "secondary"
+    },
+    {
+      "id": "loss",
+      "book": "memory",
+      "source": "tr",
+      "locator": "Children of Memory · first and last paragraphs together",
+      "claim": "Enkidu reaches Imir. Its shuttles crash before a colony can take root. The author’s final correction changes the meaning of the opening settlement account.",
+      "relation": "travel",
+      "from": "Enkidu",
+      "to": "Imir crash site",
+      "evidence": "secondary"
+    },
+    {
+      "id": "iteration",
+      "book": "memory",
+      "source": "tr",
+      "locator": "Children of Memory · Miranda, Gothi and Gethli to final reveal",
+      "claim": "The machine models possible lives under Heorest Holt from the passengers’ minds. Miranda repeatedly encounters Liff in these histories. The corvids help Miranda understand the machine.",
+      "relation": "simulation",
+      "from": "Imir machine",
+      "to": "Liff",
+      "evidence": "secondary"
+    },
+    {
+      "id": "threshold",
+      "book": "strife",
+      "source": "cs",
+      "locator": "Part 1 · The First Age · Pantheon of Five §1.1, Domus at the door",
+      "claim": "Redina Kott gets the underseer Domus to admit her to Hartmand’s suite on Pancreator. Crossing the soundproof threshold reveals a dispute with Dorcheson already in progress.",
+      "relation": "travel",
+      "from": "Pancreator corridor threshold",
+      "to": "Hartmand’s suite",
+      "evidence": "primary"
+    },
+    {
+      "id": "expedition",
+      "book": "strife",
+      "source": "tr",
+      "locator": "Coming next · Children of Strife",
+      "claim": "Cato and Alis follow earlier human exploration to Marduk. The recap distinguishes that project from Kern’s own work.",
+      "relation": "travel",
+      "from": "research vessel",
+      "to": "Marduk system",
+      "evidence": "secondary"
+    },
+    {
+      "id": "missing",
+      "book": "strife",
+      "source": "tx",
+      "locator": "Synopsis · Alis wakes",
+      "claim": "Alis finds only captain Cato, a mantis shrimp, and Kern, the ship AI, still with her. The synopsis sets up a surface search without documenting the fate of the missing crew.",
+      "relation": "proposed search",
+      "from": "vessel",
+      "to": "planet below",
+      "evidence": "secondary"
+    },
+    {
+      "id": "cut",
+      "book": "war",
+      "source": "tc",
+      "locator": "Editorial note immediately above the bonus story link",
+      "claim": "The author identifies this series of Marduk/Hartland vignettes as a whole chapter removed for pacing and offered separately after the novel.",
+      "relation": "deleted material",
+      "from": "Strife draft",
+      "to": "online companion",
+      "evidence": "primary"
+    },
+    {
+      "id": "funeral",
+      "book": "war",
+      "source": "tm",
+      "locator": "Generations 0–1 · Bartilow’s funeral",
+      "claim": "Captain Cosimir attends archivist Bartilow’s funeral. Abandoning burial and returning to cremation reverses an early attempt to break with Earth.",
+      "relation": "memory",
+      "from": "Earth practices",
+      "to": "Marduk pyre",
+      "evidence": "primary"
+    },
+    {
+      "id": "ranger",
+      "book": "war",
+      "source": "tm",
+      "locator": "Generation 4 · opening",
+      "claim": "Nico Aramantis travels off-road on foot, three days out from Acceptance. This gives a duration without a bearing or a distance.",
+      "relation": "travel",
+      "from": "Acceptance",
+      "to": "unnamed field position",
+      "evidence": "primary"
+    },
+    {
+      "id": "recovery",
+      "book": "war",
+      "source": "tm",
+      "locator": "Generation 11 · Giorg’s recollections",
+      "claim": "Giorg grows up in the aftermath of the Nights of Troubles. Dragon Hill’s earlier war with Acceptance belongs to an older layer of this local history.",
+      "relation": "retrospect",
+      "from": "Giorg",
+      "to": "Dragon Hill",
+      "evidence": "primary"
+    }
+  ],
+  "reading": [
+    "The clues in the archives vary in kind. A chart tells an ark where an experiment began. A radio trace leads a second expedition toward possible survivors. On Imir a remembered childhood is persuasive even when no physical settlement can be found. Use separate keys for a record, its subject and its interpreter.",
+    "Kern’s continuity is also a mapping problem. Keep the scientist, the orbital intelligence and shipboard instances addressable separately. The shared name does not establish that a single travelling body visited every destination."
+  ],
+  "plates": [
+    {
+      "id": "arrivals",
+      "name": "Arrivals and inheritances",
+      "evidence": "inferred",
+      "refs": [
+        "shutdown",
+        "orbit",
+        "ark",
+        "bridge",
+        "split",
+        "hosts",
+        "search"
+      ],
+      "proposal": "Place first-generation projects above their later arrivals. Give each world a surface row and an orbital row. Toggle travel, radio and cooperation independently. Read across the rows to see where the intended beneficiary of a project differs from the eventual inhabitant.",
+      "counterexample": "A radio silence at Nod cannot erase the organism’s later arrival at Damascus."
+    },
+    {
+      "id": "history",
+      "name": "What happened on Imir?",
+      "evidence": "inferred",
+      "refs": [
+        "loss",
+        "iteration"
+      ],
+      "proposal": "Open with the account of the colony, labelled as testimony. On reveal, retain a single physical arrival and branch off hypothetical histories. Selecting Liff highlights Miranda’s repeated meetings while the surface remains uncolonized.",
+      "counterexample": "Counting Liff in a physical census would turn a meaningful encounter into a false birth record."
+    },
+    {
+      "id": "ages",
+      "name": "Three ways into Marduk",
+      "evidence": "inferred",
+      "refs": [
+        "threshold",
+        "expedition",
+        "missing",
+        "cut",
+        "funeral",
+        "ranger",
+        "recovery"
+      ],
+      "proposal": "Use separate panels for the First Age, the later search and an optional deleted chapter. Show generations 0–1, 4 and 11 as sampled stops in that chapter. Expand the threshold scene to compare restricted access aboard Pancreator with the later loss of crew contact.",
+      "counterexample": "Nico’s three days belong only to the online text. They give no scale for Cato and Alis’s search."
+    }
+  ],
+  "selfCheck": "import json, hashlib, copy\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Run without -O')\nd=json.loads(Path('research/tchaikovsky/children-of-time.json').read_text(encoding='utf-8'))\ndef index(items):\n    m={a['id']:a for a in items}\n    assert len(items)==len(m)\n    return m\ndef check(x):\n    b,s,a,p=[index(x[k]) for k in ('books','sources','anchors','plates')]\n    assert [[i,j['title'],j['year'],j['kind']] for i,j in b.items()]==json.loads(r'[[\"time\",\"Children of Time\",2015,\"novel\"],[\"ruin\",\"Children of Ruin\",2019,\"novel\"],[\"memory\",\"Children of Memory\",2022,\"novel\"],[\"strife\",\"Children of Strife\",2026,\"novel\"],[\"war\",\"Marduk’s Long War\",null,\"deleted chapter · online companion\"]]')\n    assert {v['book'] for v in a.values()}==set(b)\n    assert all(t['url'].startswith('https://') for t in s.values())\n    for v in a.values():\n        assert v['locator'] and v['claim'] and v['from'] and v['to']\n        assert v['source'] in s and v['evidence'] in {s[v['source']]['evidence'],'disputed'}\n    assert len(p)==3\n    for t in p.values():\n        assert t['proposal'] and t['counterexample'] and t['evidence']=='inferred'\n        assert len(set(t['refs']))>=2 and set(t['refs'])<=set(a)\n    assert set().union(*(set(t['refs']) for t in p.values()))==set(a)\n    assert a[\"iteration\"][\"relation\"]==\"simulation\"\n    assert a[\"loss\"][\"to\"]==\"Imir crash site\"\n    assert a[\"hosts\"][\"from\"]==\"Nod\"\n    assert a[\"threshold\"][\"book\"]==\"strife\"\n    assert a[\"missing\"][\"relation\"]==\"proposed search\"\n    assert a[\"ranger\"][\"book\"]==\"war\"\n    assert a[\"cut\"][\"relation\"]==\"deleted material\"\n    payload={k:v for k,v in x.items() if k!='selfCheck'}\n    assert hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()=='d6f287449c7686e298e267fcc0e0ee51f9c810baeb83b3a43b3af76b67acd989','digest'\ncheck(d)\ntests=json.loads(r'[[\"books\",0,\"title\",\"Omitted\"],[\"books\",0,\"year\",1],[\"sources\",0,\"url\",\"\"],[\"anchors\",0,\"locator\",\"\"],[\"anchors\",0,\"book\",\"nowhere\"],[\"anchors\",0,\"evidence\",\"inferred\"],[\"plates\",0,\"refs\",[\"missing\"]],[\"plates\",1,\"evidence\",\"primary\"],[\"plates\",2,\"counterexample\",\"\"],[\"anchors\",8,\"relation\",\"travel\"],[\"anchors\",7,\"to\",\"thriving colony\"],[\"anchors\",5,\"from\",\"Damascus\"],[\"anchors\",9,\"book\",\"time\"],[\"anchors\",11,\"relation\",\"return journey\"],[\"anchors\",14,\"book\",\"strife\"],[\"anchors\",12,\"relation\",\"published novel chapter\"]]')\ncount=0\nfor key,i,field,value in tests:\n    bad=copy.deepcopy(d)\n    bad[key][i][field]=value\n    try: check(bad)\n    except AssertionError as err:\n        if err.args==('digest',): raise\n        count+=1\n    else: raise AssertionError((key,i,field))\nprint('PASS', count)"
+}

@@ -1,0 +1,302 @@
+{
+  "id": "tchaikovsky/echoes-of-the-fall",
+  "title": "Echoes of the Fall · Where the centre moves",
+  "summary": "Three novels, two opening hunts and a disputed name. Separate ancestry, the forms a person takes and obligations to hosts on the Plains.",
+  "confidence": "Primary evidence covers chapter-one samples of volumes one and two. The succession, northern coalition and final crisis rely on synopses. The name variant remains disputed. The spelling Asman in the finale is retained without resolving it against Asmander.",
+  "targets": [
+    "echoes-of-the-fall",
+    "echoes-of-the-fall-itinerary",
+    "echoes-of-the-fall-phase",
+    "echoes-of-the-fall-board"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "edition": {
+    "author": "Adrian Tchaikovsky",
+    "book": "Echoes of the Fall",
+    "rights": "Copyrighted. Public previews support the listed observations only. No passage text or map image is included.",
+    "locators": "Chapter and scene in each linked edition. Read each series in order. Printed and digital editions need independent pagination."
+  },
+  "sources": [
+    {
+      "id": "faq",
+      "title": "Adrian Tchaikovsky · FAQ",
+      "url": "https://adriantchaikovsky.com/faq.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "series",
+      "title": "Pan Macmillan · numbered catalogue",
+      "url": "https://www.panmacmillan.com/series/echoes-of-the-fall/panmac29883",
+      "scope": "paratext"
+    },
+    {
+      "id": "author",
+      "title": "Adrian Tchaikovsky · volume descriptions",
+      "url": "https://adriantchaikovsky.com/echoes-of-the-fall-series.html",
+      "scope": "paratext"
+    },
+    {
+      "id": "x1",
+      "title": "Pan Macmillan · The Tiger and the Wolf · 9780230770072",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9780230770072",
+      "scope": "text"
+    },
+    {
+      "id": "x2",
+      "title": "Pan Macmillan · The Bear and the Serpent · 9781509830244",
+      "url": "https://extracts.panmacmillan.com/extract?isbn=9781509830244",
+      "scope": "text"
+    },
+    {
+      "id": "bear",
+      "title": "Pan Macmillan · The Bear and the Serpent",
+      "url": "https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-bear-and-the-serpent/9781529091434",
+      "scope": "paratext"
+    },
+    {
+      "id": "hawk",
+      "title": "Pan Macmillan · The Hyena and the Hawk",
+      "url": "https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-hyena-and-the-hawk/9781529091441",
+      "scope": "paratext"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "bridge",
+      "source": "faq",
+      "evidence": "secondary",
+      "locator": "Same universe question, opening answer",
+      "claim": "The author names these two series as sharing a world and identifies the novella For Love of Distant Shores in its namesake volume as the link.",
+      "kind": "novella"
+    },
+    {
+      "id": "sequence",
+      "source": "faq",
+      "evidence": "secondary",
+      "locator": "Reading order question, Shadows, Echoes and Tales paragraphs",
+      "claim": "The author recommends internal sequence in each series, permits starting with Echoes and gives pause points after Shadows 4 and 7. Tales ranges across both sides of the ten novels in time.",
+      "pauses": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "arc1",
+      "source": "author",
+      "evidence": "secondary",
+      "locator": "The Tiger and the Wolf · title synopsis",
+      "claim": "Maniye’s father leads Wolf and her mother was Tiger queen. Maniye has both shapes. She frees a captive as she escapes and Broken Axe follows.",
+      "book": "v1",
+      "mother": "Tiger",
+      "father": "Wolf",
+      "pursuer": "Broken Axe"
+    },
+    {
+      "id": "chief",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "1 · chase before the clearing",
+      "claim": "Akrit Stone River has led the Winter Runners for twenty years. He knows the hunters by sound and Steps into wolf form to take the lead.",
+      "book": "v1",
+      "years": 20
+    },
+    {
+      "id": "quarry",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "1 · clearing",
+      "claim": "First Dirhathli and then the quarry Step into human shape. The hunter bears an injury from the antlers. The hunted man still has the leg wound.",
+      "book": "v1",
+      "forms": [
+        "stag",
+        "human"
+      ],
+      "injuryPersists": true
+    },
+    {
+      "id": "centre",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "1 · after hunt, geography of the middle world",
+      "claim": "Wolf, Boar and Deer place themselves in the centre. The Crown of the World sits between frozen heights and drier Plains. Knowledge farther south comes secondhand.",
+      "book": "v1",
+      "north": "uplands",
+      "south": "Plains",
+      "absoluteCentre": false
+    },
+    {
+      "id": "kin",
+      "source": "x1",
+      "evidence": "primary",
+      "locator": "1 · mound history and hunters’ return",
+      "claim": "The Winter Runners lost their northern home in the time of Maniye’s great-great-grandfather. Her great-grandfather built the mound. He is Akrit’s grandfather. She anticipates her father’s disapproval as the hunters return.",
+      "book": "v1",
+      "builderToManiye": 3,
+      "builderToAkrit": 2,
+      "father": "Akrit Stone River"
+    },
+    {
+      "id": "arc2",
+      "source": "bear",
+      "evidence": "secondary",
+      "locator": "The Bear and the Serpent · title synopsis",
+      "claim": "Champion Maniye supports Prince Tecuman. His rival for the throne is his twin sister. Loud Thunder and Bear attempt a northern coalition.",
+      "book": "v2",
+      "rival": "twin sister",
+      "north": "Loud Thunder"
+    },
+    {
+      "id": "variant",
+      "source": "author",
+      "evidence": "disputed",
+      "locator": "The Bear and the Serpent · last paragraph, compare The Hyena and the Hawk · last paragraph",
+      "claim": "The author’s summaries alternate Lord Thunder and Loud Thunder. Both Pan synopses use Loud Thunder. Preserve the first spelling in a variant note pending textual comparison.",
+      "book": "v2",
+      "alternate": "Lord Thunder",
+      "createSecondPerson": false
+    },
+    {
+      "id": "volunteers",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "1 · reflection in Plains grass",
+      "claim": "Disaffected recruits make Maniye their leader. A Champion who remains near home risks becoming a rival.",
+      "book": "v2",
+      "chosenBy": "followers"
+    },
+    {
+      "id": "river",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "1 · recollection after the new soul",
+      "claim": "Asmander invites Maniye south. Horse Society boats take her downriver to Where the Fords Meet. Asmander goes farther to consult his prince before the party enters uninvited.",
+      "book": "v2",
+      "stop": "Where the Fords Meet",
+      "continues": "Asmander"
+    },
+    {
+      "id": "message",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "1 · sight of the Lion camp",
+      "claim": "A reply has fallen into Lion hands. The Iron Wolves approach the shadowed face of a rock in the Plains. Maniye herself wears no iron.",
+      "book": "v2",
+      "wearsIron": false
+    },
+    {
+      "id": "ascent",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "1 · from the grass to the lookout",
+      "claim": "She crosses grass as a wolf. Her mother’s tiger shape gives her the climb. At the lookout the Champion emerges.",
+      "book": "v2",
+      "forms": [
+        "wolf",
+        "tiger",
+        "Champion"
+      ],
+      "exhaustive": false
+    },
+    {
+      "id": "guest",
+      "source": "x2",
+      "evidence": "primary",
+      "locator": "1 · Dog invitation",
+      "claim": "She declines immediate hospitality from Dog because Horse hosts her and she must return their man. She imagines that Dog could have held him instead.",
+      "book": "v2",
+      "host": "Horse",
+      "inviter": "Dog"
+    },
+    {
+      "id": "arc3",
+      "source": "hawk",
+      "evidence": "secondary",
+      "locator": "The Hyena and the Hawk · title synopsis",
+      "claim": "Plague People camps replace villages. The synopsis extends the loss to memory and custom. Maniye, Loud Thunder, Hesprec and Asman each respond to the threat.",
+      "book": "v3",
+      "leaders": [
+        "Maniye",
+        "Loud Thunder",
+        "Hesprec",
+        "Asman"
+      ],
+      "identityWithAsmander": null
+    }
+  ],
+  "books": [
+    {
+      "id": "v1",
+      "title": "The Tiger and the Wolf",
+      "source": "series",
+      "locator": "Echoes 1",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v2",
+      "title": "The Bear and the Serpent",
+      "source": "series",
+      "locator": "Echoes 2",
+      "evidence": "secondary"
+    },
+    {
+      "id": "v3",
+      "title": "The Hyena and the Hawk",
+      "source": "series",
+      "locator": "Echoes 3",
+      "evidence": "secondary"
+    }
+  ],
+  "crosswalk": {
+    "otherBook": "tchaikovsky/shadows-of-the-apt",
+    "bridge": "For Love of Distant Shores",
+    "prerequisite": false,
+    "samePersonIds": [],
+    "fixedYearOffset": null,
+    "historicalCoordinates": false
+  },
+  "plates": [
+    {
+      "id": "p-itinerary",
+      "title": "Which south?",
+      "grammar": "itinerary",
+      "anchors": [
+        "centre",
+        "kin",
+        "river",
+        "message"
+      ],
+      "design": "Begin inside the northern account. Expand the river at Where the Fords Meet and switch to a local plan of the Lion camp. Distinguish retrospective travel from the current approach.",
+      "counterexample": "Asmander’s onward trip cannot put the whole warband at the prince’s side.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "p-phase",
+      "title": "Who survives a change of shape?",
+      "grammar": "phase",
+      "anchors": [
+        "chief",
+        "quarry",
+        "arc1",
+        "ascent"
+      ],
+      "design": "Keep the same individual across each Step. Carry injuries across transitions and give the Champion its own state.",
+      "counterexample": "Two parental clans cannot predict every form on the rock. A bear-like motion supplies no additional parent.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "p-board",
+      "title": "Who owes whom?",
+      "grammar": "board",
+      "anchors": [
+        "volunteers",
+        "guest",
+        "arc2",
+        "arc3"
+      ],
+      "design": "Switch between recruitment, the guest relationship, the disputed succession and the wider threat. Give Bear’s northern diplomacy its own lane.",
+      "counterexample": "An invitation from Dog cannot replace an existing obligation to Horse. A shared opponent supplies no permanent alliance.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nfrom copy import deepcopy\nfrom urllib.parse import urlsplit\nimport json\nif not __debug__: raise RuntimeError(\"Enable assertions\")\nd=json.loads(Path(\"research/tchaikovsky/echoes-of-the-fall.json\").read_text())\ndef unique(rows):\n    result={r['id']:r for r in rows}\n    assert len(result)==len(rows)\n    return result\ndef check(x):\n    assert x['id']=='tchaikovsky/echoes-of-the-fall'\n    sources=unique(x['sources'])\n    a=unique(x['anchors'])\n    diagrams=unique(x['plates'])\n    assert set(sources)=={r['source'] for r in a.values()} | {b['source'] for b in x['books']}\n    b=unique(x['books'])\n    assert [row[\"title\"] for row in b.values()]==[\"The Tiger and the Wolf\",\"The Bear and the Serpent\",\"The Hyena and the Hawk\"]\n    assert all(row[\"locator\"] and row[\"evidence\"] in {\"secondary\",\"primary\"} for row in b.values())\n    assert len(a)==15 and len(diagrams)==3\n    assert all(urlsplit(s['url']).scheme=='https' and urlsplit(s['url']).hostname for s in sources.values())\n    for r in a.values():\n        assert r['locator'].strip() and r['claim'].strip()\n        assert r['evidence'] in {'primary','secondary','inferred','disputed'}\n        if r['evidence']=='primary':assert sources[r['source']]['scope']=='text'\n        if sources[r['source']]['scope'] in ('critical','interview','paratext'):assert r['evidence'] in ('secondary','disputed')\n    for p in diagrams.values():\n        assert p['evidence']=='inferred' and p['counterexample'].strip()\n        assert set(p['anchors'])<=a.keys() and len(set(p['anchors']))>=3\n    assert x['crosswalk']['samePersonIds']==[] and x['crosswalk']['fixedYearOffset'] is None\n    assert x['crosswalk']['historicalCoordinates'] is False\n    assert x['crosswalk']['bridge']=='For Love of Distant Shores' and x['crosswalk']['prerequisite'] is False\n    assert a['kin']['builderToManiye']==3 and a['kin']['builderToAkrit']==2\n    assert a['arc1']['mother']=='Tiger' and a['arc1']['father']=='Wolf'\n    assert a['quarry']['injuryPersists'] and not a['centre']['absoluteCentre']\n    assert a['river']['continues']=='Asmander' and a['guest']['host']=='Horse'\n    assert a['ascent']['forms']==['wolf','tiger','Champion'] and not a['message']['wearsIron']\n    assert a['variant']['evidence']=='disputed' and not a['variant']['createSecondPerson']\n    assert a['arc3']['identityWithAsmander'] is None and a['arc2']['north'] in a['arc3']['leaders']\ncheck(d)\nedits=[('kin','builderToManiye',2),('arc1','mother','Wolf'),('quarry','injuryPersists',False),('centre','absoluteCentre',True),('river','continues','Maniye'),('guest','host','Dog'),('ascent','forms',['wolf','tiger']),('message','wearsIron',True),('variant','createSecondPerson',True),('variant','evidence','secondary'),('crosswalk','prerequisite',True),('arc3','identityWithAsmander',True),('arc3','evidence','primary')]\nn=0\nfor node,key,value in edits:\n    y=deepcopy(d)\n    r=y['crosswalk'] if node=='crosswalk' else unique(y['anchors']+y['plates']+y['books'])[node]\n    assert r[key]!=value\n    r[key]=value\n    try:check(y)\n    except AssertionError:n+=1\n    else:raise AssertionError((node,key,value))\nprint('PASS',n)\n"
+}

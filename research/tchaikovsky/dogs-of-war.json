@@ -1,0 +1,317 @@
+{
+  "id": "tchaikovsky/dogs-of-war",
+  "title": "Dogs of War · The changing meaning of service",
+  "summary": "Follow the transfer of authority from a company and its engineered employees in Mexico to work crews on Mars and an expedition back to Earth. Separate who can issue an order, who can interpret it and who receives help.",
+  "confidence": "Opening chapters of Dogs and front matter of Bee Speaker directly checked in licensed previews. Bear Head uses publisher description and author commentary. The author’s series page retains a two-book count above its third entry. The three UK novels are independently listed. No separate in-world short work was established in these sources.",
+  "targets": [
+    "dogs-of-war",
+    "dogs-of-war-voices",
+    "dogs-of-war-hosting",
+    "dogs-of-war-homecoming"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "books": [
+    {
+      "id": "dogs",
+      "title": "Dogs of War",
+      "year": 2017,
+      "kind": "novel"
+    },
+    {
+      "id": "bear",
+      "title": "Bear Head",
+      "year": 2021,
+      "kind": "novel"
+    },
+    {
+      "id": "bee",
+      "title": "Bee Speaker",
+      "year": 2025,
+      "kind": "novel"
+    }
+  ],
+  "sources": [
+    {
+      "id": "se",
+      "label": "The Encyclopedia of Science Fiction · Tchaikovsky, Adrian · sequence bibliographies",
+      "evidence": "secondary",
+      "url": "https://sf-encyclopedia.com/entry/tchaikovsky_adrian"
+    },
+    {
+      "id": "dp",
+      "label": "Everand · Dogs of War sample",
+      "evidence": "primary",
+      "url": "https://www.everand.com/book/619152484/Dogs-of-War"
+    },
+    {
+      "id": "td",
+      "label": "Author · series blurbs",
+      "evidence": "secondary",
+      "url": "https://adriantchaikovsky.com/dogs-of-war-series.html"
+    },
+    {
+      "id": "be",
+      "label": "Adrian Tchaikovsky · Crying Havoc, Bloomsbury",
+      "evidence": "primary",
+      "url": "https://www.bloomsbury.com/uk/discover/articles/features/crying-havoc-writing-the-dogs-of-war-series/"
+    },
+    {
+      "id": "bh",
+      "label": "Bloomsbury · Bear Head",
+      "evidence": "secondary",
+      "url": "https://www.bloomsbury.com/us/bear-head-9781800241572/"
+    },
+    {
+      "id": "bs",
+      "label": "Everand · Bee Speaker sample",
+      "evidence": "primary",
+      "url": "https://www.everand.com/book/871608143/Bee-Speaker"
+    },
+    {
+      "id": "sr",
+      "label": "Zorica Lola Jelic · SFRA Review 56.2",
+      "evidence": "secondary",
+      "url": "https://sfrareview.org/2026/05/02/bee-speaker/"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "pack",
+      "book": "dogs",
+      "source": "dp",
+      "locator": "Part 1, ch. 1 Rex · squad introduction",
+      "claim": "Rex names Honey, Dragon and Bees as his squad. He judges himself by the approval he receives from both Master and an internal feedback system.",
+      "relation": "approval",
+      "from": "Master",
+      "to": "Rex",
+      "evidence": "primary"
+    },
+    {
+      "id": "labels",
+      "book": "dogs",
+      "source": "dp",
+      "locator": "Ch. 1 · Rex reaches the road and camp",
+      "claim": "Rex recognizes fear in the people at the camp while accepting their classification as enemies. The chapter lets the reader question the moral authority of that label.",
+      "relation": "perception",
+      "from": "Rex",
+      "to": "camp inhabitants",
+      "evidence": "primary"
+    },
+    {
+      "id": "redacted",
+      "book": "dogs",
+      "source": "dp",
+      "locator": "Ch. 2 Redacted · final four paragraphs",
+      "claim": "A second speaker recalls treating Rex as a public relations problem before going into Campeche. Preserve the withheld name even though Hartnell’s chapter follows.",
+      "relation": "travel",
+      "from": "unstated origin",
+      "to": "Campeche",
+      "evidence": "primary"
+    },
+    {
+      "id": "break",
+      "book": "dogs",
+      "source": "td",
+      "locator": "Dogs of War · series introduction",
+      "claim": "The private firm employs the pack in Mexico. Losing contact with its hierarchy requires Rex to make decisions for himself.",
+      "relation": "severed authority",
+      "from": "firm",
+      "to": "pack",
+      "evidence": "secondary"
+    },
+    {
+      "id": "law",
+      "book": "dogs",
+      "source": "be",
+      "locator": "Crying Havoc · paragraph on legal work",
+      "claim": "The author connects the middle courtroom passages to his legal background and the rights questions raised by intelligence in engineered animals.",
+      "relation": "author commentary",
+      "from": "courtroom",
+      "to": "rights",
+      "evidence": "primary"
+    },
+    {
+      "id": "date",
+      "book": "dogs",
+      "source": "be",
+      "locator": "Crying Havoc · opening paragraph vs SFE bibliography",
+      "claim": "The author retrospectively gives 2016 for publication. The bibliographic record gives 2017 for the UK Head of Zeus book. Use the latter for the edition row.",
+      "relation": "date conflict",
+      "from": "essay",
+      "to": "bibliography",
+      "evidence": "disputed"
+    },
+    {
+      "id": "city",
+      "book": "bear",
+      "source": "bh",
+      "locator": "Description · Jimmy Martin and his work",
+      "claim": "Jimmy works with Bioforms in Hell City on Mars. His own engineering began with human stock.",
+      "relation": "work",
+      "from": "Jimmy Martin",
+      "to": "Hell City",
+      "evidence": "secondary"
+    },
+    {
+      "id": "voice",
+      "book": "bear",
+      "source": "bh",
+      "locator": "Description · the speaking data",
+      "claim": "The data in Jimmy’s head identifies itself as Honey, a bear and activist. This is evidence of a speaking presence in a host. The synopsis supplies no journey for a bear’s body.",
+      "relation": "self-identification",
+      "from": "Honey",
+      "to": "Jimmy Martin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "desert",
+      "book": "bear",
+      "source": "bh",
+      "locator": "Description · final two paragraphs",
+      "claim": "Honey wants contact with a new intelligence in the desert outside the city. Jimmy’s willingness remains in question.",
+      "relation": "intended contact",
+      "from": "Honey",
+      "to": "desert presence",
+      "evidence": "secondary"
+    },
+    {
+      "id": "politics",
+      "book": "bear",
+      "source": "be",
+      "locator": "Crying Havoc · paragraph pairing Dogs and Bear Head",
+      "claim": "Tchaikovsky links Honey’s analysis of competing levels of play to political manipulation.",
+      "relation": "author commentary",
+      "from": "Honey",
+      "to": "public opinion",
+      "evidence": "primary"
+    },
+    {
+      "id": "appeal",
+      "book": "bee",
+      "source": "td",
+      "locator": "Bee Speaker · collapse and appeal",
+      "claim": "After cumulative crises fragment Earth’s societies, a distress message reaches Mars. Cooperating work crews organize a return expedition.",
+      "relation": "signal",
+      "from": "Earth",
+      "to": "Mars",
+      "evidence": "secondary"
+    },
+    {
+      "id": "return",
+      "book": "bee",
+      "source": "sr",
+      "locator": "Review · first paragraph",
+      "claim": "Jelic puts the Mars-to-Earth mission roughly two centuries after Bear Head. Retain that estimate as a reviewer’s approximation.",
+      "relation": "travel",
+      "from": "Mars",
+      "to": "Earth",
+      "evidence": "secondary"
+    },
+    {
+      "id": "crew",
+      "book": "bee",
+      "source": "bs",
+      "locator": "Dramatis Personae · Characters",
+      "claim": "Ada Risa and Tecumo Osomani are the expedition’s Humaniforms. Irae and Wells are dragon and dog Bioforms. Bees has a separate distributed identity.",
+      "relation": "membership",
+      "from": "Ada, Tecumo, Irae, Wells",
+      "to": "expedition",
+      "evidence": "primary"
+    },
+    {
+      "id": "polity",
+      "book": "bee",
+      "source": "bs",
+      "locator": "Dramatis Personae · Places and Factions, Terms",
+      "claim": "Hell City lies in Hellas Planitia. The Works Coordination Conference governs Mars. Action Committees comprise multiple work crews.",
+      "relation": "containment",
+      "from": "Hell City",
+      "to": "Hellas Planitia",
+      "evidence": "primary"
+    },
+    {
+      "id": "river",
+      "book": "bee",
+      "source": "bs",
+      "locator": "Places and Factions · Arreno through Dog Factory",
+      "claim": "The Arreno river lends its name to the region. Clearwater is near the Apiary, a community preserving knowledge. The Dog Factory survives as a polity.",
+      "relation": "proximity",
+      "from": "Clearwater",
+      "to": "Apiary",
+      "evidence": "primary"
+    },
+    {
+      "id": "kin",
+      "book": "bee",
+      "source": "bs",
+      "locator": "Characters · Leon, Malkin, Serval and Cricket · Places and Factions, Halfwall",
+      "claim": "Serval comes from Halfwall. She and Leon de Grayse are spouses and parents of Malkin, the Griffin heir. Cricket is affiliated with the Apiary.",
+      "relation": "parentage",
+      "from": "Serval and Leon",
+      "to": "Malkin",
+      "evidence": "primary"
+    },
+    {
+      "id": "terms",
+      "book": "bee",
+      "source": "bs",
+      "locator": "Terms · Crash and General Collapse",
+      "claim": "The Martian and Witch vocabularies use different expressions for the end of the Old. Map the two expressions to a shared transition.",
+      "relation": "alias",
+      "from": "Crash",
+      "to": "General Collapse",
+      "evidence": "primary"
+    }
+  ],
+  "reading": [
+    "The first two chapters already disagree about how to describe a person. The pack leader seeks praise. The next voice first recognizes a liability. Preserve both accounts beside a single Campeche setting. Neither voice supplies an impartial verdict.",
+    "On Mars the question of agency moves inside Jimmy’s head. In the third volume it becomes a question about collective action across a planetary divide. A return to Earth is a first encounter for members of the expedition. Use institutional succession sparingly and leave a biological descent line from Rex to Wells empty."
+  ],
+  "plates": [
+    {
+      "id": "voices",
+      "name": "Who can speak for Rex?",
+      "evidence": "inferred",
+      "refs": [
+        "pack",
+        "labels",
+        "redacted",
+        "break",
+        "law",
+        "date"
+      ],
+      "proposal": "Align the two opening voices with rows for assessment, authority and freedom to refuse. Add a separate layer for the author’s courtroom commentary. Keep publication dates in the source drawer.",
+      "counterexample": "The change of speaker in chapter two supplies no name for the speaker. A nearby chapter heading cannot fill that gap."
+    },
+    {
+      "id": "hosting",
+      "name": "A person, a host and a destination",
+      "evidence": "inferred",
+      "refs": [
+        "city",
+        "voice",
+        "desert",
+        "politics",
+        "polity"
+      ],
+      "proposal": "Nest Hell City inside its crater and Jimmy inside his workplace. Put Honey’s voice on a separate information layer. A prospective contact points outward to an unlocated presence. Allow comparison with Honey’s political analysis.",
+      "counterexample": "A completed line from the city to a desert settlement would invent both an arrival and a settlement."
+    },
+    {
+      "id": "homecoming",
+      "name": "A request and its answer",
+      "evidence": "inferred",
+      "refs": [
+        "appeal",
+        "return",
+        "crew",
+        "river",
+        "kin",
+        "terms"
+      ],
+      "proposal": "Reverse the direction of the signal to show the voyage. Expand Earth to a relational inset for the Apiary, Griffin household and Factory. Let the reader switch between affiliation and parentage and between two names for the collapse.",
+      "counterexample": "A dog on the expedition and the Dog Factory share a category. No cited entry makes Wells a subject of that polity."
+    }
+  ],
+  "selfCheck": "import json, hashlib, copy\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Run without -O')\nd=json.loads(Path('research/tchaikovsky/dogs-of-war.json').read_text(encoding='utf-8'))\ndef index(items):\n    m={a['id']:a for a in items}\n    assert len(items)==len(m)\n    return m\ndef check(x):\n    b,s,a,p=[index(x[k]) for k in ('books','sources','anchors','plates')]\n    assert [[i,j['title'],j['year'],j['kind']] for i,j in b.items()]==json.loads(r'[[\"dogs\",\"Dogs of War\",2017,\"novel\"],[\"bear\",\"Bear Head\",2021,\"novel\"],[\"bee\",\"Bee Speaker\",2025,\"novel\"]]')\n    assert {v['book'] for v in a.values()}==set(b)\n    assert all(t['url'].startswith('https://') for t in s.values())\n    for v in a.values():\n        assert v['locator'] and v['claim'] and v['from'] and v['to']\n        assert v['source'] in s and v['evidence'] in {s[v['source']]['evidence'],'disputed'}\n    assert len(p)==3\n    for t in p.values():\n        assert t['proposal'] and t['counterexample'] and t['evidence']=='inferred'\n        assert len(set(t['refs']))>=2 and set(t['refs'])<=set(a)\n    assert set().union(*(set(t['refs']) for t in p.values()))==set(a)\n    assert a[\"redacted\"][\"from\"]==\"unstated origin\"\n    assert a[\"date\"][\"evidence\"]==\"disputed\"\n    assert a[\"voice\"][\"relation\"]==\"self-identification\"\n    assert a[\"desert\"][\"relation\"]==\"intended contact\"\n    assert a[\"appeal\"][\"to\"]==\"Mars\"\n    assert a[\"return\"][\"from\"]==\"Mars\"\n    assert a[\"kin\"][\"to\"]==\"Malkin\"\n    assert a[\"terms\"][\"relation\"]==\"alias\"\n    payload={k:v for k,v in x.items() if k!='selfCheck'}\n    assert hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()=='8bef417c5925a72f2ed8d2d20348d0417e1af850212fcc4aa8c0f938df723524','digest'\ncheck(d)\ntests=json.loads(r'[[\"books\",0,\"title\",\"Omitted\"],[\"books\",0,\"year\",1],[\"sources\",0,\"url\",\"\"],[\"anchors\",0,\"locator\",\"\"],[\"anchors\",0,\"book\",\"nowhere\"],[\"anchors\",0,\"evidence\",\"inferred\"],[\"plates\",0,\"refs\",[\"missing\"]],[\"plates\",1,\"evidence\",\"primary\"],[\"plates\",2,\"counterexample\",\"\"],[\"anchors\",2,\"from\",\"Hartnell\"],[\"anchors\",5,\"evidence\",\"primary\"],[\"anchors\",7,\"relation\",\"travel\"],[\"anchors\",8,\"relation\",\"arrival\"],[\"anchors\",10,\"to\",\"Earth\"],[\"anchors\",11,\"from\",\"Earth\"],[\"anchors\",15,\"to\",\"Cricket\"],[\"anchors\",16,\"relation\",\"separate events\"]]')\ncount=0\nfor key,i,field,value in tests:\n    bad=copy.deepcopy(d)\n    bad[key][i][field]=value\n    try: check(bad)\n    except AssertionError as err:\n        if err.args==('digest',): raise\n        count+=1\n    else: raise AssertionError((key,i,field))\nprint('PASS', count)"
+}
