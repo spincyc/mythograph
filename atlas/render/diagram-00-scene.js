@@ -25,6 +25,7 @@ const AtlasScene = ((base) => {
   const num = (v, fb = 0) => (Number.isFinite(v) ? v : fb);
   const r1 = (v) => Math.round(num(v) * 10) / 10;
   const r2 = (v) => Math.round(num(v) * 100) / 100;
+  const r3 = (v) => Math.round(num(v) * 1000) / 1000;
   const deg2rad = (d) => (num(d) * Math.PI) / 180;
 
   function polar(cx, cy, r, deg) {
@@ -238,7 +239,7 @@ const AtlasScene = ((base) => {
   function layerVisible(layer, displayOpts, c) {
     const d = displayOpts || null;
     const L = c?.layers || {};
-    if (!layer || layer === "bg") return true;
+    if (!layer || layer === "bg" || layer === "hud") return true;
     if (layer === "grid" || layer === "texture") {
       if (d && d.terrain === false) return false;
       if (layer === "grid" && L.grid === false) return false;
@@ -270,13 +271,314 @@ const AtlasScene = ((base) => {
     return true;
   }
 
+  // Shared pure-vector dynamic instrument helpers mounted on AtlasScene.prototype
+  const SceneProto = {
+    drawReadoutChip(x, y, text, subtext, c, opts = {}) {
+      const T = theme(c || this.c || {});
+      const layer = opts.layer || "hud";
+      const titleRaw = String(text ?? "").trim();
+      const subRaw = String(subtext ?? "").trim();
+      if (!titleRaw && !subRaw) return null;
+
+      const sz = num(opts.size, 9.6);
+      const subSz = num(opts.subSize, 8.3);
+      const maxW = Math.max(72, num(opts.maxW, 250));
+      const padX = num(opts.padX, 9);
+      const barW = 3.2;
+      const accent = opts.color ? (T.ink ? T.pen : T.adapt(opts.color, "accent")) : (T.ink ? T.pen : T.highlight);
+
+      const fitT = titleRaw ? fitText(titleRaw, maxW - padX * 2 - barW, sz, 7.6, { ls: 0.35 }) : null;
+      const fitS = subRaw ? fitText(subRaw, maxW - padX * 2 - barW, subSz, 7.0, { italic: true }) : null;
+      const wT = fitT ? estWidth(fitT.text, fitT.size, { ls: 0.35 }) : 0;
+      const wS = fitS ? estWidth(fitS.text, fitS.size, { italic: true }) : 0;
+      const w = r2(Math.min(maxW, Math.max(num(opts.minW, 56), Math.max(wT, wS) + padX * 2 + barW + 4)));
+      const h = r2(fitT && fitS ? 29.5 : 18.5);
+
+      const anchor = opts.anchor || "middle";
+      let bx = anchor === "start" ? num(x, 0) : anchor === "end" ? num(x, 0) - w : num(x, 0) - w * 0.5;
+      let by = num(y, 0) - h * 0.5;
+      const minX = num(opts.minX, 24);
+      const maxX = num(opts.maxX, W - 24);
+      const minY = num(opts.minY, 22);
+      const maxY = num(opts.maxY, H - 22);
+      bx = r2(Math.max(minX, Math.min(maxX - w, bx)));
+      by = r2(Math.max(minY, Math.min(maxY - h, by)));
+
+      this.rect(bx, by, w, h, {
+        rx: 3.2,
+        fill: T.panel,
+        fillOp: 0.96,
+        stroke: accent,
+        sw: 1.05,
+        layer,
+      });
+      this.rect(bx, by, barW, h, {
+        rx: 1.5,
+        fill: accent,
+        stroke: "none",
+        layer,
+      });
+
+      const tx = r2(bx + barW + padX - 1);
+      if (fitT && fitS) {
+        this.text(fitT.text, tx, r2(by + 12.2), {
+          size: fitT.size,
+          weight: 700,
+          ls: 0.35,
+          fill: T.pen,
+          anchor: "start",
+          layer,
+        });
+        this.text(fitS.text, tx, r2(by + 23.6), {
+          size: fitS.size,
+          italic: true,
+          fill: T.muted,
+          anchor: "start",
+          layer,
+        });
+      } else if (fitT) {
+        this.text(fitT.text, tx, r2(by + h * 0.5 + fitT.size * 0.34), {
+          size: fitT.size,
+          weight: 700,
+          ls: 0.35,
+          fill: T.pen,
+          anchor: "start",
+          layer,
+        });
+      } else if (fitS) {
+        this.text(fitS.text, tx, r2(by + h * 0.5 + fitS.size * 0.34), {
+          size: fitS.size,
+          italic: true,
+          fill: T.muted,
+          anchor: "start",
+          layer,
+        });
+      }
+      return { x: bx, y: by, w, h };
+    },
+
+    drawPlayheadLine(x, y0, y1, color, label, opts = {}) {
+      const T = theme(this.c || {});
+      const layer = opts.layer || "hud";
+      const px = r2(num(x, W * 0.5));
+      const py0 = r2(num(y0, 40));
+      const py1 = r2(num(y1, H - 40));
+      const col = color ? (T.ink ? T.pen : T.adapt(color, "accent")) : (T.ink ? T.pen : T.highlight);
+      const sw = num(opts.sw, 1.8);
+
+      // Paper halo + crisp vertical instrument rule
+      this.line(px, py0, px, py1, {
+        stroke: T.paper,
+        sw: sw + 2.6,
+        opacity: 0.72,
+        layer,
+      });
+      this.line(px, py0, px, py1, {
+        stroke: col,
+        sw,
+        dash: opts.dash || undefined,
+        opacity: 0.96,
+        layer,
+      });
+
+      // Engraved top diamond pennant
+      const ds = 4.6;
+      this.path(`M${px} ${r2(py0 - ds)} L${r2(px + ds)} ${py0} L${px} ${r2(py0 + ds)} L${r2(px - ds)} ${py0} Z`, {
+        fill: col,
+        stroke: T.paper,
+        sw: 1.0,
+        layer,
+      });
+      // Bottom vernier index triangle
+      this.path(`M${px} ${r2(py1 - 1)} L${r2(px + 4.4)} ${r2(py1 + 5.5)} L${r2(px - 4.4)} ${r2(py1 + 5.5)} Z`, {
+        fill: col,
+        stroke: T.paper,
+        sw: 0.8,
+        layer,
+      });
+
+      // Optional live intersection pips along the vertical rule
+      if (Array.isArray(opts.pips)) {
+        for (const pip of opts.pips) {
+          if (!pip || !Number.isFinite(pip.y)) continue;
+          const pCol = pip.color ? (T.ink ? T.pen : T.adapt(pip.color, "accent")) : col;
+          const pr = num(pip.r, 3.6);
+          this.circle(px, pip.y, pr + 1.8, { fill: T.paper, stroke: "none", opacity: 0.9, layer });
+          this.circle(px, pip.y, pr, { fill: pCol, stroke: T.panel, sw: 1.0, layer });
+        }
+      }
+
+      if (label || opts.sublabel) {
+        const chipY = opts.labelY !== undefined ? num(opts.labelY, py0 - 15) : Math.max(30, py0 - 16);
+        this.drawReadoutChip(px, chipY, label || "", opts.sublabel || "", this.c, {
+          color: col,
+          anchor: opts.anchor || "middle",
+          maxW: opts.maxW || 240,
+          minX: opts.minX ?? 26,
+          maxX: opts.maxX ?? W - 26,
+          layer,
+        });
+      }
+    },
+
+    drawCrosshairs(x, y, bounds, color, labels, opts = {}) {
+      const T = theme(this.c || {});
+      const layer = opts.layer || "hud";
+      const bx0 = r2(num(bounds?.x0 ?? bounds?.px0 ?? bounds?.x, 28));
+      const by0 = r2(num(bounds?.y0 ?? bounds?.py0 ?? bounds?.y, 28));
+      const bx1 = r2(num(
+        bounds?.x1 ?? bounds?.px1 ?? (bounds?.x != null && bounds?.w != null ? bounds.x + bounds.w : undefined),
+        W - 28,
+      ));
+      const by1 = r2(num(
+        bounds?.y1 ?? bounds?.py1 ?? (bounds?.y != null && bounds?.h != null ? bounds.y + bounds.h : undefined),
+        H - 28,
+      ));
+      const cx = r2(Math.max(bx0, Math.min(bx1, num(x, (bx0 + bx1) * 0.5))));
+      const cy = r2(Math.max(by0, Math.min(by1, num(y, (by0 + by1) * 0.5))));
+      const col = color ? (T.ink ? T.pen : T.adapt(color, "accent")) : (T.ink ? T.pen : T.highlight);
+
+      // Vertical & horizontal projected dashed hairlines
+      this.line(cx, by0, cx, by1, { stroke: T.paper, sw: 3.0, opacity: 0.65, layer });
+      this.line(cx, by0, cx, by1, { stroke: col, sw: 1.35, dash: [4, 2.5], opacity: 0.92, layer });
+      this.line(bx0, cy, bx1, cy, { stroke: T.paper, sw: 3.0, opacity: 0.65, layer });
+      this.line(bx0, cy, bx1, cy, { stroke: col, sw: 1.35, dash: [4, 2.5], opacity: 0.92, layer });
+
+      // Double-ring target reticle
+      const rRet = num(opts.r, 6.8);
+      this.circle(cx, cy, rRet + 2.0, { fill: "none", stroke: T.paper, sw: 2.6, opacity: 0.85, layer });
+      this.circle(cx, cy, rRet, { fill: "none", stroke: col, sw: 1.65, layer });
+      this.circle(cx, cy, 2.6, { fill: col, stroke: T.panel, sw: 0.8, layer });
+
+      // Calibrated axis callout chips
+      const xLbl = Array.isArray(labels) ? labels[0] : labels?.x;
+      const yLbl = Array.isArray(labels) ? labels[1] : labels?.y;
+      if (xLbl) {
+        this.drawReadoutChip(cx, Math.min(H - 18, by1 + 12), String(xLbl), "", this.c, {
+          color: col,
+          size: 8.6,
+          maxW: 150,
+          minW: 44,
+          minX: bx0,
+          maxX: bx1,
+          layer,
+        });
+      }
+      if (yLbl) {
+        const putLeft = bx0 >= 90;
+        this.drawReadoutChip(putLeft ? bx0 - 6 : bx0 + 6, cy, String(yLbl), "", this.c, {
+          color: col,
+          anchor: putLeft ? "end" : "start",
+          size: 8.6,
+          maxW: 130,
+          minW: 44,
+          minY: by0,
+          maxY: by1,
+          layer,
+        });
+      }
+    },
+
+    drawDialHand(cx, cy, rInner, rOuter, angleRad, color, label, opts = {}) {
+      const T = theme(this.c || {});
+      const layer = opts.layer || "hud";
+      const ox = r2(num(cx, W * 0.5));
+      const oy = r2(num(cy, H * 0.5));
+      const rIn = Math.max(0, num(rInner, 30));
+      const rOut = Math.max(rIn + 10, num(rOuter, 200));
+      const ang = Number.isFinite(angleRad) ? angleRad : deg2rad(num(opts.deg, -90));
+      const deg = (ang * 180) / Math.PI;
+      const col = color ? (T.ink ? T.pen : T.adapt(color, "accent")) : (T.ink ? T.pen : T.highlight);
+
+      // Optional angular phase spotlight beam
+      const halfW = num(opts.halfWindowDeg, 0);
+      if (halfW > 0) {
+        this.path(wedgePath(ox, oy, rIn, rOut, deg - halfW, deg + halfW), {
+          fill: col,
+          fillOp: T.ink ? 0.08 : 0.13,
+          stroke: "none",
+          layer,
+        });
+      }
+
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+      const px = -sin;
+      const py = cos;
+
+      // Counterweight tail extending behind center
+      const rTail = num(opts.tailLen, Math.min(26, Math.max(12, rIn * 0.34)));
+      const tailX = r2(ox - cos * rTail);
+      const tailY = r2(oy - sin * rTail);
+      this.line(ox, oy, tailX, tailY, { stroke: T.paper, sw: 3.6, opacity: 0.72, layer });
+      this.line(ox, oy, tailX, tailY, { stroke: col, sw: 1.8, layer });
+      this.circle(tailX, tailY, 3.3, { fill: T.panel, stroke: col, sw: 1.35, layer });
+
+      // Tapered astrolabe pointer needle
+      const rTip = rOut + num(opts.overhang, 8);
+      const tipX = r2(ox + cos * rTip);
+      const tipY = r2(oy + sin * rTip);
+      const bHalf = 3.1;
+      const needlePts = [
+        [r2(ox + px * bHalf), r2(oy + py * bHalf)],
+        [tipX, tipY],
+        [r2(ox - px * bHalf), r2(oy - py * bHalf)],
+      ];
+      this.poly(needlePts, { fill: T.paper, stroke: T.paper, sw: 2.2, opacity: 0.82, layer });
+      this.poly(needlePts, { fill: col, stroke: T.pen, sw: 0.65, layer });
+
+      // Bezel vernier triangle at rOuter
+      const vBase = rOut + 2;
+      const vTip = rOut - 5.5;
+      const vPts = [
+        [r2(ox + cos * vTip), r2(oy + sin * vTip)],
+        [r2(ox + cos * vBase + px * 4.2), r2(oy + sin * vBase + py * 4.2)],
+        [r2(ox + cos * vBase - px * 4.2), r2(oy + sin * vBase - py * 4.2)],
+      ];
+      this.poly(vPts, { fill: col, stroke: T.paper, sw: 0.8, layer });
+
+      // Central engraved pivot jewel
+      this.circle(ox, oy, 5.2, { fill: T.panel, stroke: col, sw: 1.65, layer });
+      this.circle(ox, oy, 2.3, { fill: col, stroke: "none", layer });
+
+      if (label || opts.sublabel) {
+        const lr = rOut + num(opts.labelOffset, 22);
+        const lx = ox + cos * lr;
+        const ly = oy + sin * lr;
+        const anchor = cos > 0.2 ? "start" : cos < -0.2 ? "end" : "middle";
+        this.drawReadoutChip(lx, ly, label || "", opts.sublabel || "", this.c, {
+          color: col,
+          anchor,
+          maxW: opts.maxW || 210,
+          layer,
+        });
+      }
+    },
+  };
+
   function create(c, opts = {}) {
     const defs = { grads: [], patterns: [], clips: [] };
     const cmds = [];
     const hits = [];
+    const meta = { readout: null, geometry: null, dynamicActive: false };
     let clipSeq = 0;
+    const alphaStack = [1];
+    let alphaMul = 1;
 
-    const scene = {
+    function recomputeAlpha() {
+      let prod = 1;
+      for (let i = 0; i < alphaStack.length; i++) prod *= alphaStack[i];
+      alphaMul = prod;
+      return alphaMul;
+    }
+
+    function applyAlpha(rawOp) {
+      if (alphaMul >= 0.9999) return rawOp;
+      const baseOp = rawOp !== undefined ? num(rawOp, 1) : 1;
+      return r3(Math.max(0, Math.min(1, baseOp * alphaMul)));
+    }
+
+    const scene = Object.assign(Object.create(SceneProto), {
       W,
       H,
       c,
@@ -284,6 +586,45 @@ const AtlasScene = ((base) => {
       defs,
       cmds,
       hits,
+      meta,
+
+      setMeta(patch) {
+        if (!patch || typeof patch !== "object") return meta;
+        if (patch.readout !== undefined) meta.readout = patch.readout;
+        if (patch.geometry !== undefined) {
+          meta.geometry =
+            patch.geometry && typeof patch.geometry === "object"
+              ? { ...(meta.geometry || {}), ...patch.geometry }
+              : patch.geometry;
+        }
+        if (patch.dynamicActive !== undefined) meta.dynamicActive = !!patch.dynamicActive;
+        for (const k of Object.keys(patch)) {
+          if (k !== "readout" && k !== "geometry" && k !== "dynamicActive") meta[k] = patch[k];
+        }
+        return meta;
+      },
+
+      pushAlpha(a) {
+        const clamped = Math.max(0, Math.min(1, num(a, 1)));
+        alphaStack.push(clamped);
+        return recomputeAlpha();
+      },
+
+      popAlpha() {
+        if (alphaStack.length > 1) alphaStack.pop();
+        return recomputeAlpha();
+      },
+
+      withAlpha(a, fn) {
+        if (typeof fn !== "function") return undefined;
+        if (a === undefined || a === null || num(a, 1) >= 0.9999) return fn();
+        scene.pushAlpha(a);
+        try {
+          return fn();
+        } finally {
+          scene.popAlpha();
+        }
+      },
 
       grad(id, spec) {
         defs.grads.push({ id: String(id), ...spec });
@@ -296,9 +637,18 @@ const AtlasScene = ((base) => {
       },
 
       clipPush(spec) {
-        const id = "dclip_" + (++clipSeq);
-        defs.clips.push({ id, ...spec });
-        cmds.push({ op: "clipPush", id, spec, layer: spec.layer || null });
+        if (typeof spec === "string") {
+          const existing = defs.clips.find((cl) => cl.id === spec);
+          const resolved = existing || { kind: "rect", x: 0, y: 0, w: W, h: H };
+          cmds.push({ op: "clipPush", id: spec, spec: resolved, layer: resolved.layer || null });
+          return spec;
+        }
+        const sp = spec || { kind: "rect", x: 0, y: 0, w: W, h: H };
+        const id = sp.id ? String(sp.id) : "dclip_" + (++clipSeq);
+        if (!sp.id || !defs.clips.some((cl) => cl.id === id)) {
+          defs.clips.push({ ...sp, id });
+        }
+        cmds.push({ op: "clipPush", id, spec: sp, layer: sp.layer || null });
         return id;
       },
 
@@ -306,29 +656,55 @@ const AtlasScene = ((base) => {
         cmds.push({ op: "clipPop" });
       },
 
+      withClip(idOrSpec, fnOrSpec, maybeFn) {
+        if (typeof fnOrSpec === "function") {
+          scene.clipPush(idOrSpec);
+          try {
+            return fnOrSpec();
+          } finally {
+            scene.clipPop();
+          }
+        }
+        if (typeof maybeFn === "function") {
+          const sp = typeof idOrSpec === "string" ? { ...(fnOrSpec || {}), id: idOrSpec } : fnOrSpec;
+          scene.clipPush(sp);
+          try {
+            return maybeFn();
+          } finally {
+            scene.clipPop();
+          }
+        }
+        return undefined;
+      },
+
       rect(x, y, w, h, st = {}) {
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({ ...st, op: "rect", x: r2(x), y: r2(y), w: r2(w), h: r2(h), ...(opacity !== undefined ? { opacity } : {}) });
       },
 
       circle(cx, cy, r, st = {}) {
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({ ...st, op: "circle", cx: r2(cx), cy: r2(cy), r: r2(Math.max(0.1, r)), ...(opacity !== undefined ? { opacity } : {}) });
       },
 
       ellipse(cx, cy, rx, ry, st = {}) {
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({ ...st, op: "ellipse", cx: r2(cx), cy: r2(cy), rx: r2(Math.max(0.1, rx)), ry: r2(Math.max(0.1, ry)), ...(opacity !== undefined ? { opacity } : {}) });
       },
 
       line(x1, y1, x2, y2, st = {}) {
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({ ...st, op: "line", x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2), ...(opacity !== undefined ? { opacity } : {}) });
       },
 
       poly(pts, st = {}) {
         if (!Array.isArray(pts) || pts.length < 2) return;
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({
           ...st,
           op: "poly",
@@ -340,14 +716,16 @@ const AtlasScene = ((base) => {
 
       path(d, st = {}) {
         if (!d) return;
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({ ...st, op: "path", d: String(d), ...(opacity !== undefined ? { opacity } : {}) });
       },
 
       text(str, x, y, st = {}) {
         const s = String(str ?? "");
         if (!s) return;
-        const opacity = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const rawOp = st.opacity ?? (typeof st.op === "number" ? st.op : undefined);
+        const opacity = applyAlpha(rawOp);
         cmds.push({
           op: "text",
           text: s,
@@ -468,6 +846,7 @@ const AtlasScene = ((base) => {
             note: spec.note ? String(spec.note) : "",
             color: spec.color || null,
             relatedIds: Array.isArray(spec.relatedIds) ? spec.relatedIds.map(String) : [],
+            ...(spec.meta ? { meta: spec.meta } : {}),
           });
         } else {
           const x = r2(spec.x), y = r2(spec.y), w = r2(Math.max(4, spec.w)), h = r2(Math.max(4, spec.h));
@@ -487,10 +866,11 @@ const AtlasScene = ((base) => {
             note: spec.note ? String(spec.note) : "",
             color: spec.color || null,
             relatedIds: Array.isArray(spec.relatedIds) ? spec.relatedIds.map(String) : [],
+            ...(spec.meta ? { meta: spec.meta } : {}),
           });
         }
       },
-    };
+    });
     return scene;
   }
 
@@ -836,6 +1216,7 @@ const AtlasScene = ((base) => {
     num,
     r1,
     r2,
+    r3,
     deg2rad,
     polar,
     wedgePath,
@@ -851,6 +1232,11 @@ const AtlasScene = ((base) => {
     wrapText,
     fitText,
     layerVisible,
+    prototype: SceneProto,
+    drawPlayheadLine: (scene, x, y0, y1, color, label, opts) => SceneProto.drawPlayheadLine.call(scene, x, y0, y1, color, label, opts),
+    drawCrosshairs: (scene, x, y, bounds, color, labels, opts) => SceneProto.drawCrosshairs.call(scene, x, y, bounds, color, labels, opts),
+    drawDialHand: (scene, cx, cy, rInner, rOuter, angleRad, color, label, opts) => SceneProto.drawDialHand.call(scene, cx, cy, rInner, rOuter, angleRad, color, label, opts),
+    drawReadoutChip: (scene, x, y, text, subtext, c, opts) => SceneProto.drawReadoutChip.call(scene, x, y, text, subtext, c, opts),
     create,
     drawPlateChrome,
     toSVG,

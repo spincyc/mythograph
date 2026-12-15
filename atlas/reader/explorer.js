@@ -71,6 +71,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.id === MR.style));
     }
     const c = MR.data.styles[MR.style];
+    $("stage")?.classList.toggle("dark-plate", !!c.dark);
     const survey = !!MR.data.geography?.survey;
     const orbital = !!c.star && !!(MR.data.geography?.orbits && MR.data.geography.orbits.length);
 
@@ -115,6 +116,7 @@
     const keyLand = $("keyLandPath");
     const keyArc = $("keyArcPath");
     if (keyLand && keyArc) {
+      $("journeyKey").hidden = !MR.usesJourneyOverlay() || !MR.cycles.length;
       for (const row of $("journeyKey").children) {
         row.hidden = !!(c.timeline || c.genealogy) && !row.contains(keyLand);
       }
@@ -122,10 +124,10 @@
         keyLand.textContent = "Primary structural trace or sequence";
         keyArc.textContent = "Secondary vector, cross-reference or arc";
       } else if (c.genealogy) {
-        keyLand.textContent = "Highlighted relationships · badges give tour order";
+        keyLand.textContent = "Highlighted lineage relationships";
         keyArc.textContent = "Curved bloodline, fusion or temporal loop";
       } else if (c.timeline) {
-        keyLand.textContent = "Selected events · badges give tour order";
+        keyLand.textContent = "Selected chronology & causal links";
         keyArc.textContent = "Time jump, world hop or retrograde leap";
       } else if (c.elevation) {
         keyLand.textContent = "Vertical / tier route";
@@ -160,11 +162,21 @@
   function library() {
     MR.navToken++;
     MR.stopPlayback();
+    MR.stopDynamicPlay?.();
     MR.cancelDeferredRender(true);
     closePopovers(false);
     MR.releaseActiveRelief();
     MR.clearPlateCache();
     MR.shrinkStageCanvases();
+    MR.dynamicView = null;
+    MR.dynamicControls = null;
+    MR.lastGeom = null;
+    MR.lastGeomKey = "";
+    if ($("dynamicBar")) $("dynamicBar").hidden = true;
+    if ($("dynamicPanel")) {
+      $("dynamicPanel").hidden = true;
+      $("dynamicPanel").innerHTML = "";
+    }
     MR.lastLabelLayout = null;
     MR.lastJourneyLayout = null;
     MR.lastLabelKey = "";
@@ -213,11 +225,11 @@
       if (rosterFilter) rosterFilter.placeholder = "Filter chains & loops…";
       rosterEl?.setAttribute("aria-label", "Chains and loops");
     } else if (ch === "timeline") {
-      if (warning) warning.textContent = "Select a title to highlight events & lifelines. This atlas contains spoilers for the entire series.";
-      if (activeHeading) activeHeading.textContent = "Active lifelines";
-      if (rosterLabel) rosterLabel.textContent = "Lifelines";
-      if (rosterFilter) rosterFilter.placeholder = "Filter lifelines…";
-      rosterEl?.setAttribute("aria-label", "Lifelines");
+      if (warning) warning.textContent = "Select one or more titles to rescale timeline axes, or use presets above. Contains spoilers for the entire series.";
+      if (activeHeading) activeHeading.textContent = "Highlighted threads";
+      if (rosterLabel) rosterLabel.textContent = "Actors & lifelines";
+      if (rosterFilter) rosterFilter.placeholder = "Filter actors & lifelines…";
+      rosterEl?.setAttribute("aria-label", "Actors and lifelines");
     } else if (ch === "diagram") {
       if (warning) warning.textContent = "Hover or click any diagram element to inspect canonical notes. Contains spoilers for the entire work.";
       if (activeHeading) activeHeading.textContent = "Active overlays";
@@ -254,6 +266,7 @@
   function selectWorld(item) {
     MR.releaseCatalogueMemory();
     MR.stopPlayback();
+    MR.stopDynamicPlay?.();
     MR.cancelDeferredRender(true);
     if (MR.reliefIdleTimer) {
       clearTimeout(MR.reliefIdleTimer);
@@ -314,6 +327,7 @@
     } else if (MR.style === undefined || !Object.hasOwn(styles, MR.style)) {
       MR.style = Object.keys(styles)[0];
     }
+    MR.initDynamicView?.(MR.data);
     MR.renderDiagramIndex();
     $("styles").replaceChildren();
     for (const [id, label] of Object.entries(styles)) {
@@ -422,8 +436,15 @@
       btn.tabIndex = sel ? 0 : -1;
     }
     MR.cycles = MR.activeSeries ? MR.data.books.filter((b) => b.series === MR.activeSeries) : [];
-    $("travel").hidden = $("journeyKey").hidden = !MR.cycles.length;
-    $("journeyNotes").hidden = !MR.cycles.length || ["timeline", "genealogy", "diagram"].includes(MR.data.geography.chart);
+    const ch = MR.data.geography.chart;
+    const hideTravel = !MR.cycles.length || ch === "genealogy" || ch === "diagram";
+    $("travel").hidden = hideTravel;
+    $("journeyKey").hidden = !MR.cycles.length || !MR.usesJourneyOverlay();
+    $("journeyNotes").hidden = !MR.cycles.length || !MR.usesJourneyOverlay();
+    if (!MR.usesJourneyOverlay()) {
+      $("dock").hidden = true;
+      $("record").hidden = true;
+    }
     MR.bookQuery = "";
     if ($("bookFilter")) $("bookFilter").value = "";
     MR.booksCollapsed = false;
@@ -566,7 +587,7 @@
           ],
         },
       ];
-      if ((worldObj.books || []).length > 0 && MR.routes.length > 0) {
+      if ((worldObj.books || []).length > 0 && MR.routes.length > 0 && MR.usesJourneyOverlay(worldObj)) {
         sections.push({
           title: "Active traces",
           items: [
@@ -792,7 +813,7 @@
     const sections = [];
     if (typo.length) sections.push({ title: "Labels", items: typo });
     if (carto.length) sections.push({ title: "Layers", items: carto });
-    if (hasBooks && MR.routes.length > 0) {
+    if (hasBooks && MR.routes.length > 0 && MR.usesJourneyOverlay(worldObj)) {
       const journeyItems = [
         {
           key: "routes",
@@ -867,7 +888,7 @@
     if (!MR.data || !MR.style) return;
     const c = MR.data.styles[MR.style];
     const schema = displaySchemaFor(MR.data, c);
-    const hasActiveRoutes = MR.routes.length > 0;
+    const hasActiveRoutes = MR.routes.length > 0 && MR.usesJourneyOverlay(MR.data);
     const presets = hasActiveRoutes ? MR.DISPLAY_PRESETS : MR.DISPLAY_PRESETS.filter((p) => !p.requiresBooks);
 
     const presetEl = $("displayPresets");
@@ -936,6 +957,17 @@
     const allLevelsInp = $("displayGroups")?.querySelector('input[data-disp="allLevels"]');
     if (allLevelsInp) allLevelsInp.checked = Boolean(MR.displayOpts.allLevels);
     if (changedKeys.includes("focusActiveBooks")) MR.renderBooks?.();
+    if (
+      changedKeys.includes("genealogyOverlays") &&
+      !MR.displayOpts.genealogyOverlays &&
+      MR.data?.geography?.chart === "genealogy" &&
+      MR.dynamicView?.edgeLens === "ontological"
+    ) {
+      MR.dynamicView.edgeLens = "all";
+      MR.lastGeom = null;
+      MR.lastGeomKey = "";
+      MR.renderDynamicUI?.();
+    }
     updateDisplayBadge();
     MR.schedule(true);
   }

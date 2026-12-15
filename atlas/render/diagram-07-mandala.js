@@ -30,6 +30,157 @@
     return Math.max(lo, Math.min(hi, num(v, lo)));
   }
 
+  // Safe adapters coordinating with AtlasScene dynamic helpers (with full fallback parity).
+  function withAlpha(scene, a, fn) {
+    if (a === undefined || a === null || a >= 0.999) {
+      fn();
+      return;
+    }
+    const clamped = Math.max(0.02, Math.min(1, num(a, 1)));
+    if (typeof scene.withAlpha === "function") {
+      scene.withAlpha(clamped, fn);
+      return;
+    }
+    const start = scene.cmds.length;
+    fn();
+    for (let i = start; i < scene.cmds.length; i++) {
+      const cmd = scene.cmds[i];
+      if (cmd.op === "clipPush" || cmd.op === "clipPop") continue;
+      cmd.opacity = Math.round((cmd.opacity ?? 1) * clamped * 1000) / 1000;
+    }
+  }
+
+  function setSceneMeta(scene, meta) {
+    if (typeof scene.setMeta === "function") {
+      scene.setMeta(meta);
+    } else {
+      scene.meta = Object.assign(scene.meta || { readout: null, geometry: {}, dynamicActive: false }, meta);
+    }
+  }
+
+  function emitDialHand(scene, cx, cy, rIn, rOut, deg, T, opts = {}) {
+    const col = opts.color || (T.ink ? T.pen : T.dark ? T.highlight : T.trim);
+    const halfW = num(opts.halfW, 18);
+    if (typeof scene.drawDialHand === "function") {
+      scene.drawDialHand(cx, cy, rIn, rOut, deg2rad(deg), col, opts.label || "", {
+        ...opts,
+        halfWindowDeg: halfW,
+      });
+      return;
+    }
+    if (typeof sceneMod.drawDialHand === "function") {
+      sceneMod.drawDialHand(scene, cx, cy, rIn, rOut, deg2rad(deg), col, opts.label || "", {
+        ...opts,
+        halfWindowDeg: halfW,
+      });
+      return;
+    }
+    const rBeamOut = num(opts.rBezelIn, rOut - 4);
+    const bg = T.ink ? "#ffffff" : T.dark ? "#0d1a26" : "#fdf8ea";
+
+    // Subtle translucent angular phase beam sweeping across concentric tracks
+    if (!T.ink && halfW > 0.5) {
+      scene.path(wedgePath(cx, cy, rIn, rBeamOut, deg - halfW, deg + halfW), {
+        fill: col,
+        fillOp: T.dark ? 0.14 : 0.11,
+        stroke: col,
+        sw: 0.6,
+        strokeOp: 0.28,
+        layer: "hud",
+      });
+    }
+
+    // Counterweight tail extending behind pivot + pierced ring finial
+    const tailLen = Math.max(16, rIn * 0.28);
+    const pTail = polar(cx, cy, tailLen, deg + 180);
+    const pTip = polar(cx, cy, rOut + 8, deg);
+    const pLeft = polar(cx, cy, 4.2, deg - 90);
+    const pRight = polar(cx, cy, 4.2, deg + 90);
+
+    // Tapered horological pointer needle + backing halo for crisp contrast
+    scene.line(pTail[0], pTail[1], pTip[0], pTip[1], {
+      stroke: bg,
+      sw: 4.4,
+      cap: "round",
+      opacity: 0.72,
+      layer: "hud",
+    });
+    scene.line(pTail[0], pTail[1], cx, cy, { stroke: col, sw: 1.9, cap: "round", layer: "hud" });
+    scene.circle(pTail[0], pTail[1], 3.8, { fill: bg, stroke: col, sw: 1.4, layer: "hud" });
+    scene.poly([pLeft, pTip, pRight], { fill: col, stroke: bg, sw: 0.7, layer: "hud" });
+
+    // Engraved central pivot jewel
+    scene.circle(cx, cy, 6.2, { fill: bg, stroke: col, sw: 1.6, layer: "hud" });
+    scene.circle(cx, cy, 2.5, { fill: col, layer: "hud" });
+
+    // Bezel vernier index triangle at rOut
+    const vTip = polar(cx, cy, rOut - 2, deg);
+    const vL = polar(cx, cy, rOut + 8, deg - 1.7);
+    const vR = polar(cx, cy, rOut + 8, deg + 1.7);
+    scene.poly([vTip, vL, vR], { fill: col, stroke: bg, sw: 0.7, layer: "hud" });
+
+    // Live time / meridian crown chip docked outside the vernier
+    if (opts.label) {
+      const pLbl = polar(cx, cy, rOut + 22, deg);
+      const txt = String(opts.label);
+      const pw = Math.max(52, Math.min(180, Math.round(estWidth(txt, 8.4, { ls: 0.45 }) * 1.1 + 16)));
+      const ph = 15.5;
+      const lx = clamp(pLbl[0] - pw * 0.5, 24, (opts.maxX || 896) - pw);
+      const ly = clamp(pLbl[1] - ph * 0.5, 92, H - 36 - ph);
+      scene.rect(lx, ly, pw, ph, {
+        rx: ph * 0.48,
+        fill: bg,
+        fillOp: 0.97,
+        stroke: col,
+        sw: 1.1,
+        layer: "hud",
+      });
+      const fl = fitText(txt, pw - 10, 8.4, 7.0, { ls: 0.4 });
+      scene.text(fl.text, lx + pw * 0.5, ly + ph * 0.5 + 0.3, {
+        size: fl.size,
+        ls: 0.4,
+        fill: T.ink ? T.pen : col,
+        anchor: "middle",
+        baseline: "middle",
+        layer: "hud",
+      });
+    }
+  }
+
+  function unwrapDynamicView(dvArg) {
+    if (!dvArg || typeof dvArg !== "object") return null;
+    if ("dynamicView" in dvArg) {
+      const inner = dvArg.dynamicView;
+      return inner && typeof inner === "object" ? inner : null;
+    }
+    const keys = [
+      "mode",
+      "lens",
+      "focusId",
+      "hops",
+      "filterIds",
+      "step",
+      "playhead",
+      "dialPos",
+      "dialWindowDeg",
+      "isolateTracks",
+      "showChords",
+    ];
+    for (const k of keys) {
+      if (dvArg[k] !== undefined && dvArg[k] !== null) return dvArg;
+    }
+    return null;
+  }
+
+  function formatMinutesClock(mins) {
+    const mTotal = ((Math.round(num(mins, 600)) % 1440) + 1440) % 1440;
+    const h24 = Math.floor(mTotal / 60);
+    const mm = String(mTotal % 60).padStart(2, "0");
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}:${mm} ${ampm}`;
+  }
+
   function contrastText(bgHex, T) {
     const lum = luminance(bgHex);
     if (T.ink) return lum < 0.52 ? "#ffffff" : "#121212";
@@ -446,7 +597,7 @@
     }
   }
 
-  function buildMandala(scene, spec, c, geo, data) {
+  function buildMandala(scene, spec, c, geo, data, dvArg) {
     const T = theme(c);
     const frame = drawPlateChrome(scene, c, {
       kicker: geo.kicker || spec.kicker || "MYTHOGRAPH · HOROLOGICAL & CYCLICAL MANDALA",
@@ -549,6 +700,269 @@
     });
 
     // =========================================================================
+    // 0. DYNAMIC STATE RESOLUTION (Dial Hand, Track Isolation, Untie Mode)
+    // =========================================================================
+    const ticks = Array.isArray(dial.ticks) ? dial.ticks : [];
+    const majorTicks = ticks.filter((tk) => tk.major);
+    const phases = Array.isArray(dial.phases) ? dial.phases : [];
+    const centerSpec = spec.center || {};
+    const motif = centerSpec.motif || "compass";
+
+    // Build canonical dial stops for 60fps Tier-2 rotation calibration
+    const dialStops = hasTimeDomain
+      ? Array.from({ length: Math.max(2, Math.round((dial.t1 - dial.t0) / 60) + 1) }, (_, i) => {
+          const tv = dial.t0 + i * 60;
+          const deg = tValToDeg(tv);
+          const matchTick = ticks.find((tk) => Number.isFinite(tk.t) && Math.abs(tk.t - tv) <= 2);
+          return {
+            value: tv,
+            step: i,
+            deg: r2(deg),
+            label: formatMinutesClock(tv),
+            detail: matchTick?.hitTitle || matchTick?.label || "",
+          };
+        })
+      : majorTicks.map((tk, i) => ({
+          value: Number.isFinite(Number(tk.label)) ? Number(tk.label) : i,
+          step: i,
+          deg: r2(toDeg(tk)),
+          label: String(tk.label || i),
+          detail: tk.hitTitle || "",
+        }));
+
+    const dv = unwrapDynamicView(dvArg) || {};
+    let mode = String(dv.mode || "").trim().toLowerCase();
+    if (mode === "all") mode = "";
+    const isUntie = mode === "untie" || mode === "origin" || mode === "untie-knot";
+    const isDoublesMode = mode === "doubles" || mode === "double-mirror";
+    const isChordsMode = mode === "chords" || mode === "tunnels";
+    const showChords = dv.showChords === false || mode === "no-chords" ? false : true;
+
+    const trackSet = new Set();
+    let phaseLensObj = null;
+    const rawTrackList = Array.isArray(dv.filterIds) ? dv.filterIds : Array.isArray(dv.isolateTracks) ? dv.isolateTracks : [];
+    for (const tid of rawTrackList) {
+      if (typeof tid === "string" && trackMap[tid]) trackSet.add(tid);
+    }
+    const rawLens = typeof dv.lens === "string" ? dv.lens.trim() : "";
+    if (rawLens && rawLens.toLowerCase() !== "all") {
+      const lowL = rawLens.toLowerCase();
+      if (trackMap[rawLens]) trackSet.add(rawLens);
+      else if (trackMap[lowL]) trackSet.add(lowL);
+      else if (lowL === "doubles" && trackMap.clarissa && trackMap.septimus) {
+        trackSet.add("clarissa");
+        trackSet.add("septimus");
+      } else if (lowL === "worlds" && trackMap.adam && trackMap.eva) {
+        trackSet.add("adam");
+        trackSet.add("eva");
+      } else if (lowL === "untie" || lowL === "origin") {
+        mode = "untie";
+      } else {
+        const phMatch = phases.find(
+          (ph, i) => String(ph.id || `p${i}`).toLowerCase() === lowL || String(ph.label || "").toLowerCase() === lowL,
+        );
+        if (phMatch) phaseLensObj = phMatch;
+      }
+    }
+    if (isDoublesMode && trackMap.clarissa && trackMap.septimus && trackSet.size === 0) {
+      trackSet.add("clarissa");
+      trackSet.add("septimus");
+    }
+    if (trackSet.size === tracks.length) trackSet.clear();
+
+    // Resolve live dial hand position (handDeg + handT)
+    let handDeg = null;
+    let handT = null;
+    const phObj = dv.playhead && typeof dv.playhead === "object" ? dv.playhead : null;
+    const rawDialPos = dv.dialPos;
+    const rawStep = dv.step;
+    const focusId = typeof dv.focusId === "string" ? dv.focusId.trim() : "";
+
+    if (phObj) {
+      if (Number.isFinite(phObj.deg)) {
+        handDeg = isClosed ? phObj.deg : clamp(phObj.deg, startDeg, endDeg);
+        if (hasTimeDomain) {
+          handT = dial.t0 + ((handDeg - startDeg) / (endDeg - startDeg)) * (dial.t1 - dial.t0);
+        }
+      } else if (Number.isFinite(phObj.angle)) {
+        const degVal = Math.abs(phObj.angle) <= Math.PI * 2 + 0.05 ? (phObj.angle * 180) / Math.PI : phObj.angle;
+        handDeg = isClosed ? degVal : clamp(degVal, startDeg, endDeg);
+        if (hasTimeDomain) {
+          handT = dial.t0 + ((handDeg - startDeg) / (endDeg - startDeg)) * (dial.t1 - dial.t0);
+        }
+      } else if (Number.isFinite(phObj.value)) {
+        if (hasTimeDomain && phObj.value >= dial.t0 - 10 && phObj.value <= dial.t1 + 10) {
+          handT = clamp(phObj.value, dial.t0, dial.t1);
+          handDeg = tValToDeg(handT);
+        } else if (isClosed && (phObj.value < 0 || phObj.value > 1)) {
+          handDeg = phObj.value;
+        } else {
+          const norm = clamp(phObj.value, 0, 1);
+          if (hasTimeDomain) {
+            handT = dial.t0 + norm * (dial.t1 - dial.t0);
+            handDeg = tValToDeg(handT);
+          } else {
+            handDeg = startDeg + norm * (isClosed ? 360 : endDeg - startDeg);
+          }
+        }
+      } else if (Number.isFinite(phObj.norm)) {
+        const norm = clamp(phObj.norm, 0, 1);
+        if (hasTimeDomain) {
+          handT = dial.t0 + norm * (dial.t1 - dial.t0);
+          handDeg = tValToDeg(handT);
+        } else {
+          handDeg = startDeg + norm * (isClosed ? 360 : endDeg - startDeg);
+        }
+      }
+    } else if (rawDialPos !== undefined && rawDialPos !== null && rawDialPos !== "" && Number.isFinite(Number(rawDialPos))) {
+      const vp = Number(rawDialPos);
+      if (hasTimeDomain && !isClosed) {
+        handT = clamp(vp, dial.t0, dial.t1);
+        handDeg = tValToDeg(handT);
+      } else {
+        handDeg = vp;
+      }
+    } else if (rawStep !== undefined && rawStep !== null && rawStep !== "" && Number.isFinite(Number(rawStep))) {
+      const sv = Number(rawStep);
+      const dynScr = geo?.dynamic?.scrubber || null;
+      const dynStops = Array.isArray(dynScr?.stops) ? dynScr.stops : null;
+      if (hasTimeDomain && !isClosed) {
+        if (sv >= dial.t0 - 1 && sv <= dial.t1 + 1) {
+          handT = clamp(sv, dial.t0, dial.t1);
+        } else if (!Number.isInteger(sv) && sv > 0 && sv < 1) {
+          handT = dial.t0 + sv * (dial.t1 - dial.t0);
+        } else if (dynStops && dynStops[Math.round(sv)] && Number.isFinite(dynStops[Math.round(sv)].t)) {
+          handT = clamp(dynStops[Math.round(sv)].t, dial.t0, dial.t1);
+        } else if (sv >= 0 && sv <= dialStops.length - 1) {
+          handT = clamp(dial.t0 + sv * 60, dial.t0, dial.t1);
+        } else {
+          handT = clamp(dial.t0 + sv * 15, dial.t0, dial.t1);
+        }
+        handDeg = tValToDeg(handT);
+      } else {
+        // Closed 360-deg dial (e.g. Dark 1888..2053 meridians):
+        // Supports degree scrubber (-90..270), year (1888..2053), normalized (0..1), or meridian index (0..5 when stage-indexed)
+        const isStageIndexed = dynScr && Number.isFinite(dynScr.max) && dynScr.max <= majorTicks.length;
+        if (!Number.isInteger(sv) && sv > 0 && sv < 1) {
+          handDeg = startDeg + sv * 360;
+        } else if (sv >= 1850 && sv <= 2100 && majorTicks.length >= 2) {
+          const y0 = Number(majorTicks[0].label) || 1888;
+          const stepYrs = Math.max(1, (Number(majorTicks[1].label) || 1921) - y0);
+          const totalYrs = stepYrs * majorTicks.length;
+          handDeg = startDeg + ((sv - y0) / totalYrs) * 360;
+        } else if (isStageIndexed && Number.isInteger(sv) && sv >= 0 && sv < majorTicks.length) {
+          handDeg = toDeg(majorTicks[sv]);
+        } else if (Number.isInteger(sv) && sv >= 1 && sv <= majorTicks.length - 1 && sv % 5 !== 0) {
+          // Unambiguous meridian stop index (1, 2, 3, 4) — does not collide with 5-deg slider steps (0, 5, 10...)
+          handDeg = toDeg(majorTicks[sv]);
+        } else {
+          handDeg = sv;
+        }
+      }
+    } else if (focusId && focusId !== "all") {
+      // Optional click-to-focus on a node, bridge, tick, or track
+      if (trackMap[focusId]) {
+        trackSet.add(focusId);
+      } else {
+        const cleanId = focusId.replace(/^(node_|bridge_|tick_|callout_|phase_)/, "");
+        const ndMatch = (spec.nodes || []).find((n) => n.id === focusId || n.id === cleanId);
+        const brMatch = (spec.bridges || []).find((b) => b.id === focusId || b.id === cleanId);
+        const tkMatch = ticks.find((t) => t.id === focusId || t.id === cleanId);
+        const target = ndMatch || brMatch || tkMatch;
+        if (target) {
+          handDeg = toDeg(target);
+          if (hasTimeDomain && Number.isFinite(target.t)) handT = target.t;
+        }
+      }
+    } else if (phaseLensObj) {
+      // Snap angular spotlight beam to the center of the selected phase sector
+      const pa0 = tValToDeg(phaseLensObj.t0, phaseLensObj.startDeg);
+      const pa1 = tValToDeg(phaseLensObj.t1, phaseLensObj.endDeg);
+      handDeg = (pa0 + pa1) * 0.5;
+      if (hasTimeDomain && Number.isFinite(phaseLensObj.t0) && Number.isFinite(phaseLensObj.t1)) {
+        handT = (phaseLensObj.t0 + phaseLensObj.t1) * 0.5;
+      }
+    }
+
+    const untieActive = isUntie || mode === "untie";
+    const isDynamic = Boolean(handDeg !== null || trackSet.size > 0 || untieActive || isDoublesMode || isChordsMode || phaseLensObj || !showChords);
+    const halfW = phaseLensObj
+      ? Math.max(16, Math.abs(tValToDeg(phaseLensObj.t1, phaseLensObj.endDeg) - tValToDeg(phaseLensObj.t0, phaseLensObj.startDeg)) * 0.52)
+      : num(dv.dialWindowDeg, isClosed ? 26 : 18);
+    const hasTriquetraLocks = Boolean(handDeg !== null && isClosed && motif === "triquetra");
+    const companionDegs = hasTriquetraLocks ? [handDeg + 120, handDeg + 240] : [];
+
+    function angDist(a, b) {
+      if (isClosed) {
+        const diff = ((((a - b) % 360) + 540) % 360) - 180;
+        return Math.abs(diff);
+      }
+      return Math.abs(a - b);
+    }
+
+    function isNearHand(deg) {
+      if (handDeg === null) return false;
+      return angDist(deg, handDeg) <= halfW;
+    }
+
+    function isNearCompanion(deg) {
+      if (!hasTriquetraLocks) return false;
+      return companionDegs.some((cd) => angDist(deg, cd) <= 14);
+    }
+
+    function isDegInRange(deg, a0, a1) {
+      if (!isClosed) return deg >= Math.min(a0, a1) - 0.5 && deg <= Math.max(a0, a1) + 0.5;
+      const norm = (x) => ((x % 360) + 360) % 360;
+      const d = norm(deg);
+      const s0 = norm(a0);
+      const s1 = norm(a1);
+      if (s0 <= s1) return d >= s0 - 0.5 && d <= s1 + 0.5;
+      return d >= s0 - 0.5 || d <= s1 + 0.5;
+    }
+
+    function trackAlpha(tid) {
+      if (!isDynamic) return 1;
+      if (untieActive) {
+        if (tid === "families") return 0.42;
+        return 0.16;
+      }
+      if (trackSet.size > 0) return trackSet.has(tid) ? 1 : 0.12;
+      if (isChordsMode) return 0.34;
+      return 1;
+    }
+
+    // Determine active hand label (clock time or 33-yr meridian year)
+    let handLabel = "";
+    let activePhaseObj = null;
+    if (handDeg !== null) {
+      activePhaseObj = phases.find((ph) => isDegInRange(handDeg, tValToDeg(ph.t0, ph.startDeg), tValToDeg(ph.t1, ph.endDeg))) || null;
+      if (hasTimeDomain && handT !== null) {
+        const clockStr = formatMinutesClock(handT);
+        const matchTk = ticks.find((tk) => Number.isFinite(tk.t) && Math.abs(tk.t - handT) <= 8 && tk.hitTitle);
+        handLabel = matchTk ? clockStr : `${clockStr}${activePhaseObj?.label ? " · " + activePhaseObj.label : ""}`;
+      } else if (majorTicks.length) {
+        let bestTk = majorTicks[0];
+        let bestD = Infinity;
+        for (const tk of ticks) {
+          const d = angDist(toDeg(tk), handDeg);
+          if (d < bestD) {
+            bestD = d;
+            bestTk = tk;
+          }
+        }
+        if (bestD <= 14 && bestTk?.label) {
+          handLabel = `${bestTk.label}${bestTk.hitTitle ? " · " + bestTk.hitTitle.replace(/^\d+\s*·\s*/, "") : ""}`;
+        } else {
+          const y0 = Number(majorTicks[0].label) || 1888;
+          const stepY = majorTicks[1] ? (Number(majorTicks[1].label) || 1921) - y0 : 33;
+          const normDeg = (((handDeg - startDeg) % 360) + 360) % 360;
+          const estYear = Math.round(y0 + (normDeg / 360) * (stepY * majorTicks.length));
+          handLabel = `${estYear}${activePhaseObj?.label ? " · " + activePhaseObj.label : ""}`;
+        }
+      }
+    }
+
+    // =========================================================================
     // 1. DIAL BACKPLATE & CONCENTRIC TRACK LANES
     // =========================================================================
     scene.circle(cx, cy, rBezelOut + 2, {
@@ -561,16 +975,19 @@
       const R = trackRadii[tr.id];
       const baseFill = idx % 2 === 0 ? laneEven : laneOdd;
       const laneTint = !T.ink && tr.tintLane ? colorMix(baseFill, T.fill(tr.color), 0.32) : baseFill;
-      drawAnnulusOrWedge(scene, cx, cy, R - bandHalf, R + bandHalf, activeStart, activeEnd, {
-        fill: laneTint,
-        stroke: "none",
-        layer: "bands",
-      });
-      drawArcOrCircle(scene, cx, cy, R + bandHalf, activeStart, activeEnd, {
-        stroke: T.border,
-        sw: 0.55,
-        opacity: T.dark ? 0.45 : 0.72,
-        layer: "grid",
+      const la = isDynamic && (trackSet.size > 0 || untieActive) ? Math.max(0.24, trackAlpha(tr.id)) : 1;
+      withAlpha(scene, la, () => {
+        drawAnnulusOrWedge(scene, cx, cy, R - bandHalf, R + bandHalf, activeStart, activeEnd, {
+          fill: laneTint,
+          stroke: "none",
+          layer: "bands",
+        });
+        drawArcOrCircle(scene, cx, cy, R + bandHalf, activeStart, activeEnd, {
+          stroke: T.border,
+          sw: 0.55,
+          opacity: T.dark ? 0.45 : 0.72,
+          layer: "grid",
+        });
       });
     });
 
@@ -599,11 +1016,12 @@
     // =========================================================================
     // 2. AMBIENT OUTER PHASE / EPOCH SECTOR BAND
     // =========================================================================
-    const phases = Array.isArray(dial.phases) ? dial.phases : [];
     phases.forEach((ph, idx) => {
       const a0 = tValToDeg(ph.t0, ph.startDeg);
       const a1 = tValToDeg(ph.t1, ph.endDeg);
       const midA = (a0 + a1) * 0.5;
+      const isActivePhase = isDynamic && handDeg !== null && isDegInRange(handDeg, a0, a1);
+      const phAlpha = isDynamic && untieActive ? 0.22 : isDynamic && handDeg !== null ? (isActivePhase ? 1 : 0.36) : 1;
       const phFill = T.ink
         ? idx % 2 === 0
           ? "#f0f0f0"
@@ -621,29 +1039,32 @@
         if (!T.dark && luminance(phText) > 0.36) phText = colorMix(phText, T.pen, 0.62);
       }
 
-      drawAnnulusOrWedge(scene, cx, cy, rPhaseIn, rPhaseOut, a0, a1, {
-        fill: phFill,
-        fillOp: 0.94,
-        stroke: T.border,
-        sw: 0.55,
-        layer: "bands",
-      });
-
-      if (ph.label) {
-        const spanRad = Math.abs(deg2rad(a1 - a0));
-        const arcLen = spanRad * ((rPhaseIn + rPhaseOut) * 0.5);
-        const fitted = fitText(ph.label, Math.max(24, arcLen - 12), 8.6, 7.6, { ls: 1.25 });
-        scene.arcText(fitted.text, cx, cy, (rPhaseIn + rPhaseOut) * 0.5, midA, {
-          size: fitted.size,
-          ls: 1.2,
-          fill: phText,
-          opacity: 0.96,
-          layer: "labels",
+      withAlpha(scene, phAlpha, () => {
+        drawAnnulusOrWedge(scene, cx, cy, rPhaseIn, rPhaseOut, a0, a1, {
+          fill: phFill,
+          fillOp: 0.94,
+          stroke: isActivePhase ? (T.ink ? T.pen : T.highlight) : T.border,
+          sw: isActivePhase ? 1.45 : 0.55,
+          layer: "bands",
         });
-      }
+
+        if (ph.label) {
+          const spanRad = Math.abs(deg2rad(a1 - a0));
+          const arcLen = spanRad * ((rPhaseIn + rPhaseOut) * 0.5);
+          const fitted = fitText(ph.label, Math.max(24, arcLen - 12), 8.6, 7.6, { ls: 1.25 });
+          scene.arcText(fitted.text, cx, cy, (rPhaseIn + rPhaseOut) * 0.5, midA, {
+            size: fitted.size,
+            ls: 1.2,
+            fill: phText,
+            opacity: 0.96,
+            layer: "labels",
+          });
+        }
+      });
 
       if (ph.note || ph.label) {
         const hp = polar(cx, cy, (rPhaseIn + rPhaseOut) * 0.5, midA);
+        const clickStep = hasTimeDomain && Number.isFinite(ph.t0) && Number.isFinite(ph.t1) ? Math.round((ph.t0 + ph.t1) * 0.5) : r1(midA);
         scene.hit({
           id: "phase_" + (ph.id || idx),
           shape: "circle",
@@ -655,6 +1076,7 @@
           badges: ph.badges || ["Dial Phase"],
           note: ph.note || "",
           color: phText,
+          meta: { clickPatch: { step: clickStep } },
         });
       }
     });
@@ -738,82 +1160,87 @@
     }
 
     // Major dial markers, acoustic chimes, epoch pips & inward meridians
-    const ticks = Array.isArray(dial.ticks) ? dial.ticks : [];
     ticks.forEach((tk, idx) => {
       const a = toDeg(tk);
       const col = resolveColor(tk.color, T, "stroke", T.highlight);
+      const near = isNearHand(a);
+      const comp = isNearCompanion(a);
+      const tkAlpha = isDynamic && untieActive ? 0.25 : isDynamic && handDeg !== null ? (near ? 1 : comp ? 0.82 : 0.45) : 1;
 
-      if (tk.meridian) {
-        const mIn = polar(cx, cy, rCore, a);
-        const mOut = polar(cx, cy, rTickIn, a);
-        scene.line(mIn[0], mIn[1], mOut[0], mOut[1], {
-          stroke: col,
-          sw: tk.major ? 1.05 : 0.7,
-          dash: tk.major ? [2.6, 3.0] : [1.6, 3.4],
-          opacity: tk.major ? (T.dark ? 0.48 : 0.45) : 0.28,
-          layer: "grid",
-        });
-      }
-
-      if (tk.chime === "primary") {
-        const dp = polar(cx, cy, rTickOut + 2.2, a);
-        scene.circle(dp[0], dp[1], tk.major ? 3.7 : 2.5, {
-          fill: tk.major ? col : dialBg,
-          stroke: T.pen,
-          sw: 0.85,
-          layer: "ornaments",
-        });
-        if (tk.ripple || tk.major) {
-          scene.path(arcPath(cx, cy, rBezelOut + 3.8, a - 2.4, a + 2.4, false), {
-            fill: "none",
+      withAlpha(scene, tkAlpha, () => {
+        if (tk.meridian) {
+          const mIn = polar(cx, cy, rCore, a);
+          const mOut = polar(cx, cy, rTickIn, a);
+          scene.line(mIn[0], mIn[1], mOut[0], mOut[1], {
             stroke: col,
-            sw: 1.15,
-            opacity: 0.8,
+            sw: near ? 1.55 : tk.major ? 1.05 : 0.7,
+            dash: tk.major ? [2.6, 3.0] : [1.6, 3.4],
+            opacity: near ? 0.85 : tk.major ? (T.dark ? 0.48 : 0.45) : 0.28,
+            layer: "grid",
+          });
+        }
+
+        if (tk.chime === "primary") {
+          const dp = polar(cx, cy, rTickOut + 2.2, a);
+          scene.circle(dp[0], dp[1], tk.major ? 3.7 : 2.5, {
+            fill: tk.major ? col : dialBg,
+            stroke: T.pen,
+            sw: 0.85,
             layer: "ornaments",
           });
-          scene.path(arcPath(cx, cy, rBezelOut + 7.2, a - 1.5, a + 1.5, false), {
-            fill: "none",
+          if (tk.ripple || tk.major) {
+            scene.path(arcPath(cx, cy, rBezelOut + 3.8, a - 2.4, a + 2.4, false), {
+              fill: "none",
+              stroke: col,
+              sw: 1.15,
+              opacity: 0.8,
+              layer: "ornaments",
+            });
+            scene.path(arcPath(cx, cy, rBezelOut + 7.2, a - 1.5, a + 1.5, false), {
+              fill: "none",
+              stroke: col,
+              sw: 0.72,
+              opacity: 0.48,
+              layer: "ornaments",
+            });
+          }
+        } else if (tk.chime === "secondary") {
+          const sp = polar(cx, cy, rTickOut + 2.2, a);
+          scene.circle(sp[0], sp[1], 3.0, {
+            fill: dialBg,
             stroke: col,
-            sw: 0.72,
-            opacity: 0.48,
+            sw: 1.15,
+            layer: "ornaments",
+          });
+        } else if (tk.chime === "quarter") {
+          const qp = polar(cx, cy, rTickOut + 1.8, a);
+          scene.circle(qp[0], qp[1], 2.1, {
+            fill: col,
+            opacity: 0.78,
             layer: "ornaments",
           });
         }
-      } else if (tk.chime === "secondary") {
-        const sp = polar(cx, cy, rTickOut + 2.2, a);
-        scene.circle(sp[0], sp[1], 3.0, {
-          fill: dialBg,
-          stroke: col,
-          sw: 1.15,
-          layer: "ornaments",
-        });
-      } else if (tk.chime === "quarter") {
-        const qp = polar(cx, cy, rTickOut + 1.8, a);
-        scene.circle(qp[0], qp[1], 2.1, {
-          fill: col,
-          opacity: 0.78,
-          layer: "ornaments",
-        });
-      }
 
-      if (tk.label) {
-        const p = polar(cx, cy, rNumeral, a);
-        const isWide = String(tk.label).length >= 4;
-        const fs = tk.major ? (isWide ? 9.4 : 10.2) : 9.1;
-        scene.text(tk.label, p[0], p[1] + 0.4, {
-          size: fs,
-          fill: tk.major ? T.pen : T.muted,
-          anchor: "middle",
-          baseline: "middle",
-          halo: bezelBg,
-          haloW: 2.8,
-          opacity: tk.major ? 1 : 0.88,
-          layer: "labels",
-        });
-      }
+        if (tk.label) {
+          const p = polar(cx, cy, rNumeral, a);
+          const isWide = String(tk.label).length >= 4;
+          const fs = tk.major ? (isWide ? 9.4 : 10.2) : 9.1;
+          scene.text(tk.label, p[0], p[1] + 0.4, {
+            size: fs,
+            fill: near ? (T.ink ? T.pen : col) : tk.major ? T.pen : T.muted,
+            anchor: "middle",
+            baseline: "middle",
+            halo: bezelBg,
+            haloW: 2.8,
+            opacity: tk.major ? 1 : 0.88,
+            layer: "labels",
+          });
+        }
+      });
 
       if (tk.major || tk.note) {
         const hp = polar(cx, cy, rNumeral, a);
+        const clickVal = hasTimeDomain && Number.isFinite(tk.t) ? tk.t : r1(a);
         scene.hit({
           id: "tick_" + (tk.id || idx),
           shape: "circle",
@@ -825,6 +1252,7 @@
           badges: tk.badges || (tk.major ? ["Major Marker"] : ["Marker"]),
           note: tk.note || "",
           color: col,
+          meta: { clickPatch: { step: clickVal } },
         });
       }
     });
@@ -834,8 +1262,8 @@
     // =========================================================================
     scene.circle(cx, cy, rCore, {
       fill: dialBg,
-      stroke: T.pen,
-      sw: 1.1,
+      stroke: untieActive ? resolveColor(centerSpec.color, T, "stroke", T.accent3) : T.pen,
+      sw: untieActive ? 2.0 : 1.1,
       layer: "bands",
     });
     scene.circle(cx, cy, rCore - 3.5, {
@@ -847,19 +1275,19 @@
       layer: "ornaments",
     });
 
-    const centerSpec = spec.center || {};
-    const motif = centerSpec.motif || "compass";
     if (motif === "triquetra") {
-      drawTriquetraMotif(
-        scene,
-        cx,
-        cy,
-        rCore - 10,
-        resolveColor(centerSpec.motifColor, T, "stroke", T.highlight),
-        T.border,
-        T.dark ? 0.46 : 0.36,
-        "ornaments",
-      );
+      withAlpha(scene, untieActive ? 0.20 : 1, () => {
+        drawTriquetraMotif(
+          scene,
+          cx,
+          cy,
+          rCore - 10,
+          resolveColor(centerSpec.motifColor, T, "stroke", T.highlight),
+          T.border,
+          T.dark ? 0.46 : 0.36,
+          "ornaments",
+        );
+      });
     } else if (motif === "compass") {
       for (let i = 0; i < 12; i++) {
         const p0 = polar(cx, cy, 10, i * 30);
@@ -882,34 +1310,46 @@
 
     // Memory Wells & Smooth Continuous Cubic Bezier Tunnels
     const wells = Array.isArray(spec.memoryWells) ? spec.memoryWells : [];
-    wells.forEach((well) => {
+    const activeWellIds = new Set();
+    wells.forEach((well, wIdx) => {
       const wx = cx + num(well.dx, 0);
       const wy = cy + num(well.dy, 0);
       const wCol = resolveColor(well.color, T, "stroke", T.accent3);
+      let anyTunnelActive = false;
       (well.tunnels || []).forEach((tun) => {
         const a = toDeg(tun);
         const trR = trackRadii[tun.track];
         if (!Number.isFinite(trR)) return;
-        const startPt = polar(cx, cy, trR, a);
-        const entryPt = polar(cx, cy, rCore, a);
-        const ctrl1 = polar(cx, cy, trR * 0.56, a);
-        const ctrl2x = (entryPt[0] + wx) * 0.5;
-        const ctrl2y = (entryPt[1] + wy) * 0.5;
-        const d = `M${startPt[0]} ${startPt[1]} C${ctrl1[0]} ${ctrl1[1]}, ${r2(ctrl2x)} ${r2(ctrl2y)}, ${r2(wx)} ${r2(wy)}`;
-        scene.path(d, {
-          fill: "none",
-          stroke: wCol,
-          sw: tun.dashed || well.dashed ? 1.55 : 1.75,
-          dash: tun.dashed || well.dashed ? [3, 2.6] : undefined,
-          opacity: T.dark ? 0.8 : 0.65,
-          layer: "links",
+        const trOk = trackSet.size === 0 || trackSet.has(tun.track);
+        const handOk = handDeg === null || isNearHand(a);
+        const tunActive = !isDynamic || (trOk && handOk && !untieActive);
+        if (tunActive) anyTunnelActive = true;
+        const tunAlpha = !isDynamic ? 1 : tunActive ? 1 : 0.16;
+
+        withAlpha(scene, tunAlpha, () => {
+          const startPt = polar(cx, cy, trR, a);
+          const entryPt = polar(cx, cy, rCore, a);
+          const ctrl1 = polar(cx, cy, trR * 0.56, a);
+          const ctrl2x = (entryPt[0] + wx) * 0.5;
+          const ctrl2y = (entryPt[1] + wy) * 0.5;
+          const d = `M${startPt[0]} ${startPt[1]} C${ctrl1[0]} ${ctrl1[1]}, ${r2(ctrl2x)} ${r2(ctrl2y)}, ${r2(wx)} ${r2(wy)}`;
+          scene.path(d, {
+            fill: "none",
+            stroke: wCol,
+            sw: (tun.dashed || well.dashed ? 1.55 : 1.75) + (isDynamic && tunActive && handDeg !== null ? 0.65 : 0),
+            dash: tun.dashed || well.dashed ? [3, 2.6] : undefined,
+            opacity: T.dark ? 0.8 : 0.65,
+            layer: "links",
+          });
         });
       });
+      if (anyTunnelActive) activeWellIds.add(well.id || wIdx);
     });
 
     // Interior Convergence, Mirror & Paradox Chords
     const chords = Array.isArray(spec.chords) ? spec.chords : [];
     const deferredChordLabels = [];
+    const activeChords = [];
     chords.forEach((ch, idx) => {
       const col = resolveColor(ch.color, T, "stroke", T.accent4);
       const accCol = resolveColor(ch.accentColor, T, "stroke", T.highlight);
@@ -919,73 +1359,99 @@
       const toR = ch.to?.track === "center" ? 0 : trackRadii[ch.to?.track];
       if (!Number.isFinite(fromR) || !Number.isFinite(toR)) return;
 
+      const isOriginChord = ch.to?.track === "center" || ch.from?.track === "center" || String(ch.id || "").includes("claudia");
+      let chAlpha = 1;
+      let chActive = true;
+      if (isDynamic) {
+        if (!showChords) {
+          chActive = false;
+          chAlpha = 0.06;
+        } else if (untieActive) {
+          chActive = isOriginChord;
+          chAlpha = isOriginChord ? 1 : 0.14;
+        } else {
+          const trackOk =
+            trackSet.size === 0 ||
+            trackSet.has(ch.from?.track) ||
+            trackSet.has(ch.to?.track) ||
+            ch.from?.track === "center" ||
+            ch.to?.track === "center";
+          const handOk = handDeg === null || isNearHand(fromA) || isNearHand(toA) || isNearCompanion(fromA) || isNearCompanion(toA);
+          chActive = trackOk && handOk;
+          chAlpha = chActive ? 1 : 0.14;
+        }
+      }
+      if (isDynamic && chActive) activeChords.push(ch);
+
       const pStart = ch.from?.track === "center" ? [cx, cy] : polar(cx, cy, fromR, fromA);
       const pEnd = ch.to?.track === "center" ? [cx, cy] : polar(cx, cy, toR, toA);
 
       if (ch.kind === "local-tie") {
-        // Short curved tie between concentric tracks at same/nearby angle
-        const midR = (fromR + toR) * 0.5;
-        const midA = (fromA + toA) * 0.5 + num(ch.angleBow, 3.2);
-        const pMid = polar(cx, cy, midR, midA);
-        const d = `M${pStart[0]} ${pStart[1]} Q${pMid[0]} ${pMid[1]} ${pEnd[0]} ${pEnd[1]}`;
-        scene.path(d, { fill: "none", stroke: col, sw: 2.2, opacity: 0.86, layer: "links" });
-        if (ch.doubleLine) {
-          scene.path(d, { fill: "none", stroke: accCol, sw: 1.0, dash: [2, 2], layer: "links" });
-        }
+        withAlpha(scene, chAlpha, () => {
+          const midR = (fromR + toR) * 0.5;
+          const midA = (fromA + toA) * 0.5 + num(ch.angleBow, 3.2);
+          const pMid = polar(cx, cy, midR, midA);
+          const d = `M${pStart[0]} ${pStart[1]} Q${pMid[0]} ${pMid[1]} ${pEnd[0]} ${pEnd[1]}`;
+          scene.path(d, { fill: "none", stroke: col, sw: 2.2 + (isDynamic && chActive ? 0.6 : 0), opacity: 0.86, layer: "links" });
+          if (ch.doubleLine) {
+            scene.path(d, { fill: "none", stroke: accCol, sw: 1.0, dash: [2, 2], layer: "links" });
+          }
+        });
         return;
       }
 
       if (ch.kind === "core-sweep") {
-        // Radial entry segments from tracks to core boundary, then sweeping interior curve
         const cStart = ch.from?.track === "center" ? [cx, cy] : polar(cx, cy, rCore, fromA);
         const cEnd = ch.to?.track === "center" ? [cx, cy] : polar(cx, cy, rCore, toA);
-        if (ch.from?.track !== "center") {
-          scene.line(pStart[0], pStart[1], cStart[0], cStart[1], {
-            stroke: col,
-            sw: 2.0,
-            dash: [4, 2.5],
-            opacity: 0.74,
-            layer: "links",
-          });
-        }
-        if (ch.to?.track !== "center") {
-          scene.line(pEnd[0], pEnd[1], cEnd[0], cEnd[1], {
-            stroke: col,
-            sw: 2.0,
-            dash: [4, 2.5],
-            opacity: 0.74,
-            layer: "links",
-          });
-        }
         const ctrl = Array.isArray(ch.ctrlOffset)
           ? [cx + ch.ctrlOffset[0], cy + ch.ctrlOffset[1]]
           : [cx + (cStart[0] + cEnd[0] - 2 * cx) * 0.15, cy + (cStart[1] + cEnd[1] - 2 * cy) * 0.15];
-        const d = `M${cStart[0]} ${cStart[1]} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${cEnd[0]} ${cEnd[1]}`;
-        scene.path(d, { fill: "none", stroke: dialBg, sw: 6.2, opacity: 0.88, layer: "links" });
-        scene.path(d, { fill: "none", stroke: col, sw: 2.7, opacity: 0.94, layer: "links" });
-        if (ch.doubleLine) {
-          scene.path(d, { fill: "none", stroke: accCol, sw: 1.15, dash: [3, 3], opacity: 0.95, layer: "links" });
-        }
-        if (ch.motto) {
-          drawQuadBezierText(scene, ch.motto, cStart, ctrl, cEnd, 6.2, {
-            size: 9.4,
-            italic: true,
-            fill: col,
-            halo: dialBg,
-            haloW: 3.4,
-            layer: "labels",
-          });
-        }
-        if (ch.submotto) {
-          drawQuadBezierText(scene, ch.submotto, cStart, ctrl, cEnd, -9.2, {
-            size: 8.6,
-            ls: 0.35,
-            fill: resolveColor(ch.submottoColor, T, "text", T.trim),
-            halo: dialBg,
-            haloW: 3.0,
-            layer: "labels",
-          });
-        }
+        withAlpha(scene, chAlpha, () => {
+          if (ch.from?.track !== "center") {
+            scene.line(pStart[0], pStart[1], cStart[0], cStart[1], {
+              stroke: col,
+              sw: 2.0 + (isDynamic && chActive ? 0.5 : 0),
+              dash: [4, 2.5],
+              opacity: 0.74,
+              layer: "links",
+            });
+          }
+          if (ch.to?.track !== "center") {
+            scene.line(pEnd[0], pEnd[1], cEnd[0], cEnd[1], {
+              stroke: col,
+              sw: 2.0 + (isDynamic && chActive ? 0.5 : 0),
+              dash: [4, 2.5],
+              opacity: 0.74,
+              layer: "links",
+            });
+          }
+          const d = `M${cStart[0]} ${cStart[1]} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${cEnd[0]} ${cEnd[1]}`;
+          scene.path(d, { fill: "none", stroke: dialBg, sw: 6.2, opacity: 0.88, layer: "links" });
+          scene.path(d, { fill: "none", stroke: col, sw: 2.7 + (isDynamic && chActive ? 0.7 : 0), opacity: 0.94, layer: "links" });
+          if (ch.doubleLine) {
+            scene.path(d, { fill: "none", stroke: accCol, sw: 1.15, dash: [3, 3], opacity: 0.95, layer: "links" });
+          }
+          if (ch.motto) {
+            drawQuadBezierText(scene, ch.motto, cStart, ctrl, cEnd, 6.2, {
+              size: 9.4,
+              italic: true,
+              fill: col,
+              halo: dialBg,
+              haloW: 3.4,
+              layer: "labels",
+            });
+          }
+          if (ch.submotto) {
+            drawQuadBezierText(scene, ch.submotto, cStart, ctrl, cEnd, -9.2, {
+              size: 8.6,
+              ls: 0.35,
+              fill: resolveColor(ch.submottoColor, T, "text", T.trim),
+              halo: dialBg,
+              haloW: 3.0,
+              layer: "labels",
+            });
+          }
+        });
         const midPt = [
           0.25 * cStart[0] + 0.5 * ctrl[0] + 0.25 * cEnd[0],
           0.25 * cStart[1] + 0.5 * ctrl[1] + 0.25 * cEnd[1],
@@ -1005,28 +1471,10 @@
         return;
       }
 
-      // General smooth interior chord curving across/around the core (supports viaCore radial entry!)
+      // General smooth interior chord curving across/around the core
       const useViaCore = !!ch.viaCore;
       const cStart = useViaCore && ch.from?.track !== "center" ? polar(cx, cy, rCore, fromA) : pStart;
       const cEnd = useViaCore && ch.to?.track !== "center" ? polar(cx, cy, rCore, toA) : pEnd;
-      if (useViaCore && ch.from?.track !== "center") {
-        scene.line(pStart[0], pStart[1], cStart[0], cStart[1], {
-          stroke: col,
-          sw: 1.45,
-          dash: [3.2, 2.4],
-          opacity: 0.72,
-          layer: "links",
-        });
-      }
-      if (useViaCore && ch.to?.track !== "center") {
-        scene.line(pEnd[0], pEnd[1], cEnd[0], cEnd[1], {
-          stroke: col,
-          sw: 1.45,
-          dash: [3.2, 2.4],
-          opacity: 0.72,
-          layer: "links",
-        });
-      }
       const pull = num(ch.curvePull, 0.36);
       let ctrl;
       if (Array.isArray(ch.ctrlOffset)) {
@@ -1036,34 +1484,52 @@
         const my = (cStart[1] + cEnd[1]) * 0.5;
         ctrl = [cx + (mx - cx) * (1 - pull), cy + (my - cy) * (1 - pull)];
       }
-      const d = `M${cStart[0]} ${cStart[1]} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${cEnd[0]} ${cEnd[1]}`;
-      scene.path(d, { fill: "none", stroke: dialBg, sw: 4.2, opacity: 0.75, layer: "links" });
-      scene.path(d, {
-        fill: "none",
-        stroke: col,
-        sw: num(ch.width, 2.0),
-        dash: ch.dash || (ch.dashed ? [4, 2.8] : undefined),
-        opacity: num(ch.opacity, 0.92),
-        cap: "round",
-        layer: "links",
+      withAlpha(scene, chAlpha, () => {
+        if (useViaCore && ch.from?.track !== "center") {
+          scene.line(pStart[0], pStart[1], cStart[0], cStart[1], {
+            stroke: col,
+            sw: 1.45,
+            dash: [3.2, 2.4],
+            opacity: 0.72,
+            layer: "links",
+          });
+        }
+        if (useViaCore && ch.to?.track !== "center") {
+          scene.line(pEnd[0], pEnd[1], cEnd[0], cEnd[1], {
+            stroke: col,
+            sw: 1.45,
+            dash: [3.2, 2.4],
+            opacity: 0.72,
+            layer: "links",
+          });
+        }
+        const d = `M${cStart[0]} ${cStart[1]} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${cEnd[0]} ${cEnd[1]}`;
+        scene.path(d, { fill: "none", stroke: dialBg, sw: 4.2, opacity: 0.75, layer: "links" });
+        scene.path(d, {
+          fill: "none",
+          stroke: col,
+          sw: num(ch.width, 2.0) + (isDynamic && chActive ? 0.65 : 0),
+          dash: ch.dash || (ch.dashed ? [4, 2.8] : undefined),
+          opacity: num(ch.opacity, 0.92),
+          cap: "round",
+          layer: "links",
+        });
+        if (ch.doubleLine) {
+          scene.path(d, { fill: "none", stroke: accCol, sw: 0.95, dash: [2.5, 2.8], opacity: 0.92, layer: "links" });
+        }
+        if (ch.arrow === "end" || ch.arrow === "both") {
+          const angEnd = Math.atan2(cEnd[1] - ctrl[1], cEnd[0] - ctrl[0]);
+          const endPull = ch.to?.track === "center" ? num(centerSpec.radius, 48) + 4 : 5.5;
+          const tip = [cEnd[0] - Math.cos(angEnd) * endPull, cEnd[1] - Math.sin(angEnd) * endPull];
+          scene.arrow(tip[0], tip[1], angEnd, { len: 6.8, halfW: 3.1, fill: col, layer: "links" });
+        }
+        if (ch.arrow === "start" || ch.arrow === "both") {
+          const angSt = Math.atan2(cStart[1] - ctrl[1], cStart[0] - ctrl[0]);
+          const tip = [cStart[0] - Math.cos(angSt) * 5.5, cStart[1] - Math.sin(angSt) * 5.5];
+          scene.arrow(tip[0], tip[1], angSt, { len: 6.8, halfW: 3.1, fill: col, layer: "links" });
+        }
       });
-      if (ch.doubleLine) {
-        scene.path(d, { fill: "none", stroke: accCol, sw: 0.95, dash: [2.5, 2.8], opacity: 0.92, layer: "links" });
-      }
-      // Optional directional arrowhead(s) near chord endpoints
-      if (ch.arrow === "end" || ch.arrow === "both") {
-        const angEnd = Math.atan2(cEnd[1] - ctrl[1], cEnd[0] - ctrl[0]);
-        const endPull = ch.to?.track === "center" ? num(centerSpec.radius, 48) + 4 : 5.5;
-        const tip = [cEnd[0] - Math.cos(angEnd) * endPull, cEnd[1] - Math.sin(angEnd) * endPull];
-        scene.arrow(tip[0], tip[1], angEnd, { len: 6.8, halfW: 3.1, fill: col, layer: "links" });
-      }
-      if (ch.arrow === "start" || ch.arrow === "both") {
-        const angSt = Math.atan2(cStart[1] - ctrl[1], cStart[0] - ctrl[0]);
-        const tip = [cStart[0] - Math.cos(angSt) * 5.5, cStart[1] - Math.sin(angSt) * 5.5];
-        scene.arrow(tip[0], tip[1], angSt, { len: 6.8, halfW: 3.1, fill: col, layer: "links" });
-      }
 
-      // Compute midpoint on quadratic Bezier or explicit labelAt for interactive hit & deferred pill label
       let lx, ly;
       if (Array.isArray(ch.labelAt)) {
         lx = cx + num(ch.labelAt[0], 0);
@@ -1075,7 +1541,7 @@
         ly = lu * lu * cStart[1] + 2 * lu * lt * ctrl[1] + lt * lt * cEnd[1] + num(ch.labelDy, 0);
       }
       if (ch.label) {
-        deferredChordLabels.push({ ch, idx, lx, ly, col });
+        deferredChordLabels.push({ ch, idx, lx, ly, col, chAlpha });
       } else {
         scene.hit({
           id: "chord_" + (ch.id || idx),
@@ -1099,37 +1565,40 @@
       const wCol = resolveColor(well.color, T, "stroke", T.accent3);
       const bw = num(well.width, Math.max(82, estWidth(well.label, 9.5, { ls: 1.0 }) + 26));
       const bh = 35;
-      scene.rect(wx - bw * 0.5, wy - bh * 0.5, bw, bh, {
-        rx: bh * 0.5,
-        fill: T.panel,
-        stroke: wCol,
-        sw: 1.35,
-        layer: "nodes",
-      });
-      scene.rect(wx - bw * 0.5 + 2.5, wy - bh * 0.5 + 2.5, bw - 5, bh - 5, {
-        rx: (bh - 5) * 0.5,
-        fill: "none",
-        stroke: wCol,
-        sw: 0.5,
-        opacity: 0.55,
-        layer: "nodes",
-      });
-      scene.text(well.label, wx, wy - 2.2, {
-        size: 9.4,
-        ls: 0.9,
-        fill: wCol,
-        anchor: "middle",
-        layer: "labels",
-      });
-      if (well.sublabel) {
-        scene.text(well.sublabel, wx, wy + 9.6, {
-          size: 9.0,
-          italic: true,
-          fill: T.muted,
+      const wAlpha = !isDynamic ? 1 : activeWellIds.has(well.id || idx) ? 1 : 0.24;
+      withAlpha(scene, wAlpha, () => {
+        scene.rect(wx - bw * 0.5, wy - bh * 0.5, bw, bh, {
+          rx: bh * 0.5,
+          fill: T.panel,
+          stroke: wCol,
+          sw: isDynamic && wAlpha >= 0.99 ? 1.8 : 1.35,
+          layer: "nodes",
+        });
+        scene.rect(wx - bw * 0.5 + 2.5, wy - bh * 0.5 + 2.5, bw - 5, bh - 5, {
+          rx: (bh - 5) * 0.5,
+          fill: "none",
+          stroke: wCol,
+          sw: 0.5,
+          opacity: 0.55,
+          layer: "nodes",
+        });
+        scene.text(well.label, wx, wy - 2.2, {
+          size: 9.4,
+          ls: 0.9,
+          fill: wCol,
           anchor: "middle",
           layer: "labels",
         });
-      }
+        if (well.sublabel) {
+          scene.text(well.sublabel, wx, wy + 9.6, {
+            size: 9.0,
+            italic: true,
+            fill: T.muted,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+      });
       scene.hit({
         id: "well_" + (well.id || idx),
         shape: "rect",
@@ -1151,11 +1620,14 @@
       const cAccent = resolveColor(centerSpec.color, T, "stroke", T.highlight);
       const medR = Math.min(rCore - 14, num(centerSpec.radius, 64));
       const medBg = T.ink ? "#ffffff" : T.dark ? colorMix(T.panel, cAccent, 0.16) : T.panel;
+      if (untieActive && !T.ink) {
+        scene.circle(cx, cy, medR + 10, { fill: cAccent, fillOp: 0.22, stroke: cAccent, sw: 1.5, dash: [4, 3], layer: "hud" });
+      }
       scene.circle(cx, cy, medR, {
         fill: medBg,
         fillOp: 0.95,
         stroke: cAccent,
-        sw: 1.65,
+        sw: untieActive ? 2.4 : 1.65,
         layer: "nodes",
       });
       scene.circle(cx, cy, medR - 4, {
@@ -1224,167 +1696,196 @@
         badges: centerSpec.badges || ["Core"],
         note: centerSpec.note || "",
         color: cAccent,
+        meta: { clickPatch: { mode: "untie" } },
       });
     }
 
     // =========================================================================
     // 5. CONCENTRIC TRACKS, SPANS, SEGMENTS, FOCAL ARCS & CESSATION MARKS
     // =========================================================================
+    const terminatedStates = [];
     tracks.forEach((tr, idx) => {
       const R = trackRadii[tr.id];
       const col = trackColor(tr, idx, T);
-
-      // Continuous spans (active / ghost / silent / dashed)
-      (tr.spans || []).forEach((sp) => {
-        const sa0 = tValToDeg(sp.t0, sp.startDeg);
-        const sa1 = tValToDeg(sp.t1, sp.endDeg);
-        if (sp.mode === "ghost") {
-          drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
-            stroke: col,
-            sw: 1.15,
-            dash: [2.5, 5],
-            opacity: 0.28,
-            layer: "nodes",
-          });
-        } else if (sp.mode === "silent") {
-          drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
-            stroke: col,
-            sw: 0.9,
-            dash: [1.5, 5.5],
-            opacity: 0.22,
-            layer: "nodes",
-          });
-        } else if (sp.mode === "dashed") {
-          drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
-            stroke: col,
-            sw: 2.1,
-            dash: [5, 3.2],
-            cap: "round",
-            opacity: 0.85,
-            layer: "nodes",
-          });
-        } else {
-          drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
-            stroke: col,
-            sw: 2.45,
-            cap: "round",
-            opacity: 0.9,
-            layer: "nodes",
-          });
-        }
-      });
-
-      // Discrete labeled track segments (ideal for 360-deg cycle worlds!)
-      (tr.segments || []).forEach((seg, sIdx) => {
-        const a0 = tValToDeg(seg.t0, seg.startDeg);
-        const a1 = tValToDeg(seg.t1, seg.endDeg);
-        const sCol = seg.color ? (T.ink ? col : T.stroke(seg.color)) : col;
-        const active = seg.active !== false;
-        const gap = Math.abs(a1 - a0) >= 359 ? 0 : 1.6;
-        const sa0 = a0 + gap;
-        const sa1 = a1 - gap;
-        if (sa1 > sa0) {
-          const bandFill = T.ink
-            ? active
-              ? "#ececec"
-              : "#f7f7f7"
-            : T.dark
-              ? colorMix(T.panel, sCol, active ? 0.28 : 0.12)
-              : colorMix(T.panel, sCol, active ? 0.18 : 0.08);
-          drawAnnulusOrWedge(scene, cx, cy, R - bandHalf + 2.2, R + bandHalf - 2.2, sa0, sa1, {
-            fill: bandFill,
-            fillOp: active ? 0.94 : 0.65,
-            stroke: sCol,
-            sw: active ? 1.15 : 0.65,
-            strokeOp: active ? 0.78 : 0.42,
-            layer: "bands",
-          });
-          // Crisp ring centerline accent stroke along outer edge of segment
-          drawArcOrCircle(scene, cx, cy, R + bandHalf - 2.6, sa0, sa1, {
-            stroke: sCol,
-            sw: active ? 2.2 : 1.1,
-            dash: seg.dashed ? [4, 3] : undefined,
-            opacity: active ? 0.92 : 0.5,
-            layer: "nodes",
-          });
-
-          const midA = (sa0 + sa1) * 0.5;
-          if (seg.label) {
-            const spanRad = Math.abs(deg2rad(sa1 - sa0));
-            const availLen = spanRad * R - 10;
-            if (availLen > 22) {
-              const fitted = fitText(seg.label, availLen, 9.0, 7.6, { ls: 0.45 });
-              scene.arcText(fitted.text, cx, cy, R, midA, {
-                size: fitted.size,
-                ls: 0.4,
-                fill: T.ink ? "#121212" : T.pen,
-                halo: bandFill,
-                haloW: 2.2,
-                layer: "labels",
-              });
-            }
-          }
-          const hp = polar(cx, cy, R, midA);
-          scene.hit({
-            id: "seg_" + (seg.id || tr.id + "_" + sIdx),
-            shape: "circle",
-            cx: hp[0],
-            cy: hp[1],
-            r: Math.max(10, bandHalf - 1),
-            title: seg.title || seg.label || tr.name,
-            subtitle: seg.subtitle || tr.name,
-            badges: seg.badges || [tr.shortLabel || tr.name],
-            note: seg.note || tr.note || "",
-            color: sCol,
-          });
-        }
-      });
-
-      // Active focalization emphasis arcs
-      (tr.focalArcs || []).forEach((fa) => {
-        const fa0 = tValToDeg(fa.t0, fa.startDeg);
-        const fa1 = tValToDeg(fa.t1, fa.endDeg);
-        drawArcOrCircle(scene, cx, cy, R, fa0, fa1, {
-          stroke: col,
-          sw: 5.4,
-          cap: "round",
-          opacity: T.dark ? 0.34 : 0.24,
-          layer: "nodes",
-        });
-        drawArcOrCircle(scene, cx, cy, R, fa0, fa1, {
-          stroke: col,
-          sw: 3.5,
-          cap: "round",
-          opacity: 0.96,
-          layer: "nodes",
-        });
-      });
-
-      // Cessation / rupture mark (pure vector bar + X)
-      if (tr.terminatesAt) {
-        const aTerm = toDeg(tr.terminatesAt);
-        const termCol = resolveColor(tr.terminatesAt.color, T, "stroke", col);
-        drawCessationMark(scene, cx, cy, R, aTerm, termCol, dialBg, "nodes");
-        const tp = polar(cx, cy, R, aTerm);
-        scene.hit({
-          id: "term_" + tr.id,
-          shape: "circle",
-          cx: tp[0],
-          cy: tp[1],
-          r: 11,
-          title: tr.terminatesAt.label || tr.name + " Terminus",
-          subtitle: tr.name,
-          badges: ["Cessation"],
-          note: tr.terminatesAt.note || "",
-          color: termCol,
-        });
+      const tAlpha = trackAlpha(tr.id);
+      const termT = tr.terminatesAt && Number.isFinite(tr.terminatesAt.t) ? tr.terminatesAt.t : null;
+      const isGhostTransition = Boolean(isDynamic && handT !== null && termT !== null && handT >= termT);
+      if (termT !== null && handT !== null) {
+        terminatedStates.push({ id: tr.id, name: tr.name, state: isGhostTransition ? "ghost" : "active", termT });
       }
+
+      withAlpha(scene, tAlpha, () => {
+        // Continuous spans (active / ghost / silent / dashed)
+        (tr.spans || []).forEach((sp) => {
+          const sa0 = tValToDeg(sp.t0, sp.startDeg);
+          const sa1 = tValToDeg(sp.t1, sp.endDeg);
+          if (sp.mode === "ghost") {
+            const ghostOp = !isDynamic || handT === null ? 0.28 : isGhostTransition ? 0.72 : 0.12;
+            const ghostSw = !isDynamic || handT === null ? 1.15 : isGhostTransition ? 2.1 : 0.9;
+            drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
+              stroke: col,
+              sw: ghostSw,
+              dash: [2.5, 5],
+              opacity: ghostOp,
+              layer: "nodes",
+            });
+          } else if (sp.mode === "silent") {
+            drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
+              stroke: col,
+              sw: 0.9,
+              dash: [1.5, 5.5],
+              opacity: 0.22,
+              layer: "nodes",
+            });
+          } else if (sp.mode === "dashed") {
+            drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
+              stroke: col,
+              sw: 2.1,
+              dash: [5, 3.2],
+              cap: "round",
+              opacity: 0.85,
+              layer: "nodes",
+            });
+          } else {
+            const actOp = isGhostTransition ? 0.36 : 0.9;
+            drawArcOrCircle(scene, cx, cy, R, sa0, sa1, {
+              stroke: col,
+              sw: 2.45,
+              cap: "round",
+              opacity: actOp,
+              layer: "nodes",
+            });
+          }
+        });
+
+        // Discrete labeled track segments (ideal for 360-deg cycle worlds!)
+        (tr.segments || []).forEach((seg, sIdx) => {
+          const a0 = tValToDeg(seg.t0, seg.startDeg);
+          const a1 = tValToDeg(seg.t1, seg.endDeg);
+          const sCol = seg.color ? (T.ink ? col : T.stroke(seg.color)) : col;
+          const active = seg.active !== false;
+          const gap = Math.abs(a1 - a0) >= 359 ? 0 : 1.6;
+          const sa0 = a0 + gap;
+          const sa1 = a1 - gap;
+          if (sa1 > sa0) {
+            const segInHand = isDynamic && handDeg !== null && isDegInRange(handDeg, a0, a1);
+            const segInComp = isDynamic && hasTriquetraLocks && companionDegs.some((cd) => isDegInRange(cd, a0, a1));
+            const segAlpha = isDynamic && handDeg !== null && !untieActive ? (segInHand ? 1 : segInComp ? 0.74 : 0.32) : 1;
+            const bandFill = T.ink
+              ? active
+                ? "#ececec"
+                : "#f7f7f7"
+              : T.dark
+                ? colorMix(T.panel, sCol, active ? 0.28 : 0.12)
+                : colorMix(T.panel, sCol, active ? 0.18 : 0.08);
+            const midA = (sa0 + sa1) * 0.5;
+            withAlpha(scene, segAlpha, () => {
+              drawAnnulusOrWedge(scene, cx, cy, R - bandHalf + 2.2, R + bandHalf - 2.2, sa0, sa1, {
+                fill: bandFill,
+                fillOp: active ? 0.94 : 0.65,
+                stroke: segInHand ? (T.ink ? T.pen : T.highlight) : sCol,
+                sw: segInHand ? 1.85 : active ? 1.15 : 0.65,
+                strokeOp: segInHand ? 1 : active ? 0.78 : 0.42,
+                layer: "bands",
+              });
+              drawArcOrCircle(scene, cx, cy, R + bandHalf - 2.6, sa0, sa1, {
+                stroke: sCol,
+                sw: active ? 2.2 : 1.1,
+                dash: seg.dashed ? [4, 3] : undefined,
+                opacity: active ? 0.92 : 0.5,
+                layer: "nodes",
+              });
+
+              if (seg.label) {
+                const spanRad = Math.abs(deg2rad(sa1 - sa0));
+                const availLen = spanRad * R - 10;
+                if (availLen > 22) {
+                  const fitted = fitText(seg.label, availLen, 9.0, 7.6, { ls: 0.45 });
+                  scene.arcText(fitted.text, cx, cy, R, midA, {
+                    size: fitted.size,
+                    ls: 0.4,
+                    fill: T.ink ? "#121212" : T.pen,
+                    halo: bandFill,
+                    haloW: 2.2,
+                    layer: "labels",
+                  });
+                }
+              }
+            });
+            const hp = polar(cx, cy, R, midA);
+            scene.hit({
+              id: "seg_" + (seg.id || tr.id + "_" + sIdx),
+              shape: "circle",
+              cx: hp[0],
+              cy: hp[1],
+              r: Math.max(10, bandHalf - 1),
+              title: seg.title || seg.label || tr.name,
+              subtitle: seg.subtitle || tr.name,
+              badges: seg.badges || [tr.shortLabel || tr.name],
+              note: seg.note || tr.note || "",
+              color: sCol,
+              meta: { clickPatch: { step: r1(midA) } },
+            });
+          }
+        });
+
+        // Active focalization emphasis arcs
+        (tr.focalArcs || []).forEach((fa) => {
+          const fa0 = tValToDeg(fa.t0, fa.startDeg);
+          const fa1 = tValToDeg(fa.t1, fa.endDeg);
+          const faAlpha = isGhostTransition ? 0.35 : 1;
+          withAlpha(scene, faAlpha, () => {
+            drawArcOrCircle(scene, cx, cy, R, fa0, fa1, {
+              stroke: col,
+              sw: 5.4,
+              cap: "round",
+              opacity: T.dark ? 0.34 : 0.24,
+              layer: "nodes",
+            });
+            drawArcOrCircle(scene, cx, cy, R, fa0, fa1, {
+              stroke: col,
+              sw: 3.5,
+              cap: "round",
+              opacity: 0.96,
+              layer: "nodes",
+            });
+          });
+        });
+
+        // Cessation / rupture mark (pure vector bar + X)
+        if (tr.terminatesAt) {
+          const aTerm = toDeg(tr.terminatesAt);
+          const termCol = resolveColor(tr.terminatesAt.color, T, "stroke", col);
+          const termAlpha = !isDynamic || handT === null ? 1 : isGhostTransition ? 1 : 0.34;
+          withAlpha(scene, termAlpha, () => {
+            drawCessationMark(scene, cx, cy, R, aTerm, termCol, dialBg, "nodes");
+          });
+          const tp = polar(cx, cy, R, aTerm);
+          if (isGhostTransition) {
+            scene.circle(tp[0], tp[1], 11.5, { fill: "none", stroke: termCol, sw: 1.7, dash: [3, 2], layer: "hud" });
+          }
+          scene.hit({
+            id: "term_" + tr.id,
+            shape: "circle",
+            cx: tp[0],
+            cy: tp[1],
+            r: 11,
+            title: tr.terminatesAt.label || tr.name + " Terminus",
+            subtitle: tr.name,
+            badges: ["Cessation"],
+            note: tr.terminatesAt.note || "",
+            color: termCol,
+            meta: termT !== null ? { clickPatch: { step: termT } } : null,
+          });
+        }
+      });
     });
 
     // =========================================================================
     // 6. RADIAL CROSS-TRACK BRIDGES (FOCALIZATION CATALYSTS / QUANTUM SPLITS)
     // =========================================================================
     const bridges = Array.isArray(spec.bridges) ? spec.bridges : [];
+    const activeBridges = [];
     bridges.forEach((br, idx) => {
       const aFrom = tValToDeg(br.tFrom !== undefined ? br.tFrom : br.t, br.fromDeg ?? br.deg);
       const aTo = tValToDeg(br.tTo !== undefined ? br.tTo : br.t, br.toDeg ?? br.deg);
@@ -1395,6 +1896,12 @@
       const pTo = polar(cx, cy, rTo, aTo);
       const bCol = resolveColor(br.color, T, "stroke", T.accent2);
 
+      const brTrackOk = trackSet.size === 0 || trackSet.has(br.fromTrack) || trackSet.has(br.toTrack);
+      const brNear = handDeg === null || isNearHand((aFrom + aTo) * 0.5) || isNearCompanion((aFrom + aTo) * 0.5);
+      const brActive = !isDynamic || (!untieActive && brTrackOk && brNear);
+      const brAlpha = !isDynamic ? 1 : brActive ? (trackSet.size > 0 && !(trackSet.has(br.fromTrack) && trackSet.has(br.toTrack)) ? 0.88 : 1) : 0.16;
+      if (isDynamic && brActive) activeBridges.push(br);
+
       const dx = pTo[0] - pFrom[0];
       const dy = pTo[1] - pFrom[1];
       const dist = Math.hypot(dx, dy) || 1;
@@ -1402,40 +1909,48 @@
       const tipX = pTo[0] - (dx / dist) * 6.0;
       const tipY = pTo[1] - (dy / dist) * 6.0;
 
-      scene.line(pFrom[0], pFrom[1], tipX, tipY, {
-        stroke: dialBg,
-        sw: 5.0,
-        cap: "round",
-        opacity: 0.92,
-        layer: "links",
+      withAlpha(scene, brAlpha, () => {
+        scene.line(pFrom[0], pFrom[1], tipX, tipY, {
+          stroke: dialBg,
+          sw: 5.0,
+          cap: "round",
+          opacity: 0.92,
+          layer: "links",
+        });
+        scene.line(pFrom[0], pFrom[1], tipX, tipY, {
+          stroke: bCol,
+          sw: 2.4 + (isDynamic && brActive && handDeg !== null ? 0.85 : 0),
+          dash: br.dashed ? [3.5, 2.5] : undefined,
+          cap: "round",
+          layer: "links",
+        });
+        scene.arrow(tipX, tipY, ang, { len: 7.8, halfW: 3.5, fill: bCol, layer: "links" });
+        if (br.bidirectional) {
+          const sTipX = pFrom[0] + (dx / dist) * 6.0;
+          const sTipY = pFrom[1] + (dy / dist) * 6.0;
+          scene.arrow(sTipX, sTipY, ang + Math.PI, { len: 7.2, halfW: 3.2, fill: bCol, layer: "links" });
+        }
       });
-      scene.line(pFrom[0], pFrom[1], tipX, tipY, {
-        stroke: bCol,
-        sw: 2.4,
-        dash: br.dashed ? [3.5, 2.5] : undefined,
-        cap: "round",
-        layer: "links",
-      });
-      scene.arrow(tipX, tipY, ang, { len: 7.8, halfW: 3.5, fill: bCol, layer: "links" });
-      if (br.bidirectional) {
-        const sTipX = pFrom[0] + (dx / dist) * 6.0;
-        const sTipY = pFrom[1] + (dy / dist) * 6.0;
-        scene.arrow(sTipX, sTipY, ang + Math.PI, { len: 7.2, halfW: 3.2, fill: bCol, layer: "links" });
-      }
 
       if (br.num !== undefined) {
         const aBadge = (aFrom + aTo) * 0.5 + num(br.badgeAngleOffset, 0);
         const defaultR = (rFrom + rTo) * 0.5;
         const bR = num(br.badgeRadius, defaultR);
         const bPt = polar(cx, cy, bR, aBadge);
-        if (br.badgeAngleOffset) {
-          scene.line(pTo[0], pTo[1], bPt[0], bPt[1], { stroke: bCol, sw: 1.3, opacity: 0.85, layer: "links" });
-        } else if (br.badgeStemTo && Number.isFinite(trackRadii[br.badgeStemTo])) {
-          const stemPt = polar(cx, cy, trackRadii[br.badgeStemTo], aBadge);
-          scene.line(stemPt[0], stemPt[1], bPt[0], bPt[1], { stroke: bCol, sw: 1.45, opacity: 0.88, layer: "links" });
+        withAlpha(scene, brAlpha, () => {
+          if (br.badgeAngleOffset) {
+            scene.line(pTo[0], pTo[1], bPt[0], bPt[1], { stroke: bCol, sw: 1.3, opacity: 0.85, layer: "links" });
+          } else if (br.badgeStemTo && Number.isFinite(trackRadii[br.badgeStemTo])) {
+            const stemPt = polar(cx, cy, trackRadii[br.badgeStemTo], aBadge);
+            scene.line(stemPt[0], stemPt[1], bPt[0], bPt[1], { stroke: bCol, sw: 1.45, opacity: 0.88, layer: "links" });
+          }
+          const badgeText = contrastText(bCol, T);
+          drawNumberMedallion(scene, bPt[0], bPt[1], br.num, 7.6, bCol, badgeText, dialBg, "nodes");
+        });
+        if (isDynamic && brActive && handDeg !== null) {
+          scene.circle(bPt[0], bPt[1], 11, { fill: "none", stroke: T.ink ? T.pen : T.highlight, sw: 1.5, layer: "hud" });
         }
-        const badgeText = contrastText(bCol, T);
-        drawNumberMedallion(scene, bPt[0], bPt[1], br.num, 7.6, bCol, badgeText, dialBg, "nodes");
+        const clickVal = hasTimeDomain && Number.isFinite(br.t) ? br.t : r1((aFrom + aTo) * 0.5);
         scene.hit({
           id: "bridge_" + (br.id || idx),
           shape: "circle",
@@ -1447,6 +1962,7 @@
           badges: [br.timeLabel || "Catalyst"].filter(Boolean),
           note: (br.handoff ? br.handoff + " — " : "") + (br.detail || ""),
           color: bCol,
+          meta: { clickPatch: { step: clickVal }, priority: brActive ? "active" : "dim" },
         });
       }
     });
@@ -1455,6 +1971,7 @@
     // 7. DISCRETE TRACK EVENT NODES
     // =========================================================================
     const nodes = Array.isArray(spec.nodes) ? spec.nodes : [];
+    const activeNodes = [];
     nodes.forEach((nd, idx) => {
       if (nd.kind === "termination") return;
       const tr = trackMap[nd.track];
@@ -1463,34 +1980,49 @@
       const R = nd.ringEdge === "inner" ? baseR - bandHalf + 1.2 : nd.ringEdge === "outer" ? baseR + bandHalf - 1.2 : baseR;
       const trIdx = trackIdxMap[nd.track] || 0;
       const col = nd.color ? (T.ink ? trackColor(tr, trIdx, T) : T.stroke(nd.color)) : trackColor(tr, trIdx, T);
-      const pt = polar(cx, cy, R, toDeg(nd));
+      const ndDeg = toDeg(nd);
+      const pt = polar(cx, cy, R, ndDeg);
 
-      if (nd.kind === "catalyst") {
-        const catCol = resolveColor(nd.ringColor, T, "stroke", T.accent2);
-        scene.circle(pt[0], pt[1], 4.2, { fill: dialBg, stroke: catCol, sw: 1.8, layer: "nodes" });
-        scene.circle(pt[0], pt[1], 1.65, { fill: col, layer: "nodes" });
-      } else if (nd.kind === "paradox") {
-        const s = 5.2;
-        scene.path(
-          `M${r2(pt[0])} ${r2(pt[1] - s)} L${r2(pt[0] + s)} ${r2(pt[1])} L${r2(pt[0])} ${r2(pt[1] + s)} L${r2(pt[0] - s)} ${r2(pt[1])} Z`,
-          { fill: dialBg, stroke: col, sw: 1.65, layer: "nodes" },
-        );
-        scene.circle(pt[0], pt[1], 1.8, { fill: col, layer: "nodes" });
-      } else if (nd.kind === "split") {
-        const spCol = resolveColor(nd.ringColor, T, "stroke", T.highlight);
-        scene.circle(pt[0], pt[1], 6.4, { fill: dialBg, stroke: spCol, sw: 1.6, layer: "nodes" });
-        scene.circle(pt[0] - 2.0, pt[1], 1.8, { fill: col, layer: "nodes" });
-        scene.circle(pt[0] + 2.0, pt[1], 1.8, { fill: spCol, layer: "nodes" });
-      } else if (nd.kind === "major") {
-        scene.circle(pt[0], pt[1], 4.3, { fill: col, stroke: dialBg, sw: 1.35, layer: "nodes" });
-        if (nd.innerPip || tr.innerPip) {
-          scene.circle(pt[0], pt[1], 1.55, { fill: T.highlight, layer: "nodes" });
+      const trA = trackAlpha(nd.track);
+      const near = isNearHand(ndDeg);
+      const comp = isNearCompanion(ndDeg);
+      const ndActive = !isDynamic || (trA > 0.5 && (handDeg === null || near));
+      const ndAlpha = !isDynamic ? 1 : untieActive ? trA : trA < 0.5 ? 0.12 : handDeg === null ? 1 : near ? 1 : comp ? 0.78 : 0.26;
+      if (isDynamic && ndActive && (handDeg !== null || trackSet.size > 0)) activeNodes.push(nd);
+
+      withAlpha(scene, ndAlpha, () => {
+        if (nd.kind === "catalyst") {
+          const catCol = resolveColor(nd.ringColor, T, "stroke", T.accent2);
+          scene.circle(pt[0], pt[1], 4.2, { fill: dialBg, stroke: catCol, sw: 1.8, layer: "nodes" });
+          scene.circle(pt[0], pt[1], 1.65, { fill: col, layer: "nodes" });
+        } else if (nd.kind === "paradox") {
+          const s = 5.2;
+          scene.path(
+            `M${r2(pt[0])} ${r2(pt[1] - s)} L${r2(pt[0] + s)} ${r2(pt[1])} L${r2(pt[0])} ${r2(pt[1] + s)} L${r2(pt[0] - s)} ${r2(pt[1])} Z`,
+            { fill: dialBg, stroke: col, sw: 1.65, layer: "nodes" },
+          );
+          scene.circle(pt[0], pt[1], 1.8, { fill: col, layer: "nodes" });
+        } else if (nd.kind === "split") {
+          const spCol = resolveColor(nd.ringColor, T, "stroke", T.highlight);
+          scene.circle(pt[0], pt[1], 6.4, { fill: dialBg, stroke: spCol, sw: 1.6, layer: "nodes" });
+          scene.circle(pt[0] - 2.0, pt[1], 1.8, { fill: col, layer: "nodes" });
+          scene.circle(pt[0] + 2.0, pt[1], 1.8, { fill: spCol, layer: "nodes" });
+        } else if (nd.kind === "major") {
+          scene.circle(pt[0], pt[1], 4.3, { fill: col, stroke: dialBg, sw: 1.35, layer: "nodes" });
+          if (nd.innerPip || tr.innerPip) {
+            scene.circle(pt[0], pt[1], 1.55, { fill: T.highlight, layer: "nodes" });
+          }
+        } else {
+          scene.circle(pt[0], pt[1], 3.0, { fill: dialBg, stroke: col, sw: 1.3, layer: "nodes" });
         }
-      } else {
-        scene.circle(pt[0], pt[1], 3.0, { fill: dialBg, stroke: col, sw: 1.3, layer: "nodes" });
+      });
+
+      if (isDynamic && near && trA > 0.5 && !untieActive) {
+        scene.circle(pt[0], pt[1], 8.2, { fill: "none", stroke: T.ink ? T.pen : T.highlight, sw: 1.45, layer: "hud" });
       }
 
       if (nd.label) {
+        const clickVal = hasTimeDomain && Number.isFinite(nd.t) ? nd.t : r1(ndDeg);
         scene.hit({
           id: "node_" + (nd.id || idx),
           shape: "circle",
@@ -1502,33 +2034,36 @@
           badges: nd.badges || [nd.kind || "event"],
           note: nd.note || "",
           color: col,
+          meta: { clickPatch: { step: clickVal }, priority: ndActive ? "active" : "dim" },
         });
       }
     });
 
     // Deferred Chord Pill Labels (rendered cleanly above tracks & nodes)
-    deferredChordLabels.forEach(({ ch, idx, lx, ly, col }) => {
+    deferredChordLabels.forEach(({ ch, idx, lx, ly, col, chAlpha }) => {
       const f = fitText(ch.label, num(ch.maxLabelW, 118), 8.2, 7.2, { ls: 0.2 });
       const bg = T.ink ? "#ffffff" : T.dark ? colorMix(T.panel, col, 0.24) : T.panel;
       const pillW = Math.max(24, estWidth(f.text, f.size, { ls: 0.2 }) * 1.12 + 12);
       const pillH = 14.2;
       const bx = lx - pillW * 0.5;
       const by = ly - pillH * 0.5;
-      scene.rect(bx, by, pillW, pillH, {
-        rx: pillH * 0.5,
-        fill: bg,
-        fillOp: 0.96,
-        stroke: col,
-        sw: 0.9,
-        layer: "labels",
-      });
-      scene.text(f.text, lx, ly + 0.35, {
-        size: f.size,
-        ls: 0.2,
-        fill: T.ink ? "#121212" : T.pen,
-        anchor: "middle",
-        baseline: "middle",
-        layer: "labels",
+      withAlpha(scene, chAlpha ?? 1, () => {
+        scene.rect(bx, by, pillW, pillH, {
+          rx: pillH * 0.5,
+          fill: bg,
+          fillOp: 0.96,
+          stroke: col,
+          sw: 0.9,
+          layer: "labels",
+        });
+        scene.text(f.text, lx, ly + 0.35, {
+          size: f.size,
+          ls: 0.2,
+          fill: T.ink ? "#121212" : T.pen,
+          anchor: "middle",
+          baseline: "middle",
+          layer: "labels",
+        });
       });
       scene.hit({
         id: "chord_" + (ch.id || idx),
@@ -1600,23 +2135,26 @@
         const fitted = fitText(labelStr, num(tr.keyholeMaxW, 128), 8.6, 7.5, { ls: 0.45 });
         const pillW = Math.max(70, estWidth(fitted.text, fitted.size, { ls: 0.45 }) * 1.12 + 28);
         const pillH = 15.8;
-        scene.rect(cx - pillW * 0.5, ly - pillH * 0.5, pillW, pillH, {
-          rx: pillH * 0.5,
-          fill: T.panel,
-          stroke: col,
-          sw: 0.9,
-          opacity: 0.97,
-          layer: "nodes",
-        });
-        scene.circle(cx - pillW * 0.5 + 6, ly, 2.0, { fill: col, layer: "nodes" });
-        scene.circle(cx + pillW * 0.5 - 6, ly, 2.0, { fill: col, layer: "nodes" });
-        scene.text(fitted.text, cx, ly + 0.3, {
-          size: fitted.size,
-          ls: 0.45,
-          fill: T.ink ? "#121212" : col,
-          anchor: "middle",
-          baseline: "middle",
-          layer: "labels",
+        const tA = trackAlpha(tr.id);
+        withAlpha(scene, tA, () => {
+          scene.rect(cx - pillW * 0.5, ly - pillH * 0.5, pillW, pillH, {
+            rx: pillH * 0.5,
+            fill: T.panel,
+            stroke: col,
+            sw: isDynamic && trackSet.has(tr.id) ? 1.65 : 0.9,
+            opacity: 0.97,
+            layer: "nodes",
+          });
+          scene.circle(cx - pillW * 0.5 + 6, ly, 2.0, { fill: col, layer: "nodes" });
+          scene.circle(cx + pillW * 0.5 - 6, ly, 2.0, { fill: col, layer: "nodes" });
+          scene.text(fitted.text, cx, ly + 0.3, {
+            size: fitted.size,
+            ls: 0.45,
+            fill: T.ink ? "#121212" : col,
+            anchor: "middle",
+            baseline: "middle",
+            layer: "labels",
+          });
         });
         scene.hit({
           id: "track_" + tr.id,
@@ -1631,6 +2169,7 @@
           badges: ["Ring " + (idx + 1)],
           note: tr.note || "",
           color: col,
+          meta: { clickPatch: { lens: tr.id }, priority: tA > 0.5 ? "active" : "dim" },
         });
       });
     }
@@ -1645,207 +2184,209 @@
       const col = resolveColor(co.color, T, "stroke", T.trim);
       const side = co.side || "right";
       let hitBox = null;
+      const near = isNearHand(a);
+      const comp = isNearCompanion(a);
+      const coAlpha = isDynamic && untieActive ? 0.22 : isDynamic && handDeg !== null ? (near ? 1 : comp ? 0.78 : 0.28) : 1;
 
-      if (side === "right") {
-        const pOut = polar(cx, cy, rBezelOut + 11, a);
-        const anchorX = Math.max(num(co.xMin, cx + 150), pOut[0] + 12);
-        const elbowX = anchorX - 8;
-        const yH = num(co.yHint, pOut[1]);
-        const availW = Math.max(80, divX - 8 - anchorX);
-        scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(elbowX)} ${r2(yH)} L${r2(anchorX - 3)} ${r2(yH)}`, {
-          fill: "none",
-          stroke: col,
-          sw: 0.9,
-          opacity: 0.82,
-          layer: "annotations",
-        });
-        scene.circle(pBezel[0], pBezel[1], 2.2, { fill: col, layer: "annotations" });
-        const headX = co.badgeNum !== undefined ? anchorX + 14 : anchorX;
-        if (co.badgeNum !== undefined) {
-          drawNumberMedallion(scene, anchorX + 5.5, yH - 4.2, co.badgeNum, 5.8, col, contrastText(col, T), null, "annotations");
-        }
-        const headAvail = Math.max(60, divX - 8 - headX);
-        const timeStr = co.time ? co.time + " · " : "";
-        const timeW = timeStr ? estWidth(timeStr, 9.6, {}) * 1.09 + 2 : 0;
-        const titleFit = fitText(co.title || "", Math.max(40, (headAvail - timeW) * 0.94), 9.6, 8.2, {});
-        if (timeStr) {
-          scene.text(timeStr, headX, yH - 1.2, { size: 9.6, fill: col, anchor: "start", layer: "annotations" });
-        }
-        scene.text(titleFit.text, headX + timeW, yH - 1.2, { size: titleFit.size, fill: T.pen, anchor: "start", layer: "annotations" });
-        if (co.sub) {
-          const subFit = fitText(co.sub, availW * 0.94, 9.0, 8.0, { italic: true });
-          scene.text(subFit.text, anchorX, yH + 10.6, { size: subFit.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
-        }
-        hitBox = { x: anchorX - 2, y: yH - 12, w: Math.min(availW, 195), h: 26 };
-      } else if (side === "left") {
-        const pOut = polar(cx, cy, rBezelOut + 11, a);
-        const anchorX = Math.min(num(co.xMax, cx - 150), pOut[0] - 12);
-        const elbowX = anchorX + 8;
-        const yH = num(co.yHint, pOut[1]);
-        const availW = Math.max(80, anchorX - (frame.leftX + 4));
-        scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(elbowX)} ${r2(yH)} L${r2(anchorX + 3)} ${r2(yH)}`, {
-          fill: "none",
-          stroke: col,
-          sw: 0.9,
-          opacity: 0.82,
-          layer: "annotations",
-        });
-        scene.circle(pBezel[0], pBezel[1], 2.2, { fill: col, layer: "annotations" });
-        const fullHead = (co.time ? co.time + " · " : "") + (co.title || "");
-        const hFit = fitText(fullHead, availW * 0.92, 9.6, 8.2, {});
-        const titleW = estWidth(co.title || "", hFit.size, {}) * 1.11 + 3;
-        if (co.time && estWidth(fullHead, hFit.size, {}) * 1.11 <= availW) {
-          scene.text(co.title || "", anchorX, yH - 1.2, { size: hFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
-          scene.text(co.time + " · ", anchorX - titleW, yH - 1.2, { size: hFit.size, fill: col, anchor: "end", layer: "annotations" });
-        } else {
-          scene.text(hFit.text, anchorX, yH - 1.2, { size: hFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
-        }
-        if (co.sub) {
-          const subFit = fitText(co.sub, availW * 0.94, 9.0, 8.0, { italic: true });
-          scene.text(subFit.text, anchorX, yH + 10.6, { size: subFit.size, italic: true, fill: T.muted, anchor: "end", layer: "annotations" });
-        }
-        hitBox = { x: Math.max(frame.leftX + 2, anchorX - Math.min(availW, 195)), y: yH - 12, w: Math.min(availW, 195), h: 26 };
-      } else if (side === "left-compact") {
-        const pOut = polar(cx, cy, rBezelOut + 9, a);
-        const anchorX = Math.min(num(co.xMax, 152), pOut[0] - 8);
-        const yH = num(co.yHint, pOut[1]);
-        const availW = Math.max(70, anchorX - (frame.leftX + 4));
-        scene.line(pBezel[0], pBezel[1], anchorX + 3, yH, {
-          stroke: col,
-          sw: 1.0,
-          opacity: 0.88,
-          layer: "annotations",
-        });
-        scene.circle(pBezel[0], pBezel[1], 2.4, { fill: col, layer: "annotations" });
-        if (co.badgeNum !== undefined) {
-          drawNumberMedallion(scene, anchorX - 6, yH - 12.5, co.badgeNum, 5.6, col, contrastText(col, T), null, "annotations");
-        }
-        const timeX = co.badgeNum !== undefined ? anchorX - 15 : anchorX;
-        const tFit = fitText(co.time || "", availW - 14, 9.0, 8.0, { ls: 0.3 });
-        scene.text(tFit.text, timeX, yH - 9.2, { size: tFit.size, ls: 0.3, fill: col, anchor: "end", layer: "annotations" });
-        const tiFit = fitText(co.title || "", availW, 10.0, 8.4, {});
-        scene.text(tiFit.text, anchorX, yH + 3.2, { size: tiFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
-        if (co.sub) {
-          const sFit = fitText(co.sub, availW, 9.0, 8.0, { italic: true });
-          scene.text(sFit.text, anchorX, yH + 15.2, { size: sFit.size, italic: true, fill: T.muted, anchor: "end", layer: "annotations" });
-        }
-        hitBox = { x: frame.leftX + 4, y: yH - 20, w: availW, h: 40 };
-      } else if (side === "bottom-right" || side === "bottom-left") {
-        const isRight = side === "bottom-right";
-        const boxW = num(co.cardW, 224);
-        const boxH = 31;
-        const ly = num(co.yHint, cy + rBezelOut + 58);
-        const bx = isRight ? cx + num(co.dx, 32) : cx - num(co.dx, 28) - boxW;
-        const by = ly - 14;
-        const pOut = polar(cx, cy, rBezelOut + 15, a);
-        const connX = isRight ? bx : bx + boxW;
-        scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(connX + (isRight ? -8 : 8))} ${r2(ly)} L${r2(connX)} ${r2(ly)}`, {
-          fill: "none",
-          stroke: col,
-          sw: 1.1,
-          opacity: 0.88,
-          layer: "annotations",
-        });
-        scene.circle(pBezel[0], pBezel[1], 2.5, { fill: col, layer: "annotations" });
-        scene.rect(bx, by, boxW, boxH, {
-          rx: 3,
-          fill: T.panel,
-          fillOp: 0.95,
-          stroke: col,
-          sw: 0.95,
-          layer: "annotations",
-        });
-        const textX = isRight ? bx + 8 : bx + boxW - 8;
-        const anchor = isRight ? "start" : "end";
-        const innerW = boxW - 16 - (co.badgeNum !== undefined ? 15 : 0);
-        if (co.badgeNum !== undefined) {
-          const mx = isRight ? bx + boxW - 12 : bx + 12;
-          drawNumberMedallion(scene, mx, ly + 1.5, co.badgeNum, 6.2, col, contrastText(col, T), null, "annotations");
-        }
-        const head = (co.time ? co.time + " · " : "") + (co.title || "");
-        const hFit = fitText(head, innerW, 9.8, 8.2, {});
-        scene.text(hFit.text, textX, ly - 1.2, { size: hFit.size, fill: T.pen, anchor, layer: "annotations" });
-        if (co.sub) {
-          const sFit = fitText(co.sub, innerW, 9.0, 8.0, { italic: true });
-          scene.text(sFit.text, textX, ly + 11.0, { size: sFit.size, italic: true, fill: T.muted, anchor, layer: "annotations" });
-        }
-        hitBox = { x: bx, y: by, w: boxW, h: boxH };
-      } else if (side === "epoch-card") {
-        // Framed archival epoch callout card positioned cleanly around a closed 360-deg dial!
-        const cardW = num(co.cardW, 184);
-        const subLines = wrapText(co.sub || "", (cardW - 20) * 0.92, 9.0, { italic: true, maxLines: 2 });
-        const cardH = 30 + subLines.length * 11.2;
-        const cxCard = clamp(num(co.x, cx), frame.leftX + cardW * 0.5 + 2, divX - cardW * 0.5 - 6);
-        const cyCard = clamp(num(co.y, cy), frame.topY + cardH * 0.5 + 2, frame.bottomY - cardH * 0.5 - 16);
-        const bx = cxCard - cardW * 0.5;
-        const by = cyCard - cardH * 0.5;
-
-        // Crisp radial connector from bezel to nearest card edge
-        const connX = clamp(pBezel[0], bx + 8, bx + cardW - 8);
-        const connY = clamp(pBezel[1], by + 6, by + cardH - 6);
-        scene.line(pBezel[0], pBezel[1], connX, connY, {
-          stroke: col,
-          sw: 1.15,
-          opacity: 0.85,
-          layer: "annotations",
-        });
-        scene.circle(pBezel[0], pBezel[1], 2.8, { fill: col, stroke: dialBg, sw: 0.8, layer: "annotations" });
-
-        // Card container with colored left accent stripe
-        scene.rect(bx, by, cardW, cardH, {
-          rx: 3.5,
-          fill: T.panel,
-          fillOp: 0.96,
-          stroke: col,
-          sw: 1.0,
-          layer: "annotations",
-        });
-        scene.rect(bx, by, 3.5, cardH, {
-          rx: 1.5,
-          fill: col,
-          layer: "annotations",
-        });
-
-        // Epoch year badge + title
-        const badgeText = co.time || "";
-        let titleX = bx + 10;
-        if (badgeText) {
-          const bw = Math.max(36, estWidth(badgeText, 9.2, { ls: 0.4 }) + 10);
-          scene.rect(bx + 9, by + 5.5, bw, 15.5, {
+      withAlpha(scene, coAlpha, () => {
+        if (side === "right") {
+          const pOut = polar(cx, cy, rBezelOut + 11, a);
+          const anchorX = Math.max(num(co.xMin, cx + 150), pOut[0] + 12);
+          const elbowX = anchorX - 8;
+          const yH = num(co.yHint, pOut[1]);
+          const availW = Math.max(80, divX - 8 - anchorX);
+          scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(elbowX)} ${r2(yH)} L${r2(anchorX - 3)} ${r2(yH)}`, {
+            fill: "none",
+            stroke: col,
+            sw: 0.9,
+            opacity: 0.82,
+            layer: "annotations",
+          });
+          scene.circle(pBezel[0], pBezel[1], 2.2, { fill: col, layer: "annotations" });
+          const headX = co.badgeNum !== undefined ? anchorX + 14 : anchorX;
+          if (co.badgeNum !== undefined) {
+            drawNumberMedallion(scene, anchorX + 5.5, yH - 4.2, co.badgeNum, 5.8, col, contrastText(col, T), null, "annotations");
+          }
+          const headAvail = Math.max(60, divX - 8 - headX);
+          const timeStr = co.time ? co.time + " · " : "";
+          const timeW = timeStr ? estWidth(timeStr, 9.6, {}) * 1.09 + 2 : 0;
+          const titleFit = fitText(co.title || "", Math.max(40, (headAvail - timeW) * 0.94), 9.6, 8.2, {});
+          if (timeStr) {
+            scene.text(timeStr, headX, yH - 1.2, { size: 9.6, fill: col, anchor: "start", layer: "annotations" });
+          }
+          scene.text(titleFit.text, headX + timeW, yH - 1.2, { size: titleFit.size, fill: T.pen, anchor: "start", layer: "annotations" });
+          if (co.sub) {
+            const subFit = fitText(co.sub, availW * 0.94, 9.0, 8.0, { italic: true });
+            scene.text(subFit.text, anchorX, yH + 10.6, { size: subFit.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
+          }
+          hitBox = { x: anchorX - 2, y: yH - 12, w: Math.min(availW, 195), h: 26 };
+        } else if (side === "left") {
+          const pOut = polar(cx, cy, rBezelOut + 11, a);
+          const anchorX = Math.min(num(co.xMax, cx - 150), pOut[0] - 12);
+          const elbowX = anchorX + 8;
+          const yH = num(co.yHint, pOut[1]);
+          const availW = Math.max(80, anchorX - (frame.leftX + 4));
+          scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(elbowX)} ${r2(yH)} L${r2(anchorX + 3)} ${r2(yH)}`, {
+            fill: "none",
+            stroke: col,
+            sw: 0.9,
+            opacity: 0.82,
+            layer: "annotations",
+          });
+          scene.circle(pBezel[0], pBezel[1], 2.2, { fill: col, layer: "annotations" });
+          const fullHead = (co.time ? co.time + " · " : "") + (co.title || "");
+          const hFit = fitText(fullHead, availW * 0.92, 9.6, 8.2, {});
+          const titleW = estWidth(co.title || "", hFit.size, {}) * 1.11 + 3;
+          if (co.time && estWidth(fullHead, hFit.size, {}) * 1.11 <= availW) {
+            scene.text(co.title || "", anchorX, yH - 1.2, { size: hFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
+            scene.text(co.time + " · ", anchorX - titleW, yH - 1.2, { size: hFit.size, fill: col, anchor: "end", layer: "annotations" });
+          } else {
+            scene.text(hFit.text, anchorX, yH - 1.2, { size: hFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
+          }
+          if (co.sub) {
+            const subFit = fitText(co.sub, availW * 0.94, 9.0, 8.0, { italic: true });
+            scene.text(subFit.text, anchorX, yH + 10.6, { size: subFit.size, italic: true, fill: T.muted, anchor: "end", layer: "annotations" });
+          }
+          hitBox = { x: Math.max(frame.leftX + 2, anchorX - Math.min(availW, 195)), y: yH - 12, w: Math.min(availW, 195), h: 26 };
+        } else if (side === "left-compact") {
+          const pOut = polar(cx, cy, rBezelOut + 9, a);
+          const anchorX = Math.min(num(co.xMax, 152), pOut[0] - 8);
+          const yH = num(co.yHint, pOut[1]);
+          const availW = Math.max(70, anchorX - (frame.leftX + 4));
+          scene.line(pBezel[0], pBezel[1], anchorX + 3, yH, {
+            stroke: col,
+            sw: 1.0,
+            opacity: 0.88,
+            layer: "annotations",
+          });
+          scene.circle(pBezel[0], pBezel[1], 2.4, { fill: col, layer: "annotations" });
+          if (co.badgeNum !== undefined) {
+            drawNumberMedallion(scene, anchorX - 6, yH - 12.5, co.badgeNum, 5.6, col, contrastText(col, T), null, "annotations");
+          }
+          const timeX = co.badgeNum !== undefined ? anchorX - 15 : anchorX;
+          const tFit = fitText(co.time || "", availW - 14, 9.0, 8.0, { ls: 0.3 });
+          scene.text(tFit.text, timeX, yH - 9.2, { size: tFit.size, ls: 0.3, fill: col, anchor: "end", layer: "annotations" });
+          const tiFit = fitText(co.title || "", availW, 10.0, 8.4, {});
+          scene.text(tiFit.text, anchorX, yH + 3.2, { size: tiFit.size, fill: T.pen, anchor: "end", layer: "annotations" });
+          if (co.sub) {
+            const sFit = fitText(co.sub, availW, 9.0, 8.0, { italic: true });
+            scene.text(sFit.text, anchorX, yH + 15.2, { size: sFit.size, italic: true, fill: T.muted, anchor: "end", layer: "annotations" });
+          }
+          hitBox = { x: frame.leftX + 4, y: yH - 20, w: availW, h: 40 };
+        } else if (side === "bottom-right" || side === "bottom-left") {
+          const isRight = side === "bottom-right";
+          const boxW = num(co.cardW, 224);
+          const boxH = 31;
+          const ly = num(co.yHint, cy + rBezelOut + 58);
+          const bx = isRight ? cx + num(co.dx, 32) : cx - num(co.dx, 28) - boxW;
+          const by = ly - 14;
+          const pOut = polar(cx, cy, rBezelOut + 15, a);
+          const connX = isRight ? bx : bx + boxW;
+          scene.path(`M${pBezel[0]} ${pBezel[1]} L${pOut[0]} ${pOut[1]} L${r2(connX + (isRight ? -8 : 8))} ${r2(ly)} L${r2(connX)} ${r2(ly)}`, {
+            fill: "none",
+            stroke: col,
+            sw: 1.1,
+            opacity: 0.88,
+            layer: "annotations",
+          });
+          scene.circle(pBezel[0], pBezel[1], 2.5, { fill: col, layer: "annotations" });
+          scene.rect(bx, by, boxW, boxH, {
             rx: 3,
+            fill: T.panel,
+            fillOp: 0.95,
+            stroke: col,
+            sw: 0.95,
+            layer: "annotations",
+          });
+          const textX = isRight ? bx + 8 : bx + boxW - 8;
+          const anchor = isRight ? "start" : "end";
+          const innerW = boxW - 16 - (co.badgeNum !== undefined ? 15 : 0);
+          if (co.badgeNum !== undefined) {
+            const mx = isRight ? bx + boxW - 12 : bx + 12;
+            drawNumberMedallion(scene, mx, ly + 1.5, co.badgeNum, 6.2, col, contrastText(col, T), null, "annotations");
+          }
+          const head = (co.time ? co.time + " · " : "") + (co.title || "");
+          const hFit = fitText(head, innerW, 9.8, 8.2, {});
+          scene.text(hFit.text, textX, ly - 1.2, { size: hFit.size, fill: T.pen, anchor, layer: "annotations" });
+          if (co.sub) {
+            const sFit = fitText(co.sub, innerW, 9.0, 8.0, { italic: true });
+            scene.text(sFit.text, textX, ly + 11.0, { size: sFit.size, italic: true, fill: T.muted, anchor, layer: "annotations" });
+          }
+          hitBox = { x: bx, y: by, w: boxW, h: boxH };
+        } else if (side === "epoch-card") {
+          const cardW = num(co.cardW, 184);
+          const subLines = wrapText(co.sub || "", (cardW - 20) * 0.92, 9.0, { italic: true, maxLines: 2 });
+          const cardH = 30 + subLines.length * 11.2;
+          const cxCard = clamp(num(co.x, cx), frame.leftX + cardW * 0.5 + 2, divX - cardW * 0.5 - 6);
+          const cyCard = clamp(num(co.y, cy), frame.topY + cardH * 0.5 + 2, frame.bottomY - cardH * 0.5 - 16);
+          const bx = cxCard - cardW * 0.5;
+          const by = cyCard - cardH * 0.5;
+
+          const connX = clamp(pBezel[0], bx + 8, bx + cardW - 8);
+          const connY = clamp(pBezel[1], by + 6, by + cardH - 6);
+          scene.line(pBezel[0], pBezel[1], connX, connY, {
+            stroke: col,
+            sw: 1.15,
+            opacity: 0.85,
+            layer: "annotations",
+          });
+          scene.circle(pBezel[0], pBezel[1], 2.8, { fill: col, stroke: dialBg, sw: 0.8, layer: "annotations" });
+
+          scene.rect(bx, by, cardW, cardH, {
+            rx: 3.5,
+            fill: T.panel,
+            fillOp: 0.96,
+            stroke: near ? (T.ink ? T.pen : T.highlight) : col,
+            sw: near ? 1.8 : 1.0,
+            layer: "annotations",
+          });
+          scene.rect(bx, by, 3.5, cardH, {
+            rx: 1.5,
             fill: col,
             layer: "annotations",
           });
-          scene.text(badgeText, bx + 9 + bw * 0.5, by + 13.5, {
-            size: 9.2,
-            ls: 0.4,
-            fill: contrastText(col, T),
-            anchor: "middle",
-            baseline: "middle",
-            layer: "annotations",
-          });
-          titleX = bx + 14 + bw;
-        }
-        const tFit = fitText(co.title || "", Math.max(40, bx + cardW - 7 - titleX), 9.8, 8.2, {});
-        scene.text(tFit.text, titleX, by + 16.5, {
-          size: tFit.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "annotations",
-        });
-        subLines.forEach((ln, li) => {
-          scene.text(ln, bx + 10, by + 31.5 + li * 11.2, {
-            size: 9.0,
-            italic: true,
-            fill: T.muted,
+
+          const badgeText = co.time || "";
+          let titleX = bx + 10;
+          if (badgeText) {
+            const bw = Math.max(36, estWidth(badgeText, 9.2, { ls: 0.4 }) + 10);
+            scene.rect(bx + 9, by + 5.5, bw, 15.5, {
+              rx: 3,
+              fill: col,
+              layer: "annotations",
+            });
+            scene.text(badgeText, bx + 9 + bw * 0.5, by + 13.5, {
+              size: 9.2,
+              ls: 0.4,
+              fill: contrastText(col, T),
+              anchor: "middle",
+              baseline: "middle",
+              layer: "annotations",
+            });
+            titleX = bx + 14 + bw;
+          }
+          const tFit = fitText(co.title || "", Math.max(40, bx + cardW - 7 - titleX), 9.8, 8.2, {});
+          scene.text(tFit.text, titleX, by + 16.5, {
+            size: tFit.size,
+            fill: T.pen,
             anchor: "start",
             layer: "annotations",
           });
-        });
-        hitBox = { x: bx, y: by, w: cardW, h: cardH };
-      }
+          subLines.forEach((ln, li) => {
+            scene.text(ln, bx + 10, by + 31.5 + li * 11.2, {
+              size: 9.0,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "annotations",
+            });
+          });
+          hitBox = { x: bx, y: by, w: cardW, h: cardH };
+        }
+      });
 
       if (hitBox) {
+        const clickVal = hasTimeDomain && Number.isFinite(co.t) ? co.t : r1(a);
         scene.hit({
           id: "callout_" + (co.id || idx),
           shape: "rect",
@@ -1859,6 +2400,7 @@
           badges: co.badges || [co.time || "Milestone"].filter(Boolean),
           note: co.note || co.sub || "",
           color: col,
+          meta: { clickPatch: { step: clickVal }, priority: near ? "active" : "dim" },
         });
       }
     });
@@ -1878,6 +2420,22 @@
     // =========================================================================
     // 10. RIGHT-HAND ANALYTICAL SIDEBAR PANELS + LEGEND
     // =========================================================================
+    const sidebarDyn = {
+      isDynamic,
+      handDeg,
+      handT,
+      handLabel,
+      untieActive,
+      isDoublesMode,
+      trackSet,
+      activeBridges,
+      activeNodes,
+      activeChords,
+      isClosed,
+      angDist,
+      halfW,
+    };
+
     const panels = [];
     if (Array.isArray(spec.panels)) {
       for (const p of spec.panels) panels.push(p);
@@ -1907,10 +2465,131 @@
 
       panels.forEach((panel, pIdx) => {
         const ph = pIdx === panels.length - 1 ? Math.max(60, sbBot - curY) : Math.round((availH * weights[pIdx]) / wSum);
-        renderSidebarPanel(scene, panel, sx, curY, sw, ph, T, tracks, dialBg, pIdx);
+        renderSidebarPanel(scene, panel, sx, curY, sw, ph, T, tracks, dialBg, pIdx, sidebarDyn);
         curY += ph + gap;
       });
     }
+
+    // =========================================================================
+    // 11. LIVE ROTATING HOROLOGICAL DIAL HAND & 120-DEG TRIQUETRA LOCKS (HUD)
+    // =========================================================================
+    if (handDeg !== null && !untieActive) {
+      const handCol = T.ink ? T.pen : T.dark ? T.highlight : T.trim;
+      if (hasTriquetraLocks) {
+        // 120-degree triquetra companion locks + inscribed golden resonance triangle
+        const triPts = [
+          polar(cx, cy, rCore, handDeg),
+          polar(cx, cy, rCore, companionDegs[0]),
+          polar(cx, cy, rCore, companionDegs[1]),
+        ];
+        scene.poly(triPts, {
+          fill: "none",
+          stroke: handCol,
+          sw: 1.2,
+          dash: [4, 2.5],
+          opacity: 0.72,
+          layer: "hud",
+        });
+        for (const cDeg of companionDegs) {
+          const cIn = polar(cx, cy, rCore, cDeg);
+          const cOut = polar(cx, cy, rBezelOut + 4, cDeg);
+          scene.line(cIn[0], cIn[1], cOut[0], cOut[1], {
+            stroke: handCol,
+            sw: 1.35,
+            dash: [4, 3],
+            opacity: 0.78,
+            layer: "hud",
+          });
+          scene.circle(cOut[0], cOut[1], 3.4, { fill: dialBg, stroke: handCol, sw: 1.3, layer: "hud" });
+        }
+      }
+      emitDialHand(scene, cx, cy, rCore, rBezelOut, handDeg, T, {
+        halfW,
+        rBezelIn,
+        closed: isClosed,
+        label: handLabel,
+        color: handCol,
+        maxX: divX - 8,
+      });
+    }
+
+    // Build live telemetry readout & exact dial calibration metadata
+    let readout = null;
+    if (isDynamic) {
+      let title = "";
+      let subtitle = "";
+      if (untieActive) {
+        title = centerSpec.title ? `${centerSpec.title} · KNOT UNTIED` : "ORIGIN CORE ISOLATED";
+        subtitle = centerSpec.subtitle || "Erased loop tracks faded; unsplit Origin core highlighted";
+      } else if (handDeg !== null) {
+        title = handLabel || `${Math.round(handDeg)}°`;
+        subtitle = [
+          activePhaseObj?.label || "",
+          activeBridges.length ? `${activeBridges.length} bridge(s)` : "",
+          activeChords.length ? `${activeChords.length} chord(s)` : "",
+          terminatedStates.some((t) => t.state === "ghost") ? "Septimus: Ghost Arc" : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      } else if (trackSet.size > 0) {
+        title = Array.from(trackSet)
+          .map((id) => trackMap[id]?.shortLabel || trackMap[id]?.name || id)
+          .join(" + ");
+        subtitle = `${trackSet.size} of ${tracks.length} concentric tracks isolated`;
+      } else if (isChordsMode) {
+        title = mode === "tunnels" ? "MEMORY TUNNELS & CHORDS" : "CHORDS & CAUSAL BRIDGES";
+        subtitle = `${(spec.chords || []).length} chords · ${(spec.bridges || []).length} radial bridges spotlighted`;
+      } else {
+        title = "CHORDS HIDDEN";
+        subtitle = "Concentric track view";
+      }
+
+      readout = {
+        title,
+        subtitle,
+        mode: untieActive ? "untie" : isChordsMode ? mode : isDoublesMode ? "doubles" : "all",
+        handDeg: handDeg !== null ? r2(handDeg) : null,
+        handT: handT !== null ? r1(handT) : null,
+        timeLabel: handLabel,
+        phaseLabel: activePhaseObj?.label || "",
+        companionDegs: companionDegs.map(r2),
+        isolatedTracks: Array.from(trackSet),
+        activeNodes: activeNodes.map((n) => ({ id: n.id, track: n.track, label: n.label })),
+        activeBridges: activeBridges.map((b) => ({ id: b.id, name: b.name, timeLabel: b.timeLabel })),
+        activeChords: activeChords.map((ch) => ({ id: ch.id, title: ch.title || ch.label })),
+        terminatedStates,
+        metrics: [
+          ...(handLabel ? [{ label: isClosed ? "Meridian" : "Time", value: handLabel }] : []),
+          { label: "Nodes", value: `${activeNodes.length}` },
+          ...(activeBridges.length ? [{ label: "Bridges", value: `${activeBridges.length}` }] : []),
+          ...(hasTriquetraLocks ? [{ label: "Locks", value: "+/-120 deg Triquetra" }] : []),
+        ],
+      };
+    }
+
+    setSceneMeta(scene, {
+      dynamicActive: isDynamic,
+      readout,
+      geometry: {
+        archetype: "mandala",
+        kind: "mandala",
+        cx: r2(cx),
+        cy: r2(cy),
+        rInner: r2(rCore),
+        rOuter: r2(rBezelOut),
+        rCore: r2(rCore),
+        rBezelIn: r2(rBezelIn),
+        rBezelOut: r2(rBezelOut),
+        closed: isClosed,
+        startAngle: r2(startDeg),
+        startDeg: r2(startDeg),
+        endDeg: r2(endDeg),
+        sweep: r2(isClosed ? 360 : endDeg - startDeg),
+        t0: hasTimeDomain ? dial.t0 : null,
+        t1: hasTimeDomain ? dial.t1 : null,
+        stops: dialStops,
+      },
+    });
   }
 
   function renderPanelChrome(scene, x, y, w, h, title, tag, accentHex, T, subtle) {
@@ -1964,12 +2643,30 @@
     return hdrH;
   }
 
-  function renderSidebarPanel(scene, panel, sx, py, sw, ph, T, tracks, dialBg, pIdx) {
+  function renderSidebarPanel(scene, panel, sx, py, sw, ph, T, tracks, dialBg, pIdx, dyn) {
     const type = panel.type || "numbered-list";
     const subtle = type === "legend" || !!panel.subtleHeader;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
+    const panelAlpha =
+      !isDyn
+        ? 1
+        : dyn.untieActive
+          ? type === "stage-chain" || type === "legend"
+            ? 1
+            : 0.28
+          : dyn.isDoublesMode
+            ? type === "comparison-table" || type === "legend"
+              ? 1
+              : 0.34
+            : 1;
+
     const hdrH = renderPanelChrome(scene, sx, py, sw, ph, panel.title, panel.tag, panel.accent, T, subtle);
     const bodyY = py + hdrH;
     const bodyH = Math.max(24, ph - hdrH);
+
+    const activeBridgeNums = isDyn ? new Set((dyn.activeBridges || []).map((b) => String(b.num))) : null;
+    const handYearStr = isDyn && dyn.isClosed && dyn.handLabel ? (/\b(18|19|20)\d{2}\b/.exec(dyn.handLabel)?.[0] || "") : "";
+    const handHour24 = isDyn && !dyn.isClosed && dyn.handT !== null ? String(Math.floor(((Math.round(dyn.handT) % 1440) + 1440) % 1440 / 60)).padStart(2, "0") : "";
 
     if (type === "numbered-list") {
       const items = Array.isArray(panel.items) ? panel.items : [];
@@ -1982,65 +2679,93 @@
 
       items.forEach((it, idx) => {
         const ry = bodyY + padTop + idx * rowH;
-        if (idx > 0) {
-          scene.line(sx + 10, ry - 2.5, sx + sw - 10, ry - 2.5, {
-            stroke: T.border,
-            sw: 0.6,
-            opacity: 0.72,
-            layer: "grid",
-          });
-        }
-        const iCol = it.color ? resolveColor(it.color, T, "stroke", badgeCol) : badgeCol;
-        const medR = compact ? 7.6 : 9.0;
-        const medY = compact ? ry + rowH * 0.45 : ry + 15.5;
-        drawNumberMedallion(scene, sx + 21, medY, it.num ?? idx + 1, medR, iCol, contrastText(iCol, T), null, "nodes");
-
-        const tx = sx + 37;
-        const metaStr = it.meta || it.timeLabel || "";
-        const metaW = metaStr ? estWidth(metaStr, 9.0, {}) + 10 : 0;
-        const titleMaxW = sw - 48 - metaW;
-        const tFit = fitText(it.name || it.title || "", titleMaxW, compact ? 10.0 : 10.8, 8.6, {});
-        const line1Y = compact ? ry + 11.5 : ry + 13.0;
-        scene.text(tFit.text, tx, line1Y, { size: tFit.size, fill: T.pen, anchor: "start", layer: "labels" });
-        if (metaStr) {
-          scene.text(metaStr, sx + sw - 12, line1Y, { size: 9.0, fill: T.trim, anchor: "end", layer: "labels" });
-        }
-
-        if (compact) {
-          // Single or crisp 2-line provenance/detail
-          const detailStr = it.detail || it.chain || "";
-          const maxL = rowH >= 36 ? 2 : 1;
-          const lines = wrapText(detailStr, (sw - 50) * 0.92, 9.0, { italic: true, maxLines: maxL });
-          lines.forEach((ln, li) => {
-            scene.text(ln, tx, line1Y + 11.6 + li * 10.4, {
-              size: 9.0,
-              italic: true,
-              fill: T.muted,
-              anchor: "start",
-              layer: "labels",
-            });
-          });
-        } else {
-          let nextY = line1Y + 14.2;
-          if (it.chain || it.handoff) {
-            drawChainText(scene, it.chain || it.handoff, tx, nextY, sw - 50, 9.4, iCol, "labels");
-            nextY += 13.6;
+        let rowAlpha = panelAlpha;
+        let rowSpot = false;
+        if (isDyn && dyn.handDeg !== null && !dyn.untieActive) {
+          const numStr = String(it.num ?? idx + 1);
+          const metaStr = String(it.meta || it.timeLabel || "");
+          const hitBridge = activeBridgeNums && activeBridgeNums.size > 0 && activeBridgeNums.has(numStr);
+          const hitYear = handYearStr && metaStr.includes(handYearStr);
+          if (hitBridge || hitYear) {
+            rowSpot = true;
+            rowAlpha = 1;
+          } else if ((activeBridgeNums && activeBridgeNums.size > 0) || handYearStr) {
+            rowAlpha = Math.min(rowAlpha, 0.38);
           }
-          if (it.detail) {
-            const availLines = Math.max(1, Math.min(2, Math.floor((ry + rowH - nextY + 6) / 11.2)));
-            const lines = wrapText(it.detail, (sw - 50) * 0.92, 9.1, { italic: true, maxLines: availLines });
+        }
+
+        withAlpha(scene, rowAlpha, () => {
+          if (idx > 0) {
+            scene.line(sx + 10, ry - 2.5, sx + sw - 10, ry - 2.5, {
+              stroke: T.border,
+              sw: 0.6,
+              opacity: 0.72,
+              layer: "grid",
+            });
+          }
+          const iCol = it.color ? resolveColor(it.color, T, "stroke", badgeCol) : badgeCol;
+          if (rowSpot) {
+            scene.rect(sx + 5, ry - 1, sw - 10, Math.max(18, rowH - 2), {
+              rx: 2.5,
+              fill: iCol,
+              fillOp: T.ink ? 0.06 : 0.12,
+              stroke: T.ink ? T.pen : T.highlight,
+              sw: 1.0,
+              layer: "hud",
+            });
+          }
+          const medR = compact ? 7.6 : 9.0;
+          const medY = compact ? ry + rowH * 0.45 : ry + 15.5;
+          drawNumberMedallion(scene, sx + 21, medY, it.num ?? idx + 1, medR, iCol, contrastText(iCol, T), null, "nodes");
+
+          const tx = sx + 37;
+          const metaStr = it.meta || it.timeLabel || "";
+          const metaW = metaStr ? estWidth(metaStr, 9.0, {}) + 10 : 0;
+          const titleMaxW = sw - 48 - metaW;
+          const tFit = fitText(it.name || it.title || "", titleMaxW, compact ? 10.0 : 10.8, 8.6, {});
+          const line1Y = compact ? ry + 11.5 : ry + 13.0;
+          scene.text(tFit.text, tx, line1Y, { size: tFit.size, fill: T.pen, anchor: "start", layer: "labels" });
+          if (metaStr) {
+            scene.text(metaStr, sx + sw - 12, line1Y, { size: 9.0, fill: T.trim, anchor: "end", layer: "labels" });
+          }
+
+          if (compact) {
+            const detailStr = it.detail || it.chain || "";
+            const maxL = rowH >= 36 ? 2 : 1;
+            const lines = wrapText(detailStr, (sw - 50) * 0.92, 9.0, { italic: true, maxLines: maxL });
             lines.forEach((ln, li) => {
-              scene.text(ln, tx, nextY + li * 11.2, {
-                size: 9.1,
+              scene.text(ln, tx, line1Y + 11.6 + li * 10.4, {
+                size: 9.0,
                 italic: true,
                 fill: T.muted,
                 anchor: "start",
                 layer: "labels",
               });
             });
+          } else {
+            let nextY = line1Y + 14.2;
+            if (it.chain || it.handoff) {
+              drawChainText(scene, it.chain || it.handoff, tx, nextY, sw - 50, 9.4, iCol, "labels");
+              nextY += 13.6;
+            }
+            if (it.detail) {
+              const availLines = Math.max(1, Math.min(2, Math.floor((ry + rowH - nextY + 6) / 11.2)));
+              const lines = wrapText(it.detail, (sw - 50) * 0.92, 9.1, { italic: true, maxLines: availLines });
+              lines.forEach((ln, li) => {
+                scene.text(ln, tx, nextY + li * 11.2, {
+                  size: 9.1,
+                  italic: true,
+                  fill: T.muted,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              });
+            }
           }
-        }
+        });
 
+        const metaStrHit = it.meta || it.timeLabel || "";
+        const iColHit = it.color ? resolveColor(it.color, T, "stroke", badgeCol) : badgeCol;
         scene.hit({
           id: "panel_" + pIdx + "_row_" + idx,
           shape: "rect",
@@ -2050,10 +2775,10 @@
           h: Math.max(18, rowH - 2),
           rx: 3,
           title: (it.num !== undefined ? it.num + ". " : "") + (it.name || it.title || ""),
-          subtitle: metaStr || it.chain || it.handoff || "",
+          subtitle: metaStrHit || it.chain || it.handoff || "",
           badges: [panel.tag || panel.title].filter(Boolean),
           note: it.note || it.detail || "",
-          color: iCol,
+          color: iColHit,
         });
       });
     } else if (type === "comparison-table") {
@@ -2062,8 +2787,10 @@
       if (!cols.length || !rows.length) return;
       const stripH = 21;
       const stripBg = T.ink ? "#f2f2f2" : T.dark ? colorMix(T.panelAlt, T.paper, 0.25) : T.panelAlt;
-      scene.rect(sx + 1, bodyY, sw - 2, stripH, { fill: stripBg, layer: "bands" });
-      scene.line(sx + 1, bodyY + stripH, sx + sw - 1, bodyY + stripH, { stroke: T.border, sw: 0.8, layer: "grid" });
+      withAlpha(scene, panelAlpha, () => {
+        scene.rect(sx + 1, bodyY, sw - 2, stripH, { fill: stripBg, layer: "bands" });
+        scene.line(sx + 1, bodyY + stripH, sx + sw - 1, bodyY + stripH, { stroke: T.border, sw: 0.8, layer: "grid" });
+      });
 
       const cWeights = cols.map((col) => num(col.weight, 1));
       const cwSum = cWeights.reduce((a, b) => a + b, 0) || 1;
@@ -2073,22 +2800,24 @@
         const cw = ci === cols.length - 1 ? sx + sw - cxPos : Math.round((sw * cWeights[ci]) / cwSum);
         const colFill = col.color ? resolveColor(col.color, T, "text", T.pen) : T.pen;
         colRects.push({ x: cxPos, w: cw, key: col.key, color: colFill });
-        if (ci > 0) {
-          scene.line(cxPos, bodyY, cxPos, py + ph - 1, {
-            stroke: T.border,
-            sw: 0.6,
-            opacity: 0.72,
-            layer: "grid",
+        withAlpha(scene, panelAlpha, () => {
+          if (ci > 0) {
+            scene.line(cxPos, bodyY, cxPos, py + ph - 1, {
+              stroke: T.border,
+              sw: 0.6,
+              opacity: 0.72,
+              layer: "grid",
+            });
+          }
+          const hFit = fitText((col.label || "").toUpperCase(), cw - 12, 8.8, 7.6, { ls: 0.85 });
+          scene.text(hFit.text, cxPos + 8, bodyY + stripH * 0.5 + 0.5, {
+            size: hFit.size,
+            ls: 0.8,
+            fill: colFill,
+            anchor: "start",
+            baseline: "middle",
+            layer: "titles",
           });
-        }
-        const hFit = fitText((col.label || "").toUpperCase(), cw - 12, 8.8, 7.6, { ls: 0.85 });
-        scene.text(hFit.text, cxPos + 8, bodyY + stripH * 0.5 + 0.5, {
-          size: hFit.size,
-          ls: 0.8,
-          fill: colFill,
-          anchor: "start",
-          baseline: "middle",
-          layer: "titles",
         });
         cxPos += cw;
       });
@@ -2097,47 +2826,70 @@
       const rowH = (py + ph - 4 - tableTop) / rows.length;
       rows.forEach((row, rIdx) => {
         const ry = tableTop + rIdx * rowH;
-        if (rIdx > 0) {
-          scene.line(sx + 8, ry - 2.5, sx + sw - 8, ry - 2.5, {
-            stroke: T.border,
-            sw: 0.6,
-            opacity: 0.7,
-            layer: "grid",
-          });
+        let rAlpha = panelAlpha;
+        let rSpot = false;
+        if (isDyn && handHour24 && row.meta) {
+          const matchesHour = String(row.meta).includes(handHour24 + ":") || (handHour24 === "12" && String(row.meta).includes("12:00"));
+          if (matchesHour) {
+            rSpot = true;
+            rAlpha = 1;
+          } else if (dyn.handDeg !== null) {
+            rAlpha = Math.min(rAlpha, 0.44);
+          }
         }
-        colRects.forEach((cr, ci) => {
-          const val = row[cr.key];
-          if (ci === 0) {
-            const mLines = wrapText(val || "", cr.w - 14, 9.8, { maxLines: 2 });
-            mLines.forEach((ln, li) => {
-              scene.text(ln, cr.x + 8, ry + 11.5 + li * 11.5, {
-                size: 9.8,
-                fill: T.pen,
-                anchor: "start",
-                layer: "labels",
-              });
-            });
-            if (row.meta) {
-              const mFit = fitText(row.meta, cr.w - 14, 8.8, 7.8, {});
-              scene.text(mFit.text, cr.x + 8, ry + 11.5 + mLines.length * 11.5 + 1.5, {
-                size: mFit.size,
-                fill: T.trim,
-                anchor: "start",
-                layer: "labels",
-              });
-            }
-          } else {
-            const maxLines = Math.max(2, Math.min(4, Math.floor((rowH - 4) / 11.5)));
-            const cLines = wrapText(val || "", (cr.w - 16) * 0.90, 9.1, { maxLines });
-            cLines.forEach((ln, li) => {
-              scene.text(ln, cr.x + 8, ry + 11.5 + li * 11.6, {
-                size: 9.1,
-                fill: cr.color,
-                anchor: "start",
-                layer: "labels",
-              });
+        withAlpha(scene, rAlpha, () => {
+          if (rIdx > 0) {
+            scene.line(sx + 8, ry - 2.5, sx + sw - 8, ry - 2.5, {
+              stroke: T.border,
+              sw: 0.6,
+              opacity: 0.7,
+              layer: "grid",
             });
           }
+          if (rSpot) {
+            scene.rect(sx + 4, ry - 1, sw - 8, Math.max(20, rowH - 2), {
+              rx: 2.5,
+              fill: T.highlight,
+              fillOp: T.ink ? 0.06 : 0.12,
+              stroke: T.ink ? T.pen : T.highlight,
+              sw: 1.0,
+              layer: "hud",
+            });
+          }
+          colRects.forEach((cr, ci) => {
+            const val = row[cr.key];
+            if (ci === 0) {
+              const mLines = wrapText(val || "", cr.w - 14, 9.8, { maxLines: 2 });
+              mLines.forEach((ln, li) => {
+                scene.text(ln, cr.x + 8, ry + 11.5 + li * 11.5, {
+                  size: 9.8,
+                  fill: T.pen,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              });
+              if (row.meta) {
+                const mFit = fitText(row.meta, cr.w - 14, 8.8, 7.8, {});
+                scene.text(mFit.text, cr.x + 8, ry + 11.5 + mLines.length * 11.5 + 1.5, {
+                  size: mFit.size,
+                  fill: T.trim,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              }
+            } else {
+              const maxLines = Math.max(2, Math.min(4, Math.floor((rowH - 4) / 11.5)));
+              const cLines = wrapText(val || "", (cr.w - 16) * 0.90, 9.1, { maxLines });
+              cLines.forEach((ln, li) => {
+                scene.text(ln, cr.x + 8, ry + 11.5 + li * 11.6, {
+                  size: 9.1,
+                  fill: cr.color,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              });
+            }
+          });
         });
         scene.hit({
           id: "panel_" + pIdx + "_cmp_" + rIdx,
@@ -2155,27 +2907,30 @@
         });
       });
     } else if (type === "split-card") {
-      // Trigger box at top + pure vector diverging arrows + twin (or 3) branch cards below
       const pad = 10;
       const triggerLines = wrapText(panel.trigger || "", (sw - pad * 2 - 14) * 0.92, 9.1, { italic: true, maxLines: 2 });
       const trigH = Math.max(28, 12 + triggerLines.length * 11.2);
       const trigY = bodyY + 6;
       const accCol = resolveColor(panel.accent, T, "stroke", T.highlight);
+      const splitNear = isDyn && dyn.handDeg !== null && !dyn.untieActive && dyn.angDist(150, dyn.handDeg) <= dyn.halfW;
+      const spAlpha = isDyn && dyn.untieActive ? 0.25 : isDyn && dyn.handDeg !== null ? (splitNear ? 1 : 0.42) : panelAlpha;
 
-      scene.rect(sx + pad, trigY, sw - pad * 2, trigH, {
-        rx: 3,
-        fill: T.ink ? "#f4f4f4" : T.dark ? colorMix(T.panelAlt, accCol, 0.16) : T.panelAlt,
-        stroke: T.border,
-        sw: 0.8,
-        layer: "bands",
-      });
-      triggerLines.forEach((ln, li) => {
-        scene.text(ln, sx + sw * 0.5, trigY + 13 + li * 11.2, {
-          size: 9.2,
-          italic: true,
-          fill: T.pen,
-          anchor: "middle",
-          layer: "labels",
+      withAlpha(scene, spAlpha, () => {
+        scene.rect(sx + pad, trigY, sw - pad * 2, trigH, {
+          rx: 3,
+          fill: T.ink ? "#f4f4f4" : T.dark ? colorMix(T.panelAlt, accCol, 0.16) : T.panelAlt,
+          stroke: splitNear ? (T.ink ? T.pen : T.highlight) : T.border,
+          sw: splitNear ? 1.4 : 0.8,
+          layer: "bands",
+        });
+        triggerLines.forEach((ln, li) => {
+          scene.text(ln, sx + sw * 0.5, trigY + 13 + li * 11.2, {
+            size: 9.2,
+            italic: true,
+            fill: T.pen,
+            anchor: "middle",
+            layer: "labels",
+          });
         });
       });
 
@@ -2194,35 +2949,36 @@
           const bx = sx + pad + bi * (brW + branchGap);
           const bCol = resolveColor(br.color, T, "stroke", bi === 0 ? T.accent : T.accent2);
           const midX = bx + brW * 0.5;
-          // Pure vector diverging fork arrow
-          scene.path(`M${r2(originX)} ${r2(originY)} Q${r2(originX)} ${r2(originY + forkH * 0.6)} ${r2(midX)} ${r2(brY - 3)}`, {
-            fill: "none",
-            stroke: bCol,
-            sw: 1.4,
-            dash: br.dashed ? [3, 2] : undefined,
-            layer: "links",
-          });
-          scene.arrow(midX, brY - 1, Math.PI * 0.5, { len: 5.5, halfW: 2.8, fill: bCol, layer: "links" });
+          withAlpha(scene, spAlpha, () => {
+            scene.path(`M${r2(originX)} ${r2(originY)} Q${r2(originX)} ${r2(originY + forkH * 0.6)} ${r2(midX)} ${r2(brY - 3)}`, {
+              fill: "none",
+              stroke: bCol,
+              sw: 1.4,
+              dash: br.dashed ? [3, 2] : undefined,
+              layer: "links",
+            });
+            scene.arrow(midX, brY - 1, Math.PI * 0.5, { len: 5.5, halfW: 2.8, fill: bCol, layer: "links" });
 
-          scene.rect(bx, brY, brW, brH, {
-            rx: 3,
-            fill: T.ink ? "#ffffff" : T.dark ? colorMix(T.panel, bCol, 0.16) : T.fill(br.color || T.panel),
-            stroke: bCol,
-            sw: 1.0,
-            layer: "bands",
-          });
-          scene.rect(bx, brY, brW, 3.2, { rx: 1.5, fill: bCol, layer: "bands" });
+            scene.rect(bx, brY, brW, brH, {
+              rx: 3,
+              fill: T.ink ? "#ffffff" : T.dark ? colorMix(T.panel, bCol, 0.16) : T.fill(br.color || T.panel),
+              stroke: bCol,
+              sw: 1.0,
+              layer: "bands",
+            });
+            scene.rect(bx, brY, brW, 3.2, { rx: 1.5, fill: bCol, layer: "bands" });
 
-          const hFit = fitText(br.title || "", (brW - 14) * 0.92, 9.5, 8.2, {});
-          scene.text(hFit.text, bx + 8, brY + 15.5, { size: hFit.size, fill: T.ink ? "#121212" : bCol, anchor: "start", layer: "titles" });
-          const maxL = Math.max(2, Math.min(5, Math.floor((brH - 22) / 11.2)));
-          const dLines = wrapText(br.detail || "", (brW - 18) * 0.90, 9.0, { maxLines: maxL });
-          dLines.forEach((ln, li) => {
-            scene.text(ln, bx + 8, brY + 28.5 + li * 11.2, {
-              size: 9.0,
-              fill: T.pen,
-              anchor: "start",
-              layer: "labels",
+            const hFit = fitText(br.title || "", (brW - 14) * 0.92, 9.5, 8.2, {});
+            scene.text(hFit.text, bx + 8, brY + 15.5, { size: hFit.size, fill: T.ink ? "#121212" : bCol, anchor: "start", layer: "titles" });
+            const maxL = Math.max(2, Math.min(5, Math.floor((brH - 22) / 11.2)));
+            const dLines = wrapText(br.detail || "", (brW - 18) * 0.90, 9.0, { maxLines: maxL });
+            dLines.forEach((ln, li) => {
+              scene.text(ln, bx + 8, brY + 28.5 + li * 11.2, {
+                size: 9.0,
+                fill: T.pen,
+                anchor: "start",
+                layer: "labels",
+              });
             });
           });
           scene.hit({
@@ -2242,18 +2998,19 @@
         });
 
         if (panel.footnote) {
-          const fnFit = fitText(panel.footnote, sw - pad * 2, 8.9, 7.8, { italic: true });
-          scene.text(fnFit.text, sx + sw * 0.5, py + ph - 6, {
-            size: fnFit.size,
-            italic: true,
-            fill: T.trim,
-            anchor: "middle",
-            layer: "annotations",
+          withAlpha(scene, spAlpha, () => {
+            const fnFit = fitText(panel.footnote, sw - pad * 2, 8.9, 7.8, { italic: true });
+            scene.text(fnFit.text, sx + sw * 0.5, py + ph - 6, {
+              size: fnFit.size,
+              italic: true,
+              fill: T.trim,
+              anchor: "middle",
+              layer: "annotations",
+            });
           });
         }
       }
     } else if (type === "stage-chain") {
-      // Compact 2x2 or linear causal sequence with pure vector chevron connectors
       const stages = Array.isArray(panel.stages) ? panel.stages : [];
       if (!stages.length) return;
       const pad = 9;
@@ -2270,51 +3027,53 @@
         const bx = sx + pad + cc * (cardW + colGap);
         const by = bodyY + pad + rr * (cardH + rowGap);
         const sCol = resolveColor(st.color || panel.accent, T, "stroke", T.accent3);
+        const stMatch = isDyn && handYearStr && (String(st.title || "").includes(handYearStr) || String(st.detail || "").includes(handYearStr));
+        const stAlpha = isDyn && dyn.untieActive ? 1 : isDyn && handYearStr ? (stMatch ? 1 : 0.42) : panelAlpha;
 
-        scene.rect(bx, by, cardW, cardH, {
-          rx: 3,
-          fill: T.ink ? "#fafafa" : T.dark ? colorMix(T.panelAlt, sCol, 0.14) : T.fill(st.color || T.panelAlt),
-          stroke: sCol,
-          sw: 0.95,
-          layer: "bands",
-        });
-        drawNumberMedallion(scene, bx + 12, by + 13, st.num ?? si + 1, 6.8, sCol, contrastText(sCol, T), null, "nodes");
-        const tFit = fitText(st.title || "", cardW - 28, 9.6, 8.2, {});
-        scene.text(tFit.text, bx + 23, by + 16, { size: tFit.size, fill: T.pen, anchor: "start", layer: "titles" });
-
-        const maxL = Math.max(1, Math.min(3, Math.floor((cardH - 22) / 10.8)));
-        const lines = wrapText(st.detail || "", (cardW - 16) * 0.90, 9.0, { italic: true, maxLines: maxL });
-        lines.forEach((ln, li) => {
-          scene.text(ln, bx + 8, by + 29 + li * 10.8, {
-            size: 9.0,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
+        withAlpha(scene, stAlpha, () => {
+          scene.rect(bx, by, cardW, cardH, {
+            rx: 3,
+            fill: T.ink ? "#fafafa" : T.dark ? colorMix(T.panelAlt, sCol, 0.14) : T.fill(st.color || T.panelAlt),
+            stroke: dyn?.untieActive || stMatch ? (T.ink ? T.pen : T.highlight) : sCol,
+            sw: dyn?.untieActive || stMatch ? 1.55 : 0.95,
+            layer: "bands",
           });
-        });
+          drawNumberMedallion(scene, bx + 12, by + 13, st.num ?? si + 1, 6.8, sCol, contrastText(sCol, T), null, "nodes");
+          const tFit = fitText(st.title || "", cardW - 28, 9.6, 8.2, {});
+          scene.text(tFit.text, bx + 23, by + 16, { size: tFit.size, fill: T.pen, anchor: "start", layer: "titles" });
 
-        // Vector connector arrow to next stage in same row (or row-to-row serpentine transition)
-        if (cc < cols - 1 && si + 1 < stages.length) {
-          const ax0 = bx + cardW + 2;
-          const ax1 = bx + cardW + colGap - 2;
-          const ay = by + cardH * 0.5;
-          scene.line(ax0, ay, ax1 - 3, ay, { stroke: sCol, sw: 1.4, layer: "links" });
-          scene.arrow(ax1, ay, 0, { len: 5.0, halfW: 2.6, fill: sCol, layer: "links" });
-        } else if (cc === cols - 1 && si + 1 < stages.length) {
-          // Subtle downward bridge between top row and bottom row
-          const midY = by + cardH + rowGap * 0.5;
-          const nextBx = sx + pad + cardW * 0.5;
-          const curBx = bx + cardW * 0.5;
-          scene.path(`M${r2(curBx)} ${r2(by + cardH)} L${r2(curBx)} ${r2(midY)} L${r2(nextBx)} ${r2(midY)} L${r2(nextBx)} ${r2(by + cardH + rowGap - 2)}`, {
-            fill: "none",
-            stroke: T.border,
-            sw: 1.1,
-            dash: [3, 2.2],
-            layer: "links",
+          const maxL = Math.max(1, Math.min(3, Math.floor((cardH - 22) / 10.8)));
+          const lines = wrapText(st.detail || "", (cardW - 16) * 0.90, 9.0, { italic: true, maxLines: maxL });
+          lines.forEach((ln, li) => {
+            scene.text(ln, bx + 8, by + 29 + li * 10.8, {
+              size: 9.0,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
           });
-          scene.arrow(nextBx, by + cardH + rowGap - 1, Math.PI * 0.5, { len: 4.5, halfW: 2.3, fill: sCol, layer: "links" });
-        }
+
+          if (cc < cols - 1 && si + 1 < stages.length) {
+            const ax0 = bx + cardW + 2;
+            const ax1 = bx + cardW + colGap - 2;
+            const ay = by + cardH * 0.5;
+            scene.line(ax0, ay, ax1 - 3, ay, { stroke: sCol, sw: 1.4, layer: "links" });
+            scene.arrow(ax1, ay, 0, { len: 5.0, halfW: 2.6, fill: sCol, layer: "links" });
+          } else if (cc === cols - 1 && si + 1 < stages.length) {
+            const midY = by + cardH + rowGap * 0.5;
+            const nextBx = sx + pad + cardW * 0.5;
+            const curBx = bx + cardW * 0.5;
+            scene.path(`M${r2(curBx)} ${r2(by + cardH)} L${r2(curBx)} ${r2(midY)} L${r2(nextBx)} ${r2(midY)} L${r2(nextBx)} ${r2(by + cardH + rowGap - 2)}`, {
+              fill: "none",
+              stroke: T.border,
+              sw: 1.1,
+              dash: [3, 2.2],
+              layer: "links",
+            });
+            scene.arrow(nextBx, by + cardH + rowGap - 1, Math.PI * 0.5, { len: 4.5, halfW: 2.3, fill: sCol, layer: "links" });
+          }
+        });
 
         scene.hit({
           id: "panel_" + pIdx + "_stage_" + si,
@@ -2363,14 +3122,17 @@
       legTracks.forEach((tr, idx) => {
         const ty = listTop + idx * trStep + trStep * 0.44;
         const col = trackColor(tr, idx, T);
-        scene.line(sx + 12, ty, sx + 30, ty, { stroke: col, sw: 3.4, cap: "round", layer: "legend" });
-        scene.circle(sx + 21, ty, 3.0, { fill: col, stroke: dialBg, sw: 0.9, layer: "legend" });
-        const nameW = midX - (sx + 38) - 4;
-        const nf = fitText((idx + 1) + ". " + (tr.shortLabel || tr.name), nameW, 9.4, 8.2, {});
-        scene.text(nf.text, sx + 37, ty - 1.0, { size: nf.size, fill: T.pen, anchor: "start", layer: "legend" });
-        if (tr.role) {
-          drawChainText(scene, tr.role, sx + 37, ty + 9.8, nameW, 8.6, T.muted, "legend", { italic: true });
-        }
+        const legA = isDyn && dyn.trackSet && dyn.trackSet.size > 0 && !dyn.trackSet.has(tr.id) ? 0.22 : 1;
+        withAlpha(scene, legA, () => {
+          scene.line(sx + 12, ty, sx + 30, ty, { stroke: col, sw: 3.4, cap: "round", layer: "legend" });
+          scene.circle(sx + 21, ty, 3.0, { fill: col, stroke: dialBg, sw: 0.9, layer: "legend" });
+          const nameW = midX - (sx + 38) - 4;
+          const nf = fitText((idx + 1) + ". " + (tr.shortLabel || tr.name), nameW, 9.4, 8.2, {});
+          scene.text(nf.text, sx + 37, ty - 1.0, { size: nf.size, fill: T.pen, anchor: "start", layer: "legend" });
+          if (tr.role) {
+            drawChainText(scene, tr.role, sx + 37, ty + 9.8, nameW, 8.6, T.muted, "legend", { italic: true });
+          }
+        });
       });
 
       const encs = Array.isArray(panel.encodings) ? panel.encodings : [];

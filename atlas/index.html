@@ -210,6 +210,7 @@
             <small id="allLevelsState">Off</small>
           </button>
         </section>
+        <section id="dynamicPanel" class="drawer-sec dyn-panel" hidden aria-label="Dynamic view controls"></section>
         <details id="diagramIndex" hidden>
           <summary id="indexTitle"></summary>
           <div id="indexModes" role="group" aria-label="Index order and links" hidden></div>
@@ -312,6 +313,21 @@
           <input id="step" type="range" aria-label="Journey progress" min="1" value="1">
         </div>
         <button id="next" class="step-btn" type="button" aria-label="Next stop" title="Next stop (])">›</button>
+      </div>
+    </div>
+
+    <div id="dynamicBar" hidden role="region" aria-label="Dynamic chart controls">
+      <div id="dynModes" class="dyn-modes" role="group" aria-label="View projection"></div>
+      <div id="dynScrubWrap" class="dyn-scrub" hidden>
+        <button id="dynPlay" class="play-btn dyn-play" type="button" aria-label="Play" title="Play / Pause (Space)"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button id="dynPrev" class="step-btn dyn-step" type="button" aria-label="Previous step" title="Previous ([)">‹</button>
+        <input id="dynScrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Playhead position">
+        <button id="dynNext" class="step-btn dyn-step" type="button" aria-label="Next step" title="Next (])">›</button>
+        <output id="dynReadout" class="dyn-readout" aria-live="off"></output>
+      </div>
+      <div class="dyn-right">
+        <div id="dynScope" class="dyn-scope" role="group" aria-label="Scope"></div>
+        <button id="dynReset" class="dyn-reset" type="button" hidden title="Reset dynamic view (Esc)">Reset</button>
       </div>
     </div>
 

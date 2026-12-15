@@ -175,6 +175,17 @@
       ctx.stroke();
       ctx.restore();
     }
+    if (ev._focus) {
+      const hlCol = c.dark ? "#ffca64" : "#d98218";
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ev.at[0], ev.at[1], (ev.major ? 6.0 : 4.5) + 4.2, 0, Math.PI * 2);
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 1.9;
+      ctx.globalAlpha = alpha * 0.92;
+      ctx.stroke();
+      ctx.restore();
+    }
     drawEventMarker(ctx, c, ev);
     const lines = ev._lines || [ev.name];
     const fSize = ev._fontSize || (ev.major ? 9.4 : 8.6);
@@ -238,7 +249,8 @@
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    roundRectPath(ctx, s.x0, y0, w, s.h, Math.min(4.5, s.h / 2));
+    const rx = s._clippedLeft || s._clippedRight ? 1.5 : Math.min(4.5, s.h / 2);
+    roundRectPath(ctx, s.x0, y0, w, s.h, rx);
     ctx.fillStyle = col;
     ctx.globalAlpha = alpha * (c.ink ? 0.14 : c.dark ? 0.28 : 0.2);
     ctx.fill();
@@ -248,6 +260,24 @@
     if (s.kind === "hibernation") ctx.setLineDash([4, 2.5]);
     ctx.stroke();
     ctx.setLineDash([]);
+    if (s._clippedLeft) {
+      ctx.beginPath();
+      ctx.moveTo(s.x0 + 5, s.y - 3.2);
+      ctx.lineTo(s.x0 + 2, s.y);
+      ctx.lineTo(s.x0 + 5, s.y + 3.2);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
+    if (s._clippedRight) {
+      ctx.beginPath();
+      ctx.moveTo(s.x1 - 5, s.y - 3.2);
+      ctx.lineTo(s.x1 - 2, s.y);
+      ctx.lineTo(s.x1 - 5, s.y + 3.2);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
     if (hasLS) ctx.letterSpacing = "0px";
     ctx.strokeStyle = c.paper;
     ctx.lineWidth = 2.4;
@@ -404,13 +434,44 @@
     ctx.fillStyle = c.paper;
     ctx.fillRect(0, 0, world[2], world[3]);
 
-    // 0. Cycle Highway Channels or Warp Dilation Membrane
+    const isDim = (kind, item) =>
+      timelineMod.itemDimmed ? timelineMod.itemDimmed(kind, item, activeBooks, geom) : timelineMod.bookDimmed(item, activeBooks);
+
+    // Empty-state graceful archival card when combined dynamic filters match 0 events
+    if (geom.emptyState) {
+      const cx = (geom.plotLeft + geom.plotRight) / 2;
+      const cy = 480;
+      const msg = geom.emptyState.reason || "No events match the active view filter.";
+      const bw = Math.min(540, Math.max(280, Math.round(layout.measureText(msg, 11) + 48)));
+      ctx.save();
+      roundRectPath(ctx, cx - bw / 2, cy - 34, bw, 68, 6);
+      ctx.fillStyle = c.track;
+      ctx.fill();
+      ctx.strokeStyle = c.trim;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = c.trim;
+      ctx.font = `700 8.2px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "1.2px";
+      ctx.fillText("FILTERED VIEW", cx, cy - 10);
+      ctx.fillStyle = c.pen;
+      ctx.font = `italic ${c.font.weight} 10.6px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "0px";
+      ctx.fillText(msg, cx, cy + 12);
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+
+    // 0. Cycle Highway Channels, Reading Jump Channel, or Warp Dilation Membrane
     if (geom.channels) {
       const chFill = c.channel || c.band;
       for (const [label, bounds] of [
-        ["BACKWARD & LOOPS", geom.channels.top],
-        ["LEAPS & BREACHES", geom.channels.bottom],
+        [geom.channels.topLabel || "BACKWARD & LOOPS", geom.channels.top],
+        [geom.channels.bottomLabel || "LEAPS & BREACHES", geom.channels.bottom],
       ]) {
+        if (!bounds) continue;
         const [y0, y1] = bounds;
         ctx.save();
         roundRectPath(ctx, geom.railLeft, y0, geom.plotRight - geom.railLeft, y1 - y0, 4);
@@ -430,6 +491,59 @@
         ctx.fillText(label, geom.railLeft + 8, (y0 + y1) / 2 + 3);
         ctx.restore();
       }
+    }
+
+    if (geom.readingChannel && geom.readingArcs?.length) {
+      const [ry0, ry1] = geom.readingChannel;
+      ctx.save();
+      roundRectPath(ctx, geom.railLeft, ry0, geom.plotRight - geom.railLeft, ry1 - ry0, 4);
+      ctx.fillStyle = c.channel || c.band;
+      ctx.globalAlpha = c.dark ? 0.72 : 0.62;
+      ctx.fill();
+      ctx.strokeStyle = c.grid;
+      ctx.lineWidth = 0.65;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = "left";
+      ctx.font = `${c.font.weight} 7.0px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "0.8px";
+      ctx.fillStyle = c.trim;
+      ctx.globalAlpha = 0.88;
+      ctx.fillText("READING ORDER JUMPS", geom.railLeft + 8, (ry0 + ry1) / 2 + 3);
+      for (const ra of geom.readingArcs) {
+        const meta = timelineMod.LINK_META[ra.kind] || timelineMod.LINK_META["time-jump"];
+        const col = timelineMod.linkColor(c, ra.kind);
+        const p2 = getPath2D(ra.d);
+        if (!p2) continue;
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = meta.width + 2.2;
+        ctx.globalAlpha = 0.72;
+        ctx.setLineDash([]);
+        ctx.stroke(p2);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = meta.width;
+        ctx.globalAlpha = 0.84;
+        ctx.setLineDash(meta.dash || []);
+        ctx.stroke(p2);
+        ctx.setLineDash([]);
+        if (meta.arrow && ra.end) drawArrow(ctx, ra.end, ra.angle, col, 4.6, 2.5);
+        if (meta.glyph && ra.mid) {
+          ctx.beginPath();
+          ctx.arc(ra.mid[0], ra.mid[1], 5.2, 0, Math.PI * 2);
+          ctx.fillStyle = c.paper;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = `${c.font.weight} 7.2px ${c.font.face}`;
+          ctx.textAlign = "center";
+          if (hasLS) ctx.letterSpacing = "0px";
+          ctx.fillText(meta.glyph, ra.mid[0], ra.mid[1] + 2.5);
+        }
+      }
+      ctx.restore();
     }
 
     if (geom.warpMeta?.mode === "dilation") {
@@ -454,6 +568,13 @@
       ctx.font = `italic ${c.font.weight} 7.0px ${c.font.face}`;
       if (hasLS) ctx.letterSpacing = "0px";
       ctx.fillText("& PORTAL MEMBRANE", geom.railLeft + 8, (wm.membraneTop + wm.membraneBot) / 2 + 7);
+      if (wm.emptyAxisNote) {
+        ctx.textAlign = "center";
+        ctx.font = `italic ${c.font.weight} 8.6px ${c.font.face}`;
+        ctx.fillStyle = c.trim;
+        ctx.globalAlpha = 0.88;
+        ctx.fillText(wm.emptyAxisNote, (geom.plotLeft + geom.plotRight) / 2, wm.aTop + 62);
+      }
       for (const cw of geom.correspondences || []) {
         const col = cw.kind === "portal" ? c.worldHop || c.accent : c.jump || c.trim;
         const p2 = getPath2D(cw.d);
@@ -490,6 +611,186 @@
           ctx.fillStyle = c.pen;
           ctx.textAlign = "center";
           ctx.fillText(cw.ratioLabel, lx, ly + 2.8);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 0.5 Polar Clock Dial (`clock-dial` projection!)
+    if (geom.dialMeta) {
+      const dm = geom.dialMeta;
+      const isDiurnal = dm.format === "HH:MM";
+      const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
+      ctx.save();
+      if (dm.prologueBox) {
+        const pb = dm.prologueBox;
+        roundRectPath(ctx, pb.x, pb.y, pb.w, pb.h, 5);
+        ctx.fillStyle = c.bandAlt;
+        ctx.globalAlpha = c.dark ? 0.42 : 0.38;
+        ctx.fill();
+        ctx.strokeStyle = c.grid;
+        ctx.lineWidth = 0.7;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.fillStyle = c.trim;
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(pb.x, pb.y, pb.w, 3);
+        ctx.globalAlpha = 1;
+        ctx.textAlign = "center";
+        ctx.fillStyle = c.pen;
+        ctx.font = `700 8.2px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "0.8px";
+        ctx.fillText(String(pb.label || "Memory & Past").toUpperCase(), pb.x + pb.w / 2, pb.y + 18);
+        if (pb.dates) {
+          ctx.font = `italic ${c.font.weight} 7.6px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "0px";
+          ctx.fillStyle = dCol;
+          ctx.fillText(pb.dates, pb.x + pb.w / 2, pb.y + 30);
+        }
+        ctx.strokeStyle = c.retrograde || c.trim;
+        ctx.lineWidth = 0.9;
+        ctx.setLineDash([3, 3]);
+        ctx.globalAlpha = 0.42;
+        for (const ev of geom.events || []) {
+          if (!ev._isPrologueDial) continue;
+          ctx.beginPath();
+          ctx.moveTo(ev.at[0] + 6, ev.at[1]);
+          ctx.quadraticCurveTo((ev.at[0] + dm.cx - dm.bezelR1) / 2, ev.at[1], dm.cx - dm.bezelR1 - 4, dm.cy);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+      // Outer Phase Bezel Wedges
+      for (let pi = 0; pi < (dm.phaseArcs || []).length; pi++) {
+        const ph = dm.phaseArcs[pi];
+        const p2 = getPath2D(ph.d);
+        if (p2) {
+          const phFill = ph.tint ? ph.tint : isDiurnal ? timelineMod.phaseColor(c, ph.tone) : pi % 2 ? c.bandAlt : c.band;
+          ctx.fillStyle = phFill;
+          ctx.globalAlpha = ph.tint ? (c.dark ? 0.28 : 0.24) : isDiurnal ? (c.dark ? 0.86 : 0.82) : 0.62;
+          ctx.fill(p2);
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 0.7;
+          ctx.globalAlpha = 1;
+          ctx.stroke(p2);
+        }
+        if (ph.label && ph.labelAt) {
+          ctx.globalAlpha = 1;
+          ctx.textAlign = "center";
+          ctx.font = `700 7.2px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "0.6px";
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = 2.2;
+          ctx.strokeText(ph.label.toUpperCase(), ph.labelAt[0], ph.labelAt[1] + 2.8);
+          ctx.fillStyle = c.pen;
+          ctx.fillText(ph.label.toUpperCase(), ph.labelAt[0], ph.labelAt[1] + 2.8);
+        }
+      }
+      // Concentric Annular Track Rings
+      for (let ri = 0; ri < (dm.rings || []).length; ri++) {
+        const rg = dm.rings[ri];
+        const p2 = getPath2D(rg.d);
+        if (p2) {
+          const fill = rg.tint || (ri % 2 ? c.track : c.band);
+          ctx.fillStyle = fill;
+          ctx.globalAlpha = rg.tint ? (c.dark ? 0.14 : 0.12) : c.dark ? 0.32 : 0.36;
+          ctx.fill(p2);
+          ctx.strokeStyle = rg.tint || c.trackBorder;
+          ctx.lineWidth = 0.85;
+          ctx.globalAlpha = 0.58;
+          ctx.stroke(p2);
+        }
+        const lx = dm.cx + Math.cos(dm.startRad - 0.05) * rg.rMid;
+        const ly = dm.cy + Math.sin(dm.startRad - 0.05) * rg.rMid;
+        ctx.globalAlpha = 1;
+        ctx.textAlign = "center";
+        ctx.font = `700 7.2px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "0px";
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 2.4;
+        ctx.strokeText(rg.label, lx, ly);
+        ctx.fillStyle = c.trim;
+        ctx.fillText(rg.label, lx, ly);
+      }
+      // Radial Chimes & Synchrony Alignment Spokes
+      for (const ch of dm.chimes || []) {
+        ctx.strokeStyle = c.synchrony || c.accent;
+        ctx.lineWidth = ch.major ? 1.1 : 0.6;
+        ctx.globalAlpha = ch.major ? 0.48 : 0.25;
+        ctx.beginPath();
+        ctx.moveTo(ch.p0[0], ch.p0[1]);
+        ctx.lineTo(ch.p1[0], ch.p1[1]);
+        ctx.stroke();
+      }
+      for (const sp of dm.radialSpokes || []) {
+        const syCol = c.synchrony || c.accent;
+        ctx.strokeStyle = syCol;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.78;
+        ctx.setLineDash(sp.kind === "near-miss" ? [4, 3] : []);
+        ctx.beginPath();
+        ctx.moveTo(sp.p0[0], sp.p0[1]);
+        ctx.lineTo(sp.p1[0], sp.p1[1]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = syCol;
+        ctx.beginPath();
+        ctx.arc(sp.p0[0], sp.p0[1], 3.2, 0, Math.PI * 2);
+        ctx.arc(sp.p1[0], sp.p1[1], 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Radial Ticks
+      ctx.globalAlpha = 1;
+      for (const tk of dm.ticks || []) {
+        ctx.strokeStyle = c.axis;
+        ctx.lineWidth = tk.major ? 1.4 : 0.85;
+        ctx.beginPath();
+        ctx.moveTo(tk.p0[0], tk.p0[1]);
+        ctx.lineTo(tk.p1[0], tk.p1[1]);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.font = `${tk.major ? 700 : 600} ${tk.major ? 8.6 : 7.6}px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "0px";
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 2.4;
+        ctx.strokeText(tk.label, tk.labelAt[0], tk.labelAt[1] + 2.8);
+        ctx.fillStyle = c.pen;
+        ctx.fillText(tk.label, tk.labelAt[0], tk.labelAt[1] + 2.8);
+      }
+      // Inner Hub Medallion
+      ctx.beginPath();
+      ctx.arc(dm.cx, dm.cy, dm.rInner - 10, 0, Math.PI * 2);
+      ctx.fillStyle = c.track;
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = c.pen;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(dm.cx, dm.cy, dm.rInner - 14, 0, Math.PI * 2);
+      ctx.strokeStyle = c.trim;
+      ctx.lineWidth = 0.65;
+      ctx.globalAlpha = 0.75;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      const hubHdr = layout.fitColumnHeader(dm.title || "Clock Dial", (dm.rInner - 18) * 1.8, 8.6, 6.6);
+      ctx.textAlign = "center";
+      ctx.fillStyle = c.pen;
+      ctx.font = `700 ${hubHdr.fontSize}px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = `${hubHdr.tracking}px`;
+      hubHdr.lines.forEach((ln, li) => ctx.fillText(ln, dm.cx, dm.cy - (hubHdr.lines.length - 1) * 5 + li * 10 + 3));
+      // Concentric Arc Duration Spans
+      if (showSpans) {
+        for (const s of geom.spans || []) {
+          if (!s._arcD) continue;
+          const p2 = getPath2D(s._arcD);
+          if (!p2) continue;
+          const col = !c.ink && s.tint ? s.tint : s.kind === "war" ? c.accent : s.kind === "hibernation" ? c.jump : c.trim;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 5;
+          ctx.globalAlpha = isDim("span", s) ? 0.18 : 0.38;
+          ctx.stroke(p2);
         }
       }
       ctx.restore();
@@ -606,7 +907,7 @@
     }
 
     // 2. Swimlane Tracks + Dedicated Left Rail
-    if (showTracks && geom.tracks.length && geom.warpMeta?.mode !== "narrative") {
+    if (showTracks && geom.tracks.length && geom.warpMeta?.mode !== "narrative" && !geom.dialMeta) {
       for (const tr of geom.tracks) {
         const xL = tr.xLeft ?? geom.plotLeft;
         const xR = tr.xRight ?? geom.plotRight;
@@ -696,12 +997,12 @@
       }
     }
 
-    // 3. Grid, Chimes & Scale Breaks
-    if (showGrid) {
+    // 3. Grid, Harmonic Guides, Chimes & Scale Breaks
+    if (showGrid && !geom.dialMeta) {
       ctx.save();
       if (geom.axis?.ticks?.length) {
         const y0 = geom.axis.isBottom ? 114 : geom.axis.y;
-        const y1 = geom.axis.isBottom ? geom.axis.y : geom.channels ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 920;
+        const y1 = geom.axis.isBottom ? geom.axis.y : geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 920;
         ctx.strokeStyle = c.grid;
         ctx.lineWidth = 0.5;
         ctx.globalAlpha = c.dark ? 0.3 : 0.26;
@@ -713,6 +1014,25 @@
         }
         ctx.stroke();
         ctx.setLineDash([]);
+      }
+      for (const ha of geom.harmonicArcs || []) {
+        ctx.strokeStyle = c.loop || c.accent;
+        ctx.lineWidth = 0.95;
+        ctx.globalAlpha = 0.42;
+        ctx.setLineDash([2, 3.5]);
+        ctx.beginPath();
+        ctx.moveTo(ha.x, ha.y0);
+        ctx.lineTo(ha.x, ha.y1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (ha.label) {
+          ctx.fillStyle = c.loop || c.accent;
+          ctx.globalAlpha = 0.78;
+          ctx.textAlign = "center";
+          ctx.font = `700 7.0px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "0px";
+          ctx.fillText(ha.label, ha.x, ha.y0 + 10);
+        }
       }
       if (geom.clockMeta?.chimes?.length) {
         for (const ch of geom.clockMeta.chimes) {
@@ -739,8 +1059,8 @@
       }
       for (const br of geom.scaleBreaks || []) {
         if (br.x === undefined) continue;
-        const y0 = geom.channels ? geom.channels.top[1] + 4 : 74;
-        const y1 = geom.channels ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
+        const y0 = geom.channels?.top ? geom.channels.top[1] + 4 : 74;
+        const y1 = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
         ctx.fillStyle = c.paper;
         ctx.globalAlpha = 0.86;
         ctx.fillRect(br.x - 7, y0, 14, y1 - y0);
@@ -755,6 +1075,98 @@
         ctx.lineTo(br.x + 7, y1);
         ctx.stroke();
         ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    // 3.4 Continuous Reading Ribbon & Dilation Markers (`clock-a` / `clock-b`)
+    if (geom.storyCurve?.length && geom.warpMeta?.mode !== "narrative") {
+      ctx.save();
+      for (const seg of geom.storyCurve) {
+        const p2 = getPath2D(seg.d);
+        if (!p2) continue;
+        const col = seg.slope === "flashback" ? c.retrograde || c.loop : seg.slope === "forward" ? c.jump : seg.track?.tint && !c.ink ? seg.track.tint : c.trim;
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 4.0;
+        ctx.globalAlpha = 0.78;
+        ctx.setLineDash([]);
+        ctx.stroke(p2);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.9;
+        ctx.globalAlpha = 0.82;
+        ctx.setLineDash(seg.slope === "flashback" ? [5, 3] : []);
+        ctx.stroke(p2);
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+    if (geom.dilationMarkers?.length) {
+      ctx.save();
+      for (const dm of geom.dilationMarkers) {
+        if (dm.kind === "leap") {
+          const col = c.accent || c.jump || c.trim;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.globalAlpha = 0.75;
+          ctx.beginPath();
+          ctx.moveTo(dm.x0, dm.y);
+          ctx.lineTo(dm.x1, dm.y);
+          ctx.moveTo(dm.x0, dm.y - 4);
+          ctx.lineTo(dm.x0, dm.y + 4);
+          ctx.moveTo(dm.x1, dm.y - 4);
+          ctx.lineTo(dm.x1, dm.y + 4);
+          ctx.stroke();
+          ctx.font = `700 7.6px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "0px";
+          const pw = Math.ceil(ctx.measureText(dm.label).width + 14);
+          roundRectPath(ctx, dm.cx - pw / 2, dm.y - 8, pw, 16, 4);
+          ctx.fillStyle = c.track;
+          ctx.globalAlpha = 0.96;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = c.pen;
+          ctx.textAlign = "center";
+          ctx.fillText(dm.label, dm.cx, dm.y + 2.8);
+        } else if (dm.kind === "stasis") {
+          const col = c.jump || c.water || c.trim;
+          const w = Math.max(20, dm.x1 - dm.x0);
+          const y0 = dm.y - dm.h / 2;
+          roundRectPath(ctx, dm.x0, y0, w, dm.h, 4);
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.14;
+          ctx.fill();
+          // Diagonal hatch clip
+          ctx.save();
+          roundRectPath(ctx, dm.x0, y0, w, dm.h, 4);
+          ctx.clip();
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 0.65;
+          ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          for (let sx = dm.x0 - dm.h; sx <= dm.x0 + w + dm.h; sx += 8) {
+            ctx.moveTo(sx, y0 + dm.h);
+            ctx.lineTo(sx + dm.h, y0);
+          }
+          ctx.stroke();
+          ctx.restore();
+          roundRectPath(ctx, dm.x0, y0, w, dm.h, 4);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          ctx.globalAlpha = 0.9;
+          ctx.setLineDash([4, 2.5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = `700 7.4px ${c.font.face}`;
+          ctx.textAlign = "center";
+          if (hasLS) ctx.letterSpacing = "0px";
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = 2.4;
+          ctx.strokeText(dm.label, (dm.x0 + dm.x1) / 2, dm.y + 2.6);
+          ctx.fillStyle = c.pen;
+          ctx.fillText(dm.label, (dm.x0 + dm.x1) / 2, dm.y + 2.6);
+        }
       }
       ctx.restore();
     }
@@ -849,7 +1261,7 @@
       const hwLinks = [...geom.links].filter((l) => !!l._highway).sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of hwLinks) {
         if ((l.minZoom ?? 1) > zoomRatio) continue;
-        const dim = timelineMod.bookDimmed(l, activeBooks);
+        const dim = isDim("link", l);
         const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
         const col = timelineMod.linkColor(c, l.kind);
         const baseOp = dim ? 0.16 : 0.82;
@@ -930,6 +1342,39 @@
       for (const sax of geom.secondaryAxes || []) {
         drawAxisCanvas(ctx, c, sax, sax.breaks, hasLS);
       }
+      // Cycle causal-loop SCC paradox brackets above the causal-depth ruler
+      if (geom.sccBrackets?.length) {
+        ctx.save();
+        const by = geom.axis.y - 21;
+        const col = c.loop || c.accent;
+        for (const br of geom.sccBrackets) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.globalAlpha = 0.82;
+          ctx.beginPath();
+          ctx.moveTo(br.x0, by + 5);
+          ctx.lineTo(br.x0, by);
+          ctx.lineTo(br.x1, by);
+          ctx.lineTo(br.x1, by + 5);
+          ctx.stroke();
+          const lbl = `∞ ${br.label}`;
+          ctx.font = `700 7.2px ${c.font.face}`;
+          if (hasLS) ctx.letterSpacing = "0px";
+          const pw = Math.ceil(ctx.measureText(lbl).width + 10);
+          const cx = (br.x0 + br.x1) / 2;
+          roundRectPath(ctx, cx - pw / 2, by - 7, pw, 13, 3);
+          ctx.fillStyle = c.paper;
+          ctx.globalAlpha = 1;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.textAlign = "center";
+          ctx.fillText(lbl, cx, by + 2.2);
+        }
+        ctx.restore();
+      }
     }
 
     // 4.5 Braid Scene Pills & StoryFlow Ribbons
@@ -948,26 +1393,46 @@
       }
       for (const rb of geom.ribbons || []) {
         const col = c.ink ? c.pen : rb.color || c.trim;
+        const rbOp = rb._actorRole === "copresent" ? 0.30 : isDim("ribbon", rb) ? 0.18 : rb._focus ? 0.96 : 0.80;
+        const rbW = rb._focus ? 2.8 : 2.1;
         const p2 = getPath2D(rb.d);
         if (p2) {
           ctx.strokeStyle = c.paper;
-          ctx.lineWidth = 4.0;
-          ctx.globalAlpha = 0.82;
+          ctx.lineWidth = rbW + 1.9;
+          ctx.globalAlpha = rbOp < 0.4 ? 0.35 : 0.82;
           ctx.stroke(p2);
           ctx.strokeStyle = col;
-          ctx.lineWidth = 2.1;
-          ctx.globalAlpha = 0.80;
+          ctx.lineWidth = rbW;
+          ctx.globalAlpha = rbOp;
           ctx.stroke(p2);
         }
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.arc(rb.startPt[0], rb.startPt[1], 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = c.paper;
-        ctx.fill();
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        if (rb.endKind === "death") {
+        ctx.globalAlpha = rbOp;
+        if (rb._clippedLeft) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(rb.startPt[0] + 4, rb.startPt[1] - 4);
+          ctx.lineTo(rb.startPt[0] - 1, rb.startPt[1]);
+          ctx.lineTo(rb.startPt[0] + 4, rb.startPt[1] + 4);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(rb.startPt[0], rb.startPt[1], 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = c.paper;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        if (rb._clippedRight) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(rb.endPt[0] - 4, rb.endPt[1] - 4);
+          ctx.lineTo(rb.endPt[0] + 1, rb.endPt[1]);
+          ctx.lineTo(rb.endPt[0] - 4, rb.endPt[1] + 4);
+          ctx.stroke();
+        } else if (rb.endKind === "death") {
           ctx.strokeStyle = col;
           ctx.lineWidth = 2.2;
           ctx.beginPath();
@@ -980,6 +1445,7 @@
           ctx.fillStyle = col;
           ctx.fill();
         }
+        ctx.globalAlpha = Math.min(1, rbOp + 0.12);
         ctx.font = `700 7.6px ${c.font.face}`;
         ctx.textAlign = rb.startTag.align === "end" ? "right" : "left";
         if (hasLS) ctx.letterSpacing = "0px";
@@ -1016,10 +1482,10 @@
     }
 
     // 5. Duration Spans
-    if (showSpans && geom.spans.length) {
+    if (showSpans && geom.spans.length && !geom.dialMeta) {
       for (const s of geom.spans) {
         if ((s.minZoom ?? 1) > zoomRatio) continue;
-        drawSpanFull(ctx, c, s, hasLS, timelineMod.bookDimmed(s, activeBooks) ? 0.2 : 1);
+        drawSpanFull(ctx, c, s, hasLS, isDim("span", s) ? 0.2 : 1);
       }
     }
 
@@ -1028,7 +1494,7 @@
       const ordered = [...geom.links].sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of ordered) {
         if ((l.minZoom ?? 1) > zoomRatio) continue;
-        const dim = timelineMod.bookDimmed(l, activeBooks);
+        const dim = isDim("link", l);
         const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
         const col = timelineMod.linkColor(c, l.kind);
         const isHighway = !!l._highway;
@@ -1099,11 +1565,43 @@
       }
     }
 
+    // 6.5 Cycle Cross-World Portal Stubs
+    if (showLinks && geom.portalStubs?.length) {
+      ctx.save();
+      for (const ps of geom.portalStubs) {
+        const col = timelineMod.linkColor(c, ps.kind || "world-hop");
+        const px = ps.dir === "out" ? ps.x : ps.x + ps.w;
+        const py = ps.y + ps.h / 2;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.15;
+        ctx.setLineDash([3, 2.5]);
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.moveTo(ps.event.at[0], ps.event.at[1]);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        roundRectPath(ctx, ps.x, ps.y, ps.w, ps.h, 3.5);
+        ctx.fillStyle = c.track;
+        ctx.globalAlpha = 0.95;
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.font = `700 7.2px ${c.font.face}`;
+        ctx.textAlign = "center";
+        if (hasLS) ctx.letterSpacing = "0px";
+        ctx.fillText(ps.label, ps.x + ps.w / 2, ps.y + 10);
+      }
+      ctx.restore();
+    }
+
     // 7. Milestone Events
     if (showEvents && geom.events.length) {
       for (const ev of geom.events) {
         if ((ev.minZoom ?? 1) > zoomRatio) continue;
-        drawEventFull(ctx, c, ev, hasLS, timelineMod.bookDimmed(ev, activeBooks) ? 0.2 : 1);
+        drawEventFull(ctx, c, ev, hasLS, isDim("event", ev) ? 0.2 : 1);
       }
     }
 
@@ -1209,7 +1707,7 @@
       }
       // Compact Auto-Generated Active-Symbol Legend Strip inside bottom neatline (100% parity with SVG)
       if (c.layers.frame && data.geography && timelineMod.activeLegendItems) {
-        const items = timelineMod.activeLegendItems(c, data.geography);
+        const items = timelineMod.activeLegendItems(c, data.geography, geom);
         if (items.length) {
           ctx.save();
           if (hasLS) ctx.letterSpacing = "0px";
@@ -1576,6 +2074,426 @@
     ctx.restore();
   }
 
+  // ── 60fps Live Tier-2 Playhead Overlay (`drawTimelinePlayhead`) — Zero Base-Plate Re-Renders! ──
+  function drawTimelinePlayhead(ctx, c, geom, playhead, unit = 1) {
+    if (!ctx || !c || !geom || !playhead) return;
+    const layout = timelineMod?.layout;
+    if (!layout?.samplePlayhead) return;
+    const sample = layout.samplePlayhead(geom, playhead);
+    if (!sample) return;
+    const hasLS = "letterSpacing" in ctx;
+    const hlCol = c.dark ? "#ffca64" : "#d98218";
+    const haloCol = c.dark ? c.paper : "#ffffff";
+
+    const drawReadoutChip = (label, cx, cy, col = hlCol) => {
+      if (!label) return;
+      ctx.save();
+      ctx.font = `700 8.2px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "0px";
+      const tw = ctx.measureText(label).width;
+      const pw = Math.ceil(tw + 16);
+      const ph = 18;
+      const px = Math.max(18, Math.min(1382 - pw, cx - pw / 2));
+      const py = Math.max(18, Math.min(930 - ph, cy - ph / 2));
+      roundRectPath(ctx, px, py, pw, ph, 4);
+      ctx.fillStyle = c.track || c.paper;
+      ctx.globalAlpha = 0.97;
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.2 * Math.min(1.5, unit);
+      ctx.stroke();
+      ctx.fillStyle = c.pen;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(label, px + pw / 2, py + 12.2);
+      ctx.restore();
+    };
+
+    ctx.save();
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.textBaseline = "alphabetic";
+
+    // 1. CLOCK DIAL — Rotating Brass/Gold Hand + Radial Simultaneity Wedge
+    if (sample.kind === "clock-dial" && geom.dialMeta) {
+      const dm = geom.dialMeta;
+      const ang = sample.angle;
+      const dAng = Math.max(0.06, Math.abs(dm.sweepRad) * 0.028);
+      ctx.beginPath();
+      ctx.arc(dm.cx, dm.cy, dm.bezelR1, ang - dAng, ang + dAng);
+      ctx.arc(dm.cx, dm.cy, dm.rInner, ang + dAng, ang - dAng, true);
+      ctx.closePath();
+      ctx.fillStyle = hlCol;
+      ctx.globalAlpha = 0.16;
+      ctx.fill();
+
+      // Clock hand from hub to outer bezel
+      ctx.globalAlpha = 0.86;
+      ctx.strokeStyle = haloCol;
+      ctx.lineWidth = 4.4 * unit;
+      ctx.beginPath();
+      ctx.moveTo(dm.cx, dm.cy);
+      ctx.lineTo(sample.x, sample.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 2.1 * unit;
+      ctx.beginPath();
+      ctx.moveTo(dm.cx, dm.cy);
+      ctx.lineTo(sample.x, sample.y);
+      ctx.stroke();
+
+      // Concentric ring intersections along active hand
+      for (const rg of dm.rings || []) {
+        const ix = dm.cx + Math.cos(ang) * rg.rMid;
+        const iy = dm.cy + Math.sin(ang) * rg.rMid;
+        ctx.beginPath();
+        ctx.arc(ix, iy, 3.2 * unit, 0, Math.PI * 2);
+        ctx.fillStyle = rg.tint || hlCol;
+        ctx.fill();
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 1.2 * unit;
+        ctx.stroke();
+      }
+      // Hub pin & bezel jewel
+      ctx.beginPath();
+      ctx.arc(dm.cx, dm.cy, 5 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = hlCol;
+      ctx.fill();
+      ctx.strokeStyle = c.paper;
+      ctx.lineWidth = 1.4 * unit;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sample.x, sample.y, 4.2 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = hlCol;
+      ctx.fill();
+      ctx.stroke();
+
+      for (const ev of sample.activeEvents || []) {
+        drawEventFull(ctx, c, ev, hasLS, 1);
+        ctx.beginPath();
+        ctx.arc(ev.at[0], ev.at[1], 9 * unit, 0, Math.PI * 2);
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 2 * unit;
+        ctx.stroke();
+      }
+      drawReadoutChip(sample.readout || sample.primaryLabel, dm.cx, dm.cy - dm.rInner + 24, hlCol);
+      ctx.restore();
+      return;
+    }
+
+    // 2. WARP:NARRATIVE 2D CURVE — Spline Bead + Traversed Trail + Dual X & Y Crosshairs
+    if (sample.kind === "narrative-2d" && geom.warpMeta?.mode === "narrative") {
+      const wm = geom.warpMeta;
+      const axY = geom.axis?.y ?? 882;
+      const curve = geom.storyCurve || [];
+      // Traversed spline segments highlighted
+      for (let i = 0; i < (sample.curveIndex ?? 0); i++) {
+        const p2 = getPath2D(curve[i]?.d);
+        if (!p2) continue;
+        ctx.strokeStyle = haloCol;
+        ctx.lineWidth = 5.2 * unit;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke(p2);
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 3.0 * unit;
+        ctx.globalAlpha = 0.94;
+        ctx.stroke(p2);
+      }
+      // Partial active cubic segment up to curveFrac
+      const curSeg = curve[sample.curveIndex ?? 0];
+      if (curSeg && curSeg.from && curSeg.to) {
+        const a = curSeg.from.at, b = curSeg.to.at;
+        const xm = (a[0] + b[0]) / 2;
+        const steps = 12;
+        const maxT = sample.curveFrac ?? 0;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        for (let s = 1; s <= steps; s++) {
+          const t = (s / steps) * maxT, u = 1 - t, u2 = u * u, t2 = t * t;
+          ctx.lineTo(
+            u2 * u * a[0] + 3 * u2 * t * xm + 3 * u * t2 * xm + t2 * t * b[0],
+            u2 * u * a[1] + 3 * u2 * t * a[1] + 3 * u * t2 * b[1] + t2 * t * b[1],
+          );
+        }
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 3.2 * unit;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      }
+      // Dual dashed crosshairs to Reading X-axis & Story Y-axis
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 1.35 * unit;
+      ctx.globalAlpha = 0.88;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(sample.x, sample.y);
+      ctx.lineTo(sample.x, axY);
+      ctx.moveTo(sample.x, sample.y);
+      ctx.lineTo(wm.yAxisX, sample.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Axis ticks
+      ctx.fillStyle = hlCol;
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(sample.x, axY, 4 * unit, 0, Math.PI * 2);
+      ctx.arc(wm.yAxisX, sample.y, 4 * unit, 0, Math.PI * 2);
+      ctx.fill();
+      // Live traveler bead on spline
+      const beadCol = sample.slope === "flashback" ? c.retrograde || c.loop : sample.slope === "forward" ? c.jump : hlCol;
+      ctx.beginPath();
+      ctx.arc(sample.x, sample.y, 7.5 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
+      ctx.strokeStyle = beadCol;
+      ctx.lineWidth = 2.5 * unit;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sample.x, sample.y, 3.2 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = beadCol;
+      ctx.fill();
+
+      drawReadoutChip(sample.primaryLabel, sample.x, axY + 20, hlCol);
+      if (sample.secondaryLabel) drawReadoutChip(sample.secondaryLabel, Math.max(84, wm.yAxisX - 44), sample.y, hlCol);
+      if (sample.deltaLabel) drawReadoutChip(sample.deltaLabel, sample.x + 62, sample.y - 24, beadCol);
+      ctx.restore();
+      return;
+    }
+
+    // 3. WARP:DILATION DUAL CLOCKS — 3-Piece Warped Plumb-Line Across Central Membrane
+    if (sample.kind === "dilation-dual" && geom.warpMeta?.mode === "dilation") {
+      const wm = geom.warpMeta;
+      const aY = geom.axis?.y ?? wm.aTop + 34;
+      const bY = geom.secondaryAxes?.[0]?.y ?? wm.bTop + 34;
+      const ym = (wm.aBot + wm.bTop) / 2;
+      if (sample.activeBand?.d) {
+        const p2 = getPath2D(sample.activeBand.d);
+        if (p2) {
+          ctx.fillStyle = hlCol;
+          ctx.globalAlpha = 0.18;
+          ctx.fill(p2);
+          ctx.strokeStyle = hlCol;
+          ctx.lineWidth = 1.6 * unit;
+          ctx.globalAlpha = 0.85;
+          ctx.stroke(p2);
+        }
+      }
+      const tracePlumb = () => {
+        ctx.beginPath();
+        ctx.moveTo(sample.xA, aY);
+        ctx.lineTo(sample.xA, wm.aBot);
+        ctx.bezierCurveTo(sample.xA, ym, sample.xB, ym, sample.xB, wm.bTop);
+        ctx.lineTo(sample.xB, wm.bBot);
+      };
+      ctx.strokeStyle = haloCol;
+      ctx.lineWidth = 4.6 * unit;
+      ctx.globalAlpha = 0.82;
+      tracePlumb();
+      ctx.stroke();
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 2.0 * unit;
+      ctx.globalAlpha = 1;
+      tracePlumb();
+      ctx.stroke();
+      // Glowing beads on BOTH rulers
+      for (const [bx, by] of [[sample.xA, aY], [sample.xB, bY]]) {
+        ctx.beginPath();
+        ctx.arc(bx, by, 4.8 * unit, 0, Math.PI * 2);
+        ctx.fillStyle = hlCol;
+        ctx.fill();
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 1.3 * unit;
+        ctx.stroke();
+      }
+      for (const ev of sample.activeEvents || []) {
+        drawEventFull(ctx, c, ev, hasLS, 1);
+        ctx.beginPath();
+        ctx.arc(ev.at[0], ev.at[1], 8.5 * unit, 0, Math.PI * 2);
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 1.9 * unit;
+        ctx.stroke();
+      }
+      drawReadoutChip(sample.readout || `${sample.primaryLabel} ↔ ${sample.secondaryLabel}`, (sample.xA + sample.xB) / 2, ym, hlCol);
+      ctx.restore();
+      return;
+    }
+
+    // 4. CYCLE LOOP MODE — Comet-Head Cursor Illuminating Causal Chain & Bootstrap Loop Arrows
+    if (sample.kind === "cycle-loop" && sample.loopChain?.hops?.length) {
+      const chain = sample.loopChain;
+      const hops = chain.hops;
+      ctx.fillStyle = c.veil || c.paper;
+      ctx.globalAlpha = c.dark ? 0.56 : 0.50;
+      ctx.fillRect(12, 12, 1376, 936);
+      ctx.globalAlpha = 1;
+
+      const chainEvs = [];
+      const seenEv = new Set();
+      for (let i = 0; i < hops.length; i++) {
+        const h = hops[i];
+        if (!seenEv.has(h.fromEv.id)) { seenEv.add(h.fromEv.id); chainEvs.push(h.fromEv); }
+        if (!seenEv.has(h.toEv.id)) { seenEv.add(h.toEv.id); chainEvs.push(h.toEv); }
+        const col = timelineMod.linkColor(c, h.kind);
+        if (i < sample.loopHopIndex) {
+          const p2 = getPath2D(h.link.d);
+          if (p2) {
+            ctx.strokeStyle = haloCol;
+            ctx.lineWidth = 5.0 * unit;
+            ctx.globalAlpha = 0.85;
+            ctx.stroke(p2);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 2.6 * unit;
+            ctx.globalAlpha = 1;
+            ctx.stroke(p2);
+            drawArrow(ctx, h.link.end, h.link.angle, col, 5.4, h.link._highway ? 2.5 : 7.5);
+          }
+        } else if (i === sample.loopHopIndex) {
+          // Progressive partial stroke up to comet head
+          const targetDist = sample.loopHopFrac * h.len;
+          ctx.beginPath();
+          ctx.moveTo(h.pts[0][0], h.pts[0][1]);
+          for (let k = 1; k < h.pts.length; k++) {
+            if (h.cum[k] <= targetDist) {
+              ctx.lineTo(h.pts[k][0], h.pts[k][1]);
+            } else {
+              const segLen = Math.max(1e-6, h.cum[k] - h.cum[k - 1]);
+              const u = Math.max(0, Math.min(1, (targetDist - h.cum[k - 1]) / segLen));
+              ctx.lineTo(h.pts[k - 1][0] + (h.pts[k][0] - h.pts[k - 1][0]) * u, h.pts[k - 1][1] + (h.pts[k][1] - h.pts[k - 1][1]) * u);
+              break;
+            }
+          }
+          ctx.strokeStyle = haloCol;
+          ctx.lineWidth = 5.4 * unit;
+          ctx.globalAlpha = 0.88;
+          ctx.stroke();
+          ctx.strokeStyle = hlCol;
+          ctx.lineWidth = 3.0 * unit;
+          ctx.globalAlpha = 1;
+          ctx.stroke();
+        }
+      }
+      // Chain events + numbered step badges
+      chainEvs.forEach((ev, idx) => {
+        drawEventFull(ctx, c, ev, hasLS, 1);
+        const bx = ev.at[0] + 9, by = ev.at[1] - 9;
+        ctx.beginPath();
+        ctx.arc(bx, by, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 && chain.isClosedLoop ? c.loop || hlCol : hlCol;
+        ctx.fill();
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = c.paper;
+        ctx.font = `700 7.2px ${c.font.face}`;
+        ctx.textAlign = "center";
+        if (hasLS) ctx.letterSpacing = "0px";
+        ctx.fillText(String(idx + 1), bx, by + 2.5);
+      });
+      // Glowing comet head
+      ctx.beginPath();
+      ctx.arc(sample.x, sample.y, 7.5 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 2.6 * unit;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sample.x, sample.y, 3.4 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = hlCol;
+      ctx.fill();
+      drawReadoutChip(sample.readout || sample.primaryLabel, sample.x, Math.max(92, sample.y - 24), hlCol);
+      ctx.restore();
+      return;
+    }
+
+    // 5. LINEAR / BRAID / READING / CLOCK-STRIP / UNROLLED / CLOCK-A / CLOCK-B — Vertical Playhead Needle
+    const yTop = geom.axis?.isBottom ? 114 : geom.axis?.y ?? 122;
+    const yBot = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : 922;
+    if (playhead.mode === "cumulative" && sample.x < geom.plotRight) {
+      ctx.fillStyle = c.veil || c.paper;
+      ctx.globalAlpha = 0.46;
+      ctx.fillRect(sample.x, yTop, geom.plotRight - sample.x, yBot - yTop);
+      ctx.globalAlpha = 1;
+    }
+    // Highlight crossing links
+    for (const l of sample.activeLinks || []) {
+      const p2 = getPath2D(l.d);
+      if (!p2) continue;
+      const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
+      const col = timelineMod.linkColor(c, l.kind);
+      ctx.strokeStyle = haloCol;
+      ctx.lineWidth = meta.width + 3.4 * unit;
+      ctx.globalAlpha = 0.78;
+      ctx.stroke(p2);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = meta.width + 0.7 * unit;
+      ctx.globalAlpha = 0.94;
+      if (meta.dash) ctx.setLineDash(meta.dash);
+      ctx.stroke(p2);
+      ctx.setLineDash([]);
+    }
+    // Highlight active spans
+    for (const s of sample.activeSpans || []) {
+      roundRectPath(ctx, s.x0, s.y - s.h / 2, Math.max(8, s.x1 - s.x0), s.h, 4);
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 1.8 * unit;
+      ctx.globalAlpha = 0.95;
+      ctx.stroke();
+    }
+    // Vertical brass/accent playhead hairline + paper halo
+    ctx.strokeStyle = haloCol;
+    ctx.lineWidth = 4.2 * unit;
+    ctx.globalAlpha = 0.82;
+    ctx.beginPath();
+    ctx.moveTo(sample.x, yTop);
+    ctx.lineTo(sample.x, yBot);
+    ctx.stroke();
+    ctx.strokeStyle = hlCol;
+    ctx.lineWidth = 1.8 * unit;
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.moveTo(sample.x, yTop);
+    ctx.lineTo(sample.x, yBot);
+    ctx.stroke();
+    // Top axis diamond handle
+    ctx.fillStyle = hlCol;
+    ctx.strokeStyle = c.paper;
+    ctx.lineWidth = 1.2 * unit;
+    ctx.beginPath();
+    ctx.moveTo(sample.x, yTop - 5.5 * unit);
+    ctx.lineTo(sample.x + 5.5 * unit, yTop);
+    ctx.lineTo(sample.x, yTop + 5.5 * unit);
+    ctx.lineTo(sample.x - 5.5 * unit, yTop);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Concurrent braid ribbon beads right at (x, y)!
+    for (const ar of sample.activeRibbons || []) {
+      const col = c.ink ? c.pen : ar.ribbon.color || hlCol;
+      ctx.beginPath();
+      ctx.arc(sample.x, ar.y, 4.6 * unit, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.strokeStyle = c.paper;
+      ctx.lineWidth = 1.6 * unit;
+      ctx.stroke();
+    }
+    // Active event focus rings
+    for (const ev of sample.activeEvents || []) {
+      drawEventFull(ctx, c, ev, hasLS, 1);
+      ctx.beginPath();
+      ctx.arc(ev.at[0], ev.at[1], 8.8 * unit, 0, Math.PI * 2);
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 2.0 * unit;
+      ctx.stroke();
+    }
+    drawReadoutChip(sample.readout || sample.primaryLabel, sample.x, Math.max(24, yTop - 16), hlCol);
+    ctx.restore();
+  }
+
   AC.drawTimelineBase = drawTimelineBase;
   AC.drawTimelineHover = drawTimelineHover;
+  AC.drawTimelinePlayhead = drawTimelinePlayhead;
 })(_AtlasCanvasInternals);

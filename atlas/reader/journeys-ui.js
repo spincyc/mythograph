@@ -251,14 +251,22 @@
     const hint = $("volHint");
     if (chart === "genealogy") {
       hint.hidden = true;
-    } else if (chart === "timeline" && selCount > 0 && MR.displayOpts.focusActiveBooks !== false) {
+    } else if (chart === "timeline" && selCount > 0 && MR.selectedBooks[0]?.unit !== "overview") {
       const ranges = formatIndexRanges(MR.selectedBooks.map((b) => parts.indexOf(b)).filter((n) => n >= 0));
       hint.hidden = false;
       hint.className = "vol-hint multi";
-      hint.textContent =
-        selCount >= 2
-          ? `Highlighting ${selCount} ${label.toLowerCase()} (${ranges}) · unselected events dimmed`
-          : "Highlighting selection · unselected events dimmed";
+      const fitted = MR.dynamicView ? MR.dynamicView.fitAxes !== false : false;
+      if (fitted) {
+        hint.textContent =
+          selCount >= 2
+            ? `Axes fitted to ${selCount} ${label.toLowerCase()} (${ranges})`
+            : "Axes fitted to selection · toggle Full in stage bar to compare";
+      } else {
+        hint.textContent =
+          selCount >= 2
+            ? `Full span · ${selCount} ${label.toLowerCase()} highlighted (${ranges})`
+            : "Full span · selection highlighted";
+      }
     } else if (total <= 1) {
       hint.hidden = true;
     } else if (selCount >= 2) {
@@ -296,8 +304,11 @@
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
     $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
-    const activeNames = new Set(MR.routes.map((r) => r.name));
     const ch = MR.data?.geography?.chart || "land";
+    const isDynTl = ch === "timeline" && Boolean(MR.dynamicView);
+    const activeNames = isDynTl
+      ? new Set(MR.dynamicView.actor ? [MR.dynamicView.actor] : [])
+      : new Set(MR.routes.map((r) => r.name));
     const emptyMsg =
       ch === "genealogy"
         ? "No matching chains or loops."
@@ -333,6 +344,10 @@
   }
 
   function renderActiveTray() {
+    if (MR.isDynamicChart?.()) {
+      $("activeTray").hidden = true;
+      return;
+    }
     const has = MR.routes.length > 0;
     $("activeTray").hidden = !has;
     $("activeCount").textContent = has ? `${MR.routes.length}/${MR.MAX_ROUTES}` : "";
@@ -382,8 +397,10 @@
     refresh();
   }
 
-  function setBooks(nextList) {
+  function setBooks(nextList, opts = {}) {
     stopPlayback();
+    const isDyn = Boolean(MR.isDynamicChart?.());
+    const chart = MR.data?.geography?.chart || "land";
     const keepNames = MR.routes.length ? MR.routes.map((r) => r.name) : MR.previousName ? [MR.previousName] : [];
     const prevActiveName = MR.routes[MR.activeRoute]?.name || "";
     MR.expandedGroup = null;
@@ -418,9 +435,10 @@
       MR.activeRoute = 0;
     }
 
-    $("picker").hidden = !MR.mergedCatalog;
-    $("record").hidden = !MR.routes.length;
-    $("warning").hidden = !!MR.mergedCatalog;
+    const hideNonTimelineDyn = chart === "genealogy" || chart === "diagram";
+    $("picker").hidden = hideNonTimelineDyn || !MR.mergedCatalog;
+    $("record").hidden = isDyn || !MR.routes.length;
+    $("warning").hidden = hideNonTimelineDyn || !!MR.mergedCatalog;
     $("limits").innerHTML = MR.selectedBooks
       .filter((b) => b.limits)
       .map((b) => "<h4>" + esc(b.title) + "</h4><p>" + esc(b.limits) + "</p>")
@@ -429,10 +447,31 @@
       $("types").hidden =
         !MR.mergedCatalog.routes.some((r) => r.members) || !MR.mergedCatalog.routes.some((r) => !r.members);
     }
-    renderBooks();
-    if (MR.data?.geography?.chart === "timeline" && MR.displayOpts.focusActiveBooks !== false) {
+
+    if (chart === "timeline" && MR.dynamicView && !opts.fromPreset) {
+      const nextBooks =
+        MR.selectedBooks.length > 0 && MR.selectedBooks[0]?.unit !== "overview"
+          ? MR.selectedBooks.map((b) => b.title)
+          : [];
+      MR.dynamicView.activeBooks = nextBooks;
+      MR.dynamicView.domain = null;
+      MR.lastGeom = null;
+      MR.lastGeomKey = "";
       MR.plateKey = "";
       MR.sharpBox = null;
+      MR.lastLabelKey = "";
+    }
+
+    renderBooks();
+    if (chart === "timeline" && MR.displayOpts.focusActiveBooks !== false) {
+      MR.plateKey = "";
+      MR.sharpBox = null;
+    }
+    if (opts.fromPreset) {
+      renderRoster();
+      renderActiveTray();
+      MR.renderDisplayMenu?.();
+      return;
     }
     refresh();
   }
@@ -492,14 +531,20 @@
     MR.activeRegion = "";
     MR.syncRegionsButton();
     MR.renderRegionsMenu();
+    const isDyn = Boolean(MR.isDynamicChart?.());
     renderRoster();
     renderActiveTray();
     renderFollow();
-    $("record").hidden = !MR.routes.length;
+    $("record").hidden = isDyn || !MR.routes.length;
     renderNotes();
     MR.renderDisplayMenu();
     progress();
-    MR.frame = MR.routes.length ? trips.bounds(MR.data, MR.routes) : world;
+    if (isDyn) {
+      MR.renderDynamicUI?.();
+      MR.frame = world;
+    } else {
+      MR.frame = MR.routes.length ? trips.bounds(MR.data, MR.routes) : world;
+    }
     MR.fit(MR.frame, true);
     MR.forceCommit = true;
   }
@@ -622,6 +667,10 @@
   }
 
   function progress() {
+    if (MR.isDynamicChart?.()) {
+      $("dock").hidden = true;
+      return;
+    }
     const route = MR.routes[MR.activeRoute];
     const hasRoutes = MR.routes.length > 0;
     const multiStop = route && route.stops.length > 1;
@@ -746,10 +795,10 @@
     const diagram = g.chart === "diagram";
     let diagHits = null;
     if (diagram) {
-      const geom = MR.map.prepareWorld(MR.data, "diagram", { maxLod: 0 });
+      const geom = MR.getCurrentGeom ? MR.getCurrentGeom() : MR.map.prepareWorld(MR.data, "diagram", { maxLod: 0 });
       if (typeof AtlasDiagram !== "undefined" && !geom.hits?.length) {
         const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
-        if (c) AtlasDiagram.buildScene(c, g, geom, MR.data);
+        if (c) AtlasDiagram.buildScene(c, g, geom, MR.data, { dynamicView: MR.dynamicView, displayOpts: MR.displayOpts });
       }
       diagHits = geom.hits || null;
     }
@@ -872,15 +921,35 @@
 
   function focusDiagramEntry({ diagNode, diagEvent, diagLink, diagItem }) {
     const chart = MR.data.geography.chart;
-    const geom = MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
-    if (chart === "diagram" && typeof AtlasDiagram !== "undefined" && !geom.hitById?.size) {
-      const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
-      if (c) AtlasDiagram.buildScene(c, MR.data.geography, geom, MR.data);
+    const readGeom = () => {
+      const g = MR.getCurrentGeom ? MR.getCurrentGeom() : MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
+      if (chart === "diagram" && typeof AtlasDiagram !== "undefined" && !g.hitById?.size) {
+        const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
+        if (c) AtlasDiagram.buildScene(c, MR.data.geography, g, MR.data, { dynamicView: MR.dynamicView, displayOpts: MR.displayOpts });
+      }
+      return g;
+    };
+    let geom = readGeom();
+    let node = geom.nodeById?.get(diagNode);
+    let event = geom.eventById?.get(diagEvent);
+    let relation = geom.links?.find((l) => l._idx === Number(diagLink));
+    let item = geom.hitById?.get(diagItem);
+    // If an indexed or searched target is hidden by an active dynamic filter/cone/panel, widen cleanly.
+    if (!node && !event && !relation && !item && MR.isDynamicChart?.() && MR.dynamicViewKey?.()) {
+      if (chart === "genealogy") {
+        MR.updateDynamicView?.({ mode: "atlas", panelId: null, focusId: null, eraIndex: null }, { tier: 1, refit: false });
+      } else if (chart === "timeline") {
+        MR.setBooks?.([], { fromPreset: true });
+        MR.updateDynamicView?.({ activeBooks: [], domain: null, actor: null, phaseId: null, loopId: null }, { tier: 1, refit: false });
+      } else if (chart === "diagram") {
+        MR.updateDynamicView?.({ mode: null, lens: null, focusId: null, filterIds: null, step: null }, { tier: 1, refit: false, skipIndexRefresh: true });
+      }
+      geom = readGeom();
+      node = geom.nodeById?.get(diagNode);
+      event = geom.eventById?.get(diagEvent);
+      relation = geom.links?.find((l) => l._idx === Number(diagLink));
+      item = geom.hitById?.get(diagItem);
     }
-    const node = geom.nodeById?.get(diagNode);
-    const event = geom.eventById?.get(diagEvent);
-    const relation = geom.links?.find((l) => l._idx === Number(diagLink));
-    const item = geom.hitById?.get(diagItem);
     if (!node && !event && !relation && !item) return false;
     const hit = node
       ? { kind: "gnode", node, geom }
@@ -942,6 +1011,20 @@
       if (n._houseObj?.name) badges.push(`<span class="diag-badge">${esc(n._houseObj.name)}</span>`);
       if (n.world) badges.push(`<span class="diag-badge">${esc(n.world)}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (MR.dynamicView) {
+        const inConeHere = MR.dynamicView.mode === "cone" && MR.dynamicView.focusId === n.id;
+        const gActs = [
+          inConeHere
+            ? `<button type="button" data-dyn-action="exit-cone" aria-pressed="true">Exit cone (Full atlas)</button>`
+            : `<button type="button" data-dyn-action="focus-cone" data-node-id="${esc(n.id)}">Focus lineage cone</button>`,
+        ];
+        const bandId = n.band || n._bandObj?.id || "";
+        if (bandId && !(MR.dynamicView.mode === "panel" && MR.dynamicView.panelId === bandId)) {
+          const bObj = (MR.data.geography.bands || []).find((b) => b.id === bandId);
+          gActs.push(`<button type="button" data-dyn-action="focus-panel" data-panel-id="${esc(bandId)}">Focus ${esc(bObj?.label || "panel")}</button>`);
+        }
+        items.push(`<div class="diag-actions">${gActs.join("")}</div>`);
+      }
       const sub = [n.dates, n.epithet, n.era].filter(Boolean).join(" · ");
       if (sub) items.push(`<div class="diag-meta">${esc(sub)}</div>`);
       const other = (n.aliases || []).filter((a) => !n.forms?.some((f) => f.name === a));
@@ -1052,6 +1135,18 @@
       if (era && era !== ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(era)}</span>`);
       if (ev.books?.length) badges.push(`<span class="diag-badge">${esc(ev.books.join(", "))}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (MR.dynamicView) {
+        const traced = MR.dynamicView.traceEventId === ev.id;
+        const tActs = [
+          `<button type="button" data-dyn-action="seek-event" data-event-id="${esc(ev.id)}">Center playhead</button>`,
+        ];
+        if ((MR.data.geography.links || []).length) {
+          tActs.push(
+            `<button type="button" data-dyn-action="trace-chain" data-event-id="${esc(ev.id)}" aria-pressed="${traced}">${traced ? "Clear causal trace" : "Trace causal chain"}</button>`,
+          );
+        }
+        items.push(`<div class="diag-actions">${tActs.join("")}</div>`);
+      }
       const dtMeta = [ev.date, ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");
       if (dtMeta) items.push(`<div class="diag-meta">${esc(dtMeta)}</div>`);
       if (ev.note) items.push(`<p class="diag-note">${esc(ev.note)}</p>`);
@@ -1078,6 +1173,13 @@
       if (l.method) badges.push(`<span class="diag-badge">${esc(l.method)}</span>`);
       if (l.certainty && l.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(l.certainty)}">${esc(l.certainty)}</span>`);
       items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (MR.dynamicView && (l.fromEv?.id || l.from)) {
+        const rootId = l.fromEv?.id || l.from;
+        const traced = MR.dynamicView.traceEventId === rootId;
+        items.push(
+          `<div class="diag-actions"><button type="button" data-dyn-action="trace-chain" data-event-id="${esc(rootId)}" aria-pressed="${traced}">${traced ? "Clear causal trace" : "Trace causal chain"}</button></div>`,
+        );
+      }
       if (l.note) items.push(`<p class="diag-note">${esc(l.note)}</p>`);
       const col = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.linkColor(c, l.kind) : c.trim;
       const ends = [];
@@ -1094,12 +1196,24 @@
       if (tr) badges.push(`<span class="diag-badge">${esc(tr.label)}</span>`);
       if (s.books?.length) badges.push(`<span class="diag-badge">${esc(s.books.join(", "))}</span>`);
       items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (MR.dynamicView && Number.isFinite(s.t0) && Number.isFinite(s.t1) && s.t1 > s.t0) {
+        items.push(
+          `<div class="diag-actions"><button type="button" data-dyn-action="fit-span" data-t0="${s.t0}" data-t1="${s.t1}">Fit span to axes</button></div>`,
+        );
+      }
       if (s.note) items.push(`<p class="diag-note">${esc(s.note)}</p>`);
     } else if (hit.kind === "tribbon") {
       const rb = hit.ribbon;
       title = rb.label;
       pt = rb.pts?.[Math.floor((rb.pts.length || 1) / 2)] || pt;
       items.push(`<div class="diag-meta"><span class="diag-badge">Storyline Thread</span></div>`);
+      if (MR.dynamicView) {
+        const actorKey = rb.id || rb.label;
+        const active = MR.dynamicView.actor === actorKey || MR.dynamicView.actor === rb.label;
+        items.push(
+          `<div class="diag-actions"><button type="button" data-dyn-action="toggle-actor" data-actor="${esc(actorKey)}" aria-pressed="${active}">${active ? "Clear thread highlight" : "Highlight thread"}</button></div>`,
+        );
+      }
       if (rb.note) items.push(`<p class="diag-note">${esc(rb.note)}</p>`);
     } else if (hit.kind === "ditem") {
       const it = hit.item;
@@ -1107,6 +1221,19 @@
       pt = it.at || pt;
       if (it.badges?.length) {
         items.push(`<div class="diag-meta">${it.badges.map((b) => `<span class="diag-badge">${esc(b)}</span>`).join("")}</div>`);
+      }
+      if (MR.dynamicView) {
+        const focused = MR.dynamicView.focusId === it.id;
+        const dActs = [
+          `<button type="button" data-dyn-action="focus-item" data-item-id="${esc(it.id)}" aria-pressed="${focused}">${focused ? "Clear focus" : "Focus element"}</button>`,
+        ];
+        const stepVal = it.step ?? it.colIdx ?? it.stageIdx;
+        if (stepVal != null) {
+          dActs.push(`<button type="button" data-dyn-action="seek-item" data-step="${esc(stepVal)}">Seek here</button>`);
+        } else if (it.norm != null) {
+          dActs.push(`<button type="button" data-dyn-action="seek-item" data-norm="${esc(it.norm)}">Seek here</button>`);
+        }
+        items.push(`<div class="diag-actions">${dActs.join("")}</div>`);
       }
       if (it.subtitle) items.push(`<div class="diag-meta">${esc(it.subtitle)}</div>`);
       if (it.note) items.push(`<p class="diag-note">${esc(it.note)}</p>`);
@@ -1242,6 +1369,14 @@
     $("roster").onclick = (e) => {
       if (!MR.mergedCatalog) return;
       const pick = e.target.closest("[data-pick]")?.dataset.pick;
+      const tog = e.target.closest("[data-toggle]")?.dataset.toggle;
+      if (MR.data?.geography?.chart === "timeline" && MR.dynamicView) {
+        const chosen = pick || tog;
+        if (!chosen) return;
+        const nextActor = MR.dynamicView.actor === chosen ? null : chosen;
+        MR.updateDynamicView?.({ actor: nextActor }, { tier: 1 });
+        return;
+      }
       if (pick) {
         const next = MR.mergedCatalog.routes.find((r) => r.name === pick);
         if (!next) return;
@@ -1260,7 +1395,6 @@
         refresh();
         return;
       }
-      const tog = e.target.closest("[data-toggle]")?.dataset.toggle;
       if (tog) {
         const idx = MR.routes.findIndex((r) => r.name === tog);
         if (idx >= 0) {
@@ -1417,6 +1551,8 @@
       }
     };
     $("visits").onclick = (e) => {
+      const dynBtn = e.target.closest("[data-dyn-action]");
+      if (dynBtn && MR.handleCalloutDynamicAction?.(dynBtn)) return;
       const dest = e.target.closest("[data-traveler]")?.dataset;
       if (dest) {
         const target = MR.shelfItems.find((w) => w.id === dest.mapId);

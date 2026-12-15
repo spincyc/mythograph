@@ -681,10 +681,10 @@
     }
   }
 
-  function buildMatrix(scene, spec, c, geo, data) {
+  function buildMatrix(scene, spec, c, geo, data, dv = null) {
     const T = theme(c);
-    const cols = Array.isArray(spec.columns) ? spec.columns : [];
-    const N = cols.length;
+    const allCols = Array.isArray(spec.columns) ? spec.columns : [];
+    const allN = allCols.length;
     const hasLegend = Boolean(spec.legend);
 
     const chrome = drawPlateChrome(scene, c, {
@@ -701,7 +701,7 @@
       drawLegendPlaque(scene, spec.legend, T, chrome.rightX);
     }
 
-    if (!N) {
+    if (!allN) {
       scene.text("No columns defined in matrix specification.", 700, 480, {
         size: 16,
         italic: true,
@@ -711,6 +711,92 @@
       });
       return;
     }
+
+    // Dynamic state normalization (null/empty/default keeps exact static pipeline!)
+    const dynMode = dv?.mode || null;
+    const dynLens = dv?.lens || null;
+    const dynFocusId = dv?.focusId || null;
+    const dynStep = dv?.step !== undefined && dv?.step !== null && Number.isFinite(dv.step) ? Math.round(dv.step) : null;
+    const dynFilterArr = Array.isArray(dv?.filterIds) ? dv.filterIds : [];
+    const isDynamic = Boolean(dynMode || dynLens || dynFocusId || dynStep !== null || dynFilterArr.length);
+    const isDensity = dynMode === "density";
+
+    const groupsAll = Array.isArray(spec.groups) ? spec.groups : [];
+    const motifLanesAll = Array.isArray(spec.motifs?.lanes) ? spec.motifs.lanes : [];
+    const ribbonTracksAll = Array.isArray(spec.ribbons?.tracks) ? spec.ribbons.tracks : [];
+    const groupIdSet = new Set(groupsAll.map((g) => String(g.id)));
+    const motifIdSet = new Set(motifLanesAll.map((m) => String(m.id)));
+    const colIdSet = new Set(allCols.map((cl) => String(cl.id)));
+
+    const filterGroups = new Set();
+    const filterMotifs = new Set();
+    const filterCols = new Set();
+    if (isDynamic) {
+      if (dynLens && groupIdSet.has(dynLens)) filterGroups.add(dynLens);
+      else if (dynLens && motifIdSet.has(dynLens)) filterMotifs.add(dynLens);
+      for (const fid of dynFilterArr) {
+        if (groupIdSet.has(fid)) filterGroups.add(fid);
+        else if (motifIdSet.has(fid)) filterMotifs.add(fid);
+        else if (colIdSet.has(fid)) filterCols.add(fid);
+      }
+    }
+
+    // Compute per-column density score (motifStopCount * 3 + ribbonWeightSum)
+    const colMotifCounts = new Array(allN).fill(0);
+    for (const lane of motifLanesAll) {
+      if (filterMotifs.size && !filterMotifs.has(String(lane.id))) continue;
+      for (const st of lane.stops || []) {
+        if (Number.isInteger(st.col) && st.col >= 0 && st.col < allN) colMotifCounts[st.col]++;
+      }
+    }
+    const colRibbonSums = new Array(allN).fill(0);
+    for (const tr of ribbonTracksAll) {
+      const wts = Array.isArray(tr.weights) ? tr.weights : [];
+      for (let i = 0; i < allN; i++) colRibbonSums[i] += num(wts[i], 0);
+    }
+
+    let activeEntries = allCols.map((col, idx) => ({
+      col,
+      origIdx: idx,
+      motifCount: colMotifCounts[idx],
+      ribbonSum: r1(colRibbonSums[idx]),
+      density: r1(colMotifCounts[idx] * 3 + colRibbonSums[idx]),
+    }));
+
+    if (isDynamic && (filterGroups.size || filterCols.size)) {
+      const filtered = activeEntries.filter((e) => {
+        const gId = String(e.col.group ?? e.col.part ?? "");
+        const matchG = !filterGroups.size || filterGroups.has(gId);
+        const matchC = !filterCols.size || filterCols.has(String(e.col.id));
+        return matchG && matchC;
+      });
+      if (filtered.length) activeEntries = filtered;
+    }
+
+    if (isDensity) {
+      activeEntries.sort((a, b) => b.density - a.density || a.origIdx - b.origIdx);
+    }
+
+    const cols = activeEntries.map((e) => e.col);
+    const origIdxs = activeEntries.map((e) => e.origIdx);
+    const origToVis = new Map();
+    for (let i = 0; i < activeEntries.length; i++) origToVis.set(activeEntries[i].origIdx, i);
+    const N = cols.length;
+    const isFiltered = N !== allN;
+
+    // Resolve active scrubbed/focused column
+    let activeOrigIdx = -1;
+    if (isDynamic) {
+      if (dynFocusId) {
+        const byId = allCols.findIndex((cl) => String(cl.id) === dynFocusId);
+        if (byId >= 0) activeOrigIdx = byId;
+      }
+      if (activeOrigIdx < 0 && dynStep !== null) {
+        activeOrigIdx = Math.max(0, Math.min(allN - 1, dynStep));
+      }
+    }
+    const activeVisIdx = activeOrigIdx >= 0 && origToVis.has(activeOrigIdx) ? origToVis.get(activeOrigIdx) : -1;
+    const colAlpha = (visIdx) => (!isDynamic || activeVisIdx < 0 ? 1 : visIdx === activeVisIdx ? 1 : 0.34);
 
     // Shared archival patterns (created once per scene)
     const emptyHatchPaint = scene.pattern("mat_empty_hatch", {
@@ -738,20 +824,22 @@
     const matrixRight = chrome.rightX;
     const matrixW = matrixRight - matrixX;
 
-    const groups = Array.isArray(spec.groups) ? spec.groups : [];
+    const groups = groupsAll;
     const groupTransitions = new Set();
-    if (groups.length > 1) {
-      for (let gi = 1; gi < groups.length; gi++) {
-        const startCol = groups[gi]?.columns?.[0];
-        if (Number.isInteger(startCol) && startCol > 0 && startCol < N) {
-          groupTransitions.add(startCol);
+    if (!isDensity) {
+      if (!isFiltered && groups.length > 1) {
+        for (let gi = 1; gi < groups.length; gi++) {
+          const startCol = groups[gi]?.columns?.[0];
+          if (Number.isInteger(startCol) && startCol > 0 && startCol < N) {
+            groupTransitions.add(startCol);
+          }
         }
-      }
-    } else {
-      for (let i = 1; i < N; i++) {
-        const gPrev = cols[i - 1].group ?? cols[i - 1].part;
-        const gCur = cols[i].group ?? cols[i].part;
-        if (gCur && gPrev && gCur !== gPrev) groupTransitions.add(i);
+      } else {
+        for (let i = 1; i < N; i++) {
+          const gPrev = cols[i - 1].group ?? cols[i - 1].part;
+          const gCur = cols[i].group ?? cols[i].part;
+          if (gCur && gPrev && gCur !== gPrev) groupTransitions.add(i);
+        }
       }
     }
     const groupGutter = N <= 10 ? 12 : N <= 14 ? 10 : 8;
@@ -935,79 +1023,129 @@
         layer: "titles",
       });
 
-      for (let gi = 0; gi < groups.length; gi++) {
-        const grp = groups[gi];
-        const c0 = Math.max(0, Math.min(N - 1, grp.columns[0]));
-        const c1 = Math.max(c0, Math.min(N - 1, grp.columns[1]));
-        const x0 = colBounds[c0].x0;
-        const x1 = colBounds[c1].x1;
-        const gw = x1 - x0;
-        const gcx = (x0 + x1) * 0.5;
-        const accent = resolveAccent(grp.accent, T, T.trim, gi);
-
-        scene.rect(x0, groupY.y0, gw, groupH, {
+      if (isDensity) {
+        scene.rect(matrixX, groupY.y0, matrixW, groupH, {
           fill: T.panel,
           stroke: gridStroke,
           sw: 0.8,
           layer: "bands",
         });
-        scene.rect(x0, groupY.y0, gw, 3.2, {
-          fill: accent,
+        scene.rect(matrixX, groupY.y0, matrixW, 3.2, {
+          fill: T.ink ? T.pen : T.highlight,
           stroke: "none",
           layer: "bands",
         });
+        const bannerText = "SORTED BY MOTIF & PRESENCE DENSITY (DESCENDING)";
+        const fb = fitCal(bannerText, matrixW - 20, 9.8, 8.0, { ls: 0.9 });
+        scene.text(fb.text, matrixX + matrixW * 0.5, groupY.y0 + 16.0, {
+          size: fb.size,
+          ls: 0.9,
+          fill: T.trim,
+          anchor: "middle",
+          layer: "titles",
+        });
+      } else {
+        for (let gi = 0; gi < groups.length; gi++) {
+          const grp = groups[gi];
+          let c0;
+          let c1;
+          if (!isFiltered) {
+            c0 = Math.max(0, Math.min(N - 1, grp.columns[0]));
+            c1 = Math.max(c0, Math.min(N - 1, grp.columns[1]));
+          } else {
+            const visIdxs = [];
+            for (let oi = grp.columns[0]; oi <= grp.columns[1]; oi++) {
+              if (origToVis.has(oi)) visIdxs.push(origToVis.get(oi));
+            }
+            if (!visIdxs.length) continue;
+            c0 = Math.min(...visIdxs);
+            c1 = Math.max(...visIdxs);
+          }
+          const x0 = colBounds[c0].x0;
+          const x1 = colBounds[c1].x1;
+          const gw = x1 - x0;
+          const gcx = (x0 + x1) * 0.5;
+          const accent = resolveAccent(grp.accent, T, T.trim, gi);
 
-        const labelText = String(grp.label || "");
-        const subText = grp.subtitle ? `—  ${grp.subtitle}` : "";
-        const gapSpan = 8;
-        const wA = measureW(labelText, 9.8, { ls: 0.75 });
-        const wB = subText ? measureW(subText, 9.4, { italic: true }) : 0;
+          scene.rect(x0, groupY.y0, gw, groupH, {
+            fill: T.panel,
+            stroke: gridStroke,
+            sw: 0.8,
+            layer: "bands",
+          });
+          scene.rect(x0, groupY.y0, gw, 3.2, {
+            fill: accent,
+            stroke: "none",
+            layer: "bands",
+          });
 
-        if (subText && wA + gapSpan + wB <= gw - 16) {
-          const startX = gcx - (wA + gapSpan + wB) * 0.5;
-          scene.text(labelText, startX, groupY.y0 + 16.0, {
-            size: 9.8,
-            ls: 0.75,
-            fill: T.pen,
-            anchor: "start",
-            layer: "titles",
-          });
-          scene.text(subText, startX + wA + gapSpan, groupY.y0 + 16.0, {
-            size: 9.4,
-            italic: true,
-            fill: T.trim,
-            anchor: "start",
-            layer: "titles",
-          });
-        } else {
-          const fl = fitCal(labelText, gw - 14, 9.8, 8.0, { ls: 0.75 });
-          scene.text(fl.text, gcx, groupY.y0 + 16.0, {
-            size: fl.size,
-            ls: 0.75,
-            fill: T.pen,
-            anchor: "middle",
-            layer: "titles",
+          const labelText = String(grp.label || "");
+          const subText = grp.subtitle ? `—  ${grp.subtitle}` : "";
+          const gapSpan = 8;
+          const wA = measureW(labelText, 9.8, { ls: 0.75 });
+          const wB = subText ? measureW(subText, 9.4, { italic: true }) : 0;
+
+          if (subText && wA + gapSpan + wB <= gw - 16) {
+            const startX = gcx - (wA + gapSpan + wB) * 0.5;
+            scene.text(labelText, startX, groupY.y0 + 16.0, {
+              size: 9.8,
+              ls: 0.75,
+              fill: T.pen,
+              anchor: "start",
+              layer: "titles",
+            });
+            scene.text(subText, startX + wA + gapSpan, groupY.y0 + 16.0, {
+              size: 9.4,
+              italic: true,
+              fill: T.trim,
+              anchor: "start",
+              layer: "titles",
+            });
+          } else {
+            const fl = fitCal(labelText, gw - 14, 9.8, 8.0, { ls: 0.75 });
+            scene.text(fl.text, gcx, groupY.y0 + 16.0, {
+              size: fl.size,
+              ls: 0.75,
+              fill: T.pen,
+              anchor: "middle",
+              layer: "titles",
+            });
+          }
+
+          scene.hit({
+            id: "grp_" + (grp.id || gi),
+            x: x0,
+            y: groupY.y0,
+            w: gw,
+            h: groupH,
+            title: labelText,
+            subtitle: grp.subtitle || `Columns ${c0 + 1}–${c1 + 1}`,
+            badges: [`Columns ${c0 + 1}–${c1 + 1}`],
+            note: grp.note || `${labelText}${grp.subtitle ? ": " + grp.subtitle : ""}`,
+            color: accent,
+            meta: { kind: "group", action: "isolate", entityId: String(grp.id || gi) },
           });
         }
-
-        scene.hit({
-          id: "grp_" + (grp.id || gi),
-          x: x0,
-          y: groupY.y0,
-          w: gw,
-          h: groupH,
-          title: labelText,
-          subtitle: grp.subtitle || `Columns ${c0 + 1}–${c1 + 1}`,
-          badges: [`Columns ${c0 + 1}–${c1 + 1}`],
-          note: grp.note || `${labelText}${grp.subtitle ? ": " + grp.subtitle : ""}`,
-          color: accent,
-        });
       }
     }
 
-    // Track structural break indices for both phase curves and vertical dashed dividers
-    const breaks = Array.isArray(spec.breaks) ? spec.breaks : [];
-    const breakAfterSet = new Set(breaks.map((b) => b.afterColumn));
+    // Track structural break indices (mapped to visible indices; suppressed in density sort mode)
+    const rawBreaks = Array.isArray(spec.breaks) ? spec.breaks : [];
+    const breaks = [];
+    const breakAfterSet = new Set();
+    if (!isDensity) {
+      for (const brk of rawBreaks) {
+        const oi = brk.afterColumn;
+        if (!isFiltered) {
+          breaks.push(brk);
+          breakAfterSet.add(oi);
+        } else if (origToVis.has(oi) && origToVis.has(oi + 1) && origToVis.get(oi + 1) === origToVis.get(oi) + 1) {
+          const vi = origToVis.get(oi);
+          breaks.push({ ...brk, afterColumn: vi });
+          breakAfterSet.add(vi);
+        }
+      }
+    }
 
     // -----------------------------------------------------------------------
     // 4. CORRESPONDENCE MATRIX ROWS
@@ -1028,60 +1166,65 @@
         const phaseBgs = [];
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || {};
+          const cell = getCell(spec, row.id, col, oi) || {};
           const rawFill = cell.fill || T.panelAlt;
           const adaptedFill = adaptPhaseFill(rawFill, T);
           phaseBgs.push(adaptedFill);
 
-          let paint = adaptedFill;
-          if (Array.isArray(cell.gradient) && cell.gradient.length >= 2 && !T.ink) {
-            const g0 = adaptPhaseFill(cell.gradient[0], T);
-            const g1 = adaptPhaseFill(cell.gradient[cell.gradient.length - 1], T);
-            paint = scene.grad(`mat_ph_${ri}_${i}`, {
-              kind: "linear",
-              x1: b.x0,
-              y1: y0,
-              x2: b.x1,
-              y2: y1,
-              stops: [
-                { off: 0, color: g0, op: 1 },
-                { off: 1, color: g1, op: 1 },
-              ],
+          scene.withAlpha(colAlpha(i), () => {
+            let paint = adaptedFill;
+            if (Array.isArray(cell.gradient) && cell.gradient.length >= 2 && !T.ink) {
+              const g0 = adaptPhaseFill(cell.gradient[0], T);
+              const g1 = adaptPhaseFill(cell.gradient[cell.gradient.length - 1], T);
+              paint = scene.grad(`mat_ph_${ri}_${i}`, {
+                kind: "linear",
+                x1: b.x0,
+                y1: y0,
+                x2: b.x1,
+                y2: y1,
+                stops: [
+                  { off: 0, color: g0, op: 1 },
+                  { off: 1, color: g1, op: 1 },
+                ],
+              });
+            }
+
+            scene.rect(b.x0, y0, b.w, h, {
+              fill: paint,
+              stroke: gridStroke,
+              sw: 0.65,
+              layer: "bands",
             });
-          }
 
-          scene.rect(b.x0, y0, b.w, h, {
-            fill: paint,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
+            if (cell.emblem) {
+              drawPhaseEmblem(scene, cell.emblem, b.cx, y0 + h * 0.27, adaptedFill, T, "ornaments");
+            }
           });
-
-          if (cell.emblem) {
-            drawPhaseEmblem(scene, cell.emblem, b.cx, y0 + h * 0.27, adaptedFill, T, "ornaments");
-          }
         }
 
-        // Pass 2: smooth trend / solar altitude curve segmented cleanly across breaks & zero/missing gaps
+        // Pass 2: smooth trend / solar altitude curve segmented cleanly across breaks & zero/missing gaps (chronological only)
         const curveRuns = [];
-        let curRun = [];
-        for (let i = 0; i < N; i++) {
-          const cell = getCell(spec, row.id, cols[i], i) || {};
-          const v = cell.curveValue;
-          const hasCurve = Number.isFinite(v) && (row.curveIncludeZero ? true : v > 0) && !cell.emblem;
-          if (hasCurve) {
-            curRun.push({ idx: i, val: Math.max(0, Math.min(1, v)) });
-          } else {
-            if (curRun.length >= 2) curveRuns.push(curRun);
-            curRun = [];
+        if (!isDensity) {
+          let curRun = [];
+          for (let i = 0; i < N; i++) {
+            const cell = getCell(spec, row.id, cols[i], origIdxs[i]) || {};
+            const v = cell.curveValue;
+            const hasCurve = Number.isFinite(v) && (row.curveIncludeZero ? true : v > 0) && !cell.emblem;
+            if (hasCurve) {
+              curRun.push({ idx: i, val: Math.max(0, Math.min(1, v)) });
+            } else {
+              if (curRun.length >= 2) curveRuns.push(curRun);
+              curRun = [];
+            }
+            if (breakAfterSet.has(i)) {
+              if (curRun.length >= 2) curveRuns.push(curRun);
+              curRun = [];
+            }
           }
-          if (breakAfterSet.has(i)) {
-            if (curRun.length >= 2) curveRuns.push(curRun);
-            curRun = [];
-          }
+          if (curRun.length >= 2) curveRuns.push(curRun);
         }
-        if (curRun.length >= 2) curveRuns.push(curRun);
 
         const curveTop = y0 + 5.0;
         const curveBot = y0 + h * 0.39;
@@ -1111,7 +1254,7 @@
           // Soft setting tail if the next column dips into an emblem/twilight cell
           const lastIdx = run[run.length - 1].idx;
           if (lastIdx + 1 < N && !breakAfterSet.has(lastIdx)) {
-            const nextCell = getCell(spec, row.id, cols[lastIdx + 1], lastIdx + 1) || {};
+            const nextCell = getCell(spec, row.id, cols[lastIdx + 1], origIdxs[lastIdx + 1]) || {};
             if (Number.isFinite(nextCell.curveValue) && nextCell.curveValue > 0 && nextCell.emblem) {
               const lp = pts[pts.length - 1];
               const nx = colBounds[lastIdx + 1].x0 + 6;
@@ -1139,52 +1282,55 @@
         // Pass 3: lower high-contrast numerals/labels & interactive hits
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || {};
+          const cell = getCell(spec, row.id, col, oi) || {};
           const inkCol = phaseInkFor(phaseBgs[i], T);
           const lbl = String(cell.label || "");
           const sub = String(cell.sublabel || "");
           const isInf = lbl === "∞" || cell.vectorSymbol === "infinity";
 
-          if (isInf) {
-            drawInfinitySymbol(scene, b.cx, sub ? y0 + h * 0.48 : y1 - 10, 5.2, 2.8, inkCol, 1.45, "labels");
-            if (sub) {
-              const fs = fitText(sub, b.w - 6, 8.8, 7.6, { italic: true });
-              scene.text(fs.text, b.cx, y1 - 4.8, {
+          scene.withAlpha(colAlpha(i), () => {
+            if (isInf) {
+              drawInfinitySymbol(scene, b.cx, sub ? y0 + h * 0.48 : y1 - 10, 5.2, 2.8, inkCol, 1.45, "labels");
+              if (sub) {
+                const fs = fitText(sub, b.w - 6, 8.8, 7.6, { italic: true });
+                scene.text(fs.text, b.cx, y1 - 4.8, {
+                  size: fs.size,
+                  italic: true,
+                  fill: inkCol,
+                  opacity: 0.94,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              }
+            } else if (sub) {
+              const fl = fitCal(lbl, b.w - 8, 10.0, 8.2);
+              const fs = fitCal(sub, b.w - 8, 8.6, 7.4, { italic: true });
+              scene.text(fl.text, b.cx, y0 + h * 0.68, {
+                size: fl.size,
+                fill: inkCol,
+                anchor: "middle",
+                layer: "labels",
+              });
+              scene.text(fs.text, b.cx, y1 - 3.8, {
                 size: fs.size,
                 italic: true,
                 fill: inkCol,
-                opacity: 0.94,
+                opacity: 0.9,
+                anchor: "middle",
+                layer: "labels",
+              });
+            } else if (lbl) {
+              const fl = fitText(lbl, b.w - 8, 10.4, 8.2);
+              scene.text(fl.text, b.cx, y1 - 6.0, {
+                size: fl.size,
+                fill: inkCol,
                 anchor: "middle",
                 layer: "labels",
               });
             }
-          } else if (sub) {
-            const fl = fitCal(lbl, b.w - 8, 10.0, 8.2);
-            const fs = fitCal(sub, b.w - 8, 8.6, 7.4, { italic: true });
-            scene.text(fl.text, b.cx, y0 + h * 0.68, {
-              size: fl.size,
-              fill: inkCol,
-              anchor: "middle",
-              layer: "labels",
-            });
-            scene.text(fs.text, b.cx, y1 - 3.8, {
-              size: fs.size,
-              italic: true,
-              fill: inkCol,
-              opacity: 0.9,
-              anchor: "middle",
-              layer: "labels",
-            });
-          } else if (lbl) {
-            const fl = fitText(lbl, b.w - 8, 10.4, 8.2);
-            scene.text(fl.text, b.cx, y1 - 6.0, {
-              size: fl.size,
-              fill: inkCol,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
+          });
 
           const colTitle = normalizeLines(col.title).join(" ");
           scene.hit({
@@ -1195,84 +1341,109 @@
             h,
             title: `${colTitle} · ${row.label}`,
             subtitle: [lbl, sub].filter(Boolean).join(" · "),
-            badges: [col.numeral || col.roman || String(i + 1), row.label],
+            badges: [col.numeral || col.roman || String(oi + 1), row.label],
             note: cell.note || `${colTitle}: ${[lbl, sub].filter(Boolean).join(" — ")}`,
             color: T.adapt(col.accentColor || T.trim, "accent"),
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       } else if (rType === "header") {
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
           const fill = col.highlight ? hlFill : baseCellFill;
-          scene.rect(b.x0, y0, b.w, h, {
-            fill,
-            stroke: gridStroke,
-            sw: 0.7,
-            layer: "bands",
-          });
-          if (col.accentColor) {
-            scene.rect(b.x0, y0, b.w, 2.4, {
-              fill: resolveAccent(col.accentColor, T, T.trim, i),
-              stroke: "none",
+          const numeral = col.numeral || (col.roman ? `${col.roman} · ${col.index ?? oi + 1}` : String(col.index ?? oi + 1));
+
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h, {
+              fill,
+              stroke: gridStroke,
+              sw: 0.7,
               layer: "bands",
             });
-          }
+            if (col.accentColor) {
+              scene.rect(b.x0, y0, b.w, 2.4, {
+                fill: resolveAccent(col.accentColor, T, T.trim, oi),
+                stroke: "none",
+                layer: "bands",
+              });
+            }
 
-          const numeral = col.numeral || (col.roman ? `${col.roman} · ${col.index ?? i + 1}` : String(col.index ?? i + 1));
-          const fNum = fitText(numeral, b.w - 8, 8.9, 7.6, { ls: 0.4 });
-          scene.text(fNum.text, b.cx, y0 + 11.8, {
-            size: fNum.size,
-            ls: 0.4,
-            fill: col.accentColor && !T.ink ? T.text(col.accentColor) : T.trim,
-            anchor: "middle",
-            layer: "labels",
-          });
-
-          const rawTitle = col.shortTitle || col.title;
-          let titleLines = normalizeLines(rawTitle);
-          if (titleLines.length === 1 && estWidth(titleLines[0], 10.6) > b.w - 8) {
-            titleLines = wrapText(titleLines[0], b.w - 8, 10.0, { maxLines: 2 });
-          }
-          if (titleLines.length === 1) {
-            const ft = fitText(titleLines[0], b.w - 8, 10.8, 8.4);
-            scene.text(ft.text, b.cx, y0 + h * 0.54, {
-              size: ft.size,
-              fill: T.pen,
-              anchor: "middle",
-              layer: "titles",
-            });
-          } else {
-            const ft0 = fitText(titleLines[0], b.w - 7, 10.1, 8.2);
-            const ft1 = fitText(titleLines[1], b.w - 7, 10.1, 8.2);
-            scene.text(ft0.text, b.cx, y0 + h * 0.45, {
-              size: ft0.size,
-              fill: T.pen,
-              anchor: "middle",
-              layer: "titles",
-            });
-            scene.text(ft1.text, b.cx, y0 + h * 0.66, {
-              size: ft1.size,
-              fill: T.pen,
-              anchor: "middle",
-              layer: "titles",
-            });
-          }
-
-          if (col.sublabel) {
-            const fs = fitText(col.sublabel, b.w - 8, 9.0, 7.6, { italic: true });
-            scene.text(fs.text, b.cx, y1 - 5.2, {
-              size: fs.size,
-              italic: true,
-              fill: T.muted,
+            const fNum = fitText(numeral, b.w - 8, 8.9, 7.6, { ls: 0.4 });
+            scene.text(fNum.text, b.cx, y0 + 11.8, {
+              size: fNum.size,
+              ls: 0.4,
+              fill: col.accentColor && !T.ink ? T.text(col.accentColor) : T.trim,
               anchor: "middle",
               layer: "labels",
             });
-          }
+
+            if (isDensity) {
+              const dScore = activeEntries[i].density;
+              const pillTxt = `${dScore.toFixed(1)}`;
+              const pw = Math.max(22, estWidth(pillTxt, 7.4) + 7);
+              scene.rect(b.x1 - pw - 2.5, y0 + 3.2, pw, 10.5, {
+                rx: 2,
+                fill: T.ink ? "#141414" : T.highlight,
+                fillOp: T.ink ? 0.85 : 0.22,
+                stroke: T.ink ? "#141414" : T.trim,
+                sw: 0.65,
+                layer: "hud",
+              });
+              scene.text(pillTxt, b.x1 - pw * 0.5 - 2.5, y0 + 10.6, {
+                size: 7.4,
+                fill: T.ink ? "#ffffff" : T.trim,
+                anchor: "middle",
+                layer: "hud",
+              });
+            }
+
+            const rawTitle = col.shortTitle || col.title;
+            let titleLines = normalizeLines(rawTitle);
+            if (titleLines.length === 1 && estWidth(titleLines[0], 10.6) > b.w - 8) {
+              titleLines = wrapText(titleLines[0], b.w - 8, 10.0, { maxLines: 2 });
+            }
+            if (titleLines.length === 1) {
+              const ft = fitText(titleLines[0], b.w - 8, 10.8, 8.4);
+              scene.text(ft.text, b.cx, y0 + h * 0.54, {
+                size: ft.size,
+                fill: T.pen,
+                anchor: "middle",
+                layer: "titles",
+              });
+            } else {
+              const ft0 = fitText(titleLines[0], b.w - 7, 10.1, 8.2);
+              const ft1 = fitText(titleLines[1], b.w - 7, 10.1, 8.2);
+              scene.text(ft0.text, b.cx, y0 + h * 0.45, {
+                size: ft0.size,
+                fill: T.pen,
+                anchor: "middle",
+                layer: "titles",
+              });
+              scene.text(ft1.text, b.cx, y0 + h * 0.66, {
+                size: ft1.size,
+                fill: T.pen,
+                anchor: "middle",
+                layer: "titles",
+              });
+            }
+
+            if (col.sublabel) {
+              const fs = fitText(col.sublabel, b.w - 8, 9.0, 7.6, { italic: true });
+              scene.text(fs.text, b.cx, y1 - 5.2, {
+                size: fs.size,
+                italic: true,
+                fill: T.muted,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+          });
 
           const fullTitle = normalizeLines(col.title).join(" ");
           scene.hit({
-            id: "col_" + (col.id || i),
+            id: "col_" + (col.id || oi),
             x: b.x0,
             y: y0,
             w: b.w,
@@ -1281,138 +1452,143 @@
             subtitle: col.location || col.sublabel || "",
             badges: Array.isArray(col.badges) ? col.badges : [numeral],
             note: col.note || `${fullTitle}${col.location ? " (" + col.location + ")" : ""}`,
-            color: resolveAccent(col.accentColor, T, T.trim, i),
+            color: resolveAccent(col.accentColor, T, T.trim, oi),
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       } else if (rType === "swatch") {
         const swStroke = T.dark ? colorMix(T.pen, T.border, 0.42) : T.pen;
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || { kind: "none", label: "—" };
-          scene.rect(b.x0, y0, b.w, h, {
-            fill: col.highlight ? hlFill : baseCellFill,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
-          });
-
-          const swW = Math.min(b.w - 14, 72);
-          const swH = Math.max(15, Math.min(21, h - 22));
-          const swX = b.cx - swW * 0.5;
-          const swY = y0 + 5.5;
+          const cell = getCell(spec, row.id, col, oi) || { kind: "none", label: "—" };
           const swatches = Array.isArray(cell.swatches || cell.colors) ? cell.swatches || cell.colors : [];
           const kind = cell.kind || (swatches.length > 2 ? "rainbow" : swatches.length === 2 ? "split" : swatches.length === 1 ? "solid" : "none");
+          const lblText = normalizeLines(cell.label).join(" ") || "—";
 
-          if (kind === "solid" && swatches.length >= 1) {
-            const c0 = adaptSwatchColor(swatches[0], T);
-            scene.rect(swX, swY, swW, swH, { rx: 2, fill: c0, stroke: swStroke, sw: 0.85, layer: "nodes" });
-            if (T.ink && i % 3 === 1 && inkDotsPaint) {
-              scene.rect(swX, swY, swW, swH, { rx: 2, fill: inkDotsPaint, stroke: "none", layer: "nodes" });
-            }
-            if (!T.ink) {
-              scene.line(swX + 1.5, swY + 1.2, swX + swW - 1.5, swY + 1.2, {
-                stroke: "#ffffff",
-                sw: 0.7,
-                opacity: 0.34,
-                layer: "nodes",
-              });
-            }
-          } else if (kind === "split" && swatches.length >= 2) {
-            const c0 = adaptSwatchColor(swatches[0], T);
-            const c1 = adaptSwatchColor(swatches[1], T);
-            scene.clipPush({ kind: "rect", x: swX, y: swY, w: swW, h: swH, rx: 2 });
-            scene.rect(swX, swY, swW, swH, { fill: c0, layer: "nodes" });
-            scene.poly(
-              [
-                [swX + swW, swY],
-                [swX + swW, swY + swH],
-                [swX, swY + swH],
-              ],
-              { fill: c1, stroke: "none", layer: "nodes" },
-            );
-            if (T.ink && inkHatchPaint) {
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h, {
+              fill: col.highlight ? hlFill : baseCellFill,
+              stroke: gridStroke,
+              sw: 0.65,
+              layer: "bands",
+            });
+
+            const swW = Math.min(b.w - 14, 72);
+            const swH = Math.max(15, Math.min(21, h - 22));
+            const swX = b.cx - swW * 0.5;
+            const swY = y0 + 5.5;
+
+            if (kind === "solid" && swatches.length >= 1) {
+              const c0 = adaptSwatchColor(swatches[0], T);
+              scene.rect(swX, swY, swW, swH, { rx: 2, fill: c0, stroke: swStroke, sw: 0.85, layer: "nodes" });
+              if (T.ink && oi % 3 === 1 && inkDotsPaint) {
+                scene.rect(swX, swY, swW, swH, { rx: 2, fill: inkDotsPaint, stroke: "none", layer: "nodes" });
+              }
+              if (!T.ink) {
+                scene.line(swX + 1.5, swY + 1.2, swX + swW - 1.5, swY + 1.2, {
+                  stroke: "#ffffff",
+                  sw: 0.7,
+                  opacity: 0.34,
+                  layer: "nodes",
+                });
+              }
+            } else if (kind === "split" && swatches.length >= 2) {
+              const c0 = adaptSwatchColor(swatches[0], T);
+              const c1 = adaptSwatchColor(swatches[1], T);
+              scene.clipPush({ kind: "rect", x: swX, y: swY, w: swW, h: swH, rx: 2 });
+              scene.rect(swX, swY, swW, swH, { fill: c0, layer: "nodes" });
               scene.poly(
                 [
                   [swX + swW, swY],
                   [swX + swW, swY + swH],
                   [swX, swY + swH],
                 ],
-                { fill: inkHatchPaint, stroke: "none", layer: "nodes" },
+                { fill: c1, stroke: "none", layer: "nodes" },
               );
+              if (T.ink && inkHatchPaint) {
+                scene.poly(
+                  [
+                    [swX + swW, swY],
+                    [swX + swW, swY + swH],
+                    [swX, swY + swH],
+                  ],
+                  { fill: inkHatchPaint, stroke: "none", layer: "nodes" },
+                );
+              }
+              scene.line(swX, swY + swH, swX + swW, swY, { stroke: swStroke, sw: 0.6, opacity: 0.55, layer: "nodes" });
+              scene.clipPop();
+              scene.rect(swX, swY, swW, swH, { rx: 2, fill: "none", stroke: swStroke, sw: 0.85, layer: "nodes" });
+            } else if (kind === "rainbow" && swatches.length >= 2) {
+              const stops = swatches.map((hex, si) => ({
+                off: si / Math.max(1, swatches.length - 1),
+                color: adaptSwatchColor(hex, T),
+                op: 1,
+              }));
+              const rbGrad = scene.grad(`mat_rb_${ri}_${i}`, {
+                kind: "linear",
+                x1: swX,
+                y1: swY,
+                x2: swX + swW,
+                y2: swY,
+                stops,
+              });
+              scene.rect(swX, swY, swW, swH, { rx: 2, fill: rbGrad, stroke: swStroke, sw: 0.85, layer: "nodes" });
+            } else {
+              scene.rect(swX, swY, swW, swH, {
+                rx: 2,
+                fill: T.paper,
+                fillOp: 0.55,
+                stroke: T.muted,
+                sw: 0.75,
+                dash: [2.5, 2.0],
+                layer: "nodes",
+              });
+              scene.text("—", b.cx, swY + swH * 0.68, {
+                size: 10.5,
+                fill: T.muted,
+                anchor: "middle",
+                layer: "labels",
+              });
             }
-            scene.line(swX, swY + swH, swX + swW, swY, { stroke: swStroke, sw: 0.6, opacity: 0.55, layer: "nodes" });
-            scene.clipPop();
-            scene.rect(swX, swY, swW, swH, { rx: 2, fill: "none", stroke: swStroke, sw: 0.85, layer: "nodes" });
-          } else if (kind === "rainbow" && swatches.length >= 2) {
-            const stops = swatches.map((hex, si) => ({
-              off: si / Math.max(1, swatches.length - 1),
-              color: adaptSwatchColor(hex, T),
-              op: 1,
-            }));
-            const rbGrad = scene.grad(`mat_rb_${ri}_${i}`, {
-              kind: "linear",
-              x1: swX,
-              y1: swY,
-              x2: swX + swW,
-              y2: swY,
-              stops,
-            });
-            scene.rect(swX, swY, swW, swH, { rx: 2, fill: rbGrad, stroke: swStroke, sw: 0.85, layer: "nodes" });
-          } else {
-            scene.rect(swX, swY, swW, swH, {
-              rx: 2,
-              fill: T.paper,
-              fillOp: 0.55,
-              stroke: T.muted,
-              sw: 0.75,
-              dash: [2.5, 2.0],
-              layer: "nodes",
-            });
-            scene.text("—", b.cx, swY + swH * 0.68, {
-              size: 10.5,
-              fill: T.muted,
+
+            if (cell.secondary || cell.badge) {
+              const badgeTxt = String(cell.badge || "L");
+              const bW = Math.max(13, estWidth(badgeTxt, 8.4) + 5.5);
+              scene.rect(swX + 2.1, swY + 2.1, swW - 4.2, swH - 4.2, {
+                rx: 1,
+                fill: "none",
+                stroke: T.ink ? "#ffffff" : T.panel,
+                sw: 0.8,
+                opacity: 0.9,
+                layer: "nodes",
+              });
+              scene.rect(swX + swW - bW - 1, swY + swH - 9.8, bW, 9.0, {
+                rx: 1.2,
+                fill: T.panel,
+                fillOp: 0.95,
+                stroke: T.pen,
+                sw: 0.5,
+                layer: "labels",
+              });
+              scene.text(badgeTxt, swX + swW - bW * 0.5 - 1, swY + swH - 2.6, {
+                size: 8.4,
+                fill: T.pen,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+
+            const isBlank = kind === "none" || lblText === "—";
+            const fLbl = fitText(lblText, b.w - 6, 9.1, 7.6, { italic: !!cell.secondary });
+            scene.text(fLbl.text, b.cx, y1 - 5.2, {
+              size: fLbl.size,
+              italic: !!cell.secondary,
+              fill: isBlank ? T.muted : cell.secondary ? T.trim : T.pen,
               anchor: "middle",
               layer: "labels",
             });
-          }
-
-          if (cell.secondary || cell.badge) {
-            const badgeTxt = String(cell.badge || "L");
-            const bW = Math.max(13, estWidth(badgeTxt, 8.4) + 5.5);
-            scene.rect(swX + 2.1, swY + 2.1, swW - 4.2, swH - 4.2, {
-              rx: 1,
-              fill: "none",
-              stroke: T.ink ? "#ffffff" : T.panel,
-              sw: 0.8,
-              opacity: 0.9,
-              layer: "nodes",
-            });
-            scene.rect(swX + swW - bW - 1, swY + swH - 9.8, bW, 9.0, {
-              rx: 1.2,
-              fill: T.panel,
-              fillOp: 0.95,
-              stroke: T.pen,
-              sw: 0.5,
-              layer: "labels",
-            });
-            scene.text(badgeTxt, swX + swW - bW * 0.5 - 1, swY + swH - 2.6, {
-              size: 8.4,
-              fill: T.pen,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
-
-          const lblText = normalizeLines(cell.label).join(" ") || "—";
-          const isBlank = kind === "none" || lblText === "—";
-          const fLbl = fitText(lblText, b.w - 6, 9.1, 7.6, { italic: !!cell.secondary });
-          scene.text(fLbl.text, b.cx, y1 - 5.2, {
-            size: fLbl.size,
-            italic: !!cell.secondary,
-            fill: isBlank ? T.muted : cell.secondary ? T.trim : T.pen,
-            anchor: "middle",
-            layer: "labels",
           });
 
           const colTitle = normalizeLines(col.title).join(" ");
@@ -1426,60 +1602,83 @@
             subtitle: lblText + (cell.sublabel ? ` (${cell.sublabel})` : ""),
             badges: [row.label, ...(cell.badge ? [`Source: ${cell.badge}`] : [])],
             note: cell.note || `${colTitle} — ${row.label}: ${lblText}`,
-            color: swatches[0] ? resolveAccent(swatches[0], T, T.trim, i) : T.trim,
+            color: swatches[0] ? resolveAccent(swatches[0], T, T.trim, oi) : T.trim,
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       } else if (rType === "emblem") {
         const me = row.mergedEmpty;
-        const meFrom = me && Number.isInteger(me.from) ? me.from : -1;
-        const meTo = me && Number.isInteger(me.to) ? me.to : -1;
+        let meFrom = -1;
+        let meTo = -1;
+        if (!isDensity && me && Number.isInteger(me.from) && Number.isInteger(me.to) && me.to >= me.from) {
+          if (!isFiltered) {
+            meFrom = me.from;
+            meTo = me.to;
+          } else {
+            const visSpan = [];
+            for (let oi = me.from; oi <= me.to; oi++) {
+              if (origToVis.has(oi)) visSpan.push(origToVis.get(oi));
+            }
+            const contiguous =
+              visSpan.length >= 2 &&
+              visSpan.every((v, idx) => idx === 0 || v === visSpan[idx - 1] + 1);
+            if (contiguous) {
+              meFrom = visSpan[0];
+              meTo = visSpan[visSpan.length - 1];
+            }
+          }
+        }
 
         if (me && meFrom >= 0 && meTo >= meFrom && meTo < N) {
           const mx0 = colBounds[meFrom].x0;
           const mx1 = colBounds[meTo].x1;
           const mw = mx1 - mx0;
           const mcx = (mx0 + mx1) * 0.5;
-          scene.rect(mx0, y0, mw, h, { fill: T.paper, stroke: gridStroke, sw: 0.7, layer: "bands" });
-          scene.rect(mx0, y0, mw, h, { fill: emptyHatchPaint, layer: "grid" });
-          for (let k = meFrom + 1; k <= meTo; k++) {
-            scene.line(colBounds[k].x0, y0 + 4, colBounds[k].x0, y1 - 4, {
+          const meAlpha =
+            !isDynamic || activeVisIdx < 0 || (activeVisIdx >= meFrom && activeVisIdx <= meTo) ? 1 : 0.34;
+          scene.withAlpha(meAlpha, () => {
+            scene.rect(mx0, y0, mw, h, { fill: T.paper, stroke: gridStroke, sw: 0.7, layer: "bands" });
+            scene.rect(mx0, y0, mw, h, { fill: emptyHatchPaint, layer: "grid" });
+            for (let k = meFrom + 1; k <= meTo; k++) {
+              scene.line(colBounds[k].x0, y0 + 4, colBounds[k].x0, y1 - 4, {
+                stroke: gridStroke,
+                sw: 0.55,
+                dash: [2, 2],
+                opacity: 0.55,
+                layer: "grid",
+              });
+            }
+            for (let k = meFrom; k <= meTo; k++) {
+              scene.text("—", colBounds[k].cx, y0 + 14.5, { size: 10.5, fill: T.muted, anchor: "middle", layer: "labels" });
+            }
+            const cardY = y0 + 20;
+            const cardH = Math.max(28, h - 24);
+            scene.rect(mx0 + 7, cardY, mw - 14, cardH, {
+              rx: 2.5,
+              fill: T.panel,
+              fillOp: 0.93,
               stroke: gridStroke,
-              sw: 0.55,
-              dash: [2, 2],
-              opacity: 0.55,
-              layer: "grid",
+              sw: 0.65,
+              layer: "bands",
             });
-          }
-          for (let k = meFrom; k <= meTo; k++) {
-            scene.text("—", colBounds[k].cx, y0 + 14.5, { size: 10.5, fill: T.muted, anchor: "middle", layer: "labels" });
-          }
-          const cardY = y0 + 20;
-          const cardH = Math.max(28, h - 24);
-          scene.rect(mx0 + 7, cardY, mw - 14, cardH, {
-            rx: 2.5,
-            fill: T.panel,
-            fillOp: 0.93,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
-          });
-          const fT = fitText(me.title || "", mw - 24, 9.2, 7.6);
-          scene.text(fT.text, mcx, cardY + cardH * 0.42, {
-            size: fT.size,
-            fill: T.trim,
-            anchor: "middle",
-            layer: "labels",
-          });
-          if (me.subtitle) {
-            const fS = fitText(me.subtitle, mw - 24, 8.8, 7.4, { italic: true });
-            scene.text(fS.text, mcx, cardY + cardH * 0.80, {
-              size: fS.size,
-              italic: true,
-              fill: T.muted,
+            const fT = fitText(me.title || "", mw - 24, 9.2, 7.6);
+            scene.text(fT.text, mcx, cardY + cardH * 0.42, {
+              size: fT.size,
+              fill: T.trim,
               anchor: "middle",
               layer: "labels",
             });
-          }
+            if (me.subtitle) {
+              const fS = fitText(me.subtitle, mw - 24, 8.8, 7.4, { italic: true });
+              scene.text(fS.text, mcx, cardY + cardH * 0.80, {
+                size: fS.size,
+                italic: true,
+                fill: T.muted,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+          });
           scene.hit({
             id: `cell_${row.id}_merged`,
             x: mx0,
@@ -1497,51 +1696,54 @@
         for (let i = 0; i < N; i++) {
           if (i >= meFrom && i <= meTo) continue;
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || {};
-          scene.rect(b.x0, y0, b.w, h, {
-            fill: col.highlight ? hlFill : baseCellFill,
-            stroke: gridStroke,
-            sw: 0.7,
-            layer: "bands",
-          });
-
-          const embScale = h < 54 ? 0.88 : 1.0;
-          if (cell.glyph) {
-            drawEmblem(scene, cell.glyph, b.cx, y0 + h * 0.29, embScale, T, "nodes");
-          }
-
+          const cell = getCell(spec, row.id, col, oi) || {};
           let lines = normalizeLines(cell.label || cell.primary);
           if (!lines.length) lines = ["—"];
           if (lines.length === 1 && estWidth(lines[0], 9.6) > b.w - 7) {
             lines = wrapText(lines[0], b.w - 7, 9.2, { maxLines: 2 });
           }
 
-          if (lines.length === 1) {
-            const yName = cell.variant ? y0 + h * 0.71 : y0 + h * 0.79;
-            const fl = fitText(lines[0], b.w - 7, 9.6, 7.8);
-            scene.text(fl.text, b.cx, yName, {
-              size: fl.size,
-              fill: lines[0] === "—" ? T.muted : T.pen,
-              anchor: "middle",
-              layer: "labels",
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h, {
+              fill: col.highlight ? hlFill : baseCellFill,
+              stroke: gridStroke,
+              sw: 0.7,
+              layer: "bands",
             });
-            if (cell.variant) {
-              const fv = fitText(cell.variant, b.w - 7, 8.7, 7.4, { italic: true });
-              scene.text(fv.text, b.cx, y1 - 4.8, {
-                size: fv.size,
-                italic: true,
-                fill: T.trim,
+
+            const embScale = h < 54 ? 0.88 : 1.0;
+            if (cell.glyph) {
+              drawEmblem(scene, cell.glyph, b.cx, y0 + h * 0.29, embScale, T, "nodes");
+            }
+
+            if (lines.length === 1) {
+              const yName = cell.variant ? y0 + h * 0.71 : y0 + h * 0.79;
+              const fl = fitText(lines[0], b.w - 7, 9.6, 7.8);
+              scene.text(fl.text, b.cx, yName, {
+                size: fl.size,
+                fill: lines[0] === "—" ? T.muted : T.pen,
                 anchor: "middle",
                 layer: "labels",
               });
+              if (cell.variant) {
+                const fv = fitText(cell.variant, b.w - 7, 8.7, 7.4, { italic: true });
+                scene.text(fv.text, b.cx, y1 - 4.8, {
+                  size: fv.size,
+                  italic: true,
+                  fill: T.trim,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              }
+            } else {
+              const f0 = fitText(lines[0], b.w - 7, 9.3, 7.6);
+              const f1 = fitText(lines[1], b.w - 7, 9.3, 7.6);
+              scene.text(f0.text, b.cx, y0 + h * 0.69, { size: f0.size, fill: T.pen, anchor: "middle", layer: "labels" });
+              scene.text(f1.text, b.cx, y1 - 5.2, { size: f1.size, fill: T.pen, anchor: "middle", layer: "labels" });
             }
-          } else {
-            const f0 = fitText(lines[0], b.w - 7, 9.3, 7.6);
-            const f1 = fitText(lines[1], b.w - 7, 9.3, 7.6);
-            scene.text(f0.text, b.cx, y0 + h * 0.69, { size: f0.size, fill: T.pen, anchor: "middle", layer: "labels" });
-            scene.text(f1.text, b.cx, y1 - 5.2, { size: f1.size, fill: T.pen, anchor: "middle", layer: "labels" });
-          }
+          });
 
           const colTitle = normalizeLines(col.title).join(" ");
           scene.hit({
@@ -1554,66 +1756,71 @@
             subtitle: lines.join(" ") + (cell.variant ? ` · ${cell.variant}` : ""),
             badges: [row.label, ...(cell.glyph ? [cell.glyph] : [])],
             note: cell.note || `${colTitle} — ${row.label}: ${lines.join(" ")}${cell.variant ? " (" + cell.variant + ")" : ""}`,
-            color: resolveAccent(col.accentColor, T, T.trim, i),
+            color: resolveAccent(col.accentColor, T, T.trim, oi),
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       } else if (rType === "meter") {
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || {};
-          scene.rect(b.x0, y0, b.w, h, {
-            fill: col.highlight ? hlFill : baseCellFill,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
-          });
-
+          const cell = getCell(spec, row.id, col, oi) || {};
           const maxVal = num(cell.max, 1);
           const ratio = Math.max(0, Math.min(1, num(cell.value, 0) / Math.max(0.0001, maxVal)));
-          const barW = Math.min(b.w - 20, 102);
-          const barH = 9.5;
-          const barX = b.cx - barW * 0.5;
-          const barY = y0 + 7.5;
-          const fillCol = resolveAccent(cell.color || col.accentColor || T.accent, T, T.accent, i);
-
-          scene.rect(barX, barY, barW, barH, {
-            rx: 2,
-            fill: T.paper,
-            stroke: T.border,
-            sw: 0.75,
-            layer: "nodes",
-          });
-          if (ratio > 0.01) {
-            scene.rect(barX + 0.8, barY + 0.8, Math.max(3, (barW - 1.6) * ratio), barH - 1.6, {
-              rx: 1.4,
-              fill: fillCol,
-              fillOp: T.ink ? 0.85 : 0.88,
-              layer: "nodes",
-            });
-          }
-          // Quarter calibration ticks
-          for (const f of [0.25, 0.5, 0.75]) {
-            const tx = barX + barW * f;
-            scene.line(tx, barY, tx, barY + barH, {
-              stroke: T.panel,
-              sw: 0.65,
-              opacity: 0.65,
-              layer: "nodes",
-            });
-          }
-
+          const fillCol = resolveAccent(cell.color || col.accentColor || T.accent, T, T.accent, oi);
           const lbl = String(cell.label || `${Math.round(ratio * 100)}%`);
           const sub = String(cell.sublabel || "");
-          if (sub && h >= 42) {
-            const fl = fitText(lbl, b.w - 10, 9.3, 7.8);
-            const fs = fitText(sub, b.w - 10, 8.5, 7.4, { italic: true });
-            scene.text(fl.text, b.cx, y0 + 27.5, { size: fl.size, fill: T.pen, anchor: "middle", layer: "labels" });
-            scene.text(fs.text, b.cx, y1 - 4.4, { size: fs.size, italic: true, fill: T.muted, anchor: "middle", layer: "labels" });
-          } else {
-            const fl = fitText(lbl, b.w - 10, 9.4, 7.8);
-            scene.text(fl.text, b.cx, y1 - 6.0, { size: fl.size, fill: T.pen, anchor: "middle", layer: "labels" });
-          }
+
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h, {
+              fill: col.highlight ? hlFill : baseCellFill,
+              stroke: gridStroke,
+              sw: 0.65,
+              layer: "bands",
+            });
+
+            const barW = Math.min(b.w - 20, 102);
+            const barH = 9.5;
+            const barX = b.cx - barW * 0.5;
+            const barY = y0 + 7.5;
+
+            scene.rect(barX, barY, barW, barH, {
+              rx: 2,
+              fill: T.paper,
+              stroke: T.border,
+              sw: 0.75,
+              layer: "nodes",
+            });
+            if (ratio > 0.01) {
+              scene.rect(barX + 0.8, barY + 0.8, Math.max(3, (barW - 1.6) * ratio), barH - 1.6, {
+                rx: 1.4,
+                fill: fillCol,
+                fillOp: T.ink ? 0.85 : 0.88,
+                layer: "nodes",
+              });
+            }
+            // Quarter calibration ticks
+            for (const f of [0.25, 0.5, 0.75]) {
+              const tx = barX + barW * f;
+              scene.line(tx, barY, tx, barY + barH, {
+                stroke: T.panel,
+                sw: 0.65,
+                opacity: 0.65,
+                layer: "nodes",
+              });
+            }
+
+            if (sub && h >= 42) {
+              const fl = fitText(lbl, b.w - 10, 9.3, 7.8);
+              const fs = fitText(sub, b.w - 10, 8.5, 7.4, { italic: true });
+              scene.text(fl.text, b.cx, y0 + 27.5, { size: fl.size, fill: T.pen, anchor: "middle", layer: "labels" });
+              scene.text(fs.text, b.cx, y1 - 4.4, { size: fs.size, italic: true, fill: T.muted, anchor: "middle", layer: "labels" });
+            } else {
+              const fl = fitText(lbl, b.w - 10, 9.4, 7.8);
+              scene.text(fl.text, b.cx, y1 - 6.0, { size: fl.size, fill: T.pen, anchor: "middle", layer: "labels" });
+            }
+          });
 
           const colTitle = normalizeLines(col.title).join(" ");
           scene.hit({
@@ -1627,6 +1834,7 @@
             badges: [row.label, `${Math.round(ratio * 100)}%`],
             note: cell.note || `${colTitle} — ${row.label}: ${lbl}${sub ? " (" + sub + ")" : ""}`,
             color: fillCol,
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       } else if (rType === "pill") {
@@ -1644,72 +1852,75 @@
 
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const cell = getCell(spec, row.id, col, i) || {};
-          scene.rect(b.x0, y0, b.w, h - dedicatedLegendH, {
-            fill: col.highlight ? hlFill : baseCellFill,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
-          });
-
+          const cell = getCell(spec, row.id, col, oi) || {};
           const rawText = cell.text ?? cell.primary ?? cell.label;
           let lines = normalizeLines(rawText);
           if (lines.length === 1 && estWidth(lines[0], 9.5) > b.w - 8) {
             lines = wrapText(lines[0], b.w - 8, 9.2, { maxLines: 2 });
           }
-
-          if (lines.length === 1) {
-            const fl = fitText(lines[0], b.w - 8, 9.6, 7.8, { italic: !!row.italic });
-            scene.text(fl.text, b.cx, y0 + textAreaH * 0.56, {
-              size: fl.size,
-              italic: !!row.italic,
-              fill: lines[0] === "—" ? T.muted : T.pen,
-              anchor: "middle",
-              layer: "labels",
-            });
-          } else if (lines.length >= 2) {
-            const f0 = fitText(lines[0], b.w - 8, 9.3, 7.6);
-            const f1 = fitText(lines[1], b.w - 8, 9.0, 7.4, { italic: true });
-            scene.text(f0.text, b.cx, y0 + textAreaH * 0.42, {
-              size: f0.size,
-              fill: T.pen,
-              anchor: "middle",
-              layer: "labels",
-            });
-            scene.text(f1.text, b.cx, y0 + textAreaH * 0.78, {
-              size: f1.size,
-              italic: true,
-              fill: T.muted,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
-
           const tag = cell.tag || cell.symmetryTag;
-          if (tag && (tag.code || tag.label)) {
-            const sDef = symMap[tag.group] || {};
-            const tagCol = resolveAccent(tag.color || sDef.color, T, T.trim, sDef._idx ?? i);
-            const tagTxt = String(tag.code || tag.label);
-            const pillW = Math.min(b.w - 10, Math.max(36, estWidth(tagTxt, 9.0) + 14));
-            const pillH = 14.5;
-            const py = hasSym ? symStripY + (tagChannelH - pillH) * 0.5 : y0 + (h - pillH) * 0.5;
-            scene.rect(b.cx - pillW * 0.5, py, pillW, pillH, {
-              rx: 2.5,
-              fill: tagCol,
-              fillOp: T.ink ? 0.12 : T.dark ? 0.22 : 0.15,
-              stroke: tagCol,
-              sw: 0.9,
-              layer: "nodes",
+
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h - dedicatedLegendH, {
+              fill: col.highlight ? hlFill : baseCellFill,
+              stroke: gridStroke,
+              sw: 0.65,
+              layer: "bands",
             });
-            const ft = fitCal(tagTxt, pillW - 6, 9.0, 7.5);
-            scene.text(ft.text, b.cx, py + pillH * 0.74, {
-              size: ft.size,
-              fill: T.ink ? "#141414" : T.dark ? T.text(tag.color || sDef.color || T.trim) : tagCol,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
+
+            if (lines.length === 1) {
+              const fl = fitText(lines[0], b.w - 8, 9.6, 7.8, { italic: !!row.italic });
+              scene.text(fl.text, b.cx, y0 + textAreaH * 0.56, {
+                size: fl.size,
+                italic: !!row.italic,
+                fill: lines[0] === "—" ? T.muted : T.pen,
+                anchor: "middle",
+                layer: "labels",
+              });
+            } else if (lines.length >= 2) {
+              const f0 = fitText(lines[0], b.w - 8, 9.3, 7.6);
+              const f1 = fitText(lines[1], b.w - 8, 9.0, 7.4, { italic: true });
+              scene.text(f0.text, b.cx, y0 + textAreaH * 0.42, {
+                size: f0.size,
+                fill: T.pen,
+                anchor: "middle",
+                layer: "labels",
+              });
+              scene.text(f1.text, b.cx, y0 + textAreaH * 0.78, {
+                size: f1.size,
+                italic: true,
+                fill: T.muted,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+
+            if (tag && (tag.code || tag.label)) {
+              const sDef = symMap[tag.group] || {};
+              const tagCol = resolveAccent(tag.color || sDef.color, T, T.trim, sDef._idx ?? oi);
+              const tagTxt = String(tag.code || tag.label);
+              const pillW = Math.min(b.w - 10, Math.max(36, estWidth(tagTxt, 9.0) + 14));
+              const pillH = 14.5;
+              const py = hasSym ? symStripY + (tagChannelH - pillH) * 0.5 : y0 + (h - pillH) * 0.5;
+              scene.rect(b.cx - pillW * 0.5, py, pillW, pillH, {
+                rx: 2.5,
+                fill: tagCol,
+                fillOp: T.ink ? 0.12 : T.dark ? 0.22 : 0.15,
+                stroke: tagCol,
+                sw: 0.9,
+                layer: "nodes",
+              });
+              const ft = fitCal(tagTxt, pillW - 6, 9.0, 7.5);
+              scene.text(ft.text, b.cx, py + pillH * 0.74, {
+                size: ft.size,
+                fill: T.ink ? "#141414" : T.dark ? T.text(tag.color || sDef.color || T.trim) : tagCol,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+          });
 
           const colTitle = normalizeLines(col.title).join(" ");
           const tagInfo = tag ? ` [${tag.code || tag.label}]` : "";
@@ -1724,12 +1935,14 @@
             badges: [row.label, ...(tag ? [String(tag.code || tag.label)] : [])],
             note: cell.note || `${colTitle} — ${row.label}: ${lines.join(" ")}${tagInfo}`,
             color: tag && symMap[tag.group] ? resolveAccent(symMap[tag.group].color, T, T.trim, symMap[tag.group]._idx) : T.trim,
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
 
         if (hasSym) {
           scene.line(matrixX, symStripY, matrixRight, symStripY, { stroke: softGrid, sw: 0.65, layer: "grid" });
           const drawSymLegendIn = (lx0, lx1, ly0, lh) => {
+            if (lx1 - lx0 < 40) return;
             scene.rect(lx0, ly0, lx1 - lx0, lh, {
               rx: 2,
               fill: T.panel,
@@ -1766,11 +1979,11 @@
             }
           };
 
-          if (inlineSpan) {
+          if (inlineSpan && !isFiltered && !isDensity) {
             const ix0 = colBounds[Math.max(0, inlineSpan[0])].x0 + 6;
             const ix1 = colBounds[Math.min(N - 1, inlineSpan[1])].x1 - 6;
             drawSymLegendIn(ix0, ix1, symStripY + 2.5, tagChannelH - 5);
-          } else {
+          } else if (!inlineSpan) {
             scene.rect(matrixX, y1 - dedicatedLegendH, matrixW, dedicatedLegendH, {
               fill: rowFillB,
               stroke: gridStroke,
@@ -1778,22 +1991,27 @@
               layer: "bands",
             });
             drawSymLegendIn(matrixX + 6, matrixRight - 6, y1 - dedicatedLegendH + 1.5, dedicatedLegendH - 3);
+          } else if (isFiltered && !isDensity) {
+            // Map inlineSpan cleanly onto visible span if any untouched columns exist
+            const spanVis = [];
+            for (let oi = inlineSpan[0]; oi <= inlineSpan[1]; oi++) {
+              if (origToVis.has(oi)) spanVis.push(origToVis.get(oi));
+            }
+            if (spanVis.length >= 2) {
+              const ix0 = colBounds[spanVis[0]].x0 + 6;
+              const ix1 = colBounds[spanVis[spanVis.length - 1]].x1 - 6;
+              drawSymLegendIn(ix0, ix1, symStripY + 2.5, tagChannelH - 5);
+            }
           }
         }
       } else {
         // Generic archival text row (`type: "text"`)
         for (let i = 0; i < N; i++) {
           const col = cols[i];
+          const oi = origIdxs[i];
           const b = colBounds[i];
-          const raw = getCell(spec, row.id, col, i);
+          const raw = getCell(spec, row.id, col, oi);
           const cell = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : { text: raw };
-          scene.rect(b.x0, y0, b.w, h, {
-            fill: col.highlight ? hlFill : baseCellFill,
-            stroke: gridStroke,
-            sw: 0.65,
-            layer: "bands",
-          });
-
           const rawTxt = cell.text ?? cell.primary ?? cell.label;
           let lines = normalizeLines(rawTxt);
           if (!lines.length) lines = ["—"];
@@ -1803,43 +2021,52 @@
             lines = wrapText(lines[0], b.w - 8, 9.2, { maxLines: maxL, italic: isItalic });
           }
 
-          const isBlank = lines.length === 1 && lines[0] === "—";
-          if (lines.length === 1) {
-            const fl = fitText(lines[0], b.w - 8, 9.7, 7.8, { italic: isItalic });
-            const hasSub = Boolean(cell.sublabel);
-            scene.text(fl.text, b.cx, hasSub ? y0 + h * 0.42 : y0 + h * 0.56, {
-              size: fl.size,
-              italic: isItalic,
-              fill: isBlank ? T.muted : T.pen,
-              anchor: "middle",
-              layer: "labels",
+          scene.withAlpha(colAlpha(i), () => {
+            scene.rect(b.x0, y0, b.w, h, {
+              fill: col.highlight ? hlFill : baseCellFill,
+              stroke: gridStroke,
+              sw: 0.65,
+              layer: "bands",
             });
-            if (hasSub) {
-              const fs = fitText(cell.sublabel, b.w - 8, 8.6, 7.4, { italic: true });
-              scene.text(fs.text, b.cx, y0 + h * 0.78, {
-                size: fs.size,
-                italic: true,
-                fill: T.muted,
-                anchor: "middle",
-                layer: "labels",
-              });
-            }
-          } else {
-            const lineCount = Math.min(maxL, lines.length);
-            const szBase = lineCount >= 3 ? 8.8 : 9.3;
-            const step = lineCount >= 3 ? 11.2 : 12.0;
-            const startY = y0 + h * 0.5 - ((lineCount - 1) * step) * 0.5 + 3.2;
-            for (let li = 0; li < lineCount; li++) {
-              const fl = fitText(lines[li], b.w - 8, szBase, 7.5, { italic: isItalic });
-              scene.text(fl.text, b.cx, startY + li * step, {
+
+            const isBlank = lines.length === 1 && lines[0] === "—";
+            if (lines.length === 1) {
+              const fl = fitText(lines[0], b.w - 8, 9.7, 7.8, { italic: isItalic });
+              const hasSub = Boolean(cell.sublabel);
+              scene.text(fl.text, b.cx, hasSub ? y0 + h * 0.42 : y0 + h * 0.56, {
                 size: fl.size,
                 italic: isItalic,
-                fill: T.pen,
+                fill: isBlank ? T.muted : T.pen,
                 anchor: "middle",
                 layer: "labels",
               });
+              if (hasSub) {
+                const fs = fitText(cell.sublabel, b.w - 8, 8.6, 7.4, { italic: true });
+                scene.text(fs.text, b.cx, y0 + h * 0.78, {
+                  size: fs.size,
+                  italic: true,
+                  fill: T.muted,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              }
+            } else {
+              const lineCount = Math.min(maxL, lines.length);
+              const step = lineCount >= 3 ? 11.2 : 12.0;
+              const szBase = lineCount >= 3 ? 8.8 : 9.3;
+              const startY = y0 + h * 0.5 - ((lineCount - 1) * step) * 0.5 + 3.2;
+              for (let li = 0; li < lineCount; li++) {
+                const fl = fitText(lines[li], b.w - 8, szBase, 7.5, { italic: isItalic });
+                scene.text(fl.text, b.cx, startY + li * step, {
+                  size: fl.size,
+                  italic: isItalic,
+                  fill: T.pen,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              }
             }
-          }
+          });
 
           const colTitle = normalizeLines(col.title).join(" ");
           scene.hit({
@@ -1852,7 +2079,8 @@
             subtitle: lines.join(" ") + (cell.sublabel ? ` (${cell.sublabel})` : ""),
             badges: [row.label],
             note: cell.note || `${colTitle} — ${row.label}: ${lines.join(" ")}${cell.sublabel ? " — " + cell.sublabel : ""}`,
-            color: resolveAccent(col.accentColor, T, T.trim, i),
+            color: resolveAccent(col.accentColor, T, T.trim, oi),
+            meta: { kind: "column", action: "scrub", step: oi, entityId: String(col.id) },
           });
         }
       }
@@ -1945,64 +2173,78 @@
       const usableH = rH - galleryTop - 10;
       const trackYs = tracks.map((_, ti) => rTop + galleryTop + ((ti + 0.5) * usableH) / T_count);
 
-      // Convergence Envelopes
-      for (let ei = 0; ei < (ribbons.envelopes || []).length; ei++) {
-        const env = ribbons.envelopes[ei];
-        const fCol = Math.max(0, Math.min(N - 1, env.from));
-        const tCol = Math.max(fCol, Math.min(N - 1, env.to));
-        const trA = Math.max(0, Math.min(T_count - 1, env.tracks[0]));
-        const trB = Math.max(trA, Math.min(T_count - 1, env.tracks[1]));
-        const ex0 = colBounds[fCol].x0 + 3;
-        const ex1 = colBounds[tCol].x1 - 3;
-        const ey0 = Math.max(rTop + 20, trackYs[trA] - 16);
-        const ey1 = Math.min(rBot - 4, trackYs[trB] + 15);
-        const envCol = resolveAccent(env.color, T, T.trim, ei);
+      // Convergence Envelopes (chronological mode only)
+      if (!isDensity) {
+        for (let ei = 0; ei < (ribbons.envelopes || []).length; ei++) {
+          const env = ribbons.envelopes[ei];
+          let fCol;
+          let tCol;
+          if (!isFiltered) {
+            fCol = Math.max(0, Math.min(N - 1, env.from));
+            tCol = Math.max(fCol, Math.min(N - 1, env.to));
+          } else {
+            const visSpan = [];
+            for (let oi = env.from; oi <= env.to; oi++) {
+              if (origToVis.has(oi)) visSpan.push(origToVis.get(oi));
+            }
+            if (!visSpan.length) continue;
+            fCol = Math.min(...visSpan);
+            tCol = Math.max(...visSpan);
+          }
+          const trA = Math.max(0, Math.min(T_count - 1, env.tracks[0]));
+          const trB = Math.max(trA, Math.min(T_count - 1, env.tracks[1]));
+          const ex0 = colBounds[fCol].x0 + 3;
+          const ex1 = colBounds[tCol].x1 - 3;
+          const ey0 = Math.max(rTop + 20, trackYs[trA] - 16);
+          const ey1 = Math.min(rBot - 4, trackYs[trB] + 15);
+          const envCol = resolveAccent(env.color, T, T.trim, ei);
 
-        scene.rect(ex0, ey0, ex1 - ex0, ey1 - ey0, {
-          rx: 5,
-          fill: envCol,
-          fillOp: T.ink ? 0.08 : T.dark ? 0.14 : 0.13,
-          stroke: envCol,
-          sw: 1.05,
-          dash: [4, 2.5],
-          layer: "bands",
-        });
+          scene.rect(ex0, ey0, ex1 - ex0, ey1 - ey0, {
+            rx: 5,
+            fill: envCol,
+            fillOp: T.ink ? 0.08 : T.dark ? 0.14 : 0.13,
+            stroke: envCol,
+            sw: 1.05,
+            dash: [4, 2.5],
+            layer: "bands",
+          });
 
-        const fl = fitCal(env.label, ex1 - ex0 - 20, 8.8, 7.4, { ls: 0.35 });
-        const pillW = Math.min(ex1 - ex0 - 4, Math.max(120, measureW(fl.text, fl.size, { ls: 0.35 }) + 18));
-        const pillCx = (ex0 + ex1) * 0.5;
-        const pillY = rTop + 3.5;
-        const pillInk = T.ink ? T.pen : T.dark ? T.text(env.color || T.trim) : envCol;
-        scene.rect(pillCx - pillW * 0.5, pillY, pillW, 14.5, {
-          rx: 2.5,
-          fill: T.panel,
-          stroke: envCol,
-          sw: 0.85,
-          layer: "annotations",
-        });
-        scene.text(fl.text, pillCx, pillY + 10.4, {
-          size: fl.size,
-          ls: 0.35,
-          fill: pillInk,
-          anchor: "middle",
-          layer: "annotations",
-        });
+          const fl = fitCal(env.label, ex1 - ex0 - 20, 8.8, 7.4, { ls: 0.35 });
+          const pillW = Math.min(ex1 - ex0 - 4, Math.max(120, measureW(fl.text, fl.size, { ls: 0.35 }) + 18));
+          const pillCx = (ex0 + ex1) * 0.5;
+          const pillY = rTop + 3.5;
+          const pillInk = T.ink ? T.pen : T.dark ? T.text(env.color || T.trim) : envCol;
+          scene.rect(pillCx - pillW * 0.5, pillY, pillW, 14.5, {
+            rx: 2.5,
+            fill: T.panel,
+            stroke: envCol,
+            sw: 0.85,
+            layer: "annotations",
+          });
+          scene.text(fl.text, pillCx, pillY + 10.4, {
+            size: fl.size,
+            ls: 0.35,
+            fill: pillInk,
+            anchor: "middle",
+            layer: "annotations",
+          });
 
-        scene.hit({
-          id: "rib_env_" + ei,
-          x: pillCx - pillW * 0.5,
-          y: pillY,
-          w: pillW,
-          h: 15,
-          title: env.label,
-          subtitle: `Columns ${fCol + 1}–${tCol + 1}`,
-          badges: ["Convergence"],
-          note: env.note || env.label,
-          color: envCol,
-        });
+          scene.hit({
+            id: "rib_env_" + ei,
+            x: pillCx - pillW * 0.5,
+            y: pillY,
+            w: pillW,
+            h: 15,
+            title: env.label,
+            subtitle: `Columns ${fCol + 1}–${tCol + 1}`,
+            badges: ["Convergence"],
+            note: env.note || env.label,
+            color: envCol,
+          });
+        }
       }
 
-      // Variable-width Minard / Marey ribbons per track
+      // Variable-width Minard / Marey ribbons per track (or calibrated vertical density bars in density mode)
       const leadReach = Math.min(24, colW * 0.35);
       for (let ti = 0; ti < T_count; ti++) {
         const tr = tracks[ti];
@@ -2037,77 +2279,127 @@
           layer: "grid",
         });
 
-        const wts = Array.isArray(tr.weights) ? tr.weights : [];
+        const rawWts = Array.isArray(tr.weights) ? tr.weights : [];
+        const wts = origIdxs.map((oi) => rawWts[oi]);
         const halfW = (w) => (w <= 0 ? 0 : Math.max(1.2, Math.min(9.5, w * 2.45)));
 
-        const emitSeg = (sIdx, eIdx) => {
-          const ptsTop = [];
-          const ptsBot = [];
-          const xLead = Math.max(matrixX + 4, colBounds[sIdx].cx - leadReach);
-          ptsTop.push([xLead, cy]);
-          ptsBot.push([xLead, cy]);
-          for (let k = sIdx; k <= eIdx; k++) {
-            const hw = halfW(wts[k]);
-            ptsTop.push([colBounds[k].cx, cy - hw]);
-            ptsBot.push([colBounds[k].cx, cy + hw]);
+        if (isDensity) {
+          // Calibrated vertical density bars per column (no misleading temporal splines across sorted cols)
+          const barW = Math.max(8, Math.min(24, colW * 0.44));
+          for (let i = 0; i < N; i++) {
+            const w = num(wts[i], 0);
+            if (w <= 0) continue;
+            const hw = halfW(w);
+            scene.withAlpha(colAlpha(i), () => {
+              scene.rect(colBounds[i].cx - barW * 0.5, cy - hw, barW, hw * 2, {
+                rx: 2,
+                fill: col,
+                fillOp: T.ink ? 0.65 - (ti % 3) * 0.14 : 0.82,
+                stroke: col,
+                sw: 0.9,
+                layer: "links",
+              });
+              if (w >= 2.5) {
+                scene.circle(colBounds[i].cx, cy, 2.5, {
+                  fill: T.panel,
+                  stroke: col,
+                  sw: 1.25,
+                  layer: "nodes",
+                });
+              }
+            });
           }
-          const xTrail = Math.min(matrixRight - 4, colBounds[eIdx].cx + leadReach);
-          ptsTop.push([xTrail, cy]);
-          ptsBot.push([xTrail, cy]);
+        } else {
+          const emitSeg = (sIdx, eIdx) => {
+            const ptsTop = [];
+            const ptsBot = [];
+            const xLead = Math.max(matrixX + 4, colBounds[sIdx].cx - leadReach);
+            ptsTop.push([xLead, cy]);
+            ptsBot.push([xLead, cy]);
+            for (let k = sIdx; k <= eIdx; k++) {
+              const hw = halfW(wts[k]);
+              ptsTop.push([colBounds[k].cx, cy - hw]);
+              ptsBot.push([colBounds[k].cx, cy + hw]);
+            }
+            const xTrail = Math.min(matrixRight - 4, colBounds[eIdx].cx + leadReach);
+            ptsTop.push([xTrail, cy]);
+            ptsBot.push([xTrail, cy]);
 
-          let d = `M ${r2(ptsTop[0][0])} ${r2(ptsTop[0][1])}`;
-          for (let k = 1; k < ptsTop.length; k++) {
-            const p0 = ptsTop[k - 1];
-            const p1 = ptsTop[k];
-            const mx = (p0[0] + p1[0]) * 0.5;
-            d += ` C ${r2(mx)} ${r2(p0[1])}, ${r2(mx)} ${r2(p1[1])}, ${r2(p1[0])} ${r2(p1[1])}`;
-          }
-          for (let k = ptsBot.length - 1; k > 0; k--) {
-            const p0 = ptsBot[k];
-            const p1 = ptsBot[k - 1];
-            const mx = (p0[0] + p1[0]) * 0.5;
-            d += ` C ${r2(mx)} ${r2(p0[1])}, ${r2(mx)} ${r2(p1[1])}, ${r2(p1[0])} ${r2(p1[1])}`;
-          }
-          d += " Z";
+            let d = `M ${r2(ptsTop[0][0])} ${r2(ptsTop[0][1])}`;
+            for (let k = 1; k < ptsTop.length; k++) {
+              const p0 = ptsTop[k - 1];
+              const p1 = ptsTop[k];
+              const mx = (p0[0] + p1[0]) * 0.5;
+              d += ` C ${r2(mx)} ${r2(p0[1])}, ${r2(mx)} ${r2(p1[1])}, ${r2(p1[0])} ${r2(p1[1])}`;
+            }
+            for (let k = ptsBot.length - 1; k > 0; k--) {
+              const p0 = ptsBot[k];
+              const p1 = ptsBot[k - 1];
+              const mx = (p0[0] + p1[0]) * 0.5;
+              d += ` C ${r2(mx)} ${r2(p0[1])}, ${r2(mx)} ${r2(p1[1])}, ${r2(p1[0])} ${r2(p1[1])}`;
+            }
+            d += " Z";
 
-          scene.path(d, {
-            fill: col,
-            fillOp: T.ink ? 0.62 - (ti % 3) * 0.14 : 0.78,
-            stroke: col,
-            sw: 0.9,
-            layer: "links",
+            scene.path(d, {
+              fill: col,
+              fillOp: T.ink ? 0.62 - (ti % 3) * 0.14 : 0.78,
+              stroke: col,
+              sw: 0.9,
+              layer: "links",
+            });
+
+            let cLine = `M ${r2(colBounds[sIdx].cx)} ${r2(cy)}`;
+            for (let k = sIdx + 1; k <= eIdx; k++) cLine += ` L ${r2(colBounds[k].cx)} ${r2(cy)}`;
+            scene.path(cLine, {
+              fill: "none",
+              stroke: T.panel,
+              sw: 0.7,
+              opacity: 0.45,
+              layer: "links",
+            });
+          };
+
+          const ribAlpha = isDynamic && activeVisIdx >= 0 ? 0.58 : 1;
+          scene.withAlpha(ribAlpha, () => {
+            let segStart = -1;
+            for (let i = 0; i <= N; i++) {
+              const active = i < N && num(wts[i], 0) > 0;
+              if (active && segStart === -1) segStart = i;
+              else if (!active && segStart !== -1) {
+                emitSeg(segStart, i - 1);
+                segStart = -1;
+              }
+            }
           });
 
-          let cLine = `M ${r2(colBounds[sIdx].cx)} ${r2(cy)}`;
-          for (let k = sIdx + 1; k <= eIdx; k++) cLine += ` L ${r2(colBounds[k].cx)} ${r2(cy)}`;
-          scene.path(cLine, {
-            fill: "none",
-            stroke: T.panel,
-            sw: 0.7,
-            opacity: 0.45,
-            layer: "links",
-          });
-        };
-
-        let segStart = -1;
-        for (let i = 0; i <= N; i++) {
-          const active = i < N && num(wts[i], 0) > 0;
-          if (active && segStart === -1) segStart = i;
-          else if (!active && segStart !== -1) {
-            emitSeg(segStart, i - 1);
-            segStart = -1;
+          for (let i = 0; i < N; i++) {
+            if (num(wts[i], 0) >= 2.5) {
+              scene.withAlpha(colAlpha(i), () => {
+                scene.circle(colBounds[i].cx, cy, 2.6, {
+                  fill: T.panel,
+                  stroke: col,
+                  sw: 1.35,
+                  layer: "nodes",
+                });
+              });
+            }
           }
         }
 
-        for (let i = 0; i < N; i++) {
-          if (num(wts[i], 0) >= 2.5) {
-            scene.circle(colBounds[i].cx, cy, 2.6, {
-              fill: T.panel,
-              stroke: col,
-              sw: 1.35,
-              layer: "nodes",
-            });
-          }
+        // Illuminated presence marker on active scrubbed column
+        if (isDynamic && activeVisIdx >= 0 && num(wts[activeVisIdx], 0) > 0) {
+          const aw = num(wts[activeVisIdx], 0);
+          scene.circle(colBounds[activeVisIdx].cx, cy, Math.max(4.0, Math.min(7.5, halfW(aw) + 1.5)), {
+            fill: T.panel,
+            stroke: col,
+            sw: 2.0,
+            layer: "hud",
+          });
+          scene.circle(colBounds[activeVisIdx].cx, cy, 2.2, {
+            fill: col,
+            stroke: "none",
+            layer: "hud",
+          });
         }
 
         scene.hit({
@@ -2124,76 +2416,86 @@
         });
       }
 
-      // Vertical narrative clasps
-      for (let ci = 0; ci < (ribbons.clasps || []).length; ci++) {
-        const cl = ribbons.clasps[ci];
-        if (!Number.isInteger(cl.col) || cl.col < 0 || cl.col >= N) continue;
-        const cx = colBounds[cl.col].cx;
-        const tA = Math.max(0, Math.min(T_count - 1, cl.tracks[0]));
-        const tB = Math.max(0, Math.min(T_count - 1, cl.tracks[1]));
-        const yA = trackYs[tA];
-        const yB = trackYs[tB];
-        const col = resolveAccent(cl.color, T, T.trim, ci);
-        const isTop = cl.position === "top" || cl.kind === "sync";
-        const pillY = isTop ? rTop + 10.8 : (yA + yB) * 0.5;
-        const pillW = Math.max(60, measureW(cl.label, 8.8) + 16);
-        const pillInk = T.ink ? T.pen : T.dark ? T.text(cl.color || T.trim) : col;
-        const dash = cl.kind === "near-miss" ? [2.5, 2.0] : undefined;
+      // Vertical narrative clasps (chronological only)
+      if (!isDensity) {
+        for (let ci = 0; ci < (ribbons.clasps || []).length; ci++) {
+          const cl = ribbons.clasps[ci];
+          const visCol = origToVis.has(cl.col) ? origToVis.get(cl.col) : -1;
+          if (visCol < 0 || visCol >= N) continue;
+          const cx = colBounds[visCol].cx;
+          const tA = Math.max(0, Math.min(T_count - 1, cl.tracks[0]));
+          const tB = Math.max(0, Math.min(T_count - 1, cl.tracks[1]));
+          const yA = trackYs[tA];
+          const yB = trackYs[tB];
+          const col = resolveAccent(cl.color, T, T.trim, ci);
+          const isTop = cl.position === "top" || cl.kind === "sync";
+          const pillY = isTop ? rTop + 10.8 : (yA + yB) * 0.5;
+          const pillW = Math.max(60, measureW(cl.label, 8.8) + 16);
+          const pillInk = T.ink ? T.pen : T.dark ? T.text(cl.color || T.trim) : col;
+          const dash = cl.kind === "near-miss" ? [2.5, 2.0] : undefined;
 
-        scene.line(cx, isTop ? pillY + 7.2 : yA, cx, yB, {
-          stroke: col,
-          sw: 1.65,
-          dash,
-          layer: "annotations",
-        });
-        scene.circle(cx, yA, 3.3, { fill: T.panel, stroke: col, sw: 1.35, layer: "annotations" });
-        scene.circle(cx, yB, 3.3, { fill: T.panel, stroke: col, sw: 1.35, layer: "annotations" });
+          scene.withAlpha(colAlpha(visCol), () => {
+            scene.line(cx, isTop ? pillY + 7.2 : yA, cx, yB, {
+              stroke: col,
+              sw: 1.65,
+              dash,
+              layer: "annotations",
+            });
+            scene.circle(cx, yA, 3.3, { fill: T.panel, stroke: col, sw: 1.35, layer: "annotations" });
+            scene.circle(cx, yB, 3.3, { fill: T.panel, stroke: col, sw: 1.35, layer: "annotations" });
 
-        const px = Math.max(matrixX + 4, Math.min(matrixRight - pillW - 4, cx - pillW * 0.5));
-        scene.rect(px, pillY - 7.2, pillW, 14.4, {
-          rx: 2.5,
-          fill: T.panel,
-          fillOp: 0.96,
-          stroke: col,
-          sw: 0.9,
-          layer: "annotations",
-        });
-        scene.text(cl.label, px + pillW * 0.5, pillY + 3.0, {
-          size: 8.8,
-          fill: pillInk,
-          anchor: "middle",
-          layer: "annotations",
-        });
+            const px = Math.max(matrixX + 4, Math.min(matrixRight - pillW - 4, cx - pillW * 0.5));
+            scene.rect(px, pillY - 7.2, pillW, 14.4, {
+              rx: 2.5,
+              fill: T.panel,
+              fillOp: 0.96,
+              stroke: col,
+              sw: 0.9,
+              layer: "annotations",
+            });
+            scene.text(cl.label, px + pillW * 0.5, pillY + 3.0, {
+              size: 8.8,
+              fill: pillInk,
+              anchor: "middle",
+              layer: "annotations",
+            });
+          });
 
-        scene.hit({
-          id: "rib_cl_" + ci,
-          x: px,
-          y: pillY - 7.5,
-          w: pillW,
-          h: 15,
-          title: cl.label,
-          subtitle: normalizeLines(cols[cl.col].title).join(" "),
-          badges: [cl.kind || "Clasp"],
-          note: cl.note || `${cl.label} at ${normalizeLines(cols[cl.col].title).join(" ")}`,
-          color: col,
-        });
+          const px = Math.max(matrixX + 4, Math.min(matrixRight - pillW - 4, cx - pillW * 0.5));
+          scene.hit({
+            id: "rib_cl_" + ci,
+            x: px,
+            y: pillY - 7.5,
+            w: pillW,
+            h: 15,
+            title: cl.label,
+            subtitle: normalizeLines(cols[visCol].title).join(" "),
+            badges: [cl.kind || "Clasp"],
+            note: cl.note || `${cl.label} at ${normalizeLines(cols[visCol].title).join(" ")}`,
+            color: col,
+            meta: { kind: "column", action: "scrub", step: origIdxs[visCol], entityId: String(cols[visCol].id) },
+          });
+        }
       }
 
-      if (ribbons.coda && Number.isInteger(ribbons.coda.col) && ribbons.coda.col < N) {
+      if (ribbons.coda && origToVis.has(ribbons.coda.col)) {
         const coda = ribbons.coda;
-        const cx = colBounds[coda.col].cx;
+        const visCoda = origToVis.get(coda.col);
+        const cx = colBounds[visCoda].cx;
         const cy = trackYs[Math.max(0, Math.min(T_count - 1, coda.track))];
         const col = resolveAccent(coda.color || tracks[coda.track]?.color, T, T.trim, coda.track);
         const fC = fitText(coda.label, colW + 24, 9.5, 8.0, { italic: true });
         const clampedX = Math.min(matrixRight - estWidth(fC.text, fC.size, { italic: true }) * 0.5 - 6, cx);
-        scene.text(fC.text, clampedX, cy - 12.5, {
-          size: fC.size,
-          italic: true,
-          fill: T.ink ? T.pen : col,
-          halo: T.panel,
-          haloW: 2.6,
-          anchor: "middle",
-          layer: "annotations",
+        scene.withAlpha(colAlpha(visCoda), () => {
+          scene.text(fC.text, clampedX, cy - 12.5, {
+            size: fC.size,
+            italic: true,
+            fill: T.ink ? T.pen : col,
+            halo: T.panel,
+            haloW: 2.6,
+            anchor: "middle",
+            layer: "annotations",
+          });
         });
       }
     }
@@ -2260,106 +2562,136 @@
         const ly0 = mHdrBot + li * laneH;
         const baseY = ly0 + Math.min(11.0, laneH * 0.42);
         const col = resolveAccent(lane.color, T, T.trim, li);
+        const laneSelected = !filterMotifs.size || filterMotifs.has(String(lane.id));
+        const laneAlpha = isDynamic && !laneSelected ? 0.14 : 1;
 
         if (li > 0) {
           scene.line(railX, ly0, matrixRight, ly0, { stroke: softGrid, sw: 0.65, layer: "grid" });
         }
 
-        scene.circle(railX + 13, ly0 + laneH * 0.5, 3.4, { fill: col, layer: "nodes" });
-        const fLbl = fitText(lane.label, railW - 26, 9.3, 7.6);
-        scene.text(fLbl.text, railX + 22, ly0 + laneH * 0.5 + 3.2, {
-          size: fLbl.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-
-        scene.line(matrixX + 4, baseY, matrixRight - 4, baseY, {
-          stroke: col,
-          sw: 0.6,
-          dash: [1.5, 3.5],
-          opacity: 0.34,
-          layer: "grid",
-        });
-
-        const stops = Array.isArray(lane.stops) ? lane.stops : [];
-        for (let s = 0; s < stops.length - 1; s++) {
-          const a = stops[s];
-          const bStop = stops[s + 1];
-          if (a.col < 0 || a.col >= N || bStop.col < 0 || bStop.col >= N) continue;
-          const xA = colBounds[a.col].cx;
-          const xB = colBounds[bStop.col].cx;
-          const span = Math.abs(bStop.col - a.col);
-          const arcH = Math.min(Math.max(4.5, baseY - ly0 - 2.2), 4.6 + span * 0.75);
-          const midX = (xA + xB) * 0.5;
-          const ctrlY = baseY - arcH * 2;
-          scene.path(`M ${r2(xA)} ${r2(baseY)} Q ${r2(midX)} ${r2(ctrlY)} ${r2(xB)} ${r2(baseY)}`, {
-            fill: "none",
-            stroke: col,
-            sw: 1.45,
-            opacity: 0.84,
-            layer: "links",
-          });
-          // Pure vector directional chevron at arc apex
-          const apexY = baseY - arcH;
-          const dir = xB >= xA ? 1 : -1;
-          scene.path(
-            `M ${r2(midX - 2.3 * dir)} ${r2(apexY - 1.9)} L ${r2(midX + 2.0 * dir)} ${r2(apexY)} L ${r2(midX - 2.3 * dir)} ${r2(apexY + 1.9)}`,
-            { fill: "none", stroke: col, sw: 1.05, cap: "round", join: "round", opacity: 0.9, layer: "links" },
-          );
-        }
-
-        for (let s = 0; s < stops.length; s++) {
-          const st = stops[s];
-          if (st.col < 0 || st.col >= N) continue;
-          const sx = colBounds[st.col].cx;
-          const prevClose = s > 0 && Math.abs(st.col - stops[s - 1].col) <= 1;
-          const nextClose = s + 1 < stops.length && Math.abs(stops[s + 1].col - st.col) <= 1;
-          const tagMaxW = prevClose || nextClose ? Math.max(48, colW - 6) : Math.min(colW * 1.35, 112);
-
-          scene.circle(sx, baseY, 3.3, { fill: T.panel, stroke: col, sw: 1.55, layer: "nodes" });
-          scene.circle(sx, baseY, 1.3, { fill: col, layer: "nodes" });
-
-          const ft = fitText(st.tag || "", tagMaxW, 8.9, 7.4);
-          scene.text(ft.text, sx, ly0 + laneH - 4.0, {
-            size: ft.size,
+        scene.withAlpha(laneAlpha, () => {
+          scene.circle(railX + 13, ly0 + laneH * 0.5, 3.4, { fill: col, layer: "nodes" });
+          const fLbl = fitText(lane.label, railW - 26, 9.3, 7.6);
+          scene.text(fLbl.text, railX + 22, ly0 + laneH * 0.5 + 3.2, {
+            size: fLbl.size,
             fill: T.pen,
-            halo: T.panel,
-            haloW: 2.5,
-            anchor: "middle",
+            anchor: "start",
             layer: "labels",
           });
 
-          scene.hit({
-            id: `mot_${lane.id || li}_${s}`,
-            x: sx - Math.min(colW * 0.48, 36),
-            y: ly0 + 1,
-            w: Math.min(colW * 0.96, 72),
-            h: laneH - 2,
-            title: `${lane.label} · ${st.tag}`,
-            subtitle: normalizeLines(cols[st.col].title).join(" "),
-            badges: [motifs.title || "Motif", cols[st.col].numeral || cols[st.col].roman || String(st.col + 1)],
-            note: st.note || lane.note || `${lane.label} appears at ${normalizeLines(cols[st.col].title).join(" ")}: ${st.tag}`,
-            color: col,
+          scene.line(matrixX + 4, baseY, matrixRight - 4, baseY, {
+            stroke: col,
+            sw: 0.6,
+            dash: [1.5, 3.5],
+            opacity: 0.34,
+            layer: "grid",
           });
-        }
+
+          const rawStops = Array.isArray(lane.stops) ? lane.stops : [];
+          const visStops = [];
+          for (let s = 0; s < rawStops.length; s++) {
+            const st = rawStops[s];
+            if (!origToVis.has(st.col)) continue;
+            visStops.push({ st, visCol: origToVis.get(st.col), origIdx: st.col, sIdx: s });
+          }
+
+          for (let s = 0; s < visStops.length - 1; s++) {
+            const a = visStops[s];
+            const bStop = visStops[s + 1];
+            const xA = colBounds[a.visCol].cx;
+            const xB = colBounds[bStop.visCol].cx;
+            const span = Math.abs(bStop.visCol - a.visCol);
+            const arcH = Math.min(Math.max(4.5, baseY - ly0 - 2.2), 4.6 + span * 0.75);
+            const midX = (xA + xB) * 0.5;
+            const ctrlY = baseY - arcH * 2;
+            const touchesActive = isDynamic && activeVisIdx >= 0 && (a.visCol === activeVisIdx || bStop.visCol === activeVisIdx);
+            const arcAlpha = isDynamic && activeVisIdx >= 0 ? (touchesActive ? 1 : 0.28) : 1;
+
+            scene.withAlpha(arcAlpha, () => {
+              scene.path(`M ${r2(xA)} ${r2(baseY)} Q ${r2(midX)} ${r2(ctrlY)} ${r2(xB)} ${r2(baseY)}`, {
+                fill: "none",
+                stroke: col,
+                sw: touchesActive ? 2.15 : 1.45,
+                opacity: touchesActive ? 1 : 0.84,
+                layer: "links",
+              });
+              // Pure vector directional chevron at arc apex
+              const apexY = baseY - arcH;
+              const dir = xB >= xA ? 1 : -1;
+              scene.path(
+                `M ${r2(midX - 2.3 * dir)} ${r2(apexY - 1.9)} L ${r2(midX + 2.0 * dir)} ${r2(apexY)} L ${r2(midX - 2.3 * dir)} ${r2(apexY + 1.9)}`,
+                { fill: "none", stroke: col, sw: touchesActive ? 1.3 : 1.05, cap: "round", join: "round", opacity: 0.9, layer: "links" },
+              );
+            });
+          }
+
+          for (let s = 0; s < visStops.length; s++) {
+            const { st, visCol, origIdx, sIdx } = visStops[s];
+            const sx = colBounds[visCol].cx;
+            const prevClose = s > 0 && Math.abs(visCol - visStops[s - 1].visCol) <= 1;
+            const nextClose = s + 1 < visStops.length && Math.abs(visStops[s + 1].visCol - visCol) <= 1;
+            const tagMaxW = prevClose || nextClose ? Math.max(48, colW - 6) : Math.min(colW * 1.35, 112);
+            const isActiveStop = isDynamic && visCol === activeVisIdx;
+
+            scene.withAlpha(colAlpha(visCol), () => {
+              if (isActiveStop) {
+                scene.circle(sx, baseY, 6.2, { fill: "none", stroke: T.ink ? T.pen : T.highlight, sw: 1.6, layer: "hud" });
+              }
+              scene.circle(sx, baseY, 3.3, { fill: T.panel, stroke: col, sw: isActiveStop ? 2.0 : 1.55, layer: "nodes" });
+              scene.circle(sx, baseY, 1.3, { fill: col, layer: "nodes" });
+
+              const ft = fitText(st.tag || "", tagMaxW, 8.9, 7.4);
+              scene.text(ft.text, sx, ly0 + laneH - 4.0, {
+                size: ft.size,
+                fill: T.pen,
+                halo: T.panel,
+                haloW: 2.5,
+                anchor: "middle",
+                layer: "labels",
+              });
+            });
+
+            if (isDynamic && filterMotifs.size && laneSelected) {
+              scene.circle(sx, matrixTopY - 1.5, 2.4, { fill: col, stroke: T.panel, sw: 0.6, layer: "hud" });
+            }
+
+            scene.hit({
+              id: `mot_${lane.id || li}_${sIdx}`,
+              x: sx - Math.min(colW * 0.48, 36),
+              y: ly0 + 1,
+              w: Math.min(colW * 0.96, 72),
+              h: laneH - 2,
+              title: `${lane.label} · ${st.tag}`,
+              subtitle: normalizeLines(cols[visCol].title).join(" "),
+              badges: [motifs.title || "Motif", cols[visCol].numeral || cols[visCol].roman || String(origIdx + 1)],
+              note: st.note || lane.note || `${lane.label} appears at ${normalizeLines(cols[visCol].title).join(" ")}: ${st.tag}`,
+              color: col,
+              meta: { kind: "column", action: "scrub", step: origIdx, entityId: String(cols[visCol].id) },
+            });
+          }
+        });
       }
     }
 
     // -----------------------------------------------------------------------
     // 7. OPTIONAL BOTTOM SUBSTRIP (Zoom Funnel OR Companion Progression Strip)
     // -----------------------------------------------------------------------
+    const upperBottomY = motBox ? motBox.y1 : ribBox ? ribBox.y1 : matrixBotY;
     if (hasSubstrip && subBox) {
       const { brgY0, brgY1, y0: iTop, y1: iBot, h: iH } = subBox;
       const items = substrip.items;
       const M = items.length;
       const brgMid = (brgY0 + brgY1) * 0.5;
-      const upperBottomY = motBox ? motBox.y1 : ribBox ? ribBox.y1 : matrixBotY;
-      const hasFunnel = Number.isInteger(substrip.sourceColumn) && substrip.sourceColumn >= 0 && substrip.sourceColumn < N;
+      const funnelVis =
+        Number.isInteger(substrip.sourceColumn) && origToVis.has(substrip.sourceColumn)
+          ? origToVis.get(substrip.sourceColumn)
+          : -1;
+      const hasFunnel = funnelVis >= 0 && funnelVis < N;
+      const funnelLit = isDynamic && hasFunnel && activeVisIdx === funnelVis;
 
       // Bridge bar or cartographic zoom funnel
       if (hasFunnel) {
-        const src = colBounds[substrip.sourceColumn];
+        const src = colBounds[funnelVis];
         scene.poly(
           [
             [src.x0, upperBottomY],
@@ -2367,10 +2699,25 @@
             [matrixRight, iTop],
             [matrixX, iTop],
           ],
-          { fill: hlColFill, opacity: T.ink ? 0.45 : 0.42, stroke: "none", layer: "bands" },
+          {
+            fill: funnelLit ? (T.ink ? "#cccccc" : T.highlight) : hlColFill,
+            opacity: funnelLit ? 0.28 : T.ink ? 0.45 : 0.42,
+            stroke: "none",
+            layer: "bands",
+          },
         );
-        scene.line(src.x0, upperBottomY, matrixX, iTop, { stroke: T.trim, sw: 0.95, opacity: 0.72, layer: "ornaments" });
-        scene.line(src.x1, upperBottomY, matrixRight, iTop, { stroke: T.trim, sw: 0.95, opacity: 0.72, layer: "ornaments" });
+        scene.line(src.x0, upperBottomY, matrixX, iTop, {
+          stroke: funnelLit ? (T.ink ? T.pen : T.highlight) : T.trim,
+          sw: funnelLit ? 1.65 : 0.95,
+          opacity: funnelLit ? 0.96 : 0.72,
+          layer: "ornaments",
+        });
+        scene.line(src.x1, upperBottomY, matrixRight, iTop, {
+          stroke: funnelLit ? (T.ink ? T.pen : T.highlight) : T.trim,
+          sw: funnelLit ? 1.65 : 0.95,
+          opacity: funnelLit ? 0.96 : 0.72,
+          layer: "ornaments",
+        });
       } else {
         scene.line(railX, brgMid, matrixRight, brgMid, {
           stroke: T.border,
@@ -2682,6 +3029,115 @@
         }
       }
     }
+
+    // -----------------------------------------------------------------------
+    // 8. DYNAMIC HUD SPOTLIGHT & LIVE TELEMETRY METADATA (ZERO-OP IN DEFAULT!)
+    // -----------------------------------------------------------------------
+    let readout = null;
+    if (isDynamic) {
+      const hlCol = T.ink ? T.pen : T.highlight;
+      if (activeVisIdx >= 0) {
+        const actCol = cols[activeVisIdx];
+        const actOrig = origIdxs[activeVisIdx];
+        const b = colBounds[activeVisIdx];
+        const actTitle = normalizeLines(actCol.title).join(" ");
+        const actPrefix = actCol.roman ? `${actCol.roman} · ` : "";
+        const fullHead = `${actPrefix}${actTitle}`;
+
+        // Full-height column spotlight band + crown ticks on HUD layer
+        scene.rect(b.x0, matrixTopY, b.w, upperBottomY - matrixTopY, {
+          fill: hlCol,
+          fillOp: T.ink ? 0.06 : 0.09,
+          stroke: hlCol,
+          sw: 1.55,
+          layer: "hud",
+        });
+        scene.line(b.cx, matrixTopY - 5, b.cx, matrixTopY, { stroke: hlCol, sw: 1.8, layer: "hud" });
+
+        // Gather active motifs & top ribbon weights for live readout
+        const activeMotifs = [];
+        for (const lane of motifLanesAll) {
+          for (const st of lane.stops || []) {
+            if (st.col === actOrig) activeMotifs.push({ label: lane.label, tag: st.tag || "", note: st.note || "" });
+          }
+        }
+        const activeRibs = [];
+        for (const tr of ribbonTracksAll) {
+          const w = num(tr.weights?.[actOrig], 0);
+          if (w > 0) activeRibs.push({ label: tr.label, weight: w });
+        }
+        const subParts = [actCol.location || actCol.sublabel || ""];
+        if (activeMotifs.length) subParts.push(`${activeMotifs.length} motif${activeMotifs.length > 1 ? "s" : ""}`);
+        if (isDensity) subParts.push(`Density ${activeEntries[activeVisIdx].density.toFixed(1)}`);
+
+        scene.drawReadoutChip(b.cx, Math.max(36, matrixTopY - 14), fullHead, subParts.filter(Boolean).join(" · "), c, {
+          color: hlCol,
+          minX: matrixX,
+          maxX: matrixRight,
+          layer: "hud",
+        });
+
+        const metrics = [];
+        for (const rl of rowLayouts) {
+          const rType = canonicalRowType(rl.row.type);
+          if (rType === "header") continue;
+          const cell = getCell(spec, rl.row.id, actCol, actOrig);
+          const val =
+            typeof cell === "string"
+              ? cell
+              : cell && typeof cell === "object"
+                ? normalizeLines(cell.label || cell.text || cell.primary).join(" ")
+                : "";
+          if (val && val !== "—") metrics.push({ label: rl.row.label, value: val });
+        }
+        for (const rb of activeRibs.slice(0, 3)) {
+          metrics.push({ label: rb.label, value: String(rb.weight) });
+        }
+        readout = {
+          title: fullHead,
+          subtitle: actCol.location || actCol.sublabel || "",
+          summary: [fullHead, activeMotifs.length ? `${activeMotifs.length} motifs` : "", activeRibs[0] ? `${activeRibs[0].label} ${activeRibs[0].weight}` : ""].filter(Boolean).join(" · "),
+          metrics,
+          motifs: activeMotifs,
+        };
+      } else {
+        const parts = [];
+        if (isDensity) parts.push("Sorted by Motif Density");
+        if (filterGroups.size) parts.push(`Filtered: ${Array.from(filterGroups).join(", ")}`);
+        if (filterMotifs.size) parts.push(`Motifs: ${Array.from(filterMotifs).join(", ")}`);
+        readout = {
+          title: parts[0] || "Filtered Matrix",
+          subtitle: `${N} of ${allN} columns`,
+          summary: `${parts.join(" · ")} (${N}/${allN} cols)`,
+          metrics: [
+            { label: "Columns", value: `${N}/${allN}` },
+            ...(isDensity && activeEntries.length ? [{ label: "Top", value: `${normalizeLines(activeEntries[0].col.title).join(" ")} (${activeEntries[0].density.toFixed(1)})` }] : []),
+          ],
+        };
+      }
+    }
+
+    scene.setMeta({
+      dynamicActive: isDynamic,
+      readout,
+      geometry: {
+        archetype: "matrix",
+        matrixX,
+        matrixRight,
+        gridTop: matrixTopY,
+        gridBottom: upperBottomY,
+        colBounds: colBounds.map((b, i) => ({
+          x0: b.x0,
+          x1: b.x1,
+          cx: b.cx,
+          w: b.w,
+          id: String(cols[i].id || origIdxs[i]),
+          origIdx: origIdxs[i],
+          roman: cols[i].roman || "",
+          label: normalizeLines(cols[i].title).join(" "),
+        })),
+      },
+    });
   }
 
   registry.register("matrix", buildMatrix);

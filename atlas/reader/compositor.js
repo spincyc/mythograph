@@ -59,6 +59,8 @@
         display: disp,
         displayOpts: disp,
         activeBooks: opts.activeBooks || null,
+        dynamicView: opts.dynamicView ?? null,
+        dynamicKey: opts.dynamicKey || "",
         skipOrnaments: opts.skipOrnaments,
       });
       ctx.restore();
@@ -71,6 +73,8 @@
         display: disp,
         displayOpts: disp,
         activeBooks: opts.activeBooks || null,
+        dynamicView: opts.dynamicView ?? null,
+        dynamicKey: opts.dynamicKey || "",
         skipOrnaments: opts.skipOrnaments,
       });
     }
@@ -319,16 +323,43 @@
     return new Set(MR.selectedBooks.map((b) => b.title));
   }
 
+  function getCurrentGeom() {
+    if (!MR.data) return null;
+    const chart = MR.data.geography?.chart || "land";
+    const isDyn = MR.isDynamicChart();
+    const dv = isDyn ? MR.dynamicView : null;
+    const dynKey = isDyn ? MR.dynamicViewKey() : "";
+    const gKey = [MR.data.id, chart, chart === "diagram" ? MR.style || "" : "", dynKey].join("|");
+    if (MR.lastGeom && MR.lastGeomKey === gKey) return MR.lastGeom;
+    const prepOpts = dynKey ? { maxLod: 0, dynamicView: dv, dynamicKey: dynKey } : { maxLod: 0 };
+    const geom = map.prepareWorld(MR.data, chart, prepOpts);
+    if (chart === "diagram" && typeof AtlasDiagram !== "undefined") {
+      const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
+      if (c && (!geom.hits?.length || dynKey)) {
+        const scene = AtlasDiagram.buildScene(c, MR.data.geography, geom, MR.data, {
+          dynamicView: dv,
+          dynamicKey: dynKey,
+          displayOpts: MR.displayOpts,
+        });
+        if (scene?.meta) geom.sceneMeta = scene.meta;
+      }
+    }
+    MR.lastGeom = geom;
+    MR.lastGeomKey = gKey;
+    return geom;
+  }
+
   function computePlateKey(reliefBmp, plateW = targetPlateWidth()) {
     const relTier = reliefBmp ? (MR.activeRelief.isHd ? 2 : 1) : 0;
     const chart = MR.data?.geography?.chart;
+    const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     const bookKey =
       chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
         ? MR.selectedBooks.map((b) => b.title).join(",")
         : "";
     const diagLblMask =
       chart === "diagram" ? (MR.displayOpts.settlements ? 2 : 0) | (MR.displayOpts.titles ? 1 : 0) : "";
-    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask].join("|");
+    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask, dynKey].join("|");
   }
 
   function getBasePlateCanvas() {
@@ -362,12 +393,16 @@
       }
     }
     if (!cv) cv = document.createElement("canvas");
+    const dynView = MR.isDynamicChart() ? MR.dynamicView : null;
+    const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     renderPlateToCanvas(cv, MR.data, MR.style, reliefBmp, {
       width: plateW,
       height: plateH,
       zoomRatio: 1,
       displayOpts: MR.displayOpts,
       activeBooks: activeTimelineBookSet(),
+      dynamicView: dynView,
+      dynamicKey: dynKey,
     });
     MR.plateCache.set(nextKey, cv);
     MR.sharpBox = null;
@@ -498,6 +533,8 @@
     const boxW = MR.bufCssW / MR.rendered.scale;
     const boxH = MR.bufCssH / MR.rendered.scale;
     const { baseCanvas } = MR.dom;
+    const dynView = MR.isDynamicChart() ? MR.dynamicView : null;
+    const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     renderPlateToCanvas(baseCanvas, MR.data, MR.style, reliefBmp, {
       width: baseCanvas.width,
       height: baseCanvas.height,
@@ -505,6 +542,8 @@
       zoomRatio,
       displayOpts: MR.displayOpts,
       activeBooks: activeTimelineBookSet(),
+      dynamicView: dynView,
+      dynamicKey: dynKey,
     });
     const bctx = baseCanvas.getContext("2d");
     bctx.save();
@@ -526,15 +565,19 @@
   }
 
   let hoverChecksOrigIdx = null;
+  let hoverDrawsDynamic = null;
+  let dynOverlayWantsStyleId = null;
   function drawHover() {
     if (!MR.data || !MR.style || MR.dom.main.hidden) return;
     const c = MR.data.styles[MR.style];
     const hoverFn = renderer.renderHoverLayer || renderer.drawHoverLayer;
     if (typeof hoverFn !== "function") return;
     if (hoverChecksOrigIdx === null) {
-      hoverChecksOrigIdx = hoverFn.toString().includes("_origIdx");
+      const src = hoverFn.toString();
+      hoverChecksOrigIdx = src.includes("_origIdx");
+      hoverDrawsDynamic = src.includes("drawDynamicOverlay");
     }
-    const jLayout = MR.displayOpts.routes ? MR.lastJourneyLayout : null;
+    const jLayout = MR.displayOpts.routes && MR.usesJourneyOverlay() ? MR.lastJourneyLayout : null;
     let effHoverRoute = -1;
     if (MR.hoveredRouteIdx >= 0 && jLayout && !MR.routes[MR.hoveredRouteIdx]?.hidden) {
       if (hoverChecksOrigIdx) {
@@ -546,6 +589,9 @@
         effHoverRoute = matchLeg ? matchLeg.routeIdx : -1;
       }
     }
+    const isDyn = MR.isDynamicChart();
+    const dynView = isDyn ? MR.dynamicView : null;
+    const dynGeom = isDyn ? getCurrentGeom() : null;
     const activeHit = MR.hoveredHit || MR.selectedDiagHit;
     hoverFn(
       MR.dom.hoverCanvas,
@@ -560,8 +606,69 @@
         isSurvey: !!MR.data.geography?.survey,
         showBadges: MR.displayOpts.badges,
         displayOpts: MR.displayOpts,
+        data: MR.data,
+        geom: dynGeom,
+        dynamicView: dynView,
+        dynamicOverlay: isDyn && MR.hasActiveDynamicOverlay?.() ? { geom: dynGeom, dynamicView: dynView } : null,
       },
     );
+
+    if (isDyn && dynView && !hoverDrawsDynamic) {
+      const hctx = MR.dom.hoverCanvas.getContext("2d");
+      if (hctx) {
+        if (typeof renderer.drawDynamicOverlay === "function") {
+          if (dynOverlayWantsStyleId === null) {
+            const fnSrc = renderer.drawDynamicOverlay.toString();
+            dynOverlayWantsStyleId = /styles\[/.test(fnSrc) && !/typeof\s+\w+\s*===?\s*["']string["']/.test(fnSrc);
+          }
+          hctx.save();
+          hctx.setTransform(MR.dprHoverX, 0, 0, MR.dprHoverY, 0, 0);
+          hctx.translate(MR.x, MR.y);
+          hctx.scale(MR.scale, MR.scale);
+          hctx.beginPath();
+          hctx.rect(0, 0, world[2], world[3]);
+          hctx.clip();
+          renderer.drawDynamicOverlay(
+            hctx,
+            MR.data,
+            dynOverlayWantsStyleId ? MR.style : c,
+            dynView,
+            MR.lastOverlayFactor,
+            { geom: dynGeom, styleId: MR.style, displayOpts: MR.displayOpts, hoveredHit: activeHit },
+          );
+          hctx.restore();
+        } else if (MR.data.geography?.chart === "timeline" && dynView.playhead != null && dynGeom) {
+          // Lightweight fallback playhead line if AtlasCanvas.drawDynamicOverlay is not loaded yet.
+          const left = dynGeom.plotLeft ?? 80;
+          const right = dynGeom.plotRight ?? 1320;
+          const px = left + clamp(dynView.playhead.norm ?? 0, 0, 1) * Math.max(1, right - left);
+          const top = dynGeom.axisY ?? 88;
+          const bot = dynGeom.plotBottom ?? 905;
+          hctx.save();
+          hctx.setTransform(MR.dprHoverX, 0, 0, MR.dprHoverY, 0, 0);
+          hctx.translate(MR.x, MR.y);
+          hctx.scale(MR.scale, MR.scale);
+          hctx.beginPath();
+          hctx.rect(0, 0, world[2], world[3]);
+          hctx.clip();
+          hctx.strokeStyle = c.paper || "#f9f6ee";
+          hctx.lineWidth = 4 * MR.lastOverlayFactor;
+          hctx.globalAlpha = 0.72;
+          hctx.beginPath();
+          hctx.moveTo(px, top);
+          hctx.lineTo(px, bot);
+          hctx.stroke();
+          hctx.strokeStyle = c.jump || c.trim || "#b5531a";
+          hctx.lineWidth = 1.8 * MR.lastOverlayFactor;
+          hctx.globalAlpha = 0.95;
+          hctx.beginPath();
+          hctx.moveTo(px, top);
+          hctx.lineTo(px, bot);
+          hctx.stroke();
+          hctx.restore();
+        }
+      }
+    }
   }
 
   function commitFrame(allowFastSkipBase = true) {
@@ -614,6 +721,7 @@
     MR.lastOverlayFactor = factor;
     MR.lastOverlayLabelScale = labelScale;
 
+    const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     const anyLabels = MR.displayOpts.settlements || MR.displayOpts.titles || MR.displayOpts.zoomLandmarks;
     const lblKey = [
       MR.data.id,
@@ -623,6 +731,7 @@
       MR.displayOpts.settlements ? 1 : 0,
       MR.displayOpts.titles ? 1 : 0,
       MR.displayOpts.zoomLandmarks ? 1 : 0,
+      dynKey,
     ].join("|");
     if (MR.lastLabelKey !== lblKey) {
       const chart = c.diagram
@@ -636,7 +745,9 @@
               : c.star
                 ? "stars"
                 : "land";
-      const geom = map.prepareWorld(MR.data, chart);
+      const geom = MR.isDynamicChart()
+        ? getCurrentGeom()
+        : map.prepareWorld(MR.data, chart);
       MR.lastLabelLayout = anyLabels
         ? labelsMod.layout(c, MR.data.places, world, labelScale, {
             zoomRatio: zoomTier,
@@ -655,7 +766,7 @@
       MR.lastLabelKey = lblKey;
     }
 
-    const shown = MR.displayOpts.routes ? visibleRoutes() : [];
+    const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes() : [];
     const jKey = [
       MR.data.id,
       MR.style,
@@ -705,7 +816,7 @@
     if (MR.lastLabelLayout) {
       renderer.drawLabelsLayer(octx, c, MR.lastLabelLayout, viewBox, labelScale, null, null, !!MR.data.geography?.survey);
     }
-    if (MR.displayOpts.routes && MR.lastJourneyLayout) {
+    if (MR.displayOpts.routes && MR.usesJourneyOverlay() && MR.lastJourneyLayout) {
       renderer.drawJourneysLayer(octx, c, MR.lastJourneyLayout, factor, {
         showChevrons: MR.displayOpts.chevrons,
         showBadges: MR.displayOpts.badges,
@@ -787,7 +898,7 @@
       const relY = MR.y - MR.rendered.y * relS;
       if (withinOverscan(relX, relY, relS)) {
         MR.dom.cameraLayer.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${relS.toFixed(5)})`;
-        if (MR.hoveredHit || MR.selectedDiagHit || MR.hoveredRouteIdx >= 0) drawHover();
+        if (MR.hoveredHit || MR.selectedDiagHit || MR.hoveredRouteIdx >= 0 || MR.hasActiveDynamicOverlay?.()) drawHover();
         queueSettledPasses(false);
         return;
       }
@@ -808,7 +919,9 @@
       window.innerWidth <= 720 && !MR.dom.drawer.classList.contains("collapsed") && !MR.dom.main.hidden
         ? Math.round(window.innerHeight * 0.43) + 14
         : 0;
-    const bottomInset = mobileDrawerH + (!$("dock").hidden ? 96 : 24);
+    const dynBar = $("dynamicBar");
+    const dynBarH = dynBar && !dynBar.hidden ? Math.max(62, (dynBar.offsetHeight || 48) + 18) : 0;
+    const bottomInset = mobileDrawerH + (!$("dock").hidden ? 96 : dynBarH || 24);
     const pad = MR.viewW < 620 ? 10 : 24;
     const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
     const availH = Math.max(120, MR.viewH - bottomInset - 2 * pad);
@@ -885,6 +998,9 @@
     if (hit.kind === "gnode") return "gnode:" + (hit.node?.id ?? "");
     if (hit.kind === "gedge") return "gedge:" + (hit.edge?._idx ?? "");
     if (hit.kind === "gunion") return "gunion:" + (hit.union?._idx ?? "");
+    if (hit.kind === "gportal") return "gportal:" + (hit.portal?.id ?? hit.portal?.targetNodeId ?? "");
+    if (hit.kind === "gerastop") return "gerastop:" + (hit.stop?.id ?? hit.stop?.index ?? "");
+    if (hit.kind === "gbandhdr") return "gbandhdr:" + (hit.band?.id ?? "");
     if (hit.kind === "tevent") return "tevent:" + (hit.event?.id ?? "");
     if (hit.kind === "tlink") return "tlink:" + (hit.link?._idx ?? "");
     if (hit.kind === "tspan") return "tspan:" + (hit.span?._idx ?? "");
@@ -926,6 +1042,15 @@
         const partners = (u.partnerNodes || []).map((p) => p.name).join(" + ");
         const sub = [u.label || u.kind, u.childNodes?.length ? `${u.childNodes.length} offspring` : ""].filter(Boolean).join(" · ");
         tip.innerHTML = `<strong>${esc(partners)}</strong><small>${esc(sub)} (click to inspect)</small>`;
+      } else if (hit.kind === "gportal") {
+        const p = hit.portal || hit;
+        tip.innerHTML = `<strong>→ ${esc(p.targetName || p.label || "Linked figure")}</strong><small>${esc(p.targetBandLabel ? `Click to open ${p.targetBandLabel} · Shift+click for cone` : "Click to jump to linked panel")}</small>`;
+      } else if (hit.kind === "gerastop") {
+        const st = hit.stop || hit;
+        tip.innerHTML = `<strong>${esc(st.label || "Era")}</strong><small>Click to view era cohort</small>`;
+      } else if (hit.kind === "gbandhdr") {
+        const b = hit.band || hit;
+        tip.innerHTML = `<strong>${esc(b.label || "Panel")}</strong><small>Click to focus full panel</small>`;
       } else if (hit.kind === "tevent") {
         const ev = hit.event;
         const meta = [ev.date, ev.altDate ? `alt: ${ev.altDate}` : "", ev._trackObj?.label || MR.eventEraLabel(ev)].filter(Boolean).join(" · ");
@@ -1002,13 +1127,10 @@
   }
 
   function hitOpts() {
-    const chart = MR.data?.geography?.chart || "land";
-    const geom =
-      chart === "genealogy" || chart === "timeline" || chart === "diagram"
-        ? map.prepareWorld(MR.data, chart, { maxLod: 0 })
-        : null;
+    const geom = MR.isDynamicChart() ? getCurrentGeom() : null;
     const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
-    return geom ? { ...MR.displayOpts, geom, zoomRatio } : MR.displayOpts;
+    const dynamicView = MR.isDynamicChart() ? MR.dynamicView : null;
+    return geom ? { ...MR.displayOpts, geom, zoomRatio, dynamicView } : MR.displayOpts;
   }
 
   function runHoverHit() {
@@ -1110,12 +1232,19 @@
     };
 
     const DIAG_HIT_KINDS = new Set(["gnode", "gedge", "gunion", "tevent", "tlink", "tspan", "tribbon", "ditem"]);
+    const DYN_DIRECT_HITS = new Set(["gportal", "gerastop", "gbandhdr"]);
     view.onpointerup = (e) => {
       if (MR.tap && MR.pointers.has(e.pointerId)) {
-        if (DIAG_HIT_KINDS.has(MR.tap.hit?.kind)) {
-          MR.selectedDiagHit = MR.tap.hit;
+        if (DYN_DIRECT_HITS.has(MR.tap.hit?.kind) && MR.handleDynamicHit?.(MR.tap.hit, e)) {
+          MR.selectedDiagHit = null;
           drawHover();
-          MR.openDiagramCallout?.(MR.tap.hit);
+        } else if (DIAG_HIT_KINDS.has(MR.tap.hit?.kind)) {
+          const handledExclusively = MR.tap.hit.kind === "ditem" && MR.handleDynamicHit?.(MR.tap.hit, e);
+          if (!handledExclusively) {
+            MR.selectedDiagHit = MR.tap.hit;
+            drawHover();
+            MR.openDiagramCallout?.(MR.tap.hit);
+          }
         } else {
           if (MR.selectedDiagHit) {
             MR.selectedDiagHit = null;
@@ -1182,14 +1311,18 @@
   MR.updateViewMetrics = updateViewMetrics;
   MR.ensureReliefBitmap = ensureReliefBitmap;
   MR.computePlateKey = computePlateKey;
+  MR.getCurrentGeom = getCurrentGeom;
+  MR.hitOpts = hitOpts;
   MR.visibleRoutes = visibleRoutes;
   MR.cancelDeferredRender = cancelDeferredRender;
   MR.needsSharpBase = needsSharpBase;
   MR.queueSettledPasses = queueSettledPasses;
   MR.renderSharpBase = renderSharpBase;
   MR.drawHover = drawHover;
+  MR.renderHover = drawHover;
   MR.commitFrame = commitFrame;
   MR.schedule = schedule;
+  MR.render = schedule;
   MR.fit = fit;
   MR.zoom = zoom;
   MR.clampBoxToWorldAndPanel = clampBoxToWorldAndPanel;

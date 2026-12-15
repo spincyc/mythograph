@@ -30,6 +30,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
   // Bounded LRU geometry cache (capped at 4 worlds so switching worlds never pins all 37 worlds in RAM).
   // Keyed by data.geography || data.land || data so shallow spreads ({ ...item, assets }) still hit the cache.
   const GEOM_CACHE_MAX = 4;
+  const DYN_CACHE_MAX = 6;
   const geomCache = new Map();
   let geomEvictHook = null;
 
@@ -38,6 +39,20 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
     for (const ch of Object.keys(byChart)) {
       const g = byChart[ch];
       if (!g) continue;
+      if (g instanceof Map) {
+        const baseChart = ch.endsWith(":dyn") ? ch.slice(0, -4) : ch;
+        for (const dg of g.values()) {
+          if (!dg) continue;
+          if (geomEvictHook) {
+            try {
+              geomEvictHook(dg, baseChart, key);
+            } catch {}
+          }
+          dg._p2d = null;
+        }
+        g.clear();
+        continue;
+      }
       if (geomEvictHook) {
         try {
           geomEvictHook(g, ch, key);
@@ -58,9 +73,105 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
     geomCache.clear();
   }
 
-  function prepareWorld(data, chartHint, opts = {}) {
+  const PREPARE_ONLY_KEYS = new Set([
+    "maxLod",
+    "displayOpts",
+    "display",
+    "skipOrnaments",
+    "zoomRatio",
+    "box",
+    "viewBox",
+    "width",
+    "height",
+    "pxPerWorld",
+    "reliefImg",
+    "dynamicKey",
+    "timelineSlice",
+    "playhead",
+    "terrain",
+    "labels",
+    "ornament",
+    "ornaments",
+    "grid",
+    "water",
+    "networks",
+    "boundaries",
+    "settlements",
+    "titles",
+    "zoomLandmarks",
+    "genealogyOverlays",
+    "edgeLabels",
+    "focusActiveBooks",
+    "routes",
+    "chevrons",
+    "badges",
+    "presenceRings",
+  ]);
+  const TIER2_ONLY_KEYS = new Set(["playhead", "playheadMode", "dialAngle", "playSpeed"]);
+
+  function extractDynamicView(chart, optsOrView) {
+    if (!optsOrView || typeof optsOrView !== "object") return null;
+    if (Object.hasOwn(optsOrView, "dynamicView")) return optsOrView.dynamicView || null;
+    if (chart !== "timeline" && chart !== "genealogy" && chart !== "diagram") return null;
+    const keys = Object.keys(optsOrView);
+    if (!keys.length) return null;
+    for (let i = 0; i < keys.length; i++) {
+      if (!PREPARE_ONLY_KEYS.has(keys[i])) return optsOrView;
+    }
+    return null;
+  }
+
+  function fallbackDynamicViewKey(chart, dv) {
+    if (!dv || typeof dv !== "object") return "";
+    const entries = [];
+    for (const k of Object.keys(dv).sort()) {
+      if (TIER2_ONLY_KEYS.has(k)) continue;
+      let v = dv[k];
+      if (v === undefined || v === null || v === "" || v === false) continue;
+      if (v instanceof Set) v = [...v].sort();
+      if (Array.isArray(v)) {
+        if (!v.length) continue;
+        v = k === "domain" ? v : [...v].sort();
+      }
+      if (chart === "genealogy") {
+        if ((k === "mode" && v === "atlas") || (k === "edgeLens" && v === "all")) continue;
+        if (k === "eraIndex" && typeof v === "number" && v < 0) continue;
+      } else if (chart === "timeline") {
+        if ((k === "projection" && v === "default") || (k === "linkFilter" && v === "all")) continue;
+      } else if (chart === "diagram") {
+        if ((k === "mode" && (v === "all" || v === "default")) || (k === "lens" && v === "all")) continue;
+      }
+      entries.push(`${k}=${JSON.stringify(v)}`);
+    }
+    return entries.length ? entries.join("&") : "";
+  }
+
+  function computeDynamicViewKey(chart, geo, dynamicView, explicitKey) {
+    if (!dynamicView) return "";
+    let keyFn = null;
+    if (chart === "timeline") {
+      keyFn =
+        typeof timeline?.dynamicViewKey === "function"
+          ? timeline.dynamicViewKey
+          : timeline?.layout && typeof timeline.layout.dynamicViewKey === "function"
+            ? timeline.layout.dynamicViewKey
+            : null;
+    } else if (chart === "genealogy") {
+      keyFn = typeof genealogy?.dynamicViewKey === "function" ? genealogy.dynamicViewKey : null;
+    } else if (chart === "diagram") {
+      keyFn = typeof diagram?.dynamicViewKey === "function" ? diagram.dynamicViewKey : null;
+    }
+    if (keyFn) return String(keyFn(geo, dynamicView) || "");
+    if (explicitKey) return explicitKey;
+    return fallbackDynamicViewKey(chart, dynamicView);
+  }
+
+  function prepareWorld(data, chartHint, optsOrView = {}) {
     const chart = resolveChart(data, chartHint);
-    const targetLod = opts && opts.maxLod !== undefined ? opts.maxLod : 2;
+    const isObj = optsOrView && typeof optsOrView === "object";
+    const targetLod = isObj && optsOrView.maxLod !== undefined ? optsOrView.maxLod : 2;
+    const dynamicView = extractDynamicView(chart, optsOrView);
+    const explicitDynKey = isObj && typeof optsOrView.dynamicKey === "string" ? optsOrView.dynamicKey : "";
     const cacheKey = data.geography || data.land || data;
     let byChart = geomCache.get(cacheKey);
     if (byChart) {
@@ -76,6 +187,47 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
       }
       byChart = Object.create(null);
       geomCache.set(cacheKey, byChart);
+    }
+    if (dynamicView && (chart === "timeline" || chart === "genealogy" || chart === "diagram")) {
+      const dynKey = computeDynamicViewKey(chart, data.geography, dynamicView, explicitDynKey);
+      if (dynKey !== "") {
+        const dynSlot = chart + ":dyn";
+        let dynMap = byChart[dynSlot];
+        if (!(dynMap instanceof Map)) {
+          dynMap = new Map();
+          byChart[dynSlot] = dynMap;
+        }
+        let dGeom = dynMap.get(dynKey);
+        if (dGeom) {
+          // Promote to MRU inside bounded sub-LRU
+          dynMap.delete(dynKey);
+          dynMap.set(dynKey, dGeom);
+          return dGeom;
+        }
+        while (dynMap.size >= DYN_CACHE_MAX) {
+          const oldK = dynMap.keys().next().value;
+          const oldG = dynMap.get(oldK);
+          dynMap.delete(oldK);
+          if (oldG) {
+            if (geomEvictHook) {
+              try {
+                geomEvictHook(oldG, chart, cacheKey);
+              } catch {}
+            }
+            oldG._p2d = null;
+          }
+        }
+        dGeom =
+          chart === "genealogy"
+            ? genealogy.prepare(data.geography, dynamicView)
+            : chart === "timeline"
+              ? timeline.prepare(data.geography, dynamicView)
+              : diagram.prepare(data.geography, dynamicView);
+        dGeom._chart = chart;
+        dGeom._dynKey = dynKey;
+        dynMap.set(dynKey, dGeom);
+        return dGeom;
+      }
     }
     if (!byChart[chart]) {
       byChart[chart] =
@@ -156,7 +308,12 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
     const needsSymbols =
       chart === "land" && (c.layers.trees || c.layers.peaks || c.layers.ships || (!c.modern && c.layers.markers));
     const marks = needsSymbols ? symbols(c) : "";
-    const geom = prepareWorld(data, chart, opts);
+    const dynamicView = opts && opts.dynamicView ? opts.dynamicView : null;
+    const playhead = opts && opts.playhead ? opts.playhead : null;
+    const prepOpts = dynamicView
+      ? { maxLod: opts.maxLod, dynamicView, ...(opts.dynamicKey ? { dynamicKey: opts.dynamicKey } : {}) }
+      : { maxLod: opts.maxLod };
+    const geom = prepareWorld(data, chart, prepOpts);
 
     const renderBackground = (renderOpts) =>
       chart === "stars"
@@ -172,7 +329,11 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
                 : terrain(c, data, marks, geom, renderOpts);
 
     const activeBooks = opts.activeBooks || null;
-    const background = renderBackground({ displayOpts, activeBooks });
+    const dynRenderExtras = {
+      ...(dynamicView ? { dynamicView } : {}),
+      ...(playhead ? { playhead } : {}),
+    };
+    const background = renderBackground({ displayOpts, activeBooks, ...dynRenderExtras });
     const sepMarkup = separators(c, data.geography.panels);
     const terrainLayer = group(attrs, background + sepMarkup);
 
@@ -190,6 +351,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
         renderBackground({
           displayOpts,
           activeBooks,
+          ...dynRenderExtras,
           box,
           timelineSlice,
           zoomRatio: inferredZoom,
@@ -217,17 +379,18 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
 
     const usesCartographer = /\bCartographer\b/.test(c.font.face);
     let cachedLabels = null;
+    const dynOrnOpts = dynamicView ? { displayOpts, dynamicView, geom } : { displayOpts };
     const extras =
       chart === "stars"
         ? ""
         : chart === "elevation"
           ? group(attrs, elevation.ornament(c, data, { displayOpts }))
           : chart === "genealogy"
-            ? group(attrs, genealogy.ornament(c, data, { displayOpts }))
+            ? group(attrs, genealogy.ornament(c, data, dynOrnOpts))
             : chart === "timeline"
-              ? group(attrs, timeline.ornament(c, data, { displayOpts }))
+              ? group(attrs, timeline.ornament(c, data, dynOrnOpts))
               : chart === "diagram"
-                ? group(attrs, diagram.ornament(c, data, { displayOpts }))
+                ? group(attrs, diagram.ornament(c, data, dynOrnOpts))
                 : group(attrs, ornament(c, data, { displayOpts }));
 
     return {
@@ -256,6 +419,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
     clearGeomCache,
     setGeomEvictHook,
     GEOM_CACHE_MAX,
+    DYN_CACHE_MAX,
   };
 })(
   typeof module !== "undefined" ? require("./render/base") : AtlasBase,

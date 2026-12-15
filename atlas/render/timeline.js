@@ -54,8 +54,142 @@ const AtlasTimeline = ((base, layout) => {
     return true;
   }
 
-  function prepare(geo) {
-    return layout.prepare(geo);
+  function itemDimmed(kind, item, activeBooks, geom) {
+    if (!item) return false;
+    if (item._focus === true) return false;
+    if (item._dim === true) return true;
+    if (geom?.focus) {
+      if (kind === "event") return !geom.focus.eventIds.has(item.id);
+      if (kind === "span") return !geom.focus.spanIndices.has(item._idx);
+      if (kind === "link") return !geom.focus.linkIndices.has(item._idx);
+      if (kind === "ribbon") return geom.focus.ribbonIds.size > 0 && !geom.focus.ribbonIds.has(item.id);
+      if (kind === "track") return geom.focus.trackIds.size > 0 && !geom.focus.trackIds.has(item.id);
+    }
+    if (geom?.dynamicMeta?.isRefitted) return false;
+    return bookDimmed(item, activeBooks);
+  }
+
+  function prepare(geo, dynamicView = null, context = null) {
+    return layout.prepare(geo, dynamicView, context);
+  }
+
+  // Static SVG Playhead renderer (100% export parity with Canvas2D drawTimelinePlayhead!)
+  function renderPlayheadSVG(c, geom, playhead) {
+    if (!geom || !playhead || !layout.samplePlayhead) return "";
+    const sample = layout.samplePlayhead(geom, playhead);
+    if (!sample) return "";
+    const hlCol = c.dark ? "#ffca64" : "#d98218";
+    let svg = "";
+
+    const pillSVG = (lbl, cx, cy, col = hlCol) => {
+      if (!lbl) return "";
+      const w = round(layout.measureText(lbl, 8.2, { bold: true }) + 16);
+      const px = round(Math.max(18, Math.min(1382 - w, cx - w / 2)));
+      const py = round(Math.max(18, Math.min(930, cy)));
+      return (
+        rect(px, py - 9, w, 18, `rx="4" fill="${c.track || c.paper}" fill-opacity=".97" stroke="${col}" stroke-width="1.2"`) +
+        text(lbl, round(px + w / 2), round(py + 3), 8.2, `fill="${c.pen}" font-weight="700"`)
+      );
+    };
+
+    if (sample.kind === "clock-dial" && geom.dialMeta) {
+      const dm = geom.dialMeta;
+      const ang = sample.angle;
+      const dAng = Math.max(0.06, Math.abs(dm.sweepRad) * 0.028);
+      const a0 = ang - dAng, a1 = ang + dAng;
+      const x0o = round(dm.cx + Math.cos(a0) * dm.bezelR1), y0o = round(dm.cy + Math.sin(a0) * dm.bezelR1);
+      const x1o = round(dm.cx + Math.cos(a1) * dm.bezelR1), y1o = round(dm.cy + Math.sin(a1) * dm.bezelR1);
+      const x1i = round(dm.cx + Math.cos(a1) * dm.rInner), y1i = round(dm.cy + Math.sin(a1) * dm.rInner);
+      const x0i = round(dm.cx + Math.cos(a0) * dm.rInner), y0i = round(dm.cy + Math.sin(a0) * dm.rInner);
+      svg += path(`M${x0o} ${y0o}A${dm.bezelR1} ${dm.bezelR1} 0 0 1 ${x1o} ${y1o}L${x1i} ${y1i}A${dm.rInner} ${dm.rInner} 0 0 0 ${x0i} ${y0i}Z`, `fill="${hlCol}" fill-opacity=".16" stroke="none"`);
+      svg += path(`M${dm.cx} ${dm.cy}L${sample.x} ${sample.y}`, `stroke="${c.paper}" stroke-width="4.4" opacity=".82"`);
+      svg += path(`M${dm.cx} ${dm.cy}L${sample.x} ${sample.y}`, `stroke="${hlCol}" stroke-width="2.1"`);
+      svg += circle(dm.cx, dm.cy, 5, `fill="${hlCol}" stroke="${c.paper}" stroke-width="1.4"`);
+      svg += circle(sample.x, sample.y, 4.2, `fill="${hlCol}" stroke="${c.paper}" stroke-width="1.2"`);
+      for (const ev of sample.activeEvents || []) {
+        svg += circle(ev.at[0], ev.at[1], 9, `fill="none" stroke="${hlCol}" stroke-width="2"`);
+      }
+      svg += pillSVG(sample.readout || sample.primaryLabel, dm.cx, dm.cy - dm.rInner + 24, hlCol);
+      return group('class="tl-playhead"', svg);
+    }
+
+    if (sample.kind === "narrative-2d" && geom.warpMeta?.mode === "narrative") {
+      const wm = geom.warpMeta;
+      const axY = geom.axis?.y ?? 882;
+      // Highlight traversed curve segments
+      for (let i = 0; i <= (sample.curveIndex ?? -1); i++) {
+        const seg = geom.storyCurve?.[i];
+        if (!seg) continue;
+        svg += path(seg.d, `fill="none" stroke="${hlCol}" stroke-width="3.2" opacity=".9"`);
+      }
+      svg += path(`M${sample.x} ${sample.y}V${axY}`, `stroke="${hlCol}" stroke-width="1.35" stroke-dasharray="4 3" opacity=".88"`);
+      svg += path(`M${sample.x} ${sample.y}H${wm.yAxisX}`, `stroke="${hlCol}" stroke-width="1.35" stroke-dasharray="4 3" opacity=".88"`);
+      svg += circle(sample.x, sample.y, 7.5, `fill="${c.paper}" stroke="${hlCol}" stroke-width="2.4"`) + circle(sample.x, sample.y, 3.2, `fill="${hlCol}"`);
+      svg += pillSVG(sample.primaryLabel, sample.x, axY + 18, hlCol);
+      if (sample.secondaryLabel) svg += pillSVG(sample.secondaryLabel, Math.max(90, wm.yAxisX - 42), sample.y, hlCol);
+      if (sample.deltaLabel) svg += pillSVG(sample.deltaLabel, sample.x + 56, sample.y - 22, hlCol);
+      return group('class="tl-playhead"', svg);
+    }
+
+    if (sample.kind === "dilation-dual" && geom.warpMeta?.mode === "dilation") {
+      const wm = geom.warpMeta;
+      const aY = geom.axis?.y ?? wm.aTop + 34;
+      const bY = geom.secondaryAxes?.[0]?.y ?? wm.bTop + 34;
+      const ym = round((wm.aBot + wm.bTop) / 2);
+      if (sample.activeBand?.d) {
+        svg += path(sample.activeBand.d, `fill="${hlCol}" fill-opacity=".18" stroke="${hlCol}" stroke-width="1.6"`);
+      }
+      const dLine = `M${sample.xA} ${aY}V${wm.aBot}C${sample.xA} ${ym} ${sample.xB} ${ym} ${sample.xB} ${wm.bTop}V${wm.bBot}`;
+      svg += path(dLine, `fill="none" stroke="${c.paper}" stroke-width="4.4" opacity=".82"`);
+      svg += path(dLine, `fill="none" stroke="${hlCol}" stroke-width="2.0"`);
+      svg += circle(sample.xA, aY, 4.5, `fill="${hlCol}" stroke="${c.paper}" stroke-width="1.2"`);
+      svg += circle(sample.xB, bY, 4.5, `fill="${hlCol}" stroke="${c.paper}" stroke-width="1.2"`);
+      for (const ev of sample.activeEvents || []) {
+        svg += circle(ev.at[0], ev.at[1], 8.5, `fill="none" stroke="${hlCol}" stroke-width="1.9"`);
+      }
+      svg += pillSVG(sample.readout || `${sample.primaryLabel} ↔ ${sample.secondaryLabel}`, round((sample.xA + sample.xB) / 2), ym, hlCol);
+      return group('class="tl-playhead"', svg);
+    }
+
+    if (sample.kind === "cycle-loop" && sample.loopChain?.hops?.length) {
+      const hops = sample.loopChain.hops;
+      svg += rect(12, 12, 1376, 936, `fill="${c.veil || c.paper}" opacity=".45"`);
+      for (let i = 0; i <= sample.loopHopIndex; i++) {
+        const h = hops[i];
+        const col = linkColor(c, h.kind);
+        svg += path(h.link.d, `fill="none" stroke="${c.paper}" stroke-width="5.2" opacity=".88"`);
+        svg += path(h.link.d, `fill="none" stroke="${col}" stroke-width="2.6"`);
+      }
+      svg += circle(sample.x, sample.y, 7.5, `fill="${c.paper}" stroke="${hlCol}" stroke-width="2.5"`) + circle(sample.x, sample.y, 3.4, `fill="${hlCol}"`);
+      svg += pillSVG(sample.readout || sample.primaryLabel, sample.x, Math.max(92, sample.y - 22), hlCol);
+      return group('class="tl-playhead"', svg);
+    }
+
+    // Default linear vertical cursor needle
+    const yTop = geom.axis?.isBottom ? 114 : geom.axis?.y ?? 122;
+    const yBot = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : 922;
+    if (playhead.mode === "cumulative" && sample.x < geom.plotRight) {
+      svg += rect(sample.x, yTop, geom.plotRight - sample.x, yBot - yTop, `fill="${c.veil || c.paper}" opacity=".44"`);
+    }
+    svg += path(`M${sample.x} ${yTop}V${yBot}`, `stroke="${c.paper}" stroke-width="4.2" opacity=".8"`);
+    svg += path(`M${sample.x} ${yTop}V${yBot}`, `stroke="${hlCol}" stroke-width="1.8"`);
+    svg += path(`M${sample.x} ${yTop - 5}L${sample.x + 5} ${yTop}L${sample.x} ${yTop + 5}L${sample.x - 5} ${yTop}Z`, `fill="${hlCol}" stroke="${c.paper}" stroke-width="1.1"`);
+    for (const s of sample.activeSpans || []) {
+      svg += rect(s.x0, round(s.y - s.h / 2), Math.max(8, s.x1 - s.x0), s.h, `rx="4" fill="none" stroke="${hlCol}" stroke-width="1.8"`);
+    }
+    for (const ar of sample.activeRibbons || []) {
+      const col = c.ink ? c.pen : ar.ribbon.color || hlCol;
+      svg += circle(sample.x, ar.y, 4.6, `fill="${col}" stroke="${c.paper}" stroke-width="1.6"`);
+    }
+    for (const l of sample.activeLinks || []) {
+      const col = linkColor(c, l.kind);
+      svg += path(l.d, `fill="none" stroke="${col}" stroke-width="2.2" opacity=".9"`);
+    }
+    for (const ev of sample.activeEvents || []) {
+      svg += circle(ev.at[0], ev.at[1], 8.5, `fill="none" stroke="${hlCol}" stroke-width="2"`);
+    }
+    svg += pillSVG(sample.readout || sample.primaryLabel, sample.x, yTop - 16, hlCol);
+    return group('class="tl-playhead"', svg);
   }
 
   function arrowSVG(end, angle, color, size = 5.2, pullBack = 7.5) {
@@ -202,24 +336,58 @@ const AtlasTimeline = ((base, layout) => {
     let defs = "";
     let out = rect(0, 0, world[2], world[3], `fill="${c.paper}"`);
 
-    // Contested-era diagonal hatch pattern if any era is contested
-    if (geom.eras?.some((e) => e.kind === "contested")) {
-      defs += `<pattern id="tContested" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0M-3 3L3 -3M9 15L15 9" stroke="${c.grid}" stroke-width=".6" opacity=".22"/></pattern>`;
+    // Contested-era or stasis diagonal hatch pattern
+    if (geom.eras?.some((e) => e.kind === "contested") || geom.dilationMarkers?.some((d) => d.kind === "stasis")) {
+      defs += `<pattern id="tContested" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0M-3 3L3 -3M9 15L15 9" stroke="${c.grid}" stroke-width=".6" opacity=".28"/></pattern>`;
     }
 
-    // 0. Dedicated Cycle Highway Channels OR Warp Dilation Membrane
+    // Empty-state graceful archival card when combined dynamic filters match 0 events
+    if (geom.emptyState) {
+      const cx = round((geom.plotLeft + geom.plotRight) / 2);
+      const cy = 480;
+      const msg = geom.emptyState.reason || "No events match the active view filter.";
+      const bw = Math.min(540, Math.max(280, round(layout.measureText(msg, 11) + 48)));
+      out += group(
+        "",
+        rect(round(cx - bw / 2), cy - 34, bw, 68, `rx="6" fill="${c.track}" stroke="${c.trim}" stroke-width="1.2"`) +
+          text("FILTERED VIEW", cx, cy - 10, 8.2, `fill="${c.trim}" letter-spacing="1.2" font-weight="700"`) +
+          text(msg, cx, cy + 12, 10.6, `fill="${c.pen}" font-style="italic"`),
+      );
+      return out;
+    }
+
+    // 0. Dedicated Cycle Highway Channels, Reading Jump Channel, OR Warp Dilation Membrane
     if (geom.channels) {
       const chFill = c.channel || c.band;
       let chSvg = "";
       for (const [label, bounds] of [
-        ["BACKWARD & LOOPS", geom.channels.top],
-        ["LEAPS & BREACHES", geom.channels.bottom],
+        [geom.channels.topLabel || "BACKWARD & LOOPS", geom.channels.top],
+        [geom.channels.bottomLabel || "LEAPS & BREACHES", geom.channels.bottom],
       ]) {
+        if (!bounds) continue;
         const [y0, y1] = bounds;
         chSvg += rect(geom.railLeft, y0, geom.plotRight - geom.railLeft, y1 - y0, `rx="4" fill="${chFill}" opacity="${c.dark ? ".75" : ".65"}" stroke="${c.grid}" stroke-width=".65" stroke-dasharray="3 3"`);
         chSvg += text(label, geom.railLeft + 8, round((y0 + y1) / 2 + 3), 7.2, `text-anchor="start" fill="${c.trim}" letter-spacing=".8" opacity=".88"`);
       }
       out += group("", chSvg);
+    }
+
+    if (geom.readingChannel && geom.readingArcs?.length) {
+      const [ry0, ry1] = geom.readingChannel;
+      let rjSvg = rect(geom.railLeft, ry0, geom.plotRight - geom.railLeft, ry1 - ry0, `rx="4" fill="${c.channel || c.band}" opacity="${c.dark ? ".72" : ".62"}" stroke="${c.grid}" stroke-width=".65" stroke-dasharray="3 3"`);
+      rjSvg += text("READING ORDER JUMPS", geom.railLeft + 8, round((ry0 + ry1) / 2 + 3), 7.0, `text-anchor="start" fill="${c.trim}" letter-spacing=".8" opacity=".88"`);
+      for (const ra of geom.readingArcs) {
+        const meta = LINK_META[ra.kind] || LINK_META["time-jump"];
+        const col = linkColor(c, ra.kind);
+        const da = meta.dash ? ` stroke-dasharray="${meta.dash.join(" ")}"` : "";
+        rjSvg += path(ra.d, `fill="none" stroke="${c.paper}" stroke-width="${round(meta.width + 2.2)}" opacity=".72"`);
+        rjSvg += path(ra.d, `fill="none" stroke="${col}" stroke-width="${meta.width}" opacity=".84"${da}`);
+        if (meta.arrow && ra.end) rjSvg += arrowSVG(ra.end, ra.angle, col, 4.6, 2.5);
+        if (meta.glyph && ra.mid) {
+          rjSvg += circle(ra.mid[0], ra.mid[1], 5.2, `fill="${c.paper}" stroke="${col}" stroke-width="1"`) + text(meta.glyph, ra.mid[0], ra.mid[1] + 2.5, 7.2, `fill="${col}"`);
+        }
+      }
+      out += group("", rjSvg);
     }
 
     if (geom.warpMeta?.mode === "dilation") {
@@ -228,6 +396,9 @@ const AtlasTimeline = ((base, layout) => {
       let wSvg = rect(geom.railLeft, wm.membraneTop, geom.plotRight - geom.railLeft, mh, `rx="4" fill="${c.channel || c.band}" opacity="${c.dark ? ".72" : ".58"}" stroke="${c.grid}" stroke-width=".65" stroke-dasharray="3 3"`);
       wSvg += text("TIME DILATION", geom.railLeft + 8, round((wm.membraneTop + wm.membraneBot) / 2 - 4), 7.6, `text-anchor="start" fill="${c.trim}" letter-spacing=".9"`);
       wSvg += text("& PORTAL MEMBRANE", geom.railLeft + 8, round((wm.membraneTop + wm.membraneBot) / 2 + 7), 7.0, `text-anchor="start" fill="${c.trim}" font-style="italic" opacity=".85"`);
+      if (wm.emptyAxisNote) {
+        wSvg += text(wm.emptyAxisNote, round((geom.plotLeft + geom.plotRight) / 2), round(wm.aTop + 62), 8.6, `fill="${c.trim}" font-style="italic" opacity=".88"`);
+      }
       // Draw warp correspondence bands & portal chords
       for (const cw of geom.correspondences || []) {
         const col = cw.kind === "portal" ? c.worldHop || c.accent : c.jump || c.trim;
@@ -245,6 +416,77 @@ const AtlasTimeline = ((base, layout) => {
         }
       }
       out += group("", wSvg);
+    }
+
+    // 0.5 Polar Clock Dial (`clock-dial` projection!)
+    if (geom.dialMeta) {
+      const dm = geom.dialMeta;
+      const isDiurnal = dm.format === "HH:MM";
+      const dCol = dateColor(c);
+      let dSvg = "";
+      // Prologue archive sidebar
+      if (dm.prologueBox) {
+        const pb = dm.prologueBox;
+        dSvg += rect(pb.x, pb.y, pb.w, pb.h, `rx="5" fill="${c.bandAlt}" opacity="${c.dark ? ".42" : ".38"}" stroke="${c.grid}" stroke-width=".7"`);
+        dSvg += rect(pb.x, pb.y, pb.w, 3, `fill="${c.trim}" opacity=".85"`);
+        dSvg += text(String(pb.label || "Memory & Past").toUpperCase(), round(pb.x + pb.w / 2), pb.y + 18, 8.2, `fill="${c.pen}" font-weight="700" letter-spacing=".8"`);
+        if (pb.dates) dSvg += text(pb.dates, round(pb.x + pb.w / 2), pb.y + 30, 7.6, `fill="${dCol}" font-style="italic"`);
+        // Dashed retrograde chords from prologue events toward dial left rim
+        for (const ev of geom.events || []) {
+          if (!ev._isPrologueDial) continue;
+          dSvg += path(`M${ev.at[0] + 6} ${ev.at[1]}Q${round((ev.at[0] + dm.cx - dm.bezelR1) / 2)} ${ev.at[1]} ${round(dm.cx - dm.bezelR1 - 4)} ${round(dm.cy)}`, `fill="none" stroke="${c.retrograde || c.trim}" stroke-width=".9" stroke-dasharray="3 3" opacity=".42"`);
+        }
+      }
+      // Outer Phase Bezel Wedges
+      for (let pi = 0; pi < (dm.phaseArcs || []).length; pi++) {
+        const ph = dm.phaseArcs[pi];
+        const phFill = ph.tint ? ph.tint : isDiurnal ? phaseColor(c, ph.tone) : pi % 2 ? c.bandAlt : c.band;
+        const phOp = ph.tint ? (c.dark ? ".28" : ".24") : isDiurnal ? (c.dark ? ".86" : ".82") : ".62";
+        dSvg += path(ph.d, `fill="${phFill}" fill-opacity="${phOp}" stroke="${c.grid}" stroke-width=".7"`);
+        if (ph.label && ph.labelAt) {
+          dSvg += text(ph.label.toUpperCase(), ph.labelAt[0], round(ph.labelAt[1] + 2.8), 7.2, `fill="${c.pen}" font-weight="700" letter-spacing=".6" paint-order="stroke" stroke="${c.paper}" stroke-width="2.2"`);
+        }
+      }
+      // Concentric Annular Track Rings
+      for (let ri = 0; ri < (dm.rings || []).length; ri++) {
+        const rg = dm.rings[ri];
+        const fill = rg.tint || (ri % 2 ? c.track : c.band);
+        const op = rg.tint ? (c.dark ? ".14" : ".12") : c.dark ? ".32" : ".36";
+        dSvg += path(rg.d, `fill="${fill}" fill-opacity="${op}" stroke="${rg.tint || c.trackBorder}" stroke-width=".85" stroke-opacity=".58"`);
+        const lx = round(dm.cx + Math.cos(dm.startRad - 0.05) * rg.rMid);
+        const ly = round(dm.cy + Math.sin(dm.startRad - 0.05) * rg.rMid);
+        dSvg += text(rg.label, lx, ly, 7.2, `fill="${c.trim}" font-weight="700" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+      }
+      // Radial Chimes & Synchrony Alignment Spokes
+      for (const ch of dm.chimes || []) {
+        dSvg += path(`M${ch.p0[0]} ${ch.p0[1]}L${ch.p1[0]} ${ch.p1[1]}`, `stroke="${c.synchrony || c.accent}" stroke-width="${ch.major ? "1.1" : ".6"}" opacity="${ch.major ? ".48" : ".25"}"`);
+      }
+      for (const sp of dm.radialSpokes || []) {
+        const syCol = c.synchrony || c.accent;
+        dSvg += path(`M${sp.p0[0]} ${sp.p0[1]}L${sp.p1[0]} ${sp.p1[1]}`, `stroke="${syCol}" stroke-width="2" stroke-dasharray="${sp.kind === "near-miss" ? "4 3" : "none"}" opacity=".78"`);
+        dSvg += circle(sp.p0[0], sp.p0[1], 3.2, `fill="${syCol}"`) + circle(sp.p1[0], sp.p1[1], 3.2, `fill="${syCol}"`);
+      }
+      // Radial Ticks
+      for (const tk of dm.ticks || []) {
+        dSvg += path(`M${tk.p0[0]} ${tk.p0[1]}L${tk.p1[0]} ${tk.p1[1]}`, `stroke="${c.axis}" stroke-width="${tk.major ? "1.4" : ".85"}"`);
+        dSvg += text(tk.label, tk.labelAt[0], round(tk.labelAt[1] + 2.8), tk.major ? 8.6 : 7.6, `fill="${c.pen}" font-weight="${tk.major ? 700 : 600}" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+      }
+      // Inner Hub Medallion
+      dSvg += circle(dm.cx, dm.cy, dm.rInner - 10, `fill="${c.track}" fill-opacity=".95" stroke="${c.pen}" stroke-width="1.2"`);
+      dSvg += circle(dm.cx, dm.cy, dm.rInner - 14, `fill="none" stroke="${c.trim}" stroke-width=".65" opacity=".75"`);
+      const hubHdr = layout.fitColumnHeader(dm.title || "Clock Dial", (dm.rInner - 18) * 1.8, 8.6, 6.6);
+      hubHdr.lines.forEach((ln, li) => {
+        dSvg += text(ln, dm.cx, round(dm.cy - ((hubHdr.lines.length - 1) * 5) + li * 10 + 3), hubHdr.fontSize, `fill="${c.pen}" font-weight="700" letter-spacing="${hubHdr.tracking}"`);
+      });
+      // Concentric Arc Duration Spans
+      if (showSpans) {
+        for (const s of geom.spans || []) {
+          if (!s._arcD) continue;
+          const col = !c.ink && s.tint ? s.tint : s.kind === "war" ? c.accent : s.kind === "hibernation" ? c.jump : c.trim;
+          dSvg += path(s._arcD, `fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity="${itemDimmed("span", s, activeBooks, geom) ? ".18" : ".38"}"`);
+        }
+      }
+      out += group("", dSvg);
     }
 
     // 1. Vertical Era Columns (or Clock Sky Phase Band + Prologue Margin)
@@ -309,7 +551,7 @@ const AtlasTimeline = ((base, layout) => {
     }
 
     // 2. Horizontal Swimlane Tracks (with Dedicated Left Rail Gutter in v2!)
-    if (showTracks && geom.tracks.length && geom.warpMeta?.mode !== "narrative") {
+    if (showTracks && geom.tracks.length && geom.warpMeta?.mode !== "narrative" && !geom.dialMeta) {
       let trSvg = "";
       for (let i = 0; i < geom.tracks.length; i++) {
         const tr = geom.tracks[i];
@@ -359,15 +601,22 @@ const AtlasTimeline = ((base, layout) => {
       out += group("", trSvg);
     }
 
-    // 3. Vertical Tick Gridlines, Clock Chimes & Scale-Break Discontinuity Veils
-    if (showGrid) {
+    // 3. Vertical Tick Gridlines, Clock Chimes, Harmonic Guides & Scale-Break Discontinuity Veils
+    if (showGrid && !geom.dialMeta) {
       let gridSvg = "";
       if (geom.axis?.ticks?.length) {
         const y0 = geom.axis.isBottom ? 114 : geom.axis.y;
-        const y1 = geom.axis.isBottom ? geom.axis.y : geom.channels ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 920;
+        const y1 = geom.axis.isBottom ? geom.axis.y : geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 920;
         let gd = "";
         for (const t of geom.axis.ticks) gd += `M${t.x} ${y0}V${y1}`;
         gridSvg += path(gd, `fill="none" stroke="${c.grid}" stroke-width=".5" stroke-dasharray="2.5 4" opacity="${c.dark ? ".30" : ".26"}"`);
+      }
+      // Cycle Periodic Harmonic Guides (e.g. Dark 33-year cycle)
+      for (const ha of geom.harmonicArcs || []) {
+        gridSvg += path(`M${ha.x} ${ha.y0}V${ha.y1}`, `stroke="${c.loop || c.accent}" stroke-width=".95" stroke-dasharray="2 3.5" opacity=".42"`);
+        if (ha.label) {
+          gridSvg += text(ha.label, ha.x, ha.y0 + 10, 7.0, `fill="${c.loop || c.accent}" font-weight="700" opacity=".78"`);
+        }
       }
       // Clock Chimes
       if (geom.clockMeta?.chimes?.length) {
@@ -382,13 +631,44 @@ const AtlasTimeline = ((base, layout) => {
       // Vertical Discontinuity Veils at scale breaks
       for (const br of geom.scaleBreaks || []) {
         if (br.x === undefined) continue;
-        const y0 = geom.channels ? geom.channels.top[1] + 4 : 74;
-        const y1 = geom.channels ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
+        const y0 = geom.channels?.top ? geom.channels.top[1] + 4 : 74;
+        const y1 = geom.channels?.bottom ? geom.channels.bottom[0] - 8 : geom.warpMeta?.mode === "dilation" ? geom.warpMeta.aBot : 922;
         gridSvg +=
           rect(br.x - 7, y0, 14, y1 - y0, `fill="${c.paper}" opacity=".86"`) +
           path(`M${br.x - 7} ${y0}V${y1}M${br.x + 7} ${y0}V${y1}`, `stroke="${c.grid}" stroke-width=".6" stroke-dasharray="3 3" opacity=".55"`);
       }
       out += group("", gridSvg);
+    }
+
+    // 3.4 Continuous Reading Ribbon (warp:narrative reading-order swimlanes) & Dilation Markers (`clock-a` / `clock-b`)
+    if (geom.storyCurve?.length && geom.warpMeta?.mode !== "narrative") {
+      let scSvg = "";
+      for (const seg of geom.storyCurve) {
+        const col = seg.slope === "flashback" ? c.retrograde || c.loop : seg.slope === "forward" ? c.jump : seg.track?.tint && !c.ink ? seg.track.tint : c.trim;
+        scSvg +=
+          path(seg.d, `fill="none" stroke="${c.paper}" stroke-width="4.0" opacity=".78"`) +
+          path(seg.d, `fill="none" stroke="${col}" stroke-width="1.9" opacity=".82"${seg.slope === "flashback" ? ' stroke-dasharray="5 3"' : ""}`);
+      }
+      out += group("", scSvg);
+    }
+    if (geom.dilationMarkers?.length) {
+      let dmSvg = "";
+      for (const dm of geom.dilationMarkers) {
+        if (dm.kind === "leap") {
+          const col = c.accent || c.jump || c.trim;
+          const pw = round(layout.measureText(dm.label, 7.6, { bold: true }) + 14);
+          dmSvg += path(`M${dm.x0} ${dm.y}H${dm.x1}M${dm.x0} ${dm.y - 4}V${dm.y + 4}M${dm.x1} ${dm.y - 4}V${dm.y + 4}`, `stroke="${col}" stroke-width="1.2" opacity=".75"`);
+          dmSvg += rect(round(dm.cx - pw / 2), round(dm.y - 8), pw, 16, `rx="4" fill="${c.track}" fill-opacity=".96" stroke="${col}" stroke-width="1"`);
+          dmSvg += text(dm.label, dm.cx, round(dm.y + 2.8), 7.6, `fill="${c.pen}" font-weight="700"`);
+        } else if (dm.kind === "stasis") {
+          const col = c.jump || c.water || c.trim;
+          const w = Math.max(20, dm.x1 - dm.x0);
+          dmSvg += rect(dm.x0, round(dm.y - dm.h / 2), w, dm.h, `rx="4" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="1" stroke-dasharray="4 2.5"`);
+          dmSvg += rect(dm.x0, round(dm.y - dm.h / 2), w, dm.h, `rx="4" fill="url(#tContested)"`);
+          dmSvg += text(dm.label, round((dm.x0 + dm.x1) / 2), round(dm.y + 2.6), 7.4, `fill="${c.pen}" font-weight="700" paint-order="stroke" stroke="${c.paper}" stroke-width="2.4"`);
+        }
+      }
+      out += group("", dmSvg);
     }
 
     // 3.5 Warp Narrative Y-Axis & Story Curve
@@ -425,7 +705,7 @@ const AtlasTimeline = ((base, layout) => {
       const hwLinks = [...geom.links].filter((l) => !!l._highway).sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of hwLinks) {
         if ((l.minZoom ?? 1) > zoomRatio) continue;
-        const dim = bookDimmed(l, activeBooks);
+        const dim = itemDimmed("link", l, activeBooks, geom);
         const meta = LINK_META[l.kind] || LINK_META.causal;
         const col = linkColor(c, l.kind);
         const baseOp = dim ? 0.16 : 0.82;
@@ -476,6 +756,17 @@ const AtlasTimeline = ((base, layout) => {
       for (const sax of geom.secondaryAxes || []) {
         axAll += renderAxisSVG(c, sax, sax.breaks, crop);
       }
+      // Cycle causal-loop SCC paradox brackets above the causal-depth ruler
+      for (const br of geom.sccBrackets || []) {
+        const by = geom.axis.y - 21;
+        const col = c.loop || c.accent;
+        const lbl = `∞ ${br.label}`;
+        const pw = round(layout.measureText(lbl, 7.2, { bold: true }) + 10);
+        const cx = round((br.x0 + br.x1) / 2);
+        axAll += path(`M${br.x0} ${by + 5}V${by}H${br.x1}V${by + 5}`, `fill="none" stroke="${col}" stroke-width="1.2" opacity=".82"`);
+        axAll += rect(round(cx - pw / 2), round(by - 7), pw, 13, `rx="3" fill="${c.paper}" stroke="${col}" stroke-width=".85"`);
+        axAll += text(lbl, cx, round(by + 2.2), 7.2, `fill="${col}" font-weight="700"`);
+      }
       out += group("", axAll);
     }
 
@@ -489,22 +780,31 @@ const AtlasTimeline = ((base, layout) => {
       }
       for (const rb of geom.ribbons || []) {
         const col = c.ink ? c.pen : rb.color || c.trim;
-        brSvg +=
-          path(rb.d, `fill="none" stroke="${c.paper}" stroke-width="4.0" opacity=".82"`) +
-          path(rb.d, `fill="none" stroke="${col}" stroke-width="2.1" opacity=".80"`);
-        brSvg += circle(rb.startPt[0], rb.startPt[1], 3.2, `fill="${c.paper}" stroke="${col}" stroke-width="1.5"`);
-        if (rb.endKind === "death") {
-          brSvg += path(`M${rb.endPt[0]} ${rb.endPt[1] - 5}V${rb.endPt[1] + 5}`, `stroke="${col}" stroke-width="2.2"`);
+        const rbOp = rb._actorRole === "copresent" ? 0.30 : itemDimmed("ribbon", rb, activeBooks, geom) ? 0.18 : rb._focus ? 0.96 : 0.80;
+        const rbW = rb._focus ? 2.8 : 2.1;
+        let rbItem =
+          path(rb.d, `fill="none" stroke="${c.paper}" stroke-width="${round(rbW + 1.9)}" opacity="${rbOp < 0.4 ? ".35" : ".82"}"`) +
+          path(rb.d, `fill="none" stroke="${col}" stroke-width="${rbW}" opacity="${round(rbOp)}"`);
+        if (rb._clippedLeft) {
+          rbItem += path(`M${rb.startPt[0] + 4} ${rb.startPt[1] - 4}L${rb.startPt[0] - 1} ${rb.startPt[1]}L${rb.startPt[0] + 4} ${rb.startPt[1] + 4}`, `fill="none" stroke="${col}" stroke-width="1.6" opacity="${round(rbOp)}"`);
         } else {
-          brSvg += circle(rb.endPt[0], rb.endPt[1], 3.2, `fill="${col}"`);
+          rbItem += circle(rb.startPt[0], rb.startPt[1], 3.2, `fill="${c.paper}" stroke="${col}" stroke-width="1.5" opacity="${round(rbOp)}"`);
         }
-        brSvg += text(
+        if (rb._clippedRight) {
+          rbItem += path(`M${rb.endPt[0] - 4} ${rb.endPt[1] - 4}L${rb.endPt[0] + 1} ${rb.endPt[1]}L${rb.endPt[0] - 4} ${rb.endPt[1] + 4}`, `fill="none" stroke="${col}" stroke-width="1.6" opacity="${round(rbOp)}"`);
+        } else if (rb.endKind === "death") {
+          rbItem += path(`M${rb.endPt[0]} ${rb.endPt[1] - 5}V${rb.endPt[1] + 5}`, `stroke="${col}" stroke-width="2.2" opacity="${round(rbOp)}"`);
+        } else {
+          rbItem += circle(rb.endPt[0], rb.endPt[1], 3.2, `fill="${col}" opacity="${round(rbOp)}"`);
+        }
+        rbItem += text(
           rb.label,
           rb.startTag.x,
           rb.startTag.y,
           7.6,
-          `text-anchor="${rb.startTag.align}" fill="${col}" font-weight="700" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6"`,
+          `text-anchor="${rb.startTag.align}" fill="${col}" font-weight="700" opacity="${round(Math.min(1, rbOp + 0.12))}" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6"`,
         );
+        brSvg += rbItem;
       }
       out += group("", brSvg);
     }
@@ -520,12 +820,12 @@ const AtlasTimeline = ((base, layout) => {
       out += group("", sySvg);
     }
 
-    // 5. Interval-Packed Duration Spans (with Priestley Uncertainty Wings & Zero Overflow)
-    if (showSpans && geom.spans.length) {
+    // 5. Interval-Packed Duration Spans (with Priestley Uncertainty Wings, Clipped Continuation Caps & Zero Overflow)
+    if (showSpans && geom.spans.length && !geom.dialMeta) {
       let spSvg = "";
       for (const s of geom.spans) {
         if ((s.minZoom ?? 1) > zoomRatio) continue;
-        const dim = bookDimmed(s, activeBooks);
+        const dim = itemDimmed("span", s, activeBooks, geom);
         const w = Math.max(8, s.x1 - s.x0);
         const y0 = round(s.y - s.h / 2);
         const col = !c.ink && s.tint ? s.tint : s.kind === "war" ? c.accent : s.kind === "hibernation" ? c.jump : c.trim;
@@ -540,7 +840,14 @@ const AtlasTimeline = ((base, layout) => {
           const fw = s.x1Late - s.x1;
           item += rect(s.x1, y0, fw, s.h, `rx="3" fill="${col}" fill-opacity="${c.ink ? ".06" : ".10"}" stroke="${col}" stroke-width=".75" stroke-dasharray="2 2.5"`);
         }
-        item += rect(s.x0, y0, w, s.h, `rx="${Math.min(4.5, s.h / 2)}" fill="${col}" fill-opacity="${c.ink ? ".14" : c.dark ? ".28" : ".20"}" stroke="${col}" stroke-width="1.0"${dash}`);
+        const rx = s._clippedLeft || s._clippedRight ? 1.5 : Math.min(4.5, s.h / 2);
+        item += rect(s.x0, y0, w, s.h, `rx="${rx}" fill="${col}" fill-opacity="${c.ink ? ".14" : c.dark ? ".28" : ".20"}" stroke="${col}" stroke-width="1.0"${dash}`);
+        if (s._clippedLeft) {
+          item += path(`M${round(s.x0 + 5)} ${round(s.y - 3.2)}L${round(s.x0 + 2)} ${round(s.y)}L${round(s.x0 + 5)} ${round(s.y + 3.2)}`, `fill="none" stroke="${col}" stroke-width="1.35"`);
+        }
+        if (s._clippedRight) {
+          item += path(`M${round(s.x1 - 5)} ${round(s.y - 3.2)}L${round(s.x1 - 2)} ${round(s.y)}L${round(s.x1 - 5)} ${round(s.y + 3.2)}`, `fill="none" stroke="${col}" stroke-width="1.35"`);
+        }
         const sLines = s._labelLines || [s.label];
         const sSz = s._labelSize || 8.0;
         const sStep = round(sSz + 1.4);
@@ -584,7 +891,7 @@ const AtlasTimeline = ((base, layout) => {
       const ordered = [...geom.links].sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of ordered) {
         if ((l.minZoom ?? 1) > zoomRatio) continue;
-        const dim = bookDimmed(l, activeBooks);
+        const dim = itemDimmed("link", l, activeBooks, geom);
         const meta = LINK_META[l.kind] || LINK_META.causal;
         const col = linkColor(c, l.kind);
         const isHighway = !!l._highway;
@@ -623,12 +930,27 @@ const AtlasTimeline = ((base, layout) => {
       out += group("", lkSvg);
     }
 
+    // 6.5 Cycle Cross-World Portal Stubs (when a target world/track is isolated away)
+    if (showLinks && geom.portalStubs?.length) {
+      let psSvg = "";
+      for (const ps of geom.portalStubs) {
+        const col = linkColor(c, ps.kind || "world-hop");
+        const px = ps.dir === "out" ? ps.x : ps.x + ps.w;
+        const py = round(ps.y + ps.h / 2);
+        psSvg += path(`M${ps.event.at[0]} ${ps.event.at[1]}L${px} ${py}`, `stroke="${col}" stroke-width="1.15" stroke-dasharray="3 2.5" opacity=".78"`);
+        psSvg += rect(ps.x, ps.y, ps.w, ps.h, `rx="3.5" fill="${c.track}" fill-opacity=".95" stroke="${col}" stroke-width=".9"`);
+        psSvg += text(ps.label, round(ps.x + ps.w / 2), round(ps.y + 10), 7.2, `fill="${col}" font-weight="700"`);
+      }
+      out += group("", psSvg);
+    }
+
     // 7. Milestone Events + Crossing-Free Bekos Leader Stems + 2-Line Collision-Free Titles (Zero "…")
     if (showEvents && geom.events.length) {
       let evSvg = "";
+      const hlCol = c.dark ? "#ffca64" : "#d98218";
       for (const ev of geom.events) {
         if ((ev.minZoom ?? 1) > zoomRatio) continue;
-        const dim = bookDimmed(ev, activeBooks);
+        const dim = itemDimmed("event", ev, activeBooks, geom);
         if (!inColumn(ev.at[0])) {
           // A link can continue through the margin of an adjacent column.
           // Retain its anchor without a clipped or displaced neighbouring label.
@@ -640,6 +962,9 @@ const AtlasTimeline = ((base, layout) => {
           let sd = `M${ev._stem[0][0]} ${ev._stem[0][1]}`;
           for (let k = 1; k < ev._stem.length; k++) sd += `L${ev._stem[k][0]} ${ev._stem[k][1]}`;
           item += path(sd, `fill="none" stroke="${c.trim}" stroke-width=".8" opacity=".62"`);
+        }
+        if (ev._focus) {
+          item += circle(ev.at[0], ev.at[1], (ev.major ? 6.0 : 4.5) + 4.2, `fill="none" stroke="${hlCol}" stroke-width="1.9" opacity=".92"`);
         }
         item += eventMarkerSVG(c, ev);
         const lines = ev._lines || [ev.name];
@@ -691,6 +1016,11 @@ const AtlasTimeline = ((base, layout) => {
       out += group("", annSvg);
     }
 
+    // 8.5 Optional Static Playhead Overlay (SVG Export Parity!)
+    if (opts.playhead) {
+      out += renderPlayheadSVG(c, geom, opts.playhead);
+    }
+
     if (c.layers.texture && (!disp || disp.terrain !== false) && data?.assets?.grain) {
       defs +=
         `<pattern id="tGrain" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${data.assets.grain}" width="256" height="256" opacity=".32"/></pattern>` +
@@ -701,7 +1031,7 @@ const AtlasTimeline = ((base, layout) => {
     return (defs ? `<defs>${defs}</defs>` : "") + out;
   }
 
-  function activeLegendItems(c, geo) {
+  function activeLegendItems(c, geo, geom = null) {
     if (!geo) return [];
     const items = [];
     const seen = new Set();
@@ -710,9 +1040,9 @@ const AtlasTimeline = ((base, layout) => {
       seen.add(id);
       items.push({ id, kind, label, color: col, ...extra });
     };
-    const evs = geo.events || [];
-    const lks = geo.links || [];
-    const ers = geo.eras || [];
+    const evs = geom?.events || geo.events || [];
+    const lks = [...(geom?.links || geo.links || []), ...(geom?.readingArcs || [])];
+    const ers = geom?.eras || geo.eras || [];
     const hasEv = (k) => evs.some((e) => e.kind === k);
     const hasLk = (k) => lks.some((l) => l.kind === k);
 
@@ -839,7 +1169,12 @@ const AtlasTimeline = ((base, layout) => {
 
   return Object.assign(render, {
     prepare,
+    normalizeDynamicView: layout.normalizeDynamicView,
+    dynamicViewKey: layout.dynamicViewKey,
+    describeControls: layout.describeControls,
+    samplePlayhead: layout.samplePlayhead,
     ornament,
+    renderPlayheadSVG,
     activeLegendItems,
     LINK_META,
     linkColor,
@@ -847,6 +1182,7 @@ const AtlasTimeline = ((base, layout) => {
     dateColor,
     phaseColor,
     bookDimmed,
+    itemDimmed,
     layout,
   });
 })(

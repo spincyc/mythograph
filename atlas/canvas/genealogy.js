@@ -1,4 +1,4 @@
-// Canvas2D renderer for Genealogy v2 charts (100% parity with atlas/render/genealogy.js + 18%-dimming subgraph spotlight).
+// Canvas2D renderer for Genealogy v2 charts (100% parity with atlas/render/genealogy.js across atlas, panel, cone & era modes + 18%-dimming subgraph spotlight).
 ((AC) => {
   const { genealogyMod, world, blitTextureLayer, getPath2D, drawPanelSeparators } = AC;
 
@@ -6,6 +6,32 @@
     ctx.beginPath();
     if (r > 0 && typeof ctx.roundRect === "function") ctx.roundRect(x, y, w, h, r);
     else ctx.rect(x, y, w, h);
+  }
+
+  function strokePathOrPts(ctx, d, pts) {
+    const p2 = getPath2D(d);
+    if (p2) {
+      ctx.stroke(p2);
+      return;
+    }
+    if (pts && pts.length >= 2) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+    }
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function formToneColor(c, tone) {
+    if (c.ink) return c.pen;
+    if (tone === "special") return c.special || c.accent;
+    if (tone === "divine") return c.divine || c.trim;
+    if (tone === "pen") return c.pen;
+    return c.trim;
   }
 
   function drawArrow(ctx, end, angle, color, size = 5.4) {
@@ -20,7 +46,371 @@
     ctx.fill();
   }
 
+  function drawCardFormTray(ctx, c, n, accent, hasLS) {
+    if (!n._formPills || !n._formPills.length) return;
+    const first = n._formPills[0];
+    ctx.save();
+    if (hasLS) ctx.letterSpacing = "0px";
+    ctx.textAlign = "center";
+    if (first.compact) {
+      roundRectPath(ctx, first.x, first.y, first.w, first.h, 3);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 0.85;
+      ctx.setLineDash([]);
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.font = `700 7.0px ${c.font.face}`;
+      ctx.fillText(first.text, first.x + first.w / 2, first.y + first.h - 2.6);
+      ctx.restore();
+      return;
+    }
+    const r = n._rect;
+    if (n._formTrayY) {
+      ctx.save();
+      ctx.strokeStyle = c.grid;
+      ctx.lineWidth = 0.6;
+      ctx.globalAlpha *= 0.6;
+      ctx.beginPath();
+      ctx.moveTo(r.x + 7, n._formTrayY - 2.5);
+      ctx.lineTo(r.x + r.w - 6, n._formTrayY - 2.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const pill of n._formPills) {
+      const col = formToneColor(c, pill.tone);
+      roundRectPath(ctx, pill.x, pill.y, pill.w, pill.h, 3);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 0.75;
+      ctx.setLineDash(pill.dashed ? [2.5, 1.8] : []);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.pen;
+      ctx.font = `500 7.3px ${c.font.face}`;
+      ctx.fillText(pill.text, pill.x + pill.w / 2, pill.y + pill.h - 3.2);
+    }
+    ctx.restore();
+  }
+
+  function drawGenerationAxis(ctx, c, axisRuler, hasLS) {
+    if (!axisRuler || !axisRuler.layers?.length) return;
+    const focusCol = c.ink ? c.pen : c.accent || c.trim;
+    ctx.save();
+    // Alternating generation tint bands across the plot
+    for (let i = 0; i < axisRuler.layers.length; i++) {
+      const l = axisRuler.layers[i];
+      const lh = Math.max(20, l.yBottom - l.yTop);
+      if (l.isFocus) {
+        roundRectPath(ctx, 152, l.yTop, 1222, lh, 4);
+        ctx.fillStyle = focusCol;
+        ctx.globalAlpha = c.dark ? 0.12 : 0.07;
+        ctx.fill();
+        roundRectPath(ctx, 152, l.yTop, 3, lh, 1.5);
+        ctx.globalAlpha = 0.78;
+        ctx.fill();
+      } else {
+        roundRectPath(ctx, 152, l.yTop, 1222, lh, 4);
+        ctx.fillStyle = i % 2 ? c.bandAlt : c.band;
+        ctx.globalAlpha = c.dark ? 0.28 : 0.22;
+        ctx.fill();
+      }
+    }
+    // Left ruler plaque & vertical spine
+    ctx.globalAlpha = c.dark ? 0.55 : 0.62;
+    roundRectPath(ctx, axisRuler.x, axisRuler.y, axisRuler.w, axisRuler.h, 5);
+    ctx.fillStyle = c.card;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = c.grid;
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(axisRuler.spineX, axisRuler.y + 8);
+    ctx.lineTo(axisRuler.spineX, axisRuler.y + axisRuler.h - 8);
+    ctx.strokeStyle = c.trim;
+    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.75;
+    ctx.stroke();
+
+    for (const l of axisRuler.layers) {
+      const col = l.isFocus ? focusCol : c.trim;
+      const y0 = clamp(l.yTop + 4, axisRuler.y + 6, axisRuler.y + axisRuler.h - 6);
+      const y1 = clamp(l.yBottom - 4, axisRuler.y + 6, axisRuler.y + axisRuler.h - 6);
+      const ym = clamp(l.yMid, axisRuler.y + 18, axisRuler.y + axisRuler.h - 18);
+
+      ctx.beginPath();
+      ctx.moveTo(axisRuler.spineX - 5, y0);
+      ctx.lineTo(axisRuler.spineX, y0);
+      ctx.lineTo(axisRuler.spineX, y1);
+      ctx.lineTo(axisRuler.spineX - 5, y1);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = l.isFocus ? 1.4 : 0.9;
+      ctx.globalAlpha = 0.75;
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      if (l.isFocus) {
+        ctx.beginPath();
+        ctx.arc(axisRuler.spineX, ym, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = c.paper;
+        ctx.fill();
+        ctx.strokeStyle = focusCol;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(axisRuler.spineX, ym, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = focusCol;
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(axisRuler.spineX, ym, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = c.card;
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+
+      ctx.textAlign = "right";
+      ctx.font = `700 8.2px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "0.8px";
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 1;
+      ctx.fillText(l.tag, axisRuler.spineX - 11, ym - 3);
+
+      ctx.font = `italic ${c.font.weight} 7.8px ${c.font.face}`;
+      if (hasLS) ctx.letterSpacing = "0px";
+      ctx.fillStyle = c.pen;
+      ctx.globalAlpha = 0.88;
+      ctx.fillText(l.label, axisRuler.spineX - 11, ym + 7.5);
+
+      ctx.font = `${c.font.weight} 7.0px ${c.font.face}`;
+      ctx.fillStyle = c.trim;
+      ctx.globalAlpha = 0.75;
+      ctx.fillText(`${l.count} fig.`, axisRuler.spineX - 11, ym + 16.5);
+    }
+
+    if (axisRuler.hasParadoxLoops) {
+      const loopCol = c.ink ? c.pen : c.loop || c.accent;
+      const by = axisRuler.y + axisRuler.h - 24;
+      const bw = axisRuler.w - 18;
+      ctx.globalAlpha = 1;
+      roundRectPath(ctx, axisRuler.x + 8, by, bw, 17, 3);
+      ctx.fillStyle = c.paper;
+      ctx.fill();
+      ctx.strokeStyle = loopCol;
+      ctx.lineWidth = 0.85;
+      ctx.setLineDash([3, 2]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = "center";
+      if (hasLS) ctx.letterSpacing = "0px";
+      ctx.font = `700 7.4px ${c.font.face}`;
+      ctx.fillStyle = loopCol;
+      ctx.fillText("∞ Paradox return", axisRuler.x + 8 + bw / 2, by + 11.4);
+    }
+    ctx.restore();
+  }
+
+  function drawEraAxisRail(ctx, c, eraRail, hasLS, hlStopIndex = -1) {
+    if (!eraRail || !eraRail.stops?.length) return;
+    const activeCol = c.ink ? c.pen : c.accent || c.trim;
+    ctx.save();
+    roundRectPath(ctx, eraRail.x, eraRail.y, eraRail.w, eraRail.h, 4);
+    ctx.fillStyle = c.card;
+    ctx.globalAlpha = 0.94;
+    ctx.fill();
+    ctx.strokeStyle = c.trim;
+    ctx.lineWidth = 0.85;
+    ctx.globalAlpha = 0.7;
+    ctx.stroke();
+
+    // Track spine
+    ctx.beginPath();
+    ctx.moveTo(eraRail.trackX0, eraRail.trackY);
+    ctx.lineTo(eraRail.trackX1, eraRail.trackY);
+    ctx.strokeStyle = c.grid;
+    ctx.lineWidth = 1.3;
+    ctx.globalAlpha = 0.8;
+    ctx.stroke();
+
+    const activeStop = eraRail.stops[eraRail.activeIndex];
+    if (activeStop && eraRail.eraMode !== "cohort" && activeStop.x > eraRail.trackX0) {
+      ctx.beginPath();
+      ctx.moveTo(eraRail.trackX0, eraRail.trackY);
+      ctx.lineTo(activeStop.x, eraRail.trackY);
+      ctx.strokeStyle = activeCol;
+      ctx.lineWidth = 2.1;
+      ctx.globalAlpha = 0.82;
+      ctx.stroke();
+    }
+
+    ctx.textAlign = "center";
+    if (hasLS) ctx.letterSpacing = "0px";
+    for (const s of eraRail.stops) {
+      const isHover = s.index === hlStopIndex;
+      if (s.active || isHover) {
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, isHover && !s.active ? 7.2 : 6.4, 0, Math.PI * 2);
+        ctx.fillStyle = c.paper;
+        ctx.fill();
+        ctx.strokeStyle = isHover ? (c.dark ? "#ffca64" : "#d98218") : activeCol;
+        ctx.lineWidth = isHover ? 1.8 : 1.25;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = s.active ? activeCol : (c.dark ? "#ffca64" : "#d98218");
+        ctx.fill();
+      } else if (s.past) {
+        ctx.globalAlpha = 0.82;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = c.trim;
+        ctx.fill();
+        ctx.strokeStyle = c.paper;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      } else {
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 3.0, 0, Math.PI * 2);
+        ctx.fillStyle = c.card;
+        ctx.fill();
+        ctx.strokeStyle = c.grid;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+
+      let fs = 7.4;
+      while (fs > 6.3 && (genealogyMod.estWidth ? genealogyMod.estWidth(s.shortLabel, fs, s.active ? 1.05 : 1) : s.shortLabel.length * fs * 0.55) > s.w) {
+        fs = Math.round((fs - 0.25) * 100) / 100;
+      }
+      ctx.font = `${s.active ? 700 : 500} ${fs}px ${c.font.face}`;
+      ctx.fillStyle = s.active ? c.pen : c.trim;
+      ctx.globalAlpha = s.active ? 1 : 0.85;
+      ctx.fillText(s.shortLabel, s.x, eraRail.y + eraRail.h - 5.2);
+    }
+
+    // Right-aligned telemetry chip
+    const tx = eraRail.x + eraRail.w - eraRail.telemetryW - 7;
+    const ty = eraRail.y + 8;
+    ctx.globalAlpha = 1;
+    roundRectPath(ctx, tx, ty, eraRail.telemetryW, 20, 3);
+    ctx.fillStyle = c.paper;
+    ctx.fill();
+    ctx.strokeStyle = activeCol;
+    ctx.lineWidth = 0.75;
+    ctx.globalAlpha = 0.65;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.font = `600 7.5px ${c.font.face}`;
+    ctx.fillStyle = c.pen;
+    ctx.fillText(eraRail.telemetryText, tx + eraRail.telemetryW / 2, ty + 12.6);
+    ctx.restore();
+  }
+
+  function drawPortalAnchor(ctx, c, p, hasLS, boost = 0) {
+    const col = genealogyMod.edgeColor(c, p.kind);
+    const meta = genealogyMod.EDGE_META[p.kind] || genealogyMod.EDGE_META.parent;
+    const glyph = p.certainty === "false-belief" ? "×" : meta.glyph || (p.direction === "union" ? "=" : "→");
+
+    ctx.save();
+    if (p.pathGeom?.d) {
+      ctx.strokeStyle = c.paper;
+      ctx.lineWidth = 3.6 + boost * 1.6;
+      ctx.globalAlpha = boost ? 0.9 : 0.72;
+      ctx.setLineDash([]);
+      strokePathOrPts(ctx, p.pathGeom.d, p.pathGeom.pts);
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.35 + boost * 0.75;
+      ctx.globalAlpha = boost ? 1 : 0.88;
+      ctx.setLineDash([4.5, 2.5]);
+      strokePathOrPts(ctx, p.pathGeom.d, p.pathGeom.pts);
+      ctx.setLineDash([]);
+
+      if (p.pathGeom.mid && p.pathGeom.pts?.length >= 2) {
+        const p0 = p.pathGeom.pts[0], p1 = p.pathGeom.pts[p.pathGeom.pts.length - 1];
+        if (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 34) {
+          ctx.globalAlpha = 0.88;
+          ctx.beginPath();
+          ctx.arc(p.pathGeom.mid[0], p.pathGeom.mid[1], 7.4 + boost * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = c.paper;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(p.pathGeom.mid[0], p.pathGeom.mid[1], 6.4 + boost * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = c.card;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.1 + boost * 0.4;
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = `700 8.4px ${c.font.face}`;
+          ctx.textAlign = "center";
+          if (hasLS) ctx.letterSpacing = "0px";
+          ctx.fillText(glyph, p.pathGeom.mid[0], p.pathGeom.mid[1] + 2.8);
+        }
+      }
+    }
+
+    roundRectPath(ctx, p.x, p.y, p.w, p.h, 5);
+    ctx.fillStyle = c.card;
+    ctx.globalAlpha = 0.96;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = boost ? (c.dark ? "#ffca64" : "#d98218") : col;
+    ctx.lineWidth = 1.2 + boost * 1.1;
+    ctx.setLineDash(p.certainty !== "canonical" && !boost ? [3.5, 2] : []);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const tabX = p.side === "right" ? p.x + p.w - 4 : p.x + 1;
+    roundRectPath(ctx, tabX, p.y + 1, 3, p.h - 2, 1.2);
+    ctx.fillStyle = col;
+    ctx.globalAlpha = 0.9;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    const arrowPrefix = p.side === "left" ? "← " : p.side === "top" ? "↑ " : p.side === "bottom" ? "↓ " : "";
+    const arrowSuffix = p.side === "right" ? " →" : "";
+    const line1 = `${arrowPrefix}${p.targetName}${arrowSuffix}`;
+    let fs1 = 8.1;
+    while (fs1 > 6.8 && (genealogyMod.estWidth ? genealogyMod.estWidth(line1, fs1, 1.04) : line1.length * fs1 * 0.56) > p.w - 14) {
+      fs1 = Math.round((fs1 - 0.25) * 100) / 100;
+    }
+    const y1 = p.targetBandTitle ? p.y + 11.2 : p.cy + 2.8;
+    ctx.textAlign = "center";
+    if (hasLS) ctx.letterSpacing = "0px";
+    ctx.font = `600 ${fs1}px ${c.font.face}`;
+    ctx.fillStyle = c.pen;
+    ctx.fillText(line1, p.cx, y1);
+
+    if (p.targetBandTitle) {
+      let fs2 = 6.9;
+      while (fs2 > 6.0 && (genealogyMod.estWidth ? genealogyMod.estWidth(p.targetBandTitle, fs2) : p.targetBandTitle.length * fs2 * 0.54) > p.w - 14) {
+        fs2 = Math.round((fs2 - 0.25) * 100) / 100;
+      }
+      ctx.font = `italic ${c.font.weight} ${fs2}px ${c.font.face}`;
+      ctx.fillStyle = c.trim;
+      ctx.globalAlpha = 0.9;
+      ctx.fillText(p.targetBandTitle, p.cx, p.y + p.h - 4.2);
+    }
+    ctx.restore();
+  }
+
+  function drawPortalAnchors(ctx, c, portals, hasLS) {
+    if (!portals || !portals.length) return;
+    for (const p of portals) drawPortalAnchor(ctx, c, p, hasLS, 0);
+  }
+
   function drawCard(ctx, c, n, hasLS, focusMode = 0) {
+    if (n._hidden && !focusMode) return;
     const r = n._rect;
     const accent = !c.ink && n._houseObj?.color
       ? n._houseObj.color
@@ -33,12 +423,16 @@
             : c.trim;
     const isErased = n.status === "erased";
     const isUncertain = n.status === "inferred" || n.status === "disputed";
+    const dashedFuture = n._eraState === "future" || n._dissolved;
     const strokeCol = n.kind === "god" ? c.divine : n.kind === "paradox" ? c.loop : n.major ? c.pen : c.cardBorder;
     const sw = n.major ? 1.55 : 1.05;
     const rx = n.kind === "god" || n.kind === "ai" ? 2 : n.kind === "paradox" ? 9 : 4.5;
 
     ctx.save();
-    if (isErased && !focusMode) ctx.globalAlpha = 0.68;
+    if (!focusMode) {
+      const cardOp = n._opacity !== undefined ? n._opacity : isErased ? 0.68 : 1;
+      if (cardOp < 1) ctx.globalAlpha = cardOp;
+    }
     if (!c.ink) {
       ctx.save();
       roundRectPath(ctx, r.x + 1.4, r.y + 1.8, r.w, r.h, rx);
@@ -47,12 +441,31 @@
       ctx.fill();
       ctx.restore();
     }
+    if (n._isFocus) {
+      ctx.save();
+      const focusCol = c.ink ? c.pen : c.accent || c.trim;
+      roundRectPath(ctx, r.x - 3.4, r.y - 3.4, r.w + 6.8, r.h + 6.8, rx + 2.5);
+      ctx.strokeStyle = focusCol;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha *= 0.92;
+      ctx.stroke();
+      ctx.restore();
+    } else if (n._eraState === "active") {
+      ctx.save();
+      roundRectPath(ctx, r.x - 2.2, r.y - 2.2, r.w + 4.4, r.h + 4.4, rx + 1.8);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.35;
+      ctx.globalAlpha *= 0.76;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     roundRectPath(ctx, r.x, r.y, r.w, r.h, rx);
     ctx.fillStyle = c.card;
     ctx.fill();
     ctx.strokeStyle = strokeCol;
     ctx.lineWidth = sw;
-    ctx.setLineDash(isErased ? [4, 2.5] : isUncertain ? [2.5, 2] : []);
+    ctx.setLineDash(isErased || dashedFuture ? [4, 2.5] : isUncertain ? [2.5, 2] : []);
     ctx.stroke();
     ctx.setLineDash([]);
 
@@ -105,7 +518,8 @@
       ctx.restore();
     }
 
-    const nameY = r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6;
+    const nameY = r.nameY ?? (r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6);
+    const subY = r.subY ?? (r.y + r.h - 5.6);
     const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
     const subSize = r.subSize || 8.8;
     const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
@@ -115,17 +529,23 @@
     ctx.fillStyle = c.pen;
     ctx.fillText(r.displayName || n.name, r.cx + 1.5, nameY);
     if (r.sub) {
+      ctx.save();
       ctx.font = `italic ${c.font.weight} ${subSize}px ${c.font.face}`;
       ctx.fillStyle = subCol;
       ctx.globalAlpha *= 0.96;
-      ctx.fillText(r.sub, r.cx + 1.5, r.y + r.h - 5.6);
+      ctx.fillText(r.sub, r.cx + 1.5, subY);
+      ctx.restore();
+    }
+    if (n._formPills?.length) {
+      drawCardFormTray(ctx, c, n, accent, hasLS);
     }
     ctx.restore();
   }
 
   function drawUnion(ctx, c, u, hasLS, { showLabel = false, boost = 0 } = {}) {
+    if (u._hidden && !boost) return;
     const col = genealogyMod.unionColor(c, u.kind);
-    const op = boost
+    const baseOp = boost
       ? 1
       : u.certainty === "false-belief"
         ? 0.45
@@ -134,39 +554,39 @@
           : u.certainty === "inferred"
             ? 0.76
             : 0.92;
+    const uScale = !boost && u._opacity !== undefined ? u._opacity : 1;
+    const op = baseOp * uScale;
     const dashed = u.kind === "liaison" || u.kind === "secret" || u.certainty !== "canonical";
     ctx.save();
     for (const seg of u.partnerSegs) {
-      const p2 = getPath2D(seg.d);
-      if (!p2) continue;
       if (boost) {
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = 5.2;
         ctx.globalAlpha = 0.85;
         ctx.setLineDash([]);
-        ctx.stroke(p2);
+        strokePathOrPts(ctx, seg.d, seg.pts);
       }
       if (u.kind === "marriage" && u.certainty === "canonical") {
         ctx.strokeStyle = col;
         ctx.lineWidth = 2.6 + boost * 0.7;
         ctx.globalAlpha = op;
         ctx.setLineDash([]);
-        ctx.stroke(p2);
+        strokePathOrPts(ctx, seg.d, seg.pts);
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = 0.9;
-        ctx.globalAlpha = 0.95;
-        ctx.stroke(p2);
+        ctx.globalAlpha = 0.95 * uScale;
+        strokePathOrPts(ctx, seg.d, seg.pts);
       } else {
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.6 + boost * 0.7;
         ctx.globalAlpha = op;
         ctx.setLineDash(dashed ? [4.5, 2.5] : []);
-        ctx.stroke(p2);
+        strokePathOrPts(ctx, seg.d, seg.pts);
       }
     }
     if (u.childDropD) {
-      const dropP2 = getPath2D(u.childDropD);
       const dropCol = c.ink ? c.pen : u.kind === "breeding" ? c.special : u.kind === "secret" ? c.accent : c.blood;
+      const dropP2 = getPath2D(u.childDropD);
       if (dropP2) {
         if (boost) {
           ctx.strokeStyle = c.paper;
@@ -180,15 +600,22 @@
         ctx.globalAlpha = op;
         ctx.setLineDash(u.certainty === "canonical" && u.kind !== "secret" ? [] : [5, 3]);
         ctx.stroke(dropP2);
+      } else if (u.childSegs.length) {
+        ctx.strokeStyle = dropCol;
+        ctx.lineWidth = 1.45 + boost * 0.7;
+        ctx.globalAlpha = op;
+        ctx.setLineDash(u.certainty === "canonical" && u.kind !== "secret" ? [] : [5, 3]);
+        for (const cs of u.childSegs) strokePathOrPts(ctx, "", cs.pts);
       }
       ctx.setLineDash([]);
+      ctx.globalAlpha = op;
       for (const cs of u.childSegs) {
         drawArrow(ctx, cs.end, cs.down ? Math.PI / 2 : -Math.PI / 2, dropCol, 4.4 + boost * 0.8);
       }
     }
     const [ux, uy] = u.at;
     const gCh = u.certainty === "false-belief" ? "×" : genealogyMod.UNION_GLYPH[u.kind] || "=";
-    ctx.globalAlpha = 0.86;
+    ctx.globalAlpha = 0.86 * uScale;
     ctx.beginPath();
     ctx.arc(ux, uy, 8.9 + boost * 0.6, 0, Math.PI * 2);
     ctx.fillStyle = c.paper;
@@ -211,7 +638,7 @@
       ctx.font = `italic ${c.font.weight} 7.8px ${c.font.face}`;
       ctx.strokeStyle = c.paper;
       ctx.lineWidth = 2.6;
-      ctx.globalAlpha = 0.9;
+      ctx.globalAlpha = 0.9 * uScale;
       ctx.strokeText(u.label, ux, uy - 10.5);
       ctx.fillStyle = col;
       ctx.fillText(u.label, ux, uy - 10.5);
@@ -220,9 +647,10 @@
   }
 
   function drawEdge(ctx, c, e, hasLS, { showLabel = false, boost = 0 } = {}) {
+    if (e._hidden && !boost) return;
     const meta = genealogyMod.EDGE_META[e.kind] || genealogyMod.EDGE_META.parent;
     const col = genealogyMod.edgeColor(c, e.kind);
-    const op = boost
+    const baseOp = boost
       ? 1
       : e.certainty === "false-belief"
         ? 0.48
@@ -231,34 +659,35 @@
           : e.certainty === "inferred"
             ? 0.78
             : 0.92;
+    const eScale = !boost && e._opacity !== undefined ? e._opacity : 1;
+    const op = baseOp * eScale;
     const dashArr = e.certainty === "disputed" ? [3, 3] : meta.dash;
-    const p2 = getPath2D(e.d);
-    if (!p2) return;
+    const widthBump = e._paradoxLoop ? 0.35 : 0;
     ctx.save();
-    if (boost || e._overlay || (e.via && e.via.length >= 2)) {
+    if (boost || e._overlay || e._paradoxLoop || (e.via && e.via.length >= 2)) {
       ctx.strokeStyle = c.paper;
-      ctx.lineWidth = meta.width + (boost ? 4.4 : 2.6);
-      ctx.globalAlpha = boost ? 0.88 : 0.72;
+      ctx.lineWidth = meta.width + widthBump + (boost ? 4.4 : 2.6);
+      ctx.globalAlpha = (boost ? 0.88 : 0.72) * eScale;
       ctx.setLineDash([]);
-      ctx.stroke(p2);
+      strokePathOrPts(ctx, e.d, e.pts);
     }
     if (e.kind === "bootstrap" || e.kind === "identity") {
       ctx.strokeStyle = col;
-      ctx.lineWidth = meta.width + 1.4 + boost * 0.7;
+      ctx.lineWidth = meta.width + widthBump + 1.4 + boost * 0.7;
       ctx.globalAlpha = op;
       ctx.setLineDash(dashArr || []);
-      ctx.stroke(p2);
+      strokePathOrPts(ctx, e.d, e.pts);
       ctx.strokeStyle = c.paper;
       ctx.lineWidth = 1.0;
-      ctx.globalAlpha = 0.92;
+      ctx.globalAlpha = 0.92 * eScale;
       ctx.setLineDash([]);
-      ctx.stroke(p2);
+      strokePathOrPts(ctx, e.d, e.pts);
     } else {
       ctx.strokeStyle = col;
-      ctx.lineWidth = meta.width + boost * 0.8;
+      ctx.lineWidth = meta.width + widthBump + boost * 0.8;
       ctx.globalAlpha = op;
       ctx.setLineDash(dashArr || []);
-      ctx.stroke(p2);
+      strokePathOrPts(ctx, e.d, e.pts);
     }
     ctx.setLineDash([]);
     if (meta.arrow) {
@@ -267,7 +696,7 @@
     }
     const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
     if (glyph) {
-      ctx.globalAlpha = 0.86;
+      ctx.globalAlpha = 0.86 * eScale;
       ctx.beginPath();
       ctx.arc(e.mid[0], e.mid[1], 8.8 + boost * 0.6, 0, Math.PI * 2);
       ctx.fillStyle = c.paper;
@@ -295,7 +724,7 @@
         if (hasLS) ctx.letterSpacing = "0px";
         ctx.strokeStyle = c.paper;
         ctx.lineWidth = 2.6;
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.92 * eScale;
         ctx.strokeText(lbl, e.mid[0], ly);
         ctx.fillStyle = col;
         ctx.fillText(lbl, e.mid[0], ly);
@@ -358,12 +787,14 @@
     const showGrid = c.layers.grid && (!disp || disp.terrain !== false);
     const showEdges = c.layers.edges && (!disp || disp.networks !== false);
     const showUnions = c.layers.unions && (!disp || disp.networks !== false);
-    const showOverlays = showEdges && (!disp || disp.genealogyOverlays !== false);
+    const forceOnto = geom._dynamic?.edgeLens === "ontological";
+    const showOverlays = showEdges && (forceOnto || !disp || disp.genealogyOverlays !== false);
     const showEdgeLabels = !!(disp && disp.edgeLabels === true);
     const showNodes = c.layers.nodes && (!disp || disp.settlements !== false);
     const showAnns = c.layers.annotations && (!disp || disp.titles !== false);
     const showOrnaments = !skipOrnaments && (!disp || (disp.ornament !== false && disp.ornaments !== false));
     const hasLS = "letterSpacing" in ctx;
+    const dyn = geom._dynamic && !geom._dynamic.isCanonical ? geom._dynamic : null;
 
     ctx.save();
     ctx.lineJoin = "round";
@@ -389,6 +820,11 @@
       }
       ctx.stroke();
       ctx.restore();
+    }
+
+    // 1.5 Dynamic Left-Edge Generation Axis Ruler (mode === "cone")
+    if (geom.axisRuler) {
+      drawGenerationAxis(ctx, c, geom.axisRuler, hasLS);
     }
 
     // 2. Spatial Panel / House / World Zones
@@ -464,6 +900,11 @@
       }
     }
 
+    // 4.5 External Portal Pills (mode === "panel")
+    if (geom.portals?.length) {
+      drawPortalAnchors(ctx, c, geom.portals, hasLS);
+    }
+
     // 5. Person / God / Composite / Clone / Paradox Cards
     if (showNodes && geom.nodes.length) {
       for (const n of geom.nodes) {
@@ -510,13 +951,18 @@
       }
     }
 
+    // 6.5 Top-Right Horizontal Era Axis Rail (mode === "era")
+    if (geom.eraRail) {
+      drawEraAxisRail(ctx, c, geom.eraRail, hasLS, -1);
+    }
+
     // 7. Paper grain texture
-    if (c.layers.texture && (!disp || disp.terrain !== false)) {
+    if (c.layers.texture && (!disp || disp.terrain !== false) && blitTextureLayer) {
       blitTextureLayer(ctx, view || world, c.fade, 0.32, 0.16);
     }
 
     // 8. Panel separators
-    if (data.geography?.panels && drawPanelSeparators) {
+    if (data?.geography?.panels && drawPanelSeparators) {
       drawPanelSeparators(ctx, c, data.geography.panels);
     }
 
@@ -538,16 +984,18 @@
         ctx.strokeRect(12, 12, 1376, 936);
         ctx.restore();
       }
-      if (c.layers.cartouche && data.geography?.cartouche) {
-        const [cx, cy] = data.geography.cartouche;
-        const title = data.name;
-        const rawSub = (data.title && data.title !== data.name ? data.title + " · " : "") + "Genealogy";
-        const sub =
+      const cartouche = data?.geography?.cartouche || geom.cartouche;
+      if (c.layers.cartouche && cartouche) {
+        const [cx, cy] = cartouche;
+        const title = data?.name || "Genealogy";
+        const rawSub = (data?.title && data.title !== data.name ? data.title + " · " : "") + "Genealogy";
+        const baseSub =
           rawSub.toLowerCase() === String(title || "").toLowerCase()
-            ? data.author
+            ? data?.author
               ? `${data.author} · Lineage & Pedigree`
               : "Lineage & Pedigree"
             : rawSub;
+        const sub = dyn?.subtitleOverride || baseSub;
         ctx.save();
         ctx.font = `700 14.2px ${c.font.face}`;
         const tw = ctx.measureText(title).width;
@@ -607,8 +1055,9 @@
           ctx.fillText(h.name, houseEnd + 14.5, y - 0.8);
           houseEnd += w + 5.5;
         }
+        const keySource = dyn ? geom : data?.geography || geom;
         const keyItems = genealogyMod.activeLegendItems
-          ? genealogyMod.activeLegendItems(c, data.geography, { displayOpts: disp })
+          ? genealogyMod.activeLegendItems(c, keySource, { displayOpts: disp })
           : [];
         if (keyItems.length) {
           const minKeyX = houses.length ? houseEnd + 10 : 24;
@@ -662,9 +1111,75 @@
     const geom = hit?.geom;
     if (!geom) return;
     const disp = opts.displayOpts || null;
-    const showOverlays = !disp || disp.genealogyOverlays !== false;
+    const forceOnto = geom._dynamic?.edgeLens === "ontological";
+    const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
     const hasLS = "letterSpacing" in ctx;
     const hlCol = c.dark ? "#ffca64" : "#d98218";
+
+    // Dynamic lightweight hover handlers for Era Rail stops, Portal Pills, and Band Headers
+    if (hit.kind === "gerastop" && hit.stop && geom.eraRail) {
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.textBaseline = "alphabetic";
+      drawEraAxisRail(ctx, c, geom.eraRail, hasLS, hit.stop.index);
+      drawHoverPill(
+        ctx,
+        c,
+        `${hit.stop.label} · ${hit.stop.count} figures`,
+        hit.stop.x,
+        geom.eraRail.y + geom.eraRail.h + 26,
+        hlCol,
+        hasLS,
+        [],
+      );
+      ctx.restore();
+      return;
+    }
+
+    if (hit.kind === "gbandhdr" && hit.band) {
+      const b = hit.band;
+      const bw = b.right - b.left;
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.textBaseline = "alphabetic";
+      roundRectPath(ctx, b.left, b.top, bw, 24, 5);
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 2.0 * unit;
+      ctx.stroke();
+      drawHoverPill(ctx, c, `Open panel · ${b.label}`, b.left + Math.min(180, bw / 2), b.top + 38, hlCol, hasLS, []);
+      ctx.restore();
+      return;
+    }
+
+    if (hit.kind === "gportal" && hit.portal) {
+      const p = hit.portal;
+      const anchorNode = geom.nodeById?.get(p.fromNodeId);
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = c.paper;
+      ctx.globalAlpha = 0.72;
+      ctx.fillRect(12, 12, 1376, 936);
+      ctx.globalAlpha = 1;
+      drawPortalAnchor(ctx, c, p, hasLS, 1);
+      const placedBoxes = [[p.x - 2, p.y - 2, p.x + p.w + 2, p.y + p.h + 2]];
+      if (anchorNode && !anchorNode._hidden) {
+        drawCard(ctx, c, anchorNode, hasLS, 1);
+        const rr = anchorNode._rect;
+        placedBoxes.push([rr.x - 2, rr.y - 2, rr.x + rr.w + 2, rr.y + rr.h + 2]);
+        roundRectPath(ctx, rr.x - 2.5, rr.y - 2.5, rr.w + 5, rr.h + 5, 6);
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 1.8 * unit;
+        ctx.stroke();
+      }
+      const tip = p.targetBandTitle ? `Jump to ${p.targetBandTitle} · ${p.targetName}` : `Focus ${p.targetName}`;
+      drawHoverPill(ctx, c, tip, p.cx, p.y - 4, hlCol, hasLS, placedBoxes);
+      ctx.restore();
+      return;
+    }
 
     const focusNodes = new Set();
     const focusUnions = new Set();
@@ -672,36 +1187,40 @@
     let primaryNode = null;
 
     if (hit.kind === "gnode" && hit.node) {
+      if (hit.node._hidden) return;
       primaryNode = hit.node;
       focusNodes.add(primaryNode);
       const adj = geom.adjById?.get(primaryNode.id);
       if (adj) {
         if (showOverlays) {
-          for (const peer of adj.capsulePeers || []) focusNodes.add(peer);
+          for (const peer of adj.capsulePeers || []) if (!peer._hidden) focusNodes.add(peer);
         }
         for (const u of adj.unions) {
+          if (u._hidden) continue;
           focusUnions.add(u);
-          for (const pn of u.partnerNodes) focusNodes.add(pn);
-          for (const cn of u.childNodes) focusNodes.add(cn);
+          for (const pn of u.partnerNodes) if (!pn._hidden) focusNodes.add(pn);
+          for (const cn of u.childNodes) if (!cn._hidden) focusNodes.add(cn);
         }
         for (const e of adj.edges) {
+          if (e._hidden) continue;
           if (e._overlay && !showOverlays) continue;
           focusEdges.add(e);
-          focusNodes.add(e.fromNode);
-          focusNodes.add(e.toNode);
+          if (!e.fromNode._hidden) focusNodes.add(e.fromNode);
+          if (!e.toNode._hidden) focusNodes.add(e.toNode);
         }
       }
     } else if (hit.kind === "gedge" && hit.edge) {
       const e = hit.edge;
-      if (e._overlay && !showOverlays) return;
+      if (e._hidden || (e._overlay && !showOverlays)) return;
       focusEdges.add(e);
-      focusNodes.add(e.fromNode);
-      focusNodes.add(e.toNode);
+      if (!e.fromNode._hidden) focusNodes.add(e.fromNode);
+      if (!e.toNode._hidden) focusNodes.add(e.toNode);
     } else if (hit.kind === "gunion" && hit.union) {
       const u = hit.union;
+      if (u._hidden) return;
       focusUnions.add(u);
-      for (const pn of u.partnerNodes) focusNodes.add(pn);
-      for (const cn of u.childNodes) focusNodes.add(cn);
+      for (const pn of u.partnerNodes) if (!pn._hidden) focusNodes.add(pn);
+      for (const cn of u.childNodes) if (!cn._hidden) focusNodes.add(cn);
     } else {
       return;
     }
@@ -751,11 +1270,35 @@
       ctx.lineWidth = 2.4 * unit;
       ctx.globalAlpha = 1;
       ctx.stroke();
+
+      // Fan out active era form or fixed-plate compact forms[] ribbon below focused card (de-collided!)
+      if (primaryNode._activeForm) {
+        const af = primaryNode._activeForm;
+        drawHoverPill(
+          ctx,
+          c,
+          `Active in ${af.eraLabel}: ${af.name} (${af.kind})`,
+          r.cx,
+          r.y + r.h + 24,
+          c.special || c.accent || hlCol,
+          hasLS,
+          placedBoxes,
+        );
+      }
+      if (primaryNode._formPills?.[0]?.compact && primaryNode._formItems?.length) {
+        const col = c.special || c.trim;
+        const maxRibbon = Math.min(4, primaryNode._formItems.length);
+        for (let fi = 0; fi < maxRibbon; fi++) {
+          const fm = primaryNode._formItems[fi];
+          const lbl = `${fm.glyph ? fm.glyph + " " : ""}${fm.name} (${fm.kind})`;
+          drawHoverPill(ctx, c, lbl, r.cx, r.y + r.h + 24 + fi * 20, col, hasLS, placedBoxes);
+        }
+      }
     }
 
     // 4. Reveal full unwrapped caption pills on focused unions & edges (de-collided!)
     for (const u of focusUnions) {
-      const lbl = u.label || (u.certainty !== "canonical" ? `${u.kind} · ${u.certainty}` : "");
+      const lbl = u.label || (u.certainty && u.certainty !== "canonical" ? `${u.kind} · ${u.certainty}` : "");
       if (lbl) drawHoverPill(ctx, c, lbl, u.at[0], u.at[1], genealogyMod.unionColor(c, u.kind), hasLS, placedBoxes);
     }
     for (const e of focusEdges) {

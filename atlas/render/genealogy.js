@@ -36,11 +36,88 @@ const AtlasGenealogy = ((base) => {
     crossworld: "⑂",
   };
 
+  const EDGE_LENS_ORDER = ["all", "blood", "political", "ontological"];
+  const EDGE_LENS_META = {
+    all: { id: "all", label: "All ties", edges: null, unions: null, capsules: true },
+    blood: {
+      id: "blood",
+      label: "Blood & Union",
+      edges: new Set(["parent", "ancestor", "kin", "secret-parent", "divine", "marriage", "liaison", "recursive-liaison"]),
+      unions: new Set(["marriage", "liaison", "secret", "incest", "crossworld"]),
+      capsules: false,
+    },
+    political: {
+      id: "political",
+      label: "Dynastic & Institutional",
+      edges: new Set(["adoptive", "foster", "marriage", "eugenics", "substitution", "secret-parent"]),
+      unions: new Set(["marriage", "breeding", "secret"]),
+      capsules: false,
+    },
+    ontological: {
+      id: "ontological",
+      label: "Ontological & Paradox",
+      edges: new Set([
+        "identity", "composite", "possession", "creation", "eugenics", "clone",
+        "substitution", "bootstrap", "world-split", "time-loop", "recursive-liaison",
+        "reincarnation", "divine", "fragment", "soul-link",
+      ]),
+      unions: new Set(["breeding", "crossworld"]),
+      capsules: true,
+    },
+  };
+
+  const FORM_KIND_META = {
+    title: { glyph: "♛", dashed: false, tone: "trim" },
+    name: { glyph: "·", dashed: false, tone: "pen" },
+    alias: { glyph: "≈", dashed: false, tone: "trim" },
+    disguise: { glyph: "◌", dashed: true, tone: "trim" },
+    transformation: { glyph: "↻", dashed: false, tone: "special" },
+    identity: { glyph: "≡", dashed: false, tone: "special" },
+    incarnation: { glyph: "✶", dashed: false, tone: "divine" },
+  };
+
+  const VALID_MODES = new Set(["atlas", "panel", "cone", "era"]);
+  const VALID_DIRS = new Set(["both", "ancestors", "descendants"]);
+  const VALID_LENSES = new Set(EDGE_LENS_ORDER);
+  const VALID_ERA_MODES = new Set(["cohort", "cumulative", "progressive"]);
+
+  const VERTICAL_EDGE_KINDS = new Set([
+    "parent", "adoptive", "foster", "secret-parent", "eugenics",
+    "clone", "divine", "creation", "ancestor", "reincarnation",
+  ]);
+  const PARADOX_EDGE_KINDS = new Set(["bootstrap", "time-loop"]);
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function slugify(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "era";
+  }
+
   function isOverlayEdge(e) {
     if (!e) return false;
     if (e.layer === "structural") return false;
     if (e.layer === "overlay") return true;
     return EDGE_META[e.kind]?.layer === "overlay";
+  }
+
+  function edgeMatchesLens(e, lens) {
+    if (!lens || lens === "all") return true;
+    const spec = EDGE_LENS_META[lens];
+    if (!spec || !spec.edges) return true;
+    return spec.edges.has(e.kind);
+  }
+
+  function unionMatchesLens(u, lens) {
+    if (!lens || lens === "all") return true;
+    const spec = EDGE_LENS_META[lens];
+    if (!spec || !spec.unions) return true;
+    return spec.unions.has(u.kind);
   }
 
   function edgeColor(c, kind) {
@@ -92,12 +169,108 @@ const AtlasGenealogy = ((base) => {
     return lines;
   }
 
+  // Clean word-boundary label shortener with ZERO ellipsis ("…" / "...")
+  function shortenEraLabel(label, maxChars = 16) {
+    let s = String(label || "").trim();
+    if (!s) return "Era";
+    if (s.includes(" · ")) {
+      const parts = s.split(" · ").map((p) => p.trim()).filter(Boolean);
+      if (parts.length >= 2 && /generation/i.test(parts[0])) s = parts[1];
+      else if (parts[0].length <= maxChars) s = parts[0];
+    }
+    if (s.length <= maxChars) return s;
+    s = s
+      .replace(/^The\s+/i, "")
+      .replace(/\bFirst generation\b/i, "1st Gen")
+      .replace(/\bSecond generation\b/i, "2nd Gen")
+      .replace(/\bThird generation\b/i, "3rd Gen")
+      .replace(/\bFourth generation\b/i, "4th Gen")
+      .replace(/\bFifth generation\b/i, "5th Gen")
+      .replace(/\bPrincipal generation\b/i, "Principal")
+      .replace(/\bEarliest generations\b/i, "Earliest")
+      .replace(/\bMiddle generation\b/i, "Middle Gen")
+      .replace(/\bBook of the\s+/i, "")
+      .replace(/\bWar of the\s+/i, "")
+      .replace(/\bFounders of the\s+/i, "")
+      .replace(/\bSettlement of\s+/i, "")
+      .replace(/\bVoyage of the\s+/i, "Voyage: ")
+      .replace(/\bExodus from the\s+/i, "Exodus: ")
+      .replace(/\bSundering of the\s+/i, "Sundering")
+      .replace(/\bArk and the\s+/i, "")
+      .replace(/\bAge of\s+/i, "")
+      .replace(/\bgeneration\b/gi, "Gen");
+    if (s.length <= maxChars) return s;
+    const words = s.split(/\s+/).filter(Boolean);
+    let out = words[0];
+    for (let i = 1; i < words.length; i++) {
+      if ((out + " " + words[i]).length <= maxChars) out += " " + words[i];
+      else break;
+    }
+    return out;
+  }
+
+  function shortenBandLabel(label, maxW, fontSize) {
+    let s = String(label || "").trim();
+    if (!s) return "";
+    if (estWidth(s, fontSize) <= maxW) return s;
+    if (s.includes(" · ")) {
+      const first = s.split(" · ")[0].trim();
+      if (estWidth(first, fontSize) <= maxW) return first;
+      s = first;
+    }
+    s = s.replace(/\s*\([^)]*\)/g, "").trim();
+    if (estWidth(s, fontSize) <= maxW) return s;
+    const words = s.split(/\s+/).filter(Boolean);
+    let out = words[0] || s;
+    for (let i = 1; i < words.length; i++) {
+      const cand = out + " " + words[i];
+      if (estWidth(cand, fontSize) <= maxW) out = cand;
+      else break;
+    }
+    return out;
+  }
+
   // Search can lead to a disputed name or disguise. Only explicitly assigned
   // route names are safe to use when following a person between books.
   function otherNames(node) {
     const names = new Set([...(node.aliases || []), ...(node.routeNames || []), ...(node.forms || []).map((f) => f.name)]);
     names.delete(node.name);
     return [...names];
+  }
+
+  function distinctNodeForms(node) {
+    const raw = node.forms || [];
+    if (!raw.length) return [];
+    const seen = new Set([String(node.name || "").trim().toLowerCase()]);
+    const out = [];
+    for (const f of raw) {
+      const nm = String(f?.name || "").trim();
+      if (!nm) continue;
+      const key = nm.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const fm = FORM_KIND_META[f.kind] || FORM_KIND_META.alias;
+      out.push({
+        name: nm,
+        kind: f.kind || "alias",
+        glyph: fm.glyph,
+        dashed: fm.dashed,
+        tone: fm.tone,
+        era: f.era,
+        eraOrder: f.eraOrder,
+      });
+    }
+    return out;
+  }
+
+  function hostBandId(node, bands) {
+    if (!bands || !bands.length || !node?.at) return null;
+    const [x, y] = node.at;
+    for (let i = 0; i < bands.length; i++) {
+      const b = bands[i];
+      if (x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return b.id;
+    }
+    return null;
   }
 
   function cardRect(node) {
@@ -143,6 +316,242 @@ const AtlasGenealogy = ((base) => {
     };
   }
 
+  function layoutFormPillsInCard(r, forms, opts = {}) {
+    if (!forms || !forms.length) return { pills: [], rows: 0, trayH: 0, trayY: 0 };
+    const maxRows = opts.maxRows ?? 2;
+    const pillH = 13;
+    const rowGap = 3;
+    const colGap = 4;
+    const fontSize = 7.4;
+    const padLeft = 8;
+    const padRight = 6;
+    const availW = Math.max(48, r.w - padLeft - padRight);
+    const trayTop = round(r.y + (r.bodyH ?? r.h) + 4);
+
+    // Pack pills greedily into rows; if overflow, reserve space for "+N" overflow pill
+    const maxItems = maxRows === 1 ? 2 : 4;
+    const rows = [[]];
+    let usedCount = 0;
+
+    const measurePill = (f) => {
+      let label = f.name;
+      const prefix = f.glyph ? f.glyph + " " : "";
+      let pw = round(estWidth(prefix + label, fontSize) + 9);
+      if (pw > availW) {
+        const words = label.split(/\s+/).filter(Boolean);
+        let short = words[0] || label;
+        for (let wi = 1; wi < words.length; wi++) {
+          const cand = short + " " + words[wi];
+          if (estWidth(prefix + cand, fontSize) + 9 <= availW) short = cand;
+          else break;
+        }
+        label = short;
+        pw = Math.min(availW, round(estWidth(prefix + label, fontSize) + 9));
+      }
+      return { text: prefix + label, rawName: f.name, kind: f.kind, glyph: f.glyph, dashed: f.dashed, tone: f.tone, w: pw, h: pillH };
+    };
+
+    const rowWidths = [0];
+    for (let i = 0; i < forms.length && usedCount < maxItems; i++) {
+      const m = measurePill(forms[i]);
+      let curRow = rows.length - 1;
+      const addW = (rows[curRow].length ? colGap : 0) + m.w;
+      if (rowWidths[curRow] + addW <= availW) {
+        rows[curRow].push(m);
+        rowWidths[curRow] += addW;
+        usedCount++;
+      } else if (rows.length < maxRows) {
+        rows.push([m]);
+        rowWidths.push(m.w);
+        usedCount++;
+      } else {
+        break;
+      }
+    }
+
+    const remaining = forms.length - usedCount;
+    if (remaining > 0) {
+      const overText = `+${remaining}`;
+      const overW = round(estWidth(overText, fontSize) + 8);
+      let lastRow = rows.length - 1;
+      while (rows[lastRow].length > 0 && rowWidths[lastRow] + colGap + overW > availW) {
+        const popped = rows[lastRow].pop();
+        usedCount--;
+        rowWidths[lastRow] = rows[lastRow].reduce((acc, p, idx) => acc + p.w + (idx ? colGap : 0), 0);
+      }
+      const newRem = forms.length - usedCount;
+      const finalOver = `+${newRem}`;
+      const finalW = round(estWidth(finalOver, fontSize) + 8);
+      rows[lastRow].push({
+        text: finalOver,
+        rawName: finalOver,
+        kind: "overflow",
+        glyph: "",
+        dashed: false,
+        tone: "trim",
+        w: Math.min(availW, finalW),
+        h: pillH,
+      });
+      rowWidths[lastRow] += (rows[lastRow].length > 1 ? colGap : 0) + Math.min(availW, finalW);
+    }
+
+    const nonEmptyRows = rows.filter((row) => row.length > 0);
+    const pills = [];
+    for (let ri = 0; ri < nonEmptyRows.length; ri++) {
+      const row = nonEmptyRows[ri];
+      const totalW = row.reduce((acc, p, idx) => acc + p.w + (idx ? colGap : 0), 0);
+      let px = round(r.x + padLeft + Math.max(0, (availW - totalW) / 2));
+      const py = round(trayTop + ri * (pillH + rowGap));
+      for (const p of row) {
+        pills.push({
+          text: p.text,
+          kind: p.kind,
+          glyph: p.glyph,
+          dashed: p.dashed,
+          tone: p.tone,
+          compact: false,
+          x: px,
+          y: py,
+          w: p.w,
+          h: p.h,
+        });
+        px = round(px + p.w + colGap);
+      }
+    }
+    const trayH = nonEmptyRows.length ? nonEmptyRows.length * pillH + (nonEmptyRows.length - 1) * rowGap + 7 : 0;
+    return { pills, rows: nonEmptyRows.length, trayH, trayY: trayTop };
+  }
+
+  function cardRectDynamic(node, opts = {}) {
+    const scale = opts.scale ?? 1;
+    const showForms = !!opts.showForms;
+    const maxFormRows = opts.maxFormRows ?? 2;
+    const rawSub = [node.dates, node.epithet].filter(Boolean).join(" · ");
+    const nameSize = round(Math.min(13.6, (node.major ? 10.4 : 9.5) * scale));
+    const subSizeBase = round(Math.min(11.0, 8.8 * scale));
+    const hasBadge =
+      node.kind === "god" ||
+      node.kind === "composite" ||
+      node.kind === "clone" ||
+      node.kind === "paradox" ||
+      node.kind === "ai" ||
+      node.status === "inferred" ||
+      node.status === "disputed" ||
+      node.status === "erased";
+    const nameW = estWidth(node.name, nameSize, node.major ? 1.04 : 1.01);
+    const subW = rawSub ? estWidth(rawSub, subSizeBase, 0.94) : 0;
+    const baseOrig = cardRect(node);
+    const neededW = Math.max(nameW + (hasBadge ? 26 : 18), subW + 14);
+    const maxW = round(Math.min(264, Math.max(226, 220 * scale)));
+    const minW = round(Math.max(82, baseOrig.origW * Math.min(scale, 1.15)));
+    let w = round(Math.max(minW, Math.min(maxW, neededW)));
+    const forms = showForms ? distinctNodeForms(node) : [];
+    if (forms.length && w < 118) w = 118;
+
+    const bodyH = round(
+      rawSub
+        ? Math.max(34, (node.major ? 36 : 34) * Math.min(scale, 1.24))
+        : Math.max(24, (node.major ? 26 : 24) * Math.min(scale, 1.24)),
+    );
+
+    const tempR = {
+      x: round(node.at[0] - w / 2),
+      y: 0,
+      w,
+      h: bodyH,
+      bodyH,
+      cx: node.at[0],
+      cy: node.at[1],
+    };
+    const tray = forms.length ? layoutFormPillsInCard(tempR, forms, { maxRows: maxFormRows }) : { pills: [], rows: 0, trayH: 0, trayY: 0 };
+    const h = round(bodyH + tray.trayH);
+    const x = round(node.at[0] - w / 2);
+    const y = round(node.at[1] - h / 2);
+
+    const r = {
+      x,
+      y,
+      w,
+      h,
+      bodyH,
+      scale,
+      cx: node.at[0],
+      cy: node.at[1],
+      displayName: node.name,
+      sub: rawSub,
+      nameSize,
+      subSize: subSizeBase,
+      hasBadge,
+      origW: baseOrig.origW,
+    };
+    fitCardTypography(r, node);
+    const finalTray = forms.length ? layoutFormPillsInCard(r, forms, { maxRows: maxFormRows }) : { pills: [], rows: 0, trayH: 0, trayY: 0 };
+    r.nameY = r.sub ? round(r.y + r.nameSize + 5.2) : round(r.y + bodyH / 2 + r.nameSize * 0.35);
+    r.subY = round(r.y + bodyH - 5.0);
+    return {
+      rect: r,
+      formPills: finalTray.pills,
+      formTrayY: finalTray.pills.length ? finalTray.trayY : 0,
+      formItems: forms,
+      formCount: forms.length,
+    };
+  }
+
+  function fitCardTypography(r, node, minName = 8.0, minSub = 7.4) {
+    const maxNameW = Math.max(36, r.w - (r.hasBadge ? 22 : 13));
+    const nameWt = node.major ? 1.04 : 1.01;
+    while (r.nameSize > minName && estWidth(r.displayName, r.nameSize, nameWt) > maxNameW) {
+      r.nameSize = round(r.nameSize - 0.25);
+    }
+    if (r.sub) {
+      const maxSubW = Math.max(36, r.w - 10);
+      while (r.subSize > 8.6 && estWidth(r.sub, r.subSize, 0.94) > maxSubW) {
+        r.subSize = round(r.subSize - 0.15);
+      }
+      while (r.subSize > minSub && estWidth(r.sub, r.subSize, 0.94) > maxSubW) {
+        r.subSize = round(r.subSize - 0.15);
+      }
+    }
+    if (r.scale || r.bodyH) {
+      const bodyH = r.bodyH ?? r.h;
+      r.nameY = r.sub ? round(r.y + r.nameSize + 5.2) : round(r.y + bodyH / 2 + r.nameSize * 0.35);
+      r.subY = round(r.y + bodyH - 5.0);
+    }
+  }
+
+  function attachCompactFormBadge(node) {
+    const forms = distinctNodeForms(node);
+    if (!forms.length) {
+      node._formPills = [];
+      node._formItems = [];
+      node._formCount = 0;
+      return;
+    }
+    const r = node._rect;
+    const label = `≡${forms.length}`;
+    const bw = round(Math.max(18, estWidth(label, 7.0, 1.05) + 7));
+    const bh = 11;
+    const bx = round(r.x + r.w - bw - 2.5);
+    const by = round(r.y + r.h - bh - 2);
+    node._formCount = forms.length;
+    node._formItems = forms;
+    node._formPills = [
+      {
+        text: label,
+        kind: "badge",
+        glyph: "≡",
+        dashed: false,
+        tone: "special",
+        compact: true,
+        x: bx,
+        y: by,
+        w: bw,
+        h: bh,
+        items: forms,
+      },
+    ];
+  }
+
   function segHitsBox(x1, y1, x2, y2, rx, ry, rw, rh, pad = 1.5) {
     const xmin = rx - pad, xmax = rx + rw + pad, ymin = ry - pad, ymax = ry + rh + pad;
     let t0 = 0, t1 = 1;
@@ -179,7 +588,7 @@ const AtlasGenealogy = ((base) => {
     let hits = 0;
     for (let ni = 0; ni < nodes.length; ni++) {
       const n = nodes[ni];
-      if (ignoreIds.has(n.id)) continue;
+      if (n._hidden || ignoreIds.has(n.id)) continue;
       const r = n._rect;
       for (let i = 1; i < pts.length; i++) {
         if (segHitsBox(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], r.x, r.y, r.w, r.h, pad)) {
@@ -464,7 +873,1006 @@ const AtlasGenealogy = ((base) => {
     };
   }
 
-  function prepare(geo) {
+  // ── Parameterized Passes A–D Obstacle-Aware Corridor Edge Router (Shared by atlas, panel & cone modes) ──
+  function runCorridorRouter(nodes, unions, edges, opts = {}) {
+    const headerRects = opts.headerRects || [];
+    const cartoucheBox = opts.cartoucheBox ?? null;
+    const bounds = opts.bounds || [16, 18, 1384, 922];
+    const [bMinX, bMinY, bMaxX, bMaxY] = bounds;
+    const cMinX = bMinX + 2, cMaxX = bMaxX - 2, cMinY = bMinY + 2, cMaxY = bMaxY - 4;
+    const LANE_SEP = opts.laneSep ?? 6;
+    const repairPiercings = !!opts.repairPiercings;
+
+    const evalEdgePenalty = (pts, ignoreIds) => {
+      const strictHits = polyHitsCards(pts, nodes, ignoreIds, 1.5);
+      const grazeHits = polyHitsCards(pts, nodes, ignoreIds, 6.5);
+      const hdrHits = polyHitsHeaders(pts, headerRects);
+      const unionHits = polyHitsUnions(pts, unions, 11.5);
+      const cartHit = polyHitsRect(pts, cartoucheBox, 2) ? 1 : 0;
+      let oob = 0;
+      for (const p of pts) {
+        if (p[0] < bMinX || p[0] > bMaxX || p[1] < bMinY || p[1] > bMaxY) {
+          oob++;
+          break;
+        }
+      }
+      return strictHits * 5000 + hdrHits * 140 + unionHits * 90 + grazeHits * 55 + cartHit * 110 + oob * 240;
+    };
+
+    // Pass A: Nudge orthogonal edge corridors out of card piercings, panel headers, union medallions & card grazes (2 sweeps)
+    for (let sweep = 0; sweep < 2; sweep++) {
+      for (const e of edges) {
+        if (!e._viaPts || e._viaPts.length < 2) continue;
+        const ignore = new Set([e.from, e.to]);
+        let curPen = evalEdgePenalty(e.pts, ignore);
+        if (curPen === 0) continue;
+
+        const via = e._viaPts.map((p) => [p[0], p[1]]);
+        for (let si = 0; si < via.length - 1; si++) {
+          const a = via[si], b = via[si + 1];
+          const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 4;
+          const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 4;
+          if (isH) {
+            const origY = a[1];
+            const hitHdr = headerRects.find((hr) =>
+              segHitsBox(a[0], origY, b[0], origY, hr.x, hr.y, hr.w, hr.h, 1),
+            );
+            const candYs = [];
+            if (hitHdr) {
+              candYs.push(
+                hitHdr.bandTop - 9,
+                hitHdr.bandTop - 15,
+                hitHdr.bandTop - 21,
+                hitHdr.bandTop - 6,
+                hitHdr.bandTop + 28,
+              );
+            }
+            for (const dy of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34, 42, -42]) {
+              candYs.push(round(origY + dy));
+            }
+            let bestY = origY, bestPen = curPen, bestGeom = null;
+            for (const cy of candYs) {
+              if (cy < cMinY || cy > cMaxY) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][1] = cy;
+              trial[si + 1][1] = cy;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(cy - origY) * 0.08;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestY = cy;
+                bestGeom = g;
+                if (pen < 4) break;
+              }
+            }
+            if (bestGeom) {
+              via[si][1] = bestY;
+              via[si + 1][1] = bestY;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          } else if (isV) {
+            const origX = a[0];
+            let bestX = origX, bestPen = curPen, bestGeom = null;
+            for (const dx of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34]) {
+              const cx = round(origX + dx);
+              if (cx < cMinX || cx > cMaxX) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][0] = cx;
+              trial[si + 1][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.08;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestX = cx;
+                bestGeom = g;
+                if (pen < 4) break;
+              }
+            }
+            if (bestGeom) {
+              via[si][0] = bestX;
+              via[si + 1][0] = bestX;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          }
+        }
+        // Also check terminal vertical drops (fromNode -> via[0] or via[last] -> toNode) if they still pierce a card
+        if (polyHitsCards(e.pts, nodes, ignore, 1.5) > 0) {
+          for (const endIdx of [0, via.length - 1]) {
+            const origX = via[endIdx][0];
+            let bestX = origX, bestPen = curPen, bestGeom = null;
+            for (const dx of [6, -6, 12, -12, 18, -18, 26, -26]) {
+              const cx = round(origX + dx);
+              if (cx < cMinX || cx > cMaxX) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[endIdx][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.1;
+              if (pen < bestPen - 1) {
+                bestPen = pen;
+                bestX = cx;
+                bestGeom = g;
+                if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0) break;
+              }
+            }
+            if (bestGeom) {
+              via[endIdx][0] = bestX;
+              Object.assign(e, bestGeom);
+              curPen = evalEdgePenalty(e.pts, ignore);
+            }
+          }
+        }
+        e._viaPts = via;
+      }
+    }
+
+    // Pass B: Separate parallel orthogonal corridor segments by LANE_SEP so multi-way bundles never stack!
+    const hOccupied = [];
+    const vOccupied = [];
+    for (const u of unions) {
+      if (u.childSegs.length) {
+        const by = u.childSegs[0].pts[1][1];
+        const xs = u.childSegs.map((cs) => cs.pts[2][0]);
+        hOccupied.push({ y: by, x0: Math.min(u.at[0], ...xs), x1: Math.max(u.at[0], ...xs), owner: "u" + u._idx });
+      }
+    }
+    for (const e of edges) {
+      if (!e._viaPts || e._viaPts.length < 2) continue;
+      const ignore = new Set([e.from, e.to]);
+      const via = e._viaPts;
+      let changed = false;
+      for (let si = 0; si < via.length - 1; si++) {
+        const a = via[si], b = via[si + 1];
+        const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 10;
+        const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 10;
+        if (isH) {
+          const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
+          const origY = a[1];
+          const conflicts = (ty) =>
+            hOccupied.some(
+              (o) => Math.abs(o.y - ty) < LANE_SEP - 0.5 && Math.min(x1, o.x1) > Math.max(x0, o.x0) + 4,
+            );
+          if (conflicts(origY)) {
+            const basePen = evalEdgePenalty(e.pts, ignore);
+            for (const dy of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
+              const cy = round(origY + dy);
+              if (cy < cMinY || cy > cMaxY || conflicts(cy)) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][1] = cy;
+              trial[si + 1][1] = cy;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
+                via[si][1] = cy;
+                via[si + 1][1] = cy;
+                Object.assign(e, g);
+                changed = true;
+                break;
+              }
+            }
+          }
+          hOccupied.push({ y: via[si][1], x0, x1, owner: "e" + e._idx });
+        } else if (isV) {
+          const y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+          const origX = a[0];
+          const conflicts = (tx) =>
+            vOccupied.some(
+              (o) =>
+                o.from !== e.from &&
+                Math.abs(o.x - tx) < LANE_SEP - 0.5 &&
+                Math.min(y1, o.y1) > Math.max(y0, o.y0) + 4,
+            );
+          if (conflicts(origX)) {
+            const basePen = evalEdgePenalty(e.pts, ignore);
+            for (const dx of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
+              const cx = round(origX + dx);
+              if (cx < cMinX || cx > cMaxX || conflicts(cx)) continue;
+              const trial = via.map((p) => [p[0], p[1]]);
+              trial[si][0] = cx;
+              trial[si + 1][0] = cx;
+              const g = buildFromVia(e.fromNode, e.toNode, trial);
+              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
+                via[si][0] = cx;
+                via[si + 1][0] = cx;
+                Object.assign(e, g);
+                changed = true;
+                break;
+              }
+            }
+          }
+          vOccupied.push({ x: via[si][0], y0, y1, from: e.from, owner: "e" + e._idx });
+        }
+      }
+      if (changed) e._viaPts = via;
+    }
+
+    // Pass C: Heal any curved/straight edge that pierces a card or passes directly through a union medallion
+    for (const e of edges) {
+      if (e.from === e.to) continue;
+      const ignore = new Set([e.from, e.to]);
+      const strictHits = polyHitsCards(e.pts, nodes, ignore, 1.5);
+      const unionHits = !e._viaPts && !(e.via && e.via.length) && e.kind !== "identity" ? polyHitsUnions(e.pts, unions, 11) : 0;
+      if (strictHits === 0 && unionHits === 0) continue;
+
+      const r0 = e.fromNode._rect, r1 = e.toNode._rect;
+      const dx = r1.cx - r0.cx, dy = r1.cy - r0.cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const nx = -dy / dist, ny = dx / dist;
+      const curCurve = e.curve ?? 0;
+      const basePen = evalEdgePenalty(e.pts, ignore);
+      let bestPen = basePen;
+      let bestSpec = null;
+      const deltas = strictHits > 0
+        ? [10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 125, -125]
+        : [26, -26, 40, -40, 56, -56];
+      for (const delta of deltas) {
+        const bend = curCurve + delta;
+        const cp = [round((r0.cx + r1.cx) / 2 + nx * bend), round((r0.cy + r1.cy) / 2 + ny * bend)];
+        const p0 = anchorOnRect(r0, cp[0], cp[1]);
+        const p1 = anchorOnRect(r1, cp[0], cp[1]);
+        const sampled = sampleQuad(p0, cp, p1);
+        const pen = evalEdgePenalty(sampled, ignore) + Math.abs(delta) * 0.15;
+        if (pen < bestPen - 1) {
+          bestPen = pen;
+          bestSpec = { p0, cp, p1, sampled };
+          if (polyHitsCards(sampled, nodes, ignore, 1.5) === 0 && polyHitsUnions(sampled, unions, 11) === 0 && pen < 40) break;
+        }
+      }
+      if (bestSpec) {
+        const { p0, cp, p1, sampled } = bestSpec;
+        e.d = `M${p0[0]} ${p0[1]}Q${cp[0]} ${cp[1]} ${p1[0]} ${p1[1]}`;
+        e.pts = sampled;
+        e.mid = [
+          round(0.25 * p0[0] + 0.5 * cp[0] + 0.25 * p1[0]),
+          round(0.25 * p0[1] + 0.5 * cp[1] + 0.25 * p1[1]),
+        ];
+        e.end = p1;
+        e.angle = Math.atan2(p1[1] - cp[1], p1[0] - cp[0]);
+      }
+    }
+
+    // Pass C2 (Dynamic Modes Only): Orthogonal corridor escape search for any edge still piercing a card
+    if (repairPiercings) {
+      const cardYs = [];
+      const cardXs = [];
+      for (const n of nodes) {
+        if (n._hidden) continue;
+        cardYs.push(round(n._rect.y - 10), round(n._rect.y + n._rect.h + 10));
+        cardXs.push(round(n._rect.x - 10), round(n._rect.x + n._rect.w + 10));
+      }
+      const candGutterX = [...new Set([cMinX + 6, cMaxX - 6, cMinX + 16, cMaxX - 16, ...cardXs.filter((x) => x > cMinX && x < cMaxX)])].sort((a, b) => a - b);
+      const candGutterY = [...new Set([cMinY + 6, cMaxY - 6, ...cardYs.filter((y) => y > cMinY && y < cMaxY)])].sort((a, b) => a - b);
+
+      for (const e of edges) {
+        if (e.from === e.to) continue;
+        const ignore = new Set([e.from, e.to]);
+        if (polyHitsCards(e.pts, nodes, ignore, 1.5) === 0) continue;
+        const r0 = e.fromNode._rect, r1 = e.toNode._rect;
+        let bestGeom = null;
+        let bestScore = evalEdgePenalty(e.pts, ignore);
+
+        const tryVia = (via) => {
+          const g = buildFromVia(e.fromNode, e.toNode, via);
+          const hits = polyHitsCards(g.pts, nodes, ignore, 1.5);
+          if (hits > 0 && bestScore < 4900) return;
+          let len = 0;
+          for (let i = 1; i < g.pts.length; i++) len += Math.hypot(g.pts[i][0] - g.pts[i - 1][0], g.pts[i][1] - g.pts[i - 1][1]);
+          const sc = evalEdgePenalty(g.pts, ignore) + len * 0.04;
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestGeom = g;
+          }
+        };
+
+        // 1. Try simple 2-waypoint horizontal corridors (V-H-V)
+        for (const my of candGutterY) {
+          tryVia([[r0.cx, my], [r1.cx, my]]);
+        }
+        // 2. Try simple 2-waypoint vertical corridors (H-V-H)
+        for (const mx of candGutterX) {
+          tryVia([[mx, r0.cy], [mx, r1.cy]]);
+        }
+        // 3. Try 4-waypoint corridor around cards via outer/inter-block vertical gutter
+        if (!bestGeom || polyHitsCards(bestGeom.pts, nodes, ignore, 1.5) > 0) {
+          const outYs = [round(r0.y + r0.h + 10), round(r0.y - 10)].filter((y) => y >= cMinY && y <= cMaxY);
+          const inYs = [round(r1.y - 10), round(r1.y + r1.h + 10)].filter((y) => y >= cMinY && y <= cMaxY);
+          for (const oy of outYs) {
+            for (const iy of inYs) {
+              for (const gx of candGutterX) {
+                tryVia([[r0.cx, oy], [gx, oy], [gx, iy], [r1.cx, iy]]);
+                if (bestScore < 120) break;
+              }
+            }
+          }
+        }
+        // 4. Final fallback: wide perimeter top/bottom/left/right box loop (guaranteed clear)
+        if (!bestGeom || polyHitsCards(bestGeom.pts, nodes, ignore, 1.5) > 0) {
+          const perimeterX = [cMaxX - 4, cMinX + 4, cMaxX - 12, cMinX + 12];
+          const perimeterY = [cMinY + 4, cMaxY - 4];
+          for (const px of perimeterX) {
+            tryVia([[px, r0.cy], [px, r1.cy]]);
+          }
+          for (const py of perimeterY) {
+            tryVia([[r0.cx, py], [r1.cx, py]]);
+          }
+        }
+        if (bestGeom) Object.assign(e, bestGeom);
+      }
+    }
+
+    // Pass D: Slide edge glyph medallions cleanly along each edge away from cards, unions & sibling medallions
+    const placedMedallions = unions.map((u) => [u.at[0], u.at[1]]);
+    for (const e of edges) {
+      const meta = EDGE_META[e.kind] || EDGE_META.parent;
+      const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
+      if (!glyph || !e.pts || e.pts.length < 2) continue;
+      // Compute cumulative arc length along e.pts
+      const cum = [0];
+      for (let i = 1; i < e.pts.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]));
+      }
+      const totalLen = cum[cum.length - 1];
+      if (totalLen < 24) {
+        placedMedallions.push([e.mid[0], e.mid[1]]);
+        continue;
+      }
+      const sampleAtFrac = (frac) => {
+        const target = frac * totalLen;
+        for (let i = 1; i < cum.length; i++) {
+          if (cum[i] >= target) {
+            const span = cum[i] - cum[i - 1] || 1;
+            const u = (target - cum[i - 1]) / span;
+            return [
+              round(e.pts[i - 1][0] + (e.pts[i][0] - e.pts[i - 1][0]) * u),
+              round(e.pts[i - 1][1] + (e.pts[i][1] - e.pts[i - 1][1]) * u),
+            ];
+          }
+        }
+        return e.mid;
+      };
+      const scoreMedallion = (pt, bias) => {
+        const [mx, my] = pt;
+        let cost = bias;
+        for (const n of nodes) {
+          if (n._hidden) continue;
+          const r = n._rect;
+          if (mx >= r.x - 10 && mx <= r.x + r.w + 10 && my >= r.y - 10 && my <= r.y + r.h + 10) cost += 500;
+        }
+        for (const hr of headerRects) {
+          if (mx >= hr.x - 6 && mx <= hr.x + hr.w + 6 && my >= hr.y - 6 && my <= hr.y + hr.h + 6) cost += 220;
+        }
+        for (const pm of placedMedallions) {
+          const d = Math.hypot(mx - pm[0], my - pm[1]);
+          if (d < 18) cost += 420 + (18 - d) * 15;
+        }
+        // Also avoid sitting directly atop any OTHER edge's stroke (prevents overlay strokes crossing through structural medallions!)
+        for (const oe of edges) {
+          if (oe === e || !oe.pts || oe.pts.length < 2) continue;
+          for (let k = 1; k < oe.pts.length; k++) {
+            if (distPtToSeg(mx, my, oe.pts[k - 1][0], oe.pts[k - 1][1], oe.pts[k][0], oe.pts[k][1]) < 9.5) {
+              cost += 180;
+              break;
+            }
+          }
+        }
+        return cost;
+      };
+      let bestPt = e.mid;
+      let bestScore = scoreMedallion(e.mid, 0);
+      if (bestScore > 0) {
+        const fracs = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.2, 0.8];
+        for (let fi = 0; fi < fracs.length; fi++) {
+          const cand = sampleAtFrac(fracs[fi]);
+          const sc = scoreMedallion(cand, Math.abs(fracs[fi] - 0.5) * 18);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestPt = cand;
+            if (sc < 12) break;
+          }
+        }
+      }
+      e.mid = bestPt;
+      placedMedallions.push([bestPt[0], bestPt[1]]);
+    }
+  }
+
+  // ── Dynamic Metadata Resolution (works cleanly with OR without authored geo.dynamic!) ──
+  function resolveDynamicMeta(geo) {
+    const rawNodes = geo?.nodes || [];
+    const rawBands = geo?.bands || [];
+    const rawUnions = geo?.unions || [];
+    const rawEdges = geo?.edges || [];
+
+    const hostBandById = new Map();
+    const bandNodeCounts = new Map(rawBands.map((b) => [b.id, 0]));
+    for (const n of rawNodes) {
+      const bid = hostBandId(n, rawBands);
+      hostBandById.set(n.id, bid);
+      if (bid && bandNodeCounts.has(bid)) bandNodeCounts.set(bid, bandNodeCounts.get(bid) + 1);
+    }
+
+    // Degree & Hub Ranking
+    const degById = new Map(rawNodes.map((n) => [n.id, 0]));
+    const incDeg = (id, w = 1) => {
+      if (degById.has(id)) degById.set(id, degById.get(id) + w);
+    };
+    for (const u of rawUnions) {
+      for (const p of u.partners || []) incDeg(p, 1 + (u.children?.length || 0));
+      for (const c of u.children || []) incDeg(c, 1);
+    }
+    for (const e of rawEdges) {
+      incDeg(e.from, 1);
+      if (e.to !== e.from) incDeg(e.to, 1);
+    }
+    const topHubs = [...rawNodes]
+      .sort((a, b) => {
+        const sa = (a.major ? 20 : 0) + (degById.get(a.id) || 0) * 5;
+        const sb = (b.major ? 20 : 0) + (degById.get(b.id) || 0) * 5;
+        if (sb !== sa) return sb - sa;
+        return String(a.id).localeCompare(String(b.id));
+      })
+      .slice(0, 6);
+
+    // Available Edge Lenses (auto-hides ontological on green-bone / middle-earth / zafon!)
+    const hasCapsules = (() => {
+      const counts = new Map();
+      for (const n of rawNodes) {
+        if (!n.capsule) continue;
+        counts.set(n.capsule, (counts.get(n.capsule) || 0) + 1);
+        if (counts.get(n.capsule) >= 2) return true;
+      }
+      return false;
+    })();
+    const lensCounts = {};
+    for (const id of EDGE_LENS_ORDER) {
+      if (id === "all") {
+        lensCounts[id] = rawEdges.length + rawUnions.length;
+      } else {
+        const ec = rawEdges.filter((e) => edgeMatchesLens(e, id)).length;
+        const uc = rawUnions.filter((u) => unionMatchesLens(u, id)).length;
+        const cc = EDGE_LENS_META[id].capsules && hasCapsules ? 1 : 0;
+        lensCounts[id] = ec + uc + cc;
+      }
+    }
+    const authoredLenses = Array.isArray(geo?.dynamic?.lenses) ? geo.dynamic.lenses : null;
+    const lenses = EDGE_LENS_ORDER.filter((id) => {
+      if (id === "all") return true;
+      if (authoredLenses && !authoredLenses.includes(id)) return false;
+      return lensCounts[id] > 0;
+    }).map((id) => ({ id, label: EDGE_LENS_META[id].label, count: lensCounts[id] }));
+
+    // Ordered Eras Resolution
+    let eras = [];
+    const nodeEraMap = new Map();
+    const authoredEras = Array.isArray(geo?.dynamic?.eras) && geo.dynamic.eras.length ? geo.dynamic.eras : null;
+
+    if (authoredEras) {
+      const sorted = [...authoredEras].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      eras = sorted.map((e, idx) => ({
+        index: idx,
+        id: e.id || slugify(e.label),
+        label: e.label || `Era ${idx + 1}`,
+        shortLabel: e.shortLabel || shortenEraLabel(e.label || `Era ${idx + 1}`),
+        order: e.order ?? idx,
+        dates: e.dates || "",
+        note: e.note || "",
+      }));
+      const orderToIdx = new Map(eras.map((e) => [e.order, e.index]));
+      const idToIdx = new Map(eras.map((e) => [e.id, e.index]));
+      const lblToIdx = new Map(eras.map((e) => [e.label.toLowerCase(), e.index]));
+      for (const n of rawNodes) {
+        let indices = [];
+        if (Array.isArray(n.eraOrders) && n.eraOrders.length) {
+          indices = n.eraOrders.map((o) => orderToIdx.get(o)).filter((x) => x !== undefined);
+        } else if (Array.isArray(n.eraSpan) && n.eraSpan.length === 2) {
+          const [s0, s1] = n.eraSpan;
+          indices = eras.filter((e) => e.order >= s0 && e.order <= s1).map((e) => e.index);
+        } else if (typeof n.eraOrder === "number" && orderToIdx.has(n.eraOrder)) {
+          indices = [orderToIdx.get(n.eraOrder)];
+        } else if (n.era) {
+          const low = String(n.era).toLowerCase();
+          if (lblToIdx.has(low)) indices = [lblToIdx.get(low)];
+          else if (idToIdx.has(slugify(low))) indices = [idToIdx.get(slugify(low))];
+        }
+        if (indices.length) nodeEraMap.set(n.id, [...new Set(indices)].sort((a, b) => a - b));
+      }
+    } else {
+      const byEraStr = new Map();
+      for (const n of rawNodes) {
+        if (!n.era) continue;
+        if (!byEraStr.has(n.era)) byEraStr.set(n.era, []);
+        byEraStr.get(n.era).push(n.at[1]);
+      }
+      if (byEraStr.size > 0) {
+        const ranked = [...byEraStr.entries()]
+          .map(([label, ys]) => {
+            ys.sort((a, b) => a - b);
+            const med = ys[Math.floor(ys.length / 2)];
+            const mean = ys.reduce((s, v) => s + v, 0) / ys.length;
+            return { label, med, mean };
+          })
+          .sort((a, b) => a.med - b.med || a.mean - b.mean);
+        eras = ranked.map((r, idx) => ({
+          index: idx,
+          id: slugify(r.label),
+          label: r.label,
+          shortLabel: shortenEraLabel(r.label),
+          order: idx,
+          dates: "",
+          note: "",
+          _medY: r.med,
+        }));
+        const lblToIdx = new Map(eras.map((e) => [e.label, e.index]));
+        for (const n of rawNodes) {
+          if (n.era && lblToIdx.has(n.era)) nodeEraMap.set(n.id, [lblToIdx.get(n.era)]);
+        }
+      } else {
+        // Zero node.era strings (e.g. dark-genealogy): extract chronological year buckets from node.dates + Origin World
+        const yearMatches = [];
+        for (const n of rawNodes) {
+          const ms = String(n.dates || "").match(/\b(18\d\d|19\d\d|20\d\d)\b/g);
+          if (ms) yearMatches.push(...ms.map(Number));
+        }
+        if (yearMatches.length >= 4) {
+          const hasOrigin = rawBands.some((b) => b.id === "worldO" || b.id === "survivors");
+          const buckets = [
+            { id: "1888-1921", label: "1888–1921 · Sic Mundus", shortLabel: "1888–1921", min: 0, max: 1930 },
+            { id: "1953-1954", label: "1953–1954", shortLabel: "1953–54", min: 1931, max: 1965 },
+            { id: "1986-1987", label: "1986–1987", shortLabel: "1986–87", min: 1966, max: 2000 },
+            { id: "2019-2020", label: "2019–2020", shortLabel: "2019–20", min: 2001, max: 2035 },
+            { id: "2052-2053", label: "2052–2053", shortLabel: "2052–53", min: 2036, max: 9999 },
+          ];
+          if (hasOrigin) {
+            buckets.push({ id: "origin-world", label: "Origin World · Restored", shortLabel: "Origin World", origin: true });
+          }
+          eras = buckets.map((b, idx) => ({
+            index: idx,
+            id: b.id,
+            label: b.label,
+            shortLabel: b.shortLabel,
+            order: idx,
+            dates: b.shortLabel,
+            note: "",
+          }));
+          const originIdx = hasOrigin ? eras.length - 1 : -1;
+          for (const n of rawNodes) {
+            const bid = hostBandById.get(n.id);
+            const dStr = String(n.dates || "");
+            const idxs = new Set();
+            if (hasOrigin && (bid === "worldO" || bid === "survivors" || /final dinner/i.test(dStr))) {
+              idxs.add(originIdx);
+            }
+            const yrs = (dStr.match(/\b(18\d\d|19\d\d|20\d\d)\b/g) || []).map(Number);
+            for (const y of yrs) {
+              for (let bi = 0; bi < buckets.length; bi++) {
+                const bk = buckets[bi];
+                if (bk.origin) continue;
+                if (y >= bk.min && y <= bk.max) {
+                  // Pure 1971 Origin World figures stay in Origin World unless they also touch 1986+
+                  if (bid === "worldO" && y === 1971 && yrs.length === 1) continue;
+                  idxs.add(bi);
+                }
+              }
+            }
+            if (!idxs.size) {
+              if (/sic mundus/i.test(dStr)) idxs.add(0);
+              else if (/plant founder|sheep farmer|watchmaker/i.test(dStr)) idxs.add(1);
+              else if (/stranger|adam|eva|erit lux|three ages/i.test(dStr)) idxs.add(3);
+            }
+            if (idxs.size) nodeEraMap.set(n.id, [...idxs].sort((a, b) => a - b));
+          }
+        } else {
+          // Generic Y-quantile fallback for any custom genealogy lacking both era and year dates
+          const ys = rawNodes.map((n) => n.at[1]).sort((a, b) => a - b);
+          const nBuckets = Math.min(4, Math.max(1, Math.ceil(rawNodes.length / 8)));
+          const roman = ["I", "II", "III", "IV"];
+          eras = Array.from({ length: nBuckets }, (_, idx) => ({
+            index: idx,
+            id: `cohort-${idx + 1}`,
+            label: `Generation ${roman[idx] || idx + 1}`,
+            shortLabel: `Gen ${roman[idx] || idx + 1}`,
+            order: idx,
+            dates: "",
+            note: "",
+          }));
+          const minY = ys[0] ?? 0, maxY = ys[ys.length - 1] ?? 100;
+          const span = Math.max(1, maxY - minY);
+          for (const n of rawNodes) {
+            const idx = clamp(Math.floor(((n.at[1] - minY) / span) * nBuckets), 0, nBuckets - 1);
+            nodeEraMap.set(n.id, [idx]);
+          }
+        }
+      }
+    }
+
+    // Infer missing node era memberships from connected parents/children/partners or nearest Y-median
+    if (eras.length && nodeEraMap.size < rawNodes.length) {
+      const parentOf = new Map(), childOf = new Map(), partnerOf = new Map();
+      const addRel = (m, k, v) => {
+        if (!m.has(k)) m.set(k, []);
+        m.get(k).push(v);
+      };
+      for (const u of rawUnions) {
+        for (const p of u.partners || []) {
+          for (const q of u.partners || []) if (p !== q) addRel(partnerOf, p, q);
+          for (const c of u.children || []) {
+            addRel(childOf, p, c);
+            addRel(parentOf, c, p);
+          }
+        }
+      }
+      for (const e of rawEdges) {
+        if (VERTICAL_EDGE_KINDS.has(e.kind)) {
+          addRel(childOf, e.from, e.to);
+          addRel(parentOf, e.to, e.from);
+        } else {
+          addRel(partnerOf, e.from, e.to);
+          addRel(partnerOf, e.to, e.from);
+        }
+      }
+      for (let pass = 0; pass < 3; pass++) {
+        for (const n of rawNodes) {
+          if (nodeEraMap.has(n.id)) continue;
+          const cands = [];
+          for (const pid of parentOf.get(n.id) || []) {
+            const pe = nodeEraMap.get(pid);
+            if (pe) cands.push(clamp(pe[pe.length - 1] + 1, 0, eras.length - 1));
+          }
+          for (const cid of childOf.get(n.id) || []) {
+            const ce = nodeEraMap.get(cid);
+            if (ce) cands.push(clamp(ce[0] - 1, 0, eras.length - 1));
+          }
+          for (const pr of partnerOf.get(n.id) || []) {
+            const pe = nodeEraMap.get(pr);
+            if (pe) cands.push(pe[0]);
+          }
+          if (cands.length) {
+            cands.sort((a, b) => a - b);
+            nodeEraMap.set(n.id, [cands[Math.floor(cands.length / 2)]]);
+          }
+        }
+      }
+      // Final fallback by nearest Y-median
+      const eraYs = eras.map((e, idx) => {
+        const ys = rawNodes.filter((n) => nodeEraMap.get(n.id)?.includes(idx)).map((n) => n.at[1]);
+        ys.sort((a, b) => a - b);
+        return ys.length ? ys[Math.floor(ys.length / 2)] : e._medY ?? (idx / Math.max(1, eras.length - 1)) * 800 + 80;
+      });
+      for (const n of rawNodes) {
+        if (nodeEraMap.has(n.id)) continue;
+        let bestIdx = 0, bestDist = Infinity;
+        for (let i = 0; i < eraYs.length; i++) {
+          const d = Math.abs(n.at[1] - eraYs[i]);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        nodeEraMap.set(n.id, [bestIdx]);
+      }
+    }
+
+    // Count active nodes per era (prune empty fallback buckets only when not explicitly authored)
+    let eraCounts = new Array(eras.length).fill(0);
+    for (const idxs of nodeEraMap.values()) {
+      for (const i of idxs) if (i >= 0 && i < eraCounts.length) eraCounts[i]++;
+    }
+    if (!authoredEras && eras.length > 1 && eraCounts.some((c) => c === 0)) {
+      const keep = eras.filter((_, i) => eraCounts[i] > 0);
+      if (keep.length) {
+        const remap = new Map(keep.map((e, newIdx) => [e.index, newIdx]));
+        eras = keep.map((e, newIdx) => ({ ...e, index: newIdx, order: newIdx }));
+        for (const [nid, idxs] of nodeEraMap.entries()) {
+          const mapped = idxs.map((i) => remap.get(i)).filter((x) => x !== undefined);
+          nodeEraMap.set(nid, mapped.length ? mapped : [0]);
+        }
+        eraCounts = new Array(eras.length).fill(0);
+        for (const idxs of nodeEraMap.values()) {
+          for (const i of idxs) if (i >= 0 && i < eraCounts.length) eraCounts[i]++;
+        }
+      }
+    }
+
+    const hasForms = rawNodes.some((n) => Array.isArray(n.forms) && n.forms.length > 0);
+    const hasErased = rawNodes.some((n) => n.status === "erased");
+
+    return {
+      eras,
+      nodeEraMap,
+      eraCounts,
+      lenses,
+      lensCounts,
+      bandNodeCounts,
+      topHubs,
+      hasForms,
+      hasErased,
+      hostBandById,
+    };
+  }
+
+  function pickDefaultFocusId(geo, meta) {
+    const m = meta || resolveDynamicMeta(geo);
+    return m.topHubs[0]?.id || geo?.nodes?.[0]?.id || null;
+  }
+
+  function describeControls(geo) {
+    const meta = resolveDynamicMeta(geo);
+    const bands = geo?.bands || [];
+    const modes = [
+      { id: "atlas", label: "Full Plate" },
+      { id: "panel", label: "Panel" },
+      { id: "cone", label: "Lineage Cone" },
+      { id: "era", label: "Era Scrubber" },
+    ];
+    const panels = bands.map((b) => ({
+      id: b.id,
+      label: b.label,
+      kind: b.kind || "house",
+      count: meta.bandNodeCounts.get(b.id) || 0,
+    }));
+    const eras = meta.eras.map((e) => ({
+      index: e.index,
+      id: e.id,
+      label: e.label,
+      shortLabel: e.shortLabel,
+      order: e.order,
+      dates: e.dates || "",
+      note: e.note || "",
+      count: meta.eraCounts[e.index] || 0,
+    }));
+
+    let presets = [];
+    if (Array.isArray(geo?.dynamic?.presets) && geo.dynamic.presets.length) {
+      presets = geo.dynamic.presets.map((p) => {
+        let eraIndex = p.eraIndex;
+        if (eraIndex === undefined && typeof p.era === "string") {
+          const found = meta.eras.find((e) => e.id === p.era);
+          if (found) eraIndex = found.index;
+        }
+        return {
+          ...p,
+          mode: VALID_MODES.has(p.mode) ? p.mode : "atlas",
+          edgeLens: VALID_LENSES.has(p.edgeLens) ? p.edgeLens : "all",
+          eraIndex: eraIndex !== undefined ? eraIndex : null,
+          showForms: !!p.showForms,
+          dissolveErased: !!p.dissolveErased,
+        };
+      });
+    } else {
+      // Deterministic zero-config presets across all 18 genealogies
+      const hub = meta.topHubs[0];
+      if (hub) {
+        presets.push({
+          id: `cone-${hub.id}`,
+          label: `${hub.name} Lineage Cone`,
+          note: `Traces ${hub.name} ancestors and descendants.`,
+          mode: "cone",
+          focusId: hub.id,
+          direction: "both",
+          depth: 2,
+          edgeLens: "all",
+          showForms: meta.hasForms,
+        });
+      }
+      for (const b of bands.slice(0, 2)) {
+        presets.push({
+          id: `panel-${b.id}`,
+          label: shortenBandLabel(b.label, 190, 9),
+          note: `Expands ${b.label} across the full plate.`,
+          mode: "panel",
+          panelId: b.id,
+          edgeLens: "all",
+          showForms: false,
+        });
+      }
+      if (eras.length >= 2) {
+        const midIdx = Math.min(eras.length - 1, Math.max(1, Math.floor(eras.length / 2)));
+        presets.push({
+          id: `era-${eras[midIdx].id}`,
+          label: `${eras[midIdx].label} Cohort`,
+          note: `Highlights figures active during ${eras[midIdx].label}.`,
+          mode: "era",
+          eraIndex: midIdx,
+          eraMode: "cumulative",
+          edgeLens: "all",
+          showForms: meta.hasForms,
+        });
+      }
+      if (meta.hasErased) {
+        presets.push({
+          id: "dissolve-erased",
+          label: "Origin Survivors (Dissolve Erased)",
+          note: "Dims erased paradox figures to isolate Origin survivors.",
+          mode: "atlas",
+          edgeLens: "all",
+          showForms: false,
+          dissolveErased: true,
+        });
+      } else if (meta.lenses.some((l) => l.id === "ontological")) {
+        presets.push({
+          id: "lens-ontological",
+          label: "Ontological & Paradox Ties",
+          note: "Isolates identities, fusions, clones, and cosmic links.",
+          mode: "atlas",
+          edgeLens: "ontological",
+          showForms: meta.hasForms,
+        });
+      }
+    }
+
+    return {
+      modes,
+      panels,
+      eras,
+      lenses: meta.lenses,
+      presets,
+      hasForms: meta.hasForms,
+      hasErased: meta.hasErased,
+      defaultFocusId: pickDefaultFocusId(geo, meta),
+    };
+  }
+
+  function normalizeDynamicView(geo, raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    const mode = VALID_MODES.has(src.mode) ? src.mode : "atlas";
+    const edgeLens = VALID_LENSES.has(src.edgeLens) ? src.edgeLens : "all";
+    const direction = VALID_DIRS.has(src.direction) ? src.direction : "both";
+    const rawDepth = src.depth !== undefined && src.depth !== null && Number.isFinite(Number(src.depth))
+      ? Math.round(Number(src.depth))
+      : 2;
+    const depth = clamp(rawDepth, 1, 4);
+    const includeSiblings = src.includeSiblings !== false;
+    const rawEraMode = src.eraMode || src.eraScope || "cumulative";
+    const eraMode = VALID_ERA_MODES.has(rawEraMode) ? rawEraMode : "cumulative";
+    const showForms = !!src.showForms;
+    const dissolveErased = !!src.dissolveErased;
+    const presetId = typeof src.presetId === "string" && src.presetId ? src.presetId : null;
+
+    const bands = geo?.bands || [];
+    const nodes = geo?.nodes || [];
+
+    let panelId = typeof src.panelId === "string" && src.panelId ? src.panelId : null;
+    if (mode === "panel") {
+      if (!panelId || (bands.length && !bands.some((b) => b.id === panelId))) {
+        panelId = bands[0]?.id || null;
+      }
+    } else if (panelId && bands.length && !bands.some((b) => b.id === panelId)) {
+      panelId = null;
+    }
+
+    let focusId = typeof src.focusId === "string" && src.focusId ? src.focusId : null;
+    if (mode === "cone") {
+      if (!focusId || (nodes.length && !nodes.some((n) => n.id === focusId))) {
+        focusId = geo ? pickDefaultFocusId(geo) : nodes[0]?.id || null;
+      }
+    } else if (focusId && nodes.length && !nodes.some((n) => n.id === focusId)) {
+      focusId = null;
+    }
+
+    let eraIndex =
+      src.eraIndex !== undefined && src.eraIndex !== null && Number.isFinite(Number(src.eraIndex))
+        ? Math.max(0, Math.round(Number(src.eraIndex)))
+        : null;
+    if (mode === "era") {
+      const meta = geo ? resolveDynamicMeta(geo) : null;
+      const maxIdx = meta && meta.eras.length ? meta.eras.length - 1 : 0;
+      if (eraIndex === null && typeof src.era === "string" && meta) {
+        const match = meta.eras.find((e) => e.id === src.era);
+        eraIndex = match ? match.index : 0;
+      }
+      eraIndex = eraIndex === null ? 0 : clamp(eraIndex, 0, maxIdx);
+    }
+
+    return {
+      mode,
+      panelId,
+      focusId,
+      direction,
+      depth,
+      includeSiblings,
+      edgeLens,
+      eraIndex,
+      eraMode,
+      eraScope: eraMode,
+      showForms,
+      dissolveErased,
+      presetId,
+    };
+  }
+
+  function isCanonicalAtlas(dv) {
+    if (!dv) return true;
+    const mode = dv.mode || "atlas";
+    const lens = dv.edgeLens || "all";
+    return mode === "atlas" && lens === "all" && !dv.showForms && !dv.dissolveErased;
+  }
+
+  function dynamicViewKey(geoOrDv, maybeDv) {
+    let geo = null;
+    let raw = null;
+    if (arguments.length === 1 && geoOrDv && typeof geoOrDv === "object" && !Array.isArray(geoOrDv.nodes)) {
+      raw = geoOrDv;
+    } else {
+      geo = geoOrDv;
+      raw = maybeDv;
+    }
+    if (!raw || typeof raw !== "object") return "";
+    const dv = normalizeDynamicView(geo, raw);
+    if (isCanonicalAtlas(dv)) return "";
+    const parts = [dv.mode, dv.edgeLens, dv.showForms ? "F1" : "F0", dv.dissolveErased ? "D1" : "D0"];
+    if (dv.mode === "panel") parts.push(dv.panelId || "");
+    else if (dv.mode === "cone") parts.push(dv.focusId || "", dv.direction, dv.depth, dv.includeSiblings ? "S1" : "S0");
+    else if (dv.mode === "era") parts.push(dv.eraIndex ?? 0, dv.eraMode, dv.panelId || "");
+    return parts.join(":");
+  }
+
+  // ── Helper: Rebuild adjById & Capsules for Any Prepared Subgraph ──
+  function rebuildAdjacency(nodes, unions, edges, capsules) {
+    const adjById = new Map(
+      nodes.map((n) => [
+        n.id,
+        { edges: [], unions: [], capsulePeers: [], partners: new Set(), parents: new Set(), children: new Set() },
+      ]),
+    );
+    for (const cap of capsules) {
+      for (const m of cap.members) {
+        const adj = adjById.get(m.id);
+        if (adj) adj.capsulePeers = cap.members.filter((o) => o.id !== m.id);
+      }
+    }
+    for (const item of unions) {
+      for (const pn of item.partnerNodes) {
+        const a = adjById.get(pn.id);
+        if (!a) continue;
+        a.unions.push(item);
+        for (const other of item.partnerNodes) if (other.id !== pn.id) a.partners.add(other.id);
+        for (const cn of item.childNodes) a.children.add(cn.id);
+      }
+      for (const cn of item.childNodes) {
+        const a = adjById.get(cn.id);
+        if (!a) continue;
+        a.unions.push(item);
+        for (const pn of item.partnerNodes) a.parents.add(pn.id);
+      }
+    }
+    for (const item of edges) {
+      adjById.get(item.fromNode.id)?.edges.push(item);
+      if (item.toNode.id !== item.fromNode.id) adjById.get(item.toNode.id)?.edges.push(item);
+    }
+    return adjById;
+  }
+
+  function buildCapsules(nodes) {
+    const capsuleMap = new Map();
+    for (const n of nodes) {
+      if (!n.capsule || n._hidden) continue;
+      if (!capsuleMap.has(n.capsule)) capsuleMap.set(n.capsule, []);
+      capsuleMap.get(n.capsule).push(n);
+    }
+    const capsules = [];
+    for (const [id, members] of capsuleMap) {
+      if (members.length < 2) continue;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const m of members) {
+        minX = Math.min(minX, m._rect.x);
+        minY = Math.min(minY, m._rect.y);
+        maxX = Math.max(maxX, m._rect.x + m._rect.w);
+        maxY = Math.max(maxY, m._rect.y + m._rect.h);
+      }
+      capsules.push({
+        id,
+        members,
+        x: round(minX - 6),
+        y: round(minY - 6),
+        w: round(maxX - minX + 12),
+        h: round(maxY - minY + 12),
+      });
+    }
+    return capsules;
+  }
+
+  // ── Canonical Full-Plate Pipeline (100% Byte-Identical Backwards Compatibility!) ──
+  function prepareCanonicalAtlas(geo) {
     const houses = geo.houses || [];
     const houseById = new Map(houses.map((h) => [h.id, h]));
     const bands = geo.bands || [];
@@ -555,41 +1963,7 @@ const AtlasGenealogy = ((base) => {
 
     const nodeById = new Map(nodes.map((n) => [n.id, n]));
     const diagramStops = new Set(nodes.map((n) => n.name));
-    const adjById = new Map(
-      nodes.map((n) => [
-        n.id,
-        { edges: [], unions: [], capsulePeers: [], partners: new Set(), parents: new Set(), children: new Set() },
-      ]),
-    );
-
-    // Group horizontal identity capsules
-    const capsuleMap = new Map();
-    for (const n of nodes) {
-      if (!n.capsule) continue;
-      if (!capsuleMap.has(n.capsule)) capsuleMap.set(n.capsule, []);
-      capsuleMap.get(n.capsule).push(n);
-    }
-    const capsules = [];
-    for (const [id, members] of capsuleMap) {
-      if (members.length < 2) continue;
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      for (const m of members) {
-        minX = Math.min(minX, m._rect.x);
-        minY = Math.min(minY, m._rect.y);
-        maxX = Math.max(maxX, m._rect.x + m._rect.w);
-        maxY = Math.max(maxY, m._rect.y + m._rect.h);
-        const adj = adjById.get(m.id);
-        if (adj) adj.capsulePeers = members.filter((o) => o.id !== m.id);
-      }
-      capsules.push({
-        id,
-        members,
-        x: round(minX - 6),
-        y: round(minY - 6),
-        w: round(maxX - minX + 12),
-        h: round(maxY - minY + 12),
-      });
-    }
+    const capsules = buildCapsules(nodes);
 
     const unions = (geo.unions || []).map((u, idx) => {
       const partnerNodes = u.partners.map((pid) => nodeById.get(pid)).filter(Boolean);
@@ -626,21 +2000,7 @@ const AtlasGenealogy = ((base) => {
           });
         }
       }
-      const item = { ...u, _idx: idx, partnerNodes, childNodes, partnerSegs, childDropD, childSegs };
-      for (const pn of partnerNodes) {
-        const a = adjById.get(pn.id);
-        if (!a) continue;
-        a.unions.push(item);
-        for (const other of partnerNodes) if (other.id !== pn.id) a.partners.add(other.id);
-        for (const cn of childNodes) a.children.add(cn.id);
-      }
-      for (const cn of childNodes) {
-        const a = adjById.get(cn.id);
-        if (!a) continue;
-        a.unions.push(item);
-        for (const pn of partnerNodes) a.parents.add(pn.id);
-      }
-      return item;
+      return { ...u, _idx: idx, partnerNodes, childNodes, partnerSegs, childDropD, childSegs };
     });
 
     const edges = (geo.edges || [])
@@ -650,14 +2010,12 @@ const AtlasGenealogy = ((base) => {
         if (!fromNode || !toNode) return null;
         const geom = computeEdgePath(fromNode, toNode, e);
         const overlay = isOverlayEdge(e);
-        const item = { ...e, _idx: idx, _overlay: overlay, fromNode, toNode, ...geom };
-        adjById.get(fromNode.id)?.edges.push(item);
-        if (toNode.id !== fromNode.id) adjById.get(toNode.id)?.edges.push(item);
-        return item;
+        return { ...e, _idx: idx, _overlay: overlay, fromNode, toNode, ...geom };
       })
       .filter(Boolean);
 
-    // ── Obstacle-Aware Corridor Routing, Panel-Header Clearance, Card Padding & 6px Parallel Lane Separation ──
+    const adjById = rebuildAdjacency(nodes, unions, edges, capsules);
+
     const headerRects = bands.map((b) => ({
       id: b.id,
       x: b.left + 2,
@@ -671,328 +2029,13 @@ const AtlasGenealogy = ((base) => {
       ? { x: geo.cartouche[0] - 250, y: geo.cartouche[1] - 24, w: 500, h: 48 }
       : null;
 
-    const evalEdgePenalty = (pts, ignoreIds) => {
-      const strictHits = polyHitsCards(pts, nodes, ignoreIds, 1.5);
-      const grazeHits = polyHitsCards(pts, nodes, ignoreIds, 6.5);
-      const hdrHits = polyHitsHeaders(pts, headerRects);
-      const unionHits = polyHitsUnions(pts, unions, 11.5);
-      const cartHit = polyHitsRect(pts, cartoucheBox, 2) ? 1 : 0;
-      let oob = 0;
-      for (const p of pts) {
-        if (p[0] < 16 || p[0] > 1384 || p[1] < 18 || p[1] > 922) {
-          oob++;
-          break;
-        }
-      }
-      return strictHits * 5000 + hdrHits * 140 + unionHits * 90 + grazeHits * 55 + cartHit * 110 + oob * 240;
-    };
-
-    // Pass A: Nudge orthogonal edge corridors out of card piercings, panel headers, union medallions & card grazes (2 sweeps)
-    for (let sweep = 0; sweep < 2; sweep++) {
-      for (const e of edges) {
-        if (!e._viaPts || e._viaPts.length < 2) continue;
-        const ignore = new Set([e.from, e.to]);
-        let curPen = evalEdgePenalty(e.pts, ignore);
-        if (curPen === 0) continue;
-
-        const via = e._viaPts.map((p) => [p[0], p[1]]);
-        for (let si = 0; si < via.length - 1; si++) {
-          const a = via[si], b = via[si + 1];
-          const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 4;
-          const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 4;
-          if (isH) {
-            const origY = a[1];
-            const hitHdr = headerRects.find((hr) =>
-              segHitsBox(a[0], origY, b[0], origY, hr.x, hr.y, hr.w, hr.h, 1),
-            );
-            const candYs = [];
-            if (hitHdr) {
-              candYs.push(
-                hitHdr.bandTop - 9,
-                hitHdr.bandTop - 15,
-                hitHdr.bandTop - 21,
-                hitHdr.bandTop - 6,
-                hitHdr.bandTop + 28,
-              );
-            }
-            for (const dy of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34, 42, -42]) {
-              candYs.push(round(origY + dy));
-            }
-            let bestY = origY, bestPen = curPen, bestGeom = null;
-            for (const cy of candYs) {
-              if (cy < 20 || cy > 918) continue;
-              const trial = via.map((p) => [p[0], p[1]]);
-              trial[si][1] = cy;
-              trial[si + 1][1] = cy;
-              const g = buildFromVia(e.fromNode, e.toNode, trial);
-              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(cy - origY) * 0.08;
-              if (pen < bestPen - 1) {
-                bestPen = pen;
-                bestY = cy;
-                bestGeom = g;
-                if (pen < 4) break;
-              }
-            }
-            if (bestGeom) {
-              via[si][1] = bestY;
-              via[si + 1][1] = bestY;
-              Object.assign(e, bestGeom);
-              curPen = evalEdgePenalty(e.pts, ignore);
-            }
-          } else if (isV) {
-            const origX = a[0];
-            let bestX = origX, bestPen = curPen, bestGeom = null;
-            for (const dx of [-6, 6, -10, 10, -15, 15, -20, 20, -26, 26, -34, 34]) {
-              const cx = round(origX + dx);
-              if (cx < 18 || cx > 1382) continue;
-              const trial = via.map((p) => [p[0], p[1]]);
-              trial[si][0] = cx;
-              trial[si + 1][0] = cx;
-              const g = buildFromVia(e.fromNode, e.toNode, trial);
-              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.08;
-              if (pen < bestPen - 1) {
-                bestPen = pen;
-                bestX = cx;
-                bestGeom = g;
-                if (pen < 4) break;
-              }
-            }
-            if (bestGeom) {
-              via[si][0] = bestX;
-              via[si + 1][0] = bestX;
-              Object.assign(e, bestGeom);
-              curPen = evalEdgePenalty(e.pts, ignore);
-            }
-          }
-        }
-        // Also check terminal vertical drops (fromNode -> via[0] or via[last] -> toNode) if they still pierce a card
-        if (polyHitsCards(e.pts, nodes, ignore, 1.5) > 0) {
-          for (const endIdx of [0, via.length - 1]) {
-            const origX = via[endIdx][0];
-            let bestX = origX, bestPen = curPen, bestGeom = null;
-            for (const dx of [6, -6, 12, -12, 18, -18, 26, -26]) {
-              const cx = round(origX + dx);
-              if (cx < 18 || cx > 1382) continue;
-              const trial = via.map((p) => [p[0], p[1]]);
-              trial[endIdx][0] = cx;
-              const g = buildFromVia(e.fromNode, e.toNode, trial);
-              const pen = evalEdgePenalty(g.pts, ignore) + Math.abs(dx) * 0.1;
-              if (pen < bestPen - 1) {
-                bestPen = pen;
-                bestX = cx;
-                bestGeom = g;
-                if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0) break;
-              }
-            }
-            if (bestGeom) {
-              via[endIdx][0] = bestX;
-              Object.assign(e, bestGeom);
-              curPen = evalEdgePenalty(e.pts, ignore);
-            }
-          }
-        }
-        e._viaPts = via;
-      }
-    }
-
-    // Pass B: Separate parallel orthogonal corridor segments by 6px so multi-way bundles never stack!
-    const LANE_SEP = 6;
-    const hOccupied = [];
-    const vOccupied = [];
-    for (const u of unions) {
-      if (u.childSegs.length) {
-        const by = u.childSegs[0].pts[1][1];
-        const xs = u.childSegs.map((cs) => cs.pts[2][0]);
-        hOccupied.push({ y: by, x0: Math.min(u.at[0], ...xs), x1: Math.max(u.at[0], ...xs), owner: "u" + u._idx });
-      }
-    }
-    for (const e of edges) {
-      if (!e._viaPts || e._viaPts.length < 2) continue;
-      const ignore = new Set([e.from, e.to]);
-      const via = e._viaPts;
-      let changed = false;
-      for (let si = 0; si < via.length - 1; si++) {
-        const a = via[si], b = via[si + 1];
-        const isH = Math.abs(a[1] - b[1]) <= 1.5 && Math.abs(b[0] - a[0]) > 10;
-        const isV = Math.abs(a[0] - b[0]) <= 1.5 && Math.abs(b[1] - a[1]) > 10;
-        if (isH) {
-          const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
-          const origY = a[1];
-          const conflicts = (ty) =>
-            hOccupied.some(
-              (o) => Math.abs(o.y - ty) < LANE_SEP - 0.5 && Math.min(x1, o.x1) > Math.max(x0, o.x0) + 4,
-            );
-          if (conflicts(origY)) {
-            const basePen = evalEdgePenalty(e.pts, ignore);
-            for (const dy of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
-              const cy = round(origY + dy);
-              if (cy < 20 || cy > 918 || conflicts(cy)) continue;
-              const trial = via.map((p) => [p[0], p[1]]);
-              trial[si][1] = cy;
-              trial[si + 1][1] = cy;
-              const g = buildFromVia(e.fromNode, e.toNode, trial);
-              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
-                via[si][1] = cy;
-                via[si + 1][1] = cy;
-                Object.assign(e, g);
-                changed = true;
-                break;
-              }
-            }
-          }
-          hOccupied.push({ y: via[si][1], x0, x1, owner: "e" + e._idx });
-        } else if (isV) {
-          const y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
-          const origX = a[0];
-          const conflicts = (tx) =>
-            vOccupied.some(
-              (o) =>
-                o.from !== e.from &&
-                Math.abs(o.x - tx) < LANE_SEP - 0.5 &&
-                Math.min(y1, o.y1) > Math.max(y0, o.y0) + 4,
-            );
-          if (conflicts(origX)) {
-            const basePen = evalEdgePenalty(e.pts, ignore);
-            for (const dx of [-LANE_SEP, LANE_SEP, -LANE_SEP * 2, LANE_SEP * 2, -LANE_SEP * 3, LANE_SEP * 3]) {
-              const cx = round(origX + dx);
-              if (cx < 18 || cx > 1382 || conflicts(cx)) continue;
-              const trial = via.map((p) => [p[0], p[1]]);
-              trial[si][0] = cx;
-              trial[si + 1][0] = cx;
-              const g = buildFromVia(e.fromNode, e.toNode, trial);
-              if (polyHitsCards(g.pts, nodes, ignore, 1.5) === 0 && evalEdgePenalty(g.pts, ignore) <= basePen + 5) {
-                via[si][0] = cx;
-                via[si + 1][0] = cx;
-                Object.assign(e, g);
-                changed = true;
-                break;
-              }
-            }
-          }
-          vOccupied.push({ x: via[si][0], y0, y1, from: e.from, owner: "e" + e._idx });
-        }
-      }
-      if (changed) e._viaPts = via;
-    }
-
-    // Pass C: Heal any curved/straight edge that pierces a card or passes directly through a union medallion
-    for (const e of edges) {
-      if (e.from === e.to) continue;
-      const ignore = new Set([e.from, e.to]);
-      const strictHits = polyHitsCards(e.pts, nodes, ignore, 1.5);
-      const unionHits = !e._viaPts && !(e.via && e.via.length) && e.kind !== "identity" ? polyHitsUnions(e.pts, unions, 11) : 0;
-      if (strictHits === 0 && unionHits === 0) continue;
-
-      const r0 = e.fromNode._rect, r1 = e.toNode._rect;
-      const dx = r1.cx - r0.cx, dy = r1.cy - r0.cy;
-      const dist = Math.hypot(dx, dy) || 1;
-      const nx = -dy / dist, ny = dx / dist;
-      const curCurve = e.curve ?? 0;
-      const basePen = evalEdgePenalty(e.pts, ignore);
-      let bestPen = basePen;
-      let bestSpec = null;
-      const deltas = strictHits > 0
-        ? [10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 125, -125]
-        : [26, -26, 40, -40, 56, -56];
-      for (const delta of deltas) {
-        const bend = curCurve + delta;
-        const cp = [round((r0.cx + r1.cx) / 2 + nx * bend), round((r0.cy + r1.cy) / 2 + ny * bend)];
-        const p0 = anchorOnRect(r0, cp[0], cp[1]);
-        const p1 = anchorOnRect(r1, cp[0], cp[1]);
-        const sampled = sampleQuad(p0, cp, p1);
-        const pen = evalEdgePenalty(sampled, ignore) + Math.abs(delta) * 0.15;
-        if (pen < bestPen - 1) {
-          bestPen = pen;
-          bestSpec = { p0, cp, p1, sampled };
-          if (polyHitsCards(sampled, nodes, ignore, 1.5) === 0 && polyHitsUnions(sampled, unions, 11) === 0 && pen < 40) break;
-        }
-      }
-      if (bestSpec) {
-        const { p0, cp, p1, sampled } = bestSpec;
-        e.d = `M${p0[0]} ${p0[1]}Q${cp[0]} ${cp[1]} ${p1[0]} ${p1[1]}`;
-        e.pts = sampled;
-        e.mid = [
-          round(0.25 * p0[0] + 0.5 * cp[0] + 0.25 * p1[0]),
-          round(0.25 * p0[1] + 0.5 * cp[1] + 0.25 * p1[1]),
-        ];
-        e.end = p1;
-        e.angle = Math.atan2(p1[1] - cp[1], p1[0] - cp[0]);
-      }
-    }
-
-    // Pass D: Slide edge glyph medallions cleanly along each edge away from cards, unions & sibling medallions
-    const placedMedallions = unions.map((u) => [u.at[0], u.at[1]]);
-    for (const e of edges) {
-      const meta = EDGE_META[e.kind] || EDGE_META.parent;
-      const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
-      if (!glyph || !e.pts || e.pts.length < 2) continue;
-      // Compute cumulative arc length along e.pts
-      const cum = [0];
-      for (let i = 1; i < e.pts.length; i++) {
-        cum.push(cum[i - 1] + Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]));
-      }
-      const totalLen = cum[cum.length - 1];
-      if (totalLen < 24) {
-        placedMedallions.push([e.mid[0], e.mid[1]]);
-        continue;
-      }
-      const sampleAtFrac = (frac) => {
-        const target = frac * totalLen;
-        for (let i = 1; i < cum.length; i++) {
-          if (cum[i] >= target) {
-            const span = cum[i] - cum[i - 1] || 1;
-            const u = (target - cum[i - 1]) / span;
-            return [
-              round(e.pts[i - 1][0] + (e.pts[i][0] - e.pts[i - 1][0]) * u),
-              round(e.pts[i - 1][1] + (e.pts[i][1] - e.pts[i - 1][1]) * u),
-            ];
-          }
-        }
-        return e.mid;
-      };
-      const scoreMedallion = (pt, bias) => {
-        const [mx, my] = pt;
-        let cost = bias;
-        for (const n of nodes) {
-          const r = n._rect;
-          if (mx >= r.x - 10 && mx <= r.x + r.w + 10 && my >= r.y - 10 && my <= r.y + r.h + 10) cost += 500;
-        }
-        for (const hr of headerRects) {
-          if (mx >= hr.x - 6 && mx <= hr.x + hr.w + 6 && my >= hr.y - 6 && my <= hr.y + hr.h + 6) cost += 220;
-        }
-        for (const pm of placedMedallions) {
-          const d = Math.hypot(mx - pm[0], my - pm[1]);
-          if (d < 18) cost += 420 + (18 - d) * 15;
-        }
-        // Also avoid sitting directly atop any OTHER edge's stroke (prevents overlay strokes crossing through structural medallions!)
-        for (const oe of edges) {
-          if (oe === e || !oe.pts || oe.pts.length < 2) continue;
-          for (let k = 1; k < oe.pts.length; k++) {
-            if (distPtToSeg(mx, my, oe.pts[k - 1][0], oe.pts[k - 1][1], oe.pts[k][0], oe.pts[k][1]) < 9.5) {
-              cost += 180;
-              break;
-            }
-          }
-        }
-        return cost;
-      };
-      let bestPt = e.mid;
-      let bestScore = scoreMedallion(e.mid, 0);
-      if (bestScore > 0) {
-        const fracs = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.2, 0.8];
-        for (let fi = 0; fi < fracs.length; fi++) {
-          const cand = sampleAtFrac(fracs[fi]);
-          const sc = scoreMedallion(cand, Math.abs(fracs[fi] - 0.5) * 18);
-          if (sc < bestScore) {
-            bestScore = sc;
-            bestPt = cand;
-            if (sc < 12) break;
-          }
-        }
-      }
-      e.mid = bestPt;
-      placedMedallions.push([bestPt[0], bestPt[1]]);
-    }
+    runCorridorRouter(nodes, unions, edges, {
+      headerRects,
+      cartoucheBox,
+      bounds: [16, 18, 1384, 922],
+      laneSep: 6,
+      repairPiercings: false,
+    });
 
     const hasOverlays = edges.some((e) => e._overlay) || capsules.length > 0;
 
@@ -1017,6 +2060,11 @@ const AtlasGenealogy = ((base) => {
       annotations,
       diagramStops,
       adjById,
+      _dynamic: null,
+      axisRuler: null,
+      eraRail: null,
+      portals: [],
+      activeEras: null,
       roadGeoms: [],
       laneGeoms: [],
       lineGeoms: [],
@@ -1025,6 +2073,2108 @@ const AtlasGenealogy = ((base) => {
     };
   }
 
+  // ── Lens Filtering & Dissolve-Erased Post-Processors ──
+  function applyEdgeLens(geom, dv) {
+    if (!dv.edgeLens || dv.edgeLens === "all") return;
+    const lensSpec = EDGE_LENS_META[dv.edgeLens];
+    if (!lensSpec) return;
+
+    geom.edges = geom.edges.filter((e) => edgeMatchesLens(e, dv.edgeLens));
+    geom.unions = geom.unions.filter((u) => unionMatchesLens(u, dv.edgeLens));
+    if (!lensSpec.capsules) geom.capsules = [];
+    geom.adjById = rebuildAdjacency(geom.nodes, geom.unions, geom.edges, geom.capsules);
+
+    const activeIds = new Set();
+    for (const e of geom.edges) {
+      activeIds.add(e.from);
+      activeIds.add(e.to);
+    }
+    for (const u of geom.unions) {
+      for (const pn of u.partnerNodes) activeIds.add(pn.id);
+      for (const cn of u.childNodes) activeIds.add(cn.id);
+    }
+    for (const cap of geom.capsules) {
+      for (const m of cap.members) activeIds.add(m.id);
+    }
+    const dimAlpha = dv.edgeLens === "ontological" ? 0.22 : 0.24;
+    for (const n of geom.nodes) {
+      if (!activeIds.has(n.id) && !n._isFocus) {
+        n._opacity = Math.min(n._opacity ?? 1, dimAlpha);
+        n._lensDimmed = true;
+      }
+    }
+    geom.hasOverlays = geom.edges.some((e) => e._overlay) || geom.capsules.length > 0;
+  }
+
+  function applyDissolveErased(geom) {
+    const erasedIds = new Set(geom.nodes.filter((n) => n.status === "erased").map((n) => n.id));
+    if (!erasedIds.size) return;
+    for (const n of geom.nodes) {
+      if (erasedIds.has(n.id)) {
+        n._dissolved = true;
+        n._opacity = Math.min(n._opacity ?? 1, 0.12);
+      }
+    }
+    for (const e of geom.edges) {
+      if (erasedIds.has(e.from) || erasedIds.has(e.to)) {
+        e._dissolved = true;
+        e._opacity = Math.min(e._opacity ?? 1, 0.08);
+      }
+    }
+    for (const u of geom.unions) {
+      const pErased = u.partnerNodes.some((pn) => erasedIds.has(pn.id));
+      const allCErased = u.childNodes.length > 0 && u.childNodes.every((cn) => erasedIds.has(cn.id));
+      if (pErased || allCErased) {
+        u._dissolved = true;
+        u._opacity = Math.min(u._opacity ?? 1, 0.08);
+      }
+    }
+    geom.capsules = geom.capsules.filter((cap) => !cap.members.every((m) => erasedIds.has(m.id)));
+  }
+
+  // ── Helper: Safe Union Geometry Builder for Dynamic Layouts (panel & cone) ──
+  function buildDynamicUnion(u, idx, nodeById, allNodes, usedBusYs, laneSep = 7, opts = {}) {
+    const partnerNodes = u.partners.map((pid) => nodeById.get(pid)).filter(Boolean);
+    const childNodes = (u.children || []).map((cid) => nodeById.get(cid)).filter(Boolean);
+    if (!partnerNodes.length) return null;
+
+    const rel = new Set([...partnerNodes.map((p) => p.id), ...childNodes.map((c) => c.id)]);
+    const minXBound = opts.minX ?? 24;
+    const maxXBound = opts.maxX ?? 1376;
+    const minYBound = opts.minY ?? 76;
+    const maxYBound = opts.maxY ?? 904;
+
+    const gutterXs = [];
+    for (const n of allNodes) {
+      if (n._hidden) continue;
+      gutterXs.push(round(n._rect.x - 11), round(n._rect.x + n._rect.w + 11));
+    }
+    const uniqueGutters = [...new Set([minXBound + 6, maxXBound - 6, ...gutterXs])]
+      .filter((x) => x > minXBound && x < maxXBound)
+      .sort((a, b) => a - b);
+
+    const ptHitsAnyCard = (tx, ty, pad = 9) =>
+      allNodes.some((n) => !n._hidden && tx >= n._rect.x - pad && tx <= n._rect.x + n._rect.w + pad && ty >= n._rect.y - pad && ty <= n._rect.y + n._rect.h + pad);
+
+    const buildPartnerSegsFor = (tx, ty) =>
+      partnerNodes.map((pn) => {
+        const p0 = anchorOnRect(pn._rect, tx, ty);
+        const directPts = [p0, [tx, ty]];
+        if (polyHitsCards(directPts, allNodes, rel, 1.5) === 0) {
+          return { node: pn, pts: directPts, d: `M${p0[0]} ${p0[1]}L${round(tx)} ${round(ty)}` };
+        }
+        // Orthogonal L-route clear of intermediate cards (e.g. drop out of partner vertically to ty, then horizontal to tx)
+        const r = pn._rect;
+        const pVert = ty >= r.cy ? [r.cx, round(r.y + r.h + 1.5)] : [r.cx, round(r.y - 1.5)];
+        const lPts = [pVert, [r.cx, ty], [tx, ty]];
+        if (polyHitsCards(lPts, allNodes, rel, 1.5) === 0) {
+          const g = buildRoundedPolyline(lPts, 6);
+          return { node: pn, pts: g.pts, d: g.d };
+        }
+        // Try stepping out slightly above/below partner row first
+        const midYs = [round(r.y + r.h + 11), round(r.y - 11), round(r.y + r.h + 18), round(r.y - 18)];
+        for (const my of midYs) {
+          if (my < minYBound - 6 || my > maxYBound + 6) continue;
+          const stepPts = [anchorOnRect(r, r.cx, my), [r.cx, my], [tx, my], [tx, ty]];
+          if (polyHitsCards(stepPts, allNodes, rel, 1.5) === 0) {
+            const g = buildRoundedPolyline(stepPts, 6);
+            return { node: pn, pts: g.pts, d: g.d };
+          }
+        }
+        // Try clear vertical gutter detour for cross-layer partner unions (e.g. time-traveling couples in Dark!)
+        let bestGutterPts = null;
+        let bestGutterLen = Infinity;
+        for (const my of midYs) {
+          if (my < minYBound - 6 || my > maxYBound + 6) continue;
+          const pOut = anchorOnRect(r, r.cx, my);
+          for (const gx of uniqueGutters) {
+            const gPts = [pOut, [r.cx, my], [gx, my], [gx, ty], [tx, ty]];
+            if (polyHitsCards(gPts, allNodes, rel, 1.5) === 0) {
+              let len = 0;
+              for (let k = 1; k < gPts.length; k++) len += Math.hypot(gPts[k][0] - gPts[k - 1][0], gPts[k][1] - gPts[k - 1][1]);
+              if (len < bestGutterLen) {
+                bestGutterLen = len;
+                bestGutterPts = gPts;
+              }
+            }
+          }
+        }
+        if (bestGutterPts) {
+          const g = buildRoundedPolyline(bestGutterPts, 6);
+          return { node: pn, pts: g.pts, d: g.d };
+        }
+        return { node: pn, pts: directPts, d: `M${p0[0]} ${p0[1]}L${round(tx)} ${round(ty)}` };
+      });
+
+    const evalUnionPos = (tx, ty) => {
+      const segs = buildPartnerSegsFor(tx, ty);
+      let hits = ptHitsAnyCard(tx, ty, 8) ? 2 : 0;
+      for (const s of segs) hits += polyHitsCards(s.pts, allNodes, rel, 1.5) * 10;
+      return { hits, segs };
+    };
+
+    const candPos = [];
+    if (partnerNodes.length >= 2) {
+      const sortedP = [...partnerNodes].sort((a, b) => a._rect.cx - b._rect.cx);
+      const leftP = sortedP[0]._rect;
+      const rightP = sortedP[sortedP.length - 1]._rect;
+      const midX = Math.abs(leftP.cy - rightP.cy) <= 40 && rightP.x > leftP.x + leftP.w + 4
+        ? round((leftP.x + leftP.w + rightP.x) / 2)
+        : round(partnerNodes.reduce((s, p) => s + p._rect.cx, 0) / partnerNodes.length);
+      const midY = round(partnerNodes.reduce((s, p) => s + p._rect.cy, 0) / partnerNodes.length);
+      const maxPBot = Math.max(...partnerNodes.map((p) => p._rect.y + p._rect.h));
+      const minPTop = Math.min(...partnerNodes.map((p) => p._rect.y));
+      candPos.push([midX, midY]);
+      if (u._projAt) candPos.push([round(u._projAt[0]), round(u._projAt[1])]);
+      candPos.push(
+        [midX, round(maxPBot + 13)],
+        [midX, round(minPTop - 13)],
+        [midX, round(maxPBot + 22)],
+        [midX, round(minPTop - 22)],
+        [round(leftP.cx), round(maxPBot + 14)],
+        [round(rightP.cx), round(maxPBot + 14)],
+      );
+    } else if (u._projAt) {
+      candPos.push([round(u._projAt[0]), round(u._projAt[1])]);
+      candPos.push([round(partnerNodes[0]._rect.cx), round(partnerNodes[0]._rect.y + partnerNodes[0]._rect.h + 14)]);
+    } else {
+      candPos.push([round(partnerNodes[0]._rect.cx), round(partnerNodes[0]._rect.y + partnerNodes[0]._rect.h + 14)]);
+    }
+
+    let ux = candPos[0][0], uy = candPos[0][1];
+    let bestEval = evalUnionPos(ux, uy);
+    if (bestEval.hits > 0) {
+      for (let ci = 1; ci < candPos.length; ci++) {
+        const [cx, cy] = candPos[ci];
+        if (cy < minYBound - 6 || cy > maxYBound + 6) continue;
+        const ev = evalUnionPos(cx, cy);
+        if (ev.hits < bestEval.hits) {
+          ux = cx;
+          uy = cy;
+          bestEval = ev;
+          if (ev.hits === 0) break;
+        }
+      }
+    }
+    const partnerSegs = bestEval.segs;
+
+    let childDropD = "";
+    const childSegs = [];
+    if (childNodes.length) {
+      const minChildTop = Math.min(...childNodes.map((cn) => cn._rect.y));
+      const maxPBot = Math.max(...partnerNodes.map((pn) => pn._rect.y + pn._rect.h));
+      const baseBusY =
+        minChildTop > Math.max(uy, maxPBot) + 12
+          ? round(Math.max(uy + 10, maxPBot + (minChildTop - maxPBot) * 0.48))
+          : round(uy + 16);
+
+      const xs = childNodes.map((cn) => cn._rect.cx);
+      const minX = Math.min(ux, ...xs);
+      const maxX = Math.max(ux, ...xs);
+
+      const stemAndBusHits = (by) => {
+        let hits = 0;
+        for (const n of allNodes) {
+          if (n._hidden || rel.has(n.id)) continue;
+          const r = n._rect;
+          if (segHitsBox(ux, uy, ux, by, r.x, r.y, r.w, r.h, 1.5)) hits += 2;
+          if (maxX - minX > 1 && segHitsBox(minX, by, maxX, by, r.x, r.y, r.w, r.h, 1.5)) hits += 2;
+          for (const cn of childNodes) {
+            const ex = cn._rect.cx;
+            const ey = cn._rect.y > by ? round(cn._rect.y - 1.5) : round(cn._rect.y + cn._rect.h + 1.5);
+            if (segHitsBox(ex, by, ex, ey, r.x, r.y, r.w, r.h, 1.5)) hits += 1;
+          }
+        }
+        return hits;
+      };
+      const busConflicts = (by) =>
+        usedBusYs.some((o) => Math.abs(o.y - by) < laneSep - 0.5 && Math.min(maxX, o.x1) > Math.max(minX, o.x0) + 4);
+
+      let busY = baseBusY;
+      let bestBusScore = stemAndBusHits(busY) * 100 + (busConflicts(busY) ? 20 : 0);
+      if (bestBusScore > 0) {
+        const offsets = [
+          -laneSep, laneSep, -laneSep * 2, laneSep * 2, -laneSep * 3, laneSep * 3,
+          10, -10, 18, -18, 26, -26, 36, -36, 48, -48,
+        ];
+        for (const dy of offsets) {
+          const cand = round(baseBusY + dy);
+          if (cand < minYBound || cand > maxYBound) continue;
+          const sc = stemAndBusHits(cand) * 100 + (busConflicts(cand) ? 20 : 0) + Math.abs(dy) * 0.05;
+          if (sc < bestBusScore) {
+            bestBusScore = sc;
+            busY = cand;
+            if (sc < 1) break;
+          }
+        }
+      }
+      usedBusYs.push({ y: busY, x0: minX, x1: maxX });
+
+      const directDrops = [];
+      for (const cn of childNodes) {
+        const ex = cn._rect.cx;
+        const ey = cn._rect.y > busY ? round(cn._rect.y - 1.5) : round(cn._rect.y + cn._rect.h + 1.5);
+        const directPts = [[ux, uy], [ux, busY], [ex, busY], [ex, ey]];
+        if (polyHitsCards(directPts, allNodes, rel, 1.5) === 0) {
+          directDrops.push({ cn, ex, ey, pts: directPts, down: cn._rect.y > busY });
+        } else {
+          // Route this child individually around obstacles via clear vertical gutter + child entry corridor
+          const entryY = cn._rect.y > busY ? round(cn._rect.y - 10) : round(cn._rect.y + cn._rect.h + 10);
+          let bestPts = null;
+          let bestLen = Infinity;
+          const tryCand = (cpts) => {
+            if (polyHitsCards(cpts, allNodes, rel, 3.2) > 0) return;
+            const g = buildRoundedPolyline(cpts, 6);
+            if (polyHitsCards(g.pts, allNodes, rel, 1.5) > 0) return;
+            let l = 0;
+            for (let k = 1; k < g.pts.length; k++) l += Math.hypot(g.pts[k][0] - g.pts[k - 1][0], g.pts[k][1] - g.pts[k - 1][1]);
+            if (l < bestLen) {
+              bestLen = l;
+              bestPts = g;
+            }
+          };
+          const candBusYs = [busY, round(maxPBot + 14), round(minChildTop - 16)].filter((y) => y >= minYBound && y <= maxYBound);
+          for (const cy of candBusYs) {
+            for (const gx of uniqueGutters) {
+              tryCand([[ux, uy], [ux, cy], [gx, cy], [gx, entryY], [ex, entryY], [ex, ey]]);
+            }
+          }
+          for (const gx of uniqueGutters) {
+            tryCand([[ux, uy], [gx, uy], [gx, entryY], [ex, entryY], [ex, ey]]);
+          }
+          if (bestPts) {
+            childDropD += bestPts.d;
+            childSegs.push({ node: cn, pts: bestPts.pts, end: [ex, ey], down: cn._rect.y > busY });
+          } else {
+            directDrops.push({ cn, ex, ey, pts: directPts, down: cn._rect.y > busY });
+          }
+        }
+      }
+
+      if (directDrops.length) {
+        const dxs = directDrops.map((d) => d.ex);
+        const dMinX = Math.min(ux, ...dxs);
+        const dMaxX = Math.max(ux, ...dxs);
+        childDropD += `M${round(ux)} ${round(uy)}V${busY}`;
+        if (dMaxX - dMinX > 1) childDropD += `M${round(dMinX)} ${busY}H${round(dMaxX)}`;
+        for (const d of directDrops) {
+          childDropD += `M${round(d.ex)} ${busY}V${d.ey}`;
+          childSegs.push({ node: d.cn, pts: d.pts, end: [d.ex, d.ey], down: d.down });
+        }
+      }
+    }
+
+    return {
+      ...u,
+      _idx: idx,
+      at: [ux, uy],
+      partnerNodes,
+      childNodes,
+      partnerSegs,
+      childDropD,
+      childSegs,
+    };
+  }
+
+  // ── Mode "panel": Bounded Anisotropic Subgraph Expansion + 2-Pass Collision Guard + External Portal Pills ──
+  function preparePanelMode(geo, dv, meta) {
+    const rawBands = geo.bands || [];
+    const targetBand = rawBands.find((b) => b.id === dv.panelId) || rawBands[0];
+    if (!targetBand) {
+      const g = prepareCanonicalAtlas(geo);
+      g._dynamic = { ...dv, isCanonical: false, availableLenses: meta.lenses.map((l) => l.id), eras: meta.eras, subtitleOverride: "Panel View" };
+      return g;
+    }
+
+    const houses = geo.houses || [];
+    const houseById = new Map(houses.map((h) => [h.id, h]));
+    const bandById = new Map(rawBands.map((b) => [b.id, b]));
+    const rawNodeById = new Map((geo.nodes || []).map((n) => [n.id, n]));
+
+    const inBandRaw = (geo.nodes || []).filter((n) => meta.hostBandById.get(n.id) === targetBand.id);
+    const inBandIds = new Set(inBandRaw.map((n) => n.id));
+
+    // Discover all cross-band links (both cross-band edges and cross-band unions) -> External Portal descriptors
+    const rawPortals = [];
+    const portalKeySet = new Set();
+    const classifySide = (extNode) => {
+      if (extNode.at[0] < targetBand.left - 1) return "left";
+      if (extNode.at[0] > targetBand.right + 1) return "right";
+      if (extNode.at[1] < targetBand.top - 1) return "top";
+      return "bottom";
+    };
+    const pushPortal = (fromNodeId, extNode, kind, direction, label, certainty) => {
+      if (!extNode || !inBandIds.has(fromNodeId)) return;
+      const pk = `${fromNodeId}::${extNode.id}::${kind}`;
+      if (portalKeySet.has(pk)) return;
+      portalKeySet.add(pk);
+      const extBandId = meta.hostBandById.get(extNode.id);
+      const extBand = extBandId ? bandById.get(extBandId) : null;
+      rawPortals.push({
+        fromNodeId,
+        targetNode: extNode,
+        targetBand: extBand,
+        kind: EDGE_META[kind] ? kind : kind === "breeding" ? "eugenics" : kind === "secret" ? "secret-parent" : kind === "crossworld" ? "world-split" : "marriage",
+        rawKind: kind,
+        direction,
+        label: label || "",
+        certainty: certainty || "canonical",
+        side: classifySide(extNode),
+      });
+    };
+
+    for (const e of geo.edges || []) {
+      if (!edgeMatchesLens(e, dv.edgeLens)) continue;
+      const fIn = inBandIds.has(e.from);
+      const tIn = inBandIds.has(e.to);
+      if (fIn && !tIn) {
+        pushPortal(e.from, rawNodeById.get(e.to), e.kind, "out", e.label, e.certainty);
+      } else if (!fIn && tIn) {
+        pushPortal(e.to, rawNodeById.get(e.from), e.kind, "in", e.label, e.certainty);
+      }
+    }
+    for (const u of geo.unions || []) {
+      if (!unionMatchesLens(u, dv.edgeLens)) continue;
+      const inP = (u.partners || []).filter((id) => inBandIds.has(id));
+      const outP = (u.partners || []).filter((id) => !inBandIds.has(id));
+      const inC = (u.children || []).filter((id) => inBandIds.has(id));
+      const outC = (u.children || []).filter((id) => !inBandIds.has(id));
+      if (inP.length && outP.length) {
+        for (const op of outP) pushPortal(inP[0], rawNodeById.get(op), u.kind, "union", u.label, u.certainty);
+      }
+      if (inP.length && outC.length) {
+        for (const oc of outC) pushPortal(inP[0], rawNodeById.get(oc), "parent", "out", u.label, u.certainty);
+      }
+      if (!inP.length && inC.length && outP.length) {
+        for (const op of outP) pushPortal(inC[0], rawNodeById.get(op), "parent", "in", u.label, u.certainty);
+      }
+    }
+
+    const hasSide = {
+      left: rawPortals.some((p) => p.side === "left"),
+      right: rawPortals.some((p) => p.side === "right"),
+      top: rawPortals.some((p) => p.side === "top"),
+      bottom: rawPortals.some((p) => p.side === "bottom"),
+    };
+
+    const frameLeft = 24, frameTop = 68, frameRight = 1376, frameBottom = 912;
+    const padLeft = hasSide.left ? 186 : 36;
+    const padRight = hasSide.right ? 186 : 36;
+    const padTop = hasSide.top ? 68 : 42;
+    const padBottom = hasSide.bottom ? 54 : 24;
+    const vLeft = frameLeft + padLeft;
+    const vRight = frameRight - padRight;
+    const vTop = frameTop + padTop;
+    const vBottom = frameBottom - padBottom;
+    const innerW = Math.max(240, vRight - vLeft);
+    const innerH = Math.max(180, vBottom - vTop);
+
+    // Bounded Anisotropic Viewport Projection
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of inBandRaw) {
+      if (n.at[0] < minX) minX = n.at[0];
+      if (n.at[0] > maxX) maxX = n.at[0];
+      if (n.at[1] < minY) minY = n.at[1];
+      if (n.at[1] > maxY) maxY = n.at[1];
+    }
+    if (!inBandRaw.length) {
+      minX = 0; maxX = 100; minY = 0; maxY = 100;
+    }
+    const rawSpanX = maxX - minX;
+    const rawSpanY = maxY - minY;
+    const spanX = Math.max(120, rawSpanX);
+    const spanY = Math.max(80, rawSpanY);
+    const usableW = Math.max(120, innerW - 180);
+    const usableH = Math.max(80, innerH - 96);
+    const fitSx = usableW / spanX;
+    const fitSy = usableH / spanY;
+
+    let sx = rawSpanX < 60 ? 1.0 : clamp(fitSx, Math.min(0.82, fitSx), 3.0);
+    let sy = rawSpanY < 50 ? 1.0 : clamp(fitSy, Math.min(0.82, fitSy), 2.6);
+    if (rawSpanX >= 60 && rawSpanY >= 50) {
+      if (sx > sy * 2.35) sx = Math.max(Math.min(1.0, fitSx), sy * 2.35);
+      if (sy > sx * 2.15) sy = Math.max(Math.min(1.0, fitSy), sx * 2.15);
+    }
+
+    const projW = rawSpanX * sx;
+    const projH = rawSpanY * sy;
+    const ox = vLeft + (innerW - projW) / 2;
+    const oy = vTop + (innerH - projH) / 2;
+    const projectPt = (x, y) => [round(ox + (x - minX) * sx), round(oy + (y - minY) * sy)];
+
+    // Card scale (1.08–1.38x; scaled gently for dense wide panels so nothing collides)
+    let cardScale = clamp(Math.sqrt(sx * sy), 1.08, 1.38);
+    if (inBandRaw.length > 24 && sx < 1.08) cardScale = clamp(Math.min(cardScale, sx * 1.12), 0.96, 1.16);
+    if (dv.showForms && inBandRaw.length > 20) cardScale = Math.min(cardScale, 1.14);
+
+    const maxFormRows = dv.showForms && inBandRaw.length > 24 ? 1 : 2;
+
+    const nodes = inBandRaw.map((n) => {
+      const pAt = projectPt(n.at[0], n.at[1]);
+      const cloneN = { ...n, at: pAt };
+      const built = cardRectDynamic(cloneN, { scale: cardScale, showForms: dv.showForms, maxFormRows });
+      const houseObj = n.house ? houseById.get(n.house) : null;
+      return {
+        ...cloneN,
+        _rect: built.rect,
+        _houseObj: houseObj,
+        _formPills: built.formPills,
+        _formTrayY: built.formTrayY,
+        _formItems: built.formItems,
+        _formCount: built.formCount,
+      };
+    });
+
+    const clampCardToViewport = (n) => {
+      const r = n._rect;
+      const halfW = r.w / 2, halfH = r.h / 2;
+      r.cx = round(clamp(r.cx, vLeft + halfW + 4, vRight - halfW - 4));
+      r.cy = round(clamp(r.cy, vTop + halfH + 2, vBottom - halfH - 4));
+      r.x = round(r.cx - halfW);
+      r.y = round(r.cy - halfH);
+      n.at = [r.cx, r.cy];
+    };
+    for (const n of nodes) clampCardToViewport(n);
+
+    // 2-Pass Symmetric Collision Guard (H + V) ensuring strict 0 overlaps across all 54 bands (even with showForms: true!)
+    const MIN_GAP_X = 12;
+    const MIN_GAP_Y = 10;
+    const syncNodeForms = (n, formRowsLimit = maxFormRows) => {
+      fitCardTypography(n._rect, n, 7.8, 7.2);
+      if (dv.showForms && n._formItems?.length) {
+        const tray = layoutFormPillsInCard(n._rect, n._formItems, { maxRows: formRowsLimit });
+        n._formPills = tray.pills;
+        n._formTrayY = tray.pills.length ? tray.trayY : 0;
+        const newH = round(n._rect.bodyH + tray.trayH);
+        if (newH !== n._rect.h) {
+          n._rect.h = newH;
+          n._rect.y = round(n._rect.cy - newH / 2);
+          const tray2 = layoutFormPillsInCard(n._rect, n._formItems, { maxRows: formRowsLimit });
+          n._formPills = tray2.pills;
+          n._formTrayY = tray2.pills.length ? tray2.trayY : 0;
+          fitCardTypography(n._rect, n, 7.8, 7.2);
+        }
+      }
+    };
+
+    for (let sweep = 0; sweep < 4; sweep++) {
+      // Horizontal sweep
+      const byX = [...nodes].sort((a, b) => a._rect.cx - b._rect.cx || a._rect.cy - b._rect.cy);
+      for (let i = 0; i < byX.length; i++) {
+        const na = byX[i], a = na._rect;
+        for (let j = i + 1; j < byX.length; j++) {
+          const nb = byX[j], b = nb._rect;
+          if (!(a.y < b.y + b.h + MIN_GAP_Y && a.y + a.h + MIN_GAP_Y > b.y)) continue;
+          const distX = b.cx - a.cx;
+          const needX = (a.w + b.w) / 2 + MIN_GAP_X;
+          if (distX < needX) {
+            let excess = needX - distX;
+            // First: shrink widened widths down to minimum legible width
+            const minWA = Math.max(66, round(a.origW * 0.94));
+            const minWB = Math.max(66, round(b.origW * 0.94));
+            const availShrink = Math.max(0, a.w - minWA) + Math.max(0, b.w - minWB);
+            if (availShrink > 0) {
+              const take = Math.min(excess, availShrink);
+              const sa = Math.min(Math.max(0, a.w - minWA), take * (Math.max(0, a.w - minWA) / availShrink));
+              const sb = Math.min(Math.max(0, b.w - minWB), take - sa);
+              a.w = round(a.w - sa);
+              b.w = round(b.w - sb);
+              a.x = round(a.cx - a.w / 2);
+              b.x = round(b.cx - b.w / 2);
+              excess -= (sa + sb);
+            }
+            if (excess > 0.2) {
+              const push = excess / 2 + 0.5;
+              a.cx = round(a.cx - push);
+              b.cx = round(b.cx + push);
+              clampCardToViewport(na);
+              clampCardToViewport(nb);
+            }
+          }
+        }
+      }
+
+      // Vertical sweep (handles showForms expanded heights and tightly stacked rows)
+      const byY = [...nodes].sort((a, b) => a._rect.cy - b._rect.cy || a._rect.cx - b._rect.cx);
+      for (let i = 0; i < byY.length; i++) {
+        const na = byY[i], a = na._rect;
+        for (let j = i + 1; j < byY.length; j++) {
+          const nb = byY[j], b = nb._rect;
+          if (!(a.x < b.x + b.w + 6 && a.x + a.w + 6 > b.x)) continue;
+          const distY = b.cy - a.cy;
+          const needY = (a.h + b.h) / 2 + MIN_GAP_Y;
+          if (distY < needY) {
+            // If colliding vertically on sweep >= 2 and showForms added 2 rows, compact tray to 1 row first
+            if (sweep >= 2 && dv.showForms) {
+              if (na._formPills?.length) syncNodeForms(na, 1);
+              if (nb._formPills?.length) syncNodeForms(nb, 1);
+            }
+            const curNeedY = (a.h + b.h) / 2 + MIN_GAP_Y;
+            const curDistY = b.cy - a.cy;
+            if (curDistY < curNeedY) {
+              const push = (curNeedY - curDistY) / 2 + 0.5;
+              a.cy = round(a.cy - push);
+              b.cy = round(b.cy + push);
+              clampCardToViewport(na);
+              clampCardToViewport(nb);
+            }
+          }
+        }
+      }
+    }
+
+    for (const n of nodes) {
+      clampCardToViewport(n);
+      syncNodeForms(n);
+    }
+
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+    const diagramStops = new Set(nodes.map((n) => n.name));
+    const capsules = EDGE_LENS_META[dv.edgeLens]?.capsules ? buildCapsules(nodes) : [];
+
+    // Internal Unions
+    const usedBusYs = [];
+    const laneSep = round(6 * clamp(cardScale, 1, 1.35));
+    const unions = [];
+    for (let ui = 0; ui < (geo.unions || []).length; ui++) {
+      const u = geo.unions[ui];
+      if (!unionMatchesLens(u, dv.edgeLens)) continue;
+      const inP = (u.partners || []).filter((id) => inBandIds.has(id));
+      const inC = (u.children || []).filter((id) => inBandIds.has(id));
+      if (!inP.length) continue;
+      if (inP.length < 2 && !inC.length) continue; // purely external partner link handled by portal
+      const built = buildDynamicUnion(
+        { ...u, partners: inP, children: inC, _projAt: projectPt(u.at[0], u.at[1]) },
+        ui,
+        nodeById,
+        nodes,
+        usedBusYs,
+        laneSep,
+        { minX: vLeft - 10, maxX: vRight + 10, minY: vTop - 6, maxY: vBottom + 6 },
+      );
+      if (built) unions.push(built);
+    }
+
+    // Internal Edges
+    const scaleSqrt = Math.sqrt(sx * sy);
+    const edges = [];
+    for (let ei = 0; ei < (geo.edges || []).length; ei++) {
+      const e = geo.edges[ei];
+      if (!edgeMatchesLens(e, dv.edgeLens)) continue;
+      if (!inBandIds.has(e.from) || !inBandIds.has(e.to)) continue;
+      const fromNode = nodeById.get(e.from);
+      const toNode = nodeById.get(e.to);
+      if (!fromNode || !toNode) continue;
+      const projEdge = {
+        ...e,
+        via: e.via ? e.via.map((p) => projectPt(p[0], p[1])) : undefined,
+        curve: e.curve !== undefined ? round(e.curve * scaleSqrt) : undefined,
+      };
+      const eg = computeEdgePath(fromNode, toNode, projEdge);
+      edges.push({ ...projEdge, _idx: ei, _overlay: isOverlayEdge(e), fromNode, toNode, ...eg });
+    }
+
+    // Expanded full-plate single band backdrop
+    const expandedBand = {
+      ...targetBand,
+      left: frameLeft,
+      top: frameTop,
+      right: frameRight,
+      bottom: frameBottom,
+    };
+    const panelHdr = {
+      id: expandedBand.id,
+      x: expandedBand.left + 2,
+      y: expandedBand.top - 1,
+      w: expandedBand.right - expandedBand.left - 4,
+      h: 27,
+      bandTop: expandedBand.top,
+      bandBot: expandedBand.bottom,
+    };
+
+    runCorridorRouter(nodes, unions, edges, {
+      headerRects: [panelHdr],
+      cartoucheBox: null,
+      bounds: [vLeft - 12, vTop - 8, vRight + 12, vBottom + 6],
+      laneSep,
+      repairPiercings: true,
+    });
+
+    // Place Clickable External Portal Pills along margins with strict non-overlap
+    const portals = placePanelPortals(rawPortals, nodeById, nodes, {
+      frameLeft,
+      frameTop,
+      frameRight,
+      frameBottom,
+    });
+
+    const adjById = rebuildAdjacency(nodes, unions, edges, capsules);
+
+    // Filter annotations inside targetBand
+    const annotations = (geo.annotations || [])
+      .filter((a) => a.at && a.at[0] >= targetBand.left && a.at[0] <= targetBand.right && a.at[1] >= targetBand.top && a.at[1] <= targetBand.bottom)
+      .map((a) => {
+        const width = a.width ?? 190;
+        const lines = wrapText(a.text, width - 16, 8.2);
+        const h = (a.title ? 16 : 6) + lines.length * 10.5 + 8;
+        const pAt = projectPt(a.at[0], a.at[1]);
+        const ax = round(clamp(pAt[0], vLeft, vRight - width));
+        const ay = round(clamp(pAt[1], vTop, vBottom - h));
+        return { ...a, at: [ax, ay], width, h, lines };
+      });
+
+    const activeHouseIds = new Set(nodes.map((n) => n.house).filter(Boolean));
+    const filteredHouses = houses.filter((h) => activeHouseIds.has(h.id));
+
+    const geom = {
+      cartouche: geo.cartouche || null,
+      houses: filteredHouses.length ? filteredHouses : houses,
+      houseById,
+      bands: [expandedBand],
+      capsules,
+      nodes,
+      nodeById,
+      unions,
+      edges,
+      hasOverlays: edges.some((e) => e._overlay) || capsules.length > 0,
+      annotations,
+      diagramStops,
+      adjById,
+      _dynamic: {
+        ...dv,
+        isCanonical: false,
+        availableLenses: meta.lenses.map((l) => l.id),
+        eras: meta.eras,
+        subtitleOverride: `Panel · ${shortenBandLabel(targetBand.label, 280, 8.2)}`,
+      },
+      axisRuler: null,
+      eraRail: null,
+      portals,
+      activeEras: meta.eras,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+
+    if (dv.edgeLens !== "all") {
+      // Dim isolated nodes inside panel when lens is narrowed
+      const activeIds = new Set();
+      for (const e of geom.edges) { activeIds.add(e.from); activeIds.add(e.to); }
+      for (const u of geom.unions) {
+        for (const pn of u.partnerNodes) activeIds.add(pn.id);
+        for (const cn of u.childNodes) activeIds.add(cn.id);
+      }
+      for (const p of geom.portals) activeIds.add(p.fromNodeId);
+      const dimAlpha = dv.edgeLens === "ontological" ? 0.22 : 0.24;
+      for (const n of geom.nodes) {
+        if (!activeIds.has(n.id)) {
+          n._opacity = dimAlpha;
+          n._lensDimmed = true;
+        }
+      }
+    }
+    if (dv.dissolveErased) applyDissolveErased(geom);
+    return geom;
+  }
+
+  function placePanelPortals(rawPortals, nodeById, nodes, frame) {
+    if (!rawPortals.length) return [];
+    const { frameLeft, frameTop, frameRight, frameBottom } = frame;
+    const bySide = { left: [], right: [], top: [], bottom: [] };
+    for (let i = 0; i < rawPortals.length; i++) {
+      const rp = rawPortals[i];
+      const anchor = nodeById.get(rp.fromNodeId);
+      if (!anchor) continue;
+      bySide[rp.side].push({ ...rp, anchor, _order: i });
+    }
+
+    const portals = [];
+    let pidx = 0;
+
+    // Left & Right Vertical Margin Portals
+    for (const side of ["left", "right"]) {
+      const list = bySide[side];
+      if (!list.length) continue;
+      list.sort((a, b) => a.anchor._rect.cy - b.anchor._rect.cy || a._order - b._order);
+      const ph = 26;
+      const minY = frameTop + 34;
+      const maxY = frameBottom - ph - 8;
+      const pitch = Math.min(34, Math.max(ph + 4, (maxY - minY) / Math.max(1, list.length - 1 || 1)));
+      const ys = list.map((item) => clamp(round(item.anchor._rect.cy - ph / 2), minY, maxY));
+      for (let i = 1; i < ys.length; i++) {
+        if (ys[i] < ys[i - 1] + pitch) ys[i] = round(ys[i - 1] + pitch);
+      }
+      if (ys[ys.length - 1] > maxY) {
+        ys[ys.length - 1] = maxY;
+        for (let i = ys.length - 2; i >= 0; i--) {
+          if (ys[i] > ys[i + 1] - pitch) ys[i] = round(ys[i + 1] - pitch);
+        }
+      }
+      for (let i = 0; i < ys.length; i++) ys[i] = round(clamp(ys[i], minY, maxY));
+
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const arrow = side === "left" ? "← " : " →";
+        const nameTxt = side === "left" ? arrow + item.targetNode.name : item.targetNode.name + arrow;
+        const bandTitle = item.targetBand ? shortenBandLabel(item.targetBand.label, 146, 7.0) : "";
+        const pw = round(clamp(Math.max(estWidth(nameTxt, 8.2, 1.04), estWidth(bandTitle, 7.0)) + 18, 114, 170));
+        const px = side === "left" ? frameLeft + 6 : round(frameRight - pw - 6);
+        const py = ys[i];
+        const pillRect = { x: px, y: py, w: pw, h: ph, cx: round(px + pw / 2), cy: round(py + ph / 2) };
+        const leader = buildPortalLeader(item.anchor._rect, pillRect, side);
+        portals.push({
+          id: `portal-${pidx++}`,
+          side,
+          x: px,
+          y: py,
+          w: pw,
+          h: ph,
+          cx: pillRect.cx,
+          cy: pillRect.cy,
+          fromNodeId: item.fromNodeId,
+          targetId: item.targetNode.id,
+          targetNodeId: item.targetNode.id,
+          targetName: item.targetNode.name,
+          targetBandId: item.targetBand?.id || "",
+          targetBandTitle: bandTitle,
+          targetBandLabel: bandTitle,
+          kind: item.kind,
+          edgeKind: item.kind,
+          edgeLabel: item.label,
+          direction: item.direction,
+          certainty: item.certainty,
+          pathGeom: leader,
+        });
+      }
+    }
+
+    // Top & Bottom Horizontal Margin Portals
+    for (const side of ["top", "bottom"]) {
+      const list = bySide[side];
+      if (!list.length) continue;
+      list.sort((a, b) => a.anchor._rect.cx - b.anchor._rect.cx || a._order - b._order);
+      const ph = 24;
+      const py = side === "top" ? frameTop + 26 : frameBottom - ph - 6;
+      const minX = frameLeft + 18;
+      const maxX = frameRight - 18;
+      const items = list.map((item) => {
+        const arrow = side === "top" ? "↑ " : "↓ ";
+        const nameTxt = arrow + item.targetNode.name;
+        const bandTitle = item.targetBand ? shortenBandLabel(item.targetBand.label, 136, 6.8) : "";
+        const pw = round(clamp(Math.max(estWidth(nameTxt, 8.0, 1.04), estWidth(bandTitle, 6.8)) + 16, 108, 166));
+        return { item, bandTitle, pw, x: clamp(round(item.anchor._rect.cx - pw / 2), minX, maxX - pw) };
+      });
+      const gap = 8;
+      for (let i = 1; i < items.length; i++) {
+        const prevEnd = items[i - 1].x + items[i - 1].pw + gap;
+        if (items[i].x < prevEnd) items[i].x = round(prevEnd);
+      }
+      const last = items[items.length - 1];
+      if (last.x + last.pw > maxX) {
+        last.x = round(maxX - last.pw);
+        for (let i = items.length - 2; i >= 0; i--) {
+          const maxCur = items[i + 1].x - items[i].pw - gap;
+          if (items[i].x > maxCur) items[i].x = round(maxCur);
+        }
+      }
+      for (const it of items) {
+        it.x = round(clamp(it.x, minX, maxX - it.pw));
+        const pillRect = { x: it.x, y: py, w: it.pw, h: ph, cx: round(it.x + it.pw / 2), cy: round(py + ph / 2) };
+        const leader = buildPortalLeader(it.item.anchor._rect, pillRect, side);
+        portals.push({
+          id: `portal-${pidx++}`,
+          side,
+          x: it.x,
+          y: py,
+          w: it.pw,
+          h: ph,
+          cx: pillRect.cx,
+          cy: pillRect.cy,
+          fromNodeId: it.item.fromNodeId,
+          targetId: it.item.targetNode.id,
+          targetNodeId: it.item.targetNode.id,
+          targetName: it.item.targetNode.name,
+          targetBandId: it.item.targetBand?.id || "",
+          targetBandTitle: it.bandTitle,
+          targetBandLabel: it.bandTitle,
+          kind: it.item.kind,
+          edgeKind: it.item.kind,
+          edgeLabel: it.item.label,
+          direction: it.item.direction,
+          certainty: it.item.certainty,
+          pathGeom: leader,
+        });
+      }
+    }
+
+    return portals;
+  }
+
+  function buildPortalLeader(anchorRect, pillRect, side) {
+    let p0, p1;
+    if (side === "left") {
+      p0 = [round(anchorRect.x - 1.5), round(anchorRect.cy)];
+      p1 = [round(pillRect.x + pillRect.w + 1.5), round(pillRect.cy)];
+    } else if (side === "right") {
+      p0 = [round(anchorRect.x + anchorRect.w + 1.5), round(anchorRect.cy)];
+      p1 = [round(pillRect.x - 1.5), round(pillRect.cy)];
+    } else if (side === "top") {
+      p0 = [round(anchorRect.cx), round(anchorRect.y - 1.5)];
+      p1 = [round(pillRect.cx), round(pillRect.y + pillRect.h + 1.5)];
+    } else {
+      p0 = [round(anchorRect.cx), round(anchorRect.y + anchorRect.h + 1.5)];
+      p1 = [round(pillRect.cx), round(pillRect.y - 1.5)];
+    }
+    const mx = round((p0[0] + p1[0]) / 2);
+    const my = round((p0[1] + p1[1]) / 2);
+    const pts =
+      side === "left" || side === "right"
+        ? [p0, [mx, p0[1]], [mx, p1[1]], p1]
+        : [p0, [p0[0], my], [p1[0], my], p1];
+    return buildRoundedPolyline(pts, 7);
+  }
+
+  // ── Mode "cone": Direction/Lens BFS + Tarjan SCC Layering + Barycenter + Sub-Row Packing + Generation Axis Ruler ──
+  function computeTarjanSCC(nodeIds, adjOut) {
+    let index = 0;
+    const idxMap = new Map();
+    const lowMap = new Map();
+    const onStack = new Set();
+    const stack = [];
+    const sccId = new Map();
+    const sccSizes = [];
+
+    function strongConnect(v) {
+      idxMap.set(v, index);
+      lowMap.set(v, index);
+      index++;
+      stack.push(v);
+      onStack.add(v);
+
+      for (const w of adjOut.get(v) || []) {
+        if (!idxMap.has(w)) {
+          strongConnect(w);
+          lowMap.set(v, Math.min(lowMap.get(v), lowMap.get(w)));
+        } else if (onStack.has(w)) {
+          lowMap.set(v, Math.min(lowMap.get(v), idxMap.get(w)));
+        }
+      }
+
+      if (lowMap.get(v) === idxMap.get(v)) {
+        const comp = [];
+        let w;
+        do {
+          w = stack.pop();
+          onStack.delete(w);
+          comp.push(w);
+        } while (w !== v);
+        const cid = sccSizes.length;
+        sccSizes.push(comp.length);
+        for (const m of comp) sccId.set(m, cid);
+      }
+    }
+
+    for (const id of nodeIds) {
+      if (!idxMap.has(id)) strongConnect(id);
+    }
+    return { sccId, sccSizes };
+  }
+
+  function generationLabel(gen, edgeLens) {
+    if (gen === 0) return "Focus Generation";
+    if (edgeLens === "ontological") {
+      if (gen === -1) return "Origin / Precursors";
+      if (gen === 1) return "Successors / Forms";
+    }
+    if (gen <= -4) return "Deep Ancestors";
+    if (gen === -3) return "Great-Grandparents";
+    if (gen === -2) return "Grandparents";
+    if (gen === -1) return "Parents";
+    if (gen === 1) return "Children";
+    if (gen === 2) return "Grandchildren";
+    if (gen === 3) return "Great-Grandchildren";
+    return "Descendants";
+  }
+
+  function prepareConeMode(geo, dv, meta) {
+    const rawNodes = geo.nodes || [];
+    const rawUnions = geo.unions || [];
+    const rawEdges = geo.edges || [];
+    const houses = geo.houses || [];
+    const houseById = new Map(houses.map((h) => [h.id, h]));
+    const rawById = new Map(rawNodes.map((n) => [n.id, n]));
+
+    const focusRaw = rawById.get(dv.focusId) || rawById.get(pickDefaultFocusId(geo, meta)) || rawNodes[0];
+    if (!focusRaw) {
+      return prepareCanonicalAtlas(geo);
+    }
+    const focusId = focusRaw.id;
+    const focusIsErased = focusRaw.status === "erased";
+    const skipNode = (id) => {
+      if (!dv.dissolveErased || focusIsErased) return false;
+      return rawById.get(id)?.status === "erased";
+    };
+
+    // 1. Build lens-filtered Vertical, Lateral & Paradox adjacencies
+    const parentsOf = new Map();
+    const childrenOf = new Map();
+    const lateralOf = new Map();
+    const paradoxOf = new Map();
+    const addAdj = (m, a, b) => {
+      if (!a || !b || a === b || skipNode(a) || skipNode(b)) return;
+      if (!m.has(a)) m.set(a, new Set());
+      m.get(a).add(b);
+    };
+
+    const mutualPairs = new Set();
+    for (const e of rawEdges) {
+      if (!edgeMatchesLens(e, dv.edgeLens)) continue;
+      mutualPairs.add(`${e.from}->${e.to}`);
+    }
+
+    const lensUnions = rawUnions.filter((u) => unionMatchesLens(u, dv.edgeLens));
+    const lensEdges = rawEdges.filter((e) => edgeMatchesLens(e, dv.edgeLens));
+
+    for (const u of lensUnions) {
+      const ps = (u.partners || []).filter((id) => rawById.has(id) && !skipNode(id));
+      const cs = (u.children || []).filter((id) => rawById.has(id) && !skipNode(id));
+      for (const p of ps) for (const q of ps) if (p !== q) addAdj(lateralOf, p, q);
+      if (u.certainty === "false-belief") continue;
+      for (const p of ps) {
+        for (const c of cs) {
+          addAdj(childrenOf, p, c);
+          addAdj(parentsOf, c, p);
+        }
+      }
+    }
+
+    const isVerticalEdge = (e) => {
+      if (e.certainty === "false-belief") return false;
+      if (VERTICAL_EDGE_KINDS.has(e.kind)) return true;
+      if (e.kind === "composite" || e.kind === "kin") {
+        const a = rawById.get(e.from), b = rawById.get(e.to);
+        const isMutual = mutualPairs.has(`${e.to}->${e.from}`);
+        if (a && b && !isMutual && b.at[1] - a.at[1] > 24) return true;
+      }
+      return false;
+    };
+
+    for (const e of lensEdges) {
+      if (!rawById.has(e.from) || !rawById.has(e.to) || skipNode(e.from) || skipNode(e.to)) continue;
+      if (isVerticalEdge(e)) {
+        addAdj(childrenOf, e.from, e.to);
+        addAdj(parentsOf, e.to, e.from);
+      } else if (PARADOX_EDGE_KINDS.has(e.kind) || (e.kind === "identity" && e.crossRow)) {
+        addAdj(paradoxOf, e.from, e.to);
+        addAdj(paradoxOf, e.to, e.from);
+      } else if (e.certainty !== "false-belief") {
+        addAdj(lateralOf, e.from, e.to);
+        addAdj(lateralOf, e.to, e.from);
+      }
+    }
+
+    // Capsule lateral peers
+    if (EDGE_LENS_META[dv.edgeLens]?.capsules) {
+      const capGroups = new Map();
+      for (const n of rawNodes) {
+        if (!n.capsule || skipNode(n.id)) continue;
+        if (!capGroups.has(n.capsule)) capGroups.set(n.capsule, []);
+        capGroups.get(n.capsule).push(n.id);
+      }
+      for (const ids of capGroups.values()) {
+        for (const a of ids) for (const b of ids) if (a !== b) addAdj(lateralOf, a, b);
+      }
+    }
+
+    // 2. Direction- & Lens-Filtered Cone BFS
+    const visited = new Map([[focusId, { hops: 0, dir: "focus" }]]);
+    const depth = dv.depth;
+
+    if (dv.direction === "both" || dv.direction === "ancestors") {
+      const q = [[focusId, 0]];
+      const seenUp = new Set([focusId]);
+      while (q.length) {
+        const [u, d] = q.shift();
+        if (d >= depth) continue;
+        for (const p of parentsOf.get(u) || []) {
+          if (!seenUp.has(p)) {
+            seenUp.add(p);
+            if (!visited.has(p)) visited.set(p, { hops: d + 1, dir: "up" });
+            q.push([p, d + 1]);
+          }
+        }
+        for (const px of paradoxOf.get(u) || []) {
+          if (!seenUp.has(px)) {
+            seenUp.add(px);
+            if (!visited.has(px)) visited.set(px, { hops: d + 1, dir: "paradox" });
+            q.push([px, d + 1]);
+          }
+        }
+      }
+    }
+    if (dv.direction === "both" || dv.direction === "descendants") {
+      const q = [[focusId, 0]];
+      const seenDown = new Set([focusId]);
+      while (q.length) {
+        const [u, d] = q.shift();
+        if (d >= depth) continue;
+        for (const ch of childrenOf.get(u) || []) {
+          if (!seenDown.has(ch)) {
+            seenDown.add(ch);
+            if (!visited.has(ch)) visited.set(ch, { hops: d + 1, dir: "down" });
+            q.push([ch, d + 1]);
+          }
+        }
+        for (const px of paradoxOf.get(u) || []) {
+          if (!seenDown.has(px)) {
+            seenDown.add(px);
+            if (!visited.has(px)) visited.set(px, { hops: d + 1, dir: "paradox" });
+            q.push([px, d + 1]);
+          }
+        }
+      }
+    }
+
+    // Lateral identity / capsule / paradox / spouse closure
+    const baseVisited = [...visited.entries()];
+    for (const [vid, info] of baseVisited) {
+      const vn = rawById.get(vid);
+      if (vn?.capsule && EDGE_LENS_META[dv.edgeLens]?.capsules) {
+        for (const n of rawNodes) {
+          if (n.capsule === vn.capsule && !visited.has(n.id) && !skipNode(n.id)) {
+            visited.set(n.id, { hops: info.hops, dir: "lateral" });
+          }
+        }
+      }
+      if (info.hops < depth || vid === focusId) {
+        for (const px of paradoxOf.get(vid) || []) {
+          if (!visited.has(px)) visited.set(px, { hops: info.hops + 1, dir: "paradox" });
+        }
+      }
+      if (vid === focusId || (dv.direction === "both" && info.hops < depth)) {
+        for (const lat of lateralOf.get(vid) || []) {
+          if (!visited.has(lat)) visited.set(lat, { hops: info.hops, dir: "lateral" });
+        }
+      }
+    }
+
+    // Partner Integrity Closure: any union with >=1 visited child & >=1 visited partner includes ALL partners
+    for (const u of lensUnions) {
+      const ps = (u.partners || []).filter((id) => rawById.has(id) && !skipNode(id));
+      const cs = (u.children || []).filter((id) => rawById.has(id) && !skipNode(id));
+      const anyP = ps.some((id) => visited.has(id));
+      const anyC = cs.some((id) => visited.has(id));
+      const focusPartner = ps.includes(focusId);
+      if (focusPartner || (anyP && anyC)) {
+        for (const p of ps) {
+          if (!visited.has(p)) visited.set(p, { hops: 1, dir: "partner" });
+        }
+      }
+    }
+
+    // Sibling Cohort Rule (direction === "both" && includeSiblings)
+    const siblingIds = new Set();
+    if (dv.direction === "both" && dv.includeSiblings) {
+      const focusParents = parentsOf.get(focusId) || new Set();
+      for (const u of lensUnions) {
+        if ((u.children || []).includes(focusId)) {
+          for (const ch of u.children || []) {
+            if (ch !== focusId && rawById.has(ch) && !skipNode(ch)) {
+              siblingIds.add(ch);
+              if (!visited.has(ch)) visited.set(ch, { hops: 1, dir: "sibling" });
+            }
+          }
+        }
+      }
+      for (const fp of focusParents) {
+        for (const ch of childrenOf.get(fp) || []) {
+          if (ch !== focusId && rawById.has(ch) && !skipNode(ch)) {
+            siblingIds.add(ch);
+            if (!visited.has(ch)) visited.set(ch, { hops: 1, dir: "sibling" });
+          }
+        }
+      }
+    }
+
+    const coneIds = [...visited.keys()];
+    const coneIdSet = new Set(coneIds);
+    const coneUnionsRaw = lensUnions
+      .filter((u) => {
+        const ps = (u.partners || []).filter((id) => coneIdSet.has(id));
+        const cs = (u.children || []).filter((id) => coneIdSet.has(id));
+        return ps.length === (u.partners || []).length && ps.length > 0 && ((u.children || []).length === 0 || cs.length > 0 || ps.length >= 2);
+      })
+      .map((u) => ({
+        ...u,
+        partners: (u.partners || []).filter((id) => coneIdSet.has(id)),
+        children: (u.children || []).filter((id) => coneIdSet.has(id)),
+      }));
+    const coneEdgesRaw = lensEdges.filter((e) => coneIdSet.has(e.from) && coneIdSet.has(e.to));
+
+    // 3. Cycle-Safe, Paradox-Aware Generation Layering (Tarjan SCC + Signed BFS + Longest-Path Relaxation)
+    const inducedOut = new Map(coneIds.map((id) => [id, new Set()]));
+    const inducedIn = new Map(coneIds.map((id) => [id, new Set()]));
+    const inducedVertEdges = [];
+    for (const u of coneUnionsRaw) {
+      if (u.certainty === "false-belief") continue;
+      for (const p of u.partners) {
+        for (const c of u.children) {
+          if (p !== c) {
+            inducedOut.get(p).add(c);
+            inducedIn.get(c).add(p);
+            inducedVertEdges.push([p, c]);
+          }
+        }
+      }
+    }
+    for (const e of coneEdgesRaw) {
+      if (e.from === e.to) continue;
+      if (isVerticalEdge(e)) {
+        inducedOut.get(e.from).add(e.to);
+        inducedIn.get(e.to).add(e.from);
+        inducedVertEdges.push([e.from, e.to]);
+      } else if (PARADOX_EDGE_KINDS.has(e.kind)) {
+        inducedOut.get(e.from).add(e.to);
+      }
+    }
+
+    const { sccId, sccSizes } = computeTarjanSCC(coneIds, inducedOut);
+    const inSameCycleScc = (a, b) => sccId.get(a) === sccId.get(b) && (sccSizes[sccId.get(a)] || 0) > 1;
+
+    const layer = new Map();
+    const allHaveAuthoredGen = coneIds.every((id) => Number.isInteger(rawById.get(id)?.generation));
+
+    if (allHaveAuthoredGen) {
+      const baseGen = rawById.get(focusId).generation;
+      for (const id of coneIds) layer.set(id, rawById.get(id).generation - baseGen);
+    } else {
+      layer.set(focusId, 0);
+      // Siblings of focus sit on layer 0 unless they are strictly parent/child in a non-SCC edge
+      for (const sid of siblingIds) {
+        if (!layer.has(sid) && !inducedOut.get(focusId).has(sid) && !inducedIn.get(focusId).has(sid)) {
+          layer.set(sid, 0);
+        }
+      }
+      // Direct partners/capsule peers of focus on layer 0
+      for (const lat of lateralOf.get(focusId) || []) {
+        if (coneIdSet.has(lat) && !layer.has(lat)) layer.set(lat, 0);
+      }
+
+      // Signed BFS expanding downward first then upward (so in 2-cycles like Charlotte <-> Elisabeth, Elisabeth lands cleanly at +1!)
+      const bfsQ = [...layer.keys()];
+      while (bfsQ.length) {
+        const cur = bfsQ.shift();
+        const curL = layer.get(cur);
+        // Downward children
+        for (const ch of inducedOut.get(cur) || []) {
+          if (!coneIdSet.has(ch) || layer.has(ch)) continue;
+          // Only follow real vertical edges in primary BFS
+          const isVert = inducedVertEdges.some(([a, b]) => a === cur && b === ch);
+          if (!isVert) continue;
+          layer.set(ch, curL + 1);
+          bfsQ.push(ch);
+        }
+        // Upward parents
+        for (const pr of inducedIn.get(cur) || []) {
+          if (!coneIdSet.has(pr) || layer.has(pr)) continue;
+          layer.set(pr, curL - 1);
+          bfsQ.push(pr);
+        }
+        // Lateral peers (partners, non-crossRow identity, capsules)
+        for (const lat of lateralOf.get(cur) || []) {
+          if (!coneIdSet.has(lat) || layer.has(lat)) continue;
+          layer.set(lat, curL);
+          bfsQ.push(lat);
+        }
+      }
+
+      // Handle any nodes reachable only through paradox/crossRow links
+      let progress = true;
+      while (progress && layer.size < coneIds.length) {
+        progress = false;
+        for (const e of coneEdgesRaw) {
+          const aHas = layer.has(e.from), bHas = layer.has(e.to);
+          if (aHas && !bHas) {
+            const dy = rawById.get(e.to).at[1] - rawById.get(e.from).at[1];
+            layer.set(e.to, layer.get(e.from) + (Math.abs(dy) <= 24 ? 0 : dy > 0 ? 1 : -1));
+            progress = true;
+          } else if (!aHas && bHas) {
+            const dy = rawById.get(e.from).at[1] - rawById.get(e.to).at[1];
+            layer.set(e.from, layer.get(e.to) + (Math.abs(dy) <= 24 ? 0 : dy > 0 ? 1 : -1));
+            progress = true;
+          }
+        }
+      }
+      for (const id of coneIds) {
+        if (!layer.has(id)) {
+          layer.set(id, Math.round((rawById.get(id).at[1] - focusRaw.at[1]) / 95));
+        }
+      }
+
+      // DAG Longest-Path Consistency Relaxation (ignoring intra-SCC edges so cycles terminate cleanly!)
+      const maxPasses = Math.min(coneIds.length + 2, 24);
+      for (let pass = 0; pass < maxPasses; pass++) {
+        let changed = false;
+        for (const [u, v] of inducedVertEdges) {
+          if (inSameCycleScc(u, v)) continue;
+          const lu = layer.get(u), lv = layer.get(v);
+          if (lv <= lu) {
+            if (v === focusId) {
+              layer.set(u, lv - 1);
+            } else {
+              layer.set(v, lu + 1);
+            }
+            changed = true;
+          }
+        }
+        // Align non-conflicting union partner pairs onto same row
+        for (const u of coneUnionsRaw) {
+          if (u.partners.length < 2) continue;
+          const p0 = u.partners[0], p1 = u.partners[1];
+          if (inSameCycleScc(p0, p1) || inducedOut.get(p0).has(p1) || inducedOut.get(p1).has(p0)) continue;
+          const l0 = layer.get(p0), l1 = layer.get(p1);
+          if (l0 !== l1) {
+            const target = p0 === focusId ? l0 : p1 === focusId ? l1 : Math.max(l0, l1);
+            // Only align if it does not push a partner onto/past one of its own non-SCC children
+            const canMove = (pid, tgt) => {
+              for (const ch of inducedOut.get(pid) || []) {
+                if (!inSameCycleScc(pid, ch) && layer.get(ch) <= tgt) return false;
+              }
+              return true;
+            };
+            if (canMove(p0, target) && canMove(p1, target)) {
+              layer.set(p0, target);
+              layer.set(p1, target);
+              changed = true;
+            }
+          }
+        }
+        if (!changed) break;
+      }
+
+      // Re-anchor focusId strictly at layer 0
+      const focusShift = layer.get(focusId) || 0;
+      if (focusShift !== 0) {
+        for (const id of coneIds) layer.set(id, layer.get(id) - focusShift);
+      }
+    }
+
+    // Tag paradox back-edges
+    const paradoxEdgeSet = new Set();
+    for (let i = 0; i < coneEdgesRaw.length; i++) {
+      const e = coneEdgesRaw[i];
+      const lf = layer.get(e.from), lt = layer.get(e.to);
+      if (
+        (isVerticalEdge(e) && lt <= lf) ||
+        (PARADOX_EDGE_KINDS.has(e.kind) && (lt <= lf || inSameCycleScc(e.from, e.to))) ||
+        (e.kind === "identity" && e.crossRow && lt < lf)
+      ) {
+        paradoxEdgeSet.add(i);
+      }
+    }
+    // Check if any union has a paradox back-child (layer[c] <= max(partnerLayer))
+    let hasUnionBackChild = false;
+    for (const u of coneUnionsRaw) {
+      const maxPL = Math.max(...u.partners.map((p) => layer.get(p)));
+      for (const c of u.children) {
+        if (layer.get(c) <= maxPL) hasUnionBackChild = true;
+      }
+    }
+    const hasParadoxLoops = paradoxEdgeSet.size > 0 || hasUnionBackChild;
+
+    // 4. Paired-Union Barycenter Horizontal Ordering
+    const layerNums = [...new Set(coneIds.map((id) => layer.get(id)))].sort((a, b) => a - b);
+    const blocksByLayer = new Map();
+
+    for (const L of layerNums) {
+      const members = coneIds.filter((id) => layer.get(id) === L);
+      const memberSet = new Set(members);
+      // Union-find atomic blocks: same-layer union partners & same-layer capsules
+      const parentUF = new Map(members.map((id) => [id, id]));
+      const findUF = (x) => {
+        while (parentUF.get(x) !== x) {
+          parentUF.set(x, parentUF.get(parentUF.get(x)));
+          x = parentUF.get(x);
+        }
+        return x;
+      };
+      const unionUF = (a, b) => {
+        const ra = findUF(a), rb = findUF(b);
+        if (ra !== rb) parentUF.set(rb, ra);
+      };
+      for (const u of coneUnionsRaw) {
+        const sameP = u.partners.filter((p) => memberSet.has(p));
+        for (let i = 1; i < sameP.length; i++) unionUF(sameP[0], sameP[i]);
+      }
+      if (EDGE_LENS_META[dv.edgeLens]?.capsules) {
+        const caps = new Map();
+        for (const id of members) {
+          const cap = rawById.get(id)?.capsule;
+          if (!cap) continue;
+          if (!caps.has(cap)) caps.set(cap, []);
+          caps.get(cap).push(id);
+        }
+        for (const ids of caps.values()) {
+          for (let i = 1; i < ids.length; i++) unionUF(ids[0], ids[i]);
+        }
+      }
+
+      const compMap = new Map();
+      for (const id of members) {
+        const r = findUF(id);
+        if (!compMap.has(r)) compMap.set(r, []);
+        compMap.get(r).push(id);
+      }
+      const blocks = [...compMap.values()].map((ids) => {
+        if (ids.length >= 3) {
+          // Order multi-union chains (e.g. Jaime-Cersei-Robert) so shared hub partners sit adjacent to all their partners!
+          const idSet = new Set(ids);
+          const pairAdj = new Map(ids.map((id) => [id, new Set()]));
+          for (const u of coneUnionsRaw) {
+            const sp = u.partners.filter((p) => idSet.has(p));
+            for (const a of sp) for (const b of sp) if (a !== b) pairAdj.get(a).add(b);
+          }
+          const starts = [...ids].sort((a, b) => pairAdj.get(a).size - pairAdj.get(b).size || rawById.get(a).at[0] - rawById.get(b).at[0]);
+          const ordered = [];
+          const used = new Set();
+          const walk = (start) => {
+            const q = [start];
+            used.add(start);
+            while (q.length) {
+              const cur = q.shift();
+              ordered.push(cur);
+              const nbs = [...pairAdj.get(cur)].filter((x) => !used.has(x)).sort((a, b) => rawById.get(a).at[0] - rawById.get(b).at[0]);
+              for (const nb of nbs) {
+                used.add(nb);
+                q.push(nb);
+              }
+            }
+          };
+          for (const st of starts) if (!used.has(st)) walk(st);
+          ids = ordered;
+        } else {
+          ids.sort((a, b) => rawById.get(a).at[0] - rawById.get(b).at[0]);
+        }
+        const meanX = ids.reduce((s, id) => s + rawById.get(id).at[0], 0) / ids.length;
+        return { ids, meanX, containsFocus: ids.includes(focusId) };
+      });
+      blocks.sort((a, b) => a.meanX - b.meanX);
+      blocksByLayer.set(L, blocks);
+    }
+
+    // Helper: map nodeId -> normalized horizontal rank [0..1] on its layer
+    const computePosMap = () => {
+      const pos = new Map();
+      for (const L of layerNums) {
+        const blks = blocksByLayer.get(L);
+        let flat = [];
+        for (const b of blks) flat.push(...b.ids);
+        const denom = Math.max(1, flat.length - 1);
+        for (let i = 0; i < flat.length; i++) pos.set(flat[i], flat.length === 1 ? 0.5 : i / denom);
+      }
+      return pos;
+    };
+
+    // 2-Sweep Barycenter (Top-down, then Bottom-up)
+    for (let sweep = 0; sweep < 2; sweep++) {
+      const pos = computePosMap();
+      const order = sweep === 0 ? layerNums.slice(1) : [...layerNums].reverse().slice(1);
+      for (const L of order) {
+        const blks = blocksByLayer.get(L);
+        for (const blk of blks) {
+          let sum = 0, cnt = 0;
+          for (const id of blk.ids) {
+            const neighbors = sweep === 0 ? inducedIn.get(id) : inducedOut.get(id);
+            for (const nb of neighbors || []) {
+              const nl = layer.get(nb);
+              if (sweep === 0 ? nl < L : nl > L) {
+                if (pos.has(nb)) { sum += pos.get(nb); cnt++; }
+              }
+            }
+          }
+          blk._bary = cnt > 0 ? sum / cnt : blk.containsFocus ? 0.5 : 0.5 + (blk.meanX - 700) * 0.0004;
+        }
+        blks.sort((a, b) => a._bary - b._bary || a.meanX - b.meanX);
+      }
+      // Keep focus block near horizontal center of layer 0 if layer 0 has >= 3 blocks
+      const zBlks = blocksByLayer.get(0);
+      if (zBlks && zBlks.length >= 3) {
+        const fIdx = zBlks.findIndex((b) => b.containsFocus);
+        const midIdx = Math.floor(zBlks.length / 2);
+        if (fIdx >= 0 && fIdx !== midIdx) {
+          const [fb] = zBlks.splice(fIdx, 1);
+          zBlks.splice(midIdx, 0, fb);
+        }
+      }
+    }
+
+    // 5. Viewport Allocation, Multi-Tier Staggered Sub-Row Packing & Axis Ruler
+    const plotLeft = 158;
+    const plotRight = hasParadoxLoops ? 1334 : 1368;
+    const plotW = plotRight - plotLeft;
+    const plotTop = 82;
+    const plotBottom = 898;
+    const plotH = plotBottom - plotTop;
+    const plotMidX = round((plotLeft + plotRight) / 2);
+
+    const layerCount = layerNums.length;
+    let baseCardScale = clamp(1.36 - Math.max(0, layerCount - 3) * 0.06, 1.04, 1.34);
+    if (coneIds.length > 26) baseCardScale = Math.min(baseCardScale, 1.06);
+    if (coneIds.length > 34) baseCardScale = Math.min(baseCardScale, 0.96);
+    if (dv.showForms) baseCardScale = Math.min(baseCardScale, coneIds.length > 24 ? 1.0 : 1.18);
+
+    const packAllLayers = (scaleFactor, maxFormRows) => {
+      const packedLayers = [];
+      const builtNodeMap = new Map();
+      const partnerGap = 30;
+      const capsuleGap = 14;
+
+      for (const L of layerNums) {
+        const blks = blocksByLayer.get(L);
+        let layerScale = scaleFactor;
+        const measureBlock = (blk, sc) => {
+          const items = blk.ids.map((id) => {
+            const rn = rawById.get(id);
+            const built = cardRectDynamic(rn, { scale: sc, showForms: dv.showForms, maxFormRows });
+            return { id, raw: rn, built };
+          });
+          let bw = 0, bh = 0;
+          for (let i = 0; i < items.length; i++) {
+            bw += items[i].built.rect.w;
+            if (items[i].built.rect.h > bh) bh = items[i].built.rect.h;
+            if (i > 0) {
+              const prev = items[i - 1].raw, cur = items[i].raw;
+              const isCap = prev.capsule && prev.capsule === cur.capsule;
+              bw += isCap ? capsuleGap : partnerGap;
+            }
+          }
+          return { blk, items, w: round(bw), h: round(bh) };
+        };
+
+        let mBlocks = blks.map((blk) => measureBlock(blk, layerScale));
+        let blockGap = 24;
+        let rowW = mBlocks.reduce((s, b, i) => s + b.w + (i ? blockGap : 0), 0);
+
+        // Compaction pass if moderately wide
+        if (rowW > plotW - 12 && rowW <= (plotW - 12) * 1.32) {
+          blockGap = 12;
+          rowW = mBlocks.reduce((s, b, i) => s + b.w + (i ? blockGap : 0), 0);
+          if (rowW > plotW - 12) {
+            layerScale = Math.max(0.84, round(layerScale * ((plotW - 16) / rowW)));
+            mBlocks = blks.map((blk) => measureBlock(blk, layerScale));
+            rowW = mBlocks.reduce((s, b, i) => s + b.w + (i ? blockGap : 0), 0);
+          }
+        }
+
+        // Sub-row packing (1, 2, or more staggered tiers if high-fanout like odyssey/zeus depth=4!)
+        let subRows = [];
+        if (rowW <= plotW - 12 || mBlocks.length === 1) {
+          subRows = [mBlocks];
+        } else {
+          blockGap = 16;
+          const targetRowW = Math.max(plotW - 24, Math.ceil(rowW / Math.max(2, Math.ceil(rowW / (plotW - 36)))));
+          let curRow = [];
+          let curW = 0;
+          for (const mb of mBlocks) {
+            const addW = (curRow.length ? blockGap : 0) + mb.w;
+            if (curRow.length > 0 && curW + addW > Math.min(plotW - 12, targetRowW + 40)) {
+              subRows.push(curRow);
+              curRow = [mb];
+              curW = mb.w;
+            } else {
+              curRow.push(mb);
+              curW += addW;
+            }
+          }
+          if (curRow.length) subRows.push(curRow);
+        }
+
+        // Per sub-row strict width fit guarantee (guarantees 0 horizontal overlaps & strict bounds!)
+        const placedSubRows = subRows.map((sBlks) => {
+          let gap = sBlks.length > 1 ? blockGap : 0;
+          let totW = sBlks.reduce((s, b, i) => s + b.w + (i ? gap : 0), 0);
+          if (totW > plotW - 12) {
+            gap = 10;
+            totW = sBlks.reduce((s, b, i) => s + b.w + (i ? gap : 0), 0);
+          }
+          if (totW > plotW - 12) {
+            // Proportionally shrink card widths in this sub-row
+            const cardTotal = sBlks.reduce((s, b) => s + b.items.reduce((cs, it) => cs + it.built.rect.w, 0), 0);
+            const overhead = totW - cardTotal;
+            const shrinkRatio = Math.max(0.65, (plotW - 14 - overhead) / Math.max(1, cardTotal));
+            for (const mb of sBlks) {
+              let nw = 0;
+              for (let i = 0; i < mb.items.length; i++) {
+                const it = mb.items[i];
+                it.built.rect.w = Math.max(64, round(it.built.rect.w * shrinkRatio));
+                fitCardTypography(it.built.rect, it.raw, 7.6, 7.0);
+                if (dv.showForms && it.built.formItems.length) {
+                  const t2 = layoutFormPillsInCard(it.built.rect, it.built.formItems, { maxRows: maxFormRows });
+                  it.built.formPills = t2.pills;
+                  it.built.formTrayY = t2.pills.length ? t2.trayY : 0;
+                  it.built.rect.h = round(it.built.rect.bodyH + t2.trayH);
+                }
+                nw += it.built.rect.w;
+                if (i > 0) {
+                  const isCap = mb.items[i - 1].raw.capsule && mb.items[i - 1].raw.capsule === it.raw.capsule;
+                  nw += isCap ? capsuleGap : partnerGap;
+                }
+              }
+              mb.w = round(nw);
+              mb.h = Math.max(...mb.items.map((it) => it.built.rect.h));
+            }
+            totW = sBlks.reduce((s, b, i) => s + b.w + (i ? gap : 0), 0);
+          }
+          const maxH = Math.max(...sBlks.map((b) => b.h), 26);
+          return { blocks: sBlks, gap, totalW: totW, maxH };
+        });
+
+        for (const sr of placedSubRows) {
+          for (const mb of sr.blocks) {
+            for (const it of mb.items) builtNodeMap.set(it.id, it);
+          }
+        }
+        packedLayers.push({ gen: L, subRows: placedSubRows });
+      }
+      return { packedLayers, builtNodeMap };
+    };
+
+    // Pack layers and ensure total vertical height fits inside plotH with zero overlap!
+    let curScale = baseCardScale;
+    let curFormRows = dv.showForms && coneIds.length > 22 ? 1 : 2;
+    let packed = packAllLayers(curScale, curFormRows);
+
+    const calcMinHeight = (pLayers, subGap, interGap) => {
+      let h = 0;
+      for (let li = 0; li < pLayers.length; li++) {
+        const srs = pLayers[li].subRows;
+        for (let si = 0; si < srs.length; si++) {
+          h += srs[si].maxH;
+          if (si > 0) h += subGap;
+        }
+        if (li > 0) h += interGap;
+      }
+      return h;
+    };
+
+    let subRowGap = 24;
+    let minInterGap = 44;
+    if (calcMinHeight(packed.packedLayers, subRowGap, minInterGap) > plotH) {
+      subRowGap = 16;
+      minInterGap = 28;
+    }
+    if (calcMinHeight(packed.packedLayers, subRowGap, minInterGap) > plotH && curFormRows > 1) {
+      curFormRows = 1;
+      packed = packAllLayers(curScale, curFormRows);
+    }
+    while (calcMinHeight(packed.packedLayers, subRowGap, minInterGap) > plotH && curScale > 0.78) {
+      curScale = round(curScale - 0.08);
+      packed = packAllLayers(curScale, curFormRows);
+      subRowGap = 12;
+      minInterGap = 20;
+    }
+
+    // Distribute vertical slack evenly across inter-layer corridors
+    const minReqH = calcMinHeight(packed.packedLayers, subRowGap, minInterGap);
+    const slack = Math.max(0, plotH - minReqH);
+    const interLayerGaps = Math.max(1, packed.packedLayers.length - 1);
+    const extraPerCorridor = packed.packedLayers.length > 1 ? Math.min(84, slack / interLayerGaps) : 0;
+    const actualInterGap = round(minInterGap + extraPerCorridor);
+    const totalUsedH = calcMinHeight(packed.packedLayers, subRowGap, actualInterGap);
+    let curY = round(plotTop + Math.max(0, (plotH - totalUsedH) / 2));
+
+    const nodes = [];
+    const axisLayers = [];
+    const partnerGap = 30;
+    const capsuleGap = 14;
+
+    for (const pl of packed.packedLayers) {
+      const layerYTop = curY;
+      let layerNodeCount = 0;
+      for (let si = 0; si < pl.subRows.length; si++) {
+        const sr = pl.subRows[si];
+        const rowCy = round(curY + sr.maxH / 2);
+        let curX = round(clamp(plotMidX - sr.totalW / 2, plotLeft + 6, plotRight - 6 - sr.totalW));
+        for (let bi = 0; bi < sr.blocks.length; bi++) {
+          const mb = sr.blocks[bi];
+          for (let ii = 0; ii < mb.items.length; ii++) {
+            const it = mb.items[ii];
+            const r = it.built.rect;
+            const cx = round(curX + r.w / 2);
+            const cy = rowCy;
+            r.cx = cx;
+            r.cy = cy;
+            r.x = round(cx - r.w / 2);
+            r.y = round(cy - r.h / 2);
+            fitCardTypography(r, it.raw, 7.6, 7.0);
+            let finalPills = [];
+            let finalTrayY = 0;
+            if (dv.showForms && it.built.formItems.length) {
+              const tray = layoutFormPillsInCard(r, it.built.formItems, { maxRows: curFormRows });
+              finalPills = tray.pills;
+              finalTrayY = tray.pills.length ? tray.trayY : 0;
+            }
+            const houseObj = it.raw.house ? houseById.get(it.raw.house) : null;
+            nodes.push({
+              ...it.raw,
+              at: [cx, cy],
+              _rect: r,
+              _houseObj: houseObj,
+              _layer: pl.gen,
+              _isFocus: it.id === focusId,
+              _formPills: finalPills,
+              _formTrayY: finalTrayY,
+              _formItems: it.built.formItems,
+              _formCount: it.built.formCount,
+            });
+            layerNodeCount++;
+            curX = round(curX + r.w);
+            if (ii < mb.items.length - 1) {
+              const nextRaw = mb.items[ii + 1].raw;
+              const isCap = it.raw.capsule && it.raw.capsule === nextRaw.capsule;
+              curX = round(curX + (isCap ? capsuleGap : partnerGap));
+            }
+          }
+          if (bi < sr.blocks.length - 1) curX = round(curX + sr.gap);
+        }
+        curY = round(curY + sr.maxH + (si < pl.subRows.length - 1 ? subRowGap : 0));
+      }
+      const layerYBot = curY;
+      axisLayers.push({
+        gen: pl.gen,
+        tag: pl.gen === 0 ? "FOCUS" : pl.gen < 0 ? `GEN −${Math.abs(pl.gen)}` : `GEN +${pl.gen}`,
+        label: generationLabel(pl.gen, dv.edgeLens),
+        count: layerNodeCount,
+        yTop: round(layerYTop - 8),
+        yBottom: round(layerYBot + 8),
+        yMid: round((layerYTop + layerYBot) / 2),
+        isFocus: pl.gen === 0,
+      });
+      curY = round(curY + actualInterGap);
+    }
+
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+    const diagramStops = new Set(nodes.map((n) => n.name));
+    const capsules = EDGE_LENS_META[dv.edgeLens]?.capsules ? buildCapsules(nodes) : [];
+
+    // 6. Build Cone Unions & Synthetic Paradox Back-Edges for Back-Children
+    const usedBusYs = [];
+    const unions = [];
+    const extraParadoxEdges = [];
+    const existingPairKeys = new Set(coneEdgesRaw.map((e) => `${e.from}->${e.to}`));
+
+    for (let ui = 0; ui < coneUnionsRaw.length; ui++) {
+      const u = coneUnionsRaw[ui];
+      const maxPL = Math.max(...u.partners.map((p) => layer.get(p)));
+      const downChildren = u.children.filter((c) => layer.get(c) > maxPL);
+      const backChildren = u.children.filter((c) => layer.get(c) <= maxPL);
+      for (const bc of backChildren) {
+        const alreadyLinked = u.partners.some((p) => existingPairKeys.has(`${p}->${bc}`));
+        if (!alreadyLinked && u.partners[0]) {
+          extraParadoxEdges.push({
+            from: u.partners[0],
+            to: bc,
+            kind: "bootstrap",
+            label: u.label || "Paradox descent",
+            certainty: u.certainty || "canonical",
+            _paradoxLoop: true,
+          });
+          existingPairKeys.add(`${u.partners[0]}->${bc}`);
+        }
+      }
+      const built = buildDynamicUnion(
+        { ...u, children: downChildren },
+        ui,
+        nodeById,
+        nodes,
+        usedBusYs,
+        7,
+        { minX: plotLeft - 4, maxX: plotRight + 4, minY: plotTop - 8, maxY: plotBottom + 8 },
+      );
+      if (built) unions.push(built);
+    }
+
+    // 7. Build Cone Edges (Dedicated Outer Return Rails for Paradox Loops + Skip-Layer Gutters)
+    const edges = [];
+    let paradoxRailIdx = 0;
+    const allConeEdges = [
+      ...coneEdgesRaw.map((e, idx) => ({ ...e, _paradoxLoop: paradoxEdgeSet.has(idx) })),
+      ...extraParadoxEdges,
+    ];
+
+    for (let ei = 0; ei < allConeEdges.length; ei++) {
+      const e = allConeEdges[ei];
+      const fromNode = nodeById.get(e.from);
+      const toNode = nodeById.get(e.to);
+      if (!fromNode || !toNode) continue;
+      const lf = fromNode._layer, lt = toNode._layer;
+      let eg;
+      if (e._paradoxLoop && fromNode.id !== toNode.id) {
+        // Dedicated outer right return rail so bootstrap/time loops are crystal clear!
+        const railX = round(Math.min(1372, 1344 + (paradoxRailIdx % 4) * 8));
+        paradoxRailIdx++;
+        const r0 = fromNode._rect, r1 = toNode._rect;
+        const outY = round(clamp(r0.y + r0.h + 10 + (paradoxRailIdx % 3) * 5, plotTop - 6, plotBottom + 6));
+        const inY = round(clamp(r1.y - 10 - (paradoxRailIdx % 3) * 5, plotTop - 6, plotBottom + 6));
+        const via = [[r0.cx, outY], [railX, outY], [railX, inY], [r1.cx, inY]];
+        eg = buildFromVia(fromNode, toNode, via);
+      } else if (Math.abs(lt - lf) >= 2) {
+        // Skip-layer edge: route along left or right open gutter rather than slicing intermediate rows!
+        const r0 = fromNode._rect, r1 = toNode._rect;
+        const goRight = (r0.cx + r1.cx) / 2 >= plotMidX;
+        const gutterX = goRight ? round(plotRight - 4) : round(plotLeft + 4);
+        const outY = lt > lf ? round(r0.y + r0.h + 9) : round(r0.y - 9);
+        const inY = lt > lf ? round(r1.y - 9) : round(r1.y + r1.h + 9);
+        const via = [[r0.cx, outY], [gutterX, outY], [gutterX, inY], [r1.cx, inY]];
+        eg = buildFromVia(fromNode, toNode, via);
+      } else if (lt === lf + 1 && Math.abs(toNode._rect.cx - fromNode._rect.cx) < 420) {
+        // Clean adjacent-layer orthogonal step
+        const r0 = fromNode._rect, r1 = toNode._rect;
+        const sy = round(r0.y + r0.h + 1);
+        const ey = round(r1.y - 1.5);
+        const my = round((sy + ey) / 2);
+        if (Math.abs(r1.cx - r0.cx) < 2) {
+          eg = { d: `M${r0.cx} ${sy}L${r1.cx} ${ey}`, pts: [[r0.cx, sy], [r1.cx, ey]], mid: [r0.cx, my], end: [r1.cx, ey], angle: Math.PI / 2 };
+        } else {
+          eg = buildFromVia(fromNode, toNode, [[r0.cx, my], [r1.cx, my]]);
+        }
+      } else {
+        // Same-layer or short lateral edge (strip stale atlas via/curve coordinates)
+        const cleanEdge = { ...e, via: undefined, curve: undefined };
+        eg = computeEdgePath(fromNode, toNode, cleanEdge);
+      }
+      edges.push({
+        ...e,
+        via: undefined,
+        _idx: ei,
+        _overlay: isOverlayEdge(e),
+        _paradoxLoop: !!e._paradoxLoop,
+        fromNode,
+        toNode,
+        ...eg,
+      });
+    }
+
+    runCorridorRouter(nodes, unions, edges, {
+      headerRects: [],
+      cartoucheBox: null,
+      bounds: [154, 74, 1376, 908],
+      laneSep: 7,
+      repairPiercings: true,
+    });
+
+    const adjById = rebuildAdjacency(nodes, unions, edges, capsules);
+    const activeHouseIds = new Set(nodes.map((n) => n.house).filter(Boolean));
+    const filteredHouses = houses.filter((h) => activeHouseIds.has(h.id));
+
+    const dirLabel = dv.direction === "ancestors" ? `−${dv.depth} gen` : dv.direction === "descendants" ? `+${dv.depth} gen` : `±${dv.depth} gen`;
+    const axisRuler = {
+      x: 18,
+      y: 74,
+      w: 128,
+      h: 834,
+      spineX: 144,
+      hasParadoxLoops,
+      layers: axisLayers,
+    };
+
+    const geom = {
+      cartouche: geo.cartouche || null,
+      houses: filteredHouses.length ? filteredHouses : houses,
+      houseById,
+      bands: [],
+      capsules,
+      nodes,
+      nodeById,
+      unions,
+      edges,
+      hasOverlays: edges.some((e) => e._overlay) || capsules.length > 0,
+      annotations: [],
+      diagramStops,
+      adjById,
+      _dynamic: {
+        ...dv,
+        focusId,
+        isCanonical: false,
+        availableLenses: meta.lenses.map((l) => l.id),
+        eras: meta.eras,
+        subtitleOverride: `Lineage Cone · ${focusRaw.name} (${dirLabel})`,
+      },
+      axisRuler,
+      eraRail: null,
+      portals: [],
+      activeEras: meta.eras,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    if (dv.dissolveErased) applyDissolveErased(geom);
+    return geom;
+  }
+
+  // ── Mode "era": Cohort Stratification, Active Form Swapping & Top-Right Horizontal Era Axis Rail ──
+  function resolveActiveForm(node, eraObj, meta) {
+    if (!node || !eraObj) return null;
+    const forms = Array.isArray(node.forms) ? node.forms : [];
+
+    // 1. Explicit authored node.activeForms mapping (supports keys by era.id, String(era.order), or String(era.index))
+    if (node.activeForms && typeof node.activeForms === "object") {
+      const keys = [eraObj.id, String(eraObj.order), String(eraObj.index)];
+      for (const k of keys) {
+        if (Object.prototype.hasOwnProperty.call(node.activeForms, k)) {
+          const val = node.activeForms[k];
+          let f = null;
+          if (typeof val === "number" && forms[val]) f = forms[val];
+          else if (typeof val === "string") f = forms.find((x) => x.name === val) || { name: val, kind: "name" };
+          if (f && f.name) return { form: f, swapTitle: f.kind !== "title" && f.kind !== "alias" && f.name !== node.name };
+        }
+      }
+    }
+
+    // 2. Inline form era binding (form.era === eraObj.id || form.eraOrder === eraObj.order)
+    if (forms.length) {
+      const direct = forms.find(
+        (f) => (f.era && f.era === eraObj.id) || (typeof f.eraOrder === "number" && f.eraOrder === eraObj.order),
+      );
+      if (direct && direct.name) {
+        return { form: direct, swapTitle: direct.kind !== "title" && direct.kind !== "alias" && direct.name !== node.name };
+      }
+    }
+
+    // 3. Safe monotonic span fallback (only for nodes spanning >= 2 eras with >= 2 non-disguise chronological forms)
+    const eraIndices = meta?.nodeEraMap?.get(node.id);
+    if (forms.length >= 2 && eraIndices && eraIndices.length >= 2) {
+      const e0 = eraIndices[0];
+      const e1 = eraIndices[eraIndices.length - 1];
+      if (e1 > e0 && eraObj.index >= e0 && eraObj.index <= e1) {
+        const chronForms = forms.filter((f) => ["name", "title", "transformation", "incarnation"].includes(f.kind));
+        if (chronForms.length >= 2) {
+          const frac = (eraObj.index - e0) / (e1 - e0);
+          const idx = clamp(Math.round(frac * (chronForms.length - 1)), 0, chronForms.length - 1);
+          const chosen = chronForms[idx];
+          if (chosen && chosen.name) {
+            return { form: chosen, swapTitle: chosen.kind !== "title" && chosen.kind !== "alias" && chosen.name !== node.name };
+          }
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function prepareEraMode(geo, dv, meta) {
+    // Spatially stable base: canonical atlas (or expanded panel if panelId explicitly combined)
+    const baseGeom = dv.panelId
+      ? preparePanelMode(geo, { ...dv, mode: "panel" }, meta)
+      : prepareCanonicalAtlas(geo);
+
+    if (!dv.panelId) {
+      applyEdgeLens(baseGeom, dv);
+      if (dv.dissolveErased) applyDissolveErased(baseGeom);
+    }
+
+    const eras = meta.eras.length
+      ? meta.eras
+      : [{ index: 0, id: "era-0", label: "All Figures", shortLabel: "All", order: 0, dates: "", note: "" }];
+    const k = clamp(dv.eraIndex ?? 0, 0, eras.length - 1);
+    const eraObj = eras[k];
+    const eraMode = dv.eraMode || "cumulative";
+
+    let activeCount = 0;
+    let formSwapCount = 0;
+
+    for (const n of baseGeom.nodes) {
+      const indices = meta.nodeEraMap.get(n.id) || [0];
+      const minE = indices[0];
+      const maxE = indices[indices.length - 1];
+      let state = "active";
+      if (indices.includes(k)) {
+        state = "active";
+        activeCount++;
+      } else if (maxE < k) {
+        state = "past";
+        n._opacity = Math.min(n._opacity ?? 1, eraMode === "cohort" ? 0.38 : 0.78);
+      } else if (minE > k) {
+        state = "future";
+        if (eraMode === "progressive") {
+          n._hidden = true;
+          n._opacity = 0;
+        } else {
+          n._opacity = Math.min(n._opacity ?? 1, 0.13);
+        }
+      } else {
+        // Non-contiguous time-traveler between earlier and later appearances
+        state = "past";
+        n._opacity = Math.min(n._opacity ?? 1, eraMode === "cohort" ? 0.34 : 0.72);
+      }
+      n._eraState = state;
+
+      // Apply era-appropriate active form display WITHOUT mutating raw n.name!
+      if (state === "active" || (state === "past" && eraMode !== "cohort")) {
+        const resolved = resolveActiveForm(n, eraObj, meta);
+        if (resolved && resolved.form) {
+          const f = resolved.form;
+          const r = n._rect;
+          if (f.kind === "title" || f.kind === "alias") {
+            r.displayName = n.name;
+            r.sub = `${f.name} · ${f.kind}`;
+          } else if (f.name !== n.name) {
+            r.displayName = f.name;
+            r.sub = `${n.name} · ${f.kind}`;
+          }
+          fitCardTypography(r, n, 7.6, 7.2);
+          n._activeForm = {
+            name: f.name,
+            kind: f.kind || "name",
+            canonicalName: n.name,
+            eraLabel: eraObj.label,
+          };
+          if (state === "active") formSwapCount++;
+        }
+      }
+
+      if (dv.showForms && !dv.panelId) {
+        attachCompactFormBadge(n);
+      }
+    }
+
+    // Stratify edges & unions cleanly by endpoint era states
+    for (const e of baseGeom.edges) {
+      if (e.fromNode._hidden || e.toNode._hidden) {
+        e._hidden = true;
+        e._opacity = 0;
+        continue;
+      }
+      const sa = e.fromNode._eraState;
+      const sb = e.toNode._eraState;
+      if (sa === "future" || sb === "future") {
+        e._opacity = Math.min(e._opacity ?? 1, 0.10);
+      } else if (sa === "active" || sb === "active") {
+        e._opacity = Math.min(e._opacity ?? 1, 0.95);
+      } else {
+        e._opacity = Math.min(e._opacity ?? 1, eraMode === "cohort" ? 0.32 : 0.70);
+      }
+    }
+    for (const u of baseGeom.unions) {
+      if (u.partnerNodes.some((pn) => pn._hidden)) {
+        u._hidden = true;
+        u._opacity = 0;
+        continue;
+      }
+      const states = [...u.partnerNodes, ...u.childNodes].map((m) => m._eraState);
+      if (states.every((s) => s === "future")) {
+        u._opacity = Math.min(u._opacity ?? 1, 0.10);
+      } else if (states.some((s) => s === "active")) {
+        u._opacity = Math.min(u._opacity ?? 1, 0.95);
+      } else if (states.every((s) => s === "past")) {
+        u._opacity = Math.min(u._opacity ?? 1, eraMode === "cohort" ? 0.32 : 0.70);
+      } else {
+        u._opacity = Math.min(u._opacity ?? 1, 0.20);
+      }
+    }
+
+    // Build Top-Right Horizontal Era Axis Rail (verified empty header strip on all 18 plates!)
+    const cartoucheRight = geo.cartouche ? geo.cartouche[0] + 260 : 516;
+    const railLeft = Math.max(544, round(cartoucheRight + 20));
+    const railRight = 1372;
+    const railCy = geo.cartouche ? geo.cartouche[1] : 36;
+    const railW = round(railRight - railLeft);
+    const railH = 36;
+    const railY = round(railCy - railH / 2);
+
+    const telemetryText = formSwapCount > 0 ? `${activeCount} active · ${formSwapCount} forms` : `${activeCount} active`;
+    const telemetryW = round(Math.max(82, estWidth(telemetryText, 7.6, 1.02) + 14));
+    const trackX0 = round(railLeft + 38);
+    const trackX1 = round(railRight - telemetryW - 38);
+    const trackY = round(railY + 13);
+    const stopSlotW = eras.length > 1 ? round((trackX1 - trackX0) / (eras.length - 1)) : round(trackX1 - trackX0);
+
+    const stops = eras.map((e, i) => {
+      const sx = eras.length === 1 ? round((trackX0 + trackX1) / 2) : round(trackX0 + (i / (eras.length - 1)) * (trackX1 - trackX0));
+      const slotW = Math.max(46, Math.min(130, stopSlotW - 4));
+      return {
+        index: i,
+        id: e.id,
+        label: e.label,
+        shortLabel: shortenEraLabel(e.shortLabel || e.label, slotW < 76 ? 11 : 15),
+        dates: e.dates || "",
+        x: sx,
+        y: trackY,
+        w: slotW,
+        h: 32,
+        count: meta.eraCounts[i] || 0,
+        active: i === k,
+        past: i < k,
+      };
+    });
+
+    baseGeom.eraRail = {
+      x: railLeft,
+      y: railY,
+      w: railW,
+      h: railH,
+      trackX0,
+      trackX1,
+      trackY,
+      activeIndex: k,
+      eraMode,
+      activeCount,
+      formSwapCount,
+      telemetryText,
+      telemetryW,
+      stops,
+    };
+    baseGeom.activeEras = eras;
+    baseGeom._dynamic = {
+      ...dv,
+      eraIndex: k,
+      isCanonical: false,
+      availableLenses: meta.lenses.map((l) => l.id),
+      eras,
+      subtitleOverride: `Era · ${eraObj.label}`,
+    };
+
+    return baseGeom;
+  }
+
+  // ── Unified Prepare Entrypoint ──
+  function prepare(geo, dynamicView = null) {
+    if (!dynamicView) return prepareCanonicalAtlas(geo);
+    const dv = normalizeDynamicView(geo, dynamicView);
+    if (isCanonicalAtlas(dv)) return prepareCanonicalAtlas(geo);
+
+    const meta = resolveDynamicMeta(geo);
+    if (dv.mode === "panel") return preparePanelMode(geo, dv, meta);
+    if (dv.mode === "cone") return prepareConeMode(geo, dv, meta);
+    if (dv.mode === "era") return prepareEraMode(geo, dv, meta);
+
+    // Non-canonical "atlas" (active edgeLens, showForms, or dissolveErased)
+    const geom = prepareCanonicalAtlas(geo);
+    applyEdgeLens(geom, dv);
+    if (dv.dissolveErased) applyDissolveErased(geom);
+    if (dv.showForms) {
+      for (const n of geom.nodes) attachCompactFormBadge(n);
+    }
+    const subParts = [];
+    if (dv.edgeLens !== "all") subParts.push(EDGE_LENS_META[dv.edgeLens]?.label || dv.edgeLens);
+    if (dv.dissolveErased) subParts.push("Origin Survivors");
+    if (dv.showForms) subParts.push("Names & Forms");
+    geom.activeEras = meta.eras;
+    geom._dynamic = {
+      ...dv,
+      isCanonical: false,
+      availableLenses: meta.lenses.map((l) => l.id),
+      eras: meta.eras,
+      subtitleOverride: subParts.length ? subParts.join(" · ") : null,
+    };
+    return geom;
+  }
+
+  // ── SVG Dynamic Painters (100% Visual Parity with atlas/canvas/genealogy.js) ──
   function arrowSVG(end, angle, color, size = 5.4) {
     const a1 = angle + Math.PI * 0.82;
     const a2 = angle - Math.PI * 0.82;
@@ -1033,14 +4183,182 @@ const AtlasGenealogy = ((base) => {
     return path(`M${round(end[0])},${round(end[1])}L${p1}L${p2}Z`, `fill="${color}" stroke="none"`);
   }
 
-  function render(c, geo, geom, data, opts = {}) {
+  function formToneColor(c, tone) {
+    if (c.ink) return c.pen;
+    if (tone === "special") return c.special || c.accent;
+    if (tone === "divine") return c.divine || c.trim;
+    if (tone === "pen") return c.pen;
+    return c.trim;
+  }
+
+  function renderGenerationAxisSVG(c, axisRuler) {
+    if (!axisRuler || !axisRuler.layers?.length) return "";
+    let svg = "";
+    const focusCol = c.ink ? c.pen : c.accent || c.trim;
+    // Alternating subtle generation tint bands across the plot
+    for (let i = 0; i < axisRuler.layers.length; i++) {
+      const l = axisRuler.layers[i];
+      const lh = Math.max(20, round(l.yBottom - l.yTop));
+      if (l.isFocus) {
+        svg += rect(152, l.yTop, 1222, lh, `rx="4" fill="${focusCol}" opacity="${c.dark ? ".12" : ".07"}"`);
+        svg += rect(152, l.yTop, 3, lh, `rx="1.5" fill="${focusCol}" opacity=".78"`);
+      } else {
+        svg += rect(152, l.yTop, 1222, lh, `rx="4" fill="${i % 2 ? c.bandAlt : c.band}" opacity="${c.dark ? ".28" : ".22"}"`);
+      }
+    }
+    // Left ruler plaque & vertical spine
+    svg += rect(axisRuler.x, axisRuler.y, axisRuler.w, axisRuler.h, `rx="5" fill="${c.card}" fill-opacity="${c.dark ? ".55" : ".62"}" stroke="${c.grid}" stroke-width=".75"`);
+    svg += path(`M${axisRuler.spineX} ${axisRuler.y + 8}V${axisRuler.y + axisRuler.h - 8}`, `fill="none" stroke="${c.trim}" stroke-width="1.2" opacity=".75"`);
+
+    for (const l of axisRuler.layers) {
+      const col = l.isFocus ? focusCol : c.trim;
+      const y0 = round(clamp(l.yTop + 4, axisRuler.y + 6, axisRuler.y + axisRuler.h - 6));
+      const y1 = round(clamp(l.yBottom - 4, axisRuler.y + 6, axisRuler.y + axisRuler.h - 6));
+      const ym = round(clamp(l.yMid, axisRuler.y + 18, axisRuler.y + axisRuler.h - 18));
+      // Bracket ticks on spine
+      svg += path(`M${axisRuler.spineX - 5} ${y0}H${axisRuler.spineX}V${y1}H${axisRuler.spineX - 5}`, `fill="none" stroke="${col}" stroke-width="${l.isFocus ? "1.4" : ".9"}" opacity=".75"`);
+      if (l.isFocus) {
+        svg += circle(axisRuler.spineX, ym, 5.2, `fill="${c.paper}" stroke="${focusCol}" stroke-width="1.3"`);
+        svg += circle(axisRuler.spineX, ym, 2.6, `fill="${focusCol}"`);
+      } else {
+        svg += circle(axisRuler.spineX, ym, 2.8, `fill="${c.card}" stroke="${col}" stroke-width="1.1"`);
+      }
+      svg += text(l.tag, axisRuler.spineX - 11, ym - 3, 8.2, `text-anchor="end" fill="${col}" font-weight="700" letter-spacing=".8"`);
+      svg += text(l.label, axisRuler.spineX - 11, ym + 7.5, 7.8, `text-anchor="end" fill="${c.pen}" font-style="italic" opacity=".88"`);
+      svg += text(`${l.count} fig.`, axisRuler.spineX - 11, ym + 16.5, 7.0, `text-anchor="end" fill="${c.trim}" opacity=".75"`);
+    }
+    if (axisRuler.hasParadoxLoops) {
+      const loopCol = c.ink ? c.pen : c.loop || c.accent;
+      const by = axisRuler.y + axisRuler.h - 24;
+      svg += rect(axisRuler.x + 8, by, axisRuler.w - 18, 17, `rx="3" fill="${c.paper}" stroke="${loopCol}" stroke-width=".85" stroke-dasharray="3 2"`);
+      svg += text("∞ Paradox return", axisRuler.x + 8 + (axisRuler.w - 18) / 2, by + 11.4, 7.4, `fill="${loopCol}" font-weight="700"`);
+    }
+    return group("", svg);
+  }
+
+  function renderEraAxisRailSVG(c, eraRail) {
+    if (!eraRail || !eraRail.stops?.length) return "";
+    const activeCol = c.ink ? c.pen : c.accent || c.trim;
+    let svg = "";
+    svg += rect(eraRail.x, eraRail.y, eraRail.w, eraRail.h, `rx="4" fill="${c.card}" fill-opacity=".94" stroke="${c.trim}" stroke-width=".85" stroke-opacity=".7"`);
+    // Track line
+    svg += path(`M${eraRail.trackX0} ${eraRail.trackY}H${eraRail.trackX1}`, `fill="none" stroke="${c.grid}" stroke-width="1.3" opacity=".8"`);
+    const activeStop = eraRail.stops[eraRail.activeIndex];
+    if (activeStop && eraRail.eraMode !== "cohort" && activeStop.x > eraRail.trackX0) {
+      svg += path(`M${eraRail.trackX0} ${eraRail.trackY}H${activeStop.x}`, `fill="none" stroke="${activeCol}" stroke-width="2.1" opacity=".82"`);
+    }
+    for (const s of eraRail.stops) {
+      if (s.active) {
+        svg += circle(s.x, s.y, 6.4, `fill="${c.paper}" stroke="${activeCol}" stroke-width="1.25"`);
+        svg += circle(s.x, s.y, 3.6, `fill="${activeCol}"`);
+      } else if (s.past) {
+        svg += circle(s.x, s.y, 3.2, `fill="${c.trim}" stroke="${c.paper}" stroke-width=".8" opacity=".82"`);
+      } else {
+        svg += circle(s.x, s.y, 3.0, `fill="${c.card}" stroke="${c.grid}" stroke-width="1.1"`);
+      }
+      let fs = 7.4;
+      while (fs > 6.3 && estWidth(s.shortLabel, fs, s.active ? 1.05 : 1) > s.w) fs = round(fs - 0.25);
+      svg += text(
+        s.shortLabel,
+        s.x,
+        eraRail.y + eraRail.h - 5.2,
+        fs,
+        `fill="${s.active ? c.pen : c.trim}" font-weight="${s.active ? 700 : 500}" opacity="${s.active ? "1" : ".85"}"`,
+      );
+    }
+    // Right-aligned telemetry chip
+    const tx = round(eraRail.x + eraRail.w - eraRail.telemetryW - 7);
+    const ty = round(eraRail.y + 8);
+    svg += rect(tx, ty, eraRail.telemetryW, 20, `rx="3" fill="${c.paper}" stroke="${activeCol}" stroke-width=".75" stroke-opacity=".65"`);
+    svg += text(eraRail.telemetryText, tx + eraRail.telemetryW / 2, ty + 12.6, 7.5, `fill="${c.pen}" font-weight="600"`);
+    return group("", svg);
+  }
+
+  function renderPortalAnchorsSVG(c, portals) {
+    if (!portals || !portals.length) return "";
+    let svg = "";
+    for (const p of portals) {
+      const col = edgeColor(c, p.kind);
+      const meta = EDGE_META[p.kind] || EDGE_META.parent;
+      const glyph = p.certainty === "false-belief" ? "×" : meta.glyph || (p.direction === "union" ? "=" : "→");
+      if (p.pathGeom?.d) {
+        svg += path(p.pathGeom.d, `fill="none" stroke="${c.paper}" stroke-width="3.6" opacity=".72"`);
+        svg += path(p.pathGeom.d, `fill="none" stroke="${col}" stroke-width="1.35" stroke-dasharray="4.5 2.5" opacity=".88"`);
+        if (p.pathGeom.mid && p.pathGeom.pts?.length >= 2) {
+          const p0 = p.pathGeom.pts[0], p1 = p.pathGeom.pts[p.pathGeom.pts.length - 1];
+          if (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 34) {
+            svg += circle(p.pathGeom.mid[0], p.pathGeom.mid[1], 7.4, `fill="${c.paper}" stroke="none" opacity=".88"`);
+            svg += circle(p.pathGeom.mid[0], p.pathGeom.mid[1], 6.4, `fill="${c.card}" stroke="${col}" stroke-width="1.1"`);
+            svg += text(glyph, p.pathGeom.mid[0], p.pathGeom.mid[1] + 2.8, 8.4, `fill="${col}" font-weight="700"`);
+          }
+        }
+      }
+      const dashAttr = p.certainty !== "canonical" ? ' stroke-dasharray="3.5 2"' : "";
+      svg += rect(p.x, p.y, p.w, p.h, `rx="5" fill="${c.card}" fill-opacity=".96" stroke="${col}" stroke-width="1.2"${dashAttr}`);
+      const tabX = p.side === "right" ? p.x + p.w - 4 : p.x + 1;
+      svg += rect(tabX, p.y + 1, 3, p.h - 2, `rx="1.2" fill="${col}" opacity=".9"`);
+      const arrowPrefix = p.side === "left" ? "← " : p.side === "top" ? "↑ " : p.side === "bottom" ? "↓ " : "";
+      const arrowSuffix = p.side === "right" ? " →" : "";
+      const line1 = `${arrowPrefix}${p.targetName}${arrowSuffix}`;
+      let fs1 = 8.1;
+      while (fs1 > 6.8 && estWidth(line1, fs1, 1.04) > p.w - 14) fs1 = round(fs1 - 0.25);
+      const y1 = p.targetBandTitle ? p.y + 11.2 : p.cy + 2.8;
+      svg += text(line1, p.cx, y1, fs1, `fill="${c.pen}" font-weight="600"`);
+      if (p.targetBandTitle) {
+        let fs2 = 6.9;
+        while (fs2 > 6.0 && estWidth(p.targetBandTitle, fs2) > p.w - 14) fs2 = round(fs2 - 0.25);
+        svg += text(p.targetBandTitle, p.cx, p.y + p.h - 4.2, fs2, `fill="${c.trim}" font-style="italic" opacity=".9"`);
+      }
+    }
+    return group("", svg);
+  }
+
+  function renderCardFormTraySVG(c, n, accent) {
+    if (!n._formPills || !n._formPills.length) return "";
+    let svg = "";
+    const first = n._formPills[0];
+    if (first.compact) {
+      svg += rect(first.x, first.y, first.w, first.h, `rx="3" fill="${c.paper}" stroke="${accent}" stroke-width=".85"`);
+      svg += text(first.text, first.x + first.w / 2, first.y + first.h - 2.6, 7.0, `fill="${accent}" font-weight="700"`);
+      return svg;
+    }
+    const r = n._rect;
+    if (n._formTrayY) {
+      svg += path(`M${round(r.x + 7)} ${round(n._formTrayY - 2.5)}H${round(r.x + r.w - 6)}`, `fill="none" stroke="${c.grid}" stroke-width=".6" opacity=".6"`);
+    }
+    for (const pill of n._formPills) {
+      const col = formToneColor(c, pill.tone);
+      const dash = pill.dashed ? ' stroke-dasharray="2.5 1.8"' : "";
+      svg += rect(pill.x, pill.y, pill.w, pill.h, `rx="3" fill="${c.paper}" stroke="${col}" stroke-width=".75"${dash}`);
+      svg += text(pill.text, pill.x + pill.w / 2, pill.y + pill.h - 3.2, 7.3, `fill="${c.pen}" font-weight="500"`);
+    }
+    return svg;
+  }
+
+  function render(c, geo, geom, dataOrOpts, maybeOpts) {
+    let data = dataOrOpts;
+    let opts = maybeOpts;
+    if (
+      opts === undefined &&
+      dataOrOpts &&
+      typeof dataOrOpts === "object" &&
+      !("assets" in dataOrOpts) &&
+      !("geography" in dataOrOpts) &&
+      !("styles" in dataOrOpts)
+    ) {
+      opts = dataOrOpts;
+      data = null;
+    }
+    opts = opts || {};
+
     const disp = opts.displayOpts || null;
     const zoomRatio = opts.zoomRatio ?? 1;
     const showBands = c.layers.bands && (!disp || disp.boundaries !== false);
     const showGrid = c.layers.grid && (!disp || disp.terrain !== false);
     const showEdges = c.layers.edges && (!disp || disp.networks !== false);
     const showUnions = c.layers.unions && (!disp || disp.networks !== false);
-    const showOverlays = showEdges && (!disp || disp.genealogyOverlays !== false);
+    const forceOnto = geom._dynamic?.edgeLens === "ontological";
+    const showOverlays = showEdges && (forceOnto || !disp || disp.genealogyOverlays !== false);
     const showEdgeLabels = !!(disp && disp.edgeLabels === true);
     const showNodes = c.layers.nodes && (!disp || disp.settlements !== false);
     const showAnns = c.layers.annotations && (!disp || disp.titles !== false);
@@ -1053,6 +4371,10 @@ const AtlasGenealogy = ((base) => {
       for (let x = 70; x < world[2]; x += 70) lines += `M${x} 14V${world[3] - 14}`;
       for (let y = 60; y < world[3]; y += 60) lines += `M14 ${y}H${world[2] - 14}`;
       out += path(lines, `fill="none" stroke="${c.grid}" stroke-width=".4" opacity="${c.dark ? ".15" : ".13"}"`);
+    }
+
+    if (geom.axisRuler) {
+      out += renderGenerationAxisSVG(c, geom.axisRuler);
     }
 
     if (showBands && geom.bands.length) {
@@ -1099,32 +4421,36 @@ const AtlasGenealogy = ((base) => {
     if (showUnions && geom.unions.length) {
       let unionSvg = "";
       for (const u of geom.unions) {
+        if (u._hidden) continue;
         const col = unionColor(c, u.kind);
-        const op = u.certainty === "false-belief" ? ".45" : u.certainty === "disputed" ? ".65" : u.certainty === "inferred" ? ".76" : ".92";
+        const baseOp = u.certainty === "false-belief" ? 0.45 : u.certainty === "disputed" ? 0.65 : u.certainty === "inferred" ? 0.76 : 0.92;
+        const uScale = u._opacity !== undefined ? u._opacity : 1;
+        const op = u._opacity !== undefined ? String(round(baseOp * uScale * 10) / 10) : u.certainty === "false-belief" ? ".45" : u.certainty === "disputed" ? ".65" : u.certainty === "inferred" ? ".76" : ".92";
         const pDash = u.kind === "liaison" || u.kind === "secret" || u.certainty !== "canonical" ? ' stroke-dasharray="4.5 2.5"' : "";
+        let itemSvg = "";
         for (const seg of u.partnerSegs) {
           if (u.kind === "marriage" && u.certainty === "canonical") {
-            unionSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="2.6" opacity="${op}"`);
-            unionSvg += path(seg.d, `fill="none" stroke="${c.paper}" stroke-width=".9" opacity=".95"`);
+            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="2.6" opacity="${op}"`);
+            itemSvg += path(seg.d, `fill="none" stroke="${c.paper}" stroke-width=".9" opacity="${uScale < 0.99 ? op : ".95"}"`);
           } else {
-            unionSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="1.6" opacity="${op}"${pDash}`);
+            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="1.6" opacity="${op}"${pDash}`);
           }
         }
         if (u.childDropD) {
           const dropCol = c.ink ? c.pen : u.kind === "breeding" ? c.special : u.kind === "secret" ? c.accent : c.blood;
           const dropDash = u.certainty === "canonical" && u.kind !== "secret" ? "" : ' stroke-dasharray="5 3"';
-          unionSvg += path(u.childDropD, `fill="none" stroke="${dropCol}" stroke-width="1.45" opacity="${op}"${dropDash}`);
+          itemSvg += path(u.childDropD, `fill="none" stroke="${dropCol}" stroke-width="1.45" opacity="${op}"${dropDash}`);
           for (const cs of u.childSegs) {
-            unionSvg += arrowSVG(cs.end, cs.down ? Math.PI / 2 : -Math.PI / 2, dropCol, 4.4);
+            itemSvg += arrowSVG(cs.end, cs.down ? Math.PI / 2 : -Math.PI / 2, dropCol, 4.4);
           }
         }
         const [ux, uy] = u.at;
         const gCh = u.certainty === "false-belief" ? "×" : UNION_GLYPH[u.kind] || "=";
-        unionSvg += circle(ux, uy, 8.9, `fill="${c.paper}" stroke="none" opacity=".86"`);
-        unionSvg += circle(ux, uy, 7.6, `fill="${c.card}" stroke="${col}" stroke-width="1.35" opacity="${op}"`);
-        unionSvg += text(gCh, ux, uy + 3.4, 9.8, `fill="${col}" font-weight="700" opacity="${op}"`);
+        itemSvg += circle(ux, uy, 8.9, `fill="${c.paper}" stroke="none" opacity="${uScale < 0.99 ? op : ".86"}"`);
+        itemSvg += circle(ux, uy, 7.6, `fill="${c.card}" stroke="${col}" stroke-width="1.35" opacity="${op}"`);
+        itemSvg += text(gCh, ux, uy + 3.4, 9.8, `fill="${col}" font-weight="700" opacity="${op}"`);
         if (u.label && (showEdgeLabels || u.pinLabel)) {
-          unionSvg += text(
+          itemSvg += text(
             u.label,
             ux,
             uy - 10.5,
@@ -1132,6 +4458,7 @@ const AtlasGenealogy = ((base) => {
             `fill="${col}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" opacity=".9"`,
           );
         }
+        unionSvg += uScale < 0.99 ? group(`opacity="${round(uScale * 10) / 10}"`, itemSvg) : itemSvg;
       }
       out += group("", unionSvg);
     }
@@ -1141,37 +4468,41 @@ const AtlasGenealogy = ((base) => {
       // Draw structural edges first, then overlays on top with subtle crossing halos
       const ordered = [...geom.edges].sort((a, b) => (a._overlay ? 1 : 0) - (b._overlay ? 1 : 0));
       for (const e of ordered) {
+        if (e._hidden) continue;
         if ((e.minZoom ?? 1) > zoomRatio) continue;
         if (e._overlay && !showOverlays) continue;
         const meta = EDGE_META[e.kind] || EDGE_META.parent;
         const col = edgeColor(c, e.kind);
+        const eScale = e._opacity !== undefined ? e._opacity : 1;
         const op = e.certainty === "false-belief" ? ".48" : e.certainty === "disputed" ? ".66" : e.certainty === "inferred" ? ".78" : ".92";
         const dashArr = e.certainty === "disputed" ? [3, 3] : meta.dash;
         const dashAttr = dashArr ? ` stroke-dasharray="${dashArr.join(" ")}"` : "";
-        // Subtle paper bridge halo on overlays & routed corridors so crossings read cleanly
-        if (e._overlay || (e.via && e.via.length >= 2)) {
-          edgeSvg += path(e.d, `fill="none" stroke="${c.paper}" stroke-width="${round(meta.width + 2.6)}" opacity=".72"`);
+        const widthBump = e._paradoxLoop ? 0.35 : 0;
+        let itemSvg = "";
+        // Subtle paper bridge halo on overlays, routed corridors & paradox loops so crossings read cleanly
+        if (e._overlay || e._paradoxLoop || (e.via && e.via.length >= 2)) {
+          itemSvg += path(e.d, `fill="none" stroke="${c.paper}" stroke-width="${round(meta.width + widthBump + 2.6)}" opacity=".72"`);
         }
         if (e.kind === "bootstrap" || e.kind === "identity") {
-          edgeSvg += path(e.d, `fill="none" stroke="${col}" stroke-width="${round(meta.width + 1.4)}" opacity="${op}"${dashAttr}`);
-          edgeSvg += path(e.d, `fill="none" stroke="${c.paper}" stroke-width="1.0" opacity=".92"`);
+          itemSvg += path(e.d, `fill="none" stroke="${col}" stroke-width="${round(meta.width + widthBump + 1.4)}" opacity="${op}"${dashAttr}`);
+          itemSvg += path(e.d, `fill="none" stroke="${c.paper}" stroke-width="1.0" opacity=".92"`);
         } else {
-          edgeSvg += path(e.d, `fill="none" stroke="${col}" stroke-width="${meta.width}" opacity="${op}"${dashAttr}`);
+          itemSvg += path(e.d, `fill="none" stroke="${col}" stroke-width="${round(meta.width + widthBump)}" opacity="${op}"${dashAttr}`);
         }
         if (meta.arrow) {
-          edgeSvg += arrowSVG(e.end, e.angle, col, e.kind === "bootstrap" || e.kind === "time-loop" ? 5.8 : 4.8);
+          itemSvg += arrowSVG(e.end, e.angle, col, e.kind === "bootstrap" || e.kind === "time-loop" ? 5.8 : 4.8);
         }
         const glyph = e.certainty === "false-belief" ? "×" : meta.glyph;
         if (glyph) {
-          edgeSvg += circle(e.mid[0], e.mid[1], 8.8, `fill="${c.paper}" stroke="none" opacity=".86"`);
-          edgeSvg += circle(e.mid[0], e.mid[1], 7.5, `fill="${c.card}" stroke="${col}" stroke-width="1.3" opacity="${op}"`);
-          edgeSvg += text(glyph, e.mid[0], e.mid[1] + 3.3, 9.6, `fill="${col}" font-weight="700" opacity="${op}"`);
+          itemSvg += circle(e.mid[0], e.mid[1], 8.8, `fill="${c.paper}" stroke="none" opacity=".86"`);
+          itemSvg += circle(e.mid[0], e.mid[1], 7.5, `fill="${c.card}" stroke="${col}" stroke-width="1.3" opacity="${op}"`);
+          itemSvg += text(glyph, e.mid[0], e.mid[1] + 3.3, 9.6, `fill="${col}" font-weight="700" opacity="${op}"`);
         }
         if (showEdgeLabels || e.pinLabel) {
           const lbl = e.label || (e.certainty === "inferred" ? "inferred" : e.certainty === "disputed" ? "disputed" : "");
           if (lbl) {
             const ly = glyph ? e.mid[1] - 10.5 : e.mid[1] - 5;
-            edgeSvg += text(
+            itemSvg += text(
               lbl,
               e.mid[0],
               ly,
@@ -1180,20 +4511,32 @@ const AtlasGenealogy = ((base) => {
             );
           }
         }
+        edgeSvg += eScale < 0.99 ? group(`opacity="${round(eScale * 10) / 10}"`, itemSvg) : itemSvg;
       }
       out += group("", edgeSvg);
+    }
+
+    if (geom.portals?.length) {
+      out += renderPortalAnchorsSVG(c, geom.portals);
     }
 
     if (showNodes && geom.nodes.length) {
       let nodeSvg = "";
       for (const n of geom.nodes) {
+        if (n._hidden) continue;
         if ((n.minZoom ?? 1) > zoomRatio) continue;
         const r = n._rect;
         const accent = !c.ink && n._houseObj?.color ? n._houseObj.color : n.kind === "god" ? c.divine : n.kind === "paradox" ? c.loop : n.kind === "composite" ? c.special : c.trim;
         const isErased = n.status === "erased";
         const isUncertain = n.status === "inferred" || n.status === "disputed";
-        const cardOp = isErased ? ".68" : "1";
-        const borderDash = isErased ? ' stroke-dasharray="4 2.5"' : isUncertain ? ' stroke-dasharray="2.5 2"' : "";
+        const cardOp =
+          n._opacity !== undefined
+            ? String(round(n._opacity * 100) / 100)
+            : isErased
+              ? ".68"
+              : "1";
+        const dashedFuture = n._eraState === "future" || n._dissolved;
+        const borderDash = isErased || dashedFuture ? ' stroke-dasharray="4 2.5"' : isUncertain ? ' stroke-dasharray="2.5 2"' : "";
         const strokeCol = n.kind === "god" ? c.divine : n.kind === "paradox" ? c.loop : n.major ? c.pen : c.cardBorder;
         const sw = n.major ? 1.55 : 1.05;
         const rx = n.kind === "god" || n.kind === "ai" ? 2 : n.kind === "paradox" ? 9 : 4.5;
@@ -1201,6 +4544,12 @@ const AtlasGenealogy = ((base) => {
         let card = "";
         if (!c.ink) {
           card += rect(r.x + 1.4, r.y + 1.8, r.w, r.h, `rx="${rx}" fill="${c.fade}" opacity="${c.dark ? ".35" : ".12"}"`);
+        }
+        if (n._isFocus) {
+          const focusCol = c.ink ? c.pen : c.accent || c.trim;
+          card += rect(r.x - 3.4, r.y - 3.4, r.w + 6.8, r.h + 6.8, `rx="${rx + 2.5}" fill="none" stroke="${focusCol}" stroke-width="2" opacity=".92"`);
+        } else if (n._eraState === "active") {
+          card += rect(r.x - 2.2, r.y - 2.2, r.w + 4.4, r.h + 4.4, `rx="${rx + 1.8}" fill="none" stroke="${accent}" stroke-width="1.35" opacity=".76"`);
         }
         card += rect(r.x, r.y, r.w, r.h, `rx="${rx}" fill="${c.card}" stroke="${strokeCol}" stroke-width="${sw}"${borderDash}`);
         if (n.kind === "god" || n.kind === "paradox" || n.kind === "clone") {
@@ -1236,13 +4585,17 @@ const AtlasGenealogy = ((base) => {
           card += text(badgeGlyph, r.x + r.w - 9, r.y + 10.5, 9.2, `fill="${accent}" font-weight="700" opacity=".94"`);
         }
 
-        const nameY = r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6;
+        const nameY = r.nameY ?? (r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6);
+        const subY = r.subY ?? (r.y + r.h - 5.6);
         const nameSize = r.nameSize || (n.major ? 10.4 : 9.5);
         const subSize = r.subSize || 8.8;
         const subCol = !c.dark && !c.ink ? "#633f18" : c.trim;
         card += text(r.displayName || n.name, r.cx + 1.5, nameY, nameSize, `fill="${c.pen}" font-weight="${n.major ? 700 : 600}"`);
         if (r.sub) {
-          card += text(r.sub, r.cx + 1.5, r.y + r.h - 5.6, subSize, `fill="${subCol}" font-style="italic" opacity=".96"`);
+          card += text(r.sub, r.cx + 1.5, subY, subSize, `fill="${subCol}" font-style="italic" opacity=".96"`);
+        }
+        if (n._formPills?.length) {
+          card += renderCardFormTraySVG(c, n, accent);
         }
         nodeSvg += group(`opacity="${cardOp}"`, card);
       }
@@ -1269,6 +4622,10 @@ const AtlasGenealogy = ((base) => {
       out += group("", annSvg);
     }
 
+    if (geom.eraRail) {
+      out += renderEraAxisRailSVG(c, geom.eraRail);
+    }
+
     if (c.layers.texture && (!disp || disp.terrain !== false) && data?.assets?.grain) {
       defs +=
         `<pattern id="gGrain" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${data.assets.grain}" width="256" height="256" opacity=".32"/></pattern>` +
@@ -1282,7 +4639,8 @@ const AtlasGenealogy = ((base) => {
   function activeLegendItems(c, geo, opts = {}) {
     if (!geo) return [];
     const disp = opts.displayOpts || null;
-    const showOverlays = !disp || disp.genealogyOverlays !== false;
+    const forceOnto = geo._dynamic?.edgeLens === "ontological";
+    const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
     const seen = new Set();
     const items = [];
     const push = (glyph, label, col) => {
@@ -1290,9 +4648,9 @@ const AtlasGenealogy = ((base) => {
       seen.add(glyph);
       items.push({ glyph, label, color: col });
     };
-    const uList = geo.unions || [];
-    const eList = geo.edges || [];
-    const nList = geo.nodes || [];
+    const uList = (geo.unions || []).filter((u) => !u._hidden);
+    const eList = (geo.edges || []).filter((e) => !e._hidden);
+    const nList = (geo.nodes || []).filter((n) => !n._hidden);
     const hasUnion = (k) => uList.some((u) => u.kind === k);
     const hasEdge = (k) => eList.some((e) => e.kind === k && (showOverlays || !isOverlayEdge(e)));
 
@@ -1322,6 +4680,8 @@ const AtlasGenealogy = ((base) => {
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
+    const geom = opts.geom || null;
+    const dyn = geom && geom._dynamic && !geom._dynamic.isCanonical ? geom._dynamic : null;
     let out = "";
     if (c.layers.frame) {
       out +=
@@ -1333,12 +4693,13 @@ const AtlasGenealogy = ((base) => {
       const [cx, cy] = data.geography.cartouche;
       const title = data.name;
       const rawSub = (data.title && data.title !== data.name ? data.title + " · " : "") + "Genealogy";
-      const sub =
+      const baseSub =
         rawSub.toLowerCase() === String(title || "").toLowerCase()
           ? data.author
             ? `${data.author} · Lineage & Pedigree`
             : "Lineage & Pedigree"
           : rawSub;
+      const sub = dyn?.subtitleOverride || baseSub;
       const subW = estWidth(sub.toUpperCase(), 8.0) + sub.length * 1.4;
       const boxW = Math.min(540, Math.max(210, Math.max(estWidth(title, 15, 1.05), subW) + 38));
       const boxH = 44;
@@ -1352,7 +4713,7 @@ const AtlasGenealogy = ((base) => {
       );
     }
     // Compact House / Lineage bar (left) + Auto-Generated Active Edge-Glyph Legend (right) inside bottom neatline
-    const houses = data.geography?.houses || [];
+    const houses = dyn && geom?.houses ? geom.houses : data.geography?.houses || [];
     if (c.layers.frame) {
       let houseEnd = 24;
       const y = 937;
@@ -1367,7 +4728,8 @@ const AtlasGenealogy = ((base) => {
           text(h.name, houseEnd + 14.5, y - 0.8, 7.9, `text-anchor="start" fill="${c.pen}"`);
         houseEnd += w + 5.5;
       }
-      const keyItems = activeLegendItems(c, data.geography, opts);
+      const keySource = dyn && geom ? geom : data.geography;
+      const keyItems = activeLegendItems(c, keySource, opts);
       if (keyItems.length) {
         const minKeyX = houses.length ? houseEnd + 10 : 24;
         const fitted = [];
@@ -1395,10 +4757,21 @@ const AtlasGenealogy = ((base) => {
   }
 
   return Object.assign(render, {
+    render,
     prepare,
     ornament,
     activeLegendItems,
+    normalizeDynamicView,
+    dynamicViewKey,
+    describeControls,
+    resolveDynamicMeta,
+    resolveActiveForm,
+    runCorridorRouter,
+    edgeMatchesLens,
+    unionMatchesLens,
     EDGE_META,
+    EDGE_LENS_META,
+    FORM_KIND_META,
     UNION_GLYPH,
     isOverlayEdge,
     edgeColor,

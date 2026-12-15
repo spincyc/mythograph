@@ -124,12 +124,15 @@
     $("export").onclick = () => {
       MR.closePopovers(false);
       $("status").textContent = "";
-      $("partial").hidden = MR.current < 0;
+      const isDyn = Boolean(MR.isDynamicChart?.());
+      const useOverlay = MR.usesJourneyOverlay ? MR.usesJourneyOverlay() : true;
+      $("partial").hidden = isDyn || MR.current < 0;
       $("scope").value = "part";
-      const visRoutes = MR.visibleRoutes(true);
+      const visRoutes = useOverlay ? MR.visibleRoutes(true) : [];
+      const dynSummary = isDyn ? MR.getDynamicSummary?.() || "" : "";
       $("description").textContent = [
         map.stylesFor(MR.data)[MR.style],
-        MR.mergedCatalog?.title,
+        dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""),
         ...visRoutes.map((r) => r.name),
       ]
         .filter(Boolean)
@@ -137,7 +140,16 @@
       $("framing").innerHTML =
         (MR.activeRegion ? option("region", MR.activeRegion) : "") +
         (visRoutes.length ? option("journey", "Full journey") : "") +
-        option("world", $("regions").hidden ? "Full map" : "All regions") +
+        option(
+          "world",
+          isDyn
+            ? MR.dynamicViewKey?.()
+              ? "Current dynamic plate"
+              : "Full plate"
+            : $("regions").hidden
+              ? "Full map"
+              : "All regions",
+        ) +
         option("view", "Current view");
       $("save").showModal();
     };
@@ -145,9 +157,22 @@
     $("saveFile").onclick = async () => {
       const format = $("format").value;
       const mode = $("framing").value;
-      const partial = MR.current >= 0 && $("scope").value === "part";
-      const selected = MR.visibleRoutes(!partial);
+      const isDyn = Boolean(MR.isDynamicChart?.());
+      const useOverlay = MR.usesJourneyOverlay ? MR.usesJourneyOverlay() : true;
+      const partial = !isDyn && MR.current >= 0 && $("scope").value === "part";
+      const selected = useOverlay ? MR.visibleRoutes(!partial) : [];
       const selectedKeys = trips.keys(selected);
+      const exportDynamicView =
+        isDyn && MR.dynamicView
+          ? { ...MR.dynamicView, playhead: MR.dynamicView.playhead ? { ...MR.dynamicView.playhead } : null }
+          : null;
+      const exportDynamicKey = isDyn ? MR.dynamicViewKey?.(exportDynamicView) || "" : "";
+      const exportPlayhead = exportDynamicView?.playhead || null;
+      const exportActiveBooks =
+        MR.data?.geography?.chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
+          ? new Set(MR.selectedBooks.map((b) => b.title))
+          : null;
+      const dynSummary = isDyn ? MR.getDynamicSummary?.() || "" : "";
       const box = {
         region: MR.frame,
         journey: selected.length ? trips.bounds(MR.data, selected) : world,
@@ -156,9 +181,18 @@
       }[mode];
       const subject = mode === "region" ? MR.activeRegion : mode === "view" ? "Detail" : "";
       const title =
-        [MR.mergedCatalog?.title, subject, partial ? "Stop " + (MR.current + 1) : ""].filter(Boolean).join(" · ") ||
-        MR.data.name;
-      const filename = [MR.atlasData.title, title, ...selected.map((r) => r.name), map.stylesFor(MR.data)[MR.style]]
+        [dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""), subject, partial ? "Stop " + (MR.current + 1) : ""]
+          .filter(Boolean)
+          .join(" · ") || MR.data.name;
+      const filename = [
+        MR.atlasData.title,
+        MR.data.name,
+        dynSummary,
+        !isDyn ? title : subject,
+        ...selected.map((r) => r.name),
+        map.stylesFor(MR.data)[MR.style],
+      ]
+        .filter(Boolean)
         .join("-")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
@@ -183,6 +217,13 @@
         const canTiled = typeof renderer.exportTiledPNG === "function";
         const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
 
+        const plateOpts = {
+          displayOpts: MR.displayOpts,
+          activeBooks: exportActiveBooks,
+          dynamicView: exportDynamicView,
+          dynamicKey: exportDynamicKey,
+          playhead: exportPlayhead,
+        };
         const tiledOptions = {
           box: styleObj.timeline && mode === "region" ? world : box,
           size: targetSize,
@@ -192,6 +233,10 @@
           allNames: selectedKeys,
           badgeMode: (styleObj.genealogy || styleObj.timeline) && selected.length === 1 ? "numbers" : "letters",
           displayOpts: MR.displayOpts,
+          activeBooks: exportActiveBooks,
+          dynamicView: exportDynamicView,
+          dynamicKey: exportDynamicKey,
+          playhead: exportPlayhead,
         };
         if (preferTiled) {
           let reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
@@ -202,7 +247,7 @@
             tiledMeta = await runTiledPng(exportData, MR.style, { ...tiledOptions, reliefImg });
             href = tiledMeta.href;
           } catch {
-            const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
+            const p = map.plate(exportData, MR.style, plateOpts);
             const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
               displayOpts: MR.displayOpts,
               preserveCrop: mode === "view",
@@ -210,7 +255,7 @@
             href = await pngFromSVG(svg);
           }
         } else {
-          const p = map.plate(exportData, MR.style, { displayOpts: MR.displayOpts });
+          const p = map.plate(exportData, MR.style, plateOpts);
           const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
             displayOpts: MR.displayOpts,
             preserveCrop: mode === "view",

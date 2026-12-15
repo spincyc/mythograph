@@ -66,6 +66,8 @@
         if (!$("callout").hidden || MR.selectedDiagHit) {
           e.preventDefault();
           $("hideVisit").click();
+        } else if (MR.isDynamicChart?.() && MR.unwindDynamicOnEsc?.()) {
+          e.preventDefault();
         }
         return;
       }
@@ -84,17 +86,44 @@
         target?.focus?.({ preventScroll: true });
         return;
       }
-      if (e.key === " " && MR.routes.length) {
-        e.preventDefault();
-        return $("playBtn").click();
+      if (e.key === " ") {
+        if (MR.isDynamicChart?.()) {
+          if (!$("dynScrubWrap")?.hidden) {
+            e.preventDefault();
+            MR.toggleDynamicPlay?.();
+          }
+          return;
+        }
+        if (MR.routes.length) {
+          e.preventDefault();
+          return $("playBtn").click();
+        }
       }
-      if (e.key === "[" && MR.routes.length) {
-        e.preventDefault();
-        return $("prev").click();
+      if (e.key === "[") {
+        if (MR.isDynamicChart?.()) {
+          if (!$("dynScrubWrap")?.hidden) {
+            e.preventDefault();
+            MR.stepDynamic?.(-1);
+          }
+          return;
+        }
+        if (MR.routes.length) {
+          e.preventDefault();
+          return $("prev").click();
+        }
       }
-      if (e.key === "]" && MR.routes.length) {
-        e.preventDefault();
-        return $("next").click();
+      if (e.key === "]") {
+        if (MR.isDynamicChart?.()) {
+          if (!$("dynScrubWrap")?.hidden) {
+            e.preventDefault();
+            MR.stepDynamic?.(1);
+          }
+          return;
+        }
+        if (MR.routes.length) {
+          e.preventDefault();
+          return $("next").click();
+        }
       }
       const f = {
         ArrowRight: () => (MR.x -= 64),
@@ -326,6 +355,7 @@
     MR.bindCatalogueEvents();
     MR.bindExplorerEvents();
     MR.bindJourneyEvents();
+    MR.bindDynamicEvents?.();
     MR.bindSearchEvents();
     bindCompanions();
     MR.bindExportEvents();

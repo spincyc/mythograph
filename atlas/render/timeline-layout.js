@@ -9,6 +9,19 @@ const AtlasTimelineLayout = ((base) => {
   const NARROW = "ilI1|.,:;'!jtfr()[] /·`–-";
   const WIDE = "MWmw@#%&QGODÆŒ";
 
+  // 128-entry ASCII width LUT (bit-identical to NARROW/WIDE/A-Z checks, zero .includes() scans)
+  const CHAR_W = new Float32Array(128);
+  CHAR_W.fill(0.96);
+  for (let c = 65; c <= 90; c++) CHAR_W[c] = 1.12;
+  for (let i = 0; i < WIDE.length; i++) {
+    const code = WIDE.charCodeAt(i);
+    if (code < 128) CHAR_W[code] = 1.32;
+  }
+  for (let i = 0; i < NARROW.length; i++) {
+    const code = NARROW.charCodeAt(i);
+    if (code < 128) CHAR_W[code] = 0.56;
+  }
+
   function clamp(v, lo, hi) {
     return Math.min(hi, Math.max(lo, v));
   }
@@ -16,17 +29,23 @@ const AtlasTimelineLayout = ((base) => {
   function measureText(str, fontSize, { bold = false, italic = false, tracking = 0 } = {}) {
     if (!str) return 0;
     const s = String(str);
+    const len = s.length;
     let u = 0;
-    for (let i = 0; i < s.length; i++) {
-      const ch = s[i];
-      if (NARROW.includes(ch)) u += 0.56;
-      else if (WIDE.includes(ch)) u += 1.32;
-      else if (ch >= "A" && ch <= "Z") u += 1.12;
-      else u += 0.96;
+    for (let i = 0; i < len; i++) {
+      const code = s.charCodeAt(i);
+      if (code < 128) {
+        u += CHAR_W[code];
+      } else if (code === 0x00b7 || code === 0x2013) {
+        u += 0.56;
+      } else if (code === 0x00c6 || code === 0x0152) {
+        u += 1.32;
+      } else {
+        u += 0.96;
+      }
     }
     const wt = bold ? 1.05 : 1.0;
     const it = italic ? 0.98 : 1.0;
-    return u * fontSize * 0.54 * wt * it + Math.max(0, s.length - 1) * tracking;
+    return u * fontSize * 0.54 * wt * it + (len > 1 ? (len - 1) * tracking : 0);
   }
 
   // Balanced 1–2 line word wrapper — NEVER truncates with "…"
@@ -121,37 +140,61 @@ const AtlasTimelineLayout = ((base) => {
     return { lines, subLines, fontSize, tracking };
   }
 
-  // ── 32u Uniform Spatial Hash Grid (O(1) AABB overlap queries) ──
+  // ── 32u Flat-Array Uniform Spatial Hash Grid (48×34 cells, O(1) AABB overlap queries, zero Map GC churn) ──
   function createBoxGrid(cellSize = 32) {
-    const cells = new Map();
+    const COLS = 48;
+    const ROWS = 34;
+    const OX = 2;
+    const OY = 2;
+    const invCell = 1 / cellSize;
+    const flat = new Array(COLS * ROWS);
+    let overflow = null;
     const boxes = [];
-    const keyOf = (cx, cy) => cx * 256 + cy;
+
+    function getCell(cx, cy, create) {
+      const gx = cx + OX, gy = cy + OY;
+      if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS) {
+        const idx = gy * COLS + gx;
+        let arr = flat[idx];
+        if (!arr && create) flat[idx] = arr = [];
+        return arr;
+      }
+      if (!overflow) {
+        if (!create) return undefined;
+        overflow = new Map();
+      }
+      const k = cx * 512 + cy;
+      let arr = overflow.get(k);
+      if (!arr && create) {
+        arr = [];
+        overflow.set(k, arr);
+      }
+      return arr;
+    }
 
     function add(b) {
       if (!b || b[2] <= b[0] || b[3] <= b[1]) return;
       boxes.push(b);
-      const x0 = Math.floor(b[0] / cellSize), x1 = Math.floor(b[2] / cellSize);
-      const y0 = Math.floor(b[1] / cellSize), y1 = Math.floor(b[3] / cellSize);
-      for (let cx = x0; cx <= x1; cx++) {
-        for (let cy = y0; cy <= y1; cy++) {
-          const k = keyOf(cx, cy);
-          let arr = cells.get(k);
-          if (!arr) {
-            arr = [];
-            cells.set(k, arr);
-          }
-          arr.push(b);
+      const x0 = Math.floor(b[0] * invCell), x1 = Math.floor(b[2] * invCell);
+      const y0 = Math.floor(b[1] * invCell), y1 = Math.floor(b[3] * invCell);
+      for (let cy = y0; cy <= y1; cy++) {
+        for (let cx = x0; cx <= x1; cx++) {
+          getCell(cx, cy, true).push(b);
         }
       }
     }
 
     function hasOverlap(b, pad = 0) {
       const bx0 = b[0] - pad, by0 = b[1] - pad, bx1 = b[2] + pad, by1 = b[3] + pad;
-      const x0 = Math.floor(bx0 / cellSize), x1 = Math.floor(bx1 / cellSize);
-      const y0 = Math.floor(by0 / cellSize), y1 = Math.floor(by1 / cellSize);
-      for (let cx = x0; cx <= x1; cx++) {
-        for (let cy = y0; cy <= y1; cy++) {
-          const arr = cells.get(keyOf(cx, cy));
+      const x0 = Math.floor(bx0 * invCell), x1 = Math.floor(bx1 * invCell);
+      const y0 = Math.floor(by0 * invCell), y1 = Math.floor(by1 * invCell);
+      for (let cy = y0; cy <= y1; cy++) {
+        const gy = cy + OY;
+        const inY = gy >= 0 && gy < ROWS;
+        const rowOff = gy * COLS;
+        for (let cx = x0; cx <= x1; cx++) {
+          const gx = cx + OX;
+          const arr = inY && gx >= 0 && gx < COLS ? flat[rowOff + gx] : overflow ? overflow.get(cx * 512 + cy) : undefined;
           if (!arr) continue;
           for (let i = 0; i < arr.length; i++) {
             const o = arr[i];
@@ -165,30 +208,47 @@ const AtlasTimelineLayout = ((base) => {
     return { add, hasOverlap, boxes };
   }
 
-  // Weighted soft-obstacle spatial grid (ribbons, curves, risers, sync beams, portal chords, scale breaks)
+  // Weighted soft-obstacle flat spatial grid (ribbons, curves, risers, sync beams, portal chords, scale breaks)
   function createSoftGrid(cellSize = 32) {
-    const cells = new Map();
+    const COLS = 48;
+    const ROWS = 34;
+    const OX = 2;
+    const OY = 2;
+    const invCell = 1 / cellSize;
+    const flat = new Array(COLS * ROWS);
+    let overflow = null;
     const boxes = [];
     const seen = [];
     let stamp = 0;
-    const keyOf = (cx, cy) => cx * 256 + cy;
 
     function add(x0, y0, x1, y1, weight = 100) {
       if (x1 <= x0 || y1 <= y0) return;
       const idx = boxes.length;
       boxes.push([x0, y0, x1, y1, weight]);
       seen.push(0);
-      const gx0 = Math.floor(x0 / cellSize), gx1 = Math.floor(x1 / cellSize);
-      const gy0 = Math.floor(y0 / cellSize), gy1 = Math.floor(y1 / cellSize);
-      for (let cx = gx0; cx <= gx1; cx++) {
-        for (let cy = gy0; cy <= gy1; cy++) {
-          const k = keyOf(cx, cy);
-          let arr = cells.get(k);
-          if (!arr) {
-            arr = [];
-            cells.set(k, arr);
+      const gx0 = Math.floor(x0 * invCell), gx1 = Math.floor(x1 * invCell);
+      const gy0 = Math.floor(y0 * invCell), gy1 = Math.floor(y1 * invCell);
+      for (let cy = gy0; cy <= gy1; cy++) {
+        const iy = cy + OY;
+        const inY = iy >= 0 && iy < ROWS;
+        const rowOff = iy * COLS;
+        for (let cx = gx0; cx <= gx1; cx++) {
+          const ix = cx + OX;
+          if (inY && ix >= 0 && ix < COLS) {
+            const ci = rowOff + ix;
+            let arr = flat[ci];
+            if (!arr) flat[ci] = arr = [];
+            arr.push(idx);
+          } else {
+            if (!overflow) overflow = new Map();
+            const k = cx * 512 + cy;
+            let arr = overflow.get(k);
+            if (!arr) {
+              arr = [];
+              overflow.set(k, arr);
+            }
+            arr.push(idx);
           }
-          arr.push(idx);
         }
       }
     }
@@ -233,12 +293,16 @@ const AtlasTimelineLayout = ((base) => {
       if (!boxes.length) return 0;
       stamp++;
       const bx0 = b[0], by0 = b[1], bx1 = b[2], by1 = b[3];
-      const gx0 = Math.floor(bx0 / cellSize), gx1 = Math.floor(bx1 / cellSize);
-      const gy0 = Math.floor(by0 / cellSize), gy1 = Math.floor(by1 / cellSize);
+      const gx0 = Math.floor(bx0 * invCell), gx1 = Math.floor(bx1 * invCell);
+      const gy0 = Math.floor(by0 * invCell), gy1 = Math.floor(by1 * invCell);
       let total = 0;
-      for (let cx = gx0; cx <= gx1; cx++) {
-        for (let cy = gy0; cy <= gy1; cy++) {
-          const arr = cells.get(keyOf(cx, cy));
+      for (let cy = gy0; cy <= gy1; cy++) {
+        const iy = cy + OY;
+        const inY = iy >= 0 && iy < ROWS;
+        const rowOff = iy * COLS;
+        for (let cx = gx0; cx <= gx1; cx++) {
+          const ix = cx + OX;
+          const arr = inY && ix >= 0 && ix < COLS ? flat[rowOff + ix] : overflow ? overflow.get(cx * 512 + cy) : undefined;
           if (!arr) continue;
           for (let i = 0; i < arr.length; i++) {
             const idx = arr[i];
@@ -255,6 +319,102 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     return { add, addPolyline, penalty };
+  }
+
+  // ── 32u Flat Segment Hash Grid (O(1) amortized stem-vs-link and stem-vs-stem crossing counter) ──
+  function createSegGrid(cellSize = 32) {
+    const COLS = 48;
+    const ROWS = 34;
+    const OX = 2;
+    const OY = 2;
+    const invCell = 1 / cellSize;
+    const flat = new Array(COLS * ROWS);
+    let overflow = null;
+    const segs = []; // each: [ax, ay, bx, by, minX, minY, maxX, maxY]
+    const seen = [];
+    let stamp = 0;
+
+    function addPolyline(pts) {
+      if (!pts || pts.length < 2) return;
+      for (let i = 1; i < pts.length; i++) {
+        const ax = pts[i - 1][0], ay = pts[i - 1][1];
+        const bx = pts[i][0], by = pts[i][1];
+        const minX = ax < bx ? ax : bx, maxX = ax > bx ? ax : bx;
+        const minY = ay < by ? ay : by, maxY = ay > by ? ay : by;
+        const idx = segs.length;
+        segs.push([ax, ay, bx, by, minX, minY, maxX, maxY]);
+        seen.push(0);
+        const gx0 = Math.floor(minX * invCell), gx1 = Math.floor(maxX * invCell);
+        const gy0 = Math.floor(minY * invCell), gy1 = Math.floor(maxY * invCell);
+        for (let cy = gy0; cy <= gy1; cy++) {
+          const iy = cy + OY;
+          const inY = iy >= 0 && iy < ROWS;
+          const rowOff = iy * COLS;
+          for (let cx = gx0; cx <= gx1; cx++) {
+            const ix = cx + OX;
+            if (inY && ix >= 0 && ix < COLS) {
+              const ci = rowOff + ix;
+              let arr = flat[ci];
+              if (!arr) flat[ci] = arr = [];
+              arr.push(idx);
+            } else {
+              if (!overflow) overflow = new Map();
+              const k = cx * 512 + cy;
+              let arr = overflow.get(k);
+              if (!arr) {
+                arr = [];
+                overflow.set(k, arr);
+              }
+              arr.push(idx);
+            }
+          }
+        }
+      }
+    }
+
+    function countCrossings(pts) {
+      if (!pts || pts.length < 2 || !segs.length) return 0;
+      let count = 0;
+      for (let i = 1; i < pts.length; i++) {
+        stamp++;
+        const ax = pts[i - 1][0], ay = pts[i - 1][1];
+        const bx = pts[i][0], by = pts[i][1];
+        const qMinX = ax < bx ? ax : bx, qMaxX = ax > bx ? ax : bx;
+        const qMinY = ay < by ? ay : by, qMaxY = ay > by ? ay : by;
+        const dx1 = bx - ax, dy1 = by - ay;
+        const gx0 = Math.floor(qMinX * invCell), gx1 = Math.floor(qMaxX * invCell);
+        const gy0 = Math.floor(qMinY * invCell), gy1 = Math.floor(qMaxY * invCell);
+        for (let cy = gy0; cy <= gy1; cy++) {
+          const iy = cy + OY;
+          const inY = iy >= 0 && iy < ROWS;
+          const rowOff = iy * COLS;
+          for (let cx = gx0; cx <= gx1; cx++) {
+            const ix = cx + OX;
+            const arr = inY && ix >= 0 && ix < COLS ? flat[rowOff + ix] : overflow ? overflow.get(cx * 512 + cy) : undefined;
+            if (!arr) continue;
+            for (let j = 0; j < arr.length; j++) {
+              const idx = arr[j];
+              if (seen[idx] === stamp) continue;
+              seen[idx] = stamp;
+              const s = segs[idx];
+              if (qMaxX < s[4] || qMinX > s[6] || qMaxY < s[5] || qMinY > s[7]) continue;
+              const cx2 = s[0], cy2 = s[1], dx2 = s[2], dy2 = s[3];
+              const ab = dx1 * (dy2 - cy2) - dy1 * (dx2 - cx2);
+              if (ab > -1e-6 && ab < 1e-6) continue;
+              const c1 = (dy2 - ay) * (cx2 - ax) > (cy2 - ay) * (dx2 - ax);
+              const c2 = (dy2 - by) * (cx2 - bx) > (cy2 - by) * (dx2 - bx);
+              if (c1 === c2) continue;
+              const c3 = (cy2 - ay) * dx1 > dy1 * (cx2 - ax);
+              const c4 = (dy2 - ay) * dx1 > dy1 * (dx2 - ax);
+              if (c3 !== c4) count++;
+            }
+          }
+        }
+      }
+      return count;
+    }
+
+    return { addPolyline, countCrossings };
   }
 
   function segmentsIntersect(a, b, c, d) {
@@ -279,8 +439,8 @@ const AtlasTimelineLayout = ((base) => {
     return count;
   }
 
-  // ── Piecewise-Linear / Log Monotonic Scale Projector X(t) or Y(t) ──
-  function createScale(spec, defaultStart = 160, defaultEnd = 1368, invert = false) {
+  // ── Piecewise-Linear / Log Monotonic Scale Projector X(t) or Y(t) (Bidirectional) ──
+  function createScale(spec, defaultStart = 160, defaultEnd = 1368, invert = false, opts = {}) {
     if (!spec || !Array.isArray(spec.segments) || !spec.segments.length) return null;
     const x0 = spec.xLeft ?? spec.yTop ?? defaultStart;
     const x1 = spec.xRight ?? spec.yBottom ?? defaultEnd;
@@ -292,7 +452,8 @@ const AtlasTimelineLayout = ((base) => {
     }
     const avail = Math.max(80, x1 - x0 - breakCount * breakGap);
     const totalW = rawSegs.reduce((s, g) => s + (g.weight > 0 ? g.weight : 1), 0) || 1;
-    const minSegW = Math.min(64, avail / rawSegs.length);
+    const minSegFloor = opts.minSegW ?? 64;
+    const minSegW = Math.min(minSegFloor, avail / rawSegs.length);
     let widths = rawSegs.map((g) => Math.max(minSegW, (avail * (g.weight > 0 ? g.weight : 1)) / totalW));
     const wSum = widths.reduce((a, b) => a + b, 0) || 1;
     widths = widths.map((w) => (w / wSum) * avail);
@@ -301,6 +462,8 @@ const AtlasTimelineLayout = ((base) => {
     const breaks = [];
     const byId = new Map();
     let cursor = x0;
+    let minT = Infinity;
+    let maxT = -Infinity;
     for (let i = 0; i < rawSegs.length; i++) {
       const g = rawSegs[i];
       const segW = widths[i];
@@ -313,6 +476,10 @@ const AtlasTimelineLayout = ((base) => {
       };
       segments.push(seg);
       if (seg.id) byId.set(seg.id, seg);
+      if (seg.t0 < minT) minT = seg.t0;
+      if (seg.t1 < minT) minT = seg.t1;
+      if (seg.t0 > maxT) maxT = seg.t0;
+      if (seg.t1 > maxT) maxT = seg.t1;
       cursor += segW;
       if (g.breakAfter && i < rawSegs.length - 1) {
         breaks.push({
@@ -320,6 +487,7 @@ const AtlasTimelineLayout = ((base) => {
           x0: round(cursor),
           x1: round(cursor + breakGap),
           afterId: seg.id || String(i),
+          reason: g._synthesizedBreak || null,
         });
         cursor += breakGap;
       }
@@ -327,7 +495,7 @@ const AtlasTimelineLayout = ((base) => {
 
     function mapInSeg(seg, t) {
       const span = seg.t1 - seg.t0;
-      if (Math.abs(span) < 1e-9) return seg.p0;
+      if (Math.abs(span) < 1e-9) return round(invert ? x0 + x1 - seg.p0 : seg.p0);
       const clamped = clamp(t, Math.min(seg.t0, seg.t1), Math.max(seg.t0, seg.t1));
       let u;
       if (seg.mode === "log") {
@@ -342,16 +510,13 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     function project(t, segId) {
-      // Alternate dates and uncertainty intervals may cross an era boundary.
-      // Prefer the named era for shared endpoints or overlapping calendars.
       const preferred = byId.get(segId);
-      if (preferred && t >= Math.min(preferred.t0, preferred.t1) && t <= Math.max(preferred.t0, preferred.t1))
+      if (preferred && t >= Math.min(preferred.t0, preferred.t1) - 1e-6 && t <= Math.max(preferred.t0, preferred.t1) + 1e-6)
         return mapInSeg(preferred, t);
       for (const seg of segments) {
         const lo = Math.min(seg.t0, seg.t1), hi = Math.max(seg.t0, seg.t1);
         if (t >= lo - 1e-6 && t <= hi + 1e-6) return mapInSeg(seg, t);
       }
-      // Nearest segment boundary fallback
       let best = segments[0];
       let bestDist = Infinity;
       for (const seg of segments) {
@@ -365,9 +530,53 @@ const AtlasTimelineLayout = ((base) => {
       return mapInSeg(best, t);
     }
 
+    function invertPx(px) {
+      const x = clamp(px, x0, x1);
+      const norm = (x - x0) / Math.max(1e-6, x1 - x0);
+      const raw = invert ? x0 + x1 - x : x;
+      for (let i = 0; i < breaks.length; i++) {
+        const br = breaks[i];
+        if (raw >= br.x0 && raw <= br.x1) {
+          const leftSeg = segments[i];
+          const rightSeg = segments[Math.min(segments.length - 1, i + 1)];
+          const closerLeft = raw - br.x0 <= br.x1 - raw;
+          const seg = closerLeft ? leftSeg : rightSeg;
+          const t = closerLeft ? seg.t1 : seg.t0;
+          return { t, segment: seg, segmentId: seg.id || null, inBreak: true, norm };
+        }
+      }
+      let seg = segments[0];
+      let bestDist = Infinity;
+      for (let i = 0; i < segments.length; i++) {
+        const s = segments[i];
+        if (raw >= s.p0 && raw <= s.p1) {
+          seg = s;
+          bestDist = 0;
+          break;
+        }
+        const d = raw < s.p0 ? s.p0 - raw : raw - s.p1;
+        if (d < bestDist) {
+          bestDist = d;
+          seg = s;
+        }
+      }
+      const u = clamp((raw - seg.p0) / Math.max(1e-6, seg.p1 - seg.p0), 0, 1);
+      const span = seg.t1 - seg.t0;
+      let t;
+      if (seg.mode === "log") {
+        const dir = span >= 0 ? 1 : -1;
+        t = seg.t0 + dir * seg.logKnee * (Math.pow(1 + Math.abs(span) / seg.logKnee, u) - 1);
+      } else {
+        t = seg.t0 + u * span;
+      }
+      return { t, segment: seg, segmentId: seg.id || null, inBreak: false, norm };
+    }
+
     return {
       xLeft: x0,
       xRight: x1,
+      minT,
+      maxT,
       unit: spec.unit || "year",
       segments,
       breaks: invert
@@ -380,10 +589,11 @@ const AtlasTimelineLayout = ((base) => {
         : breaks,
       byId,
       project,
+      invert: invertPx,
     };
   }
 
-  // ── Clock Uniform Linear Projector (with optional Prologue Margin) ──
+  // ── Clock Uniform Linear Projector (with optional Prologue Margin + Bidirectional Invert) ──
   function createClockProjector(clockSpec, plotLeft = 160, plotRight = 1368) {
     if (!clockSpec) return null;
     const hasPrologue = !!clockSpec.prologue;
@@ -395,7 +605,7 @@ const AtlasTimelineLayout = ((base) => {
     const mainX1 = plotRight;
     const t0 = clockSpec.t0 ?? 0;
     const t1 = clockSpec.t1 ?? 1440;
-    const span = Math.max(1, t1 - t0);
+    const span = Math.max(1e-6, t1 - t0);
 
     function project(t, isPrologue = false) {
       if (hasPrologue && (isPrologue || t < t0)) {
@@ -407,6 +617,17 @@ const AtlasTimelineLayout = ((base) => {
       }
       const u = clamp((t - t0) / span, 0, 1);
       return round(mainX0 + u * (mainX1 - mainX0));
+    }
+
+    function invertPx(px) {
+      if (hasPrologue && px <= proX1) {
+        const pt0 = clockSpec.prologue.t0 ?? t0 - 100;
+        const pt1 = clockSpec.prologue.t1 ?? t0;
+        const u = clamp((px - proX0) / Math.max(1, proX1 - proX0), 0, 1);
+        return { t: pt0 + u * (pt1 - pt0), inPrologue: true, norm: 0 };
+      }
+      const u = clamp((px - mainX0) / Math.max(1, mainX1 - mainX0), 0, 1);
+      return { t: t0 + u * span, inPrologue: false, norm: u };
     }
 
     function formatTime(mins) {
@@ -428,6 +649,7 @@ const AtlasTimelineLayout = ((base) => {
       t0,
       t1,
       project,
+      invert: invertPx,
       formatTime,
     };
   }
@@ -684,26 +906,52 @@ const AtlasTimelineLayout = ((base) => {
     return [[sx, round(ey)], [tx, ty]];
   }
 
-  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Curve/Ribbon/Riser-Aware + Strict Track Bounds) ──
+  // Static pre-built candidate offset lists for placeEventLabels (zero per-event allocation churn)
+  const DY_TIERS = [-12, 14, -26, 28, -42, 44, -58, 60, -76, 78, -94, 96];
+  const DX_NUDGE = [0, 14, -14, 28, -28, 48, -48, 74, -74, 108, -108, 148, -148];
+  const STATIC_CANDS = (() => {
+    const out = [];
+    for (const dx of [18, -18, 34, -34, 58, -58, 88, -88, 124, -124]) {
+      const align = dx > 0 ? "start" : "end";
+      out.push({ dx, dy: -12, align, above: true, tier: 0.65, useHalfH: false });
+      out.push({ dx, dy: 14, align, above: false, tier: 0.65, useHalfH: false });
+      out.push({ dx, dy: 0, align, above: null, tier: 0.75, useHalfH: true });
+    }
+    for (let ti = 2; ti < DY_TIERS.length; ti++) {
+      const dy = DY_TIERS[ti];
+      const above = dy < 0;
+      const tier = Math.floor(ti / 2);
+      for (const dx of DX_NUDGE) {
+        const align = dx > 12 ? "start" : dx < -12 ? "end" : "middle";
+        out.push({ dx, dy, align, above, tier, useHalfH: false });
+      }
+    }
+    return out;
+  })();
+
+  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Indexed Segment Grids + Branch-and-Bound) ──
   function placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid = null) {
     const hardGrid = createBoxGrid(32);
     const labelGrid = createBoxGrid(32);
-    const stems = [];
+    const linkSegGrid = createSegGrid(32);
+    const stemSegGrid = createSegGrid(32);
 
     for (const ob of obstacles) hardGrid.add(ob);
     for (const ev of events) {
       const r = (ev.major ? 6.5 : 4.8) + 3;
       hardGrid.add([ev.at[0] - r, ev.at[1] - r, ev.at[0] + r, ev.at[1] + r]);
     }
+    for (let i = 0; i < linkSegments.length; i++) {
+      linkSegGrid.addPolyline(linkSegments[i]);
+    }
 
     const ordered = [...events].sort(
       (a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
     );
 
-    const DY_TIERS = [-12, 14, -26, 28, -42, 44, -58, 60, -76, 78, -94, 96];
-    const DX_NUDGE = [0, 14, -14, 28, -28, 48, -48, 74, -74, 108, -108, 148, -148];
     const PAD = 2.5;
     const unresolved = [];
+    const measureCache = new Map();
 
     function commit(ev, choice) {
       ev._lines = choice.lines;
@@ -722,79 +970,99 @@ const AtlasTimelineLayout = ((base) => {
         round(Math.max(ev.at[1] + 9, choice.box[3])),
       ];
       labelGrid.add(choice.box);
-      if (choice.stem) stems.push(choice.stem);
+      if (choice.stem) stemSegGrid.addPolyline(choice.stem);
     }
 
     function measureLabel(ev, scale = 1, singleLine = false) {
+      const ck = `${ev._idx}:${scale}:${singleLine ? 1 : 0}`;
+      const cached = measureCache.get(ck);
+      if (cached) return cached;
       const fontSize = Math.max(8.2, round((ev.major ? 9.4 : 8.6) * scale));
       const lineH = round(fontSize + 1.3);
       const dateSize = Math.max(8.0, round(8.3 * scale));
       const maxW = singleLine ? 420 : (ev.major ? 154 : 138) * Math.max(0.86, scale);
       const lines = singleLine ? [String(ev.name || "").trim()] : wrapBalanced(ev.name, maxW, fontSize, { bold: !!ev.major });
-      const textW = Math.max(
-        ...lines.map((l) => measureText(l, fontSize, { bold: !!ev.major })),
-        ev.date ? measureText(ev.date, dateSize, { italic: true }) : 0,
-      );
+      let textW = ev.date ? measureText(ev.date, dateSize, { italic: true }) : 0;
+      for (let i = 0; i < lines.length; i++) {
+        const w = measureText(lines[i], fontSize, { bold: !!ev.major });
+        if (w > textW) textW = w;
+      }
       const boxW = textW + PAD * 2;
       const boxH = lines.length * lineH + (ev.date ? dateSize + 2.2 : 0) + PAD * 2;
-      return { fontSize, lineH, dateSize, lines, textW, boxW, boxH };
+      const res = { fontSize, lineH, dateSize, lines, textW, boxW, boxH };
+      measureCache.set(ck, res);
+      return res;
     }
 
     function tryPlace(ev, env, scale = 1) {
       const [ex, ey] = ev.at;
       const r = ev.major ? 6.5 : 4.8;
       const m = measureLabel(ev, scale);
-      const cands = [
+      const env0 = env[0], env1 = env[1], env2 = env[2], env3 = env[3];
+      const halfBoxH = m.boxH * 0.5;
+      const halfBoxW = m.boxW * 0.5;
+      const sideDx = r + 7;
+      const headCands = [
         { dx: 0, dy: -12, align: "middle", above: true, tier: 0 },
         { dx: 0, dy: 14, align: "middle", above: false, tier: 0 },
-        { dx: r + 7, dy: -m.boxH / 2, align: "start", above: null, tier: 0.25 },
-        { dx: -(r + 7), dy: -m.boxH / 2, align: "end", above: null, tier: 0.35 },
-        // Immediate off-axis side-above / side-below slots (dodge vertical risers, sync pillars & steep ribbons!)
-        { dx: r + 7, dy: -11, align: "start", above: true, tier: 0.35 },
-        { dx: -(r + 7), dy: -11, align: "end", above: true, tier: 0.4 },
-        { dx: r + 7, dy: 13, align: "start", above: false, tier: 0.35 },
-        { dx: -(r + 7), dy: 13, align: "end", above: false, tier: 0.4 },
+        { dx: sideDx, dy: -halfBoxH, align: "start", above: null, tier: 0.25 },
+        { dx: -sideDx, dy: -halfBoxH, align: "end", above: null, tier: 0.35 },
+        { dx: sideDx, dy: -11, align: "start", above: true, tier: 0.35 },
+        { dx: -sideDx, dy: -11, align: "end", above: true, tier: 0.4 },
+        { dx: sideDx, dy: 13, align: "start", above: false, tier: 0.35 },
+        { dx: -sideDx, dy: 13, align: "end", above: false, tier: 0.4 },
       ];
-      for (const dx of [18, -18, 34, -34, 58, -58, 88, -88, 124, -124]) {
-        const align = dx > 0 ? "start" : "end";
-        cands.push({ dx, dy: -12, align, above: true, tier: 0.65 });
-        cands.push({ dx, dy: 14, align, above: false, tier: 0.65 });
-        cands.push({ dx, dy: -m.boxH / 2, align, above: null, tier: 0.75 });
-      }
-      for (let ti = 2; ti < DY_TIERS.length; ti++) {
-        const dy = DY_TIERS[ti];
-        const above = dy < 0;
-        for (const dx of DX_NUDGE) {
-          const align = dx > 12 ? "start" : dx < -12 ? "end" : "middle";
-          cands.push({ dx, dy, align, above, tier: Math.floor(ti / 2) });
-        }
-      }
 
       let best = null;
-      for (const c of cands) {
-        const minLx = c.align === "middle" ? env[0] + m.boxW / 2 : c.align === "end" ? env[0] + m.boxW : env[0];
-        const maxLx = c.align === "middle" ? env[2] - m.boxW / 2 : c.align === "start" ? env[2] - m.boxW : env[2];
-        if (minLx > maxLx) continue;
-        const lx = clamp(ex + c.dx, minLx, maxLx);
-        const x0 = c.align === "start" ? lx - PAD : c.align === "end" ? lx - m.textW - PAD : lx - m.textW / 2 - PAD;
+      const tmpBox = [0, 0, 0, 0];
+      const evalCand = (dx, dy, align, above, tier) => {
+        const minLx = align === "middle" ? env0 + halfBoxW : align === "end" ? env0 + m.boxW : env0;
+        const maxLx = align === "middle" ? env2 - halfBoxW : align === "start" ? env2 - m.boxW : env2;
+        if (minLx > maxLx) return false;
+        const lx = clamp(ex + dx, minLx, maxLx);
+        const x0 = align === "start" ? lx - PAD : align === "end" ? lx - m.textW - PAD : lx - m.textW * 0.5 - PAD;
         const x1 = x0 + m.boxW;
-        const y0 = c.above === true ? ey + c.dy - m.boxH + PAD : c.above === false ? ey + c.dy - PAD : ey + c.dy;
+        const y0 = above === true ? ey + dy - m.boxH + PAD : above === false ? ey + dy - PAD : ey + dy;
         const y1 = y0 + m.boxH;
-        if (x0 < env[0] || x1 > env[2] || y0 < env[1] || y1 > env[3]) continue;
-        const box = [x0, y0, x1, y1];
-        if (labelGrid.hasOverlap(box, 1.5) || hardGrid.hasOverlap(box, 1)) continue;
+        if (x0 < env0 || x1 > env2 || y0 < env1 || y1 > env3) return false;
 
-        const softPen = softGrid ? softGrid.penalty(box) : 0;
-        const stem = buildLeaderStem(ex, ey, r, box, c.above);
-        const stemCross = stem ? polylineCrossesList(stem, stems) : 0;
-        const linkCross = stem ? polylineCrossesList(stem, linkSegments) : 0;
-        const actualDx = lx - ex;
-        const wanderPen = Math.abs(actualDx) > 95 ? (Math.abs(actualDx) - 95) * 2.5 : 0;
-        const cost = Math.abs(c.dy) + Math.abs(actualDx) * 2.0 + wanderPen + stemCross * 120 + linkCross * 12 + c.tier * 6 + softPen;
+        // Monotonic lower-bound early pruning BEFORE grid/soft/crossing queries (all remaining penalties >= 0!)
+        const absDx = Math.abs(lx - ex);
+        const wanderPen = absDx > 95 ? (absDx - 95) * 2.5 : 0;
+        const baseCost = Math.abs(dy) + absDx * 2.0 + wanderPen + tier * 6;
+        if (best && baseCost >= best.cost) return false;
+
+        tmpBox[0] = x0;
+        tmpBox[1] = y0;
+        tmpBox[2] = x1;
+        tmpBox[3] = y1;
+        if (labelGrid.hasOverlap(tmpBox, 1.5) || hardGrid.hasOverlap(tmpBox, 1)) return false;
+
+        const softPen = softGrid ? softGrid.penalty(tmpBox) : 0;
+        const costAfterSoft = baseCost + softPen;
+        if (best && costAfterSoft >= best.cost) return false;
+
+        const stem = buildLeaderStem(ex, ey, r, tmpBox, above);
+        const stemCross = stem ? stemSegGrid.countCrossings(stem) : 0;
+        const costAfterStem = costAfterSoft + stemCross * 120;
+        if (best && costAfterStem >= best.cost) return false;
+
+        const linkCross = stem ? linkSegGrid.countCrossings(stem) : 0;
+        const cost = costAfterStem + linkCross * 12;
         if (!best || cost < best.cost) {
-          best = { lx, y0, box, align: c.align, ...m, stem, cost, softPen };
-          if (cost < 17 && stemCross === 0 && softPen === 0) break;
+          best = { lx, y0, box: [x0, y0, x1, y1], align, ...m, stem, cost, softPen };
+          if (cost < 17 && stemCross === 0 && softPen === 0) return true;
         }
+        return false;
+      };
+
+      for (let i = 0; i < headCands.length; i++) {
+        const c = headCands[i];
+        if (evalCand(c.dx, c.dy, c.align, c.above, c.tier)) return best;
+      }
+      for (let i = 0; i < STATIC_CANDS.length; i++) {
+        const c = STATIC_CANDS[i];
+        if (evalCand(c.dx, c.useHalfH ? -halfBoxH : c.dy, c.align, c.above, c.tier)) return best;
       }
       return best;
     }
@@ -819,7 +1087,7 @@ const AtlasTimelineLayout = ((base) => {
       else stillUnresolved.push(ev);
     }
 
-    // Stage 4: Guaranteed zero-overlap shelf scan strictly inside parent track first (trying wrapped + single-line), never leaking across tracks!
+    // Stage 4: Guaranteed zero-overlap shelf scan with strict branch-and-bound pruning
     stillUnresolved.sort((a, b) => a.at[0] - b.at[0]);
     for (const ev of stillUnresolved) {
       const [ex, ey] = ev.at;
@@ -829,30 +1097,78 @@ const AtlasTimelineLayout = ((base) => {
       const scanInEnv = (env, m) => {
         const minY = env[1];
         const maxY = env[3] - m.boxH;
-        if (maxY < minY) return null;
-        const yCandidates = [];
-        const baseAbove = clamp(ey - m.boxH - 8, minY, maxY);
-        const baseBelow = clamp(ey + 8, minY, maxY);
-        yCandidates.push(baseAbove, baseBelow);
+        const minX0 = env[0];
+        const maxX0 = env[2] - m.boxW;
+        if (maxY < minY || maxX0 < minX0) return null;
+        const halfH = m.boxH * 0.5;
+        const halfW = m.boxW * 0.5;
+        const yCandidates = [clamp(ey - m.boxH - 8, minY, maxY), clamp(ey + 8, minY, maxY)];
         for (let y = minY; y <= maxY; y += 3) yCandidates.push(y);
-        yCandidates.sort((a, b) => Math.abs(a + m.boxH / 2 - ey) - Math.abs(b + m.boxH / 2 - ey));
+        yCandidates.sort((a, b) => Math.abs(a + halfH - ey) - Math.abs(b + halfH - ey));
         let bestCand = null;
-        for (const y0 of yCandidates) {
+        const r = ev.major ? 6.5 : 4.8;
+        for (let yi = 0; yi < yCandidates.length; yi++) {
+          const y0 = yCandidates[yi];
+          const yCost = Math.abs(y0 + halfH - ey);
+          if (bestCand && yCost >= bestCand.sc) break;
+          let posDone = false;
+          let negDone = false;
           for (let dx = 0; dx <= 640; dx += 10) {
-            for (const dir of dx === 0 ? [1] : [1, -1]) {
-              const x0 = clamp(ex + dx * dir - m.boxW / 2, env[0], env[2] - m.boxW);
+            if (bestCand && yCost + Math.max(0, dx - 10) * 1.4 >= bestCand.sc) break;
+            if (dx === 0) {
+              const x0 = clamp(ex - halfW, minX0, maxX0);
               const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
               if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                const softPen = softGrid ? softGrid.penalty(box) : 0;
-                const distCost = Math.abs(y0 + m.boxH / 2 - ey) + Math.abs(x0 + m.boxW / 2 - ex) * 1.4;
-                const sc = distCost + softPen;
-                if (!bestCand || sc < bestCand.sc) {
-                  const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                  const stem = buildLeaderStem(ex, ey, ev.major ? 6.5 : 4.8, box, above);
-                  bestCand = { lx: x0 + m.boxW / 2, y0, box, align: "middle", ...m, stem, sc };
-                  if (softPen === 0 && distCost < 80) return bestCand;
+                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                if (!bestCand || distCost < bestCand.sc) {
+                  const softPen = softGrid ? softGrid.penalty(box) : 0;
+                  const sc = distCost + softPen;
+                  if (!bestCand || sc < bestCand.sc) {
+                    const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                    const stem = buildLeaderStem(ex, ey, r, box, above);
+                    bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+                    if (softPen === 0 && distCost < 80) return bestCand;
+                  }
                 }
               }
+            } else {
+              if (!posDone) {
+                const rawP = ex + dx - halfW;
+                const x0 = rawP >= maxX0 ? ((posDone = true), maxX0) : rawP < minX0 ? minX0 : rawP;
+                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                if (!bestCand || distCost < bestCand.sc) {
+                  const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+                  if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                    const softPen = softGrid ? softGrid.penalty(box) : 0;
+                    const sc = distCost + softPen;
+                    if (!bestCand || sc < bestCand.sc) {
+                      const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                      const stem = buildLeaderStem(ex, ey, r, box, above);
+                      bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+                      if (softPen === 0 && distCost < 80) return bestCand;
+                    }
+                  }
+                }
+              }
+              if (!negDone) {
+                const rawN = ex - dx - halfW;
+                const x0 = rawN <= minX0 ? ((negDone = true), minX0) : rawN > maxX0 ? maxX0 : rawN;
+                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                if (!bestCand || distCost < bestCand.sc) {
+                  const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+                  if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                    const softPen = softGrid ? softGrid.penalty(box) : 0;
+                    const sc = distCost + softPen;
+                    if (!bestCand || sc < bestCand.sc) {
+                      const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                      const stem = buildLeaderStem(ex, ey, r, box, above);
+                      bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+                      if (softPen === 0 && distCost < 80) return bestCand;
+                    }
+                  }
+                }
+              }
+              if (posDone && negDone) break;
             }
           }
         }
@@ -905,17 +1221,29 @@ const AtlasTimelineLayout = ((base) => {
     return result;
   }
 
-  // ── StoryFlow 4-Stage Layout for `braid` Archetype ──
-  function layoutBraid(geo, scale, regions, events, plotLeft, plotRight, yTop, yBot) {
-    const rawRibbons = geo.ribbons || [];
-    const rawSessions = geo.sessions || [];
+  // ── StoryFlow 4-Stage Layout for `braid` Archetype (Strict X-Monotonicity + Dynamic Clipping Support) ──
+  function layoutBraid(geo, scale, regions, events, plotLeft, plotRight, yTop, yBot, braidOpts = {}) {
+    const rawRibbons = braidOpts.ribbons || geo.ribbons || [];
+    const rawSessions = braidOpts.sessions || geo.sessions || [];
     const regById = new Map(regions.map((r) => [r.id, r]));
+    const evById = new Map(events.map((e) => [e.id, e]));
+    const readingMode = !!braidOpts.readingMode;
+    const domMin = braidOpts.domMin ?? -Infinity;
+    const domMax = braidOpts.domMax ?? Infinity;
+    const isRefitted = !!braidOpts.isRefitted;
 
     // 1. Project sessions onto X (strictly monotonic cx inside segment; trim pill half-widths so consecutive transitions flow forward!)
     const sessions = rawSessions.map((s, idx) => {
-      const rx0 = s.t0 !== undefined && scale ? scale.project(s.t0, s.segment) : s.x0 ?? plotLeft + 80;
-      const rx1 = s.t1 !== undefined && scale ? scale.project(s.t1, s.segment) : s.x1 ?? rx0 + 22;
-      const seg = s.segment && scale?.byId?.get(s.segment);
+      let rx0, rx1, seg;
+      if (readingMode && s.eventId && evById.has(s.eventId)) {
+        const ev = evById.get(s.eventId);
+        rx0 = ev.at[0] - 8;
+        rx1 = ev.at[0] + 8;
+      } else {
+        rx0 = s.t0 !== undefined && scale ? scale.project(s.t0, s.segment) : s.x0 ?? plotLeft + 80;
+        rx1 = s.t1 !== undefined && scale ? scale.project(s.t1, s.segment) : s.x1 ?? rx0 + 22;
+        seg = s.segment && scale?.byId?.get(s.segment);
+      }
       const segMin = seg ? seg.p0 + 4 : plotLeft + 8;
       const segMax = seg ? seg.p1 - 4 : plotRight - 8;
       const cx = round((rx0 + rx1) / 2);
@@ -1060,37 +1388,66 @@ const AtlasTimelineLayout = ((base) => {
           // Padded session pills may overlap. Trim just this thread to the
           // inner thirds between centres so it never runs backwards in time.
           const previous = wp[wp.length - 1];
+          const prevEnter = wp.length >= 2 ? wp[wp.length - 2].x : -Infinity;
           let enter = s.x0;
           if (previous && previous.x > enter) {
-            const gap = (s.cx - previous.session.cx) / 3;
-            previous.x = Math.min(previous.x, round(previous.session.cx + gap));
-            enter = Math.max(enter, round(s.cx - gap));
+            const gap = Math.max(0, (s.cx - previous.session.cx) / 3);
+            previous.x = Math.max(prevEnter, Math.min(previous.x, round(previous.session.cx + gap)));
+            enter = Math.min(s.x1, Math.max(previous.x, Math.max(s.x0, round(s.cx - gap))));
           }
+          const exitX = Math.max(enter, s.x1);
           wp.push({ x: enter, y, session: s });
-          wp.push({ x: s.x1, y, session: s });
+          wp.push({ x: exitX, y, session: s });
         }
       });
     }
 
     // 4. Construct smooth, laterally-staggered horizontal-tangent cubic Bézier S-ribbons
+    const clippedMeta = [];
     const fullWpsByRibbon = rawRibbons.map((r, idx) => {
       const wp = waypointsByRibbon.get(r.id) || [];
       const fallbackReg = regById.get(r.region) || regions[idx % Math.max(1, regions.length)];
       const fallbackY = fallbackReg
         ? round(fallbackReg.yTop + 26 + ((idx % 4) * (fallbackReg.yBottom - fallbackReg.yTop - 52)) / 3)
         : round(yTop + ((idx + 1) / (rawRibbons.length + 1)) * (yBot - yTop));
-      const xStart = r.tStart !== undefined && scale ? scale.project(r.tStart, r.segment) : wp[0]?.x ?? plotLeft + 24;
-      const xEnd = r.tEnd !== undefined && scale ? scale.project(r.tEnd, r.segment) : wp[wp.length - 1]?.x ?? plotRight - 24;
 
+      let clippedLeft = false;
+      let clippedRight = false;
       const fullWp = [];
-      if (!wp.length) {
-        fullWp.push({ x: xStart, y: fallbackY });
-        fullWp.push({ x: xEnd, y: fallbackY });
+      if (readingMode) {
+        if (!wp.length) {
+          fullWp.push({ x: plotLeft + 24, y: fallbackY });
+          fullWp.push({ x: plotRight - 24, y: fallbackY });
+        } else {
+          for (const p of wp) fullWp.push({ x: p.x, y: p.y });
+        }
       } else {
-        if (xStart < wp[0].x - 10) fullWp.push({ x: xStart, y: wp[0].y });
-        for (const p of wp) fullWp.push(p);
-        if (xEnd > wp[wp.length - 1].x + 10) fullWp.push({ x: xEnd, y: wp[wp.length - 1].y });
+        const xStart = r.tStart !== undefined && scale ? scale.project(r.tStart, r.segment) : wp[0]?.x ?? plotLeft + 24;
+        const xEnd = r.tEnd !== undefined && scale ? scale.project(r.tEnd, r.segment) : wp[wp.length - 1]?.x ?? plotRight - 24;
+        if (!wp.length) {
+          fullWp.push({ x: xStart, y: fallbackY });
+          fullWp.push({ x: Math.max(xStart, xEnd), y: fallbackY });
+        } else {
+          if (isRefitted && r.tStart !== undefined && r.tStart < domMin - 0.5) {
+            clippedLeft = true;
+            if (plotLeft + 6 < wp[0].x - 4) fullWp.push({ x: plotLeft + 6, y: wp[0].y });
+          } else if (xStart < wp[0].x - 10) {
+            fullWp.push({ x: xStart, y: wp[0].y });
+          }
+          for (const p of wp) fullWp.push({ x: p.x, y: p.y });
+          if (isRefitted && r.tEnd !== undefined && r.tEnd > domMax + 0.5) {
+            clippedRight = true;
+            if (plotRight - 6 > wp[wp.length - 1].x + 4) fullWp.push({ x: plotRight - 6, y: wp[wp.length - 1].y });
+          } else if (xEnd > wp[wp.length - 1].x + 10) {
+            fullWp.push({ x: xEnd, y: wp[wp.length - 1].y });
+          }
+        }
       }
+      // Strict monotonicity guard: guarantees pts[i][0] >= pts[i-1][0] for 100% of ribbons!
+      for (let i = 1; i < fullWp.length; i++) {
+        if (fullWp[i].x < fullWp[i - 1].x) fullWp[i].x = fullWp[i - 1].x;
+      }
+      clippedMeta.push({ clippedLeft, clippedRight });
       return fullWp;
     });
 
@@ -1170,6 +1527,8 @@ const AtlasTimelineLayout = ((base) => {
       return {
         ...r,
         _idx: idx,
+        _clippedLeft: clippedMeta[idx]?.clippedLeft || false,
+        _clippedRight: clippedMeta[idx]?.clippedRight || false,
         d,
         pts,
         startPt,
@@ -1341,14 +1700,5031 @@ const AtlasTimelineLayout = ((base) => {
     return { d, pts: sampleQuad(p0, cp, p1), mid, end: p1, angle: Math.atan2(p1[1] - cp[1], p1[0] - cp[0]) };
   }
 
-  // ── Master `prepare(geo)` Entry Point (All 5 Archetypes + Legacy Compatibility) ──
-  function prepare(geo) {
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ── DYNAMIC VISUAL-FORMS ENGINE (All 5 Archetypes + Universal Reading + 60fps Playhead) ──
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  const LINK_CAUSAL = new Set(["causal", "foreshadow", "divergence", "convergence"]);
+  const LINK_TEMPORAL = new Set(["time-jump", "time-loop", "bootstrap", "world-hop", "retrograde", "hibernation"]);
+  const OUTLIER_ROLES = new Set(["recap", "prologue", "flashback", "caesure-trip", "appendix", "epilogue"]);
+
+  function foldStr(s) {
+    return String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function slugStr(s) {
+    return foldStr(s)
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function conciseDate(ev) {
+    if (!ev) return "";
+    if (ev.axisLabel) return String(ev.axisLabel).trim();
+    if (ev.clockValue !== undefined && ev.clockValue !== null && ev.clockValue !== "") return String(ev.clockValue).trim();
+    const raw = String(ev.date || "").trim();
+    if (!raw) return String(ev.name || "").trim();
+    const parts = raw.split(/\s*·\s*/);
+    if (parts.length > 1 && raw.length > 18) return parts[0].trim();
+    return raw;
+  }
+
+  function niceStep(rawStep) {
+    if (!Number.isFinite(rawStep) || rawStep <= 0) return 1;
+    const pow = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const frac = rawStep / pow;
+    const nice = frac <= 1.2 ? 1 : frac <= 2.5 ? 2 : frac <= 5.5 ? 5 : 10;
+    return nice * pow;
+  }
+
+  function archetypeKey(geo) {
+    const arch = geo?.archetype || "chronicle";
+    if (arch === "warp") return geo.warp?.mode === "narrative" ? "warp:narrative" : "warp:dilation";
+    return arch;
+  }
+
+  function canonicalDefaultProjection(geo) {
+    const ak = archetypeKey(geo);
+    if (ak === "warp:narrative") return "curve-2d";
+    if (ak === "warp:dilation") return "dual";
+    if (ak === "clock") return "clock-strip";
+    if (ak === "cycle") return "calendar-worlds";
+    return "story";
+  }
+
+  function allowedProjectionsFor(geo) {
+    const ak = archetypeKey(geo);
+    if (ak === "warp:narrative") return ["curve-2d", "story", "reading"];
+    if (ak === "warp:dilation") return ["dual", "clock-a", "clock-b", "reading"];
+    if (ak === "clock") return ["clock-strip", "clock-dial", "unrolled", "reading"];
+    if (ak === "cycle") return ["calendar-worlds", "causal-loop", "reading"];
+    return ["story", "reading"];
+  }
+
+  function normalizeProjectionId(geo, rawProj) {
+    const def = canonicalDefaultProjection(geo);
+    if (!rawProj || rawProj === "default" || rawProj === "archetype") return def;
+    const p = String(rawProj).trim().toLowerCase();
+    const ak = archetypeKey(geo);
+    if (p === "reading-order") return "reading";
+    if (p === "story-order") return "story";
+    if (p === "unrolled-chronology" || (p === "linear" && ak === "clock")) return "unrolled";
+    if (p === "subjective" && ak === "warp:dilation") return "clock-a";
+    if (p === "world" && ak === "warp:dilation") return "clock-b";
+    if (p === "dial" && ak === "clock") return "clock-dial";
+    if (p === "strip" && ak === "clock") return "clock-strip";
+    if ((p === "causal" || p === "chronological") && ak === "cycle") return "causal-loop";
+    if (p === "calendar" && ak === "cycle") return "calendar-worlds";
+    if (p === "2d" && ak === "warp:narrative") return "curve-2d";
+    const allowed = allowedProjectionsFor(geo);
+    return allowed.includes(p) ? p : def;
+  }
+
+  function shortAxisTitle(label, fallback) {
+    const s = String(label || "").trim();
+    if (!s) return fallback;
+    const first = s.split(/[·(—–]/)[0].trim();
+    if (first.length <= 24) return first;
+    const words = first.split(/\s+/);
+    let out = words[0];
+    for (let i = 1; i < words.length; i++) {
+      if ((out + " " + words[i]).length > 24) break;
+      out += " " + words[i];
+    }
+    return out;
+  }
+
+  function projectionDescriptor(geo, id) {
+    const ak = archetypeKey(geo);
+    if (id === "curve-2d") return { id, label: "2D Curve", shortLabel: "2D Curve" };
+    if (id === "story") return { id, label: ak === "warp:narrative" ? "Story Order" : "Story Time", shortLabel: "Story" };
+    if (id === "reading") return { id, label: "Reading Order", shortLabel: "Reading" };
+    if (id === "dual") return { id, label: "Dual Clocks", shortLabel: "Dual" };
+    if (id === "clock-a") {
+      const aLbl = geo.warp?.axisA?.shortLabel || shortAxisTitle(geo.warp?.axisA?.label, "Clock A");
+      return { id, label: aLbl, shortLabel: aLbl };
+    }
+    if (id === "clock-b") {
+      const bLbl = geo.warp?.axisB?.shortLabel || shortAxisTitle(geo.warp?.axisB?.label, "Clock B");
+      return { id, label: bLbl, shortLabel: bLbl };
+    }
+    if (id === "clock-strip") return { id, label: "Clock Strip", shortLabel: "Strip" };
+    if (id === "clock-dial") return { id, label: "Clock Dial", shortLabel: "Dial" };
+    if (id === "unrolled") return { id, label: "Unrolled", shortLabel: "Unrolled" };
+    if (id === "calendar-worlds") return { id, label: "Calendar / Worlds", shortLabel: "Calendar" };
+    if (id === "causal-loop") return { id, label: "Causal Loop", shortLabel: "Causal" };
+    return { id, label: id, shortLabel: id };
+  }
+
+  function collectGeoBooks(geo) {
+    const counts = new Map();
+    const order = [];
+    for (const ev of geo?.events || []) {
+      for (const b of ev.books || []) {
+        if (!counts.has(b)) order.push(b);
+        counts.set(b, (counts.get(b) || 0) + 1);
+      }
+    }
+    return { counts, order };
+  }
+
+  function getOverviewBooks(geo, context = null) {
+    const out = new Set();
+    if (context?.books) {
+      for (const b of context.books) {
+        if (b && b.unit === "overview" && b.title) out.add(b.title);
+      }
+    }
+    const evs = geo?.events || [];
+    const { counts } = collectGeoBooks(geo);
+    if (counts.size >= 2 && evs.length >= 4) {
+      for (const [title, cnt] of counts) {
+        if (cnt >= evs.length - 1 || /\bfull (?:day|poem|novel|book|timeline|work)\b/i.test(title)) {
+          out.add(title);
+        }
+      }
+    }
+    return out;
+  }
+
+  function linkPassesFilter(link, linkFilter) {
+    if (!linkFilter || linkFilter === "all") return true;
+    if (linkFilter === "none") return false;
+    if (linkFilter === "causal") return LINK_CAUSAL.has(link.kind) && !link._syntheticReadingJump;
+    if (linkFilter === "temporal") return LINK_TEMPORAL.has(link.kind) || !!link._syntheticReadingJump;
+    return true;
+  }
+
+  function toStringArray(v) {
+    if (!v) return [];
+    if (v instanceof Set) return [...v].filter((s) => typeof s === "string" && s.trim());
+    if (Array.isArray(v)) return v.filter((s) => typeof s === "string" && s.trim());
+    if (typeof v === "string" && v.trim()) return [v.trim()];
+    return [];
+  }
+
+  function normalizeDynamicView(geo, rawView = null, context = null) {
+    const defProj = canonicalDefaultProjection(geo);
+    let merged = rawView && typeof rawView === "object" ? { ...rawView } : {};
+    const presetId = merged.presetId || merged.activePreset || null;
+    if (presetId && geo?.dynamic?.presets?.length) {
+      const preset = geo.dynamic.presets.find((p) => p.id === presetId);
+      if (preset) {
+        const fromPreset = {
+          projection: preset.projection,
+          activeBooks: preset.books,
+          domain: preset.domain,
+          fitAxes: preset.fitAxes,
+          trackIds: preset.trackIds || preset.tracks,
+          activeEras: preset.eras,
+          actor: preset.actor,
+          phaseId: preset.phaseId ?? preset.phaseWindow,
+          loopId: preset.loopId,
+          linkFilter: preset.linkFilter,
+          variantDate: preset.variantDate,
+          readingLaneBy: preset.readingLaneBy,
+          showHarmonicGrid: preset.showHarmonicGrid,
+        };
+        for (const [k, v] of Object.entries(fromPreset)) {
+          if (v !== undefined && merged[k] === undefined) merged[k] = v;
+        }
+      }
+    }
+
+    const projection = normalizeProjectionId(geo, merged.projection);
+
+    // Books (with overview bypass & full-set normalization)
+    const overviewBooks = getOverviewBooks(geo, context);
+    const { order: geoBookOrder } = collectGeoBooks(geo);
+    const nonOverviewGeoBooks = geoBookOrder.filter((b) => !overviewBooks.has(b));
+    let rawBooks = toStringArray(merged.activeBooks ?? merged.books);
+    if (rawBooks.length) {
+      const filteredBooks = rawBooks.filter((b) => !overviewBooks.has(b));
+      if (!filteredBooks.length) {
+        rawBooks = [];
+      } else {
+        rawBooks = [...new Set(filteredBooks)].sort();
+        if (nonOverviewGeoBooks.length > 0 && rawBooks.length >= nonOverviewGeoBooks.length && nonOverviewGeoBooks.every((b) => rawBooks.includes(b))) {
+          rawBooks = [];
+        }
+      }
+    }
+
+    // Domain
+    let domain = null;
+    if (Array.isArray(merged.domain) && merged.domain.length === 2 && Number.isFinite(merged.domain[0]) && Number.isFinite(merged.domain[1]) && merged.domain[1] - merged.domain[0] >= 1e-3) {
+      domain = [merged.domain[0], merged.domain[1]];
+    }
+
+    // Actors
+    const actorRawList = toStringArray(merged.actor ?? merged.activeActors);
+    const actor = actorRawList.length === 1 ? actorRawList[0] : actorRawList.length > 1 ? actorRawList.join(",") : null;
+    const actorList = [...new Set(actorRawList)].sort();
+    const actorEventIds = [...new Set(toStringArray(merged.actorEventIds))].sort();
+    const actorEventNames = [...new Set(toStringArray(merged.actorEventNames))].sort();
+    const actorContext = merged.actorContext === "neighbors" ? "neighbors" : "direct";
+
+    // Tracks / Regions / Threads
+    const allTracks = [...(geo?.tracks || []), ...(geo?.regions || [])];
+    const trackCandidates = [
+      ...toStringArray(merged.trackIds),
+      ...toStringArray(merged.activeTracks),
+      ...toStringArray(merged.thread),
+    ];
+    let trackIds = null;
+    if (trackCandidates.length) {
+      const resolved = new Set();
+      for (const tc of trackCandidates) {
+        const f = foldStr(tc);
+        let matched = false;
+        for (const tr of allTracks) {
+          if (tr.id === tc || foldStr(tr.id) === f || foldStr(tr.kind) === f || foldStr(tr.label) === f) {
+            resolved.add(tr.id);
+            matched = true;
+          }
+        }
+        if (!matched) resolved.add(tc);
+      }
+      if (resolved.size > 0 && resolved.size < Math.max(1, allTracks.length)) {
+        trackIds = [...resolved].sort();
+      } else if (resolved.size > 0 && allTracks.length === 0) {
+        trackIds = [...resolved].sort();
+      }
+    }
+
+    // Eras / Segments
+    const eraRaw = toStringArray(merged.activeEras ?? merged.eras);
+    const activeEras = eraRaw.length ? [...new Set(eraRaw)].sort() : null;
+
+    // Phase window (clock)
+    let phaseId = null;
+    let phaseWindowObj = null;
+    const rawPhase = merged.phaseId !== undefined && merged.phaseId !== null ? merged.phaseId : merged.phaseWindow;
+    if (rawPhase !== undefined && rawPhase !== null && rawPhase !== "" && rawPhase !== "all") {
+      if (typeof rawPhase === "object" && Number.isFinite(rawPhase.t0) && Number.isFinite(rawPhase.t1) && rawPhase.t1 > rawPhase.t0) {
+        phaseWindowObj = { t0: rawPhase.t0, t1: rawPhase.t1, label: rawPhase.label || "Window" };
+        phaseId = `win:${round(rawPhase.t0)}..${round(rawPhase.t1)}`;
+      } else {
+        phaseId = String(rawPhase).trim();
+      }
+    }
+
+    // Loop ID (cycle)
+    const loopId = typeof merged.loopId === "string" && merged.loopId.trim() ? merged.loopId.trim() : null;
+
+    // Link filter
+    const lf = String(merged.linkFilter || "all").toLowerCase();
+    const linkFilter = lf === "causal" || lf === "temporal" || lf === "none" ? lf : "all";
+
+    // Variant date (tAlt toggle)
+    const variantDate = Boolean(merged.variantDate);
+
+    // Causal trace spotlight
+    const traceEventId =
+      typeof (merged.traceEventId ?? merged.causalRootId) === "string" && String(merged.traceEventId ?? merged.causalRootId).trim()
+        ? String(merged.traceEventId ?? merged.causalRootId).trim()
+        : null;
+
+    // Cycle harmonic grid & warp:narrative reading lane grouping
+    const showHarmonicGrid = Boolean(merged.showHarmonicGrid);
+    const readingLaneBy = merged.readingLaneBy === "track" ? "track" : "story-era";
+
+    // fitAxes defaulting
+    const hasNarrowFilter = Boolean(
+      rawBooks.length > 0 ||
+        domain ||
+        phaseId !== null ||
+        loopId ||
+        (trackIds && trackIds.length > 0) ||
+        (activeEras && activeEras.length > 0) ||
+        ((actorList.length > 0 || actorEventIds.length > 0 || actorEventNames.length > 0) && !traceEventId),
+    );
+    let fitAxes;
+    if (merged.fitAxes !== undefined) fitAxes = Boolean(merged.fitAxes);
+    else if (merged.bookFilterMode === "dim") fitAxes = false;
+    else if (merged.bookFilterMode === "refit") fitAxes = true;
+    else fitAxes = hasNarrowFilter;
+
+    const includeContext = merged.includeContext !== undefined ? Boolean(merged.includeContext) : !fitAxes;
+    const bookOrder = Array.isArray(merged.bookOrder) && merged.bookOrder.length ? [...merged.bookOrder] : null;
+
+    return {
+      projection,
+      defaultProjection: defProj,
+      activeBooks: rawBooks,
+      fitAxes,
+      includeContext,
+      domain,
+      actor,
+      actorList,
+      actorEventIds,
+      actorEventNames,
+      actorContext,
+      trackIds,
+      activeEras,
+      phaseId,
+      phaseWindowObj,
+      loopId,
+      linkFilter,
+      variantDate,
+      traceEventId,
+      showHarmonicGrid,
+      readingLaneBy,
+      bookOrder,
+      presetId: presetId || null,
+    };
+  }
+
+  function dynamicViewKey(geoOrDv, maybeDv) {
+    // Support both dynamicViewKey(geo, dv) and single-arg dynamicViewKey(dv)
+    const isSingleArg = maybeDv === undefined && geoOrDv && typeof geoOrDv === "object" && !geoOrDv.events && !geoOrDv.archetype;
+    const geo = isSingleArg ? null : geoOrDv;
+    const dv = isSingleArg ? geoOrDv : maybeDv;
+    if (!dv || typeof dv !== "object") return "";
+    const n = normalizeDynamicView(geo, dv);
+    const isDefault =
+      n.projection === n.defaultProjection &&
+      n.activeBooks.length === 0 &&
+      !n.domain &&
+      n.actorList.length === 0 &&
+      n.actorEventIds.length === 0 &&
+      n.actorEventNames.length === 0 &&
+      !n.trackIds &&
+      !n.activeEras &&
+      n.phaseId === null &&
+      !n.loopId &&
+      n.linkFilter === "all" &&
+      !n.variantDate &&
+      !n.traceEventId &&
+      !n.showHarmonicGrid;
+    if (isDefault) return "";
+    // Strictly EXCLUDE `playhead` so 60fps scrubbing never invalidates base-plate geometry!
+    return [
+      n.projection,
+      n.fitAxes ? 1 : 0,
+      n.includeContext ? 1 : 0,
+      n.linkFilter,
+      n.variantDate ? 1 : 0,
+      n.activeBooks.join("\x1f"),
+      n.domain ? `${round(n.domain[0])}..${round(n.domain[1])}` : "",
+      n.actorList.join("\x1f"),
+      n.actorEventIds.length ? `id:${n.actorEventIds.length}:${n.actorEventIds[0]}:${n.actorEventIds[n.actorEventIds.length - 1]}` : "",
+      n.actorEventNames.length ? `nm:${n.actorEventNames.length}:${n.actorEventNames[0]}:${n.actorEventNames[n.actorEventNames.length - 1]}` : "",
+      n.actorContext === "neighbors" ? "nb" : "",
+      n.trackIds ? n.trackIds.join(",") : "",
+      n.activeEras ? n.activeEras.join(",") : "",
+      n.phaseId || "",
+      n.loopId || "",
+      n.traceEventId || "",
+      n.showHarmonicGrid ? "hg" : "",
+      n.readingLaneBy === "track" ? "tr" : "",
+    ].join("|");
+  }
+
+  // ── Cycle Loop Detector (Curated cycle.loops + Tarjan SCC + Non-Linear Chains) ──
+  function detectCausalLoops(geo) {
+    const events = geo?.events || [];
+    const links = geo?.links || [];
+    const evById = new Map(events.map((e) => [e.id, e]));
+    const loops = [];
+    const byId = new Map();
+    const seenSignatures = new Set();
+
+    const sigOf = (ids) => [...new Set(ids)].sort().join(",");
+    const addLoop = (entry) => {
+      const validIds = [...new Set((entry.eventIds || []).filter((id) => evById.has(id)))];
+      if (validIds.length < 2 && !entry.allowSelf) return;
+      const sig = sigOf(validIds);
+      if (seenSignatures.has(sig) && !entry.curated) return;
+      seenSignatures.add(sig);
+      const item = {
+        id: entry.id,
+        label: entry.label,
+        kind: entry.kind || "time-loop",
+        closed: !!entry.closed,
+        eventIds: validIds,
+        linkIds: entry.linkIds || [],
+        note: entry.note || "",
+      };
+      loops.push(item);
+      byId.set(item.id, item);
+    };
+
+    // 1. Curated geo.cycle.loops
+    for (const cl of geo?.cycle?.loops || []) {
+      addLoop({ ...cl, curated: true, allowSelf: true });
+    }
+
+    // 2. Event loopGroups tags
+    const byGroup = new Map();
+    for (const ev of events) {
+      for (const lg of ev.loopGroups || []) {
+        if (!byGroup.has(lg)) byGroup.set(lg, []);
+        byGroup.get(lg).push(ev.id);
+      }
+    }
+    for (const [lg, ids] of byGroup) {
+      if (!byId.has(lg)) {
+        const pretty = lg.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+        addLoop({ id: lg, label: pretty, kind: "time-loop", closed: false, eventIds: ids });
+      }
+    }
+
+    // 3. Tarjan SCC on directed links
+    const adj = new Map(events.map((e) => [e.id, []]));
+    for (const l of links) {
+      if (adj.has(l.from) && evById.has(l.to)) adj.get(l.from).push(l.to);
+    }
+    let idxCounter = 0;
+    const indexMap = new Map();
+    const lowlink = new Map();
+    const onStack = new Set();
+    const stack = [];
+    const sccs = [];
+
+    function strongConnect(v) {
+      indexMap.set(v, idxCounter);
+      lowlink.set(v, idxCounter);
+      idxCounter++;
+      stack.push(v);
+      onStack.add(v);
+      for (const w of adj.get(v) || []) {
+        if (!indexMap.has(w)) {
+          strongConnect(w);
+          lowlink.set(v, Math.min(lowlink.get(v), lowlink.get(w)));
+        } else if (onStack.has(w)) {
+          lowlink.set(v, Math.min(lowlink.get(v), indexMap.get(w)));
+        }
+      }
+      if (lowlink.get(v) === indexMap.get(v)) {
+        const comp = [];
+        while (true) {
+          const w = stack.pop();
+          onStack.delete(w);
+          comp.push(w);
+          if (w === v) break;
+        }
+        if (comp.length > 1) sccs.push(comp);
+      }
+    }
+    for (const ev of events) {
+      if (!indexMap.has(ev.id)) strongConnect(ev.id);
+    }
+    sccs.forEach((comp, i) => {
+      const sorted = comp.map((id) => evById.get(id)).filter(Boolean).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+      const head = sorted[0]?.name || `Loop ${i + 1}`;
+      addLoop({
+        id: `scc-${i + 1}`,
+        label: `${head} Cycle`,
+        kind: "bootstrap",
+        closed: true,
+        eventIds: sorted.map((e) => e.id),
+      });
+    });
+
+    // 4. Auto-detected non-linear chains (bootstrap / time-loop / retrograde / backward time-jump)
+    const nlEdges = links.filter((l) => {
+      const a = evById.get(l.from), b = evById.get(l.to);
+      if (!a || !b) return false;
+      return (
+        l.kind === "bootstrap" ||
+        l.kind === "time-loop" ||
+        l.kind === "retrograde" ||
+        (l.kind === "time-jump" && (b.t ?? 0) < (a.t ?? 0) - 1)
+      );
+    });
+    const undir = new Map();
+    const addUndir = (u, v) => {
+      if (!undir.has(u)) undir.set(u, new Set());
+      if (!undir.has(v)) undir.set(v, new Set());
+      undir.get(u).add(v);
+      undir.get(v).add(u);
+    };
+    for (const l of nlEdges) addUndir(l.from, l.to);
+    const visited = new Set();
+    let autoIdx = 1;
+    for (const startId of undir.keys()) {
+      if (visited.has(startId)) continue;
+      const comp = [];
+      const q = [startId];
+      visited.add(startId);
+      while (q.length) {
+        const cur = q.shift();
+        comp.push(cur);
+        for (const nxt of undir.get(cur) || []) {
+          if (!visited.has(nxt)) {
+            visited.add(nxt);
+            q.push(nxt);
+          }
+        }
+      }
+      // Pull direct 1-hop causal/world-hop neighbors that bridge inside this loop
+      const compSet = new Set(comp);
+      for (const l of links) {
+        if ((l.kind === "causal" || l.kind === "world-hop") && compSet.has(l.from) && !compSet.has(l.to) && comp.length < 10) {
+          comp.push(l.to);
+          compSet.add(l.to);
+        }
+      }
+      const evs = comp.map((id) => evById.get(id)).filter(Boolean).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+      if (evs.length >= 2) {
+        const mainEv = evs.find((e) => e.major) || evs[0];
+        addLoop({
+          id: `loop-${autoIdx++}`,
+          label: `${mainEv.name} Loop`,
+          kind: "time-loop",
+          closed: false,
+          eventIds: evs.map((e) => e.id),
+        });
+      }
+    }
+
+    return { loops, byId };
+  }
+
+  // ── Unified Control Descriptor (`describeControls(geo)`) ──
+  function describeControls(geo, context = null) {
+    const ak = archetypeKey(geo);
+    const defaultProjection = geo?.dynamic?.defaultProjection
+      ? normalizeProjectionId(geo, geo.dynamic.defaultProjection)
+      : canonicalDefaultProjection(geo);
+    const rawProjs = geo?.dynamic?.projections?.length ? geo.dynamic.projections : allowedProjectionsFor(geo);
+    const seenP = new Set();
+    const projections = [];
+    for (const p of rawProjs) {
+      const id = normalizeProjectionId(geo, typeof p === "string" ? p : p?.id);
+      if (seenP.has(id)) continue;
+      seenP.add(id);
+      const desc = projectionDescriptor(geo, id);
+      if (typeof p === "object" && p?.label) desc.label = p.label;
+      projections.push(desc);
+    }
+    if (!seenP.has(defaultProjection)) projections.unshift(projectionDescriptor(geo, defaultProjection));
+    if (!seenP.has("reading")) projections.push(projectionDescriptor(geo, "reading"));
+
+    // Actors (from geo.dynamic.actors + braid ribbons + event/span actors[])
+    const actorMap = new Map();
+    const pushActor = (id, label, extra = {}) => {
+      const k = foldStr(id || label);
+      if (!k || actorMap.has(k)) return;
+      actorMap.set(k, { id: id || slugStr(label), label: label || id, ...extra });
+    };
+    for (const a of geo?.dynamic?.actors || []) {
+      pushActor(a.id, a.label, { ...(a.color ? { color: a.color } : {}), ...(a.trackId ? { trackId: a.trackId } : {}) });
+    }
+    for (const rb of geo?.ribbons || []) {
+      pushActor(rb.id, rb.label, rb.color ? { color: rb.color } : {});
+    }
+    for (const ev of geo?.events || []) {
+      for (const a of ev.actors || []) pushActor(slugStr(a), a);
+    }
+    for (const sp of geo?.spans || []) {
+      for (const a of sp.actors || []) pushActor(slugStr(a), a);
+    }
+    const actors = [...actorMap.values()];
+
+    // Phases (clock archetype)
+    const phases = [];
+    if (ak === "clock" && geo?.clock) {
+      const evs = geo.events || [];
+      if (geo.clock.prologue) {
+        const hasProEv = evs.some((e) => e.prologue || e.era === "prologue" || (e.t !== undefined && e.t < (geo.clock.t0 ?? 0)));
+        if (hasProEv) {
+          phases.push({
+            id: "prologue",
+            label: geo.clock.prologue.label || "Prologue",
+            t0: geo.clock.prologue.t0 ?? -100,
+            t1: geo.clock.prologue.t1 ?? 0,
+            isPrologue: true,
+          });
+        }
+      }
+      (geo.clock.phases || []).forEach((ph, i) => {
+        phases.push({
+          id: ph.id || slugStr(ph.label) || `phase-${i}`,
+          label: ph.label,
+          t0: ph.t0,
+          t1: ph.t1,
+          tone: ph.tone || null,
+          index: i,
+        });
+      });
+    }
+
+    // Loops (cycle archetype)
+    const loops = ak === "cycle" ? detectCausalLoops(geo).loops : [];
+
+    // Variant dates (disputed chronology tAlt)
+    const hasVariantDates = (geo?.events || []).some((e) => e.tAlt !== undefined);
+
+    // Presets (authored or clean zero-authoring fallbacks)
+    let presets = Array.isArray(geo?.dynamic?.presets) ? geo.dynamic.presets.map((p) => ({ ...p })) : [];
+    if (!presets.length) {
+      if (ak === "clock" && phases.length) {
+        presets = phases.slice(0, 4).map((ph) => ({
+          id: `zoom-${ph.id}`,
+          label: ph.label,
+          projection: "clock-strip",
+          phaseId: ph.id,
+          fitAxes: true,
+        }));
+      } else if (ak === "cycle" && loops.length) {
+        presets = loops.slice(0, 3).map((lp) => ({
+          id: `loop-${lp.id}`,
+          label: lp.label,
+          projection: "calendar-worlds",
+          loopId: lp.id,
+          fitAxes: true,
+        }));
+      }
+    }
+
+    // Playhead stops (lightweight chronological/reading summary)
+    const rawEvs = [...(geo?.events || [])];
+    if (ak === "warp:narrative") rawEvs.sort((a, b) => (a.order ?? a.t ?? 0) - (b.order ?? b.t ?? 0));
+    else rawEvs.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+    const nEv = rawEvs.length;
+    const playheadStops = rawEvs.map((ev, i) => ({
+      norm: nEv > 1 ? round(i / (nEv - 1)) : 0,
+      id: ev.id,
+      label: ev.name,
+      sub: conciseDate(ev),
+      t: ev.t,
+    }));
+
+    const playheadLabel =
+      geo?.dynamic?.playheadLabel ||
+      (ak === "clock" ? "Clock" : ak === "cycle" ? "Cycle" : ak === "warp:narrative" ? "Reading" : "Time");
+
+    const tracks = ((geo?.archetype === "braid" && geo?.regions?.length ? geo.regions : geo?.tracks) || []).map((t) => ({
+      id: t.id,
+      label: t.label,
+      ...(t.tint ? { tint: t.tint } : {}),
+    }));
+    const eras = (geo?.eras || []).map((e, i) => ({
+      id: e.id || e.segment || `era-${i}`,
+      label: e.label,
+      ...(e.dates ? { dates: e.dates } : {}),
+    }));
+
+    return {
+      defaultProjection,
+      projections,
+      hasActors: actors.length > 0,
+      actors,
+      hasPhases: phases.length > 0,
+      phases,
+      hasLoops: loops.length > 0,
+      loops,
+      hasVariantDates,
+      presets,
+      playheadStops,
+      playheadLabel,
+      tracks,
+      eras,
+    };
+  }
+
+  // ── Dynamic Scale Tightener (Segment Pruning + Intra-Segment Outlier Gap Compression + // Break Synthesis) ──
+  function tightenScale(rawScaleSpec, activeItems, opts = {}) {
+    if (!rawScaleSpec || !Array.isArray(rawScaleSpec.segments) || !rawScaleSpec.segments.length) return null;
+    const start = opts.start ?? 160;
+    const end = opts.end ?? 1368;
+    const invert = !!opts.invert;
+    const domain = opts.domain || null;
+    const allowOutlierSplit = opts.allowOutlierSplit !== false && !domain;
+    const rawSegs = rawScaleSpec.segments;
+
+    if (domain) {
+      const [dMin, dMax] = domain;
+      const kept = [];
+      const keptOrigIdx = [];
+      for (let i = 0; i < rawSegs.length; i++) {
+        const g = rawSegs[i];
+        const lo = Math.min(g.t0, g.t1), hi = Math.max(g.t0, g.t1);
+        if (hi > dMin + 1e-6 && lo < dMax - 1e-6) {
+          const c0 = Math.max(lo, dMin);
+          const c1 = Math.min(hi, dMax);
+          if (c1 - c0 < 1e-4) continue;
+          const frac = (c1 - c0) / Math.max(1e-6, hi - lo);
+          kept.push({
+            ...g,
+            _origIdx: i,
+            _origId: g.id,
+            t0: c0,
+            t1: c1,
+            weight: Math.max(0.4, (g.weight > 0 ? g.weight : 1) * Math.max(0.15, frac)),
+            breakAfter: false,
+          });
+          keptOrigIdx.push(i);
+        }
+      }
+      if (!kept.length) {
+        kept.push({ id: "zoom-domain", t0: dMin, t1: dMax, weight: 1, mode: "linear", breakAfter: false, _origIdx: 0 });
+        keptOrigIdx.push(0);
+      }
+      for (let m = 0; m < kept.length - 1; m++) {
+        const elided = keptOrigIdx[m + 1] > keptOrigIdx[m] + 1;
+        const origBr = Boolean(rawSegs[keptOrigIdx[m]]?.breakAfter);
+        kept[m].breakAfter = elided || origBr;
+        if (elided) kept[m]._synthesizedBreak = "elided-era";
+      }
+      kept[kept.length - 1].breakAfter = false;
+      const minSegW = kept.length < rawSegs.length ? 110 : 64;
+      const sc = createScale({ ...rawScaleSpec, segments: kept }, start, end, invert, { minSegW });
+      return { scale: sc, keptSegs: kept, elidedEraCount: Math.max(0, rawSegs.length - keptOrigIdx.length), domMin: dMin, domMax: dMax };
+    }
+
+    // Group active items into raw segments
+    const bySeg = rawSegs.map(() => []);
+    const segIdxById = new Map(rawSegs.map((s, i) => [s.id, i]));
+    for (const it of activeItems || []) {
+      const t = it.t;
+      if (t === undefined || !Number.isFinite(t)) continue;
+      let idx = it.segId && segIdxById.has(it.segId) ? segIdxById.get(it.segId) : -1;
+      if (idx >= 0) {
+        const g = rawSegs[idx];
+        const lo = Math.min(g.t0, g.t1), hi = Math.max(g.t0, g.t1);
+        if (t < lo - 1e-3 || t > hi + 1e-3) idx = -1;
+      }
+      if (idx < 0) {
+        for (let i = 0; i < rawSegs.length; i++) {
+          const g = rawSegs[i];
+          const lo = Math.min(g.t0, g.t1), hi = Math.max(g.t0, g.t1);
+          if (t >= lo - 1e-6 && t <= hi + 1e-6) {
+            idx = i;
+            break;
+          }
+        }
+      }
+      if (idx < 0) {
+        let bestD = Infinity;
+        for (let i = 0; i < rawSegs.length; i++) {
+          const g = rawSegs[i];
+          const lo = Math.min(g.t0, g.t1), hi = Math.max(g.t0, g.t1);
+          const d = t < lo ? lo - t : t > hi ? t - hi : 0;
+          if (d < bestD) {
+            bestD = d;
+            idx = i;
+          }
+        }
+      }
+      if (idx >= 0) bySeg[idx].push(it);
+    }
+
+    const activeOrigIndices = [];
+    for (let i = 0; i < rawSegs.length; i++) {
+      if (bySeg[i].length > 0) activeOrigIndices.push(i);
+    }
+    if (!activeOrigIndices.length) return null;
+
+    const keptSegs = [];
+    for (const origIdx of activeOrigIndices) {
+      const g = rawSegs[origIdx];
+      const items = bySeg[origIdx];
+      const lo = Math.min(g.t0, g.t1), hi = Math.max(g.t0, g.t1);
+      const origSpan = Math.max(1e-6, hi - lo);
+      let eMin = Infinity, eMax = -Infinity;
+      for (const it of items) {
+        const v0 = clamp(it.t0 !== undefined ? it.t0 : it.t, lo, hi);
+        const v1 = clamp(it.t1 !== undefined ? it.t1 : it.t, lo, hi);
+        if (v0 < eMin) eMin = v0;
+        if (v1 > eMax) eMax = v1;
+      }
+      const activeSpan = Math.max(0, eMax - eMin);
+      const cov = activeSpan / origSpan;
+
+      // Intra-segment tightening if single retained segment or coverage < 0.55
+      let c0 = lo, c1 = hi;
+      if (activeOrigIndices.length === 1 || cov < 0.55) {
+        const pad = activeSpan < 1 ? Math.min(14, origSpan * 0.25) : clamp(activeSpan * 0.14, 4, origSpan * 0.16);
+        c0 = Math.max(lo, eMin - pad);
+        c1 = Math.min(hi, eMax + pad);
+        const minSpan = Math.min(origSpan, 4);
+        if (c1 - c0 < minSpan) {
+          const mid = (c0 + c1) / 2;
+          c0 = Math.max(lo, mid - minSpan / 2);
+          c1 = Math.min(hi, c0 + minSpan);
+          if (c1 - c0 < minSpan) c0 = Math.max(lo, c1 - minSpan);
+        }
+      }
+      const frac = (c1 - c0) / origSpan;
+      const baseSegW = Math.max(0.6, 0.35 * (g.weight > 0 ? g.weight : 1) * frac + 0.65 * Math.sqrt(items.length) * 0.9);
+
+      // Intra-segment outlier gap compression (> 35% gap isolating recap/prologue/flashback/caesure-trip or <= 2 outlier events!)
+      let didSplit = false;
+      if (allowOutlierSplit && items.length >= 3 && activeSpan > 4) {
+        const sorted = [...items].sort((a, b) => a.t - b.t);
+        let maxGap = 0, splitAt = -1;
+        for (let k = 1; k < sorted.length; k++) {
+          const gap = sorted[k].t - sorted[k - 1].t;
+          if (gap > maxGap) {
+            maxGap = gap;
+            splitAt = k;
+          }
+        }
+        const gapFrac = maxGap / Math.max(1e-6, activeSpan);
+        if (splitAt > 0 && gapFrac > 0.35) {
+          const left = sorted.slice(0, splitAt);
+          const right = sorted.slice(splitAt);
+          const leftOutlier = left.every((it) => OUTLIER_ROLES.has(it.narrativeRole)) || (left.length <= 2 && right.length >= 3);
+          const rightOutlier = right.every((it) => OUTLIER_ROLES.has(it.narrativeRole)) || (right.length <= 2 && left.length >= 3);
+          const wideGulf = gapFrac > 0.44 && maxGap >= 15;
+          if (leftOutlier || rightOutlier || wideGulf) {
+            const lMin = left[0].t, lMax = left[left.length - 1].t;
+            const rMin = right[0].t, rMax = right[right.length - 1].t;
+            const lPad = Math.min(maxGap * 0.16, Math.max(1.5, (lMax - lMin) * 0.18 + 2));
+            const rPad = Math.min(maxGap * 0.16, Math.max(1.5, (rMax - rMin) * 0.18 + 2));
+            const l0 = Math.max(c0, lMin - lPad);
+            const l1 = Math.min(lMax + lPad, (lMax + rMin) * 0.5 - 0.5);
+            const r0 = Math.max(rMin - rPad, (lMax + rMin) * 0.5 + 0.5);
+            const r1 = Math.min(c1, rMax + rPad);
+            if (l1 > l0 + 0.2 && r1 > r0 + 0.2 && r0 > l1 + 0.2) {
+              let wL, wR;
+              if (leftOutlier && !rightOutlier) {
+                wL = baseSegW * 0.22;
+                wR = baseSegW * 0.78;
+              } else if (rightOutlier && !leftOutlier) {
+                wL = baseSegW * 0.78;
+                wR = baseSegW * 0.22;
+              } else {
+                const sL = Math.sqrt(left.length), sR = Math.sqrt(right.length);
+                wL = baseSegW * (sL / (sL + sR));
+                wR = baseSegW * (sR / (sL + sR));
+              }
+              keptSegs.push({
+                ...g,
+                id: `${g.id || "seg-" + origIdx}__a`,
+                _origId: g.id,
+                _origIdx: origIdx,
+                t0: l0,
+                t1: l1,
+                weight: Math.max(0.25, wL),
+                breakAfter: true,
+                _synthesizedBreak: "outlier-gap",
+              });
+              keptSegs.push({
+                ...g,
+                id: `${g.id || "seg-" + origIdx}__b`,
+                _origId: g.id,
+                _origIdx: origIdx,
+                t0: r0,
+                t1: r1,
+                weight: Math.max(0.25, wR),
+                breakAfter: false,
+              });
+              didSplit = true;
+            }
+          }
+        }
+      }
+
+      if (!didSplit) {
+        keptSegs.push({
+          ...g,
+          _origId: g.id,
+          _origIdx: origIdx,
+          t0: c0,
+          t1: c1,
+          weight: baseSegW,
+          breakAfter: false,
+        });
+      }
+    }
+
+    // Topological breakAfter synthesis across kept segments
+    for (let m = 0; m < keptSegs.length - 1; m++) {
+      const a = keptSegs[m], b = keptSegs[m + 1];
+      if (a.breakAfter) continue; // already split by outlier gap
+      const elidedEra = b._origIdx > a._origIdx + 1;
+      const origA = rawSegs[a._origIdx], origB = rawSegs[b._origIdx];
+      const elidedGap = a._origIdx !== b._origIdx && (a.t1 < Math.max(origA.t0, origA.t1) - 0.5 || b.t0 > Math.min(origB.t0, origB.t1) + 0.5);
+      const origBreak = Boolean(origA?.breakAfter);
+      a.breakAfter = elidedEra || elidedGap || origBreak;
+      if (elidedEra) a._synthesizedBreak = "elided-era";
+      else if (elidedGap) a._synthesizedBreak = "elided-gap";
+    }
+    keptSegs[keptSegs.length - 1].breakAfter = false;
+
+    const minSegW = opts.minSegW ?? (keptSegs.length < rawSegs.length ? 110 : 64);
+    const sc = createScale({ ...rawScaleSpec, segments: keptSegs }, start, end, invert, { minSegW });
+    return {
+      scale: sc,
+      keptSegs,
+      elidedEraCount: Math.max(0, rawSegs.length - activeOrigIndices.length),
+      domMin: sc.minT,
+      domMax: sc.maxT,
+    };
+  }
+
+  // ── Adaptive Tick Builder (Era-Unit Safe — NEVER prints raw 0..100 numbers on unit: "era"!) ──
+  function buildDynamicTicks(rawTicks, dynScale, activeEvents, opts = {}) {
+    if (!dynScale || !dynScale.segments.length) return [];
+    const isVert = !!opts.vertical;
+    const coordKey = isVert ? "y" : "x";
+    const breaks = dynScale.breaks || [];
+    const segByOrigId = new Map();
+    for (const s of dynScale.segments) {
+      if (s._origId) {
+        if (!segByOrigId.has(s._origId)) segByOrigId.set(s._origId, []);
+        segByOrigId.get(s._origId).push(s);
+      }
+    }
+
+    const ticks = [];
+    // 1. Retain authored ticks inside kept segment bounds
+    for (const tk of rawTicks || []) {
+      if (tk.t === undefined || !Number.isFinite(tk.t)) continue;
+      let matchedSeg = null;
+      if (tk.segment) {
+        const direct = dynScale.byId.get(tk.segment);
+        if (direct && tk.t >= Math.min(direct.t0, direct.t1) - 0.5 && tk.t <= Math.max(direct.t0, direct.t1) + 0.5) {
+          matchedSeg = direct;
+        } else if (segByOrigId.has(tk.segment)) {
+          matchedSeg = segByOrigId.get(tk.segment).find((s) => tk.t >= Math.min(s.t0, s.t1) - 0.5 && tk.t <= Math.max(s.t0, s.t1) + 0.5) || null;
+        }
+      }
+      if (!matchedSeg) {
+        matchedSeg = dynScale.segments.find((s) => tk.t >= Math.min(s.t0, s.t1) - 0.5 && tk.t <= Math.max(s.t0, s.t1) + 0.5) || null;
+      }
+      if (!matchedSeg) continue;
+      const pos = dynScale.project(tk.t, matchedSeg.id);
+      ticks.push({ ...tk, [coordKey]: pos, segment: matchedSeg.id });
+    }
+
+    // 2. Supplement sparse zoomed segments with readable adaptive ticks
+    const isEraLike = dynScale.unit === "era" || dynScale.unit === "reading" || dynScale.unit === "causal";
+    const minSpacing = isVert ? 48 : 82;
+    const clearOfBreak = (pos) => {
+      for (const br of breaks) {
+        const bp = isVert ? br.y : br.x;
+        if (bp !== undefined && Math.abs(pos - bp) < 14) return false;
+      }
+      return true;
+    };
+
+    for (const seg of dynScale.segments) {
+      const segPx = Math.abs(seg.p1 - seg.p0);
+      const target = clamp(Math.floor(segPx / (isVert ? 90 : 140)), 2, 8);
+      const lo = Math.min(seg.t0, seg.t1), hi = Math.max(seg.t0, seg.t1);
+      const existingInSeg = ticks.filter((tk) => tk.segment === seg.id || (tk.t >= lo - 0.5 && tk.t <= hi + 0.5));
+      if (existingInSeg.length >= target) continue;
+
+      if (isEraLike) {
+        const evsInSeg = (activeEvents || [])
+          .filter((ev) => {
+            const v = opts.useOrder ? ev.order : opts.useReadT ? ev._readT : ev.t;
+            return v !== undefined && v >= lo - 0.5 && v <= hi + 0.5;
+          })
+          .sort((a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (a.at?.[isVert ? 1 : 0] ?? 0) - (b.at?.[isVert ? 1 : 0] ?? 0));
+        const seenLbls = new Set(existingInSeg.map((t) => foldStr(t.label)));
+        const minGap = Math.max(minSpacing, segPx / target);
+        for (const ev of evsInSeg) {
+          const v = opts.useOrder ? ev.order : opts.useReadT ? ev._readT : ev.t;
+          const lbl = opts.labelFn ? opts.labelFn(ev) : conciseDate(ev);
+          if (!lbl || seenLbls.has(foldStr(lbl))) continue;
+          const pos = dynScale.project(v, seg.id);
+          if (!clearOfBreak(pos)) continue;
+          if (ticks.some((tk) => Math.abs(tk[coordKey] - pos) < minGap)) continue;
+          seenLbls.add(foldStr(lbl));
+          ticks.push({ t: v, [coordKey]: pos, segment: seg.id, label: lbl, major: Boolean(ev.major), _synthetic: true });
+          if (ticks.filter((tk) => tk.segment === seg.id).length >= target) break;
+        }
+      } else {
+        const span = hi - lo;
+        const step = niceStep(span / Math.max(2, target));
+        const startT = Math.ceil(lo / step) * step;
+        for (let v = startT; v <= hi + 1e-6; v += step) {
+          const pos = dynScale.project(v, seg.id);
+          if (!clearOfBreak(pos)) continue;
+          if (ticks.some((tk) => Math.abs(tk[coordKey] - pos) < minSpacing)) continue;
+          const lbl = Number.isInteger(v) ? String(v) : String(round(v));
+          ticks.push({ t: v, [coordKey]: pos, segment: seg.id, label: lbl, major: false, _synthetic: true });
+        }
+      }
+    }
+
+    if (isVert) {
+      // Declutter vertically
+      ticks.sort((a, b) => a.y - b.y);
+      const out = [];
+      let lastY = -Infinity;
+      for (const tk of ticks) {
+        if (tk.y - lastY >= 16) {
+          out.push({ ...tk, _showLabel: true });
+          lastY = tk.y;
+        }
+      }
+      return out;
+    }
+    return declutterTicks(ticks, breaks);
+  }
+
+  // ── Adaptive Era Columns for Tightened Scales ──
+  function buildDynamicEras(rawEras, dynScale, activeEvents, origSegments, opts = {}) {
+    if (!dynScale || !dynScale.segments.length) return [];
+    const eraTop = opts.eraTop ?? 72;
+    const eraBot = opts.eraBot ?? 922;
+    const isCycle = !!opts.isCycle;
+    const origById = new Map((origSegments || []).map((s) => [s.id, s]));
+    const out = [];
+
+    for (let si = 0; si < dynScale.segments.length; si++) {
+      const seg = dynScale.segments[si];
+      const baseId = seg._origId || seg.id;
+      const origSeg = origById.get(baseId);
+      const srcEra = (rawEras || []).find(
+        (e) =>
+          e.segment === baseId ||
+          e.id === baseId ||
+          (e.t0 !== undefined && e.t1 !== undefined && Math.min(e.t1, seg.t1) > Math.max(e.t0, seg.t0) + 0.5),
+      );
+      if (!srcEra && !opts.synthesizeMissing) continue;
+      const xL = round(seg.p0);
+      const xR = round(seg.p1);
+      const w = xR - xL;
+      const evsInSeg = (activeEvents || [])
+        .filter((ev) => {
+          const v = opts.useOrder ? ev.order : ev.t;
+          return v !== undefined && v >= Math.min(seg.t0, seg.t1) - 0.5 && v <= Math.max(seg.t0, seg.t1) + 0.5;
+        })
+        .sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+
+      const tightened = origSeg && (seg.t0 > Math.min(origSeg.t0, origSeg.t1) + 1 || seg.t1 < Math.max(origSeg.t0, origSeg.t1) - 1);
+      let dates = srcEra?.dates || "";
+      if ((tightened || !dates) && evsInSeg.length) {
+        const d0 = conciseDate(evsInSeg[0]);
+        const d1 = conciseDate(evsInSeg[evsInSeg.length - 1]);
+        dates = d0 && d1 && d0 !== d1 ? `${d0} – ${d1}` : d0;
+      }
+      const rawLabel = srcEra ? (srcEra.shortLabel && w < 96 ? srcEra.shortLabel : srcEra.label) : baseId.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+      const hdr = fitColumnHeader(rawLabel, w, isCycle ? 8.2 : 8.8, 6.4);
+      out.push({
+        ...(srcEra || { id: seg.id, label: rawLabel }),
+        _idx: out.length,
+        segment: seg.id,
+        xLeft: xL,
+        xRight: xR,
+        yTop: eraTop,
+        yBottom: eraBot,
+        dates,
+        _hdr: hdr,
+      });
+    }
+    return out;
+  }
+
+  // ── Unified Piecewise Monotonic Clock Correspondence Engine (`buildDilationMap`) ──
+  function buildDilationMap(geo, scaleA, scaleB, events = []) {
+    const wSpec = geo?.warp || {};
+    const evList = events.length ? events : geo?.events || [];
+    const evById = new Map(evList.map((e) => [e.id, e]));
+    const trackAxis = new Map();
+    const rawTracks = geo?.tracks || [];
+    const aAxisId = wSpec.axisA?.id || "world-a";
+    const bAxisId = wSpec.axisB?.id || "world-b";
+    for (const tr of rawTracks) {
+      if (wSpec.timelessTrack && (tr.id === wSpec.timelessTrack.id || tr.axisId === "timeless")) trackAxis.set(tr.id, "timeless");
+      else if (tr.axisId === "A" || tr.axisId === aAxisId || tr.id === aAxisId) trackAxis.set(tr.id, "A");
+      else if (tr.axisId === "B" || tr.axisId === bAxisId || tr.id === bAxisId) trackAxis.set(tr.id, "B");
+    }
+    // Fallback for tracks without explicit axisId
+    let hasA = [...trackAxis.values()].includes("A");
+    for (const tr of rawTracks) {
+      if (!trackAxis.has(tr.id)) {
+        trackAxis.set(tr.id, hasA ? "B" : "A");
+        hasA = true;
+      }
+    }
+
+    const rawKnots = [];
+    const pushKnot = (tA, segA, tB, segB, meta = {}) => {
+      if (!Number.isFinite(tA) || !Number.isFinite(tB)) return;
+      rawKnots.push({
+        tA,
+        segA: segA || null,
+        tB,
+        segB: segB || null,
+        labelA: meta.labelA || "",
+        labelB: meta.labelB || "",
+        ratioLabel: meta.ratioLabel || "",
+        note: meta.note || "",
+        priority: meta.priority ?? 1,
+      });
+    };
+
+    // Priority 1: explicit warp.syncAnchors
+    for (const an of wSpec.syncAnchors || []) {
+      pushKnot(an.tA, an.segA, an.tB, an.segB, {
+        labelA: an.labelA,
+        labelB: an.labelB,
+        ratioLabel: an.ratioLabel,
+        note: an.note,
+        priority: 3,
+      });
+    }
+
+    // Priority 2: dilation-band correspondences & cross-axis portals (skipping A->A and B->B!)
+    for (const cw of wSpec.correspondences || []) {
+      if (cw.spanA && cw.spanB) {
+        pushKnot(cw.spanA[0], cw.segA, cw.spanB[0], cw.segB, { ratioLabel: cw.ratioLabel, note: cw.note, priority: 2 });
+        pushKnot(cw.spanA[1], cw.segA, cw.spanB[1], cw.segB, { ratioLabel: cw.ratioLabel, note: cw.note, priority: 2 });
+      } else if (cw.from && cw.to) {
+        const e1 = evById.get(cw.from), e2 = evById.get(cw.to);
+        if (!e1 || !e2) continue;
+        const ax1 = e1._trackObj?._axisTag || trackAxis.get(e1.track);
+        const ax2 = e2._trackObj?._axisTag || trackAxis.get(e2.track);
+        if (ax1 === "A" && ax2 === "B") {
+          pushKnot(e1.t, e1.segment, e2.t, e2.segment, { labelA: e1.properLabel || conciseDate(e1), labelB: e2.worldLabel || conciseDate(e2), ratioLabel: cw.ratioLabel, priority: 2 });
+        } else if (ax1 === "B" && ax2 === "A") {
+          pushKnot(e2.t, e2.segment, e1.t, e1.segment, { labelA: e2.properLabel || conciseDate(e2), labelB: e1.worldLabel || conciseDate(e1), ratioLabel: cw.ratioLabel, priority: 2 });
+        }
+      }
+    }
+
+    // Priority 3: shared segment IDs present in BOTH scaleA and scaleB
+    const segsA = scaleA?.segments || [];
+    const segsB = scaleB?.segments || [];
+    let sharedCount = 0;
+    for (const sA of segsA) {
+      const baseId = sA._origId || sA.id;
+      const sB = segsB.find((s) => (s._origId || s.id) === baseId);
+      if (sB) {
+        sharedCount++;
+        pushKnot(sA.t0, sA.id, sB.t0, sB.id, { priority: 1 });
+        pushKnot(sA.t1, sA.id, sB.t1, sB.id, { priority: 1 });
+      }
+    }
+
+    const aMinT = scaleA ? scaleA.minT : 0;
+    const aMaxT = scaleA ? scaleA.maxT : 100;
+    const bMinT = scaleB ? scaleB.minT : 0;
+    const bMaxT = scaleB ? scaleB.maxT : 100;
+
+    // Priority 4: disjoint-domain boundary brackets (e.g. Ægypt 0..300 vs 300..600) or empty knot fallback
+    if (sharedCount === 0 || rawKnots.length < 2) {
+      pushKnot(aMinT, segsA[0]?.id, bMinT, segsB[0]?.id, { priority: 0 });
+      pushKnot(aMaxT, segsA[segsA.length - 1]?.id, bMaxT, segsB[segsB.length - 1]?.id, { priority: 0 });
+    }
+
+    // Sort by tA asc (prefer higher priority on exact tA ties), then extract longest monotonic subsequence in tB
+    rawKnots.sort((a, b) => a.tA - b.tA || b.priority - a.priority || a.tB - b.tB);
+    const deduped = [];
+    for (const k of rawKnots) {
+      if (deduped.length && Math.abs(k.tA - deduped[deduped.length - 1].tA) < 0.5) {
+        if (k.priority > deduped[deduped.length - 1].priority) deduped[deduped.length - 1] = k;
+        continue;
+      }
+      deduped.push(k);
+    }
+
+    // DP longest non-decreasing subsequence in tB (weighted by priority so portals/anchors win!)
+    const n = deduped.length;
+    const dp = new Array(n).fill(0);
+    const prev = new Array(n).fill(-1);
+    let bestEnd = 0;
+    for (let i = 0; i < n; i++) {
+      dp[i] = 1 + deduped[i].priority * 0.25;
+      for (let j = 0; j < i; j++) {
+        if (deduped[j].tB <= deduped[i].tB + 1e-6 && dp[j] + 1 + deduped[i].priority * 0.25 > dp[i]) {
+          dp[i] = dp[j] + 1 + deduped[i].priority * 0.25;
+          prev[i] = j;
+        }
+      }
+      if (dp[i] > dp[bestEnd]) bestEnd = i;
+    }
+    const knots = [];
+    for (let cur = bestEnd; cur >= 0; cur = prev[cur]) knots.push(deduped[cur]);
+    knots.reverse();
+
+    if (knots.length === 1) {
+      const k = knots[0];
+      knots.push({ ...k, tA: k.tA + 1, tB: k.tB + 1 });
+    }
+    for (const k of knots) {
+      k.xA = scaleA ? scaleA.project(k.tA, k.segA) : 160;
+      k.xB = scaleB ? scaleB.project(k.tB, k.segB) : 160;
+    }
+
+    const maxAnchoredB = knots.length ? knots[knots.length - 1].tB : bMaxT;
+    const hasPostClockA = bMaxT > maxAnchoredB + 8;
+
+    function interp(val, srcKey, dstKey, segDstKey, dstScale) {
+      if (!knots.length) return { t: val, seg: null, x: dstScale ? dstScale.project(val) : 160, ratioLabel: "", note: "", status: "ok" };
+      if (val <= knots[0][srcKey]) {
+        const k0 = knots[0];
+        const t = k0[dstKey];
+        return { t, seg: k0[segDstKey], x: dstScale ? dstScale.project(t, k0[segDstKey]) : k0[dstKey === "tA" ? "xA" : "xB"], ratioLabel: k0.ratioLabel, note: k0.note, status: "ok" };
+      }
+      const last = knots[knots.length - 1];
+      if (val >= last[srcKey]) {
+        const status = srcKey === "tB" && hasPostClockA && val > last.tB + 5 ? "clock-a-ended" : "ok";
+        const t = last[dstKey];
+        return { t, seg: last[segDstKey], x: dstScale ? dstScale.project(t, last[segDstKey]) : last[dstKey === "tA" ? "xA" : "xB"], ratioLabel: last.ratioLabel, note: last.note, status };
+      }
+      for (let i = 1; i < knots.length; i++) {
+        const a = knots[i - 1], b = knots[i];
+        if (val <= b[srcKey] + 1e-6) {
+          const span = b[srcKey] - a[srcKey];
+          const u = Math.abs(span) < 1e-6 ? 0 : clamp((val - a[srcKey]) / span, 0, 1);
+          const t = a[dstKey] + u * (b[dstKey] - a[dstKey]);
+          const seg = u < 0.5 ? a[segDstKey] : b[segDstKey];
+          return {
+            t,
+            seg,
+            x: dstScale ? dstScale.project(t, seg) : round(a[dstKey === "tA" ? "xA" : "xB"] + u * (b[dstKey === "tA" ? "xA" : "xB"] - a[dstKey === "tA" ? "xA" : "xB"])),
+            ratioLabel: a.ratioLabel || b.ratioLabel || "",
+            note: a.note || b.note || "",
+            status: "ok",
+          };
+        }
+      }
+      const t = last[dstKey];
+      return { t, seg: last[segDstKey], x: dstScale ? dstScale.project(t, last[segDstKey]) : 1368, ratioLabel: "", note: "", status: "ok" };
+    }
+
+    function mapAtoB(tA, segA) {
+      const r = interp(tA, "tA", "tB", "segB", scaleB);
+      return { tB: r.t, segB: r.seg, xB: r.x, ratioLabel: r.ratioLabel, note: r.note, status: r.status };
+    }
+
+    function mapBtoA(tB, segB) {
+      const r = interp(tB, "tB", "tA", "segA", scaleA);
+      return { tA: r.t, segA: r.seg, xA: r.x, ratioLabel: r.ratioLabel, note: r.note, status: r.status };
+    }
+
+    function sampleAtU(u) {
+      const nu = clamp(Number.isFinite(u) ? u : 0, 0, 1);
+      // Drive u smoothly along Clock B (which always spans the full outer extent, e.g. Three-Body 0..900!)
+      const xLeftB = scaleB ? scaleB.xLeft : 160;
+      const xRightB = scaleB ? scaleB.xRight : 1368;
+      const xB = round(xLeftB + nu * (xRightB - xLeftB));
+      const invB = scaleB ? scaleB.invert(xB) : { t: bMinT + nu * (bMaxT - bMinT), segmentId: null };
+      const mapped = mapBtoA(invB.t, invB.segmentId);
+      const xA = round(mapped.xA);
+      return {
+        u: nu,
+        xA,
+        tA: mapped.tA,
+        segA: mapped.segA,
+        xB,
+        tB: invB.t,
+        segB: invB.segmentId,
+        ratioLabel: mapped.ratioLabel,
+        note: mapped.note,
+        status: mapped.status,
+      };
+    }
+
+    return { knots, mapAtoB, mapBtoA, sampleAtU, aMinT, aMaxT, bMinT, bMaxT, maxAnchoredB, hasPostClockA };
+  }
+
+  // ── Cycle-Aware Layered DAG Ranker (`layoutCausalDAG`) ──
+  function layoutCausalDAG(events, links, tracks, cycleSpec, plotLeft, plotRight) {
+    const evById = new Map(events.map((e) => [e.id, e]));
+    const adjOut = new Map(events.map((e) => [e.id, []]));
+    const inDeg = new Map(events.map((e) => [e.id, 0]));
+    for (const l of links) {
+      if (l.fromEv && l.toEv && l.fromEv.id !== l.toEv.id) {
+        adjOut.get(l.fromEv.id)?.push(l);
+        inDeg.set(l.toEv.id, (inDeg.get(l.toEv.id) || 0) + 1);
+      }
+    }
+
+    // 1. Seed DFS from cycleSpec.causalRoots, then in-degree 0 earliest-t sources, then remaining earliest-t events
+    const roots = [];
+    const rootSet = new Set();
+    for (const rid of cycleSpec?.causalRoots || []) {
+      if (evById.has(rid) && !rootSet.has(rid)) {
+        roots.push(evById.get(rid));
+        rootSet.add(rid);
+      }
+    }
+    const sortedByT = [...events].sort((a, b) => (a.t ?? 0) - (b.t ?? 0) || a._idx - b._idx);
+    for (const ev of sortedByT) {
+      if ((inDeg.get(ev.id) || 0) === 0 && !rootSet.has(ev.id)) {
+        roots.push(ev);
+        rootSet.add(ev.id);
+      }
+    }
+    for (const ev of sortedByT) {
+      if (!rootSet.has(ev.id)) {
+        roots.push(ev);
+        rootSet.add(ev.id);
+      }
+    }
+
+    // 2. DFS cycle-breaking: identify true feedback / bootstrap back-edges
+    const color = new Map(); // 0=unvisited, 1=visiting, 2=done
+    const feedbackLinks = new Set();
+    function dfs(uId) {
+      color.set(uId, 1);
+      // Visit non-bootstrap/non-loop edges first so true paradox edges become the feedback back-edges!
+      const outs = [...(adjOut.get(uId) || [])].sort((a, b) => {
+        const pa = a.kind === "bootstrap" || a.kind === "time-loop" ? 1 : 0;
+        const pb = b.kind === "bootstrap" || b.kind === "time-loop" ? 1 : 0;
+        return pa - pb || (a.toEv.t ?? 0) - (b.toEv.t ?? 0);
+      });
+      for (const l of outs) {
+        const vId = l.toEv.id;
+        if (vId === uId) {
+          feedbackLinks.add(l);
+          continue;
+        }
+        const st = color.get(vId) || 0;
+        if (st === 1) {
+          feedbackLinks.add(l);
+        } else if (st === 0) {
+          dfs(vId);
+        }
+      }
+      color.set(uId, 2);
+    }
+    for (const r of roots) {
+      if (!color.get(r.id)) dfs(r.id);
+    }
+    for (const l of links) {
+      l._feedback = feedbackLinks.has(l) || (l.fromEv.id === l.toEv.id);
+    }
+
+    // 3. Longest-path topological ranking on acyclic backbone (+ gentle chronological anchors for unlinked events)
+    const dagOut = new Map(events.map((e) => [e.id, []]));
+    const dagIn = new Map(events.map((e) => [e.id, 0]));
+    const linkedIds = new Set();
+    for (const l of links) {
+      if (l._feedback || l.fromEv.id === l.toEv.id) continue;
+      dagOut.get(l.fromEv.id).push(l.toEv.id);
+      dagIn.set(l.toEv.id, (dagIn.get(l.toEv.id) || 0) + 1);
+      linkedIds.add(l.fromEv.id);
+      linkedIds.add(l.toEv.id);
+    }
+
+    const rank = new Map(events.map((e) => [e.id, 0]));
+    const q = [];
+    for (const ev of sortedByT) {
+      if ((dagIn.get(ev.id) || 0) === 0) q.push(ev.id);
+    }
+    const remIn = new Map(dagIn);
+    while (q.length) {
+      const u = q.shift();
+      const ru = rank.get(u) || 0;
+      for (const v of dagOut.get(u) || []) {
+        if (ru + 1 > (rank.get(v) || 0)) rank.set(v, ru + 1);
+        const nxt = (remIn.get(v) || 1) - 1;
+        remIn.set(v, nxt);
+        if (nxt === 0) q.push(v);
+      }
+    }
+
+    let maxRank = 0;
+    for (const r of rank.values()) if (r > maxRank) maxRank = r;
+    const targetMaxRank = Math.max(maxRank, Math.min(10, Math.max(4, Math.ceil(events.length / 5))));
+
+    // Map unlinked events smoothly across [0..targetMaxRank] by chronological t so they never pile on rank 0
+    const ts = events.map((e) => e.t).filter((v) => Number.isFinite(v));
+    const minT = ts.length ? Math.min(...ts) : 0;
+    const maxT = ts.length ? Math.max(...ts) : 100;
+    const tSpan = Math.max(1e-6, maxT - minT);
+    for (const ev of events) {
+      if (!linkedIds.has(ev.id) && Number.isFinite(ev.t)) {
+        rank.set(ev.id, ((ev.t - minT) / tSpan) * targetMaxRank);
+      }
+    }
+
+    // Also tag explicit bootstrap/time-loop links whose target rank <= source rank as _feedback!
+    for (const l of links) {
+      const rA = rank.get(l.fromEv.id) ?? 0;
+      const rB = rank.get(l.toEv.id) ?? 0;
+      if ((l.kind === "bootstrap" || l.kind === "time-loop" || l.kind === "retrograde") && rB <= rA + 0.05) {
+        l._feedback = true;
+      }
+    }
+
+    const finalMaxRank = Math.max(1, targetMaxRank);
+    const padX = 36;
+    const spanX = Math.max(120, plotRight - plotLeft - padX * 2);
+    for (const ev of events) {
+      const r = rank.get(ev.id) ?? 0;
+      ev._causalRank = r;
+      ev.at[0] = round(plotLeft + padX + (r / finalMaxRank) * spanX);
+    }
+
+    // Spread events sharing the same track & nearly identical causal X gently
+    const byTrack = new Map(tracks.map((t) => [t.id, []]));
+    for (const ev of events) {
+      const tr = ev._trackObj;
+      if (tr) byTrack.get(tr.id)?.push(ev);
+    }
+    for (const tr of tracks) {
+      const list = (byTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0] || (a.t ?? 0) - (b.t ?? 0));
+      for (let i = 1; i < list.length; i++) {
+        const prev = list[i - 1], cur = list[i];
+        if (Math.abs(cur.at[0] - prev.at[0]) < 16) {
+          const shiftX = Math.min(20, spanX / Math.max(6, list.length * 2));
+          cur.at[0] = round(clamp(prev.at[0] + shiftX, plotLeft + 18, plotRight - 18));
+        }
+      }
+    }
+
+    // Compute SCC / feedback loop brackets along top ruler
+    const sccBrackets = [];
+    const fbLinks = links.filter((l) => l._feedback);
+    for (let i = 0; i < fbLinks.length; i++) {
+      const l = fbLinks[i];
+      const x0 = Math.min(l.fromEv.at[0], l.toEv.at[0]);
+      const x1 = Math.max(l.fromEv.at[0], l.toEv.at[0]);
+      if (x1 - x0 < 12) continue;
+      sccBrackets.push({
+        x0: round(x0),
+        x1: round(x1),
+        label: l.shortLabel || l.label || (l.kind === "bootstrap" ? "Bootstrap Loop" : "Feedback Loop"),
+        kind: l.kind,
+      });
+    }
+
+    return { rank, maxRank: finalMaxRank, sccBrackets };
+  }
+
+  // ── Clock Helpers: Window Resolution, Polar Dial Geometry, & Unrolled Chronology ──
+  function resolveClockWindow(geo, norm, activeEvents) {
+    const ck = geo.clock;
+    const baseT0 = ck.t0 ?? 0;
+    const baseT1 = ck.t1 ?? 1440;
+    const proEvs = (activeEvents || []).filter((e) => e.prologue || e.era === "prologue" || (ck.prologue && e.t !== undefined && e.t < baseT0));
+    const mainEvs = (activeEvents || []).filter((e) => !proEvs.includes(e));
+
+    // Explicit domain
+    if (norm.domain) {
+      return { winT0: norm.domain[0], winT1: norm.domain[1], label: "Focused Window", isPrologueOnly: false, showPrologue: false, isZoomed: true };
+    }
+    // Explicit phaseWindow object
+    if (norm.phaseWindowObj) {
+      return {
+        winT0: norm.phaseWindowObj.t0,
+        winT1: norm.phaseWindowObj.t1,
+        label: norm.phaseWindowObj.label || "Phase Window",
+        isPrologueOnly: false,
+        showPrologue: false,
+        isZoomed: true,
+      };
+    }
+    // Explicit phaseId (string slug/label, "prologue", or numeric index)
+    if (norm.phaseId !== null) {
+      const pid = foldStr(norm.phaseId);
+      if (pid === "prologue" && ck.prologue) {
+        return {
+          winT0: ck.prologue.t0 ?? baseT0 - 100,
+          winT1: ck.prologue.t1 ?? baseT0,
+          label: ck.prologue.label || "Prologue",
+          isPrologueOnly: true,
+          showPrologue: false,
+          isZoomed: true,
+        };
+      }
+      const phases = ck.phases || [];
+      let matched = null;
+      const asNum = Number(norm.phaseId);
+      if (Number.isInteger(asNum) && asNum >= 0 && asNum < phases.length) {
+        matched = phases[asNum];
+      } else {
+        matched = phases.find((ph, i) => foldStr(ph.id) === pid || slugStr(ph.label) === pid || foldStr(ph.label) === pid || `phase-${i}` === pid);
+      }
+      if (matched) {
+        return { winT0: matched.t0, winT1: matched.t1, label: matched.label, isPrologueOnly: false, showPrologue: false, isZoomed: true };
+      }
+    }
+    // Active books / actor / track narrowing with fitAxes
+    if (norm.fitAxes && (norm.activeBooks.length > 0 || norm.trackIds?.length || norm.actorList.length > 0)) {
+      const targetEvs = mainEvs.length ? mainEvs : proEvs;
+      if (targetEvs.length) {
+        let lo = Infinity, hi = -Infinity;
+        for (const ev of targetEvs) {
+          const t0 = ev.tRange ? Math.min(ev.t, ev.tRange[0]) : ev.t;
+          const t1 = ev.tRange ? Math.max(ev.t, ev.tRange[1]) : ev.t;
+          if (t0 < lo) lo = t0;
+          if (t1 > hi) hi = t1;
+        }
+        const rawSpan = Math.max(0, hi - lo);
+        const fullSpan = Math.max(1, baseT1 - baseT0);
+        if (rawSpan < fullSpan * 0.78) {
+          const pad = ck.format === "letter" ? Math.max(1, rawSpan * 0.1) : Math.max(rawSpan * 0.08, Math.min(20, fullSpan * 0.04));
+          const isPro = mainEvs.length === 0 && proEvs.length > 0;
+          const clampMin = isPro ? (ck.prologue?.t0 ?? lo - pad) : baseT0;
+          const clampMax = isPro ? (ck.prologue?.t1 ?? hi + pad) : baseT1;
+          const w0 = Math.max(clampMin, lo - pad);
+          const w1 = Math.min(clampMax, Math.max(w0 + (ck.format === "letter" ? 2 : 10), hi + pad));
+          return {
+            winT0: w0,
+            winT1: w1,
+            label: norm.activeBooks.length === 1 ? norm.activeBooks[0] : "Focused Window",
+            isPrologueOnly: isPro,
+            showPrologue: !isPro && proEvs.length > 0,
+            isZoomed: true,
+          };
+        }
+      }
+    }
+    // Full clock window — auto-collapse empty prologue (e.g. inherent-vice-timeline!)
+    return {
+      winT0: baseT0,
+      winT1: baseT1,
+      label: geo.calendar || "Clock",
+      isPrologueOnly: false,
+      showPrologue: Boolean(ck.prologue) && proEvs.length > 0,
+      isZoomed: false,
+    };
+  }
+
+  function arcSectorPath(cx, cy, r0, r1, a0, a1) {
+    const sweep = a1 - a0;
+    const large = Math.abs(sweep) > Math.PI ? 1 : 0;
+    const dir = sweep >= 0 ? 1 : 0;
+    const x0o = round(cx + Math.cos(a0) * r1), y0o = round(cy + Math.sin(a0) * r1);
+    const x1o = round(cx + Math.cos(a1) * r1), y1o = round(cy + Math.sin(a1) * r1);
+    const x1i = round(cx + Math.cos(a1) * r0), y1i = round(cy + Math.sin(a1) * r0);
+    const x0i = round(cx + Math.cos(a0) * r0), y0i = round(cy + Math.sin(a0) * r0);
+    return `M${x0o} ${y0o}A${round(r1)} ${round(r1)} 0 ${large} ${dir} ${x1o} ${y1o}L${x1i} ${y1i}A${round(r0)} ${round(r0)} 0 ${large} ${dir ? 0 : 1} ${x0i} ${y0i}Z`;
+  }
+
+  function arcStrokePath(cx, cy, r, a0, a1) {
+    const sweep = a1 - a0;
+    const large = Math.abs(sweep) > Math.PI ? 1 : 0;
+    const dir = sweep >= 0 ? 1 : 0;
+    const x0 = round(cx + Math.cos(a0) * r), y0 = round(cy + Math.sin(a0) * r);
+    const x1 = round(cx + Math.cos(a1) * r), y1 = round(cy + Math.sin(a1) * r);
+    return `M${x0} ${y0}A${round(r)} ${round(r)} 0 ${large} ${dir} ${x1} ${y1}`;
+  }
+
+  function buildClockAdaptiveTicks(ck, clockProj, activeEvents, winT0, winT1, isZoomed) {
+    const span = Math.max(1e-6, winT1 - winT0);
+    const ticks = [];
+    if (ck.format === "HH:MM") {
+      const stepMaj = span <= 90 ? 15 : span <= 360 ? 60 : span <= 720 ? 120 : (ck.stepMajor || 120);
+      const stepMin = span <= 90 ? 5 : span <= 360 ? 15 : span <= 720 ? 30 : (ck.stepMinor || 60);
+      const first = Math.ceil(winT0 / stepMin) * stepMin;
+      for (let tm = first; tm <= winT1 + 0.1; tm += stepMin) {
+        const isMaj = Math.abs(tm % stepMaj) < 0.5 || Math.abs(tm - winT0) < 0.5;
+        ticks.push({ x: clockProj.project(tm, false), t: tm, label: clockProj.formatTime(tm), major: isMaj });
+      }
+      return declutterTicks(ticks, clockProj.hasPrologue ? [{ x: clockProj.breakX }] : []);
+    }
+    if (ck.format === "letter") {
+      const stepMaj = span <= 16 ? 2 : span <= 30 ? 5 : (ck.stepMajor || 11);
+      const stepMin = 1;
+      const first = Math.max(1, Math.ceil(winT0));
+      for (let tm = first; tm <= winT1 + 0.1; tm += stepMin) {
+        const isMaj = tm === first || Math.abs((tm - first) % stepMaj) < 0.5;
+        ticks.push({ x: clockProj.project(tm, false), t: tm, label: `L.${Math.round(tm)}`, major: isMaj });
+      }
+      return declutterTicks(ticks, []);
+    }
+    // Day / synthetic clock (e.g. divine-comedy, piranesi, inherent-vice): prefer authored ticks inside window + concise event dates!
+    for (const tk of ck._rawAxisTicks || []) {
+      if (tk.t !== undefined && tk.t >= winT0 - 0.5 && tk.t <= winT1 + 0.5 && !tk.prologue) {
+        ticks.push({ ...tk, x: clockProj.project(tk.t, false) });
+      }
+    }
+    if (isZoomed || ticks.length < 4) {
+      const seen = new Set(ticks.map((t) => foldStr(t.label)));
+      const sorted = [...(activeEvents || [])].filter((e) => e.t >= winT0 - 0.5 && e.t <= winT1 + 0.5).sort((a, b) => a.t - b.t);
+      for (const ev of sorted) {
+        const lbl = conciseDate(ev);
+        if (!lbl || seen.has(foldStr(lbl))) continue;
+        const x = clockProj.project(ev.t, false);
+        if (ticks.some((tk) => Math.abs(tk.x - x) < 72)) continue;
+        seen.add(foldStr(lbl));
+        ticks.push({ x, t: ev.t, label: lbl, major: Boolean(ev.major), _synthetic: true });
+      }
+    }
+    return declutterTicks(ticks, clockProj.hasPrologue ? [{ x: clockProj.breakX }] : []);
+  }
+
+  // ── Reading-Order Utilities (Universal Across All 53 Timelines!) ──
+  function parseLocatorOrder(loc) {
+    if (!loc) return null;
+    const s = String(loc);
+    if (/\bprologue\b/i.test(s)) return 0;
+    const m = s.match(/\b(?:ch(?:apter|\.)?|part|book|act|letter|canto|ep(?:isode|\.)?|section)\s*(\d+)/i);
+    if (m) return parseInt(m[1], 10);
+    if (/\b(?:epilogue|appendix|afterword)\b/i.test(s)) return 9999;
+    return null;
+  }
+
+  function resolveBookOrder(geo, norm, context = null) {
+    const overview = getOverviewBooks(geo, context);
+    let seq = [];
+    if (norm.bookOrder?.length) seq = norm.bookOrder.filter((b) => !overview.has(b));
+    else if (context?.books?.length) seq = context.books.filter((b) => b.unit !== "overview" && b.title).map((b) => b.title);
+    else if (geo?.dynamic?.bookOrder?.length) seq = geo.dynamic.bookOrder.filter((b) => !overview.has(b));
+    else seq = collectGeoBooks(geo).order.filter((b) => !overview.has(b));
+
+    // Append any non-overview books appearing in geo.events not yet listed
+    const seen = new Set(seq);
+    for (const b of collectGeoBooks(geo).order) {
+      if (!overview.has(b) && !seen.has(b)) {
+        seq.push(b);
+        seen.add(b);
+      }
+    }
+    if (norm.activeBooks.length && norm.fitAxes) {
+      const act = new Set(norm.activeBooks);
+      const filtered = seq.filter((b) => act.has(b));
+      if (filtered.length) seq = filtered;
+    }
+    return seq;
+  }
+
+  // ── Shared Event Filter & Spotlight Helper ──
+  function computeMatchedEvents(geo, rawEvents, norm, context = null) {
+    const overview = getOverviewBooks(geo, context);
+    const activeBookSet = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
+    const trackSet = norm.trackIds ? new Set(norm.trackIds) : null;
+    const eraSet = norm.activeEras ? new Set(norm.activeEras) : null;
+
+    // Actor matching table
+    const hasActorFilter = norm.actorList.length > 0 || norm.actorEventIds.length > 0 || norm.actorEventNames.length > 0;
+    let actorEvIds = null;
+    let primaryRibbonIds = null;
+    let copresentRibbonIds = null;
+    const actorLabels = [];
+
+    if (hasActorFilter) {
+      const foldedActors = new Set(norm.actorList.map(foldStr));
+      const directIdSet = new Set(norm.actorEventIds);
+      const directNameSet = new Set(norm.actorEventNames.map(foldStr));
+      actorEvIds = new Set();
+      primaryRibbonIds = new Set();
+      copresentRibbonIds = new Set();
+
+      // Match geo.dynamic.actors metadata
+      const actorTrackIds = new Set();
+      for (const a of geo?.dynamic?.actors || []) {
+        if (foldedActors.has(foldStr(a.id)) || foldedActors.has(foldStr(a.label))) {
+          actorLabels.push(a.label);
+          if (a.trackId) actorTrackIds.add(a.trackId);
+        }
+      }
+      // Match braid ribbons
+      for (const rb of geo?.ribbons || []) {
+        if (foldedActors.has(foldStr(rb.id)) || foldedActors.has(foldStr(rb.label))) {
+          primaryRibbonIds.add(rb.id);
+          if (!actorLabels.includes(rb.label)) actorLabels.push(rb.label);
+        }
+      }
+      // Match track labels/ids
+      for (const tr of [...(geo?.tracks || []), ...(geo?.regions || [])]) {
+        if (foldedActors.has(foldStr(tr.id)) || foldedActors.has(foldStr(tr.label))) {
+          actorTrackIds.add(tr.id);
+          if (!actorLabels.includes(tr.label)) actorLabels.push(tr.label);
+        }
+      }
+      // Match sessions for primary ribbons
+      for (const s of geo?.sessions || []) {
+        if (s.members?.some((m) => primaryRibbonIds.has(m))) {
+          if (s.eventId) actorEvIds.add(s.eventId);
+          for (const m of s.members) {
+            if (!primaryRibbonIds.has(m)) copresentRibbonIds.add(m);
+          }
+        }
+      }
+      // Match events directly
+      for (const ev of rawEvents) {
+        if (directIdSet.has(ev.id) || directNameSet.has(foldStr(ev.name))) {
+          actorEvIds.add(ev.id);
+        } else if (ev.actors?.some((a) => foldedActors.has(foldStr(a)) || foldedActors.has(slugStr(a)))) {
+          actorEvIds.add(ev.id);
+        } else if (actorTrackIds.has(ev.track || ev.region)) {
+          actorEvIds.add(ev.id);
+        }
+      }
+      // 1-hop neighbors if requested
+      if (norm.actorContext === "neighbors") {
+        const baseIds = new Set(actorEvIds);
+        for (const l of geo?.links || []) {
+          if (baseIds.has(l.from)) actorEvIds.add(l.to);
+          if (baseIds.has(l.to)) actorEvIds.add(l.from);
+        }
+      }
+      if (!actorLabels.length) actorLabels.push(...norm.actorList);
+    }
+
+    // Loop filter (cycle)
+    let loopEvIds = null;
+    if (norm.loopId) {
+      const det = detectCausalLoops(geo);
+      const lp = det.byId.get(norm.loopId);
+      if (lp) loopEvIds = new Set(lp.eventIds);
+    }
+
+    const passes = (ev) => {
+      if (activeBookSet) {
+        const nonOv = (ev.books || []).filter((b) => !overview.has(b));
+        if (nonOv.length) {
+          if (!nonOv.some((b) => activeBookSet.has(b))) return false;
+        } else if (!norm.includeContext) {
+          return false;
+        }
+      }
+      if (trackSet && !trackSet.has(ev.track || ev.region)) return false;
+      if (eraSet && !eraSet.has(ev.segment) && !eraSet.has(ev.era)) return false;
+      if (loopEvIds && !loopEvIds.has(ev.id)) return false;
+      if (actorEvIds && !actorEvIds.has(ev.id)) return false;
+      if (norm.domain && ev.t !== undefined && (ev.t < norm.domain[0] - 1e-6 || ev.t > norm.domain[1] + 1e-6)) return false;
+      return true;
+    };
+
+    const matched = rawEvents.filter(passes);
+    return {
+      matched,
+      matchedIds: new Set(matched.map((e) => e.id)),
+      hasActorFilter,
+      actorEvIds,
+      primaryRibbonIds,
+      copresentRibbonIds,
+      actorLabels,
+      loopEvIds,
+    };
+  }
+
+  // ── Spotlight / Focus & Dim Flags (`traceEventId`, `actor`, `fitAxes: false` books) ──
+  function applySpotlightFlags(geom, geo, norm, filterInfo) {
+    const events = geom.events || [];
+    const spans = geom.spans || [];
+    const links = geom.links || [];
+    const ribbons = geom.ribbons || [];
+
+    let focusEventIds = null;
+    let focusLinkIdx = null;
+    let focusSpanIdx = null;
+    let focusRibbonIds = null;
+
+    // 1. Causal chain trace (`traceEventId`)
+    if (norm.traceEventId && geom.eventById?.has(norm.traceEventId)) {
+      const rootEv = geom.eventById.get(norm.traceEventId);
+      focusEventIds = new Set([rootEv.id]);
+      focusLinkIdx = new Set();
+      const q = [{ id: rootEv.id, depth: 0 }];
+      const seen = new Set([rootEv.id]);
+      while (q.length) {
+        const { id, depth } = q.shift();
+        const adj = geom.adjById?.get(id);
+        if (!adj) continue;
+        for (const l of adj.links) {
+          const isNonLinear = l.kind === "bootstrap" || l.kind === "time-loop" || l.kind === "retrograde" || l.kind === "time-jump" || l.kind === "world-hop";
+          if (depth >= 2 && !isNonLinear) continue;
+          focusLinkIdx.add(l._idx);
+          const otherId = l.from === id ? l.to : l.from;
+          focusEventIds.add(otherId);
+          if (!seen.has(otherId) && (depth < 2 || (isNonLinear && depth < 5))) {
+            seen.add(otherId);
+            q.push({ id: otherId, depth: depth + 1 });
+          }
+        }
+      }
+      focusSpanIdx = new Set();
+      for (const s of spans) {
+        if (events.some((ev) => focusEventIds.has(ev.id) && (!s.track || ev.track === s.track) && ev.at[0] >= s.x0 - 4 && ev.at[0] <= s.x1 + 4)) {
+          focusSpanIdx.add(s._idx);
+        }
+      }
+      focusRibbonIds = new Set();
+      for (const sess of geom.sessions || []) {
+        if (sess.eventId && focusEventIds.has(sess.eventId)) {
+          for (const m of sess.members || []) focusRibbonIds.add(m);
+        }
+      }
+    }
+    // 2. Non-refitted filter dimming (`fitAxes: false` with activeBooks / actor / trackIds / loopId)
+    else if (!norm.fitAxes && (norm.activeBooks.length > 0 || filterInfo.hasActorFilter || norm.trackIds?.length || norm.activeEras?.length || norm.loopId)) {
+      focusEventIds = filterInfo.matchedIds;
+      focusLinkIdx = new Set(links.filter((l) => focusEventIds.has(l.from) || focusEventIds.has(l.to)).map((l) => l._idx));
+      focusSpanIdx = new Set();
+      const bookSet = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
+      for (const s of spans) {
+        let keep = true;
+        if (bookSet && s.books?.length && !s.books.some((b) => bookSet.has(b))) keep = false;
+        if (norm.trackIds && s.track && !norm.trackIds.includes(s.track)) keep = false;
+        if (filterInfo.hasActorFilter) {
+          const foldedActors = new Set(norm.actorList.map(foldStr));
+          const hitAct = s.actors?.some((a) => foldedActors.has(foldStr(a)) || foldedActors.has(slugStr(a)));
+          const hitEv = events.some((ev) => focusEventIds.has(ev.id) && (!s.track || ev.track === s.track) && ev.at[0] >= s.x0 - 4 && ev.at[0] <= s.x1 + 4);
+          if (!hitAct && !hitEv) keep = false;
+        }
+        if (keep) focusSpanIdx.add(s._idx);
+      }
+      focusRibbonIds = filterInfo.primaryRibbonIds?.size ? new Set(filterInfo.primaryRibbonIds) : new Set(ribbons.map((r) => r.id));
+    }
+
+    // Tag copresent braid ribbons cleanly even when refitted!
+    if (filterInfo.hasActorFilter && filterInfo.primaryRibbonIds?.size) {
+      for (const rb of ribbons) {
+        if (filterInfo.primaryRibbonIds.has(rb.id)) {
+          rb._focus = true;
+          rb._actorRole = "primary";
+        } else if (filterInfo.copresentRibbonIds?.has(rb.id)) {
+          rb._actorRole = "copresent";
+          rb._dim = true;
+        }
+      }
+    }
+
+    if (focusEventIds) {
+      for (const ev of events) {
+        ev._focus = focusEventIds.has(ev.id);
+        ev._dim = !ev._focus;
+      }
+      for (const l of links) {
+        l._focus = focusLinkIdx.has(l._idx);
+        l._dim = !l._focus;
+      }
+      for (const s of spans) {
+        s._focus = focusSpanIdx.has(s._idx);
+        s._dim = !s._focus;
+      }
+      for (const rb of ribbons) {
+        if (focusRibbonIds && focusRibbonIds.size) {
+          rb._focus = focusRibbonIds.has(rb.id);
+          rb._dim = !rb._focus;
+        }
+      }
+      const focusTracks = new Set(events.filter((e) => e._focus && e._trackObj).map((e) => e._trackObj.id));
+      geom.focus = {
+        eventIds: focusEventIds,
+        spanIndices: focusSpanIdx,
+        linkIndices: focusLinkIdx,
+        ribbonIds: focusRibbonIds || new Set(),
+        copresentRibbonIds: filterInfo.copresentRibbonIds || new Set(),
+        trackIds: focusTracks,
+      };
+    } else {
+      geom.focus = null;
+    }
+  }
+
+  // ── Shared Soft-Grid + 4-Stage Label Placer Runner ──
+  function populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds) {
+    const softGrid = createSoftGrid(32);
+
+    for (const br of geom.scaleBreaks || []) {
+      if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
+    }
+    for (const sax of geom.secondaryAxes || []) {
+      for (const br of sax.breaks || []) {
+        if (br.x !== undefined) softGrid.add(br.x - 8, plotBounds[1], br.x + 8, plotBounds[3], 170);
+      }
+    }
+    if (geom.warpMeta?.mode === "narrative") {
+      for (const yb of geom.warpMeta.yBreaks || []) {
+        if (yb.y !== undefined) softGrid.add(geom.plotLeft, yb.y - 7, geom.plotRight, yb.y + 7, 150);
+      }
+      for (const seg of geom.storyCurve || []) {
+        if (seg.pts) softGrid.addPolyline(seg.pts, 3.5, 210, 11);
+      }
+    } else if (geom.storyCurve?.length) {
+      for (const seg of geom.storyCurve) {
+        if (seg.pts) softGrid.addPolyline(seg.pts, 3.2, 160, 11);
+      }
+    }
+
+    for (const s of geom.sessions || []) {
+      if ((s.members?.length || 0) >= 2 && s._box) {
+        softGrid.add(s._box[0], s._box[1], s._box[2], s._box[3], 65);
+      }
+    }
+    const sessionCenters = (geom.sessions || []).map((s) => [s.cx, s.cy]);
+    for (const rb of geom.ribbons || []) {
+      const rpts = rb.pts;
+      if (!rpts || rpts.length < 2) continue;
+      for (let i = 1; i < rpts.length; i++) {
+        const a = rpts[i - 1], b = rpts[i];
+        const mx = (a[0] + b[0]) * 0.5, my = (a[1] + b[1]) * 0.5;
+        let nearSession = false;
+        for (let si = 0; si < sessionCenters.length; si++) {
+          const sc = sessionCenters[si];
+          const ddx = mx - sc[0], ddy = my - sc[1];
+          if (ddx * ddx + ddy * ddy < 169) {
+            nearSession = true;
+            break;
+          }
+        }
+        if (nearSession) continue;
+        const dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
+        const steep = dy > 6 && dy > dx * 0.45;
+        const halfT = steep ? 3.8 : 2.2;
+        const wt = steep ? 230 : 70;
+        softGrid.add(
+          Math.min(a[0], b[0]) - halfT,
+          Math.min(a[1], b[1]) - halfT,
+          Math.max(a[0], b[0]) + halfT,
+          Math.max(a[1], b[1]) + halfT,
+          wt,
+        );
+      }
+    }
+
+    for (const sy of geom.synchronies || []) {
+      if (sy.x !== undefined && sy.y0 !== undefined && sy.y1 !== undefined) {
+        softGrid.add(sy.x - 3.5, sy.y0 + 10, sy.x + 3.5, sy.y1 - 10, 190);
+      }
+    }
+    for (const ch of geom.clockMeta?.chimes || []) {
+      if (ch.major && ch.x !== undefined) softGrid.add(ch.x - 2.5, geom.clockMeta.phaseBot, ch.x + 2.5, 920, 85);
+    }
+    for (const cw of geom.correspondences || []) {
+      if (cw.kind === "portal" && cw.pts) softGrid.addPolyline(cw.pts, 3.5, 190, 12);
+    }
+    for (const dm of geom.dilationMarkers || []) {
+      if (dm._box) softGrid.add(dm._box[0], dm._box[1], dm._box[2], dm._box[3], 180);
+    }
+    for (const l of geom.links || []) {
+      if (l._highway && l.pts && l.pts.length >= 2) {
+        const pStart = l.pts[0], pEnd = l.pts[l.pts.length - 1];
+        const yBus = l._yBus;
+        if (yBus !== undefined) {
+          const syTop = Math.min(pStart[1], yBus), syBot = Math.max(pStart[1], yBus);
+          const eyTop = Math.min(pEnd[1], yBus), eyBot = Math.max(pEnd[1], yBus);
+          if (syBot - syTop > 14) {
+            const trimStart = l._highway === "top" ? [syTop, syBot - 10] : [syTop + 10, syBot];
+            softGrid.add(pStart[0] - 3.5, trimStart[0], pStart[0] + 3.5, trimStart[1], 195);
+          }
+          if (eyBot - eyTop > 14) {
+            const trimEnd = l._highway === "top" ? [eyTop, eyBot - 10] : [eyTop + 10, eyBot];
+            softGrid.add(pEnd[0] - 3.5, trimEnd[0], pEnd[0] + 3.5, trimEnd[1], 195);
+          }
+        }
+      } else if (l.pts && l.pts.length >= 2) {
+        const wt = l.kind === "causal" || l.kind === "foreshadow" ? 55 : 115;
+        softGrid.addPolyline(l.pts, 2.8, wt, 13);
+      }
+    }
+    for (const ra of geom.readingArcs || []) {
+      if (ra.pts && ra.pts.length >= 2) softGrid.addPolyline(ra.pts, 2.8, 120, 12);
+    }
+
+    const linkSegments = (geom.links || []).map((l) => l.pts).filter((p) => p && p.length >= 2);
+    placeEventLabels(geom.events || [], obstacles, plotBounds, linkSegments, softGrid);
+  }
+
+  // ── Build Cycle Loop Chain for Live Comet Playhead ──
+  function buildCycleLoopChain(geom, loopIdOrEventId = null) {
+    const links = geom.links || [];
+    const events = geom.events || [];
+    if (!events.length) return null;
+    const evById = geom.eventById || new Map(events.map((e) => [e.id, e]));
+    let targetLinks = [];
+    let isClosedLoop = false;
+    let label = "Causal Chain";
+
+    // Priority 1: explicit loopId from detectedLoops
+    const det = geom.detectedLoops || [];
+    const matchedLoop = loopIdOrEventId ? det.find((l) => l.id === loopIdOrEventId) : det.find((l) => l.closed) || det[0];
+    if (matchedLoop) {
+      const idSet = new Set(matchedLoop.eventIds);
+      targetLinks = links.filter((l) => idSet.has(l.from) && idSet.has(l.to));
+      isClosedLoop = !!matchedLoop.closed;
+      label = matchedLoop.label || label;
+    }
+    // Priority 2: explicit eventId trace
+    if (!targetLinks.length && loopIdOrEventId && evById.has(loopIdOrEventId)) {
+      const seenL = new Set();
+      let cur = loopIdOrEventId;
+      for (let step = 0; step < 12; step++) {
+        const outs = (geom.adjById?.get(cur)?.out || []).filter((l) => !seenL.has(l));
+        if (!outs.length) break;
+        const pick = outs.find((l) => l.kind === "bootstrap" || l.kind === "time-loop" || l.kind === "time-jump" || l.kind === "retrograde") || outs[0];
+        seenL.add(pick);
+        targetLinks.push(pick);
+        cur = pick.to;
+        if (cur === loopIdOrEventId) {
+          isClosedLoop = true;
+          break;
+        }
+      }
+      label = evById.get(loopIdOrEventId)?.name || label;
+    }
+    // Priority 3: all non-linear / feedback links in visible graph
+    if (!targetLinks.length) {
+      targetLinks = links.filter((l) => l._feedback || LINK_TEMPORAL.has(l.kind));
+      if (!targetLinks.length) targetLinks = links.slice(0, 8);
+    }
+    if (!targetLinks.length) return null;
+
+    // Order hops into a coherent chain
+    const ordered = [];
+    const used = new Set();
+    let curLink = targetLinks.find((l) => l.kind === "bootstrap" || l.kind === "time-loop") || targetLinks[0];
+    while (ordered.length < targetLinks.length) {
+      if (!curLink || used.has(curLink)) {
+        curLink = targetLinks.find((l) => !used.has(l));
+        if (!curLink) break;
+      }
+      used.add(curLink);
+      ordered.push(curLink);
+      const next = targetLinks.find((l) => !used.has(l) && l.from === curLink.to);
+      curLink = next || null;
+    }
+
+    const hops = ordered
+      .filter((l) => l.pts && l.pts.length >= 2)
+      .map((l) => {
+        let len = 0;
+        const cum = [0];
+        for (let i = 1; i < l.pts.length; i++) {
+          len += Math.hypot(l.pts[i][0] - l.pts[i - 1][0], l.pts[i][1] - l.pts[i - 1][1]);
+          cum.push(len);
+        }
+        return { fromEv: l.fromEv, toEv: l.toEv, link: l, pts: l.pts, cum, len: Math.max(1, len), kind: l.kind };
+      });
+    if (!hops.length) return null;
+    if (!isClosedLoop && hops.length >= 2 && hops[hops.length - 1].toEv.id === hops[0].fromEv.id) {
+      isClosedLoop = true;
+    }
+    return { label, hops, isClosedLoop };
+  }
+
+  function interpPolyline(pts, cum, frac) {
+    if (!pts || !pts.length) return [0, 0];
+    if (pts.length === 1) return pts[0];
+    const total = cum[cum.length - 1] || 1;
+    const dist = clamp(frac, 0, 1) * total;
+    for (let i = 1; i < pts.length; i++) {
+      if (cum[i] >= dist) {
+        const segLen = Math.max(1e-6, cum[i] - cum[i - 1]);
+        const u = (dist - cum[i - 1]) / segLen;
+        return [round(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u), round(pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u)];
+      }
+    }
+    return pts[pts.length - 1];
+  }
+
+  function interpBraidRibbonY(rb, x) {
+    const pts = rb?.pts;
+    if (!pts || pts.length < 2) return null;
+    if (x < pts[0][0] - 0.5 || x > pts[pts.length - 1][0] + 0.5) return null;
+    let lo = 0, hi = pts.length - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (pts[mid][0] <= x) lo = mid;
+      else hi = mid;
+    }
+    const a = pts[lo], b = pts[hi];
+    const dx = b[0] - a[0];
+    const u = Math.abs(dx) < 1e-6 ? 0 : clamp((x - a[0]) / dx, 0, 1);
+    return round(a[1] + (b[1] - a[1]) * u);
+  }
+
+  // ── Attach Projectors, `eventByName`, `playheadStops`, & `_dynamic` to EVERY `geom` ──
+  function attachProjectorsAndStops(geom, geo, norm, extras = {}) {
+    const ak = archetypeKey(geo);
+    const proj = norm ? norm.projection : canonicalDefaultProjection(geo);
+    const events = geom.events || [];
+    geom.eventByName = new Map(events.map((e) => [e.name, e]));
+    geom.scale = extras.scale || geom.scale || null;
+    geom.dialMeta = geom.dialMeta || null;
+    geom.readingArcs = geom.readingArcs || [];
+    geom.dilationMarkers = geom.dilationMarkers || [];
+    geom.harmonicArcs = geom.harmonicArcs || [];
+    geom.sccBrackets = geom.sccBrackets || [];
+    geom.portalStubs = geom.portalStubs || [];
+    geom.emptyState = geom.emptyState || null;
+
+    if (ak === "cycle" && !geom.detectedLoops) {
+      geom.detectedLoops = detectCausalLoops(geo).loops;
+    }
+
+    // Build archetype/projection projectors for O(N) 60fps samplePlayhead
+    const projectors = { archetype: ak, projection: proj, scale: geom.scale };
+
+    if (geom.dialMeta) {
+      projectors.kind = "clock-dial";
+      projectors.dialMeta = geom.dialMeta;
+    } else if (geom.warpMeta?.mode === "narrative" && proj === "curve-2d") {
+      const byOrder = [...events].sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
+      projectors.kind = "narrative-2d";
+      projectors.xScale = geom.warpMeta.xScale;
+      projectors.yScale = geom.warpMeta.yScale;
+      projectors.byOrder = byOrder;
+      projectors.storyCurve = geom.storyCurve || [];
+    } else if (geom.warpMeta?.mode === "dilation" && proj === "dual") {
+      const dMap = extras.dilationMap || buildDilationMap(geo, geom.warpMeta.scaleA, geom.warpMeta.scaleB, events);
+      projectors.kind = "dilation-dual";
+      projectors.scaleA = geom.warpMeta.scaleA;
+      projectors.scaleB = geom.warpMeta.scaleB;
+      projectors.dilationMap = dMap;
+    } else if (ak === "clock" && geom.clockMeta?.proj) {
+      projectors.kind = "clock-strip";
+      projectors.clockProj = geom.clockMeta.proj;
+    } else {
+      projectors.kind = "linear";
+      if (ak === "warp:dilation" && extras.dilationMap) {
+        projectors.dilationMap = extras.dilationMap;
+        projectors.scaleA = extras.scaleA || null;
+        projectors.scaleB = extras.scaleB || null;
+      }
+      if (ak === "cycle") {
+        projectors.loopChain = buildCycleLoopChain(geom, norm?.loopId || null);
+      }
+    }
+    geom.projectors = projectors;
+
+    // Ordered playheadStops matching active projection axis
+    let stopEvs = [...events];
+    if (proj === "curve-2d" || (ak === "warp:narrative" && proj === "reading")) {
+      stopEvs.sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
+    } else if (proj === "clock-dial" && geom.dialMeta) {
+      stopEvs.sort((a, b) => (a._dialAngle ?? -99) - (b._dialAngle ?? -99));
+    } else {
+      stopEvs.sort((a, b) => a.at[0] - b.at[0] || (a.t ?? 0) - (b.t ?? 0));
+    }
+    const nS = stopEvs.length;
+    const xL = geom.axis?.xLeft ?? geom.plotLeft;
+    const xR = geom.axis?.xRight ?? geom.plotRight;
+    const xSpan = Math.max(1, xR - xL);
+    geom.playheadStops = stopEvs.map((ev, i) => {
+      let sNorm;
+      if (proj === "curve-2d") sNorm = nS > 1 ? i / (nS - 1) : 0;
+      else if (geom.dialMeta && ev._dialAngle !== undefined) {
+        sNorm = clamp((ev._dialAngle - geom.dialMeta.startRad) / Math.max(1e-6, geom.dialMeta.sweepRad), 0, 1);
+      } else {
+        sNorm = clamp((ev.at[0] - xL) / xSpan, 0, 1);
+      }
+      return {
+        norm: round(sNorm),
+        id: ev.id,
+        label: ev.name,
+        sub: conciseDate(ev),
+        t: ev.t,
+        x: ev.at[0],
+        y: ev.at[1],
+      };
+    });
+
+    geom._dynamic = extras.isDynamic ? norm : null;
+    geom.dynamicMeta = {
+      key: extras.dynKey || "",
+      archetype: ak,
+      projection: proj,
+      isRefitted: !!extras.isRefitted,
+      fitAxes: norm ? norm.fitAxes : false,
+      domain: extras.domain || (geom.scale ? [geom.scale.minT, geom.scale.maxT] : null),
+      fullDomain: extras.fullDomain || null,
+      activeBookCount: norm ? norm.activeBooks.length : 0,
+      totalBookCount: collectGeoBooks(geo).order.length,
+      prunedTrackCount: extras.prunedTrackCount || 0,
+      elidedEraCount: extras.elidedEraCount || 0,
+      linkFilter: norm ? norm.linkFilter : "all",
+      variantDate: norm ? norm.variantDate : false,
+      actorLabels: extras.actorLabels || [],
+      presetId: norm ? norm.presetId : null,
+      emptyState: geom.emptyState,
+    };
+    geom.dynamic = geom.dynamicMeta;
+    return geom;
+  }
+
+  // ── Pure O(N) Live Playhead Sampler (`samplePlayhead(geom, playhead)`) ──
+  function samplePlayhead(geom, rawPlayhead) {
+    if (!geom || rawPlayhead === null || rawPlayhead === undefined) return null;
+    const ph = typeof rawPlayhead === "number" ? { norm: rawPlayhead } : rawPlayhead;
+    const proj = geom.projectors || { kind: "linear", archetype: geom.archetype || "chronicle", projection: "story" };
+    const events = geom.events || [];
+    const spans = geom.spans || [];
+    const links = geom.links || [];
+    const ribbons = geom.ribbons || [];
+    const eras = geom.eras || [];
+
+    // Resolve normalized position `norm` ∈ [0..1]
+    let norm = Number.isFinite(ph.norm) ? clamp(ph.norm, 0, 1) : null;
+    const xL = geom.axis?.xLeft ?? geom.plotLeft ?? 160;
+    const xR = geom.axis?.xRight ?? geom.plotRight ?? 1368;
+    const xSpan = Math.max(1, xR - xL);
+
+    if (norm === null && ph.eventId && geom.eventById?.has(ph.eventId)) {
+      const stop = (geom.playheadStops || []).find((s) => s.id === ph.eventId);
+      if (stop) norm = stop.norm;
+      else {
+        const ev = geom.eventById.get(ph.eventId);
+        norm = clamp((ev.at[0] - xL) / xSpan, 0, 1);
+      }
+    }
+    if (norm === null && Number.isFinite(ph.x)) {
+      norm = clamp((ph.x - xL) / xSpan, 0, 1);
+    }
+    if (norm === null && Number.isFinite(ph.t)) {
+      if (proj.clockProj) {
+        const px = proj.clockProj.project(ph.t, false);
+        norm = clamp((px - proj.clockProj.mainX0) / Math.max(1, proj.clockProj.mainX1 - proj.clockProj.mainX0), 0, 1);
+      } else if (proj.scale) {
+        const px = proj.scale.project(ph.t);
+        norm = clamp((px - xL) / xSpan, 0, 1);
+      } else if (proj.scaleB) {
+        const px = proj.scaleB.project(ph.t);
+        norm = clamp((px - xL) / xSpan, 0, 1);
+      } else {
+        norm = 0;
+      }
+    }
+    if (norm === null || !Number.isFinite(norm)) norm = 0;
+
+    // 1. CLOCK DIAL (Polar Rotating Hand)
+    if (proj.kind === "clock-dial" && proj.dialMeta) {
+      const dm = proj.dialMeta;
+      const angle = dm.startRad + norm * dm.sweepRad;
+      const t = dm.winT0 + norm * (dm.winT1 - dm.winT0);
+      const x = round(dm.cx + Math.cos(angle) * dm.bezelR1);
+      const y = round(dm.cy + Math.sin(angle) * dm.bezelR1);
+      const angTol = Math.max(0.08, Math.abs(dm.sweepRad) * 0.032);
+      const activeEvents = events
+        .filter((ev) => ev._dialAngle !== undefined && Math.abs(ev._dialAngle - angle) <= angTol)
+        .sort((a, b) => Math.abs(a._dialAngle - angle) - Math.abs(b._dialAngle - angle));
+      const activeSpans = spans.filter((s) => s.a0 !== undefined && s.a1 !== undefined && angle >= Math.min(s.a0, s.a1) - 0.02 && angle <= Math.max(s.a0, s.a1) + 0.02);
+      const activePhase = (dm.phaseArcs || []).find((p) => angle >= p.a0 - 0.01 && angle <= p.a1 + 0.01) || null;
+      const activeTrackSet = new Set();
+      for (const ev of activeEvents) if (ev._trackObj) activeTrackSet.add(ev._trackObj);
+      for (const s of activeSpans) if (geom.trackById?.has(s.track)) activeTrackSet.add(geom.trackById.get(s.track));
+      const activeTracks = [...activeTrackSet];
+      const activeLinks = links.filter((l) => activeEvents.includes(l.fromEv) || activeEvents.includes(l.toEv));
+      const nearest = activeEvents[0] || events.filter((e) => e._dialAngle !== undefined).sort((a, b) => Math.abs(a._dialAngle - angle) - Math.abs(b._dialAngle - angle))[0] || null;
+      const fmtT = dm.formatTime ? dm.formatTime(t) : conciseDate(nearest);
+      const primaryLabel = dm.format === "day" && nearest ? conciseDate(nearest) : fmtT;
+      const secondaryLabel = activePhase?.label || nearest?.room || nearest?.name || "";
+      const deltaLabel = activeTracks.length ? `Simultaneous: ${activeTracks.map((tr) => tr.label).slice(0, 3).join(", ")}` : nearest?.altCalendarDate || "";
+      return {
+        kind: "clock-dial",
+        norm,
+        x,
+        y,
+        xA: null,
+        xB: null,
+        angle,
+        t,
+        primaryLabel,
+        secondaryLabel,
+        deltaLabel,
+        readout: [primaryLabel, secondaryLabel].filter(Boolean).join(" · "),
+        era: activePhase,
+        activeEvents,
+        activeSpans,
+        activeLinks,
+        crossingLinks: activeLinks,
+        activeTracks,
+        activeRibbons: [],
+        status: "ok",
+      };
+    }
+
+    // 2. WARP:NARRATIVE 2D CURVE (Spline Bead + Dual Crosshairs)
+    if (proj.kind === "narrative-2d") {
+      const byOrder = proj.byOrder || [];
+      const curve = proj.storyCurve || [];
+      if (!byOrder.length) {
+        return {
+          kind: "narrative-2d", norm, x: xL, y: 480, xA: null, xB: null, angle: null,
+          primaryLabel: "", secondaryLabel: "", deltaLabel: "", readout: "",
+          era: null, activeEvents: [], activeSpans: [], activeLinks: [], crossingLinks: [], activeTracks: [], activeRibbons: [], status: "empty",
+        };
+      }
+      const idxFloat = norm * Math.max(0, byOrder.length - 1);
+      const k = Math.min(Math.max(0, byOrder.length - 2), Math.floor(idxFloat));
+      const frac = byOrder.length > 1 ? clamp(idxFloat - k, 0, 1) : 0;
+      const a = byOrder[k], b = byOrder[Math.min(byOrder.length - 1, k + 1)];
+      let px = a.at[0], py = a.at[1], slope = "linear";
+      if (a && b && a !== b) {
+        const xm = round((a.at[0] + b.at[0]) / 2);
+        const u = 1 - frac, u2 = u * u, t2 = frac * frac;
+        px = round(u2 * u * a.at[0] + 3 * u2 * frac * xm + 3 * u * t2 * xm + t2 * frac * b.at[0]);
+        py = round(u2 * u * a.at[1] + 3 * u2 * frac * a.at[1] + 3 * u * t2 * b.at[1] + t2 * frac * b.at[1]);
+        slope = curve[k]?.slope || (b.at[1] - a.at[1] > 22 ? "flashback" : b.at[1] - a.at[1] < -22 ? "forward" : "linear");
+      }
+      const nearest = frac < 0.5 ? a : b;
+      const activeEvents = events.filter((e) => Math.hypot(e.at[0] - px, e.at[1] - py) <= 22);
+      if (!activeEvents.length && nearest) activeEvents.push(nearest);
+      const era = eras.find((e) => px >= e.xLeft && px <= e.xRight) || null;
+      const activeLinks = links.filter((l) => activeEvents.includes(l.fromEv) || activeEvents.includes(l.toEv));
+      const activeTracks = nearest?._trackObj ? [nearest._trackObj] : [];
+      const primaryLabel = `${era?.shortLabel || era?.label || "Reading"} · #${Math.round(idxFloat) + 1}/${byOrder.length}`;
+      const secondaryLabel = conciseDate(nearest) || nearest?.name || "";
+      const deltaLabel = slope === "flashback" ? "↺ Flashback" : slope === "forward" ? "↻ Flashforward" : "→ Linear advance";
+      return {
+        kind: "narrative-2d",
+        norm,
+        x: px,
+        y: py,
+        xA: null,
+        xB: null,
+        angle: null,
+        curveIndex: k,
+        curveFrac: frac,
+        slope,
+        primaryLabel,
+        secondaryLabel,
+        deltaLabel,
+        readout: [primaryLabel, secondaryLabel, deltaLabel].filter(Boolean).join(" · "),
+        era,
+        activeEvents,
+        activeSpans: [],
+        activeLinks,
+        crossingLinks: activeLinks,
+        activeTracks,
+        activeRibbons: [],
+        status: "ok",
+      };
+    }
+
+    // 3. WARP:DILATION DUAL CLOCKS (3-Piece Warped Plumb-Line)
+    if (proj.kind === "dilation-dual" && proj.dilationMap) {
+      const sample = proj.dilationMap.sampleAtU(norm);
+      const xA = sample.xA;
+      const xB = sample.xB;
+      const wm = geom.warpMeta;
+      const ym = wm ? round((wm.aBot + wm.bTop) / 2) : 440;
+      const aEvs = events.filter((e) => e._trackObj?._axisTag === "A");
+      const bEvs = events.filter((e) => e._trackObj?._axisTag !== "A");
+      const nearA = aEvs.filter((e) => Math.abs(e.at[0] - xA) <= 18).sort((a, b) => Math.abs(a.at[0] - xA) - Math.abs(b.at[0] - xA));
+      const nearB = bEvs.filter((e) => Math.abs(e.at[0] - xB) <= 18).sort((a, b) => Math.abs(a.at[0] - xB) - Math.abs(b.at[0] - xB));
+      const closestA = nearA[0] || aEvs.sort((a, b) => Math.abs(a.at[0] - xA) - Math.abs(b.at[0] - xA))[0] || null;
+      const closestB = nearB[0] || bEvs.sort((a, b) => Math.abs(a.at[0] - xB) - Math.abs(b.at[0] - xB))[0] || null;
+      const activeEvents = [...nearA, ...nearB];
+      const activeSpans = spans.filter((s) => {
+        const tr = geom.trackById?.get(s.track);
+        const cx = tr?._axisTag === "A" ? xA : xB;
+        return cx >= s.x0 && cx <= s.x1;
+      });
+      const activeBand =
+        (geom.correspondences || []).find((cw) => cw.kind === "dilation-band" && cw.spanA && cw.spanB && sample.tB >= Math.min(cw.spanB[0], cw.spanB[1]) - 1 && sample.tB <= Math.max(cw.spanB[0], cw.spanB[1]) + 1) ||
+        null;
+      const activeLinks = links.filter((l) => activeEvents.includes(l.fromEv) || activeEvents.includes(l.toEv));
+      const activeTracks = [...new Set(activeEvents.map((e) => e._trackObj).filter(Boolean))];
+      const aLbl = shortAxisTitle(wm?.aLabel, "Clock A");
+      const bLbl = shortAxisTitle(wm?.bLabel, "Clock B");
+      const valA = sample.status === "clock-a-ended" ? "Ended" : closestA?.properLabel || conciseDate(closestA) || "";
+      const valB = closestB?.worldLabel || conciseDate(closestB) || "";
+      const primaryLabel = `${aLbl}: ${valA}`;
+      const secondaryLabel = `${bLbl}: ${valB}`;
+      const deltaLabel =
+        sample.status === "clock-a-ended"
+          ? `${aLbl} ended — ${bLbl} continues`
+          : activeBand?.ratioLabel || sample.ratioLabel || "";
+      return {
+        kind: "dilation-dual",
+        norm,
+        x: round((xA + xB) / 2),
+        y: ym,
+        xA,
+        xB,
+        angle: null,
+        activeBand,
+        primaryLabel,
+        secondaryLabel,
+        deltaLabel,
+        readout: [primaryLabel, secondaryLabel, deltaLabel].filter(Boolean).join(" ↔ "),
+        era: null,
+        activeEvents,
+        activeSpans,
+        activeLinks,
+        crossingLinks: activeLinks,
+        activeTracks,
+        activeRibbons: [],
+        status: sample.status,
+      };
+    }
+
+    // 4. CYCLE LOOP COMET MODE (in causal-loop, active loopId, or explicit playhead.mode === "loop")
+    const wantCycleLoop =
+      proj.archetype === "cycle" &&
+      (proj.projection === "causal-loop" || !!geom._dynamic?.loopId || ph.mode === "loop" || !!ph.loopChainId);
+    if (wantCycleLoop) {
+      const chain = ph.loopChainId ? buildCycleLoopChain(geom, ph.loopChainId) : proj.loopChain || buildCycleLoopChain(geom, geom._dynamic?.loopId);
+      if (chain && chain.hops.length) {
+        const nH = chain.hops.length;
+        const pos = norm * nH;
+        const hopIdx = Math.min(nH - 1, Math.floor(pos));
+        const hopFrac = clamp(pos - hopIdx, 0, 1);
+        const hop = chain.hops[hopIdx];
+        const pt = interpPolyline(hop.pts, hop.cum, hopFrac);
+        const activeEvents = [hop.fromEv, hop.toEv];
+        const activeTracks = [...new Set(activeEvents.map((e) => e._trackObj).filter(Boolean))];
+        const primaryLabel = `Step ${hopIdx + 1}/${nH} · ${hop.link.shortLabel || hop.link.label || hop.kind}`;
+        const secondaryLabel = `${hop.fromEv.name} → ${hop.toEv.name}`;
+        const deltaLabel = chain.isClosedLoop ? `∞ ${chain.label}` : chain.label;
+        return {
+          kind: "cycle-loop",
+          norm,
+          x: pt[0],
+          y: pt[1],
+          xA: null,
+          xB: null,
+          angle: null,
+          loopChain: chain,
+          loopHopIndex: hopIdx,
+          loopHopFrac: hopFrac,
+          primaryLabel,
+          secondaryLabel,
+          deltaLabel,
+          readout: [primaryLabel, secondaryLabel].filter(Boolean).join(" · "),
+          era: eras.find((e) => pt[0] >= e.xLeft && pt[0] <= e.xRight) || null,
+          activeEvents,
+          activeSpans: [],
+          activeLinks: [hop.link],
+          crossingLinks: [hop.link],
+          activeTracks,
+          activeRibbons: [],
+          status: "ok",
+        };
+      }
+    }
+
+    // 5. LINEAR / BRAID / READING / CLOCK-STRIP / UNROLLED / CLOCK-A / CLOCK-B
+    const x = round(xL + norm * xSpan);
+    let t = null;
+    let invSeg = null;
+    if (proj.clockProj) {
+      const inv = proj.clockProj.invert(x);
+      t = inv.t;
+    } else if (proj.scale) {
+      const inv = proj.scale.invert(x);
+      t = inv.t;
+      invSeg = inv.segment;
+    }
+    const era =
+      eras.find((e) => x >= e.xLeft && x <= e.xRight) ||
+      (geom.clockMeta?.phases || []).find((p) => x >= p.x0 && x <= p.x1) ||
+      null;
+
+    const snapPx = 16;
+    const activeEvents = events
+      .filter((e) => Math.abs(e.at[0] - x) <= snapPx || (e._xRange && x >= Math.min(e._xRange[0], e._xRange[1]) && x <= Math.max(e._xRange[0], e._xRange[1])))
+      .sort((a, b) => Math.abs(a.at[0] - x) - Math.abs(b.at[0] - x));
+    const nearestEv =
+      activeEvents[0] ||
+      [...events].sort((a, b) => Math.abs(a.at[0] - x) - Math.abs(b.at[0] - x))[0] ||
+      null;
+    const activeSpans = spans.filter((s) => x >= s.x0 && x <= s.x1);
+    const activeLinks = links.filter((l) => {
+      const lx0 = Math.min(l.fromEv.at[0], l.toEv.at[0]);
+      const lx1 = Math.max(l.fromEv.at[0], l.toEv.at[0]);
+      return x >= lx0 && x <= lx1;
+    });
+    const activeRibbons = [];
+    for (const rb of ribbons) {
+      const ry = interpBraidRibbonY(rb, x);
+      if (ry !== null) activeRibbons.push({ ribbon: rb, y: ry });
+    }
+    const activeTrackSet = new Set();
+    for (const ev of activeEvents) if (ev._trackObj) activeTrackSet.add(ev._trackObj);
+    for (const s of activeSpans) if (geom.trackById?.has(s.track)) activeTrackSet.add(geom.trackById.get(s.track));
+    const activeTracks = [...activeTrackSet];
+
+    let primaryLabel = "";
+    let secondaryLabel = "";
+    let deltaLabel = "";
+    if (proj.clockProj && (geom.clockMeta?.format === "HH:MM" || geom.clockMeta?.format === "letter")) {
+      primaryLabel = proj.clockProj.formatTime(t);
+      secondaryLabel = era?.label || nearestEv?.name || "";
+      deltaLabel = nearestEv?.altCalendarDate || (activeTracks.length > 1 ? `${activeTracks.length} simultaneous` : "");
+    } else if (proj.projection === "reading") {
+      primaryLabel = era?.shortLabel || era?.label || "Reading";
+      secondaryLabel = nearestEv ? `${conciseDate(nearestEv)} · ${nearestEv.name}` : "";
+    } else if (proj.dilationMap && (proj.projection === "clock-a" || proj.projection === "clock-b")) {
+      primaryLabel = conciseDate(nearestEv) || era?.label || "";
+      if (proj.projection === "clock-a" && t !== null) {
+        const m = proj.dilationMap.mapAtoB(t, invSeg?.id);
+        secondaryLabel = m.ratioLabel || nearestEv?.worldLabel || nearestEv?.name || "";
+      } else if (proj.projection === "clock-b" && t !== null) {
+        const m = proj.dilationMap.mapBtoA(t, invSeg?.id);
+        secondaryLabel = m.ratioLabel || nearestEv?.properLabel || nearestEv?.name || "";
+      }
+    } else {
+      primaryLabel = conciseDate(nearestEv) || era?.shortLabel || era?.label || "";
+      secondaryLabel = era?.shortLabel || era?.label || nearestEv?.name || "";
+      if (primaryLabel === secondaryLabel) secondaryLabel = nearestEv?.name || "";
+      if (activeRibbons.length) deltaLabel = `${activeRibbons.length} active threads`;
+    }
+
+    const axisY = geom.axis?.y ?? 132;
+    return {
+      kind: "linear",
+      norm,
+      x,
+      y: activeEvents[0]?.at?.[1] ?? axisY,
+      xA: null,
+      xB: null,
+      angle: null,
+      t,
+      primaryLabel,
+      secondaryLabel,
+      deltaLabel,
+      readout: [primaryLabel, secondaryLabel].filter(Boolean).join(" · "),
+      era,
+      activeEvents,
+      activeSpans,
+      activeLinks,
+      crossingLinks: activeLinks,
+      activeTracks,
+      activeRibbons,
+      status: "ok",
+    };
+  }
+
+  // ── Shared Dynamic Track Vertical Allocator & Span Packer ──
+  function layoutDynamicTracks(rawTracks, eventsList, spansList, sessionsList, tracksTop, tracksBot, PLOT_LEFT, PLOT_RIGHT, RAIL_LEFT, RAIL_RIGHT, opts = {}) {
+    const prune = !!opts.pruneEmpty;
+    const isBraid = !!opts.isBraid;
+    const evCount = new Map();
+    for (const ev of eventsList) {
+      const k = ev.track || ev.region;
+      evCount.set(k, (evCount.get(k) || 0) + 1);
+    }
+    const spCount = new Map();
+    for (const sp of spansList) spCount.set(sp.track, (spCount.get(sp.track) || 0) + 1);
+    const sessCount = new Map();
+    if (isBraid) {
+      for (const s of sessionsList || []) sessCount.set(s.region, (sessCount.get(s.region) || 0) + 1);
+    }
+    let kept = rawTracks;
+    if (prune) {
+      kept = rawTracks.filter((tr) => (evCount.get(tr.id) || 0) > 0 || (spCount.get(tr.id) || 0) > 0 || (sessCount.get(tr.id) || 0) > 0);
+      if (!kept.length) kept = rawTracks.slice(0, 1);
+    }
+    const gap = kept.length >= 6 ? 5 : 7;
+    const availH = Math.max(48, tracksBot - tracksTop - Math.max(0, kept.length - 1) * gap);
+    const weights = kept.map((tr) => {
+      const baseW = tr.weight > 0 ? tr.weight : 1.0;
+      return baseW + (evCount.get(tr.id) || 0) * 0.11 + Math.min(3, spCount.get(tr.id) || 0) * 0.25;
+    });
+    const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+    let cy = tracksTop;
+    const tracks = kept.map((tr, i) => {
+      const h = (availH * weights[i]) / wSum;
+      const yt = round(cy);
+      const yb = i === kept.length - 1 ? tracksBot : round(cy + h);
+      cy += h + gap;
+      const rail = fitRailText(tr.label, tr.sublabel, RAIL_RIGHT - RAIL_LEFT - 18);
+      return {
+        ...tr,
+        _idx: i,
+        xLeft: PLOT_LEFT,
+        xRight: PLOT_RIGHT,
+        yTop: yt,
+        yBottom: yb,
+        _railLabel: rail.lines,
+        _railSub: rail.subLines,
+        _railFontSize: rail.fontSize,
+        _railTracking: rail.tracking,
+      };
+    });
+    return { tracks, prunedTrackCount: Math.max(0, rawTracks.length - tracks.length) };
+  }
+
+  function buildEmptyStateGeom(geo, norm, dynKey, reason, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT) {
+    const geom = {
+      archetype: geo.archetype || "chronicle",
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis: { y: 132, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: geo.axis?.label || "", ticks: [], secondaryTicks: [] },
+      secondaryAxes: [],
+      scaleBreaks: [],
+      eras: [],
+      tracks: [],
+      trackById: new Map(),
+      spans: [],
+      events: [],
+      eventById: new Map(),
+      links: [],
+      ribbons: [],
+      sessions: [],
+      synchronies: [],
+      correspondences: [],
+      channels: null,
+      clockMeta: null,
+      warpMeta: null,
+      storyCurve: [],
+      annotations: [],
+      diagramStops: new Set(),
+      adjById: new Map(),
+      emptyState: { reason },
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    return attachProjectorsAndStops(geom, geo, norm, { isDynamic: true, dynKey, isRefitted: true });
+  }
+
+  // ── Dynamic Sub-Engine 1: Universal Reading-Order Projection (Chronicle / Braid / Cycle / Clock / Warp:Dilation) ──
+  function prepareUniversalReading(geo, rawEvents, norm, filterInfo, context, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey) {
+    const archetype = geo.archetype || "chronicle";
+    const isBraid = archetype === "braid" && (geo.ribbons?.length || geo.sessions?.length);
+    const activeEvs = norm.fitAxes ? filterInfo.matched : rawEvents;
+    if (!activeEvs.length) {
+      return buildEmptyStateGeom(geo, norm, dynKey, "No events match the active filter in Reading Order.", RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT);
+    }
+
+    const bookSeq = resolveBookOrder(geo, norm, context);
+    const bookIndexMap = new Map(bookSeq.map((b, i) => [b, i]));
+    const overview = getOverviewBooks(geo, context);
+
+    // Optional Arc-route stop sequence from context.books (gives exact narrative order on cycle/chronicle!)
+    const routeStopRank = new Map();
+    if (context?.books?.length) {
+      let rSeq = 0;
+      for (const bk of context.books) {
+        if (!bk || bk.unit === "overview") continue;
+        const stops = bk.routes?.[0]?.stops || [];
+        for (const st of stops) {
+          const nm = typeof st === "string" ? st : st?.name || st?.place;
+          if (nm && !routeStopRank.has(nm)) routeStopRank.set(nm, rSeq++);
+        }
+      }
+    }
+
+    // Assign deterministic reading key to every active event
+    const annotated = activeEvs.map((ev, i) => {
+      const nonOvBooks = (ev.books || []).filter((b) => !overview.has(b));
+      let bIdx = Infinity;
+      for (const b of nonOvBooks) {
+        if (bookIndexMap.has(b) && bookIndexMap.get(b) < bIdx) bIdx = bookIndexMap.get(b);
+      }
+      if (!Number.isFinite(bIdx)) bIdx = -1;
+      const locOrd = parseLocatorOrder(ev.locator);
+      const explicitOrd = ev.readingOrder !== undefined ? ev.readingOrder : ev.order !== undefined ? ev.order : null;
+      const routeOrd = routeStopRank.has(ev.name) ? routeStopRank.get(ev.name) : null;
+      return { ev, origIdx: ev._origIdx ?? i, bIdx, locOrd, explicitOrd, routeOrd };
+    });
+
+    // Check chapter-locator density per book
+    const locFracByBook = new Map();
+    for (const item of annotated) {
+      const cur = locFracByBook.get(item.bIdx) || { n: 0, has: 0 };
+      cur.n++;
+      if (item.locOrd !== null) cur.has++;
+      locFracByBook.set(item.bIdx, cur);
+    }
+
+    annotated.sort((a, b) => {
+      if (a.explicitOrd !== null && b.explicitOrd !== null) {
+        return a.explicitOrd - b.explicitOrd || (a.ev.t ?? 0) - (b.ev.t ?? 0) || a.origIdx - b.origIdx;
+      }
+      if (a.bIdx !== b.bIdx) return a.bIdx - b.bIdx;
+      const lf = locFracByBook.get(a.bIdx);
+      if (lf && lf.has / Math.max(1, lf.n) >= 0.5) {
+        const la = a.locOrd ?? 5000, lb = b.locOrd ?? 5000;
+        if (la !== lb) return la - lb;
+      }
+      if (a.routeOrd !== null && b.routeOrd !== null && a.routeOrd !== b.routeOrd) return a.routeOrd - b.routeOrd;
+      return a.origIdx - b.origIdx || (a.ev.t ?? 0) - (b.ev.t ?? 0);
+    });
+
+    // Build Volume / Volume-Group / Chapter-Act bands
+    const segDefs = [];
+    const eraDefs = [];
+    const readTicks = [];
+    const hasExplicitSegs = annotated.every((a) => !!a.ev.readingSegment);
+    const activeBookIndices = [...new Set(annotated.map((a) => a.bIdx))].sort((a, b) => a - b);
+    const nonContextBookIndices = activeBookIndices.filter((bi) => bi >= 0);
+
+    const assignBandCoords = (items, segId, tBase) => {
+      const m = items.length;
+      for (let j = 0; j < m; j++) {
+        items[j]._readSegId = segId;
+        items[j]._readT = tBase + (m === 1 ? 50 : 8 + (j / (m - 1)) * 84);
+      }
+    };
+
+    if (hasExplicitSegs) {
+      const groups = new Map();
+      const orderKeys = [];
+      for (const item of annotated) {
+        const k = item.ev.readingSegment;
+        if (!groups.has(k)) {
+          groups.set(k, []);
+          orderKeys.push(k);
+        }
+        groups.get(k).push(item);
+      }
+      orderKeys.forEach((k, gi) => {
+        const items = groups.get(k);
+        const segId = `read-seg-${gi}`;
+        const t0 = gi * 100, t1 = (gi + 1) * 100;
+        assignBandCoords(items, segId, t0);
+        segDefs.push({ id: segId, t0, t1, weight: clamp(0.75 + Math.sqrt(items.length) * 0.65, 0.9, 3.2), mode: "linear", breakAfter: false });
+        eraDefs.push({ id: segId, segment: segId, t0, t1, label: k, dates: `${items.length} scenes` });
+      });
+    } else if (nonContextBookIndices.length >= 2) {
+      // Multi-book: group into 6..8 bands if > 10 volumes (Malazan / Elderlings), else 1 band per volume!
+      const bands = [];
+      if (activeBookIndices.includes(-1)) {
+        bands.push({ label: "Prologue / Lore", items: annotated.filter((a) => a.bIdx === -1), books: [] });
+      }
+      if (nonContextBookIndices.length > 10) {
+        const perGroup = Math.ceil(nonContextBookIndices.length / 7);
+        for (let g = 0; g < nonContextBookIndices.length; g += perGroup) {
+          const slice = nonContextBookIndices.slice(g, g + perGroup);
+          const sliceSet = new Set(slice);
+          const b0 = slice[0] + 1, b1 = slice[slice.length - 1] + 1;
+          bands.push({
+            label: b0 === b1 ? bookSeq[slice[0]] : `Vols. ${b0}–${b1}`,
+            items: annotated.filter((a) => sliceSet.has(a.bIdx)),
+            books: slice.map((bi) => bookSeq[bi]),
+          });
+        }
+      } else {
+        for (const bi of nonContextBookIndices) {
+          bands.push({
+            label: bookSeq[bi] || `Vol. ${bi + 1}`,
+            items: annotated.filter((a) => a.bIdx === bi),
+            books: [bookSeq[bi]],
+          });
+        }
+      }
+      bands.forEach((bd, gi) => {
+        if (!bd.items.length) return;
+        const segId = `read-bk-${gi}`;
+        const t0 = gi * 100, t1 = (gi + 1) * 100;
+        assignBandCoords(bd.items, segId, t0);
+        segDefs.push({ id: segId, t0, t1, weight: clamp(0.75 + Math.sqrt(bd.items.length) * 0.65, 0.9, 3.2), mode: "linear", breakAfter: false });
+        const d0 = conciseDate(bd.items[0].ev);
+        const d1 = conciseDate(bd.items[bd.items.length - 1].ev);
+        const dates = d0 && d1 && d0 !== d1 ? `${d0} → ${d1}` : `${bd.items.length} scenes`;
+        eraDefs.push({ id: segId, segment: segId, t0, t1, label: bd.label, dates });
+        readTicks.push({ t: t0 + 8, segment: segId, label: bd.books.length === 1 ? `Vol. ${gi + 1}` : bd.label, major: true });
+      });
+    } else {
+      // Single-book: partition into 4–6 balanced chapter / act columns!
+      const N = annotated.length;
+      const K = clamp(Math.round(N / 7), 1, Math.min(6, N));
+      const perBand = Math.ceil(N / K);
+      for (let gi = 0; gi < K; gi++) {
+        const items = annotated.slice(gi * perBand, (gi + 1) * perBand);
+        if (!items.length) continue;
+        const segId = `read-act-${gi}`;
+        const t0 = gi * 100, t1 = (gi + 1) * 100;
+        assignBandCoords(items, segId, t0);
+        segDefs.push({ id: segId, t0, t1, weight: clamp(0.8 + Math.sqrt(items.length) * 0.5, 0.9, 2.4), mode: "linear", breakAfter: false });
+        const locs = items.map((it) => it.locOrd).filter((v) => v !== null && v > 0 && v < 9000);
+        const label =
+          locs.length >= 2
+            ? `Ch. ${Math.min(...locs)}–${Math.max(...locs)}`
+            : locs.length === 1
+              ? `Ch. ${locs[0]}`
+              : `Part ${gi + 1}`;
+        const d0 = conciseDate(items[0].ev), d1 = conciseDate(items[items.length - 1].ev);
+        eraDefs.push({ id: segId, segment: segId, t0, t1, label, dates: d0 && d1 && d0 !== d1 ? `${d0} → ${d1}` : `${items.length} scenes` });
+        readTicks.push({ t: t0 + 8, segment: segId, label, major: true });
+      }
+    }
+
+    const readScaleSpec = { unit: "reading", segments: segDefs };
+    const readScale = createScale(readScaleSpec, PLOT_LEFT, PLOT_RIGHT, false, { minSegW: 96 });
+    const eraTop = 72, axisY = 132, tracksTop = 156, tracksBot = 922;
+    const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+    const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+    const eras = eraDefs.map((e, i) => {
+      const seg = readScale.byId.get(e.segment);
+      const xL = seg ? seg.p0 : PLOT_LEFT;
+      const xR = seg ? seg.p1 : PLOT_RIGHT;
+      return { ...e, _idx: i, xLeft: xL, xRight: xR, yTop: eraTop, yBottom: tracksBot, _hdr: fitColumnHeader(e.label, xR - xL, 8.6, 6.4) };
+    });
+
+    const rawTracks = (isBraid && geo.regions?.length ? geo.regions : geo.tracks) || [];
+    const filteredTracks = norm.trackIds ? rawTracks.filter((t) => norm.trackIds.includes(t.id)) : rawTracks;
+    const { tracks, prunedTrackCount } = layoutDynamicTracks(
+      filteredTracks.length ? filteredTracks : rawTracks,
+      activeEvs,
+      [],
+      [],
+      tracksTop,
+      tracksBot,
+      PLOT_LEFT,
+      PLOT_RIGHT,
+      RAIL_LEFT,
+      RAIL_RIGHT,
+      { pruneEmpty: norm.fitAxes, isBraid },
+    );
+    const trackById = new Map(tracks.map((t) => [t.id, t]));
+    for (const tr of tracks) tr._spineY = round(tr.yTop + (tr.yBottom - tr.yTop) * 0.52);
+
+    // Project events in reading order
+    const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+    const events = annotated.map((item, idx) => {
+      const ev = item.ev;
+      const tr = trackById.get(ev.track || ev.region) || tracks[0] || null;
+      const x = readScale.project(item._readT, item._readSegId);
+      const y = tr ? tr._spineY : 480;
+      const out = {
+        ...ev,
+        _idx: idx,
+        _readT: item._readT,
+        _readSegId: item._readSegId,
+        at: [round(x), round(y)],
+        _trackObj: tr,
+        _labelEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+        _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+      };
+      if (tr) evByTrack.get(tr.id).push(out);
+      return out;
+    });
+
+    // De-clump near-simultaneous reading events on same track
+    for (const tr of tracks) {
+      const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+      for (let i = 1; i < list.length; i++) {
+        const prev = list[i - 1], cur = list[i];
+        if (Math.abs(cur.at[0] - prev.at[0]) < 14 && Math.abs(cur.at[1] - prev.at[1]) < 12) {
+          const shift = prev.at[1] <= tr._spineY ? 14 : -14;
+          cur.at[1] = round(clamp(tr._spineY + shift, tr.yTop + 14, tr.yBottom - 14));
+        }
+      }
+    }
+
+    // Spans in reading order (only spans with explicit readingRange OR >=1 matching event on track!)
+    const spans = [];
+    const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+    for (let i = 0; i < (geo.spans || []).length; i++) {
+      const s = geo.spans[i];
+      const tr = trackById.get(s.track);
+      if (!tr) continue;
+      let sx0 = null, sx1 = null;
+      if (Array.isArray(s.readingRange) && s.readingRange.length === 2) {
+        sx0 = readScale.project(s.readingRange[0]);
+        sx1 = readScale.project(s.readingRange[1]);
+      } else {
+        const matchedEvs = events.filter((ev) => {
+          if ((ev.track || ev.region) !== s.track) return false;
+          if (s.books?.length && ev.books?.length && !ev.books.some((b) => s.books.includes(b))) return false;
+          return ev.t !== undefined && s.t0 !== undefined && s.t1 !== undefined && ev.t >= s.t0 - 2 && ev.t <= s.t1 + 2;
+        });
+        if (matchedEvs.length) {
+          sx0 = clamp(Math.min(...matchedEvs.map((e) => e.at[0])) - 8, PLOT_LEFT + 4, PLOT_RIGHT - 12);
+          sx1 = clamp(Math.max(...matchedEvs.map((e) => e.at[0])) + 8, sx0 + 10, PLOT_RIGHT - 4);
+        }
+      }
+      if (sx0 === null || sx1 === null) continue;
+      const spItem = { ...s, _idx: i, x0: round(Math.min(sx0, sx1)), x1: round(Math.max(sx0, sx1, Math.min(sx0, sx1) + 8)) };
+      spans.push(spItem);
+      spansByTrack.get(tr.id).push(spItem);
+    }
+    for (const tr of tracks) {
+      const spList = spansByTrack.get(tr.id) || [];
+      const reservedSpanH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, []);
+      tr._spanZoneH = reservedSpanH;
+      if (reservedSpanH > 0) {
+        const usableBot = Math.max(tr.yTop + 26, tr.yBottom - reservedSpanH);
+        const newSpine = round(tr.yTop + (usableBot - tr.yTop) * 0.52);
+        const dySpine = newSpine - tr._spineY;
+        tr._spineY = newSpine;
+        for (const ev of evByTrack.get(tr.id) || []) {
+          ev.at[1] = round(clamp(ev.at[1] + dySpine, tr.yTop + 12, usableBot - 12));
+          ev._labelEnv = [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, usableBot - 2)];
+        }
+      }
+      for (const s of spList) obstacles.push(s._box);
+    }
+
+    // Braid ribbons re-woven strictly monotonically in reading order!
+    let ribbons = [];
+    let sessions = [];
+    if (isBraid) {
+      const evIds = new Set(events.map((e) => e.id));
+      let activeSessions = (geo.sessions || []).filter((s) => (s.eventId ? evIds.has(s.eventId) : trackById.has(s.region)));
+      let activeRibbons = geo.ribbons || [];
+      if (filterInfo.hasActorFilter && filterInfo.primaryRibbonIds?.size) {
+        const keepR = new Set([...filterInfo.primaryRibbonIds, ...(filterInfo.copresentRibbonIds || [])]);
+        activeRibbons = activeRibbons.filter((r) => keepR.has(r.id));
+      } else if (norm.fitAxes) {
+        const usedR = new Set();
+        for (const s of activeSessions) for (const m of s.members || []) usedR.add(m);
+        activeRibbons = activeRibbons.filter((r) => usedR.has(r.id));
+      }
+      const keepRSet = new Set(activeRibbons.map((r) => r.id));
+      activeSessions = activeSessions.map((s) => ({ ...s, members: (s.members || []).filter((m) => keepRSet.has(m)) })).filter((s) => s.members.length > 0);
+      const res = layoutBraid(geo, readScale, tracks, events, PLOT_LEFT, PLOT_RIGHT, tracksTop, tracksBot, {
+        ribbons: activeRibbons,
+        sessions: activeSessions,
+        readingMode: true,
+        isRefitted: true,
+      });
+      ribbons = res.ribbons;
+      sessions = res.sessions;
+      for (const rb of ribbons) {
+        const sx0 = rb.startTag.align === "end" ? rb.startTag.x - rb.startTag.w - 2 : rb.startTag.x - 2;
+        obstacles.push([sx0, rb.startTag.y - 9, sx0 + rb.startTag.w + 4, rb.startTag.y + 3]);
+        const ex0 = rb.endTag.align === "end" ? rb.endTag.x - rb.endTag.w - 2 : rb.endTag.x - 2;
+        obstacles.push([ex0, rb.endTag.y - 9, ex0 + rb.endTag.w + 4, rb.endTag.y + 3]);
+      }
+    }
+
+    // Links + Synthesized Temporal-Jump Arcs (flashbacks & major leaps!)
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const authoredPairs = new Set();
+    const rawLinks = (geo.links || [])
+      .map((l, idx) => {
+        const fromEv = eventById.get(l.from);
+        const toEv = eventById.get(l.to);
+        if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+        authoredPairs.add(`${l.from}->${l.to}`);
+        return { ...l, _idx: idx, fromEv, toEv };
+      })
+      .filter(Boolean);
+
+    if (norm.linkFilter === "all" || norm.linkFilter === "temporal") {
+      const origSegOrder = new Map((geo.scale?.segments || []).map((s, i) => [s.id, i]));
+      const synJumps = [];
+      for (let i = 1; i < events.length; i++) {
+        const prev = events[i - 1], cur = events[i];
+        if (authoredPairs.has(`${prev.id}->${cur.id}`)) continue;
+        if (prev.t === undefined || cur.t === undefined) continue;
+        const sPrev = origSegOrder.get(prev.segment);
+        const sCur = origSegOrder.get(cur.segment);
+        const dt = cur.t - prev.t;
+        if (dt < -18 || (sPrev !== undefined && sCur !== undefined && sCur < sPrev)) {
+          synJumps.push({
+            from: prev.id,
+            to: cur.id,
+            fromEv: prev,
+            toEv: cur,
+            kind: "retrograde",
+            label: `Flashback · ${conciseDate(cur)}`,
+            _syntheticReadingJump: true,
+            _mag: Math.abs(dt) + (sPrev !== undefined && sCur !== undefined ? (sPrev - sCur) * 100 : 0),
+          });
+        } else if (sPrev !== undefined && sCur !== undefined && sCur > sPrev + 1) {
+          synJumps.push({
+            from: prev.id,
+            to: cur.id,
+            fromEv: prev,
+            toEv: cur,
+            kind: "time-jump",
+            label: `Leap → ${conciseDate(cur)}`,
+            _syntheticReadingJump: true,
+            _mag: Math.abs(dt) + (sCur - sPrev) * 100,
+          });
+        }
+      }
+      synJumps.sort((a, b) => b._mag - a._mag);
+      synJumps.slice(0, 10).forEach((sj, si) => {
+        rawLinks.push({ ...sj, _idx: 10000 + si });
+      });
+    }
+
+    const links = rawLinks.map((l) => Object.assign(l, computeInlineLinkGeom(l.fromEv, l.toEv, l)));
+    const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of links) {
+      adjById.get(l.fromEv.id)?.links.push(l);
+      adjById.get(l.fromEv.id)?.out.push(l);
+      if (l.toEv.id !== l.fromEv.id) {
+        adjById.get(l.toEv.id)?.links.push(l);
+        adjById.get(l.toEv.id)?.in.push(l);
+      }
+      l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+      l.toEv._degree = (l.toEv._degree || 0) + 1;
+    }
+
+    const ticks = buildDynamicTicks(readTicks, readScale, events, { useReadT: true });
+    const axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: "Reading Order →", ticks, secondaryTicks: [] };
+
+    const geom = {
+      archetype,
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis,
+      secondaryAxes: [],
+      scaleBreaks: readScale.breaks,
+      eras,
+      tracks,
+      trackById,
+      spans,
+      events,
+      eventById,
+      links,
+      ribbons,
+      sessions,
+      synchronies: [],
+      correspondences: [],
+      channels: null,
+      clockMeta: null,
+      warpMeta: null,
+      storyCurve: [],
+      annotations: [],
+      diagramStops: new Set(events.map((e) => e.name)),
+      adjById,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+
+    applySpotlightFlags(geom, geo, norm, filterInfo);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    return attachProjectorsAndStops(geom, geo, norm, {
+      scale: readScale,
+      isDynamic: true,
+      dynKey,
+      isRefitted: true,
+      prunedTrackCount,
+      actorLabels: filterInfo.actorLabels,
+    });
+  }
+
+  // ── Dynamic Sub-Engine 2: `warp:narrative` (`curve-2d`, `story`, `reading`) ──
+  function prepareWarpNarrativeDynamic(geo, rawEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey) {
+    const wSpec = geo.warp;
+    const proj = norm.projection;
+    const activeEvs = norm.fitAxes ? filterInfo.matched : rawEvents;
+    if (!activeEvs.length) {
+      return buildEmptyStateGeom(geo, norm, dynKey, "No narrative events match the active filter.", RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT);
+    }
+
+    const readSpec = wSpec.readingScale || geo.scale;
+    const storySpec = wSpec.storyScale;
+    const shouldTighten = norm.fitAxes && (activeEvs.length < rawEvents.length || !!norm.domain);
+
+    // Helper: label a story segment using wSpec.storyTicks or active events
+    const storySegLabel = (seg) => {
+      const baseId = seg._origId || seg.id;
+      const tk = (wSpec.storyTicks || []).find((t) => t.segment === baseId || (t.t >= Math.min(seg.t0, seg.t1) - 1 && t.t <= Math.max(seg.t0, seg.t1) + 1));
+      if (tk?.label) return tk.label;
+      const ev = activeEvs.find((e) => (e.segment || e.era) === baseId);
+      if (ev) return conciseDate(ev);
+      return String(baseId || "Era").replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+    };
+
+    // ─── PROJECTION A: `curve-2d` (Dual X + Y Tightening!) ───
+    if (proj === "curve-2d") {
+      const xTight = shouldTighten
+        ? tightenScale(readSpec, activeEvs.map((e) => ({ t: e.order, segId: e.orderSegment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, invert: false, allowOutlierSplit: false })
+        : null;
+      const yTight = shouldTighten
+        ? tightenScale(storySpec, activeEvs.map((e) => ({ t: e.t, segId: e.segment || e.era, narrativeRole: e.narrativeRole })), { start: 118, end: 862, invert: true, domain: norm.domain, allowOutlierSplit: false, minSegW: 84 })
+        : null;
+      const xScale = xTight?.scale || createScale(readSpec, PLOT_LEFT, PLOT_RIGHT, false);
+      const yScale = yTight?.scale || createScale(storySpec, 118, 862, true);
+      const xBreaks = xScale ? xScale.breaks : [];
+      const yBreaks = yScale ? yScale.breaks : [];
+      const plotBounds = [PLOT_LEFT + 4, 118, PLOT_RIGHT - 4, 864];
+      const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, 114], [0, 868, 1400, 960]];
+
+      const eras = buildDynamicEras(geo.eras || [], xScale, activeEvs, readSpec?.segments || [], { eraTop: 74, eraBot: 866, useOrder: true });
+      const xTicks = buildDynamicTicks(geo.axis?.ticks || [], xScale, activeEvs, { useOrder: true });
+      const yTicks = buildDynamicTicks(wSpec.storyTicks || [], yScale, activeEvs, { vertical: true });
+
+      const axis = { y: 882, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: geo.axis?.label || "Reading / Narrative Order →", ticks: xTicks, isBottom: true };
+      const tracks = (geo.tracks || []).map((t, i) => ({ ...t, _idx: i }));
+      const trackById = new Map(tracks.map((t) => [t.id, t]));
+      const events = activeEvs.map((ev, idx) => ({
+        ...ev,
+        _idx: idx,
+        at: [round(ev.order !== undefined && xScale ? xScale.project(ev.order, ev.orderSegment) : PLOT_LEFT + 40), round(ev.t !== undefined && yScale ? yScale.project(ev.t, ev.segment) : 480)],
+        _trackObj: ev.track ? trackById.get(ev.track) : null,
+        _labelEnv: plotBounds,
+        _trackEnv: plotBounds,
+      }));
+      const byOrder = [...events].sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
+      const storyCurve = [];
+      for (let i = 1; i < byOrder.length; i++) {
+        const a = byOrder[i - 1], b = byOrder[i];
+        const dy = b.at[1] - a.at[1];
+        const slope = dy > 22 ? "flashback" : dy < -22 ? "forward" : "linear";
+        const xm = round((a.at[0] + b.at[0]) / 2);
+        storyCurve.push({ from: a, to: b, slope, track: b._trackObj, d: `M${a.at[0]} ${a.at[1]}C${xm} ${a.at[1]} ${xm} ${b.at[1]} ${b.at[0]} ${b.at[1]}`, pts: sampleCubic(a.at, [xm, a.at[1]], [xm, b.at[1]], b.at, 14) });
+      }
+      const eventById = new Map(events.map((e) => [e.id, e]));
+      const links = (geo.links || [])
+        .map((l, idx) => {
+          const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+          if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+          return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+        })
+        .filter(Boolean);
+      const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+      for (const l of links) {
+        adjById.get(l.fromEv.id)?.links.push(l);
+        adjById.get(l.fromEv.id)?.out.push(l);
+        if (l.toEv.id !== l.fromEv.id) {
+          adjById.get(l.toEv.id)?.links.push(l);
+          adjById.get(l.toEv.id)?.in.push(l);
+        }
+        l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+        l.toEv._degree = (l.toEv._degree || 0) + 1;
+      }
+
+      const geom = {
+        archetype: "warp",
+        isV2: true,
+        railLeft: RAIL_LEFT,
+        railRight: RAIL_RIGHT,
+        plotLeft: PLOT_LEFT,
+        plotRight: PLOT_RIGHT,
+        cartouche: geo.cartouche || null,
+        calendar: geo.calendar || "",
+        axis,
+        secondaryAxes: [],
+        scaleBreaks: xBreaks,
+        eras,
+        tracks,
+        trackById,
+        spans: [],
+        events,
+        eventById,
+        links,
+        ribbons: [],
+        sessions: [],
+        synchronies: [],
+        correspondences: [],
+        channels: null,
+        clockMeta: null,
+        warpMeta: { mode: "narrative", xScale, yScale, yAxisX: PLOT_LEFT - 8, yTop: 118, yBottom: 862, yLabel: wSpec.storyLabel || "In-World Story Chronology ↑", yTicks, yBreaks },
+        storyCurve,
+        annotations: [],
+        diagramStops: new Set(events.map((e) => e.name)),
+        adjById,
+        roadGeoms: [],
+        laneGeoms: [],
+        lineGeoms: [],
+        peaks: [],
+        trees: [],
+      };
+      applySpotlightFlags(geom, geo, norm, filterInfo);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      return attachProjectorsAndStops(geom, geo, norm, { scale: xScale, isDynamic: true, dynKey, isRefitted: !!shouldTighten, elidedEraCount: yTight?.elidedEraCount || 0, actorLabels: filterInfo.actorLabels });
+    }
+
+    // ─── PROJECTION B: `story` (Unfolded Chronological Swimlanes + Top Reading-Order Jump Arc Channel!) ───
+    if (proj === "story") {
+      const sTight = shouldTighten
+        ? tightenScale(storySpec, activeEvs.map((e) => ({ t: e.t, segId: e.segment || e.era, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, invert: false, domain: norm.domain })
+        : null;
+      const storyX = sTight?.scale || createScale(storySpec, PLOT_LEFT, PLOT_RIGHT, false);
+      const jumpTop = 74, jumpBot = 126, eraTop = 130, axisY = 166, tracksTop = 188, tracksBot = 922;
+      const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+      const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+      const eras = storyX.segments.map((seg, i) => {
+        const lbl = storySegLabel(seg);
+        return {
+          id: seg.id,
+          segment: seg.id,
+          label: lbl,
+          _idx: i,
+          xLeft: seg.p0,
+          xRight: seg.p1,
+          yTop: eraTop,
+          yBottom: tracksBot,
+          dates: "",
+          _hdr: fitColumnHeader(lbl, seg.p1 - seg.p0, 8.4, 6.4),
+        };
+      });
+
+      const ticks = buildDynamicTicks(wSpec.storyTicks || [], storyX, activeEvs);
+      const axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: wSpec.storyLabel || "Story Chronology →", ticks, secondaryTicks: [] };
+      const rawTracks = norm.trackIds ? (geo.tracks || []).filter((t) => norm.trackIds.includes(t.id)) : (geo.tracks || []);
+      const { tracks, prunedTrackCount } = layoutDynamicTracks(rawTracks.length ? rawTracks : geo.tracks || [], activeEvs, [], [], tracksTop, tracksBot, PLOT_LEFT, PLOT_RIGHT, RAIL_LEFT, RAIL_RIGHT, { pruneEmpty: norm.fitAxes });
+      const trackById = new Map(tracks.map((t) => [t.id, t]));
+      for (const tr of tracks) tr._spineY = round(tr.yTop + (tr.yBottom - tr.yTop) * 0.52);
+
+      const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+      const events = activeEvs.map((ev, idx) => {
+        const tr = trackById.get(ev.track) || tracks[0] || null;
+        const x = storyX.project(ev.t ?? 0, ev.segment || ev.era);
+        const y = tr ? tr._spineY : 520;
+        const item = {
+          ...ev,
+          _idx: idx,
+          at: [round(x), round(y)],
+          _trackObj: tr,
+          _labelEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+          _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+        };
+        if (tr) evByTrack.get(tr.id).push(item);
+        return item;
+      });
+      for (const tr of tracks) {
+        const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+        for (let i = 1; i < list.length; i++) {
+          if (Math.abs(list[i].at[0] - list[i - 1].at[0]) < 14 && Math.abs(list[i].at[1] - list[i - 1].at[1]) < 12) {
+            list[i].at[1] = round(clamp(tr._spineY + (list[i - 1].at[1] <= tr._spineY ? 14 : -14), tr.yTop + 14, tr.yBottom - 14));
+          }
+        }
+      }
+
+      // Build elevated Reading-Order Jump Arcs inside top jump channel (y=74..126)
+      const byOrder = [...events].sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
+      const rawJumps = [];
+      for (let i = 1; i < byOrder.length; i++) {
+        const a = byOrder[i - 1], b = byOrder[i];
+        const dx = b.at[0] - a.at[0];
+        if (dx < -16 || (dx > 140 && (a.segment || a.era) !== (b.segment || b.era))) {
+          rawJumps.push({
+            from: a.id,
+            to: b.id,
+            fromEv: a,
+            toEv: b,
+            kind: dx < -16 ? "retrograde" : "time-jump",
+            channel: "top",
+            label: dx < -16 ? `Flashback (#${i + 1})` : `Jump (#${i + 1})`,
+          });
+        }
+      }
+      // Route top reading jump arcs via routeCycleHighways (capped to 14 widest for crisp legibility)
+      rawJumps.sort((a, b) => Math.abs(b.toEv.at[0] - b.fromEv.at[0]) - Math.abs(a.toEv.at[0] - a.fromEv.at[0]));
+      const readingArcs = rawJumps.slice(0, 14);
+      if (readingArcs.length) routeCycleHighways(readingArcs, [jumpTop + 4, jumpBot - 4], [922, 922]);
+
+      const eventById = new Map(events.map((e) => [e.id, e]));
+      const links = (geo.links || [])
+        .map((l, idx) => {
+          const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+          if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+          return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+        })
+        .filter(Boolean);
+      const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+      for (const l of links) {
+        adjById.get(l.fromEv.id)?.links.push(l);
+        adjById.get(l.fromEv.id)?.out.push(l);
+        if (l.toEv.id !== l.fromEv.id) {
+          adjById.get(l.toEv.id)?.links.push(l);
+          adjById.get(l.toEv.id)?.in.push(l);
+        }
+        l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+        l.toEv._degree = (l.toEv._degree || 0) + 1;
+      }
+
+      const geom = {
+        archetype: "chronicle",
+        isV2: true,
+        railLeft: RAIL_LEFT,
+        railRight: RAIL_RIGHT,
+        plotLeft: PLOT_LEFT,
+        plotRight: PLOT_RIGHT,
+        cartouche: geo.cartouche || null,
+        calendar: geo.calendar || "",
+        axis,
+        secondaryAxes: [],
+        scaleBreaks: storyX.breaks,
+        eras,
+        tracks,
+        trackById,
+        spans: [],
+        events,
+        eventById,
+        links,
+        readingArcs,
+        readingChannel: [jumpTop, jumpBot],
+        ribbons: [],
+        sessions: [],
+        synchronies: [],
+        correspondences: [],
+        channels: null,
+        clockMeta: null,
+        warpMeta: null,
+        storyCurve: [],
+        annotations: [],
+        diagramStops: new Set(events.map((e) => e.name)),
+        adjById,
+        roadGeoms: [],
+        laneGeoms: [],
+        lineGeoms: [],
+        peaks: [],
+        trees: [],
+      };
+      applySpotlightFlags(geom, geo, norm, filterInfo);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      return attachProjectorsAndStops(geom, geo, norm, { scale: storyX, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, elidedEraCount: sTight?.elidedEraCount || 0, actorLabels: filterInfo.actorLabels });
+    }
+
+    // ─── PROJECTION C: `reading` (Linear Reading Chapter Strip × Story-Epoch Swimlanes!) ───
+    const xTight = shouldTighten
+      ? tightenScale(readSpec, activeEvs.map((e) => ({ t: e.order, segId: e.orderSegment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, invert: false, allowOutlierSplit: false })
+      : null;
+    const readX = xTight?.scale || createScale(readSpec, PLOT_LEFT, PLOT_RIGHT, false);
+    const eraTop = 72, axisY = 132, tracksTop = 156, tracksBot = 922;
+    const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+    const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+    const eras = buildDynamicEras(geo.eras || [], readX, activeEvs, readSpec?.segments || [], { eraTop, eraBot: tracksBot, useOrder: true });
+    const ticks = buildDynamicTicks(geo.axis?.ticks || [], readX, activeEvs, { useOrder: true });
+    const axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: geo.axis?.label || "Reading Order →", ticks, secondaryTicks: [] };
+
+    // Build Story-Epoch Swimlanes (or POV tracks if readingLaneBy === "track")
+    let rawLanes;
+    let getLaneId;
+    if (norm.readingLaneBy === "track") {
+      rawLanes = geo.tracks || [];
+      getLaneId = (ev) => ev.track;
+    } else {
+      const sSegs = storySpec?.segments || [];
+      rawLanes = sSegs.map((seg, i) => ({
+        id: seg.id,
+        label: storySegLabel(seg),
+        sublabel: `Story Era ${i + 1}`,
+        t0: seg.t0,
+        t1: seg.t1,
+      }));
+      getLaneId = (ev) => ev.segment || ev.era || rawLanes[0]?.id;
+    }
+    const evsWithLane = activeEvs.map((ev) => ({ ...ev, _laneId: getLaneId(ev) }));
+    const { tracks, prunedTrackCount } = layoutDynamicTracks(
+      rawLanes,
+      evsWithLane.map((e) => ({ ...e, track: e._laneId })),
+      [],
+      [],
+      tracksTop,
+      tracksBot,
+      PLOT_LEFT,
+      PLOT_RIGHT,
+      RAIL_LEFT,
+      RAIL_RIGHT,
+      { pruneEmpty: true },
+    );
+    const trackById = new Map(tracks.map((t) => [t.id, t]));
+    for (const tr of tracks) tr._spineY = round(tr.yTop + (tr.yBottom - tr.yTop) * 0.52);
+
+    const events = evsWithLane.map((ev, idx) => {
+      const tr = trackById.get(ev._laneId) || tracks[0] || null;
+      const x = readX.project(ev.order ?? 0, ev.orderSegment);
+      let y = tr ? tr._spineY : 480;
+      if (tr && tr.t0 !== undefined && tr.t1 !== undefined && ev.t !== undefined && tr.yBottom - tr.yTop > 44) {
+        const u = clamp((ev.t - tr.t0) / Math.max(1e-6, tr.t1 - tr.t0), 0, 1);
+        const micro = (0.5 - u) * Math.min(28, (tr.yBottom - tr.yTop) * 0.34);
+        y = round(clamp(tr._spineY + micro, tr.yTop + 14, tr.yBottom - 14));
+      }
+      return {
+        ...ev,
+        _idx: idx,
+        at: [round(x), round(y)],
+        _trackObj: tr,
+        _labelEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+        _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+      };
+    });
+
+    // Continuous strictly left-to-right reading ribbon!
+    const byOrder = [...events].sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
+    const storyCurve = [];
+    for (let i = 1; i < byOrder.length; i++) {
+      const a = byOrder[i - 1], b = byOrder[i];
+      const slope = (b.t ?? 0) < (a.t ?? 0) - 8 ? "flashback" : (b.t ?? 0) > (a.t ?? 0) + 45 ? "forward" : "linear";
+      const xm = round((a.at[0] + b.at[0]) / 2);
+      storyCurve.push({ from: a, to: b, slope, track: b._trackObj, d: `M${a.at[0]} ${a.at[1]}C${xm} ${a.at[1]} ${xm} ${b.at[1]} ${b.at[0]} ${b.at[1]}`, pts: sampleCubic(a.at, [xm, a.at[1]], [xm, b.at[1]], b.at, 12) });
+    }
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const links = (geo.links || [])
+      .map((l, idx) => {
+        const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+        if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+        return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+      })
+      .filter(Boolean);
+    const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of links) {
+      adjById.get(l.fromEv.id)?.links.push(l);
+      adjById.get(l.fromEv.id)?.out.push(l);
+      if (l.toEv.id !== l.fromEv.id) {
+        adjById.get(l.toEv.id)?.links.push(l);
+        adjById.get(l.toEv.id)?.in.push(l);
+      }
+      l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+      l.toEv._degree = (l.toEv._degree || 0) + 1;
+    }
+
+    const geom = {
+      archetype: "chronicle",
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis,
+      secondaryAxes: [],
+      scaleBreaks: readX.breaks,
+      eras,
+      tracks,
+      trackById,
+      spans: [],
+      events,
+      eventById,
+      links,
+      ribbons: [],
+      sessions: [],
+      synchronies: [],
+      correspondences: [],
+      channels: null,
+      clockMeta: null,
+      warpMeta: null,
+      storyCurve,
+      annotations: [],
+      diagramStops: new Set(events.map((e) => e.name)),
+      adjById,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    applySpotlightFlags(geom, geo, norm, filterInfo);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    return attachProjectorsAndStops(geom, geo, norm, { scale: readX, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, actorLabels: filterInfo.actorLabels });
+  }
+
+  // ── Dynamic Sub-Engine 3: `warp:dilation` (`dual`, `clock-a`, `clock-b`) ──
+  function prepareWarpDilationDynamic(geo, rawEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey) {
+    const wSpec = geo.warp;
+    const proj = norm.projection;
+    const activeEvs = norm.fitAxes ? filterInfo.matched : rawEvents;
+    if (!activeEvs.length) {
+      return buildEmptyStateGeom(geo, norm, dynKey, "No events match the active filter.", RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT);
+    }
+
+    const rawTracks = geo.tracks || [];
+    const hasTimeless = !!wSpec.timelessTrack;
+    const aTracksAll = rawTracks.filter((t) => (t.axisId || t.id) === (wSpec.axisA?.id || "world-a") || t.axisId === "A");
+    const bTracksAll = rawTracks.filter((t) => (t.axisId || t.id) === (wSpec.axisB?.id || "world-b") || t.axisId === "B");
+    const tTracksAll = hasTimeless ? rawTracks.filter((t) => t.id === wSpec.timelessTrack.id || t.axisId === "timeless") : [];
+    const usedIds = new Set([...aTracksAll, ...bTracksAll, ...tTracksAll].map((t) => t.id));
+    for (const rt of rawTracks) {
+      if (!usedIds.has(rt.id)) {
+        if (!aTracksAll.length) aTracksAll.push(rt);
+        else bTracksAll.push(rt);
+      }
+    }
+    const aTrackSet = new Set(aTracksAll.map((t) => t.id));
+    const tTrackSet = new Set(tTracksAll.map((t) => t.id));
+    if (hasTimeless && wSpec.timelessTrack.id) tTrackSet.add(wSpec.timelessTrack.id);
+
+    const baseScaleA = createScale(wSpec.axisA?.scale || geo.scale, PLOT_LEFT, PLOT_RIGHT, false);
+    const baseScaleB = createScale(wSpec.axisB?.scale || geo.scale, PLOT_LEFT, PLOT_RIGHT, false);
+    const baseDilationMap = buildDilationMap(geo, baseScaleA, baseScaleB, rawEvents);
+
+    const aEvs = activeEvs.filter((e) => aTrackSet.has(e.track));
+    const tEvs = activeEvs.filter((e) => tTrackSet.has(e.track));
+    const bEvs = activeEvs.filter((e) => !aTrackSet.has(e.track) && !tTrackSet.has(e.track));
+    const shouldTighten = norm.fitAxes && (activeEvs.length < rawEvents.length || !!norm.domain);
+
+    // ─── PROJECTION A: `dual` (Rescaled Dual Clocks + Empty-Axis Resilience!) ───
+    if (proj === "dual") {
+      let scaleA = baseScaleA;
+      let scaleB = baseScaleB;
+      if (shouldTighten) {
+        if (aEvs.length > 0 && bEvs.length > 0) {
+          scaleA = tightenScale(wSpec.axisA?.scale || geo.scale, aEvs.map((e) => ({ t: e.t, segId: e.segment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain })?.scale || baseScaleA;
+          scaleB = tightenScale(wSpec.axisB?.scale || geo.scale, bEvs.map((e) => ({ t: e.t, segId: e.segment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain })?.scale || baseScaleB;
+        } else if (aEvs.length === 0 && bEvs.length > 0) {
+          scaleB = tightenScale(wSpec.axisB?.scale || geo.scale, bEvs.map((e) => ({ t: e.t, segId: e.segment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain })?.scale || baseScaleB;
+          const m0 = baseDilationMap.mapBtoA(scaleB.minT);
+          const m1 = baseDilationMap.mapBtoA(scaleB.maxT);
+          const loA = Math.min(m0.tA, m1.tA), hiA = Math.max(m0.tA, m1.tA);
+          if (hiA - loA >= 1) {
+            scaleA = tightenScale(wSpec.axisA?.scale || geo.scale, [], { start: PLOT_LEFT, end: PLOT_RIGHT, domain: [loA, hiA] })?.scale || baseScaleA;
+          }
+        } else if (bEvs.length === 0 && aEvs.length > 0) {
+          scaleA = tightenScale(wSpec.axisA?.scale || geo.scale, aEvs.map((e) => ({ t: e.t, segId: e.segment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain })?.scale || baseScaleA;
+          const m0 = baseDilationMap.mapAtoB(scaleA.minT);
+          const m1 = baseDilationMap.mapAtoB(scaleA.maxT);
+          const loB = Math.min(m0.tB, m1.tB), hiB = Math.max(m0.tB, m1.tB);
+          if (hiB - loB >= 1) {
+            scaleB = tightenScale(wSpec.axisB?.scale || geo.scale, [], { start: PLOT_LEFT, end: PLOT_RIGHT, domain: [loB, hiB] })?.scale || baseScaleB;
+          }
+        }
+      }
+
+      const emptyA = aEvs.length === 0 && shouldTighten;
+      const emptyB = bEvs.length === 0 && shouldTighten;
+      const showTimeless = hasTimeless && (!shouldTighten || tEvs.length > 0);
+      const aTop = wSpec.axisA?.yTop ?? 80;
+      const aBot = emptyA ? aTop + 98 : emptyB ? 560 : (wSpec.axisA?.yBottom ?? 312);
+      const memH = emptyA || emptyB ? 90 : 196;
+      const bTop = emptyA ? aBot + memH : emptyB ? aBot + memH : (wSpec.axisB?.yTop ?? (showTimeless ? 548 : 570));
+      const bBot = showTimeless ? 830 : 922;
+      const aRulerY = aTop + 34;
+      const bRulerY = bTop + 34;
+
+      const ticksA = buildDynamicTicks(wSpec.axisA?.ticks || [], scaleA, aEvs);
+      const ticksB = buildDynamicTicks(wSpec.axisB?.ticks || [], scaleB, bEvs);
+      const axis = { y: aRulerY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: wSpec.axisA?.label || "World A", ticks: ticksA };
+      const secondaryAxes = [{ y: bRulerY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: wSpec.axisB?.label || "World B", ticks: ticksB, breaks: scaleB.breaks }];
+      const obstacles = [
+        [0, 0, PLOT_LEFT - 2, 960],
+        [PLOT_LEFT, aBot + 2, PLOT_RIGHT, bTop - 2],
+        [PLOT_LEFT, 0, PLOT_RIGHT, aRulerY + 14],
+        [PLOT_LEFT, bTop, PLOT_RIGHT, bRulerY + 14],
+      ];
+
+      const tracks = [];
+      const addBand = (list, y0, y1, axisTag) => {
+        const activeList = norm.trackIds ? list.filter((t) => norm.trackIds.includes(t.id)) : list;
+        const useList = activeList.length ? activeList : list.slice(0, 1);
+        if (!useList.length) return;
+        const h = (y1 - y0 - (useList.length - 1) * 6) / useList.length;
+        useList.forEach((tr, i) => {
+          const yt = round(y0 + i * (h + 6));
+          const yb = round(yt + h);
+          const rail = fitRailText(tr.label, tr.sublabel, RAIL_RIGHT - RAIL_LEFT - 18);
+          tracks.push({
+            ...tr,
+            _axisTag: axisTag,
+            xLeft: PLOT_LEFT,
+            xRight: PLOT_RIGHT,
+            yTop: yt,
+            yBottom: yb,
+            _railLabel: rail.lines,
+            _railSub: rail.subLines,
+            _railFontSize: rail.fontSize,
+            _railTracking: rail.tracking,
+          });
+        });
+      };
+      addBand(aTracksAll, aRulerY + 14, aBot, "A");
+      addBand(bTracksAll, bRulerY + 14, bBot, "B");
+      if (showTimeless) {
+        const tlList = tTracksAll.length ? tTracksAll : [{ id: wSpec.timelessTrack.id, label: wSpec.timelessTrack.label, sublabel: wSpec.timelessTrack.sublabel, kind: "world" }];
+        addBand(tlList, bBot + 10, 922, "timeless");
+      }
+
+      const trackById = new Map(tracks.map((t) => [t.id, t]));
+      const spans = [];
+      const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+      for (let i = 0; i < (geo.spans || []).length; i++) {
+        const s = geo.spans[i];
+        const tr = trackById.get(s.track);
+        if (!tr) continue;
+        const sc = tr._axisTag === "A" ? scaleA : scaleB;
+        if (s.t1 < sc.minT - 0.5 || s.t0 > sc.maxT + 0.5) continue;
+        const clippedL = s.t0 < sc.minT - 0.5;
+        const clippedR = s.t1 > sc.maxT + 0.5;
+        const sx0 = clippedL ? PLOT_LEFT : sc.project(s.t0, s.segment);
+        const sx1 = clippedR ? PLOT_RIGHT : sc.project(s.t1, s.segment);
+        const item = {
+          ...s,
+          _idx: i,
+          x0: Math.min(sx0, sx1),
+          x1: Math.max(sx0, sx1, Math.min(sx0, sx1) + 8),
+          _clippedLeft: clippedL,
+          _clippedRight: clippedR,
+        };
+        spans.push(item);
+        spansByTrack.get(tr.id).push(item);
+      }
+      for (const tr of tracks) {
+        const spList = spansByTrack.get(tr.id) || [];
+        const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, tr._axisTag === "A" ? scaleA.breaks : scaleB.breaks);
+        tr._spineY = round(tr.yTop + (tr.yBottom - spH - tr.yTop) * 0.54);
+        for (const s of spList) obstacles.push(s._box);
+      }
+
+      const events = activeEvs.map((ev, idx) => {
+        const tr = trackById.get(ev.track) || tracks[0];
+        const sc = tr?._axisTag === "A" ? scaleA : scaleB;
+        const x = ev.t !== undefined && sc ? sc.project(ev.t, ev.segment) : PLOT_LEFT + 40;
+        const y = tr ? tr._spineY : 200;
+        const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922];
+        return { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: tEnv };
+      });
+      const eventById = new Map(events.map((e) => [e.id, e]));
+
+      const correspondences = (wSpec.correspondences || [])
+        .map((cw, idx) => {
+          if (cw.spanA && cw.spanB) {
+            if (cw.spanA[1] < scaleA.minT - 1 || cw.spanA[0] > scaleA.maxT + 1) return null;
+            if (cw.spanB[1] < scaleB.minT - 1 || cw.spanB[0] > scaleB.maxT + 1) return null;
+            const ax0 = scaleA.project(clamp(cw.spanA[0], scaleA.minT, scaleA.maxT), cw.segA);
+            const ax1 = scaleA.project(clamp(cw.spanA[1], scaleA.minT, scaleA.maxT), cw.segA);
+            const bx0 = scaleB.project(clamp(cw.spanB[0], scaleB.minT, scaleB.maxT), cw.segB);
+            const bx1 = scaleB.project(clamp(cw.spanB[1], scaleB.minT, scaleB.maxT), cw.segB);
+            const ym = round((aBot + bTop) / 2);
+            return { ...cw, _idx: idx, kind: cw.kind || "dilation-band", d: `M${ax0} ${aBot}L${ax1} ${aBot}C${ax1} ${ym} ${bx1} ${ym} ${bx1} ${bTop}L${bx0} ${bTop}C${bx0} ${ym} ${ax0} ${ym} ${ax0} ${aBot}Z`, labelAt: [round((ax0 + ax1 + bx0 + bx1) / 4), ym] };
+          }
+          const fromEv = eventById.get(cw.from), toEv = eventById.get(cw.to);
+          if (fromEv && toEv) {
+            const p0 = fromEv.at, p1 = toEv.at, ym = round((aBot + bTop) / 2);
+            return { ...cw, _idx: idx, kind: cw.kind || "portal", fromEv, toEv, d: `M${p0[0]} ${p0[1]}C${p0[0]} ${ym} ${p1[0]} ${ym} ${p1[0]} ${p1[1]}`, pts: sampleCubic(p0, [p0[0], ym], [p1[0], ym], p1, 16), labelAt: [round((p0[0] + p1[0]) / 2), ym] };
+          }
+          return null;
+        })
+        .filter(Boolean);
+
+      const memGrid = createBoxGrid(32);
+      const memMidY = round((aBot + bTop) / 2);
+      for (const cw of correspondences) {
+        if (!cw.ratioLabel || !cw.labelAt) continue;
+        const rw = round(measureText(cw.ratioLabel, 7.6, { bold: true }) + 14);
+        const lx = round(clamp(cw.labelAt[0], PLOT_LEFT + rw / 2 + 4, PLOT_RIGHT - rw / 2 - 4));
+        let chosenY = memMidY;
+        for (const dy of [0, -20, 20, -40, 40, -10, 10]) {
+          const cy = round(clamp(memMidY + dy, aBot + 12, bTop - 12));
+          const box = [lx - rw / 2 - 2, cy - 9, lx + rw / 2 + 2, cy + 9];
+          if (!memGrid.hasOverlap(box, 2)) {
+            chosenY = cy;
+            memGrid.add(box);
+            break;
+          }
+        }
+        cw.labelAt = [lx, chosenY];
+        cw._pillBox = [round(lx - rw / 2), round(chosenY - 8), round(lx + rw / 2), round(chosenY + 8)];
+      }
+
+      const links = (geo.links || [])
+        .map((l, idx) => {
+          const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+          if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+          return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+        })
+        .filter(Boolean);
+      const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+      for (const l of links) {
+        adjById.get(l.fromEv.id)?.links.push(l);
+        adjById.get(l.fromEv.id)?.out.push(l);
+        if (l.toEv.id !== l.fromEv.id) {
+          adjById.get(l.toEv.id)?.links.push(l);
+          adjById.get(l.toEv.id)?.in.push(l);
+        }
+        l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+        l.toEv._degree = (l.toEv._degree || 0) + 1;
+      }
+
+      const dynDilMap = buildDilationMap(geo, scaleA, scaleB, events);
+      const geom = {
+        archetype: "warp",
+        isV2: true,
+        railLeft: RAIL_LEFT,
+        railRight: RAIL_RIGHT,
+        plotLeft: PLOT_LEFT,
+        plotRight: PLOT_RIGHT,
+        cartouche: geo.cartouche || null,
+        calendar: geo.calendar || "",
+        axis,
+        secondaryAxes,
+        scaleBreaks: scaleA.breaks,
+        eras: [],
+        tracks,
+        trackById,
+        spans,
+        events,
+        eventById,
+        links,
+        ribbons: [],
+        sessions: [],
+        synchronies: [],
+        correspondences,
+        channels: null,
+        clockMeta: null,
+        warpMeta: { mode: "dilation", aTop, aBot, bTop, bBot, membraneTop: aBot + 2, membraneBot: bTop - 2, aLabel: wSpec.axisA?.label || "World A", bLabel: wSpec.axisB?.label || "World B", scaleA, scaleB, emptyAxisNote: emptyA ? `Meanwhile on ${shortAxisTitle(wSpec.axisA?.label, "Clock A")}: quiet interval` : emptyB ? `Meanwhile on ${shortAxisTitle(wSpec.axisB?.label, "Clock B")}: quiet interval` : null },
+        storyCurve: [],
+        annotations: [],
+        diagramStops: new Set(events.map((e) => e.name)),
+        adjById,
+        roadGeoms: [],
+        laneGeoms: [],
+        lineGeoms: [],
+        peaks: [],
+        trees: [],
+      };
+      applySpotlightFlags(geom, geo, norm, filterInfo);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922]);
+      return attachProjectorsAndStops(geom, geo, norm, { scale: scaleB, dilationMap: dynDilMap, isDynamic: true, dynKey, isRefitted: !!shouldTighten, actorLabels: filterInfo.actorLabels });
+    }
+
+    // ─── PROJECTION B & C: `clock-a` (Straightened Clock A + World-Leap Markers) & `clock-b` (Straightened Clock B + Stasis Ribbons) ───
+    const isClockA = proj === "clock-a";
+    const primarySpec = isClockA ? (wSpec.axisA?.scale || geo.scale) : (wSpec.axisB?.scale || geo.scale);
+    const primaryEvs = isClockA ? aEvs : bEvs;
+    let masterScale = shouldTighten && primaryEvs.length
+      ? tightenScale(primarySpec, primaryEvs.map((e) => ({ t: e.t, segId: e.segment, narrativeRole: e.narrativeRole })), { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain })?.scale || (isClockA ? baseScaleA : baseScaleB)
+      : (isClockA ? baseScaleA : baseScaleB);
+
+    // Three-Body post-Clock-A extension gutter when in `clock-a` mode!
+    let hasPostExtension = false;
+    let postStartX = PLOT_RIGHT;
+    if (isClockA && baseDilationMap.hasPostClockA && bEvs.some((e) => e.t > baseDilationMap.maxAnchoredB + 5)) {
+      hasPostExtension = true;
+      const extSegs = masterScale.segments.map((s) => ({ ...s }));
+      extSegs[extSegs.length - 1].breakAfter = true;
+      extSegs[extSegs.length - 1]._synthesizedBreak = "post-clock-a";
+      extSegs.push({
+        id: "__post-clock-a",
+        t0: baseDilationMap.maxAnchoredB,
+        t1: baseDilationMap.bMaxT,
+        weight: 0.72,
+        mode: "linear",
+        breakAfter: false,
+      });
+      masterScale = createScale({ ...primarySpec, segments: extSegs }, PLOT_LEFT, PLOT_RIGHT, false, { minSegW: 90 });
+      postStartX = masterScale.byId.get("__post-clock-a")?.p0 ?? PLOT_RIGHT - 120;
+    }
+
+    const axisY = 122, tracksTop = 152, tracksBot = 922;
+    const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+    const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+    // Layout Clock A tracks on top, divider gap (22u) for leap markers, Clock B tracks below, optional timeless at bottom
+    const showTimeless = hasTimeless && (!shouldTighten || tEvs.length > 0);
+    const aActiveTracks = aTracksAll.filter((t) => !norm.trackIds || norm.trackIds.includes(t.id));
+    const bActiveTracks = bTracksAll.filter((t) => !norm.trackIds || norm.trackIds.includes(t.id));
+    const nA = Math.max(1, aActiveTracks.length), nB = Math.max(1, bActiveTracks.length), nT = showTimeless ? 1 : 0;
+    const dividerGap = isClockA ? 24 : 10;
+    const usableH = tracksBot - tracksTop - dividerGap - (nT ? 10 : 0);
+    const aZoneH = round(usableH * (nA / (nA + nB + nT * 0.75)));
+    const bZoneH = round(usableH * (nB / (nA + nB + nT * 0.75)));
+    const splitY = round(tracksTop + aZoneH + dividerGap / 2);
+
+    const tracks = [];
+    const pushZone = (list, y0, y1, tag) => {
+      if (!list.length) return;
+      const gap = 6;
+      const h = (y1 - y0 - (list.length - 1) * gap) / list.length;
+      list.forEach((tr, i) => {
+        const yt = round(y0 + i * (h + gap));
+        const yb = i === list.length - 1 ? round(y1) : round(yt + h);
+        const rail = fitRailText(tr.label, tr.sublabel, RAIL_RIGHT - RAIL_LEFT - 18);
+        tracks.push({ ...tr, _axisTag: tag, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, yTop: yt, yBottom: yb, _railLabel: rail.lines, _railSub: rail.subLines, _railFontSize: rail.fontSize, _railTracking: rail.tracking });
+      });
+    };
+    pushZone(aActiveTracks.length ? aActiveTracks : aTracksAll.slice(0, 1), tracksTop, tracksTop + aZoneH, "A");
+    pushZone(bActiveTracks.length ? bActiveTracks : bTracksAll.slice(0, 1), tracksTop + aZoneH + dividerGap, showTimeless ? tracksTop + aZoneH + dividerGap + bZoneH : tracksBot, "B");
+    if (showTimeless) {
+      const tlList = tTracksAll.length ? tTracksAll : [{ id: wSpec.timelessTrack.id, label: wSpec.timelessTrack.label, sublabel: wSpec.timelessTrack.sublabel, kind: "world" }];
+      pushZone(tlList, tracksTop + aZoneH + dividerGap + bZoneH + 10, tracksBot, "timeless");
+    }
+    const trackById = new Map(tracks.map((t) => [t.id, t]));
+    if (isClockA) obstacles.push([PLOT_LEFT, splitY - 12, PLOT_RIGHT, splitY + 12]);
+
+    const projectEvX = (ev) => {
+      const tr = trackById.get(ev.track);
+      const tag = tr?._axisTag || "B";
+      if (isClockA) {
+        if (tag === "A") return masterScale.project(ev.t ?? 0, ev.segment);
+        if (ev.properT !== undefined) return masterScale.project(ev.properT);
+        const m = baseDilationMap.mapBtoA(ev.t ?? 0, ev.segment);
+        if (m.status === "clock-a-ended" && hasPostExtension) return masterScale.project(ev.t ?? 0, "__post-clock-a");
+        return masterScale.project(m.tA, m.segA);
+      } else {
+        if (tag !== "A") return masterScale.project(ev.t ?? 0, ev.segment);
+        if (ev.worldT !== undefined) return masterScale.project(ev.worldT);
+        const m = baseDilationMap.mapAtoB(ev.t ?? 0, ev.segment);
+        return masterScale.project(m.tB, m.segB);
+      }
+    };
+
+    // Spans projected onto masterScale
+    const spans = [];
+    const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+    for (let i = 0; i < (geo.spans || []).length; i++) {
+      const s = geo.spans[i];
+      const tr = trackById.get(s.track);
+      if (!tr) continue;
+      const sameAxis = (isClockA && tr._axisTag === "A") || (!isClockA && tr._axisTag !== "A");
+      let t0 = s.t0, t1 = s.t1;
+      if (!sameAxis) {
+        t0 = isClockA ? baseDilationMap.mapBtoA(s.t0, s.segment).tA : baseDilationMap.mapAtoB(s.t0, s.segment).tB;
+        t1 = isClockA ? baseDilationMap.mapBtoA(s.t1, s.segment).tA : baseDilationMap.mapAtoB(s.t1, s.segment).tB;
+      }
+      const x0 = clamp(masterScale.project(t0, sameAxis ? s.segment : undefined), PLOT_LEFT, PLOT_RIGHT - 8);
+      const x1 = clamp(Math.max(x0 + 8, masterScale.project(t1, sameAxis ? s.segment : undefined)), x0 + 8, PLOT_RIGHT);
+      const item = { ...s, _idx: i, x0: round(x0), x1: round(x1) };
+      spans.push(item);
+      spansByTrack.get(tr.id).push(item);
+    }
+    for (const tr of tracks) {
+      const spList = spansByTrack.get(tr.id) || [];
+      const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, masterScale.breaks);
+      tr._spineY = round(tr.yTop + (tr.yBottom - spH - tr.yTop) * 0.54);
+      for (const s of spList) obstacles.push(s._box);
+    }
+
+    const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+    const events = activeEvs.map((ev, idx) => {
+      const tr = trackById.get(ev.track) || tracks[0];
+      const x = projectEvX(ev);
+      const y = tr ? tr._spineY : 400;
+      const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
+      const item = { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: tEnv };
+      if (tr) evByTrack.get(tr.id).push(item);
+      return item;
+    });
+    for (const tr of tracks) {
+      const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+      for (let i = 1; i < list.length; i++) {
+        if (Math.abs(list[i].at[0] - list[i - 1].at[0]) < 13 && Math.abs(list[i].at[1] - list[i - 1].at[1]) < 12) {
+          list[i].at[1] = round(clamp(tr._spineY + (list[i - 1].at[1] <= tr._spineY ? 13 : -13), tr.yTop + 13, tr.yBottom - 13));
+        }
+      }
+    }
+
+    // Dilation markers: World-Leap Callout Brackets (`clock-a`) vs Hatched Stasis Compression Ribbons (`clock-b`)!
+    const dilationMarkers = [];
+    const dmGrid = createBoxGrid(32);
+    const aFirstTrack = tracks.find((t) => t._axisTag === "A") || tracks[0];
+    for (const cw of wSpec.correspondences || []) {
+      if (cw.spanA && cw.spanB) {
+        if (isClockA) {
+          const x0 = masterScale.project(cw.spanA[0], cw.segA);
+          const x1 = masterScale.project(cw.spanA[1], cw.segA);
+          const lbl = `⚡ ${cw.leapNote || cw.ratioLabel || "World leap"}`;
+          const pw = round(measureText(lbl, 7.6, { bold: true }) + 14);
+          const cx = round(clamp((x0 + x1) / 2, PLOT_LEFT + pw / 2 + 4, PLOT_RIGHT - pw / 2 - 4));
+          const box = [cx - pw / 2, splitY - 9, cx + pw / 2, splitY + 9];
+          if (!dmGrid.hasOverlap(box, 2)) {
+            dmGrid.add(box);
+            dilationMarkers.push({ kind: "leap", x0: round(Math.min(x0, x1)), x1: round(Math.max(x0, x1)), cx, y: splitY, label: lbl, _box: box });
+          }
+        } else {
+          const x0 = masterScale.project(cw.spanB[0], cw.segB);
+          const x1 = masterScale.project(cw.spanB[1], cw.segB);
+          const rx0 = round(Math.min(x0, x1)), rx1 = round(Math.max(x0, x1, Math.min(x0, x1) + 22));
+          const ry = aFirstTrack ? round(aFirstTrack.yTop + 14) : tracksTop + 14;
+          const lbl = `❄ ${cw.stasisNote || cw.ratioLabel || "Stasis"}`;
+          const box = [rx0, ry - 8, rx1, ry + 8];
+          dilationMarkers.push({ kind: "stasis", x0: rx0, x1: rx1, y: ry, h: 16, label: lbl, _box: box });
+          obstacles.push(box);
+        }
+      }
+    }
+    if (hasPostExtension) {
+      const cx = round((postStartX + PLOT_RIGHT) / 2);
+      const lbl = "After Solar Collapse →";
+      const pw = round(measureText(lbl, 7.6, { bold: true }) + 14);
+      dilationMarkers.push({ kind: "leap", x0: round(postStartX + 4), x1: PLOT_RIGHT - 4, cx, y: splitY, label: lbl, _box: [cx - pw / 2, splitY - 9, cx + pw / 2, splitY + 9] });
+    }
+
+    // Master axis ticks + secondary counterpart clock ticks underneath!
+    const rawPrimaryTicks = isClockA ? (wSpec.axisA?.ticks || []) : (wSpec.axisB?.ticks || []);
+    const rawSecondaryTicks = isClockA ? (wSpec.axisB?.ticks || []) : (wSpec.axisA?.ticks || []);
+    const primaryTicks = buildDynamicTicks(rawPrimaryTicks, masterScale, primaryEvs);
+    const secondaryTicks = declutterTicks(
+      rawSecondaryTicks
+        .filter((tk) => tk.t !== undefined)
+        .map((tk) => {
+          const mappedT = isClockA ? baseDilationMap.mapBtoA(tk.t, tk.segment) : baseDilationMap.mapAtoB(tk.t, tk.segment);
+          const x =
+            isClockA && mappedT.status === "clock-a-ended" && hasPostExtension
+              ? masterScale.project(tk.t, "__post-clock-a")
+              : masterScale.project(isClockA ? mappedT.tA : mappedT.tB, isClockA ? mappedT.segA : mappedT.segB);
+          return { ...tk, x };
+        }),
+      masterScale.breaks,
+    );
+
+    const axis = {
+      y: axisY,
+      xLeft: PLOT_LEFT,
+      xRight: PLOT_RIGHT,
+      label: isClockA ? `${wSpec.axisA?.label || "Clock A"} (Primary) →` : `${wSpec.axisB?.label || "Clock B"} (Primary) →`,
+      ticks: primaryTicks,
+      secondaryTicks,
+    };
+
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const links = (geo.links || [])
+      .map((l, idx) => {
+        const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+        if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+        return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+      })
+      .filter(Boolean);
+    const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of links) {
+      adjById.get(l.fromEv.id)?.links.push(l);
+      adjById.get(l.fromEv.id)?.out.push(l);
+      if (l.toEv.id !== l.fromEv.id) {
+        adjById.get(l.toEv.id)?.links.push(l);
+        adjById.get(l.toEv.id)?.in.push(l);
+      }
+      l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+      l.toEv._degree = (l.toEv._degree || 0) + 1;
+    }
+
+    const geom = {
+      archetype: "chronicle",
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis,
+      secondaryAxes: [],
+      scaleBreaks: masterScale.breaks,
+      eras: [],
+      tracks,
+      trackById,
+      spans,
+      events,
+      eventById,
+      links,
+      dilationMarkers,
+      ribbons: [],
+      sessions: [],
+      synchronies: [],
+      correspondences: [],
+      channels: null,
+      clockMeta: null,
+      warpMeta: null,
+      storyCurve: [],
+      annotations: [],
+      diagramStops: new Set(events.map((e) => e.name)),
+      adjById,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    applySpotlightFlags(geom, geo, norm, filterInfo);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    return attachProjectorsAndStops(geom, geo, norm, {
+      scale: masterScale,
+      scaleA: baseScaleA,
+      scaleB: baseScaleB,
+      dilationMap: baseDilationMap,
+      isDynamic: true,
+      dynKey,
+      isRefitted: true,
+      actorLabels: filterInfo.actorLabels,
+    });
+  }
+
+  // ── Dynamic Sub-Engine 4: `clock` (`clock-strip` Phase Window Zoom, `clock-dial` Polar Face, `unrolled`) ──
+  function prepareClockDynamic(geo, rawEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey) {
+    const ck = { ...geo.clock, _rawAxisTicks: geo.axis?.ticks || [] };
+    const proj = norm.projection;
+    const baseEvs = norm.fitAxes ? filterInfo.matched : rawEvents;
+    const win = resolveClockWindow(geo, norm, baseEvs);
+
+    // Filter events strictly to active window when zoomed
+    let activeEvs = baseEvs;
+    if (win.isZoomed) {
+      activeEvs = baseEvs.filter((ev) => {
+        const isPro = ev.prologue || ev.era === "prologue" || (ck.prologue && ev.t !== undefined && ev.t < (ck.t0 ?? 0));
+        if (win.isPrologueOnly) return isPro;
+        if (isPro) return win.showPrologue;
+        const lo = ev.tRange ? Math.min(ev.t, ev.tRange[0]) : ev.t;
+        const hi = ev.tRange ? Math.max(ev.t, ev.tRange[1]) : ev.t;
+        return hi >= win.winT0 - 0.5 && lo <= win.winT1 + 0.5;
+      });
+    }
+    if (!activeEvs.length) {
+      return buildEmptyStateGeom(geo, norm, dynKey, "No clock events fall inside the selected phase or filter.", RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT);
+    }
+
+    // ─── PROJECTION A: `clock-dial` (Polar Concentric Annular Track Rings + Outer Phase Bezel + Radial Spokes) ───
+    if (proj === "clock-dial") {
+      const proEvs = activeEvs.filter((e) => !win.isPrologueOnly && (e.prologue || e.era === "prologue" || (ck.prologue && e.t !== undefined && e.t < (ck.t0 ?? 0))));
+      const mainEvs = activeEvs.filter((e) => !proEvs.includes(e));
+      const hasProSidebar = win.showPrologue && proEvs.length > 0;
+      const cx = hasProSidebar ? 755 : 700;
+      const cy = 502;
+      const rInner = 110;
+      const rOuter = 312;
+      const bezelR0 = 318;
+      const bezelR1 = 350;
+      const startDeg = ck.dial?.startAngle ?? ck.dial?.startAngleDeg ?? (win.isZoomed ? -135 : 15);
+      const sweepDeg = ck.dial?.sweep ?? ck.dial?.sweepDeg ?? (win.isZoomed ? 270 : 330);
+      const startRad = ((startDeg - 90) * Math.PI) / 180;
+      const sweepRad = (sweepDeg * Math.PI) / 180;
+      const span = Math.max(1e-6, win.winT1 - win.winT0);
+      const angleOf = (t) => startRad + clamp((t - win.winT0) / span, 0, 1) * sweepRad;
+
+      const rawTracks = norm.trackIds ? (geo.tracks || []).filter((t) => norm.trackIds.includes(t.id)) : (geo.tracks || []);
+      const usedTrackIds = new Set(mainEvs.map((e) => e.track));
+      const keptTracks = norm.fitAxes ? rawTracks.filter((t) => usedTrackIds.has(t.id)) : rawTracks;
+      const finalTracks = keptTracks.length ? keptTracks : rawTracks;
+      const ringGap = 4;
+      const ringW = (rOuter - rInner - Math.max(0, finalTracks.length - 1) * ringGap) / Math.max(1, finalTracks.length);
+
+      const rings = finalTracks.map((tr, i) => {
+        const r0 = round(rInner + i * (ringW + ringGap));
+        const r1 = round(r0 + ringW);
+        const rMid = round((r0 + r1) / 2);
+        return {
+          ...tr,
+          _idx: i,
+          r0,
+          r1,
+          rMid,
+          d: arcSectorPath(cx, cy, r0, r1, startRad, startRad + sweepRad),
+        };
+      });
+      const trackById = new Map(rings.map((r) => [r.id, r]));
+
+      // Outer phase bezel wedges
+      const phaseArcs = (ck.phases || [])
+        .filter((ph) => ph.t1 > win.winT0 + 0.5 && ph.t0 < win.winT1 - 0.5)
+        .map((ph, i) => {
+          const a0 = angleOf(Math.max(ph.t0, win.winT0));
+          const a1 = angleOf(Math.min(ph.t1, win.winT1));
+          const midA = (a0 + a1) / 2;
+          return {
+            ...ph,
+            _idx: i,
+            a0,
+            a1,
+            midAngle: midA,
+            labelAt: [round(cx + Math.cos(midA) * ((bezelR0 + bezelR1) / 2)), round(cy + Math.sin(midA) * ((bezelR0 + bezelR1) / 2))],
+            d: arcSectorPath(cx, cy, bezelR0, bezelR1, a0, a1),
+          };
+        });
+
+      // Radial ticks & chimes
+      const tmpProj = createClockProjector({ ...ck, t0: win.winT0, t1: win.winT1, prologue: null }, 0, 1000);
+      const rawTicks = buildClockAdaptiveTicks(ck, tmpProj, mainEvs, win.winT0, win.winT1, win.isZoomed);
+      const dialTicks = rawTicks
+        .filter((tk) => tk._showLabel !== false)
+        .map((tk) => {
+          const ang = angleOf(tk.t);
+          return {
+            ...tk,
+            angle: ang,
+            p0: [round(cx + Math.cos(ang) * bezelR1), round(cy + Math.sin(ang) * bezelR1)],
+            p1: [round(cx + Math.cos(ang) * (bezelR1 + (tk.major ? 9 : 5))), round(cy + Math.sin(ang) * (bezelR1 + (tk.major ? 9 : 5)))],
+            labelAt: [round(cx + Math.cos(ang) * (bezelR1 + 19)), round(cy + Math.sin(ang) * (bezelR1 + 19))],
+          };
+        });
+
+      const chimes = (ck.chimes || [])
+        .filter((ch) => ch.t >= win.winT0 - 0.5 && ch.t <= win.winT1 + 0.5)
+        .map((ch) => {
+          const ang = angleOf(ch.t);
+          return {
+            ...ch,
+            angle: ang,
+            p0: [round(cx + Math.cos(ang) * rInner), round(cy + Math.sin(ang) * rInner)],
+            p1: [round(cx + Math.cos(ang) * bezelR1), round(cy + Math.sin(ang) * bezelR1)],
+          };
+        });
+
+      const radialSpokes = (geo.synchronies || [])
+        .filter((sy) => sy.t >= win.winT0 - 0.5 && sy.t <= win.winT1 + 0.5)
+        .map((sy, idx) => {
+          const ang = angleOf(sy.t);
+          const trs = (sy.tracks || []).map((tid) => trackById.get(tid)).filter(Boolean);
+          const r0 = trs.length ? Math.min(...trs.map((t) => t.rMid)) : rInner;
+          const r1 = trs.length ? Math.max(...trs.map((t) => t.rMid)) : rOuter;
+          return {
+            ...sy,
+            _idx: idx,
+            angle: ang,
+            p0: [round(cx + Math.cos(ang) * r0), round(cy + Math.sin(ang) * r0)],
+            p1: [round(cx + Math.cos(ang) * r1), round(cy + Math.sin(ang) * r1)],
+          };
+        });
+
+      // Duration spans as concentric arc ribbons
+      const spans = [];
+      for (let i = 0; i < (geo.spans || []).length; i++) {
+        const s = geo.spans[i];
+        const tr = trackById.get(s.track);
+        if (!tr || s.t1 < win.winT0 - 0.5 || s.t0 > win.winT1 + 0.5) continue;
+        const a0 = angleOf(Math.max(s.t0, win.winT0));
+        const a1 = angleOf(Math.min(s.t1, win.winT1));
+        if (Math.abs(a1 - a0) < 0.03) continue;
+        const midA = (a0 + a1) / 2;
+        const rSp = round(tr.rMid + ringW * 0.22);
+        spans.push({
+          ...s,
+          _idx: i,
+          a0,
+          a1,
+          rMid: rSp,
+          x0: round(cx + Math.cos(a0) * rSp),
+          x1: round(cx + Math.cos(a1) * rSp),
+          y: round(cy + Math.sin(midA) * rSp),
+          h: 8,
+          _arcD: arcStrokePath(cx, cy, rSp, a0, a1),
+          _box: [round(cx + Math.cos(midA) * rSp - 20), round(cy + Math.sin(midA) * rSp - 8), round(cx + Math.cos(midA) * rSp + 20), round(cy + Math.sin(midA) * rSp + 8)],
+        });
+      }
+
+      const prologueBox = hasProSidebar ? { x: 24, y: 120, w: 186, h: 780, label: ck.prologue?.label || "Memory & Past", dates: ck.prologue?.dates || "" } : null;
+      const obstacles = [[0, 0, 1400, 74], [cx - 64, cy - 64, cx + 64, cy + 64]];
+      const plotBounds = [hasProSidebar ? 216 : 20, 78, 1380, 922];
+
+      const events = [];
+      // Place prologue sidebar events cleanly stacked vertically
+      proEvs.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+      proEvs.forEach((ev, i) => {
+        const py = round(176 + ((i + 0.5) / Math.max(1, proEvs.length)) * 690);
+        const px = 52;
+        events.push({
+          ...ev,
+          _idx: events.length,
+          _isPrologueDial: true,
+          at: [px, py],
+          _trackObj: trackById.get(ev.track) || rings[0] || null,
+          _labelEnv: [22, 146, 206, 902],
+          _trackEnv: [22, 120, 208, 910],
+        });
+      });
+
+      // Place main dial events along their concentric track ring radius
+      const byRing = new Map(rings.map((r) => [r.id, []]));
+      mainEvs.forEach((ev) => {
+        const ring = trackById.get(ev.track) || rings[0];
+        const ang = angleOf(ev.t ?? win.winT0);
+        const item = {
+          ...ev,
+          _idx: events.length,
+          _dialAngle: ang,
+          _dialR: ring ? ring.rMid : (rInner + rOuter) / 2,
+          at: [round(cx + Math.cos(ang) * (ring ? ring.rMid : 220)), round(cy + Math.sin(ang) * (ring ? ring.rMid : 220))],
+          _trackObj: ring || null,
+          _labelEnv: plotBounds,
+          _trackEnv: plotBounds,
+        };
+        events.push(item);
+        if (ring) byRing.get(ring.id).push(item);
+      });
+
+      // Gently nudge nearly identical-angle events on the same ring radially so markers never stack
+      for (const ring of rings) {
+        const list = (byRing.get(ring.id) || []).sort((a, b) => a._dialAngle - b._dialAngle);
+        for (let i = 1; i < list.length; i++) {
+          if (Math.abs(list[i]._dialAngle - list[i - 1]._dialAngle) < 0.04) {
+            const dr = i % 2 === 1 ? Math.min(11, ringW * 0.28) : -Math.min(11, ringW * 0.28);
+            const nr = clamp(ring.rMid + dr, ring.r0 + 5, ring.r1 - 5);
+            list[i]._dialR = nr;
+            list[i].at = [round(cx + Math.cos(list[i]._dialAngle) * nr), round(cy + Math.sin(list[i]._dialAngle) * nr)];
+          }
+        }
+      }
+
+      const eventById = new Map(events.map((e) => [e.id, e]));
+      const links = (geo.links || [])
+        .map((l, idx) => {
+          const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+          if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+          return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+        })
+        .filter(Boolean);
+      const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+      for (const l of links) {
+        adjById.get(l.fromEv.id)?.links.push(l);
+        adjById.get(l.fromEv.id)?.out.push(l);
+        if (l.toEv.id !== l.fromEv.id) {
+          adjById.get(l.toEv.id)?.links.push(l);
+          adjById.get(l.toEv.id)?.in.push(l);
+        }
+        l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+        l.toEv._degree = (l.toEv._degree || 0) + 1;
+      }
+
+      const dialMeta = {
+        cx,
+        cy,
+        rInner,
+        rOuter,
+        bezelR0,
+        bezelR1,
+        startRad,
+        sweepRad,
+        winT0: win.winT0,
+        winT1: win.winT1,
+        format: ck.format || "HH:MM",
+        formatTime: tmpProj.formatTime,
+        title: win.label || geo.calendar || "Clock Dial",
+        rings,
+        phaseArcs,
+        ticks: dialTicks,
+        chimes,
+        radialSpokes,
+        prologueBox,
+        angleOf,
+      };
+
+      const geom = {
+        archetype: "clock",
+        isV2: true,
+        railLeft: RAIL_LEFT,
+        railRight: RAIL_RIGHT,
+        plotLeft: PLOT_LEFT,
+        plotRight: PLOT_RIGHT,
+        cartouche: geo.cartouche || null,
+        calendar: geo.calendar || "",
+        axis: null,
+        secondaryAxes: [],
+        scaleBreaks: [],
+        eras: [],
+        tracks: rings,
+        trackById,
+        spans,
+        events,
+        eventById,
+        links,
+        ribbons: [],
+        sessions: [],
+        synchronies: [],
+        correspondences: [],
+        channels: null,
+        clockMeta: null,
+        dialMeta,
+        warpMeta: null,
+        storyCurve: [],
+        annotations: [],
+        diagramStops: new Set(events.map((e) => e.name)),
+        adjById,
+        roadGeoms: [],
+        laneGeoms: [],
+        lineGeoms: [],
+        peaks: [],
+        trees: [],
+      };
+      applySpotlightFlags(geom, geo, norm, filterInfo);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [20, 76, 1380, 924]);
+      return attachProjectorsAndStops(geom, geo, norm, { isDynamic: true, dynKey, isRefitted: true, actorLabels: filterInfo.actorLabels });
+    }
+
+    // ─── PROJECTION B: `unrolled` (Continuous Chronology with Secondary Calendar Ticks!) ───
+    if (proj === "unrolled") {
+      const proEvs = activeEvs.filter((e) => !win.isPrologueOnly && (e.prologue || e.era === "prologue" || (ck.prologue && e.t !== undefined && e.t < (ck.t0 ?? 0))));
+      const hasPro = proEvs.length > 0 && !!ck.prologue;
+      const useWorldT = activeEvs.some((e) => e.worldT !== undefined);
+      let unrolledScaleSpec = ck.unrolledScale || null;
+      if (!unrolledScaleSpec) {
+        const segs = [];
+        if (hasPro && !useWorldT) {
+          segs.push({ id: "prologue", t0: ck.prologue.t0 ?? -105, t1: ck.prologue.t1 ?? -5, weight: 1.0, mode: "linear", breakAfter: true, _synthesizedBreak: "prologue-gap" });
+        }
+        const vals = (useWorldT ? activeEvs : activeEvs.filter((e) => !proEvs.includes(e))).map((e) => (useWorldT ? (e.worldT ?? e.t) : e.t)).filter(Number.isFinite);
+        const mn = vals.length ? Math.min(...vals) : win.winT0;
+        const mx = vals.length ? Math.max(...vals) : win.winT1;
+        segs.push({ id: "main-chron", t0: useWorldT ? mn : win.winT0, t1: useWorldT ? Math.max(mn + 1, mx) : win.winT1, weight: 3.6, mode: "linear", breakAfter: false });
+        unrolledScaleSpec = { unit: ck.format === "day" ? "era" : ck.format || "era", segments: segs };
+      }
+      const uScale = createScale(unrolledScaleSpec, PLOT_LEFT, PLOT_RIGHT, false, { minSegW: 110 });
+      const eraTop = 72, axisY = 132, tracksTop = 160, tracksBot = 922;
+      const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+      const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+      const eras = uScale.segments.map((seg, i) => {
+        const lbl = seg.id === "prologue" ? (ck.prologue?.label || "Backstory") : (win.label || geo.calendar || "Main Chronology");
+        const dates = seg.id === "prologue" ? (ck.prologue?.dates || "") : "";
+        return { id: seg.id, segment: seg.id, label: lbl, dates, _idx: i, xLeft: seg.p0, xRight: seg.p1, yTop: eraTop, yBottom: tracksBot, _hdr: fitColumnHeader(lbl, seg.p1 - seg.p0, 8.6, 6.4) };
+      });
+
+      const rawTracks = norm.trackIds ? (geo.tracks || []).filter((t) => norm.trackIds.includes(t.id)) : (geo.tracks || []);
+      const { tracks, prunedTrackCount } = layoutDynamicTracks(rawTracks.length ? rawTracks : geo.tracks || [], activeEvs, [], [], tracksTop, tracksBot, PLOT_LEFT, PLOT_RIGHT, RAIL_LEFT, RAIL_RIGHT, { pruneEmpty: norm.fitAxes });
+      const trackById = new Map(tracks.map((t) => [t.id, t]));
+      for (const tr of tracks) tr._spineY = round(tr.yTop + (tr.yBottom - tr.yTop) * 0.52);
+
+      const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+      const events = activeEvs.map((ev, idx) => {
+        const tr = trackById.get(ev.track) || tracks[0] || null;
+        const val = useWorldT && ev.worldT !== undefined ? ev.worldT : ev.t ?? 0;
+        const isPro = proEvs.includes(ev);
+        const x = uScale.project(val, isPro && !useWorldT ? "prologue" : undefined);
+        const y = tr ? tr._spineY : 480;
+        const item = {
+          ...ev,
+          _idx: idx,
+          at: [round(x), round(y)],
+          _trackObj: tr,
+          _labelEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+          _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+        };
+        if (tr) evByTrack.get(tr.id).push(item);
+        return item;
+      });
+      for (const tr of tracks) {
+        const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+        for (let i = 1; i < list.length; i++) {
+          if (Math.abs(list[i].at[0] - list[i - 1].at[0]) < 13 && Math.abs(list[i].at[1] - list[i - 1].at[1]) < 12) {
+            list[i].at[1] = round(clamp(tr._spineY + (list[i - 1].at[1] <= tr._spineY ? 14 : -14), tr.yTop + 14, tr.yBottom - 14));
+          }
+        }
+      }
+
+      // Spans
+      const spans = [];
+      const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+      for (let i = 0; i < (geo.spans || []).length; i++) {
+        const s = geo.spans[i];
+        const tr = trackById.get(s.track);
+        if (!tr || s.t1 < uScale.minT - 0.5 || s.t0 > uScale.maxT + 0.5) continue;
+        const sx0 = uScale.project(clamp(s.t0, uScale.minT, uScale.maxT), s.kind === "prologue" ? "prologue" : undefined);
+        const sx1 = uScale.project(clamp(s.t1, uScale.minT, uScale.maxT), s.kind === "prologue" ? "prologue" : undefined);
+        const item = { ...s, _idx: i, x0: Math.min(sx0, sx1), x1: Math.max(sx0, sx1, Math.min(sx0, sx1) + 8) };
+        spans.push(item);
+        spansByTrack.get(tr.id).push(item);
+      }
+      for (const tr of tracks) {
+        const spList = spansByTrack.get(tr.id) || [];
+        const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, uScale.breaks);
+        tr._spanZoneH = spH;
+        if (spH > 0) {
+          const usableBot = Math.max(tr.yTop + 26, tr.yBottom - spH);
+          const newSpine = round(tr.yTop + (usableBot - tr.yTop) * 0.52);
+          const dy = newSpine - tr._spineY;
+          tr._spineY = newSpine;
+          for (const ev of evByTrack.get(tr.id) || []) {
+            ev.at[1] = round(clamp(ev.at[1] + dy, tr.yTop + 12, usableBot - 12));
+            ev._labelEnv = [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, usableBot - 2)];
+          }
+        }
+        for (const s of spList) obstacles.push(s._box);
+      }
+
+      const rawTicks = ck.unrolledTicks || geo.axis?.ticks || [];
+      const ticks = buildDynamicTicks(rawTicks, uScale, events);
+      // Secondary calendar ticks from `ev.altCalendarDate` (e.g. Gregorian vs House calendar on Piranesi!)
+      const rawSec = [];
+      const seenSec = new Set();
+      for (const ev of [...events].sort((a, b) => a.at[0] - b.at[0])) {
+        const alt = ev.altCalendarDate || (useWorldT && ev.clockValue ? ev.clockValue : "");
+        if (!alt || seenSec.has(foldStr(alt))) continue;
+        seenSec.add(foldStr(alt));
+        rawSec.push({ x: ev.at[0], label: alt, major: false });
+      }
+      const secondaryTicks = declutterTicks(rawSec, uScale.breaks);
+      const axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: "Unrolled Chronology →", ticks, secondaryTicks };
+
+      const eventById = new Map(events.map((e) => [e.id, e]));
+      const links = (geo.links || [])
+        .map((l, idx) => {
+          const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+          if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+          return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+        })
+        .filter(Boolean);
+      const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+      for (const l of links) {
+        adjById.get(l.fromEv.id)?.links.push(l);
+        adjById.get(l.fromEv.id)?.out.push(l);
+        if (l.toEv.id !== l.fromEv.id) {
+          adjById.get(l.toEv.id)?.links.push(l);
+          adjById.get(l.toEv.id)?.in.push(l);
+        }
+        l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+        l.toEv._degree = (l.toEv._degree || 0) + 1;
+      }
+
+      const geom = {
+        archetype: "chronicle",
+        isV2: true,
+        railLeft: RAIL_LEFT,
+        railRight: RAIL_RIGHT,
+        plotLeft: PLOT_LEFT,
+        plotRight: PLOT_RIGHT,
+        cartouche: geo.cartouche || null,
+        calendar: geo.calendar || "",
+        axis,
+        secondaryAxes: [],
+        scaleBreaks: uScale.breaks,
+        eras,
+        tracks,
+        trackById,
+        spans,
+        events,
+        eventById,
+        links,
+        ribbons: [],
+        sessions: [],
+        synchronies: [],
+        correspondences: [],
+        channels: null,
+        clockMeta: null,
+        warpMeta: null,
+        storyCurve: [],
+        annotations: [],
+        diagramStops: new Set(events.map((e) => e.name)),
+        adjById,
+        roadGeoms: [],
+        laneGeoms: [],
+        lineGeoms: [],
+        peaks: [],
+        trees: [],
+      };
+      applySpotlightFlags(geom, geo, norm, filterInfo);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      return attachProjectorsAndStops(geom, geo, norm, { scale: uScale, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, actorLabels: filterInfo.actorLabels });
+    }
+
+    // ─── PROJECTION C: `clock-strip` Dynamic (Phase Window Zoom + Empty Prologue Auto-Collapse!) ───
+    const dynClockSpec = {
+      ...ck,
+      t0: win.winT0,
+      t1: win.winT1,
+      prologue: win.showPrologue ? ck.prologue : null,
+    };
+    const clockProj = createClockProjector(dynClockSpec, PLOT_LEFT, PLOT_RIGHT);
+    const phaseTop = 74, phaseBot = 98, axisY = 122, tracksTop = 148, tracksBot = 922;
+    const scaleBreaks = clockProj.hasPrologue ? [{ x: clockProj.breakX, x0: clockProj.proX1, x1: clockProj.mainX0, afterId: "prologue" }] : [];
+    const obstacles = [[0, 0, PLOT_LEFT - 2, 960], [0, 0, 1400, tracksTop - 2]];
+    const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+
+    const visPhases = win.isPrologueOnly
+      ? [{ label: ck.prologue?.label || "Prologue", t0: win.winT0, t1: win.winT1, x0: clockProj.mainX0, x1: clockProj.mainX1, tone: "dawn" }]
+      : (ck.phases || [])
+          .filter((ph) => ph.t1 > win.winT0 + 0.2 && ph.t0 < win.winT1 - 0.2)
+          .map((ph) => ({
+            ...ph,
+            x0: clockProj.project(Math.max(ph.t0, win.winT0), false),
+            x1: clockProj.project(Math.min(ph.t1, win.winT1), false),
+          }));
+    const visChimes = (ck.chimes || [])
+      .filter((ch) => !win.isPrologueOnly && ch.t >= win.winT0 - 0.2 && ch.t <= win.winT1 + 0.2)
+      .map((ch) => ({ ...ch, x: clockProj.project(ch.t, false) }));
+
+    const clockMeta = {
+      ...dynClockSpec,
+      proj: clockProj,
+      phaseTop,
+      phaseBot,
+      phases: visPhases,
+      chimes: visChimes,
+    };
+
+    const ticks = buildClockAdaptiveTicks(ck, clockProj, activeEvs, win.winT0, win.winT1, win.isZoomed);
+    const axis = {
+      y: axisY,
+      xLeft: clockProj.hasPrologue ? clockProj.mainX0 : PLOT_LEFT,
+      xRight: PLOT_RIGHT,
+      label: win.isZoomed ? `${win.label} →` : geo.axis?.label || "",
+      ticks,
+      secondaryTicks: [],
+    };
+
+    const rawTracks = norm.trackIds ? (geo.tracks || []).filter((t) => norm.trackIds.includes(t.id)) : (geo.tracks || []);
+    const { tracks, prunedTrackCount } = layoutDynamicTracks(rawTracks.length ? rawTracks : geo.tracks || [], activeEvs, [], [], tracksTop, tracksBot, PLOT_LEFT, PLOT_RIGHT, RAIL_LEFT, RAIL_RIGHT, { pruneEmpty: norm.fitAxes });
+    const trackById = new Map(tracks.map((t) => [t.id, t]));
+
+    // Spans clamped to [mainX0, mainX1] with _clippedLeft/_clippedRight
+    const spans = [];
+    const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+    for (let i = 0; i < (geo.spans || []).length; i++) {
+      const s = geo.spans[i];
+      const tr = trackById.get(s.track);
+      if (!tr) continue;
+      if (s.t1 < win.winT0 - 0.5 || s.t0 > win.winT1 + 0.5) continue;
+      const clippedL = s.t0 < win.winT0 - 0.5;
+      const clippedR = s.t1 > win.winT1 + 0.5;
+      const sx0 = clippedL ? clockProj.mainX0 : clockProj.project(s.t0, false);
+      const sx1 = clippedR ? clockProj.mainX1 : clockProj.project(s.t1, false);
+      const item = {
+        ...s,
+        _idx: i,
+        x0: round(Math.min(sx0, sx1)),
+        x1: round(Math.max(sx0, sx1, Math.min(sx0, sx1) + 8)),
+        _clippedLeft: clippedL,
+        _clippedRight: clippedR,
+      };
+      spans.push(item);
+      spansByTrack.get(tr.id).push(item);
+    }
+    for (const tr of tracks) {
+      const spList = spansByTrack.get(tr.id) || [];
+      const spH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, scaleBreaks);
+      tr._spanZoneH = spH;
+      const usableBot = Math.max(tr.yTop + 26, tr.yBottom - spH);
+      tr._spineY = round(tr.yTop + (usableBot - tr.yTop) * 0.52);
+      for (const s of spList) obstacles.push(s._box);
+    }
+
+    const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+    const events = activeEvs.map((ev, idx) => {
+      const tr = trackById.get(ev.track) || tracks[0] || null;
+      const isPro = !win.isPrologueOnly && (ev.prologue || ev.era === "prologue" || (clockProj.hasPrologue && ev.t < win.winT0));
+      const x = clockProj.project(ev.t ?? win.winT0, isPro);
+      const y = tr ? tr._spineY : 480;
+      const xRange = ev.tRange ? [clockProj.project(clamp(ev.tRange[0], win.winT0, win.winT1), isPro), clockProj.project(clamp(ev.tRange[1], win.winT0, win.winT1), isPro)] : null;
+      const item = {
+        ...ev,
+        _idx: idx,
+        at: [round(x), round(y)],
+        _xRange: xRange,
+        _trackObj: tr,
+        _labelEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - (tr._spanZoneH || 0) - 2)] : plotBounds,
+        _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+      };
+      if (tr) evByTrack.get(tr.id).push(item);
+      return item;
+    });
+    for (const tr of tracks) {
+      const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+      for (let i = 1; i < list.length; i++) {
+        if (Math.abs(list[i].at[0] - list[i - 1].at[0]) < 13 && Math.abs(list[i].at[1] - list[i - 1].at[1]) < 12) {
+          list[i].at[1] = round(clamp(tr._spineY + (list[i - 1].at[1] <= tr._spineY ? 14 : -14), tr.yTop + 14, tr.yBottom - (tr._spanZoneH || 0) - 14));
+        }
+      }
+    }
+
+    const synchronies = (geo.synchronies || [])
+      .filter((sy) => !win.isPrologueOnly && sy.t >= win.winT0 - 0.5 && sy.t <= win.winT1 + 0.5)
+      .map((sy, idx) => {
+        const x = clockProj.project(sy.t, false);
+        const trs = (sy.tracks || []).map((tid) => trackById.get(tid)).filter(Boolean);
+        return { ...sy, _idx: idx, x, y0: round(trs.length ? Math.min(...trs.map((t) => t._spineY)) : tracksTop + 10), y1: round(trs.length ? Math.max(...trs.map((t) => t._spineY)) : tracksBot - 10) };
+      });
+
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const links = (geo.links || [])
+      .map((l, idx) => {
+        const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+        if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+        return Object.assign({ ...l, _idx: idx, fromEv, toEv }, computeInlineLinkGeom(fromEv, toEv, l));
+      })
+      .filter(Boolean);
+    const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of links) {
+      adjById.get(l.fromEv.id)?.links.push(l);
+      adjById.get(l.fromEv.id)?.out.push(l);
+      if (l.toEv.id !== l.fromEv.id) {
+        adjById.get(l.toEv.id)?.links.push(l);
+        adjById.get(l.toEv.id)?.in.push(l);
+      }
+      l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+      l.toEv._degree = (l.toEv._degree || 0) + 1;
+    }
+
+    const geom = {
+      archetype: "clock",
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis,
+      secondaryAxes: [],
+      scaleBreaks,
+      eras: [],
+      tracks,
+      trackById,
+      spans,
+      events,
+      eventById,
+      links,
+      ribbons: [],
+      sessions: [],
+      synchronies,
+      correspondences: [],
+      channels: null,
+      clockMeta,
+      warpMeta: null,
+      storyCurve: [],
+      annotations: [],
+      diagramStops: new Set(events.map((e) => e.name)),
+      adjById,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    applySpotlightFlags(geom, geo, norm, filterInfo);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    return attachProjectorsAndStops(geom, geo, norm, { isDynamic: true, dynKey, isRefitted: win.isZoomed || norm.fitAxes, prunedTrackCount, domain: [win.winT0, win.winT1], actorLabels: filterInfo.actorLabels });
+  }
+
+  // ── Dynamic Sub-Engine 5: `chronicle`, `braid`, & `cycle` (`fitAxes`, `causal-loop`, `calendar-worlds`) ──
+  function prepareLinearOrCycleDynamic(geo, rawEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey) {
+    const archetype = geo.archetype || "chronicle";
+    const isCycle = archetype === "cycle";
+    const isCausalLoop = isCycle && norm.projection === "causal-loop";
+    const isBraid = archetype === "braid" && (geo.ribbons?.length || geo.sessions?.length);
+
+    const activeEvs = norm.fitAxes ? filterInfo.matched : rawEvents;
+    if (!activeEvs.length) {
+      return buildEmptyStateGeom(geo, norm, dynKey, "No events match the active filter.", RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT);
+    }
+
+    const shouldTighten = !isCausalLoop && (norm.fitAxes || !!norm.domain) && (activeEvs.length < rawEvents.length || !!norm.domain || norm.variantDate);
+    let activeScale = null;
+    let elidedEraCount = 0;
+    let domMin = -Infinity, domMax = Infinity;
+
+    if (!isCausalLoop && geo.scale?.segments?.length) {
+      if (shouldTighten) {
+        const items = activeEvs.map((e) => ({
+          t: e.t,
+          t0: e.tRange ? Math.min(e.t, e.tRange[0]) : e.t,
+          t1: e.tRange ? Math.max(e.t, e.tRange[1]) : e.t,
+          segId: e.segment,
+          narrativeRole: e.narrativeRole,
+        }));
+        const res = tightenScale(geo.scale, items, { start: PLOT_LEFT, end: PLOT_RIGHT, domain: norm.domain });
+        if (res) {
+          activeScale = res.scale;
+          elidedEraCount = res.elidedEraCount;
+          domMin = res.domMin;
+          domMax = res.domMax;
+        }
+      }
+      if (!activeScale) {
+        activeScale = createScale(geo.scale, PLOT_LEFT, PLOT_RIGHT, false);
+        domMin = activeScale.minT;
+        domMax = activeScale.maxT;
+      }
+    }
+
+    // Vertical layout geometry
+    let eraTop = 72, axisY = 132, tracksTop = 156, tracksBot = 922;
+    let channels = null;
+    const obstacles = [[0, 0, PLOT_LEFT - 2, 960]];
+    if (isCausalLoop) {
+      const topStart = 74, topEnd = 154;
+      axisY = 180;
+      tracksTop = 204;
+      tracksBot = 922;
+      channels = { top: [topStart, topEnd], bottom: null, topLabel: "BOOTSTRAP & FEEDBACK", period: geo.cycle?.period ?? null, closedLoop: !!geo.cycle?.closedLoop };
+      obstacles.push([0, topStart, 1400, tracksTop - 2]);
+    } else if (isCycle) {
+      const topH = geo.cycle?.topChannelHeight ?? 102;
+      const botH = geo.cycle?.bottomChannelHeight ?? 104;
+      const topStart = 74, topEnd = topStart + topH;
+      eraTop = topEnd + 4;
+      axisY = eraTop + 42;
+      tracksTop = axisY + 18;
+      tracksBot = 922 - botH - 8;
+      channels = { top: [topStart, topEnd], bottom: [tracksBot + 8, 922], period: geo.cycle?.period ?? null, closedLoop: !!geo.cycle?.closedLoop };
+      obstacles.push([0, topStart, 1400, tracksTop - 2]);
+      obstacles.push([0, tracksBot + 6, 1400, 960]);
+    } else {
+      obstacles.push([0, 0, 1400, tracksTop - 2]);
+    }
+    const plotBounds = [PLOT_LEFT + 4, tracksTop + 2, PLOT_RIGHT - 4, tracksBot - 2];
+    const scaleBreaks = activeScale ? activeScale.breaks : [];
+
+    // Filter sessions/ribbons if braid (and shift session times when variantDate swaps an event's t!)
+    const activeEvIdSet = new Set(activeEvs.map((e) => e.id));
+    const activeEvByIdPre = new Map(activeEvs.map((e) => [e.id, e]));
+    let filteredSessions = (geo.sessions || []).map((s) => {
+      if (norm.variantDate && s.eventId) {
+        const ev = activeEvByIdPre.get(s.eventId);
+        if (ev && ev._variantActive && ev.t !== undefined && ev.tAlt !== undefined && s.t0 !== undefined && s.t1 !== undefined) {
+          const half = Math.max(0.5, (s.t1 - s.t0) / 2);
+          return { ...s, t0: ev.t - half, t1: ev.t + half, segment: undefined };
+        }
+      }
+      return s;
+    });
+    let filteredRibbons = geo.ribbons || [];
+    if (isBraid && norm.fitAxes) {
+      filteredSessions = filteredSessions.filter((s) => (s.eventId ? activeEvIdSet.has(s.eventId) : (!norm.trackIds || norm.trackIds.includes(s.region))));
+      if (filterInfo.hasActorFilter && filterInfo.primaryRibbonIds?.size) {
+        const keepR = new Set([...filterInfo.primaryRibbonIds, ...(filterInfo.copresentRibbonIds || [])]);
+        filteredRibbons = (geo.ribbons || []).filter((r) => keepR.has(r.id));
+      } else {
+        const usedR = new Set();
+        for (const s of filteredSessions) for (const m of s.members || []) usedR.add(m);
+        filteredRibbons = (geo.ribbons || []).filter((r) => usedR.has(r.id));
+      }
+      const keepRSet = new Set(filteredRibbons.map((r) => r.id));
+      filteredSessions = filteredSessions.map((s) => ({ ...s, members: (s.members || []).filter((m) => keepRSet.has(m)) })).filter((s) => s.members.length > 0);
+    }
+
+    // Filter spans
+    const rawSpans = isCausalLoop
+      ? []
+      : (geo.spans || []).filter((s) => {
+          if (norm.trackIds && !norm.trackIds.includes(s.track)) return false;
+          if (norm.fitAxes) {
+            if (norm.activeBooks.length && s.books?.length && !s.books.some((b) => norm.activeBooks.includes(b))) return false;
+            if (norm.activeBooks.length && !s.books?.length && !norm.includeContext) return false;
+            if (s.t0 !== undefined && s.t1 !== undefined && (s.t1 < domMin - 0.5 || s.t0 > domMax + 0.5)) return false;
+            if (filterInfo.hasActorFilter) {
+              const fa = new Set(norm.actorList.map(foldStr));
+              const hitAct = s.actors?.some((a) => fa.has(foldStr(a)) || fa.has(slugStr(a)));
+              const hitEv = activeEvs.some((ev) => (ev.track || ev.region) === s.track && ev.t !== undefined && ev.t >= s.t0 - 2 && ev.t <= s.t1 + 2);
+              if (!hitAct && !hitEv) return false;
+            }
+          }
+          return true;
+        });
+
+    // Tracks (pruned & redistributed when fitAxes!)
+    const rawTracksAll = (isBraid && geo.regions?.length ? geo.regions : geo.tracks) || [];
+    const rawTracksScoped = norm.trackIds ? rawTracksAll.filter((t) => norm.trackIds.includes(t.id)) : rawTracksAll;
+    const { tracks, prunedTrackCount } = layoutDynamicTracks(
+      rawTracksScoped.length ? rawTracksScoped : rawTracksAll,
+      activeEvs,
+      rawSpans,
+      filteredSessions,
+      tracksTop,
+      tracksBot,
+      PLOT_LEFT,
+      PLOT_RIGHT,
+      RAIL_LEFT,
+      RAIL_RIGHT,
+      { pruneEmpty: norm.fitAxes, isBraid },
+    );
+    const trackById = new Map(tracks.map((t) => [t.id, t]));
+
+    // Spans projection + boundary clipping
+    const spans = [];
+    const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
+    for (let i = 0; i < rawSpans.length; i++) {
+      const s = rawSpans[i];
+      const tr = trackById.get(s.track);
+      if (!tr) continue;
+      const clippedL = shouldTighten && s.t0 !== undefined && s.t0 < domMin - 0.5;
+      const clippedR = shouldTighten && s.t1 !== undefined && s.t1 > domMax + 0.5;
+      const sx0 = clippedL ? PLOT_LEFT : s.t0 !== undefined && activeScale ? activeScale.project(s.t0, s.segment) : s.x0 ?? PLOT_LEFT + 10;
+      const sx1 = clippedR ? PLOT_RIGHT : s.t1 !== undefined && activeScale ? activeScale.project(s.t1, s.segment) : s.x1 ?? sx0 + 60;
+      const x0Early = !clippedL && s.t0Range && activeScale ? activeScale.project(s.t0Range[0], s.segment) : undefined;
+      const x1Late = !clippedR && s.t1Range && activeScale ? activeScale.project(s.t1Range[1], s.segment) : undefined;
+      const item = {
+        ...s,
+        _idx: i,
+        x0: round(Math.min(sx0, sx1)),
+        x1: round(Math.max(Math.min(sx0, sx1) + 8, Math.max(sx0, sx1))),
+        x0Early: x0Early !== undefined ? round(Math.min(x0Early, sx0)) : undefined,
+        x1Late: x1Late !== undefined ? round(Math.max(x1Late, sx1)) : undefined,
+        _clippedLeft: clippedL,
+        _clippedRight: clippedR,
+      };
+      spans.push(item);
+      spansByTrack.get(tr.id).push(item);
+    }
+    for (const tr of tracks) {
+      const spList = spansByTrack.get(tr.id) || [];
+      const reservedSpanH = packTrackSpans(spList, tr, PLOT_LEFT, PLOT_RIGHT, scaleBreaks);
+      tr._spanZoneH = reservedSpanH;
+      const usableBot = Math.max(tr.yTop + 26, tr.yBottom - reservedSpanH);
+      tr._spineY = round(tr.yTop + (usableBot - tr.yTop) * 0.52);
+      for (const s of spList) obstacles.push(s._box);
+    }
+
+    // Events projection
+    const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+    const events = activeEvs.map((ev, idx) => {
+      const tr = trackById.get(ev.track || ev.region) || tracks[0] || null;
+      const x = !isCausalLoop && ev.t !== undefined && activeScale ? activeScale.project(ev.t, ev.segment) : ev.at?.[0] ?? PLOT_LEFT + 40;
+      const y = tr ? tr._spineY : 480;
+      const xRange = !isCausalLoop && ev.tRange && activeScale ? [activeScale.project(ev.tRange[0], ev.segment), activeScale.project(ev.tRange[1], ev.segment)] : null;
+      const xAlt = !isCausalLoop && ev.tAlt !== undefined && activeScale ? activeScale.project(ev.tAlt, ev.segment) : null;
+      const segXEnv = (() => {
+        if (!scaleBreaks.length) return [PLOT_LEFT + 4, PLOT_RIGHT - 4];
+        let lo = PLOT_LEFT + 4, hi = PLOT_RIGHT - 4;
+        for (const br of scaleBreaks) {
+          if (br.x === undefined) continue;
+          if (br.x < x - 2) lo = Math.max(lo, br.x + 8);
+          else if (br.x > x + 2) hi = Math.min(hi, br.x - 8);
+        }
+        return hi - lo >= 70 ? [lo, hi] : [PLOT_LEFT + 4, PLOT_RIGHT - 4];
+      })();
+      const item = {
+        ...ev,
+        _idx: idx,
+        at: [round(x), round(y)],
+        _xRange: xRange,
+        _xAlt: xAlt,
+        _trackObj: tr,
+        _labelEnv: tr ? [segXEnv[0], Math.max(tracksTop + 2, tr.yTop + 2), segXEnv[1], Math.min(tracksBot - 2, tr.yBottom - (tr._spanZoneH || 0) - 2)] : plotBounds,
+        _trackEnv: tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds,
+      };
+      if (tr) evByTrack.get(tr.id).push(item);
+      return item;
+    });
+
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    let rawLinks = (geo.links || [])
+      .map((l, idx) => {
+        const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+        if (!fromEv || !toEv || !linkPassesFilter(l, norm.linkFilter)) return null;
+        return { ...l, _idx: idx, fromEv, toEv };
+      })
+      .filter(Boolean);
+
+    // Causal-Loop DAG ranking (overrides X coordinates + computes sccBrackets!)
+    let sccBrackets = [];
+    let eras = [];
+    let axis = null;
+    if (isCausalLoop) {
+      const dag = layoutCausalDAG(events, rawLinks, tracks, geo.cycle, PLOT_LEFT, PLOT_RIGHT);
+      sccBrackets = dag.sccBrackets;
+      const stepCount = Math.min(8, Math.max(2, Math.round(dag.maxRank) + 1));
+      const cTicks = [];
+      for (let i = 0; i < stepCount; i++) {
+        const u = stepCount > 1 ? i / (stepCount - 1) : 0;
+        const tx = round(PLOT_LEFT + 36 + u * (PLOT_RIGHT - PLOT_LEFT - 72));
+        cTicks.push({ x: tx, t: i, label: i === 0 ? "Origin" : `Step ${i + 1}`, major: i === 0 || i === stepCount - 1 });
+      }
+      axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: "Causal / Loop Depth →", ticks: declutterTicks(cTicks, []), secondaryTicks: [] };
+      // Refresh label envelopes after causal X assignment
+      for (const ev of events) {
+        const tr = ev._trackObj;
+        ev._labelEnv = tr ? [PLOT_LEFT + 4, Math.max(tracksTop + 2, tr.yTop + 2), PLOT_RIGHT - 4, Math.min(tracksBot - 2, tr.yBottom - 2)] : plotBounds;
+      }
+    } else {
+      eras = activeScale ? buildDynamicEras(geo.eras || [], activeScale, events, geo.scale?.segments || [], { eraTop, eraBot: tracksBot, isCycle }) : [];
+      const ticks = activeScale ? buildDynamicTicks(geo.axis?.ticks || [], activeScale, events) : [];
+      const secTicks = declutterTicks(
+        (geo.axis?.secondaryTicks || [])
+          .filter((tk) => tk.t === undefined || (tk.t >= domMin - 0.5 && tk.t <= domMax + 0.5))
+          .map((tk) => ({ ...tk, x: activeScale && tk.t !== undefined ? activeScale.project(tk.t, tk.segment) : tk.x })),
+        scaleBreaks,
+      );
+      axis = { y: axisY, xLeft: PLOT_LEFT, xRight: PLOT_RIGHT, label: geo.axis?.label || "", ticks, secondaryTicks: secTicks };
+    }
+
+    // Separate simultaneous events on same track
+    for (const tr of tracks) {
+      const list = (evByTrack.get(tr.id) || []).sort((a, b) => a.at[0] - b.at[0]);
+      for (let i = 1; i < list.length; i++) {
+        if (Math.abs(list[i].at[0] - list[i - 1].at[0]) < 13 && Math.abs(list[i].at[1] - list[i - 1].at[1]) < 12) {
+          list[i].at[1] = round(clamp(tr._spineY + (list[i - 1].at[1] <= tr._spineY ? 14 : -14), tr.yTop + 14, tr.yBottom - (tr._spanZoneH || 0) - 14));
+        }
+      }
+    }
+
+    // Braid ribbons & sessions
+    let ribbons = [];
+    let sessions = [];
+    if (isBraid) {
+      const res = layoutBraid(geo, activeScale, tracks, events, PLOT_LEFT, PLOT_RIGHT, tracksTop, tracksBot, {
+        ribbons: filteredRibbons,
+        sessions: filteredSessions,
+        domMin,
+        domMax,
+        isRefitted: shouldTighten,
+      });
+      ribbons = res.ribbons;
+      sessions = res.sessions;
+      for (const rb of ribbons) {
+        const sx0 = rb.startTag.align === "end" ? rb.startTag.x - rb.startTag.w - 2 : rb.startTag.x - 2;
+        obstacles.push([sx0, rb.startTag.y - 9, sx0 + rb.startTag.w + 4, rb.startTag.y + 3]);
+        const ex0 = rb.endTag.align === "end" ? rb.endTag.x - rb.endTag.w - 2 : rb.endTag.x - 2;
+        obstacles.push([ex0, rb.endTag.y - 9, ex0 + rb.endTag.w + 4, rb.endTag.y + 3]);
+      }
+    }
+
+    // Links routing (in `causal-loop`, ONLY `_feedback === true` climbs into top highway!)
+    let links;
+    if (isCausalLoop && channels) {
+      const fb = rawLinks.filter((l) => l._feedback).map((l) => Object.assign(l, { channel: "top" }));
+      const fwd = rawLinks.filter((l) => !l._feedback);
+      if (fb.length) routeCycleHighways(fb, channels.top, [922, 922]);
+      for (const l of fwd) Object.assign(l, computeInlineLinkGeom(l.fromEv, l.toEv, l));
+      links = [...fb, ...fwd];
+    } else if (isCycle && channels) {
+      const { inlineLinks } = routeCycleHighways(rawLinks, channels.top, channels.bottom);
+      for (const l of inlineLinks) Object.assign(l, computeInlineLinkGeom(l.fromEv, l.toEv, l));
+      links = rawLinks;
+    } else {
+      links = rawLinks.map((l) => Object.assign(l, computeInlineLinkGeom(l.fromEv, l.toEv, l)));
+    }
+
+    const adjById = new Map(events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of links) {
+      adjById.get(l.fromEv.id)?.links.push(l);
+      adjById.get(l.fromEv.id)?.out.push(l);
+      if (l.toEv.id !== l.fromEv.id) {
+        adjById.get(l.toEv.id)?.links.push(l);
+        adjById.get(l.toEv.id)?.in.push(l);
+      }
+      l.fromEv._degree = (l.fromEv._degree || 0) + 1;
+      l.toEv._degree = (l.toEv._degree || 0) + 1;
+    }
+
+    // Cycle Cross-World Portal Stubs (when a world/track or era was isolated away!)
+    const portalStubs = [];
+    if (isCycle && norm.fitAxes && (norm.trackIds?.length || norm.activeEras?.length || norm.loopId)) {
+      const origEvById = new Map(rawEvents.map((e) => [e.id, e]));
+      const origTrById = new Map((geo.tracks || []).map((t) => [t.id, t]));
+      const stubCountByEv = new Map();
+      for (const l of geo.links || []) {
+        if (!linkPassesFilter(l, norm.linkFilter)) continue;
+        const hasFrom = eventById.has(l.from), hasTo = eventById.has(l.to);
+        if (hasFrom === hasTo) continue;
+        const visEv = hasFrom ? eventById.get(l.from) : eventById.get(l.to);
+        const hiddenEv = origEvById.get(hasFrom ? l.to : l.from);
+        if (!visEv || !hiddenEv) continue;
+        const cnt = stubCountByEv.get(visEv.id) || 0;
+        if (cnt >= 2) continue;
+        stubCountByEv.set(visEv.id, cnt + 1);
+        const hiddenTr = origTrById.get(hiddenEv.track);
+        const destLbl = shortAxisTitle(hiddenTr?.label || hiddenEv.date || hiddenEv.name, "Other World");
+        const dir = hasFrom ? "out" : "in";
+        const label = dir === "out" ? `⑂ → ${destLbl}` : `⑂ ← ${destLbl}`;
+        const pw = round(measureText(label, 7.2, { bold: true }) + 10);
+        const sx = round(clamp(visEv.at[0] + (dir === "out" ? 18 : -18 - pw), PLOT_LEFT + 4, PLOT_RIGHT - pw - 4));
+        const sy = round(clamp(visEv.at[1] + (cnt === 0 ? -18 : 16), tracksTop + 8, tracksBot - 16));
+        portalStubs.push({ event: visEv, dir, otherEv: hiddenEv, kind: l.kind, label, x: sx, y: sy, w: pw, h: 14 });
+        obstacles.push([sx - 2, sy - 2, sx + pw + 2, sy + 16]);
+      }
+    }
+
+    // Cycle Periodic Harmonic Grid (e.g. Dark 33-year harmonic overlay!)
+    const harmonicArcs = [];
+    if (isCycle && !isCausalLoop && norm.showHarmonicGrid && geo.cycle?.period && activeScale) {
+      const period = geo.cycle.period;
+      // Place subtle vertical harmonic dividers at center of each kept era segment + period label
+      for (let i = 0; i < eras.length; i++) {
+        const e = eras[i];
+        const mx = round((e.xLeft + e.xRight) / 2);
+        harmonicArcs.push({ x: mx, y0: tracksTop, y1: tracksBot, period, label: `${period} yr` });
+      }
+    }
+
+    const geom = {
+      archetype,
+      isV2: true,
+      railLeft: RAIL_LEFT,
+      railRight: RAIL_RIGHT,
+      plotLeft: PLOT_LEFT,
+      plotRight: PLOT_RIGHT,
+      cartouche: geo.cartouche || null,
+      calendar: geo.calendar || "",
+      axis,
+      secondaryAxes: [],
+      scaleBreaks,
+      eras,
+      tracks,
+      trackById,
+      spans,
+      events,
+      eventById,
+      links,
+      ribbons,
+      sessions,
+      synchronies: [],
+      correspondences: [],
+      channels,
+      clockMeta: null,
+      warpMeta: null,
+      storyCurve: [],
+      annotations: [],
+      portalStubs,
+      harmonicArcs,
+      sccBrackets,
+      diagramStops: new Set(events.map((e) => e.name)),
+      adjById,
+      roadGeoms: [],
+      laneGeoms: [],
+      lineGeoms: [],
+      peaks: [],
+      trees: [],
+    };
+    applySpotlightFlags(geom, geo, norm, filterInfo);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    return attachProjectorsAndStops(geom, geo, norm, {
+      scale: activeScale,
+      isDynamic: true,
+      dynKey,
+      isRefitted: shouldTighten || isCausalLoop,
+      prunedTrackCount,
+      elidedEraCount,
+      domain: activeScale ? [activeScale.minT, activeScale.maxT] : null,
+      actorLabels: filterInfo.actorLabels,
+    });
+  }
+
+  // ── Master `prepare(geo, dynamicView, context)` Entry Point (All 5 Archetypes + 100% Default Parity) ──
+  function prepare(geo, dynamicView = null, context = null) {
     const archetype = geo.archetype || "chronicle";
     const isV2 = Boolean(geo.scale || geo.clock || geo.warp || geo.archetype);
     const RAIL_LEFT = 24;
     const RAIL_RIGHT = 152;
     const PLOT_LEFT = isV2 ? 160 : 24;
     const PLOT_RIGHT = isV2 ? 1368 : 1376;
+
+    // Fast dynamic dispatch ONLY when dynamicView diverges from canonical resting default!
+    const dynKey = dynamicView ? dynamicViewKey(geo, dynamicView) : "";
+    if (dynKey !== "") {
+      const norm = normalizeDynamicView(geo, dynamicView, context);
+      // Optional variantDate (`tAlt`) swap for disputed chronology!
+      const sourceEvents = (geo.events || []).map((ev, i) => {
+        if (norm.variantDate && ev.tAlt !== undefined) {
+          return { ...ev, _origIdx: i, t: ev.tAlt, tAlt: ev.t, segment: undefined, _variantActive: true };
+        }
+        return { ...ev, _origIdx: i };
+      });
+      const filterInfo = computeMatchedEvents(geo, sourceEvents, norm, context);
+      const ak = archetypeKey(geo);
+      if (ak === "warp:narrative") {
+        return prepareWarpNarrativeDynamic(geo, sourceEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey);
+      }
+      if (norm.projection === "reading") {
+        return prepareUniversalReading(geo, sourceEvents, norm, filterInfo, context, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey);
+      }
+      if (ak === "warp:dilation") {
+        return prepareWarpDilationDynamic(geo, sourceEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey);
+      }
+      if (ak === "clock" && geo.clock) {
+        return prepareClockDynamic(geo, sourceEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey);
+      }
+      return prepareLinearOrCycleDynamic(geo, sourceEvents, norm, filterInfo, RAIL_LEFT, RAIL_RIGHT, PLOT_LEFT, PLOT_RIGHT, dynKey);
+    }
 
     const obstacles = [];
     // Left rail is strictly off-limits to event labels in v2
@@ -2075,7 +7451,8 @@ const AtlasTimelineLayout = ((base) => {
         let nearSession = false;
         for (let si = 0; si < sessionCenters.length; si++) {
           const sc = sessionCenters[si];
-          if (Math.hypot(mx - sc[0], my - sc[1]) < 13) {
+          const ddx = mx - sc[0], ddy = my - sc[1];
+          if (ddx * ddx + ddy * ddy < 169) {
             nearSession = true;
             break;
           }
@@ -2135,7 +7512,7 @@ const AtlasTimelineLayout = ((base) => {
     const linkSegments = links.map((l) => l.pts).filter((p) => p && p.length >= 2);
     placeEventLabels(events, obstacles, plotBounds, linkSegments, softGrid);
 
-    return {
+    const geom = {
       archetype,
       isV2,
       railLeft: RAIL_LEFT,
@@ -2171,10 +7548,23 @@ const AtlasTimelineLayout = ((base) => {
       peaks: [],
       trees: [],
     };
+    return attachProjectorsAndStops(geom, geo, null, {
+      scale: scale || warpMeta?.xScale || warpMeta?.scaleB || null,
+      isDynamic: false,
+      dynKey: "",
+      isRefitted: false,
+    });
   }
 
   return {
     prepare,
+    normalizeDynamicView,
+    dynamicViewKey,
+    describeControls,
+    samplePlayhead,
+    buildDilationMap,
+    detectCausalLoops,
+    tightenScale,
     measureText,
     wrapBalanced,
     wrapMultiLine,

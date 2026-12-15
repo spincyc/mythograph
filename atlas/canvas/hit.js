@@ -38,7 +38,11 @@
               : data.geography?.chart || "land";
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
-    const geom = map.prepareWorld(data, chart, { maxLod: targetLod });
+    const dynView = opts?.dynamicView || null;
+    const prepOpts = dynView
+      ? { maxLod: targetLod, dynamicView: dynView, ...(opts.dynamicKey ? { dynamicKey: opts.dynamicKey } : {}) }
+      : { maxLod: targetLod };
+    const geom = map.prepareWorld(data, chart, prepOpts);
     const w = opts.width || 2800;
     const h = opts.height || 1920;
     const box = opts.box || world;
@@ -102,6 +106,111 @@
     ctx.restore();
   }
 
+  // Tier-2 60fps live dynamic overlay dispatcher (timeline playhead/dial/crosshair, diagram dial/needle,
+  // and optional live genealogy era/cone reticle). Safe when sub-painters are not loaded yet.
+  function drawDynamicOverlay(ctxOrCanvas, data, styleKey, dynamicView, unit = 1, opts = {}) {
+    const isCanvas = !!(ctxOrCanvas && typeof ctxOrCanvas.getContext === "function");
+    const ctx = isCanvas ? ctxOrCanvas.getContext("2d") : ctxOrCanvas;
+    if (!ctx || !dynamicView) return;
+    const c =
+      typeof styleKey === "string"
+        ? data?.styles?.[styleKey]
+        : styleKey && typeof styleKey === "object"
+          ? styleKey
+          : data?.styles
+            ? Object.values(data.styles)[0]
+            : null;
+    if (!c) return;
+    const chart =
+      opts?.geom?._chart ||
+      (c.diagram
+        ? "diagram"
+        : c.genealogy
+          ? "genealogy"
+          : c.timeline
+            ? "timeline"
+            : c.elevation
+              ? "elevation"
+              : c.star
+                ? "stars"
+                : data?.geography?.chart || "land");
+    const geom =
+      opts?.geom ||
+      (data && map ? map.prepareWorld(data, undefined, { maxLod: 0, dynamicView }) : null);
+    if (!geom) return;
+
+    if (chart === "timeline") {
+      const playhead = opts?.playhead !== undefined ? opts.playhead : dynamicView.playhead ?? null;
+      if (playhead != null && typeof AC.drawTimelinePlayhead === "function") {
+        AC.drawTimelinePlayhead(ctx, c, geom, playhead, unit, opts);
+      }
+      return;
+    }
+
+    if (chart === "diagram") {
+      const playhead =
+        opts?.playhead !== undefined
+          ? opts.playhead
+          : dynamicView.playhead ?? (dynamicView.dialAngle != null ? { angle: dynamicView.dialAngle } : null);
+      if (typeof AC.drawDiagramDynamicOverlay === "function" && (playhead != null || opts?.forceOverlay)) {
+        let scene = opts?.scene || null;
+        if (!scene && data?.geography && AC.diagramMod && typeof AC.diagramMod.buildScene === "function") {
+          scene = AC.diagramMod.buildScene(c, data.geography, geom, data, { ...opts, dynamicView });
+        }
+        AC.drawDiagramDynamicOverlay(ctx, c, geom, scene, playhead, unit, opts);
+      }
+      return;
+    }
+
+    if (chart === "genealogy") {
+      if (typeof AC.drawGenealogyDynamicOverlay === "function") {
+        AC.drawGenealogyDynamicOverlay(ctx, c, geom, dynamicView, unit, opts);
+        return;
+      }
+      const halo = c.dark ? c.paper : "#ffffff";
+      const accent = c.ink ? c.pen : c.trim || "#e09c2b";
+      if (dynamicView.mode === "era" && geom.eraRail && Array.isArray(geom.eraRail.stops)) {
+        const idx = opts?.previewEraIndex ?? dynamicView.eraIndex;
+        const stop = geom.eraRail.stops.find((s) => s.index === idx) || geom.eraRail.stops[idx];
+        if (stop && Number.isFinite(stop.x)) {
+          const sy = Number.isFinite(stop.y) ? stop.y : geom.eraRail.trackY;
+          if (Number.isFinite(sy)) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(stop.x, sy, 8.5 * unit, 0, Math.PI * 2);
+            ctx.strokeStyle = halo;
+            ctx.lineWidth = 3.2 * unit;
+            ctx.globalAlpha = 0.85;
+            ctx.stroke();
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 1.8 * unit;
+            ctx.globalAlpha = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      } else if (dynamicView.mode === "cone" && dynamicView.focusId && geom.nodeById) {
+        const focusNode = typeof geom.nodeById.get === "function" ? geom.nodeById.get(dynamicView.focusId) : geom.nodeById[dynamicView.focusId];
+        const r = focusNode?._rect;
+        if (r && Number.isFinite(r.x) && Number.isFinite(r.y) && Number.isFinite(r.w) && Number.isFinite(r.h)) {
+          ctx.save();
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") ctx.roundRect(r.x - 3.5, r.y - 3.5, r.w + 7, r.h + 7, 7);
+          else ctx.rect(r.x - 3.5, r.y - 3.5, r.w + 7, r.h + 7);
+          ctx.strokeStyle = halo;
+          ctx.lineWidth = 3.6 * unit;
+          ctx.globalAlpha = 0.82;
+          ctx.stroke();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2.0 * unit;
+          ctx.globalAlpha = 0.96;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+  }
+
   // Ultra-fast (<0.3ms) decoupled hover-only canvas renderer (zero overlayCanvas redraws on mousemove!).
   // Accepts either a <canvas> element or an already-configured CanvasRenderingContext2D.
   function renderHoverLayer(target, c, hit, hoveredRouteIdx, journeyLayout, tx, opts = {}) {
@@ -113,7 +222,15 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, target.width, target.height);
     }
-    if (!hit && !(hoveredRouteIdx >= 0 && journeyLayout)) {
+    const dynOv = opts.dynamicOverlay || null;
+    const dynView = opts.dynamicView || dynOv?.dynamicView || null;
+    const playhead = opts.playhead !== undefined ? opts.playhead : dynOv?.playhead ?? dynView?.playhead ?? null;
+    const hasDynOverlay = Boolean(
+      dynOv ||
+        (playhead != null && (opts.data || opts.geom || hit?.geom)) ||
+        (dynView && (dynView.dialAngle != null || opts.forceDynamicOverlay) && (opts.data || opts.geom || hit?.geom)),
+    );
+    if (!hit && !(hoveredRouteIdx >= 0 && journeyLayout) && !hasDynOverlay) {
       ctx.restore();
       return;
     }
@@ -134,6 +251,24 @@
     const isSurvey = !!opts.isSurvey;
     const showBadges = opts.showBadges !== false;
     const hasRoundRect = typeof ctx.roundRect === "function";
+
+    if (hasDynOverlay) {
+      const ovData = opts.data || dynOv?.data || null;
+      const ovDynView = dynView || (playhead != null ? { playhead } : null);
+      const ovGeom =
+        opts.geom ||
+        dynOv?.geom ||
+        hit?.geom ||
+        (ovData && map ? map.prepareWorld(ovData, undefined, ovDynView ? { maxLod: 0, dynamicView: ovDynView } : { maxLod: 0 }) : null);
+      if (ovGeom && ovDynView) {
+        drawDynamicOverlay(ctx, ovData, c, ovDynView, unit, {
+          ...opts,
+          geom: ovGeom,
+          scene: opts.scene || dynOv?.scene || null,
+          playhead,
+        });
+      }
+    }
 
     // Match hoveredRouteIdx against leg.route._origIdx ?? leg.routeIdx (fixes muted-route legend hover mismatch!)
     if (hoveredRouteIdx >= 0 && journeyLayout) {
@@ -159,6 +294,58 @@
 
     if ((hit?.kind === "gnode" || hit?.kind === "gedge" || hit?.kind === "gunion") && drawGenealogyHover) {
       drawGenealogyHover(ctx, c, hit, unit, opts);
+    } else if (hit?.kind === "gportal" && hit.portal) {
+      const p = hit.portal;
+      if (Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.w) && Number.isFinite(p.h)) {
+        ctx.save();
+        ctx.beginPath();
+        const pad = 2 * unit;
+        if (hasRoundRect) ctx.roundRect(p.x - pad, p.y - pad, p.w + pad * 2, p.h + pad * 2, 5);
+        else ctx.rect(p.x - pad, p.y - pad, p.w + pad * 2, p.h + pad * 2);
+        ctx.strokeStyle = haloColor;
+        ctx.lineWidth = 3.8 * unit;
+        ctx.globalAlpha = 0.86;
+        ctx.stroke();
+        ctx.strokeStyle = c.ink ? c.pen : p.color || c.trim || "#e09c2b";
+        ctx.lineWidth = 2.0 * unit;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (hit?.kind === "gerastop" && hit.stop) {
+      const st = hit.stop;
+      const sx = st.x;
+      const sy = Number.isFinite(st.y) ? st.y : hit.geom?.eraRail?.trackY;
+      if (Number.isFinite(sx) && Number.isFinite(sy)) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sx, sy, 8.5 * unit, 0, Math.PI * 2);
+        ctx.strokeStyle = haloColor;
+        ctx.lineWidth = 3.4 * unit;
+        ctx.globalAlpha = 0.88;
+        ctx.stroke();
+        ctx.strokeStyle = c.ink ? c.pen : c.trim || "#e09c2b";
+        ctx.lineWidth = 2.0 * unit;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (hit?.kind === "gbandhdr" && hit.rect) {
+      const r = hit.rect;
+      if (Number.isFinite(r.x) && Number.isFinite(r.y) && Number.isFinite(r.w) && Number.isFinite(r.h)) {
+        ctx.save();
+        ctx.beginPath();
+        if (hasRoundRect) ctx.roundRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1, 5);
+        else ctx.rect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+        ctx.fillStyle = c.ink ? c.pen : hit.band?.tint || c.trim || "#e09c2b";
+        ctx.globalAlpha = 0.12;
+        ctx.fill();
+        ctx.strokeStyle = c.ink ? c.pen : hit.band?.tint || c.trim || "#e09c2b";
+        ctx.lineWidth = 1.5 * unit;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke();
+        ctx.restore();
+      }
     } else if ((hit?.kind === "tevent" || hit?.kind === "tlink" || hit?.kind === "tspan" || hit?.kind === "tribbon") && drawTimelineHover) {
       drawTimelineHover(ctx, c, hit, unit, opts);
     } else if (hit?.kind === "ditem" && drawDiagramHover) {
@@ -268,19 +455,36 @@
   }
 
   // Zero-allocation AABB + scalar distance hit tester.
-  // Supports canonical (wx, wy, scale, labelLayout, journeyLayout, opts) AND (wx, wy, data, jLayout, labelLayout, scale, opts).
-  function hitTest(wx, wy, arg3, arg4, arg5, arg6 = true, arg7 = true) {
-    let scale, labelLayout, journeyLayout, opts;
-    if (typeof arg3 === "object" && arg3 !== null && typeof arg6 === "number") {
+  // Supports:
+  //   1) Contract: hitTest(data, u, v, zoom, opts)
+  //   2) Reader:   hitTest(wx, wy, scale, labelLayout, journeyLayout, opts)
+  //   3) Legacy:   hitTest(wx, wy, data, jLayout, labelLayout, scale, opts)
+  function hitTest(arg1, arg2, arg3, arg4, arg5, arg6 = true, arg7 = true) {
+    let wx, wy, scale, labelLayout, journeyLayout, opts, worldData = null;
+    if (typeof arg1 === "object" && arg1 !== null) {
+      worldData = arg1;
+      wx = arg2;
+      wy = arg3;
+      scale = typeof arg4 === "number" && arg4 > 0 ? arg4 : 1;
+      opts = arg5;
+      labelLayout = typeof opts === "object" && opts ? opts.labelLayout || null : null;
+      journeyLayout = typeof opts === "object" && opts ? opts.journeyLayout || null : null;
+    } else if (typeof arg3 === "object" && arg3 !== null && typeof arg6 === "number") {
+      wx = arg1;
+      wy = arg2;
+      worldData = arg3;
       journeyLayout = arg4;
       labelLayout = arg5;
       scale = arg6 || 1;
       opts = arg7;
     } else {
+      wx = arg1;
+      wy = arg2;
       scale = typeof arg3 === "number" && arg3 > 0 ? arg3 : 1;
       labelLayout = arg4;
       journeyLayout = arg5;
       opts = arg6;
+      worldData = typeof opts === "object" && opts ? opts.data || null : null;
     }
 
     const showRoutes = typeof opts === "object" && opts ? opts.routes !== false : true;
@@ -336,20 +540,111 @@
       }
     }
 
-    // 2.5 Interactive Genealogy (nodes, unions, edges) & Timeline (events, links, spans, ribbons)
-    const diagramGeom = typeof opts === "object" && opts ? opts.geom : null;
+    // 2.5 Interactive Genealogy (era stops, portals, nodes, unions, edges, band headers),
+    // Timeline (events, links, spans, ribbons) & Analytical Diagrams (hits)
+    let diagramGeom = typeof opts === "object" && opts ? opts.geom || null : null;
+    if (!diagramGeom && worldData && map) {
+      const ch = worldData.geography?.chart || "land";
+      if (ch === "genealogy" || ch === "timeline" || ch === "diagram") {
+        const dynView = typeof opts === "object" && opts ? opts.dynamicView || null : null;
+        diagramGeom = map.prepareWorld(
+          worldData,
+          undefined,
+          dynView ? { maxLod: 0, dynamicView: dynView } : { maxLod: 0 },
+        );
+        if (
+          ch === "diagram" &&
+          (!diagramGeom.hits || !diagramGeom.hits.length) &&
+          AC.diagramMod &&
+          typeof AC.diagramMod.buildScene === "function"
+        ) {
+          const optStyle = typeof opts === "object" && opts ? opts.style : null;
+          const styleObj =
+            (typeof optStyle === "string" ? worldData.styles?.[optStyle] : optStyle) ||
+            (worldData.styles ? Object.values(worldData.styles)[0] : null);
+          if (styleObj) {
+            AC.diagramMod.buildScene(styleObj, worldData.geography, diagramGeom, worldData, {
+              ...(typeof opts === "object" && opts ? opts : {}),
+              dynamicView: dynView,
+            });
+          }
+        }
+      }
+    }
     if (diagramGeom && showSettlements) {
       const zoomRatio = typeof opts === "object" && opts && opts.zoomRatio ? opts.zoomRatio : 1;
       const showNetworks = typeof opts === "object" && opts ? opts.networks !== false : true;
       const showOverlays = typeof opts === "object" && opts ? opts.genealogyOverlays !== false : true;
-      if (diagramGeom._chart === "genealogy" && diagramGeom.nodes) {
-        const pad = Math.max(3 / scale, 2);
-        for (let i = diagramGeom.nodes.length - 1; i >= 0; i--) {
-          const n = diagramGeom.nodes[i];
-          if ((n.minZoom ?? 1) > zoomRatio) continue;
-          const r = n._rect;
-          if (wx >= r.x - pad && wx <= r.x + r.w + pad && wy >= r.y - pad && wy <= r.y + r.h + pad) {
-            return { kind: "gnode", node: n, geom: diagramGeom };
+      if (diagramGeom._chart === "genealogy") {
+        // 2.5a Era Axis Rail stops ("era" mode)
+        const eraRail = diagramGeom.eraRail;
+        if (eraRail && Array.isArray(eraRail.stops) && eraRail.stops.length) {
+          const stopTol = Math.max(12 / scale, 10);
+          const stopTolSq = stopTol * stopTol;
+          for (let i = eraRail.stops.length - 1; i >= 0; i--) {
+            const st = eraRail.stops[i];
+            if (!st || !Number.isFinite(st.x)) continue;
+            const sy = Number.isFinite(st.y) ? st.y : eraRail.trackY;
+            if (!Number.isFinite(sy)) continue;
+            const dx = wx - st.x, dy = wy - sy;
+            if (dx * dx + dy * dy <= stopTolSq) {
+              const idx = st.index ?? i;
+              return { kind: "gerastop", stop: st, index: idx, eraIndex: idx, geom: diagramGeom };
+            }
+          }
+          if (
+            Number.isFinite(eraRail.x) &&
+            Number.isFinite(eraRail.y) &&
+            Number.isFinite(eraRail.w) &&
+            Number.isFinite(eraRail.h) &&
+            wx >= eraRail.x - 6 &&
+            wx <= eraRail.x + eraRail.w + 6 &&
+            wy >= eraRail.y - 4 &&
+            wy <= eraRail.y + eraRail.h + 4
+          ) {
+            let bestStop = null;
+            let bestIdx = -1;
+            let bestDx = Infinity;
+            for (let i = 0; i < eraRail.stops.length; i++) {
+              const st = eraRail.stops[i];
+              if (!st || !Number.isFinite(st.x)) continue;
+              const d = Math.abs(wx - st.x);
+              if (d < bestDx) {
+                bestDx = d;
+                bestStop = st;
+                bestIdx = st.index ?? i;
+              }
+            }
+            const pitch = eraRail.stops.length > 1 ? eraRail.w / (eraRail.stops.length - 1) : 40;
+            if (bestStop && bestDx <= Math.max(20, pitch * 0.45)) {
+              return { kind: "gerastop", stop: bestStop, index: bestIdx, eraIndex: bestIdx, geom: diagramGeom };
+            }
+          }
+        }
+        // 2.5b External Portal Pills ("panel" mode)
+        if (Array.isArray(diagramGeom.portals) && diagramGeom.portals.length) {
+          const pPad = Math.max(3 / scale, 2);
+          for (let i = diagramGeom.portals.length - 1; i >= 0; i--) {
+            const p = diagramGeom.portals[i];
+            if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.w) || !Number.isFinite(p.h)) {
+              continue;
+            }
+            if (wx >= p.x - pPad && wx <= p.x + p.w + pPad && wy >= p.y - pPad && wy <= p.y + p.h + pPad) {
+              return { kind: "gportal", portal: p, geom: diagramGeom };
+            }
+          }
+        }
+        // 2.5c Genealogy Cards
+        if (diagramGeom.nodes) {
+          const pad = Math.max(3 / scale, 2);
+          for (let i = diagramGeom.nodes.length - 1; i >= 0; i--) {
+            const n = diagramGeom.nodes[i];
+            if (n._hidden) continue;
+            if ((n.minZoom ?? 1) > zoomRatio) continue;
+            const r = n._rect;
+            if (r && wx >= r.x - pad && wx <= r.x + r.w + pad && wy >= r.y - pad && wy <= r.y + r.h + pad) {
+              return { kind: "gnode", node: n, geom: diagramGeom };
+            }
           }
         }
         if (showNetworks && diagramGeom.unions) {
@@ -357,17 +652,20 @@
           const uTolSq = uTol * uTol;
           for (let i = diagramGeom.unions.length - 1; i >= 0; i--) {
             const u = diagramGeom.unions[i];
+            if (u._hidden || !u.at) continue;
             const dx = wx - u.at[0], dy = wy - u.at[1];
             if (dx * dx + dy * dy <= uTolSq) return { kind: "gunion", union: u, geom: diagramGeom };
           }
         }
         if (showNetworks && diagramGeom.edges) {
+          const forceOnto = diagramGeom._dynamic?.edgeLens === "ontological";
           const mTol = Math.max(9 / scale, 7.5);
           const mTolSq = mTol * mTol;
           for (let i = diagramGeom.edges.length - 1; i >= 0; i--) {
             const e = diagramGeom.edges[i];
+            if (e._hidden) continue;
             if ((e.minZoom ?? 1) > zoomRatio) continue;
-            if (e._overlay && !showOverlays) continue;
+            if (e._overlay && !showOverlays && !forceOnto) continue;
             if (e.mid) {
               const dx = wx - e.mid[0], dy = wy - e.mid[1];
               if (dx * dx + dy * dy <= mTolSq) return { kind: "gedge", edge: e, geom: diagramGeom };
@@ -377,8 +675,9 @@
           const eTolSq = eTol * eTol;
           for (let i = diagramGeom.edges.length - 1; i >= 0; i--) {
             const e = diagramGeom.edges[i];
+            if (e._hidden) continue;
             if ((e.minZoom ?? 1) > zoomRatio) continue;
-            if (e._overlay && !showOverlays) continue;
+            if (e._overlay && !showOverlays && !forceOnto) continue;
             const pts = e.pts;
             if (!pts || pts.length < 2) continue;
             for (let j = 1; j < pts.length; j++) {
@@ -388,11 +687,38 @@
             }
           }
         }
+        // 2.5d Band Header Bars ("atlas" mode -> click to zoom into "panel" mode)
+        const isAtlasMode = !diagramGeom._dynamic || !diagramGeom._dynamic.mode || diagramGeom._dynamic.mode === "atlas";
+        if (isAtlasMode && Array.isArray(diagramGeom.bands) && diagramGeom.bands.length) {
+          const hdrH = 24;
+          for (let i = diagramGeom.bands.length - 1; i >= 0; i--) {
+            const b = diagramGeom.bands[i];
+            if (!b || !b.id) continue;
+            const left = b.left ?? b.x;
+            const top = b.top ?? b.y;
+            const right = b.right ?? (left !== undefined && b.w !== undefined ? left + b.w : undefined);
+            const bottom = b.bottom ?? (top !== undefined && b.h !== undefined ? top + b.h : undefined);
+            if (!Number.isFinite(left) || !Number.isFinite(right) || !Number.isFinite(top) || !Number.isFinite(bottom)) {
+              continue;
+            }
+            const h = Math.min(hdrH, Math.max(12, bottom - top));
+            if (wx >= left && wx <= right && wy >= top && wy <= top + h) {
+              return {
+                kind: "gbandhdr",
+                band: b,
+                panelId: b.id,
+                rect: { x: left, y: top, w: right - left, h },
+                geom: diagramGeom,
+              };
+            }
+          }
+        }
       } else if (diagramGeom._chart === "timeline" && diagramGeom.events) {
         const tol = Math.max(9 / scale, 6);
         const tolSq = tol * tol;
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
+          if (ev._hidden || !ev.at) continue;
           if ((ev.minZoom ?? 1) > zoomRatio) continue;
           const dx = wx - ev.at[0], dy = wy - ev.at[1];
           if (dx * dx + dy * dy <= tolSq) return { kind: "tevent", event: ev, geom: diagramGeom };
@@ -406,6 +732,7 @@
           const lTolSq = lTol * lTol;
           for (let i = diagramGeom.links.length - 1; i >= 0; i--) {
             const l = diagramGeom.links[i];
+            if (l._hidden) continue;
             if ((l.minZoom ?? 1) > zoomRatio) continue;
             if (l.mid) {
               const dx = wx - l.mid[0], dy = wy - l.mid[1];
@@ -423,6 +750,7 @@
         if (showNetworks && diagramGeom.spans) {
           for (let i = diagramGeom.spans.length - 1; i >= 0; i--) {
             const s = diagramGeom.spans[i];
+            if (s._hidden) continue;
             if ((s.minZoom ?? 1) > zoomRatio) continue;
             const b = s._box;
             if (b && wx >= b[0] && wx <= b[2] && wy >= b[1] && wy <= b[3]) {
@@ -435,6 +763,7 @@
           const rTolSq = rTol * rTol;
           for (let i = diagramGeom.ribbons.length - 1; i >= 0; i--) {
             const rb = diagramGeom.ribbons[i];
+            if (rb._hidden) continue;
             const pts = rb.pts;
             if (!pts || pts.length < 2) continue;
             for (let j = 1; j < pts.length; j++) {
@@ -446,18 +775,24 @@
         }
       } else if (diagramGeom._chart === "diagram" && Array.isArray(diagramGeom.hits)) {
         const pad = Math.max(2.5 / scale, 1.5);
+        let fallbackHit = null;
         for (let i = diagramGeom.hits.length - 1; i >= 0; i--) {
           const h = diagramGeom.hits[i];
+          if (h._hidden) continue;
+          let matched = false;
           if (h.shape === "circle") {
             const dx = wx - h.cx, dy = wy - h.cy;
             const rr = h.r + pad;
-            if (dx * dx + dy * dy <= rr * rr) return { kind: "ditem", item: h, geom: diagramGeom };
+            matched = dx * dx + dy * dy <= rr * rr;
           } else {
-            if (wx >= h.x - pad && wx <= h.x + h.w + pad && wy >= h.y - pad && wy <= h.y + h.h + pad) {
-              return { kind: "ditem", item: h, geom: diagramGeom };
-            }
+            matched = wx >= h.x - pad && wx <= h.x + h.w + pad && wy >= h.y - pad && wy <= h.y + h.h + pad;
+          }
+          if (matched) {
+            if (h.meta?.priority === "active") return { kind: "ditem", item: h, geom: diagramGeom };
+            if (!fallbackHit) fallbackHit = { kind: "ditem", item: h, geom: diagramGeom };
           }
         }
+        if (fallbackHit) return fallbackHit;
       }
     }
 
@@ -538,7 +873,11 @@
       Math.abs(box[3] - world[3]) < 1;
     const zoomRatio = Math.max(1, world[2] / bw);
     const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
-    const geom = map.prepareWorld(data, chart, { maxLod: targetLod });
+    const dynView = opts?.dynamicView || null;
+    const prepOpts = dynView
+      ? { maxLod: targetLod, dynamicView: dynView, ...(opts.dynamicKey ? { dynamicKey: opts.dynamicKey } : {}) }
+      : { maxLod: targetLod };
+    const geom = map.prepareWorld(data, chart, prepOpts);
     const sx = outW / bw;
     const sy = outH / bh;
     const pxPerWorld = Math.max(sx, sy);
@@ -574,6 +913,9 @@
           displayOpts: disp,
           skipOrnaments,
           viewBox: stripeView,
+          ...(dynView ? { dynamicView: dynView } : {}),
+          ...(opts.activeBooks ? { activeBooks: opts.activeBooks } : {}),
+          ...(opts.playhead ? { playhead: opts.playhead } : {}),
         };
         if (chart === "stars") drawSkyBase(ctx, c, data, geom, stripeView, drawOpts);
         else if (chart === "elevation") drawElevationBase(ctx, c, data, geom, stripeView, drawOpts);
@@ -652,9 +994,12 @@
   AC.renderThumbnail = renderThumbnail;
   AC.renderHoverLayer = renderHoverLayer;
   AC.drawHoverLayer = renderHoverLayer;
+  AC.drawDynamicOverlay = drawDynamicOverlay;
   AC.hitTest = hitTest;
   AC.exportTiledPNG = exportTiledPNG;
 })(_AtlasCanvasInternals);
 
-const AtlasCanvas = _AtlasCanvasInternals.finalize();
+const AtlasCanvas = Object.assign(_AtlasCanvasInternals.finalize(), {
+  drawDynamicOverlay: _AtlasCanvasInternals.drawDynamicOverlay,
+});
 if (typeof module !== "undefined") module.exports = AtlasCanvas;

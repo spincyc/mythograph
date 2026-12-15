@@ -5,6 +5,124 @@
 
   const { W, H, num, r1, r2, polar, parseHex, colorMix, luminance, theme, estWidth, fitText, wrapText } = sceneMod;
 
+  // Safe adapters coordinating with AtlasScene dynamic helpers (with full fallback parity).
+  function withAlpha(scene, a, fn) {
+    if (a === undefined || a === null || a >= 0.999) {
+      fn();
+      return;
+    }
+    const clamped = Math.max(0.02, Math.min(1, num(a, 1)));
+    if (typeof scene.withAlpha === "function") {
+      scene.withAlpha(clamped, fn);
+      return;
+    }
+    const start = scene.cmds.length;
+    fn();
+    for (let i = start; i < scene.cmds.length; i++) {
+      const cmd = scene.cmds[i];
+      if (cmd.op === "clipPush" || cmd.op === "clipPop") continue;
+      cmd.opacity = Math.round((cmd.opacity ?? 1) * clamped * 1000) / 1000;
+    }
+  }
+
+  function setSceneMeta(scene, meta) {
+    if (typeof scene.setMeta === "function") {
+      scene.setMeta(meta);
+    } else {
+      scene.meta = Object.assign(scene.meta || { readout: null, geometry: {}, dynamicActive: false }, meta);
+    }
+  }
+
+  function emitReadoutChip(scene, x, y, label, value, T, opts = {}) {
+    if (typeof scene.drawReadoutChip === "function") {
+      scene.drawReadoutChip(x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    if (typeof sceneMod.drawReadoutChip === "function") {
+      sceneMod.drawReadoutChip(scene, x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    const text = value ? `${label} · ${value}` : String(label || "");
+    if (!text) return;
+    const sz = num(opts.size, 8.5);
+    const padX = 9;
+    const h = 15.5;
+    const w = Math.min(num(opts.maxW, 460), Math.max(64, Math.round(estWidth(text, sz, { ls: 0.5 }) * 1.08 + padX * 2)));
+    const anchor = opts.anchor || "middle";
+    const bx = anchor === "start" ? x : anchor === "end" ? x - w : x - w * 0.5;
+    const by = y - h * 0.5;
+    const accent = opts.color || (T.ink ? T.pen : T.highlight);
+    const bg = T.ink ? "#ffffff" : T.dark ? "#10202e" : "#fdf8ea";
+    scene.rect(bx, by, w, h, {
+      rx: h * 0.48,
+      fill: bg,
+      fillOp: 0.96,
+      stroke: accent,
+      sw: 1.05,
+      layer: "hud",
+    });
+    const f = fitText(text, w - 12, sz, 7.2, { ls: 0.45 });
+    scene.text(f.text, bx + w * 0.5, y + f.size * 0.34, {
+      size: f.size,
+      ls: 0.45,
+      fill: T.ink ? T.pen : accent,
+      anchor: "middle",
+      layer: "hud",
+    });
+  }
+
+  function unwrapDynamicView(dvArg) {
+    if (!dvArg || typeof dvArg !== "object") return null;
+    if ("dynamicView" in dvArg) {
+      const inner = dvArg.dynamicView;
+      return inner && typeof inner === "object" ? inner : null;
+    }
+    const keys = [
+      "mode",
+      "lens",
+      "focusId",
+      "hops",
+      "filterIds",
+      "step",
+      "playhead",
+      "egoNodeId",
+      "egoHops",
+      "edgeKinds",
+      "eraId",
+    ];
+    for (const k of keys) {
+      if (dvArg[k] !== undefined && dvArg[k] !== null) return dvArg;
+    }
+    return null;
+  }
+
+  const FALLBACK_ERAS = {
+    "first-law-trilogy": {
+      label: "First Law Trilogy",
+      nodeIds: ["jezal", "glokta", "bethod_logen", "quai_tolomei", "khalul", "ferro", "sulfur", "mauthis", "mamun_ishri"],
+    },
+    standalones: {
+      label: "Standalones (BSC · Heroes · Red Country)",
+      nodeIds: ["duke_orso", "monza", "shenkt", "calder_scale", "mauthis", "mamun_ishri", "bethod_logen"],
+    },
+    "age-of-madness": {
+      label: "Age of Madness (Industrial Revolution)",
+      nodeIds: ["orso_savine", "leo", "glokta", "pike", "vick", "judge_burners", "zuri_eaters", "rikke", "hildi_cleftlip", "calder_scale", "sulfur"],
+    },
+    "act-1-disappearance": {
+      label: "Act I · Wolfmann Disappearance",
+      nodeIds: ["doc", "shasta", "wolfmann", "bigfoot", "charlock", "sloane", "warbling", "tariq", "penny_jade"],
+    },
+    "act-2-schooner": {
+      label: "Act II · Schooner & Chryskylodon",
+      nodeIds: ["doc", "shasta", "coy", "hope", "sauncho", "sortilege", "fbi", "vigilant", "wolfmann", "fritz"],
+    },
+    "act-3-20kg-swap": {
+      label: "Act III · 20 kg Heroin Swap",
+      nodeIds: ["doc", "prussia", "puck", "bigfoot", "fenway", "coy", "hope", "vigilant", "fbi"],
+    },
+  };
+
   // Conservative Bold Cartographer width estimator (Cormorant Garamond 700 runs ~10% wider than default estWidth).
   function boldWidth(str, size, opts = {}) {
     return estWidth(str, size, opts) * (opts.italic ? 1.04 : 1.12);
@@ -452,7 +570,7 @@
     }
   }
 
-  function drawHeaderAndLegend(scene, P, spec, geo, data, edgeTypes) {
+  function drawHeaderAndLegend(scene, P, spec, geo, data, edgeTypes, dyn) {
     const { T } = P;
     const meta = spec.meta || {};
     const eyebrow = meta.eyebrow || geo?.kicker || "MYTHOGRAPH · ARCHIVAL EVIDENCE PLATE";
@@ -577,35 +695,38 @@
       const sy = ly + 35 + row * 33;
       const colStroke = P.stroke(et.stroke || et.color);
       const textMaxW = colW - lineLen - 12;
+      const etAlpha = dyn && dyn.isDynamic && dyn.edgeKindSet.size > 0 && !dyn.edgeKindSet.has(et.id) ? 0.22 : 1;
 
-      scene.line(sx, sy, sx + lineLen - 2, sy, {
-        stroke: colStroke,
-        sw: 2.05,
-        dash: et.dash || null,
-        cap: "round",
-        layer: "legend",
-      });
-      drawTypedArrow(scene, sx + lineLen, sy, 0, et.arrow || "chevron", colStroke, P.card, "legend");
-      scene.circle(sx + lineLen * 0.36, sy, 5.8, { fill: P.card, stroke: colStroke, sw: 1.1, layer: "legend" });
-      drawVectorGlyph(scene, et.glyph || et.id, sx + lineLen * 0.36, sy, 3.2, colStroke, P.card, "legend");
+      withAlpha(scene, etAlpha, () => {
+        scene.line(sx, sy, sx + lineLen - 2, sy, {
+          stroke: colStroke,
+          sw: 2.05,
+          dash: et.dash || null,
+          cap: "round",
+          layer: "legend",
+        });
+        drawTypedArrow(scene, sx + lineLen, sy, 0, et.arrow || "chevron", colStroke, P.card, "legend");
+        scene.circle(sx + lineLen * 0.36, sy, 5.8, { fill: P.card, stroke: colStroke, sw: 1.1, layer: "legend" });
+        drawVectorGlyph(scene, et.glyph || et.id, sx + lineLen * 0.36, sy, 3.2, colStroke, P.card, "legend");
 
-      const lblFit = fitText(et.label, textMaxW, manyEdges ? 9.8 : 10.6, 8.2);
-      scene.text(lblFit.text, sx + lineLen + 8, sy - 1.5, {
-        size: lblFit.size,
-        fill: colStroke,
-        anchor: "start",
-        layer: "legend",
-      });
-      if (et.desc) {
-        const descFit = fitText(et.desc, textMaxW, manyEdges ? 8.8 : 9.3, 7.6, { italic: true });
-        scene.text(descFit.text, sx + lineLen + 8, sy + 10.5, {
-          size: descFit.size,
-          italic: true,
-          fill: P.sepia,
+        const lblFit = fitText(et.label, textMaxW, manyEdges ? 9.8 : 10.6, 8.2);
+        scene.text(lblFit.text, sx + lineLen + 8, sy - 1.5, {
+          size: lblFit.size,
+          fill: colStroke,
           anchor: "start",
           layer: "legend",
         });
-      }
+        if (et.desc) {
+          const descFit = fitText(et.desc, textMaxW, manyEdges ? 8.8 : 9.3, 7.6, { italic: true });
+          scene.text(descFit.text, sx + lineLen + 8, sy + 10.5, {
+            size: descFit.size,
+            italic: true,
+            fill: P.sepia,
+            anchor: "start",
+            layer: "legend",
+          });
+        }
+      });
     });
 
     // If 5 edge types in a 3x2 grid, fill slot 6 cleanly with print/epistemic key note
@@ -767,61 +888,64 @@
     return targetHatch;
   }
 
-  function drawZones(scene, P, zones) {
+  function drawZones(scene, P, zones, dyn) {
     const { T } = P;
     for (const q of zones) {
       const box = q.box;
       if (!Array.isArray(box) || box.length < 4) continue;
       const [x, y, w, h] = box;
       const acc = P.stroke(q.accent || q.color || T.trim);
-      scene.rect(x, y, w, h, {
-        rx: 3,
-        fill: P.zoneWash(q.tint || q.accent || T.trim),
-        fillOp: T.ink ? 0.9 : T.dark ? 0.52 : 0.048,
-        stroke: acc,
-        strokeOp: T.ink ? 0.48 : T.dark ? 0.55 : 0.45,
-        sw: 1,
-        layer: "bands",
-      });
-      scene.rect(x, y, w, 24, {
-        rx: 2,
-        fill: P.zoneHeaderFill(q.accent || T.trim),
-        fillOp: T.ink ? 0.95 : T.dark ? 0.72 : 0.12,
-        layer: "bands",
-      });
-      scene.line(x, y + 24, x + w, y + 24, {
-        stroke: acc,
-        strokeOp: T.ink ? 0.55 : 0.58,
-        sw: 0.9,
-        layer: "bands",
-      });
-      scene.rect(x, y, 4.2, 24, { fill: acc, layer: "bands" });
-      // Subtle archival tack dots at bottom corners of each zone
-      scene.circle(x + 8, y + h - 8, 1.5, { fill: acc, opacity: 0.45, layer: "bands" });
-      scene.circle(x + w - 8, y + h - 8, 1.5, { fill: acc, opacity: 0.45, layer: "bands" });
+      const zAlpha = dyn && dyn.isDynamic ? dyn.zoneAlpha(q) : 1;
+      withAlpha(scene, zAlpha, () => {
+        scene.rect(x, y, w, h, {
+          rx: 3,
+          fill: P.zoneWash(q.tint || q.accent || T.trim),
+          fillOp: T.ink ? 0.9 : T.dark ? 0.52 : 0.048,
+          stroke: acc,
+          strokeOp: T.ink ? 0.48 : T.dark ? 0.55 : 0.45,
+          sw: 1,
+          layer: "bands",
+        });
+        scene.rect(x, y, w, 24, {
+          rx: 2,
+          fill: P.zoneHeaderFill(q.accent || T.trim),
+          fillOp: T.ink ? 0.95 : T.dark ? 0.72 : 0.12,
+          layer: "bands",
+        });
+        scene.line(x, y + 24, x + w, y + 24, {
+          stroke: acc,
+          strokeOp: T.ink ? 0.55 : 0.58,
+          sw: 0.9,
+          layer: "bands",
+        });
+        scene.rect(x, y, 4.2, 24, { fill: acc, layer: "bands" });
+        // Subtle archival tack dots at bottom corners of each zone
+        scene.circle(x + 8, y + h - 8, 1.5, { fill: acc, opacity: 0.45, layer: "bands" });
+        scene.circle(x + w - 8, y + h - 8, 1.5, { fill: acc, opacity: 0.45, layer: "bands" });
 
-      const titleStr = (q.numeral ? `${q.numeral} · ` : "") + (q.title || "");
-      const subStr = q.subtitle || "";
-      const subW = subStr ? Math.min(w * 0.46, estWidth(subStr, 8.8, { ls: 0.7 }) + 8) : 0;
-      const titleFit = fitText(titleStr, w - subW - 26, 10.2, 8.2, { ls: 0.75 });
-      scene.text(titleFit.text, x + 12, y + 15.6, {
-        size: titleFit.size,
-        ls: 0.75,
-        fill: T.pen,
-        anchor: "start",
-        layer: "titles",
-      });
-      if (subStr) {
-        const subFit = fitText(subStr, subW + 12, 8.8, 7.4, { ls: 0.75 });
-        scene.text(subFit.text, x + w - 10, y + 15.4, {
-          size: subFit.size,
+        const titleStr = (q.numeral ? `${q.numeral} · ` : "") + (q.title || "");
+        const subStr = q.subtitle || "";
+        const subW = subStr ? Math.min(w * 0.46, estWidth(subStr, 8.8, { ls: 0.7 }) + 8) : 0;
+        const titleFit = fitText(titleStr, w - subW - 26, 10.2, 8.2, { ls: 0.75 });
+        scene.text(titleFit.text, x + 12, y + 15.6, {
+          size: titleFit.size,
           ls: 0.75,
-          fill: acc,
-          opacity: T.ink ? 0.85 : 0.92,
-          anchor: "end",
+          fill: T.pen,
+          anchor: "start",
           layer: "titles",
         });
-      }
+        if (subStr) {
+          const subFit = fitText(subStr, subW + 12, 8.8, 7.4, { ls: 0.75 });
+          scene.text(subFit.text, x + w - 10, y + 15.4, {
+            size: subFit.size,
+            ls: 0.75,
+            fill: acc,
+            opacity: T.ink ? 0.85 : 0.92,
+            anchor: "end",
+            layer: "titles",
+          });
+        }
+      });
     }
   }
 
@@ -844,7 +968,7 @@
     });
   }
 
-  function drawHub(scene, P, hub, relatedMap, edgeMeta) {
+  function drawHub(scene, P, hub, relatedMap, edgeMeta, dyn) {
     if (!hub) return;
     const { T } = P;
     const cx = num(hub.center?.[0], 700);
@@ -852,6 +976,11 @@
     const mr = num(hub.medallionRadius, 55);
     const rComp = num(hub.compassRadius, 172);
     const facets = resolveHubFacets(hub);
+    const isDyn = Boolean(dyn && dyn.isDynamic);
+    const hubId = hub.id || "core-hub";
+    const hubSt = isDyn ? dyn.nodeState(hubId) : { active: true, depth: -1, alpha: 1 };
+    const anyFacetActive = !isDyn || hubSt.active || facets.some((f) => dyn.nodeState(f.id).active);
+    const chassisAlpha = !isDyn ? 1 : anyFacetActive ? 0.85 : 0.16;
 
     // Top gallery banner
     if (hub.banner) {
@@ -859,98 +988,107 @@
       const by = num(hub.bannerBox?.[1], 134);
       const bw = num(hub.bannerBox?.[2], 432);
       const bh = num(hub.bannerBox?.[3], 22);
-      scene.rect(bx, by, bw, bh, {
-        rx: 2,
-        fill: T.ink ? "#f2f2f2" : T.dark ? T.panelAlt : T.pen,
-        fillOp: T.ink ? 0.95 : T.dark ? 0.72 : 0.065,
-        stroke: P.brass,
-        sw: 0.7,
-        strokeOp: 0.65,
-        layer: "bands",
-      });
-      const bFit = fitText(hub.banner.toUpperCase(), bw - 18, 9.6, 7.8, { ls: 1.4 });
-      scene.text(bFit.text, bx + bw * 0.5, by + 14.5, {
-        size: bFit.size,
-        ls: 1.4,
-        fill: T.pen,
-        anchor: "middle",
-        layer: "titles",
+      withAlpha(scene, !isDyn ? 1 : anyFacetActive ? 1 : 0.35, () => {
+        scene.rect(bx, by, bw, bh, {
+          rx: 2,
+          fill: T.ink ? "#f2f2f2" : T.dark ? T.panelAlt : T.pen,
+          fillOp: T.ink ? 0.95 : T.dark ? 0.72 : 0.065,
+          stroke: P.brass,
+          sw: 0.7,
+          strokeOp: 0.65,
+          layer: "bands",
+        });
+        const bFit = fitText(hub.banner.toUpperCase(), bw - 18, 9.6, 7.8, { ls: 1.4 });
+        scene.text(bFit.text, bx + bw * 0.5, by + 14.5, {
+          size: bFit.size,
+          ls: 1.4,
+          fill: T.pen,
+          anchor: "middle",
+          layer: "titles",
+        });
       });
     }
 
     // Compass rings & 60 ticks behind facet ring
-    scene.circle(cx, cy, rComp + 4, {
-      fill: P.card,
-      fillOp: T.ink ? 0.35 : T.dark ? 0.34 : 0.44,
-      stroke: P.brass,
-      sw: 0.65,
-      strokeOp: 0.55,
-      layer: "bands",
-    });
-    scene.circle(cx, cy, rComp - 10, {
-      fill: "none",
-      stroke: T.pen,
-      sw: 0.55,
-      dash: [4, 4],
-      opacity: 0.22,
-      layer: "bands",
-    });
-    for (let i = 0; i < 60; i++) {
-      const ang = (i * 6 * Math.PI) / 180;
-      const major = i % 5 === 0;
-      const r0 = rComp - (major ? 7 : 3.5);
-      scene.line(
-        cx + Math.cos(ang) * r0,
-        cy + Math.sin(ang) * r0,
-        cx + Math.cos(ang) * rComp,
-        cy + Math.sin(ang) * rComp,
-        { stroke: P.brass, sw: major ? 1.1 : 0.55, opacity: major ? 0.65 : 0.35, layer: "ornaments" },
-      );
-    }
-
-    // Structural polygon chassis connecting facet centers
-    if (facets.length >= 3) {
-      const polyPts = facets.map((f) => f.at);
-      scene.poly(polyPts, {
-        fill: P.brass,
-        fillOp: T.ink ? 0.04 : 0.06,
-        stroke: T.pen,
-        sw: 1.15,
-        strokeOp: 0.48,
-        layer: "links",
-      });
-      scene.poly(polyPts, {
-        fill: "none",
+    withAlpha(scene, chassisAlpha, () => {
+      scene.circle(cx, cy, rComp + 4, {
+        fill: P.card,
+        fillOp: T.ink ? 0.35 : T.dark ? 0.34 : 0.44,
         stroke: P.brass,
-        sw: 1.9,
-        dash: [6, 4],
-        opacity: 0.68,
-        layer: "links",
+        sw: 0.65,
+        strokeOp: 0.55,
+        layer: "bands",
       });
-    }
+      scene.circle(cx, cy, rComp - 10, {
+        fill: "none",
+        stroke: T.pen,
+        sw: 0.55,
+        dash: [4, 4],
+        opacity: 0.22,
+        layer: "bands",
+      });
+      for (let i = 0; i < 60; i++) {
+        const ang = (i * 6 * Math.PI) / 180;
+        const major = i % 5 === 0;
+        const r0 = rComp - (major ? 7 : 3.5);
+        scene.line(
+          cx + Math.cos(ang) * r0,
+          cy + Math.sin(ang) * r0,
+          cx + Math.cos(ang) * rComp,
+          cy + Math.sin(ang) * rComp,
+          { stroke: P.brass, sw: major ? 1.1 : 0.55, opacity: major ? 0.65 : 0.35, layer: "ornaments" },
+        );
+      }
+
+      // Structural polygon chassis connecting facet centers
+      if (facets.length >= 3) {
+        const polyPts = facets.map((f) => f.at);
+        scene.poly(polyPts, {
+          fill: P.brass,
+          fillOp: T.ink ? 0.04 : 0.06,
+          stroke: T.pen,
+          sw: 1.15,
+          strokeOp: 0.48,
+          layer: "links",
+        });
+        scene.poly(polyPts, {
+          fill: "none",
+          stroke: P.brass,
+          sw: 1.9,
+          dash: [6, 4],
+          opacity: 0.68,
+          layer: "links",
+        });
+      }
+    });
 
     // Radial spokes from core medallion to each facet
     for (const f of facets) {
-      const [fx, fy] = f.at;
-      const dx = fx - cx;
-      const dy = fy - cy;
-      const len = Math.hypot(dx, dy) || 1;
-      const ux = dx / len;
-      const uy = dy / len;
-      const x1 = cx + ux * (mr + 4);
-      const y1 = cy + uy * (mr + 4);
-      const x2 = fx - ux * 35;
-      const y2 = fy - uy * 35;
-      const mx = (x1 + x2) * 0.5;
-      const my = (y1 + y2) * 0.5;
-      scene.line(x1, y1, x2, y2, { stroke: P.brass, sw: 2.3, opacity: 0.44, layer: "links" });
-      scene.line(x1, y1, x2, y2, { stroke: T.pen, sw: 0.85, opacity: 0.85, layer: "links" });
-      scene.circle(mx, my, 2.5, { fill: P.brass, stroke: P.card, sw: 0.8, layer: "links" });
+      const fSt = isDyn ? dyn.nodeState(f.id) : { active: true, depth: -1, alpha: 1 };
+      const spokeAlpha = !isDyn ? 1 : fSt.active && (hubSt.active || dyn.focusId === f.id) ? 1 : 0.16;
+      withAlpha(scene, spokeAlpha, () => {
+        const [fx, fy] = f.at;
+        const dx = fx - cx;
+        const dy = fy - cy;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const x1 = cx + ux * (mr + 4);
+        const y1 = cy + uy * (mr + 4);
+        const x2 = fx - ux * 35;
+        const y2 = fy - uy * 35;
+        const mx = (x1 + x2) * 0.5;
+        const my = (y1 + y2) * 0.5;
+        scene.line(x1, y1, x2, y2, { stroke: P.brass, sw: 2.3, opacity: 0.44, layer: "links" });
+        scene.line(x1, y1, x2, y2, { stroke: T.pen, sw: 0.85, opacity: 0.85, layer: "links" });
+        scene.circle(mx, my, 2.5, { fill: P.brass, stroke: P.card, sw: 0.8, layer: "links" });
+      });
     }
 
     // Optional internal pipeline arc between two facets (100% spec-driven)
     const ie = hub.internalEdge;
     if (ie && facets.length >= 2) {
+      const ieSt = isDyn ? dyn.edgeState(ie) : { active: true, focal: false, alpha: 1, swBoost: 0, showLabel: true };
       const fromF = facets.find((f) => f.id === ie.from) || facets[0];
       const toF = facets.find((f) => f.id === ie.to) || facets[1];
       const et = edgeMeta[ie.kind] || { stroke: "#b87618", arrow: "chevron" };
@@ -961,64 +1099,78 @@
       const pillAt = ie.pillAt || [(fromF.at[0] + toF.at[0]) * 0.5 - 27, (fromF.at[1] + toF.at[1]) * 0.5];
       const endAng = Math.atan2(p2[1] - ctrl[1], p2[0] - ctrl[0]);
 
-      scene.path(`M${r2(p0[0])} ${r2(p0[1])} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${r2(p2[0])} ${r2(p2[1])}`, {
-        fill: "none",
-        stroke: T.paper,
-        sw: 5.2,
-        cap: "round",
-        opacity: 0.82,
-        layer: "links",
-      });
-      scene.path(`M${r2(p0[0])} ${r2(p0[1])} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${r2(p2[0])} ${r2(p2[1])}`, {
-        fill: "none",
-        stroke: col,
-        sw: 2.5,
-        cap: "round",
-        layer: "links",
-      });
-      drawTypedArrow(scene, p2[0], p2[1], endAng, et.arrow || "chevron", col, P.cardElevated, "links");
+      withAlpha(scene, ieSt.alpha, () => {
+        scene.path(`M${r2(p0[0])} ${r2(p0[1])} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${r2(p2[0])} ${r2(p2[1])}`, {
+          fill: "none",
+          stroke: T.paper,
+          sw: 5.2 + ieSt.swBoost,
+          cap: "round",
+          opacity: 0.82,
+          layer: "links",
+        });
+        scene.path(`M${r2(p0[0])} ${r2(p0[1])} Q${r2(ctrl[0])} ${r2(ctrl[1])} ${r2(p2[0])} ${r2(p2[1])}`, {
+          fill: "none",
+          stroke: col,
+          sw: 2.5 + ieSt.swBoost,
+          cap: "round",
+          layer: "links",
+        });
+        drawTypedArrow(scene, p2[0], p2[1], endAng, et.arrow || "chevron", col, P.cardElevated, "links");
 
-      const lbl = ie.label || "";
-      const hasStep = ie.step !== undefined && ie.step !== null && ie.step !== "";
-      const txtW = estWidth(lbl, 9.2, {});
-      const pillW = Math.max(54, Math.round(txtW + (hasStep ? 28 : 16)));
-      const pillH = 19;
-      const px = pillAt[0] - pillW * 0.5;
-      const py = pillAt[1] - pillH * 0.5;
-      scene.rect(px, py, pillW, pillH, {
-        rx: 9.5,
-        fill: P.pillFill(col, true, false),
-        stroke: col,
-        sw: 1.25,
-        layer: "labels",
+        if (ieSt.showLabel) {
+          const lbl = ie.label || "";
+          const hasStep = ie.step !== undefined && ie.step !== null && ie.step !== "";
+          const txtW = estWidth(lbl, 9.2, {});
+          const pillW = Math.max(54, Math.round(txtW + (hasStep ? 28 : 16)));
+          const pillH = 19;
+          const px = pillAt[0] - pillW * 0.5;
+          const py = pillAt[1] - pillH * 0.5;
+          scene.rect(px, py, pillW, pillH, {
+            rx: 9.5,
+            fill: P.pillFill(col, true, false),
+            stroke: col,
+            sw: ieSt.focal ? 1.85 : 1.25,
+            layer: "labels",
+          });
+          if (hasStep) {
+            drawStepDisc(scene, ie.step, px + 10.5, pillAt[1], 6.4, col, P.headerFg(), "labels");
+            scene.text(lbl, px + 21 + (pillW - 25) * 0.5, pillAt[1] + 3.2, {
+              size: 9.2,
+              fill: col,
+              anchor: "middle",
+              layer: "labels",
+            });
+          } else {
+            scene.text(lbl, pillAt[0], pillAt[1] + 3.2, {
+              size: 9.2,
+              fill: col,
+              anchor: "middle",
+              layer: "labels",
+            });
+          }
+          if (isDyn && ieSt.focal && dyn.chainStep !== null && Number(ie.step) === dyn.chainStep) {
+            scene.circle(px + 10.5, pillAt[1], 9.4, {
+              fill: "none",
+              stroke: T.ink ? T.pen : T.highlight,
+              sw: 1.5,
+              layer: "hud",
+            });
+          }
+        }
       });
-      if (hasStep) {
-        drawStepDisc(scene, ie.step, px + 10.5, pillAt[1], 6.4, col, P.headerFg(), "labels");
-        scene.text(lbl, px + 21 + (pillW - 25) * 0.5, pillAt[1] + 3.2, {
-          size: 9.2,
-          fill: col,
-          anchor: "middle",
-          layer: "labels",
-        });
-      } else {
-        scene.text(lbl, pillAt[0], pillAt[1] + 3.2, {
-          size: 9.2,
-          fill: col,
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
     }
 
     // Optional circulation caption
     if (hub.cycleCaption) {
       const capAt = hub.cycleCaptionAt || [cx, cy - rComp - 16];
-      scene.text(hub.cycleCaption, capAt[0], capAt[1], {
-        size: 9.2,
-        italic: true,
-        fill: T.muted,
-        anchor: "middle",
-        layer: "annotations",
+      withAlpha(scene, !isDyn ? 1 : anyFacetActive ? 1 : 0.25, () => {
+        scene.text(hub.cycleCaption, capAt[0], capAt[1], {
+          size: 9.2,
+          italic: true,
+          fill: T.muted,
+          anchor: "middle",
+          layer: "annotations",
+        });
       });
     }
 
@@ -1031,65 +1183,79 @@
       const y = fy - fh * 0.5;
       const hdrBg = P.headerBg(f.accent);
       const borderCol = T.dark ? P.stroke(f.accent) : P.cardBorder;
+      const fSt = isDyn ? dyn.nodeState(f.id) : { active: true, depth: -1, alpha: 1 };
 
-      scene.path(chamferRectPath(x + 2, y + 2.5, fw, fh, 6), {
-        fill: P.shadow,
-        opacity: P.shadowOp,
-        layer: "nodes",
-      });
-      scene.path(chamferRectPath(x, y, fw, fh, 6), {
-        fill: P.cardElevated,
-        stroke: borderCol,
-        sw: 1.3,
-        layer: "nodes",
-      });
-      scene.path(chamferHeaderPath(x, y, fw, 18, 6), {
-        fill: hdrBg,
-        stroke: "none",
-        layer: "nodes",
-      });
-      scene.line(x, y + 18, x + fw, y + 18, { stroke: P.brassLight, sw: 0.85, opacity: 0.85, layer: "nodes" });
+      withAlpha(scene, fSt.alpha, () => {
+        scene.path(chamferRectPath(x + 2, y + 2.5, fw, fh, 6), {
+          fill: P.shadow,
+          opacity: P.shadowOp,
+          layer: "nodes",
+        });
+        scene.path(chamferRectPath(x, y, fw, fh, 6), {
+          fill: P.cardElevated,
+          stroke: borderCol,
+          sw: 1.3,
+          layer: "nodes",
+        });
+        scene.path(chamferHeaderPath(x, y, fw, 18, 6), {
+          fill: hdrBg,
+          stroke: "none",
+          layer: "nodes",
+        });
+        scene.line(x, y + 18, x + fw, y + 18, { stroke: P.brassLight, sw: 0.85, opacity: 0.85, layer: "nodes" });
 
-      const hdrText = (f.numeral ? `${f.numeral} · ` : "") + (f.domain || "");
-      const hdrLS = hdrText.length > 22 ? 0.35 : 0.7;
-      const hdrFit = boldFit(hdrText.toUpperCase(), fw - 14, 8.8, 7.0, { ls: hdrLS });
-      scene.text(hdrFit.text, fx, y + 12.6, {
-        size: hdrFit.size,
-        ls: hdrLS,
-        fill: hdrFg,
-        anchor: "middle",
-        layer: "labels",
-      });
-
-      const nameFit = boldFit(f.name || "", fw - 12, 10.9, 8.4);
-      scene.text(nameFit.text, fx, y + 33.5, {
-        size: nameFit.size,
-        fill: T.pen,
-        anchor: "middle",
-        layer: "labels",
-      });
-      if (f.line1) {
-        const l1Fit = boldFit(f.line1, fw - 12, 9.2, 7.5, { italic: true });
-        scene.text(l1Fit.text, fx, y + 46.8, {
-          size: l1Fit.size,
-          italic: true,
-          fill: P.sepia,
+        const hdrText = (f.numeral ? `${f.numeral} · ` : "") + (f.domain || "");
+        const hdrLS = hdrText.length > 22 ? 0.35 : 0.7;
+        const hdrFit = boldFit(hdrText.toUpperCase(), fw - 14, 8.8, 7.0, { ls: hdrLS });
+        scene.text(hdrFit.text, fx, y + 12.6, {
+          size: hdrFit.size,
+          ls: hdrLS,
+          fill: hdrFg,
           anchor: "middle",
           layer: "labels",
         });
-      }
-      if (f.line2) {
-        const l2Fit = boldFit(f.line2, fw - 12, 8.9, 7.3);
-        scene.text(l2Fit.text, fx, y + 59.2, {
-          size: l2Fit.size,
-          fill: T.muted,
+
+        const nameFit = boldFit(f.name || "", fw - 12, 10.9, 8.4);
+        scene.text(nameFit.text, fx, y + 33.5, {
+          size: nameFit.size,
+          fill: T.pen,
           anchor: "middle",
           layer: "labels",
+        });
+        if (f.line1) {
+          const l1Fit = boldFit(f.line1, fw - 12, 9.2, 7.5, { italic: true });
+          scene.text(l1Fit.text, fx, y + 46.8, {
+            size: l1Fit.size,
+            italic: true,
+            fill: P.sepia,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+        if (f.line2) {
+          const l2Fit = boldFit(f.line2, fw - 12, 8.9, 7.3);
+          scene.text(l2Fit.text, fx, y + 59.2, {
+            size: l2Fit.size,
+            fill: T.muted,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+      });
+
+      if (isDyn && fSt.depth === 0) {
+        const spotCol = T.ink ? T.pen : T.highlight;
+        scene.path(chamferRectPath(x - 3.2, y - 3.2, fw + 6.4, fh + 6.4, 7.5), {
+          fill: "none",
+          stroke: spotCol,
+          sw: 2.2,
+          layer: "hud",
         });
       }
 
       const rel = new Set(relatedMap.get(f.id) || []);
       if (hub.id) rel.add(hub.id);
+      const hdrTextHit = (f.numeral ? `${f.numeral} · ` : "") + (f.domain || "");
       scene.hit({
         id: f.id,
         shape: "rect",
@@ -1099,97 +1265,105 @@
         h: fh,
         rx: 5,
         title: f.name || f.domain || "Facet",
-        subtitle: hdrText,
+        subtitle: hdrTextHit,
         badges: [hub.kindLabel || "CORE FACET"],
         note: f.note || [f.line1, f.line2].filter(Boolean).join(" · "),
         color: P.stroke(f.accent),
         relatedIds: Array.from(rel),
+        meta: { clickPatch: { focusId: f.id }, priority: fSt.active ? "active" : "dim" },
       });
     }
 
     // Central Engraved Core Medallion
-    scene.circle(cx, cy, mr + 6, {
-      fill: T.paper,
-      stroke: P.brass,
-      sw: 1.1,
-      dash: [3, 2.5],
-      layer: "nodes",
-    });
-    scene.circle(cx, cy, mr, {
-      fill: P.medallionFill,
-      stroke: P.medallionGold,
-      sw: 2,
-      layer: "nodes",
-    });
-    scene.circle(cx, cy, mr - 4.5, {
-      fill: "none",
-      stroke: P.brass,
-      sw: 0.85,
-      layer: "nodes",
-    });
-
-    drawHubEmblem(scene, hub.emblem || "prism", cx, cy - 33.5, P.medallionGold, "ornaments");
-
     const lines = Array.isArray(hub.titleLines) ? hub.titleLines : [hub.title || "CORE"];
-    if (lines.length >= 2) {
-      const t0 = fitText(lines[0], mr * 1.55, 10, 7.8, { ls: 1.5 });
-      scene.text(t0.text, cx, cy - 10.5, {
-        size: t0.size,
-        ls: 1.5,
-        fill: P.medallionFg,
-        anchor: "middle",
-        layer: "titles",
+    withAlpha(scene, hubSt.alpha, () => {
+      scene.circle(cx, cy, mr + 6, {
+        fill: T.paper,
+        stroke: P.brass,
+        sw: 1.1,
+        dash: [3, 2.5],
+        layer: "nodes",
       });
-      const t1 = fitText(lines[1], mr * 1.65, 17.5, 11.5, { ls: 2.0 });
-      scene.text(t1.text, cx, cy + 7.2, {
-        size: t1.size,
-        ls: 2.0,
-        fill: P.medallionGold,
-        anchor: "middle",
-        layer: "titles",
+      scene.circle(cx, cy, mr, {
+        fill: P.medallionFill,
+        stroke: P.medallionGold,
+        sw: 2,
+        layer: "nodes",
       });
-    } else {
-      const t0 = fitText(lines[0], mr * 1.65, 15.5, 10.5, { ls: 1.5 });
-      scene.text(t0.text, cx, cy + 3, {
-        size: t0.size,
-        ls: 1.5,
-        fill: P.medallionGold,
-        anchor: "middle",
-        layer: "titles",
+      scene.circle(cx, cy, mr - 4.5, {
+        fill: "none",
+        stroke: P.brass,
+        sw: 0.85,
+        layer: "nodes",
       });
-    }
 
-    scene.line(cx - 32, cy + 14, cx + 32, cy + 14, {
-      stroke: P.medallionGold,
-      sw: 0.7,
-      opacity: 0.8,
-      layer: "ornaments",
+      drawHubEmblem(scene, hub.emblem || "prism", cx, cy - 33.5, P.medallionGold, "ornaments");
+
+      if (lines.length >= 2) {
+        const t0 = fitText(lines[0], mr * 1.55, 10, 7.8, { ls: 1.5 });
+        scene.text(t0.text, cx, cy - 10.5, {
+          size: t0.size,
+          ls: 1.5,
+          fill: P.medallionFg,
+          anchor: "middle",
+          layer: "titles",
+        });
+        const t1 = fitText(lines[1], mr * 1.65, 17.5, 11.5, { ls: 2.0 });
+        scene.text(t1.text, cx, cy + 7.2, {
+          size: t1.size,
+          ls: 2.0,
+          fill: P.medallionGold,
+          anchor: "middle",
+          layer: "titles",
+        });
+      } else {
+        const t0 = fitText(lines[0], mr * 1.65, 15.5, 10.5, { ls: 1.5 });
+        scene.text(t0.text, cx, cy + 3, {
+          size: t0.size,
+          ls: 1.5,
+          fill: P.medallionGold,
+          anchor: "middle",
+          layer: "titles",
+        });
+      }
+
+      scene.line(cx - 32, cy + 14, cx + 32, cy + 14, {
+        stroke: P.medallionGold,
+        sw: 0.7,
+        opacity: 0.8,
+        layer: "ornaments",
+      });
+      if (hub.sublabel) {
+        const sl = fitText(hub.sublabel, mr * 1.48, 8.9, 7.2, { ls: 1.0 });
+        scene.text(sl.text, cx, cy + 25.5, {
+          size: sl.size,
+          ls: 1.0,
+          fill: P.medallionFg,
+          anchor: "middle",
+          layer: "labels",
+        });
+      }
+      if (hub.kindLabel) {
+        const kl = fitText(hub.kindLabel, mr * 1.25, 8.6, 7.0, { italic: true });
+        scene.text(kl.text, cx, cy + 36.2, {
+          size: kl.size,
+          italic: true,
+          fill: P.medallionGold,
+          anchor: "middle",
+          layer: "labels",
+        });
+      }
     });
-    if (hub.sublabel) {
-      const sl = fitText(hub.sublabel, mr * 1.48, 8.9, 7.2, { ls: 1.0 });
-      scene.text(sl.text, cx, cy + 25.5, {
-        size: sl.size,
-        ls: 1.0,
-        fill: P.medallionFg,
-        anchor: "middle",
-        layer: "labels",
-      });
-    }
-    if (hub.kindLabel) {
-      const kl = fitText(hub.kindLabel, mr * 1.25, 8.6, 7.0, { italic: true });
-      scene.text(kl.text, cx, cy + 36.2, {
-        size: kl.size,
-        italic: true,
-        fill: P.medallionGold,
-        anchor: "middle",
-        layer: "labels",
-      });
+
+    if (isDyn && hubSt.depth === 0) {
+      const spotCol = T.ink ? T.pen : T.highlight;
+      scene.circle(cx, cy, mr + 9.5, { fill: "none", stroke: spotCol, sw: 2.3, layer: "hud" });
     }
 
     const hubRel = new Set(relatedMap.get(hub.id) || []);
     for (const f of facets) hubRel.add(f.id);
     scene.hit({
-      id: hub.id || "core-hub",
+      id: hubId,
       shape: "circle",
       cx,
       cy,
@@ -1200,6 +1374,7 @@
       note: hub.note || hub.banner || "",
       color: P.medallionGold,
       relatedIds: Array.from(hubRel),
+      meta: { clickPatch: { focusId: hubId }, priority: hubSt.active ? "active" : "dim" },
     });
   }
 
@@ -1231,7 +1406,7 @@
     return { bg: T.pen, fg: T.paper, border: T.pen };
   }
 
-  function drawNodeCard(scene, P, node, zoneAccent, targetHatch, relatedMap) {
+  function drawNodeCard(scene, P, node, zoneAccent, targetHatch, relatedMap, dyn) {
     const { T } = P;
     const [x, y, w, h] = node.box;
     const cx = x + w * 0.5;
@@ -1247,159 +1422,199 @@
     const targetCol = P.stroke("#9e2a2b");
     const hypCol = P.stroke("#7c5c3e");
     const bc = resolveBadgeStyle(node.badgeTone || node.color, P);
+    const isDyn = Boolean(dyn && dyn.isDynamic);
+    const nSt = isDyn ? dyn.nodeState(node.id) : { active: true, depth: -1, alpha: 1 };
 
-    // Card drop shadow
-    scene.rect(x + 2, y + 2.5, w, h, { rx: 2.5, fill: P.shadow, opacity: P.shadowOp, layer: "nodes" });
+    withAlpha(scene, nSt.alpha, () => {
+      // Card drop shadow
+      scene.rect(x + 2, y + 2.5, w, h, { rx: 2.5, fill: P.shadow, opacity: P.shadowOp, layer: "nodes" });
 
-    // Card body & epistemic border grammar
-    if (isDetainee) {
-      scene.rect(x, y, w, h, { rx: 2.5, fill: P.cardElevated, stroke: targetCol, sw: 1.6, layer: "nodes" });
-      scene.rect(x, y, w, 17, { rx: 2, fill: targetHatch, layer: "nodes" });
-      scene.line(x, y + 17, x + w, y + 17, { stroke: targetCol, sw: 1, layer: "nodes" });
+      // Card body & epistemic border grammar
+      if (isDetainee) {
+        scene.rect(x, y, w, h, { rx: 2.5, fill: P.cardElevated, stroke: targetCol, sw: 1.6, layer: "nodes" });
+        scene.rect(x, y, w, 17, { rx: 2, fill: targetHatch, layer: "nodes" });
+        scene.line(x, y + 17, x + w, y + 17, { stroke: targetCol, sw: 1, layer: "nodes" });
 
-      const pLabel = node.badge || "DETAINEE / TARGET";
-      const sLabel = node.canonStamp || "";
-      const pW = Math.min(w - (sLabel ? 86 : 12), Math.max(66, Math.round(estWidth(pLabel, 8.6, { ls: 0.4 }) + 12)));
-      scene.rect(x + 5, y + 2, pW, 13, { rx: 1.5, fill: P.headerBg("#9e2a2b"), layer: "nodes" });
-      const pf = fitText(pLabel, pW - 6, 8.5, 7.0, { ls: 0.4 });
-      scene.text(pf.text, x + 5 + pW * 0.5, y + 11.2, {
-        size: pf.size,
-        ls: 0.4,
-        fill: P.headerFg(),
-        anchor: "middle",
-        layer: "labels",
-      });
-      if (sLabel) {
-        const sW = Math.min(w - pW - 14, Math.max(58, Math.round(estWidth(sLabel, 8.4, { ls: 0.3 }) + 10)));
-        const sx = x + w - sW - 5;
-        scene.rect(sx, y + 2, sW, 13, { rx: 1.5, fill: P.cardElevated, stroke: targetCol, sw: 0.9, layer: "nodes" });
-        const sf = fitText(sLabel, sW - 6, 8.3, 7.0, { ls: 0.3 });
-        scene.text(sf.text, sx + sW * 0.5, y + 11.2, {
-          size: sf.size,
-          ls: 0.3,
+        const pLabel = node.badge || "DETAINEE / TARGET";
+        const sLabel = node.canonStamp || "";
+        const pW = Math.min(w - (sLabel ? 86 : 12), Math.max(66, Math.round(estWidth(pLabel, 8.6, { ls: 0.4 }) + 12)));
+        scene.rect(x + 5, y + 2, pW, 13, { rx: 1.5, fill: P.headerBg("#9e2a2b"), layer: "nodes" });
+        const pf = fitText(pLabel, pW - 6, 8.5, 7.0, { ls: 0.4 });
+        scene.text(pf.text, x + 5 + pW * 0.5, y + 11.2, {
+          size: pf.size,
+          ls: 0.4,
+          fill: P.headerFg(),
+          anchor: "middle",
+          layer: "labels",
+        });
+        if (sLabel) {
+          const sW = Math.min(w - pW - 14, Math.max(58, Math.round(estWidth(sLabel, 8.4, { ls: 0.3 }) + 10)));
+          const sx = x + w - sW - 5;
+          scene.rect(sx, y + 2, sW, 13, { rx: 1.5, fill: P.cardElevated, stroke: targetCol, sw: 0.9, layer: "nodes" });
+          const sf = fitText(sLabel, sW - 6, 8.3, 7.0, { ls: 0.3 });
+          scene.text(sf.text, sx + sW * 0.5, y + 11.2, {
+            size: sf.size,
+            ls: 0.3,
+            fill: targetCol,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+      } else if (isProtagonist) {
+        scene.rect(x, y, w, h, { rx: 2.5, fill: P.cardElevated, stroke: T.pen, sw: 1.85, layer: "nodes" });
+        scene.rect(x + 3.5, y + 3.5, w - 7, h - 7, { rx: 1.5, fill: "none", stroke: P.brass, sw: 0.8, layer: "nodes" });
+        scene.rect(x, y, 4.5, h, { rx: 1, fill: T.dark ? P.brass : T.pen, layer: "nodes" });
+      } else if (isHypothesis) {
+        scene.rect(x, y, w, h, {
+          rx: 2.5,
+          fill: P.card,
+          stroke: hypCol,
+          sw: 1.2,
+          dash: [3.5, 2.5],
+          layer: "nodes",
+        });
+        scene.rect(x, y, 3.5, h, { rx: 1, fill: hypCol, opacity: 0.68, layer: "nodes" });
+      } else {
+        scene.rect(x, y, w, h, { rx: 2.5, fill: P.card, stroke: P.cardBorder, sw: 1.15, layer: "nodes" });
+        scene.rect(x, y, 3.5, h, { rx: 1, fill: acc, layer: "nodes" });
+        if (isRogue) {
+          scene.line(x + 5.8, y + 4, x + 5.8, y + h - 4, { stroke: acc, sw: 0.9, opacity: 0.72, layer: "nodes" });
+        }
+      }
+
+      // Subtle archival pin-rivet centered on top edge (for non-detainee cards)
+      if (!isDetainee && node.pin !== false) {
+        const pinX = compact ? cx : x + 13;
+        const pinY = y + (compact ? 4.2 : 8.5);
+        if (!compact) {
+          scene.circle(pinX, pinY, 2.6, { fill: P.brass, stroke: P.cardElevated, sw: 0.7, layer: "ornaments" });
+        }
+      }
+
+      // Mourning corner mark for deceased figures
+      if (isDeceased) {
+        scene.path(`M${r2(x + w - 12)} ${r2(y)} L${r2(x + w)} ${r2(y)} L${r2(x + w)} ${r2(y + 12)} Z`, {
           fill: targetCol,
+          opacity: 0.85,
+          layer: "nodes",
+        });
+      }
+
+      // Badge chip (top-right on wide cards, bottom-center on compact cards)
+      if (!isDetainee && node.badge) {
+        const bw = Math.min(w - 14, Math.max(46, Math.round(estWidth(node.badge, 8.8, { ls: 0.45 }) + 12)));
+        const bx = compact ? cx - bw * 0.5 : x + w - bw - (isDeceased ? 12 : 7);
+        const by = compact ? y + h - 18 : y + 6.5;
+        scene.rect(bx, by, bw, 14, {
+          rx: 2,
+          fill: bc.bg,
+          stroke: bc.border,
+          sw: 0.75,
+          dash: isHypothesis ? [2.5, 2] : null,
+          layer: "nodes",
+        });
+        const bf = fitText(node.badge, bw - 6, 8.7, 7.2, { ls: 0.45 });
+        scene.text(bf.text, bx + bw * 0.5, by + 10, {
+          size: bf.size,
+          ls: 0.45,
+          fill: bc.fg,
           anchor: "middle",
           layer: "labels",
         });
       }
-    } else if (isProtagonist) {
-      scene.rect(x, y, w, h, { rx: 2.5, fill: P.cardElevated, stroke: T.pen, sw: 1.85, layer: "nodes" });
-      scene.rect(x + 3.5, y + 3.5, w - 7, h - 7, { rx: 1.5, fill: "none", stroke: P.brass, sw: 0.8, layer: "nodes" });
-      scene.rect(x, y, 4.5, h, { rx: 1, fill: T.dark ? P.brass : T.pen, layer: "nodes" });
-    } else if (isHypothesis) {
-      scene.rect(x, y, w, h, {
-        rx: 2.5,
-        fill: P.card,
-        stroke: hypCol,
-        sw: 1.2,
-        dash: [3.5, 2.5],
-        layer: "nodes",
-      });
-      scene.rect(x, y, 3.5, h, { rx: 1, fill: hypCol, opacity: 0.68, layer: "nodes" });
-    } else {
-      scene.rect(x, y, w, h, { rx: 2.5, fill: P.card, stroke: P.cardBorder, sw: 1.15, layer: "nodes" });
-      scene.rect(x, y, 3.5, h, { rx: 1, fill: acc, layer: "nodes" });
-      if (isRogue) {
-        scene.line(x + 5.8, y + 4, x + 5.8, y + h - 4, { stroke: acc, sw: 0.9, opacity: 0.72, layer: "nodes" });
+
+      // Card typography (strictly fitted to interior width -> zero clipping or overflow)
+      if (isDetainee) {
+        const nf = fitText(node.name || "", w - 18, 12.8, 9.6);
+        scene.text(nf.text, x + 10, y + 36.5, { size: nf.size, fill: T.pen, anchor: "start", layer: "labels" });
+        if (node.role) {
+          const rf = fitText(node.role, w - 18, 10, 8.2, { italic: true });
+          scene.text(rf.text, x + 10, y + 52.5, {
+            size: rf.size,
+            italic: true,
+            fill: P.sepia,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
+        scene.line(x + 10, y + 59.5, x + w - 10, y + 59.5, { stroke: P.grid, sw: 0.6, opacity: 0.75, layer: "nodes" });
+        if (node.detail) {
+          const df = fitText(node.detail, w - 18, 9.3, 7.6);
+          scene.text(df.text, x + 10, y + 73.5, { size: df.size, fill: T.muted, anchor: "start", layer: "labels" });
+        }
+      } else if (compact) {
+        const nf = fitText(node.name || "", w - 14, 11, 8.4);
+        scene.text(nf.text, cx + 1, y + 20.5, { size: nf.size, fill: T.pen, anchor: "middle", layer: "labels" });
+        scene.line(x + 11, y + 26.5, x + w - 10, y + 26.5, { stroke: P.grid, sw: 0.55, opacity: 0.75, layer: "nodes" });
+        if (node.role) {
+          const rf = fitText(node.role, w - 12, 9.4, 7.6, { italic: true });
+          scene.text(rf.text, cx + 1, y + 40.5, {
+            size: rf.size,
+            italic: true,
+            fill: P.sepia,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+        if (node.detail) {
+          const df = fitText(node.detail, w - 12, 9.0, 7.4);
+          scene.text(df.text, cx + 1, y + 54.5, { size: df.size, fill: T.muted, anchor: "middle", layer: "labels" });
+        }
+      } else {
+        const nf = fitText(node.name || "", w - 20, 12.4, 9.2);
+        scene.text(nf.text, x + 11, y + 34, { size: nf.size, fill: T.pen, anchor: "start", layer: "labels" });
+        if (node.role) {
+          const rf = fitText(node.role, w - 20, 10, 8.0, { italic: true });
+          scene.text(rf.text, x + 11, y + 50, {
+            size: rf.size,
+            italic: true,
+            fill: P.sepia,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
+        scene.line(x + 11, y + 57.5, x + w - 10, y + 57.5, { stroke: P.grid, sw: 0.6, opacity: 0.75, layer: "nodes" });
+        if (node.detail) {
+          const df = fitText(node.detail, w - 20, 9.3, 7.6);
+          scene.text(df.text, x + 11, y + 71.5, { size: df.size, fill: T.muted, anchor: "start", layer: "labels" });
+        }
       }
-    }
+    });
 
-    // Subtle archival pin-rivet centered on top edge (for non-detainee cards)
-    if (!isDetainee && node.pin !== false) {
-      const pinX = compact ? cx : x + 13;
-      const pinY = y + (compact ? 4.2 : 8.5);
-      if (!compact) {
-        scene.circle(pinX, pinY, 2.6, { fill: P.brass, stroke: P.cardElevated, sw: 0.7, layer: "ornaments" });
-      }
-    }
-
-    // Mourning corner mark for deceased figures
-    if (isDeceased) {
-      scene.path(`M${r2(x + w - 12)} ${r2(y)} L${r2(x + w)} ${r2(y)} L${r2(x + w)} ${r2(y + 12)} Z`, {
-        fill: targetCol,
-        opacity: 0.85,
-        layer: "nodes",
+    if (isDyn && nSt.depth === 0) {
+      const spotCol = T.ink ? T.pen : T.highlight;
+      scene.rect(x - 3.2, y - 3.2, w + 6.4, h + 6.4, {
+        rx: 4,
+        fill: "none",
+        stroke: spotCol,
+        sw: 2.3,
+        layer: "hud",
       });
-    }
-
-    // Badge chip (top-right on wide cards, bottom-center on compact cards)
-    if (!isDetainee && node.badge) {
-      const bw = Math.min(w - 14, Math.max(46, Math.round(estWidth(node.badge, 8.8, { ls: 0.45 }) + 12)));
-      const bx = compact ? cx - bw * 0.5 : x + w - bw - (isDeceased ? 12 : 7);
-      const by = compact ? y + h - 18 : y + 6.5;
-      scene.rect(bx, by, bw, 14, {
+      const degTag = `FOCAL · ${dyn.directIn.length} IN / ${dyn.directOut.length} OUT`;
+      const tagW = Math.min(w, Math.max(82, Math.round(estWidth(degTag, 7.4, { ls: 0.4 }) + 12)));
+      scene.rect(cx - tagW * 0.5, y - 14.5, tagW, 12.5, {
         rx: 2,
-        fill: bc.bg,
-        stroke: bc.border,
-        sw: 0.75,
-        dash: isHypothesis ? [2.5, 2] : null,
-        layer: "nodes",
+        fill: T.ink ? "#141414" : T.dark ? "#0d1a26" : T.pen,
+        stroke: spotCol,
+        sw: 0.9,
+        layer: "hud",
       });
-      const bf = fitText(node.badge, bw - 6, 8.7, 7.2, { ls: 0.45 });
-      scene.text(bf.text, bx + bw * 0.5, by + 10, {
-        size: bf.size,
-        ls: 0.45,
-        fill: bc.fg,
+      scene.text(degTag, cx, y - 5.6, {
+        size: 7.4,
+        ls: 0.4,
+        fill: T.ink ? "#ffffff" : T.dark ? T.highlight : "#fbf6ea",
         anchor: "middle",
-        layer: "labels",
+        layer: "hud",
       });
-    }
-
-    // Card typography (strictly fitted to interior width -> zero clipping or overflow)
-    if (isDetainee) {
-      const nf = fitText(node.name || "", w - 18, 12.8, 9.6);
-      scene.text(nf.text, x + 10, y + 36.5, { size: nf.size, fill: T.pen, anchor: "start", layer: "labels" });
-      if (node.role) {
-        const rf = fitText(node.role, w - 18, 10, 8.2, { italic: true });
-        scene.text(rf.text, x + 10, y + 52.5, {
-          size: rf.size,
-          italic: true,
-          fill: P.sepia,
-          anchor: "start",
-          layer: "labels",
-        });
-      }
-      scene.line(x + 10, y + 59.5, x + w - 10, y + 59.5, { stroke: P.grid, sw: 0.6, opacity: 0.75, layer: "nodes" });
-      if (node.detail) {
-        const df = fitText(node.detail, w - 18, 9.3, 7.6);
-        scene.text(df.text, x + 10, y + 73.5, { size: df.size, fill: T.muted, anchor: "start", layer: "labels" });
-      }
-    } else if (compact) {
-      const nf = fitText(node.name || "", w - 14, 11, 8.4);
-      scene.text(nf.text, cx + 1, y + 20.5, { size: nf.size, fill: T.pen, anchor: "middle", layer: "labels" });
-      scene.line(x + 11, y + 26.5, x + w - 10, y + 26.5, { stroke: P.grid, sw: 0.55, opacity: 0.75, layer: "nodes" });
-      if (node.role) {
-        const rf = fitText(node.role, w - 12, 9.4, 7.6, { italic: true });
-        scene.text(rf.text, cx + 1, y + 40.5, {
-          size: rf.size,
-          italic: true,
-          fill: P.sepia,
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
-      if (node.detail) {
-        const df = fitText(node.detail, w - 12, 9.0, 7.4);
-        scene.text(df.text, cx + 1, y + 54.5, { size: df.size, fill: T.muted, anchor: "middle", layer: "labels" });
-      }
-    } else {
-      const nf = fitText(node.name || "", w - 20, 12.4, 9.2);
-      scene.text(nf.text, x + 11, y + 34, { size: nf.size, fill: T.pen, anchor: "start", layer: "labels" });
-      if (node.role) {
-        const rf = fitText(node.role, w - 20, 10, 8.0, { italic: true });
-        scene.text(rf.text, x + 11, y + 50, {
-          size: rf.size,
-          italic: true,
-          fill: P.sepia,
-          anchor: "start",
-          layer: "labels",
-        });
-      }
-      scene.line(x + 11, y + 57.5, x + w - 10, y + 57.5, { stroke: P.grid, sw: 0.6, opacity: 0.75, layer: "nodes" });
-      if (node.detail) {
-        const df = fitText(node.detail, w - 20, 9.3, 7.6);
-        scene.text(df.text, x + 11, y + 71.5, { size: df.size, fill: T.muted, anchor: "start", layer: "labels" });
-      }
+    } else if (isDyn && nSt.depth === 1 && dyn.focusId) {
+      scene.rect(x - 1.6, y - 1.6, w + 3.2, h + 3.2, {
+        rx: 3.2,
+        fill: "none",
+        stroke: acc,
+        sw: 1.25,
+        opacity: 0.85,
+        layer: "hud",
+      });
     }
 
     const badges = [node.badge, node.canonStamp].filter(Boolean);
@@ -1417,6 +1632,7 @@
       note: node.note || node.detail || "",
       color: acc,
       relatedIds: Array.from(relatedMap.get(node.id) || []),
+      meta: { clickPatch: { focusId: node.id }, priority: nSt.active ? "active" : "dim" },
     });
   }
 
@@ -1429,8 +1645,9 @@
     return [a, [mx, a[1]], [mx, b[1]], b];
   }
 
-  function drawEdges(scene, P, edges, edgeMeta, nodeCenterMap) {
+  function drawEdges(scene, P, edges, edgeMeta, nodeCenterMap, dyn) {
     const { T } = P;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const labelCmds = [];
 
     for (const edge of edges) {
@@ -1439,116 +1656,134 @@
       const pts = Array.isArray(edge.points) && edge.points.length >= 2 ? edge.points : buildEdgeFallbackPoints(edge, nodeCenterMap);
       if (!pts) continue;
 
-      const width = edge.emphasis ? 2.75 : edge.sw || (et.sw ?? 2.0);
+      const eSt = isDyn ? dyn.edgeState(edge) : { active: true, focal: false, alpha: 1, swBoost: 0, showLabel: true };
+      const baseWidth = edge.emphasis ? 2.75 : edge.sw || (et.sw ?? 2.0);
+      const width = baseWidth + eSt.swBoost;
       const dash = edge.dash !== undefined ? edge.dash : et.dash || null;
       const shorten = edge.noArrow ? 0 : 3.2;
       const poly = roundedPolyline(pts, num(edge.radius, 7), shorten);
 
-      // Theme-matched paper casing underneath for clean over/under separation
-      scene.path(poly.d, {
-        fill: "none",
-        stroke: T.paper,
-        sw: width + 2.7,
-        cap: "round",
-        join: "round",
-        opacity: 0.86,
-        layer: "links",
-      });
-      scene.path(poly.d, {
-        fill: "none",
-        stroke: col,
-        sw: width,
-        dash,
-        cap: "round",
-        join: "round",
-        layer: "links",
+      withAlpha(scene, eSt.alpha, () => {
+        // Theme-matched paper casing underneath for clean over/under separation
+        scene.path(poly.d, {
+          fill: "none",
+          stroke: T.paper,
+          sw: width + 2.7,
+          cap: "round",
+          join: "round",
+          opacity: 0.86,
+          layer: "links",
+        });
+        scene.path(poly.d, {
+          fill: "none",
+          stroke: col,
+          sw: width,
+          dash,
+          cap: "round",
+          join: "round",
+          layer: "links",
+        });
+
+        if (!edge.noArrow) {
+          drawTypedArrow(scene, poly.end[0], poly.end[1], poly.angle, edge.arrow || et.arrow || "chevron", col, P.cardElevated, "links");
+        }
       });
 
-      if (!edge.noArrow) {
-        drawTypedArrow(scene, poly.end[0], poly.end[1], poly.angle, edge.arrow || et.arrow || "chevron", col, P.cardElevated, "links");
-      }
-
-      if (edge.glyphPin) {
-        labelCmds.push({ kind: "glyphPin", edge, et, col });
-      }
-      if (!edge.suppressLabel && edge.label) {
-        labelCmds.push({ kind: "pill", edge, et, col, fallbackMid: poly.mid });
+      if (eSt.showLabel) {
+        if (edge.glyphPin) {
+          labelCmds.push({ kind: "glyphPin", edge, et, col, eSt });
+        }
+        if (!edge.suppressLabel && edge.label) {
+          labelCmds.push({ kind: "pill", edge, et, col, fallbackMid: poly.mid, eSt });
+        }
       }
     }
 
     // Draw all edge pills & glyph pins AFTER all link strokes so labels always sit cleanly on top
     for (const item of labelCmds) {
-      const { edge, et, col } = item;
-      if (item.kind === "glyphPin") {
-        const [gx, gy] = edge.glyphPin;
-        scene.circle(gx, gy, 6.4, { fill: P.cardElevated, stroke: col, sw: 1.1, layer: "labels" });
-        drawVectorGlyph(scene, et.glyph || et.id, gx, gy, 3.3, col, P.cardElevated, "labels");
-        continue;
-      }
+      const { edge, et, col, eSt } = item;
+      withAlpha(scene, eSt.alpha, () => {
+        if (item.kind === "glyphPin") {
+          const [gx, gy] = edge.glyphPin;
+          scene.circle(gx, gy, 6.4, { fill: P.cardElevated, stroke: col, sw: 1.1, layer: "labels" });
+          drawVectorGlyph(scene, et.glyph || et.id, gx, gy, 3.3, col, P.cardElevated, "labels");
+          return;
+        }
 
-      const anchorPt = edge.labelAt || item.fallbackMid || [700, 456];
-      const basePt = edge.labelPos || edge.labelPillAt || anchorPt;
-      let lx = num(basePt[0], 700);
-      let ly = num(basePt[1], 456);
-      if (Array.isArray(edge.labelOffset)) {
-        lx += num(edge.labelOffset[0], 0);
-        ly += num(edge.labelOffset[1], 0);
-      }
+        const anchorPt = edge.labelAt || item.fallbackMid || [700, 456];
+        const basePt = edge.labelPos || edge.labelPillAt || anchorPt;
+        let lx = num(basePt[0], 700);
+        let ly = num(basePt[1], 456);
+        if (Array.isArray(edge.labelOffset)) {
+          lx += num(edge.labelOffset[0], 0);
+          ly += num(edge.labelOffset[1], 0);
+        }
 
-      const isHyp = edge.epistemic === "hypothesis" || et.epistemic === "hypothesis";
-      const hasStep = edge.step !== undefined && edge.step !== null && edge.step !== "";
-      const fontSize = edge.emphasis ? 9.6 : 9.0;
-      const textW = boldWidth(edge.label, fontSize, { italic: isHyp, ls: 0.1 });
-      const iconPad = hasStep ? 19 : 16;
-      const pillW = Math.round(textW + iconPad + 14);
-      const pillH = edge.emphasis ? 19.5 : 16.8;
-      const px = lx - pillW * 0.5;
-      const py = ly - pillH * 0.5;
+        const isHyp = edge.epistemic === "hypothesis" || et.epistemic === "hypothesis";
+        const hasStep = edge.step !== undefined && edge.step !== null && edge.step !== "";
+        const fontSize = edge.emphasis ? 9.6 : 9.0;
+        const textW = boldWidth(edge.label, fontSize, { italic: isHyp, ls: 0.1 });
+        const iconPad = hasStep ? 19 : 16;
+        const pillW = Math.round(textW + iconPad + 14);
+        const pillH = edge.emphasis ? 19.5 : 16.8;
+        const px = lx - pillW * 0.5;
+        const py = ly - pillH * 0.5;
 
-      // Delicate dotted leader when pill is offset from anchor point
-      const dist = Math.hypot(lx - anchorPt[0], ly - anchorPt[1]);
-      if (dist > 4) {
-        scene.line(anchorPt[0], anchorPt[1], lx, ly, {
+        // Delicate dotted leader when pill is offset from anchor point
+        const dist = Math.hypot(lx - anchorPt[0], ly - anchorPt[1]);
+        if (dist > 4) {
+          scene.line(anchorPt[0], anchorPt[1], lx, ly, {
+            stroke: col,
+            sw: 0.8,
+            dash: [2, 2],
+            opacity: 0.65,
+            layer: "labels",
+          });
+          scene.circle(anchorPt[0], anchorPt[1], 2.2, { fill: col, layer: "labels" });
+        }
+
+        scene.rect(px, py, pillW, pillH, {
+          rx: edge.emphasis ? pillH * 0.48 : 3,
+          fill: P.pillFill(col, !!(edge.emphasis || eSt.focal), isHyp),
           stroke: col,
-          sw: 0.8,
-          dash: [2, 2],
-          opacity: 0.65,
+          sw: eSt.focal ? 1.65 : edge.emphasis ? 1.3 : 0.9,
+          dash: isHyp ? [2.5, 2] : null,
           layer: "labels",
         });
-        scene.circle(anchorPt[0], anchorPt[1], 2.2, { fill: col, layer: "labels" });
-      }
 
-      scene.rect(px, py, pillW, pillH, {
-        rx: edge.emphasis ? pillH * 0.48 : 3,
-        fill: P.pillFill(col, !!edge.emphasis, isHyp),
-        stroke: col,
-        sw: edge.emphasis ? 1.3 : 0.9,
-        dash: isHyp ? [2.5, 2] : null,
-        layer: "labels",
-      });
+        const iconX = px + (hasStep ? 10.5 : 9);
+        if (hasStep) {
+          drawStepDisc(scene, edge.step, iconX, ly, 5.8, col, P.headerFg(), "labels");
+        } else {
+          drawVectorGlyph(scene, et.glyph || et.id, iconX, ly, 3.0, col, P.cardElevated, "labels");
+        }
 
-      const iconX = px + (hasStep ? 10.5 : 9);
-      if (hasStep) {
-        drawStepDisc(scene, edge.step, iconX, ly, 5.8, col, P.headerFg(), "labels");
-      } else {
-        drawVectorGlyph(scene, et.glyph || et.id, iconX, ly, 3.0, col, P.cardElevated, "labels");
-      }
+        const textCenterX = px + iconPad + (pillW - iconPad - 6) * 0.5;
+        scene.text(edge.label, textCenterX, ly + (edge.emphasis ? 3.2 : 3.0), {
+          size: fontSize,
+          italic: isHyp,
+          ls: 0.1,
+          fill: col,
+          anchor: "middle",
+          layer: "labels",
+        });
 
-      const textCenterX = px + iconPad + (pillW - iconPad - 6) * 0.5;
-      scene.text(edge.label, textCenterX, ly + (edge.emphasis ? 3.2 : 3.0), {
-        size: fontSize,
-        italic: isHyp,
-        ls: 0.1,
-        fill: col,
-        anchor: "middle",
-        layer: "labels",
+        if (isDyn && eSt.focal && hasStep && dyn.chainStep !== null && Number(edge.step) === dyn.chainStep) {
+          scene.circle(iconX, ly, 8.8, {
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.5,
+            layer: "hud",
+          });
+        }
       });
     }
   }
 
-  function drawLedgers(scene, P, ledgers) {
+  function drawLedgers(scene, P, ledgers, dyn) {
     if (!Array.isArray(ledgers) || !ledgers.length) return;
     const { T } = P;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const y0 = 786;
     const h = 148;
     const gap = 18;
@@ -1562,195 +1797,211 @@
       const acc = P.stroke(ldg.accent || T.trim);
       const hdrBg = P.headerBg(ldg.accent || T.trim);
       const innerW = w - 22;
-
-      scene.rect(x + 2, y0 + 2, w, h, { rx: 3, fill: P.shadow, opacity: P.shadowOp * 0.85, layer: "annotations" });
-      scene.rect(x, y0, w, h, { rx: 3, fill: P.card, stroke: P.cardBorder, sw: 1.15, layer: "annotations" });
-      scene.rect(x, y0, w, 23, { rx: 2, fill: hdrBg, layer: "annotations" });
-
-      // Vector glyph inside ledger header bar
-      drawVectorGlyph(scene, ldg.glyph || "square", x + 15, y0 + 11.5, 3.8, hdrFg, hdrBg, "annotations");
+      const lAlpha = isDyn ? dyn.ledgerAlpha(ldg) : 1;
       const titleStr = (ldg.numeral ? `${ldg.numeral} · ` : "") + (ldg.title || "");
-      const tf = fitText(titleStr.toUpperCase(), w - 36, 9.7, 7.8, { ls: 0.95 });
-      scene.text(tf.text, x + 26, y0 + 15.2, {
-        size: tf.size,
-        ls: 0.95,
-        fill: hdrFg,
-        anchor: "start",
-        layer: "titles",
-      });
 
-      // Embedded Tufte micro-schematic
-      let textStartY = y0 + 72;
-      if (ldg.flowKind === "chain" && Array.isArray(ldg.steps) && ldg.steps.length) {
-        const steps = ldg.steps;
-        const stepGap = 9;
-        const availW = innerW - stepGap * (steps.length - 1);
-        const rawW = steps.map((st) => Math.max(48, boldWidth(st.text || "", 8.8, {}) + (st.tag ? 24 : 12)));
-        const rawSum = rawW.reduce((a, b) => a + b, 0) || 1;
-        const widths = rawW.map((rw) => (rw / rawSum) * availW);
-        let curX = x + 11;
-        const sy = y0 + 33;
+      withAlpha(scene, lAlpha, () => {
+        scene.rect(x + 2, y0 + 2, w, h, { rx: 3, fill: P.shadow, opacity: P.shadowOp * 0.85, layer: "annotations" });
+        scene.rect(x, y0, w, h, { rx: 3, fill: P.card, stroke: P.cardBorder, sw: 1.15, layer: "annotations" });
+        scene.rect(x, y0, w, 23, { rx: 2, fill: hdrBg, layer: "annotations" });
 
-        steps.forEach((st, si) => {
-          const sw = widths[si];
-          const isLast = si === steps.length - 1;
-          scene.rect(curX, sy, sw, 19.5, {
-            rx: 2.5,
-            fill: isLast ? hdrBg : T.ink ? "#f8f8f8" : T.dark ? T.panelAlt : T.paper,
-            stroke: acc,
-            sw: 1,
-            layer: "annotations",
+        // Vector glyph inside ledger header bar
+        drawVectorGlyph(scene, ldg.glyph || "square", x + 15, y0 + 11.5, 3.8, hdrFg, hdrBg, "annotations");
+        const tf = fitText(titleStr.toUpperCase(), w - 36, 9.7, 7.8, { ls: 0.95 });
+        scene.text(tf.text, x + 26, y0 + 15.2, {
+          size: tf.size,
+          ls: 0.95,
+          fill: hdrFg,
+          anchor: "start",
+          layer: "titles",
+        });
+
+        // Embedded Tufte micro-schematic
+        let textStartY = y0 + 72;
+        if (ldg.flowKind === "chain" && Array.isArray(ldg.steps) && ldg.steps.length) {
+          const steps = ldg.steps;
+          const stepGap = 9;
+          const availW = innerW - stepGap * (steps.length - 1);
+          const rawW = steps.map((st) => Math.max(48, boldWidth(st.text || "", 8.8, {}) + (st.tag ? 24 : 12)));
+          const rawSum = rawW.reduce((a, b) => a + b, 0) || 1;
+          const widths = rawW.map((rw) => (rw / rawSum) * availW);
+          let curX = x + 11;
+          const sy = y0 + 33;
+
+          steps.forEach((st, si) => {
+            const sw = widths[si];
+            const isLast = si === steps.length - 1;
+            const stNum = Number(st.tag || si + 1);
+            const hasChainStep = isDyn && dyn.chainStep !== null;
+            const isCurStep = hasChainStep && stNum === dyn.chainStep;
+            const stAlpha = hasChainStep && stNum > dyn.chainStep ? 0.24 : 1;
+            withAlpha(scene, stAlpha, () => {
+              scene.rect(curX, sy, sw, 19.5, {
+                rx: 2.5,
+                fill: isCurStep || isLast ? hdrBg : T.ink ? "#f8f8f8" : T.dark ? T.panelAlt : T.paper,
+                stroke: isCurStep ? (T.ink ? T.pen : T.highlight) : acc,
+                sw: isCurStep ? 1.8 : 1,
+                layer: "annotations",
+              });
+              const fg = isCurStep || isLast ? hdrFg : acc;
+              const hasTag = st.tag !== undefined && st.tag !== null && st.tag !== "";
+              if (hasTag) {
+                drawStepDisc(
+                  scene,
+                  st.tag,
+                  curX + 9.5,
+                  sy + 9.75,
+                  5.3,
+                  isCurStep || isLast ? hdrFg : acc,
+                  isCurStep || isLast ? hdrBg : hdrFg,
+                  "annotations",
+                );
+                const sf = boldFit(st.text || "", sw - 21, 8.8, 7.1);
+                scene.text(sf.text, curX + 18 + (sw - 20) * 0.5, sy + 12.8, {
+                  size: sf.size,
+                  fill: fg,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              } else {
+                const sf = fitText(st.text || "", sw - 8, 8.9, 7.2);
+                scene.text(sf.text, curX + sw * 0.5, sy + 12.8, {
+                  size: sf.size,
+                  fill: fg,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              }
+              if (!isLast) {
+                const ax1 = curX + sw + 1.5;
+                const ax2 = curX + sw + stepGap - 1.5;
+                const ay = sy + 9.75;
+                scene.line(ax1, ay, ax2 - 1, ay, { stroke: acc, sw: 1.2, cap: "round", layer: "annotations" });
+                scene.path(`M${r2(ax2 - 3.2)} ${r2(ay - 2.8)} L${r2(ax2)} ${r2(ay)} L${r2(ax2 - 3.2)} ${r2(ay + 2.8)}`, {
+                  fill: "none",
+                  stroke: acc,
+                  sw: 1.2,
+                  cap: "round",
+                  join: "round",
+                  layer: "annotations",
+                });
+              }
+            });
+            curX += sw + stepGap;
           });
-          const fg = isLast ? hdrFg : acc;
-          const hasTag = st.tag !== undefined && st.tag !== null && st.tag !== "";
-          if (hasTag) {
-            drawStepDisc(
-              scene,
-              st.tag,
-              curX + 9.5,
-              sy + 9.75,
-              5.3,
-              isLast ? hdrFg : acc,
-              isLast ? hdrBg : hdrFg,
-              "annotations",
-            );
-            const sf = boldFit(st.text || "", sw - 21, 8.8, 7.1);
-            scene.text(sf.text, curX + 18 + (sw - 20) * 0.5, sy + 12.8, {
-              size: sf.size,
-              fill: fg,
-              anchor: "middle",
-              layer: "labels",
-            });
-          } else {
-            const sf = fitText(st.text || "", sw - 8, 8.9, 7.2);
-            scene.text(sf.text, curX + sw * 0.5, sy + 12.8, {
-              size: sf.size,
-              fill: fg,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
-          if (!isLast) {
-            const ax1 = curX + sw + 1.5;
-            const ax2 = curX + sw + stepGap - 1.5;
-            const ay = sy + 9.75;
-            scene.line(ax1, ay, ax2 - 1, ay, { stroke: acc, sw: 1.2, cap: "round", layer: "annotations" });
-            scene.path(`M${r2(ax2 - 3.2)} ${r2(ay - 2.8)} L${r2(ax2)} ${r2(ay)} L${r2(ax2 - 3.2)} ${r2(ay + 2.8)}`, {
-              fill: "none",
-              stroke: acc,
-              sw: 1.2,
-              cap: "round",
-              join: "round",
+        } else if (ldg.flowKind === "compare") {
+          const sy = y0 + 29.5;
+          const hypCol = P.stroke("#7c5c3e");
+          const factCol = acc;
+          const rumAlpha = isDyn && dyn.epistemicMode === "confirmed" ? 0.25 : 1;
+          const factAlpha = isDyn && dyn.epistemicMode === "hypothesis" ? 0.28 : 1;
+          withAlpha(scene, rumAlpha, () => {
+            scene.rect(x + 11, sy, innerW, 16, {
+              rx: 2,
+              fill: T.ink ? "#fafafa" : T.dark ? T.panelAlt : T.paper,
+              stroke: hypCol,
+              sw: 0.85,
+              dash: [2.5, 2],
               layer: "annotations",
             });
-          }
-          curX += sw + stepGap;
-        });
-      } else if (ldg.flowKind === "compare") {
-        const sy = y0 + 29.5;
-        const hypCol = P.stroke("#7c5c3e");
-        const factCol = acc;
-        scene.rect(x + 11, sy, innerW, 16, {
-          rx: 2,
-          fill: T.ink ? "#fafafa" : T.dark ? T.panelAlt : T.paper,
-          stroke: hypCol,
-          sw: 0.85,
-          dash: [2.5, 2],
-          layer: "annotations",
-        });
-        drawVectorGlyph(scene, "question", x + 20, sy + 8, 3.2, hypCol, P.card, "annotations");
-        const rf = fitText(ldg.rumor || "", innerW - 24, 9.0, 7.4, { italic: true });
-        scene.text(rf.text, x + 28, sy + 11.2, {
-          size: rf.size,
-          italic: true,
-          fill: hypCol,
-          anchor: "start",
-          layer: "labels",
-        });
-
-        scene.rect(x + 11, sy + 19, innerW, 16, {
-          rx: 2,
-          fill: T.ink ? "#efefef" : T.dark ? colorMix(T.panel, factCol, 0.14) : colorMix("#fbf6ea", factCol, 0.14),
-          stroke: factCol,
-          sw: 0.9,
-          layer: "annotations",
-        });
-        drawVectorGlyph(scene, "square", x + 20, sy + 27, 2.8, factCol, P.card, "annotations");
-        const cf = fitText(ldg.confirmed || "", innerW - 24, 9.0, 7.4);
-        scene.text(cf.text, x + 28, sy + 30.2, {
-          size: cf.size,
-          fill: factCol,
-          anchor: "start",
-          layer: "labels",
-        });
-        textStartY = y0 + 81;
-      } else if (ldg.flowKind === "triad" && Array.isArray(ldg.nodes) && ldg.nodes.length) {
-        const sy = y0 + 33;
-        const tGap = 12;
-        const tn = ldg.nodes.length;
-        const tw = (innerW - tGap * (tn - 1)) / tn;
-        ldg.nodes.forEach((lbl, ti) => {
-          const cx0 = x + 11 + ti * (tw + tGap);
-          scene.rect(cx0, sy, tw, 19.5, {
-            rx: 2.5,
-            fill: T.ink ? "#f8f8f8" : T.dark ? T.panelAlt : T.paper,
-            stroke: acc,
-            sw: 1,
-            layer: "annotations",
+            drawVectorGlyph(scene, "question", x + 20, sy + 8, 3.2, hypCol, P.card, "annotations");
+            const rf = fitText(ldg.rumor || "", innerW - 24, 9.0, 7.4, { italic: true });
+            scene.text(rf.text, x + 28, sy + 11.2, {
+              size: rf.size,
+              italic: true,
+              fill: hypCol,
+              anchor: "start",
+              layer: "labels",
+            });
           });
-          const tf2 = fitText(lbl, tw - 10, 9.0, 7.4);
-          scene.text(tf2.text, cx0 + tw * 0.5, sy + 12.8, {
-            size: tf2.size,
-            fill: acc,
-            anchor: "middle",
+
+          withAlpha(scene, factAlpha, () => {
+            scene.rect(x + 11, sy + 19, innerW, 16, {
+              rx: 2,
+              fill: T.ink ? "#efefef" : T.dark ? colorMix(T.panel, factCol, 0.14) : colorMix("#fbf6ea", factCol, 0.14),
+              stroke: factCol,
+              sw: 0.9,
+              layer: "annotations",
+            });
+            drawVectorGlyph(scene, "square", x + 20, sy + 27, 2.8, factCol, P.card, "annotations");
+            const cf = fitText(ldg.confirmed || "", innerW - 24, 9.0, 7.4);
+            scene.text(cf.text, x + 28, sy + 30.2, {
+              size: cf.size,
+              fill: factCol,
+              anchor: "start",
+              layer: "labels",
+            });
+          });
+          textStartY = y0 + 81;
+        } else if (ldg.flowKind === "triad" && Array.isArray(ldg.nodes) && ldg.nodes.length) {
+          const sy = y0 + 33;
+          const tGap = 12;
+          const tn = ldg.nodes.length;
+          const tw = (innerW - tGap * (tn - 1)) / tn;
+          ldg.nodes.forEach((lbl, ti) => {
+            const cx0 = x + 11 + ti * (tw + tGap);
+            scene.rect(cx0, sy, tw, 19.5, {
+              rx: 2.5,
+              fill: T.ink ? "#f8f8f8" : T.dark ? T.panelAlt : T.paper,
+              stroke: acc,
+              sw: 1,
+              layer: "annotations",
+            });
+            const tf2 = fitText(lbl, tw - 10, 9.0, 7.4);
+            scene.text(tf2.text, cx0 + tw * 0.5, sy + 12.8, {
+              size: tf2.size,
+              fill: acc,
+              anchor: "middle",
+              layer: "labels",
+            });
+            if (ti < tn - 1) {
+              scene.line(cx0 + tw + 2, sy + 9.75, cx0 + tw + tGap - 2, sy + 9.75, {
+                stroke: acc,
+                sw: 1.3,
+                dash: [2.2, 1.8],
+                layer: "annotations",
+              });
+            }
+          });
+        } else {
+          textStartY = y0 + 42;
+        }
+
+        // Synthesis prose lines (explicit lines array OR auto-wrapped summary string)
+        const lines = Array.isArray(ldg.lines)
+          ? ldg.lines
+          : ldg.summary
+            ? wrapText(ldg.summary, innerW - 4, 9.9, { maxLines: 4 })
+            : [];
+        lines.forEach((ln, li) => {
+          const lf = fitText(ln, innerW - 2, 9.9, 8.0);
+          scene.text(lf.text, x + 12, textStartY + li * 14.2, {
+            size: lf.size,
+            fill: T.pen,
+            anchor: "start",
             layer: "labels",
           });
-          if (ti < tn - 1) {
-            scene.line(cx0 + tw + 2, sy + 9.75, cx0 + tw + tGap - 2, sy + 9.75, {
-              stroke: acc,
-              sw: 1.3,
-              dash: [2.2, 1.8],
-              layer: "annotations",
-            });
-          }
         });
-      } else {
-        textStartY = y0 + 42;
-      }
 
-      // Synthesis prose lines (explicit lines array OR auto-wrapped summary string)
-      const lines = Array.isArray(ldg.lines)
-        ? ldg.lines
-        : ldg.summary
-          ? wrapText(ldg.summary, innerW - 4, 9.9, { maxLines: 4 })
-          : [];
-      lines.forEach((ln, li) => {
-        const lf = fitText(ln, innerW - 2, 9.9, 8.0);
-        scene.text(lf.text, x + 12, textStartY + li * 14.2, {
-          size: lf.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
+        if (ldg.footer) {
+          scene.line(x + 10, y0 + h - 22, x + w - 10, y0 + h - 22, {
+            stroke: P.grid,
+            sw: 0.65,
+            opacity: 0.8,
+            layer: "annotations",
+          });
+          const ff = fitText(ldg.footer.toUpperCase(), innerW, 8.7, 7.2, { ls: 0.65 });
+          scene.text(ff.text, x + 12, y0 + h - 8.5, {
+            size: ff.size,
+            ls: 0.65,
+            fill: T.muted,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
       });
 
-      if (ldg.footer) {
-        scene.line(x + 10, y0 + h - 22, x + w - 10, y0 + h - 22, {
-          stroke: P.grid,
-          sw: 0.65,
-          opacity: 0.8,
-          layer: "annotations",
-        });
-        const ff = fitText(ldg.footer.toUpperCase(), innerW, 8.7, 7.2, { ls: 0.65 });
-        scene.text(ff.text, x + 12, y0 + h - 8.5, {
-          size: ff.size,
-          ls: 0.65,
-          fill: T.muted,
-          anchor: "start",
-          layer: "labels",
-        });
-      }
-
+      const linesHit = Array.isArray(ldg.lines) ? ldg.lines : [];
       scene.hit({
         id: ldg.id || `ledger_${idx + 1}`,
         shape: "rect",
@@ -1762,14 +2013,390 @@
         title: titleStr,
         subtitle: ldg.footer || "Archival Synthesis",
         badges: [ldg.numeral || `DOSSIER ${idx + 1}`],
-        note: ldg.note || lines.join(" "),
+        note: ldg.note || linesHit.join(" "),
         color: acc,
         relatedIds: Array.isArray(ldg.relatedIds) ? ldg.relatedIds : [],
+        meta: { clickPatch: { mode: ldg.id || `ledger_${idx + 1}` }, priority: lAlpha > 0.5 ? "active" : "dim" },
       });
     });
   }
 
-  function buildFactionBoard(scene, spec, c, geo, data) {
+  function computeFactionDynamic(dvRaw, s, geo, edgeTypes, edgeMeta, zones, hub, allNodes, edges, ledgers) {
+    const facets = hub ? resolveHubFacets(hub) : [];
+    const hubId = hub?.id || "core-hub";
+    const entityById = new Map();
+    const nodeZoneMap = new Map();
+    for (const z of zones) {
+      for (const n of z.nodes || []) {
+        if (n.id) nodeZoneMap.set(n.id, z.id);
+      }
+    }
+    for (const entry of allNodes) {
+      entityById.set(entry.node.id, { id: entry.node.id, name: entry.node.name || entry.node.id, status: entry.node.status || "active", kind: "node" });
+    }
+    for (const f of facets) {
+      entityById.set(f.id, { id: f.id, name: f.name || f.domain || f.id, status: "facet", kind: "facet" });
+    }
+    if (hub) {
+      const hName = Array.isArray(hub.titleLines) ? hub.titleLines.join(" ") : hub.title || hubId;
+      entityById.set(hubId, { id: hubId, name: hName, status: "hub", kind: "hub" });
+    }
+
+    const chainStepsSet = new Set();
+    if (hub?.internalEdge && hub.internalEdge.step !== undefined && hub.internalEdge.step !== null && hub.internalEdge.step !== "") {
+      const n = Number(hub.internalEdge.step);
+      if (Number.isFinite(n)) chainStepsSet.add(n);
+    }
+    for (const e of edges) {
+      if (e.step !== undefined && e.step !== null && e.step !== "") {
+        const n = Number(e.step);
+        if (Number.isFinite(n)) chainStepsSet.add(n);
+      }
+    }
+    const chainSteps = Array.from(chainStepsSet).sort((a, b) => a - b);
+
+    const dv = dvRaw || {};
+    let focusId = dv.focusId ?? dv.egoNodeId ?? null;
+    if (typeof focusId === "string") {
+      focusId = focusId.trim();
+      if (!focusId || focusId === "all" || !entityById.has(focusId)) focusId = null;
+    } else {
+      focusId = null;
+    }
+
+    const hops = Math.max(1, Math.min(2, Math.round(num(dv.hops ?? dv.egoHops, 1))));
+    const edgeKindSet = new Set();
+    const rawFilters = Array.isArray(dv.filterIds) ? dv.filterIds : Array.isArray(dv.edgeKinds) ? dv.edgeKinds : [];
+    for (const id of rawFilters) {
+      if (typeof id === "string" && edgeMeta[id]) edgeKindSet.add(id);
+    }
+
+    let zoneFilterId = null;
+    let rawMode = String(dv.mode || dv.eraId || "").trim().toLowerCase();
+    if (rawMode === "all") rawMode = "";
+
+    const rawLens = typeof dv.lens === "string" ? dv.lens.trim() : "";
+    if (rawLens && rawLens.toLowerCase() !== "all") {
+      const lowLens = rawLens.toLowerCase();
+      if (edgeMeta[rawLens]) edgeKindSet.add(rawLens);
+      else if (edgeMeta[lowLens]) edgeKindSet.add(lowLens);
+      else if (zones.some((z) => z.id === rawLens)) zoneFilterId = rawLens;
+      else if (entityById.has(rawLens) && !focusId) focusId = rawLens;
+      else if (!rawMode) rawMode = lowLens;
+    }
+    if (edgeKindSet.size === edgeTypes.length) edgeKindSet.clear();
+
+    // Resolve step / chainStep / era / epistemic mode
+    let chainStep = null;
+    let epistemicMode = null;
+    let eraSpec = null;
+    const dynEras = Array.isArray(geo?.dynamic?.eras) ? geo.dynamic.eras : [];
+
+    if (dv.step !== undefined && dv.step !== null && dv.step !== "") {
+      const sv = Number(dv.step);
+      if (Number.isFinite(sv)) {
+        if (dynEras.length && (rawMode === "era" || !chainSteps.length)) {
+          const idx = Math.max(0, Math.min(dynEras.length - 1, Math.round(sv)));
+          eraSpec = dynEras[idx];
+        } else if (chainSteps.length) {
+          const iv = Math.round(sv);
+          if (iv >= 0 && iv < chainSteps.length) {
+            chainStep = chainSteps[iv];
+          } else {
+            chainStep = Math.max(chainSteps[0], Math.min(chainSteps[chainSteps.length - 1], iv));
+          }
+        }
+      } else if (typeof dv.step === "string" && chainSteps.length) {
+        const m = /(\d+)/.exec(dv.step);
+        if (m) chainStep = Math.max(chainSteps[0], Math.min(chainSteps[chainSteps.length - 1], Number(m[1])));
+      }
+    }
+
+    if (rawMode) {
+      const stepMatch = /^(?:chain-?)?step[:\-_]?(\d+)$/.exec(rawMode);
+      if (stepMatch && chainSteps.length) {
+        chainStep = Math.max(chainSteps[0], Math.min(chainSteps[chainSteps.length - 1], Number(stepMatch[1])));
+      } else if (rawMode === "confirmed" || rawMode === "confirmed-only" || rawMode === "evidence") {
+        epistemicMode = "confirmed";
+      } else if (rawMode === "hypothesis" || rawMode === "hypothesis-only" || rawMode === "paranoia" || rawMode === "rumor") {
+        epistemicMode = "hypothesis";
+      } else if (rawMode === "chain" || rawMode === "chain-only") {
+        epistemicMode = "chain";
+      } else if (rawMode === "hub" && hub?.id && !focusId) {
+        focusId = hub.id;
+      } else {
+        const matchEra = dynEras.find((er) => String(er.id || "").toLowerCase() === rawMode);
+        if (matchEra) {
+          eraSpec = matchEra;
+        } else {
+          const matchLedger = ledgers.find((ld) => String(ld.id || "").toLowerCase() === rawMode);
+          if (matchLedger) {
+            eraSpec = { id: matchLedger.id, label: matchLedger.title || matchLedger.numeral, nodeIds: matchLedger.relatedIds || [] };
+          } else if (zones.some((z) => String(z.id || "").toLowerCase() === rawMode)) {
+            zoneFilterId = zones.find((z) => String(z.id || "").toLowerCase() === rawMode).id;
+          } else if (edgeMeta[rawMode]) {
+            edgeKindSet.add(rawMode);
+          } else if (FALLBACK_ERAS[rawMode]) {
+            const ids = FALLBACK_ERAS[rawMode].nodeIds.filter((id) => entityById.has(id));
+            if (ids.length) eraSpec = { id: rawMode, label: FALLBACK_ERAS[rawMode].label, nodeIds: ids };
+          }
+        }
+      }
+    }
+
+    const isDynamic = Boolean(focusId || edgeKindSet.size > 0 || zoneFilterId || epistemicMode || chainStep !== null || eraSpec);
+    const hasHypEdges = edges.some((e) => e.epistemic === "hypothesis" || edgeMeta[e.kind]?.epistemic === "hypothesis" || e.kind === "hypothesis");
+    const eraNodeSet = eraSpec && Array.isArray(eraSpec.nodeIds) ? new Set(eraSpec.nodeIds) : null;
+    const eraEdgeSet = eraSpec && Array.isArray(eraSpec.edgeIds) && eraSpec.edgeIds.length ? new Set(eraSpec.edgeIds) : null;
+    const facetIdSet = new Set(facets.map((f) => f.id));
+
+    const isEdgeHyp = (e) => e.epistemic === "hypothesis" || edgeMeta[e.kind]?.epistemic === "hypothesis" || e.kind === "hypothesis";
+
+    function edgePassesFilter(e) {
+      if (edgeKindSet.size > 0 && !edgeKindSet.has(e.kind)) return false;
+      if (epistemicMode === "confirmed" && isEdgeHyp(e)) return false;
+      if (epistemicMode === "hypothesis") {
+        if (hasHypEdges) {
+          if (!isEdgeHyp(e)) return false;
+        } else if (e.kind !== "counter" && e.kind !== "rivalry") {
+          return false;
+        }
+      }
+      if (epistemicMode === "chain") {
+        if (e.step === undefined || e.step === null || e.step === "") return false;
+      }
+      if (chainStep !== null) {
+        if (e.step === undefined || e.step === null || e.step === "" || Number(e.step) > chainStep) return false;
+      }
+      if (eraEdgeSet && !eraEdgeSet.has(e.id)) return false;
+      if (eraNodeSet) {
+        const aIn = eraNodeSet.has(e.from) || facetIdSet.has(e.from);
+        const bIn = eraNodeSet.has(e.to) || facetIdSet.has(e.to);
+        if (!aIn || !bIn) return false;
+        if (!eraNodeSet.has(e.from) && !eraNodeSet.has(e.to)) return false;
+      }
+      if (zoneFilterId) {
+        if (nodeZoneMap.get(e.from) !== zoneFilterId && nodeZoneMap.get(e.to) !== zoneFilterId) return false;
+      }
+      return true;
+    }
+
+    const allGraphEdges = hub?.internalEdge ? [hub.internalEdge, ...edges] : [...edges];
+    const filteredEdges = allGraphEdges.filter(edgePassesFilter);
+
+    // Ego-Network BFS (supports outer actor nodes, hub facets, AND the core hub medallion!)
+    const egoDepth = new Map();
+    const directIn = [];
+    const directOut = [];
+    if (focusId) {
+      const useEdges = filteredEdges.some((e) => e.from === focusId || e.to === focusId || (focusId === hubId && (facetIdSet.has(e.from) || facetIdSet.has(e.to))))
+        ? filteredEdges
+        : allGraphEdges;
+      const adj = new Map();
+      const pushAdj = (a, b, edge, dir) => {
+        if (!a || !b) return;
+        if (!adj.has(a)) adj.set(a, []);
+        adj.get(a).push({ neighbor: b, edge, dir });
+      };
+      for (const e of useEdges) {
+        pushAdj(e.from, e.to, e, "out");
+        pushAdj(e.to, e.from, e, "in");
+      }
+
+      const queue = [];
+      if (focusId === hubId) {
+        egoDepth.set(hubId, 0);
+        for (const f of facets) {
+          egoDepth.set(f.id, 0.5);
+          queue.push([f.id, 0]);
+        }
+      } else {
+        egoDepth.set(focusId, 0);
+        queue.push([focusId, 0]);
+        if (facetIdSet.has(focusId)) {
+          // Keep core medallion softly illuminated without leaking into sibling facets' outer tendrils
+          egoDepth.set(hubId, 1);
+        }
+      }
+
+      while (queue.length) {
+        const [cur, d] = queue.shift();
+        if (d >= hops) continue;
+        for (const item of adj.get(cur) || []) {
+          if (d === 0) {
+            if (item.dir === "out") directOut.push(item.edge);
+            else directIn.push(item.edge);
+          }
+          if (!egoDepth.has(item.neighbor)) {
+            egoDepth.set(item.neighbor, d + 1);
+            queue.push([item.neighbor, d + 1]);
+          }
+        }
+      }
+    }
+
+    const activeEndpoints = new Set();
+    for (const e of filteredEdges) {
+      if (e.from) activeEndpoints.add(e.from);
+      if (e.to) activeEndpoints.add(e.to);
+    }
+
+    function edgeState(edge) {
+      if (!isDynamic) return { active: true, focal: false, alpha: 1, swBoost: 0, showLabel: true };
+      const passed = edgePassesFilter(edge);
+      if (!passed) return { active: false, focal: false, alpha: 0.08, swBoost: 0, showLabel: false };
+      if (focusId) {
+        const dA = egoDepth.get(edge.from);
+        const dB = egoDepth.get(edge.to);
+        if (dA === undefined || dB === undefined) {
+          return { active: false, focal: false, alpha: 0.10, swBoost: 0, showLabel: false };
+        }
+        const isDirect = dA <= 0.5 || dB <= 0.5;
+        if (isDirect) return { active: true, focal: true, alpha: 1.0, swBoost: 0.75, showLabel: true };
+        if (Math.max(dA, dB) <= hops) return { active: true, focal: false, alpha: 0.76, swBoost: 0.25, showLabel: true };
+        return { active: false, focal: false, alpha: 0.10, swBoost: 0, showLabel: false };
+      }
+      if (chainStep !== null) {
+        const isCur = Number(edge.step) === chainStep;
+        return { active: true, focal: isCur, alpha: isCur ? 1.0 : 0.82, swBoost: isCur ? 0.9 : 0.35, showLabel: true };
+      }
+      return { active: true, focal: false, alpha: 1.0, swBoost: 0.3, showLabel: true };
+    }
+
+    function nodeState(id) {
+      if (!isDynamic) return { active: true, depth: -1, alpha: 1 };
+      if (focusId) {
+        const d = egoDepth.get(id);
+        if (d === 0) return { active: true, depth: 0, alpha: 1 };
+        if (d === 0.5 || d === 1) return { active: true, depth: 1, alpha: 1 };
+        if (d === 2) return { active: true, depth: 2, alpha: 0.8 };
+        return { active: false, depth: -1, alpha: 0.16 };
+      }
+      const ent = entityById.get(id);
+      if (epistemicMode === "confirmed" && ent?.status === "hypothesis") {
+        return { active: false, depth: -1, alpha: 0.16 };
+      }
+      if (epistemicMode === "hypothesis" && ent?.status === "hypothesis") {
+        return { active: true, depth: 1, alpha: 1 };
+      }
+      if (zoneFilterId && nodeZoneMap.get(id) === zoneFilterId) {
+        return { active: true, depth: 1, alpha: 1 };
+      }
+      if (eraNodeSet && eraNodeSet.has(id)) {
+        return { active: true, depth: 1, alpha: 1 };
+      }
+      if (id === hubId) {
+        const anyFacetLit = facets.some((f) => activeEndpoints.has(f.id));
+        return anyFacetLit ? { active: true, depth: 1, alpha: 0.9 } : { active: false, depth: -1, alpha: 0.2 };
+      }
+      if (activeEndpoints.has(id)) return { active: true, depth: 1, alpha: 1 };
+      return { active: false, depth: -1, alpha: 0.16 };
+    }
+
+    const activeNodeIds = new Set();
+    for (const id of entityById.keys()) {
+      if (nodeState(id).active) activeNodeIds.add(id);
+    }
+
+    function zoneAlpha(z) {
+      if (!isDynamic) return 1;
+      if (zoneFilterId) return z.id === zoneFilterId ? 1 : 0.24;
+      const hasActive = (z.nodes || []).some((n) => activeNodeIds.has(n.id));
+      return hasActive ? 1 : 0.28;
+    }
+
+    function ledgerAlpha(ldg) {
+      if (!isDynamic) return 1;
+      if (chainStep !== null && ldg.flowKind === "chain") return 1;
+      if (epistemicMode === "hypothesis" && ldg.flowKind === "compare") return 1;
+      if (eraSpec && eraSpec.id === ldg.id) return 1;
+      const rel = Array.isArray(ldg.relatedIds) ? ldg.relatedIds : [];
+      if (rel.some((rid) => activeNodeIds.has(rid))) return 1;
+      return 0.22;
+    }
+
+    // Build structured live HUD readout & calibration geometry
+    let readout = null;
+    if (isDynamic) {
+      const visibleEdgeCount = allGraphEdges.filter((e) => edgeState(e).active).length;
+      const parts = [];
+      let title = "";
+      let subtitle = "";
+      if (focusId) {
+        const focalEnt = entityById.get(focusId);
+        title = `EGO: ${focalEnt?.name || focusId}`;
+        subtitle = `${hops}-Hop Leverage Web · ${activeNodeIds.size} actors · ${visibleEdgeCount} vectors`;
+        parts.push(`${hops}-HOP`);
+      } else if (chainStep !== null) {
+        const stepEdge = allGraphEdges.find((e) => Number(e.step) === chainStep);
+        title = `MASTER CHAIN STEP ${chainStep}/${chainSteps[chainSteps.length - 1]}`;
+        subtitle = stepEdge?.label || "Master leverage progression";
+      } else if (eraSpec) {
+        title = eraSpec.label || eraSpec.id;
+        subtitle = `${activeNodeIds.size} actors · ${visibleEdgeCount} active vectors`;
+      } else if (epistemicMode) {
+        title =
+          epistemicMode === "confirmed"
+            ? "CONFIRMED CANON ONLY"
+            : epistemicMode === "hypothesis"
+              ? hasHypEdges
+                ? "HYPOTHESIS / PARANOIA LENS"
+                : "COUNTER-CONSPIRACY & RIVALRY LENS"
+              : "MASTER LEVERAGE CHAIN";
+        subtitle = `${visibleEdgeCount} vectors · ${activeNodeIds.size} connected actors`;
+      } else if (zoneFilterId) {
+        const zObj = zones.find((z) => z.id === zoneFilterId);
+        title = zObj ? `${zObj.numeral ? zObj.numeral + " · " : ""}${zObj.title}` : zoneFilterId;
+        subtitle = `${visibleEdgeCount} vectors touching quadrant`;
+      } else {
+        const kindLabels = Array.from(edgeKindSet).map((k) => edgeMeta[k]?.label || k);
+        title = kindLabels.join(" + ");
+        subtitle = `${visibleEdgeCount} matching vectors · ${activeNodeIds.size} actors`;
+      }
+      readout = {
+        title,
+        subtitle,
+        focusId,
+        hops,
+        chainStep,
+        epistemicMode,
+        edgeKinds: Array.from(edgeKindSet),
+        activeNodeCount: activeNodeIds.size,
+        activeEdgeCount: visibleEdgeCount,
+        inbound: directIn.map((e) => ({ from: e.from, kind: e.kind, label: e.label || "" })),
+        outbound: directOut.map((e) => ({ to: e.to, kind: e.kind, label: e.label || "" })),
+        metrics: [
+          { label: "Actors", value: `${activeNodeIds.size}` },
+          { label: "Vectors", value: `${visibleEdgeCount}` },
+          ...(focusId ? [{ label: "Degree", value: `${directIn.length} in / ${directOut.length} out` }] : []),
+          ...(chainStep !== null ? [{ label: "Chain", value: `#${chainStep}/${chainSteps[chainSteps.length - 1]}` }] : []),
+        ],
+        activeIds: Array.from(activeNodeIds),
+      };
+    }
+
+    return {
+      isDynamic,
+      focusId,
+      hops,
+      edgeKindSet,
+      zoneFilterId,
+      epistemicMode,
+      chainStep,
+      chainSteps,
+      eraSpec,
+      directIn,
+      directOut,
+      activeNodeIds,
+      edgeState,
+      nodeState,
+      zoneAlpha,
+      ledgerAlpha,
+      readout,
+    };
+  }
+
+  function buildFactionBoard(scene, spec, c, geo, data, dvArg) {
     const T = theme(c);
     const P = makePalette(T, c);
     const s = spec || {};
@@ -1844,16 +2471,44 @@
       }
     }
 
+    const dv = unwrapDynamicView(dvArg);
+    const dyn = computeFactionDynamic(dv, s, geo, edgeTypes, edgeMeta, zones, hub, allNodes, edges, ledgers);
+
     // Render archival layers in strict bottom-to-top painter's order
     drawBackdropAndChrome(scene, P, hub?.center || [700, 456]);
-    const targetHatch = drawHeaderAndLegend(scene, P, s, geo, data, edgeTypes);
-    drawZones(scene, P, zones);
-    drawHub(scene, P, hub, relatedMap, edgeMeta);
+    const targetHatch = drawHeaderAndLegend(scene, P, s, geo, data, edgeTypes, dyn);
+    drawZones(scene, P, zones, dyn);
+    drawHub(scene, P, hub, relatedMap, edgeMeta, dyn);
     for (const entry of allNodes) {
-      drawNodeCard(scene, P, entry.node, entry.accent, targetHatch, relatedMap);
+      drawNodeCard(scene, P, entry.node, entry.accent, targetHatch, relatedMap, dyn);
     }
-    drawEdges(scene, P, edges, edgeMeta, nodeCenterMap);
-    drawLedgers(scene, P, ledgers);
+    drawEdges(scene, P, edges, edgeMeta, nodeCenterMap, dyn);
+    drawLedgers(scene, P, ledgers, dyn);
+
+    if (dyn.isDynamic && dyn.readout) {
+      emitReadoutChip(scene, 700, 125, dyn.readout.title.toUpperCase(), dyn.readout.subtitle, T, {
+        anchor: "middle",
+        maxW: 560,
+      });
+    }
+
+    setSceneMeta(scene, {
+      dynamicActive: dyn.isDynamic,
+      readout: dyn.readout,
+      geometry: {
+        archetype: "faction-board",
+        kind: "faction-board",
+        hubCenter: hub?.center || [700, 456],
+        nodes: allNodes.map((e) => ({
+          id: e.node.id,
+          name: e.node.name || e.node.id,
+          box: e.node.box,
+        })),
+        facets: hub ? resolveHubFacets(hub).map((f) => ({ id: f.id, name: f.name || f.domain, at: f.at })) : [],
+        edgeTypes: edgeTypes.map((et) => ({ id: et.id, label: et.label })),
+        chainSteps: dyn.chainSteps,
+      },
+    });
   }
 
   registry.register("faction-board", buildFactionBoard);

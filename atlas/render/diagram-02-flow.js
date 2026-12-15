@@ -204,7 +204,7 @@
     return { stageX, breaks, stageById };
   }
 
-  function buildFlow(scene, spec, c, geo, data) {
+  function buildFlow(scene, spec, c, geo, data, dv = null) {
     const T = S.theme(c);
     const s = spec || {};
     const stages = Array.isArray(s.stages) ? s.stages : [];
@@ -219,6 +219,70 @@
     const metricSpec = s.metricSeries || null;
     const ledgerSpec = s.ledger || null;
     const mirrorSpec = s.mirror || null;
+
+    // Dynamic state resolution (null/empty/default runs exact static pipeline with zero clips/alpha!)
+    const dynMode = dv?.mode || null;
+    const dynLens = dv?.lens || null;
+    const dynFocusId = dv?.focusId || null;
+    const dynFilterArr = Array.isArray(dv?.filterIds) ? dv.filterIds : [];
+    const dynStep = dv?.step !== undefined && dv?.step !== null && Number.isFinite(dv.step) ? Math.round(dv.step) : null;
+    const isDynamic = Boolean(dynMode || dynLens || dynFocusId || dynStep !== null || dynFilterArr.length);
+    const showFutureGhost = dynMode !== "active-only";
+
+    const stageIdxById = new Map();
+    stages.forEach((st, idx) => stageIdxById.set(st.id, idx));
+
+    const strandIdSet = new Set(strandsSpec.map((st) => String(st.id)));
+    const counterIdSet = new Set(counterThreads.map((ct) => String(ct.id)));
+    const artifactIdSet = new Set(artifacts.map((a) => String(a.id)));
+
+    let stageIdx = null;
+    if (isDynamic) {
+      if (dynStep !== null && stages.length) {
+        stageIdx = Math.max(0, Math.min(stages.length - 1, dynStep));
+      } else if (dynFocusId && stageIdxById.has(dynFocusId)) {
+        stageIdx = stageIdxById.get(dynFocusId);
+      }
+    }
+
+    // Resolve stream / cohort isolation lens (supports "primary", "secondary", strand/counter/artifact ID, or phase key)
+    let isolateId = null;
+    if (isDynamic) {
+      const cand = dynLens || (dynFocusId && !stageIdxById.has(dynFocusId) ? dynFocusId : null) || dynFilterArr[0] || null;
+      if (cand && cand !== "all") isolateId = String(cand);
+    }
+
+    const streamAlpha = (kind, id = "") => {
+      if (!isolateId) return 1;
+      if (isolateId === "primary") return kind === "primary" || kind === "casualty" ? 1 : 0.15;
+      if (isolateId === "secondary") {
+        if (kind === "secondary") return 1;
+        if (kind === "strand") {
+          const stObj = strandsSpec.find((x) => x.id === id);
+          if (stObj && (stObj.scaleMode === "secondary" || String(id).includes("refugee"))) return 1;
+        }
+        return 0.16;
+      }
+      if (Object.hasOwn(phasesSpec, isolateId)) {
+        if (kind === "phase") return id === isolateId ? 1 : 0.18;
+        return 0.85;
+      }
+      if (strandIdSet.has(isolateId)) return kind === "strand" && id === isolateId ? 1 : 0.15;
+      if (counterIdSet.has(isolateId)) return kind === "counter" && id === isolateId ? 1 : 0.15;
+      if (artifactIdSet.has(isolateId)) return kind === "artifact" && id === isolateId ? 1 : 0.15;
+      return id === isolateId ? 1 : 0.18;
+    };
+
+    const isStreamBoosted = (kind, id = "") =>
+      Boolean(isolateId && ((kind === "strand" && id === isolateId) || (kind === "counter" && id === isolateId) || (kind === "artifact" && id === isolateId)));
+
+    const stageTimeAlpha = (stId) => {
+      if (stageIdx === null) return 1;
+      if (!stId || !stageIdxById.has(stId)) return 1;
+      const idx = stageIdxById.get(stId);
+      if (idx <= stageIdx) return 1;
+      return showFutureGhost ? 0.16 : 0;
+    };
 
     // 1. Plate chrome (masthead + colophon footer)
     const chrome = S.drawPlateChrome(scene, c, {
@@ -881,9 +945,30 @@
     // =========================================================================
     // 5. BAND I: ARTIFACT / CUSTODY RAILS, RIBBONS, STRANDS, THREADS, LOSSES
     // =========================================================================
+    const activeStageObj = stageIdx !== null && stages[stageIdx] ? stages[stageIdx] : null;
+    const stageXVal = activeStageObj ? stageX.get(activeStageObj.id) : null;
+
+    function drawWithProgressClip(y0, h, drawFn) {
+      if (stageXVal === null) {
+        drawFn(false);
+        return;
+      }
+      if (showFutureGhost && stageXVal < spineRight) {
+        scene.withClip(
+          { kind: "rect", x: r2(stageXVal + 0.5), y: y0, w: r2(Math.max(1, spineRight - stageXVal + 10)), h },
+          () => scene.withAlpha(0.16, () => drawFn(true)),
+        );
+      }
+      scene.withClip(
+        { kind: "rect", x: r2(spineLeft - 8), y: y0, w: r2(Math.max(1, stageXVal - spineLeft + 8.5)), h },
+        () => drawFn(false),
+      );
+    }
 
     // 5A. Artifact / Trophy Custody Rails (upper Band I gallery)
     artifacts.forEach((art, aIdx) => {
+      const artA = streamAlpha("artifact", art.id);
+      const artBoost = isStreamBoosted("artifact", art.id);
       const ay = num(art.y, band1Y + 18 + aIdx * 25);
       const artCol = T.stroke(art.color || T.accent2);
       const artTextCol = T.text(art.color || T.accent2);
@@ -905,57 +990,70 @@
       const finalW = Math.min(badgeW, Math.max(92, firstStopX - spineLeft - 18));
       const fitLbl = fitText(lbl, (finalW - 24) / 1.12, 8.2, 7.0, { ls: 0.35 });
 
-      scene.line(badgeX + finalW, ay, lastStopX, ay, {
-        stroke: artCol,
-        sw: 1.2,
-        dash: [4, 2.5],
-        layer: "links",
-      });
-      scene.rect(badgeX, ay - 9, finalW, 18, {
-        rx: 2.5,
-        fill: T.panel,
-        stroke: artCol,
-        sw: 0.9,
-        layer: "nodes",
-      });
-      drawIcon(scene, "diamond", badgeX + 10, ay, 3.8, artCol, T.panel, "nodes");
-      scene.text(fitLbl.text, badgeX + 18, ay + 3, {
-        size: fitLbl.size,
-        ls: 0.35,
-        fill: artTextCol,
-        anchor: "start",
-        layer: "labels",
+      const firstStageIdx = stops.reduce((m, st) => {
+        const si = st.stage && stageIdxById.has(st.stage) ? stageIdxById.get(st.stage) : 0;
+        return Math.min(m, si);
+      }, Infinity);
+      const railVisibleA = stageIdx !== null && firstStageIdx > stageIdx ? (showFutureGhost ? 0.16 : 0) : 1;
+      if (railVisibleA <= 0) return;
+
+      scene.withAlpha(artA * railVisibleA, () => {
+        scene.line(badgeX + finalW, ay, stageXVal !== null && !showFutureGhost ? Math.min(lastStopX, stageXVal) : lastStopX, ay, {
+          stroke: artCol,
+          sw: artBoost ? 2.0 : 1.2,
+          dash: [4, 2.5],
+          layer: "links",
+        });
+        scene.rect(badgeX, ay - 9, finalW, 18, {
+          rx: 2.5,
+          fill: T.panel,
+          stroke: artCol,
+          sw: artBoost ? 1.5 : 0.9,
+          layer: "nodes",
+        });
+        drawIcon(scene, "diamond", badgeX + 10, ay, 3.8, artCol, T.panel, "nodes");
+        scene.text(fitLbl.text, badgeX + 18, ay + 3, {
+          size: fitLbl.size,
+          ls: 0.35,
+          fill: artTextCol,
+          anchor: "start",
+          layer: "labels",
+        });
       });
 
       stops.forEach((st, sIdx) => {
-        const dropEnd = Math.min(secTopAtX(st.x) - 8, ay + 36);
-        if (dropEnd > ay + 8) {
-          scene.line(st.x, ay + 5, st.x, dropEnd, {
-            stroke: artCol,
-            sw: 0.7,
-            dash: [2, 2],
-            opacity: 0.5,
-            layer: "links",
-          });
-        }
-        drawIcon(scene, "diamond", st.x, ay, 4.4, artCol, T.panel, "nodes");
-        const align = st.align || (st.x > spineRight - 140 ? "end" : "start");
-        const tx = r2(st.x + (st.labelDx !== undefined ? st.labelDx : align === "end" ? -9 : align === "middle" ? 0 : 9));
-        const ty = r2(ay + (st.labelDy !== undefined ? st.labelDy : -6.5));
-        const txt = st.text || "";
-        if (txt) {
-          const maxTw = align === "start" ? Math.max(60, spineRight - tx - 6) : align === "end" ? Math.max(60, tx - spineLeft - 6) : 180;
-          const fitted = fitText(txt, maxTw, 8.6, 7.6, { italic: true });
-          scene.text(fitted.text, tx, ty, {
-            size: fitted.size,
-            italic: true,
-            fill: T.pen,
-            anchor: align,
-            halo: T.paper,
-            haloW: 3.0,
-            layer: "annotations",
-          });
-        }
+        const stTimeA = stageTimeAlpha(st.stage);
+        if (stTimeA <= 0) return;
+        scene.withAlpha(artA * stTimeA, () => {
+          const dropEnd = Math.min(secTopAtX(st.x) - 8, ay + 36);
+          if (dropEnd > ay + 8) {
+            scene.line(st.x, ay + 5, st.x, dropEnd, {
+              stroke: artCol,
+              sw: 0.7,
+              dash: [2, 2],
+              opacity: 0.5,
+              layer: "links",
+            });
+          }
+          drawIcon(scene, "diamond", st.x, ay, 4.4, artCol, T.panel, "nodes");
+          const align = st.align || (st.x > spineRight - 140 ? "end" : "start");
+          const tx = r2(st.x + (st.labelDx !== undefined ? st.labelDx : align === "end" ? -9 : align === "middle" ? 0 : 9));
+          const ty = r2(ay + (st.labelDy !== undefined ? st.labelDy : -6.5));
+          const txt = st.text || "";
+          if (txt) {
+            const maxTw = align === "start" ? Math.max(60, spineRight - tx - 6) : align === "end" ? Math.max(60, tx - spineLeft - 6) : 180;
+            const fitted = fitText(txt, maxTw, 8.6, 7.6, { italic: true });
+            scene.text(fitted.text, tx, ty, {
+              size: fitted.size,
+              italic: true,
+              fill: T.pen,
+              anchor: align,
+              halo: T.paper,
+              haloW: 3.0,
+              layer: "annotations",
+            });
+          }
+        });
         scene.hit({
           id: `${art.id || "art_" + aIdx}_s${sIdx}`,
           shape: "circle",
@@ -968,16 +1066,21 @@
           note: st.note || st.text || "",
           color: artCol,
           relatedIds: st.stage ? [`stage_${st.stage}`] : [],
+          meta: { kind: "artifact", action: "isolate", entityId: String(art.id || "art_" + aIdx) },
         });
       });
     });
 
-    // 5B. Optional Secondary Companion Ribbon (e.g., Malazan Refugee Column)
+    // Pre-create Band I gradients/patterns ONCE so two-pass active-vs-ghost clipping never duplicates SVG <defs> IDs!
+    let sFill = null;
+    let sStroke = null;
+    let sGrad = null;
+    let secHatch = null;
     if (hasSecRibbon) {
       const sRawCol = secRibbonSpec.color || "#c8964b";
-      const sFill = resolveRibbonFill(sRawCol, T);
-      const sStroke = T.ink ? "#121212" : T.stroke(sRawCol);
-      const sGrad = T.ink
+      sFill = resolveRibbonFill(sRawCol, T);
+      sStroke = T.ink ? "#121212" : T.stroke(sRawCol);
+      sGrad = T.ink
         ? sFill
         : scene.grad("flow_sec_grad", {
             kind: "linear",
@@ -991,93 +1094,30 @@
               { off: 1, color: colorMix(sFill, "#1b1006", 0.14), op: 0.84 },
             ],
           });
-      const secHatch = T.ink
+      secHatch = T.ink
         ? scene.pattern("flow_sec_ink_hatch", { kind: "dots", spacing: 5, r: 0.85, color: "#141414", op: 0.34 })
         : null;
-
-      for (let i = 0; i < secPts.length - 1; i++) {
-        const a = secPts[i];
-        const b = secPts[i + 1];
-        if (breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
-        const dx = b.x - a.x;
-        const c1x = r2(a.x + dx * 0.42);
-        const c2x = r2(b.x - dx * 0.42);
-        const aBot = r2(ribbonMidY - ribbonHalfAtX(a.x) - secGap);
-        const bBot = r2(ribbonMidY - ribbonHalfAtX(b.x) - secGap);
-        const aTop = r2(aBot - secHeight(a.value));
-        const bTop = r2(bBot - secHeight(b.value));
-
-        const polyD = `M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}L${b.x} ${bBot}C${c2x} ${bBot} ${c1x} ${aBot} ${a.x} ${aBot}Z`;
-        scene.path(polyD, { fill: sGrad, fillOp: T.ink ? 0.32 : 1, stroke: "none", layer: "bands" });
-        if (T.ink && secHatch) {
-          scene.path(polyD, { fill: secHatch, stroke: "none", layer: "bands" });
-        }
-        scene.path(`M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}`, {
-          fill: "none",
-          stroke: sStroke,
-          sw: 1.15,
-          layer: "bands",
-        });
-        scene.path(`M${a.x} ${aBot}C${c1x} ${aBot} ${c2x} ${bBot} ${b.x} ${bBot}`, {
-          fill: "none",
-          stroke: sStroke,
-          sw: 0.8,
-          opacity: 0.72,
-          layer: "bands",
-        });
-      }
-
-      // Secondary ribbon count labels
-      const secContrast = contrastOnFill(sFill, T);
-      for (const sp of secPts) {
-        if (!sp.label) continue;
-        const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
-        const h = secHeight(sp.value);
-        const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
-        const ly = r2(bot - h * 0.5 + 3.2);
-        scene.text(sp.label, lx, ly, {
-          size: h >= 24 ? 10.2 : 9.0,
-          fill: T.ink ? "#121212" : secContrast.fg,
-          halo: T.ink ? "#ffffff" : secContrast.halo,
-          haloW: T.ink ? 3.2 : 2.2,
-          layer: "labels",
-        });
-      }
-      if (secRibbonSpec.banner) {
-        const bn = secRibbonSpec.banner;
-        const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2((secPts[0].x + secPts[secPts.length - 1].x) * 0.5);
-        const bot = ribbonMidY - ribbonHalfAtX(bx) - secGap;
-        const h = secHeight(bn.value || secMaxVal * 0.85);
-        scene.text(bn.text, bx, r2(bot - h * 0.5 + num(bn.dy, 3.2)), {
-          size: 9.2,
-          italic: true,
-          fill: T.ink ? "#121212" : secContrast.fg,
-          halo: T.ink ? "#ffffff" : secContrast.halo,
-          haloW: T.ink ? 3.2 : 2.0,
-          layer: "labels",
-        });
-      }
     }
 
-    // 5C. Primary Tapered Variable-Width Minard Ribbon
+    const segFills = [];
     for (let i = 0; i < profilePts.length - 1; i++) {
       const a = profilePts[i];
       const b = profilePts[i + 1];
-      if (breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
+      if (breaks.some((br) => a.x < br.x && b.x > br.x)) {
+        segFills.push(null);
+        continue;
+      }
       const ha = halfHeight(a.value);
       const hb = halfHeight(b.value);
       const dx = b.x - a.x;
-      if (dx <= 0.1) continue;
-      const sharp = Math.abs(b.value - a.value) >= maxVal * 0.24 || dx <= 16;
-      const f = sharp ? 0.25 : 0.44;
-      const c1x = r2(a.x + dx * f);
-      const c2x = r2(b.x - dx * f);
-
+      if (dx <= 0.1) {
+        segFills.push(null);
+        continue;
+      }
       const yATop = r2(ribbonMidY - ha);
       const yBTop = r2(ribbonMidY - hb);
       const yABot = r2(ribbonMidY + ha);
       const yBBot = r2(ribbonMidY + hb);
-
       const phA = getPhase(a.phase);
       const phB = getPhase(b.phase);
       const segFill = T.ink
@@ -1094,318 +1134,433 @@
               { off: 1, color: colorMix(phB.fill, "#160c05", T.dark ? 0.12 : 0.2), op: 0.96 },
             ],
           });
-
-      const d = `M${a.x} ${yATop}C${c1x} ${yATop} ${c2x} ${yBTop} ${b.x} ${yBTop}L${b.x} ${yBBot}C${c2x} ${yBBot} ${c1x} ${yABot} ${a.x} ${yABot}Z`;
-      scene.path(d, { fill: segFill, stroke: "none", layer: "bands" });
-      if (T.ink && phA.inkPat) {
-        scene.path(d, { fill: phA.inkPat, stroke: "none", layer: "bands" });
-      }
-      scene.path(`M${a.x} ${yATop}C${c1x} ${yATop} ${c2x} ${yBTop} ${b.x} ${yBTop}`, {
-        fill: "none",
-        stroke: T.pen,
-        sw: 1.35,
-        layer: "bands",
-      });
-      scene.path(`M${a.x} ${yABot}C${c1x} ${yABot} ${c2x} ${yBBot} ${b.x} ${yBBot}`, {
-        fill: "none",
-        stroke: T.pen,
-        sw: 1.35,
-        layer: "bands",
-      });
-      if (!T.ink && Math.min(ha, hb) > 8) {
-        scene.path(`M${a.x} ${r2(yATop + 2.4)}C${c1x} ${r2(yATop + 2.4)} ${c2x} ${r2(yBTop + 2.4)} ${b.x} ${r2(yBTop + 2.4)}`, {
-          fill: "none",
-          stroke: T.dark ? "#fff6de" : "#fbf6ea",
-          sw: 1.15,
-          opacity: 0.28,
-          layer: "bands",
-        });
-      }
-
-      // Optional catastrophic fracture line
-      if (a.fracture) {
-        const fh = Math.max(ha, hb) + 5;
-        scene.line(a.x, ribbonMidY - fh, a.x, ribbonMidY + fh, {
-          stroke: T.accent,
-          sw: 2.0,
-          dash: a.fractureStyle === "solid" ? undefined : [3, 2],
-          layer: "nodes",
-        });
-      }
-    }
-    // Check terminal fracture on last profile point
-    const lastProf = profilePts[profilePts.length - 1];
-    if (lastProf?.fracture) {
-      const fh = halfHeight(lastProf.value) + 6;
-      scene.line(lastProf.x, ribbonMidY - fh, lastProf.x, ribbonMidY + fh, {
-        stroke: T.accent,
-        sw: 2.1,
-        layer: "nodes",
-      });
+      segFills.push(segFill);
     }
 
-    // 5D. Split / Detached / Sanctuary / Aftermath Strands
+    // 5B..5F rendered cleanly inside synchronized active-vs-ghost progress clip!
     const strandGeom = new Map();
-    for (const st of strandsSpec) {
-      const wps = (st.waypoints || []).map((wp) => ({
-        x: wp.stage ? xOf(wp.stage, wp.dx || 0) : r2(num(wp.x, spineLeft + 40)),
-        y: r2(ribbonMidY + num(wp.yOffset, 0)),
-        value: Math.max(0, num(wp.value, 1)),
-        scaleMax: st.scaleMode === "secondary" && hasSecRibbon ? secMaxVal : maxVal,
-        scaleHalf: st.scaleMode === "secondary" && hasSecRibbon ? secMaxH * 0.5 : maxRibbonHalf,
-      }));
-      if (wps.length < 2) continue;
-      strandGeom.set(st.id, wps);
+    drawWithProgressClip(band1Y, band1H, (isGhostPass) => {
+      // 5B. Optional Secondary Companion Ribbon (e.g., Malazan Refugee Column)
+      if (hasSecRibbon) {
+        scene.withAlpha(streamAlpha("secondary"), () => {
+          for (let i = 0; i < secPts.length - 1; i++) {
+            const a = secPts[i];
+            const b = secPts[i + 1];
+            if (breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
+            const dx = b.x - a.x;
+            const c1x = r2(a.x + dx * 0.42);
+            const c2x = r2(b.x - dx * 0.42);
+            const aBot = r2(ribbonMidY - ribbonHalfAtX(a.x) - secGap);
+            const bBot = r2(ribbonMidY - ribbonHalfAtX(b.x) - secGap);
+            const aTop = r2(aBot - secHeight(a.value));
+            const bTop = r2(bBot - secHeight(b.value));
 
-      const sHalf = (wp) => {
-        if (wp.value <= 0) return 0;
-        const hh = (wp.value / Math.max(1, wp.scaleMax)) * wp.scaleHalf;
-        return Math.max(st.minHalf || 2.1, Math.min(st.maxHalf || 24, hh));
-      };
+            const polyD = `M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}L${b.x} ${bBot}C${c2x} ${bBot} ${c1x} ${aBot} ${a.x} ${aBot}Z`;
+            scene.path(polyD, { fill: sGrad, fillOp: T.ink ? 0.32 : 1, stroke: "none", layer: "bands" });
+            if (T.ink && secHatch) {
+              scene.path(polyD, { fill: secHatch, stroke: "none", layer: "bands" });
+            }
+            scene.path(`M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}`, {
+              fill: "none",
+              stroke: sStroke,
+              sw: 1.15,
+              layer: "bands",
+            });
+            scene.path(`M${a.x} ${aBot}C${c1x} ${aBot} ${c2x} ${bBot} ${b.x} ${bBot}`, {
+              fill: "none",
+              stroke: sStroke,
+              sw: 0.8,
+              opacity: 0.72,
+              layer: "bands",
+            });
+          }
 
-      const stCol = resolveRibbonFill(st.color || T.accent, T);
-      const topPts = wps.map((wp) => [wp.x, r2(wp.y - sHalf(wp))]);
-      const botPts = wps.map((wp) => [wp.x, r2(wp.y + sHalf(wp))]);
-      let dTop = `M${topPts[0][0]} ${topPts[0][1]}`;
-      for (let i = 1; i < topPts.length; i++) {
-        const mx = r2((topPts[i - 1][0] + topPts[i][0]) * 0.5);
-        dTop += `C${mx} ${topPts[i - 1][1]} ${mx} ${topPts[i][1]} ${topPts[i][0]} ${topPts[i][1]}`;
+          // Secondary ribbon count labels
+          const secContrast = contrastOnFill(sFill, T);
+          for (const sp of secPts) {
+            if (!sp.label) continue;
+            const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
+            const h = secHeight(sp.value);
+            const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
+            const ly = r2(bot - h * 0.5 + 3.2);
+            scene.text(sp.label, lx, ly, {
+              size: h >= 24 ? 10.2 : 9.0,
+              fill: T.ink ? "#121212" : secContrast.fg,
+              halo: T.ink ? "#ffffff" : secContrast.halo,
+              haloW: T.ink ? 3.2 : 2.2,
+              layer: "labels",
+            });
+          }
+          if (secRibbonSpec.banner) {
+            const bn = secRibbonSpec.banner;
+            const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2((secPts[0].x + secPts[secPts.length - 1].x) * 0.5);
+            const bot = ribbonMidY - ribbonHalfAtX(bx) - secGap;
+            const h = secHeight(bn.value || secMaxVal * 0.85);
+            scene.text(bn.text, bx, r2(bot - h * 0.5 + num(bn.dy, 3.2)), {
+              size: 9.2,
+              italic: true,
+              fill: T.ink ? "#121212" : secContrast.fg,
+              halo: T.ink ? "#ffffff" : secContrast.halo,
+              haloW: T.ink ? 3.2 : 2.0,
+              layer: "labels",
+            });
+          }
+        });
       }
-      let dBot = `L${botPts[botPts.length - 1][0]} ${botPts[botPts.length - 1][1]}`;
-      for (let i = botPts.length - 2; i >= 0; i--) {
-        const mx = r2((botPts[i + 1][0] + botPts[i][0]) * 0.5);
-        dBot += `C${mx} ${botPts[i + 1][1]} ${mx} ${botPts[i][1]} ${botPts[i][0]} ${botPts[i][1]}`;
-      }
-      scene.path(`${dTop}${dBot}Z`, {
-        fill: stCol,
-        fillOp: st.opacity ?? (T.ink ? 0.55 : 0.92),
-        stroke: T.pen,
-        sw: 1.0,
-        layer: "bands",
+
+      // 5C. Primary Tapered Variable-Width Minard Ribbon
+      scene.withAlpha(streamAlpha("primary"), () => {
+        for (let i = 0; i < profilePts.length - 1; i++) {
+          const a = profilePts[i];
+          const b = profilePts[i + 1];
+          const segFill = segFills[i];
+          if (!segFill) continue;
+          const ha = halfHeight(a.value);
+          const hb = halfHeight(b.value);
+          const dx = b.x - a.x;
+          const sharp = Math.abs(b.value - a.value) >= maxVal * 0.24 || dx <= 16;
+          const f = sharp ? 0.25 : 0.44;
+          const c1x = r2(a.x + dx * f);
+          const c2x = r2(b.x - dx * f);
+
+          const yATop = r2(ribbonMidY - ha);
+          const yBTop = r2(ribbonMidY - hb);
+          const yABot = r2(ribbonMidY + ha);
+          const yBBot = r2(ribbonMidY + hb);
+          const phA = getPhase(a.phase);
+          const phaseMul = Object.hasOwn(phasesSpec, isolateId || "") ? streamAlpha("phase", a.phase) : 1;
+
+          scene.withAlpha(phaseMul, () => {
+            const d = `M${a.x} ${yATop}C${c1x} ${yATop} ${c2x} ${yBTop} ${b.x} ${yBTop}L${b.x} ${yBBot}C${c2x} ${yBBot} ${c1x} ${yABot} ${a.x} ${yABot}Z`;
+            scene.path(d, { fill: segFill, stroke: "none", layer: "bands" });
+            if (T.ink && phA.inkPat) {
+              scene.path(d, { fill: phA.inkPat, stroke: "none", layer: "bands" });
+            }
+            scene.path(`M${a.x} ${yATop}C${c1x} ${yATop} ${c2x} ${yBTop} ${b.x} ${yBTop}`, {
+              fill: "none",
+              stroke: T.pen,
+              sw: 1.35,
+              layer: "bands",
+            });
+            scene.path(`M${a.x} ${yABot}C${c1x} ${yABot} ${c2x} ${yBBot} ${b.x} ${yBBot}`, {
+              fill: "none",
+              stroke: T.pen,
+              sw: 1.35,
+              layer: "bands",
+            });
+            if (!T.ink && Math.min(ha, hb) > 8) {
+              scene.path(`M${a.x} ${r2(yATop + 2.4)}C${c1x} ${r2(yATop + 2.4)} ${c2x} ${r2(yBTop + 2.4)} ${b.x} ${r2(yBTop + 2.4)}`, {
+                fill: "none",
+                stroke: T.dark ? "#fff6de" : "#fbf6ea",
+                sw: 1.15,
+                opacity: 0.28,
+                layer: "bands",
+              });
+            }
+
+            // Optional catastrophic fracture line
+            if (a.fracture) {
+              const fh = Math.max(ha, hb) + 5;
+              scene.line(a.x, ribbonMidY - fh, a.x, ribbonMidY + fh, {
+                stroke: T.accent,
+                sw: 2.0,
+                dash: a.fractureStyle === "solid" ? undefined : [3, 2],
+                layer: "nodes",
+              });
+            }
+          });
+        }
+        // Check terminal fracture on last profile point
+        const lastProf = profilePts[profilePts.length - 1];
+        if (lastProf?.fracture) {
+          const fh = halfHeight(lastProf.value) + 6;
+          scene.line(lastProf.x, ribbonMidY - fh, lastProf.x, ribbonMidY + fh, {
+            stroke: T.accent,
+            sw: 2.1,
+            layer: "nodes",
+          });
+        }
       });
-      if (T.ink && st.hatched) {
-        scene.path(`${dTop}${dBot}Z`, { fill: ledgerHatch, stroke: "none", layer: "bands" });
+
+      // 5D. Split / Detached / Sanctuary / Aftermath Strands
+      for (const st of strandsSpec) {
+        const wps = (st.waypoints || []).map((wp) => ({
+          x: wp.stage ? xOf(wp.stage, wp.dx || 0) : r2(num(wp.x, spineLeft + 40)),
+          y: r2(ribbonMidY + num(wp.yOffset, 0)),
+          value: Math.max(0, num(wp.value, 1)),
+          scaleMax: st.scaleMode === "secondary" && hasSecRibbon ? secMaxVal : maxVal,
+          scaleHalf: st.scaleMode === "secondary" && hasSecRibbon ? secMaxH * 0.5 : maxRibbonHalf,
+        }));
+        if (wps.length < 2) continue;
+        if (!isGhostPass) strandGeom.set(st.id, wps);
+
+        const sHalf = (wp) => {
+          if (wp.value <= 0) return 0;
+          const hh = (wp.value / Math.max(1, wp.scaleMax)) * wp.scaleHalf;
+          return Math.max(st.minHalf || 2.1, Math.min(st.maxHalf || 24, hh));
+        };
+
+        const stCol = resolveRibbonFill(st.color || T.accent, T);
+        const stA = streamAlpha("strand", st.id);
+        const stBoost = isStreamBoosted("strand", st.id);
+
+        scene.withAlpha(stA, () => {
+          const topPts = wps.map((wp) => [wp.x, r2(wp.y - sHalf(wp))]);
+          const botPts = wps.map((wp) => [wp.x, r2(wp.y + sHalf(wp))]);
+          let dTop = `M${topPts[0][0]} ${topPts[0][1]}`;
+          for (let i = 1; i < topPts.length; i++) {
+            const mx = r2((topPts[i - 1][0] + topPts[i][0]) * 0.5);
+            dTop += `C${mx} ${topPts[i - 1][1]} ${mx} ${topPts[i][1]} ${topPts[i][0]} ${topPts[i][1]}`;
+          }
+          let dBot = `L${botPts[botPts.length - 1][0]} ${botPts[botPts.length - 1][1]}`;
+          for (let i = botPts.length - 2; i >= 0; i--) {
+            const mx = r2((botPts[i + 1][0] + botPts[i][0]) * 0.5);
+            dBot += `C${mx} ${botPts[i + 1][1]} ${mx} ${botPts[i][1]} ${botPts[i][0]} ${botPts[i][1]}`;
+          }
+          scene.path(`${dTop}${dBot}Z`, {
+            fill: stCol,
+            fillOp: st.opacity ?? (T.ink ? 0.55 : 0.92),
+            stroke: T.pen,
+            sw: stBoost ? 1.85 : 1.0,
+            layer: "bands",
+          });
+          if (T.ink && st.hatched) {
+            scene.path(`${dTop}${dBot}Z`, { fill: ledgerHatch, stroke: "none", layer: "bands" });
+          }
+
+          // Strand inline labels
+          for (const lbl of st.labels || []) {
+            const lx = lbl.stage ? xOf(lbl.stage, lbl.dx || 0) : r2(num(lbl.x, wps[0].x));
+            const ly = r2(ribbonMidY + num(lbl.yOffset, 0));
+            const col = lbl.onRibbon ? contrastOnFill(stCol, T).fg : T.text(st.color || T.pen);
+            const halo = lbl.onRibbon ? contrastOnFill(stCol, T).halo : T.paper;
+            scene.text(lbl.text, lx, ly, {
+              size: num(lbl.size, 8.8),
+              italic: !!lbl.italic,
+              fill: col,
+              anchor: lbl.align || "middle",
+              halo,
+              haloW: 2.8,
+              layer: "labels",
+            });
+          }
+
+          // Terminal medallion (slain cross, sanctuary shield, or 0 counter)
+          if (st.terminal) {
+            const lastWp = wps[wps.length - 1];
+            const termCol = st.terminal.kind === "saved" || st.terminal.kind === "sanctuary" ? T.accent3 : T.accent;
+            const termFg = T.ink ? "#ffffff" : "#fbf6ea";
+            scene.circle(lastWp.x, lastWp.y, 6.0, {
+              fill: termCol,
+              stroke: T.panel,
+              sw: 1.25,
+              layer: "nodes",
+            });
+            if (st.terminal.text) {
+              scene.text(st.terminal.text, lastWp.x, lastWp.y + 3.1, {
+                size: 8.8,
+                fill: termFg,
+                anchor: "middle",
+                layer: "labels",
+              });
+            } else {
+              drawIcon(scene, st.terminal.kind || "cross", lastWp.x, lastWp.y, 3.6, termFg, termCol, "nodes");
+            }
+          }
+        });
+
+        // Interactive hit on strand midpoint (emit once!)
+        if (!isGhostPass && st.title) {
+          const midWp = wps[Math.floor(wps.length / 2)];
+          scene.hit({
+            id: `strand_${st.id}`,
+            shape: "rect",
+            x: Math.min(wps[0].x, wps[wps.length - 1].x),
+            y: midWp.y - Math.max(10, sHalf(midWp)),
+            w: Math.max(24, Math.abs(wps[wps.length - 1].x - wps[0].x)),
+            h: Math.max(20, sHalf(midWp) * 2),
+            title: st.title,
+            subtitle: st.subtitle || "",
+            badges: st.badges || [],
+            note: st.note || "",
+            color: stCol,
+            meta: { kind: "strand", action: "isolate", entityId: String(st.id) },
+          });
+        }
       }
 
-      // Strand inline labels
-      for (const lbl of st.labels || []) {
-        const lx = lbl.stage ? xOf(lbl.stage, lbl.dx || 0) : r2(num(lbl.x, wps[0].x));
-        const ly = r2(ribbonMidY + num(lbl.yOffset, 0));
-        const col = lbl.onRibbon ? contrastOnFill(stCol, T).fg : T.text(st.color || T.pen);
-        const halo = lbl.onRibbon ? contrastOnFill(stCol, T).halo : T.paper;
-        scene.text(lbl.text, lx, ly, {
-          size: num(lbl.size, 8.8),
-          italic: !!lbl.italic,
-          fill: col,
-          anchor: lbl.align || "middle",
-          halo,
-          haloW: 2.8,
-          layer: "labels",
+      // Optional crossovers between strands
+      for (const cx of s.crossovers || []) {
+        const ax = xOf(cx.fromStage, cx.fromDx || 0);
+        const ay = r2(ribbonMidY + num(cx.fromYOffset, 0));
+        const bx = xOf(cx.toStage, cx.toDx || 0);
+        const by = r2(ribbonMidY + num(cx.toYOffset, 0));
+        const mx = r2((ax + bx) * 0.5);
+        scene.path(`M${ax} ${ay}C${mx} ${ay} ${mx} ${by} ${bx} ${by}`, {
+          fill: "none",
+          stroke: T.stroke(cx.color || T.trim),
+          sw: 1.85,
+          dash: [3, 2],
+          layer: "links",
         });
       }
 
-      // Terminal medallion (slain cross, sanctuary shield, or 0 counter)
-      if (st.terminal) {
-        const lastWp = wps[wps.length - 1];
-        const termCol = st.terminal.kind === "saved" || st.terminal.kind === "sanctuary" ? T.accent3 : T.accent;
-        const termFg = T.ink ? "#ffffff" : "#fbf6ea";
-        scene.circle(lastWp.x, lastWp.y, 6.0, {
-          fill: termCol,
-          stroke: T.panel,
-          sw: 1.25,
-          layer: "nodes",
-        });
-        if (st.terminal.text) {
-          scene.text(st.terminal.text, lastWp.x, lastWp.y + 3.1, {
-            size: 8.8,
-            fill: termFg,
-            anchor: "middle",
+      // 5E. Direct Minard Headcount Numerals & Inner Phase Banners
+      scene.withAlpha(streamAlpha("primary"), () => {
+        for (const p of profilePts) {
+          if (!p.label) continue;
+          const lx = p.labelStage ? xOf(p.labelStage, p.labelDx || 0) : r2(p.x + num(p.labelDx, 0));
+          const hh = halfHeight(p.value);
+          const isNarrow = hh < 13;
+          const ph = getPhase(p.phase);
+          const ly = isNarrow ? r2(ribbonMidY - hh - 6.5) : r2(ribbonMidY + 4.2);
+          const ct = contrastOnFill(ph.fill, T);
+          const fg = isNarrow ? T.pen : T.ink ? "#121212" : ct.fg;
+          const halo = isNarrow ? T.paper : T.ink ? "#ffffff" : ct.halo;
+          const fs = hh >= 42 ? 16.5 : hh >= 22 ? 12.2 : 9.6;
+          scene.text(p.label, lx, ly, {
+            size: fs,
+            fill: fg,
+            halo,
+            haloW: isNarrow ? 3.0 : T.ink ? 3.5 : 2.4,
             layer: "labels",
           });
-        } else {
-          drawIcon(scene, st.terminal.kind || "cross", lastWp.x, lastWp.y, 3.6, termFg, termCol, "nodes");
         }
-      }
 
-      // Interactive hit on strand midpoint
-      const midWp = wps[Math.floor(wps.length / 2)];
-      if (st.title) {
-        scene.hit({
-          id: `strand_${st.id}`,
-          shape: "rect",
-          x: Math.min(wps[0].x, wps[wps.length - 1].x),
-          y: midWp.y - Math.max(10, sHalf(midWp)),
-          w: Math.max(24, Math.abs(wps[wps.length - 1].x - wps[0].x)),
-          h: Math.max(20, sHalf(midWp) * 2),
-          title: st.title,
-          subtitle: st.subtitle || "",
-          badges: st.badges || [],
-          note: st.note || "",
-          color: stCol,
-        });
-      }
-    }
-
-    // Optional crossovers between strands
-    for (const cx of s.crossovers || []) {
-      const ax = xOf(cx.fromStage, cx.fromDx || 0);
-      const ay = r2(ribbonMidY + num(cx.fromYOffset, 0));
-      const bx = xOf(cx.toStage, cx.toDx || 0);
-      const by = r2(ribbonMidY + num(cx.toYOffset, 0));
-      const mx = r2((ax + bx) * 0.5);
-      scene.path(`M${ax} ${ay}C${mx} ${ay} ${mx} ${by} ${bx} ${by}`, {
-        fill: "none",
-        stroke: T.stroke(cx.color || T.trim),
-        sw: 1.85,
-        dash: [3, 2],
-        layer: "links",
-      });
-    }
-
-    // 5E. Direct Minard Headcount Numerals & Inner Phase Banners
-    for (const p of profilePts) {
-      if (!p.label) continue;
-      const lx = p.labelStage ? xOf(p.labelStage, p.labelDx || 0) : r2(p.x + num(p.labelDx, 0));
-      const hh = halfHeight(p.value);
-      const isNarrow = hh < 13;
-      const ph = getPhase(p.phase);
-      const ly = isNarrow ? r2(ribbonMidY - hh - 6.5) : r2(ribbonMidY + 4.2);
-      const ct = contrastOnFill(ph.fill, T);
-      const fg = isNarrow ? T.pen : T.ink ? "#121212" : ct.fg;
-      const halo = isNarrow ? T.paper : T.ink ? "#ffffff" : ct.halo;
-      const fs = hh >= 42 ? 16.5 : hh >= 22 ? 12.2 : 9.6;
-      scene.text(p.label, lx, ly, {
-        size: fs,
-        fill: fg,
-        halo,
-        haloW: isNarrow ? 3.0 : T.ink ? 3.5 : 2.4,
-        layer: "labels",
-      });
-    }
-
-    for (const bn of ribbonSpec.banners || []) {
-      const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2(num(bn.x, spineLeft + spineW * 0.5));
-      const ph = getPhase(bn.phase);
-      const ct = contrastOnFill(ph.fill, T);
-      const lines = Array.isArray(bn.lines) ? bn.lines : [bn.text || ""];
-      lines.forEach((ln, idx) => {
-        scene.text(ln, bx, r2(ribbonMidY + num(bn.yOffset, 18) + idx * 10.5), {
-          size: num(bn.size, 9.0),
-          italic: true,
-          fill: T.ink ? "#121212" : ct.fg,
-          halo: T.ink ? "#ffffff" : ct.halo,
-          haloW: T.ink ? 3.2 : 1.9,
-          opacity: 0.94,
-          layer: "labels",
-        });
-      });
-    }
-
-    // 5F. Persistent Counter-Threads (e.g., Judge Holden, Coltaine's Soul-Crows)
-    for (const ct of counterThreads) {
-      const nodes = (ct.nodes || []).map((nd) => ({
-        ...nd,
-        x: nd.stage ? xOf(nd.stage, nd.dx || 0) : r2(num(nd.x, spineLeft + 24)),
-        y: r2(ribbonMidY + num(nd.yOffset, -40)),
-      }));
-      if (nodes.length < 2) continue;
-      const outerCol = T.ink ? "#121212" : T.dark ? "#091018" : ct.outerColor || "#342a21";
-      const innerCol = T.ink ? "#ffffff" : ct.color || T.highlight;
-
-      for (let i = 0; i < nodes.length - 1; i++) {
-        const a = nodes[i];
-        const b = nodes[i + 1];
-        const spansBreak = breaks.some((br) => a.x < br.x && b.x > br.x);
-        if (spansBreak) {
-          scene.line(a.x, a.y, b.x, b.y, {
-            stroke: T.ink ? "#121212" : innerCol,
-            sw: 1.6,
-            dash: [2.5, 3],
-            layer: "links",
-          });
-          continue;
-        }
-        const mx = r2((a.x + b.x) * 0.5);
-        const segD = `M${a.x} ${a.y}C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}`;
-        if (b.style === "dashed") {
-          scene.path(segD, { fill: "none", stroke: outerCol, sw: 2.3, dash: [5, 3.5], opacity: 0.78, layer: "links" });
-          scene.path(segD, { fill: "none", stroke: innerCol, sw: 1.0, dash: [5, 3.5], layer: "links" });
-        } else {
-          scene.path(segD, { fill: "none", stroke: outerCol, sw: 3.2, layer: "links" });
-          scene.path(segD, { fill: "none", stroke: innerCol, sw: 1.35, layer: "links" });
-        }
-      }
-
-      // Origin medallion
-      scene.circle(nodes[0].x, nodes[0].y, 3.8, { fill: innerCol, stroke: outerCol, sw: 1.3, layer: "nodes" });
-
-      // Mid-thread annotations
-      for (const note of ct.notes || []) {
-        const nx = note.stage ? xOf(note.stage, note.dx || 0) : r2(num(note.x, spineLeft + 200));
-        const ny = r2(ribbonMidY + num(note.yOffset, -54));
-        scene.text(note.text, nx, ny, {
-          size: 8.6,
-          italic: true,
-          fill: T.ink ? "#121212" : T.dark ? innerCol : outerCol,
-          anchor: note.align || "middle",
-          halo: T.paper,
-          haloW: 3.0,
-          layer: "annotations",
-        });
-      }
-
-      // Finale emblem (e.g., starburst / crow-star / infinity medallion)
-      if (ct.finale) {
-        const fn = ct.finale;
-        const lastN = nodes[nodes.length - 1];
-        const fx = fn.stage ? xOf(fn.stage, fn.dx || 0) : lastN.x;
-        const fy = fn.yOffset !== undefined ? r2(ribbonMidY + fn.yOffset) : lastN.y;
-        const fCol = T.ink ? "#121212" : innerCol;
-        drawIcon(scene, fn.glyph || "starburst", fx, fy, 10.5, fCol, T.panel, "nodes");
-        if (fn.innerGlyph) {
-          drawIcon(scene, fn.innerGlyph, fx, fy, 3.6, T.ink ? "#121212" : outerCol, T.panel, "nodes");
-        }
-        const tx = Math.min(spineRight - 6, r2(fx + num(fn.textDx, 18)));
-        const ty = r2(fy + num(fn.textDy, -26));
-        const tAlign = fn.align || (fx > spineRight - 90 ? "end" : "middle");
-        if (fn.title) {
-          scene.text(fn.title.toUpperCase(), tx, ty, {
-            size: 8.9,
-            fill: T.ink ? "#121212" : T.dark ? innerCol : outerCol,
-            anchor: tAlign,
-            halo: T.paper,
-            haloW: 3.0,
-            layer: "labels",
+        for (const bn of ribbonSpec.banners || []) {
+          const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2(num(bn.x, spineLeft + spineW * 0.5));
+          const ph = getPhase(bn.phase);
+          const ct = contrastOnFill(ph.fill, T);
+          const lines = Array.isArray(bn.lines) ? bn.lines : [bn.text || ""];
+          lines.forEach((ln, idx) => {
+            scene.text(ln, bx, r2(ribbonMidY + num(bn.yOffset, 18) + idx * 10.5), {
+              size: num(bn.size, 9.0),
+              italic: true,
+              fill: T.ink ? "#121212" : ct.fg,
+              halo: T.ink ? "#ffffff" : ct.halo,
+              haloW: T.ink ? 3.2 : 1.9,
+              opacity: 0.94,
+              layer: "labels",
+            });
           });
         }
-        if (fn.quote) {
-          scene.text(fn.quote, tx, ty + 11, {
-            size: 8.5,
-            italic: true,
-            fill: T.trim,
-            anchor: tAlign,
-            halo: T.paper,
-            haloW: 3.0,
-            layer: "annotations",
-          });
-        }
-        scene.hit({
-          id: `thread_${ct.id || "ct"}`,
-          shape: "circle",
-          cx: fx,
-          cy: fy,
-          r: 14,
-          title: ct.label || fn.title || "Persistent Thread",
-          subtitle: fn.quote || "",
-          badges: ct.badges || ["Counter-Thread"],
-          note: ct.note || "",
-          color: fCol,
+      });
+
+      // 5F. Persistent Counter-Threads (e.g., Judge Holden, Coltaine's Soul-Crows)
+      for (const ct of counterThreads) {
+        const nodes = (ct.nodes || []).map((nd) => ({
+          ...nd,
+          x: nd.stage ? xOf(nd.stage, nd.dx || 0) : r2(num(nd.x, spineLeft + 24)),
+          y: r2(ribbonMidY + num(nd.yOffset, -40)),
+        }));
+        if (nodes.length < 2) continue;
+        const outerCol = T.ink ? "#121212" : T.dark ? "#091018" : ct.outerColor || "#342a21";
+        const innerCol = T.ink ? "#ffffff" : ct.color || T.highlight;
+        const ctA = streamAlpha("counter", ct.id);
+        const ctBoost = isStreamBoosted("counter", ct.id) ? 0.9 : 0;
+
+        scene.withAlpha(ctA, () => {
+          for (let i = 0; i < nodes.length - 1; i++) {
+            const a = nodes[i];
+            const b = nodes[i + 1];
+            const spansBreak = breaks.some((br) => a.x < br.x && b.x > br.x);
+            if (spansBreak) {
+              scene.line(a.x, a.y, b.x, b.y, {
+                stroke: T.ink ? "#121212" : innerCol,
+                sw: 1.6 + ctBoost,
+                dash: [2.5, 3],
+                layer: "links",
+              });
+              continue;
+            }
+            const mx = r2((a.x + b.x) * 0.5);
+            const segD = `M${a.x} ${a.y}C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}`;
+            if (b.style === "dashed") {
+              scene.path(segD, { fill: "none", stroke: outerCol, sw: 2.3 + ctBoost, dash: [5, 3.5], opacity: 0.78, layer: "links" });
+              scene.path(segD, { fill: "none", stroke: innerCol, sw: 1.0 + ctBoost * 0.5, dash: [5, 3.5], layer: "links" });
+            } else {
+              scene.path(segD, { fill: "none", stroke: outerCol, sw: 3.2 + ctBoost, layer: "links" });
+              scene.path(segD, { fill: "none", stroke: innerCol, sw: 1.35 + ctBoost * 0.5, layer: "links" });
+            }
+          }
+
+          // Origin medallion
+          scene.circle(nodes[0].x, nodes[0].y, 3.8, { fill: innerCol, stroke: outerCol, sw: 1.3, layer: "nodes" });
+
+          // Mid-thread annotations
+          for (const note of ct.notes || []) {
+            const nx = note.stage ? xOf(note.stage, note.dx || 0) : r2(num(note.x, spineLeft + 200));
+            const ny = r2(ribbonMidY + num(note.yOffset, -54));
+            scene.text(note.text, nx, ny, {
+              size: 8.6,
+              italic: true,
+              fill: T.ink ? "#121212" : T.dark ? innerCol : outerCol,
+              anchor: note.align || "middle",
+              halo: T.paper,
+              haloW: 3.0,
+              layer: "annotations",
+            });
+          }
+
+          // Finale emblem (e.g., starburst / crow-star / infinity medallion)
+          if (ct.finale) {
+            const fn = ct.finale;
+            const lastN = nodes[nodes.length - 1];
+            const fx = fn.stage ? xOf(fn.stage, fn.dx || 0) : lastN.x;
+            const fy = fn.yOffset !== undefined ? r2(ribbonMidY + fn.yOffset) : lastN.y;
+            const fCol = T.ink ? "#121212" : innerCol;
+            drawIcon(scene, fn.glyph || "starburst", fx, fy, 10.5, fCol, T.panel, "nodes");
+            if (fn.innerGlyph) {
+              drawIcon(scene, fn.innerGlyph, fx, fy, 3.6, T.ink ? "#121212" : outerCol, T.panel, "nodes");
+            }
+            const tx = Math.min(spineRight - 6, r2(fx + num(fn.textDx, 18)));
+            const ty = r2(fy + num(fn.textDy, -26));
+            const tAlign = fn.align || (fx > spineRight - 90 ? "end" : "middle");
+            if (fn.title) {
+              scene.text(fn.title.toUpperCase(), tx, ty, {
+                size: 8.9,
+                fill: T.ink ? "#121212" : T.dark ? innerCol : outerCol,
+                anchor: tAlign,
+                halo: T.paper,
+                haloW: 3.0,
+                layer: "labels",
+              });
+            }
+            if (fn.quote) {
+              scene.text(fn.quote, tx, ty + 11, {
+                size: 8.5,
+                italic: true,
+                fill: T.trim,
+                anchor: tAlign,
+                halo: T.paper,
+                haloW: 3.0,
+                layer: "annotations",
+              });
+            }
+            if (!isGhostPass) {
+              scene.hit({
+                id: `thread_${ct.id || "ct"}`,
+                shape: "circle",
+                cx: fx,
+                cy: fy,
+                r: 14,
+                title: ct.label || fn.title || "Persistent Thread",
+                subtitle: fn.quote || "",
+                badges: ct.badges || ["Counter-Thread"],
+                note: ct.note || "",
+                color: fCol,
+                meta: { kind: "counter", action: "isolate", entityId: String(ct.id || "ct") },
+              });
+            }
+          }
         });
       }
-    }
+    });
 
     // 5G. Upper Inflection & Reinforcement Callouts
     for (const uc of upperCallouts) {
+      const ucTimeA = stageTimeAlpha(uc.stage);
+      if (ucTimeA <= 0) continue;
       const ux = uc.stage ? xOf(uc.stage, uc.dx || 0) : r2(num(uc.x, spineLeft + 60));
       const targetY =
         uc.targetYOffset !== undefined
@@ -1416,54 +1571,56 @@
       const align = uc.align || (ux < spineLeft + 70 ? "start" : ux > spineRight - 70 ? "end" : "middle");
       const stemStartY = r2(uy + 10 + lines.length * 10.5);
       const uCol = T.stroke(uc.color || T.trim);
-
-      if (targetY > stemStartY + 3) {
-        scene.line(ux, stemStartY, ux, targetY, {
-          stroke: uCol,
-          sw: 0.9,
-          dash: [2, 2],
-          layer: "links",
-        });
-        scene.circle(ux, targetY, 2.5, { fill: uCol, stroke: T.panel, sw: 0.8, layer: "nodes" });
-      }
       const titleText = uc.title || "";
       const titleW = estWidth(titleText, 9.2) * 1.08;
       let tx = ux;
       if (align === "middle") {
         tx = Math.max(spineLeft + titleW * 0.5 + 14, Math.min(spineRight - titleW * 0.5 - 14, ux));
       }
-      let titleX = tx;
-      if (uc.icon) {
-        if (align === "start") {
-          drawIcon(scene, uc.icon, tx + 4, uy - 3.2, 3.6, uCol, T.panel, "nodes");
-          titleX = tx + 13;
-        } else if (align === "end") {
-          drawIcon(scene, uc.icon, tx - titleW - 9, uy - 3.2, 3.6, uCol, T.panel, "nodes");
-        } else {
-          // Shift icon+title together so visual center sits at tx with a crisp 5px gap
-          const totalW = titleW + 12;
-          const startX = tx - totalW * 0.5;
-          drawIcon(scene, uc.icon, startX + 3.6, uy - 3.2, 3.5, uCol, T.panel, "nodes");
-          titleX = startX + 11.5;
+
+      scene.withAlpha(ucTimeA, () => {
+        if (targetY > stemStartY + 3) {
+          scene.line(ux, stemStartY, ux, targetY, {
+            stroke: uCol,
+            sw: 0.9,
+            dash: [2, 2],
+            layer: "links",
+          });
+          scene.circle(ux, targetY, 2.5, { fill: uCol, stroke: T.panel, sw: 0.8, layer: "nodes" });
         }
-      }
-      scene.text(titleText, titleX, uy, {
-        size: 9.2,
-        fill: T.pen,
-        anchor: uc.icon && align === "middle" ? "start" : align,
-        halo: T.paper,
-        haloW: 3.0,
-        layer: "labels",
-      });
-      lines.forEach((ln, idx) => {
-        scene.text(ln, tx, r2(uy + 10.8 + idx * 10.2), {
-          size: 8.5,
-          italic: true,
-          fill: T.muted,
-          anchor: align,
+        let titleX = tx;
+        if (uc.icon) {
+          if (align === "start") {
+            drawIcon(scene, uc.icon, tx + 4, uy - 3.2, 3.6, uCol, T.panel, "nodes");
+            titleX = tx + 13;
+          } else if (align === "end") {
+            drawIcon(scene, uc.icon, tx - titleW - 9, uy - 3.2, 3.6, uCol, T.panel, "nodes");
+          } else {
+            // Shift icon+title together so visual center sits at tx with a crisp 5px gap
+            const totalW = titleW + 12;
+            const startX = tx - totalW * 0.5;
+            drawIcon(scene, uc.icon, startX + 3.6, uy - 3.2, 3.5, uCol, T.panel, "nodes");
+            titleX = startX + 11.5;
+          }
+        }
+        scene.text(titleText, titleX, uy, {
+          size: 9.2,
+          fill: T.pen,
+          anchor: uc.icon && align === "middle" ? "start" : align,
           halo: T.paper,
           haloW: 3.0,
-          layer: "annotations",
+          layer: "labels",
+        });
+        lines.forEach((ln, idx) => {
+          scene.text(ln, tx, r2(uy + 10.8 + idx * 10.2), {
+            size: 8.5,
+            italic: true,
+            fill: T.muted,
+            anchor: align,
+            halo: T.paper,
+            haloW: 3.0,
+            layer: "annotations",
+          });
         });
       });
 
@@ -1486,6 +1643,9 @@
     // 5H. Two-Tier Interleaved Casualty / Attrition Offshoots (Below Ribbon)
     const tierY = [band1Y + band1H - 80, band1Y + band1H - 32]; // [402, 450]
     casualties.forEach((cas, cIdx) => {
+      const casTimeA = stageTimeAlpha(cas.stage);
+      if (casTimeA <= 0) return;
+      const casA = streamAlpha("casualty") * casTimeA;
       const cx = cas.stage ? xOf(cas.stage, cas.dx || 0) : r2(num(cas.x, spineLeft + 80));
       const tier = cas.tier !== undefined ? Math.max(0, Math.min(1, cas.tier)) : cIdx % 2;
       const endY = tierY[tier];
@@ -1498,41 +1658,6 @@
       const align = cas.align || (cx > spineRight - 88 ? "end" : cx < spineLeft + 68 ? "start" : "middle");
       const lx = cas.labelDx !== undefined ? r2(cx + cas.labelDx) : cx;
       const tx = align === "end" ? Math.min(spineRight - 8, lx + 14) : align === "start" ? Math.max(spineLeft + 8, lx - 14) : lx;
-
-      // Curved bleed-off drop stem
-      const stemEndY = endY - 11.5;
-      const midStemY = r2(startY + (stemEndY - startY) * 0.55);
-      scene.path(`M${cx} ${startY}C${cx} ${midStemY} ${lx} ${midStemY} ${lx} ${stemEndY}`, {
-        fill: "none",
-        stroke: col,
-        sw: cas.major ? 2.0 : 1.3,
-        layer: "links",
-      });
-      drawIcon(scene, kind === "spared" || kind === "vanished" ? "ring" : kind === "saved" ? "shield" : "dot", lx, stemEndY, 3.6, col, T.panel, "nodes");
-
-      // Obstacle-aware Delta Pill
-      if (cas.delta) {
-        const dText = String(cas.delta);
-        const pillW = Math.max(28, Math.ceil(estWidth(dText, 8.6) + 12));
-        const pSide = cas.pillSide || (cx > spineRight - 96 ? "left" : "right");
-        const pillX = r2((pSide === "left" ? cx - pillW - 6 : cx + 6) + num(cas.pillXOffset, 0));
-        const pillY = r2(startY + num(cas.pillYOffset, 5));
-        scene.rect(pillX, pillY, pillW, 14, {
-          rx: 7,
-          fill: T.panel,
-          stroke: col,
-          sw: 0.85,
-          layer: "nodes",
-        });
-        scene.text(dText, r2(pillX + pillW * 0.5), r2(pillY + 10.1), {
-          size: 8.6,
-          fill: col,
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
-
-      // Casualty label block with inline vector icon (non-overlapping icon spacing)
       const title = cas.title || "";
       const tw = estWidth(title, 9.4) * 1.08;
       const lines = Array.isArray(cas.lines)
@@ -1540,38 +1665,75 @@
         : cas.detail
           ? wrapText(cas.detail, num(cas.maxW, 152), 8.7, { italic: true, maxLines: 2 })
           : [];
-      const iconKind = kind === "spared" || kind === "vanished" ? "ring" : kind === "saved" ? "shield" : "cross";
-      let titleDrawX = tx;
-      let titleAnchor = align;
-      if (align === "start") {
-        drawIcon(scene, iconKind, tx + 4, endY - 3.3, 3.5, col, T.panel, "nodes");
-        titleDrawX = tx + 13;
-      } else if (align === "end") {
-        drawIcon(scene, iconKind, tx - tw - 9, endY - 3.3, 3.5, col, T.panel, "nodes");
-      } else {
-        const totalW = tw + 12;
-        const startX = tx - totalW * 0.5;
-        drawIcon(scene, iconKind, startX + 3.6, endY - 3.3, 3.5, col, T.panel, "nodes");
-        titleDrawX = startX + 11.5;
-        titleAnchor = "start";
-      }
-      scene.text(title, titleDrawX, endY, {
-        size: 9.4,
-        fill: col,
-        anchor: titleAnchor,
-        halo: T.paper,
-        haloW: 3.0,
-        layer: "labels",
-      });
-      lines.forEach((ln, idx) => {
-        scene.text(ln, tx, r2(endY + 10.8 + idx * 10.2), {
-          size: 8.6,
-          italic: true,
-          fill: T.pen,
-          anchor: align,
+
+      scene.withAlpha(casA, () => {
+        // Curved bleed-off drop stem
+        const stemEndY = endY - 11.5;
+        const midStemY = r2(startY + (stemEndY - startY) * 0.55);
+        scene.path(`M${cx} ${startY}C${cx} ${midStemY} ${lx} ${midStemY} ${lx} ${stemEndY}`, {
+          fill: "none",
+          stroke: col,
+          sw: cas.major ? 2.0 : 1.3,
+          layer: "links",
+        });
+        drawIcon(scene, kind === "spared" || kind === "vanished" ? "ring" : kind === "saved" ? "shield" : "dot", lx, stemEndY, 3.6, col, T.panel, "nodes");
+
+        // Obstacle-aware Delta Pill
+        if (cas.delta) {
+          const dText = String(cas.delta);
+          const pillW = Math.max(28, Math.ceil(estWidth(dText, 8.6) + 12));
+          const pSide = cas.pillSide || (cx > spineRight - 96 ? "left" : "right");
+          const pillX = r2((pSide === "left" ? cx - pillW - 6 : cx + 6) + num(cas.pillXOffset, 0));
+          const pillY = r2(startY + num(cas.pillYOffset, 5));
+          scene.rect(pillX, pillY, pillW, 14, {
+            rx: 7,
+            fill: T.panel,
+            stroke: col,
+            sw: 0.85,
+            layer: "nodes",
+          });
+          scene.text(dText, r2(pillX + pillW * 0.5), r2(pillY + 10.1), {
+            size: 8.6,
+            fill: col,
+            anchor: "middle",
+            layer: "labels",
+          });
+        }
+
+        // Casualty label block with inline vector icon (non-overlapping icon spacing)
+        const iconKind = kind === "spared" || kind === "vanished" ? "ring" : kind === "saved" ? "shield" : "cross";
+        let titleDrawX = tx;
+        let titleAnchor = align;
+        if (align === "start") {
+          drawIcon(scene, iconKind, tx + 4, endY - 3.3, 3.5, col, T.panel, "nodes");
+          titleDrawX = tx + 13;
+        } else if (align === "end") {
+          drawIcon(scene, iconKind, tx - tw - 9, endY - 3.3, 3.5, col, T.panel, "nodes");
+        } else {
+          const totalW = tw + 12;
+          const startX = tx - totalW * 0.5;
+          drawIcon(scene, iconKind, startX + 3.6, endY - 3.3, 3.5, col, T.panel, "nodes");
+          titleDrawX = startX + 11.5;
+          titleAnchor = "start";
+        }
+        scene.text(title, titleDrawX, endY, {
+          size: 9.4,
+          fill: col,
+          anchor: titleAnchor,
           halo: T.paper,
           haloW: 3.0,
-          layer: "annotations",
+          layer: "labels",
+        });
+        lines.forEach((ln, idx) => {
+          scene.text(ln, tx, r2(endY + 10.8 + idx * 10.2), {
+            size: 8.6,
+            italic: true,
+            fill: T.pen,
+            anchor: align,
+            halo: T.paper,
+            haloW: 3.0,
+            layer: "annotations",
+          });
         });
       });
 
@@ -1650,7 +1812,8 @@
       });
     }
 
-    // Primary Metric Area & Line Curve (split cleanly across temporal rifts)
+    // Primary Metric Area & Line Curve (split cleanly across temporal rifts + synchronized progress clip)
+    let secMetricToY = null;
     if (metricSpec) {
       const mStroke = T.ink ? "#141414" : T.stroke(metricSpec.color || "#8f6b3e");
       const mTopCol = T.ink ? "#c8c8c8" : T.dark ? colorMix(mStroke, "#1b3348", 0.35) : metricSpec.fillColor || "#dec79c";
@@ -1680,32 +1843,17 @@
       }
       if (curChunk.length) chunks.push(curChunk);
 
-      chunks.forEach((chunk, ci) => {
-        const leftEdge = ci === 0 ? spineLeft : r2(breaks[ci - 1].x + breaks[ci - 1].gap * 0.38);
-        const rightEdge = ci < breaks.length ? r2(breaks[ci].x - breaks[ci].gap * 0.38) : spineRight;
-        const pts = chunk.map((st) => [stageX.get(st.id), mToY(st.metric)]);
-        if (!pts.length) return;
-        let lineD = `M${leftEdge} ${pts[0][1]}L${pts[0][0]} ${pts[0][1]}`;
-        for (let i = 1; i < pts.length; i++) {
-          const mx = r2((pts[i - 1][0] + pts[i][0]) * 0.5);
-          lineD += `C${mx} ${pts[i - 1][1]} ${mx} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
-        }
-        lineD += `L${rightEdge} ${pts[pts.length - 1][1]}`;
-        const fillD = `${lineD}L${rightEdge} ${mBot}L${leftEdge} ${mBot}Z`;
-        scene.path(fillD, { fill: mAreaGrad, fillOp: T.ink ? 0.25 : 0.88, stroke: "none", layer: "bands" });
-        scene.path(lineD, { fill: "none", stroke: mStroke, sw: 1.65, layer: "links" });
-      });
-
-      // Optional Secondary Synchronized Dashed Metric Overlay
+      let secM = null;
+      let secCol = null;
+      const sChunks = [];
       if (metricSpec.secondary) {
-        const secM = metricSpec.secondary;
+        secM = metricSpec.secondary;
         const sDom = Array.isArray(secM.domain) ? secM.domain : [0, 100];
-        const sToY = (val) => {
+        secMetricToY = (val) => {
           const frac = (num(val, sDom[0]) - sDom[0]) / Math.max(0.001, sDom[1] - sDom[0]);
           return r2(mBot - Math.max(0, Math.min(1, frac)) * (metricH - 14));
         };
-        const secCol = T.ink ? "#121212" : T.stroke(secM.color || T.accent);
-        const sChunks = [];
+        secCol = T.ink ? "#121212" : T.stroke(secM.color || T.accent);
         let sc = [];
         for (const st of stages) {
           if (st.breakBefore && sc.length) {
@@ -1715,51 +1863,73 @@
           if (st.secondaryMetric !== undefined) sc.push(st);
         }
         if (sc.length) sChunks.push(sc);
-        for (const chunk of sChunks) {
-          const pts = chunk.map((st) => [stageX.get(st.id), sToY(st.secondaryMetric)]);
-          if (pts.length < 2) continue;
-          let d = `M${pts[0][0]} ${pts[0][1]}`;
+      }
+
+      drawWithProgressClip(metricTop - 4, metricH + 8, () => {
+        chunks.forEach((chunk, ci) => {
+          const leftEdge = ci === 0 ? spineLeft : r2(breaks[ci - 1].x + breaks[ci - 1].gap * 0.38);
+          const rightEdge = ci < breaks.length ? r2(breaks[ci].x - breaks[ci].gap * 0.38) : spineRight;
+          const pts = chunk.map((st) => [stageX.get(st.id), mToY(st.metric)]);
+          if (!pts.length) return;
+          let lineD = `M${leftEdge} ${pts[0][1]}L${pts[0][0]} ${pts[0][1]}`;
           for (let i = 1; i < pts.length; i++) {
             const mx = r2((pts[i - 1][0] + pts[i][0]) * 0.5);
-            d += `C${mx} ${pts[i - 1][1]} ${mx} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
+            lineD += `C${mx} ${pts[i - 1][1]} ${mx} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
           }
-          scene.path(d, { fill: "none", stroke: secCol, sw: 1.45, dash: [4, 2.5], layer: "links" });
-          for (const pt of pts) {
-            scene.circle(pt[0], pt[1], 2.1, { fill: secCol, stroke: T.panel, sw: 0.65, layer: "nodes" });
+          lineD += `L${rightEdge} ${pts[pts.length - 1][1]}`;
+          const fillD = `${lineD}L${rightEdge} ${mBot}L${leftEdge} ${mBot}Z`;
+          scene.path(fillD, { fill: mAreaGrad, fillOp: T.ink ? 0.25 : 0.88, stroke: "none", layer: "bands" });
+          scene.path(lineD, { fill: "none", stroke: mStroke, sw: 1.65, layer: "links" });
+        });
+
+        // Optional Secondary Synchronized Dashed Metric Overlay
+        if (secM && secMetricToY) {
+          for (const chunk of sChunks) {
+            const pts = chunk.map((st) => [stageX.get(st.id), secMetricToY(st.secondaryMetric)]);
+            if (pts.length < 2) continue;
+            let d = `M${pts[0][0]} ${pts[0][1]}`;
+            for (let i = 1; i < pts.length; i++) {
+              const mx = r2((pts[i - 1][0] + pts[i][0]) * 0.5);
+              d += `C${mx} ${pts[i - 1][1]} ${mx} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
+            }
+            scene.path(d, { fill: "none", stroke: secCol, sw: 1.45, dash: [4, 2.5], layer: "links" });
+            for (const pt of pts) {
+              scene.circle(pt[0], pt[1], 2.1, { fill: secCol, stroke: T.panel, sw: 0.65, layer: "nodes" });
+            }
+          }
+          // Secondary callouts
+          for (const co of secM.callouts || []) {
+            const cx = co.stage ? xOf(co.stage, co.dx || 0) : r2(num(co.x, spineLeft + 100));
+            const cy = secMetricToY(co.value);
+            const align = co.align || (cx > spineRight - 80 ? "end" : cx < spineLeft + 80 ? "start" : "middle");
+            scene.circle(cx, cy, 2.7, { fill: secCol, stroke: T.panel, sw: 0.8, layer: "nodes" });
+            scene.text(co.label, cx, r2(cy + num(co.dy, -6.5)), {
+              size: 8.3,
+              fill: secCol,
+              anchor: align,
+              halo: T.paper,
+              haloW: 2.8,
+              layer: "annotations",
+            });
           }
         }
-        // Secondary callouts
-        for (const co of secM.callouts || []) {
+
+        // Primary metric callouts
+        for (const co of metricSpec.callouts || []) {
           const cx = co.stage ? xOf(co.stage, co.dx || 0) : r2(num(co.x, spineLeft + 100));
-          const cy = sToY(co.value);
+          const cy = mToY(co.value);
           const align = co.align || (cx > spineRight - 80 ? "end" : cx < spineLeft + 80 ? "start" : "middle");
-          scene.circle(cx, cy, 2.7, { fill: secCol, stroke: T.panel, sw: 0.8, layer: "nodes" });
+          scene.circle(cx, cy, 2.4, { fill: mStroke, stroke: T.panel, sw: 0.75, layer: "nodes" });
           scene.text(co.label, cx, r2(cy + num(co.dy, -6.5)), {
-            size: 8.3,
-            fill: secCol,
+            size: 8.4,
+            fill: T.pen,
             anchor: align,
             halo: T.paper,
             haloW: 2.8,
             layer: "annotations",
           });
         }
-      }
-
-      // Primary metric callouts
-      for (const co of metricSpec.callouts || []) {
-        const cx = co.stage ? xOf(co.stage, co.dx || 0) : r2(num(co.x, spineLeft + 100));
-        const cy = mToY(co.value);
-        const align = co.align || (cx > spineRight - 80 ? "end" : cx < spineLeft + 80 ? "start" : "middle");
-        scene.circle(cx, cy, 2.4, { fill: mStroke, stroke: T.panel, sw: 0.75, layer: "nodes" });
-        scene.text(co.label, cx, r2(cy + num(co.dy, -6.5)), {
-          size: 8.4,
-          fill: T.pen,
-          anchor: align,
-          halo: T.paper,
-          haloW: 2.8,
-          layer: "annotations",
-        });
-      }
+      });
     }
 
     // 6B. Phase / Economy / Pressure Ledger Strip (y = 572 .. 608)
@@ -1857,36 +2027,43 @@
       const prevX = idx > 0 ? stageX.get(stages[idx - 1].id) : spineLeft;
       const nextX = idx < stages.length - 1 ? stageX.get(stages[idx + 1].id) : spineRight;
       const colMaxW = Math.max(52, Math.min(110, Math.min(sx - prevX, nextX - sx) * 0.95));
+      const stAlpha = stageIdx === null || idx <= stageIdx ? 1 : showFutureGhost ? 0.28 : 0.14;
+      const isCurrentStage = stageIdx !== null && idx === stageIdx;
 
-      if (st.major) {
-        scene.line(sx, axisY - 5, sx, axisY + 6, { stroke: T.pen, sw: 1.35, layer: "nodes" });
-        scene.circle(sx, axisY, 3.6, { fill: T.panel, stroke: T.pen, sw: 1.4, layer: "nodes" });
-        scene.circle(sx, axisY, 1.5, { fill: T.accent, stroke: "none", layer: "nodes" });
-      } else {
-        scene.line(sx, axisY - 3.5, sx, axisY + 4.5, { stroke: T.trim, sw: 0.95, layer: "nodes" });
-        scene.circle(sx, axisY, 2.2, { fill: T.trim, stroke: "none", layer: "nodes" });
-      }
+      scene.withAlpha(stAlpha, () => {
+        if (isCurrentStage) {
+          scene.circle(sx, axisY, 7.2, { fill: "none", stroke: T.ink ? T.pen : T.highlight, sw: 1.75, layer: "hud" });
+        }
+        if (st.major) {
+          scene.line(sx, axisY - 5, sx, axisY + 6, { stroke: T.pen, sw: 1.35, layer: "nodes" });
+          scene.circle(sx, axisY, 3.6, { fill: T.panel, stroke: T.pen, sw: 1.4, layer: "nodes" });
+          scene.circle(sx, axisY, 1.5, { fill: T.accent, stroke: "none", layer: "nodes" });
+        } else {
+          scene.line(sx, axisY - 3.5, sx, axisY + 4.5, { stroke: T.trim, sw: 0.95, layer: "nodes" });
+          scene.circle(sx, axisY, 2.2, { fill: T.trim, stroke: "none", layer: "nodes" });
+        }
 
-      const pLines = Array.isArray(st.placeLines)
-        ? st.placeLines
-        : wrapText(st.place || st.id, colMaxW, st.major ? 9.0 : 8.5, { maxLines: 2 });
-      pLines.forEach((ln, li) => {
-        const fitted = fitText(ln, colMaxW, st.major ? 9.0 : 8.5, 7.2);
-        scene.text(fitted.text, sx, r2(axisY + 16 + li * 10.2), {
-          size: fitted.size,
-          fill: T.pen,
-          layer: "labels",
+        const pLines = Array.isArray(st.placeLines)
+          ? st.placeLines
+          : wrapText(st.place || st.id, colMaxW, st.major ? 9.0 : 8.5, { maxLines: 2 });
+        pLines.forEach((ln, li) => {
+          const fitted = fitText(ln, colMaxW, st.major ? 9.0 : 8.5, 7.2);
+          scene.text(fitted.text, sx, r2(axisY + 16 + li * 10.2), {
+            size: fitted.size,
+            fill: T.pen,
+            layer: "labels",
+          });
         });
+        const dateY = r2(axisY + 16 + Math.max(1, pLines.length) * 10.2 + 2.5);
+        if (st.date) {
+          const fd = fitText(st.date, colMaxW, 8.2, 6.9, { italic: true });
+          scene.text(fd.text, sx, dateY, { size: fd.size, italic: true, fill: T.muted, layer: "labels" });
+        }
+        if (st.chapter) {
+          const fc = fitText(st.chapter, colMaxW, 8.1, 6.8);
+          scene.text(fc.text, sx, r2(dateY + 10.2), { size: fc.size, fill: T.trim, layer: "labels" });
+        }
       });
-      const dateY = r2(axisY + 16 + Math.max(1, pLines.length) * 10.2 + 2.5);
-      if (st.date) {
-        const fd = fitText(st.date, colMaxW, 8.2, 6.9, { italic: true });
-        scene.text(fd.text, sx, dateY, { size: fd.size, italic: true, fill: T.muted, layer: "labels" });
-      }
-      if (st.chapter) {
-        const fc = fitText(st.chapter, colMaxW, 8.1, 6.8);
-        scene.text(fc.text, sx, r2(dateY + 10.2), { size: fc.size, fill: T.trim, layer: "labels" });
-      }
 
       // Interactive stage hit region covering spine marker & ribbon slice
       const stageCasIds = casualties.filter((cs) => cs.stage === st.id).map((cs, ci) => cs.id || `cas_${ci}`);
@@ -1906,6 +2083,7 @@
         note: st.note || "",
         color: getPhase(st.phase).fill,
         relatedIds: [...stageCasIds, ...stageMirrorIds],
+        meta: { kind: "stage", action: "scrub", step: idx, entityId: String(st.id) },
       });
     });
 
@@ -1931,129 +2109,145 @@
         const cx = r2(x0 + cardW * 0.5);
         const rel = getRel(pm.relation);
 
-        // Umbilical curves connecting upward to anchored stages on Band II Route Spine
-        for (const sid of pm.anchors || []) {
-          if (!stageX.has(sid)) continue;
-          const sx = stageX.get(sid);
-          const sy0 = band2Y + band2H - 2; // bottom of Band II
-          const sy1 = upY; // top of upper mirror card
-          const midY = r2((sy0 + sy1) * 0.5);
-          scene.path(`M${sx} ${sy0}C${sx} ${midY} ${cx} ${midY} ${cx} ${sy1}`, {
-            fill: "none",
-            stroke: rel.border,
-            sw: 1.0,
-            opacity: 0.72,
-            layer: "links",
+        const anchorIdxs = (pm.anchors || [])
+          .filter((sid) => stageIdxById.has(sid))
+          .map((sid) => stageIdxById.get(sid));
+        const minAnchor = anchorIdxs.length ? Math.min(...anchorIdxs) : 0;
+        const hitsActive = stageIdx !== null && anchorIdxs.includes(stageIdx);
+        const pairAlpha =
+          stageIdx === null
+            ? 1
+            : minAnchor <= stageIdx
+              ? 1
+              : showFutureGhost
+                ? 0.18
+                : 0.08;
+
+        scene.withAlpha(pairAlpha, () => {
+          // Umbilical curves connecting upward to anchored stages on Band II Route Spine
+          for (const sid of pm.anchors || []) {
+            if (!stageX.has(sid)) continue;
+            const sx = stageX.get(sid);
+            const sy0 = band2Y + band2H - 2; // bottom of Band II
+            const sy1 = upY; // top of upper mirror card
+            const midY = r2((sy0 + sy1) * 0.5);
+            scene.path(`M${sx} ${sy0}C${sx} ${midY} ${cx} ${midY} ${cx} ${sy1}`, {
+              fill: "none",
+              stroke: hitsActive ? (T.ink ? T.pen : T.highlight) : rel.border,
+              sw: hitsActive ? 1.8 : 1.0,
+              opacity: hitsActive ? 0.96 : 0.72,
+              layer: "links",
+            });
+            scene.circle(sx, sy0, hitsActive ? 3.0 : 2.2, { fill: rel.border, stroke: "none", layer: "nodes" });
+          }
+
+          // Vertical connector bridging Upper and Lower mirror cards
+          scene.line(cx, upY + upH, cx, loY, { stroke: rel.border, sw: 1.15, layer: "links" });
+
+          // Upper Track Card
+          scene.rect(x0, upY, cardW, upH, {
+            rx: 2.5,
+            fill: T.panel,
+            stroke: hitsActive ? (T.ink ? T.pen : T.highlight) : upBorder,
+            sw: hitsActive ? 1.65 : 0.85,
+            layer: "nodes",
           });
-          scene.circle(sx, sy0, 2.2, { fill: rel.border, stroke: "none", layer: "nodes" });
-        }
+          scene.rect(x0, upY, cardW, 3, { rx: 1, fill: upBorder, stroke: "none", layer: "nodes" });
 
-        // Vertical connector bridging Upper and Lower mirror cards
-        scene.line(cx, upY + upH, cx, loY, { stroke: rel.border, sw: 1.15, layer: "links" });
-
-        // Upper Track Card
-        scene.rect(x0, upY, cardW, upH, {
-          rx: 2.5,
-          fill: T.panel,
-          stroke: upBorder,
-          sw: 0.85,
-          layer: "nodes",
-        });
-        scene.rect(x0, upY, cardW, 3, { rx: 1, fill: upBorder, stroke: "none", layer: "nodes" });
-
-        const fitHead = fitText(pm.heading || "", cardW - 14, 9.3, 7.6);
-        scene.text(fitHead.text, x0 + 7, upY + 15.5, {
-          size: fitHead.size,
-          fill: upCol,
-          anchor: "start",
-          layer: "labels",
-        });
-        if (pm.upperSource) {
-          const fitSrc = fitText(pm.upperSource, cardW - 14, 8.3, 7.0, { italic: true });
-          scene.text(fitSrc.text, x0 + 7, upY + 26.8, {
-            size: fitSrc.size,
-            italic: true,
-            fill: T.muted,
+          const fitHead = fitText(pm.heading || "", cardW - 14, 9.3, 7.6);
+          scene.text(fitHead.text, x0 + 7, upY + 15.5, {
+            size: fitHead.size,
+            fill: upCol,
             anchor: "start",
             layer: "labels",
           });
-        }
-        scene.line(x0 + 7, upY + 31, x0 + cardW - 7, upY + 31, {
-          stroke: upBorder,
-          sw: 0.45,
-          opacity: 0.45,
-          layer: "grid",
-        });
-        const upBodyLines = Array.isArray(pm.upperLines)
-          ? pm.upperLines
-          : wrapText(pm.upperText || "", cardW - 14, 8.8, { maxLines: 3 });
-        upBodyLines.slice(0, 3).forEach((ln, li) => {
-          const fl = fitText(ln, cardW - 14, 8.8, 7.4);
-          scene.text(fl.text, x0 + 7, r2(upY + 43 + li * 11.8), {
-            size: fl.size,
-            fill: T.pen,
-            anchor: "start",
-            layer: "annotations",
+          if (pm.upperSource) {
+            const fitSrc = fitText(pm.upperSource, cardW - 14, 8.3, 7.0, { italic: true });
+            scene.text(fitSrc.text, x0 + 7, upY + 26.8, {
+              size: fitSrc.size,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+          scene.line(x0 + 7, upY + 31, x0 + cardW - 7, upY + 31, {
+            stroke: upBorder,
+            sw: 0.45,
+            opacity: 0.45,
+            layer: "grid",
           });
-        });
+          const upBodyLines = Array.isArray(pm.upperLines)
+            ? pm.upperLines
+            : wrapText(pm.upperText || "", cardW - 14, 8.8, { maxLines: 3 });
+          upBodyLines.slice(0, 3).forEach((ln, li) => {
+            const fl = fitText(ln, cardW - 14, 8.8, 7.4);
+            scene.text(fl.text, x0 + 7, r2(upY + 43 + li * 11.8), {
+              size: fl.size,
+              fill: T.pen,
+              anchor: "start",
+              layer: "annotations",
+            });
+          });
 
-        // Central Relation Pill on Mirror Axis
-        const pillText = rel.label;
-        const pW = Math.min(cardW - 6, Math.max(84, Math.ceil(upperWidth(pillText, 7.9, 0.35) + 28)));
-        const px = r2(cx - pW * 0.5);
-        scene.rect(px, mirrorMidY - 8.5, pW, 17, {
-          rx: 8.5,
-          fill: rel.bg,
-          stroke: rel.border,
-          sw: 0.9,
-          layer: "nodes",
-        });
-        drawIcon(scene, rel.icon, px + 11, mirrorMidY, 3.2, rel.fg, rel.bg, "nodes");
-        scene.text(pillText, r2(px + 19 + (pW - 24) * 0.5), mirrorMidY + 2.8, {
-          size: 7.9,
-          ls: 0.35,
-          fill: rel.fg,
-          anchor: "middle",
-          layer: "labels",
-        });
+          // Central Relation Pill on Mirror Axis
+          const pillText = rel.label;
+          const pW = Math.min(cardW - 6, Math.max(84, Math.ceil(upperWidth(pillText, 7.9, 0.35) + 28)));
+          const px = r2(cx - pW * 0.5);
+          scene.rect(px, mirrorMidY - 8.5, pW, 17, {
+            rx: 8.5,
+            fill: rel.bg,
+            stroke: rel.border,
+            sw: 0.9,
+            layer: "nodes",
+          });
+          drawIcon(scene, rel.icon, px + 11, mirrorMidY, 3.2, rel.fg, rel.bg, "nodes");
+          scene.text(pillText, r2(px + 19 + (pW - 24) * 0.5), mirrorMidY + 2.8, {
+            size: 7.9,
+            ls: 0.35,
+            fill: rel.fg,
+            anchor: "middle",
+            layer: "labels",
+          });
 
-        // Lower Track Card
-        scene.rect(x0, loY, cardW, loH, {
-          rx: 2.5,
-          fill: T.panel,
-          stroke: loBorder,
-          sw: 0.85,
-          layer: "nodes",
-        });
-        scene.rect(x0, loY + loH - 3, cardW, 3, { rx: 1, fill: loBorder, stroke: "none", layer: "nodes" });
-        if (T.ink) {
-          scene.line(x0 + 2, loY + loH - 5.5, x0 + cardW - 2, loY + loH - 5.5, { stroke: loBorder, sw: 0.7, layer: "nodes" });
-        }
-        drawIcon(scene, "dot", x0 + 10, loY + 11.5, 3.1, loCol, T.panel, "nodes");
-        const lTag = fitText(pm.lowerTitle ? pm.lowerTitle.toUpperCase() : lowerTag, cardW - 24, 8.3, 7.0, { ls: 0.45 });
-        scene.text(lTag.text, x0 + 16.5, loY + 14.2, {
-          size: lTag.size,
-          ls: 0.45,
-          fill: loCol,
-          anchor: "start",
-          layer: "labels",
-        });
-        scene.line(x0 + 7, loY + 19, x0 + cardW - 7, loY + 19, {
-          stroke: loBorder,
-          sw: 0.45,
-          opacity: 0.4,
-          layer: "grid",
-        });
-        const loBodyLines = Array.isArray(pm.lowerLines)
-          ? pm.lowerLines
-          : wrapText(pm.lowerText || "", cardW - 14, 8.8, { maxLines: 3 });
-        loBodyLines.slice(0, 3).forEach((ln, li) => {
-          const fl = fitText(ln, cardW - 14, 8.8, 7.4);
-          scene.text(fl.text, x0 + 7, r2(loY + 32 + li * 12.2), {
-            size: fl.size,
-            fill: T.pen,
+          // Lower Track Card
+          scene.rect(x0, loY, cardW, loH, {
+            rx: 2.5,
+            fill: T.panel,
+            stroke: hitsActive ? (T.ink ? T.pen : T.highlight) : loBorder,
+            sw: hitsActive ? 1.65 : 0.85,
+            layer: "nodes",
+          });
+          scene.rect(x0, loY + loH - 3, cardW, 3, { rx: 1, fill: loBorder, stroke: "none", layer: "nodes" });
+          if (T.ink) {
+            scene.line(x0 + 2, loY + loH - 5.5, x0 + cardW - 2, loY + loH - 5.5, { stroke: loBorder, sw: 0.7, layer: "nodes" });
+          }
+          drawIcon(scene, "dot", x0 + 10, loY + 11.5, 3.1, loCol, T.panel, "nodes");
+          const lTag = fitText(pm.lowerTitle ? pm.lowerTitle.toUpperCase() : lowerTag, cardW - 24, 8.3, 7.0, { ls: 0.45 });
+          scene.text(lTag.text, x0 + 16.5, loY + 14.2, {
+            size: lTag.size,
+            ls: 0.45,
+            fill: loCol,
             anchor: "start",
-            layer: "annotations",
+            layer: "labels",
+          });
+          scene.line(x0 + 7, loY + 19, x0 + cardW - 7, loY + 19, {
+            stroke: loBorder,
+            sw: 0.45,
+            opacity: 0.4,
+            layer: "grid",
+          });
+          const loBodyLines = Array.isArray(pm.lowerLines)
+            ? pm.lowerLines
+            : wrapText(pm.lowerText || "", cardW - 14, 8.8, { maxLines: 3 });
+          loBodyLines.slice(0, 3).forEach((ln, li) => {
+            const fl = fitText(ln, cardW - 14, 8.8, 7.4);
+            scene.text(fl.text, x0 + 7, r2(loY + 32 + li * 12.2), {
+              size: fl.size,
+              fill: T.pen,
+              anchor: "start",
+              layer: "annotations",
+            });
           });
         });
 
@@ -2073,9 +2267,142 @@
             `${upTrack.label}: ${(pm.upperLines || [pm.upperText || ""]).join(" ")} | ${loTrack.label}: ${(pm.lowerLines || [pm.lowerText || ""]).join(" ")}`,
           color: rel.border,
           relatedIds: (pm.anchors || []).map((sid) => `stage_${sid}`),
+          ...(anchorIdxs.length ? { meta: { kind: "stage", action: "scrub", step: anchorIdxs[0], entityId: pm.anchors[0] } } : {}),
         });
       });
     }
+
+    // =========================================================================
+    // 8. DYNAMIC HUD PLAYHEAD & LIVE TELEMETRY METADATA (ZERO-OP IN DEFAULT!)
+    // =========================================================================
+    let readout = null;
+    if (isDynamic) {
+      if (stageIdx !== null && activeStageObj && stageXVal !== null) {
+        const st = activeStageObj;
+        const prevSt = stageIdx > 0 ? stages[stageIdx - 1] : null;
+        let peakStrength = 0;
+        for (let i = 0; i <= stageIdx; i++) {
+          peakStrength = Math.max(peakStrength, num(stages[i].strength, 0));
+        }
+        const curStr = num(st.strength, 0);
+        const prevStr = prevSt ? num(prevSt.strength, curStr) : curStr;
+        const strDelta = curStr - prevStr;
+        const attrPct = peakStrength > 0 ? Math.round(((curStr - peakStrength) / peakStrength) * 100) : 0;
+
+        const pips = [{ y: ribbonMidY, color: getPhase(st.phase).fill, r: 4.0 }];
+        if (hasSecRibbon && secPts.length) {
+          pips.push({ y: secTopAtX(stageXVal), color: secRibbonSpec.color || T.highlight, r: 3.4 });
+        }
+        if (metricSpec && st.metric !== undefined) {
+          pips.push({ y: mToY(st.metric), color: metricSpec.color || T.trim, r: 3.4 });
+        }
+        if (secMetricToY && st.secondaryMetric !== undefined) {
+          pips.push({ y: secMetricToY(st.secondaryMetric), color: metricSpec.secondary?.color || T.accent, r: 3.2 });
+        }
+
+        const headTitle = `${st.place || st.id}${st.date ? " · " + st.date : ""}`;
+        const attrTxt =
+          peakStrength > 0 && curStr < peakStrength
+            ? `${formatCount(curStr)} (${attrPct}% from peak)`
+            : `Strength ${formatCount(curStr)}`;
+        const metricTxt =
+          st.metric !== undefined
+            ? `${formatMetricTick(st.metric, metricSpec?.unit || "")}`
+            : "";
+
+        scene.drawPlayheadLine(stageXVal, band1Y - 2, band3Y + band3H, T.highlight, headTitle, {
+          sublabel: [attrTxt, metricTxt].filter(Boolean).join(" · "),
+          pips,
+          minX: spineLeft,
+          maxX: spineRight,
+          labelY: band1Y + 14,
+          layer: "hud",
+        });
+
+        // Interpolate secondary ribbon count at active stage X if present
+        let secValAtStage = null;
+        if (hasSecRibbon && secPts.length) {
+          if (stageXVal <= secPts[0].x) secValAtStage = secPts[0].value;
+          else if (stageXVal >= secPts[secPts.length - 1].x) secValAtStage = secPts[secPts.length - 1].value;
+          else {
+            for (let i = 0; i < secPts.length - 1; i++) {
+              if (stageXVal >= secPts[i].x && stageXVal <= secPts[i + 1].x) {
+                const t = (stageXVal - secPts[i].x) / Math.max(0.001, secPts[i + 1].x - secPts[i].x);
+                secValAtStage = Math.round(secPts[i].value + (secPts[i + 1].value - secPts[i].value) * t);
+                break;
+              }
+            }
+          }
+        }
+
+        const metrics = [
+          {
+            label: ribbonSpec.keyTitle || "Strength",
+            value: formatCount(curStr),
+            delta: prevSt && strDelta !== 0 ? (strDelta > 0 ? `+${formatCount(strDelta)}` : `-${formatCount(Math.abs(strDelta))}`) : "",
+          },
+        ];
+        if (peakStrength > 0 && curStr < peakStrength) {
+          metrics.push({ label: "Cumulative Attrition", value: `${attrPct}%` });
+        }
+        if (secValAtStage !== null) {
+          metrics.push({ label: secRibbonSpec.label || "Secondary", value: formatCount(secValAtStage) });
+        }
+        if (st.metric !== undefined) {
+          const mDelta = prevSt && prevSt.metric !== undefined ? st.metric - prevSt.metric : 0;
+          metrics.push({
+            label: metricSpec?.label || "Metric",
+            value: formatMetricTick(st.metric, metricSpec?.unit || ""),
+            delta: mDelta !== 0 ? `${mDelta > 0 ? "+" : ""}${formatMetricTick(mDelta, metricSpec?.unit || "")}` : "",
+          });
+        }
+        if (st.secondaryMetric !== undefined) {
+          metrics.push({
+            label: metricSpec?.secondary?.label || "Secondary Metric",
+            value: formatCount(st.secondaryMetric),
+          });
+        }
+
+        readout = {
+          title: st.place || st.id,
+          subtitle: [st.date, st.chapter, getPhase(st.phase).label].filter(Boolean).join(" · "),
+          summary: `${headTitle} · ${attrTxt}${metricTxt ? " · " + metricTxt : ""}`,
+          metrics,
+          note: st.note || "",
+        };
+      } else if (isolateId) {
+        readout = {
+          title: `Isolated Stream: ${isolateId}`,
+          subtitle: `${stages.length} campaign stages`,
+          summary: `Stream isolated: ${isolateId}`,
+          metrics: [{ label: "Stages", value: String(stages.length) }],
+        };
+      }
+    }
+
+    scene.setMeta({
+      dynamicActive: isDynamic,
+      readout,
+      geometry: {
+        archetype: "flow",
+        spineLeft,
+        spineRight,
+        band1Top: band1Y,
+        band3Bottom: band3Y + band3H,
+        ribbonMidY,
+        xs: stages.map((st) => stageX.get(st.id)),
+        stages: stages.map((st, idx) => ({
+          id: st.id,
+          idx,
+          x: stageX.get(st.id),
+          place: st.place || st.id,
+          date: st.date || "",
+          strength: st.strength,
+          metric: st.metric,
+          secondaryMetric: st.secondaryMetric,
+        })),
+      },
+    });
   }
 
   R.register("flow", buildFlow);

@@ -88,7 +88,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "allLevels",
         ]
       : genealogy
-        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "annotations"]
+        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "annotations", "dynamic"]
         : timeline
           ? [
               "cartouche",
@@ -112,9 +112,10 @@ function geometry(spec, file, origin = file, options = {}) {
               "events",
               "links",
               "annotations",
+              "dynamic",
             ]
           : diagram
-            ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations"]
+            ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic"]
             : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey", "polar"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
@@ -339,6 +340,7 @@ function geometry(spec, file, origin = file, options = {}) {
         };
       });
     }
+    const bandIds = new Set();
     if (Object.hasOwn(g, "bands")) {
       geography.bands = list(g.bands, at + ".bands").map((item, i) => {
         const loc = at + ".bands[" + i + "]";
@@ -369,8 +371,10 @@ function geometry(spec, file, origin = file, options = {}) {
               : HEIGHT - 14;
         const kind = item.kind === undefined ? "house" : string(item.kind, loc + ".kind");
         expect(bandKinds.includes(kind), loc + ".kind", "invalid band kind " + kind);
+        const bid = item.id !== undefined ? string(item.id, loc + ".id") : undefined;
+        if (bid !== undefined) bandIds.add(bid);
         return {
-          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
+          ...(bid !== undefined ? { id: bid } : {}),
           label: string(item.label, loc + ".label"),
           left,
           right,
@@ -408,6 +412,12 @@ function geometry(spec, file, origin = file, options = {}) {
         "h",
         "note",
         "refs",
+        "generation",
+        "eraOrder",
+        "eraSpan",
+        "eraOrders",
+        "faction",
+        "activeForms",
       ]);
       const id = string(item.id, loc + ".id");
       expect(!nodeIds.has(id), loc + ".id", "duplicate node id " + id);
@@ -436,21 +446,73 @@ function geometry(spec, file, origin = file, options = {}) {
       });
       const forms = list(item.forms ?? [], loc + ".forms").map((form, j) => {
         const here = loc + ".forms[" + j + "]";
-        record(form, here, ["name", "kind", "context", "certainty", "refs"]);
+        record(form, here, ["name", "kind", "context", "certainty", "refs", "era", "eraOrder"]);
         const kinds = ["name", "alias", "title", "disguise", "transformation", "incarnation", "identity"];
         expect(kinds.includes(form.kind), here + ".kind", "invalid form kind");
         const certainty = form.certainty ?? "canonical";
         expect(["canonical", "inferred", "disputed"].includes(certainty), here + ".certainty", "invalid certainty");
         const sources = referenceIndices(form, here, geography.sources);
         expect(sources.length || refs.length, here + ".refs", "cite this form or its node");
+        let formEraOrder;
+        if (form.eraOrder !== undefined) {
+          formEraOrder = number(form.eraOrder, here + ".eraOrder", 0, 64);
+          expect(Number.isInteger(formEraOrder), here + ".eraOrder", "expected an integer");
+        }
         return {
           name: string(form.name, here + ".name"),
           kind: form.kind,
           context: string(form.context, here + ".context"),
           ...(certainty !== "canonical" ? { certainty } : {}),
           ...(sources.length ? { refs: sources } : {}),
+          ...(form.era !== undefined ? { era: string(form.era, here + ".era") } : {}),
+          ...(formEraOrder !== undefined ? { eraOrder: formEraOrder } : {}),
         };
       });
+      let generation;
+      if (item.generation !== undefined) {
+        generation = number(item.generation, loc + ".generation", -20, 50);
+        expect(Number.isInteger(generation), loc + ".generation", "expected an integer");
+      }
+      let eraOrder;
+      if (item.eraOrder !== undefined) {
+        eraOrder = number(item.eraOrder, loc + ".eraOrder", 0, 64);
+        expect(Number.isInteger(eraOrder), loc + ".eraOrder", "expected an integer");
+      }
+      let eraSpan;
+      if (item.eraSpan !== undefined) {
+        list(item.eraSpan, loc + ".eraSpan", 2, 2);
+        const es0 = number(item.eraSpan[0], loc + ".eraSpan[0]", 0, 64);
+        const es1 = number(item.eraSpan[1], loc + ".eraSpan[1]", 0, 64);
+        expect(Number.isInteger(es0), loc + ".eraSpan[0]", "expected an integer");
+        expect(Number.isInteger(es1), loc + ".eraSpan[1]", "expected an integer");
+        expect(es1 >= es0, loc + ".eraSpan", "expected eraSpan[1] >= eraSpan[0]");
+        eraSpan = [es0, es1];
+      }
+      let eraOrders;
+      if (item.eraOrders !== undefined) {
+        eraOrders = unique(
+          list(item.eraOrders, loc + ".eraOrders", 1).map((v, j) => {
+            const eo = number(v, loc + ".eraOrders[" + j + "]", 0, 64);
+            expect(Number.isInteger(eo), loc + ".eraOrders[" + j + "]", "expected an integer");
+            return eo;
+          }),
+          loc + ".eraOrders",
+        );
+      }
+      let activeForms;
+      if (item.activeForms !== undefined) {
+        const rawAf = record(item.activeForms, loc + ".activeForms");
+        activeForms = {};
+        for (const [k, val] of Object.entries(rawAf)) {
+          const afLoc = loc + ".activeForms." + k;
+          if (typeof val === "number") {
+            expect(Number.isInteger(val) && val >= 0 && val < forms.length, afLoc, "activeForms index out of range");
+            activeForms[k] = val;
+          } else {
+            activeForms[k] = string(val, afLoc);
+          }
+        }
+      }
       return {
         id,
         name: string(item.name, loc + ".name"),
@@ -473,6 +535,12 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.h !== undefined ? { h: number(item.h, loc + ".h", 20, 120) } : {}),
         ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
         ...(refs.length ? { refs } : {}),
+        ...(generation !== undefined ? { generation } : {}),
+        ...(eraOrder !== undefined ? { eraOrder } : {}),
+        ...(eraSpan ? { eraSpan } : {}),
+        ...(eraOrders ? { eraOrders } : {}),
+        ...(item.faction !== undefined ? { faction: string(item.faction, loc + ".faction") } : {}),
+        ...(activeForms ? { activeForms } : {}),
       };
     });
     if (Object.hasOwn(g, "unions")) {
@@ -561,6 +629,169 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "annotations")) {
       geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
+    if (Object.hasOwn(g, "dynamic")) {
+      const loc = at + ".dynamic";
+      const dynSlugRe = /^[a-z0-9][a-z0-9_-]*$/i;
+      const genLenses = ["all", "blood", "political", "ontological"];
+      const genModes = ["atlas", "panel", "cone", "era"];
+      const genDirs = ["both", "ancestors", "descendants"];
+      const genEraModes = ["cohort", "cumulative", "progressive"];
+      record(g.dynamic, loc, ["eras", "lenses", "presets"]);
+      const eraIdSet = new Set();
+      const eraOrderSet = new Set();
+      const eras =
+        g.dynamic.eras !== undefined
+          ? list(g.dynamic.eras, loc + ".eras", 1).map((er, i) => {
+              const eLoc = loc + ".eras[" + i + "]";
+              record(er, eLoc, ["id", "label", "order", "shortLabel", "dates", "note"]);
+              const id = string(er.id, eLoc + ".id");
+              expect(dynSlugRe.test(id), eLoc + ".id", "invalid era id " + id);
+              expect(!eraIdSet.has(id), eLoc + ".id", "duplicate era id " + id);
+              eraIdSet.add(id);
+              const order = number(er.order, eLoc + ".order", 0, 64);
+              expect(Number.isInteger(order), eLoc + ".order", "expected an integer");
+              expect(!eraOrderSet.has(order), eLoc + ".order", "duplicate era order " + order);
+              eraOrderSet.add(order);
+              return {
+                id,
+                label: string(er.label, eLoc + ".label"),
+                order,
+                ...(er.shortLabel !== undefined ? { shortLabel: string(er.shortLabel, eLoc + ".shortLabel") } : {}),
+                ...(er.dates !== undefined ? { dates: string(er.dates, eLoc + ".dates") } : {}),
+                ...(er.note !== undefined ? { note: string(er.note, eLoc + ".note") } : {}),
+              };
+            })
+          : undefined;
+      const lenses =
+        g.dynamic.lenses !== undefined
+          ? unique(
+              list(g.dynamic.lenses, loc + ".lenses", 1).map((l, i) => {
+                const s = string(l, loc + ".lenses[" + i + "]");
+                expect(genLenses.includes(s), loc + ".lenses[" + i + "]", "invalid genealogy lens " + s);
+                return s;
+              }),
+              loc + ".lenses",
+            )
+          : undefined;
+      const presetIdSet = new Set();
+      const presets =
+        g.dynamic.presets !== undefined
+          ? list(g.dynamic.presets, loc + ".presets", 1).map((pr, i) => {
+              const pLoc = loc + ".presets[" + i + "]";
+              record(pr, pLoc, [
+                "id",
+                "label",
+                "note",
+                "mode",
+                "panelId",
+                "focusId",
+                "direction",
+                "depth",
+                "edgeLens",
+                "eraIndex",
+                "era",
+                "eraMode",
+                "eraScope",
+                "showForms",
+                "includeSiblings",
+                "dissolveErased",
+              ]);
+              const id = string(pr.id, pLoc + ".id");
+              expect(dynSlugRe.test(id), pLoc + ".id", "invalid preset id " + id);
+              expect(!presetIdSet.has(id), pLoc + ".id", "duplicate preset id " + id);
+              presetIdSet.add(id);
+              let mode;
+              if (pr.mode !== undefined) {
+                mode = string(pr.mode, pLoc + ".mode");
+                expect(genModes.includes(mode), pLoc + ".mode", "invalid genealogy mode " + mode);
+              }
+              let panelId;
+              if (pr.panelId !== undefined) {
+                panelId = string(pr.panelId, pLoc + ".panelId");
+                if (bandIds.size) expect(bandIds.has(panelId), pLoc + ".panelId", "unknown panel " + panelId);
+              }
+              let focusId;
+              if (pr.focusId !== undefined) {
+                focusId = string(pr.focusId, pLoc + ".focusId");
+                expect(nodeIds.has(focusId), pLoc + ".focusId", "unknown focus node " + focusId);
+              }
+              let direction;
+              if (pr.direction !== undefined) {
+                direction = string(pr.direction, pLoc + ".direction");
+                expect(genDirs.includes(direction), pLoc + ".direction", "invalid cone direction " + direction);
+              }
+              let depth;
+              if (pr.depth !== undefined) {
+                depth = number(pr.depth, pLoc + ".depth", 1, 4);
+                expect(Number.isInteger(depth), pLoc + ".depth", "expected an integer");
+              }
+              let edgeLens;
+              if (pr.edgeLens !== undefined) {
+                edgeLens = string(pr.edgeLens, pLoc + ".edgeLens");
+                expect(genLenses.includes(edgeLens), pLoc + ".edgeLens", "invalid edgeLens " + edgeLens);
+              }
+              let eraIndex;
+              if (pr.eraIndex !== undefined) {
+                eraIndex = number(pr.eraIndex, pLoc + ".eraIndex", 0, 64);
+                expect(Number.isInteger(eraIndex), pLoc + ".eraIndex", "expected an integer");
+                if (eras) expect(eraIndex < eras.length, pLoc + ".eraIndex", "eraIndex out of range");
+              }
+              let era;
+              if (pr.era !== undefined) {
+                era = string(pr.era, pLoc + ".era");
+                if (eras) expect(eraIdSet.has(era), pLoc + ".era", "unknown era " + era);
+              }
+              let eraMode;
+              if (pr.eraMode !== undefined) {
+                eraMode = string(pr.eraMode, pLoc + ".eraMode");
+                expect(genEraModes.includes(eraMode), pLoc + ".eraMode", "invalid eraMode " + eraMode);
+              }
+              let eraScope;
+              if (pr.eraScope !== undefined) {
+                eraScope = string(pr.eraScope, pLoc + ".eraScope");
+                expect(genEraModes.includes(eraScope), pLoc + ".eraScope", "invalid eraScope " + eraScope);
+              }
+              return {
+                id,
+                label: string(pr.label, pLoc + ".label"),
+                ...(pr.note !== undefined ? { note: string(pr.note, pLoc + ".note") } : {}),
+                ...(mode !== undefined ? { mode } : {}),
+                ...(panelId !== undefined ? { panelId } : {}),
+                ...(focusId !== undefined ? { focusId } : {}),
+                ...(direction !== undefined ? { direction } : {}),
+                ...(depth !== undefined ? { depth } : {}),
+                ...(edgeLens !== undefined ? { edgeLens } : {}),
+                ...(eraIndex !== undefined ? { eraIndex } : {}),
+                ...(era !== undefined ? { era } : {}),
+                ...(eraMode !== undefined ? { eraMode } : {}),
+                ...(eraScope !== undefined ? { eraScope } : {}),
+                ...(pr.showForms !== undefined ? { showForms: boolean(pr.showForms, pLoc + ".showForms") } : {}),
+                ...(pr.includeSiblings !== undefined ? { includeSiblings: boolean(pr.includeSiblings, pLoc + ".includeSiblings") } : {}),
+                ...(pr.dissolveErased !== undefined ? { dissolveErased: boolean(pr.dissolveErased, pLoc + ".dissolveErased") } : {}),
+              };
+            })
+          : undefined;
+      if (eras) {
+        const eraOrderStrSet = new Set([...eraOrderSet].map(String));
+        for (let i = 0; i < geography.nodes.length; i++) {
+          const n = geography.nodes[i];
+          if (n.activeForms) {
+            for (const k of Object.keys(n.activeForms)) {
+              expect(
+                eraOrderStrSet.has(k) || eraIdSet.has(k),
+                at + ".nodes[" + i + "].activeForms." + k,
+                "unknown era key " + k,
+              );
+            }
+          }
+        }
+      }
+      geography.dynamic = {
+        ...(eras ? { eras } : {}),
+        ...(lenses ? { lenses } : {}),
+        ...(presets ? { presets } : {}),
+      };
     }
   }
   if (timeline) {
@@ -665,7 +896,20 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "clock")) {
       const loc = at + ".clock";
-      record(g.clock, loc, ["t0", "t1", "stepMajor", "stepMinor", "format", "prologue", "phases", "chimes"]);
+      record(g.clock, loc, [
+        "t0",
+        "t1",
+        "stepMajor",
+        "stepMinor",
+        "format",
+        "prologue",
+        "phases",
+        "chimes",
+        "dial",
+        "unrolledScale",
+        "unrolledTicks",
+        "windowTol",
+      ]);
       const t0 = number(g.clock.t0, loc + ".t0", -1e6, 1e6);
       const t1 = number(g.clock.t1, loc + ".t1", t0 + 1, 1e6);
       let prologue;
@@ -702,6 +946,28 @@ function geometry(spec, file, origin = file, options = {}) {
             };
           })
         : undefined;
+      let dial;
+      if (g.clock.dial !== undefined) {
+        const dLoc = loc + ".dial";
+        record(g.clock.dial, dLoc, [
+          "startAngle",
+          "sweep",
+          "reverse",
+          "startAngleDeg",
+          "sweepDeg",
+          "innerLabel",
+          "secondaryCalendarLabel",
+        ]);
+        dial = {
+          ...(g.clock.dial.startAngle !== undefined ? { startAngle: number(g.clock.dial.startAngle, dLoc + ".startAngle", -360, 360) } : {}),
+          ...(g.clock.dial.sweep !== undefined ? { sweep: number(g.clock.dial.sweep, dLoc + ".sweep", 1, 360) } : {}),
+          ...(g.clock.dial.reverse !== undefined ? { reverse: boolean(g.clock.dial.reverse, dLoc + ".reverse") } : {}),
+          ...(g.clock.dial.startAngleDeg !== undefined ? { startAngleDeg: number(g.clock.dial.startAngleDeg, dLoc + ".startAngleDeg", -360, 360) } : {}),
+          ...(g.clock.dial.sweepDeg !== undefined ? { sweepDeg: number(g.clock.dial.sweepDeg, dLoc + ".sweepDeg", 1, 360) } : {}),
+          ...(g.clock.dial.innerLabel !== undefined ? { innerLabel: string(g.clock.dial.innerLabel, dLoc + ".innerLabel") } : {}),
+          ...(g.clock.dial.secondaryCalendarLabel !== undefined ? { secondaryCalendarLabel: string(g.clock.dial.secondaryCalendarLabel, dLoc + ".secondaryCalendarLabel") } : {}),
+        };
+      }
       geography.clock = {
         t0,
         t1,
@@ -711,29 +977,105 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(prologue ? { prologue } : {}),
         ...(phases ? { phases } : {}),
         ...(chimes ? { chimes } : {}),
+        ...(dial ? { dial } : {}),
+        ...(g.clock.unrolledScale !== undefined ? { unrolledScale: parseScale(g.clock.unrolledScale, loc + ".unrolledScale") } : {}),
+        ...(g.clock.unrolledTicks !== undefined ? { unrolledTicks: list(g.clock.unrolledTicks, loc + ".unrolledTicks").map((t, i) => parseTick(t, loc + ".unrolledTicks[" + i + "]")) } : {}),
+        ...(g.clock.windowTol !== undefined ? { windowTol: number(g.clock.windowTol, loc + ".windowTol", 0.01, 1e6) } : {}),
       };
     }
+    const cycleLoopIds = new Set();
     if (Object.hasOwn(g, "cycle")) {
       const loc = at + ".cycle";
-      record(g.cycle, loc, ["period", "closedLoop", "topChannelHeight", "bottomChannelHeight", "periodAnchors"]);
+      const cycleLoopKinds = ["bootstrap", "time-loop", "retrograde", "world-chain", "cycle", "causal"];
+      record(g.cycle, loc, [
+        "period",
+        "closedLoop",
+        "topChannelHeight",
+        "bottomChannelHeight",
+        "periodAnchors",
+        "loops",
+        "causalRoots",
+        "harmonicUnit",
+      ]);
+      const loops =
+        g.cycle.loops !== undefined
+          ? list(g.cycle.loops, loc + ".loops").map((lp, i) => {
+              const lpLoc = loc + ".loops[" + i + "]";
+              record(lp, lpLoc, ["id", "label", "eventIds", "linkIds", "closed", "kind", "note"]);
+              const id = string(lp.id, lpLoc + ".id");
+              expect(!cycleLoopIds.has(id), lpLoc + ".id", "duplicate loop id " + id);
+              cycleLoopIds.add(id);
+              const evIds = unique(
+                list(lp.eventIds, lpLoc + ".eventIds", 1).map((eid, j) => string(eid, lpLoc + ".eventIds[" + j + "]")),
+                lpLoc + ".eventIds",
+              );
+              const linkIds =
+                lp.linkIds !== undefined
+                  ? unique(
+                      list(lp.linkIds, lpLoc + ".linkIds").map((lid, j) => {
+                        const f = lpLoc + ".linkIds[" + j + "]";
+                        if (typeof lid === "number") {
+                          expect(Number.isInteger(lid) && lid >= 0, f, "expected nonnegative integer or nonempty text");
+                          return lid;
+                        }
+                        return string(lid, f);
+                      }),
+                      lpLoc + ".linkIds",
+                    )
+                  : undefined;
+              let kind;
+              if (lp.kind !== undefined) {
+                kind = string(lp.kind, lpLoc + ".kind");
+                expect(cycleLoopKinds.includes(kind), lpLoc + ".kind", "invalid loop kind " + kind);
+              }
+              return {
+                id,
+                label: string(lp.label, lpLoc + ".label"),
+                eventIds: evIds,
+                ...(linkIds ? { linkIds } : {}),
+                ...(lp.closed !== undefined ? { closed: boolean(lp.closed, lpLoc + ".closed") } : {}),
+                ...(kind !== undefined ? { kind } : {}),
+                ...(lp.note !== undefined ? { note: string(lp.note, lpLoc + ".note") } : {}),
+              };
+            })
+          : undefined;
+      const causalRoots =
+        g.cycle.causalRoots !== undefined
+          ? unique(
+              list(g.cycle.causalRoots, loc + ".causalRoots", 1).map((eid, j) => string(eid, loc + ".causalRoots[" + j + "]")),
+              loc + ".causalRoots",
+            )
+          : undefined;
       geography.cycle = {
         ...(g.cycle.period !== undefined ? { period: number(g.cycle.period, loc + ".period", 1, 1e9) } : {}),
         ...(g.cycle.closedLoop ? { closedLoop: boolean(g.cycle.closedLoop, loc + ".closedLoop") } : {}),
         ...(g.cycle.topChannelHeight !== undefined ? { topChannelHeight: number(g.cycle.topChannelHeight, loc + ".topChannelHeight", 40, 220) } : {}),
         ...(g.cycle.bottomChannelHeight !== undefined ? { bottomChannelHeight: number(g.cycle.bottomChannelHeight, loc + ".bottomChannelHeight", 40, 220) } : {}),
         ...(g.cycle.periodAnchors !== undefined ? { periodAnchors: list(g.cycle.periodAnchors, loc + ".periodAnchors").map((v, j) => number(v, loc + ".periodAnchors[" + j + "]", -1e12, 1e12)) } : {}),
+        ...(loops ? { loops } : {}),
+        ...(causalRoots ? { causalRoots } : {}),
+        ...(g.cycle.harmonicUnit !== undefined ? { harmonicUnit: string(g.cycle.harmonicUnit, loc + ".harmonicUnit") } : {}),
       };
     }
     if (Object.hasOwn(g, "warp")) {
       const loc = at + ".warp";
-      record(g.warp, loc, ["mode", "axisA", "axisB", "timelessTrack", "correspondences", "readingScale", "storyScale", "storyLabel", "storyTicks"]);
+      const warpRoles = ["subjective", "objective", "frame", "realm"];
+      record(g.warp, loc, ["mode", "axisA", "axisB", "timelessTrack", "correspondences", "syncAnchors", "readingScale", "storyScale", "storyLabel", "storyTicks"]);
       const mode = string(g.warp.mode, loc + ".mode");
       expect(mode === "dilation" || mode === "narrative", loc + ".mode", "invalid warp mode " + mode);
       const parseWarpAxis = (ax, aLoc) => {
-        record(ax, aLoc, ["id", "label", "yTop", "yBottom", "scale", "ticks"]);
+        record(ax, aLoc, ["id", "label", "shortLabel", "unitLabel", "role", "yTop", "yBottom", "scale", "ticks"]);
+        let role;
+        if (ax.role !== undefined) {
+          role = string(ax.role, aLoc + ".role");
+          expect(warpRoles.includes(role), aLoc + ".role", "invalid warp axis role " + role);
+        }
         return {
           ...(ax.id !== undefined ? { id: string(ax.id, aLoc + ".id") } : {}),
           ...(ax.label !== undefined ? { label: string(ax.label, aLoc + ".label") } : {}),
+          ...(ax.shortLabel !== undefined ? { shortLabel: string(ax.shortLabel, aLoc + ".shortLabel") } : {}),
+          ...(ax.unitLabel !== undefined ? { unitLabel: string(ax.unitLabel, aLoc + ".unitLabel") } : {}),
+          ...(role !== undefined ? { role } : {}),
           ...(ax.yTop !== undefined ? { yTop: number(ax.yTop, aLoc + ".yTop", 0, HEIGHT - 20) } : {}),
           ...(ax.yBottom !== undefined ? { yBottom: number(ax.yBottom, aLoc + ".yBottom", 20, HEIGHT) } : {}),
           ...(ax.scale !== undefined ? { scale: parseScale(ax.scale, aLoc + ".scale") } : {}),
@@ -763,7 +1105,7 @@ function geometry(spec, file, origin = file, options = {}) {
           ? {
               correspondences: list(g.warp.correspondences, loc + ".correspondences").map((cw, i) => {
                 const cLoc = loc + ".correspondences[" + i + "]";
-                record(cw, cLoc, ["id", "from", "to", "spanA", "spanB", "segA", "segB", "kind", "ratioLabel"]);
+                record(cw, cLoc, ["id", "from", "to", "spanA", "spanB", "segA", "segB", "kind", "ratioLabel", "stasisNote", "leapNote"]);
                 return {
                   ...(cw.id !== undefined ? { id: string(cw.id, cLoc + ".id") } : {}),
                   ...(cw.from !== undefined ? { from: string(cw.from, cLoc + ".from") } : {}),
@@ -774,6 +1116,26 @@ function geometry(spec, file, origin = file, options = {}) {
                   ...(cw.segB !== undefined ? { segB: string(cw.segB, cLoc + ".segB") } : {}),
                   ...(cw.kind !== undefined ? { kind: string(cw.kind, cLoc + ".kind") } : {}),
                   ...(cw.ratioLabel !== undefined ? { ratioLabel: string(cw.ratioLabel, cLoc + ".ratioLabel") } : {}),
+                  ...(cw.stasisNote !== undefined ? { stasisNote: string(cw.stasisNote, cLoc + ".stasisNote") } : {}),
+                  ...(cw.leapNote !== undefined ? { leapNote: string(cw.leapNote, cLoc + ".leapNote") } : {}),
+                };
+              }),
+            }
+          : {}),
+        ...(g.warp.syncAnchors !== undefined
+          ? {
+              syncAnchors: list(g.warp.syncAnchors, loc + ".syncAnchors").map((sa, i) => {
+                const sLoc = loc + ".syncAnchors[" + i + "]";
+                record(sa, sLoc, ["tA", "segA", "tB", "segB", "labelA", "labelB", "ratioLabel", "note"]);
+                return {
+                  tA: number(sa.tA, sLoc + ".tA", -1e12, 1e12),
+                  tB: number(sa.tB, sLoc + ".tB", -1e12, 1e12),
+                  ...(sa.segA !== undefined ? { segA: string(sa.segA, sLoc + ".segA") } : {}),
+                  ...(sa.segB !== undefined ? { segB: string(sa.segB, sLoc + ".segB") } : {}),
+                  ...(sa.labelA !== undefined ? { labelA: string(sa.labelA, sLoc + ".labelA") } : {}),
+                  ...(sa.labelB !== undefined ? { labelB: string(sa.labelB, sLoc + ".labelB") } : {}),
+                  ...(sa.ratioLabel !== undefined ? { ratioLabel: string(sa.ratioLabel, sLoc + ".ratioLabel") } : {}),
+                  ...(sa.note !== undefined ? { note: string(sa.note, sLoc + ".note") } : {}),
                 };
               }),
             }
@@ -924,7 +1286,28 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "spans")) {
       geography.spans = list(g.spans, at + ".spans").map((item, i) => {
         const loc = at + ".spans[" + i + "]";
-        record(item, loc, ["id", "label", "track", "x0", "x1", "y", "h", "t0", "t1", "t0Range", "t1Range", "segment", "certainty", "books", "kind", "tint", "note", "minZoom"]);
+        record(item, loc, [
+          "id",
+          "label",
+          "track",
+          "x0",
+          "x1",
+          "y",
+          "h",
+          "t0",
+          "t1",
+          "t0Range",
+          "t1Range",
+          "segment",
+          "certainty",
+          "books",
+          "kind",
+          "tint",
+          "note",
+          "minZoom",
+          "actors",
+          "readingRange",
+        ]);
         const hasT = item.t0 !== undefined && item.t1 !== undefined;
         const x0 = item.x0 !== undefined ? number(item.x0, loc + ".x0", 0, WIDTH - 1) : undefined;
         const x1 = item.x1 !== undefined ? number(item.x1, loc + ".x1", (x0 ?? 0) + 1, WIDTH) : undefined;
@@ -939,6 +1322,20 @@ function geometry(spec, file, origin = file, options = {}) {
         const certainty = item.certainty === undefined ? undefined : string(item.certainty, loc + ".certainty");
         if (certainty) expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
         const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
+        const actors =
+          item.actors !== undefined
+            ? unique(
+                list(item.actors, loc + ".actors", 1).map((a, j) => string(a, loc + ".actors[" + j + "]")),
+                loc + ".actors",
+              )
+            : undefined;
+        let readingRange;
+        if (item.readingRange !== undefined) {
+          list(item.readingRange, loc + ".readingRange", 2, 2);
+          const r0 = number(item.readingRange[0], loc + ".readingRange[0]", 0, 1e9);
+          const r1 = number(item.readingRange[1], loc + ".readingRange[1]", r0, 1e9);
+          readingRange = [r0, r1];
+        }
         return {
           ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
           label: string(item.label, loc + ".label"),
@@ -958,9 +1355,12 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
           ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
           ...(minZoom !== 1 ? { minZoom } : {}),
+          ...(actors ? { actors } : {}),
+          ...(readingRange ? { readingRange } : {}),
         };
       });
     }
+    const narrativeRoles = ["main", "recap", "prologue", "flashback", "appendix", "epilogue", "vision", "caesure-trip"];
     const eventIds = new Set();
     geography.events = list(g.events ?? [], at + ".events").map((item, i) => {
       const loc = at + ".events[" + i + "]";
@@ -991,6 +1391,19 @@ function geometry(spec, file, origin = file, options = {}) {
         "note",
         "locator",
         "refs",
+        "readingOrder",
+        "readingSegment",
+        "actors",
+        "axisLabel",
+        "narrativeRole",
+        "properT",
+        "worldT",
+        "properLabel",
+        "worldLabel",
+        "clockValue",
+        "altCalendarDate",
+        "loopGroups",
+        "room",
       ]);
       const id = string(item.id, loc + ".id");
       expect(!eventIds.has(id), loc + ".id", "duplicate event id " + id);
@@ -1013,6 +1426,33 @@ function geometry(spec, file, origin = file, options = {}) {
             ]
           : undefined;
       const refs = referenceIndices(item, loc, geography.sources);
+      const actors =
+        item.actors !== undefined
+          ? unique(
+              list(item.actors, loc + ".actors", 1).map((a, j) => string(a, loc + ".actors[" + j + "]")),
+              loc + ".actors",
+            )
+          : undefined;
+      let narrativeRole;
+      if (item.narrativeRole !== undefined) {
+        narrativeRole = string(item.narrativeRole, loc + ".narrativeRole");
+        expect(narrativeRoles.includes(narrativeRole), loc + ".narrativeRole", "invalid narrativeRole " + narrativeRole);
+      }
+      let clockValue;
+      if (item.clockValue !== undefined) {
+        if (typeof item.clockValue === "number") {
+          clockValue = number(item.clockValue, loc + ".clockValue", -1e12, 1e12);
+        } else {
+          clockValue = string(item.clockValue, loc + ".clockValue");
+        }
+      }
+      const loopGroups =
+        item.loopGroups !== undefined
+          ? unique(
+              list(item.loopGroups, loc + ".loopGroups", 1).map((lg, j) => string(lg, loc + ".loopGroups[" + j + "]")),
+              loc + ".loopGroups",
+            )
+          : undefined;
       return {
         id,
         name: string(item.name, loc + ".name"),
@@ -1040,8 +1480,42 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
         ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
         ...(refs.length ? { refs } : {}),
+        ...(item.readingOrder !== undefined ? { readingOrder: number(item.readingOrder, loc + ".readingOrder", 0, 1e9) } : {}),
+        ...(item.readingSegment !== undefined ? { readingSegment: string(item.readingSegment, loc + ".readingSegment") } : {}),
+        ...(actors ? { actors } : {}),
+        ...(item.axisLabel !== undefined ? { axisLabel: string(item.axisLabel, loc + ".axisLabel") } : {}),
+        ...(narrativeRole !== undefined ? { narrativeRole } : {}),
+        ...(item.properT !== undefined ? { properT: number(item.properT, loc + ".properT", -1e12, 1e12) } : {}),
+        ...(item.worldT !== undefined ? { worldT: number(item.worldT, loc + ".worldT", -1e12, 1e12) } : {}),
+        ...(item.properLabel !== undefined ? { properLabel: string(item.properLabel, loc + ".properLabel") } : {}),
+        ...(item.worldLabel !== undefined ? { worldLabel: string(item.worldLabel, loc + ".worldLabel") } : {}),
+        ...(clockValue !== undefined ? { clockValue } : {}),
+        ...(item.altCalendarDate !== undefined ? { altCalendarDate: string(item.altCalendarDate, loc + ".altCalendarDate") } : {}),
+        ...(loopGroups ? { loopGroups } : {}),
+        ...(item.room !== undefined ? { room: string(item.room, loc + ".room") } : {}),
       };
     });
+    if (geography.cycle?.loops) {
+      for (let i = 0; i < geography.cycle.loops.length; i++) {
+        const lp = geography.cycle.loops[i];
+        for (let j = 0; j < lp.eventIds.length; j++) {
+          expect(
+            eventIds.has(lp.eventIds[j]),
+            at + ".cycle.loops[" + i + "].eventIds[" + j + "]",
+            "unknown event " + lp.eventIds[j],
+          );
+        }
+      }
+    }
+    if (geography.cycle?.causalRoots) {
+      for (let j = 0; j < geography.cycle.causalRoots.length; j++) {
+        expect(
+          eventIds.has(geography.cycle.causalRoots[j]),
+          at + ".cycle.causalRoots[" + j + "]",
+          "unknown event " + geography.cycle.causalRoots[j],
+        );
+      }
+    }
     if (Object.hasOwn(g, "links")) {
       geography.links = list(g.links, at + ".links").map((item, i) => {
         const loc = at + ".links[" + i + "]";
@@ -1079,6 +1553,172 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "annotations")) {
       geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
+    if (Object.hasOwn(g, "dynamic")) {
+      const loc = at + ".dynamic";
+      const tlProjections = [
+        "story",
+        "reading",
+        "curve-2d",
+        "dual",
+        "clock-a",
+        "clock-b",
+        "clock-strip",
+        "clock-dial",
+        "unrolled",
+        "calendar-worlds",
+        "causal-loop",
+      ];
+      const tlLinkFilters = ["all", "causal", "temporal", "none"];
+      const tlActorKinds = ["character", "faction", "group"];
+      const dynSlugRe = /^[a-z0-9][a-z0-9_-]*$/i;
+      record(g.dynamic, loc, [
+        "defaultProjection",
+        "projections",
+        "timeUnit",
+        "playheadLabel",
+        "bookOrder",
+        "actors",
+        "presets",
+      ]);
+      const projections =
+        g.dynamic.projections !== undefined
+          ? unique(
+              list(g.dynamic.projections, loc + ".projections", 1).map((p, i) => {
+                const s = string(p, loc + ".projections[" + i + "]");
+                expect(tlProjections.includes(s), loc + ".projections[" + i + "]", "invalid projection " + s);
+                return s;
+              }),
+              loc + ".projections",
+            )
+          : undefined;
+      let defaultProjection;
+      if (g.dynamic.defaultProjection !== undefined) {
+        defaultProjection = string(g.dynamic.defaultProjection, loc + ".defaultProjection");
+        expect(tlProjections.includes(defaultProjection), loc + ".defaultProjection", "invalid defaultProjection " + defaultProjection);
+        if (projections) {
+          expect(projections.includes(defaultProjection), loc + ".defaultProjection", "defaultProjection not in projections");
+        }
+      }
+      const bookOrder =
+        g.dynamic.bookOrder !== undefined
+          ? unique(
+              list(g.dynamic.bookOrder, loc + ".bookOrder", 1).map((b, i) => string(b, loc + ".bookOrder[" + i + "]")),
+              loc + ".bookOrder",
+            )
+          : undefined;
+      const actorIdSet = new Set();
+      const actors =
+        g.dynamic.actors !== undefined
+          ? list(g.dynamic.actors, loc + ".actors", 1).map((a, i) => {
+              const aLoc = loc + ".actors[" + i + "]";
+              record(a, aLoc, ["id", "label", "color", "trackId", "kind"]);
+              const id = string(a.id, aLoc + ".id");
+              expect(!actorIdSet.has(id), aLoc + ".id", "duplicate dynamic actor id " + id);
+              actorIdSet.add(id);
+              let trackId;
+              if (a.trackId !== undefined) {
+                trackId = string(a.trackId, aLoc + ".trackId");
+                if (trackIds.size) expect(trackIds.has(trackId), aLoc + ".trackId", "unknown track " + trackId);
+              }
+              let kind;
+              if (a.kind !== undefined) {
+                kind = string(a.kind, aLoc + ".kind");
+                expect(tlActorKinds.includes(kind), aLoc + ".kind", "invalid actor kind " + kind);
+              }
+              return {
+                id,
+                label: string(a.label, aLoc + ".label"),
+                ...(a.color !== undefined ? { color: color(a.color, aLoc + ".color") } : {}),
+                ...(trackId !== undefined ? { trackId } : {}),
+                ...(kind !== undefined ? { kind } : {}),
+              };
+            })
+          : undefined;
+      const presetIdSet = new Set();
+      const presets =
+        g.dynamic.presets !== undefined
+          ? list(g.dynamic.presets, loc + ".presets", 1).map((pr, i) => {
+              const pLoc = loc + ".presets[" + i + "]";
+              record(pr, pLoc, [
+                "id",
+                "label",
+                "note",
+                "projection",
+                "books",
+                "domain",
+                "fitAxes",
+                "trackIds",
+                "actor",
+                "phaseId",
+                "loopId",
+                "variantDate",
+                "linkFilter",
+              ]);
+              const id = string(pr.id, pLoc + ".id");
+              expect(dynSlugRe.test(id), pLoc + ".id", "invalid preset id " + id);
+              expect(!presetIdSet.has(id), pLoc + ".id", "duplicate preset id " + id);
+              presetIdSet.add(id);
+              let projection;
+              if (pr.projection !== undefined) {
+                projection = string(pr.projection, pLoc + ".projection");
+                expect(tlProjections.includes(projection), pLoc + ".projection", "invalid projection " + projection);
+              }
+              let domain;
+              if (pr.domain !== undefined) {
+                list(pr.domain, pLoc + ".domain", 2, 2);
+                const d0 = number(pr.domain[0], pLoc + ".domain[0]", -1e12, 1e12);
+                const d1 = number(pr.domain[1], pLoc + ".domain[1]", -1e12, 1e12);
+                expect(d1 > d0, pLoc + ".domain", "expected domain[1] > domain[0]");
+                domain = [d0, d1];
+              }
+              let presetTrackIds;
+              if (pr.trackIds !== undefined) {
+                presetTrackIds = unique(
+                  list(pr.trackIds, pLoc + ".trackIds", 1).map((tid, j) => {
+                    const s = string(tid, pLoc + ".trackIds[" + j + "]");
+                    if (trackIds.size) expect(trackIds.has(s), pLoc + ".trackIds[" + j + "]", "unknown track " + s);
+                    return s;
+                  }),
+                  pLoc + ".trackIds",
+                );
+              }
+              let loopId;
+              if (pr.loopId !== undefined) {
+                loopId = string(pr.loopId, pLoc + ".loopId");
+                if (cycleLoopIds.size) expect(cycleLoopIds.has(loopId), pLoc + ".loopId", "unknown loop " + loopId);
+              }
+              let linkFilter;
+              if (pr.linkFilter !== undefined) {
+                linkFilter = string(pr.linkFilter, pLoc + ".linkFilter");
+                expect(tlLinkFilters.includes(linkFilter), pLoc + ".linkFilter", "invalid linkFilter " + linkFilter);
+              }
+              return {
+                id,
+                label: string(pr.label, pLoc + ".label"),
+                ...(pr.note !== undefined ? { note: string(pr.note, pLoc + ".note") } : {}),
+                ...(projection !== undefined ? { projection } : {}),
+                ...(pr.books !== undefined ? { books: unique(list(pr.books, pLoc + ".books", 1).map((b, j) => string(b, pLoc + ".books[" + j + "]")), pLoc + ".books") } : {}),
+                ...(domain ? { domain } : {}),
+                ...(pr.fitAxes !== undefined ? { fitAxes: boolean(pr.fitAxes, pLoc + ".fitAxes") } : {}),
+                ...(presetTrackIds ? { trackIds: presetTrackIds } : {}),
+                ...(pr.actor !== undefined ? { actor: string(pr.actor, pLoc + ".actor") } : {}),
+                ...(pr.phaseId !== undefined ? { phaseId: string(pr.phaseId, pLoc + ".phaseId") } : {}),
+                ...(loopId !== undefined ? { loopId } : {}),
+                ...(pr.variantDate !== undefined ? { variantDate: boolean(pr.variantDate, pLoc + ".variantDate") } : {}),
+                ...(linkFilter !== undefined ? { linkFilter } : {}),
+              };
+            })
+          : undefined;
+      geography.dynamic = {
+        ...(defaultProjection !== undefined ? { defaultProjection } : {}),
+        ...(projections ? { projections } : {}),
+        ...(g.dynamic.timeUnit !== undefined ? { timeUnit: string(g.dynamic.timeUnit, loc + ".timeUnit") } : {}),
+        ...(g.dynamic.playheadLabel !== undefined ? { playheadLabel: string(g.dynamic.playheadLabel, loc + ".playheadLabel") } : {}),
+        ...(bookOrder ? { bookOrder } : {}),
+        ...(actors ? { actors } : {}),
+        ...(presets ? { presets } : {}),
+      };
     }
     if (geography.scale || geography.clock || geography.warp || geography.archetype || geography.events.some((e) => !e.at)) {
       const laid = timelineLayout.prepare(geography);
@@ -1137,6 +1777,238 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "annotations")) {
       geography.annotations = parseAnnotations(g.annotations, at + ".annotations");
+    }
+    if (Object.hasOwn(g, "dynamic")) {
+      const loc = at + ".dynamic";
+      const dynSlugRe = /^[a-z0-9][a-z0-9_-]*$/i;
+      const scrubKinds = ["stage", "episode", "hour", "meridian", "epoch", "continuous", "discrete", "radial"];
+      const clickActions = ["trace", "ego", "scrub", "isolate", "callout", "trace-node"];
+      record(g.dynamic, loc, [
+        "defaultMode",
+        "modes",
+        "scrubber",
+        "lenses",
+        "presets",
+        "clickAction",
+        "eras",
+        "narratorMask",
+        "controls",
+        "eraShifts",
+        "trajectories",
+      ]);
+      const modeIdSet = new Set();
+      const modes =
+        g.dynamic.modes !== undefined
+          ? list(g.dynamic.modes, loc + ".modes", 1).map((m, i) => {
+              const mLoc = loc + ".modes[" + i + "]";
+              record(m, mLoc, ["id", "label", "note"]);
+              const id = string(m.id, mLoc + ".id");
+              expect(!modeIdSet.has(id), mLoc + ".id", "duplicate mode id " + id);
+              modeIdSet.add(id);
+              return {
+                id,
+                label: string(m.label, mLoc + ".label"),
+                ...(m.note !== undefined ? { note: string(m.note, mLoc + ".note") } : {}),
+              };
+            })
+          : undefined;
+      let defaultMode;
+      if (g.dynamic.defaultMode !== undefined) {
+        defaultMode = string(g.dynamic.defaultMode, loc + ".defaultMode");
+        if (modes) expect(modeIdSet.has(defaultMode), loc + ".defaultMode", "defaultMode not in modes");
+      }
+      let scrubber;
+      if (g.dynamic.scrubber !== undefined) {
+        const scLoc = loc + ".scrubber";
+        const sc = record(g.dynamic.scrubber, scLoc, [
+          "kind",
+          "label",
+          "min",
+          "max",
+          "step",
+          "stops",
+          "playable",
+          "nullable",
+          "nullLabel",
+        ]);
+        const kind = string(sc.kind, scLoc + ".kind");
+        expect(scrubKinds.includes(kind), scLoc + ".kind", "invalid scrubber kind " + kind);
+        const min = sc.min !== undefined ? number(sc.min, scLoc + ".min", -1e9, 1e9) : undefined;
+        const max = sc.max !== undefined ? number(sc.max, scLoc + ".max", -1e9, 1e9) : undefined;
+        if (min !== undefined && max !== undefined) {
+          expect(max >= min, scLoc + ".max", "expected scrubber max >= min");
+        }
+        const step = sc.step !== undefined ? number(sc.step, scLoc + ".step", 1e-6, 1e9) : undefined;
+        const stops =
+          sc.stops !== undefined
+            ? list(sc.stops, scLoc + ".stops", 1).map((st, i) => {
+                const stLoc = scLoc + ".stops[" + i + "]";
+                record(st, stLoc, ["value", "label", "detail", "id", "deg"]);
+                const val =
+                  typeof st.value === "number"
+                    ? number(st.value, stLoc + ".value", -1e9, 1e9)
+                    : string(st.value, stLoc + ".value");
+                return {
+                  value: val,
+                  label: string(st.label, stLoc + ".label"),
+                  ...(st.detail !== undefined ? { detail: string(st.detail, stLoc + ".detail") } : {}),
+                  ...(st.id !== undefined ? { id: string(st.id, stLoc + ".id") } : {}),
+                  ...(st.deg !== undefined ? { deg: number(st.deg, stLoc + ".deg", -720, 720) } : {}),
+                };
+              })
+            : undefined;
+        scrubber = {
+          kind,
+          label: string(sc.label, scLoc + ".label"),
+          ...(min !== undefined ? { min } : {}),
+          ...(max !== undefined ? { max } : {}),
+          ...(step !== undefined ? { step } : {}),
+          ...(stops ? { stops } : {}),
+          ...(sc.playable !== undefined ? { playable: boolean(sc.playable, scLoc + ".playable") } : {}),
+          ...(sc.nullable !== undefined ? { nullable: boolean(sc.nullable, scLoc + ".nullable") } : {}),
+          ...(sc.nullLabel !== undefined ? { nullLabel: string(sc.nullLabel, scLoc + ".nullLabel") } : {}),
+        };
+      }
+      const lensIdSet = new Set();
+      const lenses =
+        g.dynamic.lenses !== undefined
+          ? list(g.dynamic.lenses, loc + ".lenses", 1).map((ln, i) => {
+              const lLoc = loc + ".lenses[" + i + "]";
+              record(ln, lLoc, ["id", "label", "group", "note"]);
+              const id = string(ln.id, lLoc + ".id");
+              expect(!lensIdSet.has(id), lLoc + ".id", "duplicate lens id " + id);
+              lensIdSet.add(id);
+              return {
+                id,
+                label: string(ln.label, lLoc + ".label"),
+                ...(ln.group !== undefined ? { group: string(ln.group, lLoc + ".group") } : {}),
+                ...(ln.note !== undefined ? { note: string(ln.note, lLoc + ".note") } : {}),
+              };
+            })
+          : undefined;
+      const presetIdSet = new Set();
+      const presets =
+        g.dynamic.presets !== undefined
+          ? list(g.dynamic.presets, loc + ".presets", 1).map((pr, i) => {
+              const pLoc = loc + ".presets[" + i + "]";
+              record(pr, pLoc, ["id", "label", "note", "mode", "step", "lens", "focusId", "hops", "filterIds", "view"]);
+              const id = string(pr.id, pLoc + ".id");
+              expect(dynSlugRe.test(id), pLoc + ".id", "invalid preset id " + id);
+              expect(!presetIdSet.has(id), pLoc + ".id", "duplicate preset id " + id);
+              presetIdSet.add(id);
+              let mode;
+              if (pr.mode !== undefined) {
+                mode = string(pr.mode, pLoc + ".mode");
+                if (modes) expect(modeIdSet.has(mode), pLoc + ".mode", "unknown mode " + mode);
+              }
+              let step;
+              if (pr.step !== undefined) {
+                step =
+                  typeof pr.step === "number"
+                    ? number(pr.step, pLoc + ".step", -1e9, 1e9)
+                    : string(pr.step, pLoc + ".step");
+              }
+              let hops;
+              if (pr.hops !== undefined) {
+                hops = number(pr.hops, pLoc + ".hops", 1, 4);
+                expect(Number.isInteger(hops), pLoc + ".hops", "expected an integer");
+              }
+              const filterIds =
+                pr.filterIds !== undefined
+                  ? unique(
+                      list(pr.filterIds, pLoc + ".filterIds", 1).map((f, j) => string(f, pLoc + ".filterIds[" + j + "]")),
+                      pLoc + ".filterIds",
+                    )
+                  : undefined;
+              const view = pr.view !== undefined ? sanitizeValue(record(pr.view, pLoc + ".view"), pLoc + ".view", 0) : undefined;
+              return {
+                id,
+                label: string(pr.label, pLoc + ".label"),
+                ...(pr.note !== undefined ? { note: string(pr.note, pLoc + ".note") } : {}),
+                ...(mode !== undefined ? { mode } : {}),
+                ...(step !== undefined ? { step } : {}),
+                ...(pr.lens !== undefined ? { lens: string(pr.lens, pLoc + ".lens") } : {}),
+                ...(pr.focusId !== undefined ? { focusId: string(pr.focusId, pLoc + ".focusId") } : {}),
+                ...(hops !== undefined ? { hops } : {}),
+                ...(filterIds ? { filterIds } : {}),
+                ...(view ? { view } : {}),
+              };
+            })
+          : undefined;
+      let clickAction;
+      if (g.dynamic.clickAction !== undefined) {
+        clickAction = string(g.dynamic.clickAction, loc + ".clickAction");
+        expect(clickActions.includes(clickAction), loc + ".clickAction", "invalid clickAction " + clickAction);
+      }
+      const eraIdSet = new Set();
+      const eras =
+        g.dynamic.eras !== undefined
+          ? list(g.dynamic.eras, loc + ".eras", 1).map((er, i) => {
+              const eLoc = loc + ".eras[" + i + "]";
+              record(er, eLoc, ["id", "label", "note", "nodeIds", "edgeIds", "step", "order"]);
+              const id = string(er.id, eLoc + ".id");
+              expect(dynSlugRe.test(id), eLoc + ".id", "invalid era id " + id);
+              expect(!eraIdSet.has(id), eLoc + ".id", "duplicate era id " + id);
+              eraIdSet.add(id);
+              let order;
+              if (er.order !== undefined) {
+                order = number(er.order, eLoc + ".order", 0, 64);
+                expect(Number.isInteger(order), eLoc + ".order", "expected an integer");
+              }
+              return {
+                id,
+                label: string(er.label, eLoc + ".label"),
+                ...(er.note !== undefined ? { note: string(er.note, eLoc + ".note") } : {}),
+                ...(er.nodeIds !== undefined ? { nodeIds: list(er.nodeIds, eLoc + ".nodeIds").map((s, j) => string(s, eLoc + ".nodeIds[" + j + "]")) } : {}),
+                ...(er.edgeIds !== undefined ? { edgeIds: list(er.edgeIds, eLoc + ".edgeIds").map((s, j) => string(s, eLoc + ".edgeIds[" + j + "]")) } : {}),
+                ...(er.step !== undefined ? { step: number(er.step, eLoc + ".step", -1e9, 1e9) } : {}),
+                ...(order !== undefined ? { order } : {}),
+              };
+            })
+          : undefined;
+      let narratorMask;
+      if (g.dynamic.narratorMask !== undefined) {
+        const nmLoc = loc + ".narratorMask";
+        const nm = record(g.dynamic.narratorMask, nmLoc, [
+          "concealedContainers",
+          "concealedEntities",
+          "concealedTransfers",
+          "surfaceLabel",
+          "maskNote",
+        ]);
+        narratorMask = {
+          ...(nm.concealedContainers !== undefined ? { concealedContainers: list(nm.concealedContainers, nmLoc + ".concealedContainers").map((s, j) => string(s, nmLoc + ".concealedContainers[" + j + "]")) } : {}),
+          ...(nm.concealedEntities !== undefined ? { concealedEntities: list(nm.concealedEntities, nmLoc + ".concealedEntities").map((s, j) => string(s, nmLoc + ".concealedEntities[" + j + "]")) } : {}),
+          ...(nm.concealedTransfers !== undefined ? { concealedTransfers: list(nm.concealedTransfers, nmLoc + ".concealedTransfers").map((s, j) => string(s, nmLoc + ".concealedTransfers[" + j + "]")) } : {}),
+          ...(nm.surfaceLabel !== undefined ? { surfaceLabel: string(nm.surfaceLabel, nmLoc + ".surfaceLabel") } : {}),
+          ...(nm.maskNote !== undefined ? { maskNote: string(nm.maskNote, nmLoc + ".maskNote") } : {}),
+        };
+      }
+      const controls =
+        g.dynamic.controls !== undefined
+          ? sanitizeValue(list(g.dynamic.controls, loc + ".controls", 1), loc + ".controls", 0)
+          : undefined;
+      const eraShifts =
+        g.dynamic.eraShifts !== undefined
+          ? sanitizeValue(record(g.dynamic.eraShifts, loc + ".eraShifts"), loc + ".eraShifts", 0)
+          : undefined;
+      const trajectories =
+        g.dynamic.trajectories !== undefined
+          ? sanitizeValue(record(g.dynamic.trajectories, loc + ".trajectories"), loc + ".trajectories", 0)
+          : undefined;
+      geography.dynamic = {
+        ...(defaultMode !== undefined ? { defaultMode } : {}),
+        ...(modes ? { modes } : {}),
+        ...(scrubber ? { scrubber } : {}),
+        ...(lenses ? { lenses } : {}),
+        ...(presets ? { presets } : {}),
+        ...(clickAction !== undefined ? { clickAction } : {}),
+        ...(eras ? { eras } : {}),
+        ...(narratorMask ? { narratorMask } : {}),
+        ...(controls ? { controls } : {}),
+        ...(eraShifts ? { eraShifts } : {}),
+        ...(trajectories ? { trajectories } : {}),
+      };
     }
   }
   if (Object.hasOwn(g, "strata")) {

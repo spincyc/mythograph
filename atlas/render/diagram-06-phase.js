@@ -20,6 +20,216 @@
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, num(v, lo)));
 
+  // Safe adapters coordinating with AtlasScene dynamic helpers (with full fallback parity).
+  function withAlpha(scene, a, fn) {
+    if (a === undefined || a === null || a >= 0.999) {
+      fn();
+      return;
+    }
+    const clamped = Math.max(0.02, Math.min(1, num(a, 1)));
+    if (typeof scene.withAlpha === "function") {
+      scene.withAlpha(clamped, fn);
+      return;
+    }
+    const start = scene.cmds.length;
+    fn();
+    for (let i = start; i < scene.cmds.length; i++) {
+      const cmd = scene.cmds[i];
+      if (cmd.op === "clipPush" || cmd.op === "clipPop") continue;
+      cmd.opacity = Math.round((cmd.opacity ?? 1) * clamped * 1000) / 1000;
+    }
+  }
+
+  function withClip(scene, spec, fn) {
+    if (typeof scene.withClip === "function") {
+      scene.withClip(spec, fn);
+      return;
+    }
+    scene.clipPush(spec);
+    try {
+      fn();
+    } finally {
+      scene.clipPop();
+    }
+  }
+
+  function setSceneMeta(scene, meta) {
+    if (typeof scene.setMeta === "function") {
+      scene.setMeta(meta);
+    } else {
+      scene.meta = Object.assign(scene.meta || { readout: null, geometry: {}, dynamicActive: false }, meta);
+    }
+  }
+
+  function emitCrosshairs(scene, x, y, box, T, opts = {}) {
+    const col = opts.color || (T.ink ? T.pen : T.dark ? T.highlight : T.trim);
+    if (typeof scene.drawCrosshairs === "function") {
+      scene.drawCrosshairs(x, y, box, col, { x: opts.xLabel || "", y: opts.yLabel || "" }, opts);
+      return;
+    }
+    if (typeof sceneMod.drawCrosshairs === "function") {
+      sceneMod.drawCrosshairs(scene, x, y, box, col, { x: opts.xLabel || "", y: opts.yLabel || "" }, opts);
+      return;
+    }
+    const chipBg = T.ink ? "#ffffff" : T.dark ? "#0d1b28" : "#fdf8ea";
+    const px0 = box.px0 ?? box.x;
+    const py0 = box.py0 ?? box.y;
+    const px1 = box.px1 ?? box.x + box.w;
+    const py1 = box.py1 ?? box.y + box.h;
+
+    // Crisp dashed vertical & horizontal projection lines to BOTH axes
+    scene.line(x, py0, x, py1, { stroke: col, sw: 1.15, dash: [4, 3], opacity: 0.9, layer: "hud" });
+    scene.line(px0, y, px1, y, { stroke: col, sw: 1.15, dash: [4, 3], opacity: 0.9, layer: "hud" });
+
+    // Glowing double-ring target reticle at (x, y)
+    if (!T.ink) {
+      scene.circle(x, y, 16, { fill: col, fillOp: 0.14, layer: "hud" });
+    }
+    scene.circle(x, y, 12.5, { fill: "none", stroke: col, sw: 1.65, layer: "hud" });
+    scene.circle(x, y, 4.2, { fill: col, stroke: chipBg, sw: 1.1, layer: "hud" });
+
+    // Axis intersection diamonds
+    scene.circle(x, py1, 3.2, { fill: col, stroke: chipBg, sw: 0.9, layer: "hud" });
+    scene.circle(px0, y, 3.2, { fill: col, stroke: chipBg, sw: 0.9, layer: "hud" });
+
+    // X-axis live projection readout pill
+    if (opts.xLabel) {
+      const xTxt = String(opts.xLabel);
+      const xw = Math.max(48, Math.min(180, Math.round(estWidth(xTxt, 8.0, { ls: 0.3 }) * 1.1 + 14)));
+      const xbx = clamp(x - xw * 0.5, px0 + 2, px1 - xw - 2);
+      const xby = py1 + 2.5;
+      scene.rect(xbx, xby, xw, 14.5, {
+        rx: 2.5,
+        fill: chipBg,
+        fillOp: 0.97,
+        stroke: col,
+        sw: 1.0,
+        layer: "hud",
+      });
+      const fx = fitText(xTxt, xw - 8, 8.0, 6.8, { ls: 0.3 });
+      scene.text(fx.text, xbx + xw * 0.5, xby + 10.2, {
+        size: fx.size,
+        weight: 700,
+        ls: 0.3,
+        fill: T.ink ? T.pen : col,
+        anchor: "middle",
+        layer: "hud",
+      });
+    }
+
+    // Y-axis live projection readout pill
+    if (opts.yLabel) {
+      const yTxt = String(opts.yLabel);
+      const yw = Math.max(44, Math.min(96, Math.round(estWidth(yTxt, 8.0, { ls: 0.3 }) * 1.1 + 12)));
+      const ybx = Math.max(box.panelX + 24, px0 - yw - 4);
+      const yby = clamp(y - 7.5, py0 + 2, py1 - 16);
+      scene.rect(ybx, yby, yw, 15, {
+        rx: 2.5,
+        fill: chipBg,
+        fillOp: 0.97,
+        stroke: col,
+        sw: 1.0,
+        layer: "hud",
+      });
+      const fy = fitText(yTxt, yw - 8, 8.0, 6.8, { ls: 0.3 });
+      scene.text(fy.text, ybx + yw * 0.5, yby + 10.4, {
+        size: fy.size,
+        weight: 700,
+        ls: 0.3,
+        fill: T.ink ? T.pen : col,
+        anchor: "middle",
+        layer: "hud",
+      });
+    }
+  }
+
+  function emitReadoutChip(scene, x, y, label, value, T, opts = {}) {
+    if (typeof scene.drawReadoutChip === "function") {
+      scene.drawReadoutChip(x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    if (typeof sceneMod.drawReadoutChip === "function") {
+      sceneMod.drawReadoutChip(scene, x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    const text = value ? `${label} · ${value}` : String(label || "");
+    if (!text) return;
+    const sz = num(opts.size, 8.2);
+    const h = 15;
+    const w = Math.min(num(opts.maxW, 380), Math.max(60, Math.round(estWidth(text, sz, { ls: 0.4 }) * 1.08 + 18)));
+    const anchor = opts.anchor || "end";
+    const bx = anchor === "start" ? x : anchor === "end" ? x - w : x - w * 0.5;
+    const by = y - h * 0.5;
+    const col = opts.color || (T.ink ? T.pen : T.dark ? T.highlight : T.trim);
+    const bg = T.ink ? "#ffffff" : T.dark ? "#0d1c29" : "#fdf8ea";
+    scene.rect(bx, by, w, h, { rx: 3, fill: bg, fillOp: 0.96, stroke: col, sw: 0.95, layer: "hud" });
+    const f = fitText(text, w - 12, sz, 6.8, { ls: 0.35 });
+    scene.text(f.text, bx + w * 0.5, y + f.size * 0.34, {
+      size: f.size,
+      weight: 700,
+      ls: 0.35,
+      fill: T.ink ? T.pen : col,
+      anchor: "middle",
+      layer: "hud",
+    });
+  }
+
+  function unwrapDynamicView(dvArg) {
+    if (!dvArg || typeof dvArg !== "object") return null;
+    if ("dynamicView" in dvArg) {
+      const inner = dvArg.dynamicView;
+      return inner && typeof inner === "object" ? inner : null;
+    }
+    const keys = [
+      "mode",
+      "lens",
+      "focusId",
+      "hops",
+      "filterIds",
+      "step",
+      "playhead",
+      "trajectoryT",
+      "trajectoryId",
+      "regimeFocus",
+      "showFrontiers",
+      "activeEntityId",
+    ];
+    for (const k of keys) {
+      if (dvArg[k] !== undefined && dvArg[k] !== null) return dvArg;
+    }
+    return null;
+  }
+
+  function pointInPolygon(u, v, poly) {
+    if (!Array.isArray(poly) || poly.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = num(poly[i][0], 0);
+      const yi = num(poly[i][1], 0);
+      const xj = num(poly[j][0], 0);
+      const yj = num(poly[j][1], 0);
+      const intersect = (yi > v) !== (yj > v) && u < ((xj - xi) * (v - yi)) / (yj - yi || 1e-9) + xi;
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function sampleFrontierYAt(points, u) {
+    if (!Array.isArray(points) || points.length < 2) return null;
+    const sorted = [...points].sort((a, b) => num(a[0], 0) - num(b[0], 0));
+    if (u <= sorted[0][0]) return num(sorted[0][1], 50);
+    if (u >= sorted[sorted.length - 1][0]) return num(sorted[sorted.length - 1][1], 50);
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const x0 = num(sorted[i][0], 0);
+      const x1 = num(sorted[i + 1][0], 0);
+      if (u >= x0 && u <= x1) {
+        const frac = (u - x0) / Math.max(1e-6, x1 - x0);
+        return num(sorted[i][1], 50) + (num(sorted[i + 1][1], 50) - num(sorted[i][1], 50)) * frac;
+      }
+    }
+    return null;
+  }
+
   // Resolve semantic tones ("cyan", "gold", "coral", "emerald", "violet", "slate") or raw hex through AtlasScene theme
   function resolveColor(T, toneOrHex, role = "accent") {
     if (!toneOrHex) return role === "muted" ? T.muted : T.accent2;
@@ -512,7 +722,7 @@
   }
 
   // ========================== PANEL I: 2D SCIENTIFIC PHASE SPACE ==========================
-  function buildPlotPanel(scene, spec, T, panel) {
+  function buildPlotPanel(scene, spec, T, panel, dyn) {
     const plotTitle = spec.plotTitle || "I · PHASE SPACE";
     const plotTag = spec.plotTag || "";
     const { panelBg } = drawPanel(scene, T, panel.x, panel.y, panel.w, panel.h, plotTitle, plotTag, 28);
@@ -533,6 +743,7 @@
 
     const plotBg = T.dark ? "#09131c" : T.ink ? "#ffffff" : "#faf5e8";
     const gridBorder = T.dark ? T.mix(T.border, T.accent2, 0.25) : T.ink ? "#222222" : T.border;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
 
     // Recessed plot surface
     scene.rect(px0, py0, plotW, plotH, {
@@ -542,782 +753,859 @@
       layer: "bg",
     });
 
-    // Clip interior plot artwork strictly inside [px0..px1, py0..py1]
-    scene.clipPush({ kind: "rect", x: px0, y: py0, w: plotW, h: plotH });
-
     const xAxis = spec.xAxis || {};
     const yAxis = spec.yAxis || {};
     const splitX = xAxis.splitX !== undefined ? clamp(num(xAxis.splitX, 50), 5, 95) : 50;
     const splitY = yAxis.splitY !== undefined ? clamp(num(yAxis.splitY, 50), 5, 95) : 50;
 
-    // 1. Four Shaded Quadrant Zones (spec.quadrants)
-    const quadrants = Array.isArray(spec.quadrants) ? spec.quadrants : [];
-    const quadRects = {
-      tl: [0, splitY, splitX, 100],
-      tr: [splitX, splitY, 100, 100],
-      bl: [0, 0, splitX, splitY],
-      br: [splitX, 0, 100, splitY],
-    };
-    const defaultQuadPos = {
-      tl: [3, 95, "start"],
-      tr: [97, 95, "end"],
-      bl: [3, 10, "start"],
-      br: [97, 10, "end"],
-    };
+    // Clip interior plot artwork strictly inside [px0..px1, py0..py1]
+    withClip(scene, { kind: "rect", x: px0, y: py0, w: plotW, h: plotH }, () => {
+      // 1. Four Shaded Quadrant Zones (spec.quadrants)
+      const quadrants = Array.isArray(spec.quadrants) ? spec.quadrants : [];
+      const quadRects = {
+        tl: [0, splitY, splitX, 100],
+        tr: [splitX, splitY, 100, 100],
+        bl: [0, 0, splitX, splitY],
+        br: [splitX, 0, 100, splitY],
+      };
+      const defaultQuadPos = {
+        tl: [3, 95, "start"],
+        tr: [97, 95, "end"],
+        bl: [3, 10, "start"],
+        br: [97, 10, "end"],
+      };
 
-    quadrants.forEach((q, idx) => {
-      const posKey = String(q.pos || ["tl", "tr", "bl", "br"][idx] || "bl").toLowerCase();
-      const box = Array.isArray(q.rect) && q.rect.length === 4 ? q.rect : quadRects[posKey] || quadRects.bl;
-      const rx = X(box[0]);
-      const ry = Y(box[3]);
-      const rw = Math.max(1, X(box[2]) - rx);
-      const rh = Math.max(1, Y(box[1]) - ry);
-      const col = resolveColor(T, q.tint || q.color || "slate", "accent");
+      quadrants.forEach((q, idx) => {
+        const posKey = String(q.pos || ["tl", "tr", "bl", "br"][idx] || "bl").toLowerCase();
+        const box = Array.isArray(q.rect) && q.rect.length === 4 ? q.rect : quadRects[posKey] || quadRects.bl;
+        const rx = X(box[0]);
+        const ry = Y(box[3]);
+        const rw = Math.max(1, X(box[2]) - rx);
+        const rh = Math.max(1, Y(box[1]) - ry);
+        const col = resolveColor(T, q.tint || q.color || "slate", "accent");
+        const isFocusedQ = isDyn && dyn.regimeKey && dyn.regimeKey === posKey;
+        const qAlpha = isDyn && dyn.regimeKey && !isFocusedQ ? 0.22 : 1;
 
-      scene.rect(rx, ry, rw, rh, {
-        fill: col,
-        fillOp: T.ink ? (q.hatched ? 0.04 : 0.015) : clamp(num(q.opacity, T.dark ? 0.07 : 0.065), 0.01, 0.25),
-        layer: "bands",
+        withAlpha(scene, qAlpha, () => {
+          const baseFillOp = T.ink ? (q.hatched ? 0.04 : 0.015) : clamp(num(q.opacity, T.dark ? 0.07 : 0.065), 0.01, 0.25);
+          scene.rect(rx, ry, rw, rh, {
+            fill: col,
+            fillOp: isFocusedQ && !T.ink ? Math.min(0.28, baseFillOp + 0.07) : baseFillOp,
+            layer: "bands",
+          });
+          if (q.hatched) {
+            const pid = "ps_qhatch_" + idx;
+            const pUrl = scene.pattern(pid, {
+              kind: "hatch",
+              spacing: 10,
+              angle: 42,
+              color: col,
+              op: T.ink ? 0.2 : T.dark ? 0.2 : 0.14,
+              width: 0.85,
+            });
+            scene.rect(rx, ry, rw, rh, { fill: pUrl, layer: "bands" });
+          }
+          if (q.border || isFocusedQ) {
+            scene.rect(rx + 0.5, ry + 0.5, rw - 1, rh - 1, {
+              fill: "none",
+              stroke: isFocusedQ ? (T.ink ? T.pen : T.highlight) : resolveColor(T, q.border === true ? q.tint || q.color : q.border, "stroke"),
+              sw: isFocusedQ ? 1.8 : 0.9,
+              dash: isFocusedQ ? null : [5, 4],
+              opacity: isFocusedQ ? 0.92 : 0.55,
+              layer: isFocusedQ ? "hud" : "bands",
+            });
+          }
+
+          // Subtle quadrant watermark label in open corner
+          if (q.title) {
+            const defP = defaultQuadPos[posKey] || [5, 95, "start"];
+            const lp = Array.isArray(q.labelPos) ? q.labelPos : [defP[0], defP[1]];
+            const align = q.align || defP[2];
+            const lx = X(lp[0]);
+            const ly = Y(lp[1]);
+            const lCol = T.ink ? T.muted : resolveColor(T, q.tint || q.color || "slate", "text");
+            scene.text(String(q.title).toUpperCase(), lx, ly, {
+              size: 9.2,
+              weight: 700,
+              ls: 1.15,
+              fill: lCol,
+              anchor: align,
+              opacity: T.ink ? 0.82 : 0.78,
+              halo: plotBg,
+              haloW: 3,
+              layer: "bands",
+            });
+            if (q.subtitle) {
+              scene.text(String(q.subtitle), lx, ly + 11.5, {
+                size: 8.6,
+                weight: 600,
+                italic: true,
+                fill: lCol,
+                anchor: align,
+                opacity: T.ink ? 0.72 : 0.66,
+                halo: plotBg,
+                haloW: 2.8,
+                layer: "bands",
+              });
+            }
+          }
+        });
       });
-      if (q.hatched) {
-        const pid = "ps_qhatch_" + idx;
-        const pUrl = scene.pattern(pid, {
-          kind: "hatch",
-          spacing: 10,
-          angle: 42,
-          color: col,
-          op: T.ink ? 0.2 : T.dark ? 0.2 : 0.14,
-          width: 0.85,
-        });
-        scene.rect(rx, ry, rw, rh, { fill: pUrl, layer: "bands" });
-      }
-      if (q.border) {
-        scene.rect(rx + 0.5, ry + 0.5, rw - 1, rh - 1, {
-          fill: "none",
-          stroke: resolveColor(T, q.border === true ? q.tint || q.color : q.border, "stroke"),
-          sw: 0.9,
-          dash: [5, 4],
-          opacity: 0.55,
-          layer: "bands",
-        });
-      }
 
-      // Subtle quadrant watermark label in open corner
-      if (q.title) {
-        const defP = defaultQuadPos[posKey] || [5, 95, "start"];
-        const lp = Array.isArray(q.labelPos) ? q.labelPos : [defP[0], defP[1]];
-        const align = q.align || defP[2];
-        const lx = X(lp[0]);
-        const ly = Y(lp[1]);
-        const lCol = T.ink ? T.muted : resolveColor(T, q.tint || q.color || "slate", "text");
-        scene.text(String(q.title).toUpperCase(), lx, ly, {
-          size: 9.2,
-          weight: 700,
-          ls: 1.15,
-          fill: lCol,
-          anchor: align,
-          opacity: T.ink ? 0.82 : 0.78,
-          halo: plotBg,
-          haloW: 3,
-          layer: "bands",
+      // 2. Optional Custom Polygonal / Rect Regime Zones (spec.zones)
+      const zones = Array.isArray(spec.zones) ? spec.zones : [];
+      zones.forEach((z, idx) => {
+        const col = resolveColor(T, z.color || z.tint || "cyan", "accent");
+        const isFocusedZ = isDyn && dyn.regimeKey && String(z.id || "").toLowerCase() === dyn.regimeKey;
+        const zAlpha = isDyn && dyn.regimeKey && !isFocusedZ ? 0.22 : 1;
+        const baseFillOp = T.ink ? 0.025 : clamp(num(z.opacity, T.dark ? 0.08 : 0.07), 0.01, 0.25);
+        const fillOp = isFocusedZ && !T.ink ? Math.min(0.28, baseFillOp + 0.08) : baseFillOp;
+        withAlpha(scene, zAlpha, () => {
+          if (Array.isArray(z.rect) && z.rect.length === 4) {
+            const rx = X(z.rect[0]);
+            const ry = Y(z.rect[3]);
+            const rw = Math.max(1, X(z.rect[2]) - rx);
+            const rh = Math.max(1, Y(z.rect[1]) - ry);
+            scene.rect(rx, ry, rw, rh, { fill: col, fillOp, layer: "bands" });
+            if (z.border || isFocusedZ) {
+              scene.rect(rx + 0.5, ry + 0.5, rw - 1, rh - 1, {
+                fill: "none",
+                stroke: isFocusedZ ? (T.ink ? T.pen : T.highlight) : col,
+                sw: isFocusedZ ? 1.8 : 0.95,
+                dash: isFocusedZ ? null : [5, 4],
+                opacity: isFocusedZ ? 0.92 : 0.58,
+                layer: isFocusedZ ? "hud" : "bands",
+              });
+            }
+          } else if (Array.isArray(z.polygon) && z.polygon.length >= 3) {
+            const pts = z.polygon.map((p) => [X(p[0]), Y(p[1])]);
+            scene.poly(pts, {
+              fill: col,
+              fillOp,
+              stroke: isFocusedZ ? (T.ink ? T.pen : T.highlight) : "none",
+              sw: isFocusedZ ? 1.8 : 0,
+              layer: "bands",
+            });
+          }
+          if (z.title && Array.isArray(z.labelPos)) {
+            const lx = X(z.labelPos[0]);
+            const ly = Y(z.labelPos[1]);
+            const align = z.align || "middle";
+            const lCol = T.ink ? T.muted : resolveColor(T, z.color || z.tint || "cyan", "text");
+            scene.text(String(z.title).toUpperCase(), lx, ly, {
+              size: 9.0,
+              weight: 700,
+              ls: 1.1,
+              fill: lCol,
+              anchor: align,
+              opacity: 0.8,
+              halo: plotBg,
+              haloW: 3,
+              layer: "bands",
+            });
+            let nextY = ly + 11.2;
+            if (z.title2) {
+              scene.text(String(z.title2).toUpperCase(), lx, nextY, {
+                size: 9.0,
+                weight: 700,
+                ls: 1.1,
+                fill: lCol,
+                anchor: align,
+                opacity: 0.8,
+                halo: plotBg,
+                haloW: 3,
+                layer: "bands",
+              });
+              nextY += 11.2;
+            }
+            if (z.subtitle) {
+              scene.text(String(z.subtitle), lx, nextY, {
+                size: 8.6,
+                weight: 600,
+                italic: true,
+                fill: lCol,
+                anchor: align,
+                opacity: 0.68,
+                halo: plotBg,
+                haloW: 2.8,
+                layer: "bands",
+              });
+            }
+          }
         });
-        if (q.subtitle) {
-          scene.text(String(q.subtitle), lx, ly + 11.5, {
-            size: 8.6,
-            weight: 600,
-            italic: true,
-            fill: lCol,
-            anchor: align,
-            opacity: T.ink ? 0.72 : 0.66,
-            halo: plotBg,
-            haloW: 2.8,
-            layer: "bands",
-          });
-        }
-      }
-    });
+      });
 
-    // 2. Optional Custom Polygonal / Rect Regime Zones (spec.zones)
-    const zones = Array.isArray(spec.zones) ? spec.zones : [];
-    zones.forEach((z, idx) => {
-      const col = resolveColor(T, z.color || z.tint || "cyan", "accent");
-      const fillOp = T.ink ? 0.025 : clamp(num(z.opacity, T.dark ? 0.08 : 0.07), 0.01, 0.25);
-      if (Array.isArray(z.rect) && z.rect.length === 4) {
-        const rx = X(z.rect[0]);
-        const ry = Y(z.rect[3]);
-        const rw = Math.max(1, X(z.rect[2]) - rx);
-        const rh = Math.max(1, Y(z.rect[1]) - ry);
-        scene.rect(rx, ry, rw, rh, { fill: col, fillOp, layer: "bands" });
-        if (z.border) {
-          scene.rect(rx + 0.5, ry + 0.5, rw - 1, rh - 1, {
-            fill: "none",
-            stroke: col,
-            sw: 0.95,
-            dash: [5, 4],
-            opacity: 0.58,
-            layer: "bands",
-          });
-        }
-      } else if (Array.isArray(z.polygon) && z.polygon.length >= 3) {
-        const pts = z.polygon.map((p) => [X(p[0]), Y(p[1])]);
-        scene.poly(pts, { fill: col, fillOp, layer: "bands" });
-      }
-      if (z.title && Array.isArray(z.labelPos)) {
-        const lx = X(z.labelPos[0]);
-        const ly = Y(z.labelPos[1]);
-        const align = z.align || "middle";
-        const lCol = T.ink ? T.muted : resolveColor(T, z.color || z.tint || "cyan", "text");
-        scene.text(String(z.title).toUpperCase(), lx, ly, {
-          size: 9.0,
-          weight: 700,
-          ls: 1.1,
-          fill: lCol,
-          anchor: align,
-          opacity: 0.8,
-          halo: plotBg,
-          haloW: 3,
-          layer: "bands",
-        });
-        let nextY = ly + 11.2;
-        if (z.title2) {
-          scene.text(String(z.title2).toUpperCase(), lx, nextY, {
-            size: 9.0,
-            weight: 700,
-            ls: 1.1,
-            fill: lCol,
-            anchor: align,
-            opacity: 0.8,
-            halo: plotBg,
-            haloW: 3,
-            layer: "bands",
-          });
-          nextY += 11.2;
-        }
-        if (z.subtitle) {
-          scene.text(String(z.subtitle), lx, nextY, {
-            size: 8.6,
-            weight: 600,
-            italic: true,
-            fill: lCol,
-            anchor: align,
-            opacity: 0.68,
-            halo: plotBg,
-            haloW: 2.8,
-            layer: "bands",
-          });
-        }
-      }
-    });
+      // 3. Scientific Reticle Grid & Optional Threshold Split Crosshairs
+      const gridCol = T.grid;
+      const majorX = [];
+      const majorY = [];
 
-    // 3. Scientific Reticle Grid & Optional Threshold Split Crosshairs
-    const gridCol = T.grid;
-    const majorX = [];
-    const majorY = [];
-
-    if (Array.isArray(xAxis.bands) && xAxis.bands.length) {
-      for (const b of xAxis.bands) {
-        const u0 = clamp(num(b.u0, 0), 0, 100);
-        const u1 = clamp(num(b.u1, 100), 0, 100);
-        const gx0 = X(u0);
-        const gx1 = X(u1);
-        if (u0 > 0 && u0 < 100) {
-          majorX.push(gx0);
-          scene.line(gx0, py0, gx0, py1, {
-            stroke: T.dark ? T.accent2 : gridCol,
-            sw: 0.7,
-            dash: [3, 4],
-            opacity: T.ink ? 0.35 : 0.3,
-            layer: "grid",
-          });
-        }
-        if (xAxis.scale === "log") {
-          for (let m = 2; m <= 9; m++) {
-            const sx = gx0 + Math.log10(m) * (gx1 - gx0);
-            scene.line(sx, py0, sx, py1, {
-              stroke: gridCol,
-              sw: 0.4,
-              opacity: T.ink ? 0.14 : 0.18,
+      if (Array.isArray(xAxis.bands) && xAxis.bands.length) {
+        for (const b of xAxis.bands) {
+          const u0 = clamp(num(b.u0, 0), 0, 100);
+          const u1 = clamp(num(b.u1, 100), 0, 100);
+          const gx0 = X(u0);
+          const gx1 = X(u1);
+          if (u0 > 0 && u0 < 100) {
+            majorX.push(gx0);
+            scene.line(gx0, py0, gx0, py1, {
+              stroke: T.dark ? T.accent2 : gridCol,
+              sw: 0.7,
+              dash: [3, 4],
+              opacity: T.ink ? 0.35 : 0.3,
               layer: "grid",
             });
           }
-        } else {
-          const sx = (gx0 + gx1) * 0.5;
-          scene.line(sx, py0, sx, py1, {
-            stroke: gridCol,
-            sw: 0.45,
-            opacity: T.ink ? 0.16 : 0.18,
-            layer: "grid",
-          });
-        }
-      }
-    } else {
-      for (let u = 10; u < 100; u += 10) {
-        const isMaj = u % 25 === 0 || u === 50;
-        const gx = X(u);
-        if (isMaj) majorX.push(gx);
-        scene.line(gx, py0, gx, py1, {
-          stroke: isMaj && T.dark ? T.accent2 : gridCol,
-          sw: isMaj ? 0.65 : 0.4,
-          dash: isMaj ? [3, 4] : null,
-          opacity: isMaj ? 0.28 : 0.15,
-          layer: "grid",
-        });
-      }
-    }
-
-    if (Array.isArray(yAxis.bands) && yAxis.bands.length) {
-      for (const b of yAxis.bands) {
-        const v0 = clamp(num(b.v0, 0), 0, 100);
-        const v1 = clamp(num(b.v1, 100), 0, 100);
-        if (v0 > 0 && v0 < 100) {
-          const gy = Y(v0);
-          majorY.push(gy);
-          scene.line(px0, gy, px1, gy, {
-            stroke: T.dark ? T.accent2 : gridCol,
-            sw: 0.7,
-            dash: [3, 4],
-            opacity: T.ink ? 0.35 : 0.3,
-            layer: "grid",
-          });
-        }
-        const gyMid = Y((v0 + v1) * 0.5);
-        scene.line(px0, gyMid, px1, gyMid, {
-          stroke: gridCol,
-          sw: 0.4,
-          opacity: T.ink ? 0.14 : 0.16,
-          layer: "grid",
-        });
-      }
-    } else {
-      for (let v = 10; v < 100; v += 10) {
-        const isMaj = v % 25 === 0 || v === 50;
-        const gy = Y(v);
-        if (isMaj) majorY.push(gy);
-        scene.line(px0, gy, px1, gy, {
-          stroke: isMaj && T.dark ? T.accent2 : gridCol,
-          sw: isMaj ? 0.65 : 0.4,
-          dash: isMaj ? [3, 4] : null,
-          opacity: isMaj ? 0.28 : 0.15,
-          layer: "grid",
-        });
-      }
-    }
-
-    // Precision drafting reticle `+` marks at major grid intersections
-    for (const gx of majorX) {
-      for (const gy of majorY) {
-        scene.line(gx - 3.5, gy, gx + 3.5, gy, { stroke: T.trim, sw: 0.65, opacity: 0.42, layer: "grid" });
-        scene.line(gx, gy - 3.5, gx, gy + 3.5, { stroke: T.trim, sw: 0.65, opacity: 0.42, layer: "grid" });
-      }
-    }
-
-    // Explicit split threshold lines if defined
-    if (xAxis.splitX !== undefined) {
-      const sx = X(splitX);
-      scene.line(sx, py0, sx, py1, {
-        stroke: T.trim,
-        sw: 1.0,
-        dash: [6, 4],
-        opacity: T.ink ? 0.52 : 0.48,
-        layer: "grid",
-      });
-    }
-    if (yAxis.splitY !== undefined) {
-      const sy = Y(splitY);
-      scene.line(px0, sy, px1, sy, {
-        stroke: T.trim,
-        sw: 1.0,
-        dash: [6, 4],
-        opacity: T.ink ? 0.52 : 0.48,
-        layer: "grid",
-      });
-    }
-
-    // 4. Optional Efficiency / Probability Iso-Contours (spec.contours)
-    const contours = Array.isArray(spec.contours) ? spec.contours : [];
-    for (const ct of contours) {
-      if (!Array.isArray(ct.points) || ct.points.length < 2) continue;
-      const pts = ct.points.map((p) => [X(p[0]), Y(p[1])]);
-      const col = resolveColor(T, ct.color || "cyan", "stroke");
-      scene.path(smoothPath(pts, 0.44), {
-        fill: "none",
-        stroke: col,
-        sw: 0.9,
-        dash: [4, 4],
-        opacity: T.ink ? 0.45 : 0.4,
-        layer: "grid",
-      });
-      if (ct.label) {
-        const bp = Array.isArray(ct.badgePos) ? [X(ct.badgePos[0]), Y(ct.badgePos[1])] : pts[Math.floor(pts.length / 2)];
-        const bw = Math.max(36, estWidth(ct.label, 8.6) + 12);
-        scene.rect(bp[0] - bw * 0.5, bp[1] - 7.5, bw, 14.5, {
-          rx: 2,
-          fill: plotBg,
-          fillOp: 0.92,
-          stroke: col,
-          sw: 0.6,
-          strokeOp: 0.55,
-          layer: "grid",
-        });
-        scene.text(ct.label, bp[0], bp[1] + 2.8, {
-          size: 8.6,
-          weight: 700,
-          fill: col,
-          anchor: "middle",
-          layer: "grid",
-        });
-      }
-    }
-
-    // 5. Frontier Curves, Hatched Exclusion Regimes & Thesis Callout Boxes (spec.frontiers)
-    const frontiers = Array.isArray(spec.frontiers) ? spec.frontiers : [];
-    frontiers.forEach((fr, idx) => {
-      const col = resolveColor(T, fr.color || "coral", "stroke");
-      if (Array.isArray(fr.exclusionPolygon) && fr.exclusionPolygon.length >= 3) {
-        const polyPts = fr.exclusionPolygon.map((p) => [X(p[0]), Y(p[1])]);
-        scene.poly(polyPts, {
-          fill: col,
-          fillOp: T.ink ? 0.04 : T.dark ? 0.085 : 0.065,
-          layer: "bands",
-        });
-        const patId = "ps_front_hatch_" + idx;
-        const patUrl = scene.pattern(patId, {
-          kind: "hatch",
-          spacing: 9.5,
-          angle: 42,
-          color: col,
-          op: T.ink ? 0.22 : T.dark ? 0.22 : 0.16,
-          width: 0.85,
-        });
-        scene.poly(polyPts, { fill: patUrl, layer: "bands" });
-      }
-
-      if (Array.isArray(fr.points) && fr.points.length >= 2) {
-        const pts = fr.points.map((p) => [X(p[0]), Y(p[1])]);
-        const d = smoothPath(pts, 0.48);
-        if (!T.ink) {
-          scene.path(d, { fill: "none", stroke: col, sw: 5.5, opacity: 0.16, layer: "bands" });
-        }
-        scene.path(d, {
-          fill: "none",
-          stroke: col,
-          sw: 2.05,
-          dash: parseDash(fr.dash ?? "long"),
-          layer: "bands",
-        });
-
-        // Tangent-aligned frontier label (100% Canvas2D + SVG parity without <textPath>)
-        if (fr.label) {
-          let segIdx = Math.floor((pts.length - 1) * 0.5);
-          let lx, ly;
-          if (Array.isArray(fr.labelPos)) {
-            lx = X(fr.labelPos[0]);
-            ly = Y(fr.labelPos[1]);
-            // Find nearest segment for tangent orientation
-            let bestD = Infinity;
-            for (let i = 0; i < pts.length - 1; i++) {
-              const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
-              const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
-              const dist = (mx - lx) * (mx - lx) + (my - ly) * (my - ly);
-              if (dist < bestD) {
-                bestD = dist;
-                segIdx = i;
-              }
+          if (xAxis.scale === "log") {
+            for (let m = 2; m <= 9; m++) {
+              const sx = gx0 + Math.log10(m) * (gx1 - gx0);
+              scene.line(sx, py0, sx, py1, {
+                stroke: gridCol,
+                sw: 0.4,
+                opacity: T.ink ? 0.14 : 0.18,
+                layer: "grid",
+              });
             }
           } else {
-            lx = (pts[segIdx][0] + pts[segIdx + 1][0]) * 0.5;
-            ly = (pts[segIdx][1] + pts[segIdx + 1][1]) * 0.5;
+            const sx = (gx0 + gx1) * 0.5;
+            scene.line(sx, py0, sx, py1, {
+              stroke: gridCol,
+              sw: 0.45,
+              opacity: T.ink ? 0.16 : 0.18,
+              layer: "grid",
+            });
           }
-          const pA = pts[segIdx];
-          const pB = pts[Math.min(pts.length - 1, segIdx + 1)];
-          let deg = (Math.atan2(pB[1] - pA[1], pB[0] - pA[0]) * 180) / Math.PI;
-          if (deg > 90) deg -= 180;
-          if (deg < -90) deg += 180;
-          if (Number.isFinite(fr.labelAngle)) deg = fr.labelAngle;
-          // Perpendicular offset slightly away from curve line
-          const radAng = (deg * Math.PI) / 180;
-          const nOff = num(fr.labelOffsetN, -10);
-          const tx = lx - Math.sin(radAng) * nOff;
-          const ty = ly + Math.cos(radAng) * nOff;
-          scene.text(String(fr.label).toUpperCase(), tx, ty, {
-            size: 9.2,
-            weight: 700,
-            ls: 1.35,
-            fill: col,
-            anchor: "middle",
-            baseline: "middle",
-            rotate: r2(deg),
-            halo: plotBg,
-            haloW: 3.4,
-            layer: "annotations",
-          });
         }
-      }
-
-      // Optional engraved thesis callout box inside exclusion regime
-      if (fr.callout && typeof fr.callout === "object") {
-        const fc = fr.callout;
-        const cw = clamp(num(fc.w, 212), 130, 320);
-        const ch = clamp(num(fc.h, 96), 62, 160);
-        const cx = clamp(X(num(fc.x, 66)), px0 + 6, px1 - cw - 6);
-        const cy = clamp(Y(num(fc.y, 96)), py0 + 6, py1 - ch - 6);
-        const cardBg = T.ink ? "#ffffff" : T.dark ? T.mix("#16151e", col, 0.14) : T.mix("#fffbf2", col, 0.08);
-        scene.rect(cx, cy, cw, ch, {
-          rx: 2.5,
-          fill: cardBg,
-          fillOp: 0.94,
-          stroke: col,
-          sw: 1.1,
-          strokeOp: 0.85,
-          layer: "annotations",
-        });
-        scene.rect(cx, cy, cw, 3.5, { fill: col, opacity: 0.92, layer: "annotations" });
-        let ty = cy + 16;
-        if (fc.kicker) {
-          const fk = fitText(String(fc.kicker).toUpperCase(), cw - 20, 8.4, 7.2, { ls: 0.9 });
-          scene.text(fk.text, cx + 10, ty, {
-            size: fk.size,
-            weight: 700,
-            ls: 0.9,
-            fill: col,
-            anchor: "start",
-            layer: "annotations",
-          });
-          ty += 15;
-        }
-        if (fc.title) {
-          const ft = fitText(String(fc.title).toUpperCase(), cw - 20, 12.2, 9.2, { ls: 0.6 });
-          scene.text(ft.text, cx + 10, ty, {
-            size: ft.size,
-            weight: 700,
-            ls: 0.6,
-            fill: T.pen,
-            anchor: "start",
-            layer: "annotations",
-          });
-          ty += 7;
-          scene.line(cx + 10, ty, cx + cw - 10, ty, { stroke: col, sw: 0.6, opacity: 0.45, layer: "annotations" });
-          ty += 12.5;
-        }
-        const rawLines = Array.isArray(fc.lines) ? fc.lines : fc.text ? wrapText(fc.text, cw - 20, 9.3, { italic: true, maxLines: 4 }) : [];
-        for (const ln of rawLines) {
-          if (ty > cy + ch - 4) break;
-          const fl = fitText(ln, cw - 20, 9.3, 7.8, { italic: true });
-          scene.text(fl.text, cx + 10, ty, {
-            size: fl.size,
-            weight: 600,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "annotations",
-          });
-          ty += 12.2;
-        }
-        scene.hit({
-          id: fc.id || "frontier_" + idx,
-          shape: "rect",
-          x: cx,
-          y: cy,
-          w: cw,
-          h: ch,
-          rx: 2.5,
-          title: fc.title || fr.label || "Frontier Regime",
-          subtitle: fc.kicker || "",
-          badges: ["Frontier"],
-          note: fc.note || rawLines.join(" "),
-          color: col,
-        });
-      }
-    });
-
-    // Build entity map first so vectors can reference entities by ID
-    const entities = Array.isArray(spec.entities) ? spec.entities : [];
-    const entById = new Map();
-    const entMeta = entities.map((e, idx) => {
-      const id = String(e.id || "ent_" + idx);
-      const nx = X(num(e.x, 50));
-      const ny = Y(num(e.y, 50));
-      const rad = clamp(num(e.radius ?? e.size, 7.2), 4.8, 14);
-      const col = resolveColor(T, e.color || e.tone || "cyan", "accent");
-      const meta = { e, id, nx, ny, rad, col };
-      entById.set(id, meta);
-      return meta;
-    });
-
-    // 6. Directed State-Transition & Puppetry Vectors (spec.vectors)
-    const vectors = Array.isArray(spec.vectors) ? spec.vectors : [];
-    for (const v of vectors) {
-      let p0, p1, r0 = 3, r1 = 3;
-      if (typeof v.from === "string" && entById.has(v.from)) {
-        const m = entById.get(v.from);
-        p0 = [m.nx, m.ny];
-        r0 = m.rad + 5;
-      } else if (Array.isArray(v.from) && v.from.length >= 2) {
-        p0 = [X(v.from[0]), Y(v.from[1])];
-      }
-      if (typeof v.to === "string" && entById.has(v.to)) {
-        const m = entById.get(v.to);
-        p1 = [m.nx, m.ny];
-        r1 = m.rad + 6;
-      } else if (Array.isArray(v.to) && v.to.length >= 2) {
-        p1 = [X(v.to[0]), Y(v.to[1])];
-      }
-      if (!p0 || !p1) continue;
-
-      const dx = p1[0] - p0[0];
-      const dy = p1[1] - p0[1];
-      const dist = Math.hypot(dx, dy);
-      if (dist < 6) continue;
-
-      // Quadratic Bezier control point
-      let cx, cy;
-      if (Array.isArray(v.control) && v.control.length >= 2) {
-        cx = X(v.control[0]);
-        cy = Y(v.control[1]);
       } else {
-        const bend = num(v.curve, 0);
-        const mx = (p0[0] + p1[0]) * 0.5;
-        const my = (p0[1] + p1[1]) * 0.5;
-        const nxNorm = -dy / dist;
-        const nyNorm = dx / dist;
-        cx = mx + nxNorm * bend;
-        cy = my + nyNorm * bend;
-      }
-
-      // Trim start & end along initial/final tangent so arrowheads kiss outer reticles cleanly
-      const aStart = Math.atan2(cy - p0[1], cx - p0[0]);
-      const aEnd = Math.atan2(p1[1] - cy, p1[0] - cx);
-      const sx = p0[0] + Math.cos(aStart) * Math.min(r0, dist * 0.35);
-      const sy = p0[1] + Math.sin(aStart) * Math.min(r0, dist * 0.35);
-      const ex = p1[0] - Math.cos(aEnd) * Math.min(r1, dist * 0.35);
-      const ey = p1[1] - Math.sin(aEnd) * Math.min(r1, dist * 0.35);
-
-      const col = resolveColor(T, v.color || v.tone || "cyan", "stroke");
-      const dash = parseDash(v.dash ?? (v.style === "dashed" ? "dashed" : v.style === "dotted" ? "dotted" : null));
-      const sw = clamp(num(v.sw, dash ? 1.45 : 1.9), 0.8, 4.0);
-      const op = clamp(num(v.opacity, dash ? 0.82 : 0.92), 0.25, 1);
-      const dPath = `M${r2(sx)} ${r2(sy)} Q${r2(cx)} ${r2(cy)} ${r2(ex)} ${r2(ey)}`;
-
-      if (!dash && !T.ink) {
-        scene.path(dPath, { fill: "none", stroke: col, sw: sw + 3.2, opacity: 0.14, layer: "links" });
-      }
-      scene.path(dPath, {
-        fill: "none",
-        stroke: col,
-        sw,
-        dash,
-        opacity: op,
-        cap: "round",
-        layer: "links",
-      });
-      if (v.arrow !== false) {
-        scene.arrow(ex, ey, aEnd, {
-          len: clamp(num(v.arrowLen, 7.8), 5, 12),
-          halfW: clamp(num(v.arrowW, 3.4), 2.2, 5.5),
-          fill: col,
-          opacity: op,
-          layer: "links",
-        });
-      }
-
-      if (v.label) {
-        let lx, ly;
-        if (Array.isArray(v.labelPos) && v.labelPos.length >= 2) {
-          lx = X(v.labelPos[0]);
-          ly = Y(v.labelPos[1]);
-        } else {
-          // Quadratic Bezier midpoint at t = 0.5
-          lx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
-          ly = 0.25 * sy + 0.5 * cy + 0.25 * ey - 6;
+        for (let u = 10; u < 100; u += 10) {
+          const isMaj = u % 25 === 0 || u === 50;
+          const gx = X(u);
+          if (isMaj) majorX.push(gx);
+          scene.line(gx, py0, gx, py1, {
+            stroke: isMaj && T.dark ? T.accent2 : gridCol,
+            sw: isMaj ? 0.65 : 0.4,
+            dash: isMaj ? [3, 4] : null,
+            opacity: isMaj ? 0.28 : 0.15,
+            layer: "grid",
+          });
         }
-        const anchor = v.labelAnchor || "middle";
-        const lblCol = T.ink ? T.pen : resolveColor(T, v.color || v.tone || "cyan", "text");
-        scene.text(String(v.label), lx, ly, {
-          size: 8.8,
-          weight: 700,
-          italic: true,
-          fill: lblCol,
-          anchor,
-          halo: plotBg,
-          haloW: 3.6,
-          layer: "labels",
+      }
+
+      if (Array.isArray(yAxis.bands) && yAxis.bands.length) {
+        for (const b of yAxis.bands) {
+          const v0 = clamp(num(b.v0, 0), 0, 100);
+          const v1 = clamp(num(b.v1, 100), 0, 100);
+          if (v0 > 0 && v0 < 100) {
+            const gy = Y(v0);
+            majorY.push(gy);
+            scene.line(px0, gy, px1, gy, {
+              stroke: T.dark ? T.accent2 : gridCol,
+              sw: 0.7,
+              dash: [3, 4],
+              opacity: T.ink ? 0.35 : 0.3,
+              layer: "grid",
+            });
+          }
+          const gyMid = Y((v0 + v1) * 0.5);
+          scene.line(px0, gyMid, px1, gyMid, {
+            stroke: gridCol,
+            sw: 0.4,
+            opacity: T.ink ? 0.14 : 0.16,
+            layer: "grid",
+          });
+        }
+      } else {
+        for (let v = 10; v < 100; v += 10) {
+          const isMaj = v % 25 === 0 || v === 50;
+          const gy = Y(v);
+          if (isMaj) majorY.push(gy);
+          scene.line(px0, gy, px1, gy, {
+            stroke: isMaj && T.dark ? T.accent2 : gridCol,
+            sw: isMaj ? 0.65 : 0.4,
+            dash: isMaj ? [3, 4] : null,
+            opacity: isMaj ? 0.28 : 0.15,
+            layer: "grid",
+          });
+        }
+      }
+
+      // Precision drafting reticle `+` marks at major grid intersections
+      for (const gx of majorX) {
+        for (const gy of majorY) {
+          scene.line(gx - 3.5, gy, gx + 3.5, gy, { stroke: T.trim, sw: 0.65, opacity: 0.42, layer: "grid" });
+          scene.line(gx, gy - 3.5, gx, gy + 3.5, { stroke: T.trim, sw: 0.65, opacity: 0.42, layer: "grid" });
+        }
+      }
+
+      // Explicit split threshold lines if defined
+      if (xAxis.splitX !== undefined) {
+        const sx = X(splitX);
+        scene.line(sx, py0, sx, py1, {
+          stroke: T.trim,
+          sw: 1.0,
+          dash: [6, 4],
+          opacity: T.ink ? 0.52 : 0.48,
+          layer: "grid",
         });
-        if (v.sublabel) {
-          scene.text(String(v.sublabel), lx, ly + 10.6, {
-            size: 8.2,
-            weight: 600,
-            italic: true,
-            fill: T.muted,
-            anchor,
-            halo: plotBg,
-            haloW: 3.4,
+      }
+      if (yAxis.splitY !== undefined) {
+        const sy = Y(splitY);
+        scene.line(px0, sy, px1, sy, {
+          stroke: T.trim,
+          sw: 1.0,
+          dash: [6, 4],
+          opacity: T.ink ? 0.52 : 0.48,
+          layer: "grid",
+        });
+      }
+
+      // 4. Optional Efficiency / Probability Iso-Contours (spec.contours)
+      const showFrontiers = !isDyn || dyn.showFrontiers;
+      const frontierAlpha = !isDyn ? 1 : dyn.mode === "frontiers" ? 1 : dyn.regimeKey ? 0.45 : 1;
+      if (showFrontiers) {
+        const contours = Array.isArray(spec.contours) ? spec.contours : [];
+        withAlpha(scene, frontierAlpha, () => {
+          for (const ct of contours) {
+            if (!Array.isArray(ct.points) || ct.points.length < 2) continue;
+            const pts = ct.points.map((p) => [X(p[0]), Y(p[1])]);
+            const col = resolveColor(T, ct.color || "cyan", "stroke");
+            scene.path(smoothPath(pts, 0.44), {
+              fill: "none",
+              stroke: col,
+              sw: isDyn && dyn.mode === "frontiers" ? 1.45 : 0.9,
+              dash: [4, 4],
+              opacity: isDyn && dyn.mode === "frontiers" ? 0.85 : T.ink ? 0.45 : 0.4,
+              layer: "grid",
+            });
+            if (ct.label) {
+              const bp = Array.isArray(ct.badgePos) ? [X(ct.badgePos[0]), Y(ct.badgePos[1])] : pts[Math.floor(pts.length / 2)];
+              const bw = Math.max(36, estWidth(ct.label, 8.6) + 12);
+              scene.rect(bp[0] - bw * 0.5, bp[1] - 7.5, bw, 14.5, {
+                rx: 2,
+                fill: plotBg,
+                fillOp: 0.92,
+                stroke: col,
+                sw: 0.6,
+                strokeOp: 0.55,
+                layer: "grid",
+              });
+              scene.text(ct.label, bp[0], bp[1] + 2.8, {
+                size: 8.6,
+                weight: 700,
+                fill: col,
+                anchor: "middle",
+                layer: "grid",
+              });
+            }
+          }
+        });
+
+        // 5. Frontier Curves, Hatched Exclusion Regimes & Thesis Callout Boxes (spec.frontiers)
+        const frontiers = Array.isArray(spec.frontiers) ? spec.frontiers : [];
+        withAlpha(scene, frontierAlpha, () => {
+          frontiers.forEach((fr, idx) => {
+            const col = resolveColor(T, fr.color || "coral", "stroke");
+            if (Array.isArray(fr.exclusionPolygon) && fr.exclusionPolygon.length >= 3) {
+              const polyPts = fr.exclusionPolygon.map((p) => [X(p[0]), Y(p[1])]);
+              scene.poly(polyPts, {
+                fill: col,
+                fillOp: T.ink ? 0.04 : T.dark ? 0.085 : 0.065,
+                layer: "bands",
+              });
+              const patId = "ps_front_hatch_" + idx;
+              const patUrl = scene.pattern(patId, {
+                kind: "hatch",
+                spacing: 9.5,
+                angle: 42,
+                color: col,
+                op: T.ink ? 0.22 : T.dark ? 0.22 : 0.16,
+                width: 0.85,
+              });
+              scene.poly(polyPts, { fill: patUrl, layer: "bands" });
+            }
+
+            if (Array.isArray(fr.points) && fr.points.length >= 2) {
+              const pts = fr.points.map((p) => [X(p[0]), Y(p[1])]);
+              const d = smoothPath(pts, 0.48);
+              if (!T.ink) {
+                scene.path(d, { fill: "none", stroke: col, sw: isDyn && dyn.mode === "frontiers" ? 7.0 : 5.5, opacity: isDyn && dyn.mode === "frontiers" ? 0.26 : 0.16, layer: "bands" });
+              }
+              scene.path(d, {
+                fill: "none",
+                stroke: col,
+                sw: isDyn && dyn.mode === "frontiers" ? 2.65 : 2.05,
+                dash: parseDash(fr.dash ?? "long"),
+                layer: "bands",
+              });
+
+              // Tangent-aligned frontier label (100% Canvas2D + SVG parity without <textPath>)
+              if (fr.label) {
+                let segIdx = Math.floor((pts.length - 1) * 0.5);
+                let lx, ly;
+                if (Array.isArray(fr.labelPos)) {
+                  lx = X(fr.labelPos[0]);
+                  ly = Y(fr.labelPos[1]);
+                  let bestD = Infinity;
+                  for (let i = 0; i < pts.length - 1; i++) {
+                    const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+                    const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+                    const dist = (mx - lx) * (mx - lx) + (my - ly) * (my - ly);
+                    if (dist < bestD) {
+                      bestD = dist;
+                      segIdx = i;
+                    }
+                  }
+                } else {
+                  lx = (pts[segIdx][0] + pts[segIdx + 1][0]) * 0.5;
+                  ly = (pts[segIdx][1] + pts[segIdx + 1][1]) * 0.5;
+                }
+                const pA = pts[segIdx];
+                const pB = pts[Math.min(pts.length - 1, segIdx + 1)];
+                let deg = (Math.atan2(pB[1] - pA[1], pB[0] - pA[0]) * 180) / Math.PI;
+                if (deg > 90) deg -= 180;
+                if (deg < -90) deg += 180;
+                if (Number.isFinite(fr.labelAngle)) deg = fr.labelAngle;
+                const radAng = (deg * Math.PI) / 180;
+                const nOff = num(fr.labelOffsetN, -10);
+                const tx = lx - Math.sin(radAng) * nOff;
+                const ty = ly + Math.cos(radAng) * nOff;
+                scene.text(String(fr.label).toUpperCase(), tx, ty, {
+                  size: 9.2,
+                  weight: 700,
+                  ls: 1.35,
+                  fill: col,
+                  anchor: "middle",
+                  baseline: "middle",
+                  rotate: r2(deg),
+                  halo: plotBg,
+                  haloW: 3.4,
+                  layer: "annotations",
+                });
+              }
+            }
+
+            // Optional engraved thesis callout box inside exclusion regime
+            if (fr.callout && typeof fr.callout === "object") {
+              const fc = fr.callout;
+              const cw = clamp(num(fc.w, 212), 130, 320);
+              const ch = clamp(num(fc.h, 96), 62, 160);
+              const cx = clamp(X(num(fc.x, 66)), px0 + 6, px1 - cw - 6);
+              const cy = clamp(Y(num(fc.y, 96)), py0 + 6, py1 - ch - 6);
+              const cardBg = T.ink ? "#ffffff" : T.dark ? T.mix("#16151e", col, 0.14) : T.mix("#fffbf2", col, 0.08);
+              scene.rect(cx, cy, cw, ch, {
+                rx: 2.5,
+                fill: cardBg,
+                fillOp: 0.94,
+                stroke: col,
+                sw: 1.1,
+                strokeOp: 0.85,
+                layer: "annotations",
+              });
+              scene.rect(cx, cy, cw, 3.5, { fill: col, opacity: 0.92, layer: "annotations" });
+              let ty = cy + 16;
+              if (fc.kicker) {
+                const fk = fitText(String(fc.kicker).toUpperCase(), cw - 20, 8.4, 7.2, { ls: 0.9 });
+                scene.text(fk.text, cx + 10, ty, {
+                  size: fk.size,
+                  weight: 700,
+                  ls: 0.9,
+                  fill: col,
+                  anchor: "start",
+                  layer: "annotations",
+                });
+                ty += 15;
+              }
+              if (fc.title) {
+                const ft = fitText(String(fc.title).toUpperCase(), cw - 20, 12.2, 9.2, { ls: 0.6 });
+                scene.text(ft.text, cx + 10, ty, {
+                  size: ft.size,
+                  weight: 700,
+                  ls: 0.6,
+                  fill: T.pen,
+                  anchor: "start",
+                  layer: "annotations",
+                });
+                ty += 7;
+                scene.line(cx + 10, ty, cx + cw - 10, ty, { stroke: col, sw: 0.6, opacity: 0.45, layer: "annotations" });
+                ty += 12.5;
+              }
+              const rawLines = Array.isArray(fc.lines) ? fc.lines : fc.text ? wrapText(fc.text, cw - 20, 9.3, { italic: true, maxLines: 4 }) : [];
+              for (const ln of rawLines) {
+                if (ty > cy + ch - 4) break;
+                const fl = fitText(ln, cw - 20, 9.3, 7.8, { italic: true });
+                scene.text(fl.text, cx + 10, ty, {
+                  size: fl.size,
+                  weight: 600,
+                  italic: true,
+                  fill: T.muted,
+                  anchor: "start",
+                  layer: "annotations",
+                });
+                ty += 12.2;
+              }
+              scene.hit({
+                id: fc.id || "frontier_" + idx,
+                shape: "rect",
+                x: cx,
+                y: cy,
+                w: cw,
+                h: ch,
+                rx: 2.5,
+                title: fc.title || fr.label || "Frontier Regime",
+                subtitle: fc.kicker || "",
+                badges: ["Frontier"],
+                note: fc.note || rawLines.join(" "),
+                color: col,
+                meta: { clickPatch: { mode: "frontiers" } },
+              });
+            }
+          });
+        });
+      }
+
+      // Build entity map first so vectors can reference entities by ID
+      const entities = Array.isArray(spec.entities) ? spec.entities : [];
+      const entById = new Map();
+      const entMeta = entities.map((e, idx) => {
+        const id = String(e.id || "ent_" + idx);
+        const nx = X(num(e.x, 50));
+        const ny = Y(num(e.y, 50));
+        const rad = clamp(num(e.radius ?? e.size, 7.2), 4.8, 14);
+        const col = resolveColor(T, e.color || e.tone || "cyan", "accent");
+        const meta = { e, idx, id, nx, ny, rad, col };
+        entById.set(id, meta);
+        return meta;
+      });
+
+      // Swordholder Deterrence Threshold horizon line (mode === "swordholder")
+      if (isDyn && dyn.mode === "swordholder" && dyn.meterThreshold !== null) {
+        const sy = Y(dyn.meterThreshold);
+        const thCol = resolveColor(T, "coral", "stroke");
+        scene.line(px0, sy, px1, sy, { stroke: thCol, sw: 2.1, dash: [7, 3.5], opacity: 0.94, layer: "hud" });
+        const thLbl = `SWORDHOLDER THRESHOLD (~${Math.round(dyn.meterThreshold)}%)`;
+        const tw = Math.max(130, Math.round(estWidth(thLbl, 8.2, { ls: 0.6 }) * 1.1 + 16));
+        scene.rect(px1 - tw - 8, sy - 17, tw, 14, {
+          rx: 2,
+          fill: plotBg,
+          fillOp: 0.95,
+          stroke: thCol,
+          sw: 0.9,
+          layer: "hud",
+        });
+        scene.text(thLbl, px1 - tw * 0.5 - 8, sy - 7.3, {
+          size: 8.2,
+          weight: 700,
+          ls: 0.6,
+          fill: thCol,
+          anchor: "middle",
+          layer: "hud",
+        });
+        // Vertical margin drops from each Swordholder entity to the threshold line
+        for (const m of entMeta) {
+          if (!dyn.swordholderIds.has(m.id)) continue;
+          const above = num(m.e.y, 50) >= dyn.meterThreshold;
+          const dCol = resolveColor(T, above ? "emerald" : "coral", "stroke");
+          scene.line(m.nx, m.ny, m.nx, sy, { stroke: dCol, sw: 1.5, dash: [3, 2.5], opacity: 0.85, layer: "hud" });
+          scene.circle(m.nx, sy, 3.0, { fill: dCol, stroke: plotBg, sw: 0.8, layer: "hud" });
+        }
+      }
+
+      // 6. Directed State-Transition & Puppetry Vectors (spec.vectors)
+      const vectors = Array.isArray(spec.vectors) ? spec.vectors : [];
+      for (const v of vectors) {
+        let p0, p1, r0 = 3, r1 = 3;
+        if (typeof v.from === "string" && entById.has(v.from)) {
+          const m = entById.get(v.from);
+          p0 = [m.nx, m.ny];
+          r0 = m.rad + 5;
+        } else if (Array.isArray(v.from) && v.from.length >= 2) {
+          p0 = [X(v.from[0]), Y(v.from[1])];
+        }
+        if (typeof v.to === "string" && entById.has(v.to)) {
+          const m = entById.get(v.to);
+          p1 = [m.nx, m.ny];
+          r1 = m.rad + 6;
+        } else if (Array.isArray(v.to) && v.to.length >= 2) {
+          p1 = [X(v.to[0]), Y(v.to[1])];
+        }
+        if (!p0 || !p1) continue;
+
+        const dx = p1[0] - p0[0];
+        const dy = p1[1] - p0[1];
+        const dist = Math.hypot(dx, dy);
+        if (dist < 6) continue;
+
+        const vSt = isDyn ? dyn.vectorState(v) : { alpha: 1, swBoost: 0, showLabel: true };
+
+        // Quadratic Bezier control point
+        let cx, cy;
+        if (Array.isArray(v.control) && v.control.length >= 2) {
+          cx = X(v.control[0]);
+          cy = Y(v.control[1]);
+        } else {
+          const bend = num(v.curve, 0);
+          const mx = (p0[0] + p1[0]) * 0.5;
+          const my = (p0[1] + p1[1]) * 0.5;
+          const nxNorm = -dy / dist;
+          const nyNorm = dx / dist;
+          cx = mx + nxNorm * bend;
+          cy = my + nyNorm * bend;
+        }
+
+        // Trim start & end along initial/final tangent so arrowheads kiss outer reticles cleanly
+        const aStart = Math.atan2(cy - p0[1], cx - p0[0]);
+        const aEnd = Math.atan2(p1[1] - cy, p1[0] - cx);
+        const sx = p0[0] + Math.cos(aStart) * Math.min(r0, dist * 0.35);
+        const sy = p0[1] + Math.sin(aStart) * Math.min(r0, dist * 0.35);
+        const ex = p1[0] - Math.cos(aEnd) * Math.min(r1, dist * 0.35);
+        const ey = p1[1] - Math.sin(aEnd) * Math.min(r1, dist * 0.35);
+
+        const col = resolveColor(T, v.color || v.tone || "cyan", "stroke");
+        const dash = parseDash(v.dash ?? (v.style === "dashed" ? "dashed" : v.style === "dotted" ? "dotted" : null));
+        const sw = clamp(num(v.sw, dash ? 1.45 : 1.9) + vSt.swBoost, 0.8, 4.6);
+        const op = clamp(num(v.opacity, dash ? 0.82 : 0.92), 0.25, 1);
+        const dPath = `M${r2(sx)} ${r2(sy)} Q${r2(cx)} ${r2(cy)} ${r2(ex)} ${r2(ey)}`;
+
+        withAlpha(scene, vSt.alpha, () => {
+          if ((!dash || vSt.swBoost > 0.4) && !T.ink) {
+            scene.path(dPath, { fill: "none", stroke: col, sw: sw + 3.2, opacity: vSt.swBoost > 0.4 ? 0.26 : 0.14, layer: "links" });
+          }
+          scene.path(dPath, {
+            fill: "none",
+            stroke: col,
+            sw,
+            dash,
+            opacity: op,
+            cap: "round",
+            layer: "links",
+          });
+          if (v.arrow !== false) {
+            scene.arrow(ex, ey, aEnd, {
+              len: clamp(num(v.arrowLen, 7.8) + vSt.swBoost * 0.8, 5, 13),
+              halfW: clamp(num(v.arrowW, 3.4) + vSt.swBoost * 0.3, 2.2, 6.0),
+              fill: col,
+              opacity: op,
+              layer: "links",
+            });
+          }
+
+          if (v.label && vSt.showLabel) {
+            let lx, ly;
+            if (Array.isArray(v.labelPos) && v.labelPos.length >= 2) {
+              lx = X(v.labelPos[0]);
+              ly = Y(v.labelPos[1]);
+            } else {
+              lx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
+              ly = 0.25 * sy + 0.5 * cy + 0.25 * ey - 6;
+            }
+            const anchor = v.labelAnchor || "middle";
+            const lblCol = T.ink ? T.pen : resolveColor(T, v.color || v.tone || "cyan", "text");
+            scene.text(String(v.label), lx, ly, {
+              size: 8.8,
+              weight: 700,
+              italic: true,
+              fill: lblCol,
+              anchor,
+              halo: plotBg,
+              haloW: 3.6,
+              layer: "labels",
+            });
+            if (v.sublabel) {
+              scene.text(String(v.sublabel), lx, ly + 10.6, {
+                size: 8.2,
+                weight: 600,
+                italic: true,
+                fill: T.muted,
+                anchor,
+                halo: plotBg,
+                haloW: 3.4,
+                layer: "labels",
+              });
+            }
+          }
+        });
+      }
+
+      // Dynamic Trajectory Progress Trail (drawn when scrubbing step/playhead)
+      if (isDyn && dyn.hasScrub && dyn.trailPts.length >= 2) {
+        const screenPts = dyn.trailPts.map((pt) => [X(pt[0]), Y(pt[1])]);
+        const trCol = T.ink ? T.pen : T.dark ? T.highlight : T.trim;
+        const dTrail = smoothPath(screenPts, 0.38);
+        if (!T.ink) {
+          scene.path(dTrail, { fill: "none", stroke: trCol, sw: 5.2, opacity: 0.18, cap: "round", layer: "hud" });
+        }
+        scene.path(dTrail, { fill: "none", stroke: trCol, sw: 1.9, dash: [5, 3], opacity: 0.9, cap: "round", layer: "hud" });
+      }
+
+      // 7. Compute Label Plate Geometries for Plotted Entities
+      const plates = entMeta.map((m) => {
+        const e = m.e;
+        const fate = e.fate || e.status || e.badge || "";
+        const role = e.shortRole || e.subtitle || "";
+        const nameSz = 10.2;
+        const roleSz = 8.4;
+        const fateW = fate ? estWidth(fate.toUpperCase(), 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
+        const nameW = estWidth(e.name, nameSz) * 1.05 + (fateW ? fateW + 10 : 0);
+        const roleW = role ? estWidth(role, roleSz, { italic: true }) * 1.05 : 0;
+        const boxW = clamp(num(e.cardW, Math.max(98, Math.max(nameW, roleW) + 20)), 96, 212);
+        const boxH = role ? 32 : 20;
+
+        let bx, by;
+        const anchor = e.anchor || "start";
+        if (Array.isArray(e.labelAt) && e.labelAt.length >= 2) {
+          const ax = X(e.labelAt[0]);
+          const ay = Y(e.labelAt[1]);
+          bx = anchor === "end" ? ax - boxW : anchor === "middle" ? ax - boxW * 0.5 : ax;
+          by = ay - boxH * 0.5;
+        } else {
+          const off = Array.isArray(e.labelOffset) ? e.labelOffset : [14, -16];
+          const dx = num(off[0], 14);
+          const dy = num(off[1], -16);
+          bx = anchor === "end" ? m.nx + dx - boxW : anchor === "middle" ? m.nx + dx - boxW * 0.5 : m.nx + dx;
+          by = m.ny + dy - boxH * 0.5;
+        }
+        bx = clamp(bx, px0 + 4, px1 - boxW - 4);
+        by = clamp(by, py0 + 4, py1 - boxH - 4);
+
+        const eSt = isDyn ? dyn.entityState(m) : { active: true, focal: false, alpha: 1 };
+        return { ...m, fate, role, boxW, boxH, bx, by, eSt };
+      });
+
+      // Pass 7a: Leader lines from label plates to entity centers
+      for (const p of plates) {
+        const [ax, ay] = cardAnchor(p.nx, p.ny, { x: p.bx, y: p.by, w: p.boxW, h: p.boxH });
+        const dist = Math.hypot(ax - p.nx, ay - p.ny);
+        if (dist > p.rad + 4) {
+          const ang = Math.atan2(ay - p.ny, ax - p.nx);
+          const sx = p.nx + Math.cos(ang) * (p.rad + 2.5);
+          const sy = p.ny + Math.sin(ang) * (p.rad + 2.5);
+          withAlpha(scene, p.eSt.alpha, () => {
+            scene.line(sx, sy, ax, ay, {
+              stroke: p.col,
+              sw: 0.95,
+              opacity: T.ink ? 0.65 : 0.72,
+              layer: "links",
+            });
+            scene.circle(ax, ay, 1.8, { fill: p.col, opacity: 0.88, layer: "links" });
+          });
+        }
+      }
+
+      // Pass 7b: Scientific Reticle Markers
+      for (const p of plates) {
+        withAlpha(scene, p.eSt.alpha, () => {
+          drawEntityReticle(scene, p.nx, p.ny, p.rad, p.e.kind, p.col, plotBg, T);
+        });
+      }
+
+      // Pass 7c: Compact Entity Label Plates + Dual Interactive Hit Targets
+      for (const p of plates) {
+        withAlpha(scene, p.eSt.alpha, () => {
+          const cardFill = T.ink ? "#ffffff" : T.dark ? T.mix("#0e1c28", p.col, 0.14) : T.mix("#fffdf7", p.col, 0.08);
+          scene.rect(p.bx, p.by, p.boxW, p.boxH, {
+            rx: 2.5,
+            fill: cardFill,
+            fillOp: 0.94,
+            stroke: p.eSt.focal ? (T.ink ? T.pen : T.highlight) : p.col,
+            sw: p.eSt.focal ? 1.8 : T.ink ? 1.0 : 0.9,
+            strokeOp: p.eSt.focal ? 1 : T.ink ? 0.85 : 0.72,
             layer: "labels",
           });
-        }
+          scene.rect(p.bx, p.by, 3.2, p.boxH, {
+            rx: 1,
+            fill: p.col,
+            opacity: 0.95,
+            layer: "labels",
+          });
+
+          const fateStr = p.fate ? String(p.fate).toUpperCase() : "";
+          const fateW = fateStr ? estWidth(fateStr, 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
+          const maxNameW = p.boxW - 14 - (fateW ? fateW + 5 : 0);
+          const fn = fitText(p.e.name, Math.max(44, maxNameW), 10.2, 8.0);
+          scene.text(fn.text, p.bx + 8, p.by + (p.role ? 13 : 13.5), {
+            size: fn.size,
+            weight: 700,
+            fill: T.pen,
+            anchor: "start",
+            layer: "labels",
+          });
+
+          if (fateStr) {
+            const fateTone = p.e.fateColor || (fateStr.includes("KIA") || fateStr.includes("2D") || fateStr.includes("CLEAN") || fateStr.includes("FAIL") ? "coral" : fateStr.includes("SURV") || fateStr.includes("100") || fateStr.includes("SANC") ? "emerald" : p.e.color || p.e.tone || "gold");
+            const fCol = resolveColor(T, fateTone, "accent");
+            const fBg = T.ink ? "#efefef" : T.mix(cardFill, fCol, T.dark ? 0.24 : 0.16);
+            const fx = p.bx + p.boxW - fateW - 4;
+            const fy = p.by + 3.5;
+            scene.rect(fx, fy, fateW, 12.2, {
+              rx: 2,
+              fill: fBg,
+              stroke: fCol,
+              sw: 0.65,
+              strokeOp: 0.75,
+              layer: "labels",
+            });
+            scene.text(fateStr, fx + fateW * 0.5, fy + 8.7, {
+              size: 7.2,
+              weight: 700,
+              ls: 0.45,
+              fill: T.ink ? "#121212" : resolveColor(T, fateTone, "text"),
+              anchor: "middle",
+              layer: "labels",
+            });
+          }
+
+          if (p.role) {
+            const fr = fitText(p.role, p.boxW - 14, 8.4, 7.2, { italic: true });
+            scene.text(fr.text, p.bx + 8, p.by + 25.5, {
+              size: fr.size,
+              weight: 600,
+              italic: true,
+              fill: T.ink ? T.muted : T.mix(T.muted, p.col, 0.3),
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+        });
+
+        const badges = [];
+        if (p.fate) badges.push(String(p.fate));
+        if (p.e.book) badges.push(String(p.e.book));
+        if (p.e.era) badges.push(String(p.e.era));
+        const rel = Array.isArray(p.e.relatedIds) ? p.e.relatedIds : [];
+        const hitMeta = { clickPatch: { focusId: p.id }, priority: p.eSt.active ? "active" : "dim" };
+
+        scene.hit({
+          id: p.id,
+          shape: "circle",
+          cx: p.nx,
+          cy: p.ny,
+          r: Math.max(13, p.rad + 5),
+          title: p.e.name,
+          subtitle: p.role,
+          badges,
+          note: p.e.note || "",
+          color: p.col,
+          relatedIds: rel,
+          meta: hitMeta,
+        });
+        scene.hit({
+          id: p.id + "_card",
+          shape: "rect",
+          x: p.bx,
+          y: p.by,
+          w: p.boxW,
+          h: p.boxH,
+          rx: 2.5,
+          title: p.e.name,
+          subtitle: p.role,
+          badges,
+          note: p.e.note || "",
+          color: p.col,
+          relatedIds: [p.id, ...rel],
+          meta: hitMeta,
+        });
       }
-    }
-
-    // 7. Compute Label Plate Geometries for Plotted Entities
-    const plates = entMeta.map((m) => {
-      const e = m.e;
-      const fate = e.fate || e.status || e.badge || "";
-      const role = e.shortRole || e.subtitle || "";
-      const nameSz = 10.2;
-      const roleSz = 8.4;
-      const fateW = fate ? estWidth(fate.toUpperCase(), 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
-      const nameW = estWidth(e.name, nameSz) * 1.05 + (fateW ? fateW + 10 : 0);
-      const roleW = role ? estWidth(role, roleSz, { italic: true }) * 1.05 : 0;
-      const boxW = clamp(num(e.cardW, Math.max(98, Math.max(nameW, roleW) + 20)), 96, 212);
-      const boxH = role ? 32 : 20;
-
-      let bx, by;
-      const anchor = e.anchor || "start";
-      if (Array.isArray(e.labelAt) && e.labelAt.length >= 2) {
-        const ax = X(e.labelAt[0]);
-        const ay = Y(e.labelAt[1]);
-        bx = anchor === "end" ? ax - boxW : anchor === "middle" ? ax - boxW * 0.5 : ax;
-        by = ay - boxH * 0.5;
-      } else {
-        const off = Array.isArray(e.labelOffset) ? e.labelOffset : [14, -16];
-        const dx = num(off[0], 14);
-        const dy = num(off[1], -16);
-        bx = anchor === "end" ? m.nx + dx - boxW : anchor === "middle" ? m.nx + dx - boxW * 0.5 : m.nx + dx;
-        by = m.ny + dy - boxH * 0.5;
-      }
-      bx = clamp(bx, px0 + 4, px1 - boxW - 4);
-      by = clamp(by, py0 + 4, py1 - boxH - 4);
-
-      return { ...m, fate, role, boxW, boxH, bx, by };
     });
-
-    // Pass 7a: Leader lines from label plates to entity centers
-    for (const p of plates) {
-      const [ax, ay] = cardAnchor(p.nx, p.ny, { x: p.bx, y: p.by, w: p.boxW, h: p.boxH });
-      const dist = Math.hypot(ax - p.nx, ay - p.ny);
-      if (dist > p.rad + 4) {
-        const ang = Math.atan2(ay - p.ny, ax - p.nx);
-        const sx = p.nx + Math.cos(ang) * (p.rad + 2.5);
-        const sy = p.ny + Math.sin(ang) * (p.rad + 2.5);
-        scene.line(sx, sy, ax, ay, {
-          stroke: p.col,
-          sw: 0.95,
-          opacity: T.ink ? 0.65 : 0.72,
-          layer: "links",
-        });
-        scene.circle(ax, ay, 1.8, { fill: p.col, opacity: 0.88, layer: "links" });
-      }
-    }
-
-    // Pass 7b: Scientific Reticle Markers
-    for (const p of plates) {
-      drawEntityReticle(scene, p.nx, p.ny, p.rad, p.e.kind, p.col, plotBg, T);
-    }
-
-    // Pass 7c: Compact Entity Label Plates + Dual Interactive Hit Targets
-    for (const p of plates) {
-      const cardFill = T.ink ? "#ffffff" : T.dark ? T.mix("#0e1c28", p.col, 0.14) : T.mix("#fffdf7", p.col, 0.08);
-      scene.rect(p.bx, p.by, p.boxW, p.boxH, {
-        rx: 2.5,
-        fill: cardFill,
-        fillOp: 0.94,
-        stroke: p.col,
-        sw: T.ink ? 1.0 : 0.9,
-        strokeOp: T.ink ? 0.85 : 0.72,
-        layer: "labels",
-      });
-      scene.rect(p.bx, p.by, 3.2, p.boxH, {
-        rx: 1,
-        fill: p.col,
-        opacity: 0.95,
-        layer: "labels",
-      });
-
-      const fateStr = p.fate ? String(p.fate).toUpperCase() : "";
-      const fateW = fateStr ? estWidth(fateStr, 7.1, { ls: 0.4 }) * 1.12 + 10 : 0;
-      const maxNameW = p.boxW - 14 - (fateW ? fateW + 5 : 0);
-      const fn = fitText(p.e.name, Math.max(44, maxNameW), 10.2, 8.0);
-      scene.text(fn.text, p.bx + 8, p.by + (p.role ? 13 : 13.5), {
-        size: fn.size,
-        weight: 700,
-        fill: T.pen,
-        anchor: "start",
-        layer: "labels",
-      });
-
-      if (fateStr) {
-        const fateTone = p.e.fateColor || (fateStr.includes("KIA") || fateStr.includes("2D") || fateStr.includes("CLEAN") || fateStr.includes("FAIL") ? "coral" : fateStr.includes("SURV") || fateStr.includes("100") || fateStr.includes("SANC") ? "emerald" : p.e.color || p.e.tone || "gold");
-        const fCol = resolveColor(T, fateTone, "accent");
-        const fBg = T.ink ? "#efefef" : T.mix(cardFill, fCol, T.dark ? 0.24 : 0.16);
-        const fx = p.bx + p.boxW - fateW - 4;
-        const fy = p.by + 3.5;
-        scene.rect(fx, fy, fateW, 12.2, {
-          rx: 2,
-          fill: fBg,
-          stroke: fCol,
-          sw: 0.65,
-          strokeOp: 0.75,
-          layer: "labels",
-        });
-        scene.text(fateStr, fx + fateW * 0.5, fy + 8.7, {
-          size: 7.2,
-          weight: 700,
-          ls: 0.45,
-          fill: T.ink ? "#121212" : resolveColor(T, fateTone, "text"),
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
-
-      if (p.role) {
-        const fr = fitText(p.role, p.boxW - 14, 8.4, 7.2, { italic: true });
-        scene.text(fr.text, p.bx + 8, p.by + 25.5, {
-          size: fr.size,
-          weight: 600,
-          italic: true,
-          fill: T.ink ? T.muted : T.mix(T.muted, p.col, 0.3),
-          anchor: "start",
-          layer: "labels",
-        });
-      }
-
-      const badges = [];
-      if (p.fate) badges.push(String(p.fate));
-      if (p.e.book) badges.push(String(p.e.book));
-      if (p.e.era) badges.push(String(p.e.era));
-      const rel = Array.isArray(p.e.relatedIds) ? p.e.relatedIds : [];
-
-      scene.hit({
-        id: p.id,
-        shape: "circle",
-        cx: p.nx,
-        cy: p.ny,
-        r: Math.max(13, p.rad + 5),
-        title: p.e.name,
-        subtitle: p.role,
-        badges,
-        note: p.e.note || "",
-        color: p.col,
-        relatedIds: rel,
-      });
-      scene.hit({
-        id: p.id + "_card",
-        shape: "rect",
-        x: p.bx,
-        y: p.by,
-        w: p.boxW,
-        h: p.boxH,
-        rx: 2.5,
-        title: p.e.name,
-        subtitle: p.role,
-        badges,
-        note: p.e.note || "",
-        color: p.col,
-        relatedIds: [p.id, ...rel],
-      });
-    }
-
-    // End plot interior clip
-    scene.clipPop();
 
     // Crisp outer plot frame border drawn cleanly over clipped elements
     scene.rect(px0, py0, plotW, plotH, {
@@ -1326,6 +1614,63 @@
       sw: 1.05,
       layer: "ornaments",
     });
+
+    // Live projected (X, Y) crosshairs on HUD layer (strictly unclipped so axis chips read clearly)
+    if (isDyn && dyn.activePoint) {
+      const ap = dyn.activePoint;
+      const cx = X(ap.u);
+      const cy = Y(ap.v);
+      const plotBox = {
+        x: px0,
+        y: py0,
+        w: plotW,
+        h: plotH,
+        x0: px0,
+        y0: py0,
+        x1: px1,
+        y1: py1,
+        px0,
+        py0,
+        px1,
+        py1,
+        panelX: panel.x,
+      };
+      const xChip = `X ${Math.round(ap.u)}${ap.xBand ? " · " + ap.xBand : ""}`;
+      const yChip = `Y ${Math.round(ap.v)}${ap.yBand ? " · " + ap.yBand : ""}`;
+      emitCrosshairs(scene, cx, cy, plotBox, T, {
+        xLabel: xChip,
+        yLabel: yChip,
+        regimeLabel: ap.regime || "",
+      });
+    }
+
+    // Store exact calibrated plot geometry for Tier-2 60fps scrubbing
+    if (dyn) {
+      dyn.plotGeometry = {
+        archetype: "phase-space",
+        px0: r2(px0),
+        py0: r2(py0),
+        px1: r2(px1),
+        py1: r2(py1),
+        plotBounds: { x: r2(px0), y: r2(py0), w: r2(plotW), h: r2(plotH), x0: r2(px0), y0: r2(py0), x1: r2(px1), y1: r2(py1) },
+        xRange: [0, 100],
+        yRange: [0, 100],
+        splitX,
+        splitY,
+        trajectorySamples: dyn.trajPoints.map((pt) => ({ x: pt.u, y: pt.v, id: pt.id, name: pt.name })),
+        points: dyn.trajPoints.map((pt, i) => ({
+          idx: i,
+          id: pt.id,
+          name: pt.name,
+          u: pt.u,
+          v: pt.v,
+          x: r2(X(pt.u)),
+          y: r2(Y(pt.v)),
+          regime: pt.regime,
+          milestoneId: pt.milestoneId,
+        })),
+      };
+    }
 
     // 8. X-Axis Ticks, Band Tiers, Low/High Labels & Axis Title with Pure-Vector Directional Arrow
     const tickCol = T.ink ? T.pen : T.trim;
@@ -1552,9 +1897,10 @@
   }
 
   // ========================== PANEL II: RIGHT ANALYTICAL SIDEBAR ==========================
-  function buildSidebarPanel(scene, spec, T, panel) {
+  function buildSidebarPanel(scene, spec, T, panel, dyn) {
     const sb = spec.sidebar;
     if (!sb) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const { panelBg } = drawPanel(scene, T, panel.x, panel.y, panel.w, panel.h, sb.title || sb.heading || "II · ANALYTICAL DOSSIER", sb.tag || sb.subtitle || "", 28);
 
     const sx = panel.x + 12;
@@ -1583,6 +1929,16 @@
       curY += 18;
     };
 
+    const itemAlpha = (relIds, kind) => {
+      if (!isDyn) return 1;
+      if (dyn.mode === "swordholder") return kind === "meters" ? 1 : 0.28;
+      if (dyn.mode === "hidden-strings") return kind === "chain" || kind === "dual-chain" ? 1 : 0.34;
+      if (dyn.mode === "apparent") return kind === "chain" || kind === "dual-chain" ? 0.85 : 0.45;
+      if (!dyn.activeEntityIds || !dyn.activeEntityIds.size) return 1;
+      if (!Array.isArray(relIds) || !relIds.length) return dyn.activePoint || dyn.regimeKey ? 0.48 : 1;
+      return relIds.some((id) => dyn.activeEntityIds.has(id)) ? 1 : 0.30;
+    };
+
     sections.forEach((sec, sIdx) => {
       if (curY >= maxY - 24) return;
       if (sIdx > 0) {
@@ -1597,7 +1953,10 @@
       }
 
       const kind = String(sec.kind || "cards").toLowerCase();
-      drawSubheading(sec.heading, sec.tone);
+      const secAlpha = isDyn && dyn.mode === "swordholder" && kind !== "meters" ? 0.28 : 1;
+      withAlpha(scene, secAlpha, () => {
+        drawSubheading(sec.heading, sec.tone);
+      });
 
       if (kind === "chain") {
         // Horizontal directed hierarchy / puppetry chain
@@ -1612,47 +1971,50 @@
           const bx = sx + i * (boxW + gap);
           const col = resolveColor(T, nd.tone || nd.color || "cyan", "accent");
           const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.14 : 0.08);
-          scene.rect(bx, curY, boxW, boxH, {
-            rx: 2.5,
-            fill: cardFill,
-            stroke: col,
-            sw: 1.05,
-            strokeOp: 0.85,
-            layer: "nodes",
-          });
-          scene.rect(bx, curY, boxW, 3.2, { fill: col, opacity: 0.92, layer: "nodes" });
-          if (nd.role) {
-            const fr = fitText(String(nd.role).toUpperCase(), boxW - 10, 7.8, 6.8, { ls: 0.4 });
-            scene.text(fr.text, bx + boxW * 0.5, curY + 14.5, {
-              size: fr.size,
-              weight: 700,
-              ls: 0.4,
-              fill: T.ink ? T.muted : resolveColor(T, nd.tone || nd.color || "cyan", "text"),
-              anchor: "middle",
-              layer: "labels",
+          const na = isDyn && dyn.mode === "apparent" && i === 0 ? 0.18 : itemAlpha(nd.relatedIds, kind);
+          withAlpha(scene, na, () => {
+            scene.rect(bx, curY, boxW, boxH, {
+              rx: 2.5,
+              fill: cardFill,
+              stroke: col,
+              sw: 1.05,
+              strokeOp: 0.85,
+              layer: "nodes",
             });
-          }
-          const ft = fitText(String(nd.title || ""), boxW - 10, 11.0, 8.4);
-          scene.text(ft.text, bx + boxW * 0.5, curY + 31.5, {
-            size: ft.size,
-            weight: 700,
-            fill: T.pen,
-            anchor: "middle",
-            layer: "labels",
-          });
-          if (nd.subtitle) {
-            const subLines = wrapText(String(nd.subtitle), boxW - 10, 8.3, { italic: true, maxLines: 2 });
-            subLines.forEach((ln, li) => {
-              scene.text(ln, bx + boxW * 0.5, curY + 44 + li * 10.2, {
-                size: 8.3,
-                weight: 600,
-                italic: true,
-                fill: T.muted,
+            scene.rect(bx, curY, boxW, 3.2, { fill: col, opacity: 0.92, layer: "nodes" });
+            if (nd.role) {
+              const fr = fitText(String(nd.role).toUpperCase(), boxW - 10, 7.8, 6.8, { ls: 0.4 });
+              scene.text(fr.text, bx + boxW * 0.5, curY + 14.5, {
+                size: fr.size,
+                weight: 700,
+                ls: 0.4,
+                fill: T.ink ? T.muted : resolveColor(T, nd.tone || nd.color || "cyan", "text"),
                 anchor: "middle",
                 layer: "labels",
               });
+            }
+            const ft = fitText(String(nd.title || ""), boxW - 10, 11.0, 8.4);
+            scene.text(ft.text, bx + boxW * 0.5, curY + 31.5, {
+              size: ft.size,
+              weight: 700,
+              fill: T.pen,
+              anchor: "middle",
+              layer: "labels",
             });
-          }
+            if (nd.subtitle) {
+              const subLines = wrapText(String(nd.subtitle), boxW - 10, 8.3, { italic: true, maxLines: 2 });
+              subLines.forEach((ln, li) => {
+                scene.text(ln, bx + boxW * 0.5, curY + 44 + li * 10.2, {
+                  size: 8.3,
+                  weight: 600,
+                  italic: true,
+                  fill: T.muted,
+                  anchor: "middle",
+                  layer: "labels",
+                });
+              });
+            }
+          });
           coords.push({ x: bx, w: boxW, y: curY, h: boxH });
           scene.hit({
             id: nd.id || `sb_${sIdx}_n${i}`,
@@ -1668,43 +2030,48 @@
             note: nd.note || nd.subtitle || "",
             color: col,
             relatedIds: Array.isArray(nd.relatedIds) ? nd.relatedIds : [],
+            meta: nd.relatedIds?.[0] ? { clickPatch: { focusId: nd.relatedIds[0] } } : null,
           });
         });
 
         // Directed horizontal arrows between chain nodes
         const edges = Array.isArray(sec.edges) ? sec.edges : [];
-        for (const ed of edges) {
-          const a = coords[ed.from];
-          const b = coords[ed.to];
-          if (!a || !b) continue;
-          const x1 = a.x + a.w + 2;
-          const x2 = b.x - 3;
-          const ym = a.y + a.h * 0.5;
-          const col = resolveColor(T, ed.tone || ed.color || "coral", "stroke");
-          scene.line(x1, ym, x2 - 5, ym, { stroke: col, sw: 1.75, dash: parseDash(ed.dash), layer: "links" });
-          scene.arrow(x2, ym, 0, { len: 6.5, halfW: 2.9, fill: col, layer: "links" });
-          if (ed.label) {
-            const fl = fitText(ed.label, Math.max(24, x2 - x1 + 4), 8.2, 7.0);
-            scene.text(fl.text, (x1 + x2) * 0.5, ym - 6, {
-              size: fl.size,
-              weight: 700,
-              fill: col,
-              anchor: "middle",
-              layer: "labels",
-            });
+        const edgeAlpha = isDyn && dyn.mode === "apparent" ? 0.14 : secAlpha;
+        withAlpha(scene, edgeAlpha, () => {
+          for (const ed of edges) {
+            const a = coords[ed.from];
+            const b = coords[ed.to];
+            if (!a || !b) continue;
+            const x1 = a.x + a.w + 2;
+            const x2 = b.x - 3;
+            const ym = a.y + a.h * 0.5;
+            const col = resolveColor(T, ed.tone || ed.color || "coral", "stroke");
+            const boost = isDyn && dyn.mode === "hidden-strings" ? 0.7 : 0;
+            scene.line(x1, ym, x2 - 5, ym, { stroke: col, sw: 1.75 + boost, dash: parseDash(ed.dash), layer: "links" });
+            scene.arrow(x2, ym, 0, { len: 6.5, halfW: 2.9, fill: col, layer: "links" });
+            if (ed.label) {
+              const fl = fitText(ed.label, Math.max(24, x2 - x1 + 4), 8.2, 7.0);
+              scene.text(fl.text, (x1 + x2) * 0.5, ym - 6, {
+                size: fl.size,
+                weight: 700,
+                fill: col,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+            if (ed.sub) {
+              const fs = fitText(ed.sub, Math.max(24, x2 - x1 + 4), 7.8, 6.8, { italic: true });
+              scene.text(fs.text, (x1 + x2) * 0.5, ym + 11.5, {
+                size: fs.size,
+                weight: 600,
+                italic: true,
+                fill: T.muted,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
           }
-          if (ed.sub) {
-            const fs = fitText(ed.sub, Math.max(24, x2 - x1 + 4), 7.8, 6.8, { italic: true });
-            scene.text(fs.text, (x1 + x2) * 0.5, ym + 11.5, {
-              size: fs.size,
-              weight: 600,
-              italic: true,
-              fill: T.muted,
-              anchor: "middle",
-              layer: "labels",
-            });
-          }
-        }
+        });
 
         curY += boxH + 4;
 
@@ -1717,26 +2084,29 @@
           const yBase = a.y + a.h + 2;
           const yDip = yBase + 18;
           const mx = (x1 + x2) * 0.5;
-          const loopCol = T.muted;
-          scene.path(`M${r2(x1)} ${r2(yBase)} Q${r2(mx)} ${r2(yDip)} ${r2(x2)} ${r2(yBase + 1)}`, {
-            fill: "none",
-            stroke: loopCol,
-            sw: 0.95,
-            dash: [3, 3],
-            layer: "links",
-          });
-          const ang = Math.atan2(yBase + 1 - yDip, x2 - mx);
-          scene.arrow(x2, yBase + 1, ang, { len: 5.5, halfW: 2.4, fill: loopCol, layer: "links" });
-          if (sec.illusionLoop.label) {
-            scene.text(sec.illusionLoop.label, mx, yDip + 7.5, {
-              size: 8.3,
-              weight: 600,
-              italic: true,
-              fill: loopCol,
-              anchor: "middle",
-              layer: "labels",
+          const isApp = isDyn && dyn.mode === "apparent";
+          const loopCol = isApp ? resolveColor(T, "gold", "stroke") : T.muted;
+          withAlpha(scene, isDyn && dyn.mode === "hidden-strings" ? 0.24 : 1, () => {
+            scene.path(`M${r2(x1)} ${r2(yBase)} Q${r2(mx)} ${r2(yDip)} ${r2(x2)} ${r2(yBase + 1)}`, {
+              fill: "none",
+              stroke: loopCol,
+              sw: isApp ? 1.8 : 0.95,
+              dash: isApp ? null : [3, 3],
+              layer: "links",
             });
-          }
+            const ang = Math.atan2(yBase + 1 - yDip, x2 - mx);
+            scene.arrow(x2, yBase + 1, ang, { len: 5.5, halfW: 2.4, fill: loopCol, layer: "links" });
+            if (sec.illusionLoop.label) {
+              scene.text(sec.illusionLoop.label, mx, yDip + 7.5, {
+                size: 8.3,
+                weight: isApp ? 700 : 600,
+                italic: true,
+                fill: loopCol,
+                anchor: "middle",
+                layer: "labels",
+              });
+            }
+          });
           curY += 29;
         }
 
@@ -1748,23 +2118,25 @@
           const lines = wrapText(fullText, sw - 18, 8.9, { italic: true, maxLines: 3 });
           const ch = Math.max(30, lines.length * 12 + 12);
           const cBg = T.ink ? "#f5f5f5" : T.mix(panelBg, cCol, T.dark ? 0.14 : 0.08);
-          scene.rect(sx, curY, sw, ch, {
-            rx: 2,
-            fill: cBg,
-            stroke: cCol,
-            sw: 0.8,
-            strokeOp: 0.65,
-            layer: "annotations",
-          });
-          scene.rect(sx, curY, 3, ch, { fill: cCol, opacity: 0.92, layer: "annotations" });
-          lines.forEach((ln, li) => {
-            scene.text(ln, sx + 9, curY + 13 + li * 12, {
-              size: 8.9,
-              weight: li === 0 ? 700 : 600,
-              italic: true,
-              fill: li === 0 ? T.pen : T.muted,
-              anchor: "start",
+          withAlpha(scene, isDyn && dyn.mode === "apparent" ? 0.14 : 1, () => {
+            scene.rect(sx, curY, sw, ch, {
+              rx: 2,
+              fill: cBg,
+              stroke: cCol,
+              sw: isDyn && dyn.mode === "hidden-strings" ? 1.5 : 0.8,
+              strokeOp: isDyn && dyn.mode === "hidden-strings" ? 1 : 0.65,
               layer: "annotations",
+            });
+            scene.rect(sx, curY, 3, ch, { fill: cCol, opacity: 0.92, layer: "annotations" });
+            lines.forEach((ln, li) => {
+              scene.text(ln, sx + 9, curY + 13 + li * 12, {
+                size: 8.9,
+                weight: li === 0 ? 700 : 600,
+                italic: true,
+                fill: li === 0 ? T.pen : T.muted,
+                anchor: "start",
+                layer: "annotations",
+              });
             });
           });
           curY += ch + 10;
@@ -1788,45 +2160,48 @@
             const by = curY + i * (boxH + gapY);
             const col = resolveColor(T, nd.tone || nd.color || "cyan", "accent");
             const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.08);
-            scene.rect(cx, by, colW, boxH, {
-              rx: 2.5,
-              fill: cardFill,
-              stroke: col,
-              sw: 0.95,
-              strokeOp: 0.82,
-              layer: "nodes",
-            });
-            scene.rect(cx, by, 3.2, boxH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
-            if (nd.role) {
-              const fr = fitText(String(nd.role).toUpperCase(), colW - 14, 7.6, 6.8, { ls: 0.45 });
-              scene.text(fr.text, cx + 9, by + 11.5, {
-                size: fr.size,
+            const na = isDyn && dyn.mode === "apparent" && sideTag === "R" ? 0.2 : itemAlpha(nd.relatedIds, kind);
+            withAlpha(scene, na, () => {
+              scene.rect(cx, by, colW, boxH, {
+                rx: 2.5,
+                fill: cardFill,
+                stroke: col,
+                sw: 0.95,
+                strokeOp: 0.82,
+                layer: "nodes",
+              });
+              scene.rect(cx, by, 3.2, boxH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
+              if (nd.role) {
+                const fr = fitText(String(nd.role).toUpperCase(), colW - 14, 7.6, 6.8, { ls: 0.45 });
+                scene.text(fr.text, cx + 9, by + 11.5, {
+                  size: fr.size,
+                  weight: 700,
+                  ls: 0.45,
+                  fill: T.ink ? T.muted : resolveColor(T, nd.tone || nd.color || "cyan", "text"),
+                  anchor: "start",
+                  layer: "labels",
+                });
+              }
+              const ft = fitText(String(nd.title || ""), colW - 14, 10.6, 8.2);
+              scene.text(ft.text, cx + 9, by + 25, {
+                size: ft.size,
                 weight: 700,
-                ls: 0.45,
-                fill: T.ink ? T.muted : resolveColor(T, nd.tone || nd.color || "cyan", "text"),
+                fill: T.pen,
                 anchor: "start",
                 layer: "labels",
               });
-            }
-            const ft = fitText(String(nd.title || ""), colW - 14, 10.6, 8.2);
-            scene.text(ft.text, cx + 9, by + 25, {
-              size: ft.size,
-              weight: 700,
-              fill: T.pen,
-              anchor: "start",
-              layer: "labels",
+              if (nd.subtitle) {
+                const fs = fitText(String(nd.subtitle), colW - 14, 8.4, 7.2, { italic: true });
+                scene.text(fs.text, cx + 9, by + 37.5, {
+                  size: fs.size,
+                  weight: 600,
+                  italic: true,
+                  fill: T.muted,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              }
             });
-            if (nd.subtitle) {
-              const fs = fitText(String(nd.subtitle), colW - 14, 8.4, 7.2, { italic: true });
-              scene.text(fs.text, cx + 9, by + 37.5, {
-                size: fs.size,
-                weight: 600,
-                italic: true,
-                fill: T.muted,
-                anchor: "start",
-                layer: "labels",
-              });
-            }
             rects.push({ x: cx, y: by, w: colW, h: boxH });
             scene.hit({
               id: nd.id || `sb_${sIdx}_${sideTag}_${i}`,
@@ -1842,28 +2217,31 @@
               note: nd.note || nd.subtitle || "",
               color: col,
               relatedIds: Array.isArray(nd.relatedIds) ? nd.relatedIds : [],
+              meta: nd.relatedIds?.[0] ? { clickPatch: { focusId: nd.relatedIds[0] } } : null,
             });
           });
 
-          (chain.edges || []).forEach((ed, i) => {
-            if (!rects[i] || !rects[i + 1]) return;
-            const ax = cx + 28;
-            const y1 = rects[i].y + boxH + 1;
-            const y2 = rects[i + 1].y - 2.5;
-            const col = resolveColor(T, ed.tone || ed.color || "coral", "stroke");
-            scene.line(ax, y1, ax, y2 - 5, { stroke: col, sw: 1.5, dash: parseDash(ed.dash ?? ed.dashed), layer: "links" });
-            scene.arrow(ax, y2, Math.PI / 2, { len: 6.0, halfW: 2.6, fill: col, layer: "links" });
-            if (ed.label) {
-              const fl = fitText(ed.label, colW - 42, 8.3, 7.2, { italic: true });
-              scene.text(fl.text, ax + 9, (y1 + y2) * 0.5 + 3, {
-                size: fl.size,
-                weight: 700,
-                italic: true,
-                fill: col,
-                anchor: "start",
-                layer: "labels",
-              });
-            }
+          withAlpha(scene, isDyn && dyn.mode === "apparent" && sideTag === "R" ? 0.16 : secAlpha, () => {
+            (chain.edges || []).forEach((ed, i) => {
+              if (!rects[i] || !rects[i + 1]) return;
+              const ax = cx + 28;
+              const y1 = rects[i].y + boxH + 1;
+              const y2 = rects[i + 1].y - 2.5;
+              const col = resolveColor(T, ed.tone || ed.color || "coral", "stroke");
+              scene.line(ax, y1, ax, y2 - 5, { stroke: col, sw: 1.5, dash: parseDash(ed.dash ?? ed.dashed), layer: "links" });
+              scene.arrow(ax, y2, Math.PI / 2, { len: 6.0, halfW: 2.6, fill: col, layer: "links" });
+              if (ed.label) {
+                const fl = fitText(ed.label, colW - 42, 8.3, 7.2, { italic: true });
+                scene.text(fl.text, ax + 9, (y1 + y2) * 0.5 + 3, {
+                  size: fl.size,
+                  weight: 700,
+                  italic: true,
+                  fill: col,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              }
+            });
           });
           return rects;
         };
@@ -1873,115 +2251,118 @@
 
         // Cross-links bridging left & right chains
         const crossLinks = Array.isArray(sec.crossLinks) ? sec.crossLinks : [];
-        for (const cl of crossLinks) {
-          const srcArr = cl.fromSide === "right" ? rRects : lRects;
-          const dstArr = cl.toSide === "left" ? lRects : rRects;
-          const a = srcArr[cl.fromIdx];
-          const b = dstArr[cl.toIdx];
-          if (!a || !b) continue;
-          const goRight = a.x < b.x;
-          const x1 = goRight ? a.x + a.w + 2 : a.x - 2;
-          const x2 = goRight ? b.x - 3 : b.x + b.w + 3;
-          const y1 = a.y + a.h * (cl.fromIdx === cl.toIdx ? 0.5 : 0.72);
-          const y2 = b.y + b.h * (cl.fromIdx === cl.toIdx ? 0.5 : 0.28);
-          const ang = Math.atan2(y2 - y1, x2 - x1);
-          const col = resolveColor(T, cl.tone || cl.color || "gold", "stroke");
-          scene.line(x1, y1, x2 - Math.cos(ang) * 5, y2 - Math.sin(ang) * 5, {
-            stroke: col,
-            sw: 1.4,
-            dash: parseDash(cl.dash ?? "dashed"),
-            layer: "links",
-          });
-          scene.arrow(x2, y2, ang, { len: 6.0, halfW: 2.6, fill: col, layer: "links" });
-          if (cl.label) {
-            const mx = (x1 + x2) * 0.5;
-            const my = (y1 + y2) * 0.5 + (cl.fromIdx === cl.toIdx ? -7 : -3);
-            scene.text(cl.label, mx, my, {
-              size: 8.2,
-              weight: 700,
-              italic: true,
-              fill: col,
-              anchor: "middle",
-              halo: panelBg,
-              haloW: 4.5,
-              layer: "labels",
+        withAlpha(scene, isDyn && dyn.mode === "apparent" ? 0.14 : secAlpha, () => {
+          for (const cl of crossLinks) {
+            const srcArr = cl.fromSide === "right" ? rRects : lRects;
+            const dstArr = cl.toSide === "left" ? lRects : rRects;
+            const a = srcArr[cl.fromIdx];
+            const b = dstArr[cl.toIdx];
+            if (!a || !b) continue;
+            const goRight = a.x < b.x;
+            const x1 = goRight ? a.x + a.w + 2 : a.x - 2;
+            const x2 = goRight ? b.x - 3 : b.x + b.w + 3;
+            const y1 = a.y + a.h * (cl.fromIdx === cl.toIdx ? 0.5 : 0.72);
+            const y2 = b.y + b.h * (cl.fromIdx === cl.toIdx ? 0.5 : 0.28);
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            const col = resolveColor(T, cl.tone || cl.color || "gold", "stroke");
+            scene.line(x1, y1, x2 - Math.cos(ang) * 5, y2 - Math.sin(ang) * 5, {
+              stroke: col,
+              sw: isDyn && dyn.mode === "hidden-strings" ? 2.1 : 1.4,
+              dash: parseDash(cl.dash ?? "dashed"),
+              layer: "links",
             });
+            scene.arrow(x2, y2, ang, { len: 6.0, halfW: 2.6, fill: col, layer: "links" });
+            if (cl.label) {
+              const mx = (x1 + x2) * 0.5;
+              const my = (y1 + y2) * 0.5 + (cl.fromIdx === cl.toIdx ? -7 : -3);
+              scene.text(cl.label, mx, my, {
+                size: 8.2,
+                weight: 700,
+                italic: true,
+                fill: col,
+                anchor: "middle",
+                halo: panelBg,
+                haloW: 4.5,
+                layer: "labels",
+              });
+            }
           }
-        }
+        });
 
         curY += rows * boxH + Math.max(0, rows - 1) * gapY + 12;
       } else if (kind === "axioms") {
         // Numbered/tagged scholarly axiom & principle cards
         const items = Array.isArray(sec.items) ? sec.items : [];
         const cardGap = 7;
-        items.forEach((it, i) => {
-          if (curY >= maxY - 26) return;
-          const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
-          const textLines = wrapText(String(it.text || ""), sw - 46, 8.8, { italic: true, maxLines: 2 });
-          const ch = Math.max(44, 24 + textLines.length * 11.4);
-          const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.08);
-          scene.rect(sx, curY, sw, ch, {
-            rx: 2.5,
-            fill: cardFill,
-            stroke: col,
-            sw: 0.95,
-            strokeOp: 0.78,
-            layer: "nodes",
-          });
-          scene.rect(sx, curY, 3.2, ch, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
+        withAlpha(scene, secAlpha, () => {
+          items.forEach((it, i) => {
+            if (curY >= maxY - 26) return;
+            const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
+            const textLines = wrapText(String(it.text || ""), sw - 46, 8.8, { italic: true, maxLines: 2 });
+            const ch = Math.max(44, 24 + textLines.length * 11.4);
+            const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.08);
+            scene.rect(sx, curY, sw, ch, {
+              rx: 2.5,
+              fill: cardFill,
+              stroke: col,
+              sw: 0.95,
+              strokeOp: 0.78,
+              layer: "nodes",
+            });
+            scene.rect(sx, curY, 3.2, ch, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
 
-          // Emblem pill for axiom numeral/code
-          const code = String(it.code || i + 1);
-          scene.rect(sx + 9, curY + 8, 22, 22, {
-            rx: 3,
-            fill: T.ink ? "#f0f0f0" : T.mix(cardFill, col, T.dark ? 0.24 : 0.16),
-            stroke: col,
-            sw: 0.8,
-            layer: "nodes",
-          });
-          scene.text(code, sx + 20, curY + 22.5, {
-            size: 9.2,
-            weight: 700,
-            fill: T.ink ? "#121212" : resolveColor(T, it.tone || it.color || "cyan", "text"),
-            anchor: "middle",
-            layer: "labels",
-          });
+            const code = String(it.code || i + 1);
+            scene.rect(sx + 9, curY + 8, 22, 22, {
+              rx: 3,
+              fill: T.ink ? "#f0f0f0" : T.mix(cardFill, col, T.dark ? 0.24 : 0.16),
+              stroke: col,
+              sw: 0.8,
+              layer: "nodes",
+            });
+            scene.text(code, sx + 20, curY + 22.5, {
+              size: 9.2,
+              weight: 700,
+              fill: T.ink ? "#121212" : resolveColor(T, it.tone || it.color || "cyan", "text"),
+              anchor: "middle",
+              layer: "labels",
+            });
 
-          const ft = fitText(String(it.title || ""), sw - 46, 10.6, 8.2);
-          scene.text(ft.text, sx + 38, curY + 16.5, {
-            size: ft.size,
-            weight: 700,
-            fill: T.pen,
-            anchor: "start",
-            layer: "labels",
-          });
-          textLines.forEach((ln, li) => {
-            scene.text(ln, sx + 38, curY + 29 + li * 11.2, {
-              size: 8.8,
-              weight: 600,
-              italic: true,
-              fill: T.muted,
+            const ft = fitText(String(it.title || ""), sw - 46, 10.6, 8.2);
+            scene.text(ft.text, sx + 38, curY + 16.5, {
+              size: ft.size,
+              weight: 700,
+              fill: T.pen,
               anchor: "start",
               layer: "labels",
             });
-          });
+            textLines.forEach((ln, li) => {
+              scene.text(ln, sx + 38, curY + 29 + li * 11.2, {
+                size: 8.8,
+                weight: 600,
+                italic: true,
+                fill: T.muted,
+                anchor: "start",
+                layer: "labels",
+              });
+            });
 
-          scene.hit({
-            id: it.id || `ax_${sIdx}_${i}`,
-            shape: "rect",
-            x: sx,
-            y: curY,
-            w: sw,
-            h: ch,
-            rx: 2.5,
-            title: `${code} · ${it.title || ""}`,
-            subtitle: it.category || sec.heading || "",
-            badges: [code],
-            note: it.note || it.text || "",
-            color: col,
-            relatedIds: Array.isArray(it.relatedIds) ? it.relatedIds : [],
+            scene.hit({
+              id: it.id || `ax_${sIdx}_${i}`,
+              shape: "rect",
+              x: sx,
+              y: curY,
+              w: sw,
+              h: ch,
+              rx: 2.5,
+              title: `${code} · ${it.title || ""}`,
+              subtitle: it.category || sec.heading || "",
+              badges: [code],
+              note: it.note || it.text || "",
+              color: col,
+              relatedIds: Array.isArray(it.relatedIds) ? it.relatedIds : [],
+            });
+            curY += ch + cardGap;
           });
-          curY += ch + cardGap;
         });
         curY += 4;
       } else if (kind === "meters") {
@@ -1999,68 +2380,73 @@
           if (curY >= maxY - 26) return;
           const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
           const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.1 : 0.06);
-          scene.rect(sx, curY, sw, rowH, {
-            rx: 2.5,
-            fill: cardFill,
-            stroke: T.border,
-            sw: 0.8,
-            strokeOp: 0.72,
-            layer: "nodes",
-          });
-          scene.rect(sx, curY, 3, rowH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
+          const ma = itemAlpha(it.relatedIds, kind);
+          const isLit = isDyn && (dyn.mode === "swordholder" || (dyn.activePoint?.entity?.id && (it.relatedIds || []).includes(dyn.activePoint.entity.id)));
+          withAlpha(scene, ma, () => {
+            scene.rect(sx, curY, sw, rowH, {
+              rx: 2.5,
+              fill: cardFill,
+              stroke: isLit ? (T.ink ? T.pen : T.highlight) : T.border,
+              sw: isLit ? 1.45 : 0.8,
+              strokeOp: isLit ? 0.95 : 0.72,
+              layer: "nodes",
+            });
+            scene.rect(sx, curY, 3, rowH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
 
-          const valStr = String(it.metric || `${Math.round(num(it.value, 0))}%`);
-          const valW = estWidth(valStr, 10.6) + 8;
-          const statusStr = it.status ? String(it.status) : "";
-          const statusW = statusStr ? estWidth(statusStr, 8.0, { italic: true }) + 12 : 0;
-          const fn = fitText(String(it.name || it.title || ""), sw - valW - statusW - 22, 10.4, 8.2);
+            const valStr = String(it.metric || `${Math.round(num(it.value, 0))}%`);
+            const valW = estWidth(valStr, 10.6) + 8;
+            const statusStr = it.status ? String(it.status) : "";
+            const statusW = statusStr ? estWidth(statusStr, 8.0, { italic: true }) + 12 : 0;
+            const fn = fitText(String(it.name || it.title || ""), sw - valW - statusW - 22, 10.4, 8.2);
 
-          scene.text(fn.text, barX, curY + 15.5, {
-            size: fn.size,
-            weight: 700,
-            fill: T.pen,
-            anchor: "start",
-            layer: "labels",
-          });
-          if (statusStr) {
-            scene.text(statusStr, sx + sw - valW - 10, curY + 15, {
-              size: 8.2,
-              weight: 600,
-              italic: true,
-              fill: T.muted,
+            scene.text(fn.text, barX, curY + 15.5, {
+              size: fn.size,
+              weight: 700,
+              fill: T.pen,
+              anchor: "start",
+              layer: "labels",
+            });
+            if (statusStr) {
+              scene.text(statusStr, sx + sw - valW - 10, curY + 15, {
+                size: 8.2,
+                weight: 600,
+                italic: true,
+                fill: T.muted,
+                anchor: "end",
+                layer: "labels",
+              });
+            }
+            scene.text(valStr, sx + sw - 9, curY + 15.8, {
+              size: 10.6,
+              weight: 700,
+              fill: T.ink ? T.pen : resolveColor(T, it.tone || it.color || "cyan", "text"),
               anchor: "end",
               layer: "labels",
             });
-          }
-          scene.text(valStr, sx + sw - 9, curY + 15.8, {
-            size: 10.6,
-            weight: 700,
-            fill: T.ink ? T.pen : resolveColor(T, it.tone || it.color || "cyan", "text"),
-            anchor: "end",
-            layer: "labels",
-          });
 
-          // Horizontal bar track & filled meter
-          const trackY = curY + 25;
-          const trackH = 10;
-          scene.rect(barX, trackY, barW, trackH, {
-            rx: 2,
-            fill: T.ink ? "#ececec" : T.dark ? "#09131c" : T.panelAlt,
-            stroke: T.border,
-            sw: 0.6,
-            strokeOp: 0.6,
-            layer: "nodes",
-          });
-          const frac = clamp(num(it.value, 0) / maxVal, 0, 1);
-          if (frac > 0) {
-            scene.rect(barX, trackY, Math.max(4, barW * frac), trackH, {
+            // Horizontal bar track & filled meter
+            const trackY = curY + 25;
+            const trackH = 10;
+            scene.rect(barX, trackY, barW, trackH, {
               rx: 2,
-              fill: col,
-              fillOp: T.ink ? 0.82 : 0.85,
+              fill: T.ink ? "#ececec" : T.dark ? "#09131c" : T.panelAlt,
+              stroke: T.border,
+              sw: 0.6,
+              strokeOp: 0.6,
               layer: "nodes",
             });
-          }
+            const frac = clamp(num(it.value, 0) / maxVal, 0, 1);
+            if (frac > 0) {
+              scene.rect(barX, trackY, Math.max(4, barW * frac), trackH, {
+                rx: 2,
+                fill: col,
+                fillOp: T.ink ? 0.82 : 0.85,
+                layer: "nodes",
+              });
+            }
+          });
 
+          const valStrHit = String(it.metric || `${Math.round(num(it.value, 0))}%`);
           scene.hit({
             id: it.id || `mtr_${sIdx}_${i}`,
             shape: "rect",
@@ -2069,12 +2455,13 @@
             w: sw,
             h: rowH,
             rx: 2.5,
-            title: `${it.name || it.title || ""} (${valStr})`,
-            subtitle: statusStr,
-            badges: [valStr],
+            title: `${it.name || it.title || ""} (${valStrHit})`,
+            subtitle: it.status ? String(it.status) : "",
+            badges: [valStrHit],
             note: it.note || "",
             color: col,
             relatedIds: Array.isArray(it.relatedIds) ? it.relatedIds : [],
+            meta: it.relatedIds?.[0] ? { clickPatch: { focusId: it.relatedIds[0] } } : null,
           });
           curY += rowH + rowGap;
         });
@@ -2085,9 +2472,9 @@
           const tCol = resolveColor(T, "coral", "stroke");
           scene.line(tx, topMetersY - 2, tx, curY - rowGap + 2, {
             stroke: tCol,
-            sw: 1.15,
+            sw: isDyn && dyn.mode === "swordholder" ? 2.0 : 1.15,
             dash: [3, 2.5],
-            opacity: 0.85,
+            opacity: isDyn && dyn.mode === "swordholder" ? 1 : 0.85,
             layer: "annotations",
           });
           if (sec.thresholdLabel) {
@@ -2107,109 +2494,116 @@
         // Multi-row canon fate / outcome ledger box
         const rows = Array.isArray(sec.rows) ? sec.rows : [];
         const rowGap = 6;
-        rows.forEach((rw, i) => {
-          if (curY >= maxY - 20) return;
-          const col = resolveColor(T, rw.tone || rw.color || "emerald", "accent");
-          const lbl = rw.label ? String(rw.label).toUpperCase() : "";
-          const lines = wrapText(String(rw.text || ""), sw - 18, 8.7, { italic: !!rw.italic, maxLines: 3 });
-          const rh = Math.max(34, 15 + lines.length * 11.4 + 4);
-          const rBg = T.ink ? "#f6f6f6" : T.dark ? "#0b1620" : T.panelAlt;
-          scene.rect(sx, curY, sw, rh, {
-            rx: 2,
-            fill: rBg,
-            stroke: col,
-            sw: 0.8,
-            strokeOp: 0.58,
-            layer: "annotations",
-          });
-          scene.rect(sx, curY, 3.2, rh, { fill: col, opacity: 0.92, layer: "annotations" });
-          if (lbl) {
-            scene.text(lbl, sx + 9, curY + 12.5, {
-              size: 8.3,
-              weight: 700,
-              ls: 0.65,
-              fill: T.ink ? "#121212" : resolveColor(T, rw.tone || rw.color || "emerald", "text"),
-              anchor: "start",
-              layer: "labels",
+        withAlpha(scene, secAlpha, () => {
+          rows.forEach((rw, i) => {
+            if (curY >= maxY - 20) return;
+            const col = resolveColor(T, rw.tone || rw.color || "emerald", "accent");
+            const lbl = rw.label ? String(rw.label).toUpperCase() : "";
+            const lines = wrapText(String(rw.text || ""), sw - 18, 8.7, { italic: !!rw.italic, maxLines: 3 });
+            const rh = Math.max(34, 15 + lines.length * 11.4 + 4);
+            const rBg = T.ink ? "#f6f6f6" : T.dark ? "#0b1620" : T.panelAlt;
+            scene.rect(sx, curY, sw, rh, {
+              rx: 2,
+              fill: rBg,
+              stroke: col,
+              sw: 0.8,
+              strokeOp: 0.58,
+              layer: "annotations",
             });
-          }
-          lines.forEach((ln, li) => {
-            scene.text(ln, sx + 9, curY + (lbl ? 24.5 : 14) + li * 11.4, {
-              size: 8.7,
-              weight: 600,
-              italic: !!rw.italic,
-              fill: T.pen,
-              anchor: "start",
-              layer: "labels",
+            scene.rect(sx, curY, 3.2, rh, { fill: col, opacity: 0.92, layer: "annotations" });
+            if (lbl) {
+              scene.text(lbl, sx + 9, curY + 12.5, {
+                size: 8.3,
+                weight: 700,
+                ls: 0.65,
+                fill: T.ink ? "#121212" : resolveColor(T, rw.tone || rw.color || "emerald", "text"),
+                anchor: "start",
+                layer: "labels",
+              });
+            }
+            lines.forEach((ln, li) => {
+              scene.text(ln, sx + 9, curY + (lbl ? 24.5 : 14) + li * 11.4, {
+                size: 8.7,
+                weight: 600,
+                italic: !!rw.italic,
+                fill: T.pen,
+                anchor: "start",
+                layer: "labels",
+              });
             });
+            scene.hit({
+              id: rw.id || `ldg_${sIdx}_${i}`,
+              shape: "rect",
+              x: sx,
+              y: curY,
+              w: sw,
+              h: rh,
+              rx: 2,
+              title: lbl || sec.heading || "Ledger Entry",
+              subtitle: sec.heading || "",
+              badges: lbl ? [lbl] : [],
+              note: rw.note || rw.text || "",
+              color: col,
+            });
+            curY += rh + rowGap;
           });
-          scene.hit({
-            id: rw.id || `ldg_${sIdx}_${i}`,
-            shape: "rect",
-            x: sx,
-            y: curY,
-            w: sw,
-            h: rh,
-            rx: 2,
-            title: lbl || sec.heading || "Ledger Entry",
-            subtitle: sec.heading || "",
-            badges: lbl ? [lbl] : [],
-            note: rw.note || rw.text || "",
-            color: col,
-          });
-          curY += rh + rowGap;
         });
       } else {
         // Generic analytical cards fallback
         const items = Array.isArray(sec.items) ? sec.items : [];
-        items.forEach((it, i) => {
-          if (curY >= maxY - 26) return;
-          const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
-          const lines = wrapText(String(it.text || it.note || ""), sw - 18, 8.8, { italic: true, maxLines: 2 });
-          const ch = Math.max(40, 22 + lines.length * 11.5);
-          const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.12 : 0.08);
-          scene.rect(sx, curY, sw, ch, { rx: 2.5, fill: cardFill, stroke: col, sw: 0.9, strokeOp: 0.78, layer: "nodes" });
-          scene.rect(sx, curY, 3, ch, { rx: 1, fill: col, opacity: 0.9, layer: "nodes" });
-          const ft = fitText(String(it.title || it.name || ""), sw - 20, 10.4, 8.2);
-          scene.text(ft.text, sx + 9, curY + 15, { size: ft.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
-          lines.forEach((ln, li) => {
-            scene.text(ln, sx + 9, curY + 27.5 + li * 11.2, {
-              size: 8.8,
-              weight: 600,
-              italic: true,
-              fill: T.muted,
-              anchor: "start",
-              layer: "labels",
+        withAlpha(scene, secAlpha, () => {
+          items.forEach((it, i) => {
+            if (curY >= maxY - 26) return;
+            const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
+            const lines = wrapText(String(it.text || it.note || ""), sw - 18, 8.8, { italic: true, maxLines: 2 });
+            const ch = Math.max(40, 22 + lines.length * 11.5);
+            const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.12 : 0.08);
+            scene.rect(sx, curY, sw, ch, { rx: 2.5, fill: cardFill, stroke: col, sw: 0.9, strokeOp: 0.78, layer: "nodes" });
+            scene.rect(sx, curY, 3, ch, { rx: 1, fill: col, opacity: 0.9, layer: "nodes" });
+            const ft = fitText(String(it.title || it.name || ""), sw - 20, 10.4, 8.2);
+            scene.text(ft.text, sx + 9, curY + 15, { size: ft.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
+            lines.forEach((ln, li) => {
+              scene.text(ln, sx + 9, curY + 27.5 + li * 11.2, {
+                size: 8.8,
+                weight: 600,
+                italic: true,
+                fill: T.muted,
+                anchor: "start",
+                layer: "labels",
+              });
             });
+            scene.hit({
+              id: it.id || `card_${sIdx}_${i}`,
+              shape: "rect",
+              x: sx,
+              y: curY,
+              w: sw,
+              h: ch,
+              rx: 2.5,
+              title: it.title || it.name || "",
+              subtitle: it.subtitle || "",
+              badges: it.badge ? [String(it.badge)] : [],
+              note: it.note || it.text || "",
+              color: col,
+            });
+            curY += ch + 7;
           });
-          scene.hit({
-            id: it.id || `card_${sIdx}_${i}`,
-            shape: "rect",
-            x: sx,
-            y: curY,
-            w: sw,
-            h: ch,
-            rx: 2.5,
-            title: it.title || it.name || "",
-            subtitle: it.subtitle || "",
-            badges: it.badge ? [String(it.badge)] : [],
-            note: it.note || it.text || "",
-            color: col,
-          });
-          curY += ch + 7;
         });
       }
     });
   }
 
   // ========================== PANEL III: BOTTOM SYNCHRONIZED SCALE STRIP ==========================
-  function buildStripPanel(scene, spec, T, panel) {
+  function buildStripPanel(scene, spec, T, panel, dyn) {
     const st = spec.strip;
     if (!st) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const { panelBg } = drawPanel(scene, T, panel.x, panel.y, panel.w, panel.h, st.title || "III · SCALE STRIP", st.subtitle || st.tag || "", 26);
 
     const mode = String(st.mode || "cascade").toLowerCase();
     const milestones = Array.isArray(st.milestones) ? st.milestones : [];
+    const activeMsIds = isDyn ? dyn.activeMilestoneIds : null;
+    const msActive = (ms, idx) => !isDyn || !activeMsIds || !activeMsIds.size || activeMsIds.has(ms.id || "ms_" + idx) || activeMsIds.has("stage_" + idx);
 
     if (mode === "log" || mode === "linear") {
       // Continuous Physical Scale / Telemetry Ruler spanning full plate width
@@ -2359,7 +2753,6 @@
           const minX = arr[i - 1].cx + arr[i - 1].cw + 12;
           if (arr[i].cx < minX) arr[i].cx = minX;
         }
-        // Pull back from right edge if pushed past panel right
         for (let i = arr.length - 1; i >= 0; i--) {
           const maxRight = i === arr.length - 1 ? panel.x + panel.w - 12 : arr[i + 1].cx - 12;
           if (arr[i].cx + arr[i].cw > maxRight) {
@@ -2380,65 +2773,72 @@
         const anchorY = isTop ? cy + cardH : cy;
         const anchorX = clamp(mx, cx + 14, cx + cw - 14);
         const midY = isTop ? anchorY + 7 : anchorY - 7;
+        const isLit = msActive(ms, idx);
+        const isSpotlight = isDyn && activeMsIds && activeMsIds.size > 0 && isLit;
 
-        // Hairline stepped leader from ruler dot to card
-        scene.path(`M${r2(mx)} ${r2(ry)} L${r2(mx)} ${r2(midY)} L${r2(anchorX)} ${r2(anchorY)}`, {
-          fill: "none",
-          stroke: col,
-          sw: 0.95,
-          opacity: 0.72,
-          layer: "links",
-        });
-
-        // Ruler dot
-        if (!T.ink) scene.circle(mx, ry, 7, { fill: col, fillOp: 0.2, layer: "nodes" });
-        scene.circle(mx, ry, 4.2, { fill: panelBg, stroke: col, sw: 1.65, layer: "nodes" });
-        scene.circle(mx, ry, 1.8, { fill: col, layer: "nodes" });
-
-        // Milestone card
-        const cBg = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.14 : 0.08);
-        scene.rect(cx, cy, cw, cardH, {
-          rx: 2.5,
-          fill: cBg,
-          stroke: col,
-          sw: 0.9,
-          strokeOp: 0.8,
-          layer: "nodes",
-        });
-        scene.rect(cx, cy, 3, cardH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
-
-        const metricStr = ms.metric ? String(ms.metric) : "";
-        const mW = metricStr ? estWidth(metricStr, 8.2) + 8 : 0;
-        const fn = fitText(String(ms.title || ms.name || ""), cw - mW - 14, 10.2, 8.0);
-        scene.text(fn.text, cx + 8, cy + 14.5, {
-          size: fn.size,
-          weight: 700,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-        if (metricStr) {
-          scene.text(metricStr, cx + cw - 7, cy + 14.5, {
-            size: 8.2,
-            weight: 700,
-            fill: T.ink ? T.muted : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
-            anchor: "end",
-            layer: "labels",
+        withAlpha(scene, isLit ? 1 : 0.30, () => {
+          scene.path(`M${r2(mx)} ${r2(ry)} L${r2(mx)} ${r2(midY)} L${r2(anchorX)} ${r2(anchorY)}`, {
+            fill: "none",
+            stroke: col,
+            sw: isSpotlight ? 1.55 : 0.95,
+            opacity: isSpotlight ? 0.95 : 0.72,
+            layer: "links",
           });
-        }
-        if (ms.subtitle || ms.caption) {
-          const fs = fitText(String(ms.subtitle || ms.caption), cw - 14, 8.6, 7.2, { italic: true });
-          scene.text(fs.text, cx + 8, cy + 29.5, {
-            size: fs.size,
-            weight: 600,
-            italic: true,
-            fill: T.muted,
+
+          if (!T.ink) scene.circle(mx, ry, isSpotlight ? 9.5 : 7, { fill: col, fillOp: isSpotlight ? 0.34 : 0.2, layer: "nodes" });
+          scene.circle(mx, ry, 4.2, { fill: panelBg, stroke: col, sw: 1.65, layer: "nodes" });
+          scene.circle(mx, ry, 1.8, { fill: col, layer: "nodes" });
+
+          const cBg = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.14 : 0.08);
+          scene.rect(cx, cy, cw, cardH, {
+            rx: 2.5,
+            fill: cBg,
+            stroke: isSpotlight ? (T.ink ? T.pen : T.highlight) : col,
+            sw: isSpotlight ? 1.7 : 0.9,
+            strokeOp: isSpotlight ? 1 : 0.8,
+            layer: "nodes",
+          });
+          scene.rect(cx, cy, 3, cardH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
+
+          const metricStr = ms.metric ? String(ms.metric) : "";
+          const mW = metricStr ? estWidth(metricStr, 8.2) + 8 : 0;
+          const fn = fitText(String(ms.title || ms.name || ""), cw - mW - 14, 10.2, 8.0);
+          scene.text(fn.text, cx + 8, cy + 14.5, {
+            size: fn.size,
+            weight: 700,
+            fill: T.pen,
             anchor: "start",
             layer: "labels",
           });
+          if (metricStr) {
+            scene.text(metricStr, cx + cw - 7, cy + 14.5, {
+              size: 8.2,
+              weight: 700,
+              fill: T.ink ? T.muted : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
+              anchor: "end",
+              layer: "labels",
+            });
+          }
+          if (ms.subtitle || ms.caption) {
+            const fs = fitText(String(ms.subtitle || ms.caption), cw - 14, 8.6, 7.2, { italic: true });
+            scene.text(fs.text, cx + 8, cy + 29.5, {
+              size: fs.size,
+              weight: 600,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+        });
+
+        if (isSpotlight) {
+          const spotCol = T.ink ? T.pen : T.highlight;
+          scene.circle(mx, ry, 7.8, { fill: "none", stroke: spotCol, sw: 1.5, layer: "hud" });
         }
 
         const rel = Array.isArray(ms.relatedIds) ? ms.relatedIds : [];
+        const metricStrHit = ms.metric ? String(ms.metric) : "";
         scene.hit({
           id: ms.id || "ms_" + idx,
           shape: "rect",
@@ -2448,11 +2848,12 @@
           h: cardH,
           rx: 2.5,
           title: ms.title || ms.name || "",
-          subtitle: metricStr,
+          subtitle: metricStrHit,
           badges: ms.badge ? [String(ms.badge)] : [],
           note: ms.note || ms.subtitle || ms.caption || "",
           color: col,
           relatedIds: rel,
+          meta: rel.length ? { clickPatch: { focusId: rel[0] }, priority: isLit ? "active" : "dim" } : null,
         });
       }
       return;
@@ -2469,7 +2870,6 @@
     const cardY = panel.y + 58;
     const cardH = panel.h - 66;
 
-    // Top synchronized progression rail
     const railX0 = panel.x + padX + cardW * 0.5;
     const railX1 = panel.x + panel.w - padX - cardW * 0.5;
     if (n > 1) {
@@ -2485,134 +2885,138 @@
       const cx = panel.x + padX + idx * (cardW + gap);
       const midX = cx + cardW * 0.5;
       const col = resolveColor(T, ms.tone || ms.color || "cyan", "accent");
+      const isLit = msActive(ms, idx);
+      const isSpotlight = isDyn && activeMsIds && activeMsIds.size > 0 && isLit;
 
-      // Rail node & drop stem
-      scene.line(midX, railY + 4, midX, cardY, { stroke: col, sw: 0.9, opacity: 0.65, layer: "links" });
-      scene.circle(midX, railY, 4.5, { fill: panelBg, stroke: col, sw: 1.6, layer: "nodes" });
-      scene.circle(midX, railY, 2.0, { fill: col, layer: "nodes" });
+      withAlpha(scene, isLit ? 1 : 0.30, () => {
+        scene.line(midX, railY + 4, midX, cardY, { stroke: col, sw: 0.9, opacity: 0.65, layer: "links" });
+        scene.circle(midX, railY, 4.5, { fill: panelBg, stroke: col, sw: 1.6, layer: "nodes" });
+        scene.circle(midX, railY, 2.0, { fill: col, layer: "nodes" });
 
-      // Transition arrow & label to next stage
-      if (idx < n - 1) {
-        const ax1 = cx + cardW + 3;
-        const ax2 = cx + cardW + gap - 3;
-        const ay = cardY + cardH * 0.5;
-        const tCol = resolveColor(T, ms.transitionTone || "coral", "stroke");
-        scene.line(ax1, ay, ax2 - 4, ay, { stroke: tCol, sw: 1.75, layer: "links" });
-        scene.arrow(ax2, ay, 0, { len: 6.4, halfW: 2.9, fill: tCol, layer: "links" });
+        if (idx < n - 1) {
+          const ax1 = cx + cardW + 3;
+          const ax2 = cx + cardW + gap - 3;
+          const ay = cardY + cardH * 0.5;
+          const tCol = resolveColor(T, ms.transitionTone || "coral", "stroke");
+          scene.line(ax1, ay, ax2 - 4, ay, { stroke: tCol, sw: 1.75, layer: "links" });
+          scene.arrow(ax2, ay, 0, { len: 6.4, halfW: 2.9, fill: tCol, layer: "links" });
 
-        // Rail transition arrow + tag
-        const rMid = cx + cardW + gap * 0.5;
-        if (ms.transition) {
-          const ft = fitText(String(ms.transition), Math.max(44, cardW * 0.7), 7.8, 6.8, { italic: true });
-          const pw = estWidth(ft.text, ft.size, { italic: true }) * 1.14 + 12;
-          scene.rect(rMid - pw * 0.5, railY - 7, pw, 13.5, {
+          const rMid = cx + cardW + gap * 0.5;
+          if (ms.transition) {
+            const ft = fitText(String(ms.transition), Math.max(44, cardW * 0.7), 7.8, 6.8, { italic: true });
+            const pw = estWidth(ft.text, ft.size, { italic: true }) * 1.14 + 12;
+            scene.rect(rMid - pw * 0.5, railY - 7, pw, 13.5, {
+              rx: 2,
+              fill: panelBg,
+              stroke: tCol,
+              sw: 0.6,
+              strokeOp: 0.6,
+              layer: "labels",
+            });
+            scene.text(ft.text, rMid, railY + 2.5, {
+              size: ft.size,
+              weight: 700,
+              italic: true,
+              fill: tCol,
+              anchor: "middle",
+              layer: "labels",
+            });
+          }
+        }
+
+        const cBg = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.075);
+        scene.rect(cx, cardY, cardW, cardH, {
+          rx: 2.5,
+          fill: cBg,
+          stroke: isSpotlight ? (T.ink ? T.pen : T.highlight) : col,
+          sw: isSpotlight ? 1.8 : 1.0,
+          strokeOp: isSpotlight ? 1 : 0.82,
+          layer: "nodes",
+        });
+        scene.rect(cx, cardY, cardW, 3.2, { fill: col, opacity: 0.92, layer: "nodes" });
+
+        drawStageIcon(scene, cx + 21, cardY + 24, ms.icon, col, cBg, T);
+
+        const metric = ms.metric ? String(ms.metric) : "";
+        const mW = metric ? estWidth(metric.toUpperCase(), 7.4, { ls: 0.45 }) * 1.12 + 12 : 0;
+        if (metric) {
+          const mx = cx + cardW - mW - 7;
+          const my = cardY + 8.5;
+          scene.rect(mx, my, mW, 13.5, {
             rx: 2,
-            fill: panelBg,
-            stroke: tCol,
-            sw: 0.6,
-            strokeOp: 0.6,
+            fill: T.ink ? "#efefef" : T.mix(cBg, col, T.dark ? 0.24 : 0.16),
+            stroke: col,
+            sw: 0.65,
+            strokeOp: 0.72,
             layer: "labels",
           });
-          scene.text(ft.text, rMid, railY + 2.5, {
-            size: ft.size,
+          scene.text(metric.toUpperCase(), mx + mW * 0.5, my + 9.5, {
+            size: 7.4,
             weight: 700,
-            italic: true,
-            fill: tCol,
+            ls: 0.45,
+            fill: T.ink ? "#121212" : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
             anchor: "middle",
             layer: "labels",
           });
         }
-      }
 
-      // Stage card body
-      const cBg = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.13 : 0.075);
-      scene.rect(cx, cardY, cardW, cardH, {
-        rx: 2.5,
-        fill: cBg,
-        stroke: col,
-        sw: 1.0,
-        strokeOp: 0.82,
-        layer: "nodes",
-      });
-      scene.rect(cx, cardY, cardW, 3.2, { fill: col, opacity: 0.92, layer: "nodes" });
-
-      // Pure vector stage/dimension geometric icon
-      drawStageIcon(scene, cx + 21, cardY + 24, ms.icon, col, cBg, T);
-
-      // Metric badge top-right
-      const metric = ms.metric ? String(ms.metric) : "";
-      const mW = metric ? estWidth(metric.toUpperCase(), 7.4, { ls: 0.45 }) * 1.12 + 12 : 0;
-      if (metric) {
-        const mx = cx + cardW - mW - 7;
-        const my = cardY + 8.5;
-        scene.rect(mx, my, mW, 13.5, {
-          rx: 2,
-          fill: T.ink ? "#efefef" : T.mix(cBg, col, T.dark ? 0.24 : 0.16),
-          stroke: col,
-          sw: 0.65,
-          strokeOp: 0.72,
-          layer: "labels",
-        });
-        scene.text(metric.toUpperCase(), mx + mW * 0.5, my + 9.5, {
-          size: 7.4,
+        const tx = cx + 39;
+        const titleMaxW = Math.max(40, cardW - 46 - (mW ? mW + 5 : 0));
+        const ft = fitText(String(ms.title || ms.name || ""), titleMaxW, 10.8, 8.2);
+        scene.text(ft.text, tx, cardY + 19, {
+          size: ft.size,
           weight: 700,
-          ls: 0.45,
-          fill: T.ink ? "#121212" : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
-          anchor: "middle",
-          layer: "labels",
-        });
-      }
-
-      // Title & subtitle next to icon
-      const tx = cx + 39;
-      const titleMaxW = Math.max(40, cardW - 46 - (mW ? mW + 5 : 0));
-      const ft = fitText(String(ms.title || ms.name || ""), titleMaxW, 10.8, 8.2);
-      scene.text(ft.text, tx, cardY + 19, {
-        size: ft.size,
-        weight: 700,
-        fill: T.pen,
-        anchor: "start",
-        layer: "labels",
-      });
-      if (ms.subtitle) {
-        const fs = fitText(String(ms.subtitle), cardW - 46, 8.6, 7.2, { italic: true });
-        scene.text(fs.text, tx, cardY + 32.5, {
-          size: fs.size,
-          weight: 600,
-          italic: true,
-          fill: T.ink ? T.muted : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
+          fill: T.pen,
           anchor: "start",
           layer: "labels",
         });
-      }
+        if (ms.subtitle) {
+          const fs = fitText(String(ms.subtitle), cardW - 46, 8.6, 7.2, { italic: true });
+          scene.text(fs.text, tx, cardY + 32.5, {
+            size: fs.size,
+            weight: 600,
+            italic: true,
+            fill: T.ink ? T.muted : resolveColor(T, ms.tone || ms.color || "cyan", "text"),
+            anchor: "start",
+            layer: "labels",
+          });
+        }
 
-      scene.line(cx + 9, cardY + 42.5, cx + cardW - 9, cardY + 42.5, {
-        stroke: col,
-        sw: 0.55,
-        opacity: 0.4,
-        layer: "ornaments",
+        scene.line(cx + 9, cardY + 42.5, cx + cardW - 9, cardY + 42.5, {
+          stroke: col,
+          sw: 0.55,
+          opacity: 0.4,
+          layer: "ornaments",
+        });
+
+        const bodyLines = Array.isArray(ms.lines)
+          ? ms.lines
+          : ms.summary
+            ? wrapText(String(ms.summary), cardW - 18, 8.9, { maxLines: 4 })
+            : [];
+        let ly = cardY + 56.5;
+        for (const ln of bodyLines) {
+          if (ly > cardY + cardH - 5) break;
+          const fl = fitText(ln, cardW - 18, 8.9, 7.4);
+          scene.text(fl.text, cx + 9, ly, {
+            size: fl.size,
+            weight: 600,
+            fill: T.muted,
+            anchor: "start",
+            layer: "labels",
+          });
+          ly += 12.6;
+        }
       });
 
-      const bodyLines = Array.isArray(ms.lines)
-        ? ms.lines
-        : ms.summary
-          ? wrapText(String(ms.summary), cardW - 18, 8.9, { maxLines: 4 })
-          : [];
-      let ly = cardY + 56.5;
-      for (const ln of bodyLines) {
-        if (ly > cardY + cardH - 5) break;
-        const fl = fitText(ln, cardW - 18, 8.9, 7.4);
-        scene.text(fl.text, cx + 9, ly, {
-          size: fl.size,
-          weight: 600,
-          fill: T.muted,
-          anchor: "start",
-          layer: "labels",
-        });
-        ly += 12.6;
+      if (isSpotlight) {
+        const spotCol = T.ink ? T.pen : T.highlight;
+        scene.circle(midX, railY, 8.0, { fill: "none", stroke: spotCol, sw: 1.5, layer: "hud" });
       }
 
       const rel = Array.isArray(ms.relatedIds) ? ms.relatedIds : [];
+      const metricHit = ms.metric ? String(ms.metric) : "";
+      const bodyLinesHit = Array.isArray(ms.lines) ? ms.lines : [];
       scene.hit({
         id: ms.id || "stage_" + idx,
         shape: "rect",
@@ -2622,17 +3026,476 @@
         h: cardH,
         rx: 2.5,
         title: ms.title || ms.name || "",
-        subtitle: ms.subtitle || metric,
-        badges: metric ? [metric] : [],
-        note: ms.note || bodyLines.join(" "),
+        subtitle: ms.subtitle || metricHit,
+        badges: metricHit ? [metricHit] : [],
+        note: ms.note || bodyLinesHit.join(" "),
         color: col,
         relatedIds: rel,
+        meta: rel.length ? { clickPatch: { focusId: rel[0] }, priority: isLit ? "active" : "dim" } : null,
       });
     });
   }
 
+  function computePhaseDynamic(dvRaw, s, geo) {
+    const entities = Array.isArray(s.entities) ? s.entities : [];
+    const quadrants = Array.isArray(s.quadrants) ? s.quadrants : [];
+    const zones = Array.isArray(s.zones) ? s.zones : [];
+    const frontiers = Array.isArray(s.frontiers) ? s.frontiers : [];
+    const milestones = Array.isArray(s.strip?.milestones) ? s.strip.milestones : [];
+    const xAxis = s.xAxis || {};
+    const yAxis = s.yAxis || {};
+    const splitX = xAxis.splitX !== undefined ? clamp(num(xAxis.splitX, 50), 5, 95) : 50;
+    const splitY = yAxis.splitY !== undefined ? clamp(num(yAxis.splitY, 50), 5, 95) : 50;
+
+    const quadRects = {
+      tl: [0, splitY, splitX, 100],
+      tr: [splitX, splitY, 100, 100],
+      bl: [0, 0, splitX, splitY],
+      br: [splitX, 0, 100, splitY],
+    };
+
+    const resolveXBand = (u) => {
+      for (const b of xAxis.bands || []) {
+        if (u >= num(b.u0, 0) && u <= num(b.u1, 100)) return b.label || b.scale || "";
+      }
+      return "";
+    };
+    const resolveYBand = (v) => {
+      for (const b of yAxis.bands || []) {
+        if (v >= num(b.v0, 0) && v <= num(b.v1, 100)) {
+          return Array.isArray(b.lines) ? b.lines.join(" ") : b.label || "";
+        }
+      }
+      return "";
+    };
+    const findRegimeAt = (u, v) => {
+      for (const z of zones) {
+        if (Array.isArray(z.polygon) && pointInPolygon(u, v, z.polygon)) return [z.title, z.title2].filter(Boolean).join(" ");
+        if (Array.isArray(z.rect) && u >= z.rect[0] && u <= z.rect[2] && v >= z.rect[1] && v <= z.rect[3]) return z.title || z.id;
+      }
+      for (let i = 0; i < quadrants.length; i++) {
+        const q = quadrants[i];
+        const pos = String(q.pos || ["tl", "tr", "bl", "br"][i] || "bl").toLowerCase();
+        const box = Array.isArray(q.rect) && q.rect.length === 4 ? q.rect : quadRects[pos];
+        if (box && u >= box[0] && u <= box[2] && v >= box[1] && v <= box[3]) return q.title || pos.toUpperCase();
+      }
+      return "";
+    };
+    const findMilestoneForEntity = (entId) => {
+      if (!entId) return null;
+      for (let i = 0; i < milestones.length; i++) {
+        const ms = milestones[i];
+        if (Array.isArray(ms.relatedIds) && ms.relatedIds.includes(entId)) return ms.id || "ms_" + i;
+      }
+      return null;
+    };
+
+    const trajPoints = entities.map((e, idx) => {
+      const id = String(e.id || "ent_" + idx);
+      const u = clamp(num(e.x, 50), 0, 100);
+      const v = clamp(num(e.y, 50), 0, 100);
+      return {
+        idx,
+        id,
+        name: e.name || id,
+        u,
+        v,
+        entity: e,
+        regime: findRegimeAt(u, v),
+        milestoneId: findMilestoneForEntity(id),
+      };
+    });
+    const trajById = new Map(trajPoints.map((pt) => [pt.id, pt]));
+
+    // Discover Swordholder/deterrence meters & covert chains automatically from spec.sidebar
+    const sbSections = Array.isArray(s.sidebar?.sections) ? s.sidebar.sections : [];
+    const meterSec = sbSections.find((sec) => String(sec.kind || "").toLowerCase() === "meters") || null;
+    const meterThreshold = meterSec && meterSec.threshold !== undefined ? num(meterSec.threshold, 50) : null;
+    const swordholderIds = new Set();
+    if (meterSec && Array.isArray(meterSec.items)) {
+      for (const it of meterSec.items) {
+        for (const rid of it.relatedIds || []) swordholderIds.add(rid);
+      }
+    }
+    const covertEntityIds = new Set();
+    for (const v of s.vectors || []) {
+      const tone = String(v.color || v.tone || "").toLowerCase();
+      const lbl = String(v.label || "").toLowerCase();
+      if (v.dash === "dashed" || tone === "coral" || lbl.includes("puppet") || lbl.includes("contagion")) {
+        if (typeof v.from === "string") covertEntityIds.add(v.from);
+        if (typeof v.to === "string") covertEntityIds.add(v.to);
+      }
+    }
+
+    const dv = dvRaw || {};
+    let mode = String(dv.mode || "").trim().toLowerCase();
+    if (mode === "all") mode = "";
+    const showFrontiers =
+      dv.showFrontiers === false || mode === "no-frontiers" || mode === "clean" || mode === "raw" ? false : true;
+    if (mode === "no-frontiers" || mode === "clean" || mode === "raw") mode = "no-frontiers";
+    else if (mode === "puppetry" || mode === "covert" || mode === "hidden") mode = "hidden-strings";
+    else if (mode === "deterrence" || mode === "threshold") mode = "swordholder";
+    else if (mode === "contours" || mode === "horizon") mode = "frontiers";
+
+    // Filter cohorts (e.g. Work / Volume or Era chips from AtlasDiagram.describeControls)
+    const cohortFilters = Array.isArray(dv.filterIds)
+      ? dv.filterIds.map((f) => String(f || "").trim().toLowerCase()).filter((f) => f && f !== "all")
+      : [];
+
+    // Lens: quadrant pos (`tl`/`tr`/`bl`/`br`), named zone id (`shedding-corridor`), or book/era tag
+    let regimeKey = null;
+    let bookEraFilter = null;
+    const rawLens = String(dv.lens ?? dv.regimeFocus ?? dv.trajectoryId ?? "").trim();
+    if (rawLens && rawLens.toLowerCase() !== "all") {
+      const low = rawLens.toLowerCase();
+      if (["tl", "tr", "bl", "br"].includes(low)) {
+        regimeKey = low;
+      } else if (zones.some((z) => String(z.id || "").toLowerCase() === low)) {
+        regimeKey = low;
+      } else {
+        const matchQ = quadrants.find((q) => String(q.title || "").toLowerCase().includes(low));
+        if (matchQ) {
+          regimeKey = String(matchQ.pos || "tl").toLowerCase();
+        } else {
+          const matchZ = zones.find((z) => String(z.title || "").toLowerCase().includes(low));
+          if (matchZ) regimeKey = String(matchZ.id || "").toLowerCase();
+          else bookEraFilter = low;
+        }
+      }
+    }
+
+    // Resolve focused entity OR trajectory scrub point
+    let focusId = dv.focusId ?? dv.activeEntityId ?? null;
+    if (typeof focusId === "string") {
+      focusId = focusId.trim();
+      if (!focusId || focusId === "all") focusId = null;
+      else if (!trajById.has(focusId)) {
+        const msMatch = milestones.find((ms) => ms.id === focusId);
+        focusId = msMatch?.relatedIds?.[0] && trajById.has(msMatch.relatedIds[0]) ? msMatch.relatedIds[0] : null;
+      }
+    } else {
+      focusId = null;
+    }
+
+    let activePoint = null;
+    let hasScrub = false;
+    let activeIdx = -1;
+    let trailPts = [];
+
+    const ph = dv.playhead && typeof dv.playhead === "object" ? dv.playhead : null;
+    const rawT = dv.trajectoryT;
+    const rawStep = dv.step;
+
+    const sampleNormalized = (norm) => {
+      if (!trajPoints.length) return;
+      const clamped = clamp(norm, 0, 1);
+      const fIdx = clamped * Math.max(0, trajPoints.length - 1);
+      const i0 = Math.floor(fIdx);
+      const i1 = Math.min(trajPoints.length - 1, i0 + 1);
+      const frac = fIdx - i0;
+      const p0 = trajPoints[i0];
+      const p1 = trajPoints[i1];
+      const u = p0.u + (p1.u - p0.u) * frac;
+      const v = p0.v + (p1.v - p0.v) * frac;
+      const nearest = frac < 0.5 ? p0 : p1;
+      activeIdx = Math.round(fIdx);
+      trailPts = trajPoints.slice(0, i0 + 1).map((p) => [p.u, p.v]);
+      if (frac > 0.01) trailPts.push([u, v]);
+      activePoint = {
+        u: r2(u),
+        v: r2(v),
+        entity: nearest.entity,
+        entityId: nearest.id,
+        xBand: resolveXBand(u),
+        yBand: resolveYBand(v),
+        regime: findRegimeAt(u, v),
+        milestoneId: nearest.milestoneId,
+      };
+      hasScrub = true;
+    };
+
+    if (focusId && trajById.has(focusId)) {
+      const pt = trajById.get(focusId);
+      activeIdx = pt.idx;
+      activePoint = {
+        u: pt.u,
+        v: pt.v,
+        entity: pt.entity,
+        entityId: pt.id,
+        xBand: resolveXBand(pt.u),
+        yBand: resolveYBand(pt.v),
+        regime: pt.regime,
+        milestoneId: pt.milestoneId,
+      };
+    } else if (ph && Number.isFinite(ph.norm)) {
+      sampleNormalized(ph.norm);
+    } else if (rawT !== undefined && rawT !== null && rawT !== "" && Number.isFinite(Number(rawT))) {
+      const tv = Number(rawT);
+      if (tv >= 0 && tv <= 1) sampleNormalized(tv);
+      else if (trajPoints.length) {
+        const idx = clamp(Math.round(tv), 0, trajPoints.length - 1);
+        sampleNormalized(idx / Math.max(1, trajPoints.length - 1));
+      }
+    } else if (rawStep !== undefined && rawStep !== null && rawStep !== "" && Number.isFinite(Number(rawStep))) {
+      const sv = Number(rawStep);
+      const scrMax = geo?.dynamic?.scrubber?.max;
+      if (scrMax !== undefined && scrMax <= 1) {
+        sampleNormalized(sv);
+      } else if (!Number.isInteger(sv) && sv > 0 && sv < 1) {
+        sampleNormalized(sv);
+      } else if (trajPoints.length) {
+        const idx = clamp(Math.round(sv), 0, trajPoints.length - 1);
+        const pt = trajPoints[idx];
+        activeIdx = idx;
+        hasScrub = true;
+        trailPts = trajPoints.slice(0, idx + 1).map((p) => [p.u, p.v]);
+        activePoint = {
+          u: pt.u,
+          v: pt.v,
+          entity: pt.entity,
+          entityId: pt.id,
+          xBand: resolveXBand(pt.u),
+          yBand: resolveYBand(pt.v),
+          regime: pt.regime,
+          milestoneId: pt.milestoneId,
+        };
+      }
+    }
+
+    const isDynamic = Boolean(activePoint || regimeKey || bookEraFilter || cohortFilters.length > 0 || mode || !showFrontiers);
+
+    // Compute in-regime entity set
+    const inRegimeIds = new Set();
+    const matchesRegime = (u, v) => {
+      if (!regimeKey) return true;
+      const zObj = zones.find((z) => String(z.id || "").toLowerCase() === regimeKey);
+      if (zObj) {
+        if (Array.isArray(zObj.polygon)) return pointInPolygon(u, v, zObj.polygon);
+        if (Array.isArray(zObj.rect)) return u >= zObj.rect[0] && u <= zObj.rect[2] && v >= zObj.rect[1] && v <= zObj.rect[3];
+      }
+      const qObj = quadrants.find((q) => String(q.pos || "").toLowerCase() === regimeKey);
+      const box = qObj && Array.isArray(qObj.rect) && qObj.rect.length === 4 ? qObj.rect : quadRects[regimeKey];
+      if (box) return u >= box[0] && u <= box[2] && v >= box[1] && v <= box[3];
+      return true;
+    };
+
+    const activeEntityIds = new Set();
+    for (const pt of trajPoints) {
+      let ok = true;
+      if (regimeKey && !matchesRegime(pt.u, pt.v)) ok = false;
+      if (bookEraFilter) {
+        const bk = String(pt.entity.book || "").toLowerCase();
+        const er = String(pt.entity.era || "").toLowerCase();
+        if (!bk.includes(bookEraFilter) && !er.includes(bookEraFilter) && bk !== "shared") ok = false;
+      }
+      if (cohortFilters.length > 0) {
+        const bk = String(pt.entity.book || "").toLowerCase();
+        const er = String(pt.entity.era || "").toLowerCase();
+        const idL = pt.id.toLowerCase();
+        const matched = cohortFilters.some((cf) => bk === cf || er === cf || bk.includes(cf) || er.includes(cf) || idL === cf);
+        if (!matched) ok = false;
+      }
+      if (mode === "swordholder" && swordholderIds.size && !swordholderIds.has(pt.id)) ok = false;
+      if (mode === "hidden-strings" && covertEntityIds.size && !covertEntityIds.has(pt.id)) ok = false;
+      if (ok) {
+        inRegimeIds.add(pt.id);
+        activeEntityIds.add(pt.id);
+      }
+    }
+    if (activePoint && activePoint.entityId) {
+      activeEntityIds.add(activePoint.entityId);
+    }
+
+    // Active Panel III milestones
+    const activeMilestoneIds = new Set();
+    if (activePoint && activePoint.milestoneId) {
+      activeMilestoneIds.add(activePoint.milestoneId);
+    } else if (hasScrub && milestones.length && trajPoints.length > 1) {
+      const mIdx = clamp(Math.round((activeIdx / (trajPoints.length - 1)) * (milestones.length - 1)), 0, milestones.length - 1);
+      activeMilestoneIds.add(milestones[mIdx].id || "ms_" + mIdx);
+    } else if (regimeKey || bookEraFilter || cohortFilters.length > 0 || mode === "swordholder" || mode === "hidden-strings") {
+      milestones.forEach((ms, idx) => {
+        if ((ms.relatedIds || []).some((rid) => inRegimeIds.has(rid))) {
+          activeMilestoneIds.add(ms.id || "ms_" + idx);
+        }
+      });
+    }
+
+    function entityState(m) {
+      if (!isDynamic) return { active: true, focal: false, alpha: 1 };
+      const isFocal = Boolean(activePoint && activePoint.entityId === m.id);
+      if (isFocal) return { active: true, focal: true, alpha: 1 };
+      if (mode === "frontiers") return { active: false, focal: false, alpha: 0.42 };
+      if (mode === "vectors") {
+        const hasVec = (s.vectors || []).some((v) => v.from === m.id || v.to === m.id);
+        return hasVec ? { active: true, focal: false, alpha: 0.96 } : { active: false, focal: false, alpha: 0.24 };
+      }
+      if (mode === "swordholder" && swordholderIds.size) {
+        return swordholderIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.20 };
+      }
+      if (mode === "hidden-strings" && covertEntityIds.size) {
+        return covertEntityIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.22 };
+      }
+      if (regimeKey || bookEraFilter || cohortFilters.length > 0) {
+        return inRegimeIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.18 };
+      }
+      if (focusId) {
+        const focalEnt = trajById.get(focusId)?.entity;
+        const isRel = Array.isArray(focalEnt?.relatedIds) && focalEnt.relatedIds.includes(m.id);
+        return isRel ? { active: true, focal: false, alpha: 0.92 } : { active: false, focal: false, alpha: 0.26 };
+      }
+      if (hasScrub) {
+        if (m.idx <= activeIdx) return { active: true, focal: false, alpha: 0.88 };
+        return { active: false, focal: false, alpha: 0.26 };
+      }
+      return { active: true, focal: false, alpha: 1 };
+    }
+
+    function vectorState(v) {
+      if (!isDynamic) return { alpha: 1, swBoost: 0, showLabel: true };
+      const tone = String(v.color || v.tone || "").toLowerCase();
+      const lbl = String(v.label || "").toLowerCase();
+      const isCovert = v.dash === "dashed" || tone === "coral" || lbl.includes("puppet") || lbl.includes("contagion");
+      if (mode === "apparent") {
+        if (isCovert) return { alpha: 0.10, swBoost: 0, showLabel: false };
+        return { alpha: 0.95, swBoost: 0.2, showLabel: true };
+      }
+      if (mode === "hidden-strings") {
+        if (isCovert) return { alpha: 1.0, swBoost: 1.05, showLabel: true };
+        return { alpha: 0.14, swBoost: 0, showLabel: false };
+      }
+      if (mode === "swordholder") {
+        const touches = (typeof v.from === "string" && swordholderIds.has(v.from)) || (typeof v.to === "string" && swordholderIds.has(v.to));
+        return touches ? { alpha: 1.0, swBoost: 0.7, showLabel: true } : { alpha: 0.14, swBoost: 0, showLabel: false };
+      }
+      if (mode === "frontiers") return { alpha: 0.28, swBoost: 0, showLabel: false };
+      if (mode === "vectors") return { alpha: 1.0, swBoost: 0.85, showLabel: true };
+      if (regimeKey || bookEraFilter || cohortFilters.length > 0) {
+        const touches = (typeof v.from === "string" && inRegimeIds.has(v.from)) || (typeof v.to === "string" && inRegimeIds.has(v.to));
+        return touches ? { alpha: 1, swBoost: 0.3, showLabel: true } : { alpha: 0.14, swBoost: 0, showLabel: false };
+      }
+      if (focusId) {
+        const touches = v.from === focusId || v.to === focusId;
+        return touches ? { alpha: 1, swBoost: 0.75, showLabel: true } : { alpha: 0.18, swBoost: 0, showLabel: false };
+      }
+      if (hasScrub) {
+        const iFrom = typeof v.from === "string" ? trajById.get(v.from)?.idx : -1;
+        const iTo = typeof v.to === "string" ? trajById.get(v.to)?.idx : -1;
+        const reached = Math.max(iFrom ?? -1, iTo ?? -1) <= activeIdx;
+        return reached ? { alpha: 0.95, swBoost: 0.25, showLabel: true } : { alpha: 0.20, swBoost: 0, showLabel: false };
+      }
+      return { alpha: 1, swBoost: 0, showLabel: true };
+    }
+
+    // Build telemetry readout
+    let readout = null;
+    if (isDynamic) {
+      let frontierSide = "";
+      if (activePoint && frontiers.length) {
+        const fr = frontiers[0];
+        const fy = sampleFrontierYAt(fr.points, activePoint.u);
+        if (fy !== null) {
+          frontierSide = activePoint.v >= fy ? `Above ${fr.label || fr.id || "Frontier"}` : `Below ${fr.label || fr.id || "Frontier"}`;
+        }
+      }
+      const msObj = activeMilestoneIds.size
+        ? milestones.find((ms, idx) => activeMilestoneIds.has(ms.id || "ms_" + idx))
+        : null;
+
+      let title = "";
+      let subtitle = "";
+      if (activePoint) {
+        title = activePoint.entity?.name || `Point (${Math.round(activePoint.u)}, ${Math.round(activePoint.v)})`;
+        subtitle = [
+          `X=${Math.round(activePoint.u)} · Y=${Math.round(activePoint.v)}`,
+          activePoint.regime,
+          msObj ? msObj.metric || msObj.title : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      } else if (mode === "swordholder") {
+        title = "SWORDHOLDER DETERRENCE THRESHOLD";
+        subtitle = `Strike Threshold ~${Math.round(meterThreshold ?? 50)}% · ${swordholderIds.size} candidates`;
+      } else if (mode === "hidden-strings") {
+        title = "HIDDEN STRINGS & COVERT PUPPETRY";
+        subtitle = "Exposing non-sentient proxy leashes & contagion vectors";
+      } else if (mode === "apparent") {
+        title = "APPARENT SURFACE COMMAND";
+        subtitle = "Baseline crew perception (covert strings masked)";
+      } else if (mode === "no-frontiers") {
+        title = "PURE COORDINATE FIELD";
+        subtitle = "Frontiers & iso-contours hidden";
+      } else if (mode === "frontiers") {
+        title = "FRONTIERS & ISO-CONTOURS";
+        subtitle = frontiers[0]?.label || "Phase boundary spotlight";
+      } else if (regimeKey) {
+        const zObj = zones.find((z) => String(z.id || "").toLowerCase() === regimeKey);
+        const qObj = quadrants.find((q) => String(q.pos || "").toLowerCase() === regimeKey);
+        title = zObj ? [zObj.title, zObj.title2].filter(Boolean).join(" ") : qObj?.title || regimeKey.toUpperCase();
+        subtitle = `${inRegimeIds.size} plotted entities inside regime`;
+      } else if (bookEraFilter) {
+        title = `TRAJECTORY FILTER: ${rawLens.toUpperCase()}`;
+        subtitle = `${inRegimeIds.size} matching entities`;
+      } else if (cohortFilters.length > 0) {
+        title = `COHORT: ${dv.filterIds.join(" + ").toUpperCase()}`;
+        subtitle = `${inRegimeIds.size} of ${trajPoints.length} plotted entities`;
+      } else if (mode === "vectors") {
+        title = "CAUSAL & TRAJECTORY VECTORS";
+        subtitle = `${(s.vectors || []).length} phase-space transitions highlighted`;
+      }
+
+      readout = {
+        title,
+        subtitle,
+        mode: mode || "all",
+        regimeKey,
+        showFrontiers,
+        xVal: activePoint ? activePoint.u : null,
+        yVal: activePoint ? activePoint.v : null,
+        xBand: activePoint ? activePoint.xBand : null,
+        yBand: activePoint ? activePoint.yBand : null,
+        regime: activePoint ? activePoint.regime : null,
+        frontierSide,
+        milestone: msObj ? { id: msObj.id, title: msObj.title, metric: msObj.metric } : null,
+        metrics: [
+          ...(activePoint
+            ? [
+                { label: "Coords", value: `(${Math.round(activePoint.u)}, ${Math.round(activePoint.v)})` },
+                ...(activePoint.regime ? [{ label: "Regime", value: activePoint.regime }] : []),
+                ...(msObj ? [{ label: "Scale", value: msObj.metric || msObj.title }] : []),
+              ]
+            : [{ label: "Entities", value: `${inRegimeIds.size}/${trajPoints.length}` }]),
+        ],
+        activeIds: Array.from(activeEntityIds),
+      };
+    }
+
+    return {
+      isDynamic,
+      mode,
+      showFrontiers,
+      regimeKey,
+      bookEraFilter,
+      focusId,
+      hasScrub,
+      activeIdx,
+      activePoint,
+      trajPoints,
+      trailPts,
+      inRegimeIds,
+      activeEntityIds,
+      activeMilestoneIds,
+      meterThreshold,
+      swordholderIds,
+      entityState,
+      vectorState,
+      readout,
+      plotGeometry: null,
+    };
+  }
+
   // ========================== MAIN ARCHETYPE BUILDER ==========================
-  function buildPhaseSpace(scene, spec, c, geo, data) {
+  function buildPhaseSpace(scene, spec, c, geo, data, dvArg) {
     const T = theme(c);
     const s = spec && typeof spec === "object" ? spec : {};
 
@@ -2655,18 +3518,48 @@
     const sidebarW = hasSidebar ? 456 : 0;
     const plotW = box.width - (hasSidebar ? sidebarW + gapX : 0);
 
+    const dv = unwrapDynamicView(dvArg);
+    const dyn = computePhaseDynamic(dv, s, geo);
+
     const plotPanel = { x: box.leftX, y: box.topY, w: plotW, h: upperH };
-    buildPlotPanel(scene, s, T, plotPanel);
+    buildPlotPanel(scene, s, T, plotPanel, dyn);
 
     if (hasSidebar) {
       const sidePanel = { x: box.leftX + plotW + gapX, y: box.topY, w: sidebarW, h: upperH };
-      buildSidebarPanel(scene, s, T, sidePanel);
+      buildSidebarPanel(scene, s, T, sidePanel, dyn);
     }
 
     if (hasStrip) {
       const stripPanel = { x: box.leftX, y: box.topY + upperH + gapY, w: box.width, h: stripH };
-      buildStripPanel(scene, s, T, stripPanel);
+      buildStripPanel(scene, s, T, stripPanel, dyn);
     }
+
+    if (dyn.isDynamic && dyn.readout) {
+      emitReadoutChip(scene, plotPanel.x + plotPanel.w - 14, plotPanel.y + 14, dyn.readout.title.toUpperCase(), "", T, {
+        anchor: "end",
+        maxW: 340,
+      });
+    }
+
+    setSceneMeta(scene, {
+      dynamicActive: dyn.isDynamic,
+      readout: dyn.readout,
+      geometry: {
+        archetype: "phase-space",
+        kind: "phase-space",
+        ...(dyn.plotGeometry || {
+          px0: r2(plotPanel.x + 114),
+          py0: r2(plotPanel.y + 38),
+          px1: r2(plotPanel.x + plotPanel.w - 16),
+          py1: r2(plotPanel.y + plotPanel.h - 86),
+          plotBounds: { x: plotPanel.x + 114, y: plotPanel.y + 38, w: plotPanel.w - 130, h: plotPanel.h - 124 },
+          xRange: [0, 100],
+          yRange: [0, 100],
+          trajectorySamples: [],
+          points: [],
+        }),
+      },
+    });
   }
 
   registry.register("phase-space", buildPhaseSpace);

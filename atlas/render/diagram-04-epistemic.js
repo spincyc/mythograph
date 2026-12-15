@@ -339,9 +339,25 @@
     return clamp(n, 4, box.h);
   }
 
-  function buildEpistemic(scene, spec, c, geo, data) {
+  function buildEpistemic(scene, spec, c, geo, data, dv = null) {
     const T = theme(c);
     const S = spec && typeof spec === "object" ? spec : {};
+
+    const dynMode = dv?.mode || null;
+    const dynLens = dv?.lens || null;
+    const dynFocusId = dv?.focusId || null;
+    const dynStep = dv?.step !== undefined && dv?.step !== null && Number.isFinite(dv.step) ? Math.round(dv.step) : null;
+    const isDynamic = Boolean(dynMode || dynLens || dynFocusId || dynStep !== null);
+    const epiMode = dynMode || "all"; // "all" | "narrator-mask" | "tier-1" | "gaps-2-3"
+    const stagesSpec = Array.isArray(S.stages) ? S.stages : [];
+    const activeStageIdx =
+      dynStep !== null && stagesSpec.length
+        ? Math.max(0, Math.min(stagesSpec.length - 1, dynStep))
+        : null;
+    const maskSpec = geo?.dynamic?.narratorMask || S.narratorMask || {};
+    const concealedContainerSet = new Set(Array.isArray(maskSpec.concealedContainers) ? maskSpec.concealedContainers.map(String) : []);
+    const concealedEntitySet = new Set(Array.isArray(maskSpec.concealedEntities) ? maskSpec.concealedEntities.map(String) : []);
+    const concealedTransferSet = new Set(Array.isArray(maskSpec.concealedTransfers) ? maskSpec.concealedTransfers.map(String) : []);
 
     const chrome = drawPlateChrome(scene, c, {
       kicker: geo?.kicker || S.kicker || "MYTHOGRAPH · EPISTEMIC ARCHITECTURE",
@@ -508,44 +524,49 @@
 
     // Optional architectural sub-zones inside left Euler field (spec.zones)
     const zones = Array.isArray(S.zones) ? S.zones : [];
+    const zoneBoxes = [];
     zones.forEach((z) => {
       const zx = resolveCoordX(z.x ?? 0, plot);
       const zy = resolveCoordY(z.y ?? 0, plot);
       const zw = resolveSizeX(z.w ?? 0.5, plot);
       const zh = resolveSizeY(z.h ?? 0.5, plot);
+      zoneBoxes.push({ id: String(z.id || ""), label: z.label || z.id || "", x: zx, y: zy, w: zw, h: zh });
       const zTint = z.tint || T.trim;
       const zStroke = T.ink ? "#555555" : T.stroke(zTint);
       const zFill = T.ink ? "#fafafa" : T.dark ? T.mix(T.panel, zTint, 0.09) : T.mix(T.panel, zTint, 0.055);
-      scene.rect(zx, zy, zw, zh, {
-        rx: 5,
-        fill: zFill,
-        fillOp: T.ink ? 0.65 : 0.85,
-        stroke: zStroke,
-        sw: 0.85,
-        strokeOp: T.ink ? 0.55 : 0.45,
-        dash: z.dashed ? [4, 3] : null,
-        layer: "bands",
+      const zAlpha = isDynamic && dynLens && zones.some((zz) => zz.id === dynLens) ? (z.id === dynLens ? 1 : 0.24) : 1;
+      scene.withAlpha(zAlpha, () => {
+        scene.rect(zx, zy, zw, zh, {
+          rx: 5,
+          fill: zFill,
+          fillOp: T.ink ? 0.65 : 0.85,
+          stroke: zStroke,
+          sw: isDynamic && dynLens === z.id ? 1.55 : 0.85,
+          strokeOp: T.ink ? 0.55 : 0.45,
+          dash: z.dashed ? [4, 3] : null,
+          layer: "bands",
+        });
+        if (z.label) {
+          const lblFit = fitText(String(z.label).toUpperCase(), zw - 20, 8.6, 7.6, { ls: 1.1 });
+          scene.text(lblFit.text, zx + 9, zy + 13.5, {
+            size: lblFit.size,
+            ls: 1.1,
+            fill: T.ink ? "#222222" : T.text(zTint),
+            anchor: "start",
+            layer: "titles",
+          });
+        }
+        if (z.sublabel) {
+          const subFit = fitText(String(z.sublabel), zw * 0.48, 8.4, 7.5, { italic: true });
+          scene.text(subFit.text, zx + zw - 9, zy + 13.5, {
+            size: subFit.size,
+            italic: true,
+            fill: T.muted,
+            anchor: "end",
+            layer: "titles",
+          });
+        }
       });
-      if (z.label) {
-        const lblFit = fitText(String(z.label).toUpperCase(), zw - 20, 8.6, 7.6, { ls: 1.1 });
-        scene.text(lblFit.text, zx + 9, zy + 13.5, {
-          size: lblFit.size,
-          ls: 1.1,
-          fill: T.ink ? "#222222" : T.text(zTint),
-          anchor: "start",
-          layer: "titles",
-        });
-      }
-      if (z.sublabel) {
-        const subFit = fitText(String(z.sublabel), zw * 0.48, 8.4, 7.5, { italic: true });
-        scene.text(subFit.text, zx + zw - 9, zy + 13.5, {
-          size: subFit.size,
-          italic: true,
-          fill: T.muted,
-          anchor: "end",
-          layer: "titles",
-        });
-      }
     });
 
     // Ink monochrome hatch patterns for overlapping / nested Euler hulls
@@ -558,6 +579,18 @@
         scene.pattern("ep_ink_c3", { kind: "cross", spacing: 10, color: "#1a1a1a", op: 0.08, width: 0.65 }),
       ];
     }
+
+    // Cross-hatch veil pattern ONLY created in narrator-mask mode (preserves default <defs> byte-for-byte!)
+    const veilHatch =
+      epiMode === "narrator-mask"
+        ? scene.pattern("ep_veil_hatch", {
+            kind: "cross",
+            spacing: 7.5,
+            color: T.ink ? "#1a1a1a" : T.dark ? "#9bb0c2" : "#5c4835",
+            op: T.ink ? 0.3 : T.dark ? 0.34 : 0.28,
+            width: 0.85,
+          })
+        : null;
 
     // Resolve and sort containers by depth ascending (outer first so inner draws & hits on top!)
     const rawContainers = Array.isArray(S.containers) ? S.containers : [];
@@ -592,7 +625,200 @@
       })
       .sort((a, b) => a.depth - b.depth || a._idx - b._idx);
 
+    // Pre-resolve entities so dynamic focus / stage / lens visibility is consistent across containers, transfers, entities & ledger!
+    const rawEntities = Array.isArray(S.entities) ? S.entities : [];
+    const entities = rawEntities.map((ent, idx) => {
+      const ex = resolveCoordX(ent.x ?? 0.5, plot);
+      const ey = resolveCoordY(ent.y ?? 0.5, plot);
+      const szKey = String(ent.size || "md").toLowerCase();
+      const rad = szKey === "lg" ? 10.2 : szKey === "sm" ? 7.2 : 8.6;
+      const tierInfo = resolveTierInfo(ent.tier);
+      const meta = ent.ref !== undefined && ent.ref !== null ? refMeta.get(String(ent.ref)) : null;
+      const certainty = meta ? meta.certainty : normCertainty(ent.certainty || tierInfo.certainty);
+      const color = ent.color || (meta ? meta.tint : tierInfo.tint);
+      return {
+        ...ent,
+        _idx: idx,
+        id: String(ent.id || "e" + idx),
+        x: ex,
+        y: ey,
+        r: rad,
+        certainty,
+        color,
+        tierInfo,
+      };
+    });
+
+    // Dynamic classification helpers (completely inactive when !isDynamic!)
+    const containerCertainty = (ct) => {
+      if (ct.ref !== undefined && ct.ref !== null && refMeta.has(String(ct.ref))) {
+        return refMeta.get(String(ct.ref)).certainty;
+      }
+      if (ct.strokeStyle === "dotted") return "unreliable";
+      if (ct.strokeStyle === "dashed") return "implied";
+      return "stated";
+    };
+    const isContainerConcealed = (ct) =>
+      epiMode === "narrator-mask" &&
+      (ct.strokeStyle === "dotted" || ct.depth >= 2 || concealedContainerSet.has(ct.id));
+    const isEntityConcealed = (ent) =>
+      epiMode === "narrator-mask" &&
+      (ent.certainty === "unreliable" || String(ent.tier || "").toUpperCase() === "III" || concealedEntitySet.has(ent.id));
+    const isTransferConcealed = (tr, style) =>
+      epiMode === "narrator-mask" &&
+      (tr.kind === "erasure" || tr.kind === "blindspot" || style === "dotted" || concealedTransferSet.has(String(tr.kind || "")));
+
+    // Focus set (entity, container, or numbered claim) with symmetric relatedIds resolution
+    const focusSet = new Set();
+    let focusLabel = "";
+    if (isDynamic && dynFocusId) {
+      focusSet.add(dynFocusId);
+      const mRef = /^claim-(\d+)$/i.exec(dynFocusId);
+      const targetRef = mRef ? mRef[1] : null;
+      for (const tr of tierByIdx) {
+        for (const it of tr.items) {
+          const cid = String(it.id || (it.ref != null ? `claim-${it.ref}` : ""));
+          if (cid === dynFocusId || (targetRef && String(it.ref) === targetRef)) {
+            focusSet.add(cid);
+            if (it.ref != null) focusSet.add(`claim-${it.ref}`);
+            focusLabel = it.ref != null ? `#${it.ref} · ${it.title || it.claim}` : it.title || it.claim || cid;
+            for (const rid of it.relatedIds || []) focusSet.add(String(rid));
+          }
+        }
+      }
+      for (const ct of containers) {
+        if (ct.id === dynFocusId || (targetRef && String(ct.ref) === targetRef)) {
+          focusSet.add(ct.id);
+          if (!focusLabel) focusLabel = ct.label || ct.id;
+          for (const rid of ct.relatedIds || []) focusSet.add(String(rid));
+        }
+      }
+      for (const ent of entities) {
+        if (ent.id === dynFocusId || (targetRef && String(ent.ref) === targetRef)) {
+          focusSet.add(ent.id);
+          if (!focusLabel) focusLabel = ent.label || ent.id;
+          for (const rid of ent.relatedIds || []) focusSet.add(String(rid));
+          if (ent.ref != null) {
+            focusSet.add(`claim-${ent.ref}`);
+            const rm = refMeta.get(String(ent.ref));
+            if (rm?.itemId) focusSet.add(String(rm.itemId));
+          }
+        }
+      }
+    }
+
+    // Stage accretion active set (when spec.stages present, or graceful ref-accretion fallback)
+    const stageIdSet = new Set();
+    let stageAccretionActive = false;
+    if (activeStageIdx !== null) {
+      stageAccretionActive = true;
+      for (let si = 0; si <= activeStageIdx; si++) {
+        const stg = stagesSpec[si];
+        for (const id of stg?.ids || stg?.revealIds || []) stageIdSet.add(String(id));
+      }
+    }
+    const itemInStage = (obj) => {
+      if (activeStageIdx !== null) {
+        if (Number.isFinite(obj.stage)) return obj.stage <= activeStageIdx;
+        if (Number.isFinite(obj.stageIdx)) return obj.stageIdx <= activeStageIdx;
+        if (stageIdSet.size && obj.id) return stageIdSet.has(String(obj.id));
+        return true;
+      }
+      if (dynStep !== null && !stagesSpec.length && obj.ref !== undefined && obj.ref !== null) {
+        return Number(obj.ref) <= dynStep + 1;
+      }
+      return true;
+    };
+
+    // Zone / Container spatial lens check
+    const activeZoneBox = dynLens ? zoneBoxes.find((zb) => zb.id === dynLens) : null;
+    const activeLensContainer = !activeZoneBox && dynLens ? containers.find((ct) => ct.id === dynLens) : null;
+    const inSpatialLens = (x, y, id) => {
+      if (!dynLens) return true;
+      if (activeZoneBox) {
+        return (
+          x >= activeZoneBox.x - 10 &&
+          x <= activeZoneBox.x + activeZoneBox.w + 10 &&
+          y >= activeZoneBox.y - 10 &&
+          y <= activeZoneBox.y + activeZoneBox.h + 10
+        );
+      }
+      if (activeLensContainer) {
+        if (id === activeLensContainer.id) return true;
+        const dx = (x - activeLensContainer.cx) / Math.max(1, activeLensContainer.rx * 1.05);
+        const dy = (y - activeLensContainer.cy) / Math.max(1, activeLensContainer.ry * 1.05);
+        return dx * dx + dy * dy <= 1.05;
+      }
+      return true;
+    };
+
+    const containerAlpha = (ct) => {
+      if (!isDynamic) return 1;
+      let a = 1;
+      if (!itemInStage(ct)) a = Math.min(a, 0.12);
+      if (dynLens && !inSpatialLens(ct.cx, ct.cy, ct.id)) a = Math.min(a, 0.16);
+      if (focusSet.size) {
+        const hit = focusSet.has(ct.id) || (ct.ref != null && focusSet.has(`claim-${ct.ref}`));
+        a = Math.min(a, hit ? 1 : 0.22);
+      }
+      const cert = containerCertainty(ct);
+      if (epiMode === "narrator-mask") {
+        if (isContainerConcealed(ct)) a = Math.min(a, 0.24);
+      } else if (epiMode === "tier-1") {
+        if (cert !== "stated") a = Math.min(a, 0.15);
+      } else if (epiMode === "gaps-2-3") {
+        if (cert === "stated") a = Math.min(a, 0.24);
+      }
+      return a;
+    };
+
+    const entityAlpha = (ent) => {
+      if (!isDynamic) return 1;
+      let a = 1;
+      if (!itemInStage(ent)) a = Math.min(a, 0.12);
+      if (dynLens && !inSpatialLens(ent.x, ent.y, ent.id)) a = Math.min(a, 0.16);
+      if (focusSet.size) {
+        const hit = focusSet.has(ent.id) || (ent.ref != null && focusSet.has(`claim-${ent.ref}`));
+        a = Math.min(a, hit ? 1 : 0.16);
+      }
+      if (epiMode === "narrator-mask") {
+        if (isEntityConcealed(ent)) a = Math.min(a, 0.14);
+      } else if (epiMode === "tier-1") {
+        if (ent.certainty !== "stated") a = Math.min(a, 0.14);
+      } else if (epiMode === "gaps-2-3") {
+        if (ent.certainty === "stated") a = Math.min(a, 0.2);
+      }
+      return a;
+    };
+
+    const transferAlpha = (tr, style, aPt, bPt) => {
+      if (!isDynamic) return 1;
+      let a = 1;
+      if (!itemInStage(tr)) a = Math.min(a, 0.12);
+      if (dynLens && !inSpatialLens((aPt.x + bPt.x) * 0.5, (aPt.y + bPt.y) * 0.5, "")) a = Math.min(a, 0.14);
+      if (focusSet.size) {
+        const touches = focusSet.has(String(tr.from)) || focusSet.has(String(tr.to));
+        a = Math.min(a, touches ? 1 : 0.14);
+      }
+      const isGapTransfer =
+        style === "dashed" ||
+        style === "dotted" ||
+        tr.kind === "erasure" ||
+        tr.kind === "blindspot" ||
+        tr.kind === "riding" ||
+        tr.kind === "imprint";
+      if (epiMode === "narrator-mask") {
+        if (isTransferConcealed(tr, style)) a = Math.min(a, 0.12);
+      } else if (epiMode === "tier-1") {
+        if (isGapTransfer) a = Math.min(a, 0.14);
+      } else if (epiMode === "gaps-2-3") {
+        if (!isGapTransfer) a = Math.min(a, 0.16);
+      }
+      return a;
+    };
+
     const anchorMap = new Map();
+    const veiledContainers = [];
 
     function drawContainerShape(ct, dx, dy, st) {
       const rx = Math.max(4, ct.rx + dx);
@@ -617,6 +843,9 @@
       const isDouble = ct.strokeStyle === "double";
       const dash = strokeDashFor(ct.strokeStyle);
       const sw = isDouble ? 1.85 : ct.depth === 0 ? 1.75 : ct.depth === 1 ? 1.45 : 1.3;
+      const cAlpha = containerAlpha(ct);
+      const concealed = isContainerConcealed(ct);
+      if (concealed) veiledContainers.push(ct);
 
       // Translucent theme-adapted wash fill
       let fillPaint;
@@ -645,50 +874,63 @@
         fillOp = ct.fillOpacity ?? (T.dark ? 0.46 + ct.depth * 0.08 : 0.60 + ct.depth * 0.07);
       }
 
-      drawContainerShape(ct, 0, 0, {
-        fill: fillPaint,
-        fillOp,
-        stroke,
-        sw,
-        dash,
-        layer: "bands",
+      scene.withAlpha(cAlpha, () => {
+        drawContainerShape(ct, 0, 0, {
+          fill: fillPaint,
+          fillOp,
+          stroke,
+          sw,
+          dash,
+          layer: "bands",
+        });
+
+        // Subtle monochrome hatch texture inside Ink hulls to distinguish overlapping Venn intersections
+        if (T.ink && inkPatterns) {
+          const pat = inkPatterns[(idx + ct.depth) % inkPatterns.length];
+          drawContainerShape(ct, -1.5, -1.5, {
+            fill: pat,
+            fillOp: 1,
+            stroke: "none",
+            layer: "bands",
+          });
+        }
+
+        // Double engraved inner rim for primary/double hulls
+        if (isDouble || (ct.depth === 0 && ct.strokeStyle === "solid")) {
+          drawContainerShape(ct, -4.2, -4.2, {
+            fill: "none",
+            stroke,
+            sw: 0.7,
+            strokeOp: T.dark ? 0.52 : 0.58,
+            layer: "bands",
+          });
+        }
+
+        // Optional concentric engraved ripple halos (e.g., hive/legion nested minds)
+        const halos = Math.min(3, Math.max(0, Math.round(num(ct.halos, 0))));
+        for (let h = 1; h <= halos; h++) {
+          const frac = 1 - h * 0.14;
+          const hdx = -ct.rx * (1 - frac);
+          const hdy = -ct.ry * (1 - frac);
+          drawContainerShape(ct, hdx, hdy, {
+            fill: "none",
+            stroke,
+            sw: 0.65,
+            dash: h % 2 === 1 ? [2.5, 2.5] : null,
+            strokeOp: 0.42,
+            layer: "bands",
+          });
+        }
       });
 
-      // Subtle monochrome hatch texture inside Ink hulls to distinguish overlapping Venn intersections
-      if (T.ink && inkPatterns) {
-        const pat = inkPatterns[(idx + ct.depth) % inkPatterns.length];
-        drawContainerShape(ct, -1.5, -1.5, {
-          fill: pat,
-          fillOp: 1,
-          stroke: "none",
-          layer: "bands",
-        });
-      }
-
-      // Double engraved inner rim for primary/double hulls
-      if (isDouble || (ct.depth === 0 && ct.strokeStyle === "solid")) {
-        drawContainerShape(ct, -4.2, -4.2, {
+      // Diagnostic highlight ring on Gap hulls in "gaps-2-3" mode
+      if (epiMode === "gaps-2-3" && containerCertainty(ct) !== "stated" && cAlpha >= 0.99) {
+        drawContainerShape(ct, 2.2, 2.2, {
           fill: "none",
-          stroke,
-          sw: 0.7,
-          strokeOp: T.dark ? 0.52 : 0.58,
-          layer: "bands",
-        });
-      }
-
-      // Optional concentric engraved ripple halos (e.g., hive/legion nested minds)
-      const halos = Math.min(3, Math.max(0, Math.round(num(ct.halos, 0))));
-      for (let h = 1; h <= halos; h++) {
-        const frac = 1 - h * 0.14;
-        const hdx = -ct.rx * (1 - frac);
-        const hdy = -ct.ry * (1 - frac);
-        drawContainerShape(ct, hdx, hdy, {
-          fill: "none",
-          stroke,
-          sw: 0.65,
-          dash: h % 2 === 1 ? [2.5, 2.5] : null,
-          strokeOp: 0.42,
-          layer: "bands",
+          stroke: T.ink ? T.pen : T.accent,
+          sw: 1.65,
+          dash: [4, 2.5],
+          layer: "hud",
         });
       }
 
@@ -714,34 +956,14 @@
         note: ct.note || "",
         color: stroke,
         relatedIds: Array.isArray(ct.relatedIds) ? ct.relatedIds : [],
+        meta: { kind: "container", action: "isolate", entityId: ct.id },
       });
     });
 
-    // Resolve entities first so transfers can attach accurately to entity coordinates
-    const rawEntities = Array.isArray(S.entities) ? S.entities : [];
-    const entities = rawEntities.map((ent, idx) => {
-      const ex = resolveCoordX(ent.x ?? 0.5, plot);
-      const ey = resolveCoordY(ent.y ?? 0.5, plot);
-      const szKey = String(ent.size || "md").toLowerCase();
-      const rad = szKey === "lg" ? 10.2 : szKey === "sm" ? 7.2 : 8.6;
-      const tierInfo = resolveTierInfo(ent.tier);
-      const meta = ent.ref !== undefined && ent.ref !== null ? refMeta.get(String(ent.ref)) : null;
-      const certainty = meta ? meta.certainty : normCertainty(ent.certainty || tierInfo.certainty);
-      const color = ent.color || (meta ? meta.tint : tierInfo.tint);
-      const item = {
-        ...ent,
-        _idx: idx,
-        id: String(ent.id || "e" + idx),
-        x: ex,
-        y: ey,
-        r: rad,
-        certainty,
-        color,
-        tierInfo,
-      };
-      anchorMap.set(item.id, { x: ex, y: ey, rx: rad + 3, ry: rad + 3, isContainer: false });
-      return item;
-    });
+    // Register entity anchor coordinates for transfer routing
+    for (const item of entities) {
+      anchorMap.set(item.id, { x: item.x, y: item.y, rx: item.r + 3, ry: item.r + 3, isContainer: false });
+    }
 
     // ------------------------------------------------------------------
     // 4. COGNITIVE / EPISTEMIC TRANSFER VECTORS (spec.transfers)
@@ -810,78 +1032,82 @@
       const style = String(tr.strokeStyle || (tr.kind === "erasure" || tr.kind === "blindspot" ? "dotted" : tr.kind === "riding" || tr.kind === "imprint" ? "dashed" : "solid")).toLowerCase();
       const dash = strokeDashFor(style);
       const pathD = `M${r2(p0[0])} ${r2(p0[1])} Q${r2(cp[0])} ${r2(cp[1])} ${r2(p1[0])} ${r2(p1[1])}`;
+      const trAlpha = transferAlpha(tr, style, a, b);
+      const boostGap = epiMode === "gaps-2-3" && trAlpha >= 0.99;
 
-      // Soft paper halo under vector so crossing container rims remains legible
-      scene.path(pathD, {
-        fill: "none",
-        stroke: T.panel,
-        sw: 4.0,
-        strokeOp: 0.72,
-        cap: "round",
-        layer: "links",
-      });
-
-      if (style === "double" || tr.kind === "merge") {
-        // Offset twin rail effect using thicker colored + crisp thin inner panel cutout
-        scene.path(pathD, { fill: "none", stroke, sw: 3.4, cap: "round", layer: "links" });
-        scene.path(pathD, { fill: "none", stroke: T.panel, sw: 1.25, cap: "round", layer: "links" });
-      } else {
+      scene.withAlpha(trAlpha, () => {
+        // Soft paper halo under vector so crossing container rims remains legible
         scene.path(pathD, {
           fill: "none",
-          stroke,
-          sw: 1.55,
-          dash,
+          stroke: T.panel,
+          sw: boostGap ? 4.6 : 4.0,
+          strokeOp: 0.72,
           cap: "round",
           layer: "links",
         });
-      }
 
-      // Pure vector arrowheads
-      const endAng = quadTangentAngle(p0, cp, p1, 1);
-      scene.arrow(p1[0], p1[1], endAng, { len: 7.5, halfW: 3.3, fill: stroke, layer: "links" });
-      if (tr.bidirectional) {
-        const startAng = quadTangentAngle(p0, cp, p1, 0) + Math.PI;
-        scene.arrow(p0[0], p0[1], startAng, { len: 7.2, halfW: 3.1, fill: stroke, layer: "links" });
-      }
+        if (style === "double" || tr.kind === "merge") {
+          // Offset twin rail effect using thicker colored + crisp thin inner panel cutout
+          scene.path(pathD, { fill: "none", stroke, sw: 3.4, cap: "round", layer: "links" });
+          scene.path(pathD, { fill: "none", stroke: T.panel, sw: 1.25, cap: "round", layer: "links" });
+        } else {
+          scene.path(pathD, {
+            fill: "none",
+            stroke,
+            sw: boostGap ? 2.15 : 1.55,
+            dash,
+            cap: "round",
+            layer: "links",
+          });
+        }
 
-      // Optional pure-vector semantic midpoint glyph for erasure / blindspot
-      const midPt = quadPoint(p0, cp, p1, 0.5);
-      if (tr.kind === "erasure") {
-        const s = 3.2;
-        scene.circle(midPt[0], midPt[1], 5.2, { fill: T.panel, stroke, sw: 0.85, layer: "links" });
-        scene.line(midPt[0] - s, midPt[1] - s, midPt[0] + s, midPt[1] + s, { stroke, sw: 1.2, layer: "links" });
-        scene.line(midPt[0] + s, midPt[1] - s, midPt[0] - s, midPt[1] + s, { stroke, sw: 1.2, layer: "links" });
-      } else if (tr.kind === "blindspot") {
-        scene.circle(midPt[0], midPt[1], 4.2, { fill: T.panel, stroke, sw: 1.25, dash: [2, 1.5], layer: "links" });
-      }
+        // Pure vector arrowheads
+        const endAng = quadTangentAngle(p0, cp, p1, 1);
+        scene.arrow(p1[0], p1[1], endAng, { len: 7.5, halfW: 3.3, fill: stroke, layer: "links" });
+        if (tr.bidirectional) {
+          const startAng = quadTangentAngle(p0, cp, p1, 0) + Math.PI;
+          scene.arrow(p0[0], p0[1], startAng, { len: 7.2, halfW: 3.1, fill: stroke, layer: "links" });
+        }
 
-      // Haloed vector label along curve
-      if (tr.label) {
-        const lt = clamp(tr.labelT ?? 0.5, 0.15, 0.85);
-        const lp = quadPoint(p0, cp, p1, lt);
-        const off = Array.isArray(tr.labelOffset) ? tr.labelOffset : [0, -8];
-        const lx = clamp(lp[0] + num(off[0], 0), plot.x + 36, plot.x + plot.w - 36);
-        const ly = clamp(lp[1] + num(off[1], 0), plot.y + 12, plot.y + plot.h - 8);
-        const fit = fitText(tr.label, 142, 8.6, 7.6, { italic: true });
-        const pw = estWidth(fit.text, fit.size, { italic: true }) + 9;
-        const ph = fit.size + 4.5;
-        scene.rect(lx - pw * 0.5, ly - ph * 0.5, pw, ph, {
-          rx: ph * 0.45,
-          fill: T.panel,
-          fillOp: 0.9,
-          stroke: T.ink ? "#444444" : stroke,
-          sw: 0.6,
-          strokeOp: 0.6,
-          layer: "annotations",
-        });
-        scene.text(fit.text, lx, ly + fit.size * 0.32, {
-          size: fit.size,
-          italic: true,
-          fill: T.ink ? "#181818" : T.text(colHex),
-          anchor: "middle",
-          layer: "annotations",
-        });
-      }
+        // Optional pure-vector semantic midpoint glyph for erasure / blindspot
+        const midPt = quadPoint(p0, cp, p1, 0.5);
+        if (tr.kind === "erasure") {
+          const s = 3.2;
+          scene.circle(midPt[0], midPt[1], 5.2, { fill: T.panel, stroke, sw: 0.85, layer: "links" });
+          scene.line(midPt[0] - s, midPt[1] - s, midPt[0] + s, midPt[1] + s, { stroke, sw: 1.2, layer: "links" });
+          scene.line(midPt[0] + s, midPt[1] - s, midPt[0] - s, midPt[1] + s, { stroke, sw: 1.2, layer: "links" });
+        } else if (tr.kind === "blindspot") {
+          scene.circle(midPt[0], midPt[1], 4.2, { fill: T.panel, stroke, sw: 1.25, dash: [2, 1.5], layer: "links" });
+        }
+
+        // Haloed vector label along curve
+        if (tr.label) {
+          const lt = clamp(tr.labelT ?? 0.5, 0.15, 0.85);
+          const lp = quadPoint(p0, cp, p1, lt);
+          const off = Array.isArray(tr.labelOffset) ? tr.labelOffset : [0, -8];
+          const lx = clamp(lp[0] + num(off[0], 0), plot.x + 36, plot.x + plot.w - 36);
+          const ly = clamp(lp[1] + num(off[1], 0), plot.y + 12, plot.y + plot.h - 8);
+          const fit = fitText(tr.label, 142, 8.6, 7.6, { italic: true });
+          const pw = estWidth(fit.text, fit.size, { italic: true }) + 9;
+          const ph = fit.size + 4.5;
+          scene.rect(lx - pw * 0.5, ly - ph * 0.5, pw, ph, {
+            rx: ph * 0.45,
+            fill: T.panel,
+            fillOp: 0.9,
+            stroke: T.ink ? "#444444" : stroke,
+            sw: 0.6,
+            strokeOp: 0.6,
+            layer: "annotations",
+          });
+          scene.text(fit.text, lx, ly + fit.size * 0.32, {
+            size: fit.size,
+            italic: true,
+            fill: T.ink ? "#181818" : T.text(colHex),
+            anchor: "middle",
+            layer: "annotations",
+          });
+        }
+      });
     });
 
     // ------------------------------------------------------------------
@@ -889,170 +1115,185 @@
     // ------------------------------------------------------------------
     containers.forEach((ct) => {
       if (!ct.label) return;
-      const pos = String(ct.labelPos || "top").toLowerCase();
-      const off = Array.isArray(ct.labelOffset) ? ct.labelOffset : [0, 0];
-      let lx = ct.cx + num(off[0], 0);
-      let ly = ct.cy + num(off[1], 0);
-      let anchor = "middle";
-      const hasRef = ct.ref !== undefined && ct.ref !== null;
-      const maxW = Math.max(76, ct.rx * 1.66 - (hasRef ? 26 : 0));
+      const cAlpha = containerAlpha(ct);
+      scene.withAlpha(cAlpha, () => {
+        const pos = String(ct.labelPos || "top").toLowerCase();
+        const off = Array.isArray(ct.labelOffset) ? ct.labelOffset : [0, 0];
+        let lx = ct.cx + num(off[0], 0);
+        let ly = ct.cy + num(off[1], 0);
+        let anchor = "middle";
+        const hasRef = ct.ref !== undefined && ct.ref !== null;
+        const maxW = Math.max(76, ct.rx * 1.66 - (hasRef ? 26 : 0));
 
-      if (pos === "top") {
-        ly = ct.cy - ct.ry + (ct.depth === 0 ? 19 : 16.5) + num(off[1], 0);
-      } else if (pos === "above") {
-        ly = ct.cy - ct.ry - 9 + num(off[1], 0);
-      } else if (pos === "bottom") {
-        ly = ct.cy + ct.ry - (ct.sublabel ? 28 : 15) + num(off[1], 0);
-      } else if (pos === "below") {
-        ly = ct.cy + ct.ry + 14 + num(off[1], 0);
-      } else if (pos === "top-left") {
-        lx = ct.cx - ct.rx * 0.46 + num(off[0], 0);
-        ly = ct.cy - ct.ry + 24 + num(off[1], 0);
-        anchor = "start";
-      } else if (pos === "top-right") {
-        lx = ct.cx + ct.rx * 0.46 + num(off[0], 0);
-        ly = ct.cy - ct.ry + 24 + num(off[1], 0);
-        anchor = "end";
-      } else if (pos === "bottom-left") {
-        lx = ct.cx - ct.rx * 0.46 + num(off[0], 0);
-        ly = ct.cy + ct.ry - 28 + num(off[1], 0);
-        anchor = "start";
-      } else if (pos === "bottom-right") {
-        lx = ct.cx + ct.rx * 0.46 + num(off[0], 0);
-        ly = ct.cy + ct.ry - 28 + num(off[1], 0);
-        anchor = "end";
-      } else {
-        // "inner"
-        ly = ct.cy - (ct.sublabel ? 3 : -3) + num(off[1], 0);
-      }
+        if (pos === "top") {
+          ly = ct.cy - ct.ry + (ct.depth === 0 ? 19 : 16.5) + num(off[1], 0);
+        } else if (pos === "above") {
+          ly = ct.cy - ct.ry - 9 + num(off[1], 0);
+        } else if (pos === "bottom") {
+          ly = ct.cy + ct.ry - (ct.sublabel ? 28 : 15) + num(off[1], 0);
+        } else if (pos === "below") {
+          ly = ct.cy + ct.ry + 14 + num(off[1], 0);
+        } else if (pos === "top-left") {
+          lx = ct.cx - ct.rx * 0.46 + num(off[0], 0);
+          ly = ct.cy - ct.ry + 24 + num(off[1], 0);
+          anchor = "start";
+        } else if (pos === "top-right") {
+          lx = ct.cx + ct.rx * 0.46 + num(off[0], 0);
+          ly = ct.cy - ct.ry + 24 + num(off[1], 0);
+          anchor = "end";
+        } else if (pos === "bottom-left") {
+          lx = ct.cx - ct.rx * 0.46 + num(off[0], 0);
+          ly = ct.cy + ct.ry - 28 + num(off[1], 0);
+          anchor = "start";
+        } else if (pos === "bottom-right") {
+          lx = ct.cx + ct.rx * 0.46 + num(off[0], 0);
+          ly = ct.cy + ct.ry - 28 + num(off[1], 0);
+          anchor = "end";
+        } else {
+          // "inner"
+          ly = ct.cy - (ct.sublabel ? 3 : -3) + num(off[1], 0);
+        }
 
-      const titleSize = ct.depth === 0 ? 11.2 : ct.depth === 1 ? 10.0 : 9.2;
-      const titleCol = T.ink ? "#121212" : T.text(ct.tint);
-      const upperLabel = String(ct.label).toUpperCase();
-      const fitT = fitText(upperLabel, maxW, titleSize, 8.2, { ls: 0.85 });
-      // Shift centered title slightly left when paired with a right-hand ref medallion so pair stays optically centered
-      const drawX = hasRef && anchor === "middle" ? lx - 9 : lx;
-      scene.text(fitT.text, drawX, ly, {
-        size: fitT.size,
-        weight: 700,
-        ls: 0.85,
-        fill: titleCol,
-        anchor,
-        halo: T.panel,
-        haloW: 3.4,
-        layer: "labels",
-      });
-      if (ct.sublabel) {
-        const fitS = fitText(String(ct.sublabel), maxW * 1.06, 8.7, 8.0, { italic: true });
-        scene.text(fitS.text, lx, ly + 12.2, {
-          size: fitS.size,
-          italic: true,
-          fill: T.muted,
+        const titleSize = ct.depth === 0 ? 11.2 : ct.depth === 1 ? 10.0 : 9.2;
+        const titleCol = T.ink ? "#121212" : T.text(ct.tint);
+        const upperLabel = String(ct.label).toUpperCase();
+        const fitT = fitText(upperLabel, maxW, titleSize, 8.2, { ls: 0.85 });
+        // Shift centered title slightly left when paired with a right-hand ref medallion so pair stays optically centered
+        const drawX = hasRef && anchor === "middle" ? lx - 9 : lx;
+        scene.text(fitT.text, drawX, ly, {
+          size: fitT.size,
+          weight: 700,
+          ls: 0.85,
+          fill: titleCol,
           anchor,
           halo: T.panel,
-          haloW: 3.0,
+          haloW: 3.4,
           layer: "labels",
         });
-      }
-      if (hasRef) {
-        const meta = refMeta.get(String(ct.ref));
-        // Cormorant uppercase tracks ~14% wider than generic mixed-case metrics; pad generously so medallion never clips text!
-        const tw = estWidth(fitT.text, fitT.size, { ls: 0.85 }) * 1.16;
-        const badgeR = 7.4;
-        const badgeX =
-          anchor === "start"
-            ? drawX + tw + badgeR + 6
-            : anchor === "end"
-              ? drawX - tw - badgeR - 6
-              : drawX + tw * 0.5 + badgeR + 6;
-        drawRefMedallion(
-          scene,
-          ct.ref,
-          badgeX,
-          ly - 3.4,
-          badgeR,
-          meta ? meta.certainty : ct.strokeStyle,
-          meta ? meta.tint : ct.tint,
-          T,
-          "nodes",
-        );
-      }
+        if (ct.sublabel) {
+          const fitS = fitText(String(ct.sublabel), maxW * 1.06, 8.7, 8.0, { italic: true });
+          scene.text(fitS.text, lx, ly + 12.2, {
+            size: fitS.size,
+            italic: true,
+            fill: T.muted,
+            anchor,
+            halo: T.panel,
+            haloW: 3.0,
+            layer: "labels",
+          });
+        }
+        if (hasRef) {
+          const meta = refMeta.get(String(ct.ref));
+          // Cormorant uppercase tracks ~14% wider than generic mixed-case metrics; pad generously so medallion never clips text!
+          const tw = estWidth(fitT.text, fitT.size, { ls: 0.85 }) * 1.16;
+          const badgeR = 7.4;
+          const badgeX =
+            anchor === "start"
+              ? drawX + tw + badgeR + 6
+              : anchor === "end"
+                ? drawX - tw - badgeR - 6
+                : drawX + tw * 0.5 + badgeR + 6;
+          drawRefMedallion(
+            scene,
+            ct.ref,
+            badgeX,
+            ly - 3.4,
+            badgeR,
+            meta ? meta.certainty : ct.strokeStyle,
+            meta ? meta.tint : ct.tint,
+            T,
+            "nodes",
+          );
+        }
+      });
     });
 
     // ------------------------------------------------------------------
     // 6. ENTITIES INSIDE / ACROSS CONTAINERS (spec.entities)
     // ------------------------------------------------------------------
     entities.forEach((ent) => {
-      drawEntitySeal(scene, ent.kind, ent.x, ent.y, ent.r, ent.color, T, "nodes");
+      const eAlpha = entityAlpha(ent);
+      scene.withAlpha(eAlpha, () => {
+        if (epiMode === "gaps-2-3" && ent.certainty !== "stated" && eAlpha >= 0.99) {
+          scene.circle(ent.x, ent.y, ent.r + 4.4, {
+            fill: "none",
+            stroke: T.ink ? T.pen : T.accent,
+            sw: 1.6,
+            dash: [3, 2],
+            layer: "hud",
+          });
+        }
+        drawEntitySeal(scene, ent.kind, ent.x, ent.y, ent.r, ent.color, T, "nodes");
 
-      // Optional cross-reference numeral medallion tucked crisply on upper-right shoulder
-      if (ent.ref !== undefined && ent.ref !== null) {
-        drawRefMedallion(
-          scene,
-          ent.ref,
-          ent.x + ent.r + 3.5,
-          ent.y - ent.r + 1.5,
-          7.2,
-          ent.certainty,
-          ent.color,
-          T,
-          "nodes",
-        );
-      } else if (ent.showTierPip) {
-        drawCertaintyGlyph(
-          scene,
-          ent.certainty,
-          ent.x + ent.r + 3.2,
-          ent.y - ent.r + 2.2,
-          3.4,
-          T.ink ? "#141414" : T.stroke(ent.color),
-          T.panel,
-          "nodes",
-        );
-      }
+        // Optional cross-reference numeral medallion tucked crisply on upper-right shoulder
+        if (ent.ref !== undefined && ent.ref !== null) {
+          drawRefMedallion(
+            scene,
+            ent.ref,
+            ent.x + ent.r + 3.5,
+            ent.y - ent.r + 1.5,
+            7.2,
+            ent.certainty,
+            ent.color,
+            T,
+            "nodes",
+          );
+        } else if (ent.showTierPip) {
+          drawCertaintyGlyph(
+            scene,
+            ent.certainty,
+            ent.x + ent.r + 3.2,
+            ent.y - ent.r + 2.2,
+            3.4,
+            T.ink ? "#141414" : T.stroke(ent.color),
+            T.panel,
+            "nodes",
+          );
+        }
 
-      // Label placement with crisp background halo
-      const align = String(ent.labelAlign || "below").toLowerCase();
-      const maxLW = num(ent.labelWidth, 126);
-      const lSize = ent.size === "lg" ? 10.4 : 9.6;
-      const fitL = fitText(ent.label || ent.id, maxLW, lSize, 8.2);
-      const fitSub = ent.sublabel ? fitText(ent.sublabel, maxLW + 12, 8.4, 7.5, { italic: true }) : null;
-      let tx = ent.x;
-      let ty = ent.y + ent.r + 12;
-      let anchor = "middle";
+        // Label placement with crisp background halo
+        const align = String(ent.labelAlign || "below").toLowerCase();
+        const maxLW = num(ent.labelWidth, 126);
+        const lSize = ent.size === "lg" ? 10.4 : 9.6;
+        const fitL = fitText(ent.label || ent.id, maxLW, lSize, 8.2);
+        const fitSub = ent.sublabel ? fitText(ent.sublabel, maxLW + 12, 8.4, 7.5, { italic: true }) : null;
+        let tx = ent.x;
+        let ty = ent.y + ent.r + 12;
+        let anchor = "middle";
 
-      if (align === "above") {
-        ty = ent.y - ent.r - (fitSub ? 15 : 6);
-      } else if (align === "right") {
-        tx = ent.x + ent.r + (ent.ref !== undefined ? 13 : 8);
-        ty = ent.y + (fitSub ? -1.5 : 3.2);
-        anchor = "start";
-      } else if (align === "left") {
-        tx = ent.x - ent.r - 8;
-        ty = ent.y + (fitSub ? -1.5 : 3.2);
-        anchor = "end";
-      }
+        if (align === "above") {
+          ty = ent.y - ent.r - (fitSub ? 15 : 6);
+        } else if (align === "right") {
+          tx = ent.x + ent.r + (ent.ref !== undefined ? 13 : 8);
+          ty = ent.y + (fitSub ? -1.5 : 3.2);
+          anchor = "start";
+        } else if (align === "left") {
+          tx = ent.x - ent.r - 8;
+          ty = ent.y + (fitSub ? -1.5 : 3.2);
+          anchor = "end";
+        }
 
-      scene.text(fitL.text, tx, ty, {
-        size: fitL.size,
-        weight: 700,
-        fill: T.pen,
-        anchor,
-        halo: T.panel,
-        haloW: 3.4,
-        layer: "labels",
-      });
-      if (fitSub) {
-        scene.text(fitSub.text, tx, ty + 10.8, {
-          size: fitSub.size,
-          italic: true,
-          fill: T.muted,
+        scene.text(fitL.text, tx, ty, {
+          size: fitL.size,
+          weight: 700,
+          fill: T.pen,
           anchor,
           halo: T.panel,
-          haloW: 3.0,
+          haloW: 3.4,
           layer: "labels",
         });
-      }
+        if (fitSub) {
+          scene.text(fitSub.text, tx, ty + 10.8, {
+            size: fitSub.size,
+            italic: true,
+            fill: T.muted,
+            anchor,
+            halo: T.panel,
+            haloW: 3.0,
+            layer: "labels",
+          });
+        }
+      });
 
       // Interactive hit on entity (registered AFTER containers so entities always win hover!)
       const badges = [kindLabel(ent.kind)];
@@ -1075,8 +1316,52 @@
         note: ent.note || "",
         color: T.ink ? "#141414" : T.stroke(ent.color),
         relatedIds: related,
+        meta: {
+          kind: "entity",
+          action: "isolate",
+          entityId: ent.ref !== undefined && ent.ref !== null ? `claim-${ent.ref}` : ent.id,
+        },
       });
     });
+
+    // Narrator-mask cross-hatch redaction veils drawn cleanly OVER concealed hulls
+    if (epiMode === "narrator-mask" && veilHatch) {
+      for (const ct of veiledContainers) {
+        drawContainerShape(ct, -0.5, -0.5, {
+          fill: T.panel,
+          fillOp: T.dark ? 0.55 : 0.62,
+          stroke: T.muted,
+          sw: 1.15,
+          dash: [3.5, 2.5],
+          layer: "hud",
+        });
+        drawContainerShape(ct, -1.5, -1.5, {
+          fill: veilHatch,
+          fillOp: 0.95,
+          stroke: "none",
+          layer: "hud",
+        });
+        const stampTxt = /memory|erased/i.test(ct.id) ? "MEMORY GAP" : "REDACTED BY NARRATOR";
+        const sw = Math.min(ct.rx * 1.75, Math.max(82, estWidth(stampTxt, 7.6, { ls: 0.6 }) + 16));
+        scene.rect(ct.cx - sw * 0.5, ct.cy - 8.5, sw, 17, {
+          rx: 2.5,
+          fill: T.panel,
+          fillOp: 0.95,
+          stroke: T.muted,
+          sw: 0.9,
+          dash: [3, 2],
+          layer: "hud",
+        });
+        const sf = fitText(stampTxt, sw - 8, 7.6, 6.6, { ls: 0.6 });
+        scene.text(sf.text, ct.cx, ct.cy + 2.8, {
+          size: sf.size,
+          ls: 0.6,
+          fill: T.muted,
+          anchor: "middle",
+          layer: "hud",
+        });
+      }
+    }
 
     // ------------------------------------------------------------------
     // 7. RIGHT COLUMN: THREE-TIER EPISTEMIC CONFIDENCE LEDGER
@@ -1133,6 +1418,28 @@
     // Conservative wrap width guards against Cormorant bold/uppercase widening so no line ever touches right border
     const wrapMaxW = Math.floor(textMaxW * 0.89);
 
+    // Filter visible ledger tiers dynamically in "tier-1" and "gaps-2-3" modes (default "all" keeps all tiers!)
+    let visibleTiers = tierByIdx;
+    let hiddenNotice = "";
+    if (epiMode === "tier-1") {
+      const f = tierByIdx.filter((tr) => tr.certainty === "stated");
+      if (f.length) {
+        const hiddenCnt = tierByIdx.filter((tr) => tr.certainty !== "stated").reduce((a, tr) => a + tr.items.length, 0);
+        visibleTiers = f;
+        hiddenNotice = `TIERS II–III HIDDEN · ${hiddenCnt} IMPLIED / UNRELIABLE CLAIM${hiddenCnt === 1 ? "" : "S"}`;
+      }
+    } else if (epiMode === "gaps-2-3") {
+      const f = tierByIdx.filter((tr) => tr.certainty !== "stated");
+      if (f.length) {
+        const hiddenCnt = tierByIdx.filter((tr) => tr.certainty === "stated").reduce((a, tr) => a + tr.items.length, 0);
+        visibleTiers = f;
+        hiddenNotice = `TIER I HIDDEN · ${hiddenCnt} CANONICAL STATED CLAIM${hiddenCnt === 1 ? "" : "S"}`;
+      }
+    }
+    const footerNoticeH = hiddenNotice ? 26 : 0;
+    const ledgerAvailH = ledgerBox.h - footerNoticeH;
+    const isNarratorMask = epiMode === "narrator-mask";
+
     // Measure & scale typography dynamically so EVERY ledger item fits cleanly without clipping!
     function measureLedger(scale) {
       const titleSz = r1(10.3 * scale);
@@ -1143,17 +1450,17 @@
       const padTop = r1(6 * scale);
       const padBot = r1(6 * scale);
 
-      let totalH = Math.max(0, tierByIdx.length - 1) * tierGap;
-      const measuredTiers = tierByIdx.map((tr) => {
+      let totalH = Math.max(0, visibleTiers.length - 1) * tierGap;
+      const measuredTiers = visibleTiers.map((tr) => {
         let itemsH = 0;
         const mItems = tr.items.map((it) => {
           const scopeStr = it.realm || it.scope || "";
           const scopeW = scopeStr ? estWidth(scopeStr.toUpperCase(), 8.2, { ls: 0.7 }) * 1.15 + 16 : 0;
           const tFit = fitText(it.title || it.claim || "Claim", textMaxW - scopeW, titleSz, 8.4);
           const bodyText = it.evidence || it.claim || "";
-          const evLines = bodyText ? wrapText(bodyText, wrapMaxW, bodySz, { maxLines: 2 }) : [];
+          const evLines = bodyText ? wrapText(bodyText, wrapMaxW, bodySz, { maxLines: visibleTiers.length === 1 ? 4 : 2 }) : [];
           const distText = it.distortion || it.subtext || it.mask || "";
-          const distLines = distText ? wrapText(distText, wrapMaxW - 11, noteSz, { italic: true, maxLines: 2 }) : [];
+          const distLines = distText ? wrapText(distText, wrapMaxW - 11, noteSz, { italic: true, maxLines: visibleTiers.length === 1 ? 3 : 2 }) : [];
           const contentH =
             titleSz +
             (evLines.length ? 3 + evLines.length * bodyLH : 0) +
@@ -1169,19 +1476,20 @@
       return { totalH, measuredTiers, titleSz, bodySz, noteSz, bodyLH, noteLH, padTop };
     }
 
-    let layout = measureLedger(1.0);
-    for (const sc of [0.95, 0.90, 0.86, 0.82]) {
-      if (layout.totalH <= ledgerBox.h) break;
+    let layout = measureLedger(visibleTiers.length < tierByIdx.length ? 1.12 : 1.0);
+    for (const sc of [1.0, 0.95, 0.90, 0.86, 0.82]) {
+      if (layout.totalH <= ledgerAvailH) break;
       layout = measureLedger(sc);
     }
 
     // Distribute any leftover vertical space evenly across ledger items for balanced archival rhythm
     const totalItemsCount = layout.measuredTiers.reduce((acc, mt) => acc + mt.mItems.length, 0);
+    const maxExtra = visibleTiers.length < tierByIdx.length ? 42 : 14;
     const extraPerItem =
-      totalItemsCount > 0 && layout.totalH < ledgerBox.h
-        ? Math.min(14, (ledgerBox.h - layout.totalH) / totalItemsCount)
+      totalItemsCount > 0 && layout.totalH < ledgerAvailH
+        ? Math.min(maxExtra, (ledgerAvailH - layout.totalH) / totalItemsCount)
         : 0;
-    const shrinkRatio = layout.totalH > ledgerBox.h ? ledgerBox.h / layout.totalH : 1;
+    const shrinkRatio = layout.totalH > ledgerAvailH ? ledgerAvailH / layout.totalH : 1;
 
     let curY = ledgerBox.y;
     layout.measuredTiers.forEach((mt) => {
@@ -1241,102 +1549,172 @@
       mt.mItems.forEach((mi, rIdx) => {
         const rh = itemHeights[rIdx];
         const it = mi.it;
+        const itemId = String(it.id || `tier-${tr.numeral}-${rIdx}`);
+        const claimKey = it.ref !== undefined && it.ref !== null ? `claim-${it.ref}` : itemId;
+        let itemAlpha = 1;
+        if (isDynamic) {
+          if (!itemInStage(it)) itemAlpha = Math.min(itemAlpha, 0.16);
+          if (focusSet.size) {
+            const focused =
+              focusSet.has(itemId) ||
+              focusSet.has(claimKey) ||
+              (Array.isArray(it.relatedIds) && it.relatedIds.some((rid) => focusSet.has(String(rid))));
+            itemAlpha = Math.min(itemAlpha, focused ? 1 : 0.22);
+          }
+        }
 
-        if (rIdx % 2 === 1 && !T.ink) {
-          scene.rect(ledgerBox.x + 1, rowY, ledgerBox.w - 2, rh, {
-            fill: tc.cardTint,
-            fillOp: 0.72,
-            stroke: "none",
+        scene.withAlpha(itemAlpha, () => {
+          if (rIdx % 2 === 1 && !T.ink) {
+            scene.rect(ledgerBox.x + 1, rowY, ledgerBox.w - 2, rh, {
+              fill: tc.cardTint,
+              fillOp: 0.72,
+              stroke: "none",
+              layer: "bands",
+            });
+          }
+          // Left vertical certainty accent bar
+          scene.rect(ledgerBox.x + 1, rowY + 1.5, 3.6, rh - 3, {
+            fill: tr.certainty === "unreliable" ? "none" : tc.fill,
+            stroke: tc.stroke,
+            sw: tr.certainty === "unreliable" ? 1.1 : 0,
+            dash: tr.certainty === "unreliable" ? [2, 2] : null,
             layer: "bands",
           });
-        }
-        // Left vertical certainty accent bar
-        scene.rect(ledgerBox.x + 1, rowY + 1.5, 3.6, rh - 3, {
-          fill: tr.certainty === "unreliable" ? "none" : tc.fill,
-          stroke: tc.stroke,
-          sw: tr.certainty === "unreliable" ? 1.1 : 0,
-          dash: tr.certainty === "unreliable" ? [2, 2] : null,
-          layer: "bands",
-        });
 
-        if (rIdx > 0) {
-          scene.line(ledgerBox.x + 8, rowY, ledgerBox.x + ledgerBox.w - 8, rowY, {
-            stroke: T.border,
-            sw: 0.6,
-            opacity: 0.65,
-            layer: "grid",
-          });
-        }
+          if (rIdx > 0) {
+            scene.line(ledgerBox.x + 8, rowY, ledgerBox.x + ledgerBox.w - 8, rowY, {
+              stroke: T.border,
+              sw: 0.6,
+              opacity: 0.65,
+              layer: "grid",
+            });
+          }
 
-        // Cross-reference medallion (left column of item)
-        const refVal = it.ref !== undefined && it.ref !== null ? it.ref : tr.numeral;
-        drawRefMedallion(scene, refVal, ledgerBox.x + 19, rowY + rh * 0.5, 8.6, tr.certainty, tr.tint, T, "nodes");
+          // Cross-reference medallion (left column of item)
+          const refVal = it.ref !== undefined && it.ref !== null ? it.ref : tr.numeral;
+          drawRefMedallion(scene, refVal, ledgerBox.x + 19, rowY + rh * 0.5, 8.6, tr.certainty, tr.tint, T, "nodes");
 
-        // Vertically center the text block cleanly inside row height
-        const blockH =
-          layout.titleSz +
-          (mi.evLines.length ? 3 + mi.evLines.length * layout.bodyLH : 0) +
-          (mi.distLines.length ? 2.5 + mi.distLines.length * layout.noteLH : 0);
-        let textY = rowY + Math.max(4, (rh - blockH) * 0.5) + layout.titleSz * 0.85;
-        const textX = ledgerBox.x + textColXOff;
+          // Vertically center the text block cleanly inside row height
+          const blockH =
+            layout.titleSz +
+            (mi.evLines.length ? 3 + mi.evLines.length * layout.bodyLH : 0) +
+            (mi.distLines.length ? 2.5 + mi.distLines.length * layout.noteLH : 0);
+          let textY = rowY + Math.max(4, (rh - blockH) * 0.5) + layout.titleSz * 0.85;
+          const textX = ledgerBox.x + textColXOff;
 
-        // Claim title
-        scene.text(mi.tFit.text, textX, textY, {
-          size: mi.tFit.size,
-          weight: 700,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-
-        // Optional right-aligned realm/scope pill
-        if (mi.scopeStr) {
-          scene.text(mi.scopeStr.toUpperCase(), ledgerBox.x + ledgerBox.w - 10, textY - 0.5, {
-            size: 8.2,
+          // Claim title
+          scene.text(mi.tFit.text, textX, textY, {
+            size: mi.tFit.size,
             weight: 700,
-            ls: 0.7,
-            fill: T.ink ? "#333333" : tc.text,
-            anchor: "end",
+            fill: T.pen,
+            anchor: "start",
             layer: "labels",
           });
-        }
 
-        // Evidence / Mechanism lines
-        if (mi.evLines.length) {
-          textY += 3;
-          for (let li = 0; li < mi.evLines.length; li++) {
-            textY += layout.bodyLH;
-            scene.text(mi.evLines[li], textX, textY - 1.5, {
-              size: layout.bodySz,
-              weight: 600,
-              fill: T.pen,
-              opacity: T.ink ? 0.92 : 0.86,
-              anchor: "start",
+          // Optional right-aligned realm/scope pill (or NARRATOR CLAIM badge in narrator-mask mode!)
+          if (isNarratorMask && mi.distLines.length) {
+            const maskBadge = "NARRATOR CLAIM";
+            const mbW = estWidth(maskBadge, 7.2, { ls: 0.5 }) + 10;
+            scene.rect(ledgerBox.x + ledgerBox.w - mbW - 8, textY - 8.5, mbW, 11.5, {
+              rx: 2,
+              fill: T.ink ? "#141414" : T.highlight,
+              fillOp: T.ink ? 0.9 : 0.22,
+              stroke: T.ink ? "#141414" : T.trim,
+              sw: 0.7,
+              layer: "hud",
+            });
+            scene.text(maskBadge, ledgerBox.x + ledgerBox.w - mbW * 0.5 - 8, textY - 0.5, {
+              size: 7.2,
+              weight: 700,
+              ls: 0.5,
+              fill: T.ink ? "#ffffff" : T.trim,
+              anchor: "middle",
+              layer: "hud",
+            });
+          } else if (mi.scopeStr) {
+            scene.text(mi.scopeStr.toUpperCase(), ledgerBox.x + ledgerBox.w - 10, textY - 0.5, {
+              size: 8.2,
+              weight: 700,
+              ls: 0.7,
+              fill: T.ink ? "#333333" : tc.text,
+              anchor: "end",
               layer: "labels",
             });
           }
-        }
 
-        // Narrator distortion / subtext note (with inline vector diamond marker!)
-        if (mi.distLines.length) {
-          textY += 2.5;
-          const dCy = textY + layout.noteLH * 0.62;
-          scene.path(diamondPath(textX + 3.2, dCy, 2.7, 2.7), {
-            fill: tc.stroke,
-            stroke: "none",
-            layer: "annotations",
-          });
-          for (let li = 0; li < mi.distLines.length; li++) {
-            textY += layout.noteLH;
-            scene.text(mi.distLines[li], textX + 9.5, textY - 1.2, {
-              size: layout.noteSz,
-              italic: true,
-              fill: T.ink ? "#3a3a3a" : tc.text,
-              anchor: "start",
+          if (isNarratorMask && mi.distLines.length) {
+            // Narrator-mask inversion: elevate narrator distortion/mask to bold primary line, mute canonical evidence below!
+            textY += 3;
+            const dCy = textY + layout.bodyLH * 0.58;
+            scene.path(diamondPath(textX + 3.2, dCy, 2.9, 2.9), {
+              fill: T.ink ? T.pen : T.highlight,
+              stroke: "none",
               layer: "annotations",
             });
+            for (let li = 0; li < mi.distLines.length; li++) {
+              textY += layout.bodyLH;
+              scene.text(mi.distLines[li], textX + 9.5, textY - 1.4, {
+                size: layout.bodySz,
+                weight: 700,
+                fill: T.ink ? "#121212" : T.trim,
+                anchor: "start",
+                layer: "labels",
+              });
+            }
+            if (mi.evLines.length) {
+              textY += 2.5;
+              for (let li = 0; li < mi.evLines.length; li++) {
+                textY += layout.noteLH;
+                scene.text(mi.evLines[li], textX, textY - 1.2, {
+                  size: layout.noteSz,
+                  italic: true,
+                  fill: T.muted,
+                  opacity: 0.28,
+                  anchor: "start",
+                  layer: "annotations",
+                });
+              }
+            }
+          } else {
+            // Canonical Evidence / Mechanism lines
+            if (mi.evLines.length) {
+              textY += 3;
+              for (let li = 0; li < mi.evLines.length; li++) {
+                textY += layout.bodyLH;
+                scene.text(mi.evLines[li], textX, textY - 1.5, {
+                  size: layout.bodySz,
+                  weight: 600,
+                  fill: T.pen,
+                  opacity: T.ink ? 0.92 : 0.86,
+                  anchor: "start",
+                  layer: "labels",
+                });
+              }
+            }
+
+            // Narrator distortion / subtext note (with inline vector diamond marker!)
+            if (mi.distLines.length) {
+              textY += 2.5;
+              const dCy = textY + layout.noteLH * 0.62;
+              scene.path(diamondPath(textX + 3.2, dCy, 2.7, 2.7), {
+                fill: tc.stroke,
+                stroke: "none",
+                layer: "annotations",
+              });
+              for (let li = 0; li < mi.distLines.length; li++) {
+                textY += layout.noteLH;
+                scene.text(mi.distLines[li], textX + 9.5, textY - 1.2, {
+                  size: layout.noteSz,
+                  italic: epiMode !== "gaps-2-3",
+                  ...(epiMode === "gaps-2-3" ? { weight: 700 } : {}),
+                  fill: T.ink ? "#3a3a3a" : tc.text,
+                  anchor: "start",
+                  layer: "annotations",
+                });
+              }
+            }
           }
-        }
+        });
 
         // Register interactive ledger item hit linking straight back to left-hand entities!
         const fullNote = [it.evidence || it.claim || "", it.distortion || it.subtext || it.mask || ""]
@@ -1345,7 +1723,7 @@
         const itemBadges = [`Tier ${tr.numeral}: ${tr.label}`];
         if (mi.scopeStr) itemBadges.push(mi.scopeStr);
         scene.hit({
-          id: String(it.id || `tier-${tr.numeral}-${rIdx}`),
+          id: itemId,
           shape: "rect",
           x: ledgerBox.x + 2,
           y: rowY + 1,
@@ -1358,6 +1736,7 @@
           note: it.note || fullNote,
           color: tc.stroke,
           relatedIds: Array.isArray(it.relatedIds) ? it.relatedIds : [],
+          meta: { kind: "claim", action: "isolate", entityId: claimKey },
         });
 
         rowY += rh;
@@ -1365,6 +1744,26 @@
 
       curY += bandH + tierGap;
     });
+
+    if (hiddenNotice) {
+      const noticeY = ledgerBox.y + ledgerBox.h - 20;
+      scene.rect(ledgerBox.x, noticeY, ledgerBox.w, 20, {
+        rx: 3,
+        fill: T.panelAlt,
+        stroke: T.border,
+        sw: 0.8,
+        dash: [3, 2],
+        layer: "hud",
+      });
+      const nf = fitText(hiddenNotice, ledgerBox.w - 16, 8.2, 7.0, { ls: 0.8 });
+      scene.text(nf.text, ledgerBox.x + ledgerBox.w * 0.5, noticeY + 13.0, {
+        size: nf.size,
+        ls: 0.8,
+        fill: T.muted,
+        anchor: "middle",
+        layer: "hud",
+      });
+    }
 
     // ------------------------------------------------------------------
     // 8. COMPACT BOTTOM VISUAL GRAMMAR KEY STRIP
@@ -1460,6 +1859,64 @@
       });
       kx += itemW;
     }
+
+    // ------------------------------------------------------------------
+    // 9. DYNAMIC HUD DIAGNOSTIC BANNER & TELEMETRY METADATA (ZERO-OP DEFAULT)
+    // ------------------------------------------------------------------
+    let readout = null;
+    if (isDynamic) {
+      const modeNames = {
+        all: "All Epistemic Layers",
+        "narrator-mask": maskSpec.surfaceLabel || "SURFACE VIEW · NARRATOR'S SELF-ACCOUNT",
+        "tier-1": "CANONICAL EVIDENCE · TIER I STATED TRUTH",
+        "gaps-2-3": "UNRELIABLE GAPS & COUNTER-READINGS · TIERS II–III",
+      };
+      const bannerTitle =
+        activeStageIdx !== null && stagesSpec[activeStageIdx]
+          ? `STAGE ${activeStageIdx + 1}/${stagesSpec.length} · ${stagesSpec[activeStageIdx].label || stagesSpec[activeStageIdx].title || ""}`
+          : focusLabel
+            ? `CLAIM FOCUS · ${focusLabel}`
+            : modeNames[epiMode] || epiMode.toUpperCase();
+
+      const visContainers = containers.filter((ct) => containerAlpha(ct) >= 0.99).length;
+      const visEntities = entities.filter((e) => entityAlpha(e) >= 0.99).length;
+      const visClaims = visibleTiers.reduce((acc, tr) => acc + tr.items.length, 0);
+      const totalClaims = tierByIdx.reduce((acc, tr) => acc + tr.items.length, 0);
+      const subStr =
+        epiMode === "narrator-mask"
+          ? `${veiledContainers.length} hull${veiledContainers.length === 1 ? "" : "s"} veiled · narrator claims elevated`
+          : `${visClaims}/${totalClaims} claims · ${visContainers}/${containers.length} hulls · ${visEntities}/${entities.length} entities`;
+
+      scene.drawReadoutChip(plot.x + plot.w * 0.5, plot.y + 15, bannerTitle, subStr, c, {
+        color: epiMode === "gaps-2-3" ? T.accent : T.highlight,
+        minX: plot.x + 6,
+        maxX: plot.x + plot.w - 6,
+        maxW: Math.min(380, plot.w - 24),
+        layer: "hud",
+      });
+
+      readout = {
+        title: bannerTitle,
+        subtitle: subStr,
+        summary: `${bannerTitle} · ${subStr}`,
+        metrics: [
+          { label: "Active Claims", value: `${visClaims}/${totalClaims}` },
+          { label: "Visible Hulls", value: `${visContainers}/${containers.length}` },
+          { label: "Visible Entities", value: `${visEntities}/${entities.length}` },
+          ...(epiMode === "narrator-mask" ? [{ label: "Veiled Hulls", value: String(veiledContainers.length) }] : []),
+        ],
+      };
+    }
+
+    scene.setMeta({
+      dynamicActive: isDynamic,
+      readout,
+      geometry: {
+        archetype: "epistemic",
+        plot,
+        ledgerBox,
+      },
+    });
   }
 
   registry.register("epistemic", buildEpistemic);

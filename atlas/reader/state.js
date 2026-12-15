@@ -255,6 +255,13 @@ var _MR = (() => {
     // Display configurator
     displayOpts: { ...DEFAULT_DISPLAY },
 
+    // Dynamic visual-forms state (Tier 1 structural + Tier 2 live playhead)
+    dynamicView: null,
+    dynamicPlay: { playing: false, rafId: 0, lastTs: 0, speed: 1 },
+    dynamicControls: null,
+    lastGeom: null,
+    lastGeomKey: "",
+
     // Compositor & camera state
     x: 0,
     y: 0,
@@ -346,6 +353,84 @@ var _MR = (() => {
     MR.dom.header = document.querySelector("header");
     MR.dom.main = document.querySelector("main");
     MR.dom.drawer = $("drawer");
+  };
+
+  const DYNAMIC_CHARTS = new Set(["timeline", "genealogy", "diagram"]);
+
+  MR.isDynamicChart = function isDynamicChart(w = MR.data) {
+    const ch = typeof w === "string" ? w : w?.geography?.chart || w?.chart || "";
+    return DYNAMIC_CHARTS.has(ch);
+  };
+
+  MR.usesJourneyOverlay = function usesJourneyOverlay(w = MR.data) {
+    return !MR.isDynamicChart(w);
+  };
+
+  MR.dynamicViewKey = function dynamicViewKey(dv = MR.dynamicView, w = MR.data) {
+    if (!dv || typeof dv !== "object") return "";
+    const geo = w?.geography || null;
+    const ch = geo?.chart || w?.chart || "";
+    if (!DYNAMIC_CHARTS.has(ch)) return "";
+
+    if (ch === "timeline") {
+      if (typeof AtlasTimelineLayout !== "undefined" && typeof AtlasTimelineLayout.dynamicViewKey === "function") {
+        return AtlasTimelineLayout.dynamicViewKey(geo, dv) || "";
+      }
+      const defProj = geo?.dynamic?.defaultProjection || "default";
+      const proj = dv.projection && dv.projection !== "default" && dv.projection !== defProj ? String(dv.projection) : "";
+      const books = Array.isArray(dv.activeBooks) && dv.activeBooks.length ? [...dv.activeBooks].sort().join("\x1f") : "";
+      const dom =
+        Array.isArray(dv.domain) && dv.domain.length === 2 && Number.isFinite(dv.domain[0]) && Number.isFinite(dv.domain[1])
+          ? `${Math.round(dv.domain[0] * 100) / 100}..${Math.round(dv.domain[1] * 100) / 100}`
+          : "";
+      const actor = dv.actor ? String(dv.actor) : "";
+      const tracks = Array.isArray(dv.trackIds) && dv.trackIds.length ? [...dv.trackIds].sort().join("\x1f") : "";
+      const phaseId = dv.phaseId ? String(dv.phaseId) : "";
+      const loopId = dv.loopId ? String(dv.loopId) : "";
+      const linkFilter = dv.linkFilter && dv.linkFilter !== "all" ? String(dv.linkFilter) : "";
+      const variantDate = dv.variantDate ? "1" : "";
+      const traceEventId = dv.traceEventId ? String(dv.traceEventId) : "";
+      const narrowed = Boolean(books || dom || actor || tracks || phaseId || loopId);
+      const fit = dv.fitAxes === false ? "0" : narrowed ? "1" : "";
+      if (!proj && !books && !dom && !actor && !tracks && !phaseId && !loopId && !linkFilter && !variantDate && !traceEventId && !fit) {
+        return "";
+      }
+      return ["tl", proj, fit, books, dom, actor, tracks, phaseId, loopId, linkFilter, variantDate, traceEventId].join("|");
+    }
+
+    if (ch === "genealogy") {
+      if (typeof AtlasGenealogy !== "undefined" && typeof AtlasGenealogy.dynamicViewKey === "function") {
+        return AtlasGenealogy.dynamicViewKey(geo, dv) || "";
+      }
+      const mode = dv.mode && dv.mode !== "atlas" ? String(dv.mode) : "";
+      const panelId = mode === "panel" && dv.panelId ? String(dv.panelId) : "";
+      const focusId = mode === "cone" && dv.focusId ? String(dv.focusId) : "";
+      const dir = mode === "cone" && dv.direction && dv.direction !== "both" ? String(dv.direction) : "";
+      const depth = mode === "cone" && dv.depth != null && dv.depth !== 2 ? String(dv.depth) : "";
+      const edgeLens = dv.edgeLens && dv.edgeLens !== "all" ? String(dv.edgeLens) : "";
+      const eraIndex = mode === "era" && dv.eraIndex != null && dv.eraIndex >= 0 ? String(dv.eraIndex) : "";
+      const eraMode = mode === "era" && dv.eraMode && dv.eraMode !== "cumulative" ? String(dv.eraMode) : "";
+      const showForms = dv.showForms ? "1" : "";
+      const dissolveErased = dv.dissolveErased ? "1" : "";
+      if (!mode && !panelId && !focusId && !edgeLens && !eraIndex && !showForms && !dissolveErased) return "";
+      return ["gn", mode, panelId, focusId, dir, depth, edgeLens, eraIndex, eraMode, showForms, dissolveErased].join("|");
+    }
+
+    if (ch === "diagram") {
+      if (typeof AtlasDiagram !== "undefined" && typeof AtlasDiagram.dynamicViewKey === "function") {
+        return AtlasDiagram.dynamicViewKey(geo, dv) || "";
+      }
+      const defMode = geo?.dynamic?.defaultMode || "";
+      const mode = dv.mode && dv.mode !== "all" && dv.mode !== "default" && dv.mode !== defMode ? String(dv.mode) : "";
+      const lens = dv.lens && dv.lens !== "all" ? String(dv.lens) : "";
+      const focusId = dv.focusId ? String(dv.focusId) : "";
+      const hops = focusId && dv.hops != null && dv.hops !== 1 ? String(dv.hops) : "";
+      const filterIds = Array.isArray(dv.filterIds) && dv.filterIds.length ? [...dv.filterIds].sort().join("\x1f") : "";
+      const step = dv.step != null && dv.step !== "" ? String(dv.step) : "";
+      if (!mode && !lens && !focusId && !hops && !filterIds && !step) return "";
+      return ["dg", mode, lens, focusId, hops, filterIds, step].join("|");
+    }
+    return "";
   };
 
   MR.displayBaseMask = function displayBaseMask() {

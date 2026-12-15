@@ -14,6 +14,734 @@
   const ROMANS = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"];
   const toRoman = (n) => ROMANS[n] || String(n);
 
+  // Safe adapters coordinating with AtlasScene dynamic helpers (with full fallback parity).
+  function withAlpha(scene, a, fn) {
+    if (a === undefined || a === null || a >= 0.999) {
+      fn();
+      return;
+    }
+    const clamped = Math.max(0.02, Math.min(1, num(a, 1)));
+    if (typeof scene.withAlpha === "function") {
+      scene.withAlpha(clamped, fn);
+      return;
+    }
+    const start = scene.cmds.length;
+    fn();
+    for (let i = start; i < scene.cmds.length; i++) {
+      const cmd = scene.cmds[i];
+      if (cmd.op === "clipPush" || cmd.op === "clipPop") continue;
+      cmd.opacity = Math.round((cmd.opacity ?? 1) * clamped * 1000) / 1000;
+    }
+  }
+
+  function setSceneMeta(scene, meta) {
+    if (typeof scene.setMeta === "function") {
+      scene.setMeta(meta);
+    } else {
+      scene.meta = Object.assign(scene.meta || { readout: null, geometry: {}, dynamicActive: false }, meta);
+    }
+  }
+
+  function emitReadoutChip(scene, x, y, label, value, T, opts = {}) {
+    if (typeof scene.drawReadoutChip === "function") {
+      scene.drawReadoutChip(x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    if (typeof S.drawReadoutChip === "function") {
+      S.drawReadoutChip(scene, x, y, label, value, scene.c || T, opts);
+      return;
+    }
+    const text = value ? `${label} · ${value}` : String(label || "");
+    if (!text) return;
+    const sz = num(opts.size, 8.2);
+    const h = 15.5;
+    const w = Math.min(num(opts.maxW, 380), Math.max(64, Math.round(estW(text, sz, { ls: 0.35 }) + 18)));
+    const anchor = opts.anchor || "end";
+    const bx = anchor === "start" ? x : anchor === "end" ? x - w : x - w * 0.5;
+    const by = y - h * 0.5;
+    const col = opts.color || (T.ink ? T.pen : T.dark ? T.highlight : T.trim);
+    const bg = T.ink ? "#ffffff" : T.dark ? "#0d1b28" : "#fdf8ea";
+    scene.rect(bx, by, w, h, { rx: 3, fill: bg, fillOp: 0.96, stroke: col, sw: 0.95, layer: "hud" });
+    const f = fitSafe(text, w - 12, sz, 6.8, { ls: 0.35 });
+    scene.text(f.text, bx + w * 0.5, y + f.size * 0.34, {
+      size: f.size,
+      weight: 700,
+      ls: 0.35,
+      fill: T.ink ? T.pen : col,
+      anchor: "middle",
+      layer: "hud",
+    });
+  }
+
+  function unwrapDynamicView(dvArg) {
+    if (!dvArg || typeof dvArg !== "object") return null;
+    if ("dynamicView" in dvArg) {
+      const inner = dvArg.dynamicView;
+      return inner && typeof inner === "object" ? inner : null;
+    }
+    const keys = [
+      "mode",
+      "lens",
+      "focusId",
+      "hops",
+      "filterIds",
+      "step",
+      "playhead",
+      "tierFocus",
+      "railLens",
+      "eraCompare",
+      "stageIdx",
+      "stage",
+    ];
+    for (const k of keys) {
+      if (dvArg[k] !== undefined && dvArg[k] !== null) return dvArg;
+    }
+    return null;
+  }
+
+  function vectorTouchedRanks(vec) {
+    const ranks = new Set();
+    if (!vec || typeof vec !== "object") return ranks;
+    if (Number.isFinite(vec.fromTier)) ranks.add(vec.fromTier);
+    if (Number.isFinite(vec.toTier)) ranks.add(vec.toTier);
+    if (Number.isFinite(vec.viaTier)) ranks.add(vec.viaTier);
+    if (Array.isArray(vec.stops)) {
+      for (const st of vec.stops) {
+        const rk = typeof st === "number" ? st : st?.tier;
+        if (Number.isFinite(rk)) ranks.add(rk);
+      }
+    }
+    if (Array.isArray(vec.taps)) {
+      for (const tp of vec.taps) {
+        if (Number.isFinite(tp?.tier)) ranks.add(tp.tier);
+      }
+    }
+    return ranks;
+  }
+
+  function derivePowerStages(sp, tiers, groups, vectors, geo) {
+    if (Array.isArray(geo?.dynamic?.stages) && geo.dynamic.stages.length) {
+      return geo.dynamic.stages;
+    }
+    const cols = Array.isArray(sp.splitPanel?.columns) ? sp.splitPanel.columns : [];
+    const synth = sp.splitPanel?.synthesis || null;
+    const isMultiColCaste = sp.matrixPanel?.columns === 2 || tiers.some((t) => t.cells.length > 1);
+    const groupRanks = (gi) => {
+      const g = groups[gi];
+      if (!g) return [];
+      const out = [];
+      for (let r = num(g.fromTier, 1); r <= num(g.toTier, 1); r++) out.push(r);
+      return out;
+    };
+
+    if (isMultiColCaste) {
+      const midLowRanks = [];
+      for (let gi = 1; gi < groups.length; gi++) midLowRanks.push(...groupRanks(gi));
+      return [
+        {
+          id: "compact",
+          label: "Stage I · Official Compact",
+          detail: cols[0]?.name ? `${cols[0].name} · Stratified Caste Order` : "Official Stratified Hierarchy",
+          railLens: "hierarchy",
+          eraCompare: cols[0]?.id || null,
+          ranks: groupRanks(0),
+        },
+        {
+          id: "subversion-breaches",
+          label: "Stage II · Insurgency & Breaches",
+          detail: vectors.length ? `${vectors.length} illegal mobility & revolt vectors` : "Cross-stratum mobility breaches",
+          railLens: "subversion",
+          vectorIds: vectors.map((v, i) => v.id || `vec_${i}`),
+        },
+        {
+          id: "institutional-schism",
+          label: `Stage III · ${synth?.name || "Institutional Schism"}`,
+          detail: synth?.domain || synth?.worlds || "Rival bloc & coalition realignment",
+          eraCompare: synth ? "synthesis" : cols[1]?.id || null,
+          ranks: midLowRanks.length ? midLowRanks : tiers.slice(1).map((t) => t.rank),
+        },
+        {
+          id: "armed-mandate",
+          label: `Stage IV · ${sp.threatRail?.title || sp.matrixPanel?.banner?.title || "Systemic Threat"}`,
+          detail: sp.threatRail?.label || "Bilateral mandate across all strata",
+          railLens: "patronage",
+          highlightTargets: true,
+        },
+      ];
+    }
+
+    // Single-span multi-realm bureaucracy (e.g. Journey to the West)
+    const firstVec = vectors[0] || null;
+    const otherVecIds = vectors.slice(1).map((v, i) => v.id || `vec_${i + 1}`);
+    const topRanks = tiers.slice(0, Math.min(2, tiers.length)).map((t) => t.rank);
+    return [
+      {
+        id: "havoc",
+        label: `Stage I · ${firstVec?.title || "Apex Challenge"}`,
+        detail: cols[0]?.name ? `${cols[0].name} · ${firstVec?.tag || "Bureaucratic upheaval"}` : "Initial celestial defiance",
+        vectorIds: firstVec ? [firstVec.id || "vec_0"] : [],
+        eraCompare: cols[0]?.id || null,
+        ranks: firstVec ? Array.from(vectorTouchedRanks(firstVec)) : groupRanks(0),
+      },
+      {
+        id: "recruits",
+        label: "Stage II · Exiles & Recruits",
+        detail: "Fall-and-redemption trajectories bound by institutional locks",
+        railLens: "subversion",
+        vectorIds: otherVecIds.length ? otherVecIds : vectors.map((v, i) => v.id || `vec_${i}`),
+        highlightLocks: true,
+      },
+      {
+        id: "patronage-trials",
+        label: `Stage III · ${sp.threatRail?.label || "Patronage & Trials"}`,
+        detail: synth?.name ? `${synth.name} · Upper-realm immunity loop` : "Upper-realm patronage rail",
+        railLens: "patronage",
+        eraCompare: synth ? "synthesis" : null,
+      },
+      {
+        id: "apotheosis",
+        label: `Stage IV · ${cols[1]?.name || "Apotheosis"}`,
+        detail: sp.matrixPanel?.title || "Final promotion & correspondence fulfillment",
+        eraCompare: cols[1]?.id || null,
+        ranks: topRanks,
+        highlightMatrix: true,
+      },
+    ];
+  }
+
+  function computeHierarchyDynamic(dvRaw, sp, geo, tiers, groups, vectors) {
+    const dv = dvRaw || {};
+    const splitCols = Array.isArray(sp.splitPanel?.columns) ? sp.splitPanel.columns : [];
+    const synth = sp.splitPanel?.synthesis || null;
+    const matrixRows = Array.isArray(sp.matrixPanel?.rows) ? sp.matrixPanel.rows : [];
+    const threatRanks = new Set([
+      ...(Array.isArray(sp.threatRail?.sourceTiers) ? sp.threatRail.sourceTiers : []),
+      ...(Array.isArray(sp.threatRail?.targetTiers) ? sp.threatRail.targetTiers : []),
+    ]);
+
+    const tierByRank = new Map(tiers.map((t) => [t.rank, t]));
+    const cellToTier = new Map();
+    const cellById = new Map();
+    for (const t of tiers) {
+      for (const cl of t.cells) {
+        cellToTier.set(cl.id, t);
+        cellById.set(cl.id, cl);
+      }
+    }
+    const groupById = new Map(groups.map((g) => [String(g.id), g]));
+    const vecById = new Map(vectors.map((v, i) => [String(v.id || `vec_${i}`), v]));
+    const stages = derivePowerStages(sp, tiers, groups, vectors, geo);
+
+    let railLens = ""; // "hierarchy" | "subversion" | "patronage"
+    let eraCompare = null; // col.id | "synthesis"
+    let focusGroupId = null;
+    let focusCellId = null;
+    let focusRank = null;
+    let focusVecId = null;
+    let activeStage = null;
+    let stageIndex = null;
+    let highlightTargets = false;
+    let highlightLocks = false;
+    let highlightMatrix = false;
+    const stageRanks = new Set();
+    const stageVecIds = new Set();
+
+    // Parse rail lens / mode
+    const rawMode = String(dv.mode ?? dv.railLens ?? "").trim().toLowerCase();
+    if (rawMode && rawMode !== "all" && rawMode !== "default") {
+      if (rawMode === "hierarchy" || rawMode === "order" || rawMode === "official") {
+        railLens = "hierarchy";
+      } else if (rawMode === "subversion" || rawMode === "mobility" || rawMode === "insurgency" || rawMode === "rebellion") {
+        railLens = "subversion";
+      } else if (rawMode === "patronage" || rawMode === "threat" || rawMode === "immunity" || rawMode === "eidmi") {
+        railLens = "patronage";
+      } else if (rawMode === "synthesis" || (synth && rawMode === String(synth.id || "").toLowerCase())) {
+        eraCompare = "synthesis";
+      } else {
+        const colMatch = splitCols.find((c) => String(c.id || "").toLowerCase() === rawMode);
+        if (colMatch) eraCompare = colMatch.id;
+      }
+    }
+
+    // Helper to resolve any ID token into group / cell / rank / vector / split-col / matrix-row
+    const resolveTargetToken = (rawTok) => {
+      const tok = String(rawTok || "").trim();
+      if (!tok || tok.toLowerCase() === "all") return;
+      const low = tok.toLowerCase();
+
+      if (low.startsWith("era:")) {
+        const sub = tok.slice(4).trim();
+        const subLow = sub.toLowerCase();
+        if (subLow === "synthesis" || (synth && subLow === String(synth.id || "").toLowerCase())) {
+          eraCompare = "synthesis";
+          return;
+        }
+        const cm = splitCols.find((c) => String(c.id || "").toLowerCase() === subLow);
+        if (cm) {
+          eraCompare = cm.id;
+          return;
+        }
+      }
+      if (low === "threat_rail_callout" || low === "threat" || low === "patronage" || low === "eidmi" || low === "escaped-mounts") {
+        railLens = "patronage";
+        return;
+      }
+      if (low === "synthesis" || low === "split_synth_main" || (synth && (low === String(synth.id || "").toLowerCase() || low === `split_synth_${String(synth.id || "").toLowerCase()}`))) {
+        eraCompare = "synthesis";
+        return;
+      }
+      const cleanCol = tok.replace(/^split_col_/, "");
+      const colM = splitCols.find((c) => String(c.id || "").toLowerCase() === cleanCol.toLowerCase());
+      if (colM) {
+        eraCompare = colM.id;
+        return;
+      }
+
+      const cleanGrp = tok.replace(/^group_/, "");
+      if (groupById.has(cleanGrp)) {
+        focusGroupId = cleanGrp;
+        return;
+      }
+      const grpLow = groups.find((g) => String(g.id || "").toLowerCase() === cleanGrp.toLowerCase());
+      if (grpLow) {
+        focusGroupId = grpLow.id;
+        return;
+      }
+
+      const cleanVec = tok.replace(/^vec_(?:rail|card)_/, "");
+      if (vecById.has(cleanVec)) {
+        focusVecId = cleanVec;
+        return;
+      }
+      const vecLow = vectors.find((v) => String(v.id || "").toLowerCase() === cleanVec.toLowerCase());
+      if (vecLow) {
+        focusVecId = vecLow.id;
+        return;
+      }
+
+      if (low.startsWith("mat_row_")) {
+        const rKey = tok.slice(8);
+        const rm = matrixRows.find((r, i) => String(r.id || i) === rKey);
+        if (rm?.relatedId) {
+          resolveTargetToken(rm.relatedId);
+          return;
+        }
+      }
+
+      const rankMatch = /^(?:rank[:\-_]?|tier[:\-_]?)(\d+)$/i.exec(tok);
+      if (rankMatch) {
+        const rk = Number(rankMatch[1]);
+        if (tierByRank.has(rk)) {
+          focusRank = rk;
+          return;
+        }
+      }
+
+      if (cellById.has(tok)) {
+        focusCellId = tok;
+        focusRank = cellToTier.get(tok).rank;
+        return;
+      }
+      for (const [cid, cl] of cellById.entries()) {
+        if (cid.toLowerCase() === low || String(cl.name || "").toLowerCase() === low) {
+          focusCellId = cid;
+          focusRank = cellToTier.get(cid).rank;
+          return;
+        }
+      }
+
+      // Check stage IDs if passed via lens/mode
+      const stIdx = stages.findIndex((st) => String(st.id || "").toLowerCase() === low);
+      if (stIdx >= 0) {
+        stageIndex = stIdx;
+        activeStage = stages[stIdx];
+      }
+    };
+
+    if (dv.eraCompare && dv.eraCompare !== "all") resolveTargetToken(`era:${dv.eraCompare}`);
+    if (dv.tierFocus && dv.tierFocus !== "all") resolveTargetToken(dv.tierFocus);
+    if (dv.lens && dv.lens !== "all") resolveTargetToken(dv.lens);
+    if (dv.focusId && dv.focusId !== "all") resolveTargetToken(dv.focusId);
+
+    // Resolve filterIds (optional multi-group or multi-cell isolation)
+    const filterRanks = new Set();
+    const filterCellIds = new Set();
+    if (Array.isArray(dv.filterIds)) {
+      for (const fid of dv.filterIds) {
+        const tok = String(fid || "").trim();
+        if (!tok || tok === "all") continue;
+        if (groupById.has(tok)) {
+          const g = groupById.get(tok);
+          for (let r = g.fromTier; r <= g.toTier; r++) filterRanks.add(r);
+        } else if (cellById.has(tok)) {
+          filterCellIds.add(tok);
+          filterRanks.add(cellToTier.get(tok).rank);
+        } else if (vecById.has(tok)) {
+          stageVecIds.add(tok);
+        }
+      }
+    }
+
+    // Resolve Stage / Era Power-Shift Scrubber (`dv.step` / `dv.stageIdx` / `dv.stage`)
+    const rawStep = dv.step ?? dv.stageIdx ?? dv.stage;
+    if (rawStep !== undefined && rawStep !== null && rawStep !== "") {
+      if (typeof rawStep === "string" && !/^-?\d+(?:\.\d+)?$/.test(rawStep.trim())) {
+        const cleanSt = rawStep.trim().toLowerCase();
+        const stIdx = stages.findIndex((st) => String(st.id || "").toLowerCase() === cleanSt);
+        if (stIdx >= 0) {
+          stageIndex = stIdx;
+          activeStage = stages[stIdx];
+        } else {
+          resolveTargetToken(rawStep);
+        }
+      } else {
+        const sv = Number(rawStep);
+        if (Number.isFinite(sv)) {
+          const idx = Math.max(0, Math.round(sv));
+          if (idx < stages.length) {
+            stageIndex = idx;
+            activeStage = stages[idx];
+          } else if (idx < tiers.length) {
+            focusRank = tiers[idx].rank;
+          } else if (stages.length) {
+            stageIndex = stages.length - 1;
+            activeStage = stages[stageIndex];
+          }
+        }
+      }
+    }
+
+    if (activeStage) {
+      if (activeStage.railLens && !railLens) railLens = activeStage.railLens;
+      if (activeStage.eraCompare && !eraCompare) eraCompare = activeStage.eraCompare;
+      if (Array.isArray(activeStage.ranks)) {
+        for (const r of activeStage.ranks) stageRanks.add(r);
+      }
+      if (Array.isArray(activeStage.vectorIds)) {
+        for (const vid of activeStage.vectorIds) stageVecIds.add(vid);
+      }
+      if (activeStage.highlightTargets) highlightTargets = true;
+      if (activeStage.highlightLocks) highlightLocks = true;
+      if (activeStage.highlightMatrix) highlightMatrix = true;
+    }
+
+    // Compute active ranks & active cells set
+    const activeRanks = new Set();
+    const activeCellIds = new Set();
+    const activeVecIds = new Set();
+
+    const addRank = (rk) => {
+      const t = tierByRank.get(rk);
+      if (!t) return;
+      activeRanks.add(rk);
+      for (const cl of t.cells) activeCellIds.add(cl.id);
+    };
+
+    if (focusCellId) {
+      activeCellIds.add(focusCellId);
+      if (focusRank !== null) activeRanks.add(focusRank);
+    } else if (focusRank !== null) {
+      addRank(focusRank);
+    } else if (focusGroupId) {
+      const g = groupById.get(focusGroupId);
+      if (g) {
+        for (let r = g.fromTier; r <= g.toTier; r++) addRank(r);
+      }
+    } else if (focusVecId) {
+      activeVecIds.add(focusVecId);
+      const v = vecById.get(focusVecId);
+      for (const rk of vectorTouchedRanks(v)) addRank(rk);
+    } else if (filterRanks.size > 0 || filterCellIds.size > 0) {
+      for (const cid of filterCellIds) activeCellIds.add(cid);
+      for (const rk of filterRanks) {
+        activeRanks.add(rk);
+        if (!filterCellIds.size) addRank(rk);
+      }
+    } else if (stageRanks.size > 0) {
+      for (const rk of stageRanks) addRank(rk);
+    } else if (stageVecIds.size > 0) {
+      for (const vid of stageVecIds) {
+        activeVecIds.add(vid);
+        const v = vecById.get(vid);
+        for (const rk of vectorTouchedRanks(v)) addRank(rk);
+      }
+    }
+
+    // Vectors synced to focal stratum / group / stage
+    if (activeVecIds.size === 0 && stageVecIds.size > 0) {
+      for (const vid of stageVecIds) activeVecIds.add(vid);
+    }
+    const hasStratumIsolation = Boolean(focusCellId || focusRank !== null || focusGroupId || focusVecId || filterRanks.size > 0 || stageRanks.size > 0 || stageVecIds.size > 0);
+    const isDynamic = Boolean(railLens || eraCompare || hasStratumIsolation || activeStage);
+
+    // Precompute touched vectors when isolating a stratum/group
+    if (hasStratumIsolation && activeVecIds.size === 0) {
+      vectors.forEach((v, i) => {
+        const touched = vectorTouchedRanks(v);
+        for (const rk of touched) {
+          if (activeRanks.has(rk)) {
+            activeVecIds.add(v.id || `vec_${i}`);
+            break;
+          }
+        }
+      });
+    }
+
+    function cellState(tier, cell) {
+      if (!isDynamic) return { active: true, focal: false, alpha: 1 };
+      if (focusCellId) {
+        if (cell.id === focusCellId) return { active: true, focal: true, alpha: 1 };
+        return { active: false, focal: false, alpha: 0.16 };
+      }
+      if (hasStratumIsolation) {
+        if (activeCellIds.has(cell.id) || activeRanks.has(tier.rank)) {
+          return { active: true, focal: focusRank === tier.rank, alpha: 1 };
+        }
+        return { active: false, focal: false, alpha: 0.17 };
+      }
+      if (railLens === "hierarchy") return { active: true, focal: false, alpha: 1 };
+      if (railLens === "subversion") {
+        const touchedByAnyVec = vectors.some((v) => vectorTouchedRanks(v).has(tier.rank));
+        return { active: touchedByAnyVec, focal: false, alpha: touchedByAnyVec ? 0.56 : 0.24 };
+      }
+      if (railLens === "patronage") {
+        const inThreat = threatRanks.has(tier.rank);
+        const isUrgentTarget =
+          highlightTargets &&
+          matrixRows.some((r) => (r.relatedId === cell.id || r.relatedId === `tier_${tier.rank}`) && /TARGET|THREAT|ARMED/i.test(String(r.status || "")));
+        if (isUrgentTarget) return { active: true, focal: true, alpha: 1 };
+        return { active: inThreat, focal: false, alpha: inThreat ? 0.88 : 0.20 };
+      }
+      return { active: true, focal: false, alpha: eraCompare ? 0.72 : 1 };
+    }
+
+    function groupAlpha(gr) {
+      if (!isDynamic) return 1;
+      if (focusGroupId) return gr.id === focusGroupId ? 1 : 0.18;
+      if (hasStratumIsolation) {
+        for (let r = gr.fromTier; r <= gr.toTier; r++) {
+          if (activeRanks.has(r)) return 1;
+        }
+        return 0.18;
+      }
+      if (railLens === "hierarchy") return 1;
+      if (railLens === "subversion") return 0.34;
+      if (railLens === "patronage") {
+        for (let r = gr.fromTier; r <= gr.toTier; r++) {
+          if (threatRanks.has(r)) return 0.86;
+        }
+        return 0.22;
+      }
+      return 1;
+    }
+
+    function vectorState(vec, idx) {
+      if (!isDynamic) return { active: true, focal: false, alpha: 1, swBoost: 0 };
+      const vid = vec.id || `vec_${idx}`;
+      if (railLens === "hierarchy" && !focusVecId) {
+        return { active: false, focal: false, alpha: 0.14, swBoost: 0 };
+      }
+      if (railLens === "patronage" && !focusVecId) {
+        return { active: false, focal: false, alpha: 0.12, swBoost: 0 };
+      }
+      if (focusVecId) {
+        if (vid === focusVecId) return { active: true, focal: true, alpha: 1, swBoost: 0.95 };
+        return { active: false, focal: false, alpha: 0.14, swBoost: 0 };
+      }
+      if (stageVecIds.size > 0) {
+        if (stageVecIds.has(vid)) return { active: true, focal: true, alpha: 1, swBoost: 0.85 };
+        return { active: false, focal: false, alpha: 0.14, swBoost: 0 };
+      }
+      if (railLens === "subversion") {
+        return { active: true, focal: true, alpha: 1, swBoost: 0.85 };
+      }
+      if (hasStratumIsolation) {
+        if (activeVecIds.has(vid)) return { active: true, focal: false, alpha: 1, swBoost: 0.65 };
+        return { active: false, focal: false, alpha: 0.14, swBoost: 0 };
+      }
+      return { active: true, focal: false, alpha: eraCompare ? 0.32 : 1, swBoost: 0 };
+    }
+
+    function threatRailState(allRanks) {
+      if (!isDynamic) return { active: true, focal: false, alpha: 1, swBoost: 0, tapAlpha: () => 1 };
+      if (railLens === "patronage") {
+        return { active: true, focal: true, alpha: 1, swBoost: 0.95, tapAlpha: () => 1 };
+      }
+      if (railLens === "hierarchy" || railLens === "subversion") {
+        return { active: false, focal: false, alpha: 0.13, swBoost: 0, tapAlpha: () => 0.13 };
+      }
+      if (hasStratumIsolation) {
+        const hitsAny = allRanks.some((rk) => activeRanks.has(rk));
+        if (!hitsAny) return { active: false, focal: false, alpha: 0.14, swBoost: 0, tapAlpha: () => 0.14 };
+        return {
+          active: true,
+          focal: false,
+          alpha: 0.92,
+          swBoost: 0.35,
+          tapAlpha: (rk) => (activeRanks.has(rk) ? 1 : 0.22),
+        };
+      }
+      return { active: true, focal: false, alpha: eraCompare ? 0.32 : 1, swBoost: 0, tapAlpha: () => (eraCompare ? 0.32 : 1) };
+    }
+
+    function splitColState(col) {
+      if (!isDynamic) return { alpha: 1, focal: false };
+      if (eraCompare) {
+        if (eraCompare === col.id) return { alpha: 1, focal: true };
+        return { alpha: 0.22, focal: false };
+      }
+      if (railLens === "patronage") return { alpha: 0.34, focal: false };
+      if (railLens === "subversion") return { alpha: 0.45, focal: false };
+      if (hasStratumIsolation) return { alpha: 0.72, focal: false };
+      return { alpha: 1, focal: false };
+    }
+
+    function splitSynthState(synthObj) {
+      if (!isDynamic) return { alpha: 1, focal: false };
+      if (eraCompare) {
+        if (eraCompare === "synthesis" || (synthObj && eraCompare === synthObj.id)) return { alpha: 1, focal: true };
+        return { alpha: 0.22, focal: false };
+      }
+      if (railLens === "patronage") return { alpha: 1, focal: true };
+      if (railLens === "subversion") return { alpha: 0.65, focal: false };
+      if (hasStratumIsolation) return { alpha: 0.78, focal: false };
+      return { alpha: 1, focal: false };
+    }
+
+    function matrixBannerState() {
+      if (!isDynamic) return { alpha: 1, focal: false };
+      if (railLens === "patronage" || highlightTargets) return { alpha: 1, focal: true };
+      if (railLens === "hierarchy" || railLens === "subversion") return { alpha: 0.32, focal: false };
+      if (hasStratumIsolation) return { alpha: 0.82, focal: false };
+      return { alpha: 1, focal: false };
+    }
+
+    function matrixRowState(row) {
+      if (!isDynamic) return { alpha: 1, focal: false };
+      const rel = row.relatedId || "";
+      const isUrgent = /TARGET|THREAT|ARMED/i.test(String(row.status || ""));
+      if (highlightTargets) {
+        return isUrgent ? { alpha: 1, focal: true } : { alpha: 0.42, focal: false };
+      }
+      if (highlightMatrix) {
+        return { alpha: 1, focal: true };
+      }
+      if (hasStratumIsolation) {
+        if (rel && (activeCellIds.has(rel) || activeRanks.has(Number(String(rel).replace(/^tier_/, ""))))) {
+          return { alpha: 1, focal: true };
+        }
+        return { alpha: 0.20, focal: false };
+      }
+      if (railLens === "patronage") {
+        return isUrgent ? { alpha: 1, focal: true } : { alpha: 0.88, focal: false };
+      }
+      if (railLens === "subversion") return { alpha: 0.34, focal: false };
+      if (railLens === "hierarchy") return { alpha: 0.52, focal: false };
+      return { alpha: 1, focal: false };
+    }
+
+    function lockState() {
+      if (!isDynamic) return { alpha: 1, focal: false };
+      if (railLens === "patronage" || highlightLocks) return { alpha: 1, focal: true };
+      if (railLens === "hierarchy") return { alpha: 0.75, focal: false };
+      if (hasStratumIsolation) return { alpha: 0.65, focal: false };
+      return { alpha: 0.85, focal: false };
+    }
+
+    // Build structured live HUD readout
+    let readout = null;
+    if (isDynamic) {
+      let title = "";
+      let subtitle = "";
+      if (activeStage) {
+        title = activeStage.label;
+        subtitle = activeStage.detail || "";
+      } else if (focusCellId) {
+        const cl = cellById.get(focusCellId);
+        const t = cellToTier.get(focusCellId);
+        title = `${cl?.name || focusCellId} · TIER ${toRoman(t?.rank || 1)}`;
+        subtitle = [cl?.role || cl?.domain || "", `${activeVecIds.size} linked vector(s)`].filter(Boolean).join(" · ");
+      } else if (focusRank !== null) {
+        const t = tierByRank.get(focusRank);
+        title = `TIER ${t?.roman || focusRank} · ${(t?.cells || []).map((c) => c.name).join(" / ")}`;
+        subtitle = `${activeVecIds.size} linked vector(s) · ${threatRanks.has(focusRank) ? "On Threat/Patronage Rail" : "Interior Stratum"}`;
+      } else if (focusGroupId) {
+        const g = groupById.get(focusGroupId);
+        title = g ? `${g.label} (TIERS ${toRoman(g.fromTier)}–${toRoman(g.toTier)})` : focusGroupId;
+        subtitle = [g?.sublabel || "", `${activeCellIds.size} strata · ${activeVecIds.size} vectors`].filter(Boolean).join(" · ");
+      } else if (focusVecId) {
+        const v = vecById.get(focusVecId);
+        title = `VECTOR · ${v?.title || focusVecId}`;
+        subtitle = v?.tag || v?.summary || `Spans ${activeRanks.size} strata`;
+      } else if (railLens) {
+        title =
+          railLens === "hierarchy"
+            ? "OFFICIAL ORDER · HIERARCHY LENS"
+            : railLens === "subversion"
+              ? "SUBVERSION & MOBILITY VECTORS"
+              : "PATRONAGE & SYSTEMIC MANDATE RAIL";
+        subtitle =
+          railLens === "hierarchy"
+            ? `${tiers.length} ranked strata · subversion & threat rails muted`
+            : railLens === "subversion"
+              ? `${vectors.length} cross-stratum arcs & insurgencies highlighted`
+              : sp.threatRail?.label || "Bilateral mandate & matrix spotlight";
+      } else if (eraCompare) {
+        const colObj = splitCols.find((c) => c.id === eraCompare);
+        title = eraCompare === "synthesis" ? synth?.name || "SYNTHESIS BLOC" : colObj?.name || eraCompare;
+        subtitle = (eraCompare === "synthesis" ? synth?.domain || synth?.worlds : colObj?.domain || colObj?.worlds) || "Comparative bloc focus";
+      }
+
+      readout = {
+        title,
+        subtitle,
+        railLens: railLens || "all",
+        eraCompare,
+        stageIndex,
+        stageId: activeStage?.id || null,
+        focusCellId,
+        focusGroupId,
+        focusRank,
+        focusVecId,
+        activeRanks: Array.from(activeRanks).sort((a, b) => a - b),
+        activeCellIds: Array.from(activeCellIds),
+        activeVectorIds: Array.from(activeVecIds),
+        metrics: [
+          ...(activeStage ? [{ label: "Stage", value: `${stageIndex + 1}/${stages.length}` }] : []),
+          ...(railLens ? [{ label: "Lens", value: railLens.toUpperCase() }] : []),
+          ...(activeRanks.size ? [{ label: "Strata", value: `${activeRanks.size}/${tiers.length}` }] : []),
+          ...(activeVecIds.size ? [{ label: "Vectors", value: `${activeVecIds.size}/${vectors.length}` }] : []),
+        ],
+      };
+    }
+
+    return {
+      isDynamic,
+      railLens,
+      eraCompare,
+      focusGroupId,
+      focusCellId,
+      focusRank,
+      focusVecId,
+      activeStage,
+      stageIndex,
+      stages,
+      activeRanks,
+      activeCellIds,
+      activeVecIds,
+      cellState,
+      groupAlpha,
+      vectorState,
+      threatRailState,
+      splitColState,
+      splitSynthState,
+      matrixBannerState,
+      matrixRowState,
+      lockState,
+      readout,
+    };
+  }
+
   // Calibrated Cormorant Garamond Bold/Italic width safety multipliers (prevents Chromium text grazing box edges)
   const BOLD_SCALE = 1.15;
   const ITAL_SCALE = 1.09;
@@ -678,9 +1406,10 @@
   }
 
   // --- Draw Center-Left Stepped Pyramid / Stratified Realm Tower ---
-  function drawPyramid(scene, pGeo, spec, T) {
+  function drawPyramid(scene, pGeo, spec, T, dyn) {
     const { cx, tiers, ledges, capTop, capBot, capHW, botY } = pGeo;
     if (!tiers.length) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
 
     // Subtle stepped architectural drop shadow
     if (!T.ink) {
@@ -707,70 +1436,76 @@
 
     // Capstone Pediment Triangle
     if (spec.capstone && spec.capstone.label) {
-      const capCol = T.stroke(spec.capstone.accent || T.highlight);
-      const capFill = T.ink
-        ? T.panelAlt
-        : scene.grad("hier_cap_grad", {
-            kind: "linear",
-            x1: cx,
-            y1: capTop,
-            x2: cx,
-            y2: capBot,
-            stops: T.dark
-              ? [
-                  { off: 0, color: S.colorMix(T.panelAlt, capCol, 0.36), op: 1 },
-                  { off: 1, color: T.panel, op: 1 },
-                ]
-              : [
-                  { off: 0, color: S.colorMix(T.panel, capCol, 0.24), op: 1 },
-                  { off: 1, color: T.panel, op: 1 },
-                ],
-          });
-      scene.poly(
-        [
-          [cx, capTop],
-          [cx + capHW, capBot],
-          [cx - capHW, capBot],
-        ],
-        { fill: capFill, stroke: capCol, sw: 1.15, layer: "ornaments" },
-      );
-      scene.circle(cx, capTop + 7.5, 2.0, { fill: capCol, stroke: T.panel, sw: 0.6, layer: "ornaments" });
-      const fitCap = S.fitText(String(spec.capstone.label).toUpperCase(), capHW * 1.56, 8.6, 7.2, { ls: 1.3 });
-      scene.text(fitCap.text, cx, capBot - 3.6, {
-        size: fitCap.size,
-        ls: 1.2,
-        fill: T.pen,
-        anchor: "middle",
-        layer: "titles",
+      const capAlpha = isDyn && dyn.railLens === "subversion" ? 0.34 : isDyn && (dyn.focusCellId || dyn.focusGroupId || dyn.focusRank !== null) && !dyn.activeRanks.has(1) ? 0.24 : 1;
+      withAlpha(scene, capAlpha, () => {
+        const capCol = T.stroke(spec.capstone.accent || T.highlight);
+        const capFill = T.ink
+          ? T.panelAlt
+          : scene.grad("hier_cap_grad", {
+              kind: "linear",
+              x1: cx,
+              y1: capTop,
+              x2: cx,
+              y2: capBot,
+              stops: T.dark
+                ? [
+                    { off: 0, color: S.colorMix(T.panelAlt, capCol, 0.36), op: 1 },
+                    { off: 1, color: T.panel, op: 1 },
+                  ]
+                : [
+                    { off: 0, color: S.colorMix(T.panel, capCol, 0.24), op: 1 },
+                    { off: 1, color: T.panel, op: 1 },
+                  ],
+            });
+        scene.poly(
+          [
+            [cx, capTop],
+            [cx + capHW, capBot],
+            [cx - capHW, capBot],
+          ],
+          { fill: capFill, stroke: capCol, sw: 1.15, layer: "ornaments" },
+        );
+        scene.circle(cx, capTop + 7.5, 2.0, { fill: capCol, stroke: T.panel, sw: 0.6, layer: "ornaments" });
+        const fitCap = S.fitText(String(spec.capstone.label).toUpperCase(), capHW * 1.56, 8.6, 7.2, { ls: 1.3 });
+        scene.text(fitCap.text, cx, capBot - 3.6, {
+          size: fitCap.size,
+          ls: 1.2,
+          fill: T.pen,
+          anchor: "middle",
+          layer: "titles",
+        });
       });
     }
 
     // Macro-Stratum Cornice Ledges
     for (const lg of ledges) {
       const g = lg.group;
-      const gCol = T.stroke(g.accent || T.trim);
-      const lx = r2(cx - lg.hw);
-      const lw = r2(lg.hw * 2);
-      scene.rect(lx, lg.y + 1, lw, lg.h - 2, {
-        rx: 1.5,
-        fill: T.ink ? hatchUrl : T.fill(g.accent || T.trim),
-        stroke: gCol,
-        sw: 0.85,
-        layer: "bands",
-      });
-      scene.line(lx, lg.y + 1, lx + lw, lg.y + 1, {
-        stroke: gCol,
-        sw: 1.5,
-        layer: "bands",
-      });
-      const caption = g.sublabel ? `${String(g.label).toUpperCase()}  ·  ${String(g.sublabel).toUpperCase()}` : String(g.label).toUpperCase();
-      const fitCap = S.fitText(caption, lw - 16, 8.5, 7.2, { ls: 1.1 });
-      scene.text(fitCap.text, cx, lg.y + lg.h - 4.0, {
-        size: fitCap.size,
-        ls: 1.0,
-        fill: T.ink ? T.pen : T.text(g.accent || T.trim),
-        anchor: "middle",
-        layer: "labels",
+      const gAlpha = isDyn ? dyn.groupAlpha(g) : 1;
+      withAlpha(scene, gAlpha, () => {
+        const gCol = T.stroke(g.accent || T.trim);
+        const lx = r2(cx - lg.hw);
+        const lw = r2(lg.hw * 2);
+        scene.rect(lx, lg.y + 1, lw, lg.h - 2, {
+          rx: 1.5,
+          fill: T.ink ? hatchUrl : T.fill(g.accent || T.trim),
+          stroke: gCol,
+          sw: 0.85,
+          layer: "bands",
+        });
+        scene.line(lx, lg.y + 1, lx + lw, lg.y + 1, {
+          stroke: gCol,
+          sw: 1.5,
+          layer: "bands",
+        });
+        const caption = g.sublabel ? `${String(g.label).toUpperCase()}  ·  ${String(g.sublabel).toUpperCase()}` : String(g.label).toUpperCase();
+        const fitCap = S.fitText(caption, lw - 16, 8.5, 7.2, { ls: 1.1 });
+        scene.text(fitCap.text, cx, lg.y + lg.h - 4.0, {
+          size: fitCap.size,
+          ls: 1.0,
+          fill: T.ink ? T.pen : T.text(g.accent || T.trim),
+          anchor: "middle",
+          layer: "labels",
+        });
       });
     }
 
@@ -778,37 +1513,40 @@
     for (const gr of pGeo.groupRects) {
       const gCol = T.stroke(gr.accent || T.trim);
       const bx = 68;
-      scene.path(
-        `M${bx + 7} ${gr.yTop + 2} L${bx} ${gr.yTop + 2} L${bx} ${gr.yBot - 2} L${bx + 7} ${gr.yBot - 2}`,
-        { fill: "none", stroke: gCol, sw: 1.25, opacity: 0.88, layer: "bands" },
-      );
-      scene.line(bx - 4.5, gr.yMid, bx, gr.yMid, { stroke: gCol, sw: 1.1, layer: "bands" });
-      drawDiamond(scene, bx, gr.yMid, 2.8, gCol, T.paper, 0.7, "ornaments");
+      const gAlpha = isDyn ? dyn.groupAlpha(gr) : 1;
+      withAlpha(scene, gAlpha, () => {
+        scene.path(
+          `M${bx + 7} ${gr.yTop + 2} L${bx} ${gr.yTop + 2} L${bx} ${gr.yBot - 2} L${bx + 7} ${gr.yBot - 2}`,
+          { fill: "none", stroke: gCol, sw: 1.25, opacity: 0.88, layer: "bands" },
+        );
+        scene.line(bx - 4.5, gr.yMid, bx, gr.yMid, { stroke: gCol, sw: 1.1, layer: "bands" });
+        drawDiamond(scene, bx, gr.yMid, 2.8, gCol, T.paper, 0.7, "ornaments");
 
-      const spanH = gr.yBot - gr.yTop - 12;
-      const fitLbl = S.fitText(String(gr.label || "").toUpperCase(), Math.max(40, spanH), 8.9, 7.3, { ls: 1.3 });
-      const hasSub = gr.sublabel && spanH >= 115;
-      scene.text(fitLbl.text, hasSub ? 44 : 50, gr.yMid, {
-        size: fitLbl.size,
-        ls: 1.2,
-        fill: T.ink ? T.pen : gCol,
-        anchor: "middle",
-        baseline: "middle",
-        rotate: -90,
-        layer: "labels",
-      });
-      if (hasSub) {
-        const fitSub = S.fitText(String(gr.sublabel), Math.max(40, spanH - 10), 7.8, 6.8, { italic: true });
-        scene.text(fitSub.text, 56.5, gr.yMid, {
-          size: fitSub.size,
-          italic: true,
-          fill: T.muted,
+        const spanH = gr.yBot - gr.yTop - 12;
+        const fitLbl = S.fitText(String(gr.label || "").toUpperCase(), Math.max(40, spanH), 8.9, 7.3, { ls: 1.3 });
+        const hasSub = gr.sublabel && spanH >= 115;
+        scene.text(fitLbl.text, hasSub ? 44 : 50, gr.yMid, {
+          size: fitLbl.size,
+          ls: 1.2,
+          fill: T.ink ? T.pen : gCol,
           anchor: "middle",
           baseline: "middle",
           rotate: -90,
           layer: "labels",
         });
-      }
+        if (hasSub) {
+          const fitSub = S.fitText(String(gr.sublabel), Math.max(40, spanH - 10), 7.8, 6.8, { italic: true });
+          scene.text(fitSub.text, 56.5, gr.yMid, {
+            size: fitSub.size,
+            italic: true,
+            fill: T.muted,
+            anchor: "middle",
+            baseline: "middle",
+            rotate: -90,
+            layer: "labels",
+          });
+        }
+      });
       scene.hit({
         id: `group_${gr.id || gr.fromTier}`,
         shape: "rect",
@@ -821,6 +1559,7 @@
         badges: [`Tiers ${toRoman(gr.fromTier)}–${toRoman(gr.toTier)}`],
         note: gr.note || `Macro-stratum spanning Ranks ${toRoman(gr.fromTier)} through ${toRoman(gr.toTier)}.`,
         color: gCol,
+        meta: gr.id ? { clickPatch: { lens: gr.id }, priority: gAlpha > 0.5 ? "active" : "dim" } : null,
       });
     }
 
@@ -858,22 +1597,24 @@
         const cTint = T.tint(cell.color);
         const cStroke = T.stroke(cell.color);
         const cText = T.text(cell.color);
+        const cSt = isDyn ? dyn.cellState(tier, cell) : { active: true, focal: false, alpha: 1 };
 
-        // Cell Trapezoid Background
-        scene.poly(
-          [
-            [cTL, yTop],
-            [cTR, yTop],
-            [cBR, yBot],
-            [cBL, yBot],
-          ],
-          {
-            fill: cFill,
-            stroke: T.ink ? "#1c1c1c" : T.dark ? T.border : S.colorMix(T.pen, cStroke, 0.3),
-            sw: 0.95,
-            layer: "bands",
-          },
-        );
+        withAlpha(scene, cSt.alpha, () => {
+          // Cell Trapezoid Background
+          scene.poly(
+            [
+              [cTL, yTop],
+              [cTR, yTop],
+              [cBR, yBot],
+              [cBL, yBot],
+            ],
+            {
+              fill: cFill,
+              stroke: T.ink ? "#1c1c1c" : T.dark ? T.border : S.colorMix(T.pen, cStroke, 0.3),
+              sw: 0.95,
+              layer: "bands",
+            },
+          );
 
         // Header Ribbon Strip across top of trapezoid
         const barH = layout === "single" ? Math.min(20.5, h * 0.38) : layout === "apex" ? 25 : 23.5;
@@ -1193,6 +1934,20 @@
             });
           }
         }
+        });
+
+        if (cSt.focal) {
+          const hlCol = T.ink ? T.pen : T.highlight;
+          scene.poly(
+            [
+              [cTL, yTop],
+              [cTR, yTop],
+              [cBR, yBot],
+              [cBL, yBot],
+            ],
+            { fill: "none", stroke: hlCol, sw: 2.35, layer: "hud" },
+          );
+        }
 
         // Interactive hit region for this caste/stratum cell
         const hitX = r2(Math.min(cTL, cBL));
@@ -1213,17 +1968,21 @@
           badges,
           note: cell.note || (cell.exemplars ? `Canon exemplars: ${cell.exemplars}` : cell.role),
           color: cStroke,
+          meta: { clickPatch: { focusId: cell.id }, priority: cSt.active ? "active" : "dim" },
         });
       }
 
       // Engraved Roman numeral tier index cleanly tucked 10px off the right slope
-      const numX = r2(tier.rightAt(yMid) + 10.5);
-      scene.text(tier.roman, numX, r2(yMid + 3.4), {
-        size: tiers.length > 7 ? 8.6 : 9.4,
-        ls: 0.4,
-        fill: T.muted,
-        anchor: "middle",
-        layer: "labels",
+      const tierNumAlpha = isDyn ? Math.max(...tier.cells.map((cl) => dyn.cellState(tier, cl).alpha)) : 1;
+      withAlpha(scene, tierNumAlpha, () => {
+        const numX = r2(tier.rightAt(yMid) + 10.5);
+        scene.text(tier.roman, numX, r2(yMid + 3.4), {
+          size: tiers.length > 7 ? 8.6 : 9.4,
+          ls: 0.4,
+          fill: T.muted,
+          anchor: "middle",
+          layer: "labels",
+        });
       });
     }
 
@@ -1244,8 +2003,9 @@
   }
 
   // --- Draw Smooth-Tangent Left Mobility / Rebellion / Fall-Rise Vectors ---
-  function drawVectors(scene, pGeo, vectors, T) {
+  function drawVectors(scene, pGeo, vectors, T, dyn) {
     if (!Array.isArray(vectors) || !vectors.length) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const laneStep = vectors.length > 4 ? 16 : 19;
     const baseOffset = 15;
     const maxLaneOffset = baseOffset + Math.max(0, ...vectors.map((v, i) => num(v.lane, i))) * laneStep;
@@ -1302,6 +2062,8 @@
     };
 
     vectors.forEach((vec, idx) => {
+      const vSt = isDyn ? dyn.vectorState(vec, idx) : { active: true, focal: false, alpha: 1, swBoost: 0 };
+      const swB = vSt.swBoost || 0;
       const lane = num(vec.lane, idx);
       const offset = baseOffset + lane * laneStep;
       const col = T.stroke(vec.color || T.accent);
@@ -1315,232 +2077,251 @@
       let hitMaxY = 500;
 
       let customBadgePos = null;
-      if (style === "breakout") {
-        const pFrom = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.48, offset);
-        if (!pFrom) return;
-        const endY = r2(pFrom.y - 16);
-        const endX = Math.max(102, r2(pGeo.leftTangentAt(endY) - maxLaneOffset - 18));
-        const midX = r2((pFrom.xEdge + endX) * 0.5);
-        const d = `M${pFrom.xEdge} ${pFrom.y} C${midX} ${pFrom.y} ${midX} ${endY} ${endX + 6} ${endY}`;
-        drawRailWithHalo(d, col, 2.2, dash);
-        scene.circle(pFrom.xEdge, pFrom.y, 3.8, { fill: col, stroke: T.paper, sw: 1.1, layer: "nodes" });
-        scene.arrow(endX, endY, Math.PI, { len: 7.5, halfW: 3.6, fill: col, layer: "links" });
-        badgePrefY = endY;
-        customBadgePos = { x: Math.max(88, r2(endX - 11)), y: endY };
-        hitMinY = endY - 12;
-        hitMaxY = pFrom.y + 12;
-      } else if (style === "manifold" && Array.isArray(vec.taps) && vec.taps.length >= 2) {
-        const pts = vec.taps
-          .map((tp) => {
-            const p = ptOnTier(tp.tier, tp.yFrac ?? 0.5, offset);
-            return p ? { ...p, color: T.stroke(tp.color || col) } : null;
-          })
-          .filter(Boolean)
-          .sort((a, b) => a.y - b.y);
-        if (pts.length < 2) return;
-        const pTop = pts[0];
-        const pBot = pts[pts.length - 1];
-        drawLineWithHalo(pTop.xLane, pTop.y, pBot.xLane, pBot.y, col, 1.9, dash || [6, 2.5, 1.8, 2.5]);
-        for (const tp of pts) {
-          drawLineWithHalo(tp.xLane, tp.y, tp.xEdge, tp.y, col, 1.4, null);
-          scene.circle(tp.xEdge, tp.y, 3.4, { fill: tp.color, stroke: T.paper, sw: 1.0, layer: "nodes" });
-          scene.circle(tp.xLane, tp.y, 2.2, { fill: col, stroke: "none", layer: "nodes" });
-        }
-        badgePrefY = (pTop.y + pBot.y) * 0.5;
-        hitMinY = pTop.y;
-        hitMaxY = pBot.y;
-      } else if (style === "union") {
-        const pUp = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.65, offset);
-        const pLo = ptOnTier(vec.toTier, vec.toYFrac ?? 0.35, offset);
-        if (!pUp || !pLo) return;
-        const meetY = r2(vec.meetYFrac !== undefined ? pUp.y + (pLo.y - pUp.y) * vec.meetYFrac : (pUp.y + pLo.y) * 0.48);
-        const meetX = r2(pGeo.leftTangentAt(meetY) - offset);
-        const dUp = `M${pUp.xEdge} ${pUp.y} L${pUp.xLane + 8} ${pUp.y} Q${pUp.xLane} ${pUp.y} ${r2(pUp.xLane + ((meetX - pUp.xLane) / Math.max(1, meetY - pUp.y)) * 8)} ${r2(pUp.y + 8)} L${meetX} ${meetY}`;
-        const dLo = `M${pLo.xEdge} ${pLo.y} L${pLo.xLane + 6} ${pLo.y} Q${pLo.xLane} ${pLo.y} ${r2(pLo.xLane + ((meetX - pLo.xLane) / Math.max(1, pLo.y - meetY)) * 6)} ${r2(pLo.y - 6)} L${meetX} ${meetY}`;
-        drawRailWithHalo(dUp, col, 2.0, dash || [5, 2.5]);
-        drawRailWithHalo(dLo, acc, 2.0, dash || [5, 2.5]);
-        scene.circle(pUp.xEdge, pUp.y, 3.6, { fill: col, stroke: T.paper, sw: 1.1, layer: "nodes" });
-        scene.circle(pLo.xEdge, pLo.y, 3.6, { fill: acc, stroke: T.paper, sw: 1.1, layer: "nodes" });
-        drawDiamond(scene, meetX, meetY, 6.2, T.panel, col, 1.5, "nodes");
-        scene.circle(meetX, meetY, 2.2, { fill: acc, stroke: "none", layer: "nodes" });
-        badgePrefY = meetY;
-        hitMinY = Math.min(pUp.y, pLo.y);
-        hitMaxY = Math.max(pUp.y, pLo.y);
-      } else if (style === "journey" && Array.isArray(vec.stops) && vec.stops.length >= 2) {
-        // Multi-stage vertical trajectory along dedicated tangent rail (e.g. Sun Wukong)
-        const pts = vec.stops
-          .map((st, si) => {
-            const rank = typeof st === "number" ? st : st.tier;
-            const yf = typeof st === "object" && st.yFrac !== undefined ? st.yFrac : 0.35 + (si % 3) * 0.16;
-            const p = ptOnTier(rank, yf, offset);
-            return p ? { ...p, label: typeof st === "object" ? st.label : null, isLast: si === vec.stops.length - 1, isFirst: si === 0 } : null;
-          })
-          .filter(Boolean);
-        if (pts.length < 2) return;
-        const yMin = Math.min(...pts.map((p) => p.y));
-        const yMax = Math.max(...pts.map((p) => p.y));
-        const xTop = r2(pGeo.leftTangentAt(yMin) - offset);
-        const xBot = r2(pGeo.leftTangentAt(yMax) - offset);
-        drawLineWithHalo(xTop, yMin, xBot, yMax, col, 2.25, dash);
-        for (const p of pts) {
-          if (p.isLast) {
-            drawLineWithHalo(p.xLane, p.y, p.xEdge - 5, p.y, col, 2.1, null);
-            scene.arrow(p.xEdge, p.y, 0, { len: 7.5, halfW: 3.5, fill: col, layer: "links" });
-          } else if (p.isFirst) {
-            drawLineWithHalo(p.xLane, p.y, p.xEdge, p.y, col, 1.8, null);
-            scene.circle(p.xEdge, p.y, 4.0, { fill: T.panel, stroke: col, sw: 1.6, layer: "nodes" });
-            scene.circle(p.xLane, p.y, 2.5, { fill: col, stroke: T.paper, sw: 0.7, layer: "nodes" });
-          } else {
-            drawLineWithHalo(p.xLane, p.y, p.xEdge, p.y, col, 1.35, [2.6, 2.0]);
-            scene.circle(p.xEdge, p.y, 3.0, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
-            drawDiamond(scene, p.xLane, p.y, 4.6, acc, T.paper, 1.0, "nodes");
+      let skipped = false;
+      withAlpha(scene, vSt.alpha, () => {
+        if (style === "breakout") {
+          const pFrom = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.48, offset);
+          if (!pFrom) { skipped = true; return; }
+          const endY = r2(pFrom.y - 16);
+          const endX = Math.max(102, r2(pGeo.leftTangentAt(endY) - maxLaneOffset - 18));
+          const midX = r2((pFrom.xEdge + endX) * 0.5);
+          const d = `M${pFrom.xEdge} ${pFrom.y} C${midX} ${pFrom.y} ${midX} ${endY} ${endX + 6} ${endY}`;
+          drawRailWithHalo(d, col, 2.2 + swB, dash);
+          scene.circle(pFrom.xEdge, pFrom.y, 3.8, { fill: col, stroke: T.paper, sw: 1.1, layer: "nodes" });
+          scene.arrow(endX, endY, Math.PI, { len: 7.5, halfW: 3.6, fill: col, layer: "links" });
+          badgePrefY = endY;
+          customBadgePos = { x: Math.max(88, r2(endX - 11)), y: endY };
+          hitMinY = endY - 12;
+          hitMaxY = pFrom.y + 12;
+        } else if (style === "manifold" && Array.isArray(vec.taps) && vec.taps.length >= 2) {
+          const pts = vec.taps
+            .map((tp) => {
+              const p = ptOnTier(tp.tier, tp.yFrac ?? 0.5, offset);
+              return p ? { ...p, color: T.stroke(tp.color || col) } : null;
+            })
+            .filter(Boolean)
+            .sort((a, b) => a.y - b.y);
+          if (pts.length < 2) { skipped = true; return; }
+          const pTop = pts[0];
+          const pBot = pts[pts.length - 1];
+          drawLineWithHalo(pTop.xLane, pTop.y, pBot.xLane, pBot.y, col, 1.9 + swB, dash || [6, 2.5, 1.8, 2.5]);
+          for (const tp of pts) {
+            drawLineWithHalo(tp.xLane, tp.y, tp.xEdge, tp.y, col, 1.4 + swB * 0.5, null);
+            scene.circle(tp.xEdge, tp.y, 3.4, { fill: tp.color, stroke: T.paper, sw: 1.0, layer: "nodes" });
+            scene.circle(tp.xLane, tp.y, 2.2, { fill: col, stroke: "none", layer: "nodes" });
           }
-        }
-        badgePrefY = vec.badgeYFrac !== undefined ? yMin + (yMax - yMin) * vec.badgeYFrac : yMin + (yMax - yMin) * 0.25;
-        hitMinY = yMin;
-        hitMaxY = yMax;
-      } else if (style === "fall-rise" && vec.viaTier) {
-        // Exile & Redemption trajectory (Origin -> Fall to viaTier -> Rise to toTier)
-        // Twin-track offset separates dashed descent from solid ascent cleanly!
-        const pStart = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.42, offset);
-        const pVia = ptOnTier(vec.viaTier, vec.viaYFrac ?? 0.56, offset);
-        const pEnd = ptOnTier(vec.toTier, vec.toYFrac ?? 0.55, offset);
-        if (!pStart || !pVia || !pEnd) return;
-        const yMin = Math.min(pStart.y, pVia.y, pEnd.y);
-        const yMax = Math.max(pStart.y, pVia.y, pEnd.y);
-        const fallShift = -2.4;
-        const riseShift = 1.6;
-        // Dashed fall spine from start to nadir, solid ascent spine from nadir to apotheosis
-        drawLineWithHalo(pStart.xLane + fallShift, pStart.y, pVia.xLane + fallShift, pVia.y, col, 1.65, [4.2, 2.5]);
-        drawLineWithHalo(pVia.xLane + riseShift, pVia.y, pEnd.xLane + riseShift, pEnd.y, col, 2.1, dash);
-        // Taps
-        drawLineWithHalo(pStart.xLane + fallShift, pStart.y, pStart.xEdge, pStart.y, col, 1.45, [3.2, 2.0]);
-        scene.circle(pStart.xEdge, pStart.y, 3.6, { fill: T.panel, stroke: col, sw: 1.5, layer: "nodes" });
-        drawLineWithHalo(pVia.xLane + fallShift, pVia.y, pVia.xEdge, pVia.y, acc, 1.4, [2.5, 2.0]);
-        scene.circle(pVia.xEdge, pVia.y, 3.2, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
-        drawDiamond(scene, pVia.xLane, pVia.y, 4.8, acc, T.paper, 1.1, "nodes");
-        drawLineWithHalo(pEnd.xLane + riseShift, pEnd.y, pEnd.xEdge - 5, pEnd.y, col, 2.0, null);
-        scene.arrow(pEnd.xEdge, pEnd.y, 0, { len: 7.4, halfW: 3.4, fill: col, layer: "links" });
-        badgePrefY = vec.badgeYFrac !== undefined ? yMin + (yMax - yMin) * vec.badgeYFrac : (pStart.y + pVia.y) * 0.5;
-        hitMinY = yMin;
-        hitMaxY = yMax;
-      } else {
-        // Standard Carving / Ascent / Descent Leap (fromTier -> optional viaTier -> toTier)
-        const pFrom = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.62, offset);
-        const pTo = ptOnTier(vec.toTier, vec.toYFrac ?? 0.38, offset);
-        if (!pFrom || !pTo) return;
-        const d = buildTangentSegment(pFrom, pTo, offset);
-        drawRailWithHalo(d, col, 2.3, dash);
-        scene.circle(pFrom.xEdge, pFrom.y, 4.0, { fill: col, stroke: T.paper, sw: 1.2, layer: "nodes" });
-        scene.arrow(pTo.xEdge, pTo.y, 0, { len: 7.8, halfW: 3.7, fill: col, layer: "links" });
+          badgePrefY = (pTop.y + pBot.y) * 0.5;
+          hitMinY = pTop.y;
+          hitMaxY = pBot.y;
+        } else if (style === "union") {
+          const pUp = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.65, offset);
+          const pLo = ptOnTier(vec.toTier, vec.toYFrac ?? 0.35, offset);
+          if (!pUp || !pLo) { skipped = true; return; }
+          const meetY = r2(vec.meetYFrac !== undefined ? pUp.y + (pLo.y - pUp.y) * vec.meetYFrac : (pUp.y + pLo.y) * 0.48);
+          const meetX = r2(pGeo.leftTangentAt(meetY) - offset);
+          const dUp = `M${pUp.xEdge} ${pUp.y} L${pUp.xLane + 8} ${pUp.y} Q${pUp.xLane} ${pUp.y} ${r2(pUp.xLane + ((meetX - pUp.xLane) / Math.max(1, meetY - pUp.y)) * 8)} ${r2(pUp.y + 8)} L${meetX} ${meetY}`;
+          const dLo = `M${pLo.xEdge} ${pLo.y} L${pLo.xLane + 6} ${pLo.y} Q${pLo.xLane} ${pLo.y} ${r2(pLo.xLane + ((meetX - pLo.xLane) / Math.max(1, pLo.y - meetY)) * 6)} ${r2(pLo.y - 6)} L${meetX} ${meetY}`;
+          drawRailWithHalo(dUp, col, 2.0 + swB, dash || [5, 2.5]);
+          drawRailWithHalo(dLo, acc, 2.0 + swB, dash || [5, 2.5]);
+          scene.circle(pUp.xEdge, pUp.y, 3.6, { fill: col, stroke: T.paper, sw: 1.1, layer: "nodes" });
+          scene.circle(pLo.xEdge, pLo.y, 3.6, { fill: acc, stroke: T.paper, sw: 1.1, layer: "nodes" });
+          drawDiamond(scene, meetX, meetY, 6.2, T.panel, col, 1.5, "nodes");
+          scene.circle(meetX, meetY, 2.2, { fill: acc, stroke: "none", layer: "nodes" });
+          badgePrefY = meetY;
+          hitMinY = Math.min(pUp.y, pLo.y);
+          hitMaxY = Math.max(pUp.y, pLo.y);
+        } else if (style === "journey" && Array.isArray(vec.stops) && vec.stops.length >= 2) {
+          // Multi-stage vertical trajectory along dedicated tangent rail (e.g. Sun Wukong)
+          const pts = vec.stops
+            .map((st, si) => {
+              const rank = typeof st === "number" ? st : st.tier;
+              const yf = typeof st === "object" && st.yFrac !== undefined ? st.yFrac : 0.35 + (si % 3) * 0.16;
+              const p = ptOnTier(rank, yf, offset);
+              return p ? { ...p, label: typeof st === "object" ? st.label : null, isLast: si === vec.stops.length - 1, isFirst: si === 0 } : null;
+            })
+            .filter(Boolean);
+          if (pts.length < 2) { skipped = true; return; }
+          const yMin = Math.min(...pts.map((p) => p.y));
+          const yMax = Math.max(...pts.map((p) => p.y));
+          const xTop = r2(pGeo.leftTangentAt(yMin) - offset);
+          const xBot = r2(pGeo.leftTangentAt(yMax) - offset);
+          drawLineWithHalo(xTop, yMin, xBot, yMax, col, 2.25 + swB, dash);
+          for (const p of pts) {
+            if (p.isLast) {
+              drawLineWithHalo(p.xLane, p.y, p.xEdge - 5, p.y, col, 2.1 + swB * 0.5, null);
+              scene.arrow(p.xEdge, p.y, 0, { len: 7.5, halfW: 3.5, fill: col, layer: "links" });
+            } else if (p.isFirst) {
+              drawLineWithHalo(p.xLane, p.y, p.xEdge, p.y, col, 1.8 + swB * 0.5, null);
+              scene.circle(p.xEdge, p.y, 4.0, { fill: T.panel, stroke: col, sw: 1.6, layer: "nodes" });
+              scene.circle(p.xLane, p.y, 2.5, { fill: col, stroke: T.paper, sw: 0.7, layer: "nodes" });
+            } else {
+              drawLineWithHalo(p.xLane, p.y, p.xEdge, p.y, col, 1.35 + swB * 0.4, [2.6, 2.0]);
+              scene.circle(p.xEdge, p.y, 3.0, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
+              drawDiamond(scene, p.xLane, p.y, 4.6, acc, T.paper, 1.0, "nodes");
+            }
+          }
+          badgePrefY = vec.badgeYFrac !== undefined ? yMin + (yMax - yMin) * vec.badgeYFrac : yMin + (yMax - yMin) * 0.25;
+          hitMinY = yMin;
+          hitMaxY = yMax;
+        } else if (style === "fall-rise" && vec.viaTier) {
+          // Exile & Redemption trajectory (Origin -> Fall to viaTier -> Rise to toTier)
+          // Twin-track offset separates dashed descent from solid ascent cleanly!
+          const pStart = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.42, offset);
+          const pVia = ptOnTier(vec.viaTier, vec.viaYFrac ?? 0.56, offset);
+          const pEnd = ptOnTier(vec.toTier, vec.toYFrac ?? 0.55, offset);
+          if (!pStart || !pVia || !pEnd) { skipped = true; return; }
+          const yMin = Math.min(pStart.y, pVia.y, pEnd.y);
+          const yMax = Math.max(pStart.y, pVia.y, pEnd.y);
+          const fallShift = -2.4;
+          const riseShift = 1.6;
+          // Dashed fall spine from start to nadir, solid ascent spine from nadir to apotheosis
+          drawLineWithHalo(pStart.xLane + fallShift, pStart.y, pVia.xLane + fallShift, pVia.y, col, 1.65 + swB * 0.6, [4.2, 2.5]);
+          drawLineWithHalo(pVia.xLane + riseShift, pVia.y, pEnd.xLane + riseShift, pEnd.y, col, 2.1 + swB, dash);
+          // Taps
+          drawLineWithHalo(pStart.xLane + fallShift, pStart.y, pStart.xEdge, pStart.y, col, 1.45 + swB * 0.4, [3.2, 2.0]);
+          scene.circle(pStart.xEdge, pStart.y, 3.6, { fill: T.panel, stroke: col, sw: 1.5, layer: "nodes" });
+          drawLineWithHalo(pVia.xLane + fallShift, pVia.y, pVia.xEdge, pVia.y, acc, 1.4 + swB * 0.4, [2.5, 2.0]);
+          scene.circle(pVia.xEdge, pVia.y, 3.2, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
+          drawDiamond(scene, pVia.xLane, pVia.y, 4.8, acc, T.paper, 1.1, "nodes");
+          drawLineWithHalo(pEnd.xLane + riseShift, pEnd.y, pEnd.xEdge - 5, pEnd.y, col, 2.0 + swB * 0.5, null);
+          scene.arrow(pEnd.xEdge, pEnd.y, 0, { len: 7.4, halfW: 3.4, fill: col, layer: "links" });
+          badgePrefY = vec.badgeYFrac !== undefined ? yMin + (yMax - yMin) * vec.badgeYFrac : (pStart.y + pVia.y) * 0.5;
+          hitMinY = yMin;
+          hitMaxY = yMax;
+        } else {
+          // Standard Carving / Ascent / Descent Leap (fromTier -> optional viaTier -> toTier)
+          const pFrom = ptOnTier(vec.fromTier, vec.fromYFrac ?? 0.62, offset);
+          const pTo = ptOnTier(vec.toTier, vec.toYFrac ?? 0.38, offset);
+          if (!pFrom || !pTo) { skipped = true; return; }
+          const d = buildTangentSegment(pFrom, pTo, offset);
+          drawRailWithHalo(d, col, 2.3 + swB, dash);
+          scene.circle(pFrom.xEdge, pFrom.y, 4.0, { fill: col, stroke: T.paper, sw: 1.2, layer: "nodes" });
+          scene.arrow(pTo.xEdge, pTo.y, 0, { len: 7.8, halfW: 3.7, fill: col, layer: "links" });
 
-        if (vec.viaTier) {
-          const pVia = ptOnTier(vec.viaTier, vec.viaYFrac ?? 0.5, offset);
-          if (pVia) {
-            scene.line(pVia.xLane + 5, pVia.y, pVia.xEdge, pVia.y, {
-              stroke: acc,
-              sw: 1.2,
-              dash: [2.6, 2.0],
-              layer: "links",
-            });
-            scene.circle(pVia.xEdge, pVia.y, 3.2, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
-            drawDiamond(scene, pVia.xLane, pVia.y, 5.8, acc, T.paper, 1.2, "nodes");
-            scene.circle(pVia.xLane, pVia.y, 1.8, { fill: T.panel, stroke: "none", layer: "nodes" });
-            if (vec.viaLabel) {
-              const pillW = Math.min(92, estW(vec.viaLabel, 8.1) + 14);
-              const pillX = r2(pVia.xLane - pillW - 9);
-              if (pillX >= 80) {
-                scene.rect(pillX, r2(pVia.y - 9), pillW, 18, {
-                  rx: 2.5,
-                  fill: T.fill(vec.accent || vec.color),
-                  stroke: acc,
-                  sw: 0.85,
-                  layer: "annotations",
-                });
-                const fitV = fitSafe(vec.viaLabel, pillW - 10, 8.1, 6.9);
-                scene.text(fitV.text, r2(pillX + pillW * 0.5), r2(pVia.y + 2.8), {
-                  size: fitV.size,
-                  fill: T.ink ? T.pen : acc,
-                  anchor: "middle",
-                  layer: "annotations",
-                });
-                usedBadgeYs.push(pVia.y);
+          if (vec.viaTier) {
+            const pVia = ptOnTier(vec.viaTier, vec.viaYFrac ?? 0.5, offset);
+            if (pVia) {
+              scene.line(pVia.xLane + 5, pVia.y, pVia.xEdge, pVia.y, {
+                stroke: acc,
+                sw: 1.2 + swB * 0.4,
+                dash: [2.6, 2.0],
+                layer: "links",
+              });
+              scene.circle(pVia.xEdge, pVia.y, 3.2, { fill: acc, stroke: T.paper, sw: 0.9, layer: "nodes" });
+              drawDiamond(scene, pVia.xLane, pVia.y, 5.8, acc, T.paper, 1.2, "nodes");
+              scene.circle(pVia.xLane, pVia.y, 1.8, { fill: T.panel, stroke: "none", layer: "nodes" });
+              if (vec.viaLabel) {
+                const pillW = Math.min(92, estW(vec.viaLabel, 8.1) + 14);
+                const pillX = r2(pVia.xLane - pillW - 9);
+                if (pillX >= 80) {
+                  scene.rect(pillX, r2(pVia.y - 9), pillW, 18, {
+                    rx: 2.5,
+                    fill: T.fill(vec.accent || vec.color),
+                    stroke: acc,
+                    sw: 0.85,
+                    layer: "annotations",
+                  });
+                  const fitV = fitSafe(vec.viaLabel, pillW - 10, 8.1, 6.9);
+                  scene.text(fitV.text, r2(pillX + pillW * 0.5), r2(pVia.y + 2.8), {
+                    size: fitV.size,
+                    fill: T.ink ? T.pen : acc,
+                    anchor: "middle",
+                    layer: "annotations",
+                  });
+                  usedBadgeYs.push(pVia.y);
+                }
               }
             }
           }
+          badgePrefY = vec.badgeYFrac !== undefined
+            ? Math.min(pFrom.y, pTo.y) + Math.abs(pFrom.y - pTo.y) * vec.badgeYFrac
+            : pTo.y + (pFrom.y - pTo.y) * 0.24;
+          hitMinY = Math.min(pFrom.y, pTo.y);
+          hitMaxY = Math.max(pFrom.y, pTo.y);
         }
-        badgePrefY = vec.badgeYFrac !== undefined
-          ? Math.min(pFrom.y, pTo.y) + Math.abs(pFrom.y - pTo.y) * vec.badgeYFrac
-          : pTo.y + (pFrom.y - pTo.y) * 0.24;
-        hitMinY = Math.min(pFrom.y, pTo.y);
-        hitMaxY = Math.max(pFrom.y, pTo.y);
-      }
 
-      // Numbered Vector Index Medallion along the rail
-      const by = customBadgePos
-        ? customBadgePos.y
-        : claimBadgeY(badgePrefY, Math.max(pGeo.tiers[0].yTop + 14, hitMinY + 8), Math.min(pGeo.botY - 14, hitMaxY - 8));
-      const bx = customBadgePos
-        ? customBadgePos.x
-        : r2(pGeo.leftTangentAt(by) - offset);
-      const discFill = T.ink ? "#181818" : col;
-      const discText = T.ink ? "#ffffff" : S.luminance(discFill) > 0.56 ? "#1f1810" : "#fcf8ef";
-      scene.circle(bx, by, 8.6, { fill: T.paper, stroke: "none", layer: "nodes" });
-      scene.circle(bx, by, 7.2, { fill: discFill, stroke: T.paper, sw: 0.9, layer: "nodes" });
-      scene.text(badgeLabel, bx, r2(by + 2.9), {
-        size: 8.1,
-        fill: discText,
-        anchor: "middle",
-        layer: "labels",
-      });
+        if (skipped) return;
 
-      // Optional concise rail callout tag in the airy upper-left wedge (only when ample space exists)
-      if (vec.railCallout) {
-        const cw = Math.min(104, S.estWidth(vec.railCallout, 8.1) + 12);
-        const cxPill = r2(bx - cw - 11);
-        if (cxPill >= 80) {
-          scene.line(cxPill + cw, by, bx - 8.5, by, { stroke: col, sw: 0.85, dash: [2.2, 1.8], layer: "links" });
-          scene.rect(cxPill, r2(by - 8.5), cw, 17, {
-            rx: 2.5,
-            fill: T.panel,
-            stroke: col,
-            sw: 0.8,
-            layer: "annotations",
-          });
-          const fitC = S.fitText(vec.railCallout, cw - 8, 8.0, 6.9);
-          scene.text(fitC.text, r2(cxPill + cw * 0.5), r2(by + 2.7), {
-            size: fitC.size,
-            fill: T.ink ? T.pen : col,
-            anchor: "middle",
-            layer: "annotations",
+        // Numbered Vector Index Medallion along the rail
+        const by = customBadgePos
+          ? customBadgePos.y
+          : claimBadgeY(badgePrefY, Math.max(pGeo.tiers[0].yTop + 14, hitMinY + 8), Math.min(pGeo.botY - 14, hitMaxY - 8));
+        const bx = customBadgePos
+          ? customBadgePos.x
+          : r2(pGeo.leftTangentAt(by) - offset);
+        const discFill = T.ink ? "#181818" : col;
+        const discText = T.ink ? "#ffffff" : S.luminance(discFill) > 0.56 ? "#1f1810" : "#fcf8ef";
+        scene.circle(bx, by, 8.6, { fill: T.paper, stroke: "none", layer: "nodes" });
+        scene.circle(bx, by, 7.2, { fill: discFill, stroke: T.paper, sw: 0.9, layer: "nodes" });
+        scene.text(badgeLabel, bx, r2(by + 2.9), {
+          size: 8.1,
+          fill: discText,
+          anchor: "middle",
+          layer: "labels",
+        });
+
+        // Optional concise rail callout tag in the airy upper-left wedge (only when ample space exists)
+        if (vec.railCallout) {
+          const cw = Math.min(104, S.estWidth(vec.railCallout, 8.1) + 12);
+          const cxPill = r2(bx - cw - 11);
+          if (cxPill >= 80) {
+            scene.line(cxPill + cw, by, bx - 8.5, by, { stroke: col, sw: 0.85, dash: [2.2, 1.8], layer: "links" });
+            scene.rect(cxPill, r2(by - 8.5), cw, 17, {
+              rx: 2.5,
+              fill: T.panel,
+              stroke: col,
+              sw: 0.8,
+              layer: "annotations",
+            });
+            const fitC = S.fitText(vec.railCallout, cw - 8, 8.0, 6.9);
+            scene.text(fitC.text, r2(cxPill + cw * 0.5), r2(by + 2.7), {
+              size: fitC.size,
+              fill: T.ink ? T.pen : col,
+              anchor: "middle",
+              layer: "annotations",
+            });
+          }
+        }
+
+        if (vSt.focal) {
+          scene.circle(bx, by, 10.6, {
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.5,
+            layer: "hud",
           });
         }
-      }
 
-      scene.hit({
-        id: `vec_rail_${vec.id || idx}`,
-        shape: "circle",
-        cx: bx,
-        cy: by,
-        r: 11,
-        title: `Vector ${badgeLabel} · ${vec.title}`,
-        subtitle: vec.tag || "Mobility & Subversion Vector",
-        badges: (vec.route || []).map((r) => r.label),
-        note: vec.note || vec.summary || "",
-        color: col,
+        scene.hit({
+          id: `vec_rail_${vec.id || idx}`,
+          shape: "circle",
+          cx: bx,
+          cy: by,
+          r: 11,
+          title: `Vector ${badgeLabel} · ${vec.title}`,
+          subtitle: vec.tag || "Mobility & Subversion Vector",
+          badges: (vec.route || []).map((r) => r.label),
+          note: vec.note || vec.summary || "",
+          color: col,
+          meta: vec.id ? { clickPatch: { focusId: vec.id }, priority: vSt.active ? "active" : "dim" } : null,
+        });
       });
     });
   }
 
   // --- Bilateral Right-Flank Systemic Threat / Patronage Rail ---
-  function drawThreatRail(scene, pGeo, rail, sidebarX, T) {
+  function drawThreatRail(scene, pGeo, rail, sidebarX, T, dyn) {
     if (!rail) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const col = T.stroke(rail.color || T.accent);
     const offset = 22;
     const targetRanks = Array.isArray(rail.targetTiers) ? rail.targetTiers : [];
     const sourceRanks = Array.isArray(rail.sourceTiers) ? rail.sourceTiers : [];
     const allRanks = [...new Set([...sourceRanks, ...targetRanks])].sort((a, b) => a - b);
     if (!allRanks.length) return;
+
+    const trSt = isDyn ? dyn.threatRailState(allRanks) : { active: true, focal: false, alpha: 1, swBoost: 0, tapAlpha: () => 1 };
+    const swB = trSt.swBoost || 0;
 
     const yForRank = (rk) => {
       const t = pGeo.tierByRank.get(rk);
@@ -1570,46 +2351,51 @@
     const pTop = pts[0];
     const pBot = pts[pts.length - 1];
 
-    // Main bilateral spine
-    scene.line(pTop.xRail, pTop.y, pBot.xRail, pBot.y, {
-      stroke: col,
-      sw: 1.5,
-      dash: [4, 2.5],
-      layer: "links",
-    });
-
-    // Optional horizontal link into the right sidebar
-    if (rail.connectSidebarY !== false) {
-      const connPt = rail.connectAt === "top" ? pTop : pBot;
-      scene.line(connPt.xRail, connPt.y, sidebarX, connPt.y, {
+    // Main bilateral spine + optional sidebar link
+    withAlpha(scene, trSt.alpha, () => {
+      scene.line(pTop.xRail, pTop.y, pBot.xRail, pBot.y, {
         stroke: col,
-        sw: 1.5,
-        dash: [3.5, 2],
+        sw: 1.5 + swB,
+        dash: [4, 2.5],
         layer: "links",
       });
-      scene.circle(sidebarX, connPt.y, 3.2, { fill: col, stroke: T.paper, sw: 0.9, layer: "nodes" });
-    }
+
+      // Optional horizontal link into the right sidebar
+      if (rail.connectSidebarY !== false) {
+        const connPt = rail.connectAt === "top" ? pTop : pBot;
+        scene.line(connPt.xRail, connPt.y, sidebarX, connPt.y, {
+          stroke: col,
+          sw: 1.5 + swB,
+          dash: [3.5, 2],
+          layer: "links",
+        });
+        scene.circle(sidebarX, connPt.y, 3.2, { fill: col, stroke: T.paper, sw: 0.9, layer: "nodes" });
+      }
+    });
 
     for (const p of pts) {
-      if (p.isTarget) {
-        scene.line(p.xRail, p.y, p.xEdge + 5, p.y, {
-          stroke: col,
-          sw: 1.15,
-          dash: [2.5, 2],
-          layer: "links",
-        });
-        scene.arrow(p.xEdge, p.y, Math.PI, { len: 6.4, halfW: 3.0, fill: col, layer: "links" });
-        scene.circle(p.xRail, p.y, 2.1, { fill: col, stroke: "none", layer: "nodes" });
-      } else if (p.isSource) {
-        scene.line(p.xEdge, p.y, p.xRail, p.y, {
-          stroke: col,
-          sw: 1.15,
-          dash: [2.5, 2],
-          layer: "links",
-        });
-        scene.circle(p.xEdge, p.y, 2.8, { fill: T.panel, stroke: col, sw: 1.3, layer: "nodes" });
-        scene.circle(p.xRail, p.y, 2.1, { fill: col, stroke: "none", layer: "nodes" });
-      }
+      const tA = trSt.tapAlpha ? trSt.tapAlpha(p.rank) : trSt.alpha;
+      withAlpha(scene, tA, () => {
+        if (p.isTarget) {
+          scene.line(p.xRail, p.y, p.xEdge + 5, p.y, {
+            stroke: col,
+            sw: 1.15 + swB * 0.65,
+            dash: [2.5, 2],
+            layer: "links",
+          });
+          scene.arrow(p.xEdge, p.y, Math.PI, { len: 6.4, halfW: 3.0, fill: col, layer: "links" });
+          scene.circle(p.xRail, p.y, 2.1, { fill: col, stroke: "none", layer: "nodes" });
+        } else if (p.isSource) {
+          scene.line(p.xEdge, p.y, p.xRail, p.y, {
+            stroke: col,
+            sw: 1.15 + swB * 0.65,
+            dash: [2.5, 2],
+            layer: "links",
+          });
+          scene.circle(p.xEdge, p.y, 2.8, { fill: T.panel, stroke: col, sw: 1.3, layer: "nodes" });
+          scene.circle(p.xRail, p.y, 2.1, { fill: col, stroke: "none", layer: "nodes" });
+        }
+      });
     }
 
     // Crisp callout pill tucked into the open upper-right wedge strictly left of the vertical divider
@@ -1632,43 +2418,45 @@
         const pillH = useTwoLines ? 27 : 20;
         const py0 = r2(lblY - pillH * 0.5);
 
-        scene.line(lblRailX, lblY, pillX, lblY, { stroke: col, sw: 1.0, dash: [2.2, 1.8], layer: "links" });
-        scene.circle(lblRailX, lblY, 2.2, { fill: col, stroke: "none", layer: "nodes" });
-        scene.rect(pillX, py0, pillW, pillH, {
-          rx: 2.5,
-          fill: T.fill(rail.color || T.accent),
-          stroke: col,
-          sw: 0.85,
-          dash: [2.6, 1.8],
-          layer: "annotations",
+        withAlpha(scene, trSt.alpha, () => {
+          scene.line(lblRailX, lblY, pillX, lblY, { stroke: col, sw: 1.0 + swB * 0.4, dash: [2.2, 1.8], layer: "links" });
+          scene.circle(lblRailX, lblY, 2.2, { fill: col, stroke: "none", layer: "nodes" });
+          scene.rect(pillX, py0, pillW, pillH, {
+            rx: 2.5,
+            fill: T.fill(rail.color || T.accent),
+            stroke: trSt.focal ? (T.ink ? T.pen : T.highlight) : col,
+            sw: trSt.focal ? 1.55 : 0.85,
+            dash: trSt.focal ? undefined : [2.6, 1.8],
+            layer: "annotations",
+          });
+          if (useTwoLines) {
+            const f1 = fitSafe(parts[0], pillW - 8, 7.6, 6.4, { ls: 0.4 });
+            const f2 = fitSafe(parts[1], pillW - 8, 7.4, 6.4, { ls: 0.4 });
+            scene.text(f1.text, r2(pillX + pillW * 0.5), r2(py0 + 11.2), {
+              size: f1.size,
+              ls: 0.4,
+              fill: T.ink ? T.pen : col,
+              anchor: "middle",
+              layer: "annotations",
+            });
+            scene.text(f2.text, r2(pillX + pillW * 0.5), r2(py0 + 21.8), {
+              size: f2.size,
+              ls: 0.4,
+              fill: T.ink ? T.muted : col,
+              anchor: "middle",
+              layer: "annotations",
+            });
+          } else {
+            const fitL = fitSafe(upLabel, pillW - 8, 7.9, 6.5, { ls: 0.45 });
+            scene.text(fitL.text, r2(pillX + pillW * 0.5), r2(lblY + 2.8), {
+              size: fitL.size,
+              ls: 0.45,
+              fill: T.ink ? T.pen : col,
+              anchor: "middle",
+              layer: "annotations",
+            });
+          }
         });
-        if (useTwoLines) {
-          const f1 = fitSafe(parts[0], pillW - 8, 7.6, 6.4, { ls: 0.4 });
-          const f2 = fitSafe(parts[1], pillW - 8, 7.4, 6.4, { ls: 0.4 });
-          scene.text(f1.text, r2(pillX + pillW * 0.5), r2(py0 + 11.2), {
-            size: f1.size,
-            ls: 0.4,
-            fill: T.ink ? T.pen : col,
-            anchor: "middle",
-            layer: "annotations",
-          });
-          scene.text(f2.text, r2(pillX + pillW * 0.5), r2(py0 + 21.8), {
-            size: f2.size,
-            ls: 0.4,
-            fill: T.ink ? T.muted : col,
-            anchor: "middle",
-            layer: "annotations",
-          });
-        } else {
-          const fitL = fitSafe(upLabel, pillW - 8, 7.9, 6.5, { ls: 0.45 });
-          scene.text(fitL.text, r2(pillX + pillW * 0.5), r2(lblY + 2.8), {
-            size: fitL.size,
-            ls: 0.45,
-            fill: T.ink ? T.pen : col,
-            anchor: "middle",
-            layer: "annotations",
-          });
-        }
         scene.hit({
           id: "threat_rail_callout",
           shape: "rect",
@@ -1681,13 +2469,15 @@
           badges: allRanks.map((rk) => `Tier ${toRoman(rk)}`),
           note: rail.note || "",
           color: col,
+          meta: { clickPatch: { mode: "patronage" }, priority: trSt.active ? "active" : "dim" },
         });
       }
     }
   }
 
   // --- Bottom-Left Vector Dossier Strip + Scale Honesty Note ---
-  function drawVectorDossiers(scene, x, y, w, h, vectors, scaleNote, T) {
+  function drawVectorDossiers(scene, x, y, w, h, vectors, scaleNote, T, dyn) {
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const noteH = scaleNote ? 21 : 0;
     const cardsH = h - (noteH ? noteH + 6 : 0);
     const arr = Array.isArray(vectors) ? vectors : [];
@@ -1698,116 +2488,129 @@
       const cardW = r2((w - gap * (n - 1)) / n);
       for (let i = 0; i < n; i++) {
         const vec = arr[i];
+        const vSt = isDyn ? dyn.vectorState(vec, i) : { active: true, focal: false, alpha: 1, swBoost: 0 };
         const cx = r2(x + i * (cardW + gap));
         const col = T.stroke(vec.color || T.accent);
         const badgeLabel = vec.index || toRoman(i + 1);
-
-        scene.rect(cx, y, cardW, cardsH, {
-          rx: 2.5,
-          fill: T.panel,
-          stroke: T.border,
-          sw: 0.85,
-          layer: "bands",
-        });
-        scene.rect(cx, y, 3.6, cardsH, {
-          rx: 1.5,
-          fill: col,
-          stroke: "none",
-          layer: "bands",
-        });
-
-        // Header: Index medallion + Title
-        const discFill = T.ink ? "#181818" : col;
-        const discText = T.ink ? "#ffffff" : S.luminance(discFill) > 0.56 ? "#1f1810" : "#fcf8ef";
-        scene.circle(cx + 14.5, y + 13.5, 6.6, { fill: discFill, stroke: "none", layer: "nodes" });
-        scene.text(badgeLabel, cx + 14.5, y + 16.2, {
-          size: 7.6,
-          fill: discText,
-          anchor: "middle",
-          layer: "labels",
-        });
-        const fitTitle = fitSafe(vec.title || `Vector ${badgeLabel}`, cardW - 30, 9.5, 7.5);
-        scene.text(fitTitle.text, cx + 24.5, y + 16.5, {
-          size: fitTitle.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-
-        // Route Strip with pure inline vector arrows / pluses — auto-scaled so ALL stops fit with zero dangling arrows!
         const route = Array.isArray(vec.route) ? vec.route : [];
-        const ry = y + 30.5;
-        const routeAvailW = cardW - 17;
-        let stepSz = n >= 5 ? 7.3 : 7.8;
-        let arrowStep = 10.5;
-        let plusStep = 8.0;
-        let dotStep = 6.2;
-        let itemGap = 3.0;
-        const measureRoute = (sz, aW, pW, dW, gW) => {
-          let tot = 0;
-          for (let si = 0; si < route.length; si++) {
-            if (si > 0) {
-              const jk = si === route.length - 1 && vec.lastJoiner ? vec.lastJoiner : (vec.joiner || "arrow");
-              tot += (jk === "plus" || jk === "+" ? pW : aW) + 1.5;
-            }
-            tot += dW + estW(String(route[si].label || ""), sz, { ls: 0.15 }) + (si < route.length - 1 ? gW : 0);
-          }
-          return tot;
-        };
-        const rawW = measureRoute(stepSz, arrowStep, plusStep, dotStep, itemGap);
-        if (rawW > routeAvailW && rawW > 1) {
-          const sc = Math.max(0.70, routeAvailW / rawW);
-          stepSz = Math.max(6.2, r1(stepSz * sc));
-          arrowStep = Math.max(7.2, arrowStep * sc);
-          plusStep = Math.max(6.0, plusStep * sc);
-          dotStep = Math.max(5.0, dotStep * sc);
-          itemGap = Math.max(1.5, itemGap * sc);
-        }
 
-        let rx = cx + 9.5;
-        const dotR = stepSz < 6.8 ? 2.0 : 2.4;
-        for (let si = 0; si < route.length; si++) {
-          const step = route[si];
-          if (si > 0) {
-            const joinKind = si === route.length - 1 && vec.lastJoiner ? vec.lastJoiner : (vec.joiner || "arrow");
-            if (joinKind === "plus" || joinKind === "+") {
-              drawInlinePlus(scene, rx + plusStep * 0.45, ry - 2.4, 2.0, T.muted, "links");
-              rx += plusStep + 1.2;
-            } else {
-              drawInlineArrow(scene, rx, ry - 2.4, rx + arrowStep - 1.5, T.muted, 0.85, "links");
-              rx += arrowStep + 1.2;
-            }
-          }
-          const lbl = String(step.label || "");
-          const swCol = T.ink ? "#222222" : (step.color || col);
-          scene.circle(rx + dotR, ry - 2.4, dotR, { fill: swCol, stroke: T.pen, sw: 0.45, layer: "nodes" });
-          scene.text(lbl, r2(rx + dotStep), ry, {
-            size: stepSz,
-            ls: 0.15,
+        withAlpha(scene, vSt.alpha, () => {
+          scene.rect(cx, y, cardW, cardsH, {
+            rx: 2.5,
+            fill: T.panel,
+            stroke: T.border,
+            sw: 0.85,
+            layer: "bands",
+          });
+          scene.rect(cx, y, 3.6, cardsH, {
+            rx: 1.5,
+            fill: col,
+            stroke: "none",
+            layer: "bands",
+          });
+
+          // Header: Index medallion + Title
+          const discFill = T.ink ? "#181818" : col;
+          const discText = T.ink ? "#ffffff" : S.luminance(discFill) > 0.56 ? "#1f1810" : "#fcf8ef";
+          scene.circle(cx + 14.5, y + 13.5, 6.6, { fill: discFill, stroke: "none", layer: "nodes" });
+          scene.text(badgeLabel, cx + 14.5, y + 16.2, {
+            size: 7.6,
+            fill: discText,
+            anchor: "middle",
+            layer: "labels",
+          });
+          const fitTitle = fitSafe(vec.title || `Vector ${badgeLabel}`, cardW - 30, 9.5, 7.5);
+          scene.text(fitTitle.text, cx + 24.5, y + 16.5, {
+            size: fitTitle.size,
             fill: T.pen,
             anchor: "start",
             layer: "labels",
           });
-          rx += dotStep + estW(lbl, stepSz, { ls: 0.15 }) + itemGap;
-        }
 
-        scene.line(cx + 9.5, y + 36.5, cx + cardW - 7.5, y + 36.5, {
-          stroke: T.border,
-          sw: 0.55,
-          opacity: 0.7,
-          layer: "ornaments",
+          // Route Strip with pure inline vector arrows / pluses — auto-scaled so ALL stops fit with zero dangling arrows!
+          const ry = y + 30.5;
+          const routeAvailW = cardW - 17;
+          let stepSz = n >= 5 ? 7.3 : 7.8;
+          let arrowStep = 10.5;
+          let plusStep = 8.0;
+          let dotStep = 6.2;
+          let itemGap = 3.0;
+          const measureRoute = (sz, aW, pW, dW, gW) => {
+            let tot = 0;
+            for (let si = 0; si < route.length; si++) {
+              if (si > 0) {
+                const jk = si === route.length - 1 && vec.lastJoiner ? vec.lastJoiner : (vec.joiner || "arrow");
+                tot += (jk === "plus" || jk === "+" ? pW : aW) + 1.5;
+              }
+              tot += dW + estW(String(route[si].label || ""), sz, { ls: 0.15 }) + (si < route.length - 1 ? gW : 0);
+            }
+            return tot;
+          };
+          const rawW = measureRoute(stepSz, arrowStep, plusStep, dotStep, itemGap);
+          if (rawW > routeAvailW && rawW > 1) {
+            const sc = Math.max(0.70, routeAvailW / rawW);
+            stepSz = Math.max(6.2, r1(stepSz * sc));
+            arrowStep = Math.max(7.2, arrowStep * sc);
+            plusStep = Math.max(6.0, plusStep * sc);
+            dotStep = Math.max(5.0, dotStep * sc);
+            itemGap = Math.max(1.5, itemGap * sc);
+          }
+
+          let rx = cx + 9.5;
+          const dotR = stepSz < 6.8 ? 2.0 : 2.4;
+          for (let si = 0; si < route.length; si++) {
+            const step = route[si];
+            if (si > 0) {
+              const joinKind = si === route.length - 1 && vec.lastJoiner ? vec.lastJoiner : (vec.joiner || "arrow");
+              if (joinKind === "plus" || joinKind === "+") {
+                drawInlinePlus(scene, rx + plusStep * 0.45, ry - 2.4, 2.0, T.muted, "links");
+                rx += plusStep + 1.2;
+              } else {
+                drawInlineArrow(scene, rx, ry - 2.4, rx + arrowStep - 1.5, T.muted, 0.85, "links");
+                rx += arrowStep + 1.2;
+              }
+            }
+            const lbl = String(step.label || "");
+            const swCol = T.ink ? "#222222" : (step.color || col);
+            scene.circle(rx + dotR, ry - 2.4, dotR, { fill: swCol, stroke: T.pen, sw: 0.45, layer: "nodes" });
+            scene.text(lbl, r2(rx + dotStep), ry, {
+              size: stepSz,
+              ls: 0.15,
+              fill: T.pen,
+              anchor: "start",
+              layer: "labels",
+            });
+            rx += dotStep + estW(lbl, stepSz, { ls: 0.15 }) + itemGap;
+          }
+
+          scene.line(cx + 9.5, y + 36.5, cx + cardW - 7.5, y + 36.5, {
+            stroke: T.border,
+            sw: 0.55,
+            opacity: 0.7,
+            layer: "ornaments",
+          });
+
+          // Summary text (3 lines max, calibrated width!)
+          const bodySz = n >= 5 ? 8.0 : 8.5;
+          const lines = wrapSafe(vec.summary || vec.note || "", cardW - 18, bodySz, { italic: true, maxLines: 3 });
+          for (let li = 0; li < lines.length; li++) {
+            scene.text(lines[li], cx + 9.5, r2(y + 49 + li * 11.4), {
+              size: bodySz,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
         });
 
-        // Summary text (3 lines max, calibrated width!)
-        const bodySz = n >= 5 ? 8.0 : 8.5;
-        const lines = wrapSafe(vec.summary || vec.note || "", cardW - 18, bodySz, { italic: true, maxLines: 3 });
-        for (let li = 0; li < lines.length; li++) {
-          scene.text(lines[li], cx + 9.5, r2(y + 49 + li * 11.4), {
-            size: bodySz,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
+        if (vSt.focal) {
+          scene.rect(cx, y, cardW, cardsH, {
+            rx: 2.5,
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.55,
+            layer: "hud",
           });
         }
 
@@ -1823,6 +2626,7 @@
           badges: route.map((r) => r.label),
           note: vec.note || vec.summary || "",
           color: col,
+          meta: vec.id ? { clickPatch: { focusId: vec.id }, priority: vSt.active ? "active" : "dim" } : null,
         });
       }
     }
@@ -1863,8 +2667,9 @@
   }
 
   // --- Upper-Right Comparative Schism / Patronage Panel (`spec.splitPanel`) ---
-  function drawSplitPanel(scene, x, y, w, h, panel, T) {
+  function drawSplitPanel(scene, x, y, w, h, panel, T, dyn) {
     if (!panel) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     drawSectionHeader(scene, x, y, w, panel.title || "II · INSTITUTIONAL SCHISM", panel.subtitle || "", panel.accent || T.highlight, T);
 
     const cols = Array.isArray(panel.columns) ? panel.columns : [];
@@ -1881,93 +2686,107 @@
         const col = cols[i];
         const cx = r2(x + i * (colW + gap));
         const acc = T.stroke(col.accent || T.trim);
-        scene.rect(cx, bodyY, colW, colsH, {
-          rx: 2.5,
-          fill: T.fill(col.accent || T.trim),
-          stroke: T.border,
-          sw: 0.85,
-          layer: "bands",
-        });
-        scene.rect(cx, bodyY, colW, 3.2, {
-          rx: 1.5,
-          fill: acc,
-          stroke: "none",
-          layer: "bands",
-        });
+        const cSt = isDyn ? dyn.splitColState(col) : { alpha: 1, focal: false };
+        const pts = Array.isArray(col.points) ? col.points : [];
 
-        // Header: Title + Realm/Worlds + Constituency Pips
-        const fitN = fitSafe(col.name || "", colW - 20, 11.0, 8.6);
-        scene.text(fitN.text, cx + 10, bodyY + 18.5, {
-          size: fitN.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-        const pips = Array.isArray(col.pips) ? col.pips : [];
-        const pipsW = pips.length ? pips.length * 9 + 6 : 0;
-        if (col.domain || col.worlds) {
-          const fitW = fitSafe(col.domain || col.worlds, Math.max(40, colW - 22 - pipsW), 8.4, 7.0, { italic: true });
-          scene.text(fitW.text, cx + 10, bodyY + 31.5, {
-            size: fitW.size,
-            italic: true,
-            fill: T.ink ? T.muted : acc,
+        withAlpha(scene, cSt.alpha, () => {
+          scene.rect(cx, bodyY, colW, colsH, {
+            rx: 2.5,
+            fill: T.fill(col.accent || T.trim),
+            stroke: T.border,
+            sw: 0.85,
+            layer: "bands",
+          });
+          scene.rect(cx, bodyY, colW, 3.2, {
+            rx: 1.5,
+            fill: acc,
+            stroke: "none",
+            layer: "bands",
+          });
+
+          // Header: Title + Realm/Worlds + Constituency Pips
+          const fitN = fitSafe(col.name || "", colW - 20, 11.0, 8.6);
+          scene.text(fitN.text, cx + 10, bodyY + 18.5, {
+            size: fitN.size,
+            fill: T.pen,
             anchor: "start",
             layer: "labels",
           });
-        }
-        for (let pi = 0; pi < pips.length; pi++) {
-          const px = r2(cx + colW - 10 - (pips.length - 1 - pi) * 9);
-          const pCol = T.ink ? (pi % 2 === 0 ? "#1a1a1a" : "#777777") : pips[pi];
-          scene.circle(px, bodyY + 28.5, 3.0, { fill: pCol, stroke: T.pen, sw: 0.5, layer: "nodes" });
-        }
-        scene.line(cx + 10, bodyY + 38, cx + colW - 10, bodyY + 38, {
-          stroke: acc,
-          sw: 0.65,
-          opacity: 0.45,
-          layer: "ornaments",
-        });
-
-        // Structured bullets / key-value rows (calibrated wrapping!)
-        const pts = Array.isArray(col.points) ? col.points : [];
-        const statusH = col.status ? 22 : 6;
-        const ptsMaxY = bodyY + colsH - statusH;
-        let py = bodyY + 50.5;
-        for (let pi = 0; pi < pts.length && py < ptsMaxY - 4; pi++) {
-          const item = pts[pi];
-          const textStr = typeof item === "object" && item !== null
-            ? (item.k ? `${item.k}: ${item.v || ""}` : String(item.v || ""))
-            : String(item || "");
-          const wrapped = wrapSafe(textStr, colW - 28, 8.5, { maxLines: 3 });
-          drawDiamond(scene, cx + 12.5, py - 2.8, 2.0, acc, "none", 0, "ornaments");
-          for (let wi = 0; wi < wrapped.length && py < ptsMaxY; wi++) {
-            scene.text(wrapped[wi], cx + 18, py, {
-              size: 8.5,
-              fill: wi === 0 ? T.pen : T.muted,
+          const pips = Array.isArray(col.pips) ? col.pips : [];
+          const pipsW = pips.length ? pips.length * 9 + 6 : 0;
+          if (col.domain || col.worlds) {
+            const fitW = fitSafe(col.domain || col.worlds, Math.max(40, colW - 22 - pipsW), 8.4, 7.0, { italic: true });
+            scene.text(fitW.text, cx + 10, bodyY + 31.5, {
+              size: fitW.size,
+              italic: true,
+              fill: T.ink ? T.muted : acc,
               anchor: "start",
               layer: "labels",
             });
-            py += 10.8;
           }
-          py += 2.8;
-        }
-
-        // Bottom verdict/status line with inline vector triangle
-        if (col.status) {
-          const sy = r2(bodyY + colsH - 8.5);
-          scene.line(cx + 10, sy - 11.5, cx + colW - 10, sy - 11.5, {
-            stroke: T.border,
-            sw: 0.5,
-            opacity: 0.65,
+          for (let pi = 0; pi < pips.length; pi++) {
+            const px = r2(cx + colW - 10 - (pips.length - 1 - pi) * 9);
+            const pCol = T.ink ? (pi % 2 === 0 ? "#1a1a1a" : "#777777") : pips[pi];
+            scene.circle(px, bodyY + 28.5, 3.0, { fill: pCol, stroke: T.pen, sw: 0.5, layer: "nodes" });
+          }
+          scene.line(cx + 10, bodyY + 38, cx + colW - 10, bodyY + 38, {
+            stroke: acc,
+            sw: 0.65,
+            opacity: 0.45,
             layer: "ornaments",
           });
-          drawInlineTri(scene, cx + 10, sy - 3.0, 4.6, acc, "labels");
-          const fitS = fitSafe(col.status, colW - 28, 8.3, 6.9, { italic: true });
-          scene.text(fitS.text, cx + 17.5, sy, {
-            size: fitS.size,
-            italic: true,
-            fill: T.ink ? T.pen : acc,
-            anchor: "start",
-            layer: "labels",
+
+          // Structured bullets / key-value rows (calibrated wrapping!)
+          const statusH = col.status ? 22 : 6;
+          const ptsMaxY = bodyY + colsH - statusH;
+          let py = bodyY + 50.5;
+          for (let pi = 0; pi < pts.length && py < ptsMaxY - 4; pi++) {
+            const item = pts[pi];
+            const textStr = typeof item === "object" && item !== null
+              ? (item.k ? `${item.k}: ${item.v || ""}` : String(item.v || ""))
+              : String(item || "");
+            const wrapped = wrapSafe(textStr, colW - 28, 8.5, { maxLines: 3 });
+            drawDiamond(scene, cx + 12.5, py - 2.8, 2.0, acc, "none", 0, "ornaments");
+            for (let wi = 0; wi < wrapped.length && py < ptsMaxY; wi++) {
+              scene.text(wrapped[wi], cx + 18, py, {
+                size: 8.5,
+                fill: wi === 0 ? T.pen : T.muted,
+                anchor: "start",
+                layer: "labels",
+              });
+              py += 10.8;
+            }
+            py += 2.8;
+          }
+
+          // Bottom verdict/status line with inline vector triangle
+          if (col.status) {
+            const sy = r2(bodyY + colsH - 8.5);
+            scene.line(cx + 10, sy - 11.5, cx + colW - 10, sy - 11.5, {
+              stroke: T.border,
+              sw: 0.5,
+              opacity: 0.65,
+              layer: "ornaments",
+            });
+            drawInlineTri(scene, cx + 10, sy - 3.0, 4.6, acc, "labels");
+            const fitS = fitSafe(col.status, colW - 28, 8.3, 6.9, { italic: true });
+            scene.text(fitS.text, cx + 17.5, sy, {
+              size: fitS.size,
+              italic: true,
+              fill: T.ink ? T.pen : acc,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+        });
+
+        if (cSt.focal) {
+          scene.rect(cx, bodyY, colW, colsH, {
+            rx: 2.5,
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.75,
+            layer: "hud",
           });
         }
 
@@ -1983,6 +2802,7 @@
           badges: col.status ? [col.status] : [],
           note: col.note || pts.map((p) => (typeof p === "object" ? `${p.k}: ${p.v}` : p)).join(" · "),
           color: acc,
+          meta: col.id ? { clickPatch: { lens: `era:${col.id}` }, priority: cSt.alpha > 0.5 ? "active" : "dim" } : null,
         });
       }
     }
@@ -1991,71 +2811,85 @@
     if (synth) {
       const sy = r2(bodyY + colsH + 8);
       const acc = T.stroke(synth.accent || T.accent);
-      scene.rect(x, sy, w, synthH, {
-        rx: 2.5,
-        fill: T.fill(synth.accent || T.accent),
-        stroke: T.border,
-        sw: 0.9,
-        layer: "bands",
-      });
-      scene.rect(x, sy, 4.0, synthH, {
-        rx: 1.5,
-        fill: acc,
-        stroke: "none",
-        layer: "bands",
-      });
-
-      const pips = Array.isArray(synth.pips) ? synth.pips : [];
-      const pipsW = pips.length ? pips.length * 9 + 10 : 0;
+      const sSt = isDyn ? dyn.splitSynthState(synth) : { alpha: 1, focal: false };
       const domStr = synth.domain || synth.worlds || "";
-      const domW = domStr ? S.estWidth(domStr, 8.6, { italic: true }) + 10 : 0;
-      const fitTitle = S.fitText(synth.name || "", Math.max(100, w - 26 - domW - pipsW), 10.8, 8.6);
-      scene.text(fitTitle.text, x + 12, sy + 16.5, {
-        size: fitTitle.size,
-        fill: T.pen,
-        anchor: "start",
-        layer: "labels",
-      });
-      if (domStr) {
-        scene.text(domStr, r2(x + w - 10 - pipsW), sy + 16.0, {
-          size: 8.6,
-          italic: true,
-          fill: T.ink ? T.muted : acc,
-          anchor: "end",
-          layer: "labels",
-        });
-      }
-      for (let pi = 0; pi < pips.length; pi++) {
-        const px = r2(x + w - 11 - (pips.length - 1 - pi) * 9);
-        const pCol = T.ink ? (pi % 2 === 0 ? "#1a1a1a" : "#777777") : pips[pi];
-        scene.circle(px, sy + 13.0, 2.9, { fill: pCol, stroke: T.pen, sw: 0.5, layer: "nodes" });
-      }
-      scene.line(x + 12, sy + 22.5, x + w - 10, sy + 22.5, {
-        stroke: acc,
-        sw: 0.6,
-        opacity: 0.45,
-        layer: "ornaments",
-      });
 
-      const textLines = wrapSafe(synth.text || "", w - 26, 8.5, { maxLines: 3 });
-      for (let li = 0; li < textLines.length; li++) {
-        scene.text(textLines[li], x + 12, r2(sy + 35 + li * 11.4), {
-          size: 8.5,
+      withAlpha(scene, sSt.alpha, () => {
+        scene.rect(x, sy, w, synthH, {
+          rx: 2.5,
+          fill: T.fill(synth.accent || T.accent),
+          stroke: T.border,
+          sw: 0.9,
+          layer: "bands",
+        });
+        scene.rect(x, sy, 4.0, synthH, {
+          rx: 1.5,
+          fill: acc,
+          stroke: "none",
+          layer: "bands",
+        });
+
+        const pips = Array.isArray(synth.pips) ? synth.pips : [];
+        const pipsW = pips.length ? pips.length * 9 + 10 : 0;
+        const domW = domStr ? S.estWidth(domStr, 8.6, { italic: true }) + 10 : 0;
+        const fitTitle = S.fitText(synth.name || "", Math.max(100, w - 26 - domW - pipsW), 10.8, 8.6);
+        scene.text(fitTitle.text, x + 12, sy + 16.5, {
+          size: fitTitle.size,
           fill: T.pen,
           anchor: "start",
           layer: "labels",
         });
-      }
-      if (synth.status) {
-        const fy = r2(sy + synthH - 7.5);
-        drawInlineTri(scene, x + 12, fy - 3.0, 4.5, acc, "labels");
-        const fitSt = fitSafe(synth.status, w - 32, 8.3, 7.0, { italic: true });
-        scene.text(fitSt.text, x + 19.5, fy, {
-          size: fitSt.size,
-          italic: true,
-          fill: T.ink ? T.pen : acc,
-          anchor: "start",
-          layer: "labels",
+        if (domStr) {
+          scene.text(domStr, r2(x + w - 10 - pipsW), sy + 16.0, {
+            size: 8.6,
+            italic: true,
+            fill: T.ink ? T.muted : acc,
+            anchor: "end",
+            layer: "labels",
+          });
+        }
+        for (let pi = 0; pi < pips.length; pi++) {
+          const px = r2(x + w - 11 - (pips.length - 1 - pi) * 9);
+          const pCol = T.ink ? (pi % 2 === 0 ? "#1a1a1a" : "#777777") : pips[pi];
+          scene.circle(px, sy + 13.0, 2.9, { fill: pCol, stroke: T.pen, sw: 0.5, layer: "nodes" });
+        }
+        scene.line(x + 12, sy + 22.5, x + w - 10, sy + 22.5, {
+          stroke: acc,
+          sw: 0.6,
+          opacity: 0.45,
+          layer: "ornaments",
+        });
+
+        const textLines = wrapSafe(synth.text || "", w - 26, 8.5, { maxLines: 3 });
+        for (let li = 0; li < textLines.length; li++) {
+          scene.text(textLines[li], x + 12, r2(sy + 35 + li * 11.4), {
+            size: 8.5,
+            fill: T.pen,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
+        if (synth.status) {
+          const fy = r2(sy + synthH - 7.5);
+          drawInlineTri(scene, x + 12, fy - 3.0, 4.5, acc, "labels");
+          const fitSt = fitSafe(synth.status, w - 32, 8.3, 7.0, { italic: true });
+          scene.text(fitSt.text, x + 19.5, fy, {
+            size: fitSt.size,
+            italic: true,
+            fill: T.ink ? T.pen : acc,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
+      });
+
+      if (sSt.focal) {
+        scene.rect(x, sy, w, synthH, {
+          rx: 2.5,
+          fill: "none",
+          stroke: T.ink ? T.pen : T.highlight,
+          sw: 1.75,
+          layer: "hud",
         });
       }
 
@@ -2071,13 +2905,15 @@
         badges: synth.status ? [synth.status] : [],
         note: synth.note || synth.text || "",
         color: acc,
+        meta: { clickPatch: { lens: "era:synthesis" }, priority: sSt.alpha > 0.5 ? "active" : "dim" },
       });
     }
   }
 
   // --- Lower-Right Structured Correspondence / Vulnerability Matrix (`spec.matrixPanel`) ---
-  function drawMatrixPanel(scene, x, y, w, h, panel, T) {
+  function drawMatrixPanel(scene, x, y, w, h, panel, T, dyn) {
     if (!panel) return;
+    const isDyn = Boolean(dyn && dyn.isDynamic);
     const secAccent = T.stroke(panel.accent || T.accent);
     drawSectionHeader(scene, x, y, w, panel.title || "III · CORRESPONDENCE MATRIX", panel.subtitle || "", panel.accent || T.accent, T);
 
@@ -2091,53 +2927,65 @@
       const b = panel.banner;
       const bAcc = T.stroke(b.accent || panel.accent || T.accent);
       const bh = 58;
-      scene.rect(x, curY, w, bh, {
-        rx: 2.5,
-        fill: T.fill(b.accent || panel.accent || T.accent),
-        stroke: bAcc,
-        sw: 1.25,
-        layer: "bands",
-      });
-      scene.rect(x + 3, curY + 3, w - 6, bh - 6, {
-        rx: 1.5,
-        fill: "none",
-        stroke: T.pen,
-        sw: 0.55,
-        dash: [3, 2],
-        opacity: 0.45,
-        layer: "ornaments",
-      });
-      drawDiamond(scene, x + 14, curY + 15, 3.8, bAcc, "none", 0, "ornaments");
-      const badgeStr = b.badge ? String(b.badge).toUpperCase() : "";
-      const badgeEstW = badgeStr ? estW(badgeStr, 7.3, { ls: 0.4 }) + 16 : 0;
-      const fitBT = fitSafe(String(b.title || "").toUpperCase(), Math.max(96, w - 36 - badgeEstW), 9.9, 8.0, { ls: 0.7 });
-      scene.text(fitBT.text, x + 23, curY + 18.2, {
-        size: fitBT.size,
-        ls: 0.7,
-        fill: T.ink ? T.pen : bAcc,
-        anchor: "start",
-        layer: "labels",
-      });
-      if (badgeStr) {
-        drawPillBadge(scene, badgeStr, x + w - 9, curY + 14.8, {
-          size: 7.3,
-          ls: 0.4,
-          anchor: "end",
-          padX: 7,
-          h: 14.2,
-          bg: T.panel,
-          border: bAcc,
-          color: T.ink ? T.pen : bAcc,
-          layer: "annotations",
+      const bSt = isDyn ? dyn.matrixBannerState() : { alpha: 1, focal: false };
+      withAlpha(scene, bSt.alpha, () => {
+        scene.rect(x, curY, w, bh, {
+          rx: 2.5,
+          fill: T.fill(b.accent || panel.accent || T.accent),
+          stroke: bAcc,
+          sw: 1.25,
+          layer: "bands",
         });
-      }
-      const bLines = wrapSafe(b.text || "", w - 28, 8.4, { maxLines: 2 });
-      for (let li = 0; li < bLines.length; li++) {
-        scene.text(bLines[li], x + 12, r2(curY + 34 + li * 11.8), {
-          size: 8.4,
-          fill: T.pen,
+        scene.rect(x + 3, curY + 3, w - 6, bh - 6, {
+          rx: 1.5,
+          fill: "none",
+          stroke: T.pen,
+          sw: 0.55,
+          dash: [3, 2],
+          opacity: 0.45,
+          layer: "ornaments",
+        });
+        drawDiamond(scene, x + 14, curY + 15, 3.8, bAcc, "none", 0, "ornaments");
+        const badgeStr = b.badge ? String(b.badge).toUpperCase() : "";
+        const badgeEstW = badgeStr ? estW(badgeStr, 7.3, { ls: 0.4 }) + 16 : 0;
+        const fitBT = fitSafe(String(b.title || "").toUpperCase(), Math.max(96, w - 36 - badgeEstW), 9.9, 8.0, { ls: 0.7 });
+        scene.text(fitBT.text, x + 23, curY + 18.2, {
+          size: fitBT.size,
+          ls: 0.7,
+          fill: T.ink ? T.pen : bAcc,
           anchor: "start",
           layer: "labels",
+        });
+        if (badgeStr) {
+          drawPillBadge(scene, badgeStr, x + w - 9, curY + 14.8, {
+            size: 7.3,
+            ls: 0.4,
+            anchor: "end",
+            padX: 7,
+            h: 14.2,
+            bg: T.panel,
+            border: bAcc,
+            color: T.ink ? T.pen : bAcc,
+            layer: "annotations",
+          });
+        }
+        const bLines = wrapSafe(b.text || "", w - 28, 8.4, { maxLines: 2 });
+        for (let li = 0; li < bLines.length; li++) {
+          scene.text(bLines[li], x + 12, r2(curY + 34 + li * 11.8), {
+            size: 8.4,
+            fill: T.pen,
+            anchor: "start",
+            layer: "labels",
+          });
+        }
+      });
+      if (bSt.focal) {
+        scene.rect(x, curY, w, bh, {
+          rx: 2.5,
+          fill: "none",
+          stroke: T.ink ? T.pen : T.highlight,
+          sw: 1.85,
+          layer: "hud",
         });
       }
       scene.hit({
@@ -2152,6 +3000,7 @@
         badges: b.badge ? [b.badge] : [],
         note: b.note || b.text || "",
         color: bAcc,
+        meta: { clickPatch: { mode: "patronage" }, priority: bSt.alpha > 0.5 ? "active" : "dim" },
       });
       curY += bh + 7;
     }
@@ -2205,59 +3054,72 @@
         const rx = r2(x + half * (cellW + colGap));
         const ry = r2(gridTop + rIdx * (rowH + rowGap));
         const rAcc = T.stroke(row.color || secAccent);
+        const mSt = isDyn ? dyn.matrixRowState(row) : { alpha: 1, focal: false };
 
-        scene.rect(rx, ry, cellW, rowH, {
-          rx: 2,
-          fill: T.fill(row.color || T.panel),
-          stroke: T.border,
-          sw: 0.7,
-          layer: "bands",
-        });
-
-        // Left icon: 3D viral cube or circular sigil medallion
-        if (row.cubeIcon || panel.rowIcon === "cube") {
-          const cSz = Math.min(13.5, rowH * 0.42);
-          drawMiniCube(scene, rx + 7.5, r2(ry + (rowH - cSz) * 0.5 + 1), cSz, row.color, T, "nodes");
-        } else {
-          drawMedallion(scene, rx + 14.5, r2(ry + rowH * 0.5), Math.min(9.0, rowH * 0.3), row.color, row.sigilKind || row.sigil, T, "nodes");
-        }
-
-        // Right compact status badge (calibrated width!)
-        let badgeRightW = 6;
-        if (row.status) {
-          const stCol = T.stroke(row.statusColor || row.color || secAccent);
-          const bBox = drawPillBadge(scene, String(row.status).toUpperCase(), rx + cellW - 5, r2(ry + 11.2), {
-            size: 6.8,
-            ls: 0.3,
-            anchor: "end",
-            padX: 5.2,
-            h: 12.6,
-            bg: T.panel,
-            border: stCol,
-            color: T.ink ? T.pen : stCol,
-            layer: "labels",
+        withAlpha(scene, mSt.alpha, () => {
+          scene.rect(rx, ry, cellW, rowH, {
+            rx: 2,
+            fill: T.fill(row.color || T.panel),
+            stroke: T.border,
+            sw: 0.7,
+            layer: "bands",
           });
-          badgeRightW = bBox.w + 9;
-        }
 
-        const tx = rx + 27;
-        const nameStr = row.sublabel ? `${row.label} · ${row.sublabel}` : row.label;
-        const fitN = fitSafe(nameStr, Math.max(40, cellW - 28 - badgeRightW), 9.3, 7.4);
-        scene.text(fitN.text, tx, r2(ry + rowH * 0.41), {
-          size: fitN.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
+          // Left icon: 3D viral cube or circular sigil medallion
+          if (row.cubeIcon || panel.rowIcon === "cube") {
+            const cSz = Math.min(13.5, rowH * 0.42);
+            drawMiniCube(scene, rx + 7.5, r2(ry + (rowH - cSz) * 0.5 + 1), cSz, row.color, T, "nodes");
+          } else {
+            drawMedallion(scene, rx + 14.5, r2(ry + rowH * 0.5), Math.min(9.0, rowH * 0.3), row.color, row.sigilKind || row.sigil, T, "nodes");
+          }
 
-        if (row.role) {
-          const fitR = fitSafe(row.role, cellW - 35, 8.0, 6.7, { italic: true });
-          scene.text(fitR.text, tx, r2(ry + rowH * 0.80), {
-            size: fitR.size,
-            italic: true,
-            fill: T.muted,
+          // Right compact status badge (calibrated width!)
+          let badgeRightW = 6;
+          if (row.status) {
+            const stCol = T.stroke(row.statusColor || row.color || secAccent);
+            const bBox = drawPillBadge(scene, String(row.status).toUpperCase(), rx + cellW - 5, r2(ry + 11.2), {
+              size: 6.8,
+              ls: 0.3,
+              anchor: "end",
+              padX: 5.2,
+              h: 12.6,
+              bg: T.panel,
+              border: stCol,
+              color: T.ink ? T.pen : stCol,
+              layer: "labels",
+            });
+            badgeRightW = bBox.w + 9;
+          }
+
+          const tx = rx + 27;
+          const nameStr = row.sublabel ? `${row.label} · ${row.sublabel}` : row.label;
+          const fitN = fitSafe(nameStr, Math.max(40, cellW - 28 - badgeRightW), 9.3, 7.4);
+          scene.text(fitN.text, tx, r2(ry + rowH * 0.41), {
+            size: fitN.size,
+            fill: T.pen,
             anchor: "start",
             layer: "labels",
+          });
+
+          if (row.role) {
+            const fitR = fitSafe(row.role, cellW - 35, 8.0, 6.7, { italic: true });
+            scene.text(fitR.text, tx, r2(ry + rowH * 0.80), {
+              size: fitR.size,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+        });
+
+        if (mSt.focal) {
+          scene.rect(rx, ry, cellW, rowH, {
+            rx: 2,
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.55,
+            layer: "hud",
           });
         }
 
@@ -2274,6 +3136,7 @@
           note: row.note || row.role || "",
           color: rAcc,
           relatedIds: row.relatedId ? [row.relatedId] : [],
+          meta: row.relatedId ? { clickPatch: { focusId: row.relatedId }, priority: mSt.alpha > 0.5 ? "active" : "dim" } : null,
         });
       });
     } else if (rows.length) {
@@ -2311,94 +3174,108 @@
       rows.forEach((row, idx) => {
         const ry = r2(gridTop + idx * (rowH + rowGap));
         const rAcc = T.stroke(row.color || secAccent);
-        scene.rect(x, ry, w, rowH, {
-          rx: 2,
-          fill: T.fill(row.color || T.panel),
-          stroke: T.border,
-          sw: 0.75,
-          layer: "bands",
+        const mSt = isDyn ? dyn.matrixRowState(row) : { alpha: 1, focal: false };
+
+        withAlpha(scene, mSt.alpha, () => {
+          scene.rect(x, ry, w, rowH, {
+            rx: 2,
+            fill: T.fill(row.color || T.panel),
+            stroke: T.border,
+            sw: 0.75,
+            layer: "bands",
+          });
+          scene.rect(x, ry, 3.6, rowH, {
+            rx: 1.5,
+            fill: rAcc,
+            stroke: "none",
+            layer: "bands",
+          });
+
+          // Subtle column rules
+          for (const vx of [c2x, c3x, c4x]) {
+            scene.line(vx, ry + 5, vx, ry + rowH - 5, { stroke: T.border, sw: 0.5, opacity: 0.55, layer: "grid" });
+          }
+
+          // Col 1: Vector Sigil + Element/Aspect Name
+          const medR = Math.min(10.8, rowH * 0.27);
+          drawMedallion(scene, c1x + 17.5, r2(ry + rowH * 0.5), medR, row.color, row.sigilKind || row.sigil, T, "nodes");
+          const fitE1 = fitSafe(row.label || "", colW1 - 35, 9.6, 7.6);
+          scene.text(fitE1.text, c1x + 32, r2(ry + rowH * 0.42), {
+            size: fitE1.size,
+            fill: T.ink ? T.pen : rAcc,
+            anchor: "start",
+            layer: "labels",
+          });
+          if (row.sublabel) {
+            const fitE2 = fitSafe(row.sublabel, colW1 - 35, 7.9, 6.7, { italic: true });
+            scene.text(fitE2.text, c1x + 32, r2(ry + rowH * 0.74), {
+              size: fitE2.size,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+
+          // Col 2: Pilgrim / Agent + Origin
+          if (row.agent) {
+            const fitA1 = fitSafe(row.agent, colW2 - 12, 9.1, 7.4);
+            scene.text(fitA1.text, c2x + 6, r2(ry + rowH * 0.42), {
+              size: fitA1.size,
+              fill: T.pen,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+          if (row.origin) {
+            const fitA2 = fitSafe(row.origin, colW2 - 12, 7.9, 6.7, { italic: true });
+            scene.text(fitA2.text, c2x + 6, r2(ry + rowH * 0.74), {
+              size: fitA2.size,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+
+          // Col 3: Wrapped Alchemical / Canon Role
+          const roleLines = wrapSafe(row.role || "", colW3 - 14, 8.3, { maxLines: 3 });
+          const lineStep = 10.8;
+          const startY = r2(ry + (rowH - (roleLines.length - 1) * lineStep) * 0.5 + 2.8);
+          for (let li = 0; li < roleLines.length; li++) {
+            scene.text(roleLines[li], c3x + 6, r2(startY + li * lineStep), {
+              size: 8.3,
+              fill: T.pen,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+
+          // Col 4: Outcome / Apotheosis Pill (calibrated pill width!)
+          if (row.status) {
+            const stCol = T.stroke(row.statusColor || row.color || secAccent);
+            const fitSt = fitSafe(row.status, colW4 - 22, 8.0, 6.6, { ls: 0.25 });
+            drawPillBadge(scene, fitSt.text, r2(c4x + colW4 * 0.5), r2(ry + rowH * 0.5), {
+              size: fitSt.size,
+              ls: 0.25,
+              anchor: "middle",
+              padX: 6.5,
+              h: 18.0,
+              bg: T.panel,
+              border: stCol,
+              color: T.ink ? T.pen : stCol,
+              layer: "labels",
+            });
+          }
         });
-        scene.rect(x, ry, 3.6, rowH, {
-          rx: 1.5,
-          fill: rAcc,
-          stroke: "none",
-          layer: "bands",
-        });
 
-        // Subtle column rules
-        for (const vx of [c2x, c3x, c4x]) {
-          scene.line(vx, ry + 5, vx, ry + rowH - 5, { stroke: T.border, sw: 0.5, opacity: 0.55, layer: "grid" });
-        }
-
-        // Col 1: Vector Sigil + Element/Aspect Name
-        const medR = Math.min(10.8, rowH * 0.27);
-        drawMedallion(scene, c1x + 17.5, r2(ry + rowH * 0.5), medR, row.color, row.sigilKind || row.sigil, T, "nodes");
-        const fitE1 = fitSafe(row.label || "", colW1 - 35, 9.6, 7.6);
-        scene.text(fitE1.text, c1x + 32, r2(ry + rowH * 0.42), {
-          size: fitE1.size,
-          fill: T.ink ? T.pen : rAcc,
-          anchor: "start",
-          layer: "labels",
-        });
-        if (row.sublabel) {
-          const fitE2 = fitSafe(row.sublabel, colW1 - 35, 7.9, 6.7, { italic: true });
-          scene.text(fitE2.text, c1x + 32, r2(ry + rowH * 0.74), {
-            size: fitE2.size,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
-
-        // Col 2: Pilgrim / Agent + Origin
-        if (row.agent) {
-          const fitA1 = fitSafe(row.agent, colW2 - 12, 9.1, 7.4);
-          scene.text(fitA1.text, c2x + 6, r2(ry + rowH * 0.42), {
-            size: fitA1.size,
-            fill: T.pen,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
-        if (row.origin) {
-          const fitA2 = fitSafe(row.origin, colW2 - 12, 7.9, 6.7, { italic: true });
-          scene.text(fitA2.text, c2x + 6, r2(ry + rowH * 0.74), {
-            size: fitA2.size,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
-
-        // Col 3: Wrapped Alchemical / Canon Role
-        const roleLines = wrapSafe(row.role || "", colW3 - 14, 8.3, { maxLines: 3 });
-        const lineStep = 10.8;
-        const startY = r2(ry + (rowH - (roleLines.length - 1) * lineStep) * 0.5 + 2.8);
-        for (let li = 0; li < roleLines.length; li++) {
-          scene.text(roleLines[li], c3x + 6, r2(startY + li * lineStep), {
-            size: 8.3,
-            fill: T.pen,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
-
-        // Col 4: Outcome / Apotheosis Pill (calibrated pill width!)
-        if (row.status) {
-          const stCol = T.stroke(row.statusColor || row.color || secAccent);
-          const fitSt = fitSafe(row.status, colW4 - 22, 8.0, 6.6, { ls: 0.25 });
-          drawPillBadge(scene, fitSt.text, r2(c4x + colW4 * 0.5), r2(ry + rowH * 0.5), {
-            size: fitSt.size,
-            ls: 0.25,
-            anchor: "middle",
-            padX: 6.5,
-            h: 18.0,
-            bg: T.panel,
-            border: stCol,
-            color: T.ink ? T.pen : stCol,
-            layer: "labels",
+        if (mSt.focal) {
+          scene.rect(x, ry, w, rowH, {
+            rx: 2,
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.55,
+            layer: "hud",
           });
         }
 
@@ -2415,6 +3292,7 @@
           note: row.note || row.role || "",
           color: rAcc,
           relatedIds: row.relatedId ? [row.relatedId] : [],
+          meta: row.relatedId ? { clickPatch: { focusId: row.relatedId }, priority: mSt.alpha > 0.5 ? "active" : "dim" } : null,
         });
       });
     }
@@ -2424,54 +3302,66 @@
       const ly = r2(y + h - locksH);
       const gap = 8;
       const lw = r2((w - gap * (locks.length - 1)) / locks.length);
+      const lSt = isDyn ? dyn.lockState() : { alpha: 1, focal: false };
       for (let i = 0; i < locks.length; i++) {
         const lk = locks[i];
         const lx = r2(x + i * (lw + gap));
         const lAcc = T.stroke(lk.accent || T.trim);
-        scene.rect(lx, ly, lw, locksH, {
-          rx: 2.5,
-          fill: T.panel,
-          stroke: T.border,
-          sw: 0.85,
-          layer: "bands",
-        });
-        scene.rect(lx, ly, lw, 2.8, {
-          rx: 1.5,
-          fill: lAcc,
-          stroke: "none",
-          layer: "bands",
-        });
-        if (lk.badge) {
-          const fitB = S.fitText(String(lk.badge).toUpperCase(), lw - 14, 7.3, 6.5, { ls: 0.8 });
-          scene.text(fitB.text, lx + 8, ly + 13.5, {
-            size: fitB.size,
-            ls: 0.75,
-            fill: T.ink ? T.muted : lAcc,
+        withAlpha(scene, lSt.alpha, () => {
+          scene.rect(lx, ly, lw, locksH, {
+            rx: 2.5,
+            fill: T.panel,
+            stroke: T.border,
+            sw: 0.85,
+            layer: "bands",
+          });
+          scene.rect(lx, ly, lw, 2.8, {
+            rx: 1.5,
+            fill: lAcc,
+            stroke: "none",
+            layer: "bands",
+          });
+          if (lk.badge) {
+            const fitB = S.fitText(String(lk.badge).toUpperCase(), lw - 14, 7.3, 6.5, { ls: 0.8 });
+            scene.text(fitB.text, lx + 8, ly + 13.5, {
+              size: fitB.size,
+              ls: 0.75,
+              fill: T.ink ? T.muted : lAcc,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+          const fitT = S.fitText(lk.title || "", lw - 14, 9.6, 7.8);
+          scene.text(fitT.text, lx + 8, ly + 26, {
+            size: fitT.size,
+            fill: T.pen,
             anchor: "start",
             layer: "labels",
           });
-        }
-        const fitT = S.fitText(lk.title || "", lw - 14, 9.6, 7.8);
-        scene.text(fitT.text, lx + 8, ly + 26, {
-          size: fitT.size,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
+          scene.line(lx + 8, ly + 31.5, lx + lw - 8, ly + 31.5, {
+            stroke: T.border,
+            sw: 0.55,
+            opacity: 0.7,
+            layer: "ornaments",
+          });
+          const lLines = wrapSafe(lk.text || "", lw - 18, 8.0, { italic: true, maxLines: 4 });
+          for (let li = 0; li < lLines.length; li++) {
+            scene.text(lLines[li], lx + 8, r2(ly + 43 + li * 10.5), {
+              size: 8.0,
+              italic: true,
+              fill: T.muted,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
         });
-        scene.line(lx + 8, ly + 31.5, lx + lw - 8, ly + 31.5, {
-          stroke: T.border,
-          sw: 0.55,
-          opacity: 0.7,
-          layer: "ornaments",
-        });
-        const lLines = wrapSafe(lk.text || "", lw - 18, 8.0, { italic: true, maxLines: 4 });
-        for (let li = 0; li < lLines.length; li++) {
-          scene.text(lLines[li], lx + 8, r2(ly + 43 + li * 10.5), {
-            size: 8.0,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
+        if (lSt.focal) {
+          scene.rect(lx, ly, lw, locksH, {
+            rx: 2.5,
+            fill: "none",
+            stroke: T.ink ? T.pen : T.highlight,
+            sw: 1.35,
+            layer: "hud",
           });
         }
         scene.hit({
@@ -2492,7 +3382,7 @@
   }
 
   // --- Master Archetype Entry Point ---
-  function buildHierarchy(scene, spec, c, geo, data) {
+  function buildHierarchy(scene, spec, c, geo, data, dvArg) {
     const T = S.theme(c);
     const sp = spec && typeof spec === "object" ? spec : {};
 
@@ -2542,6 +3432,9 @@
     const groups = Array.isArray(sp.groups) ? sp.groups : [];
     const vectors = Array.isArray(sp.vectors) ? sp.vectors : [];
 
+    const dv = unwrapDynamicView(dvArg);
+    const dyn = computeHierarchyDynamic(dv, sp, geo, tiers, groups, vectors);
+
     // Reserve clean bottom strip under pyramid for Vector Dossier Cards + Tufte Scale Honesty Note
     const hasBottomStrip = vectors.length > 0 || !!sp.scaleNote;
     const dossierStripH = vectors.length > 0 ? (sp.scaleNote ? 114 : 88) : (sp.scaleNote ? 24 : 0);
@@ -2558,23 +3451,65 @@
     });
 
     // Draw Left Pyramid, Vectors, Right-Flank Mandate Rail, and Bottom Dossier Strip
-    drawPyramid(scene, pGeo, sp, T);
-    drawVectors(scene, pGeo, vectors, T);
-    drawThreatRail(scene, pGeo, sp.threatRail, sidebarX, T);
+    drawPyramid(scene, pGeo, sp, T, dyn);
+    drawVectors(scene, pGeo, vectors, T, dyn);
+    drawThreatRail(scene, pGeo, sp.threatRail, sidebarX, T, dyn);
     if (hasBottomStrip) {
-      drawVectorDossiers(scene, leftX, contentBot - dossierStripH, leftZoneW, dossierStripH, vectors, sp.scaleNote || "", T);
+      drawVectorDossiers(scene, leftX, contentBot - dossierStripH, leftZoneW, dossierStripH, vectors, sp.scaleNote || "", T, dyn);
     }
 
     // Draw Right-Hand Comparative Split Panel (Top) & Structured Correspondence Matrix (Bottom)
     const splitH = sp.splitPanel && sp.matrixPanel ? 308 : sp.splitPanel ? contentBot - contentTop : 0;
     if (sp.splitPanel) {
-      drawSplitPanel(scene, sidebarX, contentTop, sidebarW, splitH, sp.splitPanel, T);
+      drawSplitPanel(scene, sidebarX, contentTop, sidebarW, splitH, sp.splitPanel, T, dyn);
     }
     if (sp.matrixPanel) {
       const matTop = sp.splitPanel ? contentTop + splitH + 14 : contentTop;
       const matH = contentBot - matTop;
-      drawMatrixPanel(scene, sidebarX, matTop, sidebarW, matH, sp.matrixPanel, T);
+      drawMatrixPanel(scene, sidebarX, matTop, sidebarW, matH, sp.matrixPanel, T, dyn);
     }
+
+    if (dyn.isDynamic && dyn.readout) {
+      emitReadoutChip(scene, leftX + leftZoneW - 2, contentTop + 7.5, dyn.readout.title.toUpperCase(), "", T, {
+        anchor: "end",
+        maxW: 390,
+      });
+    }
+
+    setSceneMeta(scene, {
+      dynamicActive: dyn.isDynamic,
+      readout: dyn.readout,
+      geometry: {
+        archetype: "cast-hierarchy",
+        kind: "cast-hierarchy",
+        cx: pGeo.cx,
+        topY: pyrTopY,
+        botY: pGeo.botY,
+        tiers: pGeo.tiers.map((t) => ({
+          rank: t.rank,
+          roman: t.roman,
+          group: t.group,
+          yTop: t.yTop,
+          yBot: t.yBot,
+          yMid: t.yMid,
+          cells: t.cells.map((cl) => ({ id: cl.id, name: cl.name })),
+        })),
+        groups: pGeo.groupRects.map((g) => ({
+          id: g.id,
+          label: g.label,
+          fromTier: g.fromTier,
+          toTier: g.toTier,
+          yTop: g.yTop,
+          yBot: g.yBot,
+        })),
+        stages: dyn.stages.map((st, i) => ({
+          index: i,
+          id: st.id,
+          label: st.label,
+          detail: st.detail,
+        })),
+      },
+    });
   }
 
   R.register("cast-hierarchy", buildHierarchy);

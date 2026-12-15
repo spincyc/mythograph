@@ -263,7 +263,7 @@
     scene.arcText(text, cx, cy, r, midDeg, { ...st, size: r1(sz), ls: r2(curLs) });
   }
 
-  function buildCosmology(scene, spec, c, geo, data) {
+  function buildCosmology(scene, spec, c, geo, data, dv = null) {
     const T = theme(c);
     const meta = spec.meta || {};
     const hasMetaRows = Array.isArray(spec.metaRows) && spec.metaRows.length > 0;
@@ -735,6 +735,239 @@
     });
     const nodeById = new Map(nodeBoxes.map((b) => [b.id, b]));
 
+    // ───────────────────────── DYNAMIC POWER-FLOW GRAPH & LENS STATE ─────────────────────────
+    const dynMode = dv?.mode || null;
+    const dynLens = dv?.lens || null;
+    const dynFocusRaw = dv?.focusId || null;
+    const dynConduits = Array.isArray(dv?.filterIds) && dv.filterIds.length ? new Set(dv.filterIds.map(String)) : null;
+    const isDynamic = Boolean(dynMode || dynLens || dynFocusRaw || dynConduits);
+
+    const coreId = String(core.id || "core");
+    const normId = (id) => (id === "core" ? coreId : String(id || ""));
+
+    // Build label lookup & directed power-flow adjacency + Panel I <-> Panel II semantic association map
+    const labelById = new Map();
+    labelById.set(coreId, Array.isArray(core.title || core.name) ? (core.title || core.name).join(" ") : String(core.title || core.name || "Core"));
+    for (const rg of rings) {
+      if (rg.id) labelById.set(String(rg.id), String(rg.topLabel || rg.label || rg.id));
+      for (const s of rg.sectors) labelById.set(String(s.id), String(s.name || s.id));
+    }
+    for (const b of nodeBoxes) labelById.set(b.id, String(b.node.name || b.id));
+    const mRowsPre = Array.isArray(matrix.rows) ? matrix.rows : [];
+    const fItemsPre = Array.isArray(matrix.footerStrip?.items) ? matrix.footerStrip.items : [];
+    for (const row of mRowsPre) {
+      if (row?.id) labelById.set(String(row.id), row.prefix ? `${row.prefix} ${row.name}` : String(row.name || row.id));
+    }
+    for (const fi of fItemsPre) {
+      if (fi?.id) labelById.set(String(fi.id), [fi.card, fi.occupant].filter(Boolean).join(" — ") || String(fi.id));
+    }
+
+    const outAdj = new Map(); // u -> [{ to, type }]
+    const inAdj = new Map();  // v -> [{ from, type }]
+    const assocAdj = new Map(); // bidirectional Panel I <-> Panel II relatedIds
+    const addDir = (u, v, type) => {
+      if (!u || !v) return;
+      if (!outAdj.has(u)) outAdj.set(u, []);
+      outAdj.get(u).push({ to: v, type });
+      if (!inAdj.has(v)) inAdj.set(v, []);
+      inAdj.get(v).push({ from: u, type });
+    };
+    const addAssoc = (a, b) => {
+      if (!a || !b || a === b) return;
+      if (!assocAdj.has(a)) assocAdj.set(a, new Set());
+      if (!assocAdj.has(b)) assocAdj.set(b, new Set());
+      assocAdj.get(a).add(b);
+      assocAdj.get(b).add(a);
+    };
+
+    for (const b of nodeBoxes) {
+      for (const cd of b.node.conduits || []) {
+        addDir(normId(cd.from), b.id, String(cd.type || "derived"));
+      }
+      for (const rid of b.node.relatedIds || []) addAssoc(b.id, normId(rid));
+    }
+    for (const lk of Array.isArray(cosmo.links) ? cosmo.links : []) {
+      addDir(normId(lk.from), normId(lk.to), String(lk.type || "derived"));
+    }
+    for (const rid of core.relatedIds || []) addAssoc(coreId, normId(rid));
+    for (const rg of rings) {
+      for (const rid of rg.relatedIds || []) addAssoc(String(rg.id || ""), normId(rid));
+      for (const s of rg.sectors) {
+        for (const rid of s.relatedIds || []) addAssoc(String(s.id), normId(rid));
+      }
+    }
+    for (const row of mRowsPre) {
+      for (const rid of row.relatedIds || []) addAssoc(String(row.id), normId(rid));
+    }
+    for (const fi of fItemsPre) {
+      for (const rid of fi.relatedIds || []) addAssoc(String(fi.id), normId(rid));
+    }
+
+    // BFS Power-Flow Tracing when focusId is set
+    const focalId = dynFocusRaw ? normId(dynFocusRaw) : null;
+    const upstreamSet = new Set();
+    const downstreamSet = new Set();
+    const tracedNodes = new Set();
+    const tracedEdgeKeys = new Set();
+
+    if (focalId) {
+      tracedNodes.add(focalId);
+      const astrolabeSeeds = [focalId];
+      // If user clicked a Panel II row or footer card, also seed astrolabe BFS from its relatedIds!
+      const isAstro = focalId === coreId || sectorById.has(focalId) || nodeById.has(focalId);
+      if (!isAstro && assocAdj.has(focalId)) {
+        for (const rel of assocAdj.get(focalId)) {
+          if (rel === coreId || sectorById.has(rel) || nodeById.has(rel)) {
+            astrolabeSeeds.push(rel);
+            tracedNodes.add(rel);
+          }
+        }
+      }
+      // Upstream BFS (ancestors)
+      if (dynMode !== "downstream") {
+        const q = [...astrolabeSeeds];
+        const seen = new Set(q);
+        while (q.length) {
+          const cur = q.shift();
+          for (const e of inAdj.get(cur) || []) {
+            if (dynConduits && !dynConduits.has(e.type)) continue;
+            tracedEdgeKeys.add(`${e.from}->${cur}:${e.type}`);
+            if (!seen.has(e.from)) {
+              seen.add(e.from);
+              upstreamSet.add(e.from);
+              tracedNodes.add(e.from);
+              q.push(e.from);
+            }
+          }
+        }
+      }
+      // Downstream BFS (descendants)
+      if (dynMode !== "upstream") {
+        const q = [...astrolabeSeeds];
+        const seen = new Set(q);
+        while (q.length) {
+          const cur = q.shift();
+          for (const e of outAdj.get(cur) || []) {
+            if (dynConduits && !dynConduits.has(e.type)) continue;
+            tracedEdgeKeys.add(`${cur}->${e.to}:${e.type}`);
+            if (!seen.has(e.to)) {
+              seen.add(e.to);
+              downstreamSet.add(e.to);
+              tracedNodes.add(e.to);
+              q.push(e.to);
+            }
+          }
+        }
+      }
+      // Sync Panel II rows & footer cards semantically linked to any traced Astrolabe entity
+      for (const tid of Array.from(tracedNodes)) {
+        for (const rel of assocAdj.get(tid) || []) {
+          tracedNodes.add(rel);
+        }
+      }
+    }
+
+    // Conduit Layer multi-filter endpoints
+    const conduitTouchedIds = new Set();
+    if (dynConduits) {
+      for (const b of nodeBoxes) {
+        for (const cd of b.node.conduits || []) {
+          if (dynConduits.has(String(cd.type || "derived"))) {
+            conduitTouchedIds.add(normId(cd.from));
+            conduitTouchedIds.add(b.id);
+          }
+        }
+      }
+      for (const lk of Array.isArray(cosmo.links) ? cosmo.links : []) {
+        if (dynConduits.has(String(lk.type || "derived"))) {
+          conduitTouchedIds.add(normId(lk.from));
+          conduitTouchedIds.add(normId(lk.to));
+        }
+      }
+      for (const tid of Array.from(conduitTouchedIds)) {
+        for (const rel of assocAdj.get(tid) || []) conduitTouchedIds.add(rel);
+      }
+    }
+
+    // Realm / Tier Lens active set
+    const lensActiveIds = new Set();
+    if (dynLens) {
+      if (dynLens === "core") {
+        lensActiveIds.add(coreId);
+        for (const e of outAdj.get(coreId) || []) lensActiveIds.add(e.to);
+      } else if (dynLens === "orbitals") {
+        for (const b of nodeBoxes) lensActiveIds.add(b.id);
+      } else if (dynLens === "anomalies") {
+        for (const b of nodeBoxes) {
+          const k = String(b.node.kind || "");
+          if (k === "scar" || k === "shard" || k === "anomaly" || (b.node.conduits || []).some((cd) => cd.type === "shattered" || cd.type === "blind" || cd.type === "scar")) {
+            lensActiveIds.add(b.id);
+            for (const cd of b.node.conduits || []) lensActiveIds.add(normId(cd.from));
+          }
+        }
+        for (const rg of rings) {
+          for (const s of rg.sectors) {
+            if (s.shattered || s.insulated) lensActiveIds.add(String(s.id));
+          }
+        }
+      } else {
+        const matchRing = rings.find((rg) => String(rg.id) === dynLens);
+        if (matchRing) {
+          lensActiveIds.add(String(matchRing.id));
+          for (const s of matchRing.sectors) lensActiveIds.add(String(s.id));
+        } else {
+          lensActiveIds.add(dynLens);
+        }
+      }
+      for (const lid of Array.from(lensActiveIds)) {
+        for (const rel of assocAdj.get(lid) || []) lensActiveIds.add(rel);
+      }
+    }
+
+    function entityAlpha(id, ringId = null) {
+      if (!isDynamic) return 1;
+      const nid = normId(id);
+      let a = 1;
+      if (focalId) {
+        a = Math.min(a, tracedNodes.has(nid) || (ringId && tracedNodes.has(ringId)) ? 1 : 0.15);
+      }
+      if (dynLens) {
+        const inLens = lensActiveIds.has(nid) || (ringId && lensActiveIds.has(ringId));
+        a = Math.min(a, inLens ? 1 : 0.16);
+      }
+      if (dynConduits) {
+        a = Math.min(a, conduitTouchedIds.has(nid) ? 1 : 0.24);
+      }
+      return a;
+    }
+
+    function conduitState(fromIdRaw, toIdRaw, typeStr) {
+      if (!isDynamic) return { alpha: 1, boost: false };
+      const u = normId(fromIdRaw);
+      const v = normId(toIdRaw);
+      const t = String(typeStr || "derived");
+      if (dynConduits && !dynConduits.has(t)) return { alpha: 0.08, boost: false };
+      if (focalId) {
+        const onTrace = tracedEdgeKeys.has(`${u}->${v}:${t}`);
+        return { alpha: onTrace ? 1 : 0.12, boost: onTrace };
+      }
+      if (dynLens) {
+        const touches = lensActiveIds.has(u) || lensActiveIds.has(v);
+        return { alpha: touches ? 1 : 0.12, boost: touches && !!dynConduits };
+      }
+      if (dynConduits) return { alpha: 1, boost: true };
+      return { alpha: 1, boost: false };
+    }
+
+    function traceRingColor(id) {
+      if (!focalId) return null;
+      const nid = normId(id);
+      if (nid === focalId) return T.ink ? T.pen : T.highlight;
+      if (upstreamSet.has(nid)) return T.ink ? T.pen : T.accent2;
+      if (downstreamSet.has(nid)) return T.ink ? T.pen : T.accent;
+      return null;
+    }
+
     // Max outer radius of sector rings for arterial clearance
     const maxSectorROut = rings.reduce((acc, rg) => (rg.sectors.length ? Math.max(acc, rg.rOut) : acc), rCore + 20);
     const firstSectorRIn = rings.reduce((acc, rg) => (rg.sectors.length ? Math.min(acc, rg.rIn) : acc), rCore + 36);
@@ -743,73 +976,92 @@
     const conduitCasing = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, "#060c13", 0.4) : T.paper;
     function drawConduit(box, cond) {
       const type = String(cond.type || "derived");
+      const cs = conduitState(cond.from, box.id, type);
+      const swAdd = cs.boost ? 1.05 : 0;
       const targetAngle = num(box.node.angle, 0);
-      if (type === "derived" || type === "elder-derived") {
-        const parent = sectorById.get(cond.from);
-        const startR = parent ? parent.rOut + 1 : maxSectorROut + 1;
-        const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
-        const p0 = polar(cx, cy, startR, fromA);
-        const midA = (fromA + targetAngle) * 0.5;
-        const cp = polar(cx, cy, (startR + box.r) * 0.5 - 3, midA);
-        const p1 = anchorOnBox(box, cp[0], cp[1]);
-        const col = T.ink ? "#181818" : T.stroke(cond.color || T.trim);
-        const d = `M${p0[0]} ${p0[1]} Q${cp[0]} ${cp[1]} ${p1[0]} ${p1[1]}`;
-        scene.path(d, { stroke: conduitCasing, sw: 3.4, opacity: 0.72, layer: "links" });
-        scene.path(d, { stroke: col, sw: 1.75, opacity: 0.92, layer: "links" });
-        scene.circle(p0[0], p0[1], 2.4, { fill: col, stroke: conduitCasing, sw: 0.7, layer: "links" });
-        scene.circle(p1[0], p1[1], 2.0, { fill: col, layer: "links" });
-      } else if (type === "shattered" || type === "shattered-shard") {
-        const parent = sectorById.get(cond.from);
-        const startR = parent ? parent.rOut + 2.5 : maxSectorROut + 2.5;
-        const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
-        const p0 = polar(cx, cy, startR, fromA);
-        const p1 = anchorOnBox(box, p0[0], p0[1]);
-        const mx = (p0[0] + p1[0]) * 0.5;
-        const my = (p0[1] + p1[1]) * 0.5;
-        const nx = -(p1[1] - p0[1]) * 0.08;
-        const ny = (p1[0] - p0[0]) * 0.08;
-        const q1 = [r2(p0[0] * 0.65 + p1[0] * 0.35 + nx), r2(p0[1] * 0.65 + p1[1] * 0.35 + ny)];
-        const q2 = [r2(mx - nx * 0.85), r2(my - ny * 0.85)];
-        const d = `M${p0[0]} ${p0[1]} L${q1[0]} ${q1[1]} L${q2[0]} ${q2[1]} L${p1[0]} ${p1[1]}`;
-        const col = T.ink ? "#1e1e1e" : T.stroke(cond.color || box.node.color || T.accent2);
-        if (!T.ink) scene.path(d, { stroke: col, sw: 3.2, opacity: 0.2, layer: "links" });
-        scene.path(d, { stroke: col, sw: 1.5, dash: [4.8, 2.2], opacity: 0.94, layer: "links" });
-        scene.circle(p0[0], p0[1], 2.3, { fill: col, stroke: conduitCasing, sw: 0.65, layer: "links" });
-      } else if (type === "arterial" || type === "krul-vein" || type === "scar" || type === "excised-scar") {
-        const via = num(cond.viaAngle, targetAngle);
-        const isScar = type === "scar" || type === "excised-scar";
-        const p0 = polar(cx, cy, rCore + 1, via);
-        const pMid1 = polar(cx, cy, firstSectorRIn - 2, via);
-        const pMid2 = polar(cx, cy, maxSectorROut + 13, via);
-        const pCtrl = polar(cx, cy, maxSectorROut + 22, (via + targetAngle) * 0.5);
-        const p1 = anchorOnBox(box, pCtrl[0], pCtrl[1]);
-        const d = `M${p0[0]} ${p0[1]} L${pMid1[0]} ${pMid1[1]} L${pMid2[0]} ${pMid2[1]} Q${pCtrl[0]} ${pCtrl[1]} ${p1[0]} ${p1[1]}`;
-        const col = T.ink ? "#222222" : T.stroke(cond.color || (isScar ? "#df8b5b" : core.color || T.accent));
-        scene.path(d, { stroke: conduitCasing, sw: 3.0, opacity: 0.74, layer: "links" });
-        scene.path(d, {
-          stroke: col,
-          sw: isScar ? 1.75 : 1.5,
-          dash: isScar ? [5.2, 2.4] : undefined,
-          opacity: 0.92,
-          layer: "links",
-        });
-        scene.circle(p1[0], p1[1], 2.0, { fill: col, layer: "links" });
-      } else if (type === "kin" || type === "elder-kin" || type === "blind") {
-        const parent = sectorById.get(cond.from);
-        const startR = parent ? parent.rOut + 1 : maxSectorROut + 1;
-        const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
-        const p0 = polar(cx, cy, startR, fromA);
-        const p1 = anchorOnBox(box, p0[0], p0[1]);
-        const col = T.ink ? "#3a3a3a" : T.stroke(cond.color || box.node.color || T.accent2);
-        scene.line(p0[0], p0[1], p1[0], p1[1], {
-          stroke: col,
-          sw: 1.25,
-          dash: type === "blind" ? [3.5, 2.2, 1.2, 2.2] : [2, 2.8],
-          opacity: 0.86,
-          layer: "links",
-        });
-        scene.circle(p0[0], p0[1], 2.0, { fill: col, layer: "links" });
-      }
+
+      scene.withAlpha(cs.alpha, () => {
+        if (type === "derived" || type === "elder-derived") {
+          const parent = sectorById.get(cond.from);
+          const startR = parent ? parent.rOut + 1 : maxSectorROut + 1;
+          const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
+          const p0 = polar(cx, cy, startR, fromA);
+          const midA = (fromA + targetAngle) * 0.5;
+          const cp = polar(cx, cy, (startR + box.r) * 0.5 - 3, midA);
+          const p1 = anchorOnBox(box, cp[0], cp[1]);
+          const col = T.ink ? "#181818" : T.stroke(cond.color || T.trim);
+          const d = `M${p0[0]} ${p0[1]} Q${cp[0]} ${cp[1]} ${p1[0]} ${p1[1]}`;
+          scene.path(d, { stroke: conduitCasing, sw: 3.4 + swAdd, opacity: 0.72, layer: "links" });
+          scene.path(d, { stroke: col, sw: 1.75 + swAdd, opacity: 0.92, layer: "links" });
+          scene.circle(p0[0], p0[1], 2.4, { fill: col, stroke: conduitCasing, sw: 0.7, layer: "links" });
+          scene.circle(p1[0], p1[1], 2.0, { fill: col, layer: "links" });
+          if (cs.boost) {
+            const mx = 0.25 * p0[0] + 0.5 * cp[0] + 0.25 * p1[0];
+            const my = 0.25 * p0[1] + 0.5 * cp[1] + 0.25 * p1[1];
+            scene.arrow(mx, my, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), { len: 7.5, halfW: 3.4, fill: col, layer: "hud" });
+          }
+        } else if (type === "shattered" || type === "shattered-shard") {
+          const parent = sectorById.get(cond.from);
+          const startR = parent ? parent.rOut + 2.5 : maxSectorROut + 2.5;
+          const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
+          const p0 = polar(cx, cy, startR, fromA);
+          const p1 = anchorOnBox(box, p0[0], p0[1]);
+          const mx = (p0[0] + p1[0]) * 0.5;
+          const my = (p0[1] + p1[1]) * 0.5;
+          const nx = -(p1[1] - p0[1]) * 0.08;
+          const ny = (p1[0] - p0[0]) * 0.08;
+          const q1 = [r2(p0[0] * 0.65 + p1[0] * 0.35 + nx), r2(p0[1] * 0.65 + p1[1] * 0.35 + ny)];
+          const q2 = [r2(mx - nx * 0.85), r2(my - ny * 0.85)];
+          const d = `M${p0[0]} ${p0[1]} L${q1[0]} ${q1[1]} L${q2[0]} ${q2[1]} L${p1[0]} ${p1[1]}`;
+          const col = T.ink ? "#1e1e1e" : T.stroke(cond.color || box.node.color || T.accent2);
+          if (!T.ink) scene.path(d, { stroke: col, sw: 3.2 + swAdd, opacity: 0.2, layer: "links" });
+          scene.path(d, { stroke: col, sw: 1.5 + swAdd, dash: [4.8, 2.2], opacity: 0.94, layer: "links" });
+          scene.circle(p0[0], p0[1], 2.3, { fill: col, stroke: conduitCasing, sw: 0.65, layer: "links" });
+          if (cs.boost) {
+            scene.arrow(mx, my, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), { len: 7.5, halfW: 3.4, fill: col, layer: "hud" });
+          }
+        } else if (type === "arterial" || type === "krul-vein" || type === "scar" || type === "excised-scar") {
+          const via = num(cond.viaAngle, targetAngle);
+          const isScar = type === "scar" || type === "excised-scar";
+          const p0 = polar(cx, cy, rCore + 1, via);
+          const pMid1 = polar(cx, cy, firstSectorRIn - 2, via);
+          const pMid2 = polar(cx, cy, maxSectorROut + 13, via);
+          const pCtrl = polar(cx, cy, maxSectorROut + 22, (via + targetAngle) * 0.5);
+          const p1 = anchorOnBox(box, pCtrl[0], pCtrl[1]);
+          const d = `M${p0[0]} ${p0[1]} L${pMid1[0]} ${pMid1[1]} L${pMid2[0]} ${pMid2[1]} Q${pCtrl[0]} ${pCtrl[1]} ${p1[0]} ${p1[1]}`;
+          const col = T.ink ? "#222222" : T.stroke(cond.color || (isScar ? "#df8b5b" : core.color || T.accent));
+          scene.path(d, { stroke: conduitCasing, sw: 3.0 + swAdd, opacity: 0.74, layer: "links" });
+          scene.path(d, {
+            stroke: col,
+            sw: (isScar ? 1.75 : 1.5) + swAdd,
+            dash: isScar ? [5.2, 2.4] : undefined,
+            opacity: 0.92,
+            layer: "links",
+          });
+          scene.circle(p1[0], p1[1], 2.0, { fill: col, layer: "links" });
+          if (cs.boost) {
+            scene.arrow(pMid2[0], pMid2[1], Math.atan2(p1[1] - pMid2[1], p1[0] - pMid2[0]), { len: 7.5, halfW: 3.4, fill: col, layer: "hud" });
+          }
+        } else if (type === "kin" || type === "elder-kin" || type === "blind") {
+          const parent = sectorById.get(cond.from);
+          const startR = parent ? parent.rOut + 1 : maxSectorROut + 1;
+          const fromA = num(cond.fromAngle, parent ? parent.sector.midDeg : targetAngle);
+          const p0 = polar(cx, cy, startR, fromA);
+          const p1 = anchorOnBox(box, p0[0], p0[1]);
+          const col = T.ink ? "#3a3a3a" : T.stroke(cond.color || box.node.color || T.accent2);
+          scene.line(p0[0], p0[1], p1[0], p1[1], {
+            stroke: col,
+            sw: 1.25 + swAdd,
+            dash: type === "blind" ? [3.5, 2.2, 1.2, 2.2] : [2, 2.8],
+            opacity: 0.86,
+            layer: "links",
+          });
+          scene.circle(p0[0], p0[1], 2.0, { fill: col, layer: "links" });
+          if (cs.boost) {
+            scene.arrow((p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), { len: 7.2, halfW: 3.2, fill: col, layer: "hud" });
+          }
+        }
+      });
     }
 
     for (const box of nodeBoxes) {
@@ -864,10 +1116,19 @@
               ? [2, 2.8]
               : undefined;
         const d = `M${p0[0]} ${p0[1]} Q${ctrlX} ${ctrlY} ${p1[0]} ${p1[1]}`;
-        scene.path(d, { stroke: conduitCasing, sw: 2.8, opacity: 0.65, layer: "links" });
-        scene.path(d, { stroke: col, sw: 1.45, dash, opacity: 0.88, layer: "links" });
-        scene.circle(p0[0], p0[1], 2.1, { fill: col, layer: "links" });
-        scene.circle(p1[0], p1[1], 2.1, { fill: col, layer: "links" });
+        const lks = conduitState(lk.from, lk.to, lk.type || "derived");
+        const swAdd = lks.boost ? 1.1 : 0;
+        scene.withAlpha(lks.alpha, () => {
+          scene.path(d, { stroke: conduitCasing, sw: 2.8 + swAdd, opacity: 0.65, layer: "links" });
+          scene.path(d, { stroke: col, sw: 1.45 + swAdd, dash, opacity: 0.88, layer: "links" });
+          scene.circle(p0[0], p0[1], 2.1, { fill: col, layer: "links" });
+          scene.circle(p1[0], p1[1], 2.1, { fill: col, layer: "links" });
+          if (lks.boost) {
+            const qx = 0.25 * p0[0] + 0.5 * ctrlX + 0.25 * p1[0];
+            const qy = 0.25 * p0[1] + 0.5 * ctrlY + 0.25 * p1[1];
+            scene.arrow(qx, qy, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), { len: 7.5, halfW: 3.4, fill: col, layer: "hud" });
+          }
+        });
       }
     }
 
@@ -890,36 +1151,39 @@
         const txtCol = T.ink ? "#121212" : T.dark ? colorMix(baseCol, "#ffffff", 0.62) : T.pen;
         const subCol = T.ink ? "#3a3a3a" : T.dark ? colorMix(baseCol, "#f5efe0", 0.35) : T.text(baseCol);
 
-        const fullD = `${wedgePath(cx, cy, rIn, rOut, 0, 180)} ${wedgePath(cx, cy, rIn, rOut, 180, 360)}`;
-        scene.path(fullD, { fill: fillCol, fillOp: T.ink ? 1 : 0.96, stroke: "none", layer: "bands" });
-        for (let a = 0; a < 360; a += 15) {
-          const p0 = polar(cx, cy, rOut, a);
-          const p1 = polar(cx, cy, rOut + 3.0, a);
-          scene.line(p0[0], p0[1], p1[0], p1[1], {
-            stroke: strokeCol,
-            sw: 0.7,
-            opacity: T.ink ? 0.5 : 0.48,
-            layer: "ornaments",
-          });
-        }
-        scene.circle(cx, cy, rOut, { fill: "none", stroke: strokeCol, sw: 1.15, opacity: 0.85, layer: "bands" });
-        scene.circle(cx, cy, rIn, { fill: "none", stroke: T.trim, sw: 0.85, opacity: 0.72, layer: "bands" });
+        const rgAlpha = entityAlpha(rg.id || `ring_${rIdx}`, rg.id);
+        scene.withAlpha(rgAlpha, () => {
+          const fullD = `${wedgePath(cx, cy, rIn, rOut, 0, 180)} ${wedgePath(cx, cy, rIn, rOut, 180, 360)}`;
+          scene.path(fullD, { fill: fillCol, fillOp: T.ink ? 1 : 0.96, stroke: "none", layer: "bands" });
+          for (let a = 0; a < 360; a += 15) {
+            const p0 = polar(cx, cy, rOut, a);
+            const p1 = polar(cx, cy, rOut + 3.0, a);
+            scene.line(p0[0], p0[1], p1[0], p1[1], {
+              stroke: strokeCol,
+              sw: 0.7,
+              opacity: T.ink ? 0.5 : 0.48,
+              layer: "ornaments",
+            });
+          }
+          scene.circle(cx, cy, rOut, { fill: "none", stroke: strokeCol, sw: 1.15, opacity: 0.85, layer: "bands" });
+          scene.circle(cx, cy, rIn, { fill: "none", stroke: T.trim, sw: 0.85, opacity: 0.72, layer: "bands" });
 
-        if (rg.topLabel || rg.label) {
-          drawFittedArcText(scene, rg.topLabel || rg.label, cx, cy, rMid, 270, 146, 9.2, 7.2, {
-            ls: 1.4,
-            fill: txtCol,
-            layer: "labels",
-          });
-        }
-        if (rg.bottomLabel || rg.subtitle) {
-          drawFittedArcText(scene, rg.bottomLabel || rg.subtitle, cx, cy, rMid + 1.5, 90, 148, 8.6, 7.0, {
-            italic: true,
-            ls: 0.35,
-            fill: subCol,
-            layer: "labels",
-          });
-        }
+          if (rg.topLabel || rg.label) {
+            drawFittedArcText(scene, rg.topLabel || rg.label, cx, cy, rMid, 270, 146, 9.2, 7.2, {
+              ls: 1.4,
+              fill: txtCol,
+              layer: "labels",
+            });
+          }
+          if (rg.bottomLabel || rg.subtitle) {
+            drawFittedArcText(scene, rg.bottomLabel || rg.subtitle, cx, cy, rMid + 1.5, 90, 148, 8.6, 7.0, {
+              italic: true,
+              ls: 0.35,
+              fill: subCol,
+              layer: "labels",
+            });
+          }
+        });
         if (rg.note) {
           const topPt = polar(cx, cy, rMid, 270);
           scene.hit({
@@ -934,6 +1198,7 @@
             note: rg.note,
             color: T.stroke(baseCol),
             relatedIds: rg.relatedIds || [],
+            meta: { kind: "ring", action: "trace", entityId: String(rg.id || `ring_${rIdx}`) },
           });
         }
         continue;
@@ -958,152 +1223,165 @@
         const sTextCol = accentInk(sCol);
         const isBottom = isLowerHemisphere(s.midDeg);
         const haloCol = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, "#081018", 0.5) : T.paper;
+        const availMidPx = rMid * deg2rad(Math.max(10, s.spanDeg - 4));
+        const secAlpha = entityAlpha(s.id, rg.id);
+        const secGlow = traceRingColor(s.id);
 
-        if (s.shattered) {
-          // 4 jagged displaced shards + glowing fault cracks!
-          const pieces = 4;
-          const totalSpan = s.a1 - s.a0;
-          const gap = Math.min(3.0, totalSpan * 0.042);
-          const pieceSpan = (totalSpan - gap * (pieces - 1)) / pieces;
-          const drOffsets = [-2.4, 3.0, -2.0, 2.6];
+        scene.withAlpha(secAlpha, () => {
+          if (s.shattered) {
+            // 4 jagged displaced shards + glowing fault cracks!
+            const pieces = 4;
+            const totalSpan = s.a1 - s.a0;
+            const gap = Math.min(3.0, totalSpan * 0.042);
+            const pieceSpan = (totalSpan - gap * (pieces - 1)) / pieces;
+            const drOffsets = [-2.4, 3.0, -2.0, 2.6];
 
-          for (let p = 0; p < pieces; p++) {
-            const sa0 = s.a0 + p * (pieceSpan + gap);
-            const sa1 = sa0 + pieceSpan;
-            const dr = drOffsets[p % drOffsets.length];
-            const jl = p > 0;
-            const jr = p < pieces - 1;
-            const dShard = shatteredShardPath(cx, cy, rIn + dr, rOut + dr, sa0, sa1, p * 1.7 + sIdx, jl, jr);
-            scene.path(dShard, {
-              fill: T.ink ? hatchPat : sCol,
-              fillOp: T.ink ? 1 : T.dark ? 0.19 : 0.17,
+            for (let p = 0; p < pieces; p++) {
+              const sa0 = s.a0 + p * (pieceSpan + gap);
+              const sa1 = sa0 + pieceSpan;
+              const dr = drOffsets[p % drOffsets.length];
+              const jl = p > 0;
+              const jr = p < pieces - 1;
+              const dShard = shatteredShardPath(cx, cy, rIn + dr, rOut + dr, sa0, sa1, p * 1.7 + sIdx, jl, jr);
+              scene.path(dShard, {
+                fill: T.ink ? hatchPat : sCol,
+                fillOp: T.ink ? 1 : T.dark ? 0.19 : 0.17,
+                stroke: sStroke,
+                sw: 1.3,
+                strokeOp: 0.92,
+                layer: "bands",
+              });
+              const dInner = shatteredShardPath(cx, cy, rIn + dr + 3, rOut + dr - 3, sa0 + 0.9, sa1 - 0.9, p, false, false);
+              scene.path(dInner, {
+                fill: "none",
+                stroke: T.trim,
+                sw: 0.45,
+                dash: [3, 2],
+                opacity: T.ink ? 0.55 : 0.45,
+                layer: "bands",
+              });
+              // Fault crack along gap after shard
+              if (p < pieces - 1) {
+                const gapA = sa1 + gap * 0.5;
+                const c0 = polar(cx, cy, rIn - 5, gapA + (p - 1) * 0.6);
+                const c1 = polar(cx, cy, rIn + thick * 0.3, gapA - 1.4);
+                const c2 = polar(cx, cy, rIn + thick * 0.64, gapA + 1.6);
+                const c3 = polar(cx, cy, rOut + 10, gapA - 0.8);
+                const crackD = `M${c0[0]} ${c0[1]} L${c1[0]} ${c1[1]} L${c2[0]} ${c2[1]} L${c3[0]} ${c3[1]}`;
+                scene.path(crackD, {
+                  stroke: T.ink ? "#121212" : T.accent,
+                  sw: 1.4,
+                  opacity: T.ink ? 0.85 : 0.8,
+                  layer: "bands",
+                });
+                scene.path(crackD, {
+                  stroke: sStroke,
+                  sw: 0.65,
+                  dash: [2.4, 2.4],
+                  opacity: 0.68,
+                  layer: "bands",
+                });
+              }
+            }
+          } else {
+            const dWedge = wedgePath(cx, cy, rIn, rOut, s.a0, s.a1);
+            const dInner = wedgePath(cx, cy, rIn + 3.2, rOut - 3.2, s.a0 + 0.9, s.a1 - 0.9);
+            scene.path(dWedge, {
+              fill: T.ink ? (s.insulated ? dotPat : "#ffffff") : sCol,
+              fillOp: T.ink ? 1 : T.dark ? 0.16 : 0.15,
               stroke: sStroke,
-              sw: 1.3,
-              strokeOp: 0.92,
+              sw: 1.2,
+              strokeOp: 0.88,
               layer: "bands",
             });
-            const dInner = shatteredShardPath(cx, cy, rIn + dr + 3, rOut + dr - 3, sa0 + 0.9, sa1 - 0.9, p, false, false);
             scene.path(dInner, {
               fill: "none",
               stroke: T.trim,
               sw: 0.45,
-              dash: [3, 2],
-              opacity: T.ink ? 0.55 : 0.45,
+              opacity: T.ink ? 0.45 : 0.36,
               layer: "bands",
             });
-            // Fault crack along gap after shard
-            if (p < pieces - 1) {
-              const gapA = sa1 + gap * 0.5;
-              const c0 = polar(cx, cy, rIn - 5, gapA + (p - 1) * 0.6);
-              const c1 = polar(cx, cy, rIn + thick * 0.3, gapA - 1.4);
-              const c2 = polar(cx, cy, rIn + thick * 0.64, gapA + 1.6);
-              const c3 = polar(cx, cy, rOut + 10, gapA - 0.8);
-              const crackD = `M${c0[0]} ${c0[1]} L${c1[0]} ${c1[1]} L${c2[0]} ${c2[1]} L${c3[0]} ${c3[1]}`;
-              scene.path(crackD, {
-                stroke: T.ink ? "#121212" : T.accent,
-                sw: 1.4,
-                opacity: T.ink ? 0.85 : 0.8,
-                layer: "bands",
-              });
-              scene.path(crackD, {
+            if (s.insulated) {
+              scene.path(arcPath(cx, cy, rOut + 3.8, s.a0 + 1.5, s.a1 - 1.5, false), {
                 stroke: sStroke,
-                sw: 0.65,
-                dash: [2.4, 2.4],
-                opacity: 0.68,
+                sw: 1.15,
+                dash: [2.5, 2.4],
+                opacity: T.ink ? 0.85 : 0.68,
                 layer: "bands",
               });
             }
           }
-        } else {
-          const dWedge = wedgePath(cx, cy, rIn, rOut, s.a0, s.a1);
-          const dInner = wedgePath(cx, cy, rIn + 3.2, rOut - 3.2, s.a0 + 0.9, s.a1 - 0.9);
-          scene.path(dWedge, {
-            fill: T.ink ? (s.insulated ? dotPat : "#ffffff") : sCol,
-            fillOp: T.ink ? 1 : T.dark ? 0.16 : 0.15,
-            stroke: sStroke,
-            sw: 1.2,
-            strokeOp: 0.88,
-            layer: "bands",
-          });
-          scene.path(dInner, {
-            fill: "none",
-            stroke: T.trim,
-            sw: 0.45,
-            opacity: T.ink ? 0.45 : 0.36,
-            layer: "bands",
-          });
-          if (s.insulated) {
-            scene.path(arcPath(cx, cy, rOut + 3.8, s.a0 + 1.5, s.a1 - 1.5, false), {
-              stroke: sStroke,
-              sw: 1.15,
-              dash: [2.5, 2.4],
-              opacity: T.ink ? 0.85 : 0.68,
-              layer: "bands",
+
+          if (secGlow) {
+            scene.path(wedgePath(cx, cy, rIn - 1.5, rOut + 1.5, s.a0, s.a1), {
+              fill: "none",
+              stroke: secGlow,
+              sw: s.id === focalId ? 2.4 : 1.75,
+              layer: "hud",
             });
           }
-        }
 
-        // Hemisphere-aware curved sector typography
-        const nameStr = String(s.name || "");
-        const aspectStr = String(s.aspect || "");
-        const availMidPx = rMid * deg2rad(Math.max(10, s.spanDeg - 4));
-        let lines = Array.isArray(s.nameLines) && s.nameLines.length ? s.nameLines : null;
-        if (!lines && nameStr.includes(" ") && estWidth(nameStr, 9.2, { ls: 0.5 }) > availMidPx * 0.94 && thick >= 48) {
-          // Auto-split long sector titles onto 2 concentric arc lines!
-          const words = nameStr.split(/\s+/);
-          const half = Math.ceil(words.length / 2);
-          lines = [words.slice(0, half).join(" "), words.slice(half).join(" ")];
-        }
+          // Hemisphere-aware curved sector typography
+          const nameStr = String(s.name || "");
+          const aspectStr = String(s.aspect || "");
+          let lines = Array.isArray(s.nameLines) && s.nameLines.length ? s.nameLines : null;
+          if (!lines && nameStr.includes(" ") && estWidth(nameStr, 9.2, { ls: 0.5 }) > availMidPx * 0.94 && thick >= 48) {
+            // Auto-split long sector titles onto 2 concentric arc lines!
+            const words = nameStr.split(/\s+/);
+            const half = Math.ceil(words.length / 2);
+            lines = [words.slice(0, half).join(" "), words.slice(half).join(" ")];
+          }
 
-        const primaryFill = T.ink ? "#121212" : T.dark ? (s.shattered ? colorMix(sCol, "#ffffff", 0.84) : T.pen) : T.pen;
-        const aspectFill = T.ink ? "#3a3a3a" : T.dark ? colorMix(sCol, "#ffffff", 0.4) : sTextCol;
-        const haloOpts = s.shattered ? { halo: haloCol, haloW: T.ink ? 2.5 : 3.2 } : {};
-        const effectiveSpan = s.shattered ? Math.max(20, s.spanDeg - 7) : s.spanDeg;
+          const primaryFill = T.ink ? "#121212" : T.dark ? (s.shattered ? colorMix(sCol, "#ffffff", 0.84) : T.pen) : T.pen;
+          const aspectFill = T.ink ? "#3a3a3a" : T.dark ? colorMix(sCol, "#ffffff", 0.4) : sTextCol;
+          const haloOpts = s.shattered ? { halo: haloCol, haloW: T.ink ? 2.5 : 3.2 } : {};
+          const effectiveSpan = s.shattered ? Math.max(20, s.spanDeg - 7) : s.spanDeg;
 
-        if (lines && lines.length >= 2) {
-          const rL1 = isBottom ? rIn + thick * 0.29 : rOut - thick * 0.25;
-          const rL2 = isBottom ? rIn + thick * 0.52 : rOut - thick * 0.49;
-          const rSub = isBottom ? rOut - thick * 0.2 : rIn + thick * 0.23;
-          drawFittedArcText(scene, lines[0], cx, cy, rL1, s.midDeg, effectiveSpan, 9.2, 7.2, {
-            ls: 0.55,
-            fill: primaryFill,
-            layer: "labels",
-            ...haloOpts,
-          });
-          drawFittedArcText(scene, lines[1], cx, cy, rL2, s.midDeg, effectiveSpan, 9.2, 7.2, {
-            ls: 0.55,
-            fill: primaryFill,
-            layer: "labels",
-            ...haloOpts,
-          });
-          if (aspectStr) {
-            drawFittedArcText(scene, aspectStr, cx, cy, rSub, s.midDeg, effectiveSpan, 8.6, 6.8, {
-              italic: true,
-              ls: 0.2,
-              fill: aspectFill,
+          if (lines && lines.length >= 2) {
+            const rL1 = isBottom ? rIn + thick * 0.29 : rOut - thick * 0.25;
+            const rL2 = isBottom ? rIn + thick * 0.52 : rOut - thick * 0.49;
+            const rSub = isBottom ? rOut - thick * 0.2 : rIn + thick * 0.23;
+            drawFittedArcText(scene, lines[0], cx, cy, rL1, s.midDeg, effectiveSpan, 9.2, 7.2, {
+              ls: 0.55,
+              fill: primaryFill,
               layer: "labels",
               ...haloOpts,
             });
-          }
-        } else {
-          const rTitle = aspectStr ? (isBottom ? rIn + thick * 0.41 : rOut - thick * 0.35) : rMid;
-          const rSub = isBottom ? rOut - thick * 0.26 : rIn + thick * 0.31;
-          drawFittedArcText(scene, nameStr, cx, cy, rTitle, s.midDeg, effectiveSpan, thick >= 54 ? 9.6 : 8.9, 7.0, {
-            ls: s.shattered ? 0.7 : 0.55,
-            fill: primaryFill,
-            layer: "labels",
-            ...haloOpts,
-          });
-          if (aspectStr) {
-            drawFittedArcText(scene, aspectStr, cx, cy, rSub, s.midDeg, effectiveSpan, 8.6, 6.8, {
-              italic: true,
-              ls: 0.15,
-              fill: aspectFill,
+            drawFittedArcText(scene, lines[1], cx, cy, rL2, s.midDeg, effectiveSpan, 9.2, 7.2, {
+              ls: 0.55,
+              fill: primaryFill,
               layer: "labels",
               ...haloOpts,
             });
+            if (aspectStr) {
+              drawFittedArcText(scene, aspectStr, cx, cy, rSub, s.midDeg, effectiveSpan, 8.6, 6.8, {
+                italic: true,
+                ls: 0.2,
+                fill: aspectFill,
+                layer: "labels",
+                ...haloOpts,
+              });
+            }
+          } else {
+            const rTitle = aspectStr ? (isBottom ? rIn + thick * 0.41 : rOut - thick * 0.35) : rMid;
+            const rSub = isBottom ? rOut - thick * 0.26 : rIn + thick * 0.31;
+            drawFittedArcText(scene, nameStr, cx, cy, rTitle, s.midDeg, effectiveSpan, thick >= 54 ? 9.6 : 8.9, 7.0, {
+              ls: s.shattered ? 0.7 : 0.55,
+              fill: primaryFill,
+              layer: "labels",
+              ...haloOpts,
+            });
+            if (aspectStr) {
+              drawFittedArcText(scene, aspectStr, cx, cy, rSub, s.midDeg, effectiveSpan, 8.6, 6.8, {
+                italic: true,
+                ls: 0.15,
+                fill: aspectFill,
+                layer: "labels",
+                ...haloOpts,
+              });
+            }
           }
-        }
+        });
 
         // Interactive hit region at sector midpoint
         const hitPt = polar(cx, cy, rMid, s.midDeg);
@@ -1124,6 +1402,7 @@
           note: s.note || "",
           color: sStroke,
           relatedIds: s.relatedIds || [],
+          meta: { kind: "sector", action: "trace", entityId: String(s.id) },
         });
       }
     }
@@ -1180,82 +1459,95 @@
       coreIsDark = true;
     }
 
-    scene.circle(cx, cy, rCore + 4, {
-      fill: "none",
-      stroke: coreStroke,
-      sw: 1.2,
-      dash: coreStyle === "void" ? [4, 2.5] : undefined,
-      opacity: T.ink ? 0.55 : 0.38,
-      layer: "nodes",
-    });
-    scene.circle(cx, cy, rCore, {
-      fill: coreFill,
-      stroke: T.ink ? "#121212" : T.trim,
-      sw: 1.6,
-      layer: "nodes",
-    });
-    scene.circle(cx, cy, rCore - 3.6, {
-      fill: "none",
-      stroke: T.ink ? "#262626" : coreStroke,
-      sw: 0.85,
-      opacity: T.ink ? 0.7 : 0.72,
-      layer: "nodes",
-    });
-
-    if (coreStyle === "void") {
-      // Eclipsed inverse-fire fracture rays inside core
-      for (let a = 0; a < 360; a += 30) {
-        const p0 = polar(cx, cy, rCore * 0.55, a);
-        const p1 = polar(cx, cy, rCore - 5, a);
-        scene.line(p0[0], p0[1], p1[0], p1[1], {
-          stroke: T.ink ? "#444444" : T.highlight,
-          sw: 0.7,
-          opacity: 0.38,
-          layer: "nodes",
-        });
-      }
-    } else {
-      // Subtle radiating arterial filigree inside core
-      for (let a = 0; a < 360; a += 30) {
-        const p1 = polar(cx, cy, rCore - 5, a);
-        const pc = polar(cx, cy, rCore * 0.52, a + 14);
-        scene.path(`M${cx} ${cy} Q${pc[0]} ${pc[1]} ${p1[0]} ${p1[1]}`, {
-          stroke: T.ink ? "#666666" : coreStroke,
-          sw: 0.6,
-          opacity: 0.3,
-          layer: "nodes",
-        });
-      }
-    }
-
     const coreTitleLines = Array.isArray(core.title || core.name)
       ? core.title || core.name
       : wrapText(String(core.title || core.name || ""), rCore * 1.55, 10.4, { maxLines: 2 });
-    const coreTxtCol = coreIsDark ? "#faf3e4" : T.pen;
-    const coreSubCol = coreIsDark ? "#f2cfa2" : T.muted;
-    const chordAt = (dy) => {
-      const innerR = Math.max(12, rCore - 7.5);
-      const sq = innerR * innerR - dy * dy;
-      return sq > 16 ? Math.sqrt(sq) * 1.88 : innerR * 1.1;
-    };
+    const coreAlpha = entityAlpha(coreId);
+    const coreGlow = traceRingColor(coreId);
 
-    if (coreTitleLines.length >= 2) {
-      const f0 = fitText(coreTitleLines[0], chordAt(11), 10.4, 7.6, { ls: 0.85 });
-      const f1 = fitText(coreTitleLines[1], chordAt(5), 10.4, 7.6, { ls: 0.85 });
-      scene.text(f0.text, cx, cy - 8.5, { size: f0.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
-      scene.text(f1.text, cx, cy + 4.8, { size: f1.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
-      if (core.subtitle) {
-        const fs = fitText(core.subtitle, chordAt(20), 8.6, 6.8, { italic: true });
-        scene.text(fs.text, cx, cy + 18.2, { size: fs.size, italic: true, fill: coreSubCol, layer: "labels" });
+    scene.withAlpha(coreAlpha, () => {
+      scene.circle(cx, cy, rCore + 4, {
+        fill: "none",
+        stroke: coreStroke,
+        sw: 1.2,
+        dash: coreStyle === "void" ? [4, 2.5] : undefined,
+        opacity: T.ink ? 0.55 : 0.38,
+        layer: "nodes",
+      });
+      scene.circle(cx, cy, rCore, {
+        fill: coreFill,
+        stroke: T.ink ? "#121212" : T.trim,
+        sw: 1.6,
+        layer: "nodes",
+      });
+      scene.circle(cx, cy, rCore - 3.6, {
+        fill: "none",
+        stroke: T.ink ? "#262626" : coreStroke,
+        sw: 0.85,
+        opacity: T.ink ? 0.7 : 0.72,
+        layer: "nodes",
+      });
+      if (coreGlow) {
+        scene.circle(cx, cy, rCore + 7.5, {
+          fill: "none",
+          stroke: coreGlow,
+          sw: coreId === focalId ? 2.5 : 1.75,
+          layer: "hud",
+        });
       }
-    } else if (coreTitleLines.length === 1) {
-      const f0 = fitText(coreTitleLines[0], chordAt(4), 10.8, 8.0, { ls: 0.85 });
-      scene.text(f0.text, cx, cy - 1.5, { size: f0.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
-      if (core.subtitle) {
-        const fs = fitText(core.subtitle, chordAt(15), 8.6, 6.8, { italic: true });
-        scene.text(fs.text, cx, cy + 13.5, { size: fs.size, italic: true, fill: coreSubCol, layer: "labels" });
+
+      if (coreStyle === "void") {
+        // Eclipsed inverse-fire fracture rays inside core
+        for (let a = 0; a < 360; a += 30) {
+          const p0 = polar(cx, cy, rCore * 0.55, a);
+          const p1 = polar(cx, cy, rCore - 5, a);
+          scene.line(p0[0], p0[1], p1[0], p1[1], {
+            stroke: T.ink ? "#444444" : T.highlight,
+            sw: 0.7,
+            opacity: 0.38,
+            layer: "nodes",
+          });
+        }
+      } else {
+        // Subtle radiating arterial filigree inside core
+        for (let a = 0; a < 360; a += 30) {
+          const p1 = polar(cx, cy, rCore - 5, a);
+          const pc = polar(cx, cy, rCore * 0.52, a + 14);
+          scene.path(`M${cx} ${cy} Q${pc[0]} ${pc[1]} ${p1[0]} ${p1[1]}`, {
+            stroke: T.ink ? "#666666" : coreStroke,
+            sw: 0.6,
+            opacity: 0.3,
+            layer: "nodes",
+          });
+        }
       }
-    }
+
+      const coreTxtCol = coreIsDark ? "#faf3e4" : T.pen;
+      const coreSubCol = coreIsDark ? "#f2cfa2" : T.muted;
+      const chordAt = (dy) => {
+        const innerR = Math.max(12, rCore - 7.5);
+        const sq = innerR * innerR - dy * dy;
+        return sq > 16 ? Math.sqrt(sq) * 1.88 : innerR * 1.1;
+      };
+
+      if (coreTitleLines.length >= 2) {
+        const f0 = fitText(coreTitleLines[0], chordAt(11), 10.4, 7.6, { ls: 0.85 });
+        const f1 = fitText(coreTitleLines[1], chordAt(5), 10.4, 7.6, { ls: 0.85 });
+        scene.text(f0.text, cx, cy - 8.5, { size: f0.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
+        scene.text(f1.text, cx, cy + 4.8, { size: f1.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
+        if (core.subtitle) {
+          const fs = fitText(core.subtitle, chordAt(20), 8.6, 6.8, { italic: true });
+          scene.text(fs.text, cx, cy + 18.2, { size: fs.size, italic: true, fill: coreSubCol, layer: "labels" });
+        }
+      } else if (coreTitleLines.length === 1) {
+        const f0 = fitText(coreTitleLines[0], chordAt(4), 10.8, 8.0, { ls: 0.85 });
+        scene.text(f0.text, cx, cy - 1.5, { size: f0.size, ls: 0.85, fill: coreTxtCol, layer: "labels" });
+        if (core.subtitle) {
+          const fs = fitText(core.subtitle, chordAt(15), 8.6, 6.8, { italic: true });
+          scene.text(fs.text, cx, cy + 13.5, { size: fs.size, italic: true, fill: coreSubCol, layer: "labels" });
+        }
+      }
+    });
 
     scene.hit({
       id: core.id || "core",
@@ -1269,6 +1561,7 @@
       note: core.note || "",
       color: coreStroke,
       relatedIds: core.relatedIds || [],
+      meta: { kind: "core", action: "trace", entityId: coreId },
     });
 
     // 5. PERIMETER ANCHORS / SEALS / ANOMALIES
@@ -1304,98 +1597,113 @@
       const nd = b.node;
       const nCol = accentStroke(nd.color || T.accent2);
       const kind = String(nd.kind || "human");
-      const cardBg = T.ink
-        ? kind === "anomaly"
-          ? hatchPat
-          : "#ffffff"
-        : T.dark
-          ? kind === "scar"
-            ? colorMix(T.panel, "#291416", 0.55)
-            : kind === "shard"
-              ? colorMix(T.panel, "#0c1f28", 0.55)
-              : colorMix(T.panel, "#0a141f", 0.45)
-          : kind === "scar"
-            ? colorMix(T.panel, nd.color || T.accent, 0.14)
-            : kind === "anomaly"
-              ? colorMix(T.panelAlt, nd.color || T.accent4, 0.16)
-              : T.panel;
-      const nameFill = T.pen;
-      const subFill = T.ink ? "#3d3d3d" : T.dark ? colorMix(nd.color || T.muted, "#dce8f2", 0.55) : accentInk(nd.color || T.muted);
+      const nAlpha = entityAlpha(b.id);
+      const nGlow = traceRingColor(b.id);
 
-      if (kind === "shard") {
-        const ch = 6.5;
-        const d = `M${r2(b.x + ch)} ${b.y} L${r2(b.x + b.bw - ch)} ${b.y} L${r2(b.x + b.bw)} ${r2(b.y + b.bh * 0.5)} L${r2(b.x + b.bw - ch)} ${r2(b.y + b.bh)} L${r2(b.x + ch)} ${r2(b.y + b.bh)} L${b.x} ${r2(b.y + b.bh * 0.5)} Z`;
-        scene.path(d, {
-          fill: cardBg,
-          fillOp: 0.97,
-          stroke: nCol,
-          sw: 1.3,
-          dash: [4, 1.8],
-          layer: "nodes",
-        });
-      } else if (kind === "scar") {
-        scene.rect(b.x, b.y, b.bw, b.bh, {
-          rx: 2.8,
-          fill: cardBg,
-          fillOp: 0.97,
-          stroke: nCol,
-          sw: 1.35,
-          dash: [5, 2],
-          layer: "nodes",
-        });
-        scene.rect(b.x + 2.4, b.y + 2.4, b.bw - 4.8, b.bh - 4.8, {
-          rx: 1.4,
-          fill: "none",
-          stroke: T.ink ? "#333333" : T.accent,
-          sw: 0.55,
-          opacity: 0.58,
-          layer: "nodes",
-        });
-      } else if (kind === "anomaly") {
-        scene.rect(b.x, b.y, b.bw, b.bh, {
-          rx: 2.8,
-          fill: T.ink ? "#ffffff" : cardBg,
-          fillOp: 0.98,
-          stroke: nCol,
-          sw: 1.45,
-          layer: "nodes",
-        });
-        if (T.ink) {
-          scene.rect(b.x, b.y, b.bw, b.bh, { rx: 2.8, fill: hatchPat, stroke: "none", layer: "nodes" });
+      scene.withAlpha(nAlpha, () => {
+        const cardBg = T.ink
+          ? kind === "anomaly"
+            ? hatchPat
+            : "#ffffff"
+          : T.dark
+            ? kind === "scar"
+              ? colorMix(T.panel, "#291416", 0.55)
+              : kind === "shard"
+                ? colorMix(T.panel, "#0c1f28", 0.55)
+                : colorMix(T.panel, "#0a141f", 0.45)
+            : kind === "scar"
+              ? colorMix(T.panel, nd.color || T.accent, 0.14)
+              : kind === "anomaly"
+                ? colorMix(T.panelAlt, nd.color || T.accent4, 0.16)
+                : T.panel;
+        const nameFill = T.pen;
+        const subFill = T.ink ? "#3d3d3d" : T.dark ? colorMix(nd.color || T.muted, "#dce8f2", 0.55) : accentInk(nd.color || T.muted);
+
+        if (kind === "shard") {
+          const ch = 6.5;
+          const d = `M${r2(b.x + ch)} ${b.y} L${r2(b.x + b.bw - ch)} ${b.y} L${r2(b.x + b.bw)} ${r2(b.y + b.bh * 0.5)} L${r2(b.x + b.bw - ch)} ${r2(b.y + b.bh)} L${r2(b.x + ch)} ${r2(b.y + b.bh)} L${b.x} ${r2(b.y + b.bh * 0.5)} Z`;
+          scene.path(d, {
+            fill: cardBg,
+            fillOp: 0.97,
+            stroke: nCol,
+            sw: 1.3,
+            dash: [4, 1.8],
+            layer: "nodes",
+          });
+        } else if (kind === "scar") {
+          scene.rect(b.x, b.y, b.bw, b.bh, {
+            rx: 2.8,
+            fill: cardBg,
+            fillOp: 0.97,
+            stroke: nCol,
+            sw: 1.35,
+            dash: [5, 2],
+            layer: "nodes",
+          });
+          scene.rect(b.x + 2.4, b.y + 2.4, b.bw - 4.8, b.bh - 4.8, {
+            rx: 1.4,
+            fill: "none",
+            stroke: T.ink ? "#333333" : T.accent,
+            sw: 0.55,
+            opacity: 0.58,
+            layer: "nodes",
+          });
+        } else if (kind === "anomaly") {
+          scene.rect(b.x, b.y, b.bw, b.bh, {
+            rx: 2.8,
+            fill: T.ink ? "#ffffff" : cardBg,
+            fillOp: 0.98,
+            stroke: nCol,
+            sw: 1.45,
+            layer: "nodes",
+          });
+          if (T.ink) {
+            scene.rect(b.x, b.y, b.bw, b.bh, { rx: 2.8, fill: hatchPat, stroke: "none", layer: "nodes" });
+          }
+          scene.rect(b.x + 2.5, b.y + 2.5, b.bw - 5, b.bh - 5, {
+            rx: 1.4,
+            fill: "none",
+            stroke: nCol,
+            sw: 0.6,
+            dash: [2.5, 2],
+            layer: "nodes",
+          });
+        } else {
+          scene.rect(b.x, b.y, b.bw, b.bh, {
+            rx: 3.2,
+            fill: cardBg,
+            fillOp: 0.97,
+            stroke: nCol,
+            sw: 1.2,
+            layer: "nodes",
+          });
+          scene.rect(b.x, b.y + 3.5, 3, b.bh - 7, {
+            rx: 1,
+            fill: nCol,
+            opacity: 0.92,
+            layer: "nodes",
+          });
         }
-        scene.rect(b.x + 2.5, b.y + 2.5, b.bw - 5, b.bh - 5, {
-          rx: 1.4,
-          fill: "none",
-          stroke: nCol,
-          sw: 0.6,
-          dash: [2.5, 2],
-          layer: "nodes",
-        });
-      } else {
-        scene.rect(b.x, b.y, b.bw, b.bh, {
-          rx: 3.2,
-          fill: cardBg,
-          fillOp: 0.97,
-          stroke: nCol,
-          sw: 1.2,
-          layer: "nodes",
-        });
-        scene.rect(b.x, b.y + 3.5, 3, b.bh - 7, {
-          rx: 1,
-          fill: nCol,
-          opacity: 0.92,
-          layer: "nodes",
-        });
-      }
 
-      const txtX = kind === "human" ? b.cx + 1.5 : b.cx;
-      const avail = b.bw - (kind === "shard" ? 14 : 10);
-      const nf = fitText(nd.name || "", avail, 9.5, 7.6, { ls: 0.2 });
-      scene.text(nf.text, txtX, b.y + 13, { size: nf.size, ls: 0.2, fill: nameFill, layer: "labels" });
-      if (nd.aspect || nd.sub) {
-        const sf = fitText(nd.aspect || nd.sub, avail, 8.6, 7.0, { italic: true });
-        scene.text(sf.text, txtX, b.y + 24.2, { size: sf.size, italic: true, fill: subFill, layer: "labels" });
-      }
+        if (nGlow) {
+          scene.rect(b.x - 2.6, b.y - 2.6, b.bw + 5.2, b.bh + 5.2, {
+            rx: 4.5,
+            fill: "none",
+            stroke: nGlow,
+            sw: b.id === focalId ? 2.4 : 1.75,
+            layer: "hud",
+          });
+        }
+
+        const txtX = kind === "human" ? b.cx + 1.5 : b.cx;
+        const avail = b.bw - (kind === "shard" ? 14 : 10);
+        const nf = fitText(nd.name || "", avail, 9.5, 7.6, { ls: 0.2 });
+        scene.text(nf.text, txtX, b.y + 13, { size: nf.size, ls: 0.2, fill: nameFill, layer: "labels" });
+        if (nd.aspect || nd.sub) {
+          const sf = fitText(nd.aspect || nd.sub, avail, 8.6, 7.0, { italic: true });
+          scene.text(sf.text, txtX, b.y + 24.2, { size: sf.size, italic: true, fill: subFill, layer: "labels" });
+        }
+      });
 
       scene.hit({
         id: b.id,
@@ -1411,6 +1719,7 @@
         note: nd.note || "",
         color: nCol,
         relatedIds: nd.relatedIds || [],
+        meta: { kind: "node", action: "trace", entityId: b.id },
       });
     }
 
@@ -1625,387 +1934,398 @@
         const ry = r2(gridStartY + ri * (cardH + rowGap));
         const rCol = accentStroke(row.color || T.trim);
         const rSubCol = accentInk(row.color || T.trim);
-        const rowBg = T.ink
-          ? ri % 2 === 0
-            ? "#ffffff"
-            : "#f7f7f7"
-          : T.dark
+        const rowIdStr = String(row.id || `row_${ri}`);
+        const rowAlpha = entityAlpha(rowIdStr);
+        const rowSynced = isDynamic && rowAlpha >= 0.99 && (focalId || dynLens || dynConduits);
+
+        scene.withAlpha(rowAlpha, () => {
+          const rowBg = T.ink
             ? ri % 2 === 0
-              ? T.panel
-              : colorMix(T.panel, T.paper, 0.35)
-            : ri % 2 === 0
-              ? T.panel
-              : colorMix(T.panel, T.panelAlt, 0.55);
+              ? "#ffffff"
+              : "#f7f7f7"
+            : T.dark
+              ? ri % 2 === 0
+                ? T.panel
+                : colorMix(T.panel, T.paper, 0.35)
+              : ri % 2 === 0
+                ? T.panel
+                : colorMix(T.panel, T.panelAlt, 0.55);
 
-        // Row header plaque
-        scene.rect(p2x, ry, rowHeaderW, cardH, {
-          rx: 2.5,
-          fill: rowBg,
-          stroke: rCol,
-          sw: 1.05,
-          strokeOp: T.ink ? 0.9 : 0.78,
-          layer: "nodes",
-        });
-        scene.rect(p2x, ry, 4.5, cardH, { rx: 1.5, fill: rCol, layer: "nodes" });
-
-        const rhAvail = rowHeaderW - 16;
-        const hasPrefix = Boolean(row.prefix);
-        const hasTag = Boolean(row.highlightTag);
-        if (hasPrefix) {
-          const pf = fitText(row.prefix, rhAvail, 8.8, 7.2, { italic: true });
-          scene.text(pf.text, p2x + 10, ry + 17.5, {
-            size: pf.size,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "labels",
+          // Row header plaque
+          scene.rect(p2x, ry, rowHeaderW, cardH, {
+            rx: 2.5,
+            fill: rowBg,
+            stroke: rowSynced && focalId === rowIdStr ? (T.ink ? T.pen : T.highlight) : rCol,
+            sw: rowSynced ? 1.55 : 1.05,
+            strokeOp: T.ink ? 0.9 : 0.78,
+            layer: "nodes",
           });
-        }
-        const nameY = hasPrefix ? ry + 35.5 : ry + 26;
-        const nf = fitText(String(row.name || ""), rhAvail, 12.2, 8.8, { ls: 0.75 });
-        scene.text(nf.text, p2x + 10, nameY, {
-          size: nf.size,
-          ls: 0.75,
-          fill: T.pen,
-          anchor: "start",
-          layer: "labels",
-        });
-        const ruleY = nameY + 7;
-        scene.line(p2x + 10, ruleY, p2x + rowHeaderW - 8, ruleY, {
-          stroke: rCol,
-          sw: 0.65,
-          opacity: 0.55,
-          layer: "ornaments",
-        });
-        if (row.sub) {
-          const sf = fitText(row.sub, rhAvail, 8.7, 7.1, { italic: true });
-          scene.text(sf.text, p2x + 10, ruleY + 12.5, {
-            size: sf.size,
-            italic: true,
-            fill: rSubCol,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
-        if (hasTag) {
-          const tagY = Math.min(ry + cardH - 6.5, ruleY + 25.5);
-          drawGlyph(scene, "star", p2x + 13.5, tagY - 3, 3.3, T.ink ? "#121212" : T.trim, T.trim, "ornaments");
-          const tf = fitText(String(row.highlightTag).toUpperCase(), rhAvail - 10, 8.0, 6.8, { ls: 0.35 });
-          scene.text(tf.text, p2x + 19.5, tagY, {
-            size: tf.size,
-            ls: 0.35,
-            fill: T.trim,
-            anchor: "start",
-            layer: "labels",
-          });
-        }
+          scene.rect(p2x, ry, 4.5, cardH, { rx: 1.5, fill: rCol, layer: "nodes" });
 
-        scene.hit({
-          id: row.id || `row_${ri}`,
-          shape: "rect",
-          x: p2x,
-          y: ry,
-          w: rowHeaderW,
-          h: cardH,
-          rx: 2.5,
-          title: row.prefix ? `${row.prefix} ${row.name}` : row.name || `Row ${ri + 1}`,
-          subtitle: row.sub || "",
-          badges: row.badges || (row.highlightTag ? [row.highlightTag] : []),
-          note: row.note || "",
-          color: rCol,
-          relatedIds: row.relatedIds || [],
-        });
-
-        // Row cells
-        const cellsObj = row.cells || {};
-        for (let ci = 0; ci < colCount; ci++) {
-          const col = mCols[ci];
-          const cxCard = colXs[ci];
-          const cw = colWs[ci];
-          const midX = r2(cxCard + cw * 0.5);
-          const cell = cellsObj[col.id] || { state: "none" };
-          const state = String(cell.state || "occupied");
-
-          if (state === "none") {
-            const noneBg = T.ink ? "#fcfcfc" : T.dark ? colorMix(T.paper, "#060b12", 0.5) : colorMix(T.paper, T.panelAlt, 0.55);
-            scene.rect(cxCard, ry, cw, cardH, {
-              rx: 2.5,
-              fill: noneBg,
-              stroke: T.ink ? "#b8b8b8" : T.border,
-              sw: 0.65,
-              strokeOp: T.ink ? 0.9 : 0.45,
-              layer: "nodes",
-            });
-            scene.line(midX - 9, ry + cardH * 0.5, midX + 9, ry + cardH * 0.5, {
-              stroke: T.muted,
-              sw: 1.1,
-              opacity: 0.55,
-              layer: "ornaments",
-            });
-            continue;
-          }
-
-          if (state === "vacant") {
-            const vacBg = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, T.panel, 0.4) : colorMix(T.paper, T.panel, 0.55);
-            scene.rect(cxCard, ry, cw, cardH, {
-              rx: 2.5,
-              fill: vacBg,
-              stroke: T.ink ? "#666666" : T.border,
-              sw: 0.95,
-              dash: [3.4, 2.4],
-              opacity: T.ink ? 0.9 : 0.82,
-              layer: "nodes",
-            });
-            const hasBadge = Boolean(cell.badge);
-            if (hasBadge) {
-              const bf = fitText(cell.badge, cw - 10, 8.2, 6.8, { ls: 0.15 });
-              scene.text(bf.text, midX, ry + 14.5, { size: bf.size, ls: 0.15, fill: T.muted, layer: "labels" });
-            }
-            const vLbl = Array.isArray(cell.label) ? cell.label[0] : cell.label || "[Vacant]";
-            const vf = fitText(vLbl, cw - 10, 9.5, 7.6, { italic: true });
-            scene.text(vf.text, midX, ry + (hasBadge ? 37 : 34), {
-              size: vf.size,
+          const rhAvail = rowHeaderW - 16;
+          const hasPrefix = Boolean(row.prefix);
+          const hasTag = Boolean(row.highlightTag);
+          if (hasPrefix) {
+            const pf = fitText(row.prefix, rhAvail, 8.8, 7.2, { italic: true });
+            scene.text(pf.text, p2x + 10, ry + 17.5, {
+              size: pf.size,
               italic: true,
               fill: T.muted,
-              layer: "labels",
-            });
-            if (cell.sub) {
-              const sf = fitText(cell.sub, cw - 10, 8.6, 7.0, { italic: true });
-              scene.text(sf.text, midX, ry + (hasBadge ? 55 : 51), {
-                size: sf.size,
-                italic: true,
-                fill: T.muted,
-                opacity: 0.85,
-                layer: "labels",
-              });
-            }
-            if (cell.note || cell.sub) {
-              scene.hit({
-                id: `${row.id}_${col.id}`,
-                shape: "rect",
-                x: cxCard,
-                y: ry,
-                w: cw,
-                h: cardH,
-                rx: 2.5,
-                title: `${row.name} · ${cell.badge || col.title}`,
-                subtitle: `${vLbl}${cell.sub ? " — " + cell.sub : ""}`,
-                badges: ["Vacant"],
-                note: cell.note || `${col.title} seat currently open.`,
-                color: T.muted,
-                relatedIds: cell.relatedIds || row.relatedIds || [],
-              });
-            }
-            continue;
-          }
-
-          // Active card states: occupied | turnover | contested | anomaly
-          const isTurn = state === "turnover";
-          const isCont = state === "contested";
-          const isAnom = state === "anomaly";
-          const hasCornerSeal = isTurn || isCont || isAnom;
-
-          const cardBg = T.ink
-            ? isAnom
-              ? "#f5f5f5"
-              : "#ffffff"
-            : T.dark
-              ? isTurn
-                ? colorMix(T.panel, "#3c2856", 0.34)
-                : isCont
-                  ? colorMix(T.panel, "#3b2c19", 0.32)
-                  : isAnom
-                    ? colorMix(T.panel, "#3b1720", 0.38)
-                    : T.panel
-              : isTurn
-                ? colorMix(T.panel, T.highlight, 0.12)
-                : isCont
-                  ? colorMix(T.panel, "#c47d2b", 0.1)
-                  : isAnom
-                    ? colorMix(T.panel, T.accent, 0.11)
-                    : T.panel;
-
-          const borderCol = T.ink
-            ? isTurn || isAnom
-              ? "#121212"
-              : isCont
-                ? "#333333"
-                : "#262626"
-            : isTurn
-              ? T.trim
-              : isCont
-                ? T.adapt("#e5a657", "stroke")
-                : isAnom
-                  ? T.accent
-                  : rCol;
-
-          const innerRimCol = T.ink
-            ? "#555555"
-            : isTurn
-              ? T.accent
-              : isAnom
-                ? T.accent
-                : borderCol;
-
-          scene.rect(cxCard, ry, cw, cardH, {
-            rx: 2.5,
-            fill: cardBg,
-            stroke: borderCol,
-            sw: isTurn || isAnom ? 1.35 : 1.05,
-            dash: isCont ? [4.5, 2.2] : undefined,
-            layer: "nodes",
-          });
-          if (isAnom) {
-            scene.rect(cxCard, ry, cw, cardH, { rx: 2.5, fill: hatchPat, stroke: "none", layer: "nodes" });
-          }
-          scene.rect(cxCard + 2.6, ry + 2.6, cw - 5.2, cardH - 5.2, {
-            rx: 1.4,
-            fill: "none",
-            stroke: innerRimCol,
-            sw: 0.45,
-            opacity: isTurn || isAnom ? 0.62 : 0.34,
-            layer: "nodes",
-          });
-
-          if (hasCornerSeal) {
-            pendingMedallions.push({ state, x: r2(cxCard + cw - 1.0), y: r2(ry + 1.0) });
-          } else {
-            scene.circle(cxCard + 6.2, ry + 6.2, 1.1, { fill: rCol, opacity: 0.72, layer: "ornaments" });
-            scene.circle(cxCard + cw - 6.2, ry + cardH - 6.2, 1.1, { fill: rCol, opacity: 0.72, layer: "ornaments" });
-          }
-
-          // Optional top badge inside card
-          const hasBadge = Boolean(cell.badge);
-          if (hasBadge) {
-            const bx = hasCornerSeal ? r2(cxCard + 5.5) : midX;
-            const bAnchor = hasCornerSeal ? "start" : "middle";
-            const availBadgeW = hasCornerSeal ? cw - 16 : cw - 10;
-            const bf = fitText(String(cell.badge).toUpperCase(), availBadgeW, 8.3, 6.7, { ls: 0.2 });
-            scene.text(bf.text, bx, ry + 14.5, {
-              size: bf.size,
-              ls: bf.size <= 7.2 ? 0 : 0.2,
-              fill: T.ink ? "#121212" : isAnom ? T.accent : T.trim,
-              anchor: bAnchor,
-              layer: "labels",
-            });
-            scene.line(cxCard + 6, ry + 18.8, cxCard + cw - (hasCornerSeal ? 10 : 6), ry + 18.8, {
-              stroke: borderCol,
-              sw: 0.45,
-              opacity: 0.42,
-              layer: "ornaments",
-            });
-          }
-
-          // Card primary body: supports transition [from, to] OR multi-line label
-          const innerW = cw - 9;
-          const bodyTop = hasBadge ? ry + 21 : ry + 6;
-          const bodyBot = ry + cardH - 5;
-          const bodyH = bodyBot - bodyTop;
-          const subColor = T.ink ? "#3a3a3a" : T.dark ? colorMix(T.pen, T.muted, 0.55) : T.muted;
-          const turnHiColor = T.ink ? "#121212" : T.dark ? colorMix(T.trim, "#fff4d4", 0.45) : T.trim;
-
-          if (Array.isArray(cell.transition) && cell.transition.length >= 2) {
-            const fromStr = String(cell.transition[0]);
-            const toStr = String(cell.transition[1]);
-            const hasSub = Boolean(cell.sub);
-            const y1 = hasBadge ? ry + 32 : ry + 24.5;
-            const y2 = y1 + 14.5;
-            const ySub = hasBadge ? ry + cardH - 9.5 : ry + cardH - 12.5;
-
-            const fFrom = fitText(fromStr, innerW - 18, 9.6, 7.4);
-            const fromW = estWidth(fFrom.text, fFrom.size) * 1.07;
-            const arrowGap = 6.2;
-            const arrowW = 8.5;
-            const groupStart = midX - (fromW + arrowGap + arrowW) * 0.5;
-            scene.text(fFrom.text, groupStart, y1, {
-              size: fFrom.size,
-              fill: T.pen,
               anchor: "start",
               layer: "labels",
             });
-            drawGlyph(
-              scene,
-              "arrowRight",
-              groupStart + fromW + arrowGap + arrowW * 0.45,
-              y1 - fFrom.size * 0.31,
-              5.0,
-              turnHiColor,
-              turnHiColor,
-              "labels",
-            );
-
-            const fTo = fitText(toStr, innerW, 9.9, 7.4);
-            scene.text(fTo.text, midX, y2, { size: fTo.size, fill: turnHiColor, layer: "labels" });
-
-            if (hasSub) {
-              const fs = fitText(cell.sub, innerW, 8.5, 6.9, { italic: true });
-              scene.text(fs.text, midX, ySub, { size: fs.size, italic: true, fill: subColor, layer: "labels" });
-            }
-          } else {
-            let lines;
-            if (Array.isArray(cell.label)) {
-              lines = cell.label.map((s) => String(s));
-            } else {
-              const raw = String(cell.label || "");
-              const maxL = cell.sub ? 2 : 3;
-              lines = wrapText(raw, innerW, cw >= 110 ? 9.8 : 9.6, { maxLines: maxL });
-            }
-            const subLines = cell.sub
-              ? Array.isArray(cell.sub)
-                ? cell.sub
-                : wrapText(String(cell.sub), innerW, 8.5, { italic: true, maxLines: lines.length <= 1 && cw >= 110 ? 2 : 1 })
-              : [];
-
-            const lineH = lines.length >= 3 ? 11.4 : 12.8;
-            const subH = subLines.length ? subLines.length * 10.5 + 3.5 : 0;
-            const totalContentH = lines.length * lineH + subH;
-            const startY = bodyTop + Math.max(9.5, (bodyH - totalContentH) * 0.5 + 9.2);
-
-            for (let li = 0; li < lines.length; li++) {
-              const baseSz = cw >= 110 ? 9.9 : 9.8;
-              const f = fitText(lines[li], innerW, baseSz, 7.4);
-              const anomHi = T.ink ? "#121212" : T.dark ? colorMix(T.accent, "#ffe4e0", 0.42) : T.accent;
-              const lFill = isAnom && li === 0 ? anomHi : T.pen;
-              scene.text(f.text, midX, startY + li * lineH, { size: f.size, fill: lFill, layer: "labels" });
-            }
-            const subStartY = startY + lines.length * lineH + 2.5;
-            for (let si = 0; si < subLines.length; si++) {
-              const f = fitText(subLines[si], innerW, 8.6, 6.9, { italic: true });
-              scene.text(f.text, midX, subStartY + si * 10.5, {
-                size: f.size,
-                italic: true,
-                fill: subColor,
-                layer: "labels",
-              });
-            }
+          }
+          const nameY = hasPrefix ? ry + 35.5 : ry + 26;
+          const nf = fitText(String(row.name || ""), rhAvail, 12.2, 8.8, { ls: 0.75 });
+          scene.text(nf.text, p2x + 10, nameY, {
+            size: nf.size,
+            ls: 0.75,
+            fill: T.pen,
+            anchor: "start",
+            layer: "labels",
+          });
+          const ruleY = nameY + 7;
+          scene.line(p2x + 10, ruleY, p2x + rowHeaderW - 8, ruleY, {
+            stroke: rCol,
+            sw: 0.65,
+            opacity: 0.55,
+            layer: "ornaments",
+          });
+          if (row.sub) {
+            const sf = fitText(row.sub, rhAvail, 8.7, 7.1, { italic: true });
+            scene.text(sf.text, p2x + 10, ruleY + 12.5, {
+              size: sf.size,
+              italic: true,
+              fill: rSubCol,
+              anchor: "start",
+              layer: "labels",
+            });
+          }
+          if (hasTag) {
+            const tagY = Math.min(ry + cardH - 6.5, ruleY + 25.5);
+            drawGlyph(scene, "star", p2x + 13.5, tagY - 3, 3.3, T.ink ? "#121212" : T.trim, T.trim, "ornaments");
+            const tf = fitText(String(row.highlightTag).toUpperCase(), rhAvail - 10, 8.0, 6.8, { ls: 0.35 });
+            scene.text(tf.text, p2x + 19.5, tagY, {
+              size: tf.size,
+              ls: 0.35,
+              fill: T.trim,
+              anchor: "start",
+              layer: "labels",
+            });
           }
 
-          const titleTxt = Array.isArray(cell.transition)
-            ? `${cell.transition[0]} -> ${cell.transition[1]}`
-            : Array.isArray(cell.label)
-              ? cell.label.join(" ")
-              : String(cell.label || col.title);
           scene.hit({
-            id: `${row.id}_${col.id}`,
+            id: row.id || `row_${ri}`,
             shape: "rect",
-            x: cxCard,
+            x: p2x,
             y: ry,
-            w: cw,
+            w: rowHeaderW,
             h: cardH,
             rx: 2.5,
-            title: `${row.name} · ${cell.badge || col.title}`,
-            subtitle: titleTxt + (cell.sub ? ` (${Array.isArray(cell.sub) ? cell.sub.join(" ") : cell.sub})` : ""),
-            badges: cell.badges || [state === "occupied" ? col.title : state.charAt(0).toUpperCase() + state.slice(1)],
-            note: cell.note || "",
-            color: borderCol,
-            relatedIds: cell.relatedIds || row.relatedIds || [],
+            title: row.prefix ? `${row.prefix} ${row.name}` : row.name || `Row ${ri + 1}`,
+            subtitle: row.sub || "",
+            badges: row.badges || (row.highlightTag ? [row.highlightTag] : []),
+            note: row.note || "",
+            color: rCol,
+            relatedIds: row.relatedIds || [],
+            meta: { kind: "matrix-row", action: "trace", entityId: rowIdStr },
           });
-        }
+
+          // Row cells
+          const cellsObj = row.cells || {};
+          for (let ci = 0; ci < colCount; ci++) {
+            const col = mCols[ci];
+            const cxCard = colXs[ci];
+            const cw = colWs[ci];
+            const midX = r2(cxCard + cw * 0.5);
+            const cell = cellsObj[col.id] || { state: "none" };
+            const state = String(cell.state || "occupied");
+
+            if (state === "none") {
+              const noneBg = T.ink ? "#fcfcfc" : T.dark ? colorMix(T.paper, "#060b12", 0.5) : colorMix(T.paper, T.panelAlt, 0.55);
+              scene.rect(cxCard, ry, cw, cardH, {
+                rx: 2.5,
+                fill: noneBg,
+                stroke: T.ink ? "#b8b8b8" : T.border,
+                sw: 0.65,
+                strokeOp: T.ink ? 0.9 : 0.45,
+                layer: "nodes",
+              });
+              scene.line(midX - 9, ry + cardH * 0.5, midX + 9, ry + cardH * 0.5, {
+                stroke: T.muted,
+                sw: 1.1,
+                opacity: 0.55,
+                layer: "ornaments",
+              });
+              continue;
+            }
+
+            if (state === "vacant") {
+              const vacBg = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, T.panel, 0.4) : colorMix(T.paper, T.panel, 0.55);
+              scene.rect(cxCard, ry, cw, cardH, {
+                rx: 2.5,
+                fill: vacBg,
+                stroke: T.ink ? "#666666" : T.border,
+                sw: 0.95,
+                dash: [3.4, 2.4],
+                opacity: T.ink ? 0.9 : 0.82,
+                layer: "nodes",
+              });
+              const hasBadge = Boolean(cell.badge);
+              if (hasBadge) {
+                const bf = fitText(cell.badge, cw - 10, 8.2, 6.8, { ls: 0.15 });
+                scene.text(bf.text, midX, ry + 14.5, { size: bf.size, ls: 0.15, fill: T.muted, layer: "labels" });
+              }
+              const vLbl = Array.isArray(cell.label) ? cell.label[0] : cell.label || "[Vacant]";
+              const vf = fitText(vLbl, cw - 10, 9.5, 7.6, { italic: true });
+              scene.text(vf.text, midX, ry + (hasBadge ? 37 : 34), {
+                size: vf.size,
+                italic: true,
+                fill: T.muted,
+                layer: "labels",
+              });
+              if (cell.sub) {
+                const sf = fitText(cell.sub, cw - 10, 8.6, 7.0, { italic: true });
+                scene.text(sf.text, midX, ry + (hasBadge ? 55 : 51), {
+                  size: sf.size,
+                  italic: true,
+                  fill: T.muted,
+                  opacity: 0.85,
+                  layer: "labels",
+                });
+              }
+              if (cell.note || cell.sub) {
+                scene.hit({
+                  id: `${row.id}_${col.id}`,
+                  shape: "rect",
+                  x: cxCard,
+                  y: ry,
+                  w: cw,
+                  h: cardH,
+                  rx: 2.5,
+                  title: `${row.name} · ${cell.badge || col.title}`,
+                  subtitle: `${vLbl}${cell.sub ? " — " + cell.sub : ""}`,
+                  badges: ["Vacant"],
+                  note: cell.note || `${col.title} seat currently open.`,
+                  color: T.muted,
+                  relatedIds: cell.relatedIds || row.relatedIds || [],
+                  meta: { kind: "matrix-row", action: "trace", entityId: rowIdStr },
+                });
+              }
+              continue;
+            }
+
+            // Active card states: occupied | turnover | contested | anomaly
+            const isTurn = state === "turnover";
+            const isCont = state === "contested";
+            const isAnom = state === "anomaly";
+            const hasCornerSeal = isTurn || isCont || isAnom;
+
+            const cardBg = T.ink
+              ? isAnom
+                ? "#f5f5f5"
+                : "#ffffff"
+              : T.dark
+                ? isTurn
+                  ? colorMix(T.panel, "#3c2856", 0.34)
+                  : isCont
+                    ? colorMix(T.panel, "#3b2c19", 0.32)
+                    : isAnom
+                      ? colorMix(T.panel, "#3b1720", 0.38)
+                      : T.panel
+                : isTurn
+                  ? colorMix(T.panel, T.highlight, 0.12)
+                  : isCont
+                    ? colorMix(T.panel, "#c47d2b", 0.1)
+                    : isAnom
+                      ? colorMix(T.panel, T.accent, 0.11)
+                      : T.panel;
+
+            const borderCol = T.ink
+              ? isTurn || isAnom
+                ? "#121212"
+                : isCont
+                  ? "#333333"
+                  : "#262626"
+              : isTurn
+                ? T.trim
+                : isCont
+                  ? T.adapt("#e5a657", "stroke")
+                  : isAnom
+                    ? T.accent
+                    : rCol;
+
+            const innerRimCol = T.ink
+              ? "#555555"
+              : isTurn
+                ? T.accent
+                : isAnom
+                  ? T.accent
+                  : borderCol;
+
+            scene.rect(cxCard, ry, cw, cardH, {
+              rx: 2.5,
+              fill: cardBg,
+              stroke: borderCol,
+              sw: isTurn || isAnom ? 1.35 : 1.05,
+              dash: isCont ? [4.5, 2.2] : undefined,
+              layer: "nodes",
+            });
+            if (isAnom) {
+              scene.rect(cxCard, ry, cw, cardH, { rx: 2.5, fill: hatchPat, stroke: "none", layer: "nodes" });
+            }
+            scene.rect(cxCard + 2.6, ry + 2.6, cw - 5.2, cardH - 5.2, {
+              rx: 1.4,
+              fill: "none",
+              stroke: innerRimCol,
+              sw: 0.45,
+              opacity: isTurn || isAnom ? 0.62 : 0.34,
+              layer: "nodes",
+            });
+
+            if (hasCornerSeal) {
+              pendingMedallions.push({ state, x: r2(cxCard + cw - 1.0), y: r2(ry + 1.0), alpha: rowAlpha });
+            } else {
+              scene.circle(cxCard + 6.2, ry + 6.2, 1.1, { fill: rCol, opacity: 0.72, layer: "ornaments" });
+              scene.circle(cxCard + cw - 6.2, ry + cardH - 6.2, 1.1, { fill: rCol, opacity: 0.72, layer: "ornaments" });
+            }
+
+            // Optional top badge inside card
+            const hasBadge = Boolean(cell.badge);
+            if (hasBadge) {
+              const bx = hasCornerSeal ? r2(cxCard + 5.5) : midX;
+              const bAnchor = hasCornerSeal ? "start" : "middle";
+              const availBadgeW = hasCornerSeal ? cw - 16 : cw - 10;
+              const bf = fitText(String(cell.badge).toUpperCase(), availBadgeW, 8.3, 6.7, { ls: 0.2 });
+              scene.text(bf.text, bx, ry + 14.5, {
+                size: bf.size,
+                ls: bf.size <= 7.2 ? 0 : 0.2,
+                fill: T.ink ? "#121212" : isAnom ? T.accent : T.trim,
+                anchor: bAnchor,
+                layer: "labels",
+              });
+              scene.line(cxCard + 6, ry + 18.8, cxCard + cw - (hasCornerSeal ? 10 : 6), ry + 18.8, {
+                stroke: borderCol,
+                sw: 0.45,
+                opacity: 0.42,
+                layer: "ornaments",
+              });
+            }
+
+            // Card primary body: supports transition [from, to] OR multi-line label
+            const innerW = cw - 9;
+            const bodyTop = hasBadge ? ry + 21 : ry + 6;
+            const bodyBot = ry + cardH - 5;
+            const bodyH = bodyBot - bodyTop;
+            const subColor = T.ink ? "#3a3a3a" : T.dark ? colorMix(T.pen, T.muted, 0.55) : T.muted;
+            const turnHiColor = T.ink ? "#121212" : T.dark ? colorMix(T.trim, "#fff4d4", 0.45) : T.trim;
+
+            if (Array.isArray(cell.transition) && cell.transition.length >= 2) {
+              const fromStr = String(cell.transition[0]);
+              const toStr = String(cell.transition[1]);
+              const hasSub = Boolean(cell.sub);
+              const y1 = hasBadge ? ry + 32 : ry + 24.5;
+              const y2 = y1 + 14.5;
+              const ySub = hasBadge ? ry + cardH - 9.5 : ry + cardH - 12.5;
+
+              const fFrom = fitText(fromStr, innerW - 18, 9.6, 7.4);
+              const fromW = estWidth(fFrom.text, fFrom.size) * 1.07;
+              const arrowGap = 6.2;
+              const arrowW = 8.5;
+              const groupStart = midX - (fromW + arrowGap + arrowW) * 0.5;
+              scene.text(fFrom.text, groupStart, y1, {
+                size: fFrom.size,
+                fill: T.pen,
+                anchor: "start",
+                layer: "labels",
+              });
+              drawGlyph(
+                scene,
+                "arrowRight",
+                groupStart + fromW + arrowGap + arrowW * 0.45,
+                y1 - fFrom.size * 0.31,
+                5.0,
+                turnHiColor,
+                turnHiColor,
+                "labels",
+              );
+
+              const fTo = fitText(toStr, innerW, 9.9, 7.4);
+              scene.text(fTo.text, midX, y2, { size: fTo.size, fill: turnHiColor, layer: "labels" });
+
+              if (hasSub) {
+                const fs = fitText(cell.sub, innerW, 8.5, 6.9, { italic: true });
+                scene.text(fs.text, midX, ySub, { size: fs.size, italic: true, fill: subColor, layer: "labels" });
+              }
+            } else {
+              let lines;
+              if (Array.isArray(cell.label)) {
+                lines = cell.label.map((s) => String(s));
+              } else {
+                const raw = String(cell.label || "");
+                const maxL = cell.sub ? 2 : 3;
+                lines = wrapText(raw, innerW, cw >= 110 ? 9.8 : 9.6, { maxLines: maxL });
+              }
+              const subLines = cell.sub
+                ? Array.isArray(cell.sub)
+                  ? cell.sub
+                  : wrapText(String(cell.sub), innerW, 8.5, { italic: true, maxLines: lines.length <= 1 && cw >= 110 ? 2 : 1 })
+                : [];
+
+              const lineH = lines.length >= 3 ? 11.4 : 12.8;
+              const subH = subLines.length ? subLines.length * 10.5 + 3.5 : 0;
+              const totalContentH = lines.length * lineH + subH;
+              const startY = bodyTop + Math.max(9.5, (bodyH - totalContentH) * 0.5 + 9.2);
+
+              for (let li = 0; li < lines.length; li++) {
+                const baseSz = cw >= 110 ? 9.9 : 9.8;
+                const f = fitText(lines[li], innerW, baseSz, 7.4);
+                const anomHi = T.ink ? "#121212" : T.dark ? colorMix(T.accent, "#ffe4e0", 0.42) : T.accent;
+                const lFill = isAnom && li === 0 ? anomHi : T.pen;
+                scene.text(f.text, midX, startY + li * lineH, { size: f.size, fill: lFill, layer: "labels" });
+              }
+              const subStartY = startY + lines.length * lineH + 2.5;
+              for (let si = 0; si < subLines.length; si++) {
+                const f = fitText(subLines[si], innerW, 8.6, 6.9, { italic: true });
+                scene.text(f.text, midX, subStartY + si * 10.5, {
+                  size: f.size,
+                  italic: true,
+                  fill: subColor,
+                  layer: "labels",
+                });
+              }
+            }
+
+            const titleTxt = Array.isArray(cell.transition)
+              ? `${cell.transition[0]} -> ${cell.transition[1]}`
+              : Array.isArray(cell.label)
+                ? cell.label.join(" ")
+                : String(cell.label || col.title);
+            scene.hit({
+              id: `${row.id}_${col.id}`,
+              shape: "rect",
+              x: cxCard,
+              y: ry,
+              w: cw,
+              h: cardH,
+              rx: 2.5,
+              title: `${row.name} · ${cell.badge || col.title}`,
+              subtitle: titleTxt + (cell.sub ? ` (${Array.isArray(cell.sub) ? cell.sub.join(" ") : cell.sub})` : ""),
+              badges: cell.badges || [state === "occupied" ? col.title : state.charAt(0).toUpperCase() + state.slice(1)],
+              note: cell.note || "",
+              color: borderCol,
+              relatedIds: cell.relatedIds || row.relatedIds || [],
+              meta: { kind: "matrix-row", action: "trace", entityId: rowIdStr },
+            });
+          }
+        });
       }
 
       // Draw queued corner medallions cleanly above all cards
       for (const m of pendingMedallions) {
-        drawStateMedallion(scene, m.state, m.x, m.y, T, "ornaments");
+        scene.withAlpha(m.alpha ?? 1, () => {
+          drawStateMedallion(scene, m.state, m.x, m.y, T, "ornaments");
+        });
       }
     }
 
@@ -2052,6 +2372,8 @@
           const ux = r2(p2x + uPad + i * (uW + uGap));
           const umx = r2(ux + uW * 0.5);
           const hl = Boolean(it.highlight);
+          const itId = String(it.id || `footer_${i}`);
+          const itAlpha = entityAlpha(itId);
           const uFill = T.ink
             ? hl
               ? "#f3f3f3"
@@ -2066,43 +2388,45 @@
           const uStroke = T.ink ? "#121212" : hl ? T.trim : T.stroke(it.color || T.border);
           const glyphCol = T.ink ? "#121212" : hl ? T.trim : T.stroke(it.color || T.trim);
 
-          scene.rect(ux, uY, uW, uH, {
-            rx: 2.5,
-            fill: uFill,
-            stroke: uStroke,
-            sw: hl ? 1.4 : 0.95,
-            layer: "nodes",
-          });
-          if (hl) {
-            scene.rect(ux + 2.4, uY + 2.4, uW - 4.8, uH - 4.8, {
-              rx: 1.4,
-              fill: "none",
-              stroke: T.trim,
-              sw: 0.55,
-              opacity: 0.65,
+          scene.withAlpha(itAlpha, () => {
+            scene.rect(ux, uY, uW, uH, {
+              rx: 2.5,
+              fill: uFill,
+              stroke: focalId === itId ? (T.ink ? T.pen : T.highlight) : uStroke,
+              sw: focalId === itId ? 1.85 : hl ? 1.4 : 0.95,
               layer: "nodes",
             });
-          }
+            if (hl) {
+              scene.rect(ux + 2.4, uY + 2.4, uW - 4.8, uH - 4.8, {
+                rx: 1.4,
+                fill: "none",
+                stroke: T.trim,
+                sw: 0.55,
+                opacity: 0.65,
+                layer: "nodes",
+              });
+            }
 
-          drawGlyph(scene, it.glyph || "orb", umx, uY + 13.5, 6.2, glyphCol, glyphCol, "ornaments");
-          const cf = fitText(String(it.card || "").toUpperCase(), uW - 8, 8.6, 6.9, { ls: 0.3 });
-          scene.text(cf.text, umx, uY + 30.5, {
-            size: cf.size,
-            ls: 0.3,
-            fill: T.ink ? "#121212" : hl ? T.trim : T.text(it.color || T.trim),
-            layer: "labels",
-          });
-          const of = fitText(String(it.occupant || ""), uW - 8, 9.7, 7.5);
-          scene.text(of.text, umx, uY + 44.5, { size: of.size, fill: T.pen, layer: "labels" });
-          if (it.sub) {
-            const sf = fitText(String(it.sub), uW - 8, 8.5, 6.9, { italic: true });
-            scene.text(sf.text, umx, uY + 57.5, {
-              size: sf.size,
-              italic: true,
-              fill: hl && T.dark ? colorMix(T.trim, T.pen, 0.4) : T.muted,
+            drawGlyph(scene, it.glyph || "orb", umx, uY + 13.5, 6.2, glyphCol, glyphCol, "ornaments");
+            const cf = fitText(String(it.card || "").toUpperCase(), uW - 8, 8.6, 6.9, { ls: 0.3 });
+            scene.text(cf.text, umx, uY + 30.5, {
+              size: cf.size,
+              ls: 0.3,
+              fill: T.ink ? "#121212" : hl ? T.trim : T.text(it.color || T.trim),
               layer: "labels",
             });
-          }
+            const of = fitText(String(it.occupant || ""), uW - 8, 9.7, 7.5);
+            scene.text(of.text, umx, uY + 44.5, { size: of.size, fill: T.pen, layer: "labels" });
+            if (it.sub) {
+              const sf = fitText(String(it.sub), uW - 8, 8.5, 6.9, { italic: true });
+              scene.text(sf.text, umx, uY + 57.5, {
+                size: sf.size,
+                italic: true,
+                fill: hl && T.dark ? colorMix(T.trim, T.pen, 0.4) : T.muted,
+                layer: "labels",
+              });
+            }
+          });
 
           scene.hit({
             id: it.id || `footer_${i}`,
@@ -2118,6 +2442,7 @@
             note: it.note || "",
             color: glyphCol,
             relatedIds: it.relatedIds || [],
+            meta: { kind: "footer-item", action: "trace", entityId: itId },
           });
         }
       }
@@ -2224,6 +2549,81 @@
         sx += sw;
       }
     }
+
+    // ───────────────────────── DYNAMIC HUD TELEMETRY & METADATA ─────────────────────────
+    let readout = null;
+    if (isDynamic) {
+      if (focalId) {
+        const focalLbl = labelById.get(focalId) || focalId;
+        const upList = Array.from(upstreamSet).map((id) => labelById.get(id) || id);
+        const downList = Array.from(downstreamSet).map((id) => labelById.get(id) || id);
+        const syncedRows = mRowsPre
+          .filter((r) => tracedNodes.has(String(r.id)))
+          .map((r) => (r.prefix ? `${r.prefix} ${r.name}` : r.name || r.id));
+
+        const sub = [
+          upList.length ? `↑ ${upList.length} source${upList.length > 1 ? "s" : ""}` : "",
+          downList.length ? `↓ ${downList.length} derived` : "",
+          syncedRows.length ? `${syncedRows.length} matrix aligned` : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        scene.drawReadoutChip(p1x + pw1 * 0.5, mainTop + 14, `TRACE: ${focalLbl}`, sub || "Isolated entity", c, {
+          color: T.highlight,
+          minX: p1x + 6,
+          maxX: p1x + pw1 - 6,
+          layer: "hud",
+        });
+
+        readout = {
+          title: focalLbl,
+          subtitle: sub || "Power-Flow Trace",
+          summary: `Trace: ${focalLbl}${sub ? " · " + sub : ""}`,
+          metrics: [
+            { label: "Upstream", value: upList.length ? upList.join(", ") : "Origin" },
+            { label: "Downstream", value: downList.length ? downList.join(", ") : "Terminal" },
+            ...(syncedRows.length ? [{ label: "Panel II", value: syncedRows.join(", ") }] : []),
+          ],
+        };
+      } else {
+        const parts = [];
+        if (dynLens) parts.push(`Realm: ${labelById.get(dynLens) || dynLens}`);
+        if (dynConduits) parts.push(`Conduits: ${Array.from(dynConduits).join(", ")}`);
+        const summary = parts.join(" · ") || "Cosmology Filter Active";
+        scene.drawReadoutChip(p1x + pw1 * 0.5, mainTop + 14, summary, "", c, {
+          color: T.highlight,
+          minX: p1x + 6,
+          maxX: p1x + pw1 - 6,
+          layer: "hud",
+        });
+        readout = {
+          title: parts[0] || "Cosmology Lens",
+          subtitle: parts.slice(1).join(" · "),
+          summary,
+          metrics: [
+            ...(dynLens ? [{ label: "Realm Lens", value: labelById.get(dynLens) || dynLens }] : []),
+            ...(dynConduits ? [{ label: "Conduit Layers", value: Array.from(dynConduits).join(", ") }] : []),
+          ],
+        };
+      }
+    }
+
+    scene.setMeta({
+      dynamicActive: isDynamic,
+      readout,
+      geometry: {
+        archetype: "cosmology",
+        cx,
+        cy,
+        R,
+        rCore,
+        p1x,
+        pw1,
+        mainTop,
+        mainBot,
+      },
+    });
   }
 
   registry.register("cosmology", buildCosmology);

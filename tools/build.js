@@ -42,6 +42,7 @@ const READER_MODULES = [
   "catalogue.js",
   "explorer.js",
   "journeys-ui.js",
+  "dynamic-ui.js",
   "search.js",
   "export.js",
   "main.js",
