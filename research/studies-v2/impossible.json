@@ -1,0 +1,889 @@
+{
+  "id": "impossible",
+  "title": "Impossible Architecture & Vertical Worlds",
+  "summary": "What changes when a reader asks who can cross a threshold? Follow a bearing, a permission, a tide and a pair of measurements across six works. Test what remains impossible after the observer, time and unit are specified.",
+  "confidence": "Direct checks of the opening excerpts of Clarke, Bancroft and Peake, the publisher leaf of Danielewski and Kafka’s bending road. Other primary anchors inherit passage checks from the cited Eco and Kafka research ledgers. The Navidson measurements come through Belletto and remain secondary. No complete copyrighted edition, performance or reconstructed building was independently collated for this study.",
+  "targets": [
+    "studies.html#impossible",
+    "piranesi",
+    "babel",
+    "name-of-the-rose",
+    "gormenghast",
+    "house-of-leaves",
+    "kafka"
+  ],
+  "citations": [
+    {
+      "id": "clarke",
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, English Part 1 preview, opening tides and following entry.",
+      "url": "https://bingebooks.com/book/piranesi"
+    },
+    {
+      "id": "eco",
+      "type": "primary",
+      "label": "Umberto Eco, The Name of the Rose, English transcription, Weaver text. PDF pages from Contents.",
+      "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf"
+    },
+    {
+      "id": "bancroft",
+      "type": "primary",
+      "label": "Josiah Bancroft, Senlin Ascends, opening train and Market sequence, Worlds Without End excerpt.",
+      "url": "https://www.worldswithoutend.com/novel.asp?ID=27918"
+    },
+    {
+      "id": "peake",
+      "type": "primary",
+      "label": "Mervyn Peake, Titus Groan, ch. 1, The Hall of the Bright Carvings. Excerpt reproduced at The Portalist.",
+      "url": "https://theportalist.com/titus-groan-excerpt-mervyn-peake"
+    },
+    {
+      "id": "truant",
+      "type": "primary",
+      "label": "Mark Z. Danielewski, House of Leaves, Pantheon ISBN 9780375420528, Introduction xviii, publisher preview leaf 20.",
+      "url": "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=20"
+    },
+    {
+      "id": "belletto",
+      "url": "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf",
+      "type": "secondary",
+      "label": "Steven Belletto, Rescuing Interpretation with Mark Danielewski, Genre, esp. 101–107 and 115"
+    },
+    {
+      "id": "T3",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 3, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/3._Kapitel"
+    },
+    {
+      "id": "C1",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 1, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel"
+    },
+    {
+      "id": "C2",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 2, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zweite_Kapitel"
+    },
+    {
+      "id": "C3",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 3, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_dritte_Kapitel"
+    }
+  ],
+  "rows": [
+    {
+      "id": "stop",
+      "work": "babel",
+      "sources": [
+        "bancroft"
+      ],
+      "locator": "Senlin Ascends, opening excerpt • conductor after the bread seller",
+      "actor": "Senlin and Marya",
+      "subject": "Tower of Babel",
+      "mode": "interruption",
+      "claim": "The train stops short. The conductor reports congestion and orders passengers off.",
+      "evidence": "primary",
+      "arrivedAtStation": false
+    },
+    {
+      "id": "crowd",
+      "work": "babel",
+      "sources": [
+        "bancroft"
+      ],
+      "locator": "Senlin Ascends, opening excerpt • first steps below train and search for a signpost",
+      "actor": "Senlin and Marya",
+      "subject": "Tower of Babel",
+      "mode": "attempt",
+      "claim": "The tracks stand out. A crowd carries them through improvised market lanes.",
+      "evidence": "primary",
+      "reachedTower": null
+    },
+    {
+      "id": "gap",
+      "work": "babel",
+      "sources": [
+        "bancroft"
+      ],
+      "locator": "Senlin Ascends, opening excerpt • butcher’s stall and break in awnings",
+      "actor": "Senlin and Marya",
+      "subject": "Tower of Babel",
+      "mode": "sight",
+      "claim": "The opening overhead restores a bearing toward Babel.",
+      "evidence": "primary",
+      "reachedTower": null,
+      "visible": true
+    },
+    {
+      "id": "cloud",
+      "work": "babel",
+      "sources": [
+        "bancroft"
+      ],
+      "locator": "Senlin Ascends, opening excerpt • description following the first sight",
+      "actor": "Senlin and Marya",
+      "subject": "Tower of Babel",
+      "mode": "embedded-guide",
+      "claim": "The guide attributes persistent cloud to the upper levels. Its cause is speculative.",
+      "evidence": "primary",
+      "height": null
+    },
+    {
+      "id": "bend",
+      "work": "kafka",
+      "sources": [
+        "C1"
+      ],
+      "locator": "Das Schloß, Kap. 1, S. 18–19",
+      "actor": "K.",
+      "subject": "castle",
+      "mode": "attempt",
+      "claim": "The main road bends without reaching the castle",
+      "evidence": "primary",
+      "ledger": "kafka/bend",
+      "book": "C"
+    },
+    {
+      "id": "follow",
+      "work": "kafka",
+      "sources": [
+        "C2"
+      ],
+      "locator": "Das Schloß, Kap. 2, S. 57–61",
+      "actor": "K.",
+      "subject": "Barnabas’s family",
+      "mode": "arrival",
+      "claim": "Following Barnabas brings K. to his family",
+      "evidence": "primary",
+      "ledger": "kafka/family",
+      "book": "C"
+    },
+    {
+      "id": "glance",
+      "work": "kafka",
+      "sources": [
+        "C3"
+      ],
+      "locator": "Das Schloß, Kap. 3, S. 68–71",
+      "actor": "K.",
+      "subject": "Klamm",
+      "mode": "sight",
+      "claim": "Frieda enables a glimpse of Klamm",
+      "evidence": "primary",
+      "ledger": "kafka/aperture",
+      "book": "C"
+    },
+    {
+      "id": "vacant",
+      "work": "kafka",
+      "sources": [
+        "T3"
+      ],
+      "locator": "Der Prozess, Kap. 3, S. 84–85",
+      "actor": "Josef K.",
+      "subject": "hearing room",
+      "mode": "no-session",
+      "claim": "Josef returns without a fresh notice and finds no sitting",
+      "evidence": "primary",
+      "ledger": "kafka/empty",
+      "book": "T"
+    },
+    {
+      "id": "offices",
+      "work": "kafka",
+      "sources": [
+        "T3"
+      ],
+      "locator": "Der Prozess, Kap. 3, S. 108–118",
+      "actor": "Josef K.",
+      "subject": "court offices",
+      "mode": "embodied-limit",
+      "claim": "The offices make him ill",
+      "evidence": "primary",
+      "ledger": "kafka/air",
+      "book": "T"
+    },
+    {
+      "id": "shadow",
+      "work": "gormenghast",
+      "sources": [
+        "peake"
+      ],
+      "locator": "Titus Groan, ch. 1 • opening huts and shadow",
+      "actor": "outer households",
+      "subject": "Tower of Flints",
+      "mode": "proximity",
+      "claim": "The tower’s shadow reaches roofs of the settlement pressed against the castle wall.",
+      "evidence": "primary"
+    },
+    {
+      "id": "grounds",
+      "work": "gormenghast",
+      "sources": [
+        "peake"
+      ],
+      "locator": "Titus Groan, ch. 1 • annual day of display",
+      "actor": "outer households",
+      "subject": "grounds",
+      "mode": "permission",
+      "claim": "The inhabitants may enter the grounds on the first June morning for the display.",
+      "evidence": "primary",
+      "recurrence": "first June morning"
+    },
+    {
+      "id": "works",
+      "work": "gormenghast",
+      "sources": [
+        "peake"
+      ],
+      "locator": "Titus Groan, ch. 1 • judgment at the shelf and introduction of Rottcodd",
+      "actor": "chosen carvings",
+      "subject": "upper hall",
+      "mode": "destination",
+      "claim": "At most three works are chosen for the hall on the north wing’s top storey.",
+      "evidence": "primary",
+      "maximum": 3,
+      "selectedCount": null
+    },
+    {
+      "id": "scrolls",
+      "work": "gormenghast",
+      "sources": [
+        "peake"
+      ],
+      "locator": "Titus Groan, ch. 1 • vellum thrown down from the balcony",
+      "actor": "winning carvers",
+      "subject": "battlements",
+      "mode": "permission",
+      "claim": "Scrolls permit a walk at the full moon of alternate months.",
+      "evidence": "primary",
+      "recurrence": "alternate full moons",
+      "initialMonth": null
+    },
+    {
+      "id": "curator",
+      "work": "gormenghast",
+      "sources": [
+        "peake"
+      ],
+      "locator": "Titus Groan, ch. 1 • window opposite the entry and summer knock",
+      "actor": "Rottcodd and Flay",
+      "subject": "upper hall",
+      "mode": "encounter",
+      "claim": "The curator’s routine of solitude is interrupted by Flay at the door.",
+      "evidence": "primary"
+    },
+    {
+      "id": "climb",
+      "work": "piranesi",
+      "sources": [
+        "clarke"
+      ],
+      "locator": "Part 1 • Part 1 opening, Ninth Vestibule, before first arrival",
+      "actor": "Piranesi",
+      "subject": "Ninth Vestibule",
+      "mode": "observation",
+      "claim": "The western wall statue marks a reported height over the pavement.",
+      "evidence": "primary",
+      "ledger": "three-tides/climbed",
+      "amount": 15,
+      "unit": "m",
+      "quantity": "statue above pavement"
+    },
+    {
+      "id": "east",
+      "work": "piranesi",
+      "sources": [
+        "clarke"
+      ],
+      "locator": "Part 1 • Opening, first arrival",
+      "actor": "Piranesi",
+      "subject": "Ninth Vestibule",
+      "mode": "observation",
+      "claim": "The first arrival spreads shallowly across the floor.",
+      "evidence": "primary",
+      "ledger": "three-tides/one",
+      "step": 1,
+      "origin": "far eastern halls",
+      "mouth": "easternmost"
+    },
+    {
+      "id": "west",
+      "work": "piranesi",
+      "sources": [
+        "clarke"
+      ],
+      "locator": "Part 1 • Opening, second arrival",
+      "actor": "Piranesi",
+      "subject": "Ninth Vestibule",
+      "mode": "observation",
+      "claim": "The second strikes the opposite wall.",
+      "evidence": "primary",
+      "ledger": "three-tides/two",
+      "step": 2,
+      "origin": "western halls",
+      "mouth": "westernmost"
+    },
+    {
+      "id": "north",
+      "work": "piranesi",
+      "sources": [
+        "clarke"
+      ],
+      "locator": "Part 1 • Opening, third arrival and withdrawal",
+      "actor": "Piranesi",
+      "subject": "Ninth Vestibule",
+      "mode": "observation",
+      "claim": "The third arrives centrally. The combined water covers the observer.",
+      "evidence": "primary",
+      "ledger": "three-tides/three",
+      "step": 3,
+      "origin": "northern halls",
+      "mouth": "middle",
+      "peakDepth": null
+    },
+    {
+      "id": "other",
+      "work": "piranesi",
+      "sources": [
+        "clarke"
+      ],
+      "locator": "Part 1 • Following entry, day 7, courtyard just before census",
+      "actor": "Piranesi",
+      "subject": "courtyard",
+      "mode": "sight",
+      "claim": "Piranesi sees the Other across the court. The Other does not notice him.",
+      "evidence": "primary",
+      "ledger": "three-tides/window",
+      "noticedBack": false
+    },
+    {
+      "id": "deduction",
+      "work": "name-of-the-rose",
+      "sources": [
+        "eco"
+      ],
+      "locator": "I Prime p9, I Toward Nones and After Nones pp36–37, II Night p88, III Nones pp111–113",
+      "actor": "William and Adso",
+      "subject": "library",
+      "mode": "reconstruction",
+      "claim": "The deduced library count includes the concealed center. The forty scriptorium windows refer to another floor.",
+      "evidence": "primary",
+      "ledger": "abbey-threshold/section",
+      "roomClasses": {
+        "heptagonal": 4,
+        "blindSquare": 8,
+        "outward": 28,
+        "wellFacing": 16
+      },
+      "total": 56
+    },
+    {
+      "id": "reflection",
+      "work": "name-of-the-rose",
+      "sources": [
+        "eco"
+      ],
+      "locator": "II Night pp89–90, IV After Compline pp166–168",
+      "actor": "William and Adso",
+      "subject": "library",
+      "mode": "sight",
+      "claim": "A reflection and later reasoning disclose an enclosed center before passage is possible.",
+      "evidence": "primary",
+      "ledger": "abbey-threshold/reflection",
+      "mirrorCrossed": false
+    },
+    {
+      "id": "opening",
+      "work": "name-of-the-rose",
+      "sources": [
+        "eco"
+      ],
+      "locator": "VI After Compline pp238–240",
+      "actor": "William and Adso",
+      "subject": "library",
+      "mode": "passage",
+      "claim": "The pair open the mirror threshold.",
+      "evidence": "primary",
+      "ledger": "abbey-threshold/threshold",
+      "mirrorCrossed": true
+    },
+    {
+      "id": "stair",
+      "work": "name-of-the-rose",
+      "sources": [
+        "eco"
+      ],
+      "locator": "VII Night 1 p240",
+      "actor": "Jorge",
+      "subject": "library",
+      "mode": "reported-block",
+      "claim": "Jorge describes obstructing the separate ascent at both ends.",
+      "evidence": "primary",
+      "ledger": "abbey-threshold/secret-report",
+      "independentObservation": false
+    },
+    {
+      "id": "tapes",
+      "work": "house-of-leaves",
+      "sources": [
+        "truant"
+      ],
+      "locator": "Introduction xviii • after the lost hours",
+      "actor": "Johnny Truant",
+      "subject": "his own room",
+      "mode": "testimony",
+      "claim": "Johnny fastens measuring tapes to floor and walls. This paragraph gives no excess width.",
+      "evidence": "primary",
+      "quantity": null,
+      "frame": "introduction"
+    },
+    {
+      "id": "width-first",
+      "work": "house-of-leaves",
+      "sources": [
+        "belletto"
+      ],
+      "locator": "The Navidson Record IV • p. 32 via Belletto p. 105",
+      "actor": "Will and Tom as quoted by Zampanò via Belletto",
+      "subject": "Ash Tree Lane",
+      "mode": "reported-measurement",
+      "claim": "Interior width exceeds exterior by the recorded fraction in this report.",
+      "evidence": "secondary",
+      "ledger": "survey/0",
+      "frame": "record",
+      "numerator": 1,
+      "denominator": 4,
+      "unit": "inch",
+      "quantity": "interior width minus exterior width"
+    },
+    {
+      "id": "width-second",
+      "work": "house-of-leaves",
+      "sources": [
+        "belletto"
+      ],
+      "locator": "The Navidson Record IV • p. 32 via Belletto p. 105",
+      "actor": "Will and Tom as quoted by Zampanò via Belletto",
+      "subject": "Ash Tree Lane",
+      "mode": "reported-measurement",
+      "claim": "Interior width exceeds exterior by the recorded fraction in this report.",
+      "evidence": "secondary",
+      "ledger": "survey/1",
+      "frame": "record",
+      "numerator": 5,
+      "denominator": 16,
+      "unit": "inch",
+      "quantity": "interior width minus exterior width"
+    }
+  ],
+  "sections": [
+    {
+      "id": "question",
+      "title": "Begin with a failed arrival",
+      "inputs": [
+        "stop",
+        "gap",
+        "bend"
+      ],
+      "plate": "impossible-bearing",
+      "body": "A railway journey can end before its advertised destination. A road can draw close to a hill and carry the walker away. Give readers a pencil and both descriptions, and a tempting shortcut appears. They can finish each line where the traveller hoped to go. The first plate makes that extra stroke visible by withholding it.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "regard",
+      "title": "What the eye acquires",
+      "inputs": [
+        "crowd",
+        "gap",
+        "cloud",
+        "glance",
+        "other",
+        "follow"
+      ],
+      "plate": "impossible-bearing",
+      "body": "Senlin gets a bearing when a gap in the market awnings reveals Babel. His guide has an opinion about the cloud above it. The view offers no count of floors. In Kafka, K. can look at Klamm and can follow Barnabas to a household. Each verb has a different object. In Clarke’s courtyard only one observer notices the other. Ask the reader to reverse the arrow and name the evidence that would support the change.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "festival",
+      "title": "The artist stays below",
+      "inputs": [
+        "shadow",
+        "grounds",
+        "works",
+        "scrolls",
+        "curator"
+      ],
+      "plate": "impossible-admission",
+      "body": "Peake gives the carvers a yearly morning in the grounds and the selected works a place in the upper hall. Between them comes a remarkable downward trip. The Earl sends the makers their privileges on vellum from a balcony. Their new liberty concerns the battlements and has its own moon calendar. Follow a work and a carver separately through the day. Rottcodd’s surprise visitor then tests how readily a description of habit becomes an absolute prohibition in a reader’s mind.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "doors",
+      "title": "A counted room can still be inaccessible",
+      "inputs": [
+        "deduction",
+        "reflection",
+        "opening",
+        "stair",
+        "vacant",
+        "offices"
+      ],
+      "plate": "impossible-admission",
+      "body": "Eco lets his investigators account for an enclosed room before they enter it. Four heptagons, eight blind squares, twenty-eight rooms facing out and sixteen facing the well exhaust the reconstruction. When the mirror opens, change access and preserve the sum. Beside this put Josef K.’s second visit. He has reached the hearing room. Whether the court is sitting is another question. The offices later affect his body even as institutional business eludes him.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "refuge",
+      "title": "The observer loses the view",
+      "inputs": [
+        "climb",
+        "east",
+        "west",
+        "north"
+      ],
+      "plate": "impossible-water",
+      "body": "At the statue, Piranesi is both observer and one of the things the water reaches. Read the eastern arrival at floor level. Move attention across to the western source, whose effect registers on the opposite wall. The northern arrival breaks the convenient alignment between a source’s name and its stair. The strongest evidence for the altered state is a temporary loss of sight at the place from which the account is being made.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "units",
+      "title": "When the ruler changes hands",
+      "inputs": [
+        "tapes",
+        "width-first",
+        "width-second"
+      ],
+      "plate": "impossible-measure",
+      "body": "Johnny’s gesture looks reassuringly empirical. The measuring tapes cross familiar surfaces in his room. The first question for a comparison is whose room those surfaces enclose. The reported fractions belong to the Navidson record, carried here through a critic. Converting them to sixteenths earns one narrow result. The second reported discrepancy exceeds the first by one sixteenth of an inch. The numbers alone cannot tell us whether the house grew.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "return",
+      "title": "Repeat the question at the threshold",
+      "inputs": [
+        "gap",
+        "scrolls",
+        "opening",
+        "north",
+        "width-second"
+      ],
+      "plate": null,
+      "body": "Offer a final choice of verb. For see, return a bearing beneath an awning. For may enter, specify who holds the scroll and where it admits them. For cross, open the mirror. For measure, ask the reader to name the surfaces. The remaining uncertainty belongs in the caption, where a reader can decide which question is worth asking next.",
+      "evidence": "inferred"
+    }
+  ],
+  "plates": [
+    {
+      "id": "impossible-bearing",
+      "title": "A landmark through the awning",
+      "inputs": [
+        "stop",
+        "crowd",
+        "gap",
+        "cloud",
+        "bend",
+        "follow",
+        "glance",
+        "other"
+      ],
+      "states": [
+        {
+          "id": "blocked",
+          "rows": [
+            "stop",
+            "crowd",
+            "bend"
+          ]
+        },
+        {
+          "id": "bearing",
+          "rows": [
+            "gap",
+            "cloud",
+            "bend"
+          ]
+        },
+        {
+          "id": "seen",
+          "rows": [
+            "glance",
+            "other"
+          ]
+        },
+        {
+          "id": "arrived",
+          "rows": [
+            "follow"
+          ]
+        }
+      ],
+      "layout": "Rank columns by narrative function (departure, turn, observed end), never by distance. One lane per named party. A solid line ends only at the recorded object of arrival. A hollow eye and dashed ray stop at a target. A hook marks an attempt.",
+      "interaction": "Switch among four states. In bearing, ask which approach now has a direction. In arrived, focus on the family house and show the castle as an unresolved target. In seen, offer a reverse direction query.",
+      "invariants": [
+        "A guide is a speaker. Its assertion cannot add an upper floor.",
+        "Sight never creates traversal. Lack of reciprocal notice is scoped to the scene."
+      ],
+      "counterexamples": [
+        "Connecting the station directly to the Tower.",
+        "Drawing a line from the family house into the castle.",
+        "Mirroring the Other’s attention."
+      ],
+      "fallback": "Table with observer, bearing, reached endpoint, source and unanswered question. Preserve empty answers as unknown.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "impossible-admission",
+      "title": "What passes the wall?",
+      "inputs": [
+        "shadow",
+        "grounds",
+        "works",
+        "scrolls",
+        "curator",
+        "deduction",
+        "reflection",
+        "opening",
+        "stair",
+        "vacant",
+        "offices"
+      ],
+      "states": [
+        {
+          "id": "objects",
+          "rows": [
+            "works",
+            "grounds",
+            "scrolls"
+          ]
+        },
+        {
+          "id": "people",
+          "rows": [
+            "shadow",
+            "grounds",
+            "scrolls",
+            "curator"
+          ]
+        },
+        {
+          "id": "mirror",
+          "rows": [
+            "deduction",
+            "reflection",
+            "opening",
+            "stair"
+          ]
+        },
+        {
+          "id": "hearing",
+          "rows": [
+            "vacant",
+            "offices"
+          ]
+        }
+      ],
+      "layout": "Matrix rows are pairs of subject and destination. Columns are physical presence, permission, observed crossing and report. Use ticks for explicit yes, bars for explicit no and open boxes with ? for unattested. A miniature section places the top storey above the display shelf.",
+      "interaction": "Toggle works and makers. The battlements receive a recurrence badge. Step from reflection to opening in documentary order. Compare the empty hearing with the occupied offices in their own lane.",
+      "invariants": [
+        "No inheritance of a selected object’s access by its maker.",
+        "Maximum three is a ceiling. Unknown parity cannot generate dates.",
+        "Hidden room included once. Reported obstruction belongs to the other stair."
+      ],
+      "counterexamples": [
+        "Awarding every maker permanent entry.",
+        "Counting a 57th room.",
+        "Declaring the court abolished after a missed sitting."
+      ],
+      "fallback": "Print four mini-tables. Repeat the column definitions and quote no guessed month.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "impossible-water",
+      "title": "One fixed perch, three arrivals",
+      "inputs": [
+        "climb",
+        "east",
+        "west",
+        "north"
+      ],
+      "states": [
+        {
+          "id": "perch",
+          "rows": [
+            "climb"
+          ]
+        },
+        {
+          "id": "one",
+          "rows": [
+            "climb",
+            "east"
+          ]
+        },
+        {
+          "id": "two",
+          "rows": [
+            "climb",
+            "east",
+            "west"
+          ]
+        },
+        {
+          "id": "three",
+          "rows": [
+            "climb",
+            "east",
+            "west",
+            "north"
+          ]
+        }
+      ],
+      "layout": "Order three labelled mouths west, middle, east on a baseline. Use numbered arrows and a fixed marker above the western wall. A detached dimension line connects pavement to statue. Change pattern density by arrival index only.",
+      "interaction": "Forward and Back buttons reveal the next source. Keep the statue stationary. At three replace the sight symbol with covered. Offer a separate readout of known and unknown quantities.",
+      "invariants": [
+        "Arrival 3 comes from the north via the middle.",
+        "15 m annotates the statue. Peak depth, discharge and duration remain unknown."
+      ],
+      "counterexamples": [
+        "Putting north on a fourth stair.",
+        "Turning 15 m into measured peak depth or one storey."
+      ],
+      "fallback": "Print the three cumulative diagrams plus a keyed description of origin, mouth and local effect.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "impossible-measure",
+      "title": "Two widths and an absent baseline",
+      "inputs": [
+        "tapes",
+        "width-first",
+        "width-second",
+        "climb"
+      ],
+      "states": [
+        {
+          "id": "separate",
+          "rows": [
+            "tapes",
+            "width-first",
+            "width-second"
+          ]
+        },
+        {
+          "id": "difference",
+          "rows": [
+            "width-first",
+            "width-second"
+          ]
+        },
+        {
+          "id": "scope",
+          "rows": [
+            "climb",
+            "tapes"
+          ]
+        }
+      ],
+      "layout": "For width marks only, choose an axis from 0 to 6 sixteenths of an inch. Put one tick at numerator times 16 divided by denominator in each survey row. Draw the reported difference with an unfilled brace. The other accounts occupy text cards without an axis.",
+      "interaction": "Toggle reported readings and subtraction. Secondary filter off clears both marks and the brace. In scope, read the owner and reference surfaces for each measurement.",
+      "invariants": [
+        "Report 4/16 and 5/16 separately. The difference 1/16 is inferred arithmetic only.",
+        "Do not estimate a rate, rewrite a floor plan or rescale the statue to this axis."
+      ],
+      "counterexamples": [
+        "Counting Johnny as a third survey.",
+        "Plotting unknown as zero when secondary material is hidden."
+      ],
+      "fallback": "Print a fraction table with units and a note that instrument comparability was never established.",
+      "evidence": "inferred"
+    }
+  ],
+  "integration": {
+    "evidence": "inferred",
+    "page": "studies/impossible/index.html",
+    "route": "studies.html#impossible",
+    "catalog": [
+      "impossible",
+      "Impossible Architecture & Vertical Worlds",
+      "Six built worlds",
+      "Does seeing a destination mean you can reach it?"
+    ],
+    "gallery": [
+      "impossible",
+      "Six built worlds",
+      "Does seeing a destination mean you can reach it?",
+      "#173344",
+      "#f6d786"
+    ],
+    "files": [
+      "tools/studies.js • renderStudies ids and pages",
+      "tools/build.js • STUDY_CATALOG, renderStudies bundle and studies.html output",
+      "studies/index.html • entries, motif at matching index, hashchange display"
+    ],
+    "cover": "Two offset open rectangles and one broken vertical rule, filled only at the lower threshold. SVG decorative, aria-hidden.",
+    "offline": "Inline this page’s selected data with escaped JSON and a native details bibliography. No fetch, external fonts, retrieved text or bitmap dependencies. Native anchors within the study target row-<id> and cite-<source>. Leave the outer hash to the gallery."
+  },
+  "ledgerLinks": {
+    "three-tides": "research/diagrams-v3/plan-section.json#/datasets/1/claims",
+    "abbey-threshold": "research/diagrams-v3/plan-section.json#/datasets/0/claims",
+    "abbey": "research/audit-v2/abbey-audit.json#/geometry",
+    "survey": "research/expansion-v2/house-of-leaves.json#/surveys",
+    "kafka": "research/expansion-v3/kafka.json#/events"
+  },
+  "livePointers": {
+    "babel": [
+      "Tower Railhead"
+    ],
+    "gormenghast": [
+      "Great Outer Wall",
+      "Hall of Bright Carvings",
+      "Tower of Flints"
+    ],
+    "piranesi": [
+      "Ninth Vestibule"
+    ],
+    "name-of-the-rose": [
+      "The Mirror Threshold",
+      "Finis Africae"
+    ]
+  },
+  "controls": {
+    "defaultState": "First state in each array. Include primary and secondary rows with visible evidence labels. Never hide a unit or qualifier in a tooltip.",
+    "navigation": "Native radio groups per plate, arrow keys within, Tab to details, Home and End for first and last. Keep a stable focus target and update one polite status message on commitment. Back and Forward are buttons in the tide plate.",
+    "spoken": "[Work]. [Actor]. [Mode] involving [subject]. [Claim]. [Locator]. [Evidence].",
+    "appearance": "Ink #173344 and accent #71381a on #fff. Use shape plus text for status. 44 CSS px targets. Below 620 CSS px stack lanes in reading order, preserve captions and omit cross-lane curves.",
+    "motion": "Instant redraw on commitment, no autonomous animation. Reduced motion disables scrolling to matched rows.",
+    "print": "All source rows and legend, plate states in order and numbered source URLs. Keep captions with figures. No reliance on interactive reveal or color.",
+    "absence": "Filter rows by evidence before constructing quantities. When no active records remain show a no-evidence message and retain source links."
+  },
+  "selfCheck": "import json,pathlib,copy,fractions\ndef read(p):return json.loads(pathlib.Path(p).read_text())\nbasefile=read('research/studies-v2/impossible.json')\ndef verify(d):\n def idx(k):\n  items={x['id']:x for x in d[k]}\n  assert len(items)==len(d[k])\n  return items\n r,s,p,c=map(idx,['rows','sections','plates','citations'])\n assert len(p)==4 and {x['work'] for x in r.values()}=={'piranesi','babel','gormenghast','name-of-the-rose','house-of-leaves','kafka'}\n assert set(r)==set().union(*(set(t['inputs']) for t in s.values()))\n for x in r.values():assert x['locator'] and x['sources'] and all(c[a]['type']==x['evidence'] for a in x['sources'])\n for a in s.values():assert not a['plate'] or set(a['inputs'])<=set(p[a['plate']]['inputs'])\n for a in p.values():\n  assert len({z['id'] for z in a['states']})==len(a['states'])\n  assert set().union(*(set(z['rows']) for z in a['states']))==set(a['inputs'])<=set(r)\n for sheet,names in d['livePointers'].items():assert set(names)<=read('data/'+sheet+'/places.json')['settlements'].keys()\n led=read('research/diagrams-v3/plan-section.json')\n ids={x['id']+'/'+z['id'] for x in led['datasets'] for z in x['claims']}\n ids.update('kafka/'+x['id'] for x in read('research/expansion-v3/kafka.json')['events'])\n measures=read('research/expansion-v2/house-of-leaves.json')['surveys']\n ids.update('survey/'+str(i) for i in range(len(measures)))\n for x in r.values():assert 'ledger' not in x or x['ledger'] in ids\n assert r['gap']['reachedTower'] is None and r['other']['noticedBack'] is False\n assert r['works']['maximum']==3 and r['works']['selectedCount'] is None and r['scrolls']['initialMonth'] is None\n assert r['deduction']['total']==sum(r['deduction']['roomClasses'].values())==read('research/audit-v2/abbey-audit.json')['geometry']['rooms']==56\n assert not r['reflection']['mirrorCrossed'] and r['opening']['mirrorCrossed'] and not r['stair']['independentObservation']\n assert [r[i]['mouth'] for i in ['east','west','north']]==['easternmost','westernmost','middle'] and r['north']['peakDepth'] is None\n assert r['climb']['amount']==15 and r['climb']['unit']=='m'\n q=[r['width-first'],r['width-second']]\n assert all(x['unit']=='inch' and x['frame']=='record' and x['evidence']=='secondary' for x in q)\n assert [fractions.Fraction(x['numerator'],x['denominator']) for x in q]==[fractions.Fraction(1,4),fractions.Fraction(5,16)]\n assert r['tapes']['frame']=='introduction' and r['tapes']['quantity'] is None\nverify(basefile)\nfor id,key,v in [('gap','reachedTower',True),('works','selectedCount',3),('reflection','mirrorCrossed',True),('deduction','total',57),('north','peakDepth',15),('width-first','evidence','primary'),('width-second','denominator',8),('tapes','frame','record')]:\n d=copy.deepcopy(basefile)\n next(z for z in d['rows'] if z['id']==id)[key]=v\n try:verify(d)\n except AssertionError:continue\n raise AssertionError(id)\n\n\ndef galleryCheck():\n    import json,xml.etree.ElementTree as ET\n    from pathlib import Path\n    book=json.loads(Path('research/studies-v2/impossible.json').read_text())\n    g=book['gallery']\n    ident=g['entry'][0]\n    assert ident==book['id']==g['catalog'][0] and g['catalog'][1]==book['title']\n    assert g['entry'][1:3]==g['catalog'][2:4]\n    assert g['proposedHash']=='#'+ident and g['source']=='studies/'+ident+'/index.html'\n    assert len(g['displayOrdinal'])==2 and int(g['displayOrdinal'])==g['ordinal']\n    assert g['control']=='[data-exhibit=\"'+book['plates'][0]['id']+'\"]'\n    def lum(s):\n        a=[int(s[i:i+2],16)/255 for i in (1,3,5)]\n        return sum(t*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for t,v in zip((.2126,.7152,.0722),a))\n    l,h=sorted(map(lum,g['entry'][-2:]))\n    assert (h+.05)/(l+.05)>=4.5\n    xml=ET.fromstring('<svg>'+g['motif']+'</svg>')\n    assert len(xml)>1 and all(e.tag in ('path','circle','rect') for e in list(xml))\n    assert not any('href' in a or a.startswith('on') for e in xml for a in e.attrib)\ngalleryCheck()\n",
+  "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+  "gallery": {
+    "ordinal": 13,
+    "displayOrdinal": "13",
+    "source": "studies/impossible/index.html",
+    "proposedHash": "#impossible",
+    "entry": [
+      "impossible",
+      "Vertical worlds",
+      "Can a visible room still be unreachable?",
+      "#2a3150",
+      "#dceba8"
+    ],
+    "catalog": [
+      "impossible",
+      "Impossible Architecture & Vertical Worlds",
+      "Vertical worlds",
+      "Can a visible room still be unreachable?"
+    ],
+    "motif": "<path d=\"M64 117h25v-17h24\" stroke-width=\"3\"/><path d=\"M89 100h25v-17h24\" stroke-width=\"3\"/><path d=\"M114 83h25v-17h24\" stroke-width=\"3\"/><path d=\"M139 66h25v-17h24\" stroke-width=\"3\"/><path d=\"M164 49h25v-17h24\" stroke-width=\"3\"/><path d=\"M189 32h25v-17h24\" stroke-width=\"3\"/><path d=\"M64 117L121 139L263 47L213 15\" stroke-width=\"2\" stroke-dasharray=\"3 5\"/><circle cx=\"64\" cy=\"117\" r=\"5\" fill=\"currentColor\"/><circle cx=\"238\" cy=\"15\" r=\"5\" fill=\"currentColor\"/>",
+    "control": "[data-exhibit=\"impossible-bearing\"]",
+    "evidence": "inferred"
+  }
+}

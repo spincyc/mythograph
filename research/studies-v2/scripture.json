@@ -1,0 +1,1549 @@
+{
+  "id": "scripture",
+  "title": "The Douay-Rheims Bible · What can a line between verses mean?",
+  "summary": "Sixty verse anchors test four ways of reading a connection. Compare shared counts, proposed journeys, delegated action and a midnight prayer with an explicit citation as the control.",
+  "confidence": "The public-domain 1899 American Edition transcription is the sole textual witness. Each anchor was checked in data/bible/dra.txt and its publisher chapter fragment resolved. Verse numbers are local to this edition. The connections are editorial readings except for explicit textual claims. No historical coordinates, absolute chronology, manuscript collation or inference of literary dependence is supplied.",
+  "targets": [
+    "studies.html#scripture",
+    "bible.html",
+    "scripture-bread",
+    "scripture-letters",
+    "scripture-embassy",
+    "scripture-midnight"
+  ],
+  "citations": [
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims 1899 American Edition, eBible engDRA. Linked verses use publisher chapter filenames.",
+      "url": "https://ebible.org/engDRA/"
+    },
+    {
+      "id": "live",
+      "type": "primary",
+      "label": "Pinned verse transcription for the offline companion. Line numbers and SHA-256 values below include the code and verse reference and exclude the newline.",
+      "url": "https://github.com/spincyc/mythograph/blob/231b1efc6df4ba946885b3853372a84315ce9015/data/bible/dra.txt"
+    },
+    {
+      "id": "codes",
+      "type": "secondary",
+      "label": "Editorial crosswalk for book titles and codes.",
+      "url": "https://github.com/spincyc/mythograph/blob/231b1efc6df4ba946885b3853372a84315ce9015/data/bible/canon.json"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bread",
+      "title": "A number can travel farther than a place",
+      "plate": "scripture-bread",
+      "body": "The first button selects the leftovers. All four lines light up at twelve baskets, but the number of people comes after the fragments in Matthew and Mark and before them in Luke and John. The alignment crosses because the texts place their counts differently. Retain the crossing. If the software sorts everyone into a standard order of inventory, diners and surplus, the reader loses the observation.\n\nNow move from the baskets to Bethsaida. Luke uses the name when locating the retreat. Mark uses it as the destination of a boat after the meal. The same point on a map would obscure the two functions. Mark supplies a useful check on the method by asking two questions later. Five thousand and twelve baskets belong together in one, four thousand and seven in the other.",
+      "evidence": "inferred",
+      "rows": [
+        "mat-14-13",
+        "mat-14-15",
+        "mat-14-20",
+        "mat-14-21",
+        "mar-6-32",
+        "mar-6-40",
+        "mar-6-43",
+        "mar-6-44",
+        "mar-6-45",
+        "luk-9-10",
+        "luk-9-14",
+        "luk-9-17",
+        "joh-6-1",
+        "joh-6-4",
+        "joh-6-10",
+        "joh-6-13",
+        "mar-8-19",
+        "mar-8-20"
+      ]
+    },
+    {
+      "id": "letters",
+      "title": "Where a letter can place a traveller",
+      "plate": "scripture-letters",
+      "body": "Ask who is in Corinth when Paul reaches Ephesus in Acts 19. It is Apollo. The same two place labels attract a different set of arrows in 1 Corinthians. The church at Corinth receives the greeting. The writer intends to stay at Ephesus through Pentecost and hopes for a visit after Macedonia. A winter together is one possibility.\n\nThe shape changes in 2 Corinthians. Corinth would come on either side of Macedonia in a recalled proposal. The explanation for staying away makes absence part of the evidence. Readers should be able to follow both proposals without adding a single stop to the account in Acts.",
+      "evidence": "inferred",
+      "rows": [
+        "act-18-1",
+        "act-18-11",
+        "act-18-19",
+        "act-18-21",
+        "act-19-1",
+        "1co-1-2",
+        "1co-16-5",
+        "1co-16-6",
+        "1co-16-8",
+        "2co-1-1",
+        "2co-1-15",
+        "2co-1-16",
+        "2co-1-23"
+      ]
+    },
+    {
+      "id": "embassy",
+      "title": "Three views of a delegation",
+      "plate": "scripture-embassy",
+      "body": "In 4 Kings the appeal goes toward Lachis and the delegation leaves it. Select the sender in 2 Paralipomenon and the king stays at Lachis while his servants go to Jerusalem. Isaias names Rabsaces. The reader can count the names printed in each verse without knowing the size of any party.\n\nPrayer supplies another join. One witness puts the king and prophet together in prayer. Two present the prophet as sender of a response. Even their nearly matching descriptions of the conduit deserve separate verse cards. The transcription at Isaias 36:2 ends with an apparent anomaly beside 4 Kings 18:17. Leave the source visible before any editorial normalization.",
+      "evidence": "inferred",
+      "rows": [
+        "2ki-18-13",
+        "2ki-18-14",
+        "2ki-18-17",
+        "2ki-19-20",
+        "2ki-19-35",
+        "2ki-19-36",
+        "2ch-32-1",
+        "2ch-32-9",
+        "2ch-32-20",
+        "2ch-32-21",
+        "isa-36-1",
+        "isa-36-2",
+        "isa-37-21",
+        "isa-37-36",
+        "isa-37-37"
+      ]
+    },
+    {
+      "id": "midnight",
+      "title": "A midnight shared by readers",
+      "plate": "scripture-midnight",
+      "body": "Where does the speaker stand at midnight? Psalm 118 gives an act of praise and places its verse in a stanza. Acts 16 gives another midnight praise, two names and a prison audience. Both clauses deserve a connection, but the prison belongs only to the second story. The lamp, path and wandering sheep in the psalm likewise resist a geographical pin.\n\nOne more click changes the burden of proof. In Acts 13 the speech names the second psalm and repeats the address to the son. A directed citation can make that specific claim. Retain the midnight comparison as a reader’s proposal. Moving between these two edges is the final lesson in what a graph can promise.",
+      "evidence": "inferred",
+      "rows": [
+        "psa-118-1",
+        "psa-118-55",
+        "psa-118-62",
+        "psa-118-97",
+        "psa-118-105",
+        "psa-118-147",
+        "psa-118-148",
+        "psa-118-164",
+        "psa-118-176",
+        "act-16-12",
+        "act-16-23",
+        "act-16-25",
+        "act-13-33",
+        "psa-2-7"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "mat-14-13",
+      "work": "Matthew",
+      "locator": "Matthew 14:13",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAT 14:13",
+      "role": "retreat",
+      "observation": "A boat leads to an unnamed desert place.",
+      "href": "bible.html#MAT/14:13",
+      "url": "https://ebible.org/engDRA/MAT14.htm#V13",
+      "line": 28326,
+      "sha256": "9d797a8f2f414563fbce5a3fc7b798eac814dcbca0c88ace1a2afa22e32b4172"
+    },
+    {
+      "id": "mat-14-15",
+      "work": "Matthew",
+      "locator": "Matthew 14:15",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAT 14:15",
+      "role": "evening",
+      "observation": "The disciples note evening.",
+      "href": "bible.html#MAT/14:15",
+      "url": "https://ebible.org/engDRA/MAT14.htm#V15",
+      "line": 28328,
+      "sha256": "762fd5746e80aec6a6af4f2ff146ed41c5203a4d58029edd81eb4d4b06487c95"
+    },
+    {
+      "id": "mat-14-20",
+      "work": "Matthew",
+      "locator": "Matthew 14:20",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAT 14:20",
+      "role": "remainder",
+      "observation": "Twelve full baskets remain.",
+      "href": "bible.html#MAT/14:20",
+      "url": "https://ebible.org/engDRA/MAT14.htm#V20",
+      "line": 28333,
+      "sha256": "b04c490ca42889cce9679c060a10874625aefff690f12295bbaf6d9b998b1a1f"
+    },
+    {
+      "id": "mat-14-21",
+      "work": "Matthew",
+      "locator": "Matthew 14:21",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAT 14:21",
+      "role": "count",
+      "observation": "Five thousand men, with women and children additional.",
+      "href": "bible.html#MAT/14:21",
+      "url": "https://ebible.org/engDRA/MAT14.htm#V21",
+      "line": 28334,
+      "sha256": "e4a2448f17846b7fd60e415673ab0e3a1811658f4fabd255d4f816fdb00949ee"
+    },
+    {
+      "id": "mar-6-32",
+      "work": "Mark",
+      "locator": "Mark 6:32",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 6:32",
+      "role": "retreat",
+      "observation": "A ship takes the party to a desert place.",
+      "href": "bible.html#MAR/6:32",
+      "url": "https://ebible.org/engDRA/MRK06.htm#V32",
+      "line": 29153,
+      "sha256": "c21fb591ccf0feb1f3d4628d47731d5b550798458e858acfe142f05acde18a5c"
+    },
+    {
+      "id": "mar-6-40",
+      "work": "Mark",
+      "locator": "Mark 6:40",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 6:40",
+      "role": "group",
+      "observation": "Ranks by hundreds and fifties.",
+      "href": "bible.html#MAR/6:40",
+      "url": "https://ebible.org/engDRA/MRK06.htm#V40",
+      "line": 29161,
+      "sha256": "bf40734472a6f0f400064e478bd7d0f7441fffdf28c74897d6c60058564cc154"
+    },
+    {
+      "id": "mar-6-43",
+      "work": "Mark",
+      "locator": "Mark 6:43",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 6:43",
+      "role": "remainder",
+      "observation": "Twelve full baskets, fish included in the account.",
+      "href": "bible.html#MAR/6:43",
+      "url": "https://ebible.org/engDRA/MRK06.htm#V43",
+      "line": 29164,
+      "sha256": "7448d913411f4d80451e563016187593dc4bc66a83081ec05a9879e8c7f383af"
+    },
+    {
+      "id": "mar-6-44",
+      "work": "Mark",
+      "locator": "Mark 6:44",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 6:44",
+      "role": "count",
+      "observation": "Five thousand men.",
+      "href": "bible.html#MAR/6:44",
+      "url": "https://ebible.org/engDRA/MRK06.htm#V44",
+      "line": 29165,
+      "sha256": "777cd3ea41e88a69e62385872722fec98faaf3f8c6a2cab9c12acc7d0f919113"
+    },
+    {
+      "id": "mar-6-45",
+      "work": "Mark",
+      "locator": "Mark 6:45",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 6:45",
+      "role": "destination",
+      "observation": "Bethsaida is the intended destination after the meal.",
+      "href": "bible.html#MAR/6:45",
+      "url": "https://ebible.org/engDRA/MRK06.htm#V45",
+      "line": 29166,
+      "sha256": "7eff74c0d82e0e52da7af01cfb1c0177a89a7bd5e9138539f48469c9b2af0daf"
+    },
+    {
+      "id": "luk-9-10",
+      "work": "Luke",
+      "locator": "Luke 9:10",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "LUK 9:10",
+      "role": "retreat",
+      "observation": "The desert place belongs to Bethsaida.",
+      "href": "bible.html#LUK/9:10",
+      "url": "https://ebible.org/engDRA/LUK09.htm#V10",
+      "line": 30025,
+      "sha256": "3710bb8b9610a9bdfe3eab5affd13c535942c1acd53008f06664ca4cd92bcd23"
+    },
+    {
+      "id": "luk-9-14",
+      "work": "Luke",
+      "locator": "Luke 9:14",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "LUK 9:14",
+      "role": "count",
+      "observation": "About five thousand men, grouped in fifties.",
+      "href": "bible.html#LUK/9:14",
+      "url": "https://ebible.org/engDRA/LUK09.htm#V14",
+      "line": 30029,
+      "sha256": "dc81ca4398b67a7c6342b6da8a8924dca77e6e4e463eec4246a257f9aef9dd45"
+    },
+    {
+      "id": "luk-9-17",
+      "work": "Luke",
+      "locator": "Luke 9:17",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "LUK 9:17",
+      "role": "remainder",
+      "observation": "Twelve baskets of fragments.",
+      "href": "bible.html#LUK/9:17",
+      "url": "https://ebible.org/engDRA/LUK09.htm#V17",
+      "line": 30032,
+      "sha256": "a4a61a39d4eb6709946f111dfdf0a85af092c934496742fe889dac0bda6a5217"
+    },
+    {
+      "id": "joh-6-1",
+      "work": "John",
+      "locator": "John 6:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "JOH 6:1",
+      "role": "crossing",
+      "observation": "The sea bears the names Galilee and Tiberias.",
+      "href": "bible.html#JOH/6:1",
+      "url": "https://ebible.org/engDRA/JHN06.htm#V1",
+      "line": 30972,
+      "sha256": "31283d15a8704823448bc40f1154b43a407a71f9a5cab7eb598b47645a71d14d"
+    },
+    {
+      "id": "joh-6-4",
+      "work": "John",
+      "locator": "John 6:4",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "JOH 6:4",
+      "role": "festival",
+      "observation": "The pasch is near.",
+      "href": "bible.html#JOH/6:4",
+      "url": "https://ebible.org/engDRA/JHN06.htm#V4",
+      "line": 30975,
+      "sha256": "4a343b9bc9eb51243c0e11f452d93695af011188c9385562dcfc6c54174aa02c"
+    },
+    {
+      "id": "joh-6-10",
+      "work": "John",
+      "locator": "John 6:10",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "JOH 6:10",
+      "role": "count",
+      "observation": "About five thousand men sit down.",
+      "href": "bible.html#JOH/6:10",
+      "url": "https://ebible.org/engDRA/JHN06.htm#V10",
+      "line": 30981,
+      "sha256": "8a50ad12f1fcca2f0035251879ce5ee34eff134a93ee3c5451432855eeceb4dc"
+    },
+    {
+      "id": "joh-6-13",
+      "work": "John",
+      "locator": "John 6:13",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "JOH 6:13",
+      "role": "remainder",
+      "observation": "Twelve baskets of barley loaf fragments.",
+      "href": "bible.html#JOH/6:13",
+      "url": "https://ebible.org/engDRA/JHN06.htm#V13",
+      "line": 30984,
+      "sha256": "5a4e47c8a482b74ede52c6efeebb7b19f2369ab5cdc428c5d55132492fa21692"
+    },
+    {
+      "id": "mar-8-19",
+      "work": "Mark",
+      "locator": "Mark 8:19",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 8:19",
+      "role": "recollection",
+      "observation": "The question pairs five thousand with twelve baskets.",
+      "href": "bible.html#MAR/8:19",
+      "url": "https://ebible.org/engDRA/MRK08.htm#V19",
+      "line": 29233,
+      "sha256": "89b0afcd70553a72bc634001c79d3c315b8334ac1ba321726865929ce23d4d01"
+    },
+    {
+      "id": "mar-8-20",
+      "work": "Mark",
+      "locator": "Mark 8:20",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "MAR 8:20",
+      "role": "recollection",
+      "observation": "A separate question pairs four thousand with seven baskets.",
+      "href": "bible.html#MAR/8:20",
+      "url": "https://ebible.org/engDRA/MRK08.htm#V20",
+      "line": 29234,
+      "sha256": "a8b8d80028b1ab47f9b0db28bdcc65d02b3efdf4bf5bc637b82acf29d557fcb2"
+    },
+    {
+      "id": "act-18-1",
+      "work": "Acts",
+      "locator": "Acts 18:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 18:1",
+      "role": "arrival",
+      "observation": "Movement from Athens to Corinth.",
+      "href": "bible.html#ACT/18:1",
+      "url": "https://ebible.org/engDRA/ACT18.htm#V1",
+      "line": 32271,
+      "sha256": "2b98cf2792595340a689395d7b6b59a81c32c5d3b504530135c05306232e5c84"
+    },
+    {
+      "id": "act-18-11",
+      "work": "Acts",
+      "locator": "Acts 18:11",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 18:11",
+      "role": "stay",
+      "observation": "A year and six months teaching there.",
+      "href": "bible.html#ACT/18:11",
+      "url": "https://ebible.org/engDRA/ACT18.htm#V11",
+      "line": 32281,
+      "sha256": "739ee7fef0039d774bb19e7b7e8e68e1f6f51c6cb1a0f7248ff5ea4fd747f21e"
+    },
+    {
+      "id": "act-18-19",
+      "work": "Acts",
+      "locator": "Acts 18:19",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 18:19",
+      "role": "arrival",
+      "observation": "Paul comes to Ephesus and leaves his companions there.",
+      "href": "bible.html#ACT/18:19",
+      "url": "https://ebible.org/engDRA/ACT18.htm#V19",
+      "line": 32289,
+      "sha256": "d9e2f521cbdb5167b1b828d8b13cd12f3e63cb1c38d747fb373692dc90660c50"
+    },
+    {
+      "id": "act-18-21",
+      "work": "Acts",
+      "locator": "Acts 18:21",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 18:21",
+      "role": "departure",
+      "observation": "Departure from Ephesus with a conditional return.",
+      "href": "bible.html#ACT/18:21",
+      "url": "https://ebible.org/engDRA/ACT18.htm#V21",
+      "line": 32291,
+      "sha256": "6ae0a699dd11af5412c367a94e5f2ae29e62dd9892f05026090ebabb25076af3"
+    },
+    {
+      "id": "act-19-1",
+      "work": "Acts",
+      "locator": "Acts 19:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 19:1",
+      "role": "return",
+      "observation": "Paul reaches Ephesus while Apollo is at Corinth.",
+      "href": "bible.html#ACT/19:1",
+      "url": "https://ebible.org/engDRA/ACT19.htm#V1",
+      "line": 32299,
+      "sha256": "cab22ec5a72305b70e3f23b8e16c22e5f5b7cadbe2157b7eb104afed0172a256"
+    },
+    {
+      "id": "1co-1-2",
+      "work": "1 Corinthians",
+      "locator": "1 Corinthians 1:2",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "1CO 1:2",
+      "role": "address",
+      "observation": "The addressee is the church at Corinth.",
+      "href": "bible.html#1CO/1:2",
+      "url": "https://ebible.org/engDRA/1CO01.htm#V2",
+      "line": 33077,
+      "sha256": "3d1a8ed5bec0ad50819a1d428cbe405aff335c762fda773a7d9064dc36f39f0b"
+    },
+    {
+      "id": "1co-16-5",
+      "work": "1 Corinthians",
+      "locator": "1 Corinthians 16:5",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "1CO 16:5",
+      "role": "plan",
+      "observation": "Macedonia comes before the projected visit.",
+      "href": "bible.html#1CO/16:5",
+      "url": "https://ebible.org/engDRA/1CO16.htm#V5",
+      "line": 33493,
+      "sha256": "6707c7d0fc214109a44b99ce1551f0b5e4c3516c0974fda09785508d4d9d2c75"
+    },
+    {
+      "id": "1co-16-6",
+      "work": "1 Corinthians",
+      "locator": "1 Corinthians 16:6",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "1CO 16:6",
+      "role": "possibility",
+      "observation": "A winter stay remains possible.",
+      "href": "bible.html#1CO/16:6",
+      "url": "https://ebible.org/engDRA/1CO16.htm#V6",
+      "line": 33494,
+      "sha256": "15a738c66f0c1d35df874ab94d5febe1b365803c0385b25ccf2d3d9a90df9a7b"
+    },
+    {
+      "id": "1co-16-8",
+      "work": "1 Corinthians",
+      "locator": "1 Corinthians 16:8",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "1CO 16:8",
+      "role": "plan",
+      "observation": "An intended stay at Ephesus runs to Pentecost.",
+      "href": "bible.html#1CO/16:8",
+      "url": "https://ebible.org/engDRA/1CO16.htm#V8",
+      "line": 33496,
+      "sha256": "4bd8710881098fee229fbcbfd873fa836b6b0d057aec99aa0236aab05097e116"
+    },
+    {
+      "id": "2co-1-1",
+      "work": "2 Corinthians",
+      "locator": "2 Corinthians 1:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CO 1:1",
+      "role": "address",
+      "observation": "Corinth is addressed with all the saints in Achaia.",
+      "href": "bible.html#2CO/1:1",
+      "url": "https://ebible.org/engDRA/2CO01.htm#V1",
+      "line": 33513,
+      "sha256": "47e7c374c628075c0a4c0ab03dc738476a84b1f9322ee49d6a5898965e2a5e37"
+    },
+    {
+      "id": "2co-1-15",
+      "work": "2 Corinthians",
+      "locator": "2 Corinthians 1:15",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CO 1:15",
+      "role": "past-plan",
+      "observation": "The writer recalls intending a prior visit.",
+      "href": "bible.html#2CO/1:15",
+      "url": "https://ebible.org/engDRA/2CO01.htm#V15",
+      "line": 33527,
+      "sha256": "bb4c3aed89bf6fb1179e119749d336d5bbee2731499eb0faa3813d04e8af02f0"
+    },
+    {
+      "id": "2co-1-16",
+      "work": "2 Corinthians",
+      "locator": "2 Corinthians 1:16",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CO 1:16",
+      "role": "past-plan",
+      "observation": "Macedonia stood between two proposed calls, then a journey toward Judea.",
+      "href": "bible.html#2CO/1:16",
+      "url": "https://ebible.org/engDRA/2CO01.htm#V16",
+      "line": 33528,
+      "sha256": "594639261face54e3b9d0370ce2874f465e16e151074f06c29d5c023f447ca5f"
+    },
+    {
+      "id": "2co-1-23",
+      "work": "2 Corinthians",
+      "locator": "2 Corinthians 1:23",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CO 1:23",
+      "role": "nonvisit",
+      "observation": "Paul explains his absence from Corinth.",
+      "href": "bible.html#2CO/1:23",
+      "url": "https://ebible.org/engDRA/2CO01.htm#V23",
+      "line": 33535,
+      "sha256": "52c0dedee74d82091f1bc084f86a80412534fc6f176327512b29bd24c58dc449"
+    },
+    {
+      "id": "2ki-18-13",
+      "work": "4 Kings",
+      "locator": "4 Kings 18:13",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 18:13",
+      "role": "campaign",
+      "observation": "Ezechias’s fourteenth year and the capture of fortified cities.",
+      "href": "bible.html#2KI/18:13",
+      "url": "https://ebible.org/engDRA/2KI18.htm#V13",
+      "line": 10035,
+      "sha256": "25d6147e58a58d124ada2f2d6a645b36bcc5ff35c29933ee6544721d32c82dfe"
+    },
+    {
+      "id": "2ki-18-14",
+      "work": "4 Kings",
+      "locator": "4 Kings 18:14",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 18:14",
+      "role": "appeal",
+      "observation": "Messengers go to Lachis. A levy is imposed.",
+      "href": "bible.html#2KI/18:14",
+      "url": "https://ebible.org/engDRA/2KI18.htm#V14",
+      "line": 10036,
+      "sha256": "0a3ced3d297571ad552d93724aa281042d20ffca970b5de4bc5e17255f2c0deb"
+    },
+    {
+      "id": "2ki-18-17",
+      "work": "4 Kings",
+      "locator": "4 Kings 18:17",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 18:17",
+      "role": "delegation",
+      "observation": "Three named envoys go from Lachis to Jerusalem and stand by the conduit.",
+      "href": "bible.html#2KI/18:17",
+      "url": "https://ebible.org/engDRA/2KI18.htm#V17",
+      "line": 10039,
+      "sha256": "564695b582d55e114d2d5bcd4582f921169d28de67ac1526394491174986f896"
+    },
+    {
+      "id": "2ki-19-20",
+      "work": "4 Kings",
+      "locator": "4 Kings 19:20",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 19:20",
+      "role": "reply",
+      "observation": "Isaias sends Ezechias an answer about his prayer.",
+      "href": "bible.html#2KI/19:20",
+      "url": "https://ebible.org/engDRA/2KI19.htm#V20",
+      "line": 10079,
+      "sha256": "1b16a35ec52c7a72020b461d96886f37ba69023e1615c3d75942c33364129e08"
+    },
+    {
+      "id": "2ki-19-35",
+      "work": "4 Kings",
+      "locator": "4 Kings 19:35",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 19:35",
+      "role": "loss",
+      "observation": "A night and morning frame a count of 185,000.",
+      "href": "bible.html#2KI/19:35",
+      "url": "https://ebible.org/engDRA/2KI19.htm#V35",
+      "line": 10094,
+      "sha256": "615610cdcb04722910ca680fdd5b14330894fbf9b4de1a12138beb8e279d3637"
+    },
+    {
+      "id": "2ki-19-36",
+      "work": "4 Kings",
+      "locator": "4 Kings 19:36",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2KI 19:36",
+      "role": "return",
+      "observation": "Sennacherib returns to Ninive.",
+      "href": "bible.html#2KI/19:36",
+      "url": "https://ebible.org/engDRA/2KI19.htm#V36",
+      "line": 10095,
+      "sha256": "ecbd9f76d7600af2d66c7ecdb3622f23c58596510a48eb041d8ad2d5b655cd84"
+    },
+    {
+      "id": "2ch-32-1",
+      "work": "2 Paralipomenon",
+      "locator": "2 Paralipomenon 32:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CH 32:1",
+      "role": "campaign",
+      "observation": "Sennacherib enters Juda intending to take the fenced cities.",
+      "href": "bible.html#2CH/32:1",
+      "url": "https://ebible.org/engDRA/2CH32.htm#V1",
+      "line": 11872,
+      "sha256": "5697d4228aad50cb524625ddb16b9a207a535ee82f05d10731540dad93484991"
+    },
+    {
+      "id": "2ch-32-9",
+      "work": "2 Paralipomenon",
+      "locator": "2 Paralipomenon 32:9",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CH 32:9",
+      "role": "delegation",
+      "observation": "Servants go to Jerusalem while the king is besieging Lachis.",
+      "href": "bible.html#2CH/32:9",
+      "url": "https://ebible.org/engDRA/2CH32.htm#V9",
+      "line": 11880,
+      "sha256": "7694deb2312b05de0fc3804aaf220a729e9d5aedb5cb9cf623316711c8b514ab"
+    },
+    {
+      "id": "2ch-32-20",
+      "work": "2 Paralipomenon",
+      "locator": "2 Paralipomenon 32:20",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CH 32:20",
+      "role": "prayer",
+      "observation": "Ezechias and Isaias pray together.",
+      "href": "bible.html#2CH/32:20",
+      "url": "https://ebible.org/engDRA/2CH32.htm#V20",
+      "line": 11891,
+      "sha256": "6f8f8b9b28f5bb63024028b68a1d879bd64c788f82f1d0e9568329f42c8956f9"
+    },
+    {
+      "id": "2ch-32-21",
+      "work": "2 Paralipomenon",
+      "locator": "2 Paralipomenon 32:21",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "2CH 32:21",
+      "role": "return",
+      "observation": "The verse describes losses by category and return to his country.",
+      "href": "bible.html#2CH/32:21",
+      "url": "https://ebible.org/engDRA/2CH32.htm#V21",
+      "line": 11892,
+      "sha256": "a319f680f069f823b2ee96b95d6abc27edfeafdd39c9a2af8baa30e8cc793b2a"
+    },
+    {
+      "id": "isa-36-1",
+      "work": "Isaias",
+      "locator": "Isaias 36:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ISA 36:1",
+      "role": "campaign",
+      "observation": "Ezechias’s fourteenth year and the capture of fortified cities.",
+      "href": "bible.html#ISA/36:1",
+      "url": "https://ebible.org/engDRA/ISA36.htm#V1",
+      "line": 18501,
+      "sha256": "de5b82ca7108cab43a031891b62ff7af9e1000946c4ca901a6a28e93cb63cebd"
+    },
+    {
+      "id": "isa-36-2",
+      "work": "Isaias",
+      "locator": "Isaias 36:2",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ISA 36:2",
+      "role": "delegation",
+      "observation": "Rabsaces is named on the mission from Lachis to Jerusalem.",
+      "href": "bible.html#ISA/36:2",
+      "url": "https://ebible.org/engDRA/ISA36.htm#V2",
+      "line": 18502,
+      "sha256": "424c72627c8712bb115f22fc6e4335885ee05a20d236e7a496b80367f672f1af"
+    },
+    {
+      "id": "isa-37-21",
+      "work": "Isaias",
+      "locator": "Isaias 37:21",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ISA 37:21",
+      "role": "reply",
+      "observation": "Isaias sends a response concerning Ezechias’s prayer.",
+      "href": "bible.html#ISA/37:21",
+      "url": "https://ebible.org/engDRA/ISA37.htm#V21",
+      "line": 18543,
+      "sha256": "4a5442a25911b0ace9fcf3b155f78810688d246e79ce7323690585af6f462200"
+    },
+    {
+      "id": "isa-37-36",
+      "work": "Isaias",
+      "locator": "Isaias 37:36",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ISA 37:36",
+      "role": "loss",
+      "observation": "The number 185,000 and discovery in the morning.",
+      "href": "bible.html#ISA/37:36",
+      "url": "https://ebible.org/engDRA/ISA37.htm#V36",
+      "line": 18558,
+      "sha256": "3dcaee115f1baf21ace12444fd5ec68029147b4c4e0b4c58c5217fa833c5f92c"
+    },
+    {
+      "id": "isa-37-37",
+      "work": "Isaias",
+      "locator": "Isaias 37:37",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ISA 37:37",
+      "role": "return",
+      "observation": "Sennacherib returns to Ninive.",
+      "href": "bible.html#ISA/37:37",
+      "url": "https://ebible.org/engDRA/ISA37.htm#V37",
+      "line": 18559,
+      "sha256": "1d09f790dba3f37e3ecb245ee63856c8bdbfdd3b589a378214ff700f80c07514"
+    },
+    {
+      "id": "psa-118-1",
+      "work": "Psalms",
+      "locator": "Psalms 118:1",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:1",
+      "role": "way",
+      "observation": "Walking in the law opens the sequence.",
+      "href": "bible.html#PSA/118:1",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V1",
+      "line": 16066,
+      "sha256": "1ca2ac4e449cd8c50ac091e343a41e7b9555b0dffcb9a0bdb1719a06cc2aca72",
+      "stanza": 1,
+      "slot": 1
+    },
+    {
+      "id": "psa-118-55",
+      "work": "Psalms",
+      "locator": "Psalms 118:55",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:55",
+      "role": "night",
+      "observation": "At night the speaker remembers the name.",
+      "href": "bible.html#PSA/118:55",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V55",
+      "line": 16120,
+      "sha256": "028401645e1f41536fbb8bfe66fd7eefbd6f32f4395bbfb9e4a504f452c2c65c",
+      "stanza": 7,
+      "slot": 7
+    },
+    {
+      "id": "psa-118-62",
+      "work": "Psalms",
+      "locator": "Psalms 118:62",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:62",
+      "role": "midnight",
+      "observation": "The speaker rises at midnight to praise.",
+      "href": "bible.html#PSA/118:62",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V62",
+      "line": 16127,
+      "sha256": "f07c2d0e9e1c63063985021c0b02ce5e117e8c37dcd6e4ef52e5e36d2cd70d45",
+      "stanza": 8,
+      "slot": 6
+    },
+    {
+      "id": "psa-118-97",
+      "work": "Psalms",
+      "locator": "Psalms 118:97",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:97",
+      "role": "day",
+      "observation": "Meditation throughout the day.",
+      "href": "bible.html#PSA/118:97",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V97",
+      "line": 16162,
+      "sha256": "54159b79e8698d222858cebbb2efbb507da1ceae976a59145dbb4e5bebd5e06d",
+      "stanza": 13,
+      "slot": 1
+    },
+    {
+      "id": "psa-118-105",
+      "work": "Psalms",
+      "locator": "Psalms 118:105",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:105",
+      "role": "path",
+      "observation": "Word, lamp and path form an image.",
+      "href": "bible.html#PSA/118:105",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V105",
+      "line": 16170,
+      "sha256": "eaea2b99b2081a7a6f41ddb6824ed6d33ea800af869856884d0435ddf921ec0b",
+      "stanza": 14,
+      "slot": 1
+    },
+    {
+      "id": "psa-118-147",
+      "work": "Psalms",
+      "locator": "Psalms 118:147",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:147",
+      "role": "dawn",
+      "observation": "The cry precedes daybreak.",
+      "href": "bible.html#PSA/118:147",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V147",
+      "line": 16212,
+      "sha256": "ff81c81ad9998839fe7c79fbb87661c450f63d9e9b8580d09f04682e3ef1b011",
+      "stanza": 19,
+      "slot": 3
+    },
+    {
+      "id": "psa-118-148",
+      "work": "Psalms",
+      "locator": "Psalms 118:148",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:148",
+      "role": "morning",
+      "observation": "Wakeful eyes precede morning.",
+      "href": "bible.html#PSA/118:148",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V148",
+      "line": 16213,
+      "sha256": "7229ef5f4d85023ac270d0dfebc9eb10d6abe2ef560ce44deb73d85b4a5783e4",
+      "stanza": 19,
+      "slot": 4
+    },
+    {
+      "id": "psa-118-164",
+      "work": "Psalms",
+      "locator": "Psalms 118:164",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:164",
+      "role": "frequency",
+      "observation": "Praise seven times a day.",
+      "href": "bible.html#PSA/118:164",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V164",
+      "line": 16229,
+      "sha256": "6a01b407fe425305c3b4663764ae45796a39f244307409b812b1c0ef5b460842",
+      "stanza": 21,
+      "slot": 4
+    },
+    {
+      "id": "psa-118-176",
+      "work": "Psalms",
+      "locator": "Psalms 118:176",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 118:176",
+      "role": "wandering",
+      "observation": "The speaker likens straying to a lost sheep.",
+      "href": "bible.html#PSA/118:176",
+      "url": "https://ebible.org/engDRA/PSA118.htm#V176",
+      "line": 16241,
+      "sha256": "39c6b759903cf82dc6261d137ee3b03d538de67713e096764d517d1c4bb41756",
+      "stanza": 22,
+      "slot": 8
+    },
+    {
+      "id": "act-16-12",
+      "work": "Acts",
+      "locator": "Acts 16:12",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 16:12",
+      "role": "arrival",
+      "observation": "The party reaches Philippi.",
+      "href": "bible.html#ACT/16:12",
+      "url": "https://ebible.org/engDRA/ACT16.htm#V12",
+      "line": 32208,
+      "sha256": "22de459bfd3a6cd144c2ac73f24d39f099944e8805547efd067063fd1dca21c2"
+    },
+    {
+      "id": "act-16-23",
+      "work": "Acts",
+      "locator": "Acts 16:23",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 16:23",
+      "role": "prison",
+      "observation": "The prisoners are committed to custody.",
+      "href": "bible.html#ACT/16:23",
+      "url": "https://ebible.org/engDRA/ACT16.htm#V23",
+      "line": 32219,
+      "sha256": "a05abb9cb6e441f9b1e5fae2b22c7129c123073a9746b9ba57ab0eb7df760a55"
+    },
+    {
+      "id": "act-16-25",
+      "work": "Acts",
+      "locator": "Acts 16:25",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 16:25",
+      "role": "midnight",
+      "observation": "Paul and Silas pray and praise at midnight within hearing of prisoners.",
+      "href": "bible.html#ACT/16:25",
+      "url": "https://ebible.org/engDRA/ACT16.htm#V25",
+      "line": 32221,
+      "sha256": "1ed81488424ef662c6eba059fd780b04aa03965b0af25dbdfb7b442a5f80ceef"
+    },
+    {
+      "id": "act-13-33",
+      "work": "Acts",
+      "locator": "Acts 13:33",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "ACT 13:33",
+      "role": "citation",
+      "observation": "The speech explicitly names the second psalm.",
+      "href": "bible.html#ACT/13:33",
+      "url": "https://ebible.org/engDRA/ACT13.htm#V33",
+      "line": 32109,
+      "sha256": "4413744e8701e11e4943e301b1e8f98344151c00641ccc6590fd3c759f1367bf"
+    },
+    {
+      "id": "psa-2-7",
+      "work": "Psalms",
+      "locator": "Psalms 2:7",
+      "evidence": "primary",
+      "sources": [
+        "dra",
+        "live"
+      ],
+      "ref": "PSA 2:7",
+      "role": "source",
+      "observation": "The verse addresses the son and names the day of begetting.",
+      "href": "bible.html#PSA/2:7",
+      "url": "https://ebible.org/engDRA/PSA002.htm#V7",
+      "line": 14054,
+      "sha256": "6ec00d1575d36d68e4e93fef113af5761975b54057c86c2e1934a29230768120"
+    }
+  ],
+  "plates": [
+    {
+      "id": "scripture-bread",
+      "title": "A number can travel farther than a place",
+      "evidence": "inferred",
+      "inputs": [
+        "mat-14-13",
+        "mat-14-15",
+        "mat-14-20",
+        "mat-14-21",
+        "mar-6-32",
+        "mar-6-40",
+        "mar-6-43",
+        "mar-6-44",
+        "mar-6-45",
+        "luk-9-10",
+        "luk-9-14",
+        "luk-9-17",
+        "joh-6-1",
+        "joh-6-4",
+        "joh-6-10",
+        "joh-6-13",
+        "mar-8-19",
+        "mar-8-20"
+      ],
+      "layout": "Stack four witness lanes. Place fixed-size verse buttons left to right by textual order within each lane. Join like roles vertically on selection, allowing sloped links. A separate recall lane holds the two later questions.",
+      "states": [
+        {
+          "id": "remainder",
+          "action": "Select all four remainders and show nearby counts with their qualifiers."
+        },
+        {
+          "id": "bethsaida",
+          "action": "Focus Mark’s departure and Luke’s opening setting."
+        },
+        {
+          "id": "second-meal",
+          "action": "Isolate the two questions in Mark 8."
+        }
+      ],
+      "invariants": [
+        "Each lane preserves verse order. About qualifies only the Luke and John counts.",
+        "The destination in Mark stays downstream of the meal in reading order."
+      ],
+      "counterexamples": [
+        "Totaling the four baskets rows into one recovery.",
+        "Geocoding the meal from Mark 6:45.",
+        "Matching the seven-basket recollection to the twelve."
+      ],
+      "counts": [
+        {
+          "row": "mat-14-21",
+          "men": 5000,
+          "qualifier": "women and children additional"
+        },
+        {
+          "row": "mar-6-44",
+          "men": 5000,
+          "qualifier": "unqualified"
+        },
+        {
+          "row": "luk-9-14",
+          "men": 5000,
+          "qualifier": "about"
+        },
+        {
+          "row": "joh-6-10",
+          "men": 5000,
+          "qualifier": "about"
+        }
+      ],
+      "basketRows": [
+        "mat-14-20",
+        "mar-6-43",
+        "luk-9-17",
+        "joh-6-13"
+      ],
+      "bethsaida": {
+        "mar-6-45": "destination",
+        "luk-9-10": "setting"
+      }
+    },
+    {
+      "id": "scripture-letters",
+      "title": "Where a letter can place a traveller",
+      "evidence": "inferred",
+      "inputs": [
+        "act-18-1",
+        "act-18-11",
+        "act-18-19",
+        "act-18-21",
+        "act-19-1",
+        "1co-1-2",
+        "1co-16-5",
+        "1co-16-6",
+        "1co-16-8",
+        "2co-1-1",
+        "2co-1-15",
+        "2co-1-16",
+        "2co-1-23"
+      ],
+      "layout": "Order Acts clauses vertically. Put each letter in a separate panel with local reading order. Use one column per place in first mention order. Draw a solid connector only between consecutive observed stops of the same traveller without omitted legs. A vertical cut interrupts the Ephesus visits.",
+      "states": [
+        {
+          "id": "visits",
+          "action": "Show Acts, traveler labels and the break after departure."
+        },
+        {
+          "id": "intentions",
+          "action": "Overlay the two distinct plans as dashed connectors in their own panels."
+        },
+        {
+          "id": "absence",
+          "action": "Trace the earlier proposal forward to the explanation of absence."
+        }
+      ],
+      "invariants": [
+        "Address and location of writer are separate roles. Do not date a letter from its panel height.",
+        "Never interpolate the gap from Acts 18:21 to 19:1."
+      ],
+      "counterexamples": [
+        "Adding a winter stay.",
+        "Assigning Corinth to Paul in Acts 19:1."
+      ],
+      "routes": [
+        {
+          "id": "observed",
+          "mode": "visit",
+          "actor": "Paul",
+          "stops": [
+            "Athens",
+            "Corinth"
+          ],
+          "support": [
+            "act-18-1"
+          ]
+        },
+        {
+          "id": "later",
+          "mode": "visit",
+          "actor": "Paul",
+          "stops": [
+            "Ephesus"
+          ],
+          "support": [
+            "act-19-1"
+          ]
+        },
+        {
+          "id": "concurrent",
+          "mode": "visit",
+          "actor": "Apollo",
+          "stops": [
+            "Corinth"
+          ],
+          "support": [
+            "act-19-1"
+          ]
+        },
+        {
+          "id": "first",
+          "mode": "intended",
+          "actor": "Paul",
+          "stops": [
+            "Macedonia",
+            "Corinth"
+          ],
+          "support": [
+            "1co-1-2",
+            "1co-16-5"
+          ]
+        },
+        {
+          "id": "prior",
+          "mode": "recalled-plan",
+          "actor": "Paul",
+          "stops": [
+            "Corinth",
+            "Macedonia",
+            "Corinth",
+            "Judea"
+          ],
+          "support": [
+            "2co-1-1",
+            "2co-1-15",
+            "2co-1-16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scripture-embassy",
+      "title": "Three views of a delegation",
+      "evidence": "inferred",
+      "inputs": [
+        "2ki-18-13",
+        "2ki-18-14",
+        "2ki-18-17",
+        "2ki-19-20",
+        "2ki-19-35",
+        "2ki-19-36",
+        "2ch-32-1",
+        "2ch-32-9",
+        "2ch-32-20",
+        "2ch-32-21",
+        "isa-36-1",
+        "isa-36-2",
+        "isa-37-21",
+        "isa-37-36",
+        "isa-37-37"
+      ],
+      "layout": "Align three rows on the embassy with signed ordinal offsets for earlier and later verses. Split columns for sender, named delegates, recipient and reply. Maintain the regnal labels above each lane.",
+      "states": [
+        {
+          "id": "sender",
+          "action": "Select Lachis and highlight the sender separately from his representatives."
+        },
+        {
+          "id": "prayer",
+          "action": "Switch to the pair who pray and the two reports of a reply."
+        },
+        {
+          "id": "return",
+          "action": "Compare the description of losses and return."
+        }
+      ],
+      "invariants": [
+        "The unit is a witness passage. Unreported count is null.",
+        "Preserve the literal spelling of the pinned Isaias transcription."
+      ],
+      "counterexamples": [
+        "Moving the Assyrian king to Jerusalem with the delegation.",
+        "Treating one named delegate as a total headcount.",
+        "Summing two reports of 185,000."
+      ],
+      "witnesses": [
+        {
+          "delegate": "2ki-18-17",
+          "named": 3,
+          "regnalYear": 14,
+          "reportedLoss": 185000,
+          "end": "Ninive"
+        },
+        {
+          "delegate": "2ch-32-9",
+          "named": 0,
+          "regnalYear": null,
+          "reportedLoss": null,
+          "end": "own country"
+        },
+        {
+          "delegate": "isa-36-2",
+          "named": 1,
+          "regnalYear": 14,
+          "reportedLoss": 185000,
+          "end": "Ninive"
+        }
+      ]
+    },
+    {
+      "id": "scripture-midnight",
+      "title": "A midnight shared by readers",
+      "evidence": "inferred",
+      "inputs": [
+        "psa-118-1",
+        "psa-118-55",
+        "psa-118-62",
+        "psa-118-97",
+        "psa-118-105",
+        "psa-118-147",
+        "psa-118-148",
+        "psa-118-164",
+        "psa-118-176",
+        "act-16-12",
+        "act-16-23",
+        "act-16-25",
+        "act-13-33",
+        "psa-2-7"
+      ],
+      "layout": "Set the complete 176-verse address space in 22 rows of eight, with accessible buttons only on the nine selected Psalm 118 anchors. Empty cells denote unsampled verses. Attach a reading-order list below. Put Acts and Psalm 2 beside the grid in distinct cards.",
+      "states": [
+        {
+          "id": "verse-order",
+          "action": "Select the path at 105 and the wandering at 176."
+        },
+        {
+          "id": "hours",
+          "action": "Select night, midnight, all day, before dawn, before morning and seven times daily in verse order."
+        },
+        {
+          "id": "parallel",
+          "action": "Connect the two midnight praises by a dotted arc."
+        },
+        {
+          "id": "quotation",
+          "action": "Switch to an explicit citation with a directed arrow from Acts to Psalm 2."
+        }
+      ],
+      "invariants": [
+        "Hours are local to the clauses. Frequency supplies no schedule.",
+        "Acts 16:25 receives a thematic link only. Retain the edition number 118."
+      ],
+      "counterexamples": [
+        "Placing the psalmist in Philippi.",
+        "Converting seven praises into seven clock readings.",
+        "Rendering Psalm 118:62 as a quotation named by Acts."
+      ],
+      "joins": [
+        {
+          "id": "praise",
+          "kind": "theme",
+          "evidence": "inferred",
+          "directed": false,
+          "ends": [
+            "psa-118-62",
+            "act-16-25"
+          ]
+        },
+        {
+          "id": "son",
+          "kind": "citation",
+          "evidence": "primary",
+          "directed": true,
+          "ends": [
+            "act-13-33",
+            "psa-2-7"
+          ]
+        }
+      ],
+      "hours": [
+        55,
+        62,
+        97,
+        147,
+        148,
+        164
+      ]
+    }
+  ],
+  "render": {
+    "entry": "studies.html#scripture",
+    "defaultState": "remainder",
+    "stateFields": [
+      "plate",
+      "state",
+      "row"
+    ],
+    "encoding": "Navy #18364A on white. Solid arrow for an asserted movement or citation with a verb label, dotted bracket for thematic comparison, dashed open arrow for a plan, outlined square for an address. Use a printed label for every edge type.",
+    "offline": "Embed row texts from the pinned line numbers, verify hashes, and inline data, styles and SVG in studies/scripture/index.html. No runtime fetch. Escape text and angle brackets during bundling.",
+    "keyboard": "Radio group per plate for named states. Tab into a native verse list, arrow to adjacent row, Home or End for limits. Enter opens the verse detail. Close restores focus. Respect gallery Escape when no detail is open.",
+    "print": "Print every selected verse reference, observation, edge verb and qualifier, then a page break after each plate. Expand all alternate states as tables.",
+    "motion": "Swap paths synchronously. No automatic movement. At narrow widths replace the plot with grouped lists in identical reading order."
+  },
+  "selfCheck": "import hashlib,json\nfrom pathlib import Path\nd=json.loads(Path('research/studies-v2/scripture.json').read_text())\nlines=Path('data/bible/dra.txt').read_text().splitlines()\ncanon={b['code']:b for b in json.loads(Path('data/bible/canon.json').read_text())}\ndef valid(d):\n rows={r['id']:r for r in d['rows']}\n assert len(rows)==len(d['rows'])==60\n for k,r in rows.items():\n  s=lines[r['line']-1]\n  code,cv=r['ref'].split()\n  c,v=cv.split(':')\n  assert s.startswith(r['ref']+' ') and hashlib.sha256(s.encode()).hexdigest()==r['sha256']\n  assert r['href']=='bible.html#'+code+'/'+cv and r['work']==canon[code]['name']\n  assert r['url']=='https://ebible.org/engDRA/'+canon[code]['web']+c.zfill(3 if code=='PSA' else 2)+'.htm#V'+v\n  if k.startswith('psa-118-'):assert 8*(r['stanza']-1)+r['slot']==int(v)\n assert [k for p in d['plates'] for k in p['inputs']]==list(rows)\n assert all(s['plate']==p['id'] and s['rows']==p['inputs'] for p,s in zip(d['plates'],d['sections']))\n a,b,c,f=d['plates']\n assert a['bethsaida']=={'mar-6-45':'destination','luk-9-10':'setting'}\n assert len(a['basketRows'])==4 and all('twelve' in lines[rows[k]['line']-1].lower() for k in a['basketRows'])\n assert all(set(q['support'])<=set(b['inputs']) for q in b['routes'])\n assert [q['mode'] for q in b['routes']]==['visit','visit','visit','intended','recalled-plan']\n assert b['routes'][2]['actor']=='Apollo' and b['routes'][4]['stops'].count('Corinth')==2\n assert [(q['named'],q['reportedLoss']) for q in c['witnesses']]==[(3,185000),(0,None),(1,185000)]\n assert [(q['kind'],q['directed']) for q in f['joins']]==[('theme',False),('citation',True)]\n assert all(set(q['ends'])<=set(f['inputs']) for q in f['joins'])\n assert len([s for s in lines if s.startswith('PSA 118:')])==176\nvalid(d)\nimport copy\nfor change in [lambda q:q['rows'][12].update(href='bible.html#JHN/6:1'),lambda q:q['plates'][0]['bethsaida'].update({'mar-6-45':'setting'}),lambda q:q['plates'][1]['routes'][3].update(mode='visit'),lambda q:q['plates'][2]['witnesses'][1].update(reportedLoss=0),lambda q:q['plates'][3]['joins'][0].update(kind='citation'),lambda q:q['rows'][48].update(stanza=9)]:\n q=copy.deepcopy(d)\n change(q)\n try:valid(q)\n except AssertionError:continue\n raise AssertionError('invalid join accepted')\n\n\ndef galleryCheck():\n    import json,xml.etree.ElementTree as ET\n    from pathlib import Path\n    book=json.loads(Path('research/studies-v2/scripture.json').read_text())\n    g=book['gallery']\n    ident=g['entry'][0]\n    assert ident==book['id']==g['catalog'][0] and g['catalog'][1]==book['title']\n    assert g['entry'][1:3]==g['catalog'][2:4]\n    assert g['proposedHash']=='#'+ident and g['source']=='studies/'+ident+'/index.html'\n    assert len(g['displayOrdinal'])==2 and int(g['displayOrdinal'])==g['ordinal']\n    assert g['control']=='[data-exhibit=\"'+book['plates'][0]['id']+'\"]'\n    def lum(s):\n        a=[int(s[i:i+2],16)/255 for i in (1,3,5)]\n        return sum(t*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for t,v in zip((.2126,.7152,.0722),a))\n    l,h=sorted(map(lum,g['entry'][-2:]))\n    assert (h+.05)/(l+.05)>=4.5\n    xml=ET.fromstring('<svg>'+g['motif']+'</svg>')\n    assert len(xml)>1 and all(e.tag in ('path','circle','rect') for e in list(xml))\n    assert not any('href' in a or a.startswith('on') for e in xml for a in e.attrib)\ngalleryCheck()\n",
+  "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+  "gallery": {
+    "ordinal": 14,
+    "displayOrdinal": "14",
+    "source": "studies/scripture/index.html",
+    "proposedHash": "#scripture",
+    "entry": [
+      "scripture",
+      "Douay-Rheims Bible",
+      "Which paths through the Bible depend on a reader’s interpretation?",
+      "#462f25",
+      "#ffdda1"
+    ],
+    "catalog": [
+      "scripture",
+      "The Douay-Rheims Bible · What can a line between verses mean?",
+      "Douay-Rheims Bible",
+      "Which paths through the Bible depend on a reader’s interpretation?"
+    ],
+    "motif": "<path d=\"M64 32C112 32 124 80 166 80S220 128 258 128\" stroke-width=\"1.8\"/><circle cx=\"64\" cy=\"32\" r=\"4\" fill=\"currentColor\"/><circle cx=\"258\" cy=\"128\" r=\"4\" fill=\"currentColor\"/><path d=\"M64 64C112 64 124 80 166 80S220 96 258 96\" stroke-width=\"1.8\"/><circle cx=\"64\" cy=\"64\" r=\"4\" fill=\"currentColor\"/><circle cx=\"258\" cy=\"96\" r=\"4\" fill=\"currentColor\"/><path d=\"M64 96C112 96 124 80 166 80S220 64 258 64\" stroke-width=\"1.8\"/><circle cx=\"64\" cy=\"96\" r=\"4\" fill=\"currentColor\"/><circle cx=\"258\" cy=\"64\" r=\"4\" fill=\"currentColor\"/><path d=\"M64 128C112 128 124 80 166 80S220 32 258 32\" stroke-width=\"1.8\" stroke-dasharray=\"3 5\"/><circle cx=\"64\" cy=\"128\" r=\"4\" fill=\"currentColor\"/><circle cx=\"258\" cy=\"32\" r=\"4\" fill=\"currentColor\"/><circle cx=\"166\" cy=\"80\" r=\"19\" stroke-width=\"1.5\"/><circle cx=\"166\" cy=\"80\" r=\"6\" fill=\"currentColor\"/>",
+    "control": "[data-exhibit=\"scripture-bread\"]",
+    "evidence": "inferred"
+  }
+}

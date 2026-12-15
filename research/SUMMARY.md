@@ -72,6 +72,12 @@ Keep Marlow’s retrospective frame, the separate Kafka novels and the historica
 
 [heart-of-darkness](expansion-v3/heart-of-darkness.md) · [kafka](expansion-v3/kafka.md) · [things-fall-apart](expansion-v3/things-fall-apart.md) · [ranking](expansion-v3/ranking.md) · [Baseline 5eb3689](https://github.com/spincyc/mythograph/tree/5eb36892b32dcb9fcbc528596340e5e5c53eaa37)
 
+### Wave 20 · Test clocks, frames, identities and catalogue structures
+
+The 6 study designs connect 257 evidence rows to 22 interactive plates. Offline Chromium checks at 360 and 1280 pixels tested gallery cards, artwork bounds, hash navigation and Escape focus return with placeholder pages. Full essay interactions remain proposed.
+
+[catalogues](studies-v2/catalogues.md) · [clocks](studies-v2/clocks.md) · [frames](studies-v2/frames.md) · [doubles](studies-v2/doubles.md) · [impossible](studies-v2/impossible.md) · [scripture](studies-v2/scripture.md) · [Baseline 231b1ef](https://github.com/spincyc/mythograph/tree/231b1efc6df4ba946885b3853372a84315ce9015)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
