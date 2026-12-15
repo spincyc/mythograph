@@ -1,0 +1,1119 @@
+{
+  "title": "Severian’s two tellings and the limits of perfect recall",
+  "summary": "Thirty-one comparisons test who spoke, what changed hands, what the narrator could see and what he remembers writing. Five are strong local conflict candidates. Several other apparent discrepancies survive a change of scope.",
+  "targets": [
+    "solar-cycle-timeline",
+    "solar-cycle-genealogy"
+  ],
+  "confidence": "Direct evidence for the gate, Thrax opening and shipboard frame. Other passages are collation leads. The comparison set is selective and does not establish authorial intention.",
+  "citations": [
+    {
+      "url": "https://us.macmillan.com/books/9781429966276/shadowclaw/",
+      "type": "primary",
+      "label": "Gene Wolfe, Shadow & Claw, Tor extract, Shadow I"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429966313/swordcitadel/",
+      "type": "primary",
+      "label": "Wolfe, Sword & Citadel, Tor extract, Sword I and II"
+    },
+    {
+      "url": "https://us.macmillan.com/books/9781429966344/theurthofthenewsun/",
+      "type": "primary",
+      "label": "Wolfe, The Urth of the New Sun, Tor extract, I, The Mainmast"
+    },
+    {
+      "url": "https://impartial-priorities.org/p/adrift-on-brook-madregot",
+      "type": "secondary",
+      "label": "Dawn Drescher, Adrift on Brook Madregot, Qualifications and The Mnemonist, with edition page references"
+    },
+    {
+      "url": "https://urth.darkrealm.vip/thread/urth/4078",
+      "type": "secondary",
+      "label": "Roy C. Lackey, Sev’s not-so-perfect memory, Urth Net, 10 July 2003, opening post A–K"
+    },
+    {
+      "url": "https://ultan.org.uk/review-botns/",
+      "type": "secondary",
+      "label": "Ultan’s Library, Mapping a Masterwork, discussion of the mnemonist"
+    },
+    {
+      "url": "https://ultan.org.uk/the-feast-of-saint-katharine-with-a-k/",
+      "type": "secondary",
+      "label": "Ultan’s Library, The Feast of Saint Katharine, on the successive Thecla figures"
+    },
+    {
+      "url": "https://www.reddit.com/r/genewolfe/comments/1hdnwsc/severians_lies/",
+      "type": "secondary",
+      "label": "Reader discussion, Severian’s Lies, comparison of Shadow 10 and 18"
+    }
+  ],
+  "editions": {
+    "Shadow": "The Shadow of the Torturer",
+    "Claw": "The Claw of the Conciliator",
+    "Sword": "The Sword of the Lictor",
+    "Citadel": "The Citadel of the Autarch",
+    "Urth": "The Urth of the New Sun",
+    "pagination": "Numbers after chapter numbers refer to pages reported by Drescher in the 1994 Tom Doherty paired volumes or the 1987 Urth. Titled moments locate sections without relying on those page numbers."
+  },
+  "conventions": {
+    "witness": "Primary applies to direct Tor excerpts. Secondary covers reports and quoted texts in commentary. Inferred and disputed apply to relations. Local passage IDs have the pair key and suffix a or b. Do not merge an earlier perception with a later description of it.",
+    "semantics": "Conflict flags incompatible local attributions or details pending collation. Scope-conflict needs a domain choice. Open requires further evidence. Other decisions explain a distinction that can reconcile the pair.",
+    "links": "Atlas events give nearby contexts only, never additional proof. A comparison without an event key is usable at passage level."
+  },
+  "comparisons": [
+    {
+      "id": "gate",
+      "category": "speaker",
+      "earlier": {
+        "id": "gate-a",
+        "locator": "Shadow 1, approaching lanterns",
+        "claim": "Roche checks Severian and identifies what the men carry.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "later": {
+        "id": "gate-b",
+        "locator": "Shadow 1, after the memory statement",
+        "claim": "The narrator now credits Drotte. Drotte had estimated a head count.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "locator": "Shadow 1, approaching lanterns / Shadow 1, after the memory statement",
+      "decision": "conflict",
+      "evidence": "disputed",
+      "reason": "Index the speaker switch across the memory claim. Preserve two boys even if an editorial slip is suspected.",
+      "refs": [
+        0,
+        3
+      ],
+      "atlasEvents": [
+        "sc-necropolis"
+      ]
+    },
+    {
+      "id": "phantom",
+      "category": "identity",
+      "earlier": {
+        "id": "phantom-a",
+        "locator": "Shadow 1, cemetery encounter",
+        "claim": "Severian presents an encounter in the necropolis.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "later": {
+        "id": "phantom-b",
+        "locator": "Shadow 3, 27",
+        "claim": "He wonders whether desire supplied the face and voices.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Shadow 1, cemetery encounter / Shadow 3, 27",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Distinguish metacognitive doubt from a second physical event.",
+      "refs": [
+        0,
+        3
+      ],
+      "atlasEvents": [
+        "sc-necropolis"
+      ]
+    },
+    {
+      "id": "relay",
+      "category": "custody",
+      "earlier": {
+        "id": "relay-a",
+        "locator": "Shadow 1, 13",
+        "claim": "Hildegrin intervenes in a transfer from Vodalus to Thea.",
+        "evidence": "secondary",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      "later": {
+        "id": "relay-b",
+        "locator": "Claw 1, 221",
+        "claim": "The later recollection runs directly to Thea.",
+        "evidence": "secondary",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      "locator": "Shadow 1, 13 / Claw 1, 221",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "The endpoints survive. A compressed retelling could elide an intermediary. Preserve the longer path and flag the discrepancy.",
+      "refs": [
+        3,
+        4
+      ],
+      "atlasEvents": [
+        "sc-necropolis"
+      ]
+    },
+    {
+      "id": "fidelity",
+      "category": "memory",
+      "earlier": {
+        "id": "fidelity-a",
+        "locator": "Shadow 1, gate",
+        "claim": "The narrator claims ultimate retention.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "later": {
+        "id": "fidelity-b",
+        "locator": "Claw 8, 260",
+        "claim": "He cannot supply the order of Ultan’s books.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Shadow 1, gate / Claw 8, 260",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Absence of encoding and subsequent loss remain distinguishable explanations.",
+      "refs": [
+        0,
+        3
+      ],
+      "atlasEvents": [
+        "sc-necropolis"
+      ]
+    },
+    {
+      "id": "mutability",
+      "category": "memory",
+      "earlier": {
+        "id": "mutability-a",
+        "locator": "Claw 8, 260",
+        "claim": "He can remember differences between earlier and current recall.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "later": {
+        "id": "mutability-b",
+        "locator": "Claw 8, 261",
+        "claim": "The very next page stresses the persistence of revived scenes.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Claw 8, 260 / Claw 8, 261",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "Compare stability of details with vividness. Neither is a direct test of source attribution.",
+      "refs": [
+        3
+      ],
+      "atlasEvents": []
+    },
+    {
+      "id": "weeping-child",
+      "category": "age",
+      "earlier": {
+        "id": "weeping-child-a",
+        "locator": "Shadow 2, 16",
+        "claim": "The first recollection centers on pebbles in the Old Yard.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "later": {
+        "id": "weeping-child-b",
+        "locator": "Claw 27, 384",
+        "claim": "The failed feast recollection gives way to an infant’s experience.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Shadow 2, 16 / Claw 27, 384",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Earliest in temporal order and earliest accessible on a particular occasion are different claims. Do not infer an age.",
+      "refs": [
+        3
+      ],
+      "atlasEvents": []
+    },
+    {
+      "id": "clothes",
+      "category": "detail",
+      "earlier": {
+        "id": "clothes-a",
+        "locator": "Shadow 5, captaincy feast",
+        "claim": "Ceremonial clothes differ from working clothes.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "clothes-b",
+        "locator": "Shadow 11, elevation",
+        "claim": "The remembered image includes ragged clothing.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Shadow 5, captaincy feast / Shadow 11, elevation",
+      "decision": "different-episodes",
+      "evidence": "inferred",
+      "reason": "The feasts belong to successive years. Identical dress rules would be an extra premise.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thecla-exile"
+      ]
+    },
+    {
+      "id": "feast",
+      "category": "order",
+      "earlier": {
+        "id": "feast-a",
+        "locator": "Shadow 11, moment of elevation",
+        "claim": "He presents the decisive gesture as the normal entry into this memory.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "feast-b",
+        "locator": "Claw 27, riverside",
+        "claim": "An attempted recollection starts among preparations and breaks away.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Shadow 11, moment of elevation / Claw 27, riverside",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "The attempted retrieval may have failed before the habitual image formed.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thecla-exile"
+      ]
+    },
+    {
+      "id": "house",
+      "category": "visit",
+      "earlier": {
+        "id": "house-a",
+        "locator": "Shadow 10, Roche and the money",
+        "claim": "Severian denies going back to House Azure.",
+        "evidence": "secondary",
+        "refs": [
+          7
+        ]
+      },
+      "later": {
+        "id": "house-b",
+        "locator": "Shadow 18, retrospective comparison",
+        "claim": "His description implies experience with more than one paid partner.",
+        "evidence": "secondary",
+        "refs": [
+          7
+        ]
+      },
+      "locator": "Shadow 10, Roche and the money / Shadow 18, retrospective comparison",
+      "decision": "different-scope",
+      "evidence": "inferred",
+      "reason": "The second statement does not identify a venue. Avoid inferring a repeat visit.",
+      "refs": [
+        7
+      ],
+      "atlasEvents": [
+        "sc-thecla-exile"
+      ]
+    },
+    {
+      "id": "thecla",
+      "category": "identity",
+      "earlier": {
+        "id": "thecla-a",
+        "locator": "Shadow 9, House Azure",
+        "claim": "The encounter involves a likeness of Thecla.",
+        "evidence": "secondary",
+        "refs": [
+          6
+        ]
+      },
+      "later": {
+        "id": "thecla-b",
+        "locator": "Shadow 18, recollection of embraces",
+        "claim": "He discloses a more intimate history with Thecla.",
+        "evidence": "secondary",
+        "refs": [
+          6,
+          7
+        ]
+      },
+      "locator": "Shadow 9, House Azure / Shadow 18, recollection of embraces",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "A likeness, the prisoner and a later incorporated perspective require separate identity fields.",
+      "refs": [
+        6,
+        7
+      ],
+      "atlasEvents": [
+        "sc-thecla-exile",
+        "sc-saltus-alzabo"
+      ]
+    },
+    {
+      "id": "wall",
+      "category": "speaker",
+      "earlier": {
+        "id": "wall-a",
+        "locator": "Shadow 35, gate passage",
+        "claim": "Talos supplies the explanation.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "wall-b",
+        "locator": "Claw 8, after the mine",
+        "claim": "Severian attributes the explanation to Jonas.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Shadow 35, gate passage / Claw 8, after the mine",
+      "decision": "conflict",
+      "evidence": "disputed",
+      "reason": "Test both passages for an intervening repeated explanation by Jonas. Silence in the later scene cannot authenticate the attribution.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-nessus-gate"
+      ]
+    },
+    {
+      "id": "horizon",
+      "category": "space",
+      "earlier": {
+        "id": "horizon-a",
+        "locator": "Shadow 13, farewell view",
+        "claim": "Buildings interrupt the view from the Matachin Tower.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "horizon-b",
+        "locator": "Sword 2, Acies recollection",
+        "claim": "He remembers an extensive view with the Wall in sight.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Shadow 13, farewell view / Sword 2, Acies recollection",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Check Shadow 35 as a third witness. Visible arcs of the horizon can coexist with obstructions. Do not use either view for a numeric sightline.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "dorcas",
+      "category": "witness",
+      "earlier": {
+        "id": "dorcas-a",
+        "locator": "Sword 1, window",
+        "claim": "Severian remembers seeing Dorcas watching his professional work.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "later": {
+        "id": "dorcas-b",
+        "locator": "Sword 1, her reply",
+        "claim": "She distinguishes watching his arrival from watching the proceedings.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "locator": "Sword 1, window / Sword 1, her reply",
+      "decision": "different-scope",
+      "evidence": "inferred",
+      "reason": "Split the event before comparing testimony. Seeing her at the window says nothing about which moments she watched.",
+      "refs": [
+        1
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "mask",
+      "category": "witness",
+      "earlier": {
+        "id": "mask-a",
+        "locator": "Sword 1, recollection at the window",
+        "claim": "Dorcas praises the face she remembers.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "later": {
+        "id": "mask-b",
+        "locator": "Sword 1, exchange about the mask",
+        "claim": "Severian infers concealment. Dorcas explains that she already knew his appearance.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "locator": "Sword 1, recollection at the window / Sword 1, exchange about the mask",
+      "decision": "different-scope",
+      "evidence": "inferred",
+      "reason": "Distinguish visual observation from the familiar face supplied by a witness.",
+      "refs": [
+        1
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "shaft",
+      "category": "count",
+      "earlier": {
+        "id": "shaft-a",
+        "locator": "Sword 1, conversation in their room",
+        "claim": "The population under discussion is roughly 1600.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "later": {
+        "id": "shaft-b",
+        "locator": "Sword 1, architectural retrospect",
+        "claim": "One shaft has over a thousand positions. Several galleries extend the complex.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "locator": "Sword 1, conversation in their room / Sword 1, architectural retrospect",
+      "decision": "different-scope",
+      "evidence": "inferred",
+      "reason": "An approximate count for a prison and a lower bound on part of its capacity are compatible.",
+      "refs": [
+        1
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "inspection",
+      "category": "time",
+      "earlier": {
+        "id": "inspection-a",
+        "locator": "Sword 1, first paragraphs",
+        "claim": "The bath story is already being told.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "later": {
+        "id": "inspection-b",
+        "locator": "Sword 1, return to the bath story",
+        "claim": "The full moon and subsequent inspection lead back to the same evening.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "locator": "Sword 1, first paragraphs / Sword 1, return to the bath story",
+      "decision": "retelling",
+      "evidence": "inferred",
+      "reason": "Emit one conversation, two narrative anchors. The inspection supplies the cause for the earlier account.",
+      "refs": [
+        1
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "bag",
+      "category": "object",
+      "earlier": {
+        "id": "bag-a",
+        "locator": "Sword 1, first weeks in Thrax",
+        "claim": "Dorcas makes the pouch from doeskin.",
+        "evidence": "primary",
+        "refs": [
+          1
+        ]
+      },
+      "later": {
+        "id": "bag-b",
+        "locator": "Urth 39, 279",
+        "claim": "The later material is reported as human skin.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Sword 1, first weeks in Thrax / Urth 39, 279",
+      "decision": "conflict",
+      "evidence": "disputed",
+      "reason": "Check for replacement or a second container before making the material an invariant.",
+      "refs": [
+        1,
+        3
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "healing",
+      "category": "detail",
+      "earlier": {
+        "id": "healing-a",
+        "locator": "Claw 13, uhlan",
+        "claim": "The scene places contact at the forehead.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "healing-b",
+        "locator": "Sword 3, the two sick children",
+        "claim": "He recalls contact at the lips.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Claw 13, uhlan / Sword 3, the two sick children",
+      "decision": "conflict",
+      "evidence": "disputed",
+      "reason": "Check which contact each passage means. Preserve the body site as a property of the testimony.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "last-use",
+      "category": "order",
+      "earlier": {
+        "id": "last-use-a",
+        "locator": "Claw 29, last paragraph",
+        "claim": "An attempt involving a herdsman intervenes.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "last-use-b",
+        "locator": "Sword 3, visit in Thrax",
+        "claim": "He discounts any intervening use after the failed attempt involving Jolenta.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Claw 29, last paragraph / Sword 3, visit in Thrax",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "Check the order of the attempts and which failure he means before creating a hard contradiction.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca"
+      ]
+    },
+    {
+      "id": "warning",
+      "category": "speaker",
+      "earlier": {
+        "id": "warning-a",
+        "locator": "Sword 12, opening",
+        "claim": "Cyriaca supplies the warning about visitors to the north.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "warning-b",
+        "locator": "Sword 32, arrival at the castle",
+        "claim": "The narrator credits Dorcas with a warning.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Sword 12, opening / Sword 32, arrival at the castle",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "A second warning could have occurred offstage. Avoid merging the two women.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca",
+        "sc-lake-diuturna"
+      ]
+    },
+    {
+      "id": "jolenta",
+      "category": "witness",
+      "earlier": {
+        "id": "jolenta-a",
+        "locator": "Claw 31, at the tomb",
+        "claim": "Dorcas calls him back after a lapse. He returns to find the body.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "jolenta-b",
+        "locator": "Citadel 6, Miles",
+        "claim": "He describes himself as an eyewitness to the death.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Claw 31, at the tomb / Citadel 6, Miles",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "Attendance during decline need not imply witnessing the final instant. Keep the last observation as a separate field.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-stone-town",
+        "sc-lazaret"
+      ]
+    },
+    {
+      "id": "service",
+      "category": "occupation",
+      "earlier": {
+        "id": "service-a",
+        "locator": "Shadow 7, trays",
+        "claim": "Contact with clients is restricted. Drotte requests exceptional assistance.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "service-b",
+        "locator": "Citadel 26, recollection in captivity",
+        "claim": "Severian describes extensive responsibility around the cells.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Shadow 7, trays / Citadel 26, recollection in captivity",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Distinguish general work from direct contact. A stated restriction can be breached.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thecla-exile",
+        "sc-ascian-war"
+      ]
+    },
+    {
+      "id": "morwenna",
+      "category": "count",
+      "earlier": {
+        "id": "morwenna-a",
+        "locator": "Citadel 20, enemy on the slope",
+        "claim": "An opponent falls after his intervention.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "morwenna-b",
+        "locator": "Citadel 37, flowers in the necropolis",
+        "claim": "He treats Morwenna as the unique woman whose death he caused.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Citadel 20, enemy on the slope / Citadel 37, flowers in the necropolis",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "A fall does not establish death. Professional and wartime responsibility may also be counted differently.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-ascian-war",
+        "sc-severian-autarch"
+      ]
+    },
+    {
+      "id": "kit",
+      "category": "custody",
+      "earlier": {
+        "id": "kit-a",
+        "locator": "Claw 27, fire at the stream",
+        "claim": "Dorcas supplies the missing equipment.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "kit-b",
+        "locator": "Urth 6, shipboard blackout",
+        "claim": "Severian credits himself with carrying it during the northern journey.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Claw 27, fire at the stream / Urth 6, shipboard blackout",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Compare Citadel 2, Miles’s possessions. A traveller can reacquire supplies. Avoid extrapolating continuous possession.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-lazaret",
+        "sc-tzadkiel-ship"
+      ]
+    },
+    {
+      "id": "tears",
+      "category": "frequency",
+      "earlier": {
+        "id": "tears-a",
+        "locator": "Sword 12 and 38, separation and fragments. Citadel 24, pavilion",
+        "claim": "Several remembered scenes involve tears.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "later": {
+        "id": "tears-b",
+        "locator": "Urth 18, before the examination",
+        "claim": "He doubts that he has wept since infancy.",
+        "evidence": "secondary",
+        "refs": [
+          4
+        ]
+      },
+      "locator": "Sword 12 and 38, separation and fragments. Citadel 24, pavilion / Urth 18, before the examination",
+      "decision": "conflict",
+      "evidence": "disputed",
+      "reason": "Check the three earlier scenes separately and consider which self makes the later claim.",
+      "refs": [
+        4
+      ],
+      "atlasEvents": [
+        "sc-thrax-cyriaca",
+        "sc-lake-diuturna",
+        "sc-yesod-trial"
+      ]
+    },
+    {
+      "id": "flight",
+      "category": "memory",
+      "earlier": {
+        "id": "flight-a",
+        "locator": "Shadow 1, gate",
+        "claim": "Severian claims his memory ultimately preserves everything.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "later": {
+        "id": "flight-b",
+        "locator": "Citadel 25, 336",
+        "claim": "He describes temporarily losing the flight over the armies.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Shadow 1, gate / Citadel 25, 336",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "A recovered interval is a lapse in access. Ultimate retention and uninterrupted recall are different propositions.",
+      "refs": [
+        0,
+        3
+      ],
+      "atlasEvents": [
+        "sc-necropolis",
+        "sc-ascian-war"
+      ]
+    },
+    {
+      "id": "tzadkiel",
+      "category": "memory",
+      "earlier": {
+        "id": "tzadkiel-a",
+        "locator": "Shadow 1, gate",
+        "claim": "He insists on final retention.",
+        "evidence": "primary",
+        "refs": [
+          0
+        ]
+      },
+      "later": {
+        "id": "tzadkiel-b",
+        "locator": "Urth 24, 174",
+        "claim": "He acknowledges experience of forgetting to Tzadkiel.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Shadow 1, gate / Urth 24, 174",
+      "decision": "scope-conflict",
+      "evidence": "disputed",
+      "reason": "Pin the changed qualification to the scene of address.",
+      "refs": [
+        0,
+        3
+      ],
+      "atlasEvents": [
+        "sc-necropolis",
+        "sc-yesod-trial"
+      ]
+    },
+    {
+      "id": "qualification",
+      "category": "memory",
+      "earlier": {
+        "id": "qualification-a",
+        "locator": "Urth 24, 174",
+        "claim": "The narrator identifies exceptional forgetting.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "later": {
+        "id": "qualification-b",
+        "locator": "Urth 34, 244",
+        "claim": "His later formulation allows lapses and distortions.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Urth 24, 174 / Urth 34, 244",
+      "decision": "qualification",
+      "evidence": "inferred",
+      "reason": "Both weaken an unconditional reliability claim. Neither identifies all corrupted passages.",
+      "refs": [
+        3
+      ],
+      "atlasEvents": [
+        "sc-yesod-trial"
+      ]
+    },
+    {
+      "id": "century",
+      "category": "time",
+      "earlier": {
+        "id": "century-a",
+        "locator": "Urth 1, memory of writing at House Absolute",
+        "claim": "The entry into Valeria’s tower lay ten years behind the earlier writer.",
+        "evidence": "primary",
+        "refs": [
+          2
+        ]
+      },
+      "later": {
+        "id": "century-b",
+        "locator": "Urth 1, present estimate",
+        "claim": "The later voice entertains a century or longer.",
+        "evidence": "primary",
+        "refs": [
+          2
+        ]
+      },
+      "locator": "Urth 1, memory of writing at House Absolute / Urth 1, present estimate",
+      "decision": "different-epochs",
+      "evidence": "inferred",
+      "reason": "The narrator changes temporal vantage. Treat the century as conjectural and keep the time since recopying separate.",
+      "refs": [
+        2
+      ],
+      "atlasEvents": [
+        "sc-autarch-memoir",
+        "sc-tzadkiel-ship"
+      ]
+    },
+    {
+      "id": "manuscript",
+      "category": "custody",
+      "earlier": {
+        "id": "manuscript-a",
+        "locator": "Urth 1, manuscript in the coffer",
+        "claim": "A recreated account travels on the ship.",
+        "evidence": "primary",
+        "refs": [
+          2
+        ]
+      },
+      "later": {
+        "id": "manuscript-b",
+        "locator": "Urth 1, recollection on the mast",
+        "claim": "The initial manuscript had been left with Ultan’s library.",
+        "evidence": "primary",
+        "refs": [
+          2
+        ]
+      },
+      "locator": "Urth 1, manuscript in the coffer / Urth 1, recollection on the mast",
+      "decision": "different-objects",
+      "evidence": "inferred",
+      "reason": "Track the first writing, the copy from memory and the current new narrative as three acts.",
+      "refs": [
+        2
+      ],
+      "atlasEvents": [
+        "sc-autarch-memoir",
+        "sc-tzadkiel-ship"
+      ]
+    },
+    {
+      "id": "body",
+      "category": "identity",
+      "earlier": {
+        "id": "body-a",
+        "locator": "Urth 1, self-introduction",
+        "claim": "The speaker uses a single personal name across different offices.",
+        "evidence": "primary",
+        "refs": [
+          2
+        ]
+      },
+      "later": {
+        "id": "body-b",
+        "locator": "Urth 50, 359–360",
+        "claim": "The account of reconstruction makes bodily continuity a separate issue.",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      "locator": "Urth 1, self-introduction / Urth 50, 359–360",
+      "decision": "open",
+      "evidence": "disputed",
+      "reason": "Keep memory provenance, body and office on separate axes. A recreated witness may have an inherited first-person history.",
+      "refs": [
+        2,
+        3
+      ],
+      "atlasEvents": [
+        "sc-tzadkiel-ship",
+        "sc-ship-death",
+        "sc-tomb"
+      ]
+    }
+  ],
+  "queryExamples": [
+    {
+      "predicate": "decision == conflict",
+      "expected": [
+        "gate",
+        "wall",
+        "bag",
+        "healing",
+        "tears"
+      ]
+    },
+    {
+      "predicate": "earlier.evidence == primary and later.evidence == primary",
+      "expected": [
+        "gate",
+        "dorcas",
+        "mask",
+        "shaft",
+        "inspection",
+        "century",
+        "manuscript"
+      ]
+    }
+  ],
+  "limits": [
+    "Five Severian narratives only. Long Sun and Short Sun have different narrative authorities and are outside this memory sample.",
+    "Competing witnesses, qualifications and apparent false positives remain visible. These are not 31 proven contradictions. No complete licensed-text scan was possible.",
+    "Reports of a swimming and a mausoleum discrepancy in S4 lack paired chapter references there and have not been promoted."
+  ],
+  "sources": [
+    "https://us.macmillan.com/books/9781429966276/shadowclaw/",
+    "https://us.macmillan.com/books/9781429966313/swordcitadel/",
+    "https://us.macmillan.com/books/9781429966344/theurthofthenewsun/",
+    "https://impartial-priorities.org/p/adrift-on-brook-madregot",
+    "https://urth.darkrealm.vip/thread/urth/4078",
+    "https://ultan.org.uk/review-botns/",
+    "https://ultan.org.uk/the-feast-of-saint-katharine-with-a-k/",
+    "https://www.reddit.com/r/genewolfe/comments/1hdnwsc/severians_lies/"
+  ]
+}
