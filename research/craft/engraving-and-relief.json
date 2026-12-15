@@ -1,0 +1,2761 @@
+{
+  "title": "Reading a slope, a sounding, a star and a cut",
+  "targets": [
+    "aegypt",
+    "asoiaf",
+    "babel",
+    "banished",
+    "bas-lag",
+    "bas-lag-new-crobuzon",
+    "between-two-fires",
+    "black-company",
+    "blood-meridian",
+    "border-trilogy",
+    "broken-earth",
+    "coldfire",
+    "covenant",
+    "dark-winden",
+    "divine-comedy",
+    "dune-arrakis",
+    "dune-imperium",
+    "dying-earth",
+    "earthsea",
+    "elderlings",
+    "elric",
+    "empire-of-salt",
+    "empire-of-salt-darien",
+    "expanse",
+    "expanse-rings",
+    "firefall",
+    "first-law",
+    "first-law-theaters",
+    "foundation",
+    "foundation-trantor",
+    "gormenghast",
+    "gormenghast-outer",
+    "gravitys-rainbow",
+    "green-bone",
+    "green-bone-janloon",
+    "hyperion",
+    "hyperion-web",
+    "inherent-vice",
+    "journey-to-the-west",
+    "kharkanas",
+    "little-big",
+    "malazan",
+    "mason-dixon",
+    "middle-earth",
+    "middle-earth-beleriand",
+    "moby-dick",
+    "mrs-dalloway",
+    "necromancers",
+    "odyssey",
+    "outer-dark",
+    "piranesi",
+    "pirate-freedom",
+    "red-rising",
+    "red-rising-mars",
+    "red-rising-mercury",
+    "rifters",
+    "rifters-abyss",
+    "second-apocalypse",
+    "solar-blue-green",
+    "solar-whorl",
+    "sorcerers-house",
+    "sun-eater",
+    "sun-eater-emesh",
+    "sun-eater-worlds",
+    "suttree",
+    "three-body-galaxy",
+    "three-body-sol",
+    "ulysses",
+    "urth",
+    "vineland",
+    "wheel-of-time",
+    "wizard-knight-mythgarthr",
+    "wizard-knight-worlds",
+    "zafon"
+  ],
+  "summary": "Of 792 blocks, 196 explicitly request no hatch but reach the survey fallback in the SVG logic. Keep architectural texture distinct from slope, source soundings distinct from water tint and generated stars outside the catalogue.",
+  "confidence": "High for source flags and static branch analysis at the pinned revision. Historical exemplars vary in access. Geometries, thresholds, palettes and adaptations are editorial proposals.",
+  "sources": [
+    "https://books.google.com/books/about/Cartographic_Relief_Presentation.html?id=WIYDDgAAQBAJ",
+    "https://www.swisstopo.admin.ch/dam/en/sd-web/LQOiovlrcX-c/Broschuere_Kartenlesen_Internet_2025_E.pdf#page=11",
+    "https://www.loc.gov/item/2015588080/",
+    "https://www.charts.gc.ca/publications/chart1-carte1/sections/i-depths/depth-eng.html",
+    "https://guides.loc.gov/nautical-charts/portolan-charts",
+    "https://proj.org/en/stable/operations/projections/merc.html",
+    "https://www.loc.gov/resource/g5830m.ghl00001/?sp=2",
+    "https://www.ordnancesurvey.co.uk/documents/resources/map-makers-britain-history.pdf#page=57",
+    "https://americanhistory.si.edu/collections/object/nmah_1452002",
+    "https://www.lindahall.org/experience/digital-exhibitions/out-of-this-world/36-bode-s-uranographia-and-its-aftermath-1801-1851/",
+    "https://link.springer.com/book/10.1007/978-0-387-71669-5",
+    "https://pubs.usgs.gov/pp/1395/plate-1.pdf",
+    "https://www.metmuseum.org/art/collection/search/404881",
+    "https://www.metmuseum.org/art/collection/search/408021",
+    "https://fr.wikisource.org/wiki/Page%3AViollet-le-Duc_-_Dictionnaire_raisonn%C3%A9_de_l%E2%80%99architecture_fran%C3%A7aise_du_XIe_au_XVIe_si%C3%A8cle%2C_1854-1868%2C_tome_2.djvu/291",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/relief.js#L59-L95",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/tools/relief.py#L705-L785",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/docs/bible-relief.md",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/tools/bible-relief.py#L55-L90",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/geography.js#L2267-L2292",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/terrain.js#L884-L939",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/sky.js#L5-L54",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/elevation.js#L95-L188",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/10-parchment.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/20-relief.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/30-ink.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/diagram-00-scene.js#L20-L47",
+    "https://www.lindahall.org/experience/digital-exhibitions/out-of-this-world/27-the-flamsteed-industry-1729-1805/35-flamsteed-john-atlas-celeste-1804/"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "url": "https://books.google.com/books/about/Cartographic_Relief_Presentation.html?id=WIYDDgAAQBAJ",
+      "label": "Eduard Imhof, Cartographic Relief Presentation, De Gruyter 2015 record and contents, chs. 6, 8–10, 13–14. Contents consulted for topic and page locators only."
+    },
+    {
+      "type": "primary",
+      "url": "https://www.swisstopo.admin.ch/dam/en/sd-web/LQOiovlrcX-c/Broschuere_Kartenlesen_Internet_2025_E.pdf#page=11",
+      "label": "swisstopo, Map reading, Relief and rocks, PDF p. 11"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.loc.gov/item/2015588080/",
+      "label": "British Admiralty Hydrographic Office, Japan, 1855, chart 2347, Library of Congress, including chart note on coastline uncertainty"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.charts.gc.ca/publications/chart1-carte1/sections/i-depths/depth-eng.html",
+      "label": "Canadian Hydrographic Service, Canadian Chart 1, I, Soundings and Depth Contours, I30–31"
+    },
+    {
+      "type": "secondary",
+      "url": "https://guides.loc.gov/nautical-charts/portolan-charts",
+      "label": "Library of Congress, Portolan Charts, rhumb lines and coastal coverage"
+    },
+    {
+      "type": "primary",
+      "url": "https://proj.org/en/stable/operations/projections/merc.html",
+      "label": "PROJ, Mercator, properties and spherical form"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.loc.gov/resource/g5830m.ghl00001/?sp=2",
+      "label": "Cassini et al., Carte de France, Library of Congress, copy 2 image 2 and collection notes"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.ordnancesurvey.co.uk/documents/resources/map-makers-britain-history.pdf#page=57",
+      "label": "Ordnance Survey history, PDF pp. 57, 59, Windsor town plan and discussion of relief"
+    },
+    {
+      "type": "secondary",
+      "url": "https://americanhistory.si.edu/collections/object/nmah_1452002",
+      "label": "Smithsonian, Flamsteed’s Southern Celestial Hemisphere, NMAH 1452002, description of Atlas Coelestis plate 27"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/out-of-this-world/36-bode-s-uranographia-and-its-aftermath-1801-1851/",
+      "label": "Johann Elert Bode, Uranographia, Berlin 1801, Virgo, plate 14 reproduced by Linda Hall Library"
+    },
+    {
+      "type": "secondary",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-71669-5",
+      "label": "Nick Kanas, Star Maps, Springer 2007, §6.5 Johann Bode, p. 183 and fig. 6.15, edition link"
+    },
+    {
+      "type": "primary",
+      "url": "https://pubs.usgs.gov/pp/1395/plate-1.pdf",
+      "label": "Tau Rho Alpha and John P. Snyder, The Properties and Uses of Selected Map Projections, USGS I-1402, cones and planes tables"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.metmuseum.org/art/collection/search/404881",
+      "label": "The Met, 404881, Giovanni Battista Piranesi, Le Antichità Romane IV, tavola 8, catalogue only"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.metmuseum.org/art/collection/search/408021",
+      "label": "Francesco Piranesi, Pompeii sections, vol. 1 plate 3, The Met 408021, etching linked to the preceding plan"
+    },
+    {
+      "type": "primary",
+      "url": "https://fr.wikisource.org/wiki/Page%3AViollet-le-Duc_-_Dictionnaire_raisonn%C3%A9_de_l%E2%80%99architecture_fran%C3%A7aise_du_XIe_au_XVIe_si%C3%A8cle%2C_1854-1868%2C_tome_2.djvu/291",
+      "label": "Eugène Viollet-le-Duc, Dictionnaire raisonné, vol. 2, scan 291, Paris cathedral transverse section, fig. 2 and note 3"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/relief.js#L59-L95",
+      "label": "normalizeTarget, symbolic terrain inputs"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/tools/relief.py#L705-L785",
+      "label": "paint, height stops, climate and survey variants, light and shadow gains"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/docs/bible-relief.md",
+      "label": "Shaded relief in the Bible atlas, sources and limits"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/tools/bible-relief.py#L55-L90",
+      "label": "mosaic, illuminate and shade, registered grid, latitude correction and overlapping strips"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/geography.js#L2267-L2292",
+      "label": "Land block validator and normalization"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/terrain.js#L884-L939",
+      "label": "blocksMarkup, fallback hatch and inset"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/sky.js#L5-L54",
+      "label": "prepare, procedural stars and random seeds"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/elevation.js#L95-L188",
+      "label": "hatchDefs and hatchSpec"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/10-parchment.json",
+      "label": "engine/styles/10-parchment.json, labels and style tokens"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/20-relief.json",
+      "label": "engine/styles/20-relief.json, labels and style tokens"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/engine/styles/30-ink.json",
+      "label": "engine/styles/30-ink.json, labels and style tokens"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/diagram-00-scene.js#L20-L47",
+      "label": "AtlasScene, polar geometry and wedge paths"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/out-of-this-world/27-the-flamsteed-industry-1729-1805/35-flamsteed-john-atlas-celeste-1804/",
+      "label": "Flamsteed tradition, Atlas celeste, Lisbon 1804, Gemini plate reproduced by Linda Hall Library"
+    }
+  ],
+  "conventions": {
+    "refs": "Zero-based indices into citations. Inventory links identify local editions directly. Basis IDs resolve to observations. Inferred techniques inherit the scope of their observations. The 17 small numerical cases use dimensionless synthetic data.",
+    "units": "Input angles explicitly labelled degrees or hours convert to radians for formulas. The page axis increases downward. R is a projection scale, unrelated to measured distance unless separately calibrated.",
+    "limits": "This is a brush and projection specification. It cannot assert surveyed elevations or real celestial coordinates from schematic placements. The block analysis follows the SVG path before culling. Canvas and actual rendered pixels remain untested."
+  },
+  "observations": [
+    {
+      "id": "apparatus",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "locator": "Ch. 6 p. 87, 8 p. 111, 9 p. 159, 10 pp. 213–224, 13 pp. 299–312 and 14 pp. 334–345",
+      "note": "The contents distinguish observations, contour geometry, shading and hachures, then treat hypsometric sequences and combinations. Page references point to the named edition."
+    },
+    {
+      "id": "light",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "locator": "Relief and rocks, PDF p. 11",
+      "note": "The teaching sequence isolates relief, rock depiction and their combination with contours. Its light comes from the upper left."
+    },
+    {
+      "id": "constructed",
+      "evidence": "primary",
+      "refs": [
+        15,
+        16
+      ],
+      "locator": "normalizeTarget and paint",
+      "note": "Ridges, rivers and hills can generate the field. The colour stops run from 0 to 12.2. Survey and no-snow treatments have separate limits."
+    },
+    {
+      "id": "modern",
+      "evidence": "primary",
+      "refs": [
+        17,
+        18
+      ],
+      "locator": "Registration and shading, illuminate",
+      "note": "The Bible base represents modern topography, with registration checks and a latitude correction. The image exaggerates slopes."
+    },
+    {
+      "id": "charted",
+      "evidence": "primary",
+      "refs": [
+        2
+      ],
+      "locator": "Chart 2347 marginal coast warning, collection notes",
+      "note": "A chart can carry soundings and depth curves beside a warning about coastal position. The warning belongs in the legible key."
+    },
+    {
+      "id": "depth",
+      "evidence": "primary",
+      "refs": [
+        3
+      ],
+      "locator": "I, Soundings and I30–31",
+      "note": "Chart datum, drying areas and approximate contours have distinct implications. The tint interval varies with purpose, scale and available survey."
+    },
+    {
+      "id": "bearing",
+      "evidence": "secondary",
+      "refs": [
+        4
+      ],
+      "locator": "Portolan Charts, paragraph on the network",
+      "note": "Directions radiating from a rose help identify a portolan presentation. This device has a separate history from the later hydrographic example."
+    },
+    {
+      "id": "constant-course",
+      "evidence": "primary",
+      "refs": [
+        5
+      ],
+      "locator": "Properties and spherical forward equations",
+      "note": "In Mercator coordinates a rhumb is straight. The distortion of area limits comparisons across latitudes."
+    },
+    {
+      "id": "cassini",
+      "evidence": "primary",
+      "refs": [
+        6
+      ],
+      "locator": "Copy 2, image 2, Notes",
+      "note": "Relief is expressed with hachures. A sheet identifier and a publication sequence can coexist in the margins."
+    },
+    {
+      "id": "urban",
+      "evidence": "secondary",
+      "refs": [
+        7
+      ],
+      "locator": "PDF pp. 57 and 59",
+      "note": "The Windsor detail belongs to a large-scale town plan. A separate discussion of one-inch mapping treats the risk of heavy hachures suppressing detail."
+    },
+    {
+      "id": "polar",
+      "evidence": "secondary",
+      "refs": [
+        8
+      ],
+      "locator": "Description, plate 27",
+      "note": "Abraham Sharp’s southern planisphere in Flamsteed’s atlas uses polar stereographic projection, pole to equator. It differs from the individual constellation charts."
+    },
+    {
+      "id": "border",
+      "evidence": "primary",
+      "refs": [
+        27
+      ],
+      "locator": "Gemini plate",
+      "note": "The coordinate border and magnitude key give the reader two independent ways to interpret the points."
+    },
+    {
+      "id": "virgo",
+      "evidence": "primary",
+      "refs": [
+        9
+      ],
+      "locator": "Virgo, plate 14 and enlarged details",
+      "note": "The figurative field and numerous nebular marks share a plate. Preserve them as independently selectable layers."
+    },
+    {
+      "id": "conic",
+      "evidence": "secondary",
+      "refs": [
+        10
+      ],
+      "locator": "§6.5 p. 183, fig. 6.15",
+      "note": "Kanas describes a conic presentation with straight hour circles and curved declination lines for Bode’s major constellation charts. Avoid applying it to the two hemispheres."
+    },
+    {
+      "id": "projection",
+      "evidence": "disputed",
+      "refs": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "locator": "Plate 27, plate 14, §6.5 and USGS comparison table",
+      "note": "The historical views do not establish one projection or a unique conic calibration for every plate. The mathematical examples below are new choices."
+    },
+    {
+      "id": "buttress",
+      "evidence": "secondary",
+      "refs": [
+        12
+      ],
+      "locator": "IV, tavola 8, object 404881",
+      "note": "The Met catalogues a vertical section of the buttresses at Hadrian’s mausoleum. The record has no plate image. It supports the subject and cut orientation only."
+    },
+    {
+      "id": "pompeii",
+      "evidence": "primary",
+      "refs": [
+        13
+      ],
+      "locator": "Volume 1, plate 3",
+      "note": "Francesco’s section sequence refers back to the plan on the preceding plate. Keep the two Piranesi attributions separate."
+    },
+    {
+      "id": "revision",
+      "evidence": "primary",
+      "refs": [
+        14
+      ],
+      "locator": "Vol. 2 scan 291, paragraph introducing fig. 2 and note 3",
+      "note": "Viollet-le-Duc presents a revised transverse section after new discoveries and records evidence connected with repairs to the high windows."
+    },
+    {
+      "id": "fallback",
+      "evidence": "inferred",
+      "refs": [
+        19,
+        20
+      ],
+      "locator": "blocks normalization, effective hatch branch",
+      "note": "A survey block marked none loses that field in normalization. The SVG renderer resolves the resulting absence to a class-specific hatch. The audit counts records before visibility or zoom culling."
+    },
+    {
+      "id": "scatter",
+      "evidence": "primary",
+      "refs": [
+        21
+      ],
+      "locator": "prepare, scatterRand loop",
+      "note": "The 1600 scattered points are generated in their own random stream. They have no catalogue identity."
+    }
+  ],
+  "techniques": [
+    {
+      "id": "terrain",
+      "evidence": "inferred",
+      "basis": [
+        "apparatus",
+        "light",
+        "constructed",
+        "modern"
+      ],
+      "requires": [
+        "field",
+        "mask",
+        "pixelSpacing",
+        "verticalUnits"
+      ],
+      "method": "On rows increasing southward and columns eastward, take central differences p east and q south using physical cell spacing and consistent z units. Use one-sided values at valid mask borders. A northwest source at 45 degrees gives signed gain (0.5p+0.5q+sqrt(0.5))/sqrt(1+p²+q²)−sqrt(0.5). Keep this gain separate from the height ramp. Apply the same field to a broad pass and a fine pass, combining gains in a 3 to 1 ratio. Cache the field and the mask before colouring.",
+      "fallback": "Use relative units on generated terrain. Missing samples stay unshaded. Do not normalize each tile separately.",
+      "test": "A flat patch receives zero signed gain. Rising east and south receives more light than the reversed slope. A shared boundary has no duplicate edge."
+    },
+    {
+      "id": "tint",
+      "evidence": "inferred",
+      "basis": [
+        "apparatus",
+        "constructed",
+        "modern"
+      ],
+      "requires": [
+        "field",
+        "legendToken"
+      ],
+      "method": "Interpolate a paper-specific sequence in linear RGB, then mix toward warm light or cool shadow by min(0.24,0.45 times absolute gain). Use a common height domain for comparable panels. Put actual contour heights in their own stroke layer.",
+      "fallback": "Suppress metres and snowlines for fictional fields. Never interpret a tinted pixel as a measured elevation.",
+      "test": "Equal heights with different aspect may differ in appearance. Querying their underlying field must return the same value."
+    },
+    {
+      "id": "hachures",
+      "evidence": "inferred",
+      "basis": [
+        "apparatus",
+        "cassini",
+        "urban"
+      ],
+      "requires": [
+        "fallLine",
+        "mask"
+      ],
+      "method": "Step down the local negative gradient, from a ridge or contour, stopping before a channel, a flat, a road casing or a no-data hole. Limit each stroke to 2.5 mm at print scale. Use 0.2 mm for decorative strokes and vary centre spacing from 1.8 to 0.8 mm. Thin by a deterministic seed tied to the sheet and source feature.",
+      "fallback": "An unoriented field receives stipple or no ornament. Building hatch stays parallel to the page.",
+      "test": "At 50 percent size remove alternate decorative seeds before increasing density. Preserve watercourses."
+    },
+    {
+      "id": "sea",
+      "evidence": "inferred",
+      "basis": [
+        "charted",
+        "depth",
+        "bearing",
+        "constant-course"
+      ],
+      "requires": [
+        "featureType",
+        "provenance"
+      ],
+      "method": "Separate coast, reported position, sounding, depth contour and constant heading. Store each sounding with its original unit and datum if supplied. Approximate contours have a broken stroke and an approximation label. Draw a rose in the margin for historical reference.",
+      "fallback": "Hide derived isobaths when survey support or datum is missing. A rose without coordinates remains decorative. Label the whole sheet unsuitable for navigation.",
+      "test": "Switch off every ornament. No stop, reported encounter or primary sounding changes."
+    },
+    {
+      "id": "rhumb",
+      "evidence": "inferred",
+      "basis": [
+        "constant-course",
+        "bearing"
+      ],
+      "requires": [
+        "longitude",
+        "latitude",
+        "referenceMeridian",
+        "winding"
+      ],
+      "method": "On a spherical Mercator inset use x=R times unwrapped longitude offset and y=−R asinh(tan(latitude)) in radians for a downward page axis. Split paths at the wrapping boundary. Require a specified direction of travel and winding.",
+      "fallback": "No plotting at either pole. For another projection sample the path in Mercator then invert latitude by atan(sinh(−y/R)) and reproject. With schematic coordinates use a named itinerary only.",
+      "test": "An eastward equatorial leg stays horizontal. A passage across the antimeridian follows the nominated winding."
+    },
+    {
+      "id": "street",
+      "evidence": "inferred",
+      "basis": [
+        "urban",
+        "fallback"
+      ],
+      "requires": [
+        "polygon",
+        "kind"
+      ],
+      "method": "Clip hatching to block interiors. Use one diagonal for district, a ruled double boundary with a C badge for civic and paired crosses with a named label for cemetery. Keep roads, footways and surveyed corners in separate paths. Mask all strokes at portals and text.",
+      "fallback": "When the surviving interior is narrower than two hatch periods use a badge alone. Preserve explicit off as an independent option in a future schema revision.",
+      "test": "Ulysses block 16 triggers the survey cross fallback today. A new off setting must be distinguishable from an unspecified hatch."
+    },
+    {
+      "id": "south",
+      "evidence": "inferred",
+      "basis": [
+        "polar",
+        "border",
+        "projection"
+      ],
+      "requires": [
+        "rightAscension",
+        "declination",
+        "epoch",
+        "frame"
+      ],
+      "method": "Use the southern pole at centre, equator at radius R, alpha increasing in the selected azimuth sense from the top. Let theta=pi/2+declination and r=R tan(theta/2). x=cx+s r sin(alpha−alpha0), y=cy−r cos(alpha−alpha0), with s=+1 for clockwise and −1 for counterclockwise. Angles are radians. Label frame, epoch and view direction.",
+      "fallback": "Clip to declination from −pi/2 through 0. Use a border without coordinates for catalogue-free layouts.",
+      "test": "All right ascensions coincide at the pole. On the equator right ascensions six hours apart land a quarter turn apart."
+    },
+    {
+      "id": "conic",
+      "evidence": "inferred",
+      "basis": [
+        "virgo",
+        "conic",
+        "projection"
+      ],
+      "requires": [
+        "rightAscension",
+        "declination",
+        "epoch",
+        "frame"
+      ],
+      "method": "For a northern detail propose a tangent equidistant conic with standard declination d0 strictly between 0 and pi/2. Set n=sin(d0), rho=R(cot(d0)+d0−d), beta=n times wrapped right-ascension difference, rho0=R cot(d0). Plot x=cx−rho sin(beta), y=cy+rho cos(beta)−rho0. The central hour circle points up.",
+      "fallback": "This modern illustrative grid cannot recover an original plate’s parameters. Clip seams and suppress unmeasured marks.",
+      "test": "The centre projects to the origin of the inset. Constant declinations yield concentric arcs. Increasing declination goes upward on the central meridian."
+    },
+    {
+      "id": "sky",
+      "evidence": "inferred",
+      "basis": [
+        "scatter",
+        "border",
+        "virgo"
+      ],
+      "requires": [
+        "sourceClass"
+      ],
+      "method": "Index sourced bodies, measured point sources, extended bodies and decorative scatter separately. Reserve a ring and text token for narrative relevance. Keep magnitude classes in a labelled size key.",
+      "fallback": "Disable decorative stars during body selection or metric export. No catalogue field means no magnitude key.",
+      "test": "Disabling scatter changes neither the count of searchable bodies nor the position of any route endpoint."
+    },
+    {
+      "id": "section",
+      "evidence": "inferred",
+      "basis": [
+        "buttress",
+        "pompeii",
+        "revision"
+      ],
+      "requires": [
+        "cutId",
+        "viewDirection",
+        "levelIds"
+      ],
+      "method": "Show an indexed cut line on plan with direction arrows. In section, fill intersected matter with clipped diagonal hatch. Use a 0.55 mm perimeter at the cut and 0.35 mm for essential geometry behind. Use a separate broken reconstruction outline and a witness letter. Callouts share stable keys with plan.",
+      "fallback": "An omitted storey needs an explicit break. Use an ordinal ruler when the source gives only levels. Do not stack incompatible reconstructions.",
+      "test": "Changing reconstruction toggles the inferred outline only. Cut members remain selectable from either plan or section."
+    }
+  ],
+  "styles": [
+    {
+      "id": "parchment-land",
+      "chart": "land",
+      "label": "Parchment",
+      "paper": "#f7e9c4",
+      "pen": "#312212",
+      "evidence": "primary",
+      "refs": [
+        23
+      ],
+      "locator": "land.label, land.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Let coast and named contours carry the structure. Reserve rays and wash for empty water."
+      }
+    },
+    {
+      "id": "parchment-stars",
+      "chart": "stars",
+      "label": "Starlight",
+      "paper": "#0b1926",
+      "pen": "#f6e8c8",
+      "evidence": "primary",
+      "refs": [
+        23
+      ],
+      "locator": "stars.label, stars.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Keep only catalogued marks in the magnitude legend. Dim arms beneath labels."
+      }
+    },
+    {
+      "id": "parchment-elevation",
+      "chart": "elevation",
+      "label": "Folio",
+      "paper": "#f6ead0",
+      "pen": "#2d2014",
+      "evidence": "primary",
+      "refs": [
+        23
+      ],
+      "locator": "elevation.label, elevation.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "In the cut use warm paper against a dark perimeter. Mark inferred sections with a keyed outline."
+      }
+    },
+    {
+      "id": "parchment-diagram",
+      "chart": "diagram",
+      "label": "Folio",
+      "paper": "#f6efe0",
+      "pen": "#261b11",
+      "evidence": "primary",
+      "refs": [
+        23
+      ],
+      "locator": "diagram.label, diagram.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Put ornament beyond the panel frame. Keep fill behind the active item flat."
+      }
+    },
+    {
+      "id": "relief-land",
+      "chart": "land",
+      "label": "Relief",
+      "paper": "#f7f6ee",
+      "pen": "#14272c",
+      "evidence": "primary",
+      "refs": [
+        24
+      ],
+      "locator": "land.label, land.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Respect the raster base and the survey cap. Keep a visible neutral stripe at missing data."
+      }
+    },
+    {
+      "id": "relief-stars",
+      "chart": "stars",
+      "label": "Survey",
+      "paper": "#f6f8f6",
+      "pen": "#16292d",
+      "evidence": "primary",
+      "refs": [
+        24
+      ],
+      "locator": "stars.label, stars.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Use a frame legend if genuine coordinates exist. Suppress randomly generated stars in an observational export."
+      }
+    },
+    {
+      "id": "relief-elevation",
+      "chart": "elevation",
+      "label": "Blueprint",
+      "paper": "#0f2942",
+      "pen": "#eef6fc",
+      "evidence": "primary",
+      "refs": [
+        24
+      ],
+      "locator": "elevation.label, elevation.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "On dark Blueprint use a pale cut edge with a 0.45 mm minimum stroke. Enclose level names in solid backing."
+      }
+    },
+    {
+      "id": "relief-diagram",
+      "chart": "diagram",
+      "label": "Obsidian",
+      "paper": "#0d161f",
+      "pen": "#f0e7d5",
+      "evidence": "primary",
+      "refs": [
+        24
+      ],
+      "locator": "diagram.label, diagram.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "On Obsidian keep subdued grid and bright selected edge apart with a dark casing."
+      }
+    },
+    {
+      "id": "ink-land",
+      "chart": "land",
+      "label": "Ink",
+      "paper": "#fff",
+      "pen": "#141414",
+      "evidence": "primary",
+      "refs": [
+        25
+      ],
+      "locator": "land.label, land.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Replace tint with labelled contours where available. Give fictional hills an ordinal key."
+      }
+    },
+    {
+      "id": "ink-stars",
+      "chart": "stars",
+      "label": "Ink",
+      "paper": "#fff",
+      "pen": "#141414",
+      "evidence": "primary",
+      "refs": [
+        25
+      ],
+      "locator": "stars.label, stars.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Keep black rings, dots and text independent of the decorative starfield."
+      }
+    },
+    {
+      "id": "ink-elevation",
+      "chart": "elevation",
+      "label": "Ink",
+      "paper": "#fff",
+      "pen": "#141414",
+      "evidence": "primary",
+      "refs": [
+        25
+      ],
+      "locator": "elevation.label, elevation.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Use black perimeter and open diagonals. Leave circulation and voids white."
+      }
+    },
+    {
+      "id": "ink-diagram",
+      "chart": "diagram",
+      "label": "Ink",
+      "paper": "#ffffff",
+      "pen": "#121212",
+      "evidence": "primary",
+      "refs": [
+        25
+      ],
+      "locator": "diagram.label, diagram.palette",
+      "proposal": {
+        "evidence": "inferred",
+        "rule": "Retain the shape, dash and direct badge. Strip texture before reducing stroke weights."
+      }
+    }
+  ],
+  "compositing": {
+    "evidence": "inferred",
+    "refs": [
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      26
+    ],
+    "locator": "normalizeTarget, paint, illuminate, blocksMarkup, prepare, hatchSpec and AtlasScene",
+    "passes": [
+      {
+        "id": "mask",
+        "rule": "Compute data coverage and projected clipping paths."
+      },
+      {
+        "id": "tint",
+        "rule": "Sample heights and coverage independently."
+      },
+      {
+        "id": "light",
+        "rule": "Apply relief and cast shading inside the valid mask."
+      },
+      {
+        "id": "hydrography",
+        "rule": "Reserve coastlines, channels and sounding labels."
+      },
+      {
+        "id": "built",
+        "rule": "Draw block and structure fills, apertures and clipped hatch."
+      },
+      {
+        "id": "graticule",
+        "rule": "Draw calibrated grid where available. Decorative marks have no hit region."
+      },
+      {
+        "id": "routes",
+        "rule": "Give a line crossing mixed values a paper casing. Reattach retained occurrence IDs."
+      },
+      {
+        "id": "labels",
+        "rule": "Restore names, source marks and direction badges on solid backing."
+      },
+      {
+        "id": "rim",
+        "rule": "Fit the legend, orientation, limits and ornamental margin last."
+      }
+    ],
+    "backend": "Compute one set of polylines, pattern origins, clipping rings and z-order for SVG and Canvas2D. Set the pattern phase from the master origin. Save and restore clipping per feature. In SVG scope pattern IDs to the sheet and theme. Use identical world-to-page matrices in both backends.",
+    "proposals": {
+      "relativeRampStops": [
+        0,
+        0.28,
+        0.55,
+        0.78,
+        1
+      ],
+      "paperRamp": [
+        "#e5e6c1",
+        "#d5dbb4",
+        "#e2c394",
+        "#bea782",
+        "#e7dcc8"
+      ],
+      "reliefRamp": [
+        "#a9c9b0",
+        "#c4ce9e",
+        "#e1c08d",
+        "#a98d76",
+        "#d6d0bf"
+      ],
+      "light": "#fff1ca",
+      "shadow": "#566780",
+      "ink": "Omit continuous tint. Retain named linework and sparse decorative hatch."
+    }
+  },
+  "inventory": {
+    "counts": {
+      "land": 56,
+      "elevation": 8,
+      "stars": 10
+    },
+    "sheets": [
+      {
+        "id": "aegypt",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/aegypt/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "TWO-PANEL TRANSATLANTIC PROJECTION",
+          "width": 146
+        }
+      },
+      {
+        "id": "asoiaf",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/asoiaf/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "300 leagues",
+          "width": 120
+        }
+      },
+      {
+        "id": "babel",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/babel/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC ELEVATION · 64 RINGDOMS"
+        }
+      },
+      {
+        "id": "banished",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/banished/geography.json",
+        "locator": "geography, implicit land default",
+        "evidence": "inferred"
+      },
+      {
+        "id": "bas-lag",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "500 MILES · ESTIMATED",
+          "units": "mi",
+          "width": 146
+        }
+      },
+      {
+        "id": "bas-lag-new-crobuzon",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-new-crobuzon/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": false,
+        "scale": {
+          "label": "2 MILES · NEW CROBUZON SURVEY",
+          "units": "mi",
+          "width": 168
+        }
+      },
+      {
+        "id": "between-two-fires",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/between-two-fires/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "100 MILES",
+          "width": 145
+        }
+      },
+      {
+        "id": "black-company",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/black-company/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "500 miles (schematic)",
+          "units": "mi",
+          "width": 120
+        }
+      },
+      {
+        "id": "blood-meridian",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/blood-meridian/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "200 MILES",
+          "units": "mi",
+          "width": 170
+        }
+      },
+      {
+        "id": "border-trilogy",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/border-trilogy/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "150 MILES",
+          "units": "mi",
+          "width": 166
+        }
+      },
+      {
+        "id": "broken-earth",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/broken-earth/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "500 miles",
+          "units": "mi",
+          "width": 116
+        }
+      },
+      {
+        "id": "coldfire",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/coldfire/geography.json",
+        "locator": "geography, implicit land default, allEstimated",
+        "evidence": "inferred",
+        "allEstimated": true
+      },
+      {
+        "id": "covenant",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/covenant/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "200 leagues (The Land)",
+          "width": 120
+        }
+      },
+      {
+        "id": "dark-winden",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-winden/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC · POSITIONS ESTIMATED"
+        }
+      },
+      {
+        "id": "divine-comedy",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/divine-comedy/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "PTOLEMAIC COSMOGRAPHY · 33 REALMS"
+        }
+      },
+      {
+        "id": "dune-arrakis",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-arrakis/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "THREE ERAS · NOT TO SCALE"
+        }
+      },
+      {
+        "id": "dune-imperium",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dune-imperium/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Foldspace Topology",
+          "units": "ly",
+          "width": 120
+        }
+      },
+      {
+        "id": "dying-earth",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dying-earth/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "200 leagues",
+          "units": "leagues",
+          "width": 114
+        }
+      },
+      {
+        "id": "earthsea",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/earthsea/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "300 MILES",
+          "units": "mi",
+          "width": 136
+        }
+      },
+      {
+        "id": "elderlings",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/elderlings/geography.json",
+        "locator": "geography, implicit land default",
+        "evidence": "inferred"
+      },
+      {
+        "id": "elric",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/elric/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "400 miles",
+          "units": "mi",
+          "width": 115
+        }
+      },
+      {
+        "id": "empire-of-salt",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/empire-of-salt/geography.json",
+        "locator": "chart, allEstimated",
+        "evidence": "primary",
+        "allEstimated": true
+      },
+      {
+        "id": "empire-of-salt-darien",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/empire-of-salt-darien/geography.json",
+        "locator": "chart, survey, allEstimated",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": true
+      },
+      {
+        "id": "expanse",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Heliocentric Orbital Topology (c. 0.4–21 AU)",
+          "units": "AU",
+          "width": 130
+        }
+      },
+      {
+        "id": "expanse-rings",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/expanse-rings/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Wormhole Topology (1,373 Ring Systems)",
+          "units": "gates",
+          "width": 130
+        }
+      },
+      {
+        "id": "firefall",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/firefall/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Logarithmic Heliocentric Schematic · 0.05 AU to 0.5 ly (Oort Cloud)",
+          "units": "AU",
+          "width": 140
+        }
+      },
+      {
+        "id": "first-law",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/first-law/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "400 leagues",
+          "width": 124
+        }
+      },
+      {
+        "id": "first-law-theaters",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/first-law-theaters/geography.json",
+        "locator": "chart",
+        "evidence": "primary"
+      },
+      {
+        "id": "foundation",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation/geography.json",
+        "locator": "chart, allEstimated",
+        "evidence": "primary",
+        "allEstimated": true
+      },
+      {
+        "id": "foundation-trantor",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC SECTOR SURVEY · 800 DOMED SECTORS",
+          "width": 160
+        }
+      },
+      {
+        "id": "gormenghast",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "GOTHIC CUTAWAY · 14 TIERS"
+        }
+      },
+      {
+        "id": "gormenghast-outer",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-outer/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "APPROXIMATE LEAGUES · ESTIMATED",
+          "units": "mi",
+          "width": 138
+        }
+      },
+      {
+        "id": "gravitys-rainbow",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gravitys-rainbow/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "100 MILES",
+          "units": "mi",
+          "width": 114
+        }
+      },
+      {
+        "id": "green-bone",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC · DISTANCES VARY",
+          "units": "mi",
+          "width": 124
+        }
+      },
+      {
+        "id": "green-bone-janloon",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-janloon/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": true,
+        "scale": {
+          "label": "JANLOON · SCHEMATIC",
+          "units": "mi",
+          "width": 135
+        }
+      },
+      {
+        "id": "hyperion",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "500 km · Outback Planetary Relief",
+          "units": "km",
+          "width": 124
+        }
+      },
+      {
+        "id": "hyperion-web",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/hyperion-web/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Farcaster & Hawking-Drive Topology",
+          "units": "ly",
+          "width": 124
+        }
+      },
+      {
+        "id": "inherent-vice",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": false,
+        "scale": {
+          "label": "5 STATUTE MILES · APPROX. LA BASIN SURVEY",
+          "units": "miles",
+          "width": 126
+        }
+      },
+      {
+        "id": "journey-to-the-west",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/journey-to-the-west/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "1,000 LI · 500 KM",
+          "units": "km",
+          "width": 120
+        }
+      },
+      {
+        "id": "kharkanas",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/kharkanas/geography.json",
+        "locator": "geography, implicit land default",
+        "evidence": "inferred"
+      },
+      {
+        "id": "little-big",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": false,
+        "allEstimated": true,
+        "scale": {
+          "label": "INFUNDIBULAR SCALE · LARGER WITHIN",
+          "width": 145
+        }
+      },
+      {
+        "id": "malazan",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/malazan/geography.json",
+        "locator": "geography, implicit land default",
+        "evidence": "inferred"
+      },
+      {
+        "id": "mason-dixon",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mason-dixon/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "50 MILES (SURVEY PANEL)",
+          "units": "mi",
+          "width": 112
+        }
+      },
+      {
+        "id": "middle-earth",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/middle-earth/geography.json",
+        "locator": "geography, implicit land default",
+        "evidence": "inferred"
+      },
+      {
+        "id": "middle-earth-beleriand",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/middle-earth-beleriand/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "100 leagues",
+          "units": "leagues",
+          "width": 115
+        }
+      },
+      {
+        "id": "moby-dick",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "2,000 NAUTICAL MILES (AT EQUATOR)",
+          "units": "nmi",
+          "width": 170
+        }
+      },
+      {
+        "id": "mrs-dalloway",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": false,
+        "scale": {
+          "label": "1/2 STATUTE MILE · 1923 SURVEY",
+          "units": "miles",
+          "width": 140
+        }
+      },
+      {
+        "id": "necromancers",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/necromancers/geography.json",
+        "locator": "geography, implicit land default, allEstimated",
+        "evidence": "inferred",
+        "allEstimated": true
+      },
+      {
+        "id": "odyssey",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/odyssey/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "200 NAUTICAL MILES",
+          "units": "nmi",
+          "width": 132
+        }
+      },
+      {
+        "id": "outer-dark",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/outer-dark/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "20 MILES · ALLEGORICAL RELIEF",
+          "units": "miles",
+          "width": 135
+        }
+      },
+      {
+        "id": "piranesi",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "THREE TIERS · INFINITE HALLS"
+        }
+      },
+      {
+        "id": "pirate-freedom",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/pirate-freedom/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "300 NAUTICAL MILES",
+          "width": 200
+        }
+      },
+      {
+        "id": "red-rising",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising/geography.json",
+        "locator": "chart, allEstimated",
+        "evidence": "primary",
+        "allEstimated": true
+      },
+      {
+        "id": "red-rising-mars",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "1,200 km · Terraformed Mars",
+          "units": "km",
+          "width": 160
+        }
+      },
+      {
+        "id": "red-rising-mercury",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mercury/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "300 km · Continent of Helios",
+          "units": "km",
+          "width": 150
+        }
+      },
+      {
+        "id": "rifters",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "200 MILES",
+          "units": "mi",
+          "width": 122
+        }
+      },
+      {
+        "id": "rifters-abyss",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/rifters-abyss/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "PACIFIC SECTION · ENLARGED HABITAT"
+        }
+      },
+      {
+        "id": "second-apocalypse",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/second-apocalypse/geography.json",
+        "locator": "chart, scale",
+        "evidence": "primary",
+        "scale": {
+          "label": "400 miles",
+          "width": 120
+        }
+      },
+      {
+        "id": "solar-blue-green",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-blue-green/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "35,000 LEAGUES APART · CONJECTURAL",
+          "width": 124
+        }
+      },
+      {
+        "id": "solar-whorl",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/solar-whorl/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC · SCALE UNSTATED"
+        }
+      },
+      {
+        "id": "sorcerers-house",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sorcerers-house/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "ARCHITECTURAL CUTAWAY · 7 TIERS"
+        }
+      },
+      {
+        "id": "sun-eater",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater/geography.json",
+        "locator": "chart, allEstimated",
+        "evidence": "primary",
+        "allEstimated": true
+      },
+      {
+        "id": "sun-eater-emesh",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-emesh/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC · TWO-SCALE CHART",
+          "width": 136
+        }
+      },
+      {
+        "id": "sun-eater-worlds",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-worlds/geography.json",
+        "locator": "chart, allEstimated",
+        "evidence": "primary",
+        "allEstimated": true
+      },
+      {
+        "id": "suttree",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree/geography.json",
+        "locator": "chart, survey, allEstimated, scale",
+        "evidence": "primary",
+        "survey": true,
+        "allEstimated": false,
+        "scale": {
+          "label": "1 STATUTE MILE · 1951 SURVEY",
+          "units": "miles",
+          "width": 140
+        }
+      },
+      {
+        "id": "three-body-galaxy",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-galaxy/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Orion Arm Interstellar Topology (4.2 – 286+ ly)",
+          "units": "ly",
+          "width": 135
+        }
+      },
+      {
+        "id": "three-body-sol",
+        "chart": "stars",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/three-body-sol/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "Schematic · Heliocentric Orbital Topology (0.4 AU – Oort Cloud)",
+          "units": "AU",
+          "width": 135
+        }
+      },
+      {
+        "id": "ulysses",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses/geography.json",
+        "locator": "chart, survey, scale",
+        "evidence": "primary",
+        "survey": true,
+        "scale": {
+          "label": "2 STATUTE MILES · 1904 SURVEY",
+          "units": "miles",
+          "width": 200
+        }
+      },
+      {
+        "id": "urth",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/urth/geography.json",
+        "locator": "geography, implicit land default, allEstimated",
+        "evidence": "inferred",
+        "allEstimated": true
+      },
+      {
+        "id": "vineland",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/vineland/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "150 MILES · CALIFORNIA PANEL",
+          "units": "miles",
+          "width": 193
+        }
+      },
+      {
+        "id": "wheel-of-time",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wheel-of-time/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": false,
+        "scale": {
+          "label": "500 mi",
+          "units": "mi",
+          "width": 135
+        }
+      },
+      {
+        "id": "wizard-knight-mythgarthr",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-mythgarthr/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SCHEMATIC · APPROXIMATE",
+          "width": 116
+        }
+      },
+      {
+        "id": "wizard-knight-worlds",
+        "chart": "elevation",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/wizard-knight-worlds/geography.json",
+        "locator": "chart, allEstimated, scale",
+        "evidence": "primary",
+        "allEstimated": true,
+        "scale": {
+          "label": "SEVEN WORLDS · COSMOLOGY"
+        }
+      },
+      {
+        "id": "zafon",
+        "chart": "land",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon/geography.json",
+        "locator": "chart, survey, scale",
+        "evidence": "primary",
+        "survey": true,
+        "scale": {
+          "label": "2 km · 1917–1960s Survey",
+          "units": "km",
+          "width": 160
+        }
+      }
+    ],
+    "blockSheets": [
+      {
+        "id": "bas-lag-new-crobuzon",
+        "survey": true,
+        "count": 70,
+        "automaticDespiteNone": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 4
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 16
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 27
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 23
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/bas-lag-new-crobuzon/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "dark-winden",
+        "survey": true,
+        "count": 7,
+        "automaticDespiteNone": [
+          0,
+          6
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 1
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 2
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 4
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-winden/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "empire-of-salt-darien",
+        "survey": true,
+        "count": 53,
+        "automaticDespiteNone": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 21
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 23
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 9
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/empire-of-salt-darien/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "foundation-trantor",
+        "survey": true,
+        "count": 130,
+        "automaticDespiteNone": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          14,
+          19,
+          24,
+          25,
+          29,
+          34,
+          35,
+          36,
+          44,
+          52,
+          62,
+          66,
+          77,
+          87,
+          91,
+          92,
+          101,
+          104,
+          105,
+          106,
+          107,
+          113
+        ],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 30
+          },
+          {
+            "kind": "district",
+            "effective": "cross",
+            "count": 14
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 51
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 35
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/foundation-trantor/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "gormenghast-outer",
+        "survey": false,
+        "count": 5,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 2
+          },
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 1
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 2
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/gormenghast-outer/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "green-bone-janloon",
+        "survey": true,
+        "count": 68,
+        "automaticDespiteNone": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 4
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 16
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 48
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/green-bone-janloon/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "inherent-vice",
+        "survey": true,
+        "count": 65,
+        "automaticDespiteNone": [
+          8,
+          10,
+          18,
+          23,
+          27,
+          28,
+          33,
+          41,
+          42,
+          52,
+          57,
+          58,
+          62,
+          63
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 7
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 14
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 34
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 10
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/inherent-vice/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "little-big",
+        "survey": false,
+        "count": 61,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "none",
+            "count": 7
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 3
+          },
+          {
+            "kind": "civic",
+            "effective": "diagonal",
+            "count": 3
+          },
+          {
+            "kind": "civic",
+            "effective": "horizontal",
+            "count": 2
+          },
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 14
+          },
+          {
+            "kind": "district",
+            "effective": "cross",
+            "count": 1
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 15
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 11
+          },
+          {
+            "kind": "district",
+            "effective": "none",
+            "count": 5
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/little-big/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "mrs-dalloway",
+        "survey": true,
+        "count": 62,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 3
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 41
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 18
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/mrs-dalloway/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "red-rising-mars",
+        "survey": false,
+        "count": 2,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 1
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 1
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mars/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "red-rising-mercury",
+        "survey": false,
+        "count": 6,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 2
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 3
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 1
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/red-rising-mercury/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "sun-eater-emesh",
+        "survey": false,
+        "count": 36,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 15
+          },
+          {
+            "kind": "district",
+            "effective": "cross",
+            "count": 7
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 14
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-emesh/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "sun-eater-worlds",
+        "survey": false,
+        "count": 21,
+        "automaticDespiteNone": [],
+        "patterns": [
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 4
+          },
+          {
+            "kind": "civic",
+            "effective": "diagonal",
+            "count": 2
+          },
+          {
+            "kind": "civic",
+            "effective": "none",
+            "count": 7
+          },
+          {
+            "kind": "district",
+            "effective": "cross",
+            "count": 2
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 3
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 3
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/sun-eater-worlds/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "suttree",
+        "survey": true,
+        "count": 68,
+        "automaticDespiteNone": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 2
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 14
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 43
+          },
+          {
+            "kind": "district",
+            "effective": "horizontal",
+            "count": 9
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/suttree/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "ulysses",
+        "survey": true,
+        "count": 58,
+        "automaticDespiteNone": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 2
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 42
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 14
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      },
+      {
+        "id": "zafon",
+        "survey": true,
+        "count": 80,
+        "automaticDespiteNone": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "patterns": [
+          {
+            "kind": "cemetery",
+            "effective": "cross",
+            "count": 3
+          },
+          {
+            "kind": "civic",
+            "effective": "cross",
+            "count": 43
+          },
+          {
+            "kind": "district",
+            "effective": "diagonal",
+            "count": 34
+          }
+        ],
+        "locator": "land.blocks and geography.survey, before culling, zero-based indices",
+        "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/zafon/land.json",
+        "refs": [
+          19,
+          20
+        ],
+        "evidence": "inferred"
+      }
+    ],
+    "blockTotal": 792,
+    "explicitNoneReplaced": 196
+  },
+  "tests": [
+    {
+      "id": "terrain-0",
+      "inputs": {
+        "east": 0,
+        "south": 0
+      },
+      "expected": {
+        "gain": 0.0
+      },
+      "evidence": "inferred"
+    },
+    {
+      "id": "terrain-1",
+      "inputs": {
+        "east": 1,
+        "south": 1
+      },
+      "expected": {
+        "gain": 0.278491778
+      },
+      "evidence": "inferred"
+    },
+    {
+      "id": "terrain-2",
+      "inputs": {
+        "east": -1,
+        "south": -1
+      },
+      "expected": {
+        "gain": -0.87620876
+      },
+      "evidence": "inferred"
+    },
+    {
+      "id": "terrain-3",
+      "inputs": {
+        "east": 1,
+        "south": 0
+      },
+      "expected": {
+        "gain": 0.146446609
+      },
+      "evidence": "inferred"
+    },
+    {
+      "id": "terrain-4",
+      "inputs": {
+        "east": 0,
+        "south": 1
+      },
+      "expected": {
+        "gain": 0.146446609
+      },
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-0",
+      "inputs": {
+        "raHours": 0,
+        "declinationDeg": -90,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "s": 1,
+        "R": 100
+      },
+      "expected": [
+        0.0,
+        -0.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-1",
+      "inputs": {
+        "raHours": 6,
+        "declinationDeg": 0,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "s": 1,
+        "R": 100
+      },
+      "expected": [
+        100.0,
+        -0.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-2",
+      "inputs": {
+        "raHours": 12,
+        "declinationDeg": 0,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "s": 1,
+        "R": 100
+      },
+      "expected": [
+        0.0,
+        100.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-3",
+      "inputs": {
+        "raHours": 18,
+        "declinationDeg": 0,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "s": 1,
+        "R": 100
+      },
+      "expected": [
+        -100.0,
+        0.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "south-4",
+      "inputs": {
+        "raHours": 0,
+        "declinationDeg": -45,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "s": 1,
+        "R": 100
+      },
+      "expected": [
+        0.0,
+        -41.42135624
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "conic-0",
+      "inputs": {
+        "raHours": 0,
+        "declinationDeg": 30,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "d0Deg": 30,
+        "R": 100
+      },
+      "expected": [
+        -0.0,
+        0.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "conic-1",
+      "inputs": {
+        "raHours": 0,
+        "declinationDeg": 45,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "d0Deg": 30,
+        "R": 100
+      },
+      "expected": [
+        -0.0,
+        -26.17993878
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "conic-2",
+      "inputs": {
+        "raHours": 1,
+        "declinationDeg": 30,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "d0Deg": 30,
+        "R": 100
+      },
+      "expected": [
+        -22.60779966,
+        -1.48179348
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "conic-3",
+      "inputs": {
+        "raHours": 23,
+        "declinationDeg": 30,
+        "alpha0Hours": 0,
+        "centre": [
+          0,
+          0
+        ],
+        "d0Deg": 30,
+        "R": 100
+      },
+      "expected": [
+        22.60779966,
+        -1.48179348
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "rhumb-0",
+      "inputs": {
+        "unwrappedLongitudeDeg": 0,
+        "latitudeDeg": 0,
+        "centralMeridianDeg": 0,
+        "R": 100
+      },
+      "expected": [
+        0.0,
+        -0.0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "rhumb-1",
+      "inputs": {
+        "unwrappedLongitudeDeg": 5,
+        "latitudeDeg": 45,
+        "centralMeridianDeg": 0,
+        "R": 100
+      },
+      "expected": [
+        8.72664626,
+        -88.1373587
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "rhumb-2",
+      "inputs": {
+        "unwrappedLongitudeDeg": 185,
+        "latitudeDeg": -30,
+        "centralMeridianDeg": 0,
+        "R": 100
+      },
+      "expected": [
+        322.88591162,
+        54.93061443
+      ],
+      "evidence": "inferred"
+    }
+  ]
+}

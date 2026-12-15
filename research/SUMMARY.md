@@ -307,3 +307,13 @@ Sixteen live diagrams and twenty earlier proposals cover 30 distinct collections
 * [Wolfe and Crowley · The shape of an address](diagrams-v2/plates-correspondence.md) · [data](diagrams-v2/plates-correspondence.json) — A letter expects an absent reader, an autobiography anticipates disbelief, a visitor interrupts a reading and a gesture substitutes for a sentence. These five plates track what each mode can carry across a distance.
 * [Traces · What survives a broken sequence](diagrams-v2/plates-traces.md) · [data](diagrams-v2/plates-traces.json) — A clock reading, a heading, a credential, an interrupted harvest and an inscription all survive in fragmentary form. Each plate asks which relations the surviving evidence can sustain.
 * [McCarthy and Pynchon · From a trace to a public account](diagrams-v2/plates-public-records.md) · [data](diagrams-v2/plates-public-records.json) — A track in the snow, a family inquiry, a refusal at a doorway, an audience’s request and a camera crew each shape the route by which a private event becomes known. The final table checks analytical coverage against all 53 timelines.
+
+## Wave 12 · Relief, accessibility and print
+
+### Proof relief, category contrast and six print layouts
+
+Check 3,150 pair distances and redundant encodings before moving from the four nominal papers to the rendered surfaces. Six poster plans supply 63 tiles. Simulations and dimensions still require human and physical proofing.
+
+* [Reading a slope, a sounding, a star and a cut](craft/engraving-and-relief.md) · [data](craft/engraving-and-relief.json) — Of 792 blocks, 196 explicitly request no hatch but reach the survey fallback in the SVG logic. Keep architectural texture distinct from slope, source soundings distinct from water tint and generated stars outside the catalogue.
+* [Can the reader follow ten tracks with the colour removed?](craft/accessible-palettes.md) · [data](craft/accessible-palettes.json) — Four solid papers and 84 category swatches meet ordinary AA contrast. The closest genealogy pairs still need redundant marks. Look up every pair under five viewing models and check the installed surface separately.
+* [From a settled view to a measured wall folio](craft/print-editions.md) · [data](craft/print-editions.json) — Fit the 1400 × 960 scene into three measured layouts, preserve the selected state and assemble six tile plans from a single master. A2 needs type larger than twelve scene units to print at twelve points.

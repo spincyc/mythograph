@@ -1,0 +1,2086 @@
+{
+  "title": "From a settled view to a measured wall folio",
+  "targets": [
+    "ulysses-matrix",
+    "middle-earth-genealogy",
+    "dark-timeline",
+    "moby-dick",
+    "piranesi"
+  ],
+  "summary": "Fit the 1400 × 960 scene into three measured layouts, preserve the selected state and assemble six tile plans from a single master. A2 needs type larger than twelve scene units to print at twelve points.",
+  "confidence": "Exact arithmetic for nominated dimensions, measured against the shared scene box. Press clearances, typography and export rules are editorial proposals. No physical print, font licence, profile or permanence certification has been tested.",
+  "sources": [
+    "https://www.iso.org/standard/36631.html",
+    "https://www.adobe.com/uk/creativecloud/design/discover/a2-format.html",
+    "https://www.w3.org/TR/css-values/#absolute-lengths",
+    "https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/print-bleed-and-slug-areas.html",
+    "https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html",
+    "https://helpx.adobe.com/in/acrobat/desktop/print-documents/set-up-and-print-pdfs/large-documents.html",
+    "https://helpx.adobe.com/acrobat/desktop/print-documents/manage-color-and-print-quality/output-intents-pdfs-acrobat-pro.html",
+    "https://www.communications.gov.uk/publication/accessibility-standards/",
+    "https://www.iso.org/standard/88908.html",
+    "https://www.loc.gov/preservation/about/faqs/paper.html",
+    "https://loc.gov/preservation/resources/rfs/format-pref-summary.html",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/base.js#L1-L3",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/diagram-00-scene.js#L20-L23",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses-matrix/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/middle-earth-genealogy/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-timeline/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick/geography.json",
+    "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi/geography.json"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "url": "https://www.iso.org/standard/36631.html",
+      "label": "ISO 216:2007, public abstract, A and B trimmed sizes"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.adobe.com/uk/creativecloud/design/discover/a2-format.html",
+      "label": "Adobe, A2 Paper Size Guide, A-series dimensions table"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.w3.org/TR/css-values/#absolute-lengths",
+      "label": "CSS Values and Units Level 4, §6.2 Absolute Lengths"
+    },
+    {
+      "type": "secondary",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/print-bleed-and-slug-areas.html",
+      "label": "Adobe InDesign, Print bleed and slug areas, bleed specifications"
+    },
+    {
+      "type": "secondary",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html",
+      "label": "Adobe InDesign, Set printer’s marks, marks and offset"
+    },
+    {
+      "type": "secondary",
+      "url": "https://helpx.adobe.com/in/acrobat/desktop/print-documents/set-up-and-print-pdfs/large-documents.html",
+      "label": "Adobe Acrobat, Print large documents, Poster settings"
+    },
+    {
+      "type": "secondary",
+      "url": "https://helpx.adobe.com/acrobat/desktop/print-documents/manage-color-and-print-quality/output-intents-pdfs-acrobat-pro.html",
+      "label": "Adobe Acrobat, About output intents"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.communications.gov.uk/publication/accessibility-standards/",
+      "label": "UK Government Communication Service, Accessibility standards, Clear print"
+    },
+    {
+      "type": "primary",
+      "url": "https://www.iso.org/standard/88908.html",
+      "label": "ISO 9706:2025, public abstract on permanence of unprinted paper"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.loc.gov/preservation/about/faqs/paper.html",
+      "label": "Library of Congress, Preservation FAQ, permanent paper and inkjet print stability"
+    },
+    {
+      "type": "secondary",
+      "url": "https://loc.gov/preservation/resources/rfs/format-pref-summary.html",
+      "label": "Library of Congress, Recommended Formats Statement, digital text and cartographic rows"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/base.js#L1-L3",
+      "label": "AtlasBase world coordinates"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/atlas/render/diagram-00-scene.js#L20-L23",
+      "label": "AtlasScene width and height"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/ulysses-matrix/geography.json",
+      "label": "ulysses-matrix geography"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/middle-earth-genealogy/geography.json",
+      "label": "middle-earth-genealogy geography"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/dark-timeline/geography.json",
+      "label": "dark-timeline geography"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/moby-dick/geography.json",
+      "label": "moby-dick geography"
+    },
+    {
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/piranesi/geography.json",
+      "label": "piranesi geography"
+    }
+  ],
+  "conventions": {
+    "refs": "Zero-based citation indices into this dossier.",
+    "units": "Landscape millimetres after trim. Rectangles are [left, top, width, height] from the top left of trim. The PDF pressBoxes alone use [left, bottom, right, top] from the lower left of media in mm. Multiply each PDF coordinate by 72/25.4 for default PDF points. Ratios and scales use exact numerator and denominator. Other calculated values round to seven decimals.",
+    "typePt": "Pairs give size and leading at final size. The nominal label minimum is 12 pt. The allocated title band includes subtitle. Max legend rows reserve 20 mm for heading and insets and count lines, including wraps.",
+    "status": "The three examples with presets extract actual fields. Capture all resolved settings on export even if inherited. Every layout choice and example caption is an inferred design."
+  },
+  "evidence": [
+    {
+      "evidence": "primary",
+      "refs": [
+        0,
+        2
+      ],
+      "locator": "Abstract and §6.2",
+      "note": "ISO 216 addresses trimmed sizes. Fixed CSS unit relations give 25.4 millimetres and 72 points per inch."
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "locator": "A-series dimensions table, bleed area, marks offset, Poster controls and Clear print",
+      "note": "Guidance supports these dimensions and variables. The house imposition and font sizes are specified below."
+    },
+    {
+      "evidence": "inferred",
+      "refs": [
+        11,
+        12
+      ],
+      "locator": "world[2] and world[3]",
+      "note": "Uniform fit uses the actual 1400 × 960 envelope. For a larger settled scene recalculate from its union bounds including strokes and labels."
+    },
+    {
+      "evidence": "disputed",
+      "refs": [
+        8,
+        9
+      ],
+      "locator": "ISO 9706 scope and inkjet discussion",
+      "note": "Permanent blank stock alone cannot substantiate a lifespan claim for the finished print."
+    }
+  ],
+  "plans": [
+    {
+      "id": "a2",
+      "trim": [
+        594,
+        420
+      ],
+      "ratio": [
+        99,
+        70
+      ],
+      "margin": 16,
+      "gap": 6,
+      "header": [
+        16,
+        16,
+        562,
+        26
+      ],
+      "plot": [
+        16,
+        48,
+        476,
+        326
+      ],
+      "legend": [
+        498,
+        48,
+        80,
+        326
+      ],
+      "colophon": [
+        16,
+        380,
+        562,
+        24
+      ],
+      "view": [
+        16.2916667,
+        48,
+        475.4166667,
+        326
+      ],
+      "mmPerWorldUnit": [
+        163,
+        480
+      ],
+      "pointsPerWorldUnit": 0.9625984,
+      "minWorldFontFor12pt": 12.4662577,
+      "minWorldStrokeFor035mm": 1.0306748,
+      "typePt": {
+        "title": [
+          32,
+          37
+        ],
+        "subtitle": [
+          18,
+          23
+        ],
+        "legendHeading": [
+          18,
+          23
+        ],
+        "label": [
+          12,
+          16
+        ],
+        "legend": [
+          12,
+          16
+        ],
+        "colophon": [
+          12,
+          16
+        ]
+      },
+      "maxLegendRows": 54,
+      "pressBoxes": {
+        "media": [
+          0,
+          0,
+          614,
+          440
+        ],
+        "bleed": [
+          7,
+          7,
+          607,
+          433
+        ],
+        "trim": [
+          10,
+          10,
+          604,
+          430
+        ]
+      },
+      "trimRaster300ppi": [
+        7016,
+        4961
+      ],
+      "tiling": {
+        "A3": {
+          "paper": [
+            420,
+            297
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "count": 4,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            58.5,
+            40.5
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                303,
+                216
+              ],
+              "retain": [
+                0,
+                0,
+                297,
+                210
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                291,
+                0,
+                303,
+                216
+              ],
+              "retain": [
+                297,
+                0,
+                297,
+                210
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                204,
+                303,
+                216
+              ],
+              "retain": [
+                0,
+                210,
+                297,
+                210
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                291,
+                204,
+                303,
+                216
+              ],
+              "retain": [
+                297,
+                210,
+                297,
+                210
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "W": "R02C01"
+              }
+            }
+          ]
+        },
+        "Letter": {
+          "paper": [
+            279.4,
+            215.9
+          ],
+          "grid": [
+            3,
+            3
+          ],
+          "count": 9,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            36.7,
+            33.95
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                206,
+                148
+              ],
+              "retain": [
+                0,
+                0,
+                200,
+                142
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                194,
+                0,
+                206,
+                148
+              ],
+              "retain": [
+                200,
+                0,
+                194,
+                142
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01",
+                "E": "R01C03"
+              }
+            },
+            {
+              "id": "R01C03",
+              "crop": [
+                388,
+                0,
+                206,
+                148
+              ],
+              "retain": [
+                394,
+                0,
+                200,
+                142
+              ],
+              "neighbors": {
+                "S": "R02C03",
+                "W": "R01C02"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                136,
+                206,
+                148
+              ],
+              "retain": [
+                0,
+                142,
+                200,
+                136
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "S": "R03C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                194,
+                136,
+                206,
+                148
+              ],
+              "retain": [
+                200,
+                142,
+                194,
+                136
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "S": "R03C02",
+                "W": "R02C01",
+                "E": "R02C03"
+              }
+            },
+            {
+              "id": "R02C03",
+              "crop": [
+                388,
+                136,
+                206,
+                148
+              ],
+              "retain": [
+                394,
+                142,
+                200,
+                136
+              ],
+              "neighbors": {
+                "N": "R01C03",
+                "S": "R03C03",
+                "W": "R02C02"
+              }
+            },
+            {
+              "id": "R03C01",
+              "crop": [
+                0,
+                272,
+                206,
+                148
+              ],
+              "retain": [
+                0,
+                278,
+                200,
+                142
+              ],
+              "neighbors": {
+                "N": "R02C01",
+                "E": "R03C02"
+              }
+            },
+            {
+              "id": "R03C02",
+              "crop": [
+                194,
+                272,
+                206,
+                148
+              ],
+              "retain": [
+                200,
+                278,
+                194,
+                142
+              ],
+              "neighbors": {
+                "N": "R02C02",
+                "W": "R03C01",
+                "E": "R03C03"
+              }
+            },
+            {
+              "id": "R03C03",
+              "crop": [
+                388,
+                272,
+                206,
+                148
+              ],
+              "retain": [
+                394,
+                278,
+                200,
+                142
+              ],
+              "neighbors": {
+                "N": "R02C03",
+                "W": "R03C02"
+              }
+            }
+          ]
+        }
+      },
+      "evidence": "inferred",
+      "locator": "ISO abstract and Adobe A-series table, CSS §6.2, AtlasBase.world",
+      "refs": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "a1",
+      "trim": [
+        841,
+        594
+      ],
+      "ratio": [
+        841,
+        594
+      ],
+      "margin": 22,
+      "gap": 8,
+      "header": [
+        22,
+        22,
+        797,
+        34
+      ],
+      "plot": [
+        22,
+        64,
+        677,
+        470
+      ],
+      "legend": [
+        707,
+        64,
+        112,
+        470
+      ],
+      "colophon": [
+        22,
+        542,
+        797,
+        30
+      ],
+      "view": [
+        22,
+        66.8857143,
+        677,
+        464.2285714
+      ],
+      "mmPerWorldUnit": [
+        677,
+        1400
+      ],
+      "pointsPerWorldUnit": 1.3707537,
+      "minWorldFontFor12pt": 8.7543082,
+      "minWorldStrokeFor035mm": 0.7237814,
+      "typePt": {
+        "title": [
+          42,
+          47
+        ],
+        "subtitle": [
+          22,
+          27
+        ],
+        "legendHeading": [
+          22,
+          27
+        ],
+        "label": [
+          14,
+          18
+        ],
+        "legend": [
+          14,
+          18
+        ],
+        "colophon": [
+          12,
+          16
+        ]
+      },
+      "maxLegendRows": 70,
+      "pressBoxes": {
+        "media": [
+          0,
+          0,
+          861,
+          614
+        ],
+        "bleed": [
+          7,
+          7,
+          854,
+          607
+        ],
+        "trim": [
+          10,
+          10,
+          851,
+          604
+        ]
+      },
+      "trimRaster300ppi": [
+        9934,
+        7016
+      ],
+      "tiling": {
+        "A3": {
+          "paper": [
+            420,
+            297
+          ],
+          "grid": [
+            3,
+            3
+          ],
+          "count": 9,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            65.8333333,
+            45.5
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                0,
+                0,
+                282.3333333,
+                200
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                276.3333333,
+                0,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                282.3333333,
+                0,
+                276.3333333,
+                200
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01",
+                "E": "R01C03"
+              }
+            },
+            {
+              "id": "R01C03",
+              "crop": [
+                552.6666667,
+                0,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                558.6666667,
+                0,
+                282.3333333,
+                200
+              ],
+              "neighbors": {
+                "S": "R02C03",
+                "W": "R01C02"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                194,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                0,
+                200,
+                282.3333333,
+                194
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "S": "R03C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                276.3333333,
+                194,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                282.3333333,
+                200,
+                276.3333333,
+                194
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "S": "R03C02",
+                "W": "R02C01",
+                "E": "R02C03"
+              }
+            },
+            {
+              "id": "R02C03",
+              "crop": [
+                552.6666667,
+                194,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                558.6666667,
+                200,
+                282.3333333,
+                194
+              ],
+              "neighbors": {
+                "N": "R01C03",
+                "S": "R03C03",
+                "W": "R02C02"
+              }
+            },
+            {
+              "id": "R03C01",
+              "crop": [
+                0,
+                388,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                0,
+                394,
+                282.3333333,
+                200
+              ],
+              "neighbors": {
+                "N": "R02C01",
+                "E": "R03C02"
+              }
+            },
+            {
+              "id": "R03C02",
+              "crop": [
+                276.3333333,
+                388,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                282.3333333,
+                394,
+                276.3333333,
+                200
+              ],
+              "neighbors": {
+                "N": "R02C02",
+                "W": "R03C01",
+                "E": "R03C03"
+              }
+            },
+            {
+              "id": "R03C03",
+              "crop": [
+                552.6666667,
+                388,
+                288.3333333,
+                206
+              ],
+              "retain": [
+                558.6666667,
+                394,
+                282.3333333,
+                200
+              ],
+              "neighbors": {
+                "N": "R02C03",
+                "W": "R03C02"
+              }
+            }
+          ]
+        },
+        "Letter": {
+          "paper": [
+            279.4,
+            215.9
+          ],
+          "grid": [
+            4,
+            4
+          ],
+          "count": 16,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            30.075,
+            29.2
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                0,
+                0,
+                213.25,
+                151.5
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                207.25,
+                0,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                213.25,
+                0,
+                207.25,
+                151.5
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01",
+                "E": "R01C03"
+              }
+            },
+            {
+              "id": "R01C03",
+              "crop": [
+                414.5,
+                0,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                420.5,
+                0,
+                207.25,
+                151.5
+              ],
+              "neighbors": {
+                "S": "R02C03",
+                "W": "R01C02",
+                "E": "R01C04"
+              }
+            },
+            {
+              "id": "R01C04",
+              "crop": [
+                621.75,
+                0,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                627.75,
+                0,
+                213.25,
+                151.5
+              ],
+              "neighbors": {
+                "S": "R02C04",
+                "W": "R01C03"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                145.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                0,
+                151.5,
+                213.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "S": "R03C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                207.25,
+                145.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                213.25,
+                151.5,
+                207.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "S": "R03C02",
+                "W": "R02C01",
+                "E": "R02C03"
+              }
+            },
+            {
+              "id": "R02C03",
+              "crop": [
+                414.5,
+                145.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                420.5,
+                151.5,
+                207.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R01C03",
+                "S": "R03C03",
+                "W": "R02C02",
+                "E": "R02C04"
+              }
+            },
+            {
+              "id": "R02C04",
+              "crop": [
+                621.75,
+                145.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                627.75,
+                151.5,
+                213.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R01C04",
+                "S": "R03C04",
+                "W": "R02C03"
+              }
+            },
+            {
+              "id": "R03C01",
+              "crop": [
+                0,
+                291,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                0,
+                297,
+                213.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R02C01",
+                "S": "R04C01",
+                "E": "R03C02"
+              }
+            },
+            {
+              "id": "R03C02",
+              "crop": [
+                207.25,
+                291,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                213.25,
+                297,
+                207.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R02C02",
+                "S": "R04C02",
+                "W": "R03C01",
+                "E": "R03C03"
+              }
+            },
+            {
+              "id": "R03C03",
+              "crop": [
+                414.5,
+                291,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                420.5,
+                297,
+                207.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R02C03",
+                "S": "R04C03",
+                "W": "R03C02",
+                "E": "R03C04"
+              }
+            },
+            {
+              "id": "R03C04",
+              "crop": [
+                621.75,
+                291,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                627.75,
+                297,
+                213.25,
+                145.5
+              ],
+              "neighbors": {
+                "N": "R02C04",
+                "S": "R04C04",
+                "W": "R03C03"
+              }
+            },
+            {
+              "id": "R04C01",
+              "crop": [
+                0,
+                436.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                0,
+                442.5,
+                213.25,
+                151.5
+              ],
+              "neighbors": {
+                "N": "R03C01",
+                "E": "R04C02"
+              }
+            },
+            {
+              "id": "R04C02",
+              "crop": [
+                207.25,
+                436.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                213.25,
+                442.5,
+                207.25,
+                151.5
+              ],
+              "neighbors": {
+                "N": "R03C02",
+                "W": "R04C01",
+                "E": "R04C03"
+              }
+            },
+            {
+              "id": "R04C03",
+              "crop": [
+                414.5,
+                436.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                420.5,
+                442.5,
+                207.25,
+                151.5
+              ],
+              "neighbors": {
+                "N": "R03C03",
+                "W": "R04C02",
+                "E": "R04C04"
+              }
+            },
+            {
+              "id": "R04C04",
+              "crop": [
+                621.75,
+                436.5,
+                219.25,
+                157.5
+              ],
+              "retain": [
+                627.75,
+                442.5,
+                213.25,
+                151.5
+              ],
+              "neighbors": {
+                "N": "R03C04",
+                "W": "R04C03"
+              }
+            }
+          ]
+        }
+      },
+      "evidence": "inferred",
+      "locator": "ISO abstract and Adobe A-series table, CSS §6.2, AtlasBase.world",
+      "refs": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "24x36",
+      "trim": [
+        914.4,
+        609.6
+      ],
+      "ratio": [
+        3,
+        2
+      ],
+      "margin": 23,
+      "gap": 9,
+      "header": [
+        23,
+        23,
+        868.4,
+        36
+      ],
+      "plot": [
+        23,
+        68,
+        731.4,
+        477.6
+      ],
+      "legend": [
+        763.4,
+        68,
+        128,
+        477.6
+      ],
+      "colophon": [
+        23,
+        554.6,
+        868.4,
+        32
+      ],
+      "view": [
+        40.45,
+        68,
+        696.5,
+        477.6
+      ],
+      "mmPerWorldUnit": [
+        199,
+        400
+      ],
+      "pointsPerWorldUnit": 1.4102362,
+      "minWorldFontFor12pt": 8.5092127,
+      "minWorldStrokeFor035mm": 0.7035176,
+      "typePt": {
+        "title": [
+          46,
+          51
+        ],
+        "subtitle": [
+          24,
+          29
+        ],
+        "legendHeading": [
+          24,
+          29
+        ],
+        "label": [
+          14,
+          18
+        ],
+        "legend": [
+          14,
+          18
+        ],
+        "colophon": [
+          12,
+          16
+        ]
+      },
+      "maxLegendRows": 72,
+      "pressBoxes": {
+        "media": [
+          0,
+          0,
+          934.4,
+          629.6
+        ],
+        "bleed": [
+          7,
+          7,
+          927.4,
+          622.6
+        ],
+        "trim": [
+          10,
+          10,
+          924.4,
+          619.6
+        ]
+      },
+      "trimRaster300ppi": [
+        10800,
+        7200
+      ],
+      "tiling": {
+        "A3": {
+          "paper": [
+            420,
+            297
+          ],
+          "grid": [
+            3,
+            3
+          ],
+          "count": 9,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            53.6,
+            42.9
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                0,
+                0,
+                306.8,
+                205.2
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                300.8,
+                0,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                306.8,
+                0,
+                300.8,
+                205.2
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01",
+                "E": "R01C03"
+              }
+            },
+            {
+              "id": "R01C03",
+              "crop": [
+                601.6,
+                0,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                607.6,
+                0,
+                306.8,
+                205.2
+              ],
+              "neighbors": {
+                "S": "R02C03",
+                "W": "R01C02"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                199.2,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                0,
+                205.2,
+                306.8,
+                199.2
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "S": "R03C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                300.8,
+                199.2,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                306.8,
+                205.2,
+                300.8,
+                199.2
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "S": "R03C02",
+                "W": "R02C01",
+                "E": "R02C03"
+              }
+            },
+            {
+              "id": "R02C03",
+              "crop": [
+                601.6,
+                199.2,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                607.6,
+                205.2,
+                306.8,
+                199.2
+              ],
+              "neighbors": {
+                "N": "R01C03",
+                "S": "R03C03",
+                "W": "R02C02"
+              }
+            },
+            {
+              "id": "R03C01",
+              "crop": [
+                0,
+                398.4,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                0,
+                404.4,
+                306.8,
+                205.2
+              ],
+              "neighbors": {
+                "N": "R02C01",
+                "E": "R03C02"
+              }
+            },
+            {
+              "id": "R03C02",
+              "crop": [
+                300.8,
+                398.4,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                306.8,
+                404.4,
+                300.8,
+                205.2
+              ],
+              "neighbors": {
+                "N": "R02C02",
+                "W": "R03C01",
+                "E": "R03C03"
+              }
+            },
+            {
+              "id": "R03C03",
+              "crop": [
+                601.6,
+                398.4,
+                312.8,
+                211.2
+              ],
+              "retain": [
+                607.6,
+                404.4,
+                306.8,
+                205.2
+              ],
+              "neighbors": {
+                "N": "R02C03",
+                "W": "R03C02"
+              }
+            }
+          ]
+        },
+        "Letter": {
+          "paper": [
+            279.4,
+            215.9
+          ],
+          "grid": [
+            4,
+            4
+          ],
+          "count": 16,
+          "marginAtLeast": 12,
+          "overlap": 12,
+          "placeCropAt": [
+            20.9,
+            27.25
+          ],
+          "tiles": [
+            {
+              "id": "R01C01",
+              "crop": [
+                0,
+                0,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                0,
+                0,
+                231.6,
+                155.4
+              ],
+              "neighbors": {
+                "S": "R02C01",
+                "E": "R01C02"
+              }
+            },
+            {
+              "id": "R01C02",
+              "crop": [
+                225.6,
+                0,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                231.6,
+                0,
+                225.6,
+                155.4
+              ],
+              "neighbors": {
+                "S": "R02C02",
+                "W": "R01C01",
+                "E": "R01C03"
+              }
+            },
+            {
+              "id": "R01C03",
+              "crop": [
+                451.2,
+                0,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                457.2,
+                0,
+                225.6,
+                155.4
+              ],
+              "neighbors": {
+                "S": "R02C03",
+                "W": "R01C02",
+                "E": "R01C04"
+              }
+            },
+            {
+              "id": "R01C04",
+              "crop": [
+                676.8,
+                0,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                682.8,
+                0,
+                231.6,
+                155.4
+              ],
+              "neighbors": {
+                "S": "R02C04",
+                "W": "R01C03"
+              }
+            },
+            {
+              "id": "R02C01",
+              "crop": [
+                0,
+                149.4,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                0,
+                155.4,
+                231.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R01C01",
+                "S": "R03C01",
+                "E": "R02C02"
+              }
+            },
+            {
+              "id": "R02C02",
+              "crop": [
+                225.6,
+                149.4,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                231.6,
+                155.4,
+                225.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R01C02",
+                "S": "R03C02",
+                "W": "R02C01",
+                "E": "R02C03"
+              }
+            },
+            {
+              "id": "R02C03",
+              "crop": [
+                451.2,
+                149.4,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                457.2,
+                155.4,
+                225.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R01C03",
+                "S": "R03C03",
+                "W": "R02C02",
+                "E": "R02C04"
+              }
+            },
+            {
+              "id": "R02C04",
+              "crop": [
+                676.8,
+                149.4,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                682.8,
+                155.4,
+                231.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R01C04",
+                "S": "R03C04",
+                "W": "R02C03"
+              }
+            },
+            {
+              "id": "R03C01",
+              "crop": [
+                0,
+                298.8,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                0,
+                304.8,
+                231.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R02C01",
+                "S": "R04C01",
+                "E": "R03C02"
+              }
+            },
+            {
+              "id": "R03C02",
+              "crop": [
+                225.6,
+                298.8,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                231.6,
+                304.8,
+                225.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R02C02",
+                "S": "R04C02",
+                "W": "R03C01",
+                "E": "R03C03"
+              }
+            },
+            {
+              "id": "R03C03",
+              "crop": [
+                451.2,
+                298.8,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                457.2,
+                304.8,
+                225.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R02C03",
+                "S": "R04C03",
+                "W": "R03C02",
+                "E": "R03C04"
+              }
+            },
+            {
+              "id": "R03C04",
+              "crop": [
+                676.8,
+                298.8,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                682.8,
+                304.8,
+                231.6,
+                149.4
+              ],
+              "neighbors": {
+                "N": "R02C04",
+                "S": "R04C04",
+                "W": "R03C03"
+              }
+            },
+            {
+              "id": "R04C01",
+              "crop": [
+                0,
+                448.2,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                0,
+                454.2,
+                231.6,
+                155.4
+              ],
+              "neighbors": {
+                "N": "R03C01",
+                "E": "R04C02"
+              }
+            },
+            {
+              "id": "R04C02",
+              "crop": [
+                225.6,
+                448.2,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                231.6,
+                454.2,
+                225.6,
+                155.4
+              ],
+              "neighbors": {
+                "N": "R03C02",
+                "W": "R04C01",
+                "E": "R04C03"
+              }
+            },
+            {
+              "id": "R04C03",
+              "crop": [
+                451.2,
+                448.2,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                457.2,
+                454.2,
+                225.6,
+                155.4
+              ],
+              "neighbors": {
+                "N": "R03C03",
+                "W": "R04C02",
+                "E": "R04C04"
+              }
+            },
+            {
+              "id": "R04C04",
+              "crop": [
+                676.8,
+                448.2,
+                237.6,
+                161.4
+              ],
+              "retain": [
+                682.8,
+                454.2,
+                231.6,
+                155.4
+              ],
+              "neighbors": {
+                "N": "R03C04",
+                "W": "R04C03"
+              }
+            }
+          ]
+        }
+      },
+      "evidence": "inferred",
+      "locator": "ISO abstract and Adobe A-series table, CSS §6.2, AtlasBase.world",
+      "refs": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "preset": {
+        "id": "telemachiad-nostos-symmetry",
+        "focusId": "ep01",
+        "filterIds": [
+          "telemachiad",
+          "nostos"
+        ]
+      },
+      "locator": "dynamic.presets[0]",
+      "sheet": "ulysses-matrix",
+      "evidence": "primary",
+      "refs": [
+        13
+      ]
+    },
+    {
+      "preset": {
+        "id": "house-finwe",
+        "mode": "cone",
+        "focusId": "finwe",
+        "direction": "descendants",
+        "depth": 3,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "locator": "dynamic.presets[0]",
+      "sheet": "middle-earth-genealogy",
+      "evidence": "primary",
+      "refs": [
+        14
+      ]
+    },
+    {
+      "preset": {
+        "id": "thirty-three-year-cycles",
+        "projection": "calendar-worlds",
+        "linkFilter": "temporal",
+        "fitAxes": false
+      },
+      "locator": "dynamic.presets[0]",
+      "sheet": "dark-timeline",
+      "evidence": "primary",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "scale": {
+        "label": "2,000 NAUTICAL MILES (AT EQUATOR)",
+        "units": "nmi",
+        "width": 170
+      },
+      "allEstimated": false,
+      "locator": "scale and allEstimated",
+      "sheet": "moby-dick",
+      "evidence": "primary",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "scale": {
+        "label": "THREE TIERS · INFINITE HALLS"
+      },
+      "allEstimated": true,
+      "locator": "scale and allEstimated",
+      "sheet": "piranesi",
+      "evidence": "primary",
+      "refs": [
+        17
+      ]
+    }
+  ],
+  "state": {
+    "required": [
+      "sourceCommit",
+      "sheet",
+      "chart",
+      "edition",
+      "theme",
+      "language",
+      "viewport",
+      "fullBounds",
+      "filterIds",
+      "selectedIds",
+      "assumptionIds",
+      "witnessIds",
+      "showSpoilers",
+      "revision",
+      "fontVersions",
+      "dataDigest",
+      "artifactDigest"
+    ],
+    "byChart": {
+      "timeline": [
+        "projection",
+        "book",
+        "playhead",
+        "fitAxes",
+        "actors",
+        "linkFilter",
+        "segmentIds"
+      ],
+      "genealogy": [
+        "mode",
+        "focusId",
+        "direction",
+        "depth",
+        "edgeLens",
+        "showForms",
+        "era",
+        "overlays"
+      ],
+      "diagram": [
+        "mode",
+        "lens",
+        "scrubber",
+        "preset",
+        "focusId"
+      ],
+      "map": [
+        "projection",
+        "scale",
+        "extent",
+        "layerIds",
+        "allEstimated",
+        "routeIds"
+      ]
+    },
+    "unavailable": "For a control absent from this sheet omit its value and list its key and reason under exclusions. Reject a missing required control that could change a mark.",
+    "freeze": "Stop motion, finish layout, resolve fonts and assets, record state, then derive every plate from that revision. Reject a changed data digest during assembly. Store SHA-256 digests in the companion manifest outside the hashed payload."
+  },
+  "captions": [
+    {
+      "sheet": "ulysses-matrix",
+      "evidence": "inferred",
+      "refs": [
+        13
+      ],
+      "locator": "dynamic.presets[0]",
+      "caption": "Opening and homecoming are selected. Middle episodes are filtered. Horizontal spacing is editorial."
+    },
+    {
+      "sheet": "middle-earth-genealogy",
+      "evidence": "inferred",
+      "refs": [
+        14
+      ],
+      "locator": "dynamic.presets[0]",
+      "caption": "Three descent levels from Finwë. Forms are visible and all relation types are eligible. Omitted branches may continue."
+    },
+    {
+      "sheet": "dark-timeline",
+      "evidence": "inferred",
+      "refs": [
+        15
+      ],
+      "locator": "dynamic.presets[0]",
+      "caption": "Calendar worlds with temporal links. Breaks in the ruler interrupt duration. Read dates inside each segment."
+    },
+    {
+      "sheet": "moby-dick",
+      "evidence": "inferred",
+      "refs": [
+        16
+      ],
+      "locator": "scale and allEstimated",
+      "caption": "The stated nautical scale applies at the equator. For a different latitude consult the projection or suppress distance readout."
+    },
+    {
+      "sheet": "piranesi",
+      "evidence": "inferred",
+      "refs": [
+        17
+      ],
+      "locator": "scale and allEstimated",
+      "caption": "Three displayed tiers sample the halls. Depth and extent are schematic."
+    }
+  ],
+  "production": {
+    "bleedMm": 3,
+    "marksOffsetFromTrimMm": 5,
+    "marksLengthMm": 4,
+    "mediaExtensionMm": 10,
+    "marks": "Separate press file only when required. Extend edge fills through bleed. Preserve the trim-only master for tiling. Ask the printer to supply the final bleed and imageable area.",
+    "minimumMm": {
+      "essentialStroke": 0.35,
+      "reverseStroke": 0.45,
+      "decoration": 0.2,
+      "halo": 0.6,
+      "minimumGap": 0.5,
+      "markerDiameter": 3
+    },
+    "labelPaddingMm": 1.5,
+    "proofBarMm": 100,
+    "proofToleranceMm": 0.5,
+    "rasterPpi": 300,
+    "tiling": "Compute tile count per axis as ceil((trim-overlap)/(paper-2*margin-overlap)). Use positive overlap below half the usable extent. Crop size is (trim+(count-1)*overlap)/count. Origins advance by crop size less overlap. Center each crop at the given paper offset. Cut halfway through each shared strip to obtain the retain rectangle. Adjacent retained rectangles meet at a common edge. Preview all sheets at 100 percent.",
+    "references": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "preflight": [
+    "Assert bleed contains trim and media contains all marks. Skip press furniture in the reader copy.",
+    "Wrap the key by measured font bounds. Move overflow to an indexed continuation with a repeated symbol key. Never squeeze type below the floor.",
+    "Test diacritics, tabular figures and vector arrows in embedded fonts or shapes. Keep real text available for search.",
+    "Avoid slicing symbols and labels at interior seams by moving annotations in the master or repeating them with an identical index key. Do not displace data anchors.",
+    "Retain paper and ink IDs and the printer profile with the production proof. Store the editable source, state, citations, vector master, accessible text companion and checksums separately."
+  ]
+}
