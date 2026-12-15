@@ -1,0 +1,3212 @@
+{
+  "title": "Return of the Obra Dinn · Where a memory begins",
+  "targets": [
+    "obra-dinn"
+  ],
+  "summary": "Index 60 people against 49 memories. The returned ship offers access to events which took place elsewhere. A separate parcel opens five scenes from the middle of the voyage.",
+  "confidence": "Direct for the dispatch, interface and plan. Guide-mediated for the roster and memory assignments. Investigation order is an example.",
+  "scope": "Lucas Pope, Return of the Obra Dinn (2018), English book and assessment. The inspector’s present, printed part, memory entrance and confirmed fate are separate fields. The manifest includes passengers. Spoiler controls must conceal names, outcomes and the parcel.",
+  "sources": [
+    "https://obradinn.com/",
+    "https://obradinn.com/img/shots/Book-03.png",
+    "https://obradinn.com/img/shots/Book-04.png",
+    "https://obradinn.com/img/shots/Book-05.png",
+    "https://obradinn.com/img/shots/Book-07.png",
+    "https://gametoolforge.com/obra-dinn/folio/deck.png",
+    "https://gametoolforge.com/obra-dinn/crew-manifest",
+    "https://gametoolforge.com/obra-dinn/memories",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2961173602",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=1565813913",
+    "https://gemelog.jp/en/games/return-of-the-obra-dinn/walkthrough/",
+    "https://gametoolforge.com/obra-dinn/all-fates"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "label": "3909 · departure notice and dispatch to Falmouth",
+      "url": "https://obradinn.com/"
+    },
+    {
+      "type": "primary",
+      "label": "3909 · book plan, main deck and upper portion of gun deck",
+      "url": "https://obradinn.com/img/shots/Book-03.png"
+    },
+    {
+      "type": "primary",
+      "label": "3909 · sketch headings and passenger group",
+      "url": "https://obradinn.com/img/shots/Book-04.png"
+    },
+    {
+      "type": "primary",
+      "label": "3909 · incomplete identity and fate card",
+      "url": "https://obradinn.com/img/shots/Book-05.png"
+    },
+    {
+      "type": "primary",
+      "label": "3909 · assessment cover, page 1 of 23",
+      "url": "https://obradinn.com/img/shots/Book-07.png"
+    },
+    {
+      "type": "primary",
+      "label": "Book · four-level deck plan, third-party image reproduction",
+      "url": "https://gametoolforge.com/obra-dinn/folio/deck.png"
+    },
+    {
+      "type": "secondary",
+      "label": "GameTool Forge · manifest numbers, occupations and reported origins",
+      "url": "https://gametoolforge.com/obra-dinn/crew-manifest"
+    },
+    {
+      "type": "secondary",
+      "label": "GameTool Forge · memory location register, use chapter and part in prose",
+      "url": "https://gametoolforge.com/obra-dinn/memories"
+    },
+    {
+      "type": "secondary",
+      "label": "Steam Community · Hints/Solutions in Chronological Order, chapters I–X",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2961173602"
+    },
+    {
+      "type": "secondary",
+      "label": "Steam Community · The Guide to the Obra Dinn, player route and dialogue",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1565813913"
+    },
+    {
+      "type": "secondary",
+      "label": "Gemelog · exploration tables 1–11, independent entrances and parcel condition",
+      "url": "https://gemelog.jp/en/games/return-of-the-obra-dinn/walkthrough/"
+    },
+    {
+      "type": "secondary",
+      "label": "GameTool Forge · fate table by manifest number and chapter",
+      "url": "https://gametoolforge.com/obra-dinn/all-fates"
+    }
+  ],
+  "conventions": {
+    "refs": "Zero-based indices in citations. Edition links identify the work. A mediated scene refers directly to the checking source, with a primary locator for collation.",
+    "evidence": "primary = directly inspected item to the stated extent, secondary = guide or synopsis, inferred = analytical reconstruction or design, disputed = alternatives under review. The source type and confidence answer separate questions.",
+    "order": "Order identifies reading units. A proposed path is one traversal. Grouping does not assert equal duration. Place IDs can denote the scene being described rather than a speaker’s current location.",
+    "geometry": "Adjacency and display positions are schematic. No metric projection."
+  },
+  "gazetteer": [
+    {
+      "id": "london",
+      "name": "London",
+      "locator": "Departure notice, late 1802",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "cape",
+      "name": "Cape of Good Hope",
+      "locator": "Departure notice, late 1802",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "falmouth",
+      "name": "Falmouth",
+      "locator": "Dispatch, 14 October 1807",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "ship",
+      "name": "Obra Dinn",
+      "locator": "Departure notice, late 1802",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "main",
+      "name": "Main deck",
+      "levelFromTop": 0,
+      "locator": "Book plan · Main deck",
+      "evidence": "primary",
+      "refs": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "gun",
+      "name": "Gun deck",
+      "levelFromTop": 1,
+      "locator": "Book plan · Gun deck",
+      "evidence": "primary",
+      "refs": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "orlop",
+      "name": "Orlop deck",
+      "levelFromTop": 2,
+      "locator": "Book plan · Orlop deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "hold",
+      "name": "Cargo hold",
+      "levelFromTop": 3,
+      "locator": "Book plan · Cargo hold",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "captain",
+      "name": "Captain’s quarters",
+      "sector": "aft",
+      "locator": "Book plan · main",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "passenger",
+      "name": "Passenger cabins",
+      "sector": "aft",
+      "locator": "Book plan · main",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "first",
+      "name": "First mate",
+      "sector": "aft",
+      "locator": "Book plan · gun",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "mid",
+      "name": "Midshipmen",
+      "sector": "middle",
+      "locator": "Book plan · gun",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "surgery",
+      "name": "Surgery",
+      "sector": "aft",
+      "locator": "Book plan · orlop",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "Port walk",
+      "sector": "side",
+      "locator": "Book plan · orlop",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Carpenter’s shop",
+      "sector": "forward",
+      "locator": "Book plan · orlop",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "laz",
+      "name": "Lazarette",
+      "sector": "aft",
+      "locator": "Book plan · hold",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "Open sea and boats",
+      "locator": "IV.1–6",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "rigging",
+      "name": "Rigging",
+      "locator": "VI.1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "stern",
+      "name": "Raised stern deck",
+      "locator": "IX.2–3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "bow",
+      "name": "Bow",
+      "locator": "VII.2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "mess",
+      "name": "Officers’ mess",
+      "locator": "IX.1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    }
+  ],
+  "topology": [
+    {
+      "id": "t1",
+      "from": "london",
+      "to": "cape",
+      "kind": "intended-rendezvous-missed",
+      "locator": "Departure notice, six months later",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "t2",
+      "from": "ship",
+      "to": "falmouth",
+      "kind": "drifted-into-port",
+      "locator": "Dispatch, 14 October 1807",
+      "evidence": "primary",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "t3",
+      "from": "main",
+      "to": "ship",
+      "kind": "within",
+      "locator": "Book plan · Main deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t4",
+      "from": "gun",
+      "to": "ship",
+      "kind": "within",
+      "locator": "Book plan · Gun deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t5",
+      "from": "main",
+      "to": "gun",
+      "kind": "above",
+      "locator": "Book plan · Gun deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t6",
+      "from": "orlop",
+      "to": "ship",
+      "kind": "within",
+      "locator": "Book plan · Orlop deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t7",
+      "from": "gun",
+      "to": "orlop",
+      "kind": "above",
+      "locator": "Book plan · Orlop deck",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t8",
+      "from": "hold",
+      "to": "ship",
+      "kind": "within",
+      "locator": "Book plan · Cargo hold",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t9",
+      "from": "orlop",
+      "to": "hold",
+      "kind": "above",
+      "locator": "Book plan · Cargo hold",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t10",
+      "from": "captain",
+      "to": "main",
+      "kind": "within",
+      "locator": "Book plan · Captain’s quarters",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t11",
+      "from": "passenger",
+      "to": "main",
+      "kind": "within",
+      "locator": "Book plan · Passenger cabins",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t12",
+      "from": "first",
+      "to": "gun",
+      "kind": "within",
+      "locator": "Book plan · First mate",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t13",
+      "from": "mid",
+      "to": "gun",
+      "kind": "within",
+      "locator": "Book plan · Midshipmen",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t14",
+      "from": "surgery",
+      "to": "orlop",
+      "kind": "within",
+      "locator": "Book plan · Surgery",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t15",
+      "from": "walk",
+      "to": "orlop",
+      "kind": "within",
+      "locator": "Book plan · Port walk",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t16",
+      "from": "shop",
+      "to": "orlop",
+      "kind": "within",
+      "locator": "Book plan · Carpenter’s shop",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t17",
+      "from": "laz",
+      "to": "hold",
+      "kind": "within",
+      "locator": "Book plan · Lazarette",
+      "evidence": "primary",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "t18",
+      "from": "rigging",
+      "to": "main",
+      "kind": "above",
+      "locator": "VI.1–2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "t19",
+      "from": "stern",
+      "to": "main",
+      "kind": "above",
+      "locator": "IX.2–3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "t20",
+      "from": "mess",
+      "to": "gun",
+      "kind": "within",
+      "locator": "IX.1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        10
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "id": "p01",
+      "name": "Robert Witterel",
+      "role": "Captain",
+      "number": 1,
+      "originLabel": "England",
+      "chapter": "X",
+      "locator": "Book · manifest 1 / X. The End",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "William Hoscut",
+      "role": "First Mate",
+      "number": 2,
+      "originLabel": "Scotland",
+      "chapter": "X",
+      "locator": "Book · manifest 2 / X. The End",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "Edward Nichols",
+      "role": "Second Mate",
+      "number": 3,
+      "originLabel": "England",
+      "chapter": "IV",
+      "locator": "Book · manifest 3 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "Martin Perrott",
+      "role": "Third Mate",
+      "number": 4,
+      "originLabel": "England",
+      "chapter": "VIII",
+      "locator": "Book · manifest 4 / VIII. Bargain",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "John Davies",
+      "role": "Fourth Mate",
+      "number": 5,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 5 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "Alfred Klestil",
+      "role": "Bosun",
+      "number": 6,
+      "originLabel": "Austria",
+      "chapter": "IX",
+      "locator": "Book · manifest 6 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "Charles Miner",
+      "role": "Bosun's Mate",
+      "number": 7,
+      "originLabel": "France",
+      "chapter": "VII",
+      "locator": "Book · manifest 7 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "Henry Evans",
+      "role": "Surgeon",
+      "number": 8,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 8 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "James Wallace",
+      "role": "Surgeon's Mate",
+      "number": 9,
+      "originLabel": "England",
+      "chapter": "VI",
+      "locator": "Book · manifest 9 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "Winston Smith",
+      "role": "Carpenter",
+      "number": 10,
+      "originLabel": "America",
+      "chapter": "VI",
+      "locator": "Book · manifest 10 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "Marcus Gibbs",
+      "role": "Carpenter Mate",
+      "number": 11,
+      "originLabel": "America",
+      "chapter": "VI",
+      "locator": "Book · manifest 11 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "Thomas Sefton",
+      "role": "Cook",
+      "number": 12,
+      "originLabel": "England",
+      "chapter": "V",
+      "locator": "Book · manifest 12 / V. Unholy Captives",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "Emil O’Farrell",
+      "role": "Butcher",
+      "number": 13,
+      "originLabel": "Ireland",
+      "chapter": "VI",
+      "locator": "Book · manifest 13 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "Christian Wolff",
+      "role": "Gunner",
+      "number": 14,
+      "originLabel": "Austria",
+      "chapter": "VII",
+      "locator": "Book · manifest 14 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "Olus Wiater",
+      "role": "Gunner's Mate",
+      "number": 15,
+      "originLabel": "Poland",
+      "chapter": "IX",
+      "locator": "Book · manifest 15 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "Duncan McKay",
+      "role": "Purser",
+      "number": 16,
+      "originLabel": "Scotland",
+      "chapter": "VII",
+      "locator": "Book · manifest 16 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "Finley Dalton",
+      "role": "Helmsman",
+      "number": 17,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 17 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "Edward Spratt",
+      "role": "Artist",
+      "number": 18,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 18 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "Abigail Hoscut Witterel",
+      "role": "Passenger",
+      "number": 19,
+      "originLabel": "Scotland",
+      "chapter": "VII",
+      "locator": "Book · manifest 19 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p20",
+      "name": "Nunzio Pasqua",
+      "role": "Passenger",
+      "number": 20,
+      "originLabel": "Italy",
+      "chapter": "III",
+      "locator": "Book · manifest 20 / III. Murder",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p21",
+      "name": "Emily Jackson",
+      "role": "Passenger",
+      "number": 21,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 21 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p22",
+      "name": "Miss Jane Bird",
+      "role": "Passenger",
+      "number": 22,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 22 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p23",
+      "name": "Bun-Lan Lim",
+      "role": "Passenger",
+      "number": 23,
+      "originLabel": "Formosa",
+      "chapter": "IV",
+      "locator": "Book · manifest 23 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p24",
+      "name": "It-Beng Sia",
+      "role": "Passenger",
+      "number": 24,
+      "originLabel": "Formosa",
+      "chapter": "IV",
+      "locator": "Book · manifest 24 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p25",
+      "name": "Chioh Tan",
+      "role": "Passenger",
+      "number": 25,
+      "originLabel": "Formosa",
+      "chapter": "V",
+      "locator": "Book · manifest 25 / V. Unholy Captives",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p26",
+      "name": "Hok-Seng Lau",
+      "role": "Passenger",
+      "number": 26,
+      "originLabel": "Formosa",
+      "chapter": "III",
+      "locator": "Book · manifest 26 / III. Murder",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p27",
+      "name": "Zungi Sathi",
+      "role": "Ship's Steward",
+      "number": 27,
+      "originLabel": "India",
+      "chapter": "VI",
+      "locator": "Book · manifest 27 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p28",
+      "name": "Fillip Dahl",
+      "role": "Captain's Steward",
+      "number": 28,
+      "originLabel": "Sweden",
+      "chapter": "VIII",
+      "locator": "Book · manifest 28 / VIII. Bargain",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p29",
+      "name": "Paul Moss",
+      "role": "1st Mate's Steward",
+      "number": 29,
+      "originLabel": "Wales",
+      "chapter": "IX",
+      "locator": "Book · manifest 29 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p30",
+      "name": "Samuel Galligan",
+      "role": "2nd Mate's Steward",
+      "number": 30,
+      "originLabel": "Ireland",
+      "chapter": "IV",
+      "locator": "Book · manifest 30 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p31",
+      "name": "Roderick Andersen",
+      "role": "3rd Mate's Steward",
+      "number": 31,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 31 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p32",
+      "name": "Davey James",
+      "role": "4th Mate's Steward",
+      "number": 32,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 32 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p33",
+      "name": "Peter Milroy",
+      "role": "Midshipman",
+      "number": 33,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 33 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p34",
+      "name": "Thomas Lanke",
+      "role": "Midshipman",
+      "number": 34,
+      "originLabel": "England",
+      "chapter": "IX",
+      "locator": "Book · manifest 34 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p35",
+      "name": "Charles Hershtik",
+      "role": "Midshipman",
+      "number": 35,
+      "originLabel": "England",
+      "chapter": "VI",
+      "locator": "Book · manifest 35 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p36",
+      "name": "Omid Gul",
+      "role": "Topman",
+      "number": 36,
+      "originLabel": "Persia",
+      "chapter": "VII",
+      "locator": "Book · manifest 36 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p37",
+      "name": "Timothy Butement",
+      "role": "Topman",
+      "number": 37,
+      "originLabel": "Scotland",
+      "chapter": "III",
+      "locator": "Book · manifest 37 / III. Murder",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p38",
+      "name": "Huang Li",
+      "role": "Topman",
+      "number": 38,
+      "originLabel": "China",
+      "chapter": "VI",
+      "locator": "Book · manifest 38 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p39",
+      "name": "Jie Zhang",
+      "role": "Topman",
+      "number": 39,
+      "originLabel": "China",
+      "chapter": "VI",
+      "locator": "Book · manifest 39 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p40",
+      "name": "Li Hong",
+      "role": "Topman",
+      "number": 40,
+      "originLabel": "China",
+      "chapter": "IV",
+      "locator": "Book · manifest 40 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p41",
+      "name": "Wei Lee",
+      "role": "Topman",
+      "number": 41,
+      "originLabel": "China",
+      "chapter": "VII",
+      "locator": "Book · manifest 41 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p42",
+      "name": "Nicholas Botterill",
+      "role": "Topman",
+      "number": 42,
+      "originLabel": "England",
+      "chapter": "VI",
+      "locator": "Book · manifest 42 / VI. Soldiers of the Sea",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p43",
+      "name": "Maba",
+      "role": "Topman",
+      "number": 43,
+      "originLabel": "New Guinea",
+      "chapter": "VII",
+      "locator": "Book · manifest 43 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p44",
+      "name": "Lewis Walker",
+      "role": "Topman",
+      "number": 44,
+      "originLabel": "England",
+      "chapter": "X",
+      "locator": "Book · manifest 44 / X. The End",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p45",
+      "name": "Leonid Volkov",
+      "role": "Topman",
+      "number": 45,
+      "originLabel": "Russia",
+      "chapter": "IX",
+      "locator": "Book · manifest 45 / IX. Escape",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p46",
+      "name": "Alarcus Nikishin",
+      "role": "Seaman",
+      "number": 46,
+      "originLabel": "Russia",
+      "chapter": "IV",
+      "locator": "Book · manifest 46 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p47",
+      "name": "Aleksei Toporov",
+      "role": "Seaman",
+      "number": 47,
+      "originLabel": "Russia",
+      "chapter": "IV",
+      "locator": "Book · manifest 47 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p48",
+      "name": "Nathan Peters",
+      "role": "Seaman",
+      "number": 48,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 48 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p49",
+      "name": "Lars Linde",
+      "role": "Seaman",
+      "number": 49,
+      "originLabel": "Denmark",
+      "chapter": "VII",
+      "locator": "Book · manifest 49 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p50",
+      "name": "John Naples",
+      "role": "Seaman",
+      "number": 50,
+      "originLabel": "Wales",
+      "chapter": "V",
+      "locator": "Book · manifest 50 / V. Unholy Captives",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p51",
+      "name": "Renfred Rajub",
+      "role": "Seaman",
+      "number": 51,
+      "originLabel": "India",
+      "chapter": "II",
+      "locator": "Book · manifest 51 / II. A Bitter Cold",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p52",
+      "name": "Abraham Akbar",
+      "role": "Seaman",
+      "number": 52,
+      "originLabel": "India",
+      "chapter": "VII",
+      "locator": "Book · manifest 52 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p53",
+      "name": "William Wasim",
+      "role": "Seaman",
+      "number": 53,
+      "originLabel": "India",
+      "chapter": "V",
+      "locator": "Book · manifest 53 / V. Unholy Captives",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p54",
+      "name": "Soloman Syed",
+      "role": "Seaman",
+      "number": 54,
+      "originLabel": "India",
+      "chapter": "II",
+      "locator": "Book · manifest 54 / II. A Bitter Cold",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p55",
+      "name": "Hamadou Diom",
+      "role": "Seaman",
+      "number": 55,
+      "originLabel": "Siera Leona",
+      "chapter": "V",
+      "locator": "Book · manifest 55 / V. Unholy Captives",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p56",
+      "name": "Henry Brennan",
+      "role": "Seaman",
+      "number": 56,
+      "originLabel": "England",
+      "chapter": "X",
+      "locator": "Book · manifest 56 / X. The End",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p57",
+      "name": "Alexander Booth",
+      "role": "Seaman",
+      "number": 57,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 57 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p58",
+      "name": "Patrick O’Hagan",
+      "role": "Seaman",
+      "number": 58,
+      "originLabel": "Ireland",
+      "chapter": "IV",
+      "locator": "Book · manifest 58 / IV. The Calling",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p59",
+      "name": "George Shirley",
+      "role": "Seaman",
+      "number": 59,
+      "originLabel": "England",
+      "chapter": "VII",
+      "locator": "Book · manifest 59 / VII. The Doom",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    },
+    {
+      "id": "p60",
+      "name": "Samuel Peters",
+      "role": "Seaman",
+      "number": 60,
+      "originLabel": "England",
+      "chapter": "I",
+      "locator": "Book · manifest 60 / I. Loose Cargo",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        11
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "p19",
+      "to": "p01",
+      "kind": "spouse",
+      "locator": "X.4",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "p19",
+      "to": "p02",
+      "kind": "sibling",
+      "locator": "X.1 and X.4",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "p48",
+      "to": "p60",
+      "kind": "sibling",
+      "locator": "I.1 and VII.1",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "p29",
+      "to": "p02",
+      "kind": "steward-to",
+      "locator": "Manifest 29, 2",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "p30",
+      "to": "p03",
+      "kind": "steward-to",
+      "locator": "Manifest 30, 3",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "p31",
+      "to": "p04",
+      "kind": "steward-to",
+      "locator": "Manifest 31, 4",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "p32",
+      "to": "p05",
+      "kind": "steward-to",
+      "locator": "Manifest 32, 5",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "p28",
+      "to": "p01",
+      "kind": "steward-to",
+      "locator": "Manifest 28, 1",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e9",
+      "from": "p11",
+      "to": "p10",
+      "kind": "assistant-to",
+      "locator": "Manifest 11, 10",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e10",
+      "from": "p09",
+      "to": "p08",
+      "kind": "assistant-to",
+      "locator": "Manifest 9, 8",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e11",
+      "from": "p07",
+      "to": "p06",
+      "kind": "assistant-to",
+      "locator": "Manifest 7, 6",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e12",
+      "from": "p15",
+      "to": "p14",
+      "kind": "assistant-to",
+      "locator": "Manifest 15, 14",
+      "evidence": "secondary",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "e13",
+      "from": "p08",
+      "to": "p21",
+      "kind": "escape-party",
+      "locator": "IX.2–3 and disappearances",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "e14",
+      "from": "p08",
+      "to": "p22",
+      "kind": "escape-party",
+      "locator": "IX.2–3 and disappearances",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "e15",
+      "from": "p08",
+      "to": "p32",
+      "kind": "escape-party",
+      "locator": "IX.2–3 and disappearances",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    }
+  ],
+  "readingIndex": [
+    {
+      "id": "I",
+      "name": "Loose Cargo",
+      "order": 1,
+      "units": [
+        "I.1",
+        "I.2"
+      ],
+      "locator": "Loose Cargo · parts 1–2",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "II",
+      "name": "A Bitter Cold",
+      "order": 2,
+      "units": [
+        "II.1",
+        "II.2",
+        "II.3"
+      ],
+      "locator": "A Bitter Cold · parts 1–3",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "III",
+      "name": "Murder",
+      "order": 3,
+      "units": [
+        "III.1",
+        "III.2",
+        "III.3"
+      ],
+      "locator": "Murder · parts 1–3",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV",
+      "name": "The Calling",
+      "order": 4,
+      "units": [
+        "IV.1",
+        "IV.2",
+        "IV.3",
+        "IV.4",
+        "IV.5",
+        "IV.6"
+      ],
+      "locator": "The Calling · parts 1–6",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "V",
+      "name": "Unholy Captives",
+      "order": 5,
+      "units": [
+        "V.1",
+        "V.2",
+        "V.3",
+        "V.4"
+      ],
+      "locator": "Unholy Captives · parts 1–4",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI",
+      "name": "Soldiers of the Sea",
+      "order": 6,
+      "units": [
+        "VI.1",
+        "VI.2",
+        "VI.3",
+        "VI.4",
+        "VI.5",
+        "VI.6",
+        "VI.7",
+        "VI.8"
+      ],
+      "locator": "Soldiers of the Sea · parts 1–8",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII",
+      "name": "The Doom",
+      "order": 7,
+      "units": [
+        "VII.1",
+        "VII.2",
+        "VII.3",
+        "VII.4",
+        "VII.5",
+        "VII.6",
+        "VII.7",
+        "VII.8"
+      ],
+      "locator": "The Doom · parts 1–8",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII",
+      "name": "Bargain",
+      "order": 8,
+      "units": [
+        "VIII.1",
+        "VIII.2",
+        "VIII.3",
+        "VIII.4",
+        "VIII.5"
+      ],
+      "locator": "Bargain · parts 1–5",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX",
+      "name": "Escape",
+      "order": 9,
+      "units": [
+        "IX.1",
+        "IX.2",
+        "IX.3",
+        "IX.4",
+        "IX.5",
+        "IX.6"
+      ],
+      "locator": "Escape · parts 1–6",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "X",
+      "name": "The End",
+      "order": 10,
+      "units": [
+        "X.1",
+        "X.2",
+        "X.3",
+        "X.4"
+      ],
+      "locator": "The End · parts 1–4",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        9
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "I.1",
+      "label": "Samuel Peters",
+      "place": "hold",
+      "people": [
+        "p60"
+      ],
+      "order": 33,
+      "storyRank": 1,
+      "chapter": "I",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Loose Cargo · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "I.2",
+      "label": "Stowaway",
+      "place": "hold",
+      "people": [],
+      "order": 32,
+      "storyRank": 2,
+      "chapter": "I",
+      "part": 2,
+      "record": "outside-manifest",
+      "locator": "Loose Cargo · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "II.1",
+      "label": "Soloman Syed",
+      "place": "gun",
+      "people": [
+        "p54"
+      ],
+      "order": 19,
+      "storyRank": 3,
+      "chapter": "II",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "A Bitter Cold · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "II.2",
+      "label": "Renfred Rajub",
+      "place": "surgery",
+      "people": [
+        "p51"
+      ],
+      "order": 18,
+      "storyRank": 4,
+      "chapter": "II",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "A Bitter Cold · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "II.3",
+      "label": "Cow",
+      "place": "orlop",
+      "people": [],
+      "order": 17,
+      "storyRank": 5,
+      "chapter": "II",
+      "part": 3,
+      "record": "outside-manifest",
+      "locator": "A Bitter Cold · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "III.1",
+      "label": "Nunzio Pasqua",
+      "place": "hold",
+      "people": [
+        "p20"
+      ],
+      "order": 22,
+      "storyRank": 6,
+      "chapter": "III",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Murder · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "III.2",
+      "label": "Hok-Seng Lau",
+      "place": "main",
+      "people": [
+        "p26"
+      ],
+      "order": 21,
+      "storyRank": 7,
+      "chapter": "III",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "Murder · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "III.3",
+      "label": "Timothy Butement",
+      "place": "main",
+      "people": [
+        "p37"
+      ],
+      "order": 20,
+      "storyRank": 8,
+      "chapter": "III",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "Murder · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.1",
+      "label": "Li Hong",
+      "place": "sea",
+      "people": [
+        "p40"
+      ],
+      "order": 44,
+      "storyRank": 9,
+      "chapter": "IV",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "The Calling · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.2",
+      "label": "Patrick O’Hagan",
+      "place": "sea",
+      "people": [
+        "p58"
+      ],
+      "order": 43,
+      "storyRank": 10,
+      "chapter": "IV",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "The Calling · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.3",
+      "label": "Samuel Galligan",
+      "place": "sea",
+      "people": [
+        "p30"
+      ],
+      "order": 42,
+      "storyRank": 11,
+      "chapter": "IV",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "The Calling · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.4",
+      "label": "Bun-Lan Lim",
+      "place": "sea",
+      "people": [
+        "p23"
+      ],
+      "order": 41,
+      "storyRank": 12,
+      "chapter": "IV",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "The Calling · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.5",
+      "label": "It-Beng Sia",
+      "place": "sea",
+      "people": [
+        "p24"
+      ],
+      "order": 40,
+      "storyRank": 13,
+      "chapter": "IV",
+      "part": 5,
+      "record": "manifest-death",
+      "locator": "The Calling · part 5",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IV.6",
+      "label": "Edward Nichols",
+      "place": "sea",
+      "people": [
+        "p03"
+      ],
+      "order": 39,
+      "storyRank": 14,
+      "chapter": "IV",
+      "part": 6,
+      "record": "manifest-death",
+      "locator": "The Calling · part 6",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "V.1",
+      "label": "Chioh Tan / Hamadou Diom",
+      "place": "main",
+      "people": [
+        "p25",
+        "p55"
+      ],
+      "order": 38,
+      "storyRank": 15,
+      "chapter": "V",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Unholy Captives · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "V.2",
+      "label": "Thomas Sefton",
+      "place": "gun",
+      "people": [
+        "p12"
+      ],
+      "order": 37,
+      "storyRank": 16,
+      "chapter": "V",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "Unholy Captives · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "V.3",
+      "label": "William Wasim",
+      "place": "orlop",
+      "people": [
+        "p53"
+      ],
+      "order": 36,
+      "storyRank": 17,
+      "chapter": "V",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "Unholy Captives · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "V.4",
+      "label": "John Naples",
+      "place": "hold",
+      "people": [
+        "p50"
+      ],
+      "order": 35,
+      "storyRank": 18,
+      "chapter": "V",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "Unholy Captives · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.1",
+      "label": "Huang Li",
+      "place": "rigging",
+      "people": [
+        "p38"
+      ],
+      "order": 31,
+      "storyRank": 19,
+      "chapter": "VI",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.2",
+      "label": "Nicholas Botterill",
+      "place": "main",
+      "people": [
+        "p42"
+      ],
+      "order": 30,
+      "storyRank": 20,
+      "chapter": "VI",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.3",
+      "label": "Marcus Gibbs",
+      "place": "gun",
+      "people": [
+        "p11"
+      ],
+      "order": 29,
+      "storyRank": 21,
+      "chapter": "VI",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.4",
+      "label": "James Wallace / Jie Zhang",
+      "place": "orlop",
+      "people": [
+        "p09",
+        "p39"
+      ],
+      "order": 28,
+      "storyRank": 22,
+      "chapter": "VI",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.5",
+      "label": "Charles Hershtik",
+      "place": "orlop",
+      "people": [
+        "p35"
+      ],
+      "order": 27,
+      "storyRank": 23,
+      "chapter": "VI",
+      "part": 5,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 5",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.6",
+      "label": "Emil O’Farrell",
+      "place": "orlop",
+      "people": [
+        "p13"
+      ],
+      "order": 26,
+      "storyRank": 24,
+      "chapter": "VI",
+      "part": 6,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 6",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.7",
+      "label": "Zungi Sathi",
+      "place": "walk",
+      "people": [
+        "p27"
+      ],
+      "order": 25,
+      "storyRank": 25,
+      "chapter": "VI",
+      "part": 7,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 7",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VI.8",
+      "label": "Winston Smith",
+      "place": "hold",
+      "people": [
+        "p10"
+      ],
+      "order": 34,
+      "storyRank": 26,
+      "chapter": "VI",
+      "part": 8,
+      "record": "manifest-death",
+      "locator": "Soldiers of the Sea · part 8",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.1",
+      "label": "Lars Linde",
+      "place": "main",
+      "people": [
+        "p49"
+      ],
+      "order": 24,
+      "storyRank": 27,
+      "chapter": "VII",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "The Doom · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.2",
+      "label": "Edward Spratt",
+      "place": "bow",
+      "people": [
+        "p18"
+      ],
+      "order": 23,
+      "storyRank": 28,
+      "chapter": "VII",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "The Doom · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.3",
+      "label": "Abraham Akbar",
+      "place": "gun",
+      "people": [
+        "p52"
+      ],
+      "order": 10,
+      "storyRank": 29,
+      "chapter": "VII",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "The Doom · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.4",
+      "label": "Christian Wolff / George Shirley",
+      "place": "gun",
+      "people": [
+        "p14",
+        "p59"
+      ],
+      "order": 9,
+      "storyRank": 30,
+      "chapter": "VII",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "The Doom · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.5",
+      "label": "Roderick Andersen",
+      "place": "gun",
+      "people": [
+        "p31"
+      ],
+      "order": 8,
+      "storyRank": 31,
+      "chapter": "VII",
+      "part": 5,
+      "record": "manifest-death",
+      "locator": "The Doom · part 5",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.6",
+      "label": "Peter Milroy",
+      "place": "main",
+      "people": [
+        "p33"
+      ],
+      "order": 7,
+      "storyRank": 32,
+      "chapter": "VII",
+      "part": 6,
+      "record": "manifest-death",
+      "locator": "The Doom · part 6",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.7",
+      "label": "Maba",
+      "place": "main",
+      "people": [
+        "p43"
+      ],
+      "order": 6,
+      "storyRank": 33,
+      "chapter": "VII",
+      "part": 7,
+      "record": "manifest-death",
+      "locator": "The Doom · part 7",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VII.8",
+      "label": "Abigail Hoscut Witterel",
+      "place": "main",
+      "people": [
+        "p19"
+      ],
+      "order": 5,
+      "storyRank": 34,
+      "chapter": "VII",
+      "part": 8,
+      "record": "manifest-death",
+      "locator": "The Doom · part 8",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII.1",
+      "label": "Fillip Dahl",
+      "place": "laz",
+      "people": [
+        "p28"
+      ],
+      "order": 49,
+      "storyRank": 35,
+      "chapter": "VIII",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Bargain · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII.2",
+      "label": "Captive A",
+      "place": "laz",
+      "people": [],
+      "order": 48,
+      "storyRank": 36,
+      "chapter": "VIII",
+      "part": 2,
+      "record": "outside-manifest",
+      "locator": "Bargain · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII.3",
+      "label": "Captive B",
+      "place": "laz",
+      "people": [],
+      "order": 47,
+      "storyRank": 37,
+      "chapter": "VIII",
+      "part": 3,
+      "record": "outside-manifest",
+      "locator": "Bargain · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII.4",
+      "label": "Martin Perrott",
+      "place": "laz",
+      "people": [
+        "p04"
+      ],
+      "order": 46,
+      "storyRank": 38,
+      "chapter": "VIII",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "Bargain · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "VIII.5",
+      "label": "Monkey",
+      "place": "laz",
+      "people": [],
+      "order": 45,
+      "storyRank": 39,
+      "chapter": "VIII",
+      "part": 5,
+      "record": "outside-manifest",
+      "locator": "Bargain · part 5",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.1",
+      "label": "Alfred Klestil",
+      "place": "mess",
+      "people": [
+        "p06"
+      ],
+      "order": 16,
+      "storyRank": 40,
+      "chapter": "IX",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "Escape · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.2",
+      "label": "Paul Moss",
+      "place": "stern",
+      "people": [
+        "p29"
+      ],
+      "order": 15,
+      "storyRank": 41,
+      "chapter": "IX",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "Escape · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.3",
+      "label": "Leonid Volkov",
+      "place": "stern",
+      "people": [
+        "p45"
+      ],
+      "order": 14,
+      "storyRank": 42,
+      "chapter": "IX",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "Escape · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.4",
+      "label": "Olus Wiater",
+      "place": "gun",
+      "people": [
+        "p15"
+      ],
+      "order": 13,
+      "storyRank": 43,
+      "chapter": "IX",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "Escape · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.5",
+      "label": "John Davies",
+      "place": "gun",
+      "people": [
+        "p05"
+      ],
+      "order": 12,
+      "storyRank": 44,
+      "chapter": "IX",
+      "part": 5,
+      "record": "manifest-death",
+      "locator": "Escape · part 5",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "IX.6",
+      "label": "Thomas Lanke",
+      "place": "mid",
+      "people": [
+        "p34"
+      ],
+      "order": 11,
+      "storyRank": 45,
+      "chapter": "IX",
+      "part": 6,
+      "record": "manifest-death",
+      "locator": "Escape · part 6",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "X.1",
+      "label": "William Hoscut",
+      "place": "main",
+      "people": [
+        "p02"
+      ],
+      "order": 1,
+      "storyRank": 46,
+      "chapter": "X",
+      "part": 1,
+      "record": "manifest-death",
+      "locator": "The End · part 1",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "X.2",
+      "label": "Henry Brennan",
+      "place": "captain",
+      "people": [
+        "p56"
+      ],
+      "order": 2,
+      "storyRank": 47,
+      "chapter": "X",
+      "part": 2,
+      "record": "manifest-death",
+      "locator": "The End · part 2",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "X.3",
+      "label": "Lewis Walker",
+      "place": "captain",
+      "people": [
+        "p44"
+      ],
+      "order": 3,
+      "storyRank": 48,
+      "chapter": "X",
+      "part": 3,
+      "record": "manifest-death",
+      "locator": "The End · part 3",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "X.4",
+      "label": "Robert Witterel",
+      "place": "captain",
+      "people": [
+        "p01"
+      ],
+      "order": 4,
+      "storyRank": 49,
+      "chapter": "X",
+      "part": 4,
+      "record": "manifest-death",
+      "locator": "The End · part 4",
+      "evidence": "secondary",
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "section",
+      "grammar": "elevation",
+      "question": "Which deck gives access to which past?",
+      "geometry": "Stack main, gun, orlop and hold at y = 0, 1, 2, 3. Columns run aft to forward. Unlocated cells stay in a margin. Keep sea and office outside the hull.",
+      "interaction": "Selecting an entrance highlights each remembered place with an ordinal tag. Distinguish connecting lines for vertical position, containment and access.",
+      "checks": [
+        "III.1 opens through a chain starting at a window far above its event.",
+        "VIII retains the lazarette even when the entrance is the parcel."
+      ],
+      "inputs": [
+        "topology",
+        "entrances",
+        "events"
+      ],
+      "refs": [
+        1,
+        5,
+        7,
+        10
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "route",
+      "grammar": "itinerary-marey",
+      "question": "How far back did the watch take the investigator?",
+      "geometry": "Place first visits along x and printed part rank down y, with one unit per memory. Break the line at every change of entrance.",
+      "interaction": "Toggle chapter labels and first-visit indices. Leave every part selectable. Draw a barrier before the parcel sequence.",
+      "checks": [
+        "V.1 continues into IV.6.",
+        "The last five visits occupy story ranks 39 through 35 in descending order."
+      ],
+      "inputs": [
+        "events",
+        "conditions",
+        "entrances"
+      ],
+      "refs": [
+        8,
+        9,
+        10
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "account",
+      "grammar": "testimony-graph",
+      "question": "What does an accepted answer prove?",
+      "geometry": "Place observations left, deductions centre and manifest numbers right. Draw disagreement in a parallel lane with a textual reason.",
+      "interaction": "Gate a deduction behind all listed memories. Support private guesses, later confirmation and changed attribution as separate states.",
+      "checks": [
+        "III.2 alone cannot expose the alternative in III.1.",
+        "The five non-manifest memories add no passenger rows."
+      ],
+      "inputs": [
+        "deductions",
+        "disputes",
+        "cast",
+        "disappearances"
+      ],
+      "refs": [
+        2,
+        3,
+        4,
+        8,
+        9
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "limits": [
+    "The mirrored plan is a primary image, with its top labels independently visible on the developer site. Lower room positions remain qualitative. The elevation is an analytical design.",
+    "The manifest follows the secondary numbered list including origin spellings. Verify those labels against a licensed English build before normalisation. The guide alternates spellings of several names. Number 26 uses Lau.",
+    "Use contiguous chapter III parts 1–3 per the route and chapter guides. The memory site also displays a conflicting outer sequence 1, 3, 4. The route is one guide path. It makes no claim about an optimal order or all legal routes.",
+    "People on events are the manifest losses attached to that page, excluding bystanders. The tables supply no comprehensive list of answer variants. The two captive labels distinguish page positions only."
+  ],
+  "entrances": [
+    {
+      "id": "path1",
+      "area": "captain",
+      "trigger": "Cabin threshold, then distinct remains inside",
+      "visitSequence": [
+        "X.1",
+        "X.2",
+        "X.3",
+        "X.4"
+      ],
+      "scope": "Independent sites opened in sequence",
+      "locator": "Exploration tables 1–11 and route guide, X.1",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path2",
+      "area": "captain",
+      "trigger": "Bed",
+      "visitSequence": [
+        "VII.8",
+        "VII.7",
+        "VII.6"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, VII.8",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path3",
+      "area": "gun",
+      "trigger": "Lower battery area",
+      "visitSequence": [
+        "VII.5",
+        "VII.4",
+        "VII.3"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, VII.5",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path4",
+      "area": "mid",
+      "trigger": "Blood trail",
+      "visitSequence": [
+        "IX.6",
+        "IX.5",
+        "IX.4",
+        "IX.3",
+        "IX.2",
+        "IX.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, IX.6",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path5",
+      "area": "orlop",
+      "trigger": "Animal skull",
+      "visitSequence": [
+        "II.3",
+        "II.2",
+        "II.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, II.3",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path6",
+      "area": "first",
+      "trigger": "Outside window",
+      "visitSequence": [
+        "III.3",
+        "III.2",
+        "III.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, III.3",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path7",
+      "area": "gun",
+      "trigger": "Forward compartment",
+      "visitSequence": [
+        "VII.2",
+        "VII.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, VII.2",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path8",
+      "area": "walk",
+      "trigger": "Port passage",
+      "visitSequence": [
+        "VI.7",
+        "VI.6",
+        "VI.5",
+        "VI.4",
+        "VI.3",
+        "VI.2",
+        "VI.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, VI.7",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path9",
+      "area": "hold",
+      "trigger": "Barrel",
+      "visitSequence": [
+        "I.2",
+        "I.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, I.2",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path10",
+      "area": "hold",
+      "trigger": "Forward starboard compartment",
+      "visitSequence": [
+        "VI.8"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, VI.8",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path11",
+      "area": "hold",
+      "trigger": "Aft remains",
+      "visitSequence": [
+        "V.4",
+        "V.3",
+        "V.2",
+        "V.1",
+        "IV.6",
+        "IV.5",
+        "IV.4",
+        "IV.3",
+        "IV.2",
+        "IV.1"
+      ],
+      "scope": "Local chain",
+      "locator": "Exploration tables 1–11 and route guide, V.4",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "path12",
+      "area": "laz",
+      "trigger": "Returned parcel in the office",
+      "visitSequence": [
+        "VIII.5",
+        "VIII.4",
+        "VIII.3",
+        "VIII.2",
+        "VIII.1"
+      ],
+      "scope": "Parcel only. Area names the remembered room.",
+      "locator": "Exploration tables 1–11 and route guide, VIII.5",
+      "evidence": "secondary",
+      "refs": [
+        9,
+        10
+      ]
+    }
+  ],
+  "disappearances": [
+    {
+      "id": "absent-IV",
+      "people": [
+        "p46",
+        "p47"
+      ],
+      "outcome": "lost-at-sea",
+      "locator": "IV · disappearance entries",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "absent-VII",
+      "people": [
+        "p07",
+        "p16",
+        "p17",
+        "p36",
+        "p41",
+        "p48",
+        "p57"
+      ],
+      "outcome": "lost-in-attack",
+      "locator": "VII · disappearance entries",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "absent-IX",
+      "people": [
+        "p08",
+        "p21",
+        "p22",
+        "p32"
+      ],
+      "outcome": "survivors-africa",
+      "locator": "IX · disappearance entries",
+      "evidence": "secondary",
+      "refs": [
+        8,
+        11
+      ]
+    }
+  ],
+  "deductions": [
+    {
+      "id": "brother",
+      "events": [
+        "X.4",
+        "X.1",
+        "VII.8"
+      ],
+      "people": [
+        "p01",
+        "p02",
+        "p19"
+      ],
+      "reason": "Reconcile the address to Abigail with her compound surname and the mate at the door.",
+      "locator": "X.4, X.1, VII.8",
+      "evidence": "inferred",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "trial",
+      "events": [
+        "III.2",
+        "III.1"
+      ],
+      "people": [
+        "p03",
+        "p20",
+        "p26"
+      ],
+      "reason": "Compare the public attribution to Lau with the earlier hold scene involving Nichols. Keep condemnation and agency separate.",
+      "locator": "III.2, III.1",
+      "evidence": "inferred",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "brothers",
+      "events": [
+        "VII.1",
+        "I.1"
+      ],
+      "people": [
+        "p48",
+        "p49",
+        "p60"
+      ],
+      "reason": "Use the later grievance to distinguish the two Peters entries.",
+      "locator": "VII.1, I.1",
+      "evidence": "inferred",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "absence",
+      "events": [
+        "VII.8",
+        "IX.1"
+      ],
+      "people": [
+        "p06",
+        "p07"
+      ],
+      "reason": "The bosun’s report supplies a lead about his mate after the latter disappears.",
+      "locator": "VII.8, IX.1",
+      "evidence": "inferred",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "return",
+      "events": [
+        "VIII.5",
+        "VIII.4"
+      ],
+      "people": [
+        "p04",
+        "p08"
+      ],
+      "reason": "The means by which the surgeon provides access survives the events that it discloses.",
+      "locator": "VIII.5, VIII.4",
+      "evidence": "inferred",
+      "refs": [
+        8,
+        9
+      ]
+    }
+  ],
+  "disputes": [
+    {
+      "id": "culpability",
+      "courtAccuses": "p26",
+      "earlierSceneImplicates": "p03",
+      "personLost": "p20",
+      "locator": "III.1, III.2",
+      "evidence": "disputed",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "attribution",
+      "people": [
+        "p14",
+        "p59"
+      ],
+      "problem": "More than one causal attribution is accepted. Do not convert score acceptance to exclusive responsibility.",
+      "locator": "VII.3–4, assessment",
+      "evidence": "disputed",
+      "refs": [
+        8,
+        9
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "parcel",
+      "requiresConfirmed": 58,
+      "requiresDeparture": true,
+      "enables": "path12",
+      "locator": "Exploration table 11 and chapter VIII",
+      "evidence": "secondary",
+      "refs": [
+        10,
+        9
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "drawing",
+      "observation": "The group inset separates four figures from a larger scene.",
+      "locator": "Book, drawings page",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "card",
+      "observation": "A partially filled card separates the subject from the agent.",
+      "locator": "Book, unresolved fate card",
+      "evidence": "primary",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "assessment",
+      "observation": "The Company office produces a distinct report.",
+      "locator": "Assessment cover, p. 1",
+      "evidence": "primary",
+      "refs": [
+        4
+      ]
+    }
+  ]
+}

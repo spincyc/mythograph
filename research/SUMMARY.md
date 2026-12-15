@@ -234,3 +234,12 @@ The 128 selected occurrences include 58 primary anchors. Keep guide-mediated sce
 * [Stormlight · Five returns to a single night](expansion-v2/stormlight.md) · [data](expansion-v2/stormlight.json) — Compare the five prologues at the treaty feast. Align Kaladin’s recovery with Dalinar’s earlier chapter, and separate the ten Radiant orders from the powers they share.
 * [The Locked Tomb · Read the struck names](expansion-v2/locked-tomb.md) · [data](expansion-v2/locked-tomb.json) — The Third sends two heirs with one cavalier. A crossed-out cavalier returns as a carer, and three incompatible memories interrupt one scene. Keep body, voice, office and roster separate.
 * [Anathem · What a wall measures](expansion-v2/anathem.md) · [data](expansion-v2/anathem.json) — Trace the walk through two libraries against the different rates at which communities open. The final voyage tests three incompatible accounts of one traveller’s presence.
+
+### Trace screen testimony and player discovery across four works
+
+Four Rashomon accounts, 60 Obra Dinn identities, a resetting solar clock and 60 Wire episodes separate the reader’s order of discovery from events. The 25 new starter pairs are indexed above with source limits.
+
+* [Rashomon · Four accounts and a fifth voice](expansion-v2/rashomon.md) · [data](expansion-v2/rashomon.json) — The last forest account is given at the gate. The medium voices the husband in the courtyard. Track who speaks, who claims to have seen and which listener can hear each version.
+* [Return of the Obra Dinn · Where a memory begins](expansion-v2/obra-dinn.md) · [data](expansion-v2/obra-dinn.json) — Index 60 people against 49 memories. The returned ship offers access to events which took place elsewhere. A separate parcel opens five scenes from the middle of the voyage.
+* [Outer Wilds · Which clock survives the loop?](expansion-v2/outer-wilds.md) · [data](expansion-v2/outer-wilds.json) — Compare a nominal 22-minute transfer with measured orbital periods, three active archives and a reversible discovery graph. A research question in one ruin can be answered on another world.
+* [The Wire · Who decides what counts?](expansion-v2/the-wire.md) · [data](expansion-v2/the-wire.json) — Follow 60 episodes across six institutions. The same pressure travels from a district review to school testing and eventually to a newspaper’s choice of a story. Two incompatible kin labels survive the pilot.

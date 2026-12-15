@@ -1,0 +1,3414 @@
+{
+  "title": "Outer Wilds · Which clock survives the loop?",
+  "targets": [
+    "outer-wilds"
+  ],
+  "summary": "Compare a nominal 22-minute transfer with measured orbital periods, three active archives and a reversible discovery graph. A research question in one ruin can be answered on another world.",
+  "confidence": "Direct for the developer’s account and the cited English strings as transcribed. Measurements are community observations. The suggested discovery sequence and joins are editorial.",
+  "scope": "Mobius Digital, Outer Wilds, base-game mystery. The text witness is the indexed English transcription including ship-log records. IDs refer to that transcription. Read the entries in context before translating them into build-specific flags. No assets, save state, game code or playable simulation are required.",
+  "sources": [
+    "https://www.mobiusdigitalgames.com/outer-wilds.html",
+    "https://blog.playstation.com/archive/2019/10/08/explore-a-solar-system-that-resets-every-22-minutes-in-the-outer-wilds-out-this-month",
+    "https://hushbugger.github.io/outerwilds/text/",
+    "https://lutiaskokopelli.github.io/stories/outerwilds/owhtml/owdoc/loremap.html",
+    "https://www.reddit.com/r/outerwilds/comments/1s2qqng/outer_wilds_planets_verify_kepler_3rd_law/",
+    "https://www.thephysicsmill.com/2024/09/20/an-astrophysicist-attempts-to-measure-the-physics-of-outer-wilds/"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Mobius Digital · Outer Wilds, A World That Changes Over Time",
+      "url": "https://www.mobiusdigitalgames.com/outer-wilds.html"
+    },
+    {
+      "type": "primary",
+      "label": "Kelsey Rice, producer · PlayStation Blog, 8 October 2019, paragraphs on simulation and the time loop",
+      "url": "https://blog.playstation.com/archive/2019/10/08/explore-a-solar-system-that-resets-every-22-minutes-in-the-outer-wilds-out-this-month"
+    },
+    {
+      "type": "primary",
+      "label": "Outer Wilds · English game strings as transcribed by Hushbugger, unofficial textual witness",
+      "url": "https://hushbugger.github.io/outerwilds/text/"
+    },
+    {
+      "type": "secondary",
+      "label": "Outer Wilds Lore Map · General Data cards for individual bodies, Supernova and Sun Station",
+      "url": "https://lutiaskokopelli.github.io/stories/outerwilds/owhtml/owdoc/loremap.html"
+    },
+    {
+      "type": "secondary",
+      "label": "Community recording · five mean periods from map timestamps, first list",
+      "url": "https://www.reddit.com/r/outerwilds/comments/1s2qqng/outer_wilds_planets_verify_kepler_3rd_law/"
+    },
+    {
+      "type": "secondary",
+      "label": "The Physics Mill · An astrophysicist attempts to measure the physics of Outer Wilds, Timber Hearth period",
+      "url": "https://www.thephysicsmill.com/2024/09/20/an-astrophysicist-attempts-to-measure-the-physics-of-outer-wilds/"
+    }
+  ],
+  "conventions": {
+    "refs": "Zero-based indices in citations. Edition links identify the work. A mediated scene refers directly to the checking source, with a primary locator for collation.",
+    "evidence": "primary = directly inspected item to the stated extent, secondary = guide or synopsis, inferred = analytical reconstruction or design, disputed = alternatives under review. The source type and confidence answer separate questions.",
+    "order": "Order identifies reading units. A proposed path is one traversal. Grouping does not assert equal duration. Place IDs can denote the scene being described rather than a speaker’s current location.",
+    "geometry": "Adjacency and display positions are schematic. No metric projection.",
+    "transcript": "Use citation 2 with # followed by the first integer of the locator, or English lang_en.json at that URL keyed by the integer. Number ranges identify local groups, never narrative order.",
+    "events": "Order is a proposed sequence of reading groups, independent of one player’s route. Each observation has an editorial label and comparison band. Referenced participants need not be co-present. A card can combine log and dialogue IDs. The historical graph orders selected referents, even if the record is accessible only in the present."
+  },
+  "gazetteer": [
+    {
+      "id": "sun",
+      "name": "Sun",
+      "locator": "English text 2856",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "twins",
+      "name": "Hourglass Twins",
+      "locator": "English text 2508",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ash",
+      "name": "Ash Twin",
+      "locator": "English text 2869",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ember",
+      "name": "Ember Twin",
+      "locator": "English text 2712",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "hearth",
+      "name": "Timber Hearth",
+      "locator": "English text 2431",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "moon",
+      "name": "Attlerock",
+      "locator": "English text 2858",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "hollow",
+      "name": "Brittle Hollow",
+      "locator": "English text 2463",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Hollow’s Lantern",
+      "locator": "English text 1152",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "Giant’s Deep",
+      "locator": "English text 2570",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "bramble",
+      "name": "Dark Bramble",
+      "locator": "English text 2558",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "inter",
+      "name": "Interloper",
+      "locator": "English text 2774",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "quantum",
+      "name": "Quantum Moon",
+      "locator": "English text 2823",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "eye",
+      "name": "Eye of the universe",
+      "locator": "English text 2844",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "white",
+      "name": "White Hole Station",
+      "locator": "English text 2887",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "station",
+      "name": "Sun Station",
+      "locator": "English text 2849",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "probe",
+      "name": "Orbital Probe Cannon",
+      "locator": "English text 2567",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "village",
+      "name": "Hearthian village",
+      "locator": "English text 2425",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "seed",
+      "name": "Seed impact",
+      "locator": "English text 2436",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "locator": "English text 2441",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "lookout",
+      "name": "Lunar lookout",
+      "locator": "English text 2860",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "locator",
+      "name": "Eye locator",
+      "locator": "English text 2865",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "chert",
+      "name": "North pole camp",
+      "locator": "English text 2712",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "caves",
+      "name": "Lakebed cave",
+      "locator": "English text 2767",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod2",
+      "name": "Escape Pod 2",
+      "locator": "English text 2723",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "city",
+      "name": "Sunless City",
+      "locator": "English text 2744",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "High Energy Lab",
+      "locator": "English text 1329",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "towers",
+      "name": "Tower ring",
+      "locator": "English text 2870",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "project",
+      "name": "Ash Twin Project",
+      "locator": "English text 2877",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod1",
+      "name": "Escape Pod 1",
+      "locator": "English text 2476",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "old",
+      "name": "Old Settlement",
+      "locator": "English text 2483",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "glacier",
+      "name": "Northern Glacier",
+      "locator": "English text 2474",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "hanging",
+      "name": "Hanging City",
+      "locator": "English text 2497",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "forge",
+      "name": "Black Hole Forge",
+      "locator": "English text 2502",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "observatory",
+      "name": "Southern Observatory",
+      "locator": "English text 2517",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "Tower of Quantum Knowledge",
+      "locator": "English text 2463",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "trials",
+      "name": "Tower of Quantum Trials",
+      "locator": "English text 2818",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "gabbro",
+      "name": "Gabbro’s Island",
+      "locator": "English text 2791",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "statue",
+      "name": "Statue Workshop",
+      "locator": "English text 2809",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "yard",
+      "name": "Construction Yard",
+      "locator": "English text 2798",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "depths",
+      "name": "Below the current",
+      "locator": "English text 2789",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "feldspar",
+      "name": "Feldspar’s Camp",
+      "locator": "English text 2534",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod3",
+      "name": "Escape Pod 3",
+      "locator": "English text 2544",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "grave",
+      "name": "Nomai Grave",
+      "locator": "English text 2552",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "vessel",
+      "name": "Vessel wreck",
+      "locator": "English text 2561",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ice",
+      "name": "Frozen shuttle",
+      "locator": "English text 2773",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "rupture",
+      "name": "Ruptured Core",
+      "locator": "English text 2781",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "Quantum Shrine",
+      "locator": "English text 2835",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "sixth",
+      "name": "Sixth location",
+      "locator": "English text 2842",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "topology": [
+    {
+      "id": "t1",
+      "from": "village",
+      "to": "hearth",
+      "kind": "site-on",
+      "locator": "English text 2425",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t2",
+      "from": "seed",
+      "to": "hearth",
+      "kind": "site-on",
+      "locator": "English text 2436",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t3",
+      "from": "mines",
+      "to": "hearth",
+      "kind": "site-on",
+      "locator": "English text 2441",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t4",
+      "from": "lookout",
+      "to": "moon",
+      "kind": "site-on",
+      "locator": "English text 2860",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t5",
+      "from": "locator",
+      "to": "moon",
+      "kind": "site-on",
+      "locator": "English text 2865",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t6",
+      "from": "chert",
+      "to": "ember",
+      "kind": "site-on",
+      "locator": "English text 2712",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t7",
+      "from": "caves",
+      "to": "ember",
+      "kind": "site-on",
+      "locator": "English text 2767",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t8",
+      "from": "pod2",
+      "to": "ember",
+      "kind": "site-on",
+      "locator": "English text 2723",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t9",
+      "from": "city",
+      "to": "ember",
+      "kind": "site-on",
+      "locator": "English text 2744",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t10",
+      "from": "lab",
+      "to": "ember",
+      "kind": "site-on",
+      "locator": "English text 1329",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t11",
+      "from": "towers",
+      "to": "ash",
+      "kind": "site-on",
+      "locator": "English text 2870",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t12",
+      "from": "project",
+      "to": "ash",
+      "kind": "site-on",
+      "locator": "English text 2877",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t13",
+      "from": "pod1",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2476",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t14",
+      "from": "old",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2483",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t15",
+      "from": "glacier",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2474",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t16",
+      "from": "hanging",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2497",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t17",
+      "from": "forge",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2502",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t18",
+      "from": "observatory",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2517",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t19",
+      "from": "knowledge",
+      "to": "hollow",
+      "kind": "site-on",
+      "locator": "English text 2463",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t20",
+      "from": "trials",
+      "to": "deep",
+      "kind": "site-on",
+      "locator": "English text 2818",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t21",
+      "from": "gabbro",
+      "to": "deep",
+      "kind": "site-on",
+      "locator": "English text 2791",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t22",
+      "from": "statue",
+      "to": "deep",
+      "kind": "site-on",
+      "locator": "English text 2809",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t23",
+      "from": "yard",
+      "to": "deep",
+      "kind": "site-on",
+      "locator": "English text 2798",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t24",
+      "from": "depths",
+      "to": "deep",
+      "kind": "site-on",
+      "locator": "English text 2789",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t25",
+      "from": "feldspar",
+      "to": "bramble",
+      "kind": "site-on",
+      "locator": "English text 2534",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t26",
+      "from": "pod3",
+      "to": "bramble",
+      "kind": "site-on",
+      "locator": "English text 2544",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t27",
+      "from": "grave",
+      "to": "bramble",
+      "kind": "site-on",
+      "locator": "English text 2552",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t28",
+      "from": "vessel",
+      "to": "bramble",
+      "kind": "site-on",
+      "locator": "English text 2561",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t29",
+      "from": "ice",
+      "to": "inter",
+      "kind": "site-on",
+      "locator": "English text 2773",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t30",
+      "from": "rupture",
+      "to": "inter",
+      "kind": "site-on",
+      "locator": "English text 2781",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t31",
+      "from": "shrine",
+      "to": "quantum",
+      "kind": "site-on",
+      "locator": "English text 2835",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t32",
+      "from": "sixth",
+      "to": "quantum",
+      "kind": "site-on",
+      "locator": "English text 2842",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t33",
+      "from": "ash",
+      "to": "twins",
+      "kind": "member",
+      "locator": "English text 2508",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t34",
+      "from": "ember",
+      "to": "twins",
+      "kind": "member",
+      "locator": "English text 2508",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t35",
+      "from": "ash",
+      "to": "ember",
+      "kind": "sand-transfer-now",
+      "locator": "English text 1997",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t36",
+      "from": "pod1",
+      "to": "old",
+      "kind": "descent",
+      "locator": "English text 2482",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t37",
+      "from": "old",
+      "to": "glacier",
+      "kind": "migration",
+      "locator": "English text 2495",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t38",
+      "from": "hanging",
+      "to": "glacier",
+      "kind": "suspended-below",
+      "locator": "English text 2497",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t39",
+      "from": "forge",
+      "to": "hanging",
+      "kind": "suspended-below",
+      "locator": "English text 2502",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t40",
+      "from": "white",
+      "to": "glacier",
+      "kind": "warp",
+      "locator": "English text 2475",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t41",
+      "from": "pod2",
+      "to": "city",
+      "kind": "shelter-seeking",
+      "locator": "English text 2744–2745",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t42",
+      "from": "city",
+      "to": "lab",
+      "kind": "path",
+      "locator": "English text 2748",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t43",
+      "from": "pod3",
+      "to": "grave",
+      "kind": "signal-pursuit",
+      "locator": "English text 2550–2552",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t44",
+      "from": "grave",
+      "to": "vessel",
+      "kind": "scout-image",
+      "locator": "English text 2555",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t45",
+      "from": "seed",
+      "to": "bramble",
+      "kind": "scout-image",
+      "locator": "English text 2533",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t46",
+      "from": "probe",
+      "to": "deep",
+      "kind": "orbits",
+      "locator": "English text 2570",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t47",
+      "from": "quantum",
+      "to": "eye",
+      "kind": "conditional-orbit",
+      "locator": "English text 1936",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "t48",
+      "from": "ice",
+      "to": "rupture",
+      "kind": "exploration",
+      "locator": "English text 153–155",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "id": "traveller",
+      "name": "Player traveller",
+      "role": "First-person log",
+      "locator": "English text 2427",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "hal",
+      "name": "Hal",
+      "role": "Statue witness",
+      "locator": "English text 2428",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "esker",
+      "name": "Esker",
+      "role": "Lookout observer",
+      "locator": "English text 2862",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "chert",
+      "name": "Chert",
+      "role": "Astronomer",
+      "locator": "English text 2712",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "riebeck",
+      "name": "Riebeck",
+      "role": "Archaeologist",
+      "locator": "English text 2458",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "feldspar",
+      "name": "Feldspar",
+      "role": "Explorer",
+      "locator": "English text 2534",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "gabbro",
+      "name": "Gabbro",
+      "role": "Loop witness",
+      "locator": "English text 2795",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "solanum",
+      "name": "Solanum",
+      "role": "Nomai pilgrim",
+      "locator": "English text 2831",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "clary",
+      "name": "Clary",
+      "role": "Shuttle witness",
+      "locator": "English text 153",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "poke",
+      "name": "Poke",
+      "role": "Forge designer",
+      "locator": "English text 2510",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pye",
+      "name": "Pye",
+      "role": "Comet investigator",
+      "locator": "English text 138",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "annona",
+      "name": "Annona",
+      "role": "Design mentor",
+      "locator": "English text 8",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ramie",
+      "name": "Ramie",
+      "role": "Lab investigator",
+      "locator": "English text 1328",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "yarrow",
+      "name": "Yarrow",
+      "role": "Project planner",
+      "locator": "English text 1049",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "coleus",
+      "name": "Coleus",
+      "role": "Cave investigator",
+      "locator": "English text 2771",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "melorae",
+      "name": "Melorae",
+      "role": "Cave investigator",
+      "locator": "English text 2771",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "mallow",
+      "name": "Mallow",
+      "role": "Probe discussion",
+      "locator": "English text 2589",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "privet",
+      "name": "Privet",
+      "role": "Tracking argument",
+      "locator": "English text 2590",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "clary",
+      "to": "poke",
+      "kind": "sister",
+      "locator": "English text 153–155",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "poke",
+      "to": "annona",
+      "kind": "apprentice",
+      "locator": "English text 8",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "pye",
+      "to": "poke",
+      "kind": "comet-expedition",
+      "locator": "English text 138–151",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "clary",
+      "to": "pye",
+      "kind": "lost-contact",
+      "locator": "English text 153–155",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "ramie",
+      "to": "pye",
+      "kind": "experiment",
+      "locator": "English text 1328",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "poke",
+      "to": "clary",
+      "kind": "repeated-test",
+      "locator": "English text 1323",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "clary",
+      "to": "yarrow",
+      "kind": "delivery-report",
+      "locator": "English text 341",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "coleus",
+      "to": "melorae",
+      "kind": "co-investigation",
+      "locator": "English text 2771",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e9",
+      "from": "privet",
+      "to": "mallow",
+      "kind": "objects-to",
+      "locator": "English text 2589–2590",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e10",
+      "from": "gabbro",
+      "to": "traveller",
+      "kind": "remembers-loop",
+      "locator": "English text 2795–2796",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e11",
+      "from": "traveller",
+      "to": "solanum",
+      "kind": "encounter",
+      "locator": "English text 2843",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "e12",
+      "from": "hal",
+      "to": "traveller",
+      "kind": "reports-statue-history",
+      "locator": "English text 2428",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "readingIndex": [
+    {
+      "id": "read-1",
+      "order": 1,
+      "events": [
+        "awaken",
+        "esker",
+        "locator",
+        "seed",
+        "mines"
+      ],
+      "locator": "Suggested comparison of English records 2425, 2857, 2863, 2433, 2439",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-2",
+      "order": 2,
+      "events": [
+        "chert",
+        "sand",
+        "pod2",
+        "city",
+        "fish",
+        "lab",
+        "plans",
+        "entangle"
+      ],
+      "locator": "Suggested comparison of English records 2711, 1997, 2723, 2743, 2753, 1328, 2737, 2766",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-3",
+      "order": 3,
+      "events": [
+        "riebeck",
+        "pod1",
+        "old",
+        "signal",
+        "snare",
+        "escape",
+        "north",
+        "city-core",
+        "forge",
+        "angle",
+        "south",
+        "current",
+        "white",
+        "knowledge"
+      ],
+      "locator": "Suggested comparison of English records 2452, 2476, 2480, 2491, 2489, 2487, 2473, 2497, 341, 313, 2516, 2525, 1319, 2462",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-4",
+      "order": 4,
+      "events": [
+        "gabbro",
+        "statue",
+        "yard",
+        "image",
+        "launch",
+        "tracking"
+      ],
+      "locator": "Suggested comparison of English records 2791, 2804, 2797, 2817, 2571, 2576",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-5",
+      "order": 5,
+      "events": [
+        "feldspar",
+        "insulation",
+        "depths",
+        "coordinates"
+      ],
+      "locator": "Suggested comparison of English records 2530, 2537, 2785, 2581",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-6",
+      "order": 6,
+      "events": [
+        "pod3",
+        "grave",
+        "scout",
+        "vessel"
+      ],
+      "locator": "Suggested comparison of English records 2543, 2548, 2555, 2556",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-7",
+      "order": 7,
+      "events": [
+        "moon",
+        "shrine",
+        "sixth"
+      ],
+      "locator": "Suggested comparison of English records 2823, 2833, 2839",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "read-8",
+      "order": 8,
+      "events": [
+        "towers",
+        "station",
+        "natural",
+        "shuttle",
+        "inside",
+        "cycle",
+        "masks",
+        "disable"
+      ],
+      "locator": "Suggested comparison of English records 2869, 2849, 2856, 153, 138, 1047, 2872, 2881",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "awaken",
+      "label": "Statue responds",
+      "place": "village",
+      "people": [
+        "traveller",
+        "hal"
+      ],
+      "order": 1,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2425",
+      "locator": "English text 2425–2428",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "esker",
+      "label": "Listening station",
+      "place": "lookout",
+      "people": [
+        "esker"
+      ],
+      "order": 2,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2857",
+      "locator": "English text 2857–2862",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "locator",
+      "label": "Signal search fails",
+      "place": "locator",
+      "people": [],
+      "order": 3,
+      "storyBand": "search",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2863",
+      "locator": "English text 2863–2868",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "seed",
+      "label": "Music through the seed",
+      "place": "seed",
+      "people": [
+        "traveller",
+        "esker"
+      ],
+      "order": 4,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2433",
+      "locator": "English text 2433–2438",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "mines",
+      "label": "Ore and aquatic life",
+      "place": "mines",
+      "people": [],
+      "order": 5,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2439",
+      "locator": "English text 2439–2443",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "chert",
+      "label": "Stellar mortality",
+      "place": "chert",
+      "people": [
+        "chert"
+      ],
+      "order": 6,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2711",
+      "locator": "English text 2711–2716",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "sand",
+      "label": "Sand moves toward Ember",
+      "place": "twins",
+      "people": [
+        "chert"
+      ],
+      "order": 7,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#1997",
+      "locator": "English text 1997",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod2",
+      "label": "Ember landing",
+      "place": "pod2",
+      "people": [],
+      "order": 8,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2723",
+      "locator": "English text 2723–2729",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "city",
+      "label": "Cave refuge",
+      "place": "city",
+      "people": [],
+      "order": 9,
+      "storyBand": "settlement",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2743",
+      "locator": "English text 2743–2752",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "fish",
+      "label": "Children model blindness",
+      "place": "city",
+      "people": [],
+      "order": 10,
+      "storyBand": "settlement",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2753",
+      "locator": "English text 2753–2761",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "lab",
+      "label": "Longer negative interval proposed",
+      "place": "lab",
+      "people": [
+        "ramie",
+        "pye"
+      ],
+      "order": 11,
+      "storyBand": "experiment",
+      "url": "https://hushbugger.github.io/outerwilds/text/#1328",
+      "locator": "English text 1328–1329, 2730–2736",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "plans",
+      "label": "Tower designs",
+      "place": "lab",
+      "people": [],
+      "order": 12,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2737",
+      "locator": "English text 2737–2742",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "entangle",
+      "label": "Entanglement lesson",
+      "place": "caves",
+      "people": [
+        "coleus",
+        "melorae"
+      ],
+      "order": 13,
+      "storyBand": "pilgrimage",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2766",
+      "locator": "English text 2766–2771",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "riebeck",
+      "label": "Camp under Crossroads",
+      "place": "hollow",
+      "people": [
+        "riebeck"
+      ],
+      "order": 14,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2452",
+      "locator": "English text 2452–2458",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod1",
+      "label": "Hollow landing",
+      "place": "pod1",
+      "people": [],
+      "order": 15,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2476",
+      "locator": "English text 2476–2479",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "old",
+      "label": "Temporary community",
+      "place": "old",
+      "people": [],
+      "order": 16,
+      "storyBand": "settlement",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2480",
+      "locator": "English text 2480–2486",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "signal",
+      "label": "First mural, signal",
+      "place": "old",
+      "people": [],
+      "order": 17,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2491",
+      "locator": "English text 2491–2492",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "snare",
+      "label": "Second mural, entanglement in Bramble",
+      "place": "old",
+      "people": [],
+      "order": 18,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2489",
+      "locator": "English text 2489–2490",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "escape",
+      "label": "Third mural, evacuation",
+      "place": "old",
+      "people": [],
+      "order": 19,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2487",
+      "locator": "English text 2487–2488",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "north",
+      "label": "Northern relocation",
+      "place": "glacier",
+      "people": [],
+      "order": 20,
+      "storyBand": "settlement",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2473",
+      "locator": "English text 2473–2475, 2495",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "city-core",
+      "label": "Replacement debate",
+      "place": "hanging",
+      "people": [],
+      "order": 21,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2497",
+      "locator": "English text 2497–2500",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "forge",
+      "label": "New core achieved",
+      "place": "forge",
+      "people": [
+        "poke",
+        "clary"
+      ],
+      "order": 22,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#341",
+      "locator": "English text 341, 2501–2510",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "angle",
+      "label": "Window around alignment",
+      "place": "forge",
+      "people": [
+        "poke"
+      ],
+      "order": 23,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#313",
+      "locator": "English text 313, 2511–2515",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "south",
+      "label": "Visual search proposed",
+      "place": "observatory",
+      "people": [],
+      "order": 24,
+      "storyBand": "search",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2516",
+      "locator": "English text 2516–2524",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "current",
+      "label": "Cyclone model",
+      "place": "observatory",
+      "people": [],
+      "order": 25,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2525",
+      "locator": "English text 2525–2529",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "white",
+      "label": "Arrival precedes departure",
+      "place": "white",
+      "people": [
+        "poke",
+        "clary",
+        "pye"
+      ],
+      "order": 26,
+      "storyBand": "experiment",
+      "url": "https://hushbugger.github.io/outerwilds/text/#1319",
+      "locator": "English text 1319–1323, 2886–2894",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Shrine placement lesson",
+      "place": "knowledge",
+      "people": [
+        "solanum"
+      ],
+      "order": 27,
+      "storyBand": "pilgrimage",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2462",
+      "locator": "English text 2462–2467",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "gabbro",
+      "label": "Memory shared across cycles",
+      "place": "gabbro",
+      "people": [
+        "gabbro",
+        "traveller"
+      ],
+      "order": 28,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2791",
+      "locator": "English text 2791–2796",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "statue",
+      "label": "Pairing conditions",
+      "place": "statue",
+      "people": [],
+      "order": 29,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2804",
+      "locator": "English text 2804–2816",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "yard",
+      "label": "Construction and suspension",
+      "place": "yard",
+      "people": [],
+      "order": 30,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2797",
+      "locator": "English text 2797–2801",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "image",
+      "label": "Imaging lesson",
+      "place": "trials",
+      "people": [],
+      "order": 31,
+      "storyBand": "pilgrimage",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2817",
+      "locator": "English text 2817–2822",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "launch",
+      "label": "A new trajectory",
+      "place": "probe",
+      "people": [
+        "gabbro"
+      ],
+      "order": 32,
+      "storyBand": "loop",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2571",
+      "locator": "English text 2571–2574, 2591–2593",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "tracking",
+      "label": "Tracking module missing",
+      "place": "probe",
+      "people": [
+        "privet",
+        "mallow"
+      ],
+      "order": 33,
+      "storyBand": "loop",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2576",
+      "locator": "English text 2576–2580, 2589–2590",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "feldspar",
+      "label": "Duplicated scout reading",
+      "place": "feldspar",
+      "people": [
+        "feldspar"
+      ],
+      "order": 34,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2530",
+      "locator": "English text 2530–2536",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "insulation",
+      "label": "Jellyfish clue",
+      "place": "feldspar",
+      "people": [
+        "feldspar"
+      ],
+      "order": 35,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2537",
+      "locator": "English text 2537–2542",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "depths",
+      "label": "Coral forest reached",
+      "place": "depths",
+      "people": [
+        "traveller"
+      ],
+      "order": 36,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2785",
+      "locator": "English text 2785–2790",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "coordinates",
+      "label": "Target located in the tracking record",
+      "place": "depths",
+      "people": [
+        "traveller"
+      ],
+      "order": 37,
+      "storyBand": "loop",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2581",
+      "locator": "English text 2581–2584",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "pod3",
+      "label": "Two beacons",
+      "place": "pod3",
+      "people": [],
+      "order": 38,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2543",
+      "locator": "English text 2543–2547",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "grave",
+      "label": "Shorter signal, blocked passage",
+      "place": "grave",
+      "people": [],
+      "order": 39,
+      "storyBand": "arrival",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2548",
+      "locator": "English text 2548–2554",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "scout",
+      "label": "Scout sees wreck",
+      "place": "grave",
+      "people": [
+        "traveller"
+      ],
+      "order": 40,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2555",
+      "locator": "English text 2555, 2560",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "vessel",
+      "label": "Damaged core and surviving messages",
+      "place": "vessel",
+      "people": [
+        "traveller"
+      ],
+      "order": 41,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2556",
+      "locator": "English text 2556–2566",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "moon",
+      "label": "South-pole arrival",
+      "place": "quantum",
+      "people": [
+        "solanum"
+      ],
+      "order": 42,
+      "storyBand": "pilgrimage",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2823",
+      "locator": "English text 2823–2832",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "shrine",
+      "label": "Recalling three lessons",
+      "place": "shrine",
+      "people": [
+        "traveller"
+      ],
+      "order": 43,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2833",
+      "locator": "English text 2833–2838",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "sixth",
+      "label": "Conversation at the sixth location",
+      "place": "sixth",
+      "people": [
+        "solanum",
+        "traveller"
+      ],
+      "order": 44,
+      "storyBand": "present",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2839",
+      "locator": "English text 2839–2848",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "towers",
+      "label": "Equatorial network",
+      "place": "towers",
+      "people": [],
+      "order": 45,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2869",
+      "locator": "English text 2869–2871",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "station",
+      "label": "Test fails",
+      "place": "station",
+      "people": [],
+      "order": 46,
+      "storyBand": "station",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2849",
+      "locator": "English text 2849–2855",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "natural",
+      "label": "Star reaches natural end",
+      "place": "station",
+      "people": [],
+      "order": 47,
+      "storyBand": "loop",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2856",
+      "locator": "English text 2856",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "shuttle",
+      "label": "Clary loses contact",
+      "place": "ice",
+      "people": [
+        "clary",
+        "pye",
+        "poke"
+      ],
+      "order": 48,
+      "storyBand": "comet",
+      "url": "https://hushbugger.github.io/outerwilds/text/#153",
+      "locator": "English text 153–158, 2772–2776",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "inside",
+      "label": "Danger identified",
+      "place": "rupture",
+      "people": [
+        "pye",
+        "poke"
+      ],
+      "order": 49,
+      "storyBand": "comet",
+      "url": "https://hushbugger.github.io/outerwilds/text/#138",
+      "locator": "English text 138–151, 2777–2784",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "cycle",
+      "label": "Planned feedback",
+      "place": "project",
+      "people": [
+        "yarrow"
+      ],
+      "order": 50,
+      "storyBand": "project",
+      "url": "https://hushbugger.github.io/outerwilds/text/#1047",
+      "locator": "English text 1047–1049, 2879–2880",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "masks",
+      "label": "Three receivers active",
+      "place": "project",
+      "people": [
+        "traveller"
+      ],
+      "order": 51,
+      "storyBand": "loop",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2872",
+      "locator": "English text 2872–2878",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "disable",
+      "label": "Core removal would disable project",
+      "place": "project",
+      "people": [
+        "traveller"
+      ],
+      "order": 52,
+      "storyBand": "conditional",
+      "url": "https://hushbugger.github.io/outerwilds/text/#2881",
+      "locator": "English text 2881",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "dial",
+      "grammar": "mandala",
+      "question": "How much of an orbit fits in a loop?",
+      "geometry": "One outer ring has 22 minute ticks with 12 o’clock as zero. Clockwise angle = 360° × t / 1320 for seconds t. Five inner rings show elapsed turns, each 360° × fractional part of t / period. Put whole-turn counts at right.",
+      "interaction": "Choose a period series. Pause at the endpoint before wrapping. Draw offsets from each body’s own initial position. A second linear strip uses the wake-input convention, retaining observations past 1320 seconds.",
+      "checks": [
+        "At 1320 seconds Giant’s Deep has passed one full turn but has yet to complete its second under either series.",
+        "No angle denotes actual longitude.",
+        "Wake-relative supernova stays at 1330 in its own layer."
+      ],
+      "inputs": [
+        "clock",
+        "orbits",
+        "crossCheck"
+      ],
+      "refs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "archive",
+      "grammar": "epistemic",
+      "question": "Which ruin answers a question raised elsewhere?",
+      "geometry": "Group cards by body with directed comparison links. Number badges follow the proposed reading order. Solid arrows for historical precedence appear only in the history lens.",
+      "interaction": "Let the reader reveal a record, leave leads open, and reset the loop without erasing acquired entries. Recompute unlocked explanations from conditions.",
+      "checks": [
+        "The three lessons converge without imposing a visit order.",
+        "A scout photograph can reveal a destination before the traveller visits.",
+        "A cycle in comparison links never creates a cycle in historical precedence."
+      ],
+      "inputs": [
+        "events",
+        "discoveryLinks",
+        "storyLinks",
+        "conditions"
+      ],
+      "refs": [
+        1,
+        2
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "memory",
+      "grammar": "matrix",
+      "question": "Which record changes with the next launch?",
+      "geometry": "Rows for the three active feeds, columns for observation, source body, destination mask group and scope. Keep five unassigned masks in a separate count.",
+      "interaction": "Toggle project plan and current observation. Hide endpoint spoilers until the corresponding entry is known.",
+      "checks": [
+        "The reported ordinal belongs to the successful probe. It cannot count the player’s attempts.",
+        "The failure of the station remains visible alongside an active archive."
+      ],
+      "inputs": [
+        "conditions",
+        "clock",
+        "events"
+      ],
+      "refs": [
+        2
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "limits": [
+    "The transcription directly supports reported text. Its build and translation history are unspecified. No executable or save file was inspected. Events sample the base-game log through the decision at the project. Ending variants and Echoes of the Eye remain outside this graph.",
+    "The two period series supply relative phase, without initial bearings or uncertainty distributions. The secondary supernova timings are patch 1.1.14 community tests with mods, on a separate zero. The two-series comparison excludes the comet and moving quantum target.",
+    "Discovery links are suggested readings, independent of the game’s actual unlock flags and any mandatory route. A ruin can preserve observations from more than one era."
+  ],
+  "storyLinks": [
+    {
+      "id": "earlier-referent-signal-snare",
+      "from": "signal",
+      "to": "snare",
+      "kind": "earlier-referent",
+      "locator": "English text 2491–2492 / English text 2489–2490",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-snare-escape",
+      "from": "snare",
+      "to": "escape",
+      "kind": "earlier-referent",
+      "locator": "English text 2489–2490 / English text 2487–2488",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-escape-pod1",
+      "from": "escape",
+      "to": "pod1",
+      "kind": "earlier-referent",
+      "locator": "English text 2487–2488 / English text 2476–2479",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-pod1-old",
+      "from": "pod1",
+      "to": "old",
+      "kind": "earlier-referent",
+      "locator": "English text 2476–2479 / English text 2480–2486",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-old-north",
+      "from": "old",
+      "to": "north",
+      "kind": "earlier-referent",
+      "locator": "English text 2480–2486 / English text 2473–2475, 2495",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-escape-pod2",
+      "from": "escape",
+      "to": "pod2",
+      "kind": "earlier-referent",
+      "locator": "English text 2487–2488 / English text 2723–2729",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-pod2-city",
+      "from": "pod2",
+      "to": "city",
+      "kind": "earlier-referent",
+      "locator": "English text 2723–2729 / English text 2743–2752",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-escape-pod3",
+      "from": "escape",
+      "to": "pod3",
+      "kind": "earlier-referent",
+      "locator": "English text 2487–2488 / English text 2543–2547",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-pod3-grave",
+      "from": "pod3",
+      "to": "grave",
+      "kind": "earlier-referent",
+      "locator": "English text 2543–2547 / English text 2548–2554",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-white-lab",
+      "from": "white",
+      "to": "lab",
+      "kind": "earlier-referent",
+      "locator": "English text 1319–1323, 2886–2894 / English text 1328–1329, 2730–2736",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-lab-cycle",
+      "from": "lab",
+      "to": "cycle",
+      "kind": "earlier-referent",
+      "locator": "English text 1328–1329, 2730–2736 / English text 1047–1049, 2879–2880",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-cycle-station",
+      "from": "cycle",
+      "to": "station",
+      "kind": "earlier-referent",
+      "locator": "English text 1047–1049, 2879–2880 / English text 2849–2855",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-station-shuttle",
+      "from": "station",
+      "to": "shuttle",
+      "kind": "earlier-referent",
+      "locator": "English text 2849–2855 / English text 153–158, 2772–2776",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-station-inside",
+      "from": "station",
+      "to": "inside",
+      "kind": "earlier-referent",
+      "locator": "English text 2849–2855 / English text 138–151, 2777–2784",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-city-core-forge",
+      "from": "city-core",
+      "to": "forge",
+      "kind": "earlier-referent",
+      "locator": "English text 2497–2500 / English text 341, 2501–2510",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-station-natural",
+      "from": "station",
+      "to": "natural",
+      "kind": "earlier-referent",
+      "locator": "English text 2849–2855 / English text 2856",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "earlier-referent-launch-coordinates",
+      "from": "launch",
+      "to": "coordinates",
+      "kind": "earlier-referent",
+      "locator": "English text 2571–2574, 2591–2593 / English text 2581–2584",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "discoveryLinks": [
+    {
+      "id": "compare-awaken-gabbro",
+      "from": "awaken",
+      "to": "gabbro",
+      "kind": "compare",
+      "locator": "English text 2425–2428 / English text 2791–2796",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-gabbro-statue",
+      "from": "gabbro",
+      "to": "statue",
+      "kind": "compare",
+      "locator": "English text 2791–2796 / English text 2804–2816",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-statue-masks",
+      "from": "statue",
+      "to": "masks",
+      "kind": "compare",
+      "locator": "English text 2804–2816 / English text 2872–2878",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-masks-cycle",
+      "from": "masks",
+      "to": "cycle",
+      "kind": "compare",
+      "locator": "English text 2872–2878 / English text 1047–1049, 2879–2880",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-esker-seed",
+      "from": "esker",
+      "to": "seed",
+      "kind": "compare",
+      "locator": "English text 2857–2862 / English text 2433–2438",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-seed-feldspar",
+      "from": "seed",
+      "to": "feldspar",
+      "kind": "compare",
+      "locator": "English text 2433–2438 / English text 2530–2536",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-feldspar-insulation",
+      "from": "feldspar",
+      "to": "insulation",
+      "kind": "compare",
+      "locator": "English text 2530–2536 / English text 2537–2542",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-insulation-depths",
+      "from": "insulation",
+      "to": "depths",
+      "kind": "compare",
+      "locator": "English text 2537–2542 / English text 2785–2790",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-depths-coordinates",
+      "from": "depths",
+      "to": "coordinates",
+      "kind": "compare",
+      "locator": "English text 2785–2790 / English text 2581–2584",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-coordinates-vessel",
+      "from": "coordinates",
+      "to": "vessel",
+      "kind": "compare",
+      "locator": "English text 2581–2584 / English text 2556–2566",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-locator-south",
+      "from": "locator",
+      "to": "south",
+      "kind": "compare",
+      "locator": "English text 2863–2868 / English text 2516–2524",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-south-yard",
+      "from": "south",
+      "to": "yard",
+      "kind": "compare",
+      "locator": "English text 2516–2524 / English text 2797–2801",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-yard-launch",
+      "from": "yard",
+      "to": "launch",
+      "kind": "compare",
+      "locator": "English text 2797–2801 / English text 2571–2574, 2591–2593",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-launch-tracking",
+      "from": "launch",
+      "to": "tracking",
+      "kind": "compare",
+      "locator": "English text 2571–2574, 2591–2593 / English text 2576–2580, 2589–2590",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-tracking-coordinates",
+      "from": "tracking",
+      "to": "coordinates",
+      "kind": "compare",
+      "locator": "English text 2576–2580, 2589–2590 / English text 2581–2584",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-pod1-old",
+      "from": "pod1",
+      "to": "old",
+      "kind": "compare",
+      "locator": "English text 2476–2479 / English text 2480–2486",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-old-signal",
+      "from": "old",
+      "to": "signal",
+      "kind": "compare",
+      "locator": "English text 2480–2486 / English text 2491–2492",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-signal-snare",
+      "from": "signal",
+      "to": "snare",
+      "kind": "compare",
+      "locator": "English text 2491–2492 / English text 2489–2490",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-snare-escape",
+      "from": "snare",
+      "to": "escape",
+      "kind": "compare",
+      "locator": "English text 2489–2490 / English text 2487–2488",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-escape-pod3",
+      "from": "escape",
+      "to": "pod3",
+      "kind": "compare",
+      "locator": "English text 2487–2488 / English text 2543–2547",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-pod3-grave",
+      "from": "pod3",
+      "to": "grave",
+      "kind": "compare",
+      "locator": "English text 2543–2547 / English text 2548–2554",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-grave-scout",
+      "from": "grave",
+      "to": "scout",
+      "kind": "compare",
+      "locator": "English text 2548–2554 / English text 2555, 2560",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-scout-vessel",
+      "from": "scout",
+      "to": "vessel",
+      "kind": "compare",
+      "locator": "English text 2555, 2560 / English text 2556–2566",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-pod2-city",
+      "from": "pod2",
+      "to": "city",
+      "kind": "compare",
+      "locator": "English text 2723–2729 / English text 2743–2752",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-city-lab",
+      "from": "city",
+      "to": "lab",
+      "kind": "compare",
+      "locator": "English text 2743–2752 / English text 1328–1329, 2730–2736",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-lab-plans",
+      "from": "lab",
+      "to": "plans",
+      "kind": "compare",
+      "locator": "English text 1328–1329, 2730–2736 / English text 2737–2742",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-plans-towers",
+      "from": "plans",
+      "to": "towers",
+      "kind": "compare",
+      "locator": "English text 2737–2742 / English text 2869–2871",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-towers-station",
+      "from": "towers",
+      "to": "station",
+      "kind": "compare",
+      "locator": "English text 2869–2871 / English text 2849–2855",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-station-natural",
+      "from": "station",
+      "to": "natural",
+      "kind": "compare",
+      "locator": "English text 2849–2855 / English text 2856",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-natural-chert",
+      "from": "natural",
+      "to": "chert",
+      "kind": "compare",
+      "locator": "English text 2856 / English text 2711–2716",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-city-fish",
+      "from": "city",
+      "to": "fish",
+      "kind": "compare",
+      "locator": "English text 2743–2752 / English text 2753–2761",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-fish-vessel",
+      "from": "fish",
+      "to": "vessel",
+      "kind": "compare",
+      "locator": "English text 2753–2761 / English text 2556–2566",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-old-north",
+      "from": "old",
+      "to": "north",
+      "kind": "compare",
+      "locator": "English text 2480–2486 / English text 2473–2475, 2495",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-north-city-core",
+      "from": "north",
+      "to": "city-core",
+      "kind": "compare",
+      "locator": "English text 2473–2475, 2495 / English text 2497–2500",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-city-core-forge",
+      "from": "city-core",
+      "to": "forge",
+      "kind": "compare",
+      "locator": "English text 2497–2500 / English text 341, 2501–2510",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-forge-angle",
+      "from": "forge",
+      "to": "angle",
+      "kind": "compare",
+      "locator": "English text 341, 2501–2510 / English text 313, 2511–2515",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-angle-towers",
+      "from": "angle",
+      "to": "towers",
+      "kind": "compare",
+      "locator": "English text 313, 2511–2515 / English text 2869–2871",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-towers-masks",
+      "from": "towers",
+      "to": "masks",
+      "kind": "compare",
+      "locator": "English text 2869–2871 / English text 2872–2878",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-white-lab",
+      "from": "white",
+      "to": "lab",
+      "kind": "compare",
+      "locator": "English text 1319–1323, 2886–2894 / English text 1328–1329, 2730–2736",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-lab-cycle",
+      "from": "lab",
+      "to": "cycle",
+      "kind": "compare",
+      "locator": "English text 1328–1329, 2730–2736 / English text 1047–1049, 2879–2880",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-mines-masks",
+      "from": "mines",
+      "to": "masks",
+      "kind": "compare",
+      "locator": "English text 2439–2443 / English text 2872–2878",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-masks-disable",
+      "from": "masks",
+      "to": "disable",
+      "kind": "compare",
+      "locator": "English text 2872–2878 / English text 2881",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-disable-vessel",
+      "from": "disable",
+      "to": "vessel",
+      "kind": "compare",
+      "locator": "English text 2881 / English text 2556–2566",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-south-current",
+      "from": "south",
+      "to": "current",
+      "kind": "compare",
+      "locator": "English text 2516–2524 / English text 2525–2529",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-current-depths",
+      "from": "current",
+      "to": "depths",
+      "kind": "compare",
+      "locator": "English text 2525–2529 / English text 2785–2790",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-station-shuttle",
+      "from": "station",
+      "to": "shuttle",
+      "kind": "compare",
+      "locator": "English text 2849–2855 / English text 153–158, 2772–2776",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-shuttle-inside",
+      "from": "shuttle",
+      "to": "inside",
+      "kind": "compare",
+      "locator": "English text 153–158, 2772–2776 / English text 138–151, 2777–2784",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-entangle-shrine",
+      "from": "entangle",
+      "to": "shrine",
+      "kind": "compare",
+      "locator": "English text 2766–2771 / English text 2833–2838",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-shrine-sixth",
+      "from": "shrine",
+      "to": "sixth",
+      "kind": "compare",
+      "locator": "English text 2833–2838 / English text 2839–2848",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-knowledge-shrine",
+      "from": "knowledge",
+      "to": "shrine",
+      "kind": "compare",
+      "locator": "English text 2462–2467 / English text 2833–2838",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-image-moon",
+      "from": "image",
+      "to": "moon",
+      "kind": "compare",
+      "locator": "English text 2817–2822 / English text 2823–2832",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-moon-shrine",
+      "from": "moon",
+      "to": "shrine",
+      "kind": "compare",
+      "locator": "English text 2823–2832 / English text 2833–2838",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-masks-coordinates",
+      "from": "masks",
+      "to": "coordinates",
+      "kind": "compare",
+      "locator": "English text 2872–2878 / English text 2581–2584",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "compare-vessel-signal",
+      "from": "vessel",
+      "to": "signal",
+      "kind": "compare",
+      "locator": "English text 2556–2566 / English text 2491–2492",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "reading-sixth",
+      "combine": [
+        "knowledge",
+        "image",
+        "entangle"
+      ],
+      "target": "sixth",
+      "kind": "explanatory-set",
+      "locator": "English text 2465, 2770, 2820, 2836–2843",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "archive",
+      "channels": [
+        "hearth",
+        "deep",
+        "probe"
+      ],
+      "active": 3,
+      "total": 8,
+      "meaning": "probe denotes the tracking module source, including after its displacement",
+      "locator": "English text 2583, 2794–2796, 2878",
+      "evidence": "inferred",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "solanum",
+      "problem": "A body and a living interlocutor occur in distinct local states. The log records uncertainty about Solanum’s life. Do not resolve global survival or identify an unnamed body by proximity.",
+      "locator": "English text 2829, 2843, 2848",
+      "evidence": "disputed",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "location-count",
+      "problem": "A locator describes five positions. Further investigation adds a sixth. Retain both knowledge states.",
+      "locator": "English text 2720, 2840–2845",
+      "evidence": "disputed",
+      "refs": [
+        2
+      ]
+    }
+  ],
+  "clock": {
+    "design": {
+      "id": "plan",
+      "minutes": 22,
+      "quantity": "feedback interval",
+      "locator": "English text 1047–1049, 2879–2880",
+      "evidence": "primary",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    "alignment": {
+      "id": "alignment",
+      "toleranceDegrees": 5,
+      "reference": "Shared alignment point between the twins on their paired track. Distinguish receiver and alignment body.",
+      "locator": "English text 2506–2508, 2513–2515",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    "probeOrdinal": {
+      "id": "report",
+      "value": 9318054,
+      "quantity": "probe matching search criteria in this witness",
+      "locator": "English text 2582",
+      "evidence": "primary",
+      "refs": [
+        2
+      ]
+    },
+    "benchmarks": [
+      {
+        "id": "wake-station",
+        "seconds": 690,
+        "place": "station",
+        "what": "station lost",
+        "zero": "Wake Up input",
+        "locator": "General Data · Sun Station / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-sun",
+        "seconds": 1330,
+        "place": "sun",
+        "what": "supernova onset",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-hearth",
+        "seconds": 1347,
+        "place": "hearth",
+        "what": "spawn point reached",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-deep",
+        "seconds": 1353,
+        "place": "deep",
+        "what": "tracking module reached",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-bramble",
+        "seconds": 1356,
+        "place": "bramble",
+        "what": "exterior reached",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-white",
+        "seconds": 1358,
+        "place": "white",
+        "what": "station reached",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "id": "wake-vessel",
+        "seconds": 1359,
+        "place": "vessel",
+        "what": "wreck reached",
+        "zero": "Wake Up input",
+        "locator": "General Data · Supernova / Scripted Events",
+        "evidence": "secondary",
+        "refs": [
+          3
+        ]
+      }
+    ]
+  },
+  "orbits": [
+    {
+      "id": "orbit-twins",
+      "body": "twins",
+      "around": "sun",
+      "periodSeconds": 111.07,
+      "recordedSeconds": 111.5,
+      "derived": {
+        "evidence": "inferred",
+        "nominalRevolutions": 11.8844,
+        "differenceSeconds": 0.43
+      },
+      "locator": "General Data · Ember Twin / Orbit Period and community map means",
+      "evidence": "secondary",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "orbit-hearth",
+      "body": "hearth",
+      "around": "sun",
+      "periodSeconds": 250.25,
+      "recordedSeconds": 251.2,
+      "derived": {
+        "evidence": "inferred",
+        "nominalRevolutions": 5.2747,
+        "differenceSeconds": 0.95
+      },
+      "locator": "General Data · Timber Hearth / Orbit Period and community map means",
+      "evidence": "secondary",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "orbit-hollow",
+      "body": "hollow",
+      "around": "sun",
+      "periodSeconds": 397.12,
+      "recordedSeconds": 398.7,
+      "derived": {
+        "evidence": "inferred",
+        "nominalRevolutions": 3.3239,
+        "differenceSeconds": 1.58
+      },
+      "locator": "General Data · Brittle Hollow / Orbit Period and community map means",
+      "evidence": "secondary",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "orbit-deep",
+      "body": "deep",
+      "around": "sun",
+      "periodSeconds": 663.28,
+      "recordedSeconds": 666,
+      "derived": {
+        "evidence": "inferred",
+        "nominalRevolutions": 1.9901,
+        "differenceSeconds": 2.72
+      },
+      "locator": "General Data · Giant’s Deep / Orbit Period and community map means",
+      "evidence": "secondary",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "orbit-bramble",
+      "body": "bramble",
+      "around": "sun",
+      "periodSeconds": 888.58,
+      "recordedSeconds": 890.7,
+      "derived": {
+        "evidence": "inferred",
+        "nominalRevolutions": 1.4855,
+        "differenceSeconds": 2.12
+      },
+      "locator": "General Data · Dark Bramble / Orbit Period and community map means",
+      "evidence": "secondary",
+      "refs": [
+        3,
+        4
+      ]
+    }
+  ],
+  "crossCheck": {
+    "id": "hearth-rounding",
+    "periodSeconds": 250,
+    "body": "hearth",
+    "locator": "Physics Mill · Timber Hearth orbital period",
+    "evidence": "secondary",
+    "refs": [
+      5
+    ]
+  }
+}
