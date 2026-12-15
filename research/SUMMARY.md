@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 278 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 283 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -101,6 +101,12 @@ The named batches omit five entries from the Wave 19 top twenty. This supplement
 The epic crosswalk resolves 149 cards and seven episode destinations. Chromium also reproduces stale selection when a node changes on the same sheet. The First Law, Banished Lands, Covenant and two separate McCarthy views supply 326 positioned cards and 395 typed links. Controls distinguish kin, custody, office, payment and reported claims.
 
 [epic-interop](companions-v3/lineages/epic-interop.md) · [first-law-genealogy](companions-v3/lineages/first-law-genealogy.md) · [banished-genealogy](companions-v3/lineages/banished-genealogy.md) · [covenant-genealogy](companions-v3/lineages/covenant-genealogy.md) · [mccarthy-genealogies](companions-v3/lineages/mccarthy-genealogies.md) · [Baseline 4e6c52f](https://github.com/spincyc/mythograph/tree/4e6c52f664ba45a07d3506acce02d7728c08751f)
+
+### Wave 26 · Names, offices and family claims in five worlds
+
+Five blueprints position 352 cards and distinguish 487 typed relationships. Compare two Ables and the two Storm Knights. Preserve split testimony and manuscript identities across Pirate Freedom and Ægypt. The Broken Earth and Red Rising companions retain all 80 live node IDs. All ten existing presets opened correctly in the browser.
+
+[pirate-freedom-genealogy](companions-v3/lineages/pirate-freedom-genealogy.md) · [wizard-knight-genealogy](companions-v3/lineages/wizard-knight-genealogy.md) · [aegypt-genealogy](companions-v3/lineages/aegypt-genealogy.md) · [broken-earth-genealogy](companions-v3/lineages/broken-earth-genealogy.md) · [red-rising-genealogy](companions-v3/lineages/red-rising-genealogy.md) · [Baseline a378e53](https://github.com/spincyc/mythograph/tree/a378e53ee7a74dcec3aadada62d3a4bfdbf513d6)
 
 ## Waves 15–21
 
