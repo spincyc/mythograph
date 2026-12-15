@@ -1,0 +1,910 @@
+{
+  "id": "ordeals",
+  "title": "Trials, Ordeals & Contested Evidence",
+  "summary": "Why can a crowd learn who carried Spes and still leave Sigurd without redress? Compare two crossings, one cancelled ordeal and the two explanations of a fourteen-year term.",
+  "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+  "targets": [
+    "studies/ordeals/index.html",
+    "studies/index.html",
+    "tools/studies.js",
+    "studies.html#ordeals"
+  ],
+  "gallery": 20,
+  "confidence": "Primary only for these English editions and their narrated claims. Comparison is inferred. No claims about historical legal practice, borrowing, medieval originals or print pagination.",
+  "citations": [
+    {
+      "id": "T",
+      "title": "The Romance of Tristan and Iseult, retold by Joseph Bédier, translated by Hilaire Belloc, 1913",
+      "url": "https://www.gutenberg.org/cache/epub/14244/pg14244.txt",
+      "sha256": "861763d46e9c7241df3c3b5a3b1d8b577d0f89e7f5bc5718bf6443085ef5214d"
+    },
+    {
+      "id": "G",
+      "title": "Grettir’s Saga, anonymous, translator unspecified in file header",
+      "url": "https://www.gutenberg.org/cache/epub/347/pg347.txt",
+      "sha256": "1fe7d90f6525102222560392e23ab414788f816f40a08c75b2f5ce52d7b61f25"
+    },
+    {
+      "id": "M",
+      "title": "Spoon River Anthology, Edgar Lee Masters",
+      "url": "https://www.gutenberg.org/cache/epub/1280/pg1280.txt",
+      "sha256": "c0f36f51baae63a5e2745d2955e5742d1ba30f98bc2a60470f5ccf152479ccec"
+    }
+  ],
+  "locators": "Raw UTF-8 splitlines, one-based inclusive from header.",
+  "sections": [
+    "Watch the feet",
+    "Who chose the audience?",
+    "The crowd helps write an exception",
+    "The empty place where a result should go",
+    "Fourteen years, twice"
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 30,
+        "maxItems": 30,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "part": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "part",
+            "lines",
+            "observation",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "plates": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "add": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "add",
+                    "caption"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "states",
+              "counterexample"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "add": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "add",
+                    "caption"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              },
+              "results": {
+                "type": "object",
+                "properties": {
+                  "G6": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "steps": {
+                        "type": "null"
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "steps"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "T8": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "steps": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "steps"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "G6",
+                  "T8"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "states",
+              "counterexample",
+              "results"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grammar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "layout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "add": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "add",
+                    "caption"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "counterexample": {
+                "type": "string",
+                "minLength": 1
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "years": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "row",
+                    "years",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "grammar",
+              "type",
+              "layout",
+              "states",
+              "counterexample",
+              "labels"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "minItems": 3,
+        "items": false
+      },
+      "disputes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "issue": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "rows",
+            "issue"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "rows",
+      "plates",
+      "disputes"
+    ],
+    "additionalProperties": false
+  },
+  "dataset": {
+    "rows": [
+      {
+        "id": "T1",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          1925,
+          1940
+        ],
+        "observation": "The lords object to both earlier decisions. Mark recalls the unanswered challenge.",
+        "type": "primary"
+      },
+      {
+        "id": "T2",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2004,
+          2011
+        ],
+        "observation": "Iseult asks for Arthur as guarantor against renewed trials.",
+        "type": "primary"
+      },
+      {
+        "id": "T3",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2013,
+          2028
+        ],
+        "observation": "Perinis asks Tristan to appear as a pilgrim. Tristan agrees.",
+        "type": "primary"
+      },
+      {
+        "id": "T4",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2038,
+          2055
+        ],
+        "observation": "The two companies face each other. A knight calls the pilgrim.",
+        "type": "primary"
+      },
+      {
+        "id": "T5",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2057,
+          2063
+        ],
+        "observation": "Iseult privately directs the stumble.",
+        "type": "primary"
+      },
+      {
+        "id": "T6",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2065,
+          2073
+        ],
+        "observation": "He stumbles. Iseult attributes weakness to travel and gives a clasp.",
+        "type": "primary"
+      },
+      {
+        "id": "T7",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2075,
+          2100
+        ],
+        "observation": "The queen gives valuables away. Mark accepts her oath excepting himself and the pilgrim.",
+        "type": "primary"
+      },
+      {
+        "id": "T8",
+        "source": "T",
+        "part": "The Ordeal by Iron",
+        "lines": [
+          2102,
+          2111
+        ],
+        "observation": "Iseult stumbles, takes nine steps carrying iron and shows clean hands. The spectators praise God.",
+        "type": "primary"
+      },
+      {
+        "id": "T9",
+        "source": "T",
+        "part": "The Little Fairy Bell",
+        "lines": [
+          2117,
+          2119
+        ],
+        "observation": "Tristan loosens his pilgrim’s cape back at Orri’s hut.",
+        "type": "primary"
+      },
+      {
+        "id": "S1",
+        "source": "G",
+        "part": "LXXXVIII",
+        "lines": [
+          7317,
+          7325
+        ],
+        "observation": "Sigurd produces witnesses and infers intent.",
+        "type": "primary"
+      },
+      {
+        "id": "S2",
+        "source": "G",
+        "part": "LXXXVIII",
+        "lines": [
+          7327,
+          7334
+        ],
+        "observation": "The oath is communicated and Spes plans with Thorsteinn.",
+        "type": "primary"
+      },
+      {
+        "id": "S3",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7349,
+          7364
+        ],
+        "observation": "Rain floods the way. A beggar offers to carry Spes.",
+        "type": "primary"
+      },
+      {
+        "id": "S4",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7376,
+          7390
+        ],
+        "observation": "Spes feigns reluctance. He falls and touches her legs.",
+        "type": "primary"
+      },
+      {
+        "id": "S5",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7392,
+          7401
+        ],
+        "observation": "The onlookers plead for the beggar. She pays him.",
+        "type": "primary"
+      },
+      {
+        "id": "S6",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7406,
+          7417
+        ],
+        "observation": "The oath addresses money and contact. Many accept it.",
+        "type": "primary"
+      },
+      {
+        "id": "S7",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7420,
+          7427
+        ],
+        "observation": "Kin support Spes and divorce is granted.",
+        "type": "primary"
+      },
+      {
+        "id": "S8",
+        "source": "G",
+        "part": "LXXXIX",
+        "lines": [
+          7428,
+          7434
+        ],
+        "observation": "The narrator favours Sigurd. Identification of Thorsteinn brings no redress.",
+        "type": "primary"
+      },
+      {
+        "id": "G1",
+        "source": "G",
+        "part": "XXXVIII",
+        "lines": [
+          3344,
+          3354
+        ],
+        "observation": "Misrecognition precedes the spread of fire.",
+        "type": "primary"
+      },
+      {
+        "id": "G2",
+        "source": "G",
+        "part": "XXXVIII",
+        "lines": [
+          3356,
+          3375
+        ],
+        "observation": "The traders see remains and circulate blame before Grettir arrives.",
+        "type": "primary"
+      },
+      {
+        "id": "G3",
+        "source": "G",
+        "part": "XXXIX",
+        "lines": [
+          3389,
+          3404
+        ],
+        "observation": "Olaf entertains lack of intent. Grettir reports survivors at departure. Olaf orders iron.",
+        "type": "primary"
+      },
+      {
+        "id": "G4",
+        "source": "G",
+        "part": "XXXIX",
+        "lines": [
+          3406,
+          3420
+        ],
+        "observation": "The boy treats guilt as established during the procession.",
+        "type": "primary"
+      },
+      {
+        "id": "G5",
+        "source": "G",
+        "part": "XXXIX",
+        "lines": [
+          3422,
+          3432
+        ],
+        "observation": "Grettir lashes out. The boy’s nature becomes conjecture and the king receives reports.",
+        "type": "primary"
+      },
+      {
+        "id": "G6",
+        "source": "G",
+        "part": "XXXIX",
+        "lines": [
+          3434,
+          3436
+        ],
+        "observation": "Olaf cancels the test.",
+        "type": "primary"
+      },
+      {
+        "id": "G7",
+        "source": "G",
+        "part": "XXXIX",
+        "lines": [
+          3451,
+          3457
+        ],
+        "observation": "Lack of intent still seems plausible to Olaf. Further clearance is refused.",
+        "type": "primary"
+      },
+      {
+        "id": "M1",
+        "source": "M",
+        "part": "The Town Marshal",
+        "lines": [
+          1305,
+          1307
+        ],
+        "observation": "The marshal admits striking Jack first.",
+        "type": "primary"
+      },
+      {
+        "id": "M2",
+        "source": "M",
+        "part": "The Town Marshal",
+        "lines": [
+          1308,
+          1312
+        ],
+        "observation": "He claims a dream visit to one juror and judges fourteen years enough.",
+        "type": "primary"
+      },
+      {
+        "id": "M3",
+        "source": "M",
+        "part": "Jack McGuire",
+        "lines": [
+          1320,
+          1329
+        ],
+        "observation": "Jack recounts transfer to jail and confirms the sequence.",
+        "type": "primary"
+      },
+      {
+        "id": "M4",
+        "source": "M",
+        "part": "Jack McGuire",
+        "lines": [
+          1330,
+          1339
+        ],
+        "observation": "He reports a bargain involving Rhodes and a fourteen-year term, then literacy.",
+        "type": "primary"
+      },
+      {
+        "id": "M5",
+        "source": "M",
+        "part": "Mrs. George Reece",
+        "lines": [
+          2449,
+          2455
+        ],
+        "observation": "She blames Rhodes and his son for the bank’s fall.",
+        "type": "primary"
+      },
+      {
+        "id": "M6",
+        "source": "M",
+        "part": "The Spooniad",
+        "lines": [
+          6920,
+          6926
+        ],
+        "observation": "A crowd cries for lynching as the fragment ends.",
+        "type": "primary"
+      }
+    ],
+    "plates": [
+      {
+        "id": "exceptions",
+        "grammar": "rhetoric",
+        "type": "inferred",
+        "layout": "Pair river and swamp rows. Columns show witnesses, contact, payment, oath, disclosure. Hollow triangles mark private information and labelled dotted links join exceptions to their referents. Keep words beside the symbols.",
+        "states": [
+          {
+            "id": "crowd",
+            "add": [
+              "T4",
+              "T6",
+              "T7",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ],
+            "caption": "Show visible actions and public speech only. Suppress the narrator’s cue of pretence in S4."
+          },
+          {
+            "id": "plans",
+            "add": [
+              "T1",
+              "T2",
+              "T3",
+              "T5",
+              "S1",
+              "S2"
+            ],
+            "caption": "Restore private messages and narrative qualifications. Connect T5 to T6 and S5 to S6."
+          },
+          {
+            "id": "after",
+            "add": [
+              "T8",
+              "T9",
+              "S7",
+              "S8"
+            ],
+            "caption": "Reveal each identity and compare the outcomes. Keep the divorce in place."
+          }
+        ],
+        "counterexample": "The saga’s payment is relevant to the oath. The romance’s clasp is outside the wording."
+      },
+      {
+        "id": "iron",
+        "grammar": "census",
+        "type": "inferred",
+        "layout": "Two rows with fixed columns for proposal, approach, completion, aftermath. Nine equal ticks in Iseult’s completion cell. Use a labelled gap for cancellation. No common timeline.",
+        "states": [
+          {
+            "id": "ordered",
+            "add": [
+              "G1",
+              "G2",
+              "G3",
+              "T1",
+              "T2"
+            ],
+            "caption": "Locate the accusation and requested proof."
+          },
+          {
+            "id": "approach",
+            "add": [
+              "G4",
+              "G5",
+              "T7"
+            ],
+            "caption": "Show the intervention and the accepted wording."
+          },
+          {
+            "id": "outcome",
+            "add": [
+              "G6",
+              "G7",
+              "T8"
+            ],
+            "caption": "End Grettir’s path before the test. Show Iseult’s nine steps."
+          }
+        ],
+        "counterexample": "Cancelling the test cannot count as an unsuccessful performance.",
+        "results": {
+          "G6": {
+            "status": "cancelled",
+            "steps": null
+          },
+          "T8": {
+            "status": "completed",
+            "steps": 9
+          }
+        }
+      },
+      {
+        "id": "term",
+        "grammar": "rhetoric",
+        "type": "inferred",
+        "layout": "Stack witness rows in reading order. Align two outlined number labels under years. Mark one as approval and one as reported sentence. Attach explanations with separate labelled branches.",
+        "states": [
+          {
+            "id": "agreement",
+            "add": [
+              "M1",
+              "M3"
+            ],
+            "caption": "Show sequence and only the numeric clauses of M2 and M4, with source links."
+          },
+          {
+            "id": "reasons",
+            "add": [
+              "M2",
+              "M4"
+            ],
+            "caption": "Expand both claims without moving the two labels."
+          },
+          {
+            "id": "context",
+            "add": [
+              "M5",
+              "M6"
+            ],
+            "caption": "Set contextual witnesses apart with a divider. Neither describes the bargain."
+          }
+        ],
+        "counterexample": "Matching quantities supply no additional witness to either explanation.",
+        "labels": [
+          {
+            "row": "M2",
+            "years": 14,
+            "role": "approved"
+          },
+          {
+            "row": "M4",
+            "years": 14,
+            "role": "reported"
+          }
+        ]
+      }
+    ],
+    "disputes": [
+      {
+        "type": "disputed",
+        "rows": [
+          "M2",
+          "M4"
+        ],
+        "issue": "Competing accounts of decisive agency. The existence of either event does not logically exclude the other."
+      }
+    ]
+  },
+  "implementation": "Static HTML, inline SVG and local script. No remote fetch. Each state adds rows cumulatively in array order. Fragment #plate/state selects one cumulative prefix and resets others to their first state. Invalid keys restore defaults. Native radios and arrow keys update fragment, preserve focus and announce caption. Evidence ID buttons jump to the full table and back. Ink #142231 on white, 3 px focus, 44 px targets. Text equivalents in HTML. Stack rows below 640 px. Print all states. No script shows prose, full table and all captions. No motion.",
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nd=json.loads(Path('research/studies-v3/ordeals.json').read_text())\ndef check(x):\n r={v['id']:v for v in x['rows']}\n assert len(r)==len(x['rows'])==30\n assert all(v['type']=='primary' and v['source'] in ('T','G','M') and 0<v['lines'][0]<=v['lines'][1] for v in r.values())\n assert {k for p in x['plates'] for s in p['states'] for k in s['add']}==set(r)\n a,b,c=x['plates']\n assert 'T5' not in a['states'][0]['add'] and 'T5' in a['states'][1]['add']\n assert b['results']=={'G6':{'status':'cancelled','steps':None},'T8':{'status':'completed','steps':9}}\n assert [(z['row'],z['years'],z['role']) for z in c['labels']]==[('M2',14,'approved'),('M4',14,'reported')]\n assert x['disputes'][0]['rows']==['M2','M4']\ncheck(d['dataset'])\nfor fn in [lambda y:y['plates'][1]['results']['G6'].update(steps=1),lambda y:y['plates'][0]['states'][0]['add'].append('T5'),lambda y:y['disputes'][0]['rows'].pop(),lambda y:y['plates'][2]['labels'][0].update(role='reported'),lambda y:y['rows'][2].update(lines=[9,1])]:\n y=copy.deepcopy(d['dataset']);fn(y)\n try:check(y)\n except AssertionError:pass\n else:raise AssertionError('mutation survived')\nprint('Ordeals positive and five rejections passed')\n",
+  "integration": {
+    "number": 20,
+    "route": "studies.html#ordeals",
+    "schemaInstance": "/dataset",
+    "rows": "/dataset/rows",
+    "plates": "/dataset/plates"
+  }
+}

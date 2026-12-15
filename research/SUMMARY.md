@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 332 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 337 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -78,6 +78,18 @@ Index 246 Spoon River headings, 25 Winesburg units and 49 sections in Tagore’s
 Nine reader shards exercise event round trips. Eight inspector examples support twenty directed switches. The workbench compiles a four-sheet sample through the current Node compiler and rejects a bad source index. Browser behaviour, production adapters and cover optimization remain engineering proposals.
 
 [text-reader-protocol](ux-v3/text-reader-protocol.md) · [dispute-inspector-ux](ux-v3/dispute-inspector-ux.md) · [authoring-workbench](ux-v3/authoring-workbench.md) · [Baseline ff05dbd](https://github.com/spincyc/mythograph/tree/ff05dbd5ef55088d06c138795c50bd5bcf26203d)
+
+### Offline Visual Studies integration
+
+The [gallery](../studies/index.html#L271) and [packer](../tools/studies.js#L9) currently list eight pages. Wave 20 proposed the next eight. The ten Wave 33 essays would bring the combined set to 26. Reserve each new slug once in the packer, gallery entries and parallel cover motifs. The gallery reads the slug from the fragment, mounts the selected document with `srcdoc` and returns focus through its gallery link.
+
+Each future `studies/<slug>/index.html` needs a local `../index.html` return link, embedded CSS, script and data, and an evidence table readable without a network request. Test the packed HTML with [the independent-page checks](../tests/studies.test.js) and register one operable selector per essay in [the browser sweep](../tests/studies_browser.py). Reject network activity on load or plate changes. Measure escaped bytes after packing. At the Wave 33 baseline the eight source pages span 13,317–23,925 bytes each, and `renderStudies("")` produces 179,217 bytes before fonts. The full site build emits a 266,114-byte `studies.html` with fonts.
+
+### Wave 33 · Visual Studies 17–21 · What reaches the observer?
+
+Five essays and seventeen offline plate designs use 127 primary evidence rows. Follow an intercepted message, a plea at a wall, a vessel recovered without its crew, the interrupted testing of a claim and a descent below street level. Each integration record locates its evidence and schema instance.
+
+[intercepted-mail](studies-v3/intercepted-mail.md) · [sieges](studies-v3/sieges.md) · [ghost-ships](studies-v3/ghost-ships.md) · [ordeals](studies-v3/ordeals.md) · [underground](studies-v3/underground.md) · [Baseline 0631e9d](https://github.com/spincyc/mythograph/tree/0631e9d9f5d239444a4dec9884223ea6aa268bc1)
 
 ## Waves 22–28
 

@@ -1,0 +1,619 @@
+{
+  "id": "intercepted-mail",
+  "title": "Intercepted Mail: Letters, Telegrams & Delayed News",
+  "summary": "Poe’s folded sheet, Doyle’s fragmentary telegram and Ibsen’s locked letterbox show how much a bystander can learn before a message is opened.",
+  "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+  "confidence": "Three English Gutenberg texts checked. No decipherment of the missing illustrations, original Norwegian collation or independent performance record.",
+  "targets": [
+    "studies/intercepted-mail/index.html",
+    "studies/index.html",
+    "tools/studies.js"
+  ],
+  "ordinal": 17,
+  "study": {
+    "sources": [
+      {
+        "id": "P",
+        "file": "2148.txt",
+        "title": "Edgar Allan Poe, The Purloined Letter, Works II",
+        "url": "https://www.gutenberg.org/cache/epub/2148/pg2148.txt",
+        "sha256": "159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e"
+      },
+      {
+        "id": "D",
+        "file": "108.txt",
+        "title": "Arthur Conan Doyle, The Adventure of the Missing Three-Quarter",
+        "url": "https://www.gutenberg.org/cache/epub/108/pg108.txt",
+        "sha256": "8c4de14b3a1952417eca4673fcb1b8aa8f946f8a4164f10ec761368af34d5e5a"
+      },
+      {
+        "id": "I",
+        "file": "2542.txt",
+        "title": "Henrik Ibsen, A Doll’s House, translated by R. Farquharson Sharp",
+        "url": "https://www.gutenberg.org/cache/epub/2542/pg2542.txt",
+        "sha256": "d72a481b08ca7ace73e8ca2087b2baec29fc00e0d6e493f5e877b12116bccf4f"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "P1",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          190,
+          203
+        ],
+        "item": "original",
+        "lane": "table",
+        "claim": "The address faces up. The Minister recognizes the hand.",
+        "sha256": "0f45c35836135fca9011040c88662c243eee547192035a613ca35b83db72ed51"
+      },
+      {
+        "id": "P2",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          204,
+          217
+        ],
+        "item": "decoy",
+        "lane": "table",
+        "claim": "The Minister leaves his own letter. The owner sees him take hers.",
+        "sha256": "a349580c2751a37f1a5a18a09d02cd8272d639e990f022db67986592421e0613"
+      },
+      {
+        "id": "P3",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          778,
+          800
+        ],
+        "item": "original",
+        "lane": "rack",
+        "claim": "Dupin sees a soiled sheet bearing the Minister’s seal.",
+        "sha256": "60e7cad5439ce772309efe443c04ab39b54dec7ae57457374cfd54cb456033b8"
+      },
+      {
+        "id": "P4",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          817,
+          828
+        ],
+        "item": "original",
+        "lane": "rack",
+        "claim": "Dupin interprets edge wear as evidence of reversed folds.",
+        "sha256": "6f8b51e4206cb84696d338430709b2489d9bfad964bc0e323266acd6fa7462d8"
+      },
+      {
+        "id": "P5",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          830,
+          840
+        ],
+        "item": "original",
+        "lane": "pocket",
+        "claim": "Dupin pockets the original and leaves a lookalike.",
+        "sha256": "e2349210f421f2dfd449e15b9d73b0968b24e3c288d783f02840f80046bae8fd"
+      },
+      {
+        "id": "P6",
+        "source": "P",
+        "type": "primary",
+        "lines": [
+          862,
+          891
+        ],
+        "item": "copy",
+        "lane": "rack",
+        "claim": "Dupin anticipates discovery of his handwriting inside the substitute.",
+        "sha256": "418261112fcb8c9eeca7eb3ced246320fcb6682e5ebb60d6ab3782a691414ff7"
+      },
+      {
+        "id": "D1",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          10440,
+          10464
+        ],
+        "item": "reassurance",
+        "lane": "hotel",
+        "claim": "The employee recalls the incoming telegram around six and an answer carried away by Staunton.",
+        "sha256": "79e246072908ea06336d067509bde5c639b0f65900389e86f358884190b5216e"
+      },
+      {
+        "id": "D2",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          10483,
+          10517
+        ],
+        "item": "impression",
+        "lane": "hotel",
+        "claim": "Holmes infers a danger to several people from a partial impression.",
+        "sha256": "5ff9d12838dda96f8c734143e2ee1da5c55580c26fb548f56d3970bbd1b1dae6"
+      },
+      {
+        "id": "D3",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          10624,
+          10667
+        ],
+        "item": "counterfoil",
+        "lane": "office",
+        "claim": "A clerk supplies the form after Holmes claims to be the sender.",
+        "sha256": "9f131b48b38b01ea746a58202d343a8cb9acc5fbff98a2a456bcf861e9976dd6"
+      },
+      {
+        "id": "D4",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          10828,
+          10845
+        ],
+        "item": "reply",
+        "lane": "desk",
+        "claim": "Armstrong denies contact. Holmes alleges dispatch at 6:15 the previous evening.",
+        "sha256": "7faac7f33c662228b32bcbd117eedee503d8f4b842683a87007f1a14bf7ca294"
+      },
+      {
+        "id": "D5",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          11172,
+          11193
+        ],
+        "item": "reply",
+        "lane": "cottage",
+        "claim": "Armstrong identifies the reply and describes Staunton’s concealed marriage.",
+        "sha256": "cf8b1025a85f438d5a7e3303a11865715109a5884635fc2ac1e80be8a23a6389"
+      },
+      {
+        "id": "D6",
+        "source": "D",
+        "type": "primary",
+        "lines": [
+          11194,
+          11201
+        ],
+        "item": "warning",
+        "lane": "cottage",
+        "claim": "Armstrong says the father relayed the urgency to Staunton. His wife dies.",
+        "sha256": "2e4becacba10ad4113cc0bb93e26f23f9da29ff20020190ebeb79660fc5828e8"
+      },
+      {
+        "id": "I1",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          3270,
+          3280
+        ],
+        "item": "first",
+        "lane": "box",
+        "claim": "Nora hears the drop and Krogstad’s retreat.",
+        "sha256": "9d111b07a2d41ace9adf749642c6fc65d2f6a79a91bae70f9cd58a7a3847e5ad"
+      },
+      {
+        "id": "I2",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          3400,
+          3415
+        ],
+        "item": "first",
+        "lane": "box",
+        "claim": "Helmer keeps the key. Mrs Linde proposes recall.",
+        "sha256": "2ac6228afd129ad795d9e8fb0361f917a2b3d3e80fee6d5eb3d6ffc2f57f81f3"
+      },
+      {
+        "id": "I3",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          3482,
+          3492
+        ],
+        "item": "first",
+        "lane": "box",
+        "claim": "The music stops Helmer at the doorway.",
+        "sha256": "5c0a2e065b2cad2d1fcd842f19cce7e6b1f58fa581830414232acaa745044ae1"
+      },
+      {
+        "id": "I4",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          3573,
+          3599
+        ],
+        "item": "first",
+        "lane": "box",
+        "claim": "Helmer suspects a letter and grants a postponement.",
+        "sha256": "ecf69aeaa3c9b0a9acf602a3ae67e7af9d1ab5d931518816eb2fa1ac40ee7d03"
+      },
+      {
+        "id": "I5",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          3932,
+          3958
+        ],
+        "item": "first",
+        "lane": "box",
+        "claim": "Mrs Linde opposes withdrawal after twenty-four hours.",
+        "sha256": "6df7687905021cdb532de57547ce3a74116214096d39ed0e6b31a6d5bff3555a"
+      },
+      {
+        "id": "I6",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          4394,
+          4421
+        ],
+        "item": "first",
+        "lane": "hand",
+        "claim": "Helmer empties the box and shows a handful of mail.",
+        "sha256": "50c58d50f61116ff785f41f6ba1173fd63f0c689434b977252394aa11fdac27b"
+      },
+      {
+        "id": "I7",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          4493,
+          4513
+        ],
+        "item": "first",
+        "lane": "room",
+        "claim": "Nora imagines the reading. Helmer reappears with a letter open.",
+        "sha256": "045e8a0a0b8e36c670a9af0a66db3b68a6fe6c552d0d5fe088df95344e2f4ef5"
+      },
+      {
+        "id": "I8",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          4610,
+          4621
+        ],
+        "item": "second",
+        "lane": "hand",
+        "claim": "The maid announces mail for Nora. Helmer takes it.",
+        "sha256": "cd73da656ea7f2b55b3349a1066fe73d861aa0e6b399da8ea57d7009b6318f90"
+      },
+      {
+        "id": "I9",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          4623,
+          4643
+        ],
+        "item": "bond",
+        "lane": "stove",
+        "claim": "Helmer sees the returned bond and burns it with both letters.",
+        "sha256": "9ee2b91d142479e319438da4cd6ce9903787e998bc0cfd1250e504193dcc8eff"
+      },
+      {
+        "id": "I10",
+        "source": "I",
+        "type": "primary",
+        "lines": [
+          4797,
+          4806
+        ],
+        "item": "memory",
+        "lane": "room",
+        "claim": "Nora describes being transferred from her father’s hands.",
+        "sha256": "646bfc91255439488d7fc4865c6aed893d3350c23eba05cf182403943a9b422c"
+      }
+    ],
+    "plates": [
+      {
+        "id": "sheets",
+        "grammar": "epistemic",
+        "title": "The side that faces up",
+        "lanes": [
+          "table",
+          "rack",
+          "pocket"
+        ],
+        "steps": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "draw": "Three horizontal surfaces. Give the original a persistent solid outline, the Minister’s decoy a dotted frame and Dupin’s copy a double border. Preserve the decoy at the table.",
+        "control": "Select owner, Minister or first visitor at P1–P2. At P4 reverse the face label. At P5 split pocket and rack. P6 adds a hollow forecast.",
+        "counterexample": "Dupin’s prediction gives no observed opening. A refold creates no fourth letter."
+      },
+      {
+        "id": "wire",
+        "grammar": "testimony",
+        "title": "What the hotel kept",
+        "lanes": [
+          "hotel",
+          "office",
+          "desk",
+          "cottage"
+        ],
+        "steps": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6"
+        ],
+        "draw": "Split the hotel lane into incoming wire and outgoing impression. Use a ragged gap for missing words. Join counterfoil and reply with a labelled evidence link.",
+        "control": "Reveal D1–D6 in order or pin D4 against D5. Switch speaker to keep Holmes’s asserted dispatch separate from Armstrong’s denial and later admission.",
+        "counterexample": "Subtracting approximate receipt from asserted dispatch cannot give transit time. The father’s report has no specified medium here."
+      },
+      {
+        "id": "key",
+        "grammar": "blocking",
+        "title": "Who holds the key",
+        "lanes": [
+          "box",
+          "hand",
+          "room",
+          "stove"
+        ],
+        "steps": [
+          "I1",
+          "I2",
+          "I3",
+          "I4",
+          "I5",
+          "I6",
+          "I7",
+          "I8",
+          "I9",
+          "I10"
+        ],
+        "draw": "Hold the first letter at the box for five beats. At I7 shade the hidden room. Give the second envelope a second track. Move both and the bond to the stove at I9.",
+        "control": "Step by cue. Toggle addressee and first reader at I8–I9. At I10 put Nora’s recollection beneath the diagram as a comparison.",
+        "counterexample": "A proposed recall cannot move the letter. Nora’s agreement does not establish that she read the second letter."
+      }
+    ],
+    "limits": {
+      "missingWordsMin": 6,
+      "deliveryMinutes": null,
+      "recallExecuted": false,
+      "readByNora": null
+    }
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sources": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "file",
+            "title",
+            "url",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "evidence": {
+        "type": "array",
+        "minItems": 22,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "primary"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "item": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lane": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "type",
+            "lines",
+            "item",
+            "lane",
+            "claim",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "plates": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grammar": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lanes": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "draw": {
+              "type": "string",
+              "minLength": 1
+            },
+            "control": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counterexample": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "grammar",
+            "title",
+            "lanes",
+            "steps",
+            "draw",
+            "control",
+            "counterexample"
+          ],
+          "additionalProperties": false
+        },
+        "uniqueItems": true
+      },
+      "limits": {
+        "type": "object",
+        "properties": {
+          "missingWordsMin": {
+            "type": "integer"
+          },
+          "deliveryMinutes": {
+            "type": "null"
+          },
+          "recallExecuted": {
+            "type": "boolean"
+          },
+          "readByNora": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "missingWordsMin",
+          "deliveryMinutes",
+          "recallExecuted",
+          "readByNora"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "sources",
+      "evidence",
+      "plates",
+      "limits"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "seal": "6e588f0b75abcbe053bff1adb621f7abbca70e7b0575d5595343145d815c3b22",
+  "offline": {
+    "initial": "#sheets/P1",
+    "route": "#<plate>/<step>",
+    "transition": "Resolve the step against its plate and replay the prefix from the start. Clear pins on plate change. Reset a bad route to #sheets/P1. No network or storage required.",
+    "navigation": [
+      "Previous",
+      "Next",
+      "Pin",
+      "Reset",
+      "Evidence"
+    ]
+  },
+  "selfCheck": "import os,copy,json,hashlib\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nd=json.loads(Path('research/studies-v3/intercepted-mail.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\ndef check(x):\n v.validate(x)\n refs={s['id']:s for s in x['sources']}\n assert set(refs)=={'P','D','I'}\n rows={r['id']:r for r in x['evidence']}\n assert list(rows)==[f'{k}{n+1}' for k,m in [('P',6),('D',6),('I',10)] for n in range(m)] and len(x['evidence'])==22\n for k,s in refs.items():\n    group=[r for r in rows.values() if r['id'][0]==k]\n    assert all(r['source']==k and r['lines'][0]<=r['lines'][1] for r in group)\n    assert all(r['lines'][1]<t['lines'][0] for r,t in zip(group,group[1:]))\n    if os.getenv('MAIL_PG_DIR'):\n        raw=(Path(os.environ['MAIL_PG_DIR'])/s['file']).read_bytes()\n        assert sha(raw)==s['sha256']\n        lines=raw.decode().splitlines()\n        for r in group:\n            a,b=r['lines']\n            assert sha('\\n'.join(lines[a-1:b]).encode())==r['sha256']\n for plate,k in zip(x['plates'],'PDI'):\n    assert plate['steps']==[i for i in rows if i.startswith(k)]\n    assert all(rows[i]['lane'] in plate['lanes'] for i in plate['steps'])\n assert rows['P4']['item']==rows['P1']['item']!=rows['P6']['item']\n assert rows['D1']['item']!=rows['D2']['item'] and rows['D4']['item']==rows['D5']['item']\n assert x['limits']==dict(missingWordsMin=6,deliveryMinutes=None,recallExecuted=False,readByNora=None)\n assert rows['I7']['item']!=rows['I8']['item'] and rows['I9']['item']=='bond'\n assert sha(json.dumps(x,sort_keys=True).encode())==d['seal']\ncheck(d['study'])\nbad=[('evidence.0.type','inferred'),('evidence.3.item','copy'),('evidence.5.item','original'),('evidence.7.lines',[10488,10458]),('evidence.9.source','I'),('limits.missingWordsMin',5),('limits.deliveryMinutes',15),('limits.recallExecuted',True),('limits.readByNora',True),('evidence.19.item','first'),('plates.0.steps.1','P1'),('plates.1.steps.0','D6')]\nfor path,value in bad:\n y=copy.deepcopy(d['study']);p=y\n *steps,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n for j in steps:p=p[j]\n p[k]=value\n try:check(y)\n except (AssertionError,ValidationError):continue\n raise RuntimeError(path)\nprint('Intercepted Mail: schema, 22 observations, 3 plate sequences passed,',len(bad),'mutations rejected')\n",
+  "integration": {
+    "number": 17,
+    "route": "studies.html#intercepted-mail",
+    "schemaInstance": "/study",
+    "rows": "/study/evidence",
+    "plates": "/study/plates"
+  }
+}

@@ -1,0 +1,634 @@
+{
+  "id": "underground",
+  "number": 21,
+  "title": "Underground Worlds | Sewers, Mines, Crypts & Catacombs",
+  "summary": "What travels through a barrier before a person can? Compare a silent gate, two series of twenty calls, three coffin inspections and bells that outlast a voice.",
+  "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+  "targets": [
+    "studies/underground/index.html",
+    "studies/index.html",
+    "tools/studies.js"
+  ],
+  "confidence": "Four Gutenberg texts checked directly in English, including two translations. No French collation, acoustical measurement or archaeological survey. All encodings are editorial.",
+  "sources": [
+    {
+      "id": "135",
+      "type": "primary",
+      "edition": "Victor Hugo, Les Misérables, Isabel Florence Hapgood",
+      "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+      "sha256": "6cf3b9d6fc5e6f733737425267d3af296d7f99f9b9fd1d255a3ab7689a6346ab"
+    },
+    {
+      "id": "56528",
+      "type": "primary",
+      "edition": "Émile Zola, Germinal, Havelock Ellis",
+      "url": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt",
+      "sha256": "5419b224014248f2fb4682a89365bf65559c65e31872a3fc535d6d4e2436b4e8"
+    },
+    {
+      "id": "345",
+      "type": "primary",
+      "edition": "Bram Stoker, Dracula",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28"
+    },
+    {
+      "id": "1063",
+      "type": "primary",
+      "edition": "Edgar Allan Poe, The Cask of Amontillado",
+      "url": "https://www.gutenberg.org/cache/epub/1063/pg1063.txt",
+      "sha256": "8acff87c5a6beb6b5da6ff3529d3b8593c1cdb0a298125cd231682557f20e887"
+    }
+  ],
+  "locator": "One-based inclusive UTF-8 splitlines including headings and blanks. SHA256 over raw file bytes and over UTF-8 passage lines joined by LF without a final LF.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "evidence",
+      "plates"
+    ],
+    "properties": {
+      "evidence": {
+        "type": "array",
+        "minItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "source",
+            "locator",
+            "lines",
+            "sha256",
+            "observer",
+            "primary",
+            "channel",
+            "passage",
+            "inferred"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z-]*$"
+            },
+            "source": {
+              "enum": [
+                "135",
+                "56528",
+                "345",
+                "1063"
+              ]
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "observer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "channel": {
+              "enum": [
+                "sight",
+                "silence",
+                "noise",
+                "reply",
+                "dream",
+                "voice"
+              ]
+            },
+            "passage": {
+              "enum": [
+                "barred",
+                "crossed",
+                "open",
+                "unknown"
+              ]
+            },
+            "inferred": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "uniqueItems": true
+      },
+      "plates": {
+        "type": "array",
+        "minItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "grammar",
+            "locations",
+            "tracks",
+            "marks",
+            "interaction",
+            "reject"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z-]*$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grammar": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "tracks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z-]*$"
+              },
+              "uniqueItems": true
+            },
+            "marks": {
+              "type": "string",
+              "minLength": 1
+            },
+            "interaction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reject": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "uniqueItems": true
+      }
+    }
+  },
+  "fixture": {
+    "evidence": [
+      {
+        "id": "flies",
+        "source": "135",
+        "locator": "V.III.7",
+        "lines": [
+          64592,
+          64613
+        ],
+        "sha256": "d0913f050e973a5ba69dd735e212895bfd988ec6725163edeca6f5faf838bb4c",
+        "observer": "Valjean",
+        "primary": "The grating looks little used. He can see the shore as flies go in and out.",
+        "channel": "sight",
+        "passage": "barred",
+        "inferred": "Visibility, permeability to flies and human passage are independent."
+      },
+      {
+        "id": "arrival",
+        "source": "135",
+        "locator": "V.III.8",
+        "lines": [
+          64660,
+          64677
+        ],
+        "sha256": "bb9f140615a917e2be0bdc29c27622e526e0fb01c42cf4ca60d85b3a18d3cbf4",
+        "observer": "Valjean",
+        "primary": "He notices touch and a voice without having heard footsteps. Thénardier carries his shoes.",
+        "channel": "voice",
+        "passage": "barred",
+        "inferred": "Arrival can precede a listener’s recognition."
+      },
+      {
+        "id": "hinge",
+        "source": "135",
+        "locator": "V.III.8",
+        "lines": [
+          64902,
+          64913
+        ],
+        "sha256": "5a9f25f9c68562f217cdbc543968c5a13921917b7ea4988255697539e52e5eec",
+        "observer": "Narrator",
+        "primary": "Thénardier assists with Marius. The gate opens quietly. The account proposes habitual use.",
+        "channel": "silence",
+        "passage": "open",
+        "inferred": "A new explanation for the hinge supersedes the initial impression."
+      },
+      {
+        "id": "shore",
+        "source": "135",
+        "locator": "V.III.8",
+        "lines": [
+          64918,
+          64927
+        ],
+        "sha256": "09af25c8ccf686361ab6e8c87751d0d6b0ffd028f3120cdc50604606cd55e415",
+        "observer": "Narrator",
+        "primary": "Valjean passes. Thénardier closes and locks the gate and withdraws.",
+        "channel": "silence",
+        "passage": "crossed",
+        "inferred": "The final lock belongs to a different instant from the exit."
+      },
+      {
+        "id": "roll",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18296,
+          18304
+        ],
+        "sha256": "0906ddfe99c9eb6277e16507113cd5be2b5edb667b53d5860880cc688086966b",
+        "observer": "Étienne",
+        "primary": "Repeated miners’ calls get no audible response.",
+        "channel": "silence",
+        "passage": "barred",
+        "inferred": "No respondent can be counted from silence."
+      },
+      {
+        "id": "listen",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18524,
+          18537
+        ],
+        "sha256": "23b4c6e5df62c603b6bc85a969424bb18b2607c5cb6f60e8cd5d35641e62e8ce",
+        "observer": "Catherine and Étienne",
+        "primary": "He initially attributes the sound to water. Both hear three distant blows and consider cracking ground.",
+        "channel": "noise",
+        "passage": "barred",
+        "inferred": "An ambiguous sound precedes confirmation."
+      },
+      {
+        "id": "reply",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18539,
+          18554
+        ],
+        "sha256": "0c2cadaff28defba8ccbd37022b122b52eb0cfee5c0ab01553e5b83a7f8c70a9",
+        "observer": "Catherine and Étienne",
+        "primary": "Her heels beat the call. Twenty exchanges follow. He acknowledges having missed the sound.",
+        "channel": "reply",
+        "passage": "barred",
+        "inferred": "Repeatable response supports contact."
+      },
+      {
+        "id": "work",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18556,
+          18575
+        ],
+        "sha256": "20f04eb94d1a77bd19432975f46b2c192ff42fc68f1aa3a34857e1a2ddb4b068",
+        "observer": "Catherine and Étienne",
+        "primary": "They hear a pick. They discuss the gallery and persist in signalling despite renewed despair.",
+        "channel": "noise",
+        "passage": "barred",
+        "inferred": "The sound of progress cannot supply an arrival estimate."
+      },
+      {
+        "id": "dream",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18792,
+          18810
+        ],
+        "sha256": "f5be973b8d9392fa5e0b9993983fb7181e701149d2285445cf0e69ede2fcf3ca",
+        "observer": "Étienne",
+        "primary": "Catherine has died. He does not reply to approaching blows. In a dream he hears her sabots.",
+        "channel": "dream",
+        "passage": "barred",
+        "inferred": "Dreamed footwear cannot supply a further reply."
+      },
+      {
+        "id": "rescue",
+        "source": "56528",
+        "locator": "VII.5",
+        "lines": [
+          18812,
+          18835
+        ],
+        "sha256": "d6abeac21730b634a01fad6a187857806cc03cf65e7c8cdd4d9cd10407e2d954",
+        "observer": "Narrator",
+        "primary": "A lamp appears and Étienne is carried away. Maheude sees him at the surface after Catherine’s death.",
+        "channel": "sight",
+        "passage": "crossed",
+        "inferred": "Delivery is specific to the person carried alive."
+      },
+      {
+        "id": "empty",
+        "source": "345",
+        "locator": "XV",
+        "lines": [
+          8038,
+          8051
+        ],
+        "sha256": "b7146acd454da5165e22e1708ba295c390d14c8fb1c9519fb4401918ef1be7f4",
+        "observer": "Seward",
+        "primary": "At the opened coffin he sees an empty interior.",
+        "channel": "sight",
+        "passage": "unknown",
+        "inferred": "The inspection leaves the route of any occupant open."
+      },
+      {
+        "id": "lucy",
+        "source": "345",
+        "locator": "XV",
+        "lines": [
+          8151,
+          8178
+        ],
+        "sha256": "8f94773190cecd44046e02f72e7cbc81c0ea91c7cc1f902eeff4e74476cb71d2",
+        "observer": "Seward",
+        "primary": "Despite his assurance that it is empty, he sees Lucy in the opened coffin by day.",
+        "channel": "sight",
+        "passage": "unknown",
+        "inferred": "A changed observation permits no reconstruction of the intervening path."
+      },
+      {
+        "id": "doubt",
+        "source": "345",
+        "locator": "XV",
+        "lines": [
+          8234,
+          8242
+        ],
+        "sha256": "0ad044ba286be52d16299165b8529050cdf8762b5cc66d463b276737c3e385fe",
+        "observer": "Van Helsing",
+        "primary": "He compares Seward’s hesitation with Arthur’s smaller store of observations.",
+        "channel": "voice",
+        "passage": "unknown",
+        "inferred": "Repeating a statement does not put Arthur at an earlier visit."
+      },
+      {
+        "id": "group",
+        "source": "345",
+        "locator": "XVI",
+        "lines": [
+          8514,
+          8532
+        ],
+        "sha256": "79f759a77b7dc3d3dbc053c36e9a5cd7e9504082edded9d65c188bbe96ec72a2",
+        "observer": "Seward and party",
+        "primary": "The open coffin is empty. A silence precedes Quincey’s question about responsibility.",
+        "channel": "silence",
+        "passage": "unknown",
+        "inferred": "An observed absence leaves agency unresolved."
+      },
+      {
+        "id": "review",
+        "source": "345",
+        "locator": "XVI",
+        "lines": [
+          8534,
+          8552
+        ],
+        "sha256": "28c015272d74bdaecd872019b2d587b3c951f3b9a15b9ebd626ef756c112a9f2",
+        "observer": "Van Helsing",
+        "primary": "He denies removing Lucy, reviews two earlier inspections and reports his own vigil.",
+        "channel": "voice",
+        "passage": "unknown",
+        "inferred": "The speech is a retelling with an additional watch, not a fourth inspection of contents."
+      },
+      {
+        "id": "bells",
+        "source": "1063",
+        "locator": "Descent after the servants depart",
+        "lines": [
+          131,
+          139
+        ],
+        "sha256": "a69bf603ac20957d2d405ddb6252f86b93b229e357cb2e051bb310e437e69dbc",
+        "observer": "Montresor",
+        "primary": "Bells accompany Fortunato’s steps in the family catacombs.",
+        "channel": "noise",
+        "passage": "crossed",
+        "inferred": "This first association makes the final sound recognizable."
+      },
+      {
+        "id": "inner",
+        "source": "1063",
+        "locator": "Low arches and inner recess",
+        "lines": [
+          247,
+          264
+        ],
+        "sha256": "d3bf96aa8bba3c6865db49a2e4dbaaff2a604c7da771ce3f1b6a2249df095f28",
+        "observer": "Montresor",
+        "primary": "He describes two crypts and a recess. Paris supplies a comparison for the lining of remains.",
+        "channel": "sight",
+        "passage": "crossed",
+        "inferred": "The comparison supplies no Paris location for this story."
+      },
+      {
+        "id": "chain",
+        "source": "1063",
+        "locator": "First seven tiers",
+        "lines": [
+          298,
+          310
+        ],
+        "sha256": "c8de61dbfc86b5019679b4b5d5b148df01687f1a129b42588e6f32d61f8dc8bb",
+        "observer": "Montresor",
+        "primary": "A moan, silence and chain noise interrupt the work. He pauses to listen.",
+        "channel": "noise",
+        "passage": "barred",
+        "inferred": "The listener controls the interruption."
+      },
+      {
+        "id": "echo",
+        "source": "1063",
+        "locator": "After the seventh tier",
+        "lines": [
+          312,
+          319
+        ],
+        "sha256": "c752053caff87ed2ace1794920b1b9906d5ef31602ee124453881e14c3c3b46e",
+        "observer": "Montresor",
+        "primary": "He answers Fortunato’s cries more loudly until the other voice stops.",
+        "channel": "reply",
+        "passage": "barred",
+        "inferred": "The reply drowns out the speaker."
+      },
+      {
+        "id": "laugh",
+        "source": "1063",
+        "locator": "After midnight",
+        "lines": [
+          321,
+          344
+        ],
+        "sha256": "833c70a19bc0eaa118b42f4ad903df24e7f2e05e6f99f90d75a2cb5fbace97aa",
+        "observer": "Montresor",
+        "primary": "A laugh leads into a voice he struggles to identify. The exchange ends with a repeated plea.",
+        "channel": "voice",
+        "passage": "barred",
+        "inferred": "Speech remains possible across the unfinished partition."
+      },
+      {
+        "id": "last",
+        "source": "1063",
+        "locator": "Final paragraph sequence",
+        "lines": [
+          346,
+          361
+        ],
+        "sha256": "ceb4c822435196cd90fb61f6071a7bb07f265eb12bde831f167e2ce83910ef78",
+        "observer": "Montresor",
+        "primary": "Two calls go unanswered. After the torch, bells sound. His account jumps half a century.",
+        "channel": "noise",
+        "passage": "barred",
+        "inferred": "No final verbal response or instant of death is established."
+      }
+    ],
+    "plates": [
+      {
+        "id": "grating",
+        "title": "Who gets through?",
+        "grammar": "topology",
+        "locations": [
+          "Paris sewer",
+          "Grating",
+          "Shore"
+        ],
+        "tracks": [
+          "flies",
+          "arrival",
+          "hinge",
+          "shore"
+        ],
+        "marks": "Draw three rails for gaze, insect and human carrier. Use a ring for an open gate and a numbered foot for actual passage.",
+        "interaction": "Advance one observation. Compare the two accounts of use. Freeze the observer when toggling the fly rail.",
+        "reject": "Do not grant Valjean the flies’ route or extend the unlocked interval past the crossing."
+      },
+      {
+        "id": "answer",
+        "title": "When do they answer?",
+        "grammar": "testimony",
+        "locations": [
+          "Mine refuge",
+          "Rock",
+          "Réquillart gallery"
+        ],
+        "tracks": [
+          "roll",
+          "listen",
+          "reply",
+          "work",
+          "dream",
+          "rescue"
+        ],
+        "marks": "Pair sender and listener rails. Group twenty unanswered attempts and twenty exchanges into distinct labelled brackets. Hatch the dream.",
+        "interaction": "Select a bracket to show its range and count unit. Advance from the first reply to the rescue, keeping the intervening rock visible.",
+        "reject": "Reject forty confirmed exchanges and a reply attributed to the dead Catherine."
+      },
+      {
+        "id": "visits",
+        "title": "Who saw the coffin?",
+        "grammar": "rhetoric",
+        "locations": [
+          "Tomb",
+          "Coffin",
+          "Vigil outside"
+        ],
+        "tracks": [
+          "empty",
+          "lucy",
+          "doubt",
+          "group",
+          "review"
+        ],
+        "marks": "Use three framed observation cells and two speech tags. Arcs return from the final tag to earlier inspections. A dotted margin holds the vigil.",
+        "interaction": "Toggle Seward and the larger party. Expand the testimony into source events while counting unique inspections.",
+        "reject": "Reject a fourth inspection created from speech and a claim that an observer saw Lucy leave."
+      },
+      {
+        "id": "bells-return",
+        "title": "What counts as an answer?",
+        "grammar": "recursion",
+        "locations": [
+          "Montresor catacombs",
+          "Outer crypt",
+          "Inner crypt",
+          "Recess"
+        ],
+        "tracks": [
+          "bells",
+          "inner",
+          "chain",
+          "echo",
+          "laugh",
+          "last"
+        ],
+        "marks": "Nest four unscaled enclosures behind a chronological sound strip. An outline bell marks recurrence and a quotation bracket marks voice.",
+        "interaction": "Select the final bell to recall the first. Toggle sound and speech separately. Expand the last narrative leap outside the midnight sequence.",
+        "reject": "Reject a last spoken answer, a measured duration of dying or a geographic link to Paris."
+      }
+    ]
+  },
+  "projection": {
+    "type": "inferred",
+    "channel": "Selected cue in each passage. Silence means specified missing sound or speech. Reply marks a deliberate answering sound across a barrier. Dream remains separate.",
+    "passage": "Local human crossing at issue. The sewer follows Valjean, the mine Étienne, the tomb Lucy and the catacombs Fortunato. A carrier counts as transit. Unknown withholds a route.",
+    "state": [
+      "plate",
+      "anchor",
+      "layer",
+      "compare"
+    ],
+    "layers": [
+      "both",
+      "cue",
+      "passage"
+    ],
+    "initial": [
+      "answer",
+      "listen",
+      "both",
+      false
+    ],
+    "offline": "Inline only the fixture and credits. No network, timers or audio. Restore fragment by stable IDs. Print the complete sequence."
+  },
+  "selfCheck": "import json,os,hashlib,copy\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator as V\nd=json.loads(Path('research/studies-v3/underground.json').read_text())\nV.check_schema(d['schema'])\nv=V(d['schema'])\ndef validate(x):\n assert v.is_valid(x), 'schema'\n a={e['id']:e for e in x['evidence']}\n assert len(a)==len(x['evidence'])==21 and all(i['lines'][0]<=i['lines'][1] for i in a.values()), 'anchors'\n assert [p['id'] for p in x['plates']]==['grating','answer','visits','bells-return'], 'order'\n assert [k for p in x['plates'] for k in p['tracks']]==list(a), 'joins'\n for p,s in zip(x['plates'],d['sources']):\n  assert all(a[k]['source']==s['id'] for k in p['tracks']), 'edition'\n  assert [a[k]['lines'][0] for k in p['tracks']]==sorted(a[k]['lines'][0] for k in p['tracks']), 'time'\n assert [a[k]['passage'] for k in x['plates'][0]['tracks']]==['barred','barred','open','crossed'], 'gate'\n assert [k for k,i in a.items() if i['channel']=='reply']==['reply','echo'], 'response'\n assert a['dream']['channel']=='dream' and a['last']['channel']=='noise', 'hearing'\n assert all(a[k]['passage']=='barred' for k in ['reply','work','echo','last']) and a['rescue']['passage']=='crossed','transit'\n assert all(a[k]['passage']=='unknown' for k in x['plates'][2]['tracks']), 'absence'\nf=d['fixture'];validate(f)\nif os.getenv('UNDERGROUND_TEXTS'):\n for s in d['sources']:\n  raw=(Path(os.environ['UNDERGROUND_TEXTS'])/s['id']).read_bytes()\n  assert hashlib.sha256(raw).hexdigest()==s['sha256']\n  for e in f['evidence']:\n   if e['source']==s['id']:\n    l,h=e['lines']\n    assert hashlib.sha256(chr(10).join(raw.decode().splitlines()[l-1:h]).encode()).hexdigest()==e['sha256']\nfor k,key,value,why in [('flies','passage','crossed','gate'),('roll','channel','reply','response'),('dream','channel','noise','hearing'),('work','passage','crossed','transit'),('group','passage','open','absence'),('last','channel','voice','hearing'),('inner','source','135','edition'),('listen','channel','music','schema')]:\n t=copy.deepcopy(f)\n next(a for a in t['evidence'] if a['id']==k)[key]=value\n try:validate(t)\n except AssertionError as e:assert str(e)==why\n else:raise AssertionError(k)\nprint('underground: 21 rows, 4 plates, 8 mutations rejected')\n",
+  "integration": {
+    "number": 21,
+    "route": "studies.html#underground",
+    "schemaInstance": "/fixture",
+    "rows": "/fixture/evidence",
+    "plates": "/fixture/plates"
+  }
+}

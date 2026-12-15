@@ -7002,6 +7002,94 @@
       ],
       "confidence": "Executable design and one compiler fixture. The command surface, release gates and production adapters are proposals. No live files generated in the repository.",
       "summary": "Compile a four-sheet Mandeville rehearsal, measure affine residuals and reject a misbound citation through the live compiler. Keep the conflicting distances visible."
+    },
+    {
+      "path": "research/studies-v3/intercepted-mail.json",
+      "brief": "research/studies-v3/intercepted-mail.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Intercepted Mail: Letters, Telegrams & Delayed News",
+      "targets": [
+        "studies/intercepted-mail/index.html",
+        "studies/index.html",
+        "tools/studies.js"
+      ],
+      "confidence": "Three English Gutenberg texts checked. No decipherment of the missing illustrations, original Norwegian collation or independent performance record.",
+      "summary": "Poe’s folded sheet, Doyle’s fragmentary telegram and Ibsen’s locked letterbox show how much a bystander can learn before a message is opened."
+    },
+    {
+      "path": "research/studies-v3/sieges.json",
+      "brief": "research/studies-v3/sieges.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Sieges, Circumvallations & Walls That Fail",
+      "targets": [
+        "studies/sieges/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#sieges",
+        "gallic-war",
+        "iliad",
+        "aeneid"
+      ],
+      "confidence": "Direct readings of four English Gutenberg witnesses. No Greek or Latin collation, independent account of the campaigns, physical reconstruction or identification of one Troy across epics. Interpretations of grammar apply to these translations.",
+      "summary": "A door from a Plataean house becomes part of an inn. Follow the people who pass out of view as Caesar, Thucydides, Homer and Virgil describe life inside and outside a city under siege."
+    },
+    {
+      "path": "research/studies-v3/ghost-ships.json",
+      "brief": "research/studies-v3/ghost-ships.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Ghost Ships, Castaways & Drift",
+      "targets": [
+        "studies/ghost-ships/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#ghost-ships",
+        "tools/build.js",
+        "tests/studies_browser.py"
+      ],
+      "confidence": "Direct checks in three US public-domain Gutenberg English texts. Raw file lines include headers and are one-based inclusive. No first-edition collation or chart reconstruction. The literary argument and plate layout are inferred. Narrated hypotheses and verdicts retain their speakers.",
+      "summary": "The Demeter delivers a bottle, Crusoe boards his own wreck, and the Rachel brings back a stranger. What can a ship still carry after it loses the people it was meant to bring home?"
+    },
+    {
+      "path": "research/studies-v3/ordeals.json",
+      "brief": "research/studies-v3/ordeals.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Trials, Ordeals & Contested Evidence",
+      "targets": [
+        "studies/ordeals/index.html",
+        "studies/index.html",
+        "tools/studies.js",
+        "studies.html#ordeals"
+      ],
+      "confidence": "Primary only for these English editions and their narrated claims. Comparison is inferred. No claims about historical legal practice, borrowing, medieval originals or print pagination.",
+      "summary": "Why can a crowd learn who carried Spes and still leave Sigurd without redress? Compare two crossings, one cancelled ordeal and the two explanations of a fourteen-year term."
+    },
+    {
+      "path": "research/studies-v3/underground.json",
+      "brief": "research/studies-v3/underground.md",
+      "track": "studies-v3",
+      "wave": 33,
+      "status": "review-ready",
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Underground Worlds | Sewers, Mines, Crypts & Catacombs",
+      "targets": [
+        "studies/underground/index.html",
+        "studies/index.html",
+        "tools/studies.js"
+      ],
+      "confidence": "Four Gutenberg texts checked directly in English, including two translations. No French collation, acoustical measurement or archaeological survey. All encodings are editorial.",
+      "summary": "What travels through a barrier before a person can? Compare a silent gate, two series of twenty calls, three coffin inspections and bells that outlast a voice."
     }
   ],
   "batches": [
@@ -8192,6 +8280,19 @@
         "research/ux-v3/text-reader-protocol.json",
         "research/ux-v3/dispute-inspector-ux.json",
         "research/ux-v3/authoring-workbench.json"
+      ]
+    },
+    {
+      "wave": 33,
+      "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+      "title": "Visual Studies 17–21 · What reaches the observer?",
+      "findings": "Five essays and seventeen offline plate designs use 127 primary evidence rows. Follow an intercepted message, a plea at a wall, a vessel recovered without its crew, the interrupted testing of a claim and a descent below street level. Each integration record locates its evidence and schema instance.",
+      "paths": [
+        "research/studies-v3/intercepted-mail.json",
+        "research/studies-v3/sieges.json",
+        "research/studies-v3/ghost-ships.json",
+        "research/studies-v3/ordeals.json",
+        "research/studies-v3/underground.json"
       ]
     }
   ]

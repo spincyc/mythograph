@@ -1,0 +1,1032 @@
+{
+  "id": "sieges",
+  "title": "Sieges, Circumvallations & Walls That Fail",
+  "number": 18,
+  "summary": "A door from a Plataean house becomes part of an inn. Follow the people who pass out of view as Caesar, Thucydides, Homer and Virgil describe life inside and outside a city under siege.",
+  "baseline": "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+  "confidence": "Direct readings of four English Gutenberg witnesses. No Greek or Latin collation, independent account of the campaigns, physical reconstruction or identification of one Troy across epics. Interpretations of grammar apply to these translations.",
+  "targets": [
+    "studies/sieges/index.html",
+    "studies/index.html",
+    "tools/studies.js",
+    "studies.html#sieges",
+    "gallic-war",
+    "iliad",
+    "aeneid"
+  ],
+  "policy": {
+    "primary": "Passage checked directly in this edition, including reported words and narrator judgements.",
+    "secondary": "No interpretive authorities used.",
+    "inferred": "Essay interpretation, English word counts, grouping and visual design.",
+    "disputed": "Preserve opposed judgements of a fair hearing. Alternatives imagined by Aeneas are conjectures in one voice."
+  },
+  "locator": "One-based inclusive file lines of UTF-8 splitlines including Gutenberg front matter and blanks, independent of verse numbering. Source and passage hashes cover raw file and LF-joined selected lines respectively. No trailing LF on passage.",
+  "citations": [
+    {
+      "id": "pg10657",
+      "type": "primary",
+      "label": "Caesar, Gallic War VII, W. A. McDevitte in header",
+      "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/10657",
+      "sha256": "7e1a58776d28d7385752c4be7931f80ad385d6aad28309f56e28f4bcd38f4789",
+      "lines": 15735
+    },
+    {
+      "id": "pg7142",
+      "type": "primary",
+      "label": "Thucydides, History of the Peloponnesian War III, Richard Crawley",
+      "url": "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/7142",
+      "sha256": "b7df28eabde17b252e38e808c5d9c287ac69d9503e2958ba74bd316922963b14",
+      "lines": 19190
+    },
+    {
+      "id": "pg16452",
+      "type": "primary",
+      "label": "Homer, Iliad VI and XXII, William Cowper",
+      "url": "https://www.gutenberg.org/cache/epub/16452/pg16452.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/16452",
+      "sha256": "70ac08d68369d38c13c6e5b1338e07b0e54813c1424625d842218ad726dab1dd",
+      "lines": 23390
+    },
+    {
+      "id": "pg228",
+      "type": "primary",
+      "label": "Virgil, Aeneid II, John Dryden",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "catalogue": "https://www.gutenberg.org/ebooks/228",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": 14872
+    }
+  ],
+  "rows": [
+    {
+      "id": "town",
+      "source": "pg10657",
+      "locator": "VII.68",
+      "lines": [
+        6955,
+        6966
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Alesia identified with Mandubii before circumvallation begins.",
+      "sha256": "11aa9ca37ed0c7cedb948e0110c3db7a6cd94b252ee30a7ca0ff5b3c77287c60"
+    },
+    {
+      "id": "cattle",
+      "source": "pg10657",
+      "locator": "VII.71",
+      "lines": [
+        7014,
+        7016
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Cattle brought by Mandubii distributed individually.",
+      "sha256": "2fb80e80f09fde4a3012bcd523c27ceb07a637b07d93b1636f806eb51e269b78"
+    },
+    {
+      "id": "hunger",
+      "source": "pg10657",
+      "locator": "VII.77",
+      "lines": [
+        7131,
+        7139
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Expected day passes, grain consumed. Assembly and judgement on Critognatus.",
+      "sha256": "430d5c7217e8c796826fc1334c24e7d789432a4872bafa2170e8e26f8a8d54d4"
+    },
+    {
+      "id": "hosts",
+      "source": "pg10657",
+      "locator": "VII.78",
+      "lines": [
+        7182,
+        7189
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Age or illness named in decision. Hosts forced out with families.",
+      "sha256": "7e487dc73472f4e5dd36a1e33e41944b8cd10087f9be86234407309818285ed8"
+    },
+    {
+      "id": "refusal",
+      "source": "pg10657",
+      "locator": "VII.78",
+      "lines": [
+        7189,
+        7193
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Petition for food and admission as slaves denied by Caesar.",
+      "sha256": "6fbe9e1480ba6cca116ce15289d0695fcf0b74d7fb8ae2d421c0a98844b1f218"
+    },
+    {
+      "id": "relief",
+      "source": "pg10657",
+      "locator": "VII.79",
+      "lines": [
+        7195,
+        7204
+      ],
+      "voice": "Caesar",
+      "status": "primary",
+      "claim": "Arrival and joy among those looking out. No reported fate for petitioners here.",
+      "sha256": "79ee0e57cb59b2daf38051b6f1eadad81a820d4ca9446889a9accd814249c9f8"
+    },
+    {
+      "id": "siege",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6295,
+        6309
+      ],
+      "voice": "historian",
+      "status": "primary",
+      "claim": "No provisions. Voluntary status relevant to possible peace terms. Herald offers legal process.",
+      "sha256": "c76c17377a6fd7916c8469093bc88a7deb3b696a1138278386e93986c08cfdea"
+    },
+    {
+      "id": "hearing",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6310,
+        6317
+      ],
+      "voice": "historian",
+      "status": "primary",
+      "claim": "Days of food, five judges, no initial charge, two representatives.",
+      "sha256": "0fce4dbc351a54ee2a5cea64d83344c43f16d5091c2ecf6ee3b1a8f038bb59a0"
+    },
+    {
+      "id": "dilemma",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6319,
+        6334
+      ],
+      "voice": "Plataeans",
+      "status": "primary",
+      "claim": "Distrust of hearing. Truth, falsehood and silence all present risks.",
+      "sha256": "1f83ef867196e940af61e699f5c50134232883ce4c6ae1d890f2b760f238f01f"
+    },
+    {
+      "id": "memory",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6347,
+        6361
+      ],
+      "voice": "Plataeans",
+      "status": "primary",
+      "claim": "Recall earlier Persian conflict and help after earthquake.",
+      "sha256": "49a22eb256df26ab8cbc861e133bb0083734e318345b5df5b423f097f0f45fd7"
+    },
+    {
+      "id": "brevity",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6636,
+        6644
+      ],
+      "voice": "Thebans",
+      "status": "primary",
+      "claim": "Prefer brief answers and a common question.",
+      "sha256": "4da670395470047c1cab19d09088714b769e48a3fda78f88dc7c0c6fb6f36393"
+    },
+    {
+      "id": "judgement",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6644,
+        6658
+      ],
+      "voice": "historian",
+      "status": "primary",
+      "claim": "Judges approve question. Individual repetition. At least 200 Plataeans and 25 Athenians killed. Women enslaved.",
+      "sha256": "79684dc97c931d9b2382c28a9d30aabd4a4fbd660d23e2d0bf89a6b02e146cdc"
+    },
+    {
+      "id": "inn",
+      "source": "pg7142",
+      "locator": "III",
+      "lines": [
+        6658,
+        6667
+      ],
+      "voice": "historian",
+      "status": "primary",
+      "claim": "After about a year, town razed. Roofs and doors reused in inn with rooms above and below.",
+      "sha256": "689e0cffb16a583f07eba3f7edc6c96535ac623861b0675f225eeb9079770031"
+    },
+    {
+      "id": "missing",
+      "source": "pg16452",
+      "locator": "VI",
+      "lines": [
+        5564,
+        5575
+      ],
+      "voice": "narrator",
+      "status": "primary",
+      "claim": "Hector finds Andromache absent. Reader told she is on turret.",
+      "sha256": "7d846da4fd4fae4666137e82abe1e471430a02e29dc91a9265ce67f22968497b"
+    },
+    {
+      "id": "meeting",
+      "source": "pg16452",
+      "locator": "VI",
+      "lines": [
+        5576,
+        5601
+      ],
+      "voice": "governess-and-narrator",
+      "status": "primary",
+      "claim": "Two guesses rejected. Tower named, couple meet by gate.",
+      "sha256": "158f8d6e525867be7cccc2b9835f9ba0bb72aa6d10147924048ff9c014fa13a6"
+    },
+    {
+      "id": "names",
+      "source": "pg16452",
+      "locator": "VI",
+      "lines": [
+        5606,
+        5613
+      ],
+      "voice": "narrator",
+      "status": "primary",
+      "claim": "Infant called Scamandrios by father and Astyanax by others.",
+      "sha256": "6f79f446f7446e20d6743f2ffdf58d510ec1313510b15f7874f6a5e8c52e8c1b"
+    },
+    {
+      "id": "fear",
+      "source": "pg16452",
+      "locator": "VI",
+      "lines": [
+        5614,
+        5624
+      ],
+      "voice": "Andromache",
+      "status": "primary",
+      "claim": "Anticipates widowhood with infant.",
+      "sha256": "f5be34daa640e3b6095e36fda72360d852311f2d3a2759ec294990773e1d2d0a"
+    },
+    {
+      "id": "home",
+      "source": "pg16452",
+      "locator": "VI",
+      "lines": [
+        5721,
+        5731
+      ],
+      "voice": "narrator",
+      "status": "primary",
+      "claim": "At home household mourns Hector while alive.",
+      "sha256": "a779058b9dbdf3704113c2585711ce2d180a8be68f1a2e37693ced3965d1cf83"
+    },
+    {
+      "id": "weaving",
+      "source": "pg16452",
+      "locator": "XXII",
+      "lines": [
+        18206,
+        18218
+      ],
+      "voice": "narrator",
+      "status": "primary",
+      "claim": "Andromache weaves and orders bath unaware Hector is dead.",
+      "sha256": "906f6838ddafe08a8417731d47bf40ab61e704e605c254ceea575348a3bd6736"
+    },
+    {
+      "id": "cry",
+      "source": "pg16452",
+      "locator": "XXII",
+      "lines": [
+        18219,
+        18230
+      ],
+      "voice": "Andromache-and-narrator",
+      "status": "primary",
+      "claim": "Cry, dropped shuttle, request for companions and fear.",
+      "sha256": "d8da2c5246f18d88e45f863c815f3ad03e7e53911272b3e506d0f324d7099505"
+    },
+    {
+      "id": "sight",
+      "source": "pg16452",
+      "locator": "XXII",
+      "lines": [
+        18235,
+        18243
+      ],
+      "voice": "narrator",
+      "status": "primary",
+      "claim": "Two attendants accompany her. Sight of body from wall.",
+      "sha256": "198215f7dffce4c364d360b525c90f0dc04ce3137010cf4fa1e39d964ecc7bf2"
+    },
+    {
+      "id": "promise",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2202,
+        2213
+      ],
+      "voice": "Aeneas",
+      "status": "primary",
+      "claim": "Shared fate promised to father. Meeting at Ceres’ temple outside walls.",
+      "sha256": "a40e29b3049f3a43d70113a3aef5f6d1c8334b8eb1f6a3a7f1b871f590ad75e5"
+    },
+    {
+      "id": "walking",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2222,
+        2227
+      ],
+      "voice": "Aeneas",
+      "status": "primary",
+      "claim": "Father carried, Ascanius at hand, Creusa behind.",
+      "sha256": "a421b9c929f5a7c17a499c9cee0674aad7fb7a3f3671622eda9b7bbc972a6948"
+    },
+    {
+      "id": "absence",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2238,
+        2249
+      ],
+      "voice": "Aeneas",
+      "status": "primary",
+      "claim": "Three possible explanations. Absence registered at meeting. End rhyme she and me.",
+      "sha256": "44a773e27ed60995fd5caa74556c9c75cd856b5130e701b5d911c6538fc2cfb2"
+    },
+    {
+      "id": "search",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2255,
+        2274
+      ],
+      "voice": "Aeneas",
+      "status": "primary",
+      "claim": "Retraces his own course.",
+      "sha256": "6d2d3f86511423537831923c027c079d34acd86a9b4f8e6978103c933cce8550"
+    },
+    {
+      "id": "apparition",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2285,
+        2308
+      ],
+      "voice": "Aeneas-and-Creusa",
+      "status": "primary",
+      "claim": "Spectre predicts Latium and royal marriage.",
+      "sha256": "ee10c3c2562af8f01312b34288124a2ced992a504c02b05a91f09ae1b0f82a7f"
+    },
+    {
+      "id": "care",
+      "source": "pg228",
+      "locator": "II",
+      "lines": [
+        2313,
+        2316
+      ],
+      "voice": "Creusa",
+      "status": "primary",
+      "claim": "Entrusts child to Aeneas.",
+      "sha256": "8cf30ea27116805cb49854d0544578787d0664300ad78ccdb5ea2efedc9f0d26"
+    }
+  ],
+  "sections": [
+    {
+      "id": "doors",
+      "title": "The doors of the inn",
+      "rows": [
+        "inn",
+        "judgement",
+        "siege"
+      ],
+      "evidence": "inferred",
+      "text": "After Plataea has fallen, someone needs doors for an inn. The doors are already there. The Thebans have the roofs and doors of the Plataeans, and Thucydides follows those pieces of their houses into a building where strangers can stay. He gives the inn a dimension and describes rooms on two levels. The preceding sentence takes only six words in Richard Crawley’s English. “The women were taken as slaves.”\n\nTry reading the sentence about the inn as an account of hospitality. It has guests in prospect, a place to receive them and a fabric made from the houses of people who have lost the right to live there. The same door, rehung, answers a different question about who is welcome. I want to keep those two uses in sight while reading four accounts of cities under siege. Each author has a way of taking us up to a boundary and letting someone pass out of the story there. One measure of what a wall has cost is the difficulty of following that person a sentence further."
+    },
+    {
+      "id": "alesia",
+      "title": "Alesia belongs to whom?",
+      "rows": [
+        "town",
+        "cattle",
+        "hunger",
+        "hosts",
+        "refusal",
+        "relief"
+      ],
+      "evidence": "inferred",
+      "text": "The first useful fact about Alesia in Caesar’s account is a possessive. Before the circuit has even begun, the narrative identifies Alesia as a town of the Mandubii. The people who live there briefly occupy the most secure place grammar can offer them. Asked whose town this is, the reader can answer without hesitation. Later the Mandubii appear again as the people who have brought in large numbers of cattle. Their contribution passes into other hands and gets distributed individual by individual.\n\nAs the expected day of help goes by and the grain runs out, we enter an assembly. Caesar makes room for the speech of Critognatus and gives the reader his own judgement of its cruelty in advance. This is one way of making a voice memorable. The speaker is identified, his standing explained and the decision to preserve his words made conspicuous. Now look for an equivalent introduction to the people who brought the cattle.\n\nIn chapter 78 the decision concerns people judged incapable of service because of age or illness. The following sentence names the Mandubii, reminds us that they admitted others to their town and reports their forced departure with wives and children. How far the two groups coincide is left unclear. The change of subject matters. The people who once had the power to admit someone now ask to be admitted themselves. They ask for food and offer even their freedom in return. We learn how they weep. We get no individual’s words.\n\nIn the next chapter help comes into view and the narrative fills with shared delight. Read the elation back against the refusal. What happened to the families during that turn of the page? The sudden improvement in the collective mood belongs to the people who can still look out from the town. Let the reader carry the earlier petition forward into that bright scene and see how little the change of mood answers."
+    },
+    {
+      "id": "plataea",
+      "title": "A question that can only get shorter",
+      "rows": [
+        "siege",
+        "hearing",
+        "dilemma",
+        "memory",
+        "brevity",
+        "judgement",
+        "inn"
+      ],
+      "evidence": "inferred",
+      "text": "At Plataea the surrendered inhabitants get food. Thucydides puts several days of feeding between the herald’s promise of a lawful process and the arrival of five judges. The interval briefly makes another future imaginable. Yet even the word voluntary has a future already assigned to it. The historian explains how the description of the surrender might affect a later agreement about restoring towns. A city without provisions enters the record as a place that could be said to have made a choice.\n\nThe judges ask what service the Plataeans have done them during this war. Two representatives obtain time to answer. Their first argument concerns the shape of the question. An honest answer will hurt them. A lie is easy to expose. Silence would leave them wondering whether speech might have saved their lives. Their request to speak at length makes sense even if they believe the result has been decided already.\n\nWatch what happens when they expand the time allowed by the question. They recall a shared struggle against Persia and assistance after an earthquake at Sparta. A history of service becomes available as soon as the phrase restricting the inquiry to the present war loses its authority. The Thebans, in turn, treat verbal abundance itself as a reason for suspicion. Good conduct, on their account, needs few words.\n\nThe speeches occupy hundreds of lines in this edition. At the end the judges put the first question again, this time to individuals. A single sentence can now report a sequence of answers and executions. At least two hundred Plataeans die, along with twenty-five Athenians. Even that terrible lower bound has a kind of precision missing from the next sentence about the women. The account then turns to the fate of their houses. We are back at the inn."
+    },
+    {
+      "id": "andromache",
+      "title": "A woman hears the tower",
+      "rows": [
+        "missing",
+        "meeting",
+        "names",
+        "fear",
+        "home",
+        "weaving",
+        "cry",
+        "sight"
+      ],
+      "evidence": "inferred",
+      "text": "In Cowper’s Iliad a household can mourn Hector while he is alive and prepare his bath when he is dead. Both acts are reasonable. Between them lies a long education in how unequally news travels through a city.\n\nIn Book VI Hector arrives home expecting to find Andromache. We already know she has gone up to look out. He has to ask the household, offering two plausible destinations, a visit to relatives or a gathering at the temple. The governess repeats the guesses to dismiss them before explaining that news has drawn Andromache to the tower. The repetition holds Hector for a moment in a picture of ordinary life his wife has already left behind.\n\nThey meet by the Scæan gate as she hurries home. Even their infant has two names there. The father’s Scamandrios is everyone else’s Astyanax, a public tribute to what Hector means to Troy. It takes only a few lines for Andromache to describe a future in which the cost of that reputation will be borne by a widow and a child. When she gets home the household begins its lament.\n\nBy Book XXII she is weaving flowers into a double fabric. The bath she orders for her husband assumes a homecoming. A cry interrupts the work before she knows what has happened. The shuttle drops. She asks for company, identifies a voice, fears the worst and goes to look. Give those verbs separate moments. The wall is still standing when she sees Hector’s body. It gives her a place from which to discover that the life inside it has ended in the form she knew."
+    },
+    {
+      "id": "creusa",
+      "title": "Count again at the temple",
+      "rows": [
+        "promise",
+        "walking",
+        "absence",
+        "search",
+        "apparition",
+        "care"
+      ],
+      "evidence": "inferred",
+      "text": "Dryden’s Aeneas promises his father a shared fate. He can feel the weight of the older man and the uneven steps of the child holding his hand. Creusa follows. At the appointed meeting outside Troy he runs through a count that seems complete until its last exception. Dryden makes the sentence turn on “only she”. The rhyme links that solitary pronoun to the speaker’s “me”.\n\nAeneas can retrace his own passage. He cannot locate the instant at which he lost sight of his wife. He offers exhaustion, terror and fate as possibilities. When Creusa speaks again as a shade she has a great deal to tell him about his future, right down to the landscape of Latium and another marriage. She does not tell him which of those possibilities describes her last steps. Her final instruction gives their child back into his care.\n\nReturn to the door at Plataea. The historian can tell us the destination of a piece of wood. The epic traveller can tell us the destination of a people. Ask each account for the whereabouts of one woman at the instant her household breaks apart. The distance between the reach of that question and the reach of an answer is where these pictures should end."
+    }
+  ],
+  "plates": [
+    {
+      "id": "petition",
+      "title": "The people who admitted others",
+      "grammar": "consequence-ledger",
+      "states": [
+        {
+          "id": "town",
+          "rows": [
+            "town",
+            "cattle"
+          ]
+        },
+        {
+          "id": "expulsion",
+          "rows": [
+            "hunger",
+            "hosts"
+          ]
+        },
+        {
+          "id": "petition",
+          "rows": [
+            "refusal"
+          ]
+        },
+        {
+          "id": "new-scene",
+          "rows": [
+            "relief",
+            "refusal"
+          ]
+        }
+      ],
+      "layout": "Two fixed columns for the assembled group and the Mandubii. Each row records who is able to admit whom. Bind a bracket to the petition and an open circle to the unknown outcome.",
+      "control": "Step between chapters. Pin the petition across the cut to collective joy. Keep all earlier claims visible in transcript.",
+      "reject": "No death count or automatic inclusion among those rejoicing."
+    },
+    {
+      "id": "question",
+      "title": "How long is an admissible answer?",
+      "grammar": "rhetoric",
+      "states": [
+        {
+          "id": "prompt",
+          "rows": [
+            "hearing"
+          ]
+        },
+        {
+          "id": "reply",
+          "rows": [
+            "dilemma",
+            "memory"
+          ]
+        },
+        {
+          "id": "rebuttal",
+          "rows": [
+            "brevity"
+          ]
+        },
+        {
+          "id": "judges",
+          "rows": [
+            "judgement"
+          ]
+        },
+        {
+          "id": "afterlife",
+          "rows": [
+            "inn",
+            "judgement"
+          ]
+        }
+      ],
+      "layout": "Aligned speech blocks in printed order. Time windows along bottom distinguish present war and earlier aid. Outline omitted material with labelled braces.",
+      "control": "Switch admissible interval between current war and remembered aid. Dim excluded rows while retaining them in reading order. At judgement show the lower bound and leave women unnumbered.",
+      "reject": "An unseen count is never zero. Do not invent an alternate verdict for extended scope."
+    },
+    {
+      "id": "tower",
+      "title": "Who knows first?",
+      "grammar": "interlace",
+      "states": [
+        {
+          "id": "home",
+          "rows": [
+            "missing",
+            "meeting"
+          ]
+        },
+        {
+          "id": "anticipated",
+          "rows": [
+            "fear",
+            "home"
+          ]
+        },
+        {
+          "id": "bath",
+          "rows": [
+            "weaving"
+          ]
+        },
+        {
+          "id": "heard",
+          "rows": [
+            "cry"
+          ]
+        },
+        {
+          "id": "seen",
+          "rows": [
+            "sight"
+          ]
+        }
+      ],
+      "layout": "Two rows for audience and household. Equal-width scene columns with book divider. Draw an empty diamond for anticipation and solid square for sight.",
+      "control": "Reveal the audience row over Andromache’s. Withhold visual certainty from her until sight, while the earlier lament remains indexed under anticipation.",
+      "reject": "No death event in Book VI, no confirmation on hearing the cry alone."
+    },
+    {
+      "id": "count",
+      "title": "The exception in the count",
+      "grammar": "testimony-graph",
+      "states": [
+        {
+          "id": "plan",
+          "rows": [
+            "promise"
+          ]
+        },
+        {
+          "id": "company",
+          "rows": [
+            "walking"
+          ]
+        },
+        {
+          "id": "missing",
+          "rows": [
+            "absence"
+          ]
+        },
+        {
+          "id": "return",
+          "rows": [
+            "search"
+          ]
+        },
+        {
+          "id": "voice",
+          "rows": [
+            "apparition",
+            "care"
+          ]
+        }
+      ],
+      "layout": "Four named rows for the family with columns for the meeting and return. Bracket the uncertain interval after last sight. Keep imagined explanations as dotted, parallel labels.",
+      "control": "Trace Aeneas alone or show the household. Select the shade to reveal future speech on a separate row.",
+      "reject": "No final coordinate, recovered physical companion or unique cause of separation."
+    }
+  ],
+  "fixture": {
+    "pleaOutcome": null,
+    "hearings": [
+      "dilemma",
+      "judgement"
+    ],
+    "hearingStatus": "disputed",
+    "plataeansMinimum": 200,
+    "athenians": 25,
+    "womenCount": null,
+    "bathKnowledge": "unaware",
+    "sightKnowledge": "seen",
+    "separationCause": null,
+    "plates": [
+      {
+        "id": "petition",
+        "title": "The people who admitted others",
+        "grammar": "consequence-ledger",
+        "states": [
+          {
+            "id": "town",
+            "rows": [
+              "town",
+              "cattle"
+            ]
+          },
+          {
+            "id": "expulsion",
+            "rows": [
+              "hunger",
+              "hosts"
+            ]
+          },
+          {
+            "id": "petition",
+            "rows": [
+              "refusal"
+            ]
+          },
+          {
+            "id": "new-scene",
+            "rows": [
+              "relief",
+              "refusal"
+            ]
+          }
+        ],
+        "layout": "Two fixed columns for the assembled group and the Mandubii. Each row records who is able to admit whom. Bind a bracket to the petition and an open circle to the unknown outcome.",
+        "control": "Step between chapters. Pin the petition across the cut to collective joy. Keep all earlier claims visible in transcript.",
+        "reject": "No death count or automatic inclusion among those rejoicing."
+      },
+      {
+        "id": "question",
+        "title": "How long is an admissible answer?",
+        "grammar": "rhetoric",
+        "states": [
+          {
+            "id": "prompt",
+            "rows": [
+              "hearing"
+            ]
+          },
+          {
+            "id": "reply",
+            "rows": [
+              "dilemma",
+              "memory"
+            ]
+          },
+          {
+            "id": "rebuttal",
+            "rows": [
+              "brevity"
+            ]
+          },
+          {
+            "id": "judges",
+            "rows": [
+              "judgement"
+            ]
+          },
+          {
+            "id": "afterlife",
+            "rows": [
+              "inn",
+              "judgement"
+            ]
+          }
+        ],
+        "layout": "Aligned speech blocks in printed order. Time windows along bottom distinguish present war and earlier aid. Outline omitted material with labelled braces.",
+        "control": "Switch admissible interval between current war and remembered aid. Dim excluded rows while retaining them in reading order. At judgement show the lower bound and leave women unnumbered.",
+        "reject": "An unseen count is never zero. Do not invent an alternate verdict for extended scope."
+      },
+      {
+        "id": "tower",
+        "title": "Who knows first?",
+        "grammar": "interlace",
+        "states": [
+          {
+            "id": "home",
+            "rows": [
+              "missing",
+              "meeting"
+            ]
+          },
+          {
+            "id": "anticipated",
+            "rows": [
+              "fear",
+              "home"
+            ]
+          },
+          {
+            "id": "bath",
+            "rows": [
+              "weaving"
+            ]
+          },
+          {
+            "id": "heard",
+            "rows": [
+              "cry"
+            ]
+          },
+          {
+            "id": "seen",
+            "rows": [
+              "sight"
+            ]
+          }
+        ],
+        "layout": "Two rows for audience and household. Equal-width scene columns with book divider. Draw an empty diamond for anticipation and solid square for sight.",
+        "control": "Reveal the audience row over Andromache’s. Withhold visual certainty from her until sight, while the earlier lament remains indexed under anticipation.",
+        "reject": "No death event in Book VI, no confirmation on hearing the cry alone."
+      },
+      {
+        "id": "count",
+        "title": "The exception in the count",
+        "grammar": "testimony-graph",
+        "states": [
+          {
+            "id": "plan",
+            "rows": [
+              "promise"
+            ]
+          },
+          {
+            "id": "company",
+            "rows": [
+              "walking"
+            ]
+          },
+          {
+            "id": "missing",
+            "rows": [
+              "absence"
+            ]
+          },
+          {
+            "id": "return",
+            "rows": [
+              "search"
+            ]
+          },
+          {
+            "id": "voice",
+            "rows": [
+              "apparition",
+              "care"
+            ]
+          }
+        ],
+        "layout": "Four named rows for the family with columns for the meeting and return. Bracket the uncertain interval after last sight. Keep imagined explanations as dotted, parallel labels.",
+        "control": "Trace Aeneas alone or show the household. Select the shade to reveal future speech on a separate row.",
+        "reject": "No final coordinate, recovered physical companion or unique cause of separation."
+      }
+    ]
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "pleaOutcome": {
+        "type": "null"
+      },
+      "hearings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "town",
+            "cattle",
+            "hunger",
+            "hosts",
+            "refusal",
+            "relief",
+            "siege",
+            "hearing",
+            "dilemma",
+            "memory",
+            "brevity",
+            "judgement",
+            "inn",
+            "missing",
+            "meeting",
+            "names",
+            "fear",
+            "home",
+            "weaving",
+            "cry",
+            "sight",
+            "promise",
+            "walking",
+            "absence",
+            "search",
+            "apparition",
+            "care"
+          ]
+        },
+        "minItems": 2,
+        "uniqueItems": true
+      },
+      "hearingStatus": {
+        "type": "string",
+        "enum": [
+          "disputed"
+        ]
+      },
+      "plataeansMinimum": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "athenians": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "womenCount": {
+        "type": "null"
+      },
+      "bathKnowledge": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sightKnowledge": {
+        "type": "string",
+        "minLength": 1
+      },
+      "separationCause": {
+        "type": "null"
+      },
+      "plates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "petition",
+                "question",
+                "tower",
+                "count"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grammar": {
+              "type": "string",
+              "minLength": 1
+            },
+            "layout": {
+              "type": "string",
+              "minLength": 1
+            },
+            "control": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reject": {
+              "type": "string",
+              "minLength": 1
+            },
+            "states": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "town",
+                        "cattle",
+                        "hunger",
+                        "hosts",
+                        "refusal",
+                        "relief",
+                        "siege",
+                        "hearing",
+                        "dilemma",
+                        "memory",
+                        "brevity",
+                        "judgement",
+                        "inn",
+                        "missing",
+                        "meeting",
+                        "names",
+                        "fear",
+                        "home",
+                        "weaving",
+                        "cry",
+                        "sight",
+                        "promise",
+                        "walking",
+                        "absence",
+                        "search",
+                        "apparition",
+                        "care"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "rows"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 3,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "grammar",
+            "layout",
+            "control",
+            "reject",
+            "states"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 4,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "pleaOutcome",
+      "hearings",
+      "hearingStatus",
+      "plataeansMinimum",
+      "athenians",
+      "womenCount",
+      "bathKnowledge",
+      "sightKnowledge",
+      "separationCause",
+      "plates"
+    ],
+    "additionalProperties": false
+  },
+  "validation": "Validate fixture against schema. The top-level plates index mirrors the fixture. Mark IDs scoped by plate/state/row.",
+  "offline": "Bundle prose, rows, controls and SVG in one local HTML under 80 KiB uncompressed, no fonts, fetches or remote dependencies. Source URLs are optional outbound links. Default first state. Fragment #sieges/plate/state restores exact IDs. Unknown fragments reset to petition/town with visible notice. Without JS or when printing show every state caption and table, never a collapsed filter.",
+  "encoding": "SVG viewBox 0 0 800 420. Reserve 170 px for labels, 36 px per row. Use navy solid text for primary, dashed rust with explicit inference labels, outlined question marks for unknowns. Preserve patterns in ink. Under 540 px stack by speaker in HTML. Provide visible keyboard focus, Previous and Next buttons, Enter on row for local source detail, Escape to restore focus and polite announcements of changed claims. No animation. Test 200% zoom, 320 px viewport and blocked network.",
+  "selfCheck": "import json,pathlib,copy\nfrom jsonschema import Draft202012Validator,ValidationError\nd=json.loads(pathlib.Path('research/studies-v3/sieges.json').read_text())\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\ndef check(x):\n    v.validate(x)\n    assert x['hearings']==['dilemma','judgement']\n    assert (x['plataeansMinimum'],x['athenians'])==(200,25)\n    assert x['bathKnowledge']=='unaware' and x['sightKnowledge']=='seen'\n    assert len({p['id'] for p in x['plates']})==4\n    for p in x['plates']:\n        assert len({s['id'] for s in p['states']})==len(p['states'])\nf=d['fixture']\ncheck(f)\nassert f['plates']==d['plates']\nsources={c['id']:c for c in d['citations']}\nrows={r['id']:r for r in d['rows']}\nassert len(rows)==len(d['rows'])==27 and len(sources)==4\nfor r in rows.values():\n    assert 1<=r['lines'][0]<=r['lines'][1]<=sources[r['source']]['lines']\nassert set(rows)=={i for s in d['sections'] for i in s['rows']}\nassert sum(len(s['text'].split()) for s in d['sections'])>1000\ncases=[('womenCount',0),('pleaOutcome','death'),('separationCause','exhaustion'),('bathKnowledge','seen'),('plataeansMinimum',225),('hearings',['dilemma','memory'])]\nfor key,value in cases:\n    bad=copy.deepcopy(f)\n    bad[key]=value\n    try: check(bad)\n    except (ValidationError,AssertionError): continue\n    raise AssertionError(key)\nprint('sieges 27 passages, 4 plates valid, 6 mutations rejected')\n",
+  "integration": {
+    "number": 18,
+    "route": "studies.html#sieges",
+    "schemaInstance": "/fixture",
+    "rows": "/rows",
+    "plates": "/fixture/plates"
+  }
+}
