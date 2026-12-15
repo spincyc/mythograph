@@ -1,0 +1,147 @@
+{
+  "id": "terra-ignota/series-guide",
+  "title": "Terra Ignota | Four volumes, two histories and a change of witness",
+  "summary": "Separate travel time, personal schedules, recorded testimony and composition dates across four volumes. Follow one compact movement from Chile to Indonesia, then narrow the field of view to Romanova.",
+  "confidence": "High for Palmer’s ordering, the linked observations and internal date distinctions. No uniform global timetable or complete scene inventory is established.",
+  "targets": [
+    "research/terra-ignota/too-like-the-lightning.json",
+    "research/terra-ignota/seven-surrenders.json",
+    "research/terra-ignota/the-will-to-battle.json",
+    "research/terra-ignota/perhaps-the-stars.json"
+  ],
+  "sources": [
+    {
+      "url": "https://www.adapalmer.com/publication/too-like-the-lightning/faq/",
+      "locator": "How many books",
+      "evidence": "primary"
+    },
+    {
+      "url": "https://www.adapalmer.com/series/terra-ignota/",
+      "locator": "Four volume summaries",
+      "evidence": "secondary"
+    }
+  ],
+  "anchors": [
+    {
+      "volume": 1,
+      "anchor": "city",
+      "evidence": "primary",
+      "claim": "A second car reaches the house that same March morning. Cielo de Pájaros steps down Chile’s coast toward the Pacific. Humanists, Cousins, Mitsubishi and Gordians live in the city.",
+      "locator": "Ch. 3, first paragraph, roofs and residents"
+    },
+    {
+      "volume": 1,
+      "anchor": "flight",
+      "evidence": "primary",
+      "claim": "Canner describes a two-hour flight from coastal Chile to Indonesia, arriving in darkness. Tōgenkyō, the Mitsubishi capital, occupies an island chosen as a compromise among Chinese, Japanese and Korean interests.",
+      "locator": "Ch. 4, second paragraph, descent into seven clusters"
+    },
+    {
+      "volume": 1,
+      "anchor": "hives",
+      "evidence": "primary",
+      "claim": "Canner associates Mukta’s 2073 circumnavigation with a 4.2-hour journey and credits Thomas Carlyle with naming the Hive in 2130. Shared commitments and choice help define membership. The Maui, Myanmar and Syracuse commute illustrates his argument.",
+      "locator": "Ch. 4, opening history of the three insects"
+    },
+    {
+      "volume": 2,
+      "anchor": "start",
+      "evidence": "primary",
+      "claim": "Sniper dates the interruption to 27 March, 06:00 on a personal schedule, after an encounter with the coach.",
+      "locator": "2 · turn to the kidnapping after the Mycroft portrait"
+    },
+    {
+      "volume": 2,
+      "anchor": "gap",
+      "evidence": "primary",
+      "claim": "Sniper cannot date waking and recognizes a Lifedoll box by touch.",
+      "locator": "2 · awakening and identification of the packaging"
+    },
+    {
+      "volume": 2,
+      "anchor": "signed",
+      "evidence": "primary",
+      "claim": "The attribution names Ojiro Cardigan Sniper as Thirteenth O.S. and gives 23 May 2454.",
+      "locator": "2 · signature before end marker"
+    },
+    {
+      "volume": 3,
+      "anchor": "dates",
+      "evidence": "primary",
+      "claim": "The second chapter carries a writing interval of 7–8 July 2454. The scene heading gives 8 April and Almoloya de Juáres.",
+      "locator": "Chapter II · excerpt tokens 1074–1089"
+    },
+    {
+      "volume": 3,
+      "anchor": "delay",
+      "evidence": "primary",
+      "claim": "Ockham Saneer watches the inauguration nineteen hours late from his chair. Mycroft notices the missing boots and interprets one movement of the face.",
+      "locator": "Chapter II · excerpt tokens 1678–1821"
+    },
+    {
+      "volume": 3,
+      "anchor": "live",
+      "evidence": "primary",
+      "claim": "Ancelet speaks in person opposite Saneer. Turnout took four hours seventeen minutes. Sawyer Dongala is interim vice president. Ancelet names Lesley as Saneer’s spouse. Ten days separate arrest and questioning.",
+      "locator": "Chapter II · excerpt tokens 1822–1994"
+    },
+    {
+      "volume": 4,
+      "anchor": "voice",
+      "evidence": "secondary",
+      "claim": "Ninth Anonymous (9A) takes over with Mycroft Canner absent.",
+      "locator": "Opening paragraph, second sentence"
+    },
+    {
+      "volume": 4,
+      "anchor": "deadline",
+      "evidence": "primary",
+      "claim": "Romanova, written 15 September 2454. The speaker counts on a six-month reprieve and contrasts Luna City with six capitals on Earth. The interval is a hope for a short war.",
+      "locator": "1 · header and opening four paragraphs"
+    },
+    {
+      "volume": 4,
+      "anchor": "three",
+      "evidence": "primary",
+      "claim": "Written in Romanova on 19–22 September 2454 about 8–22 September. Repeated streets and one sofa define the new radius of life. A plane sets out from Sardinia for Italy and fails to arrive.",
+      "locator": "3 · dateline and opening through the seaplane"
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "controls": [
+    {
+      "durationHours": 2,
+      "arrivalDate": null,
+      "hiveBoundary": null
+    },
+    {
+      "local": "27 March 06:00",
+      "basis": "personal",
+      "waking": null,
+      "signature": "23 May 2454"
+    },
+    {
+      "scene": "8 April",
+      "written": "7–8 July 2454",
+      "lagHours": 19,
+      "visit": "in person"
+    },
+    {
+      "writer": "9A",
+      "place": "Romanova",
+      "dateline": "15 September 2454",
+      "reprieve": "anticipated"
+    }
+  ],
+  "selfCheck": "import json,copy\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef load(p):return json.loads(Path(p).read_text())\nd=load('research/terra-ignota/series-guide.json')\ndef check(x):\n    assert x['pairs']==[[1,2],[3,4]]\n    assert [Path(p).stem for p in x['targets']]==[\"too-like-the-lightning\",\"seven-surrenders\",\"the-will-to-battle\",\"perhaps-the-stars\"]\n    books=[load(p) for p in x['targets']]\n    assert [a['volume'] for a in x['anchors']]==[i for i in range(1,5) for j in range(3)]\n    for a in x['anchors']:\n        b,=[r for r in books[a['volume']-1]['anchors'] if r['id']==a['anchor']]\n        assert all(b[k]==a[k] for k in ('evidence','claim','locator'))\n    a,b,c,e=x['controls']\n    assert a==dict(durationHours=2,arrivalDate=None,hiveBoundary=None)\n    assert b==dict(local='27 March 06:00',basis='personal',waking=None,signature='23 May 2454')\n    assert c==dict(scene='8 April',written='7–8 July 2454',lagHours=19,visit='in person')\n    assert e==dict(writer='9A',place='Romanova',dateline='15 September 2454',reprieve='anticipated')\ncheck(d)\nn=0\nfor i,key,v in [(0,'arrivalDate','24 March'),(0,'hiveBoundary','national'),(1,'basis','UTC'),(1,'waking','06:00'),(1,'signature','27 March'),(2,'scene','7 July'),(2,'lagHours',16),(2,'visit','remote'),(3,'writer','Mycroft'),(3,'reprieve','observed')]:\n    x=copy.deepcopy(d)\n    x['controls'][i][key]=v\n    try: check(x)\n    except AssertionError: n+=1\n    else: raise AssertionError(key)\nfor key,value in [('volume',2),('claim','all Hives are countries')]:\n    x=copy.deepcopy(d)\n    x['anchors'][0][key]=value\n    try:check(x)\n    except AssertionError:n+=1\n    else:raise AssertionError(key)\nprint('PASS',n)\n",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}
