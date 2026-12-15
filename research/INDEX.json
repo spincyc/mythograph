@@ -2200,6 +2200,49 @@
       ],
       "confidence": "Complete verse partition of the six royal histories. Regnal and prophetic joins remain interpretations of the linked notices. No absolute chronology assumed.",
       "summary": "68 reading units cover all 4,804 verses of the four books of Kings and both Paralipomenons. 44 rulers and claimants, 92 clock observations and 38 comparisons connect these histories to all 18 prophetic books."
+    },
+    {
+      "path": "research/scenes/asoiaf.json",
+      "brief": "research/scenes/asoiaf.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "Five books, two combined readings and a moving front",
+      "targets": [
+        "asoiaf-timeline",
+        "asoiaf"
+      ],
+      "confidence": "Complete index and comparison of these lists. Textual checks cover extracts and selected anchors. Geography, numeric travel leads and inter-chapter joins require edition review.",
+      "summary": "The 344 chapter rows include 119 Feast and Dance entries. Eleven pairs change order between the selected reading lists. One pair shares a slot. A separate table follows the 313 transitions between successive chapters of the same viewpoint."
+    },
+    {
+      "path": "research/scenes/malazan.json",
+      "brief": "research/scenes/malazan.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "Ten Malazan volumes and the limits of a single calendar",
+      "targets": [
+        "malazan-timeline",
+        "malazan-genealogy"
+      ],
+      "confidence": "Tor extracts provide ten direct observations. The campaign graph combines those checks with secondary indices. No exact universal conversion or complete scene collation is established.",
+      "summary": "The 29 timeline cards for the main series connect to 49 anchors. Six conflicts test the use of year headings, travel news, a child’s age and divergent chapter numbers. An eastern report supplies a cross-continent check on Rake’s death."
+    },
+    {
+      "path": "research/scenes/dark.json",
+      "brief": "research/scenes/dark.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "Dark · Which traveler survives the switch?",
+      "targets": [
+        "dark-timeline",
+        "dark-genealogy",
+        "dark-winden"
+      ],
+      "confidence": "High for guide slots, episode metadata and selected transcript positions. Travel mechanisms and age projections are partial. No frame-by-frame screening.",
+      "summary": "All 26 episodes link to 705 official guide events across 134 tracks. Trace 129 adjacent position pairs, 74 conditional personal paths and seven object ledgers plus the sphere. A change of world can preserve a year, and a change of year can describe an alternative outcome."
     }
   ],
   "batches": [
@@ -2477,6 +2520,16 @@
         "research/scenes/gospel-harmony.json",
         "research/scenes/paul-acts.json",
         "research/scenes/kings-chronicles-prophets.json"
+      ]
+    },
+    {
+      "wave": 10,
+      "title": "Reconcile chapter order, campaign clocks and transfers between worlds",
+      "findings": "Separate guide order from witness time. Two reading lists, competing campaign years and repeated visits to the same year all require independent occurrence keys. The ledgers flag passages and scenes still needing direct verification.",
+      "paths": [
+        "research/scenes/asoiaf.json",
+        "research/scenes/malazan.json",
+        "research/scenes/dark.json"
       ]
     }
   ]
