@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 440 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 448 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -109,6 +109,12 @@ Ten Apt novels, four Tales collections and the three Echoes novels share a docum
 Ten novels from the Plex to Fall include eight internal books across the Baroque Cycle’s three volumes. The readings locate specific handoffs and changes of witness. A displayed time in Snow Crash and a contemplated crossing in The Diamond Age test how easily a map can add an event the source never reports.
 
 [early-novels](stephenson/early-novels.md) · [snow-crash](stephenson/snow-crash.md) · [diamond-age](stephenson/diamond-age.md) · [baroque-cycle](stephenson/baroque-cycle.md) · [cryptonomicon](stephenson/cryptonomicon.md) · [reamde-and-fall](stephenson/reamde-and-fall.md)
+
+### Wave 39 · Reconcile Tchaikovsky’s other series, linked novellas and shared worlds
+
+Tchaikovsky’s series guide joins 69 records and 202 observations across twelve dossiers, including the Service Model prequel, linked novellas and licensed work. Three announced titles for 2027 are marked pending. The guide distinguishes recurring settings from thematic series.
+
+[tyrant-philosophers](tchaikovsky/tyrant-philosophers.md) · [expert-system](tchaikovsky/expert-system.md) · [elder-race](tchaikovsky/elder-race.md) · [terrible-worlds](tchaikovsky/terrible-worlds.md) · [made-things](tchaikovsky/made-things.md) · [service-model](tchaikovsky/service-model.md) · [shared-worlds](tchaikovsky/shared-worlds.md) · [series-guide](tchaikovsky/series-guide.md)
 
 ## Waves 29–35
 

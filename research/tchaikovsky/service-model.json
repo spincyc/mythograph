@@ -1,0 +1,185 @@
+{
+  "id": "tchaikovsky/service-model",
+  "title": "Service Model and Human Resources | A full schedule with no journey",
+  "summary": "The novel opens with two identical checks of an empty itinerary. The prequel ends with a corporate argument about why a human must stay. Read the two together to see who has to be present for a routine to count as work.",
+  "confidence": "Dates identify the two linked readings. Reactor notes an earlier limited release. Only the marked passages have direct textual support here. Plot summaries and reviews supply secondary leads. The diagrams are proposals. No full text or map is reproduced.",
+  "targets": [
+    "service-model",
+    "An earlier story in a later venue",
+    "One human resource",
+    "Travel checks without a traveller"
+  ],
+  "books": [
+    {
+      "title": "Service Model",
+      "year": 2024
+    },
+    {
+      "title": "Human Resources",
+      "year": 2025
+    }
+  ],
+  "sources": {
+    "story": "https://reactormag.com/human-resources-adrian-tchaikovsky/",
+    "novel": "https://us.macmillan.com/books/9781250290298/servicemodel/",
+    "bibliography": "https://www.fantasticfiction.com/t/adrian-tchaikovsky/"
+  },
+  "anchors": [
+    {
+      "key": "link",
+      "source": "story",
+      "locator": "Headnote, before the story",
+      "evidence": "secondary",
+      "layer": "Sequence",
+      "claim": "The story precedes the action of the novel by years. The interval lacks a number. The venue also records earlier limited circulation."
+    },
+    {
+      "key": "interview",
+      "source": "story",
+      "locator": "Opening interview with Pearson",
+      "evidence": "primary",
+      "layer": "Office",
+      "claim": "Tim Stock tries to tell Judith Pearson she has lost her position. His changing pronouns shift responsibility away from himself."
+    },
+    {
+      "key": "promotion",
+      "source": "story",
+      "locator": "Recollection of the vacancy",
+      "evidence": "primary",
+      "layer": "Office",
+      "claim": "Automation in the department makes it plausible for someone still learning the job to be promoted. The appointment occurred before the conversation."
+    },
+    {
+      "key": "threshold",
+      "source": "story",
+      "locator": "Selma’s desk and Goodenough’s door",
+      "evidence": "primary",
+      "layer": "Office",
+      "claim": "Stock goes around the desk and opens the door. The reach of his office title has proved smaller than the physical reach of its holder."
+    },
+    {
+      "key": "register",
+      "source": "story",
+      "locator": "Closing count of staff",
+      "evidence": "primary",
+      "layer": "Office",
+      "claim": "The register reaches one human. The record identifies Stock, aged twenty-three, with eighteen months of service."
+    },
+    {
+      "key": "observe",
+      "source": "story",
+      "locator": "Closing rationale",
+      "evidence": "primary",
+      "layer": "Office",
+      "claim": "The firm asks the remaining employee to observe it at work. Witnessing has become his job."
+    },
+    {
+      "key": "twice",
+      "source": "novel",
+      "locator": "Excerpt, first two paragraphs",
+      "evidence": "primary",
+      "layer": "House",
+      "claim": "Charles checks travel at the end of one day and again upon activation the next morning. The second instruction dates back two years."
+    },
+    {
+      "key": "home",
+      "source": "novel",
+      "locator": "Excerpt, travel history",
+      "evidence": "primary",
+      "layer": "House",
+      "claim": "The master has stayed home for 2,230 days. Both checks face the same absence of plans for today."
+    },
+    {
+      "key": "chain",
+      "source": "novel",
+      "locator": "Excerpt, reliance on House",
+      "evidence": "primary",
+      "layer": "House",
+      "claim": "Charles mediates between the estate and its occupant. House holds the older record of his arrival."
+    },
+    {
+      "key": "memory",
+      "source": "novel",
+      "locator": "Excerpt, early engagements",
+      "evidence": "primary",
+      "layer": "House",
+      "claim": "The family wedding and other engagements belong to earlier years and do not populate the current schedule."
+    },
+    {
+      "key": "tablet",
+      "source": "novel",
+      "locator": "Excerpt, bedside task",
+      "evidence": "primary",
+      "layer": "House",
+      "claim": "Preparing reading matter sends the servant to the bedside while the prospective traveller stays put."
+    },
+    {
+      "key": "parallel",
+      "source": "story",
+      "locator": "Conclusion, observer",
+      "evidence": "inferred",
+      "layer": "Comparison",
+      "claim": "Compare Stock’s compulsory presence to the continuity of household tasks in the novel. A similar arrangement does not establish employer, location or personal identity."
+    }
+  ],
+  "plates": [
+    {
+      "title": "An earlier story in a later venue",
+      "anchors": [
+        "link",
+        "interview",
+        "promotion",
+        "threshold"
+      ],
+      "design": "Place the two editions above an independent narrative line. Let the recall of the promotion turn back from Pearson’s interview. Follow Stock through the office door only once.",
+      "model": {
+        "editionOrder": [
+          "novel",
+          "reactor"
+        ],
+        "storyOrder": [
+          "story",
+          "novel"
+        ],
+        "gap": null
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "One human resource",
+      "anchors": [
+        "register",
+        "observe",
+        "parallel",
+        "chain"
+      ],
+      "design": "Read the organization chart backwards from its last human post. Put House and Charles beside it. Keep the two organizations distinct.",
+      "model": {
+        "humans": 1,
+        "tenureMonths": 18,
+        "commonEmployer": null
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "Travel checks without a traveller",
+      "anchors": [
+        "twice",
+        "home",
+        "memory",
+        "tablet"
+      ],
+      "design": "Two marks on different days check the same schedule. Make the bedside errand visible on a third row. The recollection of a wedding belongs off that row.",
+      "model": {
+        "checks": 2,
+        "travels": 0,
+        "homeDays": 2230,
+        "instructionYears": 2,
+        "bedside": "Charles"
+      },
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nx=json.loads(Path('research/tchaikovsky/service-model.json').read_text())\ndef check(d):\n    assert d['id']=='tchaikovsky/service-model' and d['books']==[{\"title\":\"Service Model\",\"year\":2024},{\"title\":\"Human Resources\",\"year\":2025}]\n    a={s['key']:s for s in d['anchors']}\n    assert len(a)==len(d['anchors'])==12\n    assert list(a)==[\"link\",\"interview\",\"promotion\",\"threshold\",\"register\",\"observe\",\"twice\",\"home\",\"chain\",\"memory\",\"tablet\",\"parallel\"]\n    assert all(s['evidence'] in {'primary','secondary','inferred','disputed'} and s['locator'] and s['claim'] and d['sources'][s['source']].startswith('https://') for s in a.values())\n    assert all(s['source'] in [\"story\",\"novel\"] for s in a.values() if s['evidence']=='primary')\n    p=d['plates']\n    assert len(p)==3 and all(m['evidence']=='inferred' and set(m['anchors'])<=set(a) and m['anchors'] for m in p)\n    assert set(a)==set().union(*(m['anchors'] for m in p))\n    r,s,t=[m['model'] for m in p]\n    assert r['editionOrder']==['novel','reactor'] and r['storyOrder']==['story','novel'] and r['gap'] is None\n    assert s['humans']==1 and s['tenureMonths']==18 and s['commonEmployer'] is None\n    assert t['checks']==2 and t['travels']==0 and t['homeDays']==2230 and t['instructionYears']==2 and t['bedside']=='Charles'\n    assert a['link']['evidence']=='secondary' and a['parallel']['evidence']=='inferred'\ncheck(x)\ncases=[(['books',0,'year'],2000),(['anchors',0,'key'],'duplicate'),(['anchors',1,'locator'],''),(['anchors',2,'evidence'],'canon'),(['plates',1,'evidence'],'primary'),(['plates',0,'anchors'],['absent']),(['plates',0,'model','gap'],2),(['plates',1,'model','humans'],0),(['plates',1,'model','commonEmployer'],'House'),(['plates',2,'model','homeDays'],730),(['plates',2,'model','travels'],2),(['anchors',11,'evidence'],'primary')]\nfor path,value in cases:\n    y=copy.deepcopy(x)\n    v=y\n    for step in path[:-1]: v=v[step]\n    v[path[-1]]=value\n    try: check(y)\n    except AssertionError:\n        continue\n    raise AssertionError(path)\nprint('PASS',len(cases))",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}
