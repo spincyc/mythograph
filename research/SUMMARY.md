@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 248 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 253 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -65,6 +65,12 @@ Compare 570 days on two Middle-earth calendars. The Wheel of Time register conne
 Synchronize sixteen Elderlings novels by location, news and age. The First Law connects five theaters to a 25-entry financial ledger. The Expanse separates 41 transit groups from 36 modelled flight cases, including an explicit break at the gates. Only inspected excerpts support primary novel claims.
 
 [elderlings](scenes-v2/elderlings.md) · [first-law](scenes-v2/first-law.md) · [expanse](scenes-v2/expanse.md) · [Baseline 71bf23b](https://github.com/spincyc/mythograph/tree/71bf23bf4354b778b6116a1f42ab0ef4beb41989)
+
+### Wave 25 · Households, testimony and interrupted journeys
+
+The first five starters index 745 reading units and 307 selected passages across six complete Gutenberg files. Four blocking datasets pass the Wave 17 schema. The Rizal pair retains both accounts of the lake escape. Fielding gives Books XI and XII a shared time window. Use the 76 GeoNames controls at the resolution specified for each location.
+
+[anna-karenina](expansion-v4/anna-karenina.md) · [betrothed](expansion-v4/betrothed.md) · [burnt-njal](expansion-v4/burnt-njal.md) · [rizal](expansion-v4/rizal.md) · [tom-jones](expansion-v4/tom-jones.md) · [Baseline 2ad535e](https://github.com/spincyc/mythograph/tree/2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432)
 
 ## Waves 15–21
 

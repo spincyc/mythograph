@@ -5575,6 +5575,93 @@
       ],
       "confidence": "Primary atlas joins and numerical sources. Secondary plot chronology. Inferred routing where only endpoints are reported. No edition-level timing.",
       "summary": "A two-track Laconian chronology, route ledger through the hub and physically bounded examples of local flight."
+    },
+    {
+      "path": "research/expansion-v4/anna-karenina.json",
+      "brief": "research/expansion-v4/anna-karenina.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "Anna Karenina | The distance between households",
+      "targets": [
+        "anna-karenina",
+        "anna-karenina-timeline",
+        "anna-karenina-genealogy",
+        "anna-karenina-blocking"
+      ],
+      "confidence": "Full Garnett text. Chapter ranges and passage evidence direct. Parallel lanes, stage geometry and modern geographic matches inferred. Narrative order alone cannot date parallel scenes.",
+      "summary": "Compare Kitty’s expectations at the ball with Anna’s view from the pavilion. Follow Annie through three kinds of parenthood and reopen one railway death inside the other."
+    },
+    {
+      "path": "research/expansion-v4/betrothed.json",
+      "brief": "research/expansion-v4/betrothed.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "The Betrothed | The interrupted answer",
+      "targets": [
+        "betrothed",
+        "betrothed-timeline",
+        "betrothed-genealogy",
+        "betrothed-blocking",
+        "betrothed-crossings",
+        "betrothed-castle"
+      ],
+      "confidence": "Primary readings from the 1834 Bentley English text in PG 35155. Modern settlement centres checked in GeoNames. Narrative reports retain their speakers. Spatial interpretation, identity reconciliation and diagram layouts are editorial. No Italian edition, building survey or independent historical chronology collated.",
+      "summary": "Follow Renzo and Lucy through 37 chapters. Reconstruct the blocked doorway, compare suggested and actual crossings of the Adda, and watch a prison turn into a refuge."
+    },
+    {
+      "path": "research/expansion-v4/burnt-njal.json",
+      "brief": "research/expansion-v4/burnt-njal.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "Burnt Njal | What survives a settlement?",
+      "targets": [
+        "burnt-njal",
+        "burnt-njal-timeline",
+        "burnt-njal-genealogy",
+        "burnt-njal-ledger",
+        "burnt-njal-blocking",
+        "burnt-njal-court"
+      ],
+      "confidence": "Direct checks against Dasent’s complete English text. Chapter order, awards and kin terms follow this edition. Modern place correspondences and staging remain editorial. No conversion of fines or inferred calendar years.",
+      "summary": "Follow two households from shared winter feasts to the burning and its aftermath. Track a returning purse, the second set of six jurors and the change from fosterage to vengeance."
+    },
+    {
+      "path": "research/expansion-v4/rizal.json",
+      "brief": "research/expansion-v4/rizal.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "José Rizal · Noli Me Tángere and El Filibusterismo",
+      "targets": [
+        "Noli Me Tángere",
+        "El Filibusterismo"
+      ],
+      "confidence": "Primary English edition for chapter boundaries, selected scenes and quoted testimony. Geographic identifications and hidden identities are editorial. Keep the pursuit report apart from witnessed action.",
+      "summary": "Two Christmases thirteen years apart connect the Ibarra wood to Basilio’s student life. Follow the same families through changes in name, landholding and public reputation."
+    },
+    {
+      "path": "research/expansion-v4/tom-jones.json",
+      "brief": "research/expansion-v4/tom-jones.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "Tom Jones · Who got there first?",
+      "targets": [
+        "tom-jones",
+        "tom-jones-timeline",
+        "tom-jones-genealogy",
+        "tom-jones-blocking"
+      ],
+      "confidence": "Direct PG text and modern GeoNames controls. Historical siting, actor slots and disambiguation of abbreviated towns remain editorial.",
+      "summary": "A full reading index, two overlapping pursuits, the signed muff at Upton and a household graph that changes as testimony arrives."
     }
   ],
   "batches": [
@@ -6246,6 +6333,19 @@
         "research/scenes-v2/elderlings.json",
         "research/scenes-v2/first-law.json",
         "research/scenes-v2/expanse.json"
+      ]
+    },
+    {
+      "wave": 25,
+      "baseline": "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+      "title": "Households, testimony and interrupted journeys",
+      "findings": "The first five starters index 745 reading units and 307 selected passages across six complete Gutenberg files. Four blocking datasets pass the Wave 17 schema. The Rizal pair retains both accounts of the lake escape. Fielding gives Books XI and XII a shared time window. Use the 76 GeoNames controls at the resolution specified for each location.",
+      "paths": [
+        "research/expansion-v4/anna-karenina.json",
+        "research/expansion-v4/betrothed.json",
+        "research/expansion-v4/burnt-njal.json",
+        "research/expansion-v4/rizal.json",
+        "research/expansion-v4/tom-jones.json"
       ]
     }
   ]
