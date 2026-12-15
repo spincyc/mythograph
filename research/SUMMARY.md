@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 454 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 458 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -121,6 +121,12 @@ Tchaikovsky’s series guide joins 69 records and 202 observations across twelve
 The Stephenson reading guide connects 15 solo novels, reusing the existing Anathem dossier. Seven collaborative records and 17 examples of shorter writing distinguish author credits from related titles, reappearances in collections and audio performances.
 
 [seveneves](stephenson/seveneves.md) · [termination-shock](stephenson/termination-shock.md) · [bomb-light](stephenson/bomb-light.md) · [collaborations](stephenson/collaborations.md) · [shorter-works](stephenson/shorter-works.md) · [reading-paths](stephenson/reading-paths.md)
+
+### Wave 39 · Follow Gibson’s Sprawl across three novels and the earlier stories
+
+Gibson’s trilogy and three related stories separate physical arrivals from borrowed perceptions. The guide keeps conflicting intervals between the last two novels visible and identifies the limits of the secondary account for New Rose Hotel.
+
+[neuromancer](sprawl/neuromancer.md) · [count-zero](sprawl/count-zero.md) · [mona-lisa-overdrive](sprawl/mona-lisa-overdrive.md) · [series-guide](sprawl/series-guide.md)
 
 ## Waves 29–35
 
