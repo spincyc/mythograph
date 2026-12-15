@@ -498,10 +498,10 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
   assert.equal([...rejected.values()].reduce((a, b) => a + b), comparisons.expected.negative);
 });
 
-test("all ten additional atlases include exactly the 82 live witnesses", () => {
+test("The ten unification-v2 atlases include exactly the 82 live witnesses", () => {
   const added = ["shipwrecks", "underworlds", "late-letters", "homecomings", "trials",
     "objects", "feasts", "chroniclers", "law", "omens"];
-  assert.deepEqual(ids(atlases.slice(15)), added);
+  assert.deepEqual(ids(atlases.slice(15, 25)), added);
   for (const id of added) {
     const source = require(`../research/unification-v2/${id}.json`);
     const { entries, ...metadata } = byId(atlases, id);
@@ -522,9 +522,23 @@ test("all ten additional atlases include exactly the 82 live witnesses", () => {
       });
     }
   }
-  const entries = atlases.slice(15).flatMap(a => a.entries);
+  const entries = atlases.slice(15, 25).flatMap(a => a.entries);
   assert.equal(entries.filter(c => c.chart === "bible").length, 30);
   assert.equal(entries.filter(c => c.chart === "timeline").length, 52);
+});
+
+test("Wave 34 · atlases 26–40 contain exactly their 176 live witnesses in order", () => {
+  const additions = atlases.slice(25);
+  assert.equal(additions.length, 15);
+  for (const [i, atlas] of additions.entries()) {
+    const dossier = require(`../research/unification-v4/${atlas.id}.json`);
+    assert.equal(dossier.number, 26 + i, atlas.id);
+    assert.deepEqual(atlas, dossier.atlas, atlas.id);
+  }
+  const entries = additions.flatMap(a => a.entries);
+  assert.equal(entries.length, 176);
+  assert.equal(entries.filter(e => e.chart === "bible").length, 92);
+  assert.equal(entries.filter(e => e.chart === "timeline").length, 84);
 });
 
 // Wave 14 includes starter records and editorial questions alongside executable

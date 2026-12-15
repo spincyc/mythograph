@@ -59,8 +59,8 @@ test("all fourteen tours keep their ordered stops, sources and inclusive reading
 });
 
 test("every tour stop and comparison card declares its evidence and destination type", () => {
-  assert.equal(atlases.length, 25);
-  assert.equal(entries.length, 226);
+  assert.equal(atlases.length, 40);
+  assert.equal(entries.length, 402);
   const evidence = new Set(["primary", "secondary", "inferred", "disputed"]);
   for (const card of entries) {
     assert.ok(evidence.has(card.evidence), card.deepLinkHash);
@@ -92,7 +92,7 @@ function tourVerses(locator, code, name, lengths) {
   return citations;
 }
 
-test("all 98 Bible links land in the printed Douay-Rheims passages", () => {
+test("all 190 Bible links land in the printed Douay-Rheims passages", () => {
   const lengths = chapterLengths();
   const books = new Map(require("../data/bible/canon.json").map(({ code, name }) => [code, name]));
   const lines = fs.readFileSync(path.join(__dirname, "../data/bible/dra.txt"), "utf8").split("\n");
@@ -100,7 +100,7 @@ test("all 98 Bible links land in the printed Douay-Rheims passages", () => {
   assert.equal(Object.keys(lengths).length, 73);
   const cards = entries.filter((s) => s.chart === "bible");
   const verses = stops.filter((s) => s.kind === "bible");
-  assert.equal(cards.length, 59);
+  assert.equal(cards.length, 151);
   assert.equal(verses.length, 39);
   for (const entry of [...cards, ...verses]) {
     const { bibleRef: { code, cv }, worldId, deepLinkHash, id } = entry;
@@ -207,12 +207,12 @@ function checkRoute(reader, world, hash, target) {
   }
 }
 
-test("every sheet link in all 25 atlases and 14 tours resolves in the compiled reader", () => {
+test("every sheet link in all 40 atlases and 14 tours resolves in the compiled reader", () => {
   const reader = loadReader();
   const atlas = stops.filter((s) => s.kind !== "bible");
   const cards = entries.filter((e) => e.chart !== "bible");
   const ids = [...new Set([...atlas, ...cards].map((s) => s.worldId))];
-  assert.equal(cards.length, 167);
+  assert.equal(cards.length, 251);
   assert.equal(atlas.length, 93);
   for (const id of ids) assert.ok(maps.has(`${id}/map.json`), id);
   const worlds = new Map(compile({ ids }).worlds.map((w) => [w.id, w]));

@@ -271,10 +271,11 @@ test("all 65 analytical diagrams across all 14 archetypes expose dynamic control
   }
 });
 
-test("25 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
+test("40 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
   const cmp = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "comparisons.json"), "utf8"));
   const colSet = new Set(require("../data/collection.json").maps.map((m) => m.split("/")[0]));
-  assert.equal(cmp.atlases.length, 25);
+  assert.equal(cmp.atlases.length, 40);
+  assert.equal(new Set(cmp.atlases.map(a => a.id)).size, 40);
   let totalEntries = 0;
   for (const atlas of cmp.atlases) {
     assert.ok(atlas.id && atlas.title && atlas.question && atlas.methodNote);
@@ -284,7 +285,7 @@ test("25 cross-corpus comparative atlases validate cleanly against live sheets a
       if (e.worldId !== "engDRA") assert.ok(colSet.has(e.worldId), `${atlas.id} unknown worldId ${e.worldId}`);
     }
   }
-  assert.ok(totalEntries >= 100);
+  assert.equal(totalEntries, 402);
 });
 
 test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPanel under strict CI budgets", () => {
