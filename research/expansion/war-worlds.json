@@ -1,0 +1,3461 @@
+{
+  "title": "The War of the Worlds · Two brothers, one Sunday",
+  "targets": [
+    "war-worlds"
+  ],
+  "summary": "The opening of 1.15 ties a conversation near Halliford to the sight of refugees crossing Westminster Bridge. Returning to the narrator in 2.1 winds back from the Essex coast to Sunday night.",
+  "confidence": "high for cited scenes, interpretive for layout and synchronization",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/36/pg36.txt",
+    "https://chronotopic-cartographies.github.io/visualisations/war-worlds/"
+  ],
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/36/pg36.txt",
+      "type": "primary",
+      "label": "H. G. Wells, The War of the Worlds, Project Gutenberg 36, books 1 and 2"
+    },
+    {
+      "url": "https://chronotopic-cartographies.github.io/visualisations/war-worlds/",
+      "type": "secondary",
+      "label": "Chronotopic Cartographies, The War of the Worlds"
+    }
+  ],
+  "scope": "The narrator, his wife, his brother, the curate and the artilleryman receive role IDs. No invented given names. The cause of death at Primrose Hill is the narrator’s explanation (2.8). The steamer’s stated destination is not confirmation of landing (1.17). Represent days eleven and twelve as a single stretch of deprivation (2.5).",
+  "editionNote": {
+    "evidence": "secondary",
+    "refs": [
+      1
+    ],
+    "note": "Chronotopic Cartographies discusses topographic detail in the novel and the role of the narrator’s house near Woking."
+  },
+  "conventions": {
+    "sourceIndices": "Zero-based into sources. Locator identifies the supporting scene. A narrower cue leads into the relevant passage and its context.",
+    "ordering": "The order field records reading sequence. The t field gives an inferred ordinal display band in story space. Equal values group interleaved or unsequenced scenes without asserting simultaneity. Spacing has no duration.",
+    "status": "primary records what the text stages or reports. Viewpoint is part of the claim. inferred combines passages. disputed preserves incompatible or inconclusive accounts. secondary is editorial context. Recommendations are proposed designs.",
+    "place": "Local id identifies a gazetteer entry. within encodes containment, not scale. Route stops use matching display names. Break between separate itineraries. Social relations stay outside the pedigree. For testimony about an unplaced past, the place can anchor the teller or the site being described.",
+    "blocks": "Optional block is a navigation aid, one-based within the indicated unit of the linked plain text after blank-line splitting. Exclude unit heading and its title, and for epic books omit the prefatory synopsis. Edition updates can shift blocks."
+  },
+  "gazetteer": [
+    {
+      "id": "mars",
+      "name": "Mars",
+      "locator": "Book.chapter 1.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Astronomical origin"
+    },
+    {
+      "id": "obs",
+      "name": "Ottershaw observatory",
+      "locator": "Book.chapter 1.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 10,
+      "note": "Shared observation"
+    },
+    {
+      "id": "wok",
+      "name": "Woking",
+      "locator": "Book.chapter 1.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Local center"
+    },
+    {
+      "id": "common",
+      "name": "Horsell Common",
+      "locator": "Book.chapter 1.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 14,
+      "note": "First impact"
+    },
+    {
+      "id": "pit",
+      "name": "First pit",
+      "locator": "Book.chapter 1.3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Site of the deputation",
+      "within": "common"
+    },
+    {
+      "id": "road",
+      "name": "Chobham Road",
+      "locator": "Book.chapter 1.3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 11,
+      "note": "Approach to the common"
+    },
+    {
+      "id": "horsell",
+      "name": "Horsell Bridge",
+      "locator": "Book.chapter 1.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Crowd’s route"
+    },
+    {
+      "id": "home",
+      "name": "Maybury Hill home",
+      "locator": "Book.chapter 1.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 24,
+      "note": "Departure and eventual reunion"
+    },
+    {
+      "id": "dog",
+      "name": "Spotted Dog",
+      "locator": "Book.chapter 1.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 33,
+      "note": "Source of transport"
+    },
+    {
+      "id": "byfleet",
+      "name": "Byfleet",
+      "locator": "Book.chapter 1.12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 24,
+      "note": "Outbound passage"
+    },
+    {
+      "id": "leather",
+      "name": "Leatherhead",
+      "locator": "Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Refuge with relatives"
+    },
+    {
+      "id": "rip",
+      "name": "Ripley",
+      "locator": "Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 6,
+      "note": "Return journey"
+    },
+    {
+      "id": "pyr",
+      "name": "Pyrford",
+      "locator": "Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Return journey"
+    },
+    {
+      "id": "wey",
+      "name": "Weybridge",
+      "locator": "Book.chapter 1.12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 19,
+      "note": "Evacuation"
+    },
+    {
+      "id": "shep",
+      "name": "Shepperton",
+      "locator": "Book.chapter 1.12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 38,
+      "note": "Opposite bank"
+    },
+    {
+      "id": "river",
+      "name": "Thames",
+      "locator": "Book.chapter 1.12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 38,
+      "note": "Refuge and route"
+    },
+    {
+      "id": "hall",
+      "name": "Halliford meadows",
+      "locator": "Book.chapter 1.15",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Conversation under hedge"
+    },
+    {
+      "id": "safe",
+      "name": "Empty house at Halliford",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Temporary shelter"
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "locator": "Book.chapter 1.14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Brother’s initial setting"
+    },
+    {
+      "id": "square",
+      "name": "Trafalgar Square",
+      "locator": "Book.chapter 1.14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 26,
+      "note": "Fugitives seen from the Strand",
+      "within": "london"
+    },
+    {
+      "id": "chalk",
+      "name": "Chalk Farm road",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Brother’s departure",
+      "within": "london"
+    },
+    {
+      "id": "bel",
+      "name": "Belsize Road",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Northward flight",
+      "within": "london"
+    },
+    {
+      "id": "edg",
+      "name": "Edgware Road",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 5,
+      "note": "Approach to the meeting"
+    },
+    {
+      "id": "lane",
+      "name": "Lane towards High Barnet",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Party forms here"
+    },
+    {
+      "id": "barnet",
+      "name": "Chipping Barnet",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 79,
+      "note": "Crowd carries the travelers"
+    },
+    {
+      "id": "east",
+      "name": "East Barnet vicinity",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 80,
+      "note": "View of passing trains"
+    },
+    {
+      "id": "chel",
+      "name": "Chelmsford",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 9,
+      "note": "Pony seized"
+    },
+    {
+      "id": "till",
+      "name": "Tillingham",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 10,
+      "note": "Sight of shipping"
+    },
+    {
+      "id": "coast",
+      "name": "Essex coast",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 11,
+      "note": "Embarkation"
+    },
+    {
+      "id": "steamer",
+      "name": "Paddle steamer",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 14,
+      "note": "Mobile viewpoint"
+    },
+    {
+      "id": "ost",
+      "name": "Ostend",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 14,
+      "note": "Stated destination"
+    },
+    {
+      "id": "hampton",
+      "name": "Hampton Court",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Unscathed green patch"
+    },
+    {
+      "id": "twi",
+      "name": "Twickenham",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "People still visible"
+    },
+    {
+      "id": "rich",
+      "name": "Richmond Bridge",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 9,
+      "note": "Crossing"
+    },
+    {
+      "id": "sheen",
+      "name": "Sheen",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 16,
+      "note": "Second entrapment"
+    },
+    {
+      "id": "house",
+      "name": "Ruined house",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 18,
+      "note": "Confined witnesses",
+      "within": "sheen"
+    },
+    {
+      "id": "cellar",
+      "name": "Coal cellar",
+      "locator": "Book.chapter 2.4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 17,
+      "note": "Narrator hides here",
+      "within": "house"
+    },
+    {
+      "id": "near",
+      "name": "Pit beside the house",
+      "locator": "Book.chapter 2.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Martian activity",
+      "within": "sheen"
+    },
+    {
+      "id": "roe",
+      "name": "Roehampton vicinity",
+      "locator": "Book.chapter 2.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Search for food"
+    },
+    {
+      "id": "common2",
+      "name": "Putney Common",
+      "locator": "Book.chapter 2.6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Emergence from devastation"
+    },
+    {
+      "id": "put",
+      "name": "Putney Hill",
+      "locator": "Book.chapter 2.7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Artilleryman reappears"
+    },
+    {
+      "id": "ful",
+      "name": "Fulham",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Bridge crossing",
+      "within": "london"
+    },
+    {
+      "id": "ken",
+      "name": "South Kensington",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Journey into central London",
+      "within": "london"
+    },
+    {
+      "id": "serp",
+      "name": "Serpentine bridge",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Audible call",
+      "within": "london"
+    },
+    {
+      "id": "baker",
+      "name": "Baker Street",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 12,
+      "note": "Approach to the sound",
+      "within": "london"
+    },
+    {
+      "id": "prim",
+      "name": "Primrose Hill",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 15,
+      "note": "Discovery of dead invaders",
+      "within": "london"
+    },
+    {
+      "id": "water",
+      "name": "Waterloo",
+      "locator": "Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Return journey",
+      "within": "london"
+    },
+    {
+      "id": "station",
+      "name": "Byfleet station",
+      "locator": "Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 9,
+      "note": "Transfer to walking",
+      "within": "byfleet"
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "locator": "Book.chapter 2.10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Speculative extension"
+    },
+    {
+      "id": "sun",
+      "name": "Sunbury",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Road from Halliford"
+    },
+    {
+      "id": "park",
+      "name": "Bushey Park",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 8,
+      "note": "Passage to Twickenham"
+    },
+    {
+      "id": "stan",
+      "name": "Stanmore",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 21,
+      "note": "Home of the surgeon"
+    },
+    {
+      "id": "edgware",
+      "name": "Edgware",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 21,
+      "note": "Planned railway transfer abandoned"
+    }
+  ],
+  "topology": [
+    {
+      "from": "common",
+      "to": "road",
+      "kind": "roadside approach",
+      "locator": "Book.chapter 1.3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "home",
+      "to": "leather",
+      "kind": "outward journey",
+      "locator": "Book.chapter 1.9 + Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "wey",
+      "to": "shep",
+      "kind": "opposite banks",
+      "locator": "Book.chapter 1.12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "river",
+      "to": "hall",
+      "kind": "downstream movement",
+      "locator": "Book.chapter 1.13",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "hall",
+      "to": "safe",
+      "kind": "refuge",
+      "locator": "Book.chapter 1.15 + Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "lane",
+      "to": "barnet",
+      "kind": "road toward town",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "till",
+      "to": "coast",
+      "kind": "sea comes into view",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "steamer",
+      "to": "ost",
+      "kind": "reported destination",
+      "locator": "Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "rich",
+      "to": "sheen",
+      "kind": "after crossing",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "house",
+      "to": "near",
+      "kind": "view through breach",
+      "locator": "Book.chapter 2.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "put",
+      "to": "ful",
+      "kind": "bridge crossing",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "baker",
+      "to": "prim",
+      "kind": "toward sound",
+      "locator": "Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "station",
+      "to": "home",
+      "kind": "walk after interrupted railway",
+      "locator": "Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "timeline": {
+    "archetype": "warp",
+    "mode": "narrative",
+    "calendar": "Book.chapter labels. Local weekdays, then ordinal confinement days, then the return. Civil year unresolved.",
+    "events": [
+      {
+        "id": "observe",
+        "name": "The narrator joins Ogilvy to observe Mars",
+        "order": 1,
+        "t": 1,
+        "place": "obs",
+        "locator": "Book.chapter 1.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 10,
+        "unit": "1.1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "find",
+        "name": "Ogilvy investigates the fallen object",
+        "order": 2,
+        "t": 2,
+        "place": "common",
+        "locator": "Book.chapter 1.2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "unit": "1.2",
+        "certainty": "canonical"
+      },
+      {
+        "id": "gather",
+        "name": "People gather around the excavation",
+        "order": 3,
+        "t": 3,
+        "place": "pit",
+        "locator": "Book.chapter 1.3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 12,
+        "unit": "1.3",
+        "certainty": "canonical"
+      },
+      {
+        "id": "open",
+        "name": "An occupant emerges",
+        "order": 4,
+        "t": 4,
+        "place": "pit",
+        "locator": "Book.chapter 1.4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "unit": "1.4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "group",
+        "name": "A delegation approaches and perishes",
+        "order": 5,
+        "t": 5,
+        "place": "pit",
+        "locator": "Book.chapter 1.5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "1.5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "panic",
+        "name": "The crowd scatters",
+        "order": 6,
+        "t": 5,
+        "place": "road",
+        "locator": "Book.chapter 1.6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 6,
+        "unit": "1.6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "domestic",
+        "name": "The narrator reassures his wife",
+        "order": 7,
+        "t": 6,
+        "place": "home",
+        "locator": "Book.chapter 1.7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 19,
+        "unit": "1.7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "friday",
+        "name": "Ordinary routines persist nearby",
+        "order": 8,
+        "t": 6,
+        "place": "wok",
+        "locator": "Book.chapter 1.8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "1.8",
+        "certainty": "canonical"
+      },
+      {
+        "id": "cart",
+        "name": "The narrator obtains transport on Saturday",
+        "order": 9,
+        "t": 7,
+        "place": "dog",
+        "locator": "Book.chapter 1.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 33,
+        "unit": "1.9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "part",
+        "name": "His wife remains with relatives",
+        "order": 10,
+        "t": 8,
+        "place": "leather",
+        "locator": "Book.chapter 1.10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "1.10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "return",
+        "name": "The narrator makes the return trip",
+        "order": 11,
+        "t": 8,
+        "place": "pyr",
+        "locator": "Book.chapter 1.10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 7,
+        "unit": "1.10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "guest",
+        "name": "A survivor describes what he saw",
+        "order": 12,
+        "t": 9,
+        "place": "home",
+        "locator": "Book.chapter 1.11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 30,
+        "unit": "1.11",
+        "certainty": "canonical",
+        "viewpoint": "Artilleryman"
+      },
+      {
+        "id": "water",
+        "name": "The narrator takes refuge in the river",
+        "order": 13,
+        "t": 10,
+        "place": "river",
+        "locator": "Book.chapter 1.12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 38,
+        "unit": "1.12",
+        "certainty": "canonical"
+      },
+      {
+        "id": "curate",
+        "name": "A clergyman becomes his companion",
+        "order": 14,
+        "t": 11,
+        "place": "hall",
+        "locator": "Book.chapter 1.13",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "1.13",
+        "certainty": "canonical"
+      },
+      {
+        "id": "news",
+        "name": "The younger brother first hears of the landing",
+        "order": 15,
+        "t": 7,
+        "place": "london",
+        "locator": "Book.chapter 1.14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "1.14",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "bridge",
+        "name": "The brother observes the spreading flight",
+        "order": 16,
+        "t": 11,
+        "place": "square",
+        "locator": "Book.chapter 1.14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 26,
+        "unit": "1.14",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "sync",
+        "name": "The account explicitly synchronizes the brothers’ viewpoints",
+        "order": 17,
+        "t": 11,
+        "place": "hall",
+        "locator": "Book.chapter 1.15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "1.15",
+        "certainty": "canonical",
+        "viewpoint": "Narrator"
+      },
+      {
+        "id": "flight",
+        "name": "The brother leaves the city on Monday",
+        "order": 18,
+        "t": 12,
+        "place": "chalk",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "unit": "1.16",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "party",
+        "name": "Two women join his journey",
+        "order": 19,
+        "t": 12,
+        "place": "lane",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "1.16",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "surge",
+        "name": "The three are swept along by the crowd",
+        "order": 20,
+        "t": 12,
+        "place": "barnet",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 79,
+        "unit": "1.16",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "pony",
+        "name": "A committee takes their pony",
+        "order": 21,
+        "t": 14,
+        "place": "chel",
+        "locator": "Book.chapter 1.17",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "1.17",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "sail",
+        "name": "The party obtains passage",
+        "order": 22,
+        "t": 14,
+        "place": "steamer",
+        "locator": "Book.chapter 1.17",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 14,
+        "unit": "1.17",
+        "certainty": "canonical",
+        "viewpoint": "Brother"
+      },
+      {
+        "id": "rewind",
+        "name": "The narrator resumes his suspended storyline",
+        "order": 23,
+        "t": 11,
+        "place": "safe",
+        "locator": "Book.chapter 2.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "2.1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "cross",
+        "name": "The pair crosses at about half past eight",
+        "order": 24,
+        "t": 12,
+        "place": "rich",
+        "locator": "Book.chapter 2.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "2.1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "trap",
+        "name": "An impact traps the pair near midnight",
+        "order": 25,
+        "t": 12,
+        "place": "house",
+        "locator": "Book.chapter 2.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "unit": "2.1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "slit",
+        "name": "A narrow aperture permits observation",
+        "order": 26,
+        "t": 13,
+        "place": "house",
+        "locator": "Book.chapter 2.2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "unit": "2.2",
+        "certainty": "canonical"
+      },
+      {
+        "id": "conflict",
+        "name": "The witnesses contend over the view",
+        "order": 27,
+        "t": 14,
+        "place": "house",
+        "locator": "Book.chapter 2.3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "2.3",
+        "certainty": "canonical"
+      },
+      {
+        "id": "loss",
+        "name": "The curate disappears from the narrator’s company",
+        "order": 28,
+        "t": 15,
+        "place": "house",
+        "locator": "Book.chapter 2.4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 18,
+        "unit": "2.4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "hide",
+        "name": "The narrator hides for the tenth day",
+        "order": 29,
+        "t": 15,
+        "place": "cellar",
+        "locator": "Book.chapter 2.4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 29,
+        "unit": "2.4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "hunger",
+        "name": "The narrator recalls abstaining from both food and drink on days eleven and twelve",
+        "order": 30,
+        "t": 16,
+        "place": "house",
+        "locator": "Book.chapter 2.5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "2.5",
+        "certainty": "canonical",
+        "viewpoint": "Narrator"
+      },
+      {
+        "id": "silence",
+        "name": "The narrator discovers silence outside on day fifteen",
+        "order": 31,
+        "t": 17,
+        "place": "house",
+        "locator": "Book.chapter 2.5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 7,
+        "unit": "2.5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "walk",
+        "name": "He emerges onto the common",
+        "order": 32,
+        "t": 18,
+        "place": "common2",
+        "locator": "Book.chapter 2.6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 7,
+        "unit": "2.6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "reunion",
+        "name": "He recognizes the artilleryman",
+        "order": 33,
+        "t": 19,
+        "place": "put",
+        "locator": "Book.chapter 2.7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "unit": "2.7",
+        "certainty": "canonical"
+      },
+      {
+        "id": "plan",
+        "name": "The artilleryman imagines a subterranean society",
+        "order": 34,
+        "t": 19,
+        "place": "put",
+        "locator": "Book.chapter 2.7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 68,
+        "unit": "2.7",
+        "certainty": "canonical",
+        "viewpoint": "Artilleryman"
+      },
+      {
+        "id": "dead",
+        "name": "The narrator attributes the deaths to terrestrial microbes",
+        "order": 35,
+        "t": 20,
+        "place": "prim",
+        "locator": "Book.chapter 2.8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 22,
+        "unit": "2.8",
+        "certainty": "canonical",
+        "viewpoint": "Narrator"
+      },
+      {
+        "id": "blank",
+        "name": "The survivor reports a gap in his memory",
+        "order": 36,
+        "t": 21,
+        "place": "london",
+        "locator": "Book.chapter 2.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "unit": "2.9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "correction",
+        "name": "He retracts a claim to priority",
+        "order": 37,
+        "t": 20,
+        "place": "prim",
+        "locator": "Book.chapter 2.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "unit": "2.9",
+        "certainty": "canonical",
+        "viewpoint": "Retrospective account"
+      },
+      {
+        "id": "ruin",
+        "name": "The destruction of Leatherhead is reported later",
+        "order": 38,
+        "t": 14,
+        "place": "leather",
+        "locator": "Book.chapter 2.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 3,
+        "unit": "2.9",
+        "certainty": "canonical",
+        "viewpoint": "Rescuers"
+      },
+      {
+        "id": "train",
+        "name": "He leaves the train early",
+        "order": 39,
+        "t": 22,
+        "place": "station",
+        "locator": "Book.chapter 2.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "2.9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "wife",
+        "name": "The couple reunite",
+        "order": 40,
+        "t": 23,
+        "place": "home",
+        "locator": "Book.chapter 2.9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 16,
+        "unit": "2.9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "future",
+        "name": "A possible extension to Venus remains speculative",
+        "order": 41,
+        "t": 24,
+        "place": "venus",
+        "locator": "Book.chapter 2.10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 7,
+        "unit": "2.10",
+        "certainty": "canonical",
+        "viewpoint": "Narrator"
+      }
+    ]
+  },
+  "genealogy": {
+    "nodes": [
+      {
+        "id": "n",
+        "name": "Narrator",
+        "kind": "person",
+        "locator": "Book.chapter 1.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 10,
+        "note": "Retrospective first person"
+      },
+      {
+        "id": "w",
+        "name": "Narrator’s wife",
+        "kind": "person",
+        "locator": "Book.chapter 1.7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 19,
+        "note": "Evacuated to Leatherhead"
+      },
+      {
+        "id": "b",
+        "name": "Younger brother",
+        "kind": "person",
+        "locator": "Book.chapter 1.14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Secondary witness"
+      },
+      {
+        "id": "c",
+        "name": "Cousin",
+        "kind": "person",
+        "locator": "Book.chapter 1.10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Leatherhead household"
+      },
+      {
+        "id": "o",
+        "name": "Ogilvy",
+        "kind": "person",
+        "locator": "Book.chapter 1.1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 10,
+        "note": "Astronomer"
+      },
+      {
+        "id": "he",
+        "name": "Henderson",
+        "kind": "person",
+        "locator": "Book.chapter 1.2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 11,
+        "note": "Journalist"
+      },
+      {
+        "id": "s",
+        "name": "Stent",
+        "kind": "person",
+        "locator": "Book.chapter 1.3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 12,
+        "note": "Astronomer Royal"
+      },
+      {
+        "id": "a",
+        "name": "Artilleryman",
+        "kind": "person",
+        "locator": "Book.chapter 1.11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 30,
+        "note": "Survivor"
+      },
+      {
+        "id": "cu",
+        "name": "Curate",
+        "kind": "person",
+        "locator": "Book.chapter 1.13",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "note": "Fellow fugitive"
+      },
+      {
+        "id": "mrs",
+        "name": "Mrs Elphinstone",
+        "kind": "person",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 28,
+        "note": "Companion on the coast road"
+      },
+      {
+        "id": "miss",
+        "name": "Miss Elphinstone",
+        "kind": "person",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 55,
+        "note": "Companion on the coast road"
+      },
+      {
+        "id": "g",
+        "name": "Stanmore surgeon",
+        "kind": "person",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "note": "Absent husband. George is a plausible name from repeated calls in 1.16 and the expectation in 1.17."
+      }
+    ],
+    "edges": [
+      {
+        "from": "n",
+        "to": "w",
+        "kind": "marriage",
+        "locator": "Book.chapter 1.7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Spouses",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "n",
+        "to": "b",
+        "kind": "kin",
+        "locator": "Book.chapter 1.14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Brothers",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "n",
+        "to": "c",
+        "kind": "kin",
+        "locator": "Book.chapter 1.10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Cousins",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "mrs",
+        "to": "miss",
+        "kind": "kin",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Sisters-in-law",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "mrs",
+        "to": "g",
+        "kind": "marriage",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Spouses",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "g",
+        "to": "miss",
+        "kind": "kin",
+        "locator": "Book.chapter 1.16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Older brother",
+        "layer": "structural",
+        "certainty": "canonical"
+      }
+    ]
+  },
+  "associations": [
+    {
+      "from": "n",
+      "to": "o",
+      "relation": "Observes with",
+      "locator": "Book.chapter 1.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "o",
+      "to": "he",
+      "relation": "Recruits to investigate",
+      "locator": "Book.chapter 1.2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "o",
+      "to": "s",
+      "relation": "Delegation",
+      "locator": "Book.chapter 1.5",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "n",
+      "to": "a",
+      "relation": "Meets again after separation",
+      "locator": "Book.chapter 1.11 + Book.chapter 2.7",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "cu",
+      "to": "n",
+      "relation": "Shares confinement",
+      "locator": "Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "b",
+      "to": "miss",
+      "relation": "Travels with",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "b",
+      "to": "mrs",
+      "relation": "Travels with",
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "w",
+      "to": "c",
+      "relation": "Household gives refuge",
+      "locator": "Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "routes": [
+    {
+      "name": "Narrator",
+      "stops": [
+        "Ottershaw observatory",
+        "Horsell Common",
+        "Maybury Hill home",
+        "Spotted Dog",
+        "Leatherhead",
+        "Ripley",
+        "Pyrford",
+        "Maybury Hill home",
+        "Byfleet",
+        "Weybridge",
+        "Thames",
+        "Halliford meadows",
+        "Empty house at Halliford",
+        "Sunbury",
+        "Hampton Court",
+        "Bushey Park",
+        "Twickenham",
+        "Richmond Bridge",
+        "Sheen",
+        "Ruined house",
+        "Putney Common",
+        "Putney Hill",
+        "Fulham",
+        "South Kensington",
+        "Serpentine bridge",
+        "Baker Street",
+        "Primrose Hill"
+      ],
+      "locator": "Book.chapter 1.1 + Book.chapter 1.3 + Book.chapter 1.7 + Book.chapter 1.9 + Book.chapter 1.10 + Book.chapter 1.11 + Book.chapter 1.12 + Book.chapter 1.13 + Book.chapter 1.15 + Book.chapter 2.1 + Book.chapter 2.6 + Book.chapter 2.7 + Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Scene itinerary before the lapse."
+    },
+    {
+      "name": "Narrator after the gap",
+      "stops": [
+        "Waterloo",
+        "Byfleet station",
+        "Maybury Hill home"
+      ],
+      "locator": "Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Break the line across the lapse in memory."
+    },
+    {
+      "name": "Younger brother",
+      "stops": [
+        "London",
+        "Trafalgar Square",
+        "Chalk Farm road",
+        "Belsize Road",
+        "Edgware Road",
+        "Edgware",
+        "Lane towards High Barnet",
+        "Chipping Barnet",
+        "East Barnet vicinity",
+        "Chelmsford",
+        "Tillingham",
+        "Essex coast",
+        "Paddle steamer"
+      ],
+      "locator": "Book.chapter 1.14 + Book.chapter 1.15 + Book.chapter 1.16 + Book.chapter 1.17",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Omit the steamer’s projected destination."
+    },
+    {
+      "name": "Wife",
+      "stops": [
+        "Maybury Hill home",
+        "Leatherhead"
+      ],
+      "locator": "Book.chapter 1.9 + Book.chapter 1.10",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Do not connect through an unwitnessed escape."
+    },
+    {
+      "name": "Elphinstone party",
+      "stops": [
+        "Stanmore",
+        "Edgware",
+        "Lane towards High Barnet"
+      ],
+      "locator": "Book.chapter 1.16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Their account up to the meeting."
+    }
+  ],
+  "diagrams": [
+    {
+      "archetype": "matrix",
+      "name": "Two local calendars",
+      "events": [
+        "news",
+        "part",
+        "water",
+        "curate",
+        "bridge",
+        "sync",
+        "party",
+        "rewind",
+        "cross",
+        "pony"
+      ],
+      "interaction": "Pin the intersection in 1.15 and let the other scenes slide only within their stated weekdays."
+    },
+    {
+      "archetype": "epistemic",
+      "name": "What did the narrator see?",
+      "events": [
+        "observe",
+        "group",
+        "slit",
+        "plan",
+        "dead",
+        "blank",
+        "correction",
+        "future"
+      ],
+      "interaction": "Filter direct experience, attributed speech, retrospective correction and conjecture."
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "bridge",
+      "to": "sync",
+      "relation": "shared observation window",
+      "locator": "Book.chapter 1.14 + Book.chapter 1.15",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The narrator explicitly aligns his own exchange with the curate and his brother watching fugitives crossing the bridge. The observed bridge need not be his brother’s footing."
+    },
+    {
+      "from": "part",
+      "to": "news",
+      "relation": "shared day",
+      "locator": "Book.chapter 1.10 + Book.chapter 1.14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The Saturday reports reach the brother before that night’s drive to Leatherhead."
+    },
+    {
+      "from": "pony",
+      "to": "rewind",
+      "relation": "narrative return",
+      "locator": "Book.chapter 1.17 + Book.chapter 2.1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The Essex sequence has reached Wednesday when the narrative returns to Sunday night."
+    },
+    {
+      "from": "trap",
+      "to": "ruin",
+      "relation": "reported offset",
+      "locator": "Book.chapter 2.1 + Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Leatherhead was destroyed two days after confinement began, according to the people who aided the narrator."
+    },
+    {
+      "from": "dead",
+      "to": "correction",
+      "relation": "revised priority",
+      "locator": "Book.chapter 2.8 + Book.chapter 2.9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Other observers had already reported the collapse. Do not generate an event called first discovery at Primrose Hill."
+    },
+    {
+      "from": "plan",
+      "to": "dead",
+      "relation": "unrealized plan",
+      "locator": "Book.chapter 2.7 + Book.chapter 2.8",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Keep the proposed underground organization off the realized route after the discovery."
+    }
+  ],
+  "recommendation": "Switch the map from movement to information by choosing first observation, reported news or retrospective reconstruction. A separate spatial index records incidental place mentions in the English transcription, including comparisons and reports. Never pass that list straight to the route renderer. Expose the narrator’s memory gap and the correction of priority at the opening of 2.9.",
+  "mentionIndex": {
+    "policy": "Literal occurrences in the cited edition. Keep these place labels available to search even where they occur only in a catalogue, comparison, embedded report or proposed journey. A word hit cannot establish a visit or disambiguate homonyms. Units follow the main chronology.",
+    "refs": [
+      0
+    ],
+    "evidence": "primary",
+    "entries": [
+      {
+        "name": "Lick Observatory",
+        "units": [
+          "1.1"
+        ]
+      },
+      {
+        "name": "Ottershaw",
+        "units": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.6"
+        ]
+      },
+      {
+        "name": "Chertsey",
+        "units": [
+          "1.1",
+          "1.3",
+          "1.5",
+          "1.8",
+          "1.9",
+          "1.12",
+          "1.14"
+        ]
+      },
+      {
+        "name": "Isleworth",
+        "units": [
+          "1.1"
+        ]
+      },
+      {
+        "name": "Winchester",
+        "units": [
+          "1.2"
+        ]
+      },
+      {
+        "name": "Berkshire",
+        "units": [
+          "1.2"
+        ]
+      },
+      {
+        "name": "Surrey",
+        "units": [
+          "1.2",
+          "1.12",
+          "1.14",
+          "2.1",
+          "2.7",
+          "2.8",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Middlesex",
+        "units": [
+          "1.2",
+          "1.13"
+        ]
+      },
+      {
+        "name": "Horsell",
+        "units": [
+          "1.2",
+          "1.5",
+          "1.6",
+          "1.7",
+          "1.8",
+          "1.9",
+          "1.11",
+          "1.13",
+          "1.14",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Woking",
+        "units": [
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.6",
+          "1.8",
+          "1.9",
+          "1.10",
+          "1.11",
+          "1.12",
+          "1.14",
+          "2.2",
+          "2.7",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Weybridge",
+        "units": [
+          "1.2",
+          "1.12",
+          "1.13",
+          "1.14",
+          "1.15",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Horsell Bridge",
+        "units": [
+          "1.2",
+          "1.6"
+        ]
+      },
+      {
+        "name": "London",
+        "units": [
+          "1.2",
+          "1.3",
+          "1.8",
+          "1.9",
+          "1.12",
+          "1.13",
+          "1.14",
+          "1.15",
+          "1.16",
+          "1.17",
+          "2.7",
+          "2.8",
+          "2.9",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Horsell Common",
+        "units": [
+          "1.2",
+          "1.11",
+          "1.13",
+          "1.14"
+        ]
+      },
+      {
+        "name": "England",
+        "units": [
+          "1.3",
+          "1.14",
+          "1.17",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Maybury",
+        "units": [
+          "1.3",
+          "1.6",
+          "1.7",
+          "1.9",
+          "1.10",
+          "1.11",
+          "1.12",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Chobham",
+        "units": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.6",
+          "1.8",
+          "1.9",
+          "1.11"
+        ]
+      },
+      {
+        "name": "Chobham Road",
+        "units": [
+          "1.3"
+        ]
+      },
+      {
+        "name": "Waterloo",
+        "units": [
+          "1.3",
+          "1.14",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Knaphill",
+        "units": [
+          "1.5"
+        ]
+      },
+      {
+        "name": "Oriental Terrace",
+        "units": [
+          "1.7"
+        ]
+      },
+      {
+        "name": "Mauritius",
+        "units": [
+          "1.7"
+        ]
+      },
+      {
+        "name": "Germany",
+        "units": [
+          "1.8"
+        ]
+      },
+      {
+        "name": "Inkerman",
+        "units": [
+          "1.8"
+        ]
+      },
+      {
+        "name": "Aldershot",
+        "units": [
+          "1.8",
+          "1.14"
+        ]
+      },
+      {
+        "name": "Byfleet Golf Links",
+        "units": [
+          "1.9"
+        ]
+      },
+      {
+        "name": "Addlestone",
+        "units": [
+          "1.9",
+          "1.10",
+          "1.12",
+          "1.13"
+        ]
+      },
+      {
+        "name": "Oriental College",
+        "units": [
+          "1.9",
+          "1.11"
+        ]
+      },
+      {
+        "name": "Maybury Hill",
+        "units": [
+          "1.9",
+          "1.10",
+          "1.12"
+        ]
+      },
+      {
+        "name": "Leatherhead",
+        "units": [
+          "1.9",
+          "1.10",
+          "1.12",
+          "1.13",
+          "1.14",
+          "2.1",
+          "2.7",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Spotted Dog",
+        "units": [
+          "1.9",
+          "1.10",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Old Woking",
+        "units": [
+          "1.9",
+          "1.10",
+          "1.12"
+        ]
+      },
+      {
+        "name": "Maybury Inn",
+        "units": [
+          "1.9"
+        ]
+      },
+      {
+        "name": "Byfleet",
+        "units": [
+          "1.9",
+          "1.10",
+          "1.11",
+          "1.12",
+          "1.14",
+          "1.15",
+          "2.9",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Pyrford",
+        "units": [
+          "1.10",
+          "1.13",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Ockham",
+        "units": [
+          "1.10",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Ripley Street",
+        "units": [
+          "1.10"
+        ]
+      },
+      {
+        "name": "Ripley",
+        "units": [
+          "1.10",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Pyrford Church",
+        "units": [
+          "1.10"
+        ]
+      },
+      {
+        "name": "Street Cobham",
+        "units": [
+          "1.10",
+          "1.12",
+          "1.15"
+        ]
+      },
+      {
+        "name": "College Arms",
+        "units": [
+          "1.10",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Maybury Bridge",
+        "units": [
+          "1.10"
+        ]
+      },
+      {
+        "name": "Newhaven",
+        "units": [
+          "1.12"
+        ]
+      },
+      {
+        "name": "Epsom",
+        "units": [
+          "1.12",
+          "1.13",
+          "1.14"
+        ]
+      },
+      {
+        "name": "Shepperton Lock",
+        "units": [
+          "1.12"
+        ]
+      },
+      {
+        "name": "Thames",
+        "units": [
+          "1.12",
+          "1.14",
+          "1.15",
+          "1.16",
+          "1.17",
+          "2.6",
+          "2.7",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Wey",
+        "units": [
+          "1.10",
+          "1.12",
+          "2.6"
+        ]
+      },
+      {
+        "name": "Shepperton",
+        "units": [
+          "1.12",
+          "1.13",
+          "2.1",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Shepperton Church",
+        "units": [
+          "1.12",
+          "2.1"
+        ]
+      },
+      {
+        "name": "Laleham",
+        "units": [
+          "1.12"
+        ]
+      },
+      {
+        "name": "Lisbon",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "name": "Kingston",
+        "units": [
+          "1.13",
+          "1.14",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Richmond",
+        "units": [
+          "1.13",
+          "1.14",
+          "1.15",
+          "1.17",
+          "2.1",
+          "2.6"
+        ]
+      },
+      {
+        "name": "Addlestone Golf Links",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "name": "Merrow",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "name": "Banstead",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "name": "Epsom Downs",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "name": "Halliford",
+        "units": [
+          "1.13",
+          "1.15",
+          "2.1",
+          "2.3",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Walton",
+        "units": [
+          "1.13",
+          "1.14",
+          "1.15",
+          "1.17",
+          "2.7",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Sunbury",
+        "units": [
+          "1.13",
+          "1.15",
+          "2.1"
+        ]
+      },
+      {
+        "name": "Virginia Water",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Guildford",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Southampton",
+        "units": [
+          "1.14",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Windsor",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "West Surrey",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Foundling Hospital",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Putney",
+        "units": [
+          "1.14",
+          "2.6",
+          "2.7",
+          "2.8"
+        ]
+      },
+      {
+        "name": "Molesey",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Hampton Court",
+        "units": [
+          "1.14",
+          "2.1"
+        ]
+      },
+      {
+        "name": "Barnes",
+        "units": [
+          "1.14",
+          "1.16",
+          "2.1"
+        ]
+      },
+      {
+        "name": "Wimbledon",
+        "units": [
+          "1.14",
+          "1.17",
+          "2.7",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Richmond Park",
+        "units": [
+          "1.14",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Woolwich",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Chatham",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Waterloo Road",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Wellington Street",
+        "units": [
+          "1.14",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Fleet Street",
+        "units": [
+          "1.14",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Portsmouth",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Strand",
+        "units": [
+          "1.14",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Trafalgar Square",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Westminster Bridge",
+        "units": [
+          "1.14",
+          "1.15"
+        ]
+      },
+      {
+        "name": "Victoria",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Epsom High Street",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Westminster",
+        "units": [
+          "1.14",
+          "1.15",
+          "2.8"
+        ]
+      },
+      {
+        "name": "Oxford Street",
+        "units": [
+          "1.14",
+          "2.8"
+        ]
+      },
+      {
+        "name": "Marylebone Road",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Regent Street",
+        "units": [
+          "1.14",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Portland Place",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Albany Street Barracks",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Chalk Farm",
+        "units": [
+          "1.14",
+          "1.16"
+        ]
+      },
+      {
+        "name": "Euston",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Thames Valley",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Marylebone",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Westbourne Park",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Kilburn",
+        "units": [
+          "1.14",
+          "2.8"
+        ]
+      },
+      {
+        "name": "Hampstead",
+        "units": [
+          "1.14",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Shoreditch",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Highbury",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Haggerston",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Hoxton",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Ealing",
+        "units": [
+          "1.14",
+          "1.16",
+          "1.17",
+          "2.8",
+          "2.10"
+        ]
+      },
+      {
+        "name": "East Ham",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "name": "Upper Halliford",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Painshill Park",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Ditton",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Esher",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Staines",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Hounslow",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Moscow",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Richmond Hill",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Kingston Hill",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Hampton",
+        "units": [
+          "1.14",
+          "1.15",
+          "2.1",
+          "2.6"
+        ]
+      },
+      {
+        "name": "Bushey Park",
+        "units": [
+          "1.15",
+          "2.1"
+        ]
+      },
+      {
+        "name": "Hanwell",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Coombe",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "name": "Malden",
+        "units": [
+          "1.15",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Cannon Street",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Bishopsgate Street",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Liverpool Street",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Lambeth",
+        "units": [
+          "1.16",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Castle Hill",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Haverstock Hill",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Belsize Road",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Edgware Road",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Edgware",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Chelmsford",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "High Barnet",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Stanmore",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Pinner",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "New Barnet",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Essex",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Harwich",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Great North Road",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Barnet",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "East End",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Chipping Barnet",
+        "units": [
+          "1.16",
+          "1.17"
+        ]
+      },
+      {
+        "name": "Hadley",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "East Barnet",
+        "units": [
+          "1.16"
+        ]
+      },
+      {
+        "name": "Waltham Abbey",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Southend",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Shoeburyness",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Broadstairs",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Blackfriars Bridge",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Tower Bridge",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Limehouse",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Colchester",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Highgate",
+        "units": [
+          "1.17",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Neasden",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Birmingham",
+        "units": [
+          "1.17",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Chipping Ongar",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Primrose Hill",
+        "units": [
+          "1.17",
+          "2.8",
+          "2.9",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Epping",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Tillingham",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Clacton",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Foulness",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Shoebury",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Hamburg",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Blackwater",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Maldon",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Ostend",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Crouch",
+        "units": [
+          "1.17"
+        ]
+      },
+      {
+        "name": "Pompeii",
+        "units": [
+          "2.1"
+        ]
+      },
+      {
+        "name": "Twickenham",
+        "units": [
+          "2.1",
+          "2.6"
+        ]
+      },
+      {
+        "name": "Petersham",
+        "units": [
+          "2.1"
+        ]
+      },
+      {
+        "name": "Richmond Bridge",
+        "units": [
+          "2.1"
+        ]
+      },
+      {
+        "name": "Kew Lodge",
+        "units": [
+          "2.1"
+        ]
+      },
+      {
+        "name": "Sheen",
+        "units": [
+          "2.1",
+          "2.5",
+          "2.6"
+        ]
+      },
+      {
+        "name": "Mortlake",
+        "units": [
+          "2.1",
+          "2.6",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Roehampton",
+        "units": [
+          "2.6"
+        ]
+      },
+      {
+        "name": "Putney Common",
+        "units": [
+          "2.6"
+        ]
+      },
+      {
+        "name": "Putney Hill",
+        "units": [
+          "2.6",
+          "2.7"
+        ]
+      },
+      {
+        "name": "Berlin",
+        "units": [
+          "2.6"
+        ]
+      },
+      {
+        "name": "Paris",
+        "units": [
+          "2.6",
+          "2.9"
+        ]
+      },
+      {
+        "name": "New Malden",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "West Hill",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "Wimbledon Common",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "Clapham",
+        "units": [
+          "2.7",
+          "2.9"
+        ]
+      },
+      {
+        "name": "Hammersmith",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "France",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "Wandsworth",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "British Museum",
+        "units": [
+          "2.7"
+        ]
+      },
+      {
+        "name": "Kensington",
+        "units": [
+          "2.7",
+          "2.8",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Fulham",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Putney Bridge",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Walham Green",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Brompton",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Fulham Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "South Kensington",
+        "units": [
+          "2.8",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Exhibition Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Kensington Gardens",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Hyde Park",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Natural History Museum",
+        "units": [
+          "2.8",
+          "2.10"
+        ]
+      },
+      {
+        "name": "Serpentine",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Marble Arch",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Baker Street",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Portman Square",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Park Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Zoological Gardens",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Harrow Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Albert Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Albert Terrace",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Hampsted",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Langham Hotel",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Albert Hall",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Imperial Institute",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Brompton Road",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Crystal Palace",
+        "units": [
+          "2.8"
+        ]
+      },
+      {
+        "name": "Dublin",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Edinburgh",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Manchester",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Crewe",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Irish Sea",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Atlantic",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Waterloo Bridge",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Clapham Junction",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Wandle",
+        "units": [
+          "2.9"
+        ]
+      },
+      {
+        "name": "Byfleet Road",
+        "units": [
+          "2.10"
+        ]
+      },
+      {
+        "name": "Venus",
+        "units": [
+          "2.10"
+        ]
+      },
+      {
+        "name": "Mars",
+        "units": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.7",
+          "1.8",
+          "1.10",
+          "1.11",
+          "1.14",
+          "1.16",
+          "2.1",
+          "2.2",
+          "2.7",
+          "2.8",
+          "2.9",
+          "2.10"
+        ]
+      }
+    ]
+  }
+}

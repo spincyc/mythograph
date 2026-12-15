@@ -130,3 +130,11 @@ The scores weight primary access twice and expose the effect of that decision. O
 * [The Aeneid · A voyage told from the middle](expansion/aeneid.md) · [data](expansion/aeneid.json) — Route the voyage once despite two narrations of arrival. Keep Buthrotus’s replica Troy, Anchises’s prospective genealogy and the shield’s Roman history on separate layers.
 * [The Iliad · Two ransom journeys and a wall out of time](expansion/iliad.md) · [data](expansion/iliad.json) — Pair the two fathers at the ships, isolate the future erasure of the Achaean wall, and let the speeches of Glaucus and Aeneas open two branching pedigrees.
 * [Hamlet · Who can know what happened?](expansion/hamlet.md) · [data](expansion/hamlet.json) — The Ghost, the players, the king and the audience supply four different kinds of evidence for a death in an orchard. The England voyage provides a second test of delayed testimony.
+
+### Separate routes from reports in three speculative narratives
+
+Compare a telegram that trails the cargo, a narrative embedded in a letter and two brothers reporting different routes. Each starter separates travel from the moment a witness can report it.
+
+* [Dracula](expansion/dracula.md) · [data](expansion/dracula.json) — Read the chase twice, following what moves and then what the committee can prove. Cargo counts, a late telegram and the Harkers’ typescripts expose the difference.
+* [Frankenstein](expansion/frankenstein.md) · [data](expansion/frankenstein.json) — The pursuit ends where the narrative begins. Switching textual witnesses changes the family graph before it changes a single geographic mark.
+* [The War of the Worlds · Two brothers, one Sunday](expansion/war-worlds.md) · [data](expansion/war-worlds.json) — The opening of 1.15 ties a conversation near Halliford to the sight of refugees crossing Westminster Bridge. Returning to the narrator in 2.1 winds back from the Essex coast to Sunday night.
