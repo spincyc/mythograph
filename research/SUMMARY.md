@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 329 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 332 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -72,6 +72,12 @@ Compare the 291 laisses of Roland, the twelve tales in Guest’s Mabinogion, all
 Index 246 Spoon River headings, 25 Winesburg units and 49 sections in Tagore’s English translation. The new Last Man study reuses the Wave 25 chapter index and adds seventeen passages, including a four-person census at Ferney. A witness can mistake a local group for everyone left alive.
 
 [spoon-river](expansion-v6/spoon-river.md) · [winesburg](expansion-v6/winesburg.md) · [home-world](expansion-v6/home-world.md) · [plague-census](expansion-v6/plague-census.md) · [Baseline 31700a4](https://github.com/spincyc/mythograph/tree/31700a470f2e0572ff97484643df1b0cea534510)
+
+### Wave 32 · Read citations, switch witnesses and compile a starter
+
+Nine reader shards exercise event round trips. Eight inspector examples support twenty directed switches. The workbench compiles a four-sheet sample through the current Node compiler and rejects a bad source index. Browser behaviour, production adapters and cover optimization remain engineering proposals.
+
+[text-reader-protocol](ux-v3/text-reader-protocol.md) · [dispute-inspector-ux](ux-v3/dispute-inspector-ux.md) · [authoring-workbench](ux-v3/authoring-workbench.md) · [Baseline ff05dbd](https://github.com/spincyc/mythograph/tree/ff05dbd5ef55088d06c138795c50bd5bcf26203d)
 
 ## Waves 22–28
 

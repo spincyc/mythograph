@@ -1,0 +1,520 @@
+{
+  "id": "text-reader-protocol",
+  "title": "Read the passage beside the plate",
+  "summary": "A citation opens an edition-specific excerpt in a lazy reader. Nine verified timeline examples exercise short verse lines, printed page breaks, diary dates and chapters. Return to the selected mark without losing filters.",
+  "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+  "targets": [
+    "tools/build.js",
+    "tools/passages.js",
+    "atlas/reader/journeys-ui.js",
+    "atlas/reader/state.js",
+    "atlas/reader/main.js",
+    "atlas/passages/index.html",
+    "atlas/passages/client.js",
+    "data/text-bindings/",
+    "tests/passage-reader.test.js",
+    "tests/passage_reader_browser.py"
+  ],
+  "confidence": "Research protocol with nine verified sample bindings. No production reader, full-corpus alignment, performance measurements or redistribution clearance implied. Exactness applies to each selected source slice. An event locator may cover considerably more text.",
+  "observed": [
+    [
+      "tools/bible.js:13–32",
+      "The Bible compiler checks the DRA text digest and contiguous verses."
+    ],
+    [
+      "atlas/bible/reader.js:530–552,620–640,662,757",
+      "Passage rendering, navigation and hash restoration provide the behavioral precedent."
+    ],
+    [
+      "tools/build.js:1791–1810,1948–1979,2028–2061",
+      "Single-file builds embed scripts. Site builds reference app.js externally and emit two companion JSON indexes."
+    ],
+    [
+      "atlas/reader/journeys-ui.js:931–966,997–1003",
+      "The entry renderer resolves refs against geography.sources. Focus may widen a filtered view."
+    ],
+    [
+      "atlas/reader/main.js:335–336,365–370",
+      "Timeline deep links use event. Genealogies and diagrams also accept node and item."
+    ],
+    [
+      "tools/build.js:1644–1653,1685–1704",
+      "Worker activation deletes older mythograph- caches. Navigation currently falls back to index.html for unfamiliar pages."
+    ]
+  ],
+  "classification": {
+    "primary": "Pinned UTF-8 Gutenberg plain texts at exact raw line spans. HTML references from atlas metadata are retained as provenance. Woolf page anchor checked separately.",
+    "secondary": "Secondary articles and source guides remain external. They cannot supply canonical lines.",
+    "inferred": "Pairing one excerpt to a specific mark is editorial. Numeric caps and deployment choices are proposals.",
+    "disputed": "Each conflicting date, translation or witness has its own binding. Permit a chooser. Never silently harmonize Dumas dates, derive an hour from Woolf’s mark ID or use Greek line numbers as Butler line indexes."
+  },
+  "budgets": {
+    "unchangedBytes": {
+      "index.html": 0,
+      "data/manifest.json": 0,
+      "data/search.json": 0
+    },
+    "initialTextRequests": 0,
+    "appJsDelta": 4096,
+    "readerHtmlInlineJsCss": 32768,
+    "directory": 16384,
+    "leaf": 16384,
+    "shard": 49152,
+    "coldFirstSelection": 114688,
+    "concurrentShards": 2,
+    "renderedShards": 3,
+    "transientCache": 8388608,
+    "unit": "Uncompressed UTF-8 bytes. Cold budget excludes already-loaded app.js, counts shell + directory + one leaf + one shard. Each additional shard requires explicit continuation. Compare clean builds with identical input and flags."
+  },
+  "fragment": {
+    "template": "reader.html#v1/{work}/{edition}/{sheet}/{kind:mark}/{passage}",
+    "encoding": "UTF-8 encodeURIComponent each of five components separately. Colons become %3A. Split before decoding once. Require canonical re-encoding, stable ASCII slug tokens and exactly one colon in typed identifiers. Reject extra segments, malformed UTF-8, unknown kinds, traversal, duplicate escapes and fragments over 512 bytes. Resolve paths only from trusted catalog entries.",
+    "returnTo": "index.html#{sheet}?event={mark} for the timeline examples. For other kinds dispatch via verified sheet adapters. Store a read parameter alongside existing world parameters in atlas history. Never put text, bearer tokens, source URLs or a return URL in the hash.",
+    "read": "Set read to the canonical reader fragment without # via MR.formatHashRoute, which applies the outer query encoding. Parse the query once with MR.parseHashRoute, then use the frame decoder. Require the decoded sheet and selected mark to agree. Store unshareable camera and focus state only in history.state."
+  },
+  "flow": [
+    [
+      "compile",
+      "New tools/passages.js reads reviewed bindings from data/text-bindings/ independently of library(). Key a citation by sheet, kind, stable mark ID, locator and exact source URL. Expand each ref against the correct source array. For a stop lacking a stable ID assign an immutable sidecar ID and check a fingerprint of book, route, ordinal and stop. Reject drift. Map passages.json holds travel geometry."
+    ],
+    [
+      "pack",
+      "Pin raw bytes and SHA-256 before decoding. One-based inclusive lines include headers. Split on LF, remove one trailing CR per line and retain all other characters including indentation, blank lines, Unicode and markup. Join selected lines with LF and no extra delimiter. Use edition-specific local IDs for chapters, cantos, episodes, dated entries and page breaks. Split long passages at line boundaries into adjacent ranges, or reject any single line exceeding the cap. Each shard holds one edition. Blocks are unique, strictly ordered, disjoint runs of lines. Repeated citations may share a block. A binding stores its inclusive subrange inside each block. Break blocks at citation endpoints. Resolve the ordered list in chunks, retaining blank lines between adjacent pieces."
+    ],
+    [
+      "publish",
+      "Emit reader.html and text/{rootHash}/ outside the normal world serializer. Put the directory digest in reader.html. Directory maps sheet to prefix trie over SHA-256 of UTF-8 kind:mark, pointing to immutable leaf hashes. Leaf rows map exact citation keys to ordered passage IDs, edition digests, ranges and shard hashes with reverse mark lists. Hash compact insertion-order UTF-8 JSON without BOM or final newline. Filenames are content hashes. Repack oversized leaves by another hex digit. Fail publication on unresolved keys, ambiguity without choices, gaps or overlaps."
+    ],
+    [
+      "resolve",
+      "Site-only bridge in app.js marks claimLinks and route callouts with typed keys and source indices. Keep MR.link as the visible original-source action. On activation mount reader.html in a titled inline iframe. Start from a typed key message, resolve directory and leaf, then replace the frame fragment with the canonical route. No requests on hover. No work-wide source link auto-selects an arbitrary excerpt. For unbound work-level links, request the reviewed index of candidate loci and let the reader choose. For overlapping citations show the chosen witness in the heading and offer separate alternatives."
+    ],
+    [
+      "verify",
+      "On each fetch enforce same origin, expected type and decoded byte cap. Verify directory, leaf, shard and selected text digests before rendering textContent with white-space pre-wrap. Abort the older selection on change. Ignore stale completions. On error retain the plate, show a retry action and preserve the source link."
+    ],
+    [
+      "sync",
+      "After reader ready, parent validates origin, frame window, build digest and nonce. Exchange version 1 select, reveal, ack, close with monotone sequence numbers. Only acknowledgements matching the active transaction may commit. A reader reveal lists all reverse targets. For timeline use MR.focusDiagramEntry({diagEvent:id}) after loading the sheet. For node or item use diagNode or diagItem. For route stops activate the verified book, route and ordinal. Never synthesize pointer coordinates."
+    ],
+    [
+      "restore",
+      "Snapshot world, book filters, dynamic view, camera, style, callout and focus before focusDiagramEntry can widen a filter. Push one parent history entry per deliberate selection. Replace on internal continuation and iframe location changes. Suppress reflected messages. Back and Escape restore snapshots and opener focus. Reload rehydrates from read plus the normal sheet hash. Direct visits use the same verified event links without an opener."
+    ],
+    [
+      "offline",
+      "Extend buildServiceWorker before its navigation fallback. Match reader.html exactly, return cached reader or an explicit unavailable response. Never substitute atlas HTML for passage JSON. Intercept text paths before generic stale-while-revalidate. Cache only verified objects in passages-v1-{rootHash}, outside the mythograph- purge. Evict unpinned entries least-recently-used. Save a work by staging shell, directory, leaves and shards with byte estimate and progress. Mark complete only after full verification. Keep the previous complete edition on quota failure. Purge unreferenced editions after clients release them."
+    ],
+    [
+      "access",
+      "Tab or Enter opens a labeled region and focuses the passage heading. Announce edition, range and loading errors politely. Provide previous, next, show on plate, copy link and close. Narrow screens use a dismissible dialog. Underline selected lines in ink and name them in the range label. Respect reduced motion. HTTP(S) static site with a worker supports offline revisits. Single-file --out and file URLs retain external citations."
+    ]
+  ],
+  "gates": [
+    "Compare SHA-256 of all three protected files before and after an enabled build. Check app.js delta and zero reader fetches before activation.",
+    "Enumerate all citation surfaces in the nine collections. Require 100% of advertised passage keys to resolve in both directions. List unsupported, secondary, ambiguous and unaligned references separately. Block a claim of complete coverage until each eligible primary citation is reviewed.",
+    "Browser tests replay all nine links, same-mark multiple sources, hidden filters, reverse selection, rapid changes, frame spoofing, reload, Back and keyboard focus. Test a missing offline leaf, corrupted bytes, quota interruption and a version rollover."
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:mythograph:reader:shard:v1",
+    "type": "object",
+    "required": [
+      "version",
+      "work",
+      "edition",
+      "sourceSha256",
+      "blocks"
+    ],
+    "properties": {
+      "version": {
+        "const": 1
+      },
+      "work": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "edition": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "sourceSha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "blocks": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 512,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "first",
+            "last",
+            "text",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,32}:[a-z0-9-]{1,64}$"
+            },
+            "first": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 49152
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "fixtures": [
+    {
+      "shard": {
+        "version": 1,
+        "work": "iliad",
+        "edition": "pg2199",
+        "sourceSha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+        "blocks": [
+          {
+            "id": "book:1-refusal",
+            "first": 110,
+            "last": 111,
+            "text": "      ships, nor yet coming hereafter. Your sceptre of the god and your\n      wreath shall profit you nothing. I will not free her. She shall",
+            "sha256": "d2365c4c84dfc42686fff45b354c97f1d08744acdfe00cf67e7d0bc2e1955483"
+          }
+        ]
+      },
+      "bytes": 415,
+      "sha256": "e5d4ac765bc1842459e5715f17556b699231040e2a0d40b1bd14bd0aaaa69b2c",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "label": "Butler · Book I · refusal",
+      "path": "data/iliad-timeline/geography.json",
+      "sheet": "iliad-timeline",
+      "event": "il-chryses-refused",
+      "locator": "Book I.12–32",
+      "sourceIndex": 0,
+      "atlasSource": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "route": "reader.html#v1/iliad/pg2199/iliad-timeline/event%3Ail-chryses-refused/book%3A1-refusal",
+      "back": "index.html#iliad-timeline?event=il-chryses-refused"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "odyssey",
+        "edition": "pg1727",
+        "sourceSha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69",
+        "blocks": [
+          {
+            "id": "book:1-council",
+            "first": 448,
+            "last": 448,
+            "text": "Mercury to the Ogygian island to tell Calypso that we have made up our",
+            "sha256": "82afd1880e252a9c0ab3b57c10c938a6cdb148e32d6aade2cd04bf4788423257"
+          }
+        ]
+      },
+      "bytes": 345,
+      "sha256": "1c0936bffc8686ab77606351198da4d4d3d3e5bfbb9b594ab9e7035a2d7c9a0d",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "label": "Butler · Book I · Minerva proposes sending Mercury",
+      "path": "data/odyssey-timeline/geography.json",
+      "sheet": "odyssey-timeline",
+      "event": "od-day1-council",
+      "locator": "Book I",
+      "sourceIndex": 8,
+      "atlasSource": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap01",
+      "route": "reader.html#v1/odyssey/pg1727/odyssey-timeline/event%3Aod-day1-council/book%3A1-council",
+      "back": "index.html#odyssey-timeline?event=od-day1-council"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "aeneid",
+        "edition": "pg228",
+        "sourceSha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+        "blocks": [
+          {
+            "id": "book:1-storm",
+            "first": 245,
+            "last": 246,
+            "text": "      Thus while the pious prince his fate bewails,\n      Fierce Boreas drove against his flying sails,",
+            "sha256": "e418769e5031f60af5bec918392aaabc93af0d4382aa897933926ad016833165"
+          }
+        ]
+      },
+      "bytes": 375,
+      "sha256": "16c5e5a199f07b5683596c326e5f118fa57cf79698ae0647c307b7136dfd45b3",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "label": "Dryden · Book I · Boreas",
+      "path": "data/aeneid-timeline/geography.json",
+      "sheet": "aeneid-timeline",
+      "event": "aen-storm",
+      "locator": "Book I",
+      "sourceIndex": 0,
+      "atlasSource": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "route": "reader.html#v1/aeneid/pg228/aeneid-timeline/event%3Aaen-storm/book%3A1-storm",
+      "back": "index.html#aeneid-timeline?event=aen-storm"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "divine-comedy",
+        "edition": "pg1001",
+        "sourceSha256": "10fad2f10aaffec3bfe3fd63266544f7fd5bba576cd5c63afe68e8212849754d",
+        "blocks": [
+          {
+            "id": "inferno:1-wood",
+            "first": 83,
+            "last": 85,
+            "text": "Midway upon the journey of our life\n    I found myself within a forest dark,\n    For the straightforward pathway had been lost.",
+            "sha256": "90f94286426b1b776c60e70f9e2285c1ab446da8487ef86664b77bfa70f0d59d"
+          }
+        ]
+      },
+      "bytes": 408,
+      "sha256": "8be30a8e0de3f11a8014d7d7171b7012e784e46eecad84c7d6d3ff1ac93c9bb0",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+      "label": "Longfellow · Inferno I · opening",
+      "path": "data/divine-comedy-timeline/geography.json",
+      "sheet": "divine-comedy-timeline",
+      "event": "dc-dark-wood",
+      "locator": "Inferno I",
+      "sourceIndex": 9,
+      "atlasSource": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm#CantoI.I",
+      "route": "reader.html#v1/divine-comedy/pg1001/divine-comedy-timeline/event%3Adc-dark-wood/inferno%3A1-wood",
+      "back": "index.html#divine-comedy-timeline?event=dc-dark-wood"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "moby-dick",
+        "edition": "pg2701",
+        "sourceSha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+        "blocks": [
+          {
+            "id": "chapter:3-bed",
+            "first": 1763,
+            "last": 1763,
+            "text": "I turned in, and never slept better in my life.",
+            "sha256": "6182c9792a410d8a37d5bac1da315f7ef4d27edf7c0e06c43a281ddf19423fd8"
+          }
+        ]
+      },
+      "bytes": 325,
+      "sha256": "485fb555f3cd5f8a32330e30b7c9a7b12e9a1fa2736daa3fab42c1f7da1455ee",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "label": "Melville · Chapter 3 · sharing the bed",
+      "path": "data/moby-dick-timeline/geography.json",
+      "sheet": "moby-dick-timeline",
+      "event": "md-spouter-inn",
+      "locator": "Chapters 1–10",
+      "sourceIndex": 18,
+      "atlasSource": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0003",
+      "route": "reader.html#v1/moby-dick/pg2701/moby-dick-timeline/event%3Amd-spouter-inn/chapter%3A3-bed",
+      "back": "index.html#moby-dick-timeline?event=md-spouter-inn"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "ulysses",
+        "edition": "pg4300",
+        "sourceSha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e",
+        "blocks": [
+          {
+            "id": "episode:1-stairs",
+            "first": 77,
+            "last": 78,
+            "text": "Stately, plump Buck Mulligan came from the stairhead, bearing a bowl of\nlather on which a mirror and a razor lay crossed. A yellow",
+            "sha256": "1b036c4130508c2bbd07fd2061db4a497f7b5fbb844e8ede1be16cf15e37ef16"
+          }
+        ]
+      },
+      "bytes": 406,
+      "sha256": "3a9c9b3d3a08006ab998d640a06694b3523ac596b14806a6e444113d0fa39e1b",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt",
+      "label": "Joyce · Episode 1 · entrance",
+      "path": "data/ulysses-timeline/geography.json",
+      "sheet": "ulysses-timeline",
+      "event": "ul-ep1",
+      "locator": "Episode 1",
+      "sourceIndex": 9,
+      "atlasSource": "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap01",
+      "route": "reader.html#v1/ulysses/pg4300/ulysses-timeline/event%3Aul-ep1/episode%3A1-stairs",
+      "back": "index.html#ulysses-timeline?event=ul-ep1"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "mrs-dalloway",
+        "edition": "pg71865",
+        "sourceSha256": "949709f2afc38690e88703238b24d3f521d627ebacccf8ac82f972a82d4a622b",
+        "blocks": [
+          {
+            "id": "page:4-5-bell",
+            "first": 134,
+            "last": 135,
+            "text": "by influenza) before Big Ben strikes. There! Out it boomed. First\na warning, musical; then the hour, irrevocable. The leaden circles",
+            "sha256": "b75722082cc42bba2eb02ac43a341fd6100a381d54a867d18202549abd503166"
+          }
+        ]
+      },
+      "bytes": 413,
+      "sha256": "07953b2c80ef8702fdc223748c1f59c29a17f465ecccd9744c5f2857e177b684",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt",
+      "label": "Woolf · Big Ben · page turn 4–5",
+      "path": "data/mrs-dalloway-timeline/geography.json",
+      "sheet": "mrs-dalloway-timeline",
+      "event": "mdal-1000-flowers",
+      "locator": "Harcourt · pp. 4–5",
+      "sourceIndex": 67,
+      "atlasSource": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+      "route": "reader.html#v1/mrs-dalloway/pg71865/mrs-dalloway-timeline/event%3Amdal-1000-flowers/page%3A4-5-bell",
+      "back": "index.html#mrs-dalloway-timeline?event=mdal-1000-flowers"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "monte-cristo",
+        "edition": "pg1184",
+        "sourceSha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c",
+        "blocks": [
+          {
+            "id": "chapter:1-ship",
+            "first": 178,
+            "last": 180,
+            "text": "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde\nsignalled the three-master, the _Pharaon_ from Smyrna, Trieste, and\nNaples.",
+            "sha256": "0326f07f876cadcadcc8c52df761048c2a6aacf9407b4a79a989268ba3485909"
+          }
+        ]
+      },
+      "bytes": 427,
+      "sha256": "093c102dc4e6e486c6bee008687c1c2f218ffbffd96e3dc40f090d6d9a2fa351",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "label": "Dumas · Chapter 1 · ship sighted · English translator unassigned",
+      "path": "data/monte-cristo-timeline/geography.json",
+      "sheet": "monte-cristo-timeline",
+      "event": "mc-pharaon-arrival",
+      "locator": "Chapter 1 · Chapter 2",
+      "sourceIndex": 2,
+      "atlasSource": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001",
+      "route": "reader.html#v1/monte-cristo/pg1184/monte-cristo-timeline/event%3Amc-pharaon-arrival/chapter%3A1-ship",
+      "back": "index.html#monte-cristo-timeline?event=mc-pharaon-arrival"
+    },
+    {
+      "shard": {
+        "version": 1,
+        "work": "dracula",
+        "edition": "pg345",
+        "sourceSha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+        "blocks": [
+          {
+            "id": "journal:05-03-munich",
+            "first": 123,
+            "last": 123,
+            "text": "_3 May. Bistritz._--Left Munich at 8:35 P. M., on 1st May, arriving at",
+            "sha256": "2323892ce6537dce96097c8f42a0dda257876c17e534e924592b9049a660451d"
+          }
+        ]
+      },
+      "bytes": 350,
+      "sha256": "39778e1f49ab11f25a01abc06b5b0fc7e28e32f4f2b9d0fc37498fa85fc10d7a",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+      "label": "Stoker · Chapter 1 · 3 May entry",
+      "path": "data/dracula-timeline/geography.json",
+      "sheet": "dracula-timeline",
+      "event": "dr-rail",
+      "locator": "Chapter 1 · 3 May, Bistritz (Jonathan Harker’s Journal)",
+      "sourceIndex": 0,
+      "atlasSource": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
+      "route": "reader.html#v1/dracula/pg345/dracula-timeline/event%3Adr-rail/journal%3A05-03-munich",
+      "back": "index.html#dracula-timeline?event=dr-rail"
+    }
+  ],
+  "pageCheck": {
+    "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_5",
+    "sha256": "e49d6bdbe485ccfeceb00c56b731e1b67db29ee485742799b22d0675848c74f5",
+    "lines": [
+      427,
+      431
+    ],
+    "note": "HTML page 5 starts immediately before the clock strikes. Plain text line 134 crosses this boundary. Keep the range labeled pp. 4–5."
+  },
+  "selfCheck": "import os,json,copy,hashlib\nfrom pathlib import Path\nfrom urllib.parse import quote,unquote\nfrom jsonschema import Draft202012Validator\nfrom jsonschema.exceptions import ValidationError\np=json.loads(Path('research/ux-v3/text-reader-protocol.json').read_text())\nDraft202012Validator.check_schema(p['schema'])\nvalidator=Draft202012Validator(p['schema'])\ndigest=lambda raw:hashlib.sha256(raw).hexdigest()\ndef parse(url):\n assert len(url.encode())<=512 and url.startswith('reader.html#v1/')\n parts=url.split('/')[1:]\n assert len(parts)==5\n values=[unquote(x,errors='strict') for x in parts]\n assert all(quote(x,safe='')==y and '/' not in x and '%' not in x and '..' not in x for x,y in zip(values,parts))\n return values\ndef check(d):\n limits=d['budgets']\n assert limits['unchangedBytes']=={'index.html':0,'data/manifest.json':0,'data/search.json':0}\n assert sum(limits[k] for k in ['readerHtmlInlineJsCss','directory','leaf','shard'])==limits['coldFirstSelection']==114688\n assert len(d['fixtures'])==9\n assert {r['shard']['work'] for r in d['fixtures']}==set('iliad odyssey aeneid divine-comedy moby-dick ulysses mrs-dalloway monte-cristo dracula'.split())\n for f in d['fixtures']:\n  sh=f['shard']\n  validator.validate(sh)\n  assert len(sh['blocks'])==1\n  b=sh['blocks'][0]\n  assert b['last']-b['first']+1==len(b['text'].split('\\n')) and digest(b['text'].encode())==b['sha256']\n  raw=json.dumps(sh,ensure_ascii=False,separators=(',',':')).encode()\n  assert len(raw)==f['bytes']<=limits['shard'] and digest(raw)==f['sha256']\n  assert f['sheet']==sh['work']+'-timeline' and f['path']=='data/'+f['sheet']+'/geography.json'\n  g=json.loads(Path(f['path']).read_text())\n  events=[x for x in g['events'] if x['id']==f['event']]\n  assert len(events)==1 and f['locator']==events[0]['locator']\n  assert f['sourceIndex'] in events[0]['refs'] and g['sources'][f['sourceIndex']]==f['atlasSource']\n  n=sh['edition'][2:]\n  assert n.isdigit() and '/'+n+'/' in f['atlasSource'] and f['sourceUrl']=='https://www.gutenberg.org/cache/epub/'+n+'/pg'+n+'.txt'\n  assert parse(f['route'])==[sh['work'],sh['edition'],f['sheet'],'event:'+f['event'],b['id']]\n  assert f['back']=='index.html#'+f['sheet']+'?event='+f['event']\n  if os.getenv('READER_SOURCES'):\n   source=(Path(os.environ['READER_SOURCES'])/n).read_bytes()\n   assert digest(source)==sh['sourceSha256']\n   lines=[x.removesuffix('\\r') for x in source.decode().split('\\n')]\n   assert '\\n'.join(lines[b['first']-1:b['last']])==b['text']\ncheck(p)\ncases=[lambda x:x['shard'].update(extra=1),lambda x:x['shard']['blocks'][0].update(first=0),lambda x:x['shard']['blocks'][0].update(text='stale'),lambda x:x.update(route=x['route'].replace('%3A','%253A')),lambda x:x.update(route=x['route']+'/%2F'),lambda x:x.update(back='index.html#iliad'),lambda x:x.update(sourceIndex=999),lambda x:x.update(sha256='0'*64),lambda x:x.update(locator='Book II')]\nfor i,mutate in enumerate(cases):\n d=copy.deepcopy(p)\n mutate(d['fixtures'][0])\n try: check(d)\n except ValidationError:\n  assert i<2\n  continue\n except AssertionError:\n  assert i>=2\n  continue\n raise AssertionError('accepted mutation')\nprint('text-reader-protocol: 9 validated shards and live event round trips, 2 schema and 7 semantic mutations rejected')",
+  "transport": {
+    "version": 1,
+    "envelope": [
+      "v",
+      "type",
+      "nonce",
+      "seq",
+      "root",
+      "body"
+    ],
+    "handshake": "On iframe load send init with a 128-bit random nonce to the exact origin. Reader replies ready echoing the nonce and declaring its directory digest. Refuse a different root during an active transaction.",
+    "bodies": {
+      "select": [
+        "sheet",
+        "kind",
+        "mark",
+        "locator",
+        "sourceIndex"
+      ],
+      "reveal": [
+        "canonicalFragment",
+        "targetIndex"
+      ],
+      "ack": [
+        "canonicalFragment",
+        "focusSucceeded"
+      ],
+      "close": []
+    },
+    "policy": "One sequence owner in the parent assigns a fresh integer on each selection. A child reveal references the current committed sequence. Parent re-resolves the chosen target from verified bindings before dispatch. Reject unknown fields, duplicate commits and unsolicited navigation. No wildcard targetOrigin."
+  },
+  "indexExample": {
+    "key": [
+      "monte-cristo-timeline",
+      "event",
+      "mc-pharaon-arrival",
+      "Chapter 1 · Chapter 2",
+      "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001"
+    ],
+    "targets": [
+      {
+        "edition": "pg1184",
+        "passage": "chapter:1-ship",
+        "pieces": [
+          [
+            "093c102dc4e6e486c6bee008687c1c2f218ffbffd96e3dc40f090d6d9a2fa351",
+            178,
+            180
+          ]
+        ],
+        "reverse": [
+          [
+            "monte-cristo-timeline",
+            "event",
+            "mc-pharaon-arrival"
+          ]
+        ]
+      }
+    ]
+  }
+}

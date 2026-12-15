@@ -1,0 +1,365 @@
+{
+  "id": "authoring-workbench",
+  "title": "Authoring workbench | Four sheets from one witness",
+  "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+  "targets": [
+    "tools/scaffold.js",
+    "tools/lint-canon.js",
+    "tools/fit-controls.js",
+    "tools/build.js",
+    "engine/spec.js",
+    "engine/geography.js",
+    "tests/authoring.test.js",
+    ".github/workflows/pages.yml"
+  ],
+  "summary": "Compile a four-sheet Mandeville rehearsal, measure affine residuals and reject a misbound citation through the live compiler. Keep the conflicting distances visible.",
+  "confidence": "Executable design and one compiler fixture. The command surface, release gates and production adapters are proposals. No live files generated in the repository.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "root": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "controls": {
+        "type": "object",
+        "minProperties": 4,
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "readings": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "minItems": 2
+      },
+      "route": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 2
+      },
+      "events": {
+        "type": "object",
+        "properties": {
+          "depart": {
+            "type": "string",
+            "minLength": 1
+          },
+          "finish": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "depart",
+          "finish"
+        ],
+        "additionalProperties": false
+      },
+      "people": {
+        "type": "object",
+        "minProperties": 3,
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "root",
+      "source",
+      "controls",
+      "readings",
+      "route",
+      "events",
+      "people",
+      "relations"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "fixture": {
+    "root": "mandeville",
+    "source": "https://www.gutenberg.org/cache/epub/782/pg782.txt",
+    "controls": {
+      "687839": [
+        200,
+        650
+      ],
+      "687931": [
+        484,
+        148
+      ],
+      "687915": [
+        940,
+        814
+      ],
+      "687856": [
+        1080,
+        591
+      ],
+      "687928": [
+        1120,
+        495
+      ]
+    },
+    "readings": [
+      [
+        "radius",
+        16
+      ],
+      [
+        "haven",
+        36
+      ]
+    ],
+    "route": [
+      "Hebron",
+      "Bethlehem",
+      "Jerusalem"
+    ],
+    "events": {
+      "depart": "1322",
+      "finish": "1356"
+    },
+    "people": {
+      "rachel": [
+        680,
+        238
+      ],
+      "joseph": [
+        490,
+        690
+      ],
+      "benjamin": [
+        910,
+        690
+      ]
+    },
+    "relations": [
+      [
+        "rachel",
+        "joseph"
+      ],
+      [
+        "rachel",
+        "benjamin"
+      ]
+    ]
+  },
+  "adapter": {
+    "input": "research/expansion-v5/mandeville.json",
+    "selection": {
+      "land": "/plates/0/routes/2",
+      "time": "/chronology",
+      "genealogy": "/links where relation=mother",
+      "diagram": "/disputes/0/readings"
+    },
+    "scope": "Executable rehearsal of an adapter, not a production collection. XY controls are editorial test targets paired to credited Pleiades representative points. Only the dates of departure and writing are emitted.",
+    "sourceBasis": "primary for reading lines in PG 782, secondary for Pleiades, disputed distances, inferred arrangement"
+  },
+  "commands": [
+    {
+      "program": "tools/scaffold.js",
+      "args": [
+        "--input",
+        "FILE",
+        "--profile",
+        "PROFILE",
+        "--out",
+        "EMPTY_DIR",
+        "--dry-run"
+      ],
+      "output": "sorted planned paths, source bindings and digest"
+    },
+    {
+      "program": "tools/lint-canon.js",
+      "args": [
+        "--spec",
+        "FILE",
+        "--bindings",
+        "FILE",
+        "--format",
+        "json"
+      ],
+      "output": "ordered diagnostics and gate status"
+    },
+    {
+      "program": "tools/fit-controls.js",
+      "args": [
+        "--controls",
+        "FILE",
+        "--grid",
+        "1400x960"
+      ],
+      "output": "projected points, residuals and rank"
+    },
+    {
+      "program": "tools/build.js",
+      "args": [
+        "--spec",
+        "FILE",
+        "--vector-only",
+        "--site",
+        "DIR"
+      ],
+      "output": "isolated preview with four thumbnails"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "E01",
+      "message": "Missing adapter or field"
+    },
+    {
+      "code": "E02",
+      "message": "Identity collision"
+    },
+    {
+      "code": "E03",
+      "message": "Missing source or witness"
+    },
+    {
+      "code": "E04",
+      "message": "Unresolved geography or fit"
+    },
+    {
+      "code": "E05",
+      "message": "Unsupported grammar"
+    },
+    {
+      "code": "E06",
+      "message": "Budget exceeded"
+    },
+    {
+      "code": "E07",
+      "message": "Non-repeatable emit"
+    },
+    {
+      "code": "E08",
+      "message": "Compiler or render failure"
+    }
+  ],
+  "thumbnail": {
+    "method": "Re-render from model at the first acceptable quality setting",
+    "strictBytes": 10000,
+    "quality": [
+      {
+        "toleranceFactor": 1,
+        "ornaments": true,
+        "minorLabels": true
+      },
+      {
+        "toleranceFactor": 1,
+        "ornaments": false,
+        "minorLabels": true
+      },
+      {
+        "toleranceFactor": 1.5,
+        "ornaments": false,
+        "minorLabels": true
+      },
+      {
+        "toleranceFactor": 2,
+        "ornaments": false,
+        "minorLabels": false
+      },
+      {
+        "toleranceFactor": 3,
+        "ornaments": false,
+        "minorLabels": false
+      }
+    ],
+    "protected": [
+      "viewBox",
+      "aspect ratio",
+      "required landmarks",
+      "major links",
+      "text contrast",
+      "fragment references"
+    ],
+    "overBudget": "fail E06"
+  },
+  "measurements": {
+    "basis": "ff05dbd5ef55088d06c138795c50bd5bcf26203d, Node 26.15.0. Direct renderThumbSVG on compile().worlds. Baseline vector-only site.",
+    "overOrAt10000": {
+      "land": 41,
+      "genealogy": 7,
+      "elevation": 4,
+      "diagram": 4,
+      "stars": 5
+    },
+    "max": [
+      "earthsea",
+      13932
+    ],
+    "core": {
+      "index.html": 25632,
+      "data/manifest.json": 316958,
+      "data/search.json": 943753
+    },
+    "ciInclusiveBytes": [
+      35840,
+      358400,
+      1228800,
+      167772160
+    ]
+  },
+  "golden": {
+    "sha256": "2d309457cfe3e627d0f15e9df86ffd3db4e25fa70d0c07b7f2d071d61a05efc5",
+    "bytes": 4514,
+    "maxResidual": 5.655,
+    "thumbBytes": [
+      1147,
+      435,
+      1081,
+      2402
+    ]
+  },
+  "selfCheck": "import copy,hashlib,json,math,subprocess,tempfile\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\ndoc=json.loads(Path('research/ux-v3/authoring-workbench.json').read_text())\nvalid=Draft202012Validator(doc['schema']);valid.check_schema(doc['schema'])\nd=json.loads(Path('research/expansion-v5/mandeville.json').read_text())\nby={a['id']:a for a in d['anchors']}\npoints={p['id']:p for p in d['places']}\ndef fit(c):\n rows=[[*points[p]['lonLat'],*v] for p,v in sorted(c.items())]\n assert len(rows)>=4\n a,b,x,y=[sum(s)/len(s) for s in zip(*rows)]\n scale=math.cos(math.radians(b))\n r=[((u-a)*scale,v-b,m-x,n-y) for u,v,m,n in rows]\n dot=lambda i,j:sum(t[i]*t[j] for t in r)\n A,B,C=dot(0,0),dot(0,1),dot(1,1);det=A*C-B*B\n assert det>1e-8*(A+C)**2\n def axis(j):\n  return ((C*dot(0,j)-B*dot(1,j))/det,(A*dot(1,j)-B*dot(0,j))/det)\n m,n=axis(2);p,q=axis(3)\n assert m*q-n*p<0\n residuals=[math.hypot(m*u+n*v-s,p*u+q*v-t) for u,v,s,t in r]\n assert max(residuals)<12\n return {k:[round(x+m*u+n*v),round(y+p*u+q*v)] for k,(u,v,s,t) in zip(sorted(c),r)},round(max(residuals),3)\ndef emit(cfg):\n valid.validate(cfg)\n loc,err=fit(cfg['controls'])\n assert cfg['root']==d['id'] and cfg['source']==d['source']['url']\n assert cfg['readings']==d['disputes'][0]['readings']\n assert cfg['route']==d['plates'][0]['routes'][2]\n assert all(k in by and by[k]['type']=='primary' for k in cfg['events'])\n assert cfg['relations']==[[x['start'],x['end']] for x in d['links'] if x['relation']=='mother']\n root=cfg['root'];src=[cfg['source']];name='The Travels of Sir John Mandeville'\n def make(suffix,chart,note,geo,places=None,books=None):\n  return dict(version=1,id=root+suffix,title=name,author='Attributed to Sir John Mandeville',category='Travel',name=note,preview=[0,0,1400,960],geography=dict(chart=chart,sources=src,note=note,**geo),places=places or {},books=books or [])\n labels={k:v for v,k in d['plates'][0]['controls'].items()};labels['687839']='Ascalon'\n stops={labels[k]:dict(at=v,offset=[9,4]) for k,v in loc.items()}\n book=dict(title='From Hebron',unit='part',sources=src,limits='Directions in the Cotton version, IX. Not an observed journey.',routes=[dict(name='Pilgrims',stops=cfg['route'],refs=[0],note='IX, lines 1848–1855 and 1924–1937')])\n sheet=make('','land','Roads of the pilgrims',dict(allEstimated=True),dict(settlements=stops),[book])\n events=[dict(id=k,name=label,at=[260+870*i,430],date=label,refs=[0],note=by[k]['report'],locator=str(by[k]['lines'])) for i,(k,label) in enumerate(cfg['events'].items())]\n events.sort(key=lambda t:by[t['id']]['lines'][0])\n for i,e in enumerate(events):e['at']=[260+870*i,430]\n time=make('-timeline','timeline','Dates claimed by the narrator',dict(calendar='Claimed years',events=events))\n edges=[dict(kind='parent',**{'from':a,'to':b}) for a,b in cfg['relations']]\n nodes=[dict(id=a,name=a.capitalize(),at=v,refs=[0]) for a,v in sorted(cfg['people'].items())]\n family=make('-genealogy','genealogy','Family at the tomb',dict(nodes=nodes,edges=edges))\n prop=dict(id='prop:distance',key='distance',label='Distance to Jaffa',summary='Two unreconciled readings')\n carriers=[];actions=[];marks=[]\n for i,(k,value) in enumerate(cfg['readings']):\n  label=k.capitalize()+' · '+str(value)+' miles';l,r=by[k]['lines'];cite=f'PG 782, {l}–{r}'\n  carriers.append(dict(id=k,label=label,medium='Printed account',contentKey='distance',locator=cite,evidence='primary',color='#345468',note=by[k]['report']))\n  actions.append(dict(id='read-'+k,order=i+1,actor='Narrator',kind='compose',carrier=k,claim=by[k]['report'],locator=cite,evidence='primary',refs=[0]))\n  marks.append(dict(name=label,at=[350+600*i,420],note=cite))\n spec=dict(title='Jaffa and Jerusalem',work=name,edition='PG 782',anchors=['radius','haven'],colophon='Two passages, one account.',propositions=[prop],carriers=carriers,actions=actions,witnesses=[dict(id='w:narrator',name='Narrator',role='Compiler',note='Single voice')],attributions=[])\n fourth=make('-testimony','diagram','How far is the port?',dict(archetype='testimony',spec=spec,stops=marks))\n return dict(version=1,maps=[sheet,time,family,fourth],citations=[dict(url=src[0],type='primary',label='Cotton version, Macmillan 1900')]),err\ndef cap(n):assert 0<n<doc['thumbnail']['strictBytes']\ndef encode(x):return (json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'))+chr(10)).encode()\ncfg=doc['fixture']\ncompiled,err=emit(cfg);raw=encode(compiled)\nassert raw==encode(emit(json.loads(encode(cfg)))[0])\ng=doc['golden']\nassert hashlib.sha256(raw).hexdigest()==g['sha256'] and len(raw)==g['bytes'] and err==g['maxResidual']\njs=\"\"\"const {compile}=require('./tools/data'),{renderThumbSVG}=require('./tools/build'),{Buffer}=require('node:buffer');\nconst m=compile({spec:process.argv[1]});\nconsole.log(JSON.stringify(m.worlds.map(w=>[w.id,w.geography.chart,Buffer.byteLength(renderThumbSVG(w))])));\"\"\"\nwith tempfile.TemporaryDirectory(dir='.scratch' if Path('.scratch').is_dir() else None) as folder:\n file=Path(folder)/'collection.json';file.write_bytes(raw)\n result=json.loads(subprocess.check_output(['node','-e',js,str(file)]))\n assert len(result)==4 and [c for i,c,n in result]==['land','timeline','genealogy','diagram']\n for i,c,n in result:cap(n)\n broken=copy.deepcopy(compiled);broken['maps'][0]['books'][0]['routes'][0]['refs']=[1];file.write_bytes(encode(broken))\n proc=subprocess.run(['node','-e',js,str(file)],capture_output=True,text=True)\n assert proc.returncode and 'refs' in proc.stderr\nfor change in [lambda c:c.update(extra=1),lambda c:c.update(source='file:///x'),lambda c:c['readings'][0].__setitem__(1,36),lambda c:c['controls'].update({'687928':[100,200]}),lambda c:c.update(route=list(reversed(c['route']))),lambda c:c['relations'][0].reverse()]:\n t=copy.deepcopy(cfg);change(t)\n try:emit(t)\n except (AssertionError,ValidationError):continue\n raise AssertionError('mutation survived')\ncap(9999)\ntry:cap(10000)\nexcept AssertionError:pass\nelse:raise AssertionError('inclusive cap')\nprint(hashlib.sha256(raw).hexdigest(),len(raw),err,result,'8 rejections')\n"
+}

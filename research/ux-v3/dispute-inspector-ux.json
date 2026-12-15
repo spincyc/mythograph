@@ -1,0 +1,485 @@
+{
+  "id": "dispute-inspector-ux",
+  "title": "Switch Witness | Compare Readings",
+  "summary": "Eight comparisons isolate the changed dates, edges and ship count across five works. Replay either direction while holding the rest of each plate still.",
+  "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+  "targets": [
+    "monte-cristo-timeline",
+    "bible",
+    "dark-timeline",
+    "iliad-timeline",
+    "frankenstein"
+  ],
+  "confidence": "English Gutenberg files, Douay-Rheims text and Perseus Greek inspected directly. Dark uses the Netflix guide. Dates derived from elapsed time remain inferred. This is an interaction specification.",
+  "sources": [
+    {
+      "id": "1184",
+      "file": "1184.txt",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    {
+      "id": "2199",
+      "file": "2199.txt",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077"
+    },
+    {
+      "id": "41445",
+      "file": "41445.txt",
+      "url": "https://www.gutenberg.org/cache/epub/41445/pg41445.txt",
+      "sha256": "85a886149fa00299886418735122ffe3948bd9c1a14d9c501047787b5067db88"
+    },
+    {
+      "id": "42324",
+      "file": "42324.txt",
+      "url": "https://www.gutenberg.org/cache/epub/42324/pg42324.txt",
+      "sha256": "a94b1be5cf19ad0b9965577b86f683f8ee898bb8b0effe964bbd7421cd80abb5"
+    },
+    {
+      "id": "guide",
+      "file": "guide",
+      "url": "https://dark.netflix.io/version/1653376168543/js/2.js",
+      "sha256": "0843c1a35563cd98296462d521966cd3ffb12e3c098d0d7b544068340b9af0eb"
+    },
+    {
+      "id": "greek",
+      "file": "greek",
+      "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+      "sha256": "16c9c6cf77748fc6a1cf7fa97fce788d1c71a61642271de02aaca7dadaa8f2bd"
+    },
+    {
+      "id": "dra",
+      "file": "dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/ff05dbd5ef55088d06c138795c50bd5bcf26203d/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "id",
+        "route",
+        "adapter",
+        "fixed",
+        "readings",
+        "changed",
+        "guard"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "enum": [
+            "timeline",
+            "inset",
+            "starter",
+            "bible"
+          ]
+        },
+        "fixed": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^(date|actor|edge|count|label)\\.[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ]
+          }
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "source",
+              "type",
+              "locator",
+              "claim",
+              "marks"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "enum": [
+                  "primary",
+                  "secondary",
+                  "inferred",
+                  "disputed"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "marks": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^(date|actor|edge|count|label)\\.[a-z0-9-]+$"
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "guard": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "minItems": 8,
+    "maxItems": 8
+  },
+  "fixtures": [
+    {
+      "id": "detention",
+      "route": "#monte-cristo-timeline?event=mc-detention",
+      "adapter": "timeline",
+      "fixed": {
+        "actor.subject": "Edmond Dantès"
+      },
+      "readings": [
+        {
+          "id": "chamber",
+          "source": "1184",
+          "type": "primary",
+          "locator": "8, 3471–3473",
+          "claim": "The narrator dates placement in the chamber.",
+          "marks": {
+            "date.detention": "Confinement · 1 March, 16:00"
+          }
+        },
+        {
+          "id": "arrest",
+          "source": "1184",
+          "type": "primary",
+          "locator": "14, 5752–5754",
+          "claim": "Dantès recalls arrest to the inspector.",
+          "marks": {
+            "date.detention": "Arrest · 28 February 1815, 14:30"
+          }
+        }
+      ],
+      "changed": [
+        "date.detention"
+      ],
+      "guard": "Compare the actions explicitly. Neither time proves when the boat reached the prison."
+    },
+    {
+      "id": "rome",
+      "route": "#monte-cristo-timeline?event=mc-rome-appointment",
+      "adapter": "timeline",
+      "fixed": {
+        "actor.subject": "Monte Cristo"
+      },
+      "readings": [
+        {
+          "id": "notice",
+          "source": "1184",
+          "type": "primary",
+          "locator": "35, 18353–18356",
+          "claim": "The execution notice identifies today.",
+          "marks": {
+            "date.rome": "Notice · 23 February"
+          }
+        },
+        {
+          "id": "farewell",
+          "source": "1184",
+          "type": "primary",
+          "locator": "38, 20701–20705",
+          "claim": "The Count consults a calendar and sets breakfast for 21 May.",
+          "marks": {
+            "date.rome": "Appointment made · 21 February"
+          }
+        }
+      ],
+      "changed": [
+        "date.rome"
+      ],
+      "guard": "Keep the May appointment and chapter order fixed. The two February dates belong to different scenes."
+    },
+    {
+      "id": "benedetto",
+      "route": "#monte-cristo-timeline?event=mc-auteuil-burial",
+      "adapter": "timeline",
+      "fixed": {
+        "actor.subject": "Benedetto"
+      },
+      "readings": [
+        {
+          "id": "late",
+          "source": "1184",
+          "type": "primary",
+          "locator": "44, 23842–23849",
+          "claim": "Bertuccio dates the storm.",
+          "marks": {
+            "date.benedetto": "Recollection · late September"
+          }
+        },
+        {
+          "id": "intake",
+          "source": "1184",
+          "type": "primary",
+          "locator": "67, 36729–36737",
+          "claim": "Villefort reports what he learned at the hospital.",
+          "marks": {
+            "date.benedetto": "Intake · 20 September"
+          }
+        },
+        {
+          "id": "birth",
+          "source": "1184",
+          "type": "primary",
+          "locator": "110, 57643–57645",
+          "claim": "Benedetto gives his birth date.",
+          "marks": {
+            "date.benedetto": "Birth · 27 September 1817"
+          }
+        }
+      ],
+      "changed": [
+        "date.benedetto"
+      ],
+      "guard": "One child, three claims. No exact day from late September and no inference of a birth from intake."
+    },
+    {
+      "id": "anniversary",
+      "route": "#monte-cristo-timeline?event=mc-valentine-funeral",
+      "adapter": "timeline",
+      "fixed": {
+        "actor.subject": "Monte Cristo"
+      },
+      "readings": [
+        {
+          "id": "frame",
+          "source": "1184",
+          "type": "inferred",
+          "locator": "31, 14254–14257 and 105, 55744–55747",
+          "claim": "Apply the year of the narrative frame to the spoken day.",
+          "marks": {
+            "date.anniversary": "Frame · 5 September 1838"
+          }
+        },
+        {
+          "id": "elapsed",
+          "source": "1184",
+          "type": "inferred",
+          "locator": "21, 9916 and 30, 13892 and 27470–27476 and 105, 55744–55747",
+          "claim": "Read the rescue as 1829 and add the stated ten years.",
+          "marks": {
+            "date.anniversary": "Arithmetic · 5 September 1839"
+          }
+        }
+      ],
+      "changed": [
+        "date.anniversary"
+      ],
+      "guard": "Add a local annotation for the remark. Do not move the entire funeral or date the utterance to the cemetery."
+    },
+    {
+      "id": "joseph",
+      "route": "bible.html#MAT/1:16",
+      "adapter": "bible",
+      "fixed": {
+        "actor.joseph": "Joseph"
+      },
+      "readings": [
+        {
+          "id": "matthew",
+          "source": "dra",
+          "type": "primary",
+          "locator": "MAT 1:16, 27876",
+          "claim": "Matthew gives the forward genealogy.",
+          "marks": {
+            "edge.jacob-joseph": "begot"
+          }
+        },
+        {
+          "id": "luke",
+          "source": "dra",
+          "type": "primary",
+          "locator": "LUK 3:23, 29762",
+          "claim": "Luke traces backward through Joseph and Heli.",
+          "marks": {
+            "edge.heli-joseph": "Joseph of Heli"
+          }
+        }
+      ],
+      "changed": [
+        "edge.heli-joseph",
+        "edge.jacob-joseph"
+      ],
+      "guard": "The Joseph link is the selected locus. Luke qualifies Jesus’ filiation. Do not assign the list to Mary."
+    },
+    {
+      "id": "closure",
+      "route": "#dark-timeline?event=dk-a2019-close",
+      "adapter": "timeline",
+      "fixed": {
+        "actor.stranger": "Jonas",
+        "label.world": "Adam"
+      },
+      "readings": [
+        {
+          "id": "operation",
+          "source": "guide",
+          "type": "secondary",
+          "locator": "O06E3 and O25E4",
+          "claim": "The guide twice dates closure.",
+          "marks": {
+            "date.closure": "Operation · 12 November 1986"
+          }
+        },
+        {
+          "id": "instruction",
+          "source": "guide",
+          "type": "secondary",
+          "locator": "C28E17",
+          "claim": "Claudia directs Jonas to close the passage in 2019. No day supplied here.",
+          "marks": {
+            "date.closure": "Instruction target · 2019"
+          }
+        }
+      ],
+      "changed": [
+        "date.closure"
+      ],
+      "guard": "Disputed attribution. Preserve simultaneous effects and the 33-year period. S1E10 was not inspected shot by shot."
+    },
+    {
+      "id": "abantes",
+      "route": "#iliad-timeline?event=il-dream-muster",
+      "adapter": "inset",
+      "fixed": {
+        "actor.elephenor": "Elephenor"
+      },
+      "readings": [
+        {
+          "id": "greek",
+          "source": "greek",
+          "type": "primary",
+          "locator": "II.540–545, XML 1485–1490",
+          "claim": "Monro and Allen give forty ships.",
+          "marks": {
+            "count.abantes": 40
+          }
+        },
+        {
+          "id": "butler",
+          "source": "2199",
+          "type": "primary",
+          "locator": "II, 1119–1124",
+          "claim": "The English digital witness gives fifty ships.",
+          "marks": {
+            "count.abantes": 50
+          }
+        }
+      ],
+      "changed": [
+        "count.abantes"
+      ],
+      "guard": "Add a keyed count inset at the muster. Keep the timeline day fixed and leave the origin of the discrepancy open."
+    },
+    {
+      "id": "elizabeth",
+      "route": "research/expansion/frankenstein.json#/genealogy",
+      "adapter": "starter",
+      "fixed": {
+        "actor.e": "Elizabeth",
+        "edge.a-e": "Household care"
+      },
+      "readings": [
+        {
+          "id": "early",
+          "source": "41445",
+          "type": "primary",
+          "locator": "1818 I.i, 746–762",
+          "claim": "Alphonse’s sister and her Italian husband are Elizabeth’s parents.",
+          "marks": {
+            "edge.fr18-aunt-e": "mother",
+            "edge.fr18-husband-e": "father",
+            "edge.a-fr18-aunt": "siblings"
+          }
+        },
+        {
+          "id": "revised",
+          "source": "42324",
+          "type": "primary",
+          "locator": "1831 I, 1040–1065",
+          "claim": "Her father is Milanese and her mother German. She joins the household.",
+          "marks": {
+            "edge.ef-e": "father",
+            "edge.em-e": "mother"
+          }
+        }
+      ],
+      "changed": [
+        "edge.a-fr18-aunt",
+        "edge.ef-e",
+        "edge.em-e",
+        "edge.fr18-aunt-e",
+        "edge.fr18-husband-e"
+      ],
+      "guard": "Only the parentage subgraph is compared. Prefix 1818-only people with fr18. No live Frankenstein route exists."
+    }
+  ],
+  "fixtureSeal": "7a8702d1a2e0e08a0bf42ec77c79b050552dddcd8d91ccc9b7fd5853fdf2da45",
+  "selfCheck": "from pathlib import Path\nimport json,copy,hashlib,itertools,os\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/ux-v3/dispute-inspector-ux.json')\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\nsha=lambda b:hashlib.sha256(b).hexdigest()\nbible=Path('data/bible/dra.txt').read_text().splitlines()\nassert bible[27875].startswith('MAT 1:16 And Jacob begot Joseph') and 'Joseph, who was of Heli' in bible[29761]\nassert {'e','em','ef','a','c'}<={n['id'] for n in read('research/expansion/frankenstein.json')['genealogy']['nodes']}\nfor s in d['sources']:\n    if s['file']=='dra.txt':raw=Path('data/bible/dra.txt').read_bytes()\n    elif os.getenv('INSPECTOR_DIR'):raw=(Path(os.environ['INSPECTOR_DIR'])/s['file']).read_bytes()\n    else:continue\n    assert sha(raw)==s['sha256']\ndef diff(a,b):\n    return {k:('add' if k not in a else 'remove' if k not in b else 'replace') for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}\ndef check(xs):\n    validator.validate(xs)\n    assert [x['id'] for x in xs]==['detention','rome','benedetto','anniversary','joseph','closure','abantes','elizabeth']\n    pairs=0\n    for x in xs:\n        route=x['route']\n        if x['adapter'] in ['timeline','inset']:\n            sheet,ev=route[1:].split('?event=')\n            assert sum(e['id']==ev for e in read('data/'+sheet+'/geography.json')['events'])==1\n        if x['adapter']=='bible':assert route=='bible.html#MAT/1:16'\n        if x['adapter']=='starter':assert route=='research/expansion/frankenstein.json#/genealogy'\n        vs=x['readings'];fixed=x['fixed']\n        assert len({v['id'] for v in vs})==len(vs)\n        for v in vs:\n            assert v['source'] in {s['id'] for s in d['sources']}\n            assert not fixed.keys()&v['marks'].keys()\n        for a,b in itertools.permutations(vs,2):\n            start={**fixed,**a['marks']};end={**fixed,**b['marks']}\n            changes=diff(start,end)\n            assert sorted(changes)==x['changed']\n            state=start.copy()\n            for k,op in changes.items():\n                if op=='remove':del state[k]\n                else:state[k]=end[k]\n            assert state==end and not diff(state,end)\n            pairs+=1\n    assert pairs==20\n    assert [x['marks']['count.abantes'] for x in xs[6]['readings']]==[40,50]\n    assert xs[3]['readings'][1]['type']=='inferred'\n    assert all(r['type']=='secondary' for r in xs[5]['readings'])\n    assert len(xs[2]['readings'])==3\n    assert sha(json.dumps(xs,sort_keys=True).encode())==d['fixtureSeal']\ncheck(d['fixtures'])\nbad=[('0.adapter','global'),('0.route','#monte-cristo-timeline?event=missing'),('1.changed',['date.rome','breakfast']),('2.readings.1.id','late'),('3.readings.1.type','primary'),('4.readings.1.marks',{'edge.jacob':'begot'}),('5.readings.1.type','primary'),('6.readings.1.marks',{'count.abantes':40}),('6.readings.0.marks',{'count.abantes':40,'actor.elephenor':'other'}),('7.readings.0.marks',{}),('7.adapter','timeline')]\nfor path,v in bad:\n    xs=copy.deepcopy(d['fixtures']);p=xs\n    *keys,k=[int(z) if z.isdigit() else z for z in path.split('.')]\n    for j in keys:p=p[j]\n    p[k]=v\n    try:check(xs)\n    except (ValidationError,AssertionError,ValueError):continue\n    raise RuntimeError(path)\nprint('Inspector: 8 fixtures, 20 directed switches,',len(bad),'mutations rejected')\n"
+}

@@ -6940,6 +6940,68 @@
       ],
       "confidence": "Population study extending the Wave 25 starter. Direct reading of PG 18247 only. No independent print collation or historical epidemiological claim.",
       "summary": "Recover the eighty emigrants at Dijon, separate missing people from confirmed deaths and test a four-person census at Ferney."
+    },
+    {
+      "path": "research/ux-v3/text-reader-protocol.json",
+      "brief": "research/ux-v3/text-reader-protocol.md",
+      "track": "ux-v3",
+      "wave": 32,
+      "status": "review-ready",
+      "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+      "title": "Read the passage beside the plate",
+      "targets": [
+        "tools/build.js",
+        "tools/passages.js",
+        "atlas/reader/journeys-ui.js",
+        "atlas/reader/state.js",
+        "atlas/reader/main.js",
+        "atlas/passages/index.html",
+        "atlas/passages/client.js",
+        "data/text-bindings/",
+        "tests/passage-reader.test.js",
+        "tests/passage_reader_browser.py"
+      ],
+      "confidence": "Research protocol with nine verified sample bindings. No production reader, full-corpus alignment, performance measurements or redistribution clearance implied. Exactness applies to each selected source slice. An event locator may cover considerably more text.",
+      "summary": "A citation opens an edition-specific excerpt in a lazy reader. Nine verified timeline examples exercise short verse lines, printed page breaks, diary dates and chapters. Return to the selected mark without losing filters."
+    },
+    {
+      "path": "research/ux-v3/dispute-inspector-ux.json",
+      "brief": "research/ux-v3/dispute-inspector-ux.md",
+      "track": "ux-v3",
+      "wave": 32,
+      "status": "review-ready",
+      "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+      "title": "Switch Witness | Compare Readings",
+      "targets": [
+        "monte-cristo-timeline",
+        "bible",
+        "dark-timeline",
+        "iliad-timeline",
+        "frankenstein"
+      ],
+      "confidence": "English Gutenberg files, Douay-Rheims text and Perseus Greek inspected directly. Dark uses the Netflix guide. Dates derived from elapsed time remain inferred. This is an interaction specification.",
+      "summary": "Eight comparisons isolate the changed dates, edges and ship count across five works. Replay either direction while holding the rest of each plate still."
+    },
+    {
+      "path": "research/ux-v3/authoring-workbench.json",
+      "brief": "research/ux-v3/authoring-workbench.md",
+      "track": "ux-v3",
+      "wave": 32,
+      "status": "review-ready",
+      "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+      "title": "Authoring workbench | Four sheets from one witness",
+      "targets": [
+        "tools/scaffold.js",
+        "tools/lint-canon.js",
+        "tools/fit-controls.js",
+        "tools/build.js",
+        "engine/spec.js",
+        "engine/geography.js",
+        "tests/authoring.test.js",
+        ".github/workflows/pages.yml"
+      ],
+      "confidence": "Executable design and one compiler fixture. The command surface, release gates and production adapters are proposals. No live files generated in the repository.",
+      "summary": "Compile a four-sheet Mandeville rehearsal, measure affine residuals and reject a misbound citation through the live compiler. Keep the conflicting distances visible."
     }
   ],
   "batches": [
@@ -8119,6 +8181,17 @@
         "research/expansion-v6/winesburg.json",
         "research/expansion-v6/home-world.json",
         "research/expansion-v6/plague-census.json"
+      ]
+    },
+    {
+      "wave": 32,
+      "baseline": "ff05dbd5ef55088d06c138795c50bd5bcf26203d",
+      "title": "Read citations, switch witnesses and compile a starter",
+      "findings": "Nine reader shards exercise event round trips. Eight inspector examples support twenty directed switches. The workbench compiles a four-sheet sample through the current Node compiler and rejects a bad source index. Browser behaviour, production adapters and cover optimization remain engineering proposals.",
+      "paths": [
+        "research/ux-v3/text-reader-protocol.json",
+        "research/ux-v3/dispute-inspector-ux.json",
+        "research/ux-v3/authoring-workbench.json"
       ]
     }
   ]
