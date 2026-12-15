@@ -219,3 +219,62 @@ test("invalid values, ambiguous outputs and inheritance errors fail during loadi
   write("case", { ...spec, extends: spec.id });
   assert.throws(load, /Cyclic/);
 });
+
+function luminance(hex) {
+  assert.match(hex, /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i);
+  const rgb = hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1);
+  const [r, g, b] = rgb.match(/../g).map((byte) => {
+    const c = parseInt(byte, 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+test("ordinary text and essential marks meet WCAG AA on all 39 solid chart surfaces", () => {
+  // Check the installed opaque tokens before rounding, independent of texture and transparency.
+  const charts = {
+    genealogy: {
+      surfaces: ["paper", "card", "band", "bandAlt"],
+      labels: ["blood", "union", "special", "loop", "divine"],
+      border: "cardBorder",
+    },
+    timeline: {
+      surfaces: ["paper", "band", "bandAlt", "track", "channel", "scenePill"],
+      labels: ["axis", "jump", "loop", "worldHop", "retrograde", "synchrony"],
+      border: "trackBorder",
+    },
+    diagram: {
+      surfaces: ["paper", "panel", "panelAlt"],
+      labels: ["accent2", "accent3", "accent4", "muted", "highlight"],
+      border: "border",
+    },
+  };
+  for (const [chart, { surfaces, labels, border }] of Object.entries(charts)) {
+    for (const [id, style] of Object.entries(styles[chart])) {
+      for (const surface of surfaces) {
+        const bg = luminance(style[surface]);
+        function check(name, color, threshold) {
+          const fg = luminance(color);
+          const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+          assert.ok(ratio >= threshold, `${chart}/${id} ${name} on ${surface} has contrast ${ratio}`);
+        }
+        for (const key of ["pen", "trim", "accent", "water", "green", ...labels]) check(key, style[key], 4.5);
+        style.routes.forEach((color, i) => check("route " + i, color, 4.5));
+        for (const key of ["grid", border]) check(key, style[key], 3);
+      }
+    }
+  }
+});
+
+test("genealogy and timeline relations retain distinct glyph and dash pairs without color", () => {
+  const { EDGE_META } = require("../atlas/render/genealogy");
+  const { LINK_META } = require("../atlas/render/timeline");
+  for (const family of [EDGE_META, LINK_META]) {
+    const seen = new Map();
+    for (const [kind, { glyph, dash }] of Object.entries(family)) {
+      const key = JSON.stringify([glyph, dash]);
+      assert.ok(!seen.has(key), `${kind} duplicates the cue for ${seen.get(key)}`);
+      seen.set(key, kind);
+    }
+  }
+});

@@ -24,7 +24,7 @@ const AtlasGenealogy = ((base) => {
     bootstrap: { label: "Bootstrap paradox", glyph: "∞", dash: null, width: 2.25, arrow: true, group: "loop", layer: "overlay" },
     "world-split": { label: "World split / alt", glyph: "⑂", dash: [5.5, 3], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
     creation: { label: "Created / Engineered", glyph: "✧", dash: [4, 2.5], width: 1.55, arrow: true, group: "divine", layer: "overlay" },
-    "recursive-liaison": { label: "Recursive liaison", glyph: "≈", dash: [5, 3], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
+    "recursive-liaison": { label: "Recursive liaison", glyph: "≈", dash: [14, 5], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
   };
 
   const UNION_GLYPH = {
