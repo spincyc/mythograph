@@ -66,6 +66,12 @@ Use bounded editions to index household ties, changes of narrator and the four H
 
 [red-chamber](expansion-v3/red-chamber.md) · [thousand-nights](expansion-v3/thousand-nights.md) · [sherlock-holmes](expansion-v3/sherlock-holmes.md) · [Baseline 845e0c2](https://github.com/spincyc/mythograph/tree/845e0c2250b3dc1181ff37943705db8fc5fad8f4)
 
+### Wave 19 · Three further starters and the comparative selection ledger
+
+Keep Marlow’s retrospective frame, the separate Kafka novels and the historical horizon of Umuofia distinct. The selection ledger ranks 48 additional options beyond all 24 commissions. This batch indexes 73 reading units, 128 event anchors, 53 places, 75 cast cards, 52 relations and 9 proposed plates.
+
+[heart-of-darkness](expansion-v3/heart-of-darkness.md) · [kafka](expansion-v3/kafka.md) · [things-fall-apart](expansion-v3/things-fall-apart.md) · [ranking](expansion-v3/ranking.md) · [Baseline 5eb3689](https://github.com/spincyc/mythograph/tree/5eb36892b32dcb9fcbc528596340e5e5c53eaa37)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.

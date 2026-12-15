@@ -1,0 +1,2369 @@
+{
+  "id": "kafka",
+  "title": "Kafka · The Trial and The Castle",
+  "summary": "Two K.s encounter institutions through back rooms, letters and intermediaries. Keep the bank officer’s case and the surveyor’s appointment in independent worlds. Read their different kinds of incompleteness in the first German book editions.",
+  "confidence": "Primary anchors checked in the German Wikisource transcriptions of Brod’s 1925 and 1926 editions, including both last printed pages. Editorial history uses a secondary account and an excerpt of Brod’s Castle afterword. No manuscript or complete afterword collation. English labels, schematic positions and cross-book analogies are editorial.",
+  "targets": [
+    "kafka",
+    "kafka-timeline",
+    "kafka-genealogy",
+    "kafka-thresholds",
+    "kafka-messages",
+    "kafka-outcomes"
+  ],
+  "citations": [
+    {
+      "id": "bookT",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess, Berlin, Die Schmiede, 1925, title and contents, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess"
+    },
+    {
+      "id": "bookC",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss, Munich, Kurt Wolff, 1926, contents and excerpt of Max Brod’s Nachwort, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F"
+    },
+    {
+      "id": "order",
+      "type": "secondary",
+      "label": "FranzKafka.de, Der Process, manuscript sequence and unfinished chapters",
+      "url": "https://www.franzkafka.de/werk/saemtliche-titel/der-process"
+    },
+    {
+      "id": "T1",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 1, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/1._Kapitel"
+    },
+    {
+      "id": "T2",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 2, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/2._Kapitel"
+    },
+    {
+      "id": "T3",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 3, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/3._Kapitel"
+    },
+    {
+      "id": "T4",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 4, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/4._Kapitel"
+    },
+    {
+      "id": "T5",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 5, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/5._Kapitel"
+    },
+    {
+      "id": "T6",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 6, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/6._Kapitel"
+    },
+    {
+      "id": "T7",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 7, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/7._Kapitel"
+    },
+    {
+      "id": "T8",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 8, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/8._Kapitel"
+    },
+    {
+      "id": "T9",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 9, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/9._Kapitel"
+    },
+    {
+      "id": "T10",
+      "type": "primary",
+      "label": "Franz Kafka, Der Prozess (1925), Kapitel 10, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Der_Prozess/10._Kapitel"
+    },
+    {
+      "id": "C1",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 1, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel"
+    },
+    {
+      "id": "C2",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 2, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zweite_Kapitel"
+    },
+    {
+      "id": "C3",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 3, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_dritte_Kapitel"
+    },
+    {
+      "id": "C4",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 4, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_vierte_Kapitel"
+    },
+    {
+      "id": "C5",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 5, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_f%C3%BCnfte_Kapitel"
+    },
+    {
+      "id": "C6",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 6, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_sechste_Kapitel"
+    },
+    {
+      "id": "C7",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 7, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_siebente_Kapitel"
+    },
+    {
+      "id": "C8",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 8, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_achte_Kapitel"
+    },
+    {
+      "id": "C9",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 9, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_neunte_Kapitel"
+    },
+    {
+      "id": "C10",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 10, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zehnte_Kapitel"
+    },
+    {
+      "id": "C11",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 11, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_elfte_Kapitel"
+    },
+    {
+      "id": "C12",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 12, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zw%C3%B6lfte_Kapitel"
+    },
+    {
+      "id": "C13",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 13, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_dreizehnte_Kapitel"
+    },
+    {
+      "id": "C14",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 14, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_vierzehnte_Kapitel"
+    },
+    {
+      "id": "C15",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 15, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_f%C3%BCnfzehnte_Kapitel"
+    },
+    {
+      "id": "C16",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 16, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_sechzehnte_Kapitel"
+    },
+    {
+      "id": "C17",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 17, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_siebzehnte_Kapitel"
+    },
+    {
+      "id": "C18",
+      "type": "primary",
+      "label": "Franz Kafka, Das Schloss (1926), Kapitel 18, German Wikisource",
+      "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_achtzehnte_Kapitel"
+    }
+  ],
+  "reading": [
+    {
+      "id": "rT1",
+      "book": "T",
+      "chapter": 1,
+      "label": "Arrest and the boarding house",
+      "first": 1,
+      "last": 53,
+      "evidence": "primary",
+      "sources": [
+        "T1"
+      ],
+      "locator": "Kap. 1, S. 1–53"
+    },
+    {
+      "id": "rT2",
+      "book": "T",
+      "chapter": 2,
+      "label": "First examination",
+      "first": 54,
+      "last": 83,
+      "evidence": "primary",
+      "sources": [
+        "T2"
+      ],
+      "locator": "Kap. 2, S. 54–83"
+    },
+    {
+      "id": "rT3",
+      "book": "T",
+      "chapter": 3,
+      "label": "Empty hearing room and court offices",
+      "first": 84,
+      "last": 127,
+      "evidence": "primary",
+      "sources": [
+        "T3"
+      ],
+      "locator": "Kap. 3, S. 84–127"
+    },
+    {
+      "id": "rT4",
+      "book": "T",
+      "chapter": 4,
+      "label": "Bürstner’s friend",
+      "first": 128,
+      "last": 142,
+      "evidence": "primary",
+      "sources": [
+        "T4"
+      ],
+      "locator": "Kap. 4, S. 128–142"
+    },
+    {
+      "id": "rT5",
+      "book": "T",
+      "chapter": 5,
+      "label": "A room in the bank",
+      "first": 143,
+      "last": 155,
+      "evidence": "primary",
+      "sources": [
+        "T5"
+      ],
+      "locator": "Kap. 5, S. 143–155"
+    },
+    {
+      "id": "rT6",
+      "book": "T",
+      "chapter": 6,
+      "label": "Uncle Karl and Leni",
+      "first": 156,
+      "last": 194,
+      "evidence": "primary",
+      "sources": [
+        "T6"
+      ],
+      "locator": "Kap. 6, S. 156–194"
+    },
+    {
+      "id": "rT7",
+      "book": "T",
+      "chapter": 7,
+      "label": "Lawyer, manufacturer, painter",
+      "first": 195,
+      "last": 289,
+      "evidence": "primary",
+      "sources": [
+        "T7"
+      ],
+      "locator": "Kap. 7, S. 195–289"
+    },
+    {
+      "id": "rT8",
+      "book": "T",
+      "chapter": 8,
+      "label": "Block and dismissal of counsel",
+      "first": 290,
+      "last": 346,
+      "evidence": "primary",
+      "sources": [
+        "T8"
+      ],
+      "locator": "Kap. 8, S. 290–346"
+    },
+    {
+      "id": "rT9",
+      "book": "T",
+      "chapter": 9,
+      "label": "Cathedral",
+      "first": 347,
+      "last": 391,
+      "evidence": "primary",
+      "sources": [
+        "T9"
+      ],
+      "locator": "Kap. 9, S. 347–391"
+    },
+    {
+      "id": "rT10",
+      "book": "T",
+      "chapter": 10,
+      "label": "End",
+      "first": 392,
+      "last": 401,
+      "evidence": "primary",
+      "sources": [
+        "T10"
+      ],
+      "locator": "Kap. 10, S. 392–401"
+    },
+    {
+      "id": "rC1",
+      "book": "C",
+      "chapter": 1,
+      "label": "Bridge, calls and the village road",
+      "first": 1,
+      "last": 31,
+      "evidence": "primary",
+      "sources": [
+        "C1"
+      ],
+      "locator": "Kap. 1, S. 1–31"
+    },
+    {
+      "id": "rC2",
+      "book": "C",
+      "chapter": 2,
+      "label": "Assistants and first letter",
+      "first": 32,
+      "last": 66,
+      "evidence": "primary",
+      "sources": [
+        "C2"
+      ],
+      "locator": "Kap. 2, S. 32–66"
+    },
+    {
+      "id": "rC3",
+      "book": "C",
+      "chapter": 3,
+      "label": "Frieda and the aperture",
+      "first": 67,
+      "last": 83,
+      "evidence": "primary",
+      "sources": [
+        "C3"
+      ],
+      "locator": "Kap. 3, S. 67–83"
+    },
+    {
+      "id": "rC4",
+      "book": "C",
+      "chapter": 4,
+      "label": "Talk of marriage",
+      "first": 84,
+      "last": 108,
+      "evidence": "primary",
+      "sources": [
+        "C4"
+      ],
+      "locator": "Kap. 4, S. 84–108"
+    },
+    {
+      "id": "rC5",
+      "book": "C",
+      "chapter": 5,
+      "label": "The village head’s account",
+      "first": 109,
+      "last": 145,
+      "evidence": "primary",
+      "sources": [
+        "C5"
+      ],
+      "locator": "Kap. 5, S. 109–145"
+    },
+    {
+      "id": "rC6",
+      "book": "C",
+      "chapter": 6,
+      "label": "The landlady’s keepsakes",
+      "first": 146,
+      "last": 170,
+      "evidence": "primary",
+      "sources": [
+        "C6"
+      ],
+      "locator": "Kap. 6, S. 146–170"
+    },
+    {
+      "id": "rC7",
+      "book": "C",
+      "chapter": 7,
+      "label": "School employment",
+      "first": 171,
+      "last": 189,
+      "evidence": "primary",
+      "sources": [
+        "C7"
+      ],
+      "locator": "Kap. 7, S. 171–189"
+    },
+    {
+      "id": "rC8",
+      "book": "C",
+      "chapter": 8,
+      "label": "The waiting sleigh",
+      "first": 190,
+      "last": 207,
+      "evidence": "primary",
+      "sources": [
+        "C8"
+      ],
+      "locator": "Kap. 8, S. 190–207"
+    },
+    {
+      "id": "rC9",
+      "book": "C",
+      "chapter": 9,
+      "label": "Momus and the proposed record",
+      "first": 208,
+      "last": 227,
+      "evidence": "primary",
+      "sources": [
+        "C9"
+      ],
+      "locator": "Kap. 9, S. 208–227"
+    },
+    {
+      "id": "rC10",
+      "book": "C",
+      "chapter": 10,
+      "label": "Praise in a second letter",
+      "first": 228,
+      "last": 239,
+      "evidence": "primary",
+      "sources": [
+        "C10"
+      ],
+      "locator": "Kap. 10, S. 228–239"
+    },
+    {
+      "id": "rC11",
+      "book": "C",
+      "chapter": 11,
+      "label": "Night in the classroom",
+      "first": 240,
+      "last": 248,
+      "evidence": "primary",
+      "sources": [
+        "C11"
+      ],
+      "locator": "Kap. 11, S. 240–248"
+    },
+    {
+      "id": "rC12",
+      "book": "C",
+      "chapter": 12,
+      "label": "Gisa and the children",
+      "first": 249,
+      "last": 261,
+      "evidence": "primary",
+      "sources": [
+        "C12"
+      ],
+      "locator": "Kap. 12, S. 249–261"
+    },
+    {
+      "id": "rC13",
+      "book": "C",
+      "chapter": 13,
+      "label": "Hans Brunswick",
+      "first": 262,
+      "last": 312,
+      "evidence": "primary",
+      "sources": [
+        "C13"
+      ],
+      "locator": "Kap. 13, S. 262–312"
+    },
+    {
+      "id": "rC14",
+      "book": "C",
+      "chapter": 14,
+      "label": "Conversation with Amalia",
+      "first": 313,
+      "last": 327,
+      "evidence": "primary",
+      "sources": [
+        "C14"
+      ],
+      "locator": "Kap. 14, S. 313–327"
+    },
+    {
+      "id": "rC15",
+      "book": "C",
+      "chapter": 15,
+      "label": "Olga’s account of the family",
+      "first": 328,
+      "last": 447,
+      "evidence": "primary",
+      "sources": [
+        "C15"
+      ],
+      "locator": "Kap. 15, S. 328–447"
+    },
+    {
+      "id": "rC16",
+      "book": "C",
+      "chapter": 16,
+      "label": "Jeremias and the summons",
+      "first": 448,
+      "last": 460,
+      "evidence": "primary",
+      "sources": [
+        "C16"
+      ],
+      "locator": "Kap. 16, S. 448–460"
+    },
+    {
+      "id": "rC17",
+      "book": "C",
+      "chapter": 17,
+      "label": "Waiting at the Herrenhof",
+      "first": 461,
+      "last": 469,
+      "evidence": "primary",
+      "sources": [
+        "C17"
+      ],
+      "locator": "Kap. 17, S. 461–469"
+    },
+    {
+      "id": "rC18",
+      "book": "C",
+      "chapter": 18,
+      "label": "Frieda in the corridor",
+      "first": 470,
+      "last": 491,
+      "evidence": "primary",
+      "sources": [
+        "C18"
+      ],
+      "locator": "Kap. 18, S. 470–491"
+    }
+  ],
+  "events": [
+    {
+      "id": "arrest",
+      "reading": "rT1",
+      "place": "t-house",
+      "placeEvidence": "inferred",
+      "order": 1,
+      "label": "Josef K. learns of his arrest",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "morning of thirtieth birthday",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 1, S. 1–7",
+      "sources": [
+        "T1"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "work",
+      "reading": "rT1",
+      "place": "t-house",
+      "placeEvidence": "inferred",
+      "order": 2,
+      "label": "Arrest is compatible with going to work",
+      "mode": "explanation",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 1, S. 24–26",
+      "sources": [
+        "T1"
+      ],
+      "evidence": "primary",
+      "target": "t-bank"
+    },
+    {
+      "id": "summons",
+      "reading": "rT2",
+      "place": null,
+      "placeEvidence": "inferred",
+      "order": 3,
+      "label": "Notification by telephone",
+      "mode": "message",
+      "calendar": "T printed order",
+      "localTime": "next Sunday requested",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 2, S. 54–55",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "search",
+      "reading": "rT2",
+      "place": "t-street",
+      "placeEvidence": "inferred",
+      "order": 4,
+      "label": "Josef invents a carpenter to help search the building",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 2, S. 59–64",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mistake",
+      "reading": "rT2",
+      "place": "t-room",
+      "placeEvidence": "inferred",
+      "order": 5,
+      "label": "He corrects the examining magistrate’s occupational guess",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 2, S. 69–70",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "empty",
+      "reading": "rT3",
+      "place": "t-room",
+      "placeEvidence": "inferred",
+      "order": 6,
+      "label": "Josef returns without a fresh notice and finds no sitting",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "following week",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 3, S. 84–85",
+      "sources": [
+        "T3"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "air",
+      "reading": "rT3",
+      "place": "t-office",
+      "placeEvidence": "inferred",
+      "order": 7,
+      "label": "The offices make him ill",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 3, S. 108–118",
+      "sources": [
+        "T3"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "move",
+      "reading": "rT4",
+      "place": "t-house",
+      "placeEvidence": "inferred",
+      "order": 8,
+      "label": "Fräulein Montag moves in with Bürstner",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 4, S. 128–130",
+      "sources": [
+        "T4"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "bankRoom",
+      "reading": "rT5",
+      "place": "t-bank",
+      "placeEvidence": "inferred",
+      "order": 9,
+      "label": "Josef finds the guards in the bank’s lumber room",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 5, S. 143–146",
+      "sources": [
+        "T5"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "repeat",
+      "reading": "rT5",
+      "place": "t-bank",
+      "placeEvidence": "inferred",
+      "order": 10,
+      "label": "The scene appears unchanged when he opens the door again",
+      "mode": "perception",
+      "calendar": "T printed order",
+      "localTime": "next evening",
+      "uncertainty": "Two sightings. Duration of the scene remains unknown.",
+      "book": "T",
+      "locator": "Kap. 5, S. 154–155",
+      "sources": [
+        "T5"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "uncle",
+      "reading": "rT6",
+      "place": "t-law",
+      "placeEvidence": "inferred",
+      "order": 11,
+      "label": "Uncle Karl brings Josef to Huld",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 6, S. 156–158,169–175",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "options",
+      "reading": "rT7",
+      "place": "t-studio",
+      "placeEvidence": "inferred",
+      "order": 12,
+      "label": "Titorelli distinguishes real acquittal, apparent acquittal and protraction",
+      "mode": "advice",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 7, S. 266–270,276–280",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "options": [
+        "real",
+        "apparent",
+        "protracted"
+      ],
+      "chosen": null
+    },
+    {
+      "id": "exit",
+      "reading": "rT7",
+      "place": "t-back",
+      "placeEvidence": "inferred",
+      "order": 13,
+      "label": "The studio’s back exit opens into further court offices",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 7, S. 287–289",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "origin": "t-studio"
+    },
+    {
+      "id": "block",
+      "reading": "rT8",
+      "place": "t-law",
+      "placeEvidence": "inferred",
+      "order": 14,
+      "label": "Block recounts retaining other advisers",
+      "mode": "testimony",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 8, S. 293,302–308",
+      "sources": [
+        "T8"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "withdraw",
+      "reading": "rT8",
+      "place": "t-law",
+      "placeEvidence": "inferred",
+      "order": 15,
+      "label": "Josef announces withdrawal of the mandate",
+      "mode": "declaration",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 8, S. 324–326",
+      "sources": [
+        "T8"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "named",
+      "reading": "rT9",
+      "place": "t-dom",
+      "placeEvidence": "inferred",
+      "order": 16,
+      "label": "The prison chaplain calls Josef by name",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 9, S. 368–370",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "parable",
+      "reading": "rT9",
+      "place": "t-door",
+      "placeEvidence": "inferred",
+      "order": 17,
+      "label": "The countryman waits at the gate",
+      "mode": "parable",
+      "calendar": "T printed order",
+      "localTime": "a lifetime within the story",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 9, S. 375–378",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "actor": "t-country"
+    },
+    {
+      "id": "escort",
+      "reading": "rT10",
+      "place": "t-house",
+      "placeEvidence": "inferred",
+      "order": 18,
+      "label": "Two men collect Josef",
+      "mode": "scene",
+      "calendar": "T printed order",
+      "localTime": "eve of thirty-first birthday, about nine in the evening",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 10, S. 392–394",
+      "sources": [
+        "T10"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "execution",
+      "reading": "rT10",
+      "place": "t-quarry",
+      "placeEvidence": "inferred",
+      "order": 19,
+      "label": "Josef dies at the quarry",
+      "mode": "ending",
+      "calendar": "T printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "T",
+      "locator": "Kap. 10, S. 398–401",
+      "sources": [
+        "T10"
+      ],
+      "evidence": "primary",
+      "formalVerdict": null
+    },
+    {
+      "id": "arrive",
+      "reading": "rC1",
+      "place": "c-bridge",
+      "placeEvidence": "inferred",
+      "order": 1,
+      "label": "K. pauses before a village in snow",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "late evening",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 1, S. 1",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "denial",
+      "reading": "rC1",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 2,
+      "label": "Schwarzer reports no surveyor after his inquiry",
+      "mode": "report",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 1, S. 4–7",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "disputed",
+      "against": "callback"
+    },
+    {
+      "id": "callback",
+      "reading": "rC1",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 3,
+      "label": "A return call leads K. to infer appointment",
+      "mode": "interpretation",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 1, S. 7–8",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "disputed",
+      "against": "denial"
+    },
+    {
+      "id": "bend",
+      "reading": "rC1",
+      "place": "c-road",
+      "placeEvidence": "inferred",
+      "order": 4,
+      "label": "The main road bends without reaching the castle",
+      "mode": "attempt",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 1, S. 18–19",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "target": "c-castle",
+      "arrived": false
+    },
+    {
+      "id": "helpers",
+      "reading": "rC2",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 5,
+      "label": "Two men present themselves as assistants",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 2, S. 33–36",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "first",
+      "reading": "rC2",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 6,
+      "label": "Barnabas delivers a letter placing K. under the village head. He identifies the signature.",
+      "mode": "message",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 2, S. 40–43,50",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "senderAscribed": "c-klamm",
+      "carrier": "c-barnabas"
+    },
+    {
+      "id": "family",
+      "reading": "rC2",
+      "place": "c-home",
+      "placeEvidence": "inferred",
+      "order": 7,
+      "label": "Following Barnabas brings K. to his family",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 2, S. 57–61",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "aperture",
+      "reading": "rC3",
+      "place": "c-bar",
+      "placeEvidence": "inferred",
+      "order": 8,
+      "label": "Frieda enables a glimpse of Klamm",
+      "mode": "sight",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 3, S. 68–71",
+      "sources": [
+        "C3"
+      ],
+      "evidence": "primary",
+      "audience": false
+    },
+    {
+      "id": "proposal",
+      "reading": "rC4",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 9,
+      "label": "K. discusses marrying Frieda",
+      "mode": "plan",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 4, S. 89",
+      "sources": [
+        "C4"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "need",
+      "reading": "rC5",
+      "place": "c-head",
+      "placeEvidence": "inferred",
+      "order": 10,
+      "label": "The village head says no surveyor is needed",
+      "mode": "testimony",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 5, S. 112–119",
+      "sources": [
+        "C5"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "noise",
+      "reading": "rC5",
+      "place": "c-head",
+      "placeEvidence": "inferred",
+      "order": 11,
+      "label": "The head disputes the reliability of telephone answers",
+      "mode": "testimony",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 5, S. 139–141",
+      "sources": [
+        "C5"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "tokens",
+      "reading": "rC6",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 12,
+      "label": "The landlady recalls objects connected with Klamm",
+      "mode": "memory",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 6, S. 151–155",
+      "sources": [
+        "C6"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "school",
+      "reading": "rC7",
+      "place": "c-inn",
+      "placeEvidence": "inferred",
+      "order": 13,
+      "label": "The teacher offers school caretaker duties",
+      "mode": "offer",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 7, S. 176–177,185–186",
+      "sources": [
+        "C7"
+      ],
+      "evidence": "primary",
+      "target": "c-school"
+    },
+    {
+      "id": "sleigh",
+      "reading": "rC8",
+      "place": "c-yard",
+      "placeEvidence": "inferred",
+      "order": 14,
+      "label": "K. waits beside a sleigh for Klamm",
+      "mode": "attempt",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 8, S. 197–200",
+      "sources": [
+        "C8"
+      ],
+      "evidence": "primary",
+      "audience": false
+    },
+    {
+      "id": "record",
+      "reading": "rC9",
+      "place": "c-bar",
+      "placeEvidence": "inferred",
+      "order": 15,
+      "label": "Momus proposes a record and K. resists examination",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 9, S. 213–217,220–226",
+      "sources": [
+        "C9"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "praise",
+      "reading": "rC10",
+      "place": null,
+      "placeEvidence": "inferred",
+      "order": 16,
+      "label": "The new letter praises survey work. K. protests a misunderstanding.",
+      "mode": "message",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 10, S. 229–232",
+      "sources": [
+        "C10"
+      ],
+      "evidence": "primary",
+      "carrier": "c-barnabas",
+      "workVerified": false
+    },
+    {
+      "id": "lodge",
+      "reading": "rC11",
+      "place": "c-school",
+      "placeEvidence": "inferred",
+      "order": 17,
+      "label": "The assistants guide K. to the classroom",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "night",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 11, S. 240–244",
+      "sources": [
+        "C11"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pupils",
+      "reading": "rC12",
+      "place": "c-school",
+      "placeEvidence": "inferred",
+      "order": 18,
+      "label": "Children and Gisa encounter the sleepers",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "morning",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 12, S. 249–252",
+      "sources": [
+        "C12"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "hans",
+      "reading": "rC13",
+      "place": "c-school",
+      "placeEvidence": "inferred",
+      "order": 19,
+      "label": "Hans Brunswick arrives and speaks of his mother",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 13, S. 275–279",
+      "sources": [
+        "C13"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "amalia",
+      "reading": "rC14",
+      "place": "c-home",
+      "placeEvidence": "inferred",
+      "order": 20,
+      "label": "K. questions Amalia about her brother",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 14, S. 320–327",
+      "sources": [
+        "C14"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "refusal",
+      "reading": "rC15",
+      "place": "c-home",
+      "placeEvidence": "inferred",
+      "order": 21,
+      "label": "Olga recalls Amalia tearing up a letter attributed to Sortini",
+      "mode": "retrospect",
+      "calendar": "C printed order",
+      "localTime": "before K.’s visit",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 15, S. 367–369",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "actor": "c-olga"
+    },
+    {
+      "id": "pardon",
+      "reading": "rC15",
+      "place": null,
+      "placeEvidence": "inferred",
+      "order": 22,
+      "label": "Olga explains why the father cannot obtain pardon for a denied offense",
+      "mode": "retrospect",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 15, S. 408–410",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "actor": "c-olga"
+    },
+    {
+      "id": "summoned",
+      "reading": "rC16",
+      "place": null,
+      "placeEvidence": "inferred",
+      "order": 23,
+      "label": "Jeremias reappears. Barnabas brings news of Erlanger.",
+      "mode": "message",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 16, S. 448–451,459–460",
+      "sources": [
+        "C16"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "queue",
+      "reading": "rC17",
+      "place": "c-queue",
+      "placeEvidence": "inferred",
+      "order": 24,
+      "label": "People wait for Erlanger at the Herrenhof",
+      "mode": "scene",
+      "calendar": "C printed order",
+      "localTime": "night",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 17, S. 461–467",
+      "sources": [
+        "C17"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "printed-stop",
+      "reading": "rC18",
+      "place": "c-hall",
+      "placeEvidence": "inferred",
+      "order": 25,
+      "label": "Frieda takes Jeremias away. A door closes.",
+      "mode": "edition-boundary",
+      "calendar": "C printed order",
+      "localTime": "undated",
+      "uncertainty": "Relative order only. No elapsed time inferred.",
+      "book": "C",
+      "locator": "Kap. 18, S. 470–472,491",
+      "sources": [
+        "C18"
+      ],
+      "evidence": "primary",
+      "castleEntry": null,
+      "employmentResolved": null
+    }
+  ],
+  "places": [
+    {
+      "id": "t-house",
+      "book": "T",
+      "locator": "Kap. 1, S. 1–5",
+      "sources": [
+        "T1"
+      ],
+      "evidence": "primary",
+      "label": "Boarding house",
+      "xy": [
+        86,
+        134
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-bank",
+      "book": "T",
+      "locator": "Kap. 5, S. 143–145",
+      "sources": [
+        "T5"
+      ],
+      "evidence": "primary",
+      "label": "Bank",
+      "xy": [
+        120,
+        432
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-street",
+      "book": "T",
+      "locator": "Kap. 2, S. 59–64",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary",
+      "label": "Juliusstraße",
+      "xy": [
+        269,
+        227
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-room",
+      "book": "T",
+      "locator": "Kap. 2, S. 64–69",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary",
+      "label": "Hearing room",
+      "xy": [
+        352,
+        160
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-office",
+      "book": "T",
+      "locator": "Kap. 3, S. 103–118",
+      "sources": [
+        "T3"
+      ],
+      "evidence": "primary",
+      "label": "First court offices",
+      "xy": [
+        349,
+        66
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-law",
+      "book": "T",
+      "locator": "Kap. 6, S. 169–175",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "label": "Huld’s apartment",
+      "xy": [
+        165,
+        608
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-studio",
+      "book": "T",
+      "locator": "Kap. 7, S. 266–270",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "label": "Titorelli’s studio",
+      "xy": [
+        529,
+        413
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-back",
+      "book": "T",
+      "locator": "Kap. 7, S. 287–289",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "label": "Offices behind the studio",
+      "xy": [
+        562,
+        298
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-dom",
+      "book": "T",
+      "locator": "Kap. 9, S. 357–370",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "label": "Cathedral",
+      "xy": [
+        382,
+        614
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "t-door",
+      "book": "T",
+      "locator": "Kap. 9, S. 375–378",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "label": "Gate before the Law",
+      "xy": [
+        516,
+        682
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "parable"
+    },
+    {
+      "id": "t-quarry",
+      "book": "T",
+      "locator": "Kap. 10, S. 398–401",
+      "sources": [
+        "T10"
+      ],
+      "evidence": "primary",
+      "label": "Quarry",
+      "xy": [
+        131,
+        779
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-bridge",
+      "book": "C",
+      "locator": "Kap. 1, S. 1",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "Village bridge",
+      "xy": [
+        806,
+        701
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-inn",
+      "book": "C",
+      "locator": "Kap. 1, S. 1–8",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "First inn",
+      "xy": [
+        896,
+        574
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-road",
+      "book": "C",
+      "locator": "Kap. 1, S. 18–19",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "Village main road",
+      "xy": [
+        970,
+        430
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-castle",
+      "book": "C",
+      "locator": "Kap. 1, S. 1,18–19",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "Castle",
+      "xy": [
+        1082,
+        68
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "destination"
+    },
+    {
+      "id": "c-home",
+      "book": "C",
+      "locator": "Kap. 2, S. 57–61",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "label": "Barnabas’s family house",
+      "xy": [
+        1269,
+        616
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-bar",
+      "book": "C",
+      "locator": "Kap. 3, S. 67–71",
+      "sources": [
+        "C3"
+      ],
+      "evidence": "primary",
+      "label": "Herrenhof taproom",
+      "xy": [
+        1163,
+        285
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-head",
+      "book": "C",
+      "locator": "Kap. 5, S. 109–113",
+      "sources": [
+        "C5"
+      ],
+      "evidence": "primary",
+      "label": "Village head’s room",
+      "xy": [
+        810,
+        346
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-yard",
+      "book": "C",
+      "locator": "Kap. 8, S. 197–200",
+      "sources": [
+        "C8"
+      ],
+      "evidence": "primary",
+      "label": "Herrenhof sleigh",
+      "xy": [
+        1268,
+        358
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-school",
+      "book": "C",
+      "locator": "Kap. 11, S. 240–244",
+      "sources": [
+        "C11"
+      ],
+      "evidence": "primary",
+      "label": "Schoolroom",
+      "xy": [
+        1090,
+        695
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-queue",
+      "book": "C",
+      "locator": "Kap. 17, S. 461–465",
+      "sources": [
+        "C17"
+      ],
+      "evidence": "primary",
+      "label": "Outside the Herrenhof",
+      "xy": [
+        1057,
+        347
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    },
+    {
+      "id": "c-hall",
+      "book": "C",
+      "locator": "Kap. 18, S. 470–491",
+      "sources": [
+        "C18"
+      ],
+      "evidence": "primary",
+      "label": "Herrenhof corridor",
+      "xy": [
+        1249,
+        189
+      ],
+      "coordinateEvidence": "inferred",
+      "mode": "scene"
+    }
+  ],
+  "cast": [
+    {
+      "id": "t-k",
+      "book": "T",
+      "locator": "Kap. 2, S. 69–70",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary",
+      "label": "Josef K.",
+      "role": "Bank official under arrest"
+    },
+    {
+      "id": "t-franz",
+      "book": "T",
+      "locator": "Kap. 1, S. 4–5,16",
+      "sources": [
+        "T1"
+      ],
+      "evidence": "primary",
+      "label": "Franz",
+      "role": "Guard"
+    },
+    {
+      "id": "t-willem",
+      "book": "T",
+      "locator": "Kap. 1, S. 11–12",
+      "sources": [
+        "T1"
+      ],
+      "evidence": "primary",
+      "label": "Willem",
+      "role": "Guard"
+    },
+    {
+      "id": "t-judge",
+      "book": "T",
+      "locator": "Kap. 2, S. 69–70",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary",
+      "label": "Examining magistrate",
+      "role": "Misreads the occupation"
+    },
+    {
+      "id": "t-uncle",
+      "book": "T",
+      "locator": "Kap. 6, S. 156,169",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "label": "Karl",
+      "role": "Uncle who proposes Huld"
+    },
+    {
+      "id": "t-huld",
+      "book": "T",
+      "locator": "Kap. 6, S. 169–175",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "label": "Huld",
+      "role": "Advocate"
+    },
+    {
+      "id": "t-leni",
+      "book": "T",
+      "locator": "Kap. 6, S. 172–175",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "label": "Leni",
+      "role": "Attends Huld"
+    },
+    {
+      "id": "t-block",
+      "book": "T",
+      "locator": "Kap. 8, S. 293,302–308",
+      "sources": [
+        "T8"
+      ],
+      "evidence": "primary",
+      "label": "Block",
+      "role": "Merchant with parallel representation"
+    },
+    {
+      "id": "t-painter",
+      "book": "T",
+      "locator": "Kap. 7, S. 235–237,266–270",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "label": "Titorelli",
+      "role": "Painter who distinguishes three outcomes"
+    },
+    {
+      "id": "t-priest",
+      "book": "T",
+      "locator": "Kap. 9, S. 368–370",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "label": "Prison chaplain",
+      "role": "Addresses Josef in the cathedral"
+    },
+    {
+      "id": "t-country",
+      "book": "T",
+      "locator": "Kap. 9, S. 375–378",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "label": "Man from the country",
+      "role": "Petitioner in the parable"
+    },
+    {
+      "id": "t-keeper",
+      "book": "T",
+      "locator": "Kap. 9, S. 375–378",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "label": "Doorkeeper",
+      "role": "Guard within the parable"
+    },
+    {
+      "id": "c-k",
+      "book": "C",
+      "locator": "Kap. 1, S. 4–8",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "K.",
+      "role": "Claims appointment as surveyor"
+    },
+    {
+      "id": "c-schwarzer",
+      "book": "C",
+      "locator": "Kap. 1, S. 4–8",
+      "sources": [
+        "C1"
+      ],
+      "evidence": "primary",
+      "label": "Schwarzer",
+      "role": "Questions his authority to stay"
+    },
+    {
+      "id": "c-artur",
+      "book": "C",
+      "locator": "Kap. 2, S. 33–36",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "label": "Artur",
+      "role": "Assistant"
+    },
+    {
+      "id": "c-jeremias",
+      "book": "C",
+      "locator": "Kap. 16, S. 448–451",
+      "sources": [
+        "C16"
+      ],
+      "evidence": "primary",
+      "label": "Jeremias",
+      "role": "Assistant later with Frieda"
+    },
+    {
+      "id": "c-barnabas",
+      "book": "C",
+      "locator": "Kap. 2, S. 40–43,50",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "label": "Barnabas",
+      "role": "Messenger"
+    },
+    {
+      "id": "c-olga",
+      "book": "C",
+      "locator": "Kap. 2, S. 57–61",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "label": "Olga",
+      "role": "Sister and embedded narrator"
+    },
+    {
+      "id": "c-amalia",
+      "book": "C",
+      "locator": "Kap. 15, S. 368–369",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "label": "Amalia",
+      "role": "Sister who rejects the letter"
+    },
+    {
+      "id": "c-sortini",
+      "book": "C",
+      "locator": "Kap. 15, S. 359–360,368–369",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "label": "Sortini",
+      "role": "Official named by Olga"
+    },
+    {
+      "id": "c-klamm",
+      "book": "C",
+      "locator": "Kap. 2, S. 50",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "label": "Klamm",
+      "role": "Official identified through others"
+    },
+    {
+      "id": "c-frieda",
+      "book": "C",
+      "locator": "Kap. 3, S. 67–71",
+      "sources": [
+        "C3"
+      ],
+      "evidence": "primary",
+      "label": "Frieda",
+      "role": "Serves at the Herrenhof"
+    },
+    {
+      "id": "c-headman",
+      "book": "C",
+      "locator": "Kap. 5, S. 112–119",
+      "sources": [
+        "C5"
+      ],
+      "evidence": "primary",
+      "label": "Village head",
+      "role": "Explains administrative correspondence"
+    },
+    {
+      "id": "c-momus",
+      "book": "C",
+      "locator": "Kap. 9, S. 213–215",
+      "sources": [
+        "C9"
+      ],
+      "evidence": "primary",
+      "label": "Momus",
+      "role": "Village secretary to Klamm"
+    },
+    {
+      "id": "c-erlanger",
+      "book": "C",
+      "locator": "Kap. 17, S. 461–467",
+      "sources": [
+        "C17"
+      ],
+      "evidence": "primary",
+      "label": "Erlanger",
+      "role": "Secretary awaited at the inn"
+    }
+  ],
+  "relations": [
+    {
+      "id": "t-uncleOf-1",
+      "book": "T",
+      "locator": "Kap. 6, S. 156–158",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "from": "t-uncle",
+      "to": "t-k",
+      "kind": "uncleOf"
+    },
+    {
+      "id": "t-advises-1",
+      "book": "T",
+      "locator": "Kap. 7, S. 266–270",
+      "sources": [
+        "T7"
+      ],
+      "evidence": "primary",
+      "from": "t-painter",
+      "to": "t-k",
+      "kind": "advises"
+    },
+    {
+      "id": "t-attends-1",
+      "book": "T",
+      "locator": "Kap. 6, S. 172–175",
+      "sources": [
+        "T6"
+      ],
+      "evidence": "primary",
+      "from": "t-leni",
+      "to": "t-huld",
+      "kind": "attends"
+    },
+    {
+      "id": "t-examines-1",
+      "book": "T",
+      "locator": "Kap. 2, S. 69–70",
+      "sources": [
+        "T2"
+      ],
+      "evidence": "primary",
+      "from": "t-judge",
+      "to": "t-k",
+      "kind": "examines"
+    },
+    {
+      "id": "t-addresses-1",
+      "book": "T",
+      "locator": "Kap. 9, S. 368–370",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "from": "t-priest",
+      "to": "t-k",
+      "kind": "addresses"
+    },
+    {
+      "id": "t-delays-1",
+      "book": "T",
+      "locator": "Kap. 9, S. 375–378",
+      "sources": [
+        "T9"
+      ],
+      "evidence": "primary",
+      "from": "t-keeper",
+      "to": "t-country",
+      "kind": "delays"
+    },
+    {
+      "id": "c-sibling-1",
+      "book": "C",
+      "locator": "Kap. 2, S. 57",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "from": "c-barnabas",
+      "to": "c-olga",
+      "kind": "sibling"
+    },
+    {
+      "id": "c-sibling-2",
+      "book": "C",
+      "locator": "Kap. 2, S. 57",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "from": "c-barnabas",
+      "to": "c-amalia",
+      "kind": "sibling"
+    },
+    {
+      "id": "c-deliversTo-1",
+      "book": "C",
+      "locator": "Kap. 2, S. 40–43",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "from": "c-barnabas",
+      "to": "c-k",
+      "kind": "deliversTo"
+    },
+    {
+      "id": "c-assists-1",
+      "book": "C",
+      "locator": "Kap. 2, S. 33–36",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "from": "c-artur",
+      "to": "c-k",
+      "kind": "assists"
+    },
+    {
+      "id": "c-assists-2",
+      "book": "C",
+      "locator": "Kap. 2, S. 33–36",
+      "sources": [
+        "C2"
+      ],
+      "evidence": "primary",
+      "from": "c-jeremias",
+      "to": "c-k",
+      "kind": "assists"
+    },
+    {
+      "id": "c-secretaryTo-1",
+      "book": "C",
+      "locator": "Kap. 9, S. 213",
+      "sources": [
+        "C9"
+      ],
+      "evidence": "primary",
+      "from": "c-momus",
+      "to": "c-klamm",
+      "kind": "secretaryTo"
+    },
+    {
+      "id": "c-intendsMarriage-1",
+      "book": "C",
+      "locator": "Kap. 4, S. 89",
+      "sources": [
+        "C4"
+      ],
+      "evidence": "primary",
+      "from": "c-k",
+      "to": "c-frieda",
+      "kind": "intendsMarriage"
+    },
+    {
+      "id": "c-reportedSender-1",
+      "book": "C",
+      "locator": "Kap. 15, S. 368–369",
+      "sources": [
+        "C15"
+      ],
+      "evidence": "primary",
+      "from": "c-sortini",
+      "to": "c-amalia",
+      "kind": "reportedSender"
+    },
+    {
+      "id": "c-leavesWith-1",
+      "book": "C",
+      "locator": "Kap. 18, S. 491",
+      "sources": [
+        "C18"
+      ],
+      "evidence": "primary",
+      "from": "c-frieda",
+      "to": "c-jeremias",
+      "kind": "leavesWith"
+    }
+  ],
+  "plates": [
+    {
+      "id": "kafka-thresholds",
+      "grammar": "itinerary",
+      "inputs": [
+        "work",
+        "search",
+        "mistake",
+        "empty",
+        "air",
+        "exit",
+        "named",
+        "parable",
+        "arrive",
+        "bend",
+        "family",
+        "aperture",
+        "sleigh",
+        "lodge",
+        "queue",
+        "printed-stop"
+      ],
+      "layout": "Twin maps. Draw visited edges only where an origin or approach is attested. Use an eye mark for indirect sight, dotted tails for attempts and a separate inset for the parable.",
+      "interaction": "Select a threshold to inspect access. Toggle destination hints without changing visited node totals.",
+      "invariants": [
+        "A view of Klamm never creates an audience.",
+        "The two court office sites keep distinct IDs."
+      ],
+      "counterexamples": [
+        "A walk from the cathedral to the Law’s gate.",
+        "Castle arrival inferred from the bend."
+      ],
+      "locator": "T Kap. 1, S. 24–26 / T Kap. 2, S. 59–64 / T Kap. 2, S. 69–70 / T Kap. 3, S. 84–85 / T Kap. 3, S. 108–118 / T Kap. 7, S. 287–289 / T Kap. 9, S. 368–370 / T Kap. 9, S. 375–378 / C Kap. 1, S. 1 / C Kap. 1, S. 18–19 / C Kap. 2, S. 57–61 / C Kap. 3, S. 68–71 / C Kap. 8, S. 197–200 / C Kap. 11, S. 240–244 / C Kap. 17, S. 461–467 / C Kap. 18, S. 470–472,491",
+      "sources": [
+        "C1",
+        "C11",
+        "C17",
+        "C18",
+        "C2",
+        "C3",
+        "C8",
+        "T1",
+        "T2",
+        "T3",
+        "T7",
+        "T9"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "kafka-messages",
+      "grammar": "testimony",
+      "inputs": [
+        "summons",
+        "empty",
+        "denial",
+        "callback",
+        "first",
+        "need",
+        "noise",
+        "praise",
+        "refusal",
+        "pardon",
+        "summoned"
+      ],
+      "layout": "Two independent columns keyed to page order. Draw a directed row from attributed source through carrier to recipient. Bracket retrospect inside Olga’s speech.",
+      "interaction": "Select Barnabas to isolate deliveries. Switch between content and independently witnessed action.",
+      "invariants": [
+        "First and second letters stay distinct.",
+        "Opposed phone reports persist after changing viewpoint."
+      ],
+      "counterexamples": [
+        "Praise converted to measured work.",
+        "Supplying a second summons for the empty room."
+      ],
+      "locator": "T Kap. 2, S. 54–55 / T Kap. 3, S. 84–85 / C Kap. 1, S. 4–7 / C Kap. 1, S. 7–8 / C Kap. 2, S. 40–43,50 / C Kap. 5, S. 112–119 / C Kap. 5, S. 139–141 / C Kap. 10, S. 229–232 / C Kap. 15, S. 367–369 / C Kap. 15, S. 408–410 / C Kap. 16, S. 448–451,459–460",
+      "sources": [
+        "C1",
+        "C10",
+        "C15",
+        "C16",
+        "C2",
+        "C5",
+        "T2",
+        "T3"
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "id": "kafka-outcomes",
+      "grammar": "forks",
+      "inputs": [
+        "arrest",
+        "options",
+        "withdraw",
+        "execution",
+        "proposal",
+        "school",
+        "record",
+        "printed-stop"
+      ],
+      "layout": "Give the painter three hollow alternatives. Keep observed events on separate solid rails. Mark editorial truncation with an open bracket.",
+      "interaction": "Expand an alternative to inspect the adviser’s account. Link to the other book by theme only.",
+      "invariants": [
+        "No alternative is selected for Josef.",
+        "Final page and resolved status are independent flags."
+      ],
+      "counterexamples": [
+        "A formal conviction inferred from execution.",
+        "Awarding the surveyor a confirmed post at the final door."
+      ],
+      "locator": "T Kap. 1, S. 1–7 / T Kap. 7, S. 266–270,276–280 / T Kap. 8, S. 324–326 / T Kap. 10, S. 398–401 / C Kap. 4, S. 89 / C Kap. 7, S. 176–177,185–186 / C Kap. 9, S. 213–217,220–226 / C Kap. 18, S. 470–472,491",
+      "sources": [
+        "C18",
+        "C4",
+        "C7",
+        "C9",
+        "T1",
+        "T10",
+        "T7",
+        "T8"
+      ],
+      "evidence": "inferred"
+    }
+  ],
+  "bounds": [
+    0,
+    0,
+    1400,
+    850
+  ],
+  "geometry": {
+    "evidence": "inferred",
+    "units": "diagram units",
+    "rule": "T occupies x below 680. C occupies x above 720. A gutter prevents false adjacency. Heights are visual levels, no latitude, distance or common world."
+  },
+  "calendar": {
+    "evidence": "inferred",
+    "rule": "Independent T and C cursors follow reading order within this edition. Narrative time labels are relative to each protagonist. Never assign a shared epoch or use publication years as plot dates."
+  },
+  "witnesses": [
+    {
+      "id": "T",
+      "title": "The Trial",
+      "actor": "t-k",
+      "sources": [
+        "bookT",
+        "order"
+      ],
+      "locator": "1925 title and Inhalt, editorial note Zur Reihenfolge der Kapitel",
+      "evidence": "secondary",
+      "scope": "Ten printed chapters. The separated manuscript chapters have no numbering that settles their sequence. Keep this editorial order versioned.",
+      "end": "execution"
+    },
+    {
+      "id": "C",
+      "title": "The Castle",
+      "actor": "c-k",
+      "sources": [
+        "bookC"
+      ],
+      "locator": "1926 title, Inhalt and closing editorial statement excerpted in Nachwort",
+      "evidence": "primary",
+      "scope": "Eighteen printed chapters. Brod reports adding some divisions and omitting final manuscript pages and parts of the Hans and Gisa–Schwarzer material.",
+      "end": "printed-stop"
+    }
+  ],
+  "selfCheck": "import re,copy,json\nfrom pathlib import Path\nd=json.loads(Path('research/expansion-v3/kafka.json').read_text())\ndef check(d):\n    idx={}\n    for k in ('citations','reading','events','places','cast','relations','plates'):\n        idx[k]={x['id']:x for x in d[k]}\n        assert len(idx[k])==len(d[k])\n        if k!='citations': assert all(x['locator'] and x['sources'] and set(x['sources'])<=idx['citations'].keys() for x in d[k])\n    e,c,p,r=idx['events'],idx['cast'],idx['places'],idx['reading']\n    for b,n,last,actor,stop in [('T',10,401,'t-k','execution'),('C',18,491,'c-k','printed-stop')]:\n        rr=[x for x in r.values() if x['book']==b]\n        assert [x['chapter'] for x in rr]==list(range(1,n+1))\n        assert [y for x in rr for y in range(x['first'],x['last']+1)]==list(range(1,last+1))\n        ee=[x for x in e.values() if x['book']==b]\n        assert {x['reading'] for x in ee}=={x['id'] for x in rr}\n        assert [x['order'] for x in ee]==list(range(1,len(ee)+1)) and ee[-1]['id']==stop\n        assert [w['actor'] for w in d['witnesses'] if w['id']==b]==[actor] and c[actor]['book']==b\n    for row in d['events']+d['cast']+d['places']+d['relations']:\n        chapter=r['r'+row['sources'][0]]\n        assert chapter['book']==row['book']\n        for n in re.findall('[0-9]+',row['locator'].split('S. ')[1]): assert chapter['first']<=int(n)<=chapter['last']\n        for k in ['actor','carrier','senderAscribed','from','to']:\n            if k in row: assert c[row[k]]['book']==row['book']\n        for k in ['place','target','origin']:\n            if row.get(k): assert p[row[k]]['book']==row['book']\n    for a in p.values():\n        x,y=a['xy']\n        assert 0<=y<=850 and (0<=x<680 if a['book']=='T' else 720<x<=1400)\n    assert len(d['plates'])==3 and all(set(a['inputs'])<=e.keys() for a in d['plates'])\n    assert e['parable']['actor']=='t-country' and e['parable']['mode']=='parable'\n    assert e['options']['chosen']==None and len(set(e['options']['options']))==3 and e['execution']['formalVerdict']==None\n    assert e['denial']['against']=='callback' and e['callback']['against']=='denial'\n    assert not e['bend']['arrived'] and e['praise']['workVerified'] is False and e['aperture']['audience'] is False\n    assert e['printed-stop']['castleEntry']==None and e['printed-stop']['employmentResolved']==None\ncheck(d)\nfor k,f,v in [('arrest','place','c-inn'),('parable','actor','t-k'),('options','chosen','apparent'),('praise','workVerified',True),('bend','arrived',True),('printed-stop','employmentResolved',True),('execution','formalVerdict','conviction')]:\n    bad=copy.deepcopy(d)\n    next(x for x in bad['events'] if x['id']==k)[f]=v\n    try:check(bad)\n    except AssertionError:continue\n    raise AssertionError(k)\n",
+  "baseline": "5eb36892b32dcb9fcbc528596340e5e5c53eaa37"
+}
