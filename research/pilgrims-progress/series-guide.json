@@ -1,0 +1,593 @@
+{
+  "id": "pilgrims-progress/series-guide",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "asOf": "2026-12-15",
+  "title": "The Pilgrim’s Progress · Two journeys and three witnesses",
+  "summary": "Align repeated locations by the action at each site. Two readings of Mark and three changes of verse numbering show why the scriptural apparatus needs its own layer.",
+  "confidence": "Primary passage readings in named transcriptions. Interpretive alignments are inferred. Dates describe publication. No claim of authorial priority for editorial references.",
+  "targets": [
+    "pilgrims-progress",
+    "pilgrims-progress-timeline",
+    "pilgrims-progress-genealogy",
+    "pilgrims-progress-itinerary",
+    "pilgrims-progress-matrix"
+  ],
+  "books": [
+    {
+      "id": "part-i",
+      "title": "The Pilgrim’s Progress, Part I",
+      "date": "1678",
+      "form": "allegorical dream",
+      "url": "https://old-digitalcollections.nypl.org/items/95567ed4-e53a-9170-e040-e00a18063d8d",
+      "status": "published"
+    },
+    {
+      "id": "part-ii",
+      "title": "The Pilgrim’s Progress, Part II",
+      "date": "1684",
+      "form": "allegorical dream",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "locator": "PG 6048 lines 8911–8930",
+      "status": "published"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pg6048",
+      "title": "George Offor, Works of John Bunyan, volume III",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "sha256": "4dfbe178e1188a4eb435994b4795e73bdbf3c7ec4b262443c1e7615cff29412b",
+      "evidence": "primary"
+    },
+    {
+      "id": "pg131",
+      "title": "Part I, numbered paragraphs",
+      "url": "https://www.gutenberg.org/cache/epub/131/pg131.txt",
+      "sha256": "13188e0d8cdc003befb5f70a41234c7b619c142cbbe4871564fd06406bda94bb",
+      "evidence": "primary"
+    },
+    {
+      "id": "pg39452",
+      "title": "Jesse Lyman Hurlbut, Every Child Can Read",
+      "url": "https://www.gutenberg.org/cache/epub/39452/pg39452.txt",
+      "sha256": "727ef3a46c82f4c2701582032e39344d51a58deb73572a36780416d67fcbd77e",
+      "evidence": "primary"
+    },
+    {
+      "id": "rights",
+      "url": "https://www.gutenberg.org/ebooks/6048",
+      "title": "PG 6048 catalogue and US status",
+      "evidence": "secondary"
+    },
+    {
+      "id": "nypl",
+      "url": "https://old-digitalcollections.nypl.org/items/95567ed4-e53a-9170-e040-e00a18063d8d",
+      "title": "NYPL Rare Book Division, Part I title page dated 1678",
+      "evidence": "secondary"
+    },
+    {
+      "id": "dra",
+      "title": "Local Douay–Rheims comparison text",
+      "url": "https://github.com/spincyc/mythograph/blob/44e8bd58c057771bb9ca1416b1f7bb99342aa932/data/bible/dra.txt",
+      "evidence": "primary"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "light",
+      "label": "Offor’s first directions",
+      "claim": "The wicket carries Matthew 7:13. The following light is paired with Psalm 119:105 and 2 Peter 1:19.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 129–138",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        129,
+        138
+      ],
+      "sha256": "410a25cf4a3b801aaecb668f79ea6e2054f89084e7507a0ccced659b02ec2c6c"
+    },
+    {
+      "id": "range",
+      "label": "Numbered text §17",
+      "claim": "The corresponding gate reference spans Matthew 7:13–14. Keep the wider range attached to this witness.",
+      "evidence": "primary",
+      "source": "pg131",
+      "locator": "PG 131 · lines 414–426",
+      "url": "https://www.gutenberg.org/cache/epub/131/pg131.txt",
+      "lines": [
+        414,
+        426
+      ],
+      "sha256": "310a497687d54f11567aa0689b57b6744dbbe6bcf31ca5417e341f001e9431ae"
+    },
+    {
+      "id": "help",
+      "label": "Help and the mire",
+      "claim": "The rescue bears Psalm 40:2. Help’s explanation of the slough follows the narrator’s question.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 326–339",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        326,
+        339
+      ],
+      "sha256": "3f1f8e3dfe09253bad6cd5e183a27668c4d93c97c50b473009e8478bf870ba78"
+    },
+    {
+      "id": "offor",
+      "label": "At the Cross",
+      "claim": "The first declaration of forgiveness carries Mark 2:15 in this file. The sealed roll carries Ephesians 1:13.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 1165–1172",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        1165,
+        1172
+      ],
+      "sha256": "825646cf88e3fc67022db0c552567ae7e3d77e9fc7a2011b849c44405de44678"
+    },
+    {
+      "id": "variant",
+      "label": "Parallel at the Cross",
+      "claim": "The declaration instead carries Mark 2:5. The reference beside the sealed roll agrees across witnesses.",
+      "evidence": "primary",
+      "source": "pg131",
+      "locator": "PG 131 · lines 1477–1486",
+      "url": "https://www.gutenberg.org/cache/epub/131/pg131.txt",
+      "lines": [
+        1477,
+        1486
+      ],
+      "sha256": "f3e6190fd87630b8ad9533b50d1f6bc101f2e343751896fc496182c1c04beb47"
+    },
+    {
+      "id": "turn",
+      "label": "Return of the gaze",
+      "claim": "The dreamer turns from the successful pair to the later arrival of Ignorance.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 5753–5778",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        5753,
+        5778
+      ],
+      "sha256": "2fcca8f469399fabb725d48658f79a42ba9d793887cd2006927abbd441aaa5a0"
+    },
+    {
+      "id": "number",
+      "label": "Numbered text §403",
+      "claim": "The ferryman and the missing certificate survive in this numbered paragraph. Its number belongs to this transcription.",
+      "evidence": "primary",
+      "source": "pg131",
+      "locator": "PG 131 · lines 6251–6268",
+      "url": "https://www.gutenberg.org/cache/epub/131/pg131.txt",
+      "lines": [
+        6251,
+        6268
+      ],
+      "sha256": "ccc1870522194c1aa924b244b8f96ad0d3ebde33b7fd1de9674a16f0fefae040"
+    },
+    {
+      "id": "imprint",
+      "label": "Second Part title",
+      "claim": "The printed date reproduced here is 1684. A title announcing safe arrival does not specify a date for every individual crossing.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 8911–8930",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        8911,
+        8930
+      ],
+      "sha256": "cfdb615e4ebea141c3548ab3defdcd63fe030d36fb0f5ff9937e2ee2db1b3a2b"
+    },
+    {
+      "id": "blessing",
+      "label": "After the Slough",
+      "claim": "The companions think they hear a blessing identified with Luke 1:45. Preserve the qualification about perception.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 9730–9737",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        9730,
+        9737
+      ],
+      "sha256": "c19abc3927f5e8f85ae8607f888cff9b5b4a9e8c5c06c5f28de48b418e599c63"
+    },
+    {
+      "id": "faint",
+      "label": "The Keeper and Mercy",
+      "claim": "The Keeper invokes a remembered prayer with the reference Jonah 2:7.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 9815–9823",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        9815,
+        9823
+      ],
+      "sha256": "807f447843ce5b0d1574ee25b97f65c76c58c5edcc5ef8bdd7efa57eac4ecc55"
+    },
+    {
+      "id": "ark",
+      "label": "Stand-fast’s speech",
+      "claim": "Joshua 3:17 supplies a comparison during the river passage.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 14481–14493",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        14481,
+        14493
+      ],
+      "sha256": "c6e3186ccdeb254d7625bc1a4df776405486a483263fe3ffe9008ebf0c7c30fd"
+    },
+    {
+      "id": "limit",
+      "label": "Dreamer’s departure",
+      "claim": "The narrator declines to report the sons crossing. Later testimony about their continued life has a different basis.",
+      "evidence": "primary",
+      "source": "pg6048",
+      "locator": "PG 6048 · lines 14524–14532",
+      "url": "https://www.gutenberg.org/cache/epub/6048/pg6048.txt",
+      "lines": [
+        14524,
+        14532
+      ],
+      "sha256": "703a0bac982d5e841dc4c4c345142df70cbcf8c3c66ac37a7f03ec852b2a1114"
+    },
+    {
+      "id": "policy",
+      "label": "Hurlbut’s preface",
+      "claim": "The 1909 children’s adaptation announces simplified wording and omission of doctrinal exchanges.",
+      "evidence": "primary",
+      "source": "pg39452",
+      "locator": "PG 39452 · lines 54–111",
+      "url": "https://www.gutenberg.org/cache/epub/39452/pg39452.txt",
+      "lines": [
+        54,
+        111
+      ],
+      "sha256": "08b300f53e2a3963e03ce9c3806876ca32263498d3b0fe4d1dc449814204f722"
+    },
+    {
+      "id": "adapted",
+      "label": "Adapted ferry",
+      "claim": "The adaptation keeps the ferryman and the question about credentials.",
+      "evidence": "primary",
+      "source": "pg39452",
+      "locator": "PG 39452 · lines 5179–5197",
+      "url": "https://www.gutenberg.org/cache/epub/39452/pg39452.txt",
+      "lines": [
+        5179,
+        5197
+      ],
+      "sha256": "1cd81508fca3eff15260fa5263d2c0a166f07af35064419040d902fa7bff0533"
+    },
+    {
+      "id": "seven",
+      "label": "Adapted rescue",
+      "claim": "The adaptation keeps the seven days and rescued father and daughter. Agreement here cannot establish completeness elsewhere.",
+      "evidence": "primary",
+      "source": "pg39452",
+      "locator": "PG 39452 · lines 9224–9230",
+      "url": "https://www.gutenberg.org/cache/epub/39452/pg39452.txt",
+      "lines": [
+        9224,
+        9230
+      ],
+      "sha256": "efea99ceda12d9174854fba2258b0cede47e6e67b1874693115fa2186901575c"
+    }
+  ],
+  "plates": [
+    {
+      "grammar": "matrix",
+      "title": "Which reference travels with the roll?",
+      "anchors": [
+        "light",
+        "range",
+        "offor",
+        "variant"
+      ],
+      "design": "Rows are witnesses and columns are episodes. Present both Mark readings side by side. Disable automatic correction even when the semantic fit looks decisive.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "itinerary",
+      "title": "Three returns to a gate",
+      "anchors": [
+        "turn",
+        "number",
+        "adapted"
+      ],
+      "design": "Align the three ferry scenes by actor and object. Treat them as variant tellings of one event. Counting all three would inflate the number of crossings.",
+      "evidence": "inferred"
+    },
+    {
+      "grammar": "timeline",
+      "title": "Promise and observation",
+      "anchors": [
+        "imprint",
+        "limit",
+        "policy",
+        "seven"
+      ],
+      "design": "Set publication years on a bibliographic axis. Set seven days on a separate episode axis. Leave household futures open even when a title page promises arrival.",
+      "evidence": "inferred"
+    }
+  ],
+  "scripture": [
+    {
+      "anchor": "light",
+      "printed": "Matt. 7:13",
+      "dra": "MAT 7:13",
+      "line": 28045,
+      "sha256": "efeae274b714ad3a9e564ac85172495c3ad7eb3ea5b1de17879b23f6fa35dc99",
+      "comment": "A narrow gate governs the choice.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "light",
+      "printed": "Psa. 119:105",
+      "dra": "PSA 118:105",
+      "line": 16170,
+      "sha256": "eaea2b99b2081a7a6f41ddb6824ed6d33ea800af869856884d0435ddf921ec0b",
+      "comment": "Lamp and path align across Psalm numbering.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "help",
+      "printed": "Psa. 40:2",
+      "dra": "PSA 39:3",
+      "line": 14651,
+      "sha256": "5e9f4d94db563487dbeffd2230a80d3f245d3fb6fafd3d6430d08ad655e05a88",
+      "comment": "Rescue from mire shifts both Psalm and verse.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "offor",
+      "printed": "Mark 2:15",
+      "dra": "MAR 2:15",
+      "line": 28990,
+      "sha256": "50cc57f2394f6f51d188013d88dc24114dd1ab55bea01628bd5d966a3631ad96",
+      "comment": "A meal with publicans and sinners. Retain this printed number but flag the mismatch.",
+      "evidence": "disputed"
+    },
+    {
+      "anchor": "variant",
+      "printed": "Mark 2:5",
+      "dra": "MAR 2:5",
+      "line": 28980,
+      "sha256": "a980109f35ea8a6fde08f8a6b06a8c37112aac340d92beb87fdbf75a1b6f3cd0",
+      "comment": "Forgiveness addressed to the paralytic fits the declaration. The origin of the other reading remains unresolved.",
+      "evidence": "disputed"
+    },
+    {
+      "anchor": "offor",
+      "printed": "Eph. 1:13",
+      "dra": "EPH 1:13",
+      "line": 33930,
+      "sha256": "93597eb3eb3a3fd4b2384b057c7745a1087c34f83c3dfe80dfcd5bdd82804bab",
+      "comment": "Signing with the Spirit supports the seal imagery.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "blessing",
+      "printed": "Luke 1:45",
+      "dra": "LUK 1:45",
+      "line": 29652,
+      "sha256": "b96146445813562847a463b0fa66833839a5e8aeeb98caac2497ee957899c8a9",
+      "comment": "The blessing concerns belief in fulfillment.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "faint",
+      "printed": "Jonah 2:7",
+      "dra": "JON 2:8",
+      "line": 22899,
+      "sha256": "a5a4b4270dee5a671e7b00820902323d909a46abf43a15fede9b0a86af6c8bf5",
+      "comment": "Prayer in distress reaches the temple. The local 2:7 describes descent instead.",
+      "evidence": "inferred"
+    },
+    {
+      "anchor": "ark",
+      "printed": "Josh. 3:17",
+      "dra": "JOS 3:17",
+      "line": 5906,
+      "sha256": "36b68de7843cd694e73e294183e3af68a02764ab1b3cfa80fcf23ff0e92fa2b0",
+      "comment": "Priests stand with the ark. The allusion does not geographically locate the final river.",
+      "evidence": "inferred"
+    }
+  ],
+  "alignment": [
+    {
+      "place": "Invitation",
+      "christian": [
+        "departure"
+      ],
+      "christiana": [
+        "departure"
+      ],
+      "reading": "One reader runs from his family. A messenger later brings the household a reason to follow.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Passage",
+      "christian": [
+        "slough"
+      ],
+      "christiana": [
+        "slough"
+      ],
+      "reading": "Help lifts a stranded traveller. Mercy helps the party attend to the steps.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Reception",
+      "christian": [
+        "gate"
+      ],
+      "christiana": [
+        "gate",
+        "admission"
+      ],
+      "reading": "A pull through the gate becomes an extended exchange about who can ask for entry.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Teaching",
+      "christian": [
+        "interpreter"
+      ],
+      "christiana": [
+        "interpreter"
+      ],
+      "reading": "Sweeping and sprinkling are explicitly interpreted as Law and Gospel. The downward gaze of the rake user supplies another lesson in attention.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Release",
+      "christian": [
+        "cross"
+      ],
+      "christiana": [
+        "cross"
+      ],
+      "reading": "A fall into a tomb gives way to a question about the means of pardon.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Recovery",
+      "christian": [
+        "arbour"
+      ],
+      "christiana": [
+        "arbour"
+      ],
+      "reading": "The sleeper retraces his own steps. A mother delegates retrieval.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Hospitality",
+      "christian": [
+        "palace"
+      ],
+      "christiana": [
+        "palace"
+      ],
+      "reading": "One lodging becomes the setting for several children’s examinations.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Valley",
+      "christian": [
+        "humiliation"
+      ],
+      "christiana": [
+        "humiliation"
+      ],
+      "reading": "An adversary and a green working landscape can occupy one valley in different tellings.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Memory",
+      "christian": [
+        "shadow"
+      ],
+      "christiana": [
+        "shadow"
+      ],
+      "reading": "A later traveller understands her husband in part through her own fear.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Town",
+      "christian": [
+        "vanity",
+        "trial"
+      ],
+      "christiana": [
+        "vanity",
+        "household"
+      ],
+      "reading": "A place of prosecution can sustain hospitality and two marriages.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Care",
+      "christian": [
+        "waters"
+      ],
+      "christiana": [
+        "waters"
+      ],
+      "reading": "Rest for walkers becomes a proposal for care across generations.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Captivity",
+      "christian": [
+        "castle",
+        "promise"
+      ],
+      "christiana": [
+        "castle",
+        "split"
+      ],
+      "reading": "Escaped prisoners leave a warning. A later party changes the physical site.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Access",
+      "christian": [
+        "mountains",
+        "directions"
+      ],
+      "christiana": [
+        "mountains"
+      ],
+      "reading": "Advice to the pair gives way to an invitation deliberately addressed to the hesitant.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Vigilance",
+      "christian": [
+        "enchanted"
+      ],
+      "christiana": [
+        "enchanted"
+      ],
+      "reading": "Conversation sustains wakefulness. The next guide also consults a map.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Threshold",
+      "christian": [
+        "beulah"
+      ],
+      "christiana": [
+        "beulah"
+      ],
+      "reading": "Visibility of the city does not make the final passage predictable.",
+      "evidence": "inferred"
+    },
+    {
+      "place": "Arrival",
+      "christian": [
+        "river"
+      ],
+      "christiana": [
+        "river",
+        "open"
+      ],
+      "reading": "A supported pair gives way to summonses with different times and companions.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy,hashlib,json,pathlib,os\ndef run_check():\n    root=pathlib.Path('research/pilgrims-progress')\n    d=json.loads((root/'series-guide.json').read_text())\n    def sha(x): return hashlib.sha256(x).hexdigest()\n    def check(p):\n        assert p['id']=='pilgrims-progress/series-guide'\n        s={v['id']:v for v in p['sources']}\n        a={v['id']:v for v in p['anchors']}\n        assert list(a)==['light', 'range', 'help', 'offor', 'variant', 'turn', 'number', 'imprint', 'blessing', 'faint', 'ark', 'limit', 'policy', 'adapted', 'seven'] and len(a)==len(p['anchors'])\n        cache={}\n        for v in a.values():\n            w=s[v['source']]\n            lo,hi=v['lines']\n            assert 0<lo<=hi and v['locator']==f\"PG {w['id'][2:]} · lines {lo}–{hi}\"\n            assert v['evidence']=='primary' and v['url']==w['url'] and len(v['sha256'])==64\n            if os.getenv('PILGRIM_TEXTS'):\n                if w['id'] not in cache:\n                    raw=(pathlib.Path(os.environ['PILGRIM_TEXTS'])/(w['id']+'.txt')).read_bytes()\n                    assert sha(raw)==w['sha256']\n                    cache[w['id']]=raw.decode().splitlines()\n                assert sha(chr(10).join(cache[w['id']][lo-1:hi]).encode())==v['sha256']\n        assert len(p['plates'])==3\n        for t in p['plates']:\n            assert t['evidence']=='inferred' and set(t['anchors'])<=set(a)\n        db=pathlib.Path('data/bible/dra.txt').read_text().splitlines()\n        assert [(t['anchor'],t['printed'],t['dra'],t['evidence']) for t in p['scripture']]==[('light', 'Matt. 7:13', 'MAT 7:13', 'inferred'), ('light', 'Psa. 119:105', 'PSA 118:105', 'inferred'), ('help', 'Psa. 40:2', 'PSA 39:3', 'inferred'), ('offor', 'Mark 2:15', 'MAR 2:15', 'disputed'), ('variant', 'Mark 2:5', 'MAR 2:5', 'disputed'), ('offor', 'Eph. 1:13', 'EPH 1:13', 'inferred'), ('blessing', 'Luke 1:45', 'LUK 1:45', 'inferred'), ('faint', 'Jonah 2:7', 'JON 2:8', 'inferred'), ('ark', 'Josh. 3:17', 'JOS 3:17', 'inferred')]\n        for t in p['scripture']:\n            line=db[t['line']-1]\n            assert line.startswith(t['dra']+' ') and sha(line.encode())==t['sha256']\n        for who in ('christian','christiana'):\n            ids={v['id'] for v in json.loads((root/(who+'.json')).read_text())['anchors']}\n            assert len(p['alignment'])==16\n            for r in p['alignment']:\n                assert r['evidence']=='inferred' and set(r[who])<=ids\n        assert 'split' in p['alignment'][11]['christiana']\n        assert sha(json.dumps(p['anchors'],sort_keys=True).encode())=='e5062c1043d647e19811168d90025c09ab15d3838cb9892b6f0b819a7f67b488'\n    check(d)\n    n=0\n    for change in [lambda x:x['anchors'][0].update(evidence='secondary'),lambda x:x['anchors'][1].update(lines=[1,3]),lambda x:x['plates'][1]['anchors'].append('nowhere'),lambda x:x['plates'][0].update(evidence='primary'),lambda x:x['scripture'][7].update(dra='JON 2:7'),lambda x:x['scripture'][3].update(printed='Mark 2:5'),lambda x:x['alignment'][11].update(christiana=['castle']),lambda x:x['scripture'][1].update(dra='PSA 119:105')]:\n        x=copy.deepcopy(d)\n        change(x)\n        try: check(x)\n        except AssertionError: n+=1\n        else: raise RuntimeError('accepted mutation')\n    print('PASS',n)\nrun_check()"
+}
