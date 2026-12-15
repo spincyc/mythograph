@@ -859,5 +859,212 @@
         "relatedIds": ["glokta", "monza", "shenkt", "rikke", "hildi_cleftlip", "zuri_eaters"]
       }
     ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Network"
+      },
+      {
+        "id": "chain-only",
+        "label": "Debt Chain"
+      },
+      {
+        "id": "first-law-trilogy",
+        "label": "First Law"
+      },
+      {
+        "id": "standalones",
+        "label": "Standalones"
+      },
+      {
+        "id": "age-of-madness",
+        "label": "Age of Madness"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Crown Debt Chain",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Debt Steps",
+      "stops": [
+        {
+          "value": 0,
+          "id": "step-1",
+          "label": "Step 1 · Valint & Balk Credit",
+          "detail": "Sovereign vaults extend credit across Union mills, canals, and guilds"
+        },
+        {
+          "value": 1,
+          "id": "step-2",
+          "label": "Step 2 · Crown Debt & Council",
+          "detail": "Adua shadow regency binds King Orso and Savine under sovereign debt"
+        },
+        {
+          "value": 2,
+          "id": "step-3",
+          "label": "Step 3 · Mauthis Industrial Squeeze",
+          "detail": "V&B senior banker Mauthis tightens guild and factory foreclosures"
+        },
+        {
+          "value": 3,
+          "id": "step-4",
+          "label": "Step 4 · Glokta Inherits the Leash",
+          "detail": "Arch Lector Glokta inherits Jezal's Crown debt while plotting rebellion"
+        },
+        {
+          "value": 4,
+          "id": "step-5",
+          "label": "Step 5 · Great Change Expels Bayaz",
+          "detail": "Glokta and Queen Rikke default Crown debt and drive Valint & Balk out"
+        }
+      ]
+    },
+    "eras": [
+      {
+        "id": "first-law-trilogy",
+        "label": "First Law Trilogy (575–577 AU)",
+        "note": "Jezal's fabrication, Glokta's debt inheritance, Bethod's war, and the Battle of Adua against Khalul.",
+        "nodeIds": [
+          "jezal",
+          "glokta",
+          "bethod_logen",
+          "quai_tolomei",
+          "khalul",
+          "ferro",
+          "sulfur",
+          "mauthis",
+          "mamun_ishri"
+        ],
+        "order": 1
+      },
+      {
+        "id": "standalones",
+        "label": "Standalones (579–590 AU)",
+        "note": "Monza and Shenkt sever Styria from Grand Duke Orso while Bayaz installs Calder in the North.",
+        "nodeIds": [
+          "duke_orso",
+          "monza",
+          "shenkt",
+          "calder_scale",
+          "mauthis",
+          "mamun_ishri",
+          "bethod_logen"
+        ],
+        "order": 2
+      },
+      {
+        "id": "age-of-madness",
+        "label": "Age of Madness (605–606 AU)",
+        "note": "Industrial foreclosure, the Great Change coup, Rikke's Long Eye, and Bayaz grooming Hildi and Cleftlip.",
+        "nodeIds": [
+          "orso_savine",
+          "leo",
+          "glokta",
+          "pike",
+          "vick",
+          "judge_burners",
+          "zuri_eaters",
+          "rikke",
+          "hildi_cleftlip",
+          "calder_scale",
+          "sulfur"
+        ],
+        "order": 3
+      }
+    ],
+    "lenses": [
+      {
+        "id": "q1",
+        "label": "Union Crown & Agents",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q2",
+        "label": "North & Magi Assets",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q3",
+        "label": "Weaver's Counter-Plot",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q4",
+        "label": "Gurkhul & Styria",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "debt",
+        "label": "Debt / Credit",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "proxy",
+        "label": "Secret Proxy",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "violence",
+        "label": "Blackmail / Murder",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "counter",
+        "label": "Counter-Conspiracy",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "rivalry",
+        "label": "Magi Rivalry",
+        "group": "Leverage Vectors"
+      }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "debt-leash-chain",
+        "label": "The Debt Leash (Steps 1–5)",
+        "note": "Traces Valint & Balk's five-step financial stranglehold from Adua vaults and Mauthis's squeeze to Glokta's Great Change default.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "weavers-master-coup",
+        "label": "Arch Lector Glokta · Weaver's Coup",
+        "note": "Expands Glokta's 2-hop counter-conspiracy across Pike, Vick, Zuri's Eaters, and Queen Rikke against Bayaz's debt leash.",
+        "focusId": "glokta",
+        "hops": 2,
+        "filterIds": [
+          "debt",
+          "counter"
+        ]
+      },
+      {
+        "id": "bayaz-khalul-rivalry",
+        "label": "Bayaz vs. Khalul · Magi War",
+        "note": "Isolates the High Art shadow war between Bayaz's Eater envoys and Prophet Khalul's Gurkish order across Ferro and Tolomei.",
+        "lens": "rivalry",
+        "focusId": "facet_v"
+      },
+      {
+        "id": "styrian-breakaway",
+        "label": "Styrian Breakaway (Monza & Shenkt)",
+        "note": "Traces Monza Murcatto and rogue ex-apprentice Shenkt severing Styria from Grand Duke Orso's Valint & Balk loans.",
+        "focusId": "monza",
+        "hops": 2
+      },
+      {
+        "id": "age-of-madness-era",
+        "label": "Age of Madness (605–606 AU)",
+        "note": "Filters the board to the industrial generation: Orso, Savine, Leo, Pike, Judge's Burners, Rikke, and Bayaz's new heirs Hildi and Cleftlip.",
+        "mode": "age-of-madness"
+      }
+    ]
   }
 }

@@ -391,6 +391,62 @@
         "kind": "portal",
         "ratioLabel": "Halo escapes"
       }
+    ],
+    "syncAnchors": [
+      {
+        "tA": 0,
+        "segA": "common-era",
+        "tB": 0,
+        "segB": "common-era",
+        "labelA": "1967 CE",
+        "labelB": "Common Era",
+        "ratioLabel": "1:1 Sol"
+      },
+      {
+        "tA": 100,
+        "segA": "crisis-era",
+        "tB": 100,
+        "segB": "crisis-era",
+        "labelA": "Crisis Yr 1",
+        "labelB": "Hibernation leaps",
+        "ratioLabel": "Crisis Era"
+      },
+      {
+        "tA": 200,
+        "segA": "deterrence-era",
+        "tB": 200,
+        "segB": "deterrence-era",
+        "labelA": "2208 CE",
+        "labelB": "Deterrence Yr 1",
+        "ratioLabel": "1:1 MAD"
+      },
+      {
+        "tA": 402,
+        "segA": "broadcast-era",
+        "tB": 402,
+        "segB": "galaxy-era",
+        "labelA": "Broadcast 2273",
+        "labelB": "Galaxy Yr 1 (2273)",
+        "ratioLabel": "2273–2332 overlap"
+      },
+      {
+        "tA": 500,
+        "segA": "bunker-era",
+        "tB": 500,
+        "segB": "galaxy-overlap",
+        "labelA": "Bunker 2333",
+        "labelB": "Galaxy Era",
+        "ratioLabel": "2333–2400 CE"
+      },
+      {
+        "tA": 600,
+        "segA": "bunker-era",
+        "tB": 600,
+        "segB": "galaxy-overlap",
+        "labelA": "2400 CE · Sol 2D",
+        "labelB": "Halo departs at c",
+        "ratioLabel": "Axis A ends (2D)"
+      }
     ]
   },
   "tracks": [
@@ -446,7 +502,10 @@
       "books": [
         "The Three-Body Problem"
       ],
-      "note": "Ye’s solar transmission and the eventual reply are separated by years."
+      "note": "Ye’s solar transmission and the eventual reply are separated by years.",
+      "actors": [
+        "ye-wenjie"
+      ]
     },
     {
       "id": "sp-2",
@@ -470,7 +529,10 @@
       "books": [
         "Death's End"
       ],
-      "note": "Nearly two centuries pass before Luo Ji wakes."
+      "note": "Nearly two centuries pass before Luo Ji wakes.",
+      "actors": [
+        "luo-ji"
+      ]
     },
     {
       "id": "sp-4",
@@ -482,7 +544,10 @@
       "books": [
         "The Dark Forest"
       ],
-      "note": "Zhang carries a hidden plan into the future."
+      "note": "Zhang carries a hidden plan into the future.",
+      "actors": [
+        "zhang-beihai"
+      ]
     },
     {
       "id": "sp-5",
@@ -494,7 +559,11 @@
       "books": [
         "Death's End"
       ],
-      "note": "The deterrent survives until the change of Swordholder."
+      "note": "The deterrent survives until the change of Swordholder.",
+      "actors": [
+        "luo-ji",
+        "cheng-xin"
+      ]
     },
     {
       "id": "sp-6",
@@ -506,7 +575,10 @@
       "books": [
         "Death's End"
       ],
-      "note": "The pursuit ends when the droplets attack both ships."
+      "note": "The pursuit ends when the droplets attack both ships.",
+      "actors": [
+        "guan-yifan"
+      ]
     },
     {
       "id": "sp-7",
@@ -518,7 +590,10 @@
       "books": [
         "Death's End"
       ],
-      "note": "The crew experiences days while centuries pass outside."
+      "note": "The crew experiences days while centuries pass outside.",
+      "actors": [
+        "cheng-xin"
+      ]
     }
   ],
   "events": [
@@ -540,7 +615,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 1,
+      "axisLabel": "1967",
+      "narrativeRole": "prologue",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "1967 CE · Tsinghua purge",
+      "worldLabel": "Common Era · 1967 CE"
     },
     {
       "id": "red-coast-base",
@@ -559,7 +642,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 2,
+      "axisLabel": "1969–71",
+      "narrativeRole": "main",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "1969–71 CE · Red Coast",
+      "worldLabel": "Common Era · Greater Khingan"
     },
     {
       "id": "red-coast-transmission",
@@ -580,7 +671,15 @@
         1,
         5,
         10
-      ]
+      ],
+      "readingOrder": 3,
+      "axisLabel": "1971",
+      "narrativeRole": "main",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "1971 CE · Solar broadcast",
+      "worldLabel": "4-ly signal outbound to Trisolaris"
     },
     {
       "id": "listener-1379-reply",
@@ -601,7 +700,15 @@
         1,
         5,
         10
-      ]
+      ],
+      "readingOrder": 4,
+      "axisLabel": "1979",
+      "narrativeRole": "main",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "1979 CE · 8-yr reply",
+      "worldLabel": "4-ly round trip · Ye answers"
     },
     {
       "id": "trisolaran-fleet-sophon",
@@ -624,7 +731,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Post-1979",
+      "narrativeRole": "flashback",
+      "actors": [
+        "sophon"
+      ],
+      "properLabel": "Post-1979 CE · Sophons at c",
+      "worldLabel": "Trisolaran fleet (~400 yr transit)"
     },
     {
       "id": "evans-eto",
@@ -643,7 +758,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 6,
+      "axisLabel": "ETO Founded",
+      "narrativeRole": "flashback",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "Common Era · Judgment Day",
+      "worldLabel": "ETO · Red Coast II"
     },
     {
       "id": "wang-countdown",
@@ -662,7 +785,12 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 7,
+      "axisLabel": "2007 · Countdown",
+      "narrativeRole": "main",
+      "properLabel": "2007 CE · Retinal countdown",
+      "worldLabel": "Sophons arrive at Sol"
     },
     {
       "id": "three-body-game",
@@ -681,7 +809,12 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "Three Body VR",
+      "narrativeRole": "main",
+      "properLabel": "Late Common Era · VR",
+      "worldLabel": "Three-Body problem revealed"
     },
     {
       "id": "eto-raid",
@@ -700,7 +833,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 9,
+      "axisLabel": "ETO Raid",
+      "narrativeRole": "main",
+      "actors": [
+        "ye-wenjie"
+      ],
+      "properLabel": "Late Common Era · Raid",
+      "worldLabel": "Ye Wenjie arrested"
     },
     {
       "id": "yang-dong-guzheng",
@@ -720,7 +861,15 @@
       "refs": [
         1,
         10
-      ]
+      ],
+      "readingOrder": 10,
+      "axisLabel": "Guzheng",
+      "narrativeRole": "main",
+      "actors": [
+        "sophon"
+      ],
+      "properLabel": "End Common Era · Guzheng",
+      "worldLabel": "Judgment Day intercepted"
     },
     {
       "id": "cosmic-axioms",
@@ -739,7 +888,16 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "DF Prologue",
+      "narrativeRole": "prologue",
+      "actors": [
+        "ye-wenjie",
+        "luo-ji"
+      ],
+      "properLabel": "Pre-Crisis · Two axioms",
+      "worldLabel": "Cosmic sociology seeded"
     },
     {
       "id": "wallfacer-project",
@@ -759,7 +917,16 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "Crisis Yr 3",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji",
+        "zhang-beihai"
+      ],
+      "properLabel": "Crisis Yr 3 · Wallfacers",
+      "worldLabel": "UN Planetary Defense Council"
     },
     {
       "id": "tianming-star",
@@ -778,7 +945,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Crisis Yr 4",
+      "narrativeRole": "flashback",
+      "actors": [
+        "yun-tianming"
+      ],
+      "properLabel": "Crisis Yr 4 · DX3906 deed",
+      "worldLabel": "286.5 ly away (recalled Bk 3)"
     },
     {
       "id": "staircase-program",
@@ -798,7 +973,17 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 24,
+      "axisLabel": "Crisis Yr 5–7",
+      "narrativeRole": "flashback",
+      "actors": [
+        "cheng-xin",
+        "thomas-wade",
+        "yun-tianming"
+      ],
+      "properLabel": "Crisis Yr 5–7 · Staircase",
+      "worldLabel": "0.01c probe intercept trajectory"
     },
     {
       "id": "wallbreakers",
@@ -817,7 +1002,12 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 13,
+      "axisLabel": "Early Crisis",
+      "narrativeRole": "main",
+      "properLabel": "Early Crisis · Wallbreakers",
+      "worldLabel": "Three plans exposed"
     },
     {
       "id": "luo-ji-casts-spell",
@@ -837,7 +1027,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Spell Cast",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji"
+      ],
+      "properLabel": "Crisis Era · 187J3X1 spell",
+      "worldLabel": "50-ly broadcast to cosmos"
     },
     {
       "id": "great-ravine-nadir",
@@ -856,7 +1054,12 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 15,
+      "axisLabel": "Great Ravine",
+      "narrativeRole": "main",
+      "properLabel": "Mid-Crisis · Great Ravine",
+      "worldLabel": "Luo & Zhang in cryo-sleep"
     },
     {
       "id": "second-enlightenment",
@@ -875,7 +1078,12 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "Subterranean Era",
+      "narrativeRole": "main",
+      "properLabel": "Late Crisis · Fleet rebuilt",
+      "worldLabel": "Hibernators unaged"
     },
     {
       "id": "luo-wakes",
@@ -894,7 +1102,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Crisis Yr 205",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji"
+      ],
+      "properLabel": "Crisis Yr 205 · Luo wakes",
+      "worldLabel": "Cryo-sleep (zero aging)"
     },
     {
       "id": "zhang-flight",
@@ -913,7 +1129,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "Crisis Yr 205",
+      "narrativeRole": "main",
+      "actors": [
+        "zhang-beihai"
+      ],
+      "properLabel": "Crisis Yr 205 · Sol orbit",
+      "worldLabel": "Natural Selection escapes Sol"
     },
     {
       "id": "doomsday-battle-droplet",
@@ -933,7 +1157,12 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 19,
+      "axisLabel": "Doomsday",
+      "narrativeRole": "main",
+      "properLabel": "Crisis Yr 205 · Droplet strike",
+      "worldLabel": "Solar Fleet destroyed"
     },
     {
       "id": "zhang-beihai-darkness",
@@ -953,7 +1182,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "Darkness Battle",
+      "narrativeRole": "main",
+      "actors": [
+        "zhang-beihai"
+      ],
+      "properLabel": "Post-Doomsday · Sol cut off",
+      "worldLabel": "Starship Earth born in deep space"
     },
     {
       "id": "spell-result",
@@ -972,7 +1209,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 21,
+      "axisLabel": "187J3X1 Gone",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji"
+      ],
+      "properLabel": "Late Crisis · 187J3X1 dark",
+      "worldLabel": "50-ly light delay confirms kill"
     },
     {
       "id": "dark-forest-deterrence",
@@ -992,7 +1237,15 @@
       "refs": [
         2,
         9
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "2208 · MAD",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji"
+      ],
+      "properLabel": "2208 CE · Deterrence Yr 1",
+      "worldLabel": "MAD standoff begins"
     },
     {
       "id": "bronze-age",
@@ -1011,7 +1264,12 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Det. Yr 12",
+      "narrativeRole": "main",
+      "properLabel": "Det. Yr 12 · Sol court",
+      "worldLabel": "Bronze Age lured home"
     },
     {
       "id": "gravity-pursuit-launched",
@@ -1030,7 +1288,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "Det. Yr 13",
+      "narrativeRole": "main",
+      "actors": [
+        "guan-yifan"
+      ],
+      "properLabel": "Det. Yr 13 · Pursuit",
+      "worldLabel": "Gravity chases Blue Space"
     },
     {
       "id": "dx3906-discovered-wade",
@@ -1049,7 +1315,16 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 27,
+      "axisLabel": "Det. Yr 61",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "thomas-wade"
+      ],
+      "properLabel": "Det. Yr 61 · Cheng wakes",
+      "worldLabel": "DX3906 planets discovered"
     },
     {
       "id": "swordholder-transfer-fails",
@@ -1069,7 +1344,17 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Det. Yr 62",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji",
+        "cheng-xin",
+        "sophon"
+      ],
+      "properLabel": "Det. Yr 62 (2270 CE) · 15-min fall",
+      "worldLabel": "Nov 28 · Droplets strike transmitters"
     },
     {
       "id": "4d-ring-gravity-broadcast",
@@ -1089,7 +1374,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "Final 10 Min",
+      "narrativeRole": "flashback",
+      "actors": [
+        "guan-yifan"
+      ],
+      "properLabel": "Det. Yr 62 · Sol unaware",
+      "worldLabel": "2272 CE · Gravity broadcasts in 4D"
     },
     {
       "id": "ring-tomb",
@@ -1108,7 +1401,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 31,
+      "axisLabel": "Post-Det. d1–5",
+      "narrativeRole": "main",
+      "actors": [
+        "guan-yifan"
+      ],
+      "properLabel": "Post-Det. d1–5 · Sol",
+      "worldLabel": "4D pocket collapsing to 3D"
     },
     {
       "id": "australia-resettlement",
@@ -1127,7 +1428,16 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Post-Det. Yr 1–2",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "sophon"
+      ],
+      "properLabel": "2270–2272 CE · Australia",
+      "worldLabel": "Reservation imposed"
     },
     {
       "id": "australia-reprieve",
@@ -1146,7 +1456,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "Post-Det. Yr 2",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin"
+      ],
+      "properLabel": "2272 CE · Reprieve",
+      "worldLabel": "Gravity signal reaches Sol"
     },
     {
       "id": "galactic-humans-founded",
@@ -1164,7 +1482,15 @@
       "refs": [
         6
       ],
-      "locator": "Death's End · Table of Eras"
+      "locator": "Death's End · Table of Eras",
+      "readingOrder": 33,
+      "axisLabel": "2273 · Galaxy 1",
+      "narrativeRole": "main",
+      "actors": [
+        "guan-yifan"
+      ],
+      "properLabel": "Broadcast Yr 1 (2273 CE)",
+      "worldLabel": "Galaxy Yr 1 · Blue Space & Gravity"
     },
     {
       "id": "trisolaris-photoid-strike",
@@ -1184,7 +1510,12 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 34,
+      "axisLabel": "Bcast Yr 7",
+      "narrativeRole": "main",
+      "properLabel": "Broadcast Yr 7 · 4-ly sight",
+      "worldLabel": "Galaxy overlap · Trisolaris struck"
     },
     {
       "id": "tianming-fairy-tales",
@@ -1204,7 +1535,17 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Bcast Yr 7",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "yun-tianming",
+        "sophon"
+      ],
+      "properLabel": "Broadcast Yr 7 · Fairy tales",
+      "worldLabel": "Galaxy overlap · 2273–2332 CE"
     },
     {
       "id": "bunker-project-halo",
@@ -1223,7 +1564,15 @@
       "refs": [
         3,
         8
-      ]
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Late Broadcast",
+      "narrativeRole": "main",
+      "actors": [
+        "thomas-wade"
+      ],
+      "properLabel": "Late Broadcast · Bunkers",
+      "worldLabel": "Curvature drive vs. bunkers"
     },
     {
       "id": "halo-city-standoff",
@@ -1243,7 +1592,16 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 37,
+      "axisLabel": "Bunker Yr 11",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "thomas-wade"
+      ],
+      "properLabel": "Bunker Yr 11 (2343 CE)",
+      "worldLabel": "Wade yields Halo curvature ship"
     },
     {
       "id": "foil-detected",
@@ -1264,7 +1622,12 @@
         6,
         8
       ],
-      "locator": "Death's End · Part V, Outside the Solar System"
+      "locator": "Death's End · Part V, Outside the Solar System",
+      "readingOrder": 39,
+      "axisLabel": "Bunker Yr 66",
+      "narrativeRole": "flashback",
+      "properLabel": "Bunker Yr 66 (2398 CE) · Foil",
+      "worldLabel": "Galaxy overlap · shown 3rd in Part V"
     },
     {
       "id": "singer-dual-vector-foil",
@@ -1285,7 +1648,12 @@
         6,
         8
       ],
-      "locator": "Death's End · Part V, Orion Arm of the Milky Way"
+      "locator": "Death's End · Part V, Orion Arm of the Milky Way",
+      "readingOrder": 38,
+      "axisLabel": "Bunker Yr 67",
+      "narrativeRole": "main",
+      "properLabel": "Bunker Yr 67 (2399 CE)",
+      "worldLabel": "Singer throws 2D foil (1st in Part V)"
     },
     {
       "id": "halo-lightspeed-escape",
@@ -1306,7 +1674,16 @@
         6,
         8
       ],
-      "locator": "Death's End · Part V, Pluto and The Two-Dimensional Solar System"
+      "locator": "Death's End · Part V, Pluto and The Two-Dimensional Solar System",
+      "readingOrder": 40,
+      "axisLabel": "2400 · Sol 2D",
+      "narrativeRole": "main",
+      "actors": [
+        "luo-ji",
+        "cheng-xin"
+      ],
+      "properLabel": "2400 CE · Sol flattened (2D)",
+      "worldLabel": "Halo departs at c (0h ship clock)"
     },
     {
       "id": "dx3906-planet-blue",
@@ -1326,7 +1703,16 @@
         7,
         8
       ],
-      "locator": "Death's End · Part VI, Our Star"
+      "locator": "Death's End · Part VI, Our Star",
+      "readingOrder": 41,
+      "axisLabel": "Galaxy 409",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "guan-yifan"
+      ],
+      "properLabel": "52h crossing + 8d approach (60 AU)",
+      "worldLabel": "Galaxy Yr 409 · 286.5 ly (~286 yr)"
     },
     {
       "id": "planet-gray",
@@ -1345,7 +1731,17 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 42,
+      "axisLabel": "DX3906 · Gray",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "yun-tianming",
+        "guan-yifan"
+      ],
+      "properLabel": "12d boot est. / 15d cryo cap",
+      "worldLabel": "Planet Gray · reduced-c trap"
     },
     {
       "id": "death-line-rupture",
@@ -1365,7 +1761,16 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 43,
+      "axisLabel": "+18.9M yr",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "guan-yifan"
+      ],
+      "properLabel": "16 shuttle days aboard",
+      "worldLabel": "+18,903,729 Earth yr (±0.4%)"
     },
     {
       "id": "stone-message-door-647",
@@ -1385,7 +1790,18 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 44,
+      "axisLabel": "18,906,416 CE",
+      "narrativeRole": "main",
+      "actors": [
+        "cheng-xin",
+        "yun-tianming",
+        "guan-yifan",
+        "sophon"
+      ],
+      "properLabel": "6,177,906 stellar periods",
+      "worldLabel": "18,906,416 CE · Door to #647"
     },
     {
       "id": "returners-broadcast-exit",
@@ -1405,7 +1821,17 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 45,
+      "axisLabel": "Universe #647",
+      "narrativeRole": "epilogue",
+      "actors": [
+        "cheng-xin",
+        "guan-yifan",
+        "sophon"
+      ],
+      "properLabel": "Universe #647 · outside time",
+      "worldLabel": "End of 3D cosmos (~17 Gyr)"
     }
   ],
   "links": [
@@ -1837,5 +2263,124 @@
       10
     ],
     "travel": "Compare Earth’s last decades above with the Galaxy Era below. A short voyage aboard Halo crosses centuries outside. The subsequent death-line accident costs Cheng Xin and Guan Yifan millions more years."
+  },
+  "dynamic": {
+    "defaultProjection": "dual",
+    "projections": [
+      "dual",
+      "clock-a",
+      "clock-b",
+      "reading"
+    ],
+    "timeUnit": "Table of Eras (Sol CE) ↔ Ship & Galactic Clock",
+    "playheadLabel": "Dual Clock",
+    "bookOrder": [
+      "The Three-Body Problem",
+      "The Dark Forest",
+      "Death's End"
+    ],
+    "actors": [
+      {
+        "id": "ye-wenjie",
+        "label": "Ye Wenjie",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "luo-ji",
+        "label": "Luo Ji",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "zhang-beihai",
+        "label": "Zhang Beihai",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "cheng-xin",
+        "label": "Cheng Xin",
+        "color": "#1652b8",
+        "kind": "character"
+      },
+      {
+        "id": "thomas-wade",
+        "label": "Thomas Wade",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "yun-tianming",
+        "label": "Yun Tianming",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "guan-yifan",
+        "label": "Guan Yifan",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "sophon",
+        "label": "Sophon",
+        "color": "#6a3c85",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "tb-crisis-deterrence",
+        "label": "Crisis & Deterrence Era (1967–2270 CE)",
+        "note": "Expands Common, Crisis, and Deterrence Eras across Earth and Starship Earth from Red Coast through the Doomsday Droplet and 2270 CE Swordholder collapse.",
+        "projection": "dual",
+        "domain": [
+          0,
+          305
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "tb-bunker-2d-foil",
+        "label": "Bunker Era & 2D Foil (2400 CE Termination)",
+        "note": "Focuses on Broadcast and Bunker Eras up to 2400 CE, where Solar Civilization terminates in two dimensions while Galactic Humanity endures.",
+        "projection": "dual",
+        "domain": [
+          400,
+          620
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "tb-halo-planet-gray",
+        "label": "Halo 52h → 286.5 yr & Planet Gray 16d → 18.9M yr",
+        "note": "Isolates Halo's 52-hour lightspeed crossing (plus 8-day approach) and Planet Gray's 16-day black-domain orbit spanning 18,903,729 Earth years.",
+        "projection": "clock-b",
+        "domain": [
+          590,
+          900
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "tb-cheng-xin-clock",
+        "label": "Cheng Xin's Relativistic Lifeline",
+        "note": "Traces Cheng Xin across hibernation, Deterrence collapse, Halo's escape past Sol's 2400 CE termination, DX3906, and Universe 647.",
+        "projection": "dual",
+        "actor": "cheng-xin",
+        "fitAxes": true
+      },
+      {
+        "id": "tb-deaths-end-rewinds",
+        "label": "Death's End Flashback Rewinds",
+        "note": "Restores Death's End reading order: Staircase rewinds to Crisis Year 4, Gravity replays Deterrence's final ten minutes, and Part V shows Singer (Yr 67) before Foil detection (Yr 66).",
+        "projection": "reading",
+        "books": [
+          "Death's End"
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

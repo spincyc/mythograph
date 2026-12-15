@@ -99,7 +99,13 @@
         "label": "Late Apr – May 8",
         "major": true
       }
-    ]
+    ],
+    "dial": {
+      "startAngle": 15,
+      "sweep": 330,
+      "innerLabel": "Spring 1970",
+      "secondaryCalendarLabel": "Mar 24 – May 8 · NBA Finals"
+    }
   },
   "axis": {
     "ticks": [
@@ -175,7 +181,10 @@
         "Inherent Vice"
       ],
       "note": "The investigation stretches from before Easter to the basketball final.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "doc"
+      ]
     },
     {
       "id": "sp-2",
@@ -188,7 +197,10 @@
         "Inherent Vice"
       ],
       "note": "Shasta’s absence ends when Doc hears she is back. Her account follows in chapter 17.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "wolfmann-shasta"
+      ]
     },
     {
       "id": "sp-3",
@@ -201,7 +213,10 @@
         "Inherent Vice"
       ],
       "note": "Doc follows clues to a treatment center before finding Wolfmann in Las Vegas. His exact movements remain unclear.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "wolfmann-shasta"
+      ]
     },
     {
       "id": "sp-4",
@@ -214,7 +229,10 @@
         "Inherent Vice"
       ],
       "note": "Coy works undercover until Doc’s deal with Fenway frees him to return to his family.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "harlingen"
+      ]
     },
     {
       "id": "sp-5",
@@ -227,7 +245,11 @@
         "Inherent Vice"
       ],
       "note": "The April 24 to May 8 finals help reconstruct the later chapters.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "lapd-fbi",
+        "doc"
+      ]
     }
   ],
   "events": [
@@ -250,7 +272,16 @@
         10
       ],
       "certainty": "inferred",
-      "locator": "Ch. 18 · Vincent Indelicato Murdered"
+      "locator": "Ch. 18 · Vincent Indelicato Murdered",
+      "readingOrder": 29,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "Pre-1970",
+      "clockValue": -30,
+      "altCalendarDate": "Pre-case · Disclosed Ch. 18",
+      "actors": [
+        "lapd-fbi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "iv-coy-overdose",
@@ -271,7 +302,16 @@
         7,
         11
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 5,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Pre-Case?",
+      "clockValue": -20,
+      "altCalendarDate": "Pre-case · Disputed OD (Ch. 2)",
+      "actors": [
+        "harlingen"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "iv-wolfmann-acid",
@@ -291,7 +331,16 @@
         9,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 22,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Pre-Vegas",
+      "clockValue": -12,
+      "altCalendarDate": "Pre-case · Disclosed Ch. 14",
+      "actors": [
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "iv-fang-sails",
@@ -312,7 +361,16 @@
         20,
         17
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 11,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Earlier",
+      "clockValue": -5,
+      "altCalendarDate": "Schooner lore · Disclosed Ch. 7",
+      "actors": [
+        "golden-fang"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "iv-shasta-visits",
@@ -332,7 +390,17 @@
         21,
         7
       ],
-      "locator": "Ch. 1 · Shasta Visits Doc"
+      "locator": "Ch. 1 · Shasta Visits Doc",
+      "readingOrder": 1,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 24",
+      "clockValue": 1,
+      "altCalendarDate": "Tue Mar 24, 1970 · Holy Week",
+      "actors": [
+        "doc",
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-chick-planet",
@@ -352,7 +420,16 @@
         21,
         7
       ],
-      "locator": "Ch. 1 · The Chick Planet Raid"
+      "locator": "Ch. 1 · The Chick Planet Raid",
+      "readingOrder": 2,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 25",
+      "clockValue": 2,
+      "altCalendarDate": "Wed Mar 25, 1970",
+      "actors": [
+        "doc"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-parker-center",
@@ -372,7 +449,17 @@
         18,
         7
       ],
-      "locator": "Ch. 2 · Bigfoot Questions Doc"
+      "locator": "Ch. 2 · Bigfoot Questions Doc",
+      "readingOrder": 3,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 26",
+      "clockValue": 3,
+      "altCalendarDate": "Thu Mar 26, 1970",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-easter-hope",
@@ -391,7 +478,17 @@
         18,
         7
       ],
-      "locator": "Ch. 2 · Hope Hires Doc"
+      "locator": "Ch. 2 · Hope Hires Doc",
+      "readingOrder": 4,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 26",
+      "clockValue": 3.5,
+      "altCalendarDate": "Holy Week · Pre-Easter",
+      "actors": [
+        "doc",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-dub",
@@ -411,7 +508,17 @@
         22,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 27",
+      "clockValue": 4,
+      "altCalendarDate": "Good Friday · Mar 27, 1970",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-ucla-arpanet",
@@ -431,7 +538,16 @@
         23,
         7
       ],
-      "locator": "Ch. 4 · Fritz Shows ARPAnet"
+      "locator": "Ch. 4 · Fritz Shows ARPAnet",
+      "readingOrder": 7,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 27",
+      "clockValue": 4.5,
+      "altCalendarDate": "Fri Mar 27, 1970 · ARPAnet",
+      "actors": [
+        "doc"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-sloane",
@@ -451,7 +567,18 @@
         24,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 8,
+      "readingSegment": "Ch. 1–5 · Holy Week Case",
+      "axisLabel": "Mar 28",
+      "clockValue": 5,
+      "altCalendarDate": "Sat Mar 28, 1970",
+      "actors": [
+        "doc",
+        "wolfmann-shasta",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-fbi",
@@ -471,7 +598,17 @@
         25,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Mar 28",
+      "clockValue": 5.5,
+      "altCalendarDate": "Sat Mar 28, 1970",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-jade",
@@ -491,7 +628,17 @@
         25,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 10,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Mar 28",
+      "clockValue": 5.8,
+      "altCalendarDate": "Easter Eve · Mar 28, 1970",
+      "actors": [
+        "doc",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-lemuria",
@@ -512,7 +659,18 @@
         7,
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 12,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Mar 29",
+      "clockValue": 6,
+      "altCalendarDate": "Easter Sun Mar 29, 1970",
+      "actors": [
+        "doc",
+        "golden-fang",
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "vision"
     },
     {
       "id": "iv-vigilant",
@@ -532,7 +690,17 @@
         26,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 13,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Mar 30–31",
+      "clockValue": 7.5,
+      "altCalendarDate": "Late Mar 1970",
+      "actors": [
+        "doc",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-coy-topanga",
@@ -552,7 +720,18 @@
         27,
         7
       ],
-      "locator": "Ch. 9 · A Photograph of Coy"
+      "locator": "Ch. 9 · A Photograph of Coy",
+      "readingOrder": 14,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Apr 1",
+      "clockValue": 9,
+      "altCalendarDate": "Wed Apr 1, 1970",
+      "actors": [
+        "doc",
+        "harlingen",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-cartel",
@@ -572,7 +751,17 @@
         20,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 15,
+      "readingSegment": "Ch. 6–10 · Coy & Golden Fang",
+      "axisLabel": "Apr 2",
+      "clockValue": 10,
+      "altCalendarDate": "Early Apr 1970",
+      "actors": [
+        "doc",
+        "golden-fang"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-postcard",
@@ -592,7 +781,18 @@
         17,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 16,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Apr 3",
+      "clockValue": 11,
+      "altCalendarDate": "Early Apr 1970",
+      "actors": [
+        "doc",
+        "wolfmann-shasta",
+        "golden-fang"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-gap",
@@ -612,7 +812,16 @@
         17,
         7
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 17,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Apr Warp?",
+      "clockValue": 22,
+      "altCalendarDate": "Apr 3–24? · 3-wk repair warp",
+      "actors": [
+        "doc"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-ojai-chryskylodon",
@@ -632,7 +841,18 @@
         8,
         7
       ],
-      "locator": "Ch. 12 · Doc at Chryskylodon"
+      "locator": "Ch. 12 · Doc at Chryskylodon",
+      "readingOrder": 18,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Late Apr",
+      "clockValue": 33,
+      "altCalendarDate": "Late Apr · NBA Finals open",
+      "actors": [
+        "doc",
+        "golden-fang",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-blatnoyd-slain",
@@ -652,7 +872,18 @@
         7,
         12
       ],
-      "locator": "Ch. 12 · News of Blatnoyd’s Death"
+      "locator": "Ch. 12 · News of Blatnoyd’s Death",
+      "readingOrder": 19,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Late Apr",
+      "clockValue": 34,
+      "altCalendarDate": "Late Apr 1970",
+      "actors": [
+        "doc",
+        "golden-fang",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-puck",
@@ -672,7 +903,17 @@
         28,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 20,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "Late Apr",
+      "clockValue": 36,
+      "altCalendarDate": "Late Apr 1970",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-las-vegas",
@@ -692,7 +933,18 @@
         9,
         7
       ],
-      "locator": "Ch. 14 · Wolfmann at the Kismet"
+      "locator": "Ch. 14 · Wolfmann at the Kismet",
+      "readingOrder": 21,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "May 1",
+      "clockValue": 39,
+      "altCalendarDate": "Fri May 1, 1970 · Las Vegas",
+      "actors": [
+        "doc",
+        "wolfmann-shasta",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-site",
@@ -712,7 +964,17 @@
         9,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 23,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "May 1",
+      "clockValue": 39.5,
+      "altCalendarDate": "May 1, 1970 · Desert site",
+      "actors": [
+        "doc",
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-news",
@@ -732,7 +994,17 @@
         29,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "readingSegment": "Ch. 11–15 · Shop Gap & Vegas",
+      "axisLabel": "May 2",
+      "clockValue": 40,
+      "altCalendarDate": "Sat May 2, 1970",
+      "actors": [
+        "doc",
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-playoffs",
@@ -753,7 +1025,17 @@
         7,
         3
       ],
-      "locator": "Ch. 16 · Playoffs & Manson Coverage"
+      "locator": "Ch. 16 · Playoffs & Manson Coverage",
+      "readingOrder": 25,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 4",
+      "clockValue": 42,
+      "altCalendarDate": "Mon May 4, 1970 · Game 5 / Kent State",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-file",
@@ -773,7 +1055,17 @@
         10,
         7
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 26,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 4/5?",
+      "clockValue": 42.4,
+      "altCalendarDate": "May 4/5? · Extra day anomaly",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-confession",
@@ -793,7 +1085,17 @@
         11,
         7
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 27,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 4/5?",
+      "clockValue": 42.6,
+      "altCalendarDate": "May 4/5? · Extra day anomaly",
+      "actors": [
+        "doc",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-shasta-returns",
@@ -814,7 +1116,17 @@
         7,
         19
       ],
-      "locator": "Ch. 17 · Shasta Tells Her Story"
+      "locator": "Ch. 17 · Shasta Tells Her Story",
+      "readingOrder": 28,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 4/5?",
+      "clockValue": 42.8,
+      "altCalendarDate": "May 4/5? · Extra day anomaly",
+      "actors": [
+        "doc",
+        "wolfmann-shasta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-prussia-shootout",
@@ -834,7 +1146,17 @@
         12,
         7
       ],
-      "locator": "Ch. 18 · Doc Escapes Prussia"
+      "locator": "Ch. 18 · Doc Escapes Prussia",
+      "readingOrder": 30,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 5",
+      "clockValue": 43,
+      "altCalendarDate": "Tue May 5, 1970",
+      "actors": [
+        "doc",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-fenway",
@@ -854,7 +1176,17 @@
         13,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 6",
+      "clockValue": 44,
+      "altCalendarDate": "Wed May 6, 1970 · Game 6",
+      "actors": [
+        "doc",
+        "golden-fang"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-heroin-trade",
@@ -875,7 +1207,18 @@
         7,
         16
       ],
-      "locator": "Ch. 19 · 20-Kilo Heroin Trade for Coy"
+      "locator": "Ch. 19 · 20-Kilo Heroin Trade for Coy",
+      "readingOrder": 32,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 7",
+      "clockValue": 45,
+      "altCalendarDate": "Thu May 7, 1970",
+      "actors": [
+        "doc",
+        "golden-fang",
+        "lapd-fbi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-fang-boarded",
@@ -894,7 +1237,17 @@
         14,
         7
       ],
-      "locator": "Ch. 20 · Coast Guard Boards the Fang"
+      "locator": "Ch. 20 · Coast Guard Boards the Fang",
+      "readingOrder": 33,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 8",
+      "clockValue": 45.6,
+      "altCalendarDate": "Fri May 8, 1970 · Coast Guard",
+      "actors": [
+        "doc",
+        "golden-fang"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-coy-reunited",
@@ -914,7 +1267,17 @@
         14,
         7
       ],
-      "locator": "Ch. 20 · Coy Back Home"
+      "locator": "Ch. 20 · Coy Back Home",
+      "readingOrder": 34,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 8",
+      "clockValue": 45.8,
+      "altCalendarDate": "Fri May 8, 1970",
+      "actors": [
+        "doc",
+        "harlingen"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-sparky",
@@ -934,7 +1297,16 @@
         15,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 35,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 8",
+      "clockValue": 45.9,
+      "altCalendarDate": "Fri May 8, 1970 · ARPAnet",
+      "actors": [
+        "doc"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "iv-game7-fog",
@@ -955,7 +1327,16 @@
         7,
         2
       ],
-      "locator": "Ch. 21 · Game 7 & the Fog"
+      "locator": "Ch. 21 · Game 7 & the Fog",
+      "readingOrder": 36,
+      "readingSegment": "Ch. 16–21 · Extra Day & Game 7",
+      "axisLabel": "May 8, 1970",
+      "clockValue": 46,
+      "altCalendarDate": "Fri May 8, 1970 · NBA Game 7",
+      "actors": [
+        "doc"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -1074,5 +1455,94 @@
       2
     ],
     "travel": "Compare Doc’s vision in chapter 7 with Shasta’s account in chapter 17. Each describes seeing the other. Their apparent simultaneity is left open."
+  },
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "Spring 1970 Day",
+    "playheadLabel": "Clock",
+    "actors": [
+      {
+        "id": "doc",
+        "label": "Doc Sportello",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "wolfmann-shasta",
+        "label": "Wolfmann & Shasta Fay",
+        "color": "#286d8a",
+        "kind": "group"
+      },
+      {
+        "id": "harlingen",
+        "label": "Coy & Hope Harlingen",
+        "color": "#2b7a57",
+        "kind": "group"
+      },
+      {
+        "id": "golden-fang",
+        "label": "The Golden Fang",
+        "color": "#b57d18",
+        "kind": "faction"
+      },
+      {
+        "id": "lapd-fbi",
+        "label": "Bigfoot, LAPD & FBI",
+        "color": "#6a3c85",
+        "kind": "faction"
+      }
+    ],
+    "presets": [
+      {
+        "id": "spring-1970-investigation",
+        "label": "Spring 1970 Investigation (Mar 24 – May 8)",
+        "note": "Doc's 46-day case from Shasta's Tuesday visit through Holy Week, April, Las Vegas, and Game 7 of the 1970 NBA Finals.",
+        "projection": "clock-strip",
+        "domain": [
+          100,
+          400
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "april-may-calendar-warps",
+        "label": "Pynchon's April–May Calendar Warps",
+        "note": "Unrolled chronology exposing both temporal anomalies: Ch. 11's three-week Dart repair gap and Ch. 16–17's extra day between May 4 and May 5.",
+        "projection": "unrolled",
+        "domain": [
+          200,
+          355
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "twenty-one-chapter-sequence",
+        "label": "21-Chapter Sequence",
+        "note": "Chapters 1–21 in textual order, placing pre-case revelations (Coy's reported overdose, schooner lore, Arrepentimiento, Indelicato) where Doc uncovers them.",
+        "projection": "reading",
+        "fitAxes": false
+      },
+      {
+        "id": "spring-clock-dial",
+        "label": "Spring 1970 Horological Dial",
+        "note": "Concentric polar dial aligning Doc, Wolfmann, Coy, the Golden Fang, and Bigfoot across all four phases.",
+        "projection": "clock-dial",
+        "fitAxes": false
+      },
+      {
+        "id": "vegas-and-finals",
+        "label": "Vegas & NBA Finals (Late Apr – May 8)",
+        "note": "Zooms into the final phase from Wolfmann at the Kismet through the May 4–5 extra day, the heroin trade, and Game 7.",
+        "projection": "clock-strip",
+        "phaseId": "vegas-the-finals",
+        "fitAxes": true
+      }
+    ]
   }
 }

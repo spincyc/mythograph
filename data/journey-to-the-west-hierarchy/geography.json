@@ -492,5 +492,129 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Hierarchy"
+      },
+      {
+        "id": "hierarchy",
+        "label": "Celestial Order"
+      },
+      {
+        "id": "subversion",
+        "label": "Pilgrim Arcs"
+      },
+      {
+        "id": "patronage",
+        "label": "Escaped Mounts"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Pilgrimage Stage",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 4 Stages (Ch. 1–100)",
+      "stops": [
+        {
+          "value": 0,
+          "id": "havoc",
+          "label": "I · Havoc in Heaven (Ch. 1–7)",
+          "detail": "Sun Wukong storms Diyu, the Heavenly Stables, and the Lingxiao Court"
+        },
+        {
+          "value": 1,
+          "id": "recruits",
+          "label": "II · Fallen Exiles & Recruits (Ch. 8–22)",
+          "detail": "Bajie, Wujing, Sanzang, and Bailongma join the quest under institutional locks"
+        },
+        {
+          "value": 2,
+          "id": "patronage-trials",
+          "label": "III · Escaped-Mount Trials (Ch. 23–98)",
+          "detail": "~40% of the 81 tribulations stem from upper-heaven mounts recalled unpunished"
+        },
+        {
+          "value": 3,
+          "id": "apotheosis",
+          "label": "IV · Vulture Peak Apotheosis (Ch. 99–100)",
+          "detail": "Buddhist Western Paradise promotes the five pilgrims to Buddhahood and Arhat ranks"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "upper-heavens",
+        "label": "Upper Heavens (Ranks I–V)",
+        "group": "Three Realms"
+      },
+      {
+        "id": "mortal-earth",
+        "label": "Mortal Earth (Ranks VI–VIII)",
+        "group": "Three Realms"
+      },
+      {
+        "id": "demons-diyu",
+        "label": "Demons & Diyu (Ranks IX–X)",
+        "group": "Three Realms"
+      },
+      {
+        "id": "era:daoist-heaven",
+        "label": "Daoist Celestial Court",
+        "group": "Celestial Orders"
+      },
+      {
+        "id": "era:buddhist-paradise",
+        "label": "Buddhist Western Paradise",
+        "group": "Celestial Orders"
+      },
+      {
+        "id": "era:synthesis",
+        "label": "Escaped-Mount Patronage Loop",
+        "group": "Celestial Orders"
+      }
+    ],
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "wukong-six-tier-arc",
+        "label": "Sun Wukong · Rebellion to Buddhahood",
+        "note": "Traces the Mind-Monkey's arc from Diyu and the Heavenly Stables through Lingxiao defiance and 500-year seal to Victorious Fighting Buddha.",
+        "focusId": "wukong-arc"
+      },
+      {
+        "id": "five-pilgrim-redemptions",
+        "label": "All Five Pilgrim Redemption Arcs",
+        "note": "Flares all five left-flank pilgrim trajectories — Wukong, Bajie, Wujing, Sanzang, and Bailongma — alongside their bottom dossiers.",
+        "mode": "subversion"
+      },
+      {
+        "id": "escaped-mount-patronage",
+        "label": "Escaped-Mount Impunity Loop (~40%)",
+        "note": "Spotlights the right-flank patronage rail linking Tiers I–IV heavenly patrons directly to Tier IX demon kings across the 81 trials.",
+        "mode": "patronage",
+        "step": 2
+      },
+      {
+        "id": "daoist-lingxiao-court",
+        "label": "Daoist Celestial Court (Jade Emperor)",
+        "note": "Focuses the Jade Emperor's bureaucratic ministries in the 33 Heavens alongside Daoist-governed ranks in the split comparison panel.",
+        "lens": "era:daoist-heaven"
+      },
+      {
+        "id": "vulture-peak-apotheosis",
+        "label": "Vulture Peak Apotheosis (Ch. 100)",
+        "note": "Highlights Buddhist Western Paradise, apex Ranks I–II, and the Wuxing five-element inner-alchemy completion matrix.",
+        "step": 3,
+        "lens": "era:buddhist-paradise"
+      }
+    ]
   }
 }

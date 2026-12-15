@@ -716,14 +716,29 @@
       } else if (diagramGeom._chart === "timeline" && diagramGeom.events) {
         const tol = Math.max(9 / scale, 6);
         const tolSq = tol * tol;
+        // Pass 1: nearest event marker center within tolerance (prevents distant label union boxes stealing marker clicks).
+        let bestEv = null;
+        let bestD2 = tolSq;
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
           if (ev._hidden || !ev.at) continue;
           if ((ev.minZoom ?? 1) > zoomRatio) continue;
           const dx = wx - ev.at[0], dy = wy - ev.at[1];
-          if (dx * dx + dy * dy <= tolSq) return { kind: "tevent", event: ev, geom: diagramGeom };
-          const hb = ev._hitBox;
-          if (hb && wx >= hb[0] && wx <= hb[2] && wy >= hb[1] && wy <= hb[3]) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 <= bestD2) {
+            bestD2 = d2;
+            bestEv = ev;
+          }
+        }
+        if (bestEv) return { kind: "tevent", event: bestEv, geom: diagramGeom };
+        // Pass 2: exact label rectangle hit test (with fallback to _hitBox only if _labelBox is absent).
+        const pad = Math.min(3 / scale, 2.5);
+        for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
+          const ev = diagramGeom.events[i];
+          if (ev._hidden || !ev.at) continue;
+          if ((ev.minZoom ?? 1) > zoomRatio) continue;
+          const lb = ev._labelBox || ev._hitBox;
+          if (lb && wx >= lb[0] - pad && wx <= lb[2] + pad && wy >= lb[1] - pad && wy <= lb[3] + pad) {
             return { kind: "tevent", event: ev, geom: diagramGeom };
           }
         }

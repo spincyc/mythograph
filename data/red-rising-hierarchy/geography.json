@@ -485,5 +485,128 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Pyramid"
+      },
+      {
+        "id": "hierarchy",
+        "label": "Official Order"
+      },
+      {
+        "id": "subversion",
+        "label": "Breaches"
+      },
+      {
+        "id": "patronage",
+        "label": "Eidmi Lock"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Institutional Era",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 4 Eras (0–755 PCE)",
+      "stops": [
+        {
+          "value": 0,
+          "id": "compact",
+          "label": "I · Official Compact (0–736 PCE)",
+          "detail": "Core Society apartheid intact under BQC, Institute, and hand sigils"
+        },
+        {
+          "value": 1,
+          "id": "subversion-breaches",
+          "label": "II · Sons of Ares Breaches (737–743 PCE)",
+          "detail": "Carving, Forbidden Union, Shadow Economy, and Obsidian Revolt shatter the pyramid"
+        },
+        {
+          "value": 2,
+          "id": "institutional-schism",
+          "label": "III · Solar Republic & Schism (744–754 PCE)",
+          "detail": "Mustang's Demokracy Senate fractures between Core Remnant, Rim Dominion, and Vox"
+        },
+        {
+          "value": 3,
+          "id": "armed-mandate",
+          "label": "IV · Eidmi Kill-Switch (755 PCE)",
+          "detail": "Lysander seizes Silenius's 14-Color bioweapon cube at Hangar 17B"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "highcolors",
+        "label": "HighColors (Ranks I–II)",
+        "group": "Caste Strata"
+      },
+      {
+        "id": "midcolors",
+        "label": "MidColors (Ranks III–IV)",
+        "group": "Caste Strata"
+      },
+      {
+        "id": "lowcolors",
+        "label": "LowColors (Ranks V–VI)",
+        "group": "Caste Strata"
+      },
+      {
+        "id": "era:core-remnant",
+        "label": "Core Society Remnant",
+        "group": "Power Blocs"
+      },
+      {
+        "id": "era:rim-dominion",
+        "label": "The Rim Dominion",
+        "group": "Power Blocs"
+      },
+      {
+        "id": "era:synthesis",
+        "label": "Solar Republic Demokracy",
+        "group": "Power Blocs"
+      }
+    ],
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "compact-highcolor-apex",
+        "label": "I · Official Compact & HighColors",
+        "note": "Isolates the pre-Rising Society's ruling apex (Gold, Silver, White, Copper) under Core Remnant orthodoxy.",
+        "step": 0
+      },
+      {
+        "id": "four-subversion-breaches",
+        "label": "II · Four Revolutionary Breaches",
+        "note": "Flares all four left-flank subversion vectors — Darrow's Carving, Sevro's Forbidden Union, Quicksilver's Shadow Economy, and Obsidian Revolt.",
+        "mode": "subversion"
+      },
+      {
+        "id": "solar-republic-reform",
+        "label": "III · Solar Republic Demokracy",
+        "note": "Spotlights Mustang's Republic synthesis against Core and Rim schisms, illuminating low-tier emancipation across the 14-Color matrix.",
+        "lens": "era:synthesis"
+      },
+      {
+        "id": "eidmi-extinction-lock",
+        "label": "IV · Eidmi 14-Tier Extinction Lock",
+        "note": "Activates the right-flank Eidmi bioweapon rail and 14-row vulnerability matrix following Lysander's seizure at Hangar 17B.",
+        "mode": "patronage",
+        "step": 3
+      },
+      {
+        "id": "lowcolor-revolt-base",
+        "label": "LowColors · Carving & Obsidian Revolt",
+        "note": "Focuses Ranks V–VI (Brown, Obsidian, Pink, Red) and every mobility breach rising out of the Society's subjugated base.",
+        "lens": "lowcolors"
+      }
+    ]
   }
 }

@@ -357,7 +357,14 @@
         "Lord Foul's Bane",
         "Fatal Revenant"
       ],
-      "note": "From Berek’s work on the Staff to Kevin’s destruction of the Land."
+      "note": "From Berek’s work on the Staff to Kevin’s destruction of the Land.",
+      "actors": [
+        "berek"
+      ],
+      "readingRange": [
+        1,
+        39
+      ]
     },
     {
       "id": "sp-2",
@@ -369,7 +376,14 @@
       "books": [
         "The Wounded Land"
       ],
-      "note": "A decade passes on Earth after Foul’s defeat."
+      "note": "A decade passes on Earth after Foul’s defeat.",
+      "actors": [
+        "covenant"
+      ],
+      "readingRange": [
+        14,
+        16
+      ]
     },
     {
       "id": "sp-3",
@@ -383,7 +397,16 @@
         "The One Tree",
         "White Gold Wielder"
       ],
-      "note": "From Linden’s first sight of the blighted Land to the restoration of the Staff."
+      "note": "From Linden’s first sight of the blighted Land to the restoration of the Staff.",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "readingRange": [
+        17,
+        30
+      ]
     },
     {
       "id": "sp-4",
@@ -395,7 +418,15 @@
       "books": [
         "The Runes of the Earth"
       ],
-      "note": "Linden returns to Haven Farm and adopts Jeremiah."
+      "note": "Linden returns to Haven Farm and adopts Jeremiah.",
+      "actors": [
+        "linden",
+        "jeremiah"
+      ],
+      "readingRange": [
+        30,
+        32
+      ]
     },
     {
       "id": "sp-5",
@@ -409,7 +440,14 @@
         "The Runes of the Earth",
         "Fatal Revenant"
       ],
-      "note": "Covenant becomes the Timewarden and remains in the Arch until Linden restores his body."
+      "note": "Covenant becomes the Timewarden and remains in the Arch until Linden restores his body.",
+      "actors": [
+        "covenant"
+      ],
+      "readingRange": [
+        29,
+        42
+      ]
     }
   ],
   "events": [
@@ -431,7 +469,16 @@
       "refs": [
         5
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 39,
+      "axisLabel": "Age of Berek",
+      "actors": [
+        "linden",
+        "berek"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Witness at camp",
+      "worldLabel": "Age of Berek (~10,000 yrs back)"
     },
     {
       "id": "tc-earthblood",
@@ -449,7 +496,16 @@
       "locator": "Fatal Revenant · The false Covenant",
       "refs": [
         5
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "False Covenant",
+      "actors": [
+        "linden",
+        "berek"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Roger unmasked",
+      "worldLabel": "Age of Berek · EarthBlood"
     },
     {
       "id": "tc-kevin-desecration",
@@ -470,7 +526,16 @@
         14,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 1,
+      "axisLabel": "Old Lords Fall",
+      "actors": [
+        "berek",
+        "foul"
+      ],
+      "narrativeRole": "prologue",
+      "properLabel": "Millennia pre-summons",
+      "worldLabel": "Ritual of Desecration"
     },
     {
       "id": "tc-earth-crash",
@@ -490,7 +555,15 @@
       "refs": [
         1,
         15
-      ]
+      ],
+      "readingOrder": 2,
+      "axisLabel": "1st Summons",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Accident in town (Day 0)",
+      "worldLabel": "1st Visit · Arrival"
     },
     {
       "id": "tc-foul-warning",
@@ -508,7 +581,16 @@
       "locator": "Lord Foul's Bane · Drool and the Despiser",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 3,
+      "axisLabel": "Foul's Warning",
+      "actors": [
+        "covenant",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Unconscious after crash",
+      "worldLabel": "1st Visit · Foul's message"
     },
     {
       "id": "tc-lena",
@@ -527,7 +609,15 @@
       "refs": [
         1,
         15
-      ]
+      ],
+      "readingOrder": 4,
+      "axisLabel": "Kevin's Watch",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Unconscious after crash",
+      "worldLabel": "1st Visit · Mithil Stonedown"
     },
     {
       "id": "tc-revelstone-council",
@@ -545,7 +635,15 @@
       "locator": "Lord Foul's Bane · The Lords hear the warning",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Revelstone",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Unconscious after crash",
+      "worldLabel": "1st Visit · Council of Lords"
     },
     {
       "id": "tc-staff-quest",
@@ -565,7 +663,16 @@
       "refs": [
         14,
         1
-      ]
+      ],
+      "readingOrder": 6,
+      "axisLabel": "Mount Thunder",
+      "actors": [
+        "covenant",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Wakes back in town",
+      "worldLabel": "1st Visit · Fire-Lions"
     },
     {
       "id": "tc-earth-call",
@@ -587,7 +694,16 @@
         2,
         9
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 7,
+      "axisLabel": "2nd Summons*",
+      "actors": [
+        "covenant",
+        "joan"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "4d (jacket) vs weeks (novel)",
+      "worldLabel": "+40 Land yrs elapsed"
     },
     {
       "id": "tc-elena",
@@ -607,7 +723,16 @@
         12,
         2,
         14
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "+40 Land yrs",
+      "actors": [
+        "covenant",
+        "elena"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "~1d:1y rule disputed",
+      "worldLabel": "2nd Visit · +40 Land yrs"
     },
     {
       "id": "tc-troy",
@@ -627,7 +752,16 @@
         16,
         2
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "axisLabel": "Garroting Deep",
+      "actors": [
+        "elena",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Unconscious at Haven",
+      "worldLabel": "2nd Visit · Troy's war"
     },
     {
       "id": "tc-illearth-war",
@@ -647,7 +781,17 @@
       "refs": [
         16,
         2
-      ]
+      ],
+      "readingOrder": 10,
+      "axisLabel": "EarthBlood",
+      "actors": [
+        "covenant",
+        "elena",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Returns to Haven Farm",
+      "worldLabel": "2nd Visit · Elena falls"
     },
     {
       "id": "tc-refused",
@@ -665,7 +809,15 @@
       "locator": "The Power That Preserves · The interrupted summons",
       "refs": [
         17
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "+7 Land yrs",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Snakebite rescue",
+      "worldLabel": "+7 Land yrs · Mhoram"
     },
     {
       "id": "tc-earth-rescue",
@@ -683,7 +835,15 @@
       "locator": "The Power That Preserves · The rescue in the woods",
       "refs": [
         17
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "3rd Summons",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Woods rescue · Summoned",
+      "worldLabel": "3rd Visit · Summoned"
     },
     {
       "id": "tc-staff-broken",
@@ -702,7 +862,17 @@
       "refs": [
         16,
         17
-      ]
+      ],
+      "readingOrder": 13,
+      "axisLabel": "Staff Breaks",
+      "actors": [
+        "covenant",
+        "elena",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Unconscious in woods",
+      "worldLabel": "3rd Visit · Staff shattered"
     },
     {
       "id": "tc-power-preserves",
@@ -722,7 +892,16 @@
       "refs": [
         16,
         17
-      ]
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Ridjeck Thome",
+      "actors": [
+        "covenant",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Returns to Haven Farm",
+      "worldLabel": "3rd Visit · Foul defeated"
     },
     {
       "id": "tc-wildwood",
@@ -741,7 +920,15 @@
       "refs": [
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 52,
+      "axisLabel": "Gallows Howe",
+      "actors": [
+        "linden"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · 3rd time-jump",
+      "worldLabel": "Post-Foul defeat (year open)"
     },
     {
       "id": "tc-dilation-1",
@@ -763,7 +950,15 @@
         13,
         16
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 15,
+      "axisLabel": "10 Earth yrs",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "10 yrs at Haven Farm",
+      "worldLabel": ">3,500 Land yrs elapsed"
     },
     {
       "id": "tc-earth-abduction-2",
@@ -783,7 +978,17 @@
       "refs": [
         16,
         18
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "2nd Series Cross",
+      "actors": [
+        "covenant",
+        "linden",
+        "joan"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "End of 1st decade",
+      "worldLabel": ">3,500 Land yrs later"
     },
     {
       "id": "tc-wounded-land",
@@ -802,7 +1007,16 @@
       "locator": "The Wounded Land · Sunder and Hollian",
       "refs": [
         18
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Sunbane Era",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Decade after 3rd visit",
+      "worldLabel": "Sunbane · >3,500 yrs later"
     },
     {
       "id": "tc-vain",
@@ -820,7 +1034,17 @@
       "locator": "The Wounded Land · Covenant meets the Dead",
       "refs": [
         19
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "Andelain",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbane · Vain acquired"
     },
     {
       "id": "tc-banefire-discovery",
@@ -838,7 +1062,16 @@
       "locator": "The Wounded Land · The Clave’s prisoners",
       "refs": [
         19
-      ]
+      ],
+      "readingOrder": 19,
+      "axisLabel": "Revelstone",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbane · Clave exposed"
     },
     {
       "id": "tc-search",
@@ -856,7 +1089,17 @@
       "locator": "The Wounded Land · Seadreamer’s vision",
       "refs": [
         19
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "Giants' Search",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbane · Sea voyage"
     },
     {
       "id": "tc-sail",
@@ -874,7 +1117,17 @@
       "locator": "The One Tree · The Search puts to sea",
       "refs": [
         19
-      ]
+      ],
+      "readingOrder": 21,
+      "axisLabel": "Starfare's Gem",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbirth Sea · Departure"
     },
     {
       "id": "tc-elohim",
@@ -893,7 +1146,17 @@
       "refs": [
         19,
         20
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Elohimfest",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbirth Sea · Findail joins"
     },
     {
       "id": "tc-kasreyn",
@@ -912,7 +1175,16 @@
       "refs": [
         19,
         20
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Bhrathair",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Sunbirth Sea · Stasis ended"
     },
     {
       "id": "tc-brinn",
@@ -931,7 +1203,16 @@
       "refs": [
         19,
         20
-      ]
+      ],
+      "readingOrder": 24,
+      "axisLabel": "One Tree Isle",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Isle of the One Tree"
     },
     {
       "id": "tc-one-tree-voyage",
@@ -951,7 +1232,17 @@
       "refs": [
         19,
         20
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Isle Sinks",
+      "actors": [
+        "covenant",
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Worm stirs · Isle lost"
     },
     {
       "id": "tc-raver",
@@ -969,7 +1260,16 @@
       "locator": "White Gold Wielder · The Raver in the Clave",
       "refs": [
         21
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "Clave Battle",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Revelstone · Raver falls"
     },
     {
       "id": "tc-banefire",
@@ -988,7 +1288,16 @@
       "refs": [
         21,
         22
-      ]
+      ],
+      "readingOrder": 27,
+      "axisLabel": "Banefire Out",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Suspended on Earth",
+      "worldLabel": "Revelstone · Fire quenched"
     },
     {
       "id": "tc-covenant-sacrifice",
@@ -1007,7 +1316,17 @@
       "locator": "White Gold Wielder · Surrender to Foul",
       "refs": [
         21
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Ring Given Up",
+      "actors": [
+        "covenant",
+        "linden",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Covenant dies on Earth",
+      "worldLabel": "Mount Thunder · Sacrifice"
     },
     {
       "id": "tc-timewarden-ascend",
@@ -1027,7 +1346,15 @@
       "refs": [
         21,
         23
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Inside Arch",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Outside mortal time",
+      "worldLabel": "Arch of Time · Timewarden"
     },
     {
       "id": "tc-staff-made",
@@ -1045,7 +1372,16 @@
       "locator": "White Gold Wielder · Vain and Findail",
       "refs": [
         21
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "New Staff",
+      "actors": [
+        "linden",
+        "vain"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Linden returns to Earth",
+      "worldLabel": "Sunbane healed"
     },
     {
       "id": "tc-waynhim",
@@ -1065,7 +1401,16 @@
         7,
         24
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 34,
+      "axisLabel": ">3,000 yrs back",
+      "actors": [
+        "linden",
+        "anele"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · 1st Caesure jump",
+      "worldLabel": ">3,000 Land yrs earlier"
     },
     {
       "id": "tc-staff-recovered",
@@ -1085,7 +1430,16 @@
       "refs": [
         7,
         24
-      ]
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Staff Reclaimed",
+      "actors": [
+        "linden",
+        "anele"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Past refuge",
+      "worldLabel": ">3,000 Land yrs earlier"
     },
     {
       "id": "tc-dilation-2",
@@ -1106,7 +1460,16 @@
         10,
         21
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "axisLabel": "+10 Earth yrs",
+      "actors": [
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "10 yrs raising Jeremiah",
+      "worldLabel": ">3,500 Land yrs elapsed"
     },
     {
       "id": "tc-jeremiah-abducted",
@@ -1125,7 +1488,17 @@
       "locator": "The Runes of the Earth · The hospital attack",
       "refs": [
         25
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "Hospital Attack",
+      "actors": [
+        "linden",
+        "jeremiah",
+        "joan"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "End of 2nd decade",
+      "worldLabel": "Final Age begins"
     },
     {
       "id": "tc-runes-caesures",
@@ -1145,7 +1518,16 @@
       "refs": [
         25,
         24
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "Final Age",
+      "actors": [
+        "linden",
+        "anele"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Linden · Proper present",
+      "worldLabel": "Final Age · Caesures"
     },
     {
       "id": "tc-demondim",
@@ -1163,7 +1545,16 @@
       "locator": "The Runes of the Earth · Second caesure",
       "refs": [
         24
-      ]
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Return Siege",
+      "actors": [
+        "linden",
+        "anele"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Linden · Returns to present",
+      "worldLabel": "Final Age · Revelstone"
     },
     {
       "id": "tc-revenant",
@@ -1182,7 +1573,16 @@
       "refs": [
         8,
         5
-      ]
+      ],
+      "readingOrder": 37,
+      "axisLabel": "False Riders",
+      "actors": [
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Linden · Siege broken",
+      "worldLabel": "Final Age · Reunion"
     },
     {
       "id": "tc-caesure-jump",
@@ -1202,7 +1602,16 @@
       "refs": [
         5,
         8
-      ]
+      ],
+      "readingOrder": 38,
+      "axisLabel": "2nd Caesure",
+      "actors": [
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · 2nd Caesure jump",
+      "worldLabel": "~10,000 Land yrs back"
     },
     {
       "id": "tc-mahdoubt",
@@ -1220,7 +1629,15 @@
       "locator": "Fatal Revenant · Return to Revelstone",
       "refs": [
         5
-      ]
+      ],
+      "readingOrder": 41,
+      "axisLabel": "Return Home",
+      "actors": [
+        "linden"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Mahdoubt's aid",
+      "worldLabel": "Final Age · Revelstone"
     },
     {
       "id": "tc-covenant-reborn",
@@ -1240,7 +1657,16 @@
       "refs": [
         5,
         23
-      ]
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Resurrection",
+      "actors": [
+        "linden",
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Covenant · Mortal again",
+      "worldLabel": "Final Age · Andelain"
     },
     {
       "id": "tc-worm-wakes",
@@ -1260,7 +1686,16 @@
       "refs": [
         26,
         23
-      ]
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Worm Wakes",
+      "actors": [
+        "covenant",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Arch memories fractured",
+      "worldLabel": "Final Age · Worm roused"
     },
     {
       "id": "tc-lost-deep",
@@ -1279,7 +1714,17 @@
       "locator": "Against All Things Ending · The Harrow’s bargain",
       "refs": [
         26
-      ]
+      ],
+      "readingOrder": 44,
+      "axisLabel": "Lost Deep",
+      "actors": [
+        "covenant",
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Linden & Covenant",
+      "worldLabel": "Final Age · Croyel trapped"
     },
     {
       "id": "tc-anele",
@@ -1297,7 +1742,17 @@
       "locator": "Against All Things Ending · Anele’s intervention",
       "refs": [
         26
-      ]
+      ],
+      "readingOrder": 45,
+      "axisLabel": "Anele's End",
+      "actors": [
+        "anele",
+        "jeremiah",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "After Lost Deep",
+      "worldLabel": "Final Age · Jeremiah freed"
     },
     {
       "id": "tc-bones",
@@ -1316,7 +1771,16 @@
       "refs": [
         26
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 46,
+      "axisLabel": "Bone Construct",
+      "actors": [
+        "jeremiah",
+        "linden"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Parallel · Linden's path",
+      "worldLabel": "Final Age · Bone structure"
     },
     {
       "id": "tc-joan",
@@ -1335,7 +1799,16 @@
       "refs": [
         26
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 47,
+      "axisLabel": "Joan's Caesure",
+      "actors": [
+        "covenant",
+        "joan"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Parallel · Covenant's path",
+      "worldLabel": "Final Age · Foul's Creche"
     },
     {
       "id": "tc-dark",
@@ -1354,7 +1827,15 @@
       "refs": [
         26,
         6
-      ]
+      ],
+      "readingOrder": 48,
+      "axisLabel": "Dawn Fails",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Stars extinguished",
+      "worldLabel": "Final Age · Last Dark"
     },
     {
       "id": "tc-brinn-returns",
@@ -1372,7 +1853,15 @@
       "locator": "The Last Dark · The promontory",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 49,
+      "axisLabel": "Promontory",
+      "actors": [
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Covenant healed",
+      "worldLabel": "Final Age · Sarangrave"
     },
     {
       "id": "tc-fane",
@@ -1391,7 +1880,17 @@
       "refs": [
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 50,
+      "axisLabel": "Malachite Fane",
+      "actors": [
+        "jeremiah",
+        "linden",
+        "covenant"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Parallel journeys",
+      "worldLabel": "Final Age · Elohim refuge"
     },
     {
       "id": "tc-wildwood-trip",
@@ -1410,7 +1909,15 @@
       "refs": [
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 51,
+      "axisLabel": "3rd Jump",
+      "actors": [
+        "linden"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Ranyhyn ride",
+      "worldLabel": "Final Age → Post-1st Chron."
     },
     {
       "id": "tc-longwrath-pass",
@@ -1429,7 +1936,16 @@
       "refs": [
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 53,
+      "axisLabel": "Shrine Crisis",
+      "actors": [
+        "covenant",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "During Linden's absence",
+      "worldLabel": "Final Age · Kastenessen"
     },
     {
       "id": "tc-wildwood-return",
@@ -1448,7 +1964,17 @@
       "refs": [
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 54,
+      "axisLabel": "Reunited",
+      "actors": [
+        "linden",
+        "covenant",
+        "jeremiah"
+      ],
+      "narrativeRole": "caesure-trip",
+      "properLabel": "Linden · Returns to shrine",
+      "worldLabel": "Final Age · Mount Thunder"
     },
     {
       "id": "tc-peril",
@@ -1466,7 +1992,17 @@
       "locator": "The Last Dark · Return to the Lost Deep",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 55,
+      "axisLabel": "Mount Thunder",
+      "actors": [
+        "linden",
+        "covenant",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Final split inside peak",
+      "worldLabel": "Final Age · Lost Deep"
     },
     {
       "id": "tc-foul-end",
@@ -1484,7 +2020,17 @@
       "locator": "The Last Dark · Final confrontation",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 56,
+      "axisLabel": "Kiril Threndor",
+      "actors": [
+        "covenant",
+        "jeremiah",
+        "foul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Foul contained",
+      "worldLabel": "Final Age · Climax"
     },
     {
       "id": "tc-arch-mended",
@@ -1503,7 +2049,17 @@
       "locator": "The Last Dark · The three survivors",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 57,
+      "axisLabel": "Arch Mended",
+      "actors": [
+        "covenant",
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Arch of Time restored",
+      "worldLabel": "World preserved"
     },
     {
       "id": "tc-epilogue",
@@ -1521,7 +2077,17 @@
       "locator": "The Last Dark · Meeting Infelice",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 58,
+      "axisLabel": "Epilogue",
+      "actors": [
+        "covenant",
+        "linden",
+        "jeremiah"
+      ],
+      "narrativeRole": "epilogue",
+      "properLabel": "Renewed mortal life",
+      "worldLabel": "Andelain · Worm sleeps"
     }
   ],
   "links": [
@@ -1713,5 +2279,149 @@
       6
     ],
     "travel": "Follow Linden’s route in reading order. A backward line points to an earlier age and a forward line returns to her own. The Staff recovery, meeting with Berek and visit to Wildwood are distinct journeys."
+  },
+  "dynamic": {
+    "defaultProjection": "dual",
+    "projections": [
+      "dual",
+      "clock-a",
+      "clock-b",
+      "reading"
+    ],
+    "timeUnit": "Earth Days/Years ↔ Land Years",
+    "playheadLabel": "Dual Clock",
+    "bookOrder": [
+      "Lord Foul's Bane",
+      "The Illearth War",
+      "The Power That Preserves",
+      "The Wounded Land",
+      "The One Tree",
+      "White Gold Wielder",
+      "The Runes of the Earth",
+      "Fatal Revenant",
+      "Against All Things Ending",
+      "The Last Dark"
+    ],
+    "actors": [
+      {
+        "id": "covenant",
+        "label": "Thomas Covenant",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "linden",
+        "label": "Linden Avery",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "foul",
+        "label": "Lord Foul",
+        "color": "#6b242c",
+        "kind": "character"
+      },
+      {
+        "id": "jeremiah",
+        "label": "Jeremiah",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "elena",
+        "label": "High Lord Elena",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "joan",
+        "label": "Joan",
+        "color": "#7b4a6e",
+        "kind": "character"
+      },
+      {
+        "id": "anele",
+        "label": "Anele",
+        "color": "#6e5a3b",
+        "kind": "character"
+      },
+      {
+        "id": "vain",
+        "label": "Vain & Findail",
+        "color": "#4a6b7c",
+        "kind": "group"
+      },
+      {
+        "id": "berek",
+        "label": "Berek & Old Lords",
+        "color": "#5f6a3c",
+        "kind": "group"
+      }
+    ],
+    "presets": [
+      {
+        "id": "first-chronicles",
+        "label": "First Chronicles: Three Summonses (Books 1–3)",
+        "note": "Couples Covenant's three Earth summonses with the 40-year and 7-year jumps in the Land.",
+        "projection": "dual",
+        "books": [
+          "Lord Foul's Bane",
+          "The Illearth War",
+          "The Power That Preserves"
+        ],
+        "domain": [
+          200,
+          298
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "earth-vs-land-clock",
+        "label": "Earth Days vs. Land Millennia (Earth Clock)",
+        "note": "Re-projects all events onto Earth's clock, compressing over 7,000 Land years into two 10-year Earth intervals.",
+        "projection": "clock-a"
+      },
+      {
+        "id": "second-chronicles",
+        "label": "Second Chronicles: Sunbane & One Tree (Books 4–6)",
+        "note": "Covers the first 10-year / >3,500-year dilation, the Sunbane, Starfare's Gem, and Covenant's ascension to the Arch.",
+        "projection": "dual",
+        "books": [
+          "The Wounded Land",
+          "The One Tree",
+          "White Gold Wielder"
+        ],
+        "domain": [
+          350,
+          500
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "linden-caesures",
+        "label": "Linden's Three Caesures (Reading Order)",
+        "note": "Follows Linden Avery's proper worldline across her retrograde journeys to the Waynhim, Berek, and Wildwood.",
+        "projection": "reading",
+        "actor": "linden",
+        "fitAxes": true
+      },
+      {
+        "id": "last-chronicles",
+        "label": "Last Chronicles Endgame (Land Clock)",
+        "note": "Focuses on the Final Age on the Land clock from Jeremiah's abduction to the mending of the Arch of Time.",
+        "projection": "clock-b",
+        "books": [
+          "The Runes of the Earth",
+          "Fatal Revenant",
+          "Against All Things Ending",
+          "The Last Dark"
+        ],
+        "domain": [
+          600,
+          700
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

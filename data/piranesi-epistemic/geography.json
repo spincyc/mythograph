@@ -486,5 +486,157 @@
         { "kind": "voice", "label": "Prophet", "color": "#6a3a7a" }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "All Layers"
+      },
+      {
+        "id": "narrator-mask",
+        "label": "Piranesi's Mask"
+      },
+      {
+        "id": "tier-1",
+        "label": "Verified (I)"
+      },
+      {
+        "id": "gaps-2-3",
+        "label": "Gaps (II–III)"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Journal Revelation",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Claims",
+      "stops": [
+        {
+          "value": 0,
+          "id": "claim-p1",
+          "label": "#1 · Piranesi = Matthew Sorensen",
+          "detail": "Tier I · Battersea abduction (May 2012) & 6.5 years of House amnesia"
+        },
+        {
+          "value": 1,
+          "id": "claim-p2",
+          "label": "#2 · Roster of Sixteen (#1–#16)",
+          "detail": "Tier I · Living Trio plus Thirteen Dead across the Halls"
+        },
+        {
+          "value": 2,
+          "id": "claim-p3",
+          "label": "#3 · Ketterley & Sarah Raphael",
+          "detail": "Tier I · Part 6 Flood Wave & Nov 26, 2018 rescue to London"
+        },
+        {
+          "value": 3,
+          "id": "claim-p4",
+          "label": "#4 · Dual-Calendar Translation",
+          "detail": "Tier II · Torn Journal 2 scraps in 88th West gull nests (2011–2018)"
+        },
+        {
+          "value": 4,
+          "id": "claim-p5",
+          "label": "#5 · Cult Victims (#3 & #4)",
+          "detail": "Tier II · Biscuit-Box Man (Ovenden) & Concealed Person (D'Agostino)"
+        },
+        {
+          "value": 5,
+          "id": "claim-p6",
+          "label": "#6 · Arne-Sayles Cult & Ritter",
+          "detail": "Tier II · 1987–1997 Manchester abduction & Ketterley's plagiarism"
+        },
+        {
+          "value": 6,
+          "id": "claim-p7",
+          "label": "#7 · Secret Knowledge Fabrication",
+          "detail": "Tier III · Pseudo-ritual masking mundane abduction & narcissism"
+        },
+        {
+          "value": 7,
+          "id": "claim-p8",
+          "label": "#8 · Does the House Love Its Child?",
+          "detail": "Tier III · Devotional gratitude vs lonely captivity in infinite marble"
+        },
+        {
+          "value": 8,
+          "id": "claim-p9",
+          "label": "#9 · Origin of Statues & Ancient Dead",
+          "detail": "Tier III · Unresolved mystery of #5–#15 & the marble pantheon"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "house-sphere",
+        "label": "The House (Infinite Halls)",
+        "group": "Two Worlds"
+      },
+      {
+        "id": "london-sphere",
+        "label": "The World · Britain",
+        "group": "Two Worlds"
+      }
+    ],
+    "narratorMask": {
+      "concealedContainers": [
+        "erased-memory",
+        "ketterley-scheme",
+        "arne-sayles-cult"
+      ],
+      "concealedEntities": [
+        "ent-matthew",
+        "ent-journals",
+        "ent-prophet",
+        "ent-ritter",
+        "ent-giussani"
+      ],
+      "concealedTransfers": [
+        "erasure",
+        "imprint"
+      ],
+      "surfaceLabel": "Piranesi's Journal World (Child of the House)",
+      "maskNote": "Veils Matthew Sorensen's erased 2012 biography, Ketterley's manipulation, and Arne-Sayles's cult to render Piranesi's innocent Part 1 cosmology."
+    },
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "piranesi-innocent-world",
+        "label": "Piranesi's Mask (15-Person World)",
+        "note": "Veils erased 2012 memory, Ketterley's scheme, and the Arne-Sayles cult to view the House through Piranesi's devotional journals.",
+        "mode": "narrator-mask"
+      },
+      {
+        "id": "verified-roster-sixteen",
+        "label": "Tier I · Verified Roster (#1–#16)",
+        "note": "Isolates the three canonically verified pillars: Matthew Sorensen's identity, the full roster of Sixteen, and Raphael's rescue.",
+        "mode": "tier-1"
+      },
+      {
+        "id": "erasure-and-cult-gaps",
+        "label": "Tiers II–III · Reconstructed & Lies",
+        "note": "Exposes the torn Journal 2 dual-calendar, implied cult skeletons #3 and #4, Ketterley's plagiarism, and the mystery of the statues.",
+        "mode": "gaps-2-3"
+      },
+      {
+        "id": "ketterley-amnesia-trap",
+        "label": "Claim #4 · Torn Journal 2 & Erasure",
+        "note": "Spotlights shredded Journal 2 scraps retrieved from 88th West gull nests linking Dec 30, 2012 back to Matthew Sorensen.",
+        "focusId": "claim-p4"
+      },
+      {
+        "id": "raphael-london-rescue",
+        "label": "Claim #3 · Ketterley & Raphael's Rescue",
+        "note": "Traces #2 Valentine Ketterley's Flood Wave downfall and #16 Sarah Raphael guiding Matthew back across the Threshold to London.",
+        "focusId": "claim-p3"
+      }
+    ]
   }
 }

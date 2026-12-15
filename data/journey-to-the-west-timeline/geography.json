@@ -439,6 +439,71 @@
         "kind": "portal",
         "ratioLabel": "81 trials full"
       }
+    ],
+    "syncAnchors": [
+      {
+        "tA": 48,
+        "segA": "jttw-mythic",
+        "tB": 48,
+        "segB": "jttw-mythic",
+        "labelA": "Heaven: >15 days (Ch. 4)",
+        "labelB": "Earth: >10 years",
+        "ratioLabel": "1 Heaven day = 1 Earth yr"
+      },
+      {
+        "tA": 66,
+        "segA": "jttw-mythic",
+        "tB": 66,
+        "segB": "jttw-mythic",
+        "labelA": "Heaven: ~6 months (Ch. 5)",
+        "labelB": "Earth: ~100+ years",
+        "ratioLabel": "365:1 celestial rate"
+      },
+      {
+        "tA": 150,
+        "segA": "jttw-prison",
+        "tB": 150,
+        "segB": "jttw-prison",
+        "labelA": "Five Elements seal",
+        "labelB": "Five centuries below",
+        "ratioLabel": "500-yr seal (unconverted)"
+      },
+      {
+        "tA": 294,
+        "segA": "jttw-changan",
+        "tB": 294,
+        "segB": "jttw-changan",
+        "labelA": "Guanyin mandate",
+        "labelB": "Zhenguan Yr 13, Mo 9",
+        "ratioLabel": "Departure seal"
+      },
+      {
+        "tA": 375,
+        "segA": "jttw-early",
+        "tB": 375,
+        "segB": "jttw-early",
+        "labelA": "13 Heaven days (4 checks)",
+        "labelB": "13 Earth yr married (Ch. 31)",
+        "ratioLabel": "13:13 counted test"
+      },
+      {
+        "tA": 563,
+        "segA": "jttw-vulture",
+        "tB": 563,
+        "segB": "jttw-vulture",
+        "labelA": "8-day return circuit",
+        "labelB": "5,040 + 8 = 5,048 rolls",
+        "ratioLabel": "14 yr · 5,048 quota"
+      },
+      {
+        "tA": 594,
+        "segA": "jttw-vulture",
+        "tB": 594,
+        "segB": "jttw-vulture",
+        "labelA": "Spirit Mountain apotheosis",
+        "labelB": "Zhenguan Year 27",
+        "ratioLabel": "81 trials complete"
+      }
     ]
   },
   "tracks": [
@@ -495,6 +560,9 @@
       "t1Range": [
         312,
         322
+      ],
+      "actors": [
+        "sun-wukong"
       ]
     },
     {
@@ -509,7 +577,13 @@
         "The Western Kingdoms & Flaming Mountains (Ch. 50–77)",
         "Vulture Peak & Return to Chang'an (Ch. 78–100)"
       ],
-      "note": "From the emperor’s commission to the return with the scriptures. Guanyin’s separate count at Vulture Peak includes an eight-day allowance for the round trip."
+      "note": "From the emperor’s commission to the return with the scriptures. Guanyin’s separate count at Vulture Peak includes an eight-day allowance for the round trip.",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ]
     },
     {
       "id": "sp-3",
@@ -530,6 +604,9 @@
       "t1Range": [
         582,
         592
+      ],
+      "actors": [
+        "guanyin"
       ]
     }
   ],
@@ -552,7 +629,15 @@
         11,
         31
       ],
-      "locator": "Chapters 1–2"
+      "locator": "Chapters 1–2",
+      "readingOrder": 1,
+      "axisLabel": "Ch. 1–2",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong"
+      ],
+      "properLabel": "Mythic age · Flower-Fruit Mt",
+      "worldLabel": "Pre-Zhenguan antiquity"
     },
     {
       "id": "jttw-staff-hell",
@@ -570,7 +655,15 @@
       "refs": [
         12
       ],
-      "locator": "Chapter 3"
+      "locator": "Chapter 3",
+      "readingOrder": 2,
+      "axisLabel": "Ch. 3",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong"
+      ],
+      "properLabel": "Dragon Palace & Hell ledger",
+      "worldLabel": "Wukong crosses out name"
     },
     {
       "id": "stables",
@@ -588,7 +681,16 @@
       "locator": "Chapter 4",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 3,
+      "axisLabel": "Ch. 4 · 365:1",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong",
+        "bull-demon-king"
+      ],
+      "properLabel": "Heaven: >half a month",
+      "worldLabel": "Earth: >10 yr (1 day = 1 yr)"
     },
     {
       "id": "jttw-havoc-heaven",
@@ -614,7 +716,15 @@
         33,
         6
       ],
-      "locator": "Chapters 5–7"
+      "locator": "Chapters 5–7",
+      "readingOrder": 4,
+      "axisLabel": "Ch. 5–7 · Havoc",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong"
+      ],
+      "properLabel": "Heaven: ~half a year",
+      "worldLabel": "Earth: ~100+ yr (furnace unconverted)"
     },
     {
       "id": "jttw-five-elements",
@@ -638,7 +748,15 @@
         6,
         7
       ],
-      "locator": "Chapters 7–14"
+      "locator": "Chapters 7–14",
+      "readingOrder": 5,
+      "axisLabel": "Ch. 7 · Seal",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong"
+      ],
+      "properLabel": "Buddha's talisman seal",
+      "worldLabel": "Five Elements Mountain"
     },
     {
       "id": "jttw-500yr-wait",
@@ -659,7 +777,15 @@
         15
       ],
       "locator": "Chapters 7, 8 and 14",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "axisLabel": "500 yr Seal",
+      "narrativeRole": "prologue",
+      "actors": [
+        "sun-wukong"
+      ],
+      "properLabel": "Celestial interval unconverted",
+      "worldLabel": "Five centuries in stone"
     },
     {
       "id": "jttw-buddha-decree",
@@ -678,7 +804,16 @@
       "refs": [
         15
       ],
-      "locator": "Chapter 8"
+      "locator": "Chapter 8",
+      "readingOrder": 7,
+      "axisLabel": "Ch. 8 · Decree",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "guanyin"
+      ],
+      "properLabel": "Western Paradise mandate",
+      "worldLabel": "Guanyin seeks scripture-bearer"
     },
     {
       "id": "jttw-sanzang-birth",
@@ -698,7 +833,15 @@
         14
       ],
       "locator": "Chapter 9",
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 8,
+      "axisLabel": "Ch. 9 (Inset)",
+      "narrativeRole": "flashback",
+      "actors": [
+        "tang-sanzang"
+      ],
+      "properLabel": "Interpolated Ch. 9 biography",
+      "worldLabel": "Opens Zhenguan 13 (disputed)"
     },
     {
       "id": "mother",
@@ -716,7 +859,15 @@
       "locator": "Chapter 9",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 9,
+      "axisLabel": "Ch. 9 · Age 18",
+      "narrativeRole": "flashback",
+      "actors": [
+        "tang-sanzang"
+      ],
+      "properLabel": "Jiangliu tonsure at 18",
+      "worldLabel": "Local Ch. 9 order"
     },
     {
       "id": "jttw-taizong-hell",
@@ -738,7 +889,16 @@
         8,
         9
       ],
-      "locator": "Chapters 10–11"
+      "locator": "Chapters 10–11",
+      "readingOrder": 10,
+      "axisLabel": "Zhenguan 13",
+      "narrativeRole": "main",
+      "actors": [
+        "tang-sanzang",
+        "guanyin"
+      ],
+      "properLabel": "Underworld audience",
+      "worldLabel": "Zhenguan Yr 13 · Ch. 10–11"
     },
     {
       "id": "vow",
@@ -757,7 +917,16 @@
       "refs": [
         8,
         9
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "Zhenguan 13 · 9/3",
+      "narrativeRole": "main",
+      "actors": [
+        "tang-sanzang",
+        "guanyin"
+      ],
+      "properLabel": "Guanyin bestows cassock",
+      "worldLabel": "Zhenguan 13, 9th mo, day 3"
     },
     {
       "id": "escorts",
@@ -775,7 +944,15 @@
       "locator": "Chapter 13",
       "refs": [
         58
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "Ch. 13",
+      "narrativeRole": "main",
+      "actors": [
+        "tang-sanzang"
+      ],
+      "properLabel": "Departure west",
+      "worldLabel": "Zhenguan Yr 13 · Ch. 13"
     },
     {
       "id": "jttw-wukong-freed",
@@ -794,7 +971,17 @@
       "refs": [
         7
       ],
-      "locator": "Chapter 14"
+      "locator": "Chapter 14",
+      "readingOrder": 13,
+      "axisLabel": "Ch. 14 · Freed",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "guanyin"
+      ],
+      "properLabel": "500-yr seal lifted",
+      "worldLabel": "Golden Fillet bound"
     },
     {
       "id": "jttw-dragon-horse",
@@ -812,7 +999,17 @@
       "refs": [
         16
       ],
-      "locator": "Chapter 15"
+      "locator": "Chapter 15",
+      "readingOrder": 14,
+      "axisLabel": "Ch. 15",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "guanyin"
+      ],
+      "properLabel": "Guanyin transforms dragon",
+      "worldLabel": "Eagle-Grief Stream"
     },
     {
       "id": "jttw-black-bear",
@@ -831,7 +1028,16 @@
         17,
         36
       ],
-      "locator": "Chapters 16–17"
+      "locator": "Chapters 16–17",
+      "readingOrder": 15,
+      "axisLabel": "Ch. 16–17",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "guanyin"
+      ],
+      "properLabel": "Guanyin subdues Bear",
+      "worldLabel": "Guanyin Monastery"
     },
     {
       "id": "jttw-bajie-wujing",
@@ -851,7 +1057,17 @@
         18,
         37
       ],
-      "locator": "Chapters 18–19"
+      "locator": "Chapters 18–19",
+      "readingOrder": 16,
+      "axisLabel": "Ch. 18–19",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Former Marshal Canopy",
+      "worldLabel": "Gao Village · Bajie joins"
     },
     {
       "id": "wind",
@@ -870,7 +1086,17 @@
       "refs": [
         59,
         60
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Ch. 20–21",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Lingji subdues marten",
+      "worldLabel": "Yellow Wind Ridge"
     },
     {
       "id": "sha",
@@ -888,7 +1114,18 @@
       "locator": "Chapter 22",
       "refs": [
         61
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "Ch. 22",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Former Curtain-Lifter",
+      "worldLabel": "Flowing Sand River · Party complete"
     },
     {
       "id": "tree",
@@ -908,7 +1145,18 @@
         19,
         62,
         63
-      ]
+      ],
+      "readingOrder": 19,
+      "axisLabel": "Ch. 24–26",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "guanyin"
+      ],
+      "properLabel": "Guanyin revives ginseng tree",
+      "worldLabel": "Five Villages Temple"
     },
     {
       "id": "jttw-white-bone",
@@ -927,7 +1175,18 @@
       "refs": [
         38
       ],
-      "locator": "Chapter 27"
+      "locator": "Chapter 27",
+      "readingOrder": 20,
+      "axisLabel": "Ch. 27",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "guanyin"
+      ],
+      "properLabel": "Wukong banished",
+      "worldLabel": "White Tiger Ridge"
     },
     {
       "id": "jttw-yellow-robe",
@@ -947,7 +1206,18 @@
         39,
         40
       ],
-      "locator": "Chapters 28–31"
+      "locator": "Chapters 28–31",
+      "readingOrder": 21,
+      "axisLabel": "Ch. 31 · 13d/13y",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Heaven: 13 days absent (4 checks)",
+      "worldLabel": "Earth: 13 yr married (counted 1:1)"
     },
     {
       "id": "gourd",
@@ -967,7 +1237,16 @@
         21,
         64,
         65
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Ch. 32–35",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang"
+      ],
+      "properLabel": "Laozi's furnace boys",
+      "worldLabel": "Flat-Top Mountain"
     },
     {
       "id": "king",
@@ -987,7 +1266,17 @@
         66,
         67,
         68
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Ch. 37–39",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "3 days in water (retribution)",
+      "worldLabel": "3 yr in well (not dilation)"
     },
     {
       "id": "jttw-red-boy",
@@ -1008,7 +1297,18 @@
         42,
         43
       ],
-      "locator": "Chapters 40–42"
+      "locator": "Chapters 40–42",
+      "readingOrder": 24,
+      "axisLabel": "Ch. 40–42",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "guanyin",
+        "bull-demon-king"
+      ],
+      "properLabel": "Guanyin takes Red Boy",
+      "worldLabel": "Fire Cloud Cave"
     },
     {
       "id": "chechi",
@@ -1028,7 +1328,17 @@
         22,
         69,
         70
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Ch. 44–46",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Three Daoist spirits",
+      "worldLabel": "Cart-Slow Kingdom"
     },
     {
       "id": "jttw-chechi-turtle",
@@ -1049,7 +1359,19 @@
         45,
         46
       ],
-      "locator": "Chapters 47–49"
+      "locator": "Chapters 47–49",
+      "readingOrder": 26,
+      "axisLabel": "Ch. 47–49",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing",
+        "guanyin"
+      ],
+      "properLabel": "Guanyin's goldfish",
+      "worldLabel": "River of Heaven · Turtle pledge"
     },
     {
       "id": "jttw-green-ox",
@@ -1069,7 +1391,16 @@
         47,
         48
       ],
-      "locator": "Chapters 50–52"
+      "locator": "Chapters 50–52",
+      "readingOrder": 27,
+      "axisLabel": "Ch. 50–52",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang"
+      ],
+      "properLabel": "Laozi's Green Ox & snare",
+      "worldLabel": "Golden-Head Mountain"
     },
     {
       "id": "jttw-women-kingdom",
@@ -1088,7 +1419,17 @@
         24,
         49
       ],
-      "locator": "Chapters 53–54"
+      "locator": "Chapters 53–54",
+      "readingOrder": 28,
+      "axisLabel": "Ch. 53–54",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Western Liang court",
+      "worldLabel": "Women's Kingdom"
     },
     {
       "id": "scorpion",
@@ -1106,7 +1447,17 @@
       "locator": "Chapter 55",
       "refs": [
         71
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Ch. 55",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Pleiades Rooster summoned",
+      "worldLabel": "Pipa Cave"
     },
     {
       "id": "double",
@@ -1125,7 +1476,17 @@
       "refs": [
         25,
         72
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "Ch. 56–57",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "sha-wujing"
+      ],
+      "properLabel": "Impostor steals baggage",
+      "worldLabel": "Second pilgrimage crisis"
     },
     {
       "id": "jttw-six-eared",
@@ -1144,7 +1505,17 @@
       "refs": [
         50
       ],
-      "locator": "Chapter 58"
+      "locator": "Chapter 58",
+      "readingOrder": 31,
+      "axisLabel": "Ch. 58",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "sha-wujing"
+      ],
+      "properLabel": "Buddha unmasks Macaque",
+      "worldLabel": "Western Paradise trial"
     },
     {
       "id": "jttw-flaming-mt",
@@ -1165,7 +1536,19 @@
         51,
         52
       ],
-      "locator": "Chapters 59–61"
+      "locator": "Chapters 59–61",
+      "readingOrder": 32,
+      "axisLabel": "Ch. 59–61",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing",
+        "bull-demon-king"
+      ],
+      "properLabel": "Coals from Ch. 7 furnace",
+      "worldLabel": "Flaming Mountains · Iron Fan"
     },
     {
       "id": "relic",
@@ -1184,7 +1567,17 @@
       "refs": [
         73,
         74
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "Ch. 62–63",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Erlang aids Wukong",
+      "worldLabel": "Jisai Pagoda relic"
     },
     {
       "id": "jttw-false-paradise",
@@ -1203,7 +1596,18 @@
         27,
         53
       ],
-      "locator": "Chapters 65–66"
+      "locator": "Chapters 65–66",
+      "readingOrder": 34,
+      "axisLabel": "Ch. 65–66",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Maitreya reclaims Yellowbrow",
+      "worldLabel": "False Thunderclap Temple"
     },
     {
       "id": "bells",
@@ -1223,7 +1627,16 @@
         75,
         76,
         77
-      ]
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Ch. 68–71",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang"
+      ],
+      "properLabel": "Guanyin's Golden-Haired Hound",
+      "worldLabel": "Zhuzi Kingdom"
     },
     {
       "id": "spider",
@@ -1242,7 +1655,17 @@
       "refs": [
         78,
         79
-      ]
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Ch. 72–73",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie"
+      ],
+      "properLabel": "Pilanpo subdues Centipede",
+      "worldLabel": "Web-Hollow Cave"
     },
     {
       "id": "jttw-lion-camel",
@@ -1262,7 +1685,18 @@
         28,
         54
       ],
-      "locator": "Chapters 74–77"
+      "locator": "Chapters 74–77",
+      "readingOrder": 37,
+      "axisLabel": "Ch. 74–77",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Mañjuśrī, Samantabhadra, Buddha",
+      "worldLabel": "Lion-Camel Ridge"
     },
     {
       "id": "children",
@@ -1281,7 +1715,18 @@
       "refs": [
         29,
         80
-      ]
+      ],
+      "readingOrder": 38,
+      "axisLabel": "Ch. 78–79",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Old Man of the South Pole",
+      "worldLabel": "Bhikshu Kingdom"
     },
     {
       "id": "jttw-late-trials",
@@ -1301,7 +1746,18 @@
         56,
         57
       ],
-      "locator": "Chapters 80–83"
+      "locator": "Chapters 80–83",
+      "readingOrder": 39,
+      "axisLabel": "Ch. 80–83",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Li Jing & Nezha intervene",
+      "worldLabel": "Bottomless Cave"
     },
     {
       "id": "rain",
@@ -1319,7 +1775,18 @@
       "locator": "Chapter 87",
       "refs": [
         81
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "Ch. 87",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Jade Emperor's drought altar",
+      "worldLabel": "Fengxian Prefecture"
     },
     {
       "id": "lions",
@@ -1339,7 +1806,18 @@
         82,
         83,
         84
-      ]
+      ],
+      "readingOrder": 41,
+      "axisLabel": "Ch. 88–90",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Taiyi's Nine-Headed Lion",
+      "worldLabel": "Yuhua Prefecture"
     },
     {
       "id": "rabbit",
@@ -1359,7 +1837,18 @@
         85,
         86,
         87
-      ]
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Ch. 93–95",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Chang'e's Jade Rabbit",
+      "worldLabel": "Tianzhu Kingdom"
     },
     {
       "id": "kou",
@@ -1378,7 +1867,18 @@
       "refs": [
         88,
         89
-      ]
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Ch. 96–97",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Soul restored by Earth God",
+      "worldLabel": "Tongtai Prefecture"
     },
     {
       "id": "boat",
@@ -1396,7 +1896,18 @@
       "locator": "Chapter 98",
       "refs": [
         30
-      ]
+      ],
+      "readingOrder": 44,
+      "axisLabel": "Ch. 98 · Crossing",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Mortal husk shed",
+      "worldLabel": "Cloud-Reaching Ferry"
     },
     {
       "id": "jttw-vulture-peak",
@@ -1415,7 +1926,18 @@
       "refs": [
         30
       ],
-      "locator": "Chapter 98"
+      "locator": "Chapter 98",
+      "readingOrder": 45,
+      "axisLabel": "Ch. 98 · Scrolls",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "True canon granted",
+      "worldLabel": "Vulture Peak · 5,048 rolls"
     },
     {
       "id": "eight",
@@ -1433,7 +1955,15 @@
       "locator": "Chapter 98",
       "refs": [
         30
-      ]
+      ],
+      "readingOrder": 46,
+      "axisLabel": "Ch. 98 · 5,048",
+      "narrativeRole": "main",
+      "actors": [
+        "guanyin"
+      ],
+      "properLabel": "Guanyin: 5,040 + 8 days",
+      "worldLabel": "8-day return circuit to match rolls"
     },
     {
       "id": "jttw-81st-trial",
@@ -1452,7 +1982,19 @@
       "refs": [
         10
       ],
-      "locator": "Chapter 99"
+      "locator": "Chapter 99",
+      "readingOrder": 47,
+      "axisLabel": "Ch. 99 · Trial 81",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing",
+        "guanyin"
+      ],
+      "properLabel": "Within 8-day return circuit",
+      "worldLabel": "River of Heaven · 81st trial"
     },
     {
       "id": "court",
@@ -1470,7 +2012,18 @@
       "locator": "Chapter 100",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 48,
+      "axisLabel": "Zhenguan 27",
+      "narrativeRole": "main",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing"
+      ],
+      "properLabel": "Departure seal: Zhenguan 13",
+      "worldLabel": "Taizong audience: Zhenguan 27 (14 yr)"
     },
     {
       "id": "jttw-apotheosis",
@@ -1489,7 +2042,19 @@
       "refs": [
         9
       ],
-      "locator": "Chapter 100"
+      "locator": "Chapter 100",
+      "readingOrder": 49,
+      "axisLabel": "Ch. 100 · Return",
+      "narrativeRole": "epilogue",
+      "actors": [
+        "sun-wukong",
+        "tang-sanzang",
+        "zhu-bajie",
+        "sha-wujing",
+        "guanyin"
+      ],
+      "properLabel": "8-day circuit closed; Buddhahood",
+      "worldLabel": "Zhenguan 27 · 5,048 rolls"
     }
   ],
   "links": [
@@ -1627,5 +2192,107 @@
         7
       ]
     }
-  ]
+  ],
+  "dynamic": {
+    "defaultProjection": "dual",
+    "projections": [
+      "dual",
+      "clock-a",
+      "clock-b",
+      "reading"
+    ],
+    "timeUnit": "Heaven Days (365:1) ↔ Mortal Years (Zhenguan 13–27)",
+    "playheadLabel": "Realm Clock",
+    "bookOrder": [
+      "Havoc in Heaven & Origins (Ch. 1–12)",
+      "Departure from Chang'an & Early Tribulations (Ch. 13–49)",
+      "The Western Kingdoms & Flaming Mountains (Ch. 50–77)",
+      "Vulture Peak & Return to Chang'an (Ch. 78–100)"
+    ],
+    "actors": [
+      {
+        "id": "sun-wukong",
+        "label": "Sun Wukong",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "tang-sanzang",
+        "label": "Tang Sanzang",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "zhu-bajie",
+        "label": "Zhu Bajie",
+        "color": "#c4680c",
+        "kind": "character"
+      },
+      {
+        "id": "sha-wujing",
+        "label": "Sha Wujing",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "guanyin",
+        "label": "Guanyin Bodhisattva",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "bull-demon-king",
+        "label": "Bull Demon King",
+        "color": "#b57d18",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "jttw-heaven-day-earth-year",
+        "label": "365:1 Heaven-Day vs. Earth-Year",
+        "note": "Compares Heaven's day-for-year rate across Wukong's Stables tenure (Ch. 4), Havoc (Ch. 5), and the Jade Emperor's counted 13-day Yellow Robe test (Ch. 31).",
+        "projection": "dual",
+        "domain": [
+          35,
+          385
+        ],
+        "trackIds": [
+          "jttw-heaven",
+          "jttw-pilgrims"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "jttw-havoc-500yr-mountain",
+        "label": "Havoc & 500-Yr Mountain (Ch. 1–14)",
+        "note": "Zooms into Wukong's origin, Havoc in Heaven, Five Elements Mountain seal, five centuries in stone, and his release.",
+        "projection": "dual",
+        "domain": [
+          0,
+          325
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "jttw-14yr-pilgrimage",
+        "label": "14-Year Pilgrimage (Zhenguan 13–27)",
+        "note": "Expands the 14-year (5,040 + 8 = 5,048-day) western pilgrimage from Chang'an through 81 tribulations to Vulture Peak and return.",
+        "projection": "clock-b",
+        "books": [
+          "Departure from Chang'an & Early Tribulations (Ch. 13–49)",
+          "The Western Kingdoms & Flaming Mountains (Ch. 50–77)",
+          "Vulture Peak & Return to Chang'an (Ch. 78–100)"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "jttw-100-chapter-reading",
+        "label": "100-Chapter Sequence (Ch. 9 Flagged)",
+        "note": "Walks Ch. 1 through Ch. 100 in order while marking the interpolated Ch. 9 River Child biography alongside Zhenguan 13.",
+        "projection": "reading",
+        "fitAxes": false
+      }
+    ]
+  }
 }

@@ -272,10 +272,18 @@ const AtlasTimeline = ((base, layout) => {
       path(`M${ax.xLeft} ${ax.y}H${ax.xRight}`, `stroke="${c.axis}" stroke-width="2"`) +
       path(`M${ax.xLeft} ${ax.y + 3.2}H${ax.xRight}`, `stroke="${c.axis}" stroke-width=".55" opacity=".55"`);
     if (ax.label) {
-      const ly = ax.isBottom ? ax.y + 24 : ax.y - 20;
-      const lx = crop ? Math.max(ax.xLeft, crop[0] + 4) : ax.xLeft;
-      const size = crop ? Math.min(8.0, (crop[2] - 8) / (ax.label.length * 0.8)) : 8.0;
-      axSvg += text(ax.label.toUpperCase(), lx, ly, size, `text-anchor="start" fill="${dCol}" letter-spacing="${crop ? 0.5 : 1.1}"`);
+      const lblUpper = ax.label.toUpperCase();
+      const crowdedTop = !ax.isBottom && !crop && ax.xLeft >= 140 && (ax.ticks || []).some((t) => t._showLabel !== false && t.x - ax.xLeft < 130);
+      if (crowdedTop) {
+        const avail = Math.max(80, ax.xLeft - 32);
+        const size = Math.min(7.8, avail / (lblUpper.length * 0.72));
+        axSvg += text(lblUpper, ax.xLeft - 12, ax.y - 4, size, `text-anchor="end" fill="${dCol}" letter-spacing="0.8"`);
+      } else {
+        const ly = ax.isBottom ? ax.y + 24 : ax.y - 20;
+        const lx = crop ? Math.max(ax.xLeft, crop[0] + 4) : ax.xLeft;
+        const size = crop ? Math.min(8.0, (crop[2] - 8) / (ax.label.length * 0.8)) : 8.0;
+        axSvg += text(lblUpper, lx, ly, size, `text-anchor="start" fill="${dCol}" letter-spacing="${crop ? 0.5 : 1.1}"`);
+      }
     }
     const fits = (t) => {
       if (!crop) return true;

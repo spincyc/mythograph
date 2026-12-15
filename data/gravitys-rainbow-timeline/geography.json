@@ -88,7 +88,63 @@
   "cycle": {
     "closedLoop": true,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "harmonicUnit": "Liturgical & V-2 Parabolic Cycle",
+    "causalRoots": [
+      "gr-william-slothrop",
+      "gr-herero-1904",
+      "gr-jamf-1920"
+    ],
+    "loops": [
+      {
+        "id": "rocket-00000-arc",
+        "label": "Rocket 00000 & Schwarzgerät Parabolic Loop",
+        "kind": "cycle",
+        "closed": true,
+        "eventIds": [
+          "gr-william-slothrop",
+          "gr-katje-oven",
+          "gr-teletype",
+          "gr-rocket-00000",
+          "gr-rocket-00001",
+          "gr-bridge-hex",
+          "gr-orpheus-theatre"
+        ],
+        "note": "Part IV loops backward from the September heath to Blicero's Easter 1945 launch of Gottfried in 00000 and cuts to the suspended descent over the Orpheus cinema."
+      },
+      {
+        "id": "slothrop-conditioning",
+        "label": "Jamf Conditioning & Harmonica Echo",
+        "kind": "causal",
+        "closed": false,
+        "eventIds": [
+          "gr-jamf-1920",
+          "gr-poisson-map",
+          "gr-st-veronicas",
+          "gr-katje-film",
+          "gr-octopus-grigori",
+          "gr-harmonica",
+          "gr-slothrop-scatters"
+        ],
+        "note": "Pointsman's disputed Pavlovian chain from infant conditioning and the filmed beach setup to the recovered harmonica and Slothrop's dispersion."
+      },
+      {
+        "id": "pokler-cinema-memory",
+        "label": "Alpdrücken & Mittelbau-Dora Flashback",
+        "kind": "retrograde",
+        "closed": false,
+        "eventIds": [
+          "gr-alpdrucken",
+          "gr-summer-visits",
+          "gr-dora-visit",
+          "gr-dora-liberation",
+          "gr-set",
+          "gr-anubis-bianca",
+          "gr-pig"
+        ],
+        "note": "Greta on the abandoned Alpdrücken set triggers Pökler's Weimar cinema memory, Zwölfkinder summer visits, and his pre-liberation entry into Dora."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -294,7 +350,11 @@
         "Part II: Un Perm' au Casino Hermann Goering"
       ],
       "note": "The London bombardment begins in September 1944 and continues into March 1945.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "slothrop",
+        "counterforce"
+      ]
     },
     {
       "id": "sp-2",
@@ -307,7 +367,10 @@
         "Part III: In the Zone"
       ],
       "note": "The summer visits punctuate Pökler’s recollections. Their exact number and Ilse’s identity remain uncertain.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "pokler"
+      ]
     },
     {
       "id": "sp-3",
@@ -321,7 +384,10 @@
         "Part IV: The Counterforce"
       ],
       "note": "The pursuit leads from Nordhausen to Berlin and the Baltic. Later reports make his whereabouts uncertain.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "slothrop"
+      ]
     },
     {
       "id": "sp-4",
@@ -334,7 +400,10 @@
         "Part IV: The Counterforce"
       ],
       "note": "Enzian’s group seeks components in the Zone and later carries the disassembled rocket to the heath.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "enzian"
+      ]
     },
     {
       "id": "sp-5",
@@ -347,7 +416,10 @@
         "Part IV: The Counterforce"
       ],
       "note": "The final montage joins the spring launch to the cinema. This span represents the narrative cut, with no measured duration.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "blicero"
+      ]
     }
   ],
   "events": [
@@ -369,7 +441,17 @@
       "refs": [
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 33,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "17th c.",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-herero-1904",
@@ -390,7 +472,14 @@
         5,
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 20,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "1904–08",
+      "actors": [
+        "enzian"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "gr-jamf-1920",
@@ -411,7 +500,18 @@
         11,
         0
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 4,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "c. 1920",
+      "actors": [
+        "slothrop",
+        "pointsman"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-weissmann-enzian",
@@ -430,7 +530,15 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 21,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "1920s",
+      "actors": [
+        "blicero",
+        "enzian"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "gr-alpdrucken",
@@ -449,7 +557,17 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 26,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Weimar Film",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-leni",
@@ -469,7 +587,14 @@
       "refs": [
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Weimar",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "gr-summer-visits",
@@ -489,7 +614,17 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 27,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "1938–44",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-katje-oven",
@@ -509,7 +644,17 @@
       "refs": [
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 5,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Autumn '44",
+      "actors": [
+        "blicero"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-banana-breakfast",
@@ -530,7 +675,15 @@
         9,
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 1,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Advent '44",
+      "altCalendarDate": "Advent · c. Dec 18, 1944",
+      "actors": [
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-poisson-map",
@@ -551,7 +704,19 @@
         11,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 2,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Advent '44",
+      "actors": [
+        "slothrop",
+        "counterforce",
+        "pointsman"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-st-veronicas",
@@ -570,7 +735,18 @@
       "refs": [
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 3,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Advent '44",
+      "actors": [
+        "slothrop",
+        "pointsman"
+      ],
+      "narrativeRole": "vision",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-katje-film",
@@ -591,7 +767,18 @@
         11,
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Winter '44",
+      "actors": [
+        "pointsman",
+        "slothrop"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-evensong",
@@ -610,7 +797,15 @@
       "refs": [
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 7,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Advent '44",
+      "altCalendarDate": "Advent Liturgy (GR 136)",
+      "actors": [
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-christmas",
@@ -630,7 +825,16 @@
       "refs": [
         11
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 8,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Dec 24, 1944",
+      "altCalendarDate": "Christmas Eve",
+      "actors": [
+        "pointsman",
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-boxing",
@@ -650,7 +854,15 @@
       "refs": [
         11
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 10,
+      "readingSegment": "Part I · Beyond the Zero",
+      "axisLabel": "Dec 26, 1944",
+      "altCalendarDate": "Boxing Day",
+      "actors": [
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-octopus-grigori",
@@ -670,7 +882,18 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 11,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Winter '45",
+      "actors": [
+        "slothrop",
+        "pointsman"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-tantivy-vanishes",
@@ -689,7 +912,15 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 12,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Winter '45",
+      "actors": [
+        "slothrop",
+        "pointsman"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-pudding",
@@ -709,7 +940,15 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 13,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Early 1945",
+      "actors": [
+        "counterforce",
+        "pointsman"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-teletype",
@@ -729,7 +968,18 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 14,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Spring '45",
+      "actors": [
+        "slothrop",
+        "blicero"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-escape",
@@ -750,7 +1000,14 @@
         12,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 15,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Spring '45",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-rocket-00000",
@@ -771,7 +1028,18 @@
         15,
         10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 44,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Easter 1945",
+      "altCalendarDate": "Easter / Apr 1, 1945 (critical)",
+      "actors": [
+        "blicero"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-dora-visit",
@@ -793,7 +1061,17 @@
         8,
         13
       ],
-      "locator": "III · Pökler at the camp"
+      "locator": "III · Pökler at the camp",
+      "readingOrder": 28,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Apr 1945",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-dora-liberation",
@@ -813,7 +1091,18 @@
         8
       ],
       "locator": "III · Historical context for the Dora episode",
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 29,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Apr 11, 1945",
+      "altCalendarDate": "US 3rd Armored · Apr 11, 1945",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-zurich-veday",
@@ -833,7 +1122,15 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 16,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "May 1945",
+      "altCalendarDate": "V-E Day · May 8, 1945",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-whitsun",
@@ -854,7 +1151,16 @@
         12,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 17,
+      "readingSegment": "Part II · Casino Hermann Goering",
+      "axisLabel": "Whitsun '45",
+      "altCalendarDate": "Whitsun · May 1945",
+      "actors": [
+        "pointsman",
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-train",
@@ -874,7 +1180,14 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 18,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "May 1945",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-mittelwerk",
@@ -895,7 +1208,15 @@
         13,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 19,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "May 1945",
+      "actors": [
+        "slothrop",
+        "pokler"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-brocken-balloon",
@@ -914,7 +1235,14 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 22,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Early Summer",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-rocketman",
@@ -934,7 +1262,14 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 23,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Berlin '45",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-potsdam-raid",
@@ -955,7 +1290,16 @@
         13,
         4
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Jul–Aug '45",
+      "altCalendarDate": "Potsdam · Jul 17–Aug 2, 1945",
+      "actors": [
+        "slothrop",
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-set",
@@ -975,7 +1319,18 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 25,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Summer '45",
+      "actors": [
+        "slothrop",
+        "pokler"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-anubis-bianca",
@@ -995,7 +1350,18 @@
         13,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 30,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Summer '45",
+      "actors": [
+        "slothrop",
+        "pokler"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-peenemuende",
@@ -1015,7 +1381,14 @@
       "refs": [
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Summer '45",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-engine",
@@ -1036,7 +1409,15 @@
         14,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 32,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Summer '45",
+      "actors": [
+        "slothrop",
+        "pokler"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-pig",
@@ -1056,7 +1437,18 @@
       "refs": [
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 34,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Late Summer",
+      "actors": [
+        "slothrop",
+        "pokler"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "pokler-cinema-memory"
+      ]
     },
     {
       "id": "gr-marvy",
@@ -1076,7 +1468,15 @@
       "refs": [
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 35,
+      "readingSegment": "Part III · In the Zone",
+      "axisLabel": "Aug 1945",
+      "actors": [
+        "slothrop",
+        "pointsman"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-harmonica",
@@ -1097,7 +1497,18 @@
         15,
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 36,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Aug 1945",
+      "actors": [
+        "slothrop",
+        "counterforce"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-mexico",
@@ -1117,7 +1528,15 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 37,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Aug 1945",
+      "actors": [
+        "counterforce",
+        "pointsman"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-byron",
@@ -1137,7 +1556,14 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 38,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Inset",
+      "actors": [
+        "pokler"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "gr-hiroshima",
@@ -1157,7 +1583,15 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 39,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Aug 6+, 1945",
+      "altCalendarDate": "Hiroshima · ≥ Aug 6, 1945 (GR 693)",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-slothrop-scatters",
@@ -1177,7 +1611,17 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 40,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Late Summer",
+      "actors": [
+        "slothrop"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "slothrop-conditioning"
+      ]
     },
     {
       "id": "gr-counterforce-dinner",
@@ -1196,7 +1640,14 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 41,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Late Summer",
+      "actors": [
+        "counterforce"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "gr-rocket-00001",
@@ -1217,7 +1668,18 @@
         15,
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 42,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Sept 1945",
+      "altCalendarDate": "Feast of the Cross · Sept 14?",
+      "actors": [
+        "enzian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-bridge-hex",
@@ -1237,7 +1699,17 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 43,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Sept 1945",
+      "actors": [
+        "enzian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     },
     {
       "id": "gr-orpheus-theatre",
@@ -1258,7 +1730,19 @@
         15,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 45,
+      "readingSegment": "Part IV · The Counterforce",
+      "axisLabel": "Orpheus Δt",
+      "altCalendarDate": "Suspended descent (GR 760)",
+      "actors": [
+        "blicero",
+        "slothrop"
+      ],
+      "narrativeRole": "epilogue",
+      "loopGroups": [
+        "rocket-00000-arc"
+      ]
     }
   ],
   "links": [
@@ -1399,5 +1883,115 @@
       15
     ],
     "travel": "The last pages cut back to Gottfried in spring and forward to a movie audience. The suspended descent recalls the first scream. The novel gives no continuous flight time or proof of literal time travel."
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "Liturgical / Year",
+    "playheadLabel": "Cycle",
+    "bookOrder": [
+      "Part I: Beyond the Zero",
+      "Part II: Un Perm' au Casino Hermann Goering",
+      "Part III: In the Zone",
+      "Part IV: The Counterforce"
+    ],
+    "actors": [
+      {
+        "id": "slothrop",
+        "label": "Tyrone Slothrop",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "blicero",
+        "label": "Blicero & Gottfried (00000)",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "enzian",
+        "label": "Enzian & Tchitcherine",
+        "color": "#2b7a57",
+        "kind": "group"
+      },
+      {
+        "id": "pokler",
+        "label": "Franz Pökler & Greta",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "counterforce",
+        "label": "Roger Mexico & Counterforce",
+        "color": "#6a3c85",
+        "kind": "faction"
+      },
+      {
+        "id": "pointsman",
+        "label": "Pointsman & PISCES",
+        "color": "#565652",
+        "kind": "faction"
+      }
+    ],
+    "presets": [
+      {
+        "id": "beyond-the-zero",
+        "label": "Beyond the Zero (Dec 1944)",
+        "note": "Advent to Boxing Day 1944 in V-2 London: Pirate's breakfast, Slothrop's map, Evensong, and Pointsman's Christmas choice.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Part I: Beyond the Zero"
+        ],
+        "domain": [
+          200,
+          305
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "the-zone-summer-1945",
+        "label": "The Zone (Summer 1945)",
+        "note": "Slothrop's May–August 1945 odyssey through Mittelwerk, the Brocken, Potsdam, the Anubis, and Zwölfkinder.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Part III: In the Zone"
+        ],
+        "domain": [
+          400,
+          505
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "liturgical-v2-cycle",
+        "label": "Liturgical & V-2 Cycle (Dec 1944–Sept 1945)",
+        "note": "Weisenburger's nine-month church calendar from Advent 1944 through Easter 00000, Whitsun, and Hiroshima to the Feast of the Cross.",
+        "projection": "calendar-worlds",
+        "domain": [
+          200,
+          600
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "rocket-00000-loop",
+        "label": "Rocket 00000 & Schwarzgerät Loop",
+        "note": "Causal-loop projection of Blicero's Schwarzgerät arc from the September heath backward to Easter 1945 and forward to the Orpheus cinema.",
+        "projection": "causal-loop",
+        "loopId": "rocket-00000-arc",
+        "fitAxes": true
+      },
+      {
+        "id": "four-part-reading",
+        "label": "Four-Part Reading Sequence",
+        "note": "Restores Parts I–IV textual disclosure order, placing William Slothrop and the Herero genocide in Part III and Rocket 00000 at the close of Part IV.",
+        "projection": "reading",
+        "fitAxes": false
+      }
+    ]
   }
 }

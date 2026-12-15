@@ -847,7 +847,10 @@
         "Ruin",
         "Wrath"
       ],
-      "note": "The youth at the fair becomes the champion who confronts Calidus."
+      "note": "The youth at the fair becomes the champion who confronts Calidus.",
+      "actors": [
+        "rb-1"
+      ]
     },
     {
       "id": "sp-3",
@@ -862,7 +865,11 @@
         "Ruin",
         "Wrath"
       ],
-      "note": "His understanding of the role changes at Murias."
+      "note": "His understanding of the role changes at Murias.",
+      "actors": [
+        "rb-2",
+        "asroth"
+      ]
     },
     {
       "id": "sp-4",
@@ -876,7 +883,11 @@
         "A Time of Dread",
         "A Time of Blood"
       ],
-      "note": "The prison survives the loss of Asroth’s hand until the second attack."
+      "note": "The prison survives the loss of Asroth’s hand until the second attack.",
+      "actors": [
+        "asroth",
+        "rb-3"
+      ]
     },
     {
       "id": "sp-5",
@@ -890,7 +901,11 @@
         "A Time of Blood",
         "A Time of Courage"
       ],
-      "note": "The killings in the north precede the rise of the Revenants and the final gathering at Dun Seren."
+      "note": "The killings in the north precede the rise of the Revenants and the final gathering at Dun Seren.",
+      "actors": [
+        "rb-5",
+        "rb-6"
+      ]
     }
   ],
   "events": [
@@ -913,7 +928,14 @@
       "refs": [
         6,
         11
-      ]
+      ],
+      "readingOrder": 1,
+      "readingSegment": "Malice",
+      "axisLabel": "Halvor's Myth",
+      "actors": [
+        "asroth"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "bn-treasures",
@@ -934,7 +956,11 @@
       "refs": [
         11,
         6
-      ]
+      ],
+      "readingOrder": 2,
+      "readingSegment": "Malice",
+      "axisLabel": "Seven Treasures",
+      "narrativeRole": "prologue"
     },
     {
       "id": "bn-evnis-oath",
@@ -954,7 +980,11 @@
       "note": "Evnis meets Rhin and Uthas in secret. His pact precedes the events at Dun Carreg by eighteen years.",
       "refs": [
         11
-      ]
+      ],
+      "readingOrder": 3,
+      "readingSegment": "Malice",
+      "axisLabel": "Wolf Moon 1122",
+      "narrativeRole": "prologue"
     },
     {
       "id": "bn-fair",
@@ -975,6 +1005,12 @@
       "refs": [
         11,
         3
+      ],
+      "readingOrder": 4,
+      "readingSegment": "Malice",
+      "axisLabel": "Birth Moon 1140",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -995,6 +1031,12 @@
       "note": "Aquilus invokes the coming eclipse and urges an alliance. Nathair prefers an empire under a single ruler.",
       "refs": [
         11
+      ],
+      "readingOrder": 5,
+      "readingSegment": "Malice",
+      "axisLabel": "1140 · Jerolin",
+      "actors": [
+        "rb-2"
       ]
     },
     {
@@ -1015,6 +1057,12 @@
       "note": "Corban invokes the king’s justice to save the last cub of the litter and receives permission to keep her.",
       "refs": [
         11
+      ],
+      "readingOrder": 6,
+      "readingSegment": "Malice",
+      "axisLabel": "Wolven Den",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1036,6 +1084,12 @@
       "refs": [
         11,
         15
+      ],
+      "readingOrder": 7,
+      "readingSegment": "Malice",
+      "axisLabel": "Telassar Mantle",
+      "actors": [
+        "rb-2"
       ]
     },
     {
@@ -1057,6 +1111,13 @@
       "refs": [
         11,
         15
+      ],
+      "readingOrder": 8,
+      "readingSegment": "Malice",
+      "axisLabel": "Dun Carreg Falls",
+      "actors": [
+        "rb-1",
+        "rb-2"
       ]
     },
     {
@@ -1078,7 +1139,10 @@
       "refs": [
         15,
         16
-      ]
+      ],
+      "readingOrder": 9,
+      "readingSegment": "Valour",
+      "axisLabel": "Lykos's Pits"
     },
     {
       "id": "bn-haldis-fidele",
@@ -1099,6 +1163,12 @@
       "refs": [
         7,
         15
+      ],
+      "readingOrder": 10,
+      "readingSegment": "Valour",
+      "axisLabel": "Domhain Refuge",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1120,6 +1190,12 @@
       "refs": [
         16,
         15
+      ],
+      "readingOrder": 11,
+      "readingSegment": "Valour",
+      "axisLabel": "Cywen Captive",
+      "actors": [
+        "rb-2"
       ]
     },
     {
@@ -1140,7 +1216,10 @@
       "note": "Maquin refuses the fight demanded of him. He and Orgull exploit the ensuing disorder to escape.",
       "refs": [
         16
-      ]
+      ],
+      "readingOrder": 12,
+      "readingSegment": "Valour",
+      "axisLabel": "Arena Riot"
     },
     {
       "id": "bn-valour-murias",
@@ -1162,6 +1241,13 @@
         16,
         15,
         17
+      ],
+      "readingOrder": 13,
+      "readingSegment": "Valour",
+      "axisLabel": "Murias Cauldron",
+      "actors": [
+        "rb-1",
+        "rb-2"
       ]
     },
     {
@@ -1183,6 +1269,13 @@
       "refs": [
         17,
         15
+      ],
+      "readingOrder": 14,
+      "readingSegment": "Ruin",
+      "axisLabel": "Nathair's Choice",
+      "actors": [
+        "rb-2",
+        "asroth"
       ]
     },
     {
@@ -1204,6 +1297,12 @@
       "refs": [
         17,
         18
+      ],
+      "readingOrder": 15,
+      "readingSegment": "Ruin",
+      "axisLabel": "Gramm's Hold",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1225,6 +1324,13 @@
       "refs": [
         17,
         12
+      ],
+      "readingOrder": 16,
+      "readingSegment": "Ruin",
+      "axisLabel": "Great Tree Oath",
+      "actors": [
+        "rb-1",
+        "rb-3"
       ]
     },
     {
@@ -1245,7 +1351,10 @@
       "note": "A bid for peace turns violent. Veradis kills his own father in the confusion and his loyalty to Nathair comes under strain.",
       "refs": [
         17
-      ]
+      ],
+      "readingOrder": 17,
+      "readingSegment": "Ruin",
+      "axisLabel": "Rowan-Meet"
     },
     {
       "id": "bn-prophecy",
@@ -1266,6 +1375,13 @@
       "refs": [
         17,
         19
+      ],
+      "readingOrder": 18,
+      "readingSegment": "Ruin",
+      "axisLabel": "Meical Confesses",
+      "actors": [
+        "rb-1",
+        "rb-3"
       ]
     },
     {
@@ -1287,6 +1403,14 @@
       "refs": [
         17,
         20
+      ],
+      "readingOrder": 19,
+      "readingSegment": "Ruin",
+      "axisLabel": "Drassil Seized",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-3"
       ]
     },
     {
@@ -1308,6 +1432,12 @@
       "refs": [
         17,
         20
+      ],
+      "readingOrder": 20,
+      "readingSegment": "Ruin",
+      "axisLabel": "Jotun Capture",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1329,6 +1459,12 @@
       "refs": [
         20,
         19
+      ],
+      "readingOrder": 21,
+      "readingSegment": "Wrath",
+      "axisLabel": "North Captivity",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1349,6 +1485,12 @@
       "note": "Storm reappears alive and protects Corban. He gains the starstone dagger after the fighting.",
       "refs": [
         19
+      ],
+      "readingOrder": 22,
+      "readingSegment": "Wrath",
+      "axisLabel": "Storm Returns",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1370,6 +1512,12 @@
       "refs": [
         19,
         8
+      ],
+      "readingOrder": 23,
+      "readingSegment": "Wrath",
+      "axisLabel": "Plain Duel",
+      "actors": [
+        "rb-2"
       ]
     },
     {
@@ -1390,6 +1538,14 @@
       "note": "Asroth and his host enter the physical world. The same passage admits the Ben-Elim, including Meical.",
       "refs": [
         19
+      ],
+      "readingOrder": 24,
+      "readingSegment": "Wrath",
+      "axisLabel": "Both Hosts Cross",
+      "actors": [
+        "rb-1",
+        "rb-3",
+        "asroth"
       ]
     },
     {
@@ -1412,6 +1568,14 @@
         8,
         19,
         21
+      ],
+      "readingOrder": 25,
+      "readingSegment": "Wrath",
+      "axisLabel": "The Unmaking",
+      "actors": [
+        "rb-1",
+        "rb-3",
+        "asroth"
       ]
     },
     {
@@ -1433,6 +1597,12 @@
       "refs": [
         8,
         19
+      ],
+      "readingOrder": 26,
+      "readingSegment": "Wrath",
+      "axisLabel": "Dun Seren Founded",
+      "actors": [
+        "rb-1"
       ]
     },
     {
@@ -1456,7 +1626,14 @@
         10,
         13,
         14
-      ]
+      ],
+      "readingOrder": 27,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "+130 Yr Rule",
+      "actors": [
+        "rb-4"
+      ],
+      "narrativeRole": "recap"
     },
     {
       "id": "bn-bleda-hostage",
@@ -1476,7 +1653,10 @@
       "note": "The Ben-Elim intervene in the clan fighting. Erdene submits and her son Bleda is taken to be raised among their wards.",
       "refs": [
         22
-      ]
+      ],
+      "readingOrder": 28,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "Erdene Surrender"
     },
     {
       "id": "bn-desolation-omen",
@@ -1497,6 +1677,12 @@
       "refs": [
         14,
         22
+      ],
+      "readingOrder": 29,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "The Desolation",
+      "actors": [
+        "rb-5"
       ]
     },
     {
@@ -1517,6 +1703,12 @@
       "note": "Olin dies and the sword he made disappears. Drem doubts that the white bear caused his father’s wounds.",
       "refs": [
         22
+      ],
+      "readingOrder": 30,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "Olin's Sword",
+      "actors": [
+        "rb-5"
       ]
     },
     {
@@ -1537,6 +1729,12 @@
       "note": "The intruders sever Asroth’s hand and escape with it. His body remains trapped at Drassil.",
       "refs": [
         22
+      ],
+      "readingOrder": 31,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "Asroth's Hand",
+      "actors": [
+        "asroth"
       ]
     },
     {
@@ -1558,6 +1756,12 @@
       "refs": [
         22,
         23
+      ],
+      "readingOrder": 32,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "Riv's Wings",
+      "actors": [
+        "rb-6"
       ]
     },
     {
@@ -1579,6 +1783,13 @@
       "refs": [
         22,
         23
+      ],
+      "readingOrder": 33,
+      "readingSegment": "A Time of Dread",
+      "axisLabel": "Starstone Lake",
+      "actors": [
+        "rb-4",
+        "rb-5"
       ]
     },
     {
@@ -1600,6 +1811,12 @@
       "refs": [
         21,
         23
+      ],
+      "readingOrder": 34,
+      "readingSegment": "A Time of Blood",
+      "axisLabel": "Forn Refuge",
+      "actors": [
+        "rb-6"
       ]
     },
     {
@@ -1621,6 +1838,12 @@
       "refs": [
         21,
         23
+      ],
+      "readingOrder": 35,
+      "readingSegment": "A Time of Blood",
+      "axisLabel": "Order of Bright",
+      "actors": [
+        "rb-5"
       ]
     },
     {
@@ -1641,6 +1864,12 @@
       "note": "The attack on Fritha’s warband runs into hidden pits. Drem fights Ulf as the Order struggles against the Revenants.",
       "refs": [
         21
+      ],
+      "readingOrder": 36,
+      "readingSegment": "A Time of Blood",
+      "axisLabel": "Fritha's Ambush",
+      "actors": [
+        "rb-5"
       ]
     },
     {
@@ -1662,6 +1891,13 @@
       "refs": [
         21,
         24
+      ],
+      "readingOrder": 37,
+      "readingSegment": "A Time of Blood",
+      "axisLabel": "Asroth Freed",
+      "actors": [
+        "rb-6",
+        "asroth"
       ]
     },
     {
@@ -1683,6 +1919,12 @@
       "refs": [
         24,
         12
+      ],
+      "readingOrder": 38,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Forn Council",
+      "actors": [
+        "rb-6"
       ]
     },
     {
@@ -1704,6 +1946,12 @@
       "refs": [
         24,
         25
+      ],
+      "readingOrder": 39,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Dun Seren Siege",
+      "actors": [
+        "rb-5"
       ]
     },
     {
@@ -1724,6 +1972,12 @@
       "note": "The defense gives way before Asroth. Survivors fall back across the river and join forces with Byrne’s Order.",
       "refs": [
         25
+      ],
+      "readingOrder": 40,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Ripa Crossing",
+      "actors": [
+        "rb-6"
       ]
     },
     {
@@ -1744,6 +1998,14 @@
       "note": "Byrne binds Asroth. Riv and Cullen wound him, Drem strikes with the starstone sword and Balur delivers the finishing blow.",
       "refs": [
         25
+      ],
+      "readingOrder": 41,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Field at Balara",
+      "actors": [
+        "rb-5",
+        "rb-6",
+        "asroth"
       ]
     },
     {
@@ -1765,7 +2027,10 @@
       "refs": [
         25,
         26
-      ]
+      ],
+      "readingOrder": 42,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Bleda Falls"
     },
     {
       "id": "bn-door",
@@ -1785,6 +2050,14 @@
       "note": "Byrne opens a way back to the Otherworld. Meical leads the willing through before Byrne expels the remaining Ben-Elim and Kadoshim.",
       "refs": [
         25
+      ],
+      "readingOrder": 43,
+      "readingSegment": "A Time of Courage",
+      "axisLabel": "Doorway Closes",
+      "actors": [
+        "rb-3",
+        "rb-5",
+        "rb-6"
       ]
     }
   ],
@@ -1960,5 +2233,122 @@
       14
     ],
     "travel": "Read the prophecy first as Halvor records it, then return to it after Meical’s confession. His account changes the meaning of the earlier signs."
+  },
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": [
+      "story",
+      "reading"
+    ],
+    "timeUnit": "Age of Exiles & War Phase",
+    "playheadLabel": "Banished Lands Era",
+    "bookOrder": [
+      "Malice",
+      "Valour",
+      "Ruin",
+      "Wrath",
+      "A Time of Dread",
+      "A Time of Blood",
+      "A Time of Courage"
+    ],
+    "actors": [
+      {
+        "id": "rb-1",
+        "label": "Corban",
+        "color": "#1652b8",
+        "kind": "character"
+      },
+      {
+        "id": "rb-2",
+        "label": "Nathair",
+        "color": "#b52332",
+        "kind": "character"
+      },
+      {
+        "id": "rb-3",
+        "label": "Meical",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "rb-4",
+        "label": "Sig",
+        "color": "#c4680c",
+        "kind": "character"
+      },
+      {
+        "id": "rb-5",
+        "label": "Drem",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "rb-6",
+        "label": "Riv",
+        "color": "#a8336e",
+        "kind": "character"
+      },
+      {
+        "id": "asroth",
+        "label": "Asroth",
+        "color": "#7f1d1d",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "faithful-and-fallen",
+        "label": "The Faithful and the Fallen (Books 1–4)",
+        "note": "Expands the First God-War from Evnis's 1122 oath through Meical's confession to the sealing at Drassil.",
+        "projection": "story",
+        "books": [
+          "Malice",
+          "Valour",
+          "Ruin",
+          "Wrath"
+        ],
+        "domain": [
+          100,
+          300
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "blood-and-bone",
+        "label": "Of Blood and Bone (Books 5–7)",
+        "note": "Focuses on Drem and Riv's war 130 years later, rescuing all three sequel novels to full width.",
+        "projection": "story",
+        "books": [
+          "A Time of Dread",
+          "A Time of Blood",
+          "A Time of Courage"
+        ],
+        "domain": [
+          400,
+          500
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "asroth-iron-prison",
+        "label": "Asroth & The Iron Prison Arc",
+        "note": "Follows Asroth from Halvor's schism through his sealing under Drassil, stolen hand, and breakout.",
+        "projection": "story",
+        "actor": "asroth",
+        "fitAxes": true
+      },
+      {
+        "id": "corban-bright-star",
+        "label": "Corban & The Bright Star",
+        "note": "Traces Corban from the Spring Fair at Dun Carreg through Jotun captivity to the Unmaking.",
+        "projection": "story",
+        "actor": "rb-1",
+        "domain": [
+          108,
+          300
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

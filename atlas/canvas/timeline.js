@@ -340,11 +340,22 @@
     ctx.globalAlpha = 1;
     const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);
     if (ax.label) {
-      ctx.textAlign = "left";
-      ctx.font = `${c.font.weight} 8.0px ${c.font.face}`;
-      if (hasLS) ctx.letterSpacing = "1.1px";
+      const lblUpper = ax.label.toUpperCase();
+      const crowdedTop = !ax.isBottom && ax.xLeft >= 140 && (ax.ticks || []).some((t) => t._showLabel !== false && t.x - ax.xLeft < 130);
       ctx.fillStyle = dCol;
-      ctx.fillText(ax.label.toUpperCase(), ax.xLeft, ax.isBottom ? ax.y + 24 : ax.y - 20);
+      if (crowdedTop) {
+        const avail = Math.max(80, ax.xLeft - 32);
+        const size = Math.min(7.8, avail / (lblUpper.length * 0.72));
+        ctx.textAlign = "right";
+        ctx.font = `${c.font.weight} ${size}px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "0.8px";
+        ctx.fillText(lblUpper, ax.xLeft - 12, ax.y - 4);
+      } else {
+        ctx.textAlign = "left";
+        ctx.font = `${c.font.weight} 8.0px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "1.1px";
+        ctx.fillText(lblUpper, ax.xLeft, ax.isBottom ? ax.y + 24 : ax.y - 20);
+      }
     }
     ctx.textAlign = "center";
     if (hasLS) ctx.letterSpacing = "0px";

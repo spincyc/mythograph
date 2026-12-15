@@ -850,5 +850,214 @@
         "relatedIds": ["sauncho", "fritz", "facet_i", "facet_iii", "facet_v"]
       }
     ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Network"
+      },
+      {
+        "id": "chain-only",
+        "label": "20 kg Chain"
+      },
+      {
+        "id": "confirmed",
+        "label": "Confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Hypotheses"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "20 kg Heroin Chain",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Chain Steps",
+      "stops": [
+        {
+          "value": 0,
+          "id": "step-1",
+          "label": "Step 1 · Schooner to Heroin Ring",
+          "detail": "The Golden Fang schooner transfers 20 kg into SE Asian narcotics ring"
+        },
+        {
+          "value": 1,
+          "id": "step-2",
+          "label": "Step 2 · Offloaded to Adrian Prussia",
+          "detail": "Heroin ring offloads 20 kg to LAPD-shielded hitman Adrian Prussia"
+        },
+        {
+          "value": 2,
+          "id": "step-3",
+          "label": "Step 3 · Bigfoot Lifts 20 kg",
+          "detail": "Det. Bigfoot Bjornsen seizes the 20 kg brick after Prussia's downfall"
+        },
+        {
+          "value": 3,
+          "id": "step-4",
+          "label": "Step 4 · Planted in Doc's Trunk",
+          "detail": "Bigfoot plants the 20 kg stash inside Doc Sportello's trunk"
+        },
+        {
+          "value": 4,
+          "id": "step-5",
+          "label": "Step 5 · Fenway Swap Frees Coy",
+          "detail": "Doc returns 20 kg to Crocker Fenway to buy Coy Harlingen's freedom"
+        }
+      ]
+    },
+    "eras": [
+      {
+        "id": "act-1-disappearance",
+        "label": "Act I · Wolfmann Disappearance",
+        "note": "Shasta's late-night warning, Channel View Estates, and Glen Charlock's murder.",
+        "nodeIds": [
+          "doc",
+          "shasta",
+          "wolfmann",
+          "bigfoot",
+          "charlock",
+          "sloane",
+          "warbling",
+          "tariq",
+          "penny_jade"
+        ],
+        "order": 1
+      },
+      {
+        "id": "act-2-schooner",
+        "label": "Act II · Schooner & Chryskylodon",
+        "note": "Coy Harlingen's resurrection, Sauncho's maritime trail, ARPAnet, and Chryskylodon detention.",
+        "nodeIds": [
+          "doc",
+          "shasta",
+          "coy",
+          "hope",
+          "sauncho",
+          "sortilege",
+          "fbi",
+          "vigilant",
+          "wolfmann",
+          "fritz"
+        ],
+        "order": 2
+      },
+      {
+        "id": "act-3-20kg-swap",
+        "label": "Act III · 20 kg Heroin Swap",
+        "note": "Adrian Prussia, Puck Beaverton, Bigfoot's trunk plant, and Crocker Fenway's exchange.",
+        "nodeIds": [
+          "doc",
+          "prussia",
+          "puck",
+          "bigfoot",
+          "fenway",
+          "coy",
+          "hope",
+          "vigilant",
+          "fbi"
+        ],
+        "order": 3
+      }
+    ],
+    "lenses": [
+      {
+        "id": "q1",
+        "label": "Law & Covert State",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q2",
+        "label": "Capital & Real Estate",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q3",
+        "label": "Gordita Beach & Witnesses",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q4",
+        "label": "Infiltrators & Subculture",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "act-1-disappearance",
+        "label": "Act I · Wolfmann",
+        "group": "Narrative Acts"
+      },
+      {
+        "id": "act-2-schooner",
+        "label": "Act II · Schooner",
+        "group": "Narrative Acts"
+      },
+      {
+        "id": "act-3-20kg-swap",
+        "label": "Act III · 20 kg Swap",
+        "group": "Narrative Acts"
+      },
+      {
+        "id": "custody",
+        "label": "Money / 20 kg Custody",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "violence",
+        "label": "Violence / Detention",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "surveillance",
+        "label": "Surveillance / State",
+        "group": "Leverage Vectors"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Hypothesis / Rumor",
+        "group": "Leverage Vectors"
+      }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "doc-ego-web",
+        "label": "Doc Sportello · Direct Investigation",
+        "note": "Isolates Doc's 1-hop leverage web linking Shasta, Bigfoot, Coy, Fenway, Sauncho, Sortilege, and Puck Beaverton.",
+        "focusId": "doc",
+        "hops": 1
+      },
+      {
+        "id": "heroin-20kg-chain",
+        "label": "Ledger I · 20 kg Heroin Custody Chain",
+        "note": "Strips the corkboard down to the numbered 5-step custody chain from the Golden Fang schooner to Coy Harlingen's release.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "paranoia-hypotheses",
+        "label": "Stoner Paranoia & Rumor Hypotheses",
+        "note": "Isolates the five unconfirmed Pynchon hypotheses — Sloane and Warbling's plot, Shasta's warning, and Sortilege's Lemurian omens.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "golden-fang-hub",
+        "label": "The Golden Fang · Five Facets",
+        "note": "Spotlights all five institutional masks — Schooner, Heroin Ring, Enterprises, Chryskylodon, and Covert State — and their direct tendrils.",
+        "focusId": "golden-fang",
+        "hops": 1
+      },
+      {
+        "id": "wolfmann-act-1",
+        "label": "Act I · Channel View Disappearance",
+        "note": "Focuses the opening disappearance cluster around Mickey Wolfmann, Shasta Fay, Glen Charlock, Sloane, and Tariq Khalil.",
+        "lens": "act-1-disappearance"
+      }
+    ]
   }
 }

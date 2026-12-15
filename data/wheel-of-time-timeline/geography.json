@@ -150,7 +150,101 @@
   "cycle": {
     "closedLoop": true,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "causalRoots": [
+      "wot-bore",
+      "wot-strike",
+      "wot-stone",
+      "wot-rhuidean"
+    ],
+    "loops": [
+      {
+        "id": "rhuidean-columns",
+        "label": "Rhuidean Glass Columns (Bore & Strike)",
+        "kind": "retrograde",
+        "closed": false,
+        "eventIds": [
+          "wot-bore",
+          "wot-strike",
+          "wot-rhuidean"
+        ],
+        "linkIds": [
+          0,
+          4
+        ],
+        "note": "Rand walks backward through the Rhuidean glass columns to witness the Drilling of the Bore and the Age of Legends that led to the Strike at Shayol Ghul."
+      },
+      {
+        "id": "portal-stone-flicker",
+        "label": "Portal Stone Flicker (Lost Months)",
+        "kind": "time-loop",
+        "closed": false,
+        "eventIds": [
+          "wot-mirror",
+          "wot-stone",
+          "wot-renna",
+          "wot-portal-jump",
+          "wot-falme"
+        ],
+        "linkIds": [
+          3
+        ],
+        "note": "Activating the Portal Stone toward Toman Head sends Rand's party through alternate lives while four months pass outside and Egwene is collared at Falme."
+      },
+      {
+        "id": "caemlyn-balefire",
+        "label": "Caemlyn Balefire Reversal",
+        "kind": "retrograde",
+        "closed": true,
+        "eventIds": [
+          "wot-lightning",
+          "wot-balefire"
+        ],
+        "linkIds": [
+          7
+        ],
+        "note": "Rand burns Rahvin backward out of the Pattern with balefire, undoing the lightning strike that had killed Mat, Aviendha, and Asmodean."
+      },
+      {
+        "id": "finn-doorway-rescue",
+        "label": "Twisted Doorway & Tower of Ghenjei",
+        "kind": "world-chain",
+        "closed": false,
+        "eventIds": [
+          "wot-finn",
+          "wot-cairhien-docks",
+          "wot-ghenjei",
+          "wot-merrilor"
+        ],
+        "linkIds": [
+          6
+        ],
+        "note": "Mat's Rhuidean bargain and Moiraine's disappearance through the red doorway converge in the Tower of Ghenjei rescue before Merrilor."
+      },
+      {
+        "id": "bore-time-dilation",
+        "label": "Shayol Ghul Dilation & Dragon Cycle",
+        "kind": "cycle",
+        "closed": true,
+        "eventIds": [
+          "wot-bore",
+          "wot-strike",
+          "wot-mount",
+          "wot-blood-snow",
+          "wot-pit",
+          "wot-clock",
+          "wot-bore-sealed",
+          "wot-ride"
+        ],
+        "linkIds": [
+          0,
+          1,
+          13,
+          14
+        ],
+        "note": "The Bore opened in the Age of Legends is patched by Lews Therin, warps time between Shayol Ghul and Merrilor, and is repaired whole by the Dragon Reborn."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -332,7 +426,10 @@
       "books": [
         "The Eye of the World"
       ],
-      "note": "After the counterstroke, men who channel go mad. The Breaking changes the face of the earth."
+      "note": "After the counterstroke, men who channel go mad. The Breaking changes the face of the earth.",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "sp-3",
@@ -378,7 +475,11 @@
         "New Spring",
         "The Eye of the World"
       ],
-      "note": "Gitara’s Foretelling sends Moiraine and Siuan in search of a newborn. The search eventually brings Moiraine to the Two Rivers."
+      "note": "Gitara’s Foretelling sends Moiraine and Siuan in search of a newborn. The search eventually brings Moiraine to the Two Rivers.",
+      "actors": [
+        "moiraine",
+        "lan"
+      ]
     },
     {
       "id": "sp-7",
@@ -395,7 +496,10 @@
         "Crossroads of Twilight",
         "The Gathering Storm"
       ],
-      "note": "Elaida rules in Tar Valon while the rebels choose their own Amyrlin. Egwene unites the two groups after the raid."
+      "note": "Elaida rules in Tar Valon while the rebels choose their own Amyrlin. Egwene unites the two groups after the raid.",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "sp-8",
@@ -408,7 +512,16 @@
         "Towers of Midnight",
         "A Memory of Light"
       ],
-      "note": "Caemlyn is already under attack before the council. The fighting at Merrilor and the contest at Shayol Ghul proceed at different rates."
+      "note": "Caemlyn is already under attack before the council. The fighting at Merrilor and the contest at Shayol Ghul proceed at different rates.",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin",
+        "egwene",
+        "moiraine",
+        "lan",
+        "nynaeve"
+      ]
     }
   ],
   "events": [
@@ -431,7 +544,18 @@
         13,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 22,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "Age of Legends",
+      "actors": [
+        "rand"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "rhuidean-columns",
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-strike",
@@ -452,7 +576,18 @@
         15,
         16
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "War of Power",
+      "actors": [
+        "rand"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "rhuidean-columns",
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-mount",
@@ -471,7 +606,17 @@
       "refs": [
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 7,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "The Breaking",
+      "actors": [
+        "rand"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-tar-valon",
@@ -487,7 +632,10 @@
       "refs": [
         6,
         17
-      ]
+      ],
+      "readingOrder": 1,
+      "readingSegment": "Lore & New Spring",
+      "axisLabel": "98–202 AB"
     },
     {
       "id": "wot-manetheren",
@@ -507,7 +655,14 @@
         18,
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Trolloc Wars",
+      "actors": [
+        "moiraine"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "wot-hawkwing",
@@ -524,7 +679,10 @@
       "refs": [
         6,
         1
-      ]
+      ],
+      "readingOrder": 2,
+      "readingSegment": "Lore & New Spring",
+      "axisLabel": "994 FY"
     },
     {
       "id": "wot-blood-snow",
@@ -545,7 +703,17 @@
         19,
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 3,
+      "readingSegment": "Lore & New Spring",
+      "axisLabel": "Late 978 NE",
+      "actors": [
+        "rand",
+        "moiraine"
+      ],
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-blue",
@@ -564,7 +732,13 @@
       "refs": [
         20
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 4,
+      "readingSegment": "Lore & New Spring",
+      "axisLabel": "979 NE",
+      "actors": [
+        "moiraine"
+      ]
     },
     {
       "id": "wot-moiraine-lan",
@@ -583,7 +757,14 @@
       "refs": [
         21
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 5,
+      "readingSegment": "Lore & New Spring",
+      "axisLabel": "979 NE · Bond",
+      "actors": [
+        "moiraine",
+        "lan"
+      ]
     },
     {
       "id": "wot-winternight",
@@ -604,7 +785,13 @@
         22,
         1
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 8,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Winternight 998",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "wot-leave",
@@ -623,7 +810,19 @@
       "refs": [
         23
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 10,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Spring 998 NE",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin",
+        "egwene",
+        "moiraine",
+        "lan",
+        "nynaeve"
+      ]
     },
     {
       "id": "wot-eye",
@@ -645,7 +844,19 @@
         25,
         26
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 11,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Spring 998 · Eye",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin",
+        "egwene",
+        "moiraine",
+        "lan",
+        "nynaeve"
+      ]
     },
     {
       "id": "wot-mirror",
@@ -665,7 +876,16 @@
         27,
         28
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 12,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "998 NE · Mirror",
+      "actors": [
+        "rand"
+      ],
+      "loopGroups": [
+        "portal-stone-flicker"
+      ]
     },
     {
       "id": "wot-stone",
@@ -684,7 +904,18 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 13,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "998 NE · Stone",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin"
+      ],
+      "loopGroups": [
+        "portal-stone-flicker"
+      ]
     },
     {
       "id": "wot-renna",
@@ -705,7 +936,16 @@
         30,
         31
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 15,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "998 NE · Falme",
+      "actors": [
+        "egwene"
+      ],
+      "loopGroups": [
+        "portal-stone-flicker"
+      ]
     },
     {
       "id": "wot-portal-jump",
@@ -724,7 +964,18 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 14,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Autumn 998 NE",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin"
+      ],
+      "loopGroups": [
+        "portal-stone-flicker"
+      ]
     },
     {
       "id": "wot-falme",
@@ -744,7 +995,18 @@
       "refs": [
         32
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 16,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Falme · 998 NE",
+      "actors": [
+        "rand",
+        "mat",
+        "perrin"
+      ],
+      "loopGroups": [
+        "portal-stone-flicker"
+      ]
     },
     {
       "id": "wot-mat-healed",
@@ -763,7 +1025,13 @@
       "refs": [
         33
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 17,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "999 NE · Tower",
+      "actors": [
+        "mat"
+      ]
     },
     {
       "id": "wot-staff",
@@ -782,7 +1050,13 @@
       "refs": [
         34
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 18,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "999 NE · Wager",
+      "actors": [
+        "mat"
+      ]
     },
     {
       "id": "wot-tear",
@@ -802,7 +1076,14 @@
       "refs": [
         35
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 19,
+      "readingSegment": "Bks 1–3 · Hunt & Tear",
+      "axisLabel": "Tear · 999 NE",
+      "actors": [
+        "rand",
+        "mat"
+      ]
     },
     {
       "id": "wot-finn",
@@ -821,7 +1102,16 @@
       "refs": [
         36
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 20,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Doorway",
+      "actors": [
+        "mat"
+      ],
+      "loopGroups": [
+        "finn-doorway-rescue"
+      ]
     },
     {
       "id": "wot-rhuidean",
@@ -842,7 +1132,16 @@
         10,
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 21,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Columns",
+      "actors": [
+        "rand"
+      ],
+      "loopGroups": [
+        "rhuidean-columns"
+      ]
     },
     {
       "id": "wot-tower-coup",
@@ -863,7 +1162,10 @@
         37,
         38
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 23,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Coup"
     },
     {
       "id": "wot-goldeneyes",
@@ -882,7 +1184,13 @@
       "refs": [
         39
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Emond's",
+      "actors": [
+        "perrin"
+      ]
     },
     {
       "id": "wot-battle-cairhien",
@@ -902,7 +1210,13 @@
       "refs": [
         40
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 25,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Cairhien",
+      "actors": [
+        "mat"
+      ]
     },
     {
       "id": "wot-cairhien-docks",
@@ -923,7 +1237,17 @@
         41,
         42
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 26,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Docks",
+      "actors": [
+        "moiraine",
+        "rand"
+      ],
+      "loopGroups": [
+        "finn-doorway-rescue"
+      ]
     },
     {
       "id": "wot-lightning",
@@ -943,7 +1267,18 @@
         43,
         44
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 27,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "Caemlyn · Strike",
+      "actors": [
+        "rand",
+        "mat",
+        "aviendha"
+      ],
+      "loopGroups": [
+        "caemlyn-balefire"
+      ]
     },
     {
       "id": "wot-balefire",
@@ -962,7 +1297,18 @@
       "refs": [
         43
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 28,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "Caemlyn · Undone",
+      "actors": [
+        "rand",
+        "mat",
+        "aviendha"
+      ],
+      "loopGroups": [
+        "caemlyn-balefire"
+      ]
     },
     {
       "id": "wot-heal",
@@ -981,7 +1327,13 @@
       "refs": [
         45
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 29,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Salidar",
+      "actors": [
+        "nynaeve"
+      ]
     },
     {
       "id": "wot-egwene-amyrlin",
@@ -1000,7 +1352,13 @@
       "refs": [
         46
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 30,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "999 NE · Amyrlin",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-dumais-wells",
@@ -1020,7 +1378,14 @@
       "refs": [
         47
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "readingSegment": "Bks 4–6 · Shadow & Chaos",
+      "axisLabel": "Dumai's Wells",
+      "actors": [
+        "rand",
+        "perrin"
+      ]
     },
     {
       "id": "wot-ebou-dar-bowl",
@@ -1039,7 +1404,13 @@
       "refs": [
         48
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 32,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "1000 NE · Rahad",
+      "actors": [
+        "nynaeve"
+      ]
     },
     {
       "id": "wot-illian",
@@ -1058,7 +1429,13 @@
       "refs": [
         49
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 33,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "1000 NE · Illian",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "wot-bowl-winds",
@@ -1077,7 +1454,14 @@
       "refs": [
         50
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 34,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "Bowl of Winds",
+      "actors": [
+        "nynaeve",
+        "aviendha"
+      ]
     },
     {
       "id": "wot-seanchan-altara",
@@ -1096,7 +1480,13 @@
       "refs": [
         51
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 35,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "Altara Campaign",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "wot-mat-tuon-escape",
@@ -1115,7 +1505,13 @@
       "refs": [
         52
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 36,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "Ebou Dar Escape",
+      "actors": [
+        "mat"
+      ]
     },
     {
       "id": "wot-cleansing",
@@ -1136,7 +1532,14 @@
         53,
         54
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 37,
+      "readingSegment": "Bks 7–9 · Crown to Cleansing",
+      "axisLabel": "The Cleansing",
+      "actors": [
+        "rand",
+        "nynaeve"
+      ]
     },
     {
       "id": "wot-beacon",
@@ -1155,7 +1558,13 @@
       "refs": [
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 38,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "The Beacon",
+      "actors": [
+        "aviendha"
+      ]
     },
     {
       "id": "wot-perrin-so-habor",
@@ -1174,7 +1583,13 @@
       "refs": [
         55
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 39,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "So Habor",
+      "actors": [
+        "perrin"
+      ]
     },
     {
       "id": "wot-axe",
@@ -1194,7 +1609,13 @@
         56,
         57
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 40,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "Perrin's Axe",
+      "actors": [
+        "perrin"
+      ]
     },
     {
       "id": "wot-twilight-siege",
@@ -1213,7 +1634,13 @@
       "refs": [
         58
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 41,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "Harbor Chain",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-semirhage-hand",
@@ -1232,7 +1659,13 @@
       "refs": [
         59
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 43,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "Semirhage Trap",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "wot-malden-tuon",
@@ -1253,7 +1686,13 @@
         60,
         61
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 42,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "Malden Rescue",
+      "actors": [
+        "perrin"
+      ]
     },
     {
       "id": "wot-vows",
@@ -1273,7 +1712,13 @@
         62,
         63
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 44,
+      "readingSegment": "Bks 10–11 · Crossroads & Knife",
+      "axisLabel": "Prince of Ravens",
+      "actors": [
+        "mat"
+      ]
     },
     {
       "id": "wot-verin",
@@ -1292,7 +1737,13 @@
       "refs": [
         64
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 45,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Verin's List",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-raid",
@@ -1312,7 +1763,13 @@
         65,
         66
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 46,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Seanchan Raid",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-tower-reunited",
@@ -1332,7 +1789,13 @@
       "refs": [
         67
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 47,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Tower Reunited",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-veins-gold",
@@ -1352,7 +1815,13 @@
       "refs": [
         68
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 48,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Veins of Gold",
+      "actors": [
+        "rand"
+      ]
     },
     {
       "id": "wot-wolf",
@@ -1373,7 +1842,14 @@
         70,
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 49,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Dragonmount Sync",
+      "actors": [
+        "perrin",
+        "rand"
+      ]
     },
     {
       "id": "wot-perrin-hammer",
@@ -1392,7 +1868,13 @@
       "refs": [
         71
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 50,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Mah'alleinir",
+      "actors": [
+        "perrin"
+      ]
     },
     {
       "id": "wot-future",
@@ -1413,7 +1895,14 @@
         73,
         11
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 51,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Future Columns",
+      "actors": [
+        "aviendha"
+      ],
+      "narrativeRole": "vision"
     },
     {
       "id": "wot-ghenjei",
@@ -1435,7 +1924,17 @@
         75,
         76
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 52,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Tower of Ghenjei",
+      "actors": [
+        "mat",
+        "moiraine"
+      ],
+      "loopGroups": [
+        "finn-doorway-rescue"
+      ]
     },
     {
       "id": "wot-caemlyn",
@@ -1454,7 +1953,11 @@
       "refs": [
         77
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 53,
+      "readingSegment": "Bks 12–13 · Storm & Midnight",
+      "axisLabel": "Caemlyn Falls",
+      "narrativeRole": "epilogue"
     },
     {
       "id": "wot-merrilor",
@@ -1475,7 +1978,19 @@
         78,
         79
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 54,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Merrilor Peace",
+      "actors": [
+        "rand",
+        "moiraine",
+        "egwene",
+        "aviendha"
+      ],
+      "loopGroups": [
+        "finn-doorway-rescue"
+      ]
     },
     {
       "id": "wot-pit",
@@ -1495,7 +2010,18 @@
         80,
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 55,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Shayol Ghul",
+      "actors": [
+        "rand",
+        "moiraine",
+        "nynaeve"
+      ],
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-clock",
@@ -1514,7 +2040,16 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 56,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "2 Hrs Outside",
+      "actors": [
+        "perrin"
+      ],
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-egwene-flame",
@@ -1534,7 +2069,13 @@
       "refs": [
         81
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 57,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Flame of Valon",
+      "actors": [
+        "egwene"
+      ]
     },
     {
       "id": "wot-lan",
@@ -1554,7 +2095,13 @@
         81,
         82
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 58,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Lan vs Demandred",
+      "actors": [
+        "lan"
+      ]
     },
     {
       "id": "wot-bore-sealed",
@@ -1574,7 +2121,18 @@
       "refs": [
         83
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 59,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Bore Sealed",
+      "actors": [
+        "rand",
+        "moiraine",
+        "nynaeve"
+      ],
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     },
     {
       "id": "wot-ride",
@@ -1593,7 +2151,17 @@
       "refs": [
         84
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 60,
+      "readingSegment": "Bk 14 · A Memory of Light",
+      "axisLabel": "Fourth Age",
+      "actors": [
+        "rand"
+      ],
+      "narrativeRole": "epilogue",
+      "loopGroups": [
+        "bore-time-dilation"
+      ]
     }
   ],
   "links": [
@@ -1889,6 +2457,151 @@
       10,
       11,
       12
+    ]
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "AoL / AB / FY / NE",
+    "playheadLabel": "Age & Turn",
+    "bookOrder": [
+      "New Spring",
+      "The Eye of the World",
+      "The Great Hunt",
+      "The Dragon Reborn",
+      "The Shadow Rising",
+      "The Fires of Heaven",
+      "Lord of Chaos",
+      "A Crown of Swords",
+      "The Path of Daggers",
+      "Winter's Heart",
+      "Crossroads of Twilight",
+      "Knife of Dreams",
+      "The Gathering Storm",
+      "Towers of Midnight",
+      "A Memory of Light"
+    ],
+    "actors": [
+      {
+        "id": "rand",
+        "label": "Rand al'Thor",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "mat",
+        "label": "Mat Cauthon",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "perrin",
+        "label": "Perrin Aybara",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "egwene",
+        "label": "Egwene al'Vere",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "moiraine",
+        "label": "Moiraine Damodred",
+        "color": "#1652b8",
+        "kind": "character"
+      },
+      {
+        "id": "lan",
+        "label": "Lan Mandragoran",
+        "color": "#4a5568",
+        "kind": "character"
+      },
+      {
+        "id": "nynaeve",
+        "label": "Nynaeve al'Meara",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "aviendha",
+        "label": "Aviendha",
+        "color": "#c4680c",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "cleansing-sync",
+        "label": "Cleansing of Saidin & Crossroads Sync",
+        "note": "Aligns Rand and Nynaeve cleansing saidin in Winter's Heart with Elayne and Aviendha sensing the beacon in Crossroads of Twilight.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Winter's Heart",
+          "Crossroads of Twilight"
+        ],
+        "domain": [
+          440,
+          475
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "dragonmount-sync",
+        "label": "Dragonmount Convergence (TGS ↔ ToM)",
+        "note": "Aligns Veins of Gold in The Gathering Storm with Perrin seeing the summit in Towers of Midnight.",
+        "projection": "calendar-worlds",
+        "books": [
+          "The Gathering Storm",
+          "Towers of Midnight"
+        ],
+        "domain": [
+          500,
+          545
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "rhuidean-time-warps",
+        "label": "Rhuidean Columns & Causal Loops",
+        "note": "Isolates the retrograde ancestral memory link from Rhuidean back to the Drilling of the Bore and Strike at Shayol Ghul.",
+        "projection": "causal-loop",
+        "loopId": "rhuidean-columns",
+        "fitAxes": true
+      },
+      {
+        "id": "divided-tower",
+        "label": "The Divided White Tower",
+        "note": "Follows the White Tower schism from Elaida's coup through Salidar, Verin's list, and Egwene's reunification.",
+        "projection": "calendar-worlds",
+        "trackIds": [
+          "tower"
+        ],
+        "domain": [
+          350,
+          522
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "last-battle",
+        "label": "Tarmon Gai'don: The Last Battle",
+        "note": "Expands A Memory of Light to full width, contrasting Shayol Ghul's slowed clock against the battles outside.",
+        "projection": "calendar-worlds",
+        "books": [
+          "A Memory of Light"
+        ],
+        "domain": [
+          544,
+          600
+        ],
+        "fitAxes": true
+      }
     ]
   }
 }

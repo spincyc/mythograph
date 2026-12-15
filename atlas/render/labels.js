@@ -267,7 +267,7 @@ const AtlasLabels = ((base) => {
       return Math.min(48, sum * 1.4);
     };
 
-    if (showSettlements) {
+    if (showSettlements && !c.genealogy && !c.timeline && !c.diagram) {
       const entries = Object.entries(places.settlements || {});
       const diagramStops = opts.diagramStops || null;
       // Reserve all visible markers first so labels avoid stamping over neighboring town dots.

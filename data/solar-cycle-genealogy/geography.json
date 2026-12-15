@@ -115,9 +115,16 @@
           "kind": "alias",
           "name": "Charonus",
           "context": "A name used by Andre-Driussi for the anonymous boatman in his family reconstruction.",
-          "certainty": "inferred"
+          "certainty": "inferred",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Nessus",
+      "activeForms": {
+        "1": "Charonus"
+      }
     },
     {
       "id": "dorcas",
@@ -142,7 +149,10 @@
       "locator": "Shadow · Lake of Birds and Citadel · Ouen’s locket",
       "aliases": [
         "Cas"
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Nessus"
     },
     {
       "id": "ymar",
@@ -170,9 +180,16 @@
         {
           "kind": "title",
           "name": "First Autarch",
-          "context": "The apprentice encountered in Typhon’s time stands at the beginning of the succession."
+          "context": "The apprentice encountered in Typhon’s time stands at the beginning of the succession.",
+          "eraOrder": 0
         }
-      ]
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Commonwealth Autarchs",
+      "activeForms": {
+        "0": "First Autarch"
+      }
     },
     {
       "id": "ouen",
@@ -192,7 +209,10 @@
         9,
         22
       ],
-      "locator": "Citadel · the waiter’s account"
+      "locator": "Citadel · the waiter’s account",
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Nessus"
     },
     {
       "id": "catherine",
@@ -210,7 +230,11 @@
       "refs": [
         9,
         22
-      ]
+      ],
+      "era": "Late Commonwealth",
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Pelerines · Nessus"
     },
     {
       "id": "old_autarch",
@@ -237,9 +261,16 @@
           "kind": "alias",
           "name": "Appian",
           "context": "Andre-Driussi proposes the ruler named in The Cat as a candidate for the unnamed predecessor.",
-          "certainty": "disputed"
+          "certainty": "disputed",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Commonwealth Autarchs",
+      "activeForms": {
+        "1": "Appian"
+      }
     },
     {
       "id": "thecla",
@@ -264,7 +295,10 @@
       ],
       "aliases": [
         "Chatelaine Thecla"
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Exultants · House Absolute"
     },
     {
       "id": "merryn_severa",
@@ -284,7 +318,10 @@
       "refs": [
         13,
         22
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "Witches’ Keep"
     },
     {
       "id": "severian_apu_punchau",
@@ -313,9 +350,20 @@
         {
           "kind": "identity",
           "name": "Severian",
-          "context": "The tomb scene discloses the relation between the ancient ruler and the traveler."
+          "context": "The tomb scene discloses the relation between the ancient ruler and the traveler.",
+          "eraOrder": 0
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 0,
+      "eraOrders": [
+        0,
+        1
+      ],
+      "faction": "Stone Town · Urth",
+      "activeForms": {
+        "0": "Severian"
+      }
     },
     {
       "id": "severian",
@@ -346,29 +394,47 @@
         {
           "kind": "title",
           "name": "Lictor of Thrax",
-          "context": "The journey out of Nessus takes Severian to this post."
+          "context": "The journey out of Nessus takes Severian to this post.",
+          "eraOrder": 1
         },
         {
           "kind": "title",
           "name": "Autarch",
-          "context": "He inherits the minds of the rulers before him."
+          "context": "He inherits the minds of the rulers before him.",
+          "eraOrder": 1
         },
         {
           "kind": "title",
           "name": "The Conciliator",
-          "context": "After Yesod he returns to an earlier Urth and becomes the figure of his own tradition."
+          "context": "After Yesod he returns to an earlier Urth and becomes the figure of his own tradition.",
+          "eraOrder": 0
         },
         {
           "kind": "title",
           "name": "The New Sun",
-          "context": "The bearer of the New Sun returns to Valeria before the flood."
+          "context": "The bearer of the New Sun returns to Valeria before the flood.",
+          "eraOrder": 2
         },
         {
           "kind": "incarnation",
           "name": "Apu-Punchau",
-          "context": "After the flood he travels back to live among an ancient people."
+          "context": "After the flood he travels back to live among an ancient people.",
+          "eraOrder": 0
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "eraOrders": [
+        0,
+        1,
+        2
+      ],
+      "faction": "Torturers’ Guild · Autarch",
+      "activeForms": {
+        "0": "Apu-Punchau",
+        "1": "Autarch",
+        "2": "The New Sun"
+      }
     },
     {
       "id": "severian_flood",
@@ -393,9 +459,16 @@
         {
           "kind": "identity",
           "name": "Severian",
-          "context": "The traveler standing before Valeria is her husband returned from Yesod."
+          "context": "The traveler standing before Valeria is her husband returned from Yesod.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 2,
+      "faction": "Ushas · Yesod",
+      "activeForms": {
+        "2": "Severian"
+      }
     },
     {
       "id": "valeria",
@@ -420,9 +493,20 @@
         {
           "kind": "title",
           "name": "Autarchia",
-          "context": "Severian finds Valeria on the throne on his return to the Citadel."
+          "context": "Severian finds Valeria on the throne on his return to the Citadel.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Citadel of Nessus",
+      "activeForms": {
+        "2": "Autarchia"
+      }
     },
     {
       "id": "typhon",
@@ -452,9 +536,21 @@
         {
           "kind": "title",
           "name": "Monarch of Urth",
-          "context": "The two-headed ruler claims dominion over the world in the mountain encounter."
+          "context": "The two-headed ruler claims dominion over the world in the mountain encounter.",
+          "eraOrder": 0
         }
-      ]
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraOrders": [
+        0,
+        1
+      ],
+      "faction": "Monarch of Urth",
+      "activeForms": {
+        "0": "Monarch of Urth",
+        "1": "Monarch of Urth"
+      }
     },
     {
       "id": "echidna",
@@ -474,7 +570,14 @@
       "refs": [
         15,
         20
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Mainframe Pantheon"
     },
     {
       "id": "pas",
@@ -500,9 +603,21 @@
         {
           "kind": "incarnation",
           "name": "Typhon in Mainframe",
-          "context": "Pas derives from a scan of the ruler. He has his own history aboard the ship."
+          "context": "Pas derives from a scan of the ruler. He has his own history aboard the ship.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Mainframe Pantheon",
+      "activeForms": {
+        "3": "Typhon in Mainframe",
+        "4": "Typhon in Mainframe"
+      }
     },
     {
       "id": "kypris",
@@ -526,7 +641,14 @@
       ],
       "aliases": [
         "Kypris of the Whorl"
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Mainframe Pantheon"
     },
     {
       "id": "scylla",
@@ -555,14 +677,28 @@
         {
           "kind": "name",
           "name": "Cilinia",
-          "context": "The human daughter of Typhon supplied the pattern for the goddess."
+          "context": "The human daughter of Typhon supplied the pattern for the goddess.",
+          "eraOrder": 3
         },
         {
           "kind": "incarnation",
           "name": "Scylla of Viron",
-          "context": "The digital daughter of Pas remembers her human original and returns to her grave."
+          "context": "The digital daughter of Pas remembers her human original and returns to her grave.",
+          "eraOrder": 4
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        5
+      ],
+      "faction": "Mainframe Pantheon",
+      "activeForms": {
+        "3": "Cilinia",
+        "4": "Scylla of Viron",
+        "5": "Scylla of Viron"
+      }
     },
     {
       "id": "tartaros",
@@ -585,7 +721,14 @@
       ],
       "aliases": [
         "Blind Tartaros"
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Mainframe Pantheon"
     },
     {
       "id": "patera_silk",
@@ -616,14 +759,27 @@
         {
           "kind": "title",
           "name": "Patera Silk",
-          "context": "Sun Street’s augur takes on the task of saving the manteion."
+          "context": "Sun Street’s augur takes on the task of saving the manteion.",
+          "eraOrder": 4
         },
         {
           "kind": "title",
           "name": "Caldé Silk",
-          "context": "Viron’s citizens acclaim him as their ruler."
+          "context": "Viron’s citizens acclaim him as their ruler.",
+          "eraOrder": 4
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Sun Street · Viron",
+      "activeForms": {
+        "4": "Caldé Silk",
+        "5": "Caldé Silk"
+      }
     },
     {
       "id": "hyacinth",
@@ -644,7 +800,10 @@
         17,
         20,
         24
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "Viron"
     },
     {
       "id": "chenille",
@@ -665,7 +824,10 @@
         18,
         20,
         24
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 4,
+      "faction": "Viron"
     },
     {
       "id": "maytera_rose",
@@ -690,7 +852,10 @@
       ],
       "aliases": [
         "Rose"
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "Sun Street Manteion"
     },
     {
       "id": "patera_pike",
@@ -711,7 +876,11 @@
       ],
       "aliases": [
         "Pike"
-      ]
+      ],
+      "era": "Exodus from the Whorl",
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "Sun Street Manteion"
     },
     {
       "id": "blood",
@@ -733,7 +902,10 @@
         18,
         23,
         24
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 4,
+      "faction": "Viron Underworld"
     },
     {
       "id": "maytera_marble",
@@ -765,24 +937,40 @@
         {
           "kind": "name",
           "name": "Magnesia",
-          "context": "Maggie is the earlier name the chem finally acknowledges."
+          "context": "Maggie is the earlier name the chem finally acknowledges.",
+          "eraOrder": 3
         },
         {
           "kind": "title",
           "name": "Maytera Marble",
-          "context": "As a sibyl she serves with Rose and Mint at Sun Street."
+          "context": "As a sibyl she serves with Rose and Mint at Sun Street.",
+          "eraOrder": 4
         },
         {
           "kind": "transformation",
           "name": "Rose-Marble",
-          "context": "Rose’s transplanted components carry memories and a second voice."
+          "context": "Rose’s transplanted components carry memories and a second voice.",
+          "eraOrder": 4
         },
         {
           "kind": "disguise",
           "name": "Molybdenum",
-          "context": "Marble claims Hammerstone’s former sweetheart’s name to marry him."
+          "context": "Marble claims Hammerstone’s former sweetheart’s name to marry him.",
+          "eraOrder": 4
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        5
+      ],
+      "faction": "Viron Chems",
+      "activeForms": {
+        "3": "Magnesia",
+        "4": "Rose-Marble",
+        "5": "Maytera Marble"
+      }
     },
     {
       "id": "hammerstone",
@@ -807,7 +995,14 @@
       ],
       "aliases": [
         "Corporal Hammerstone"
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        5
+      ],
+      "faction": "Viron Chems"
     },
     {
       "id": "mucor",
@@ -829,7 +1024,14 @@
         18,
         21,
         23
-      ]
+      ],
+      "generation": 4,
+      "eraOrder": 4,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Viron · Blue"
     },
     {
       "id": "horn",
@@ -851,7 +1053,14 @@
         8,
         21
       ],
-      "locator": "On Blue’s Waters · departure and the pit, then In Green’s Jungles · Green"
+      "locator": "On Blue’s Waters · departure and the pit, then In Green’s Jungles · Green",
+      "generation": 2,
+      "eraOrder": 5,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Lizard · Blue"
     },
     {
       "id": "nettle",
@@ -873,7 +1082,14 @@
         8,
         21,
         23
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 5,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Lizard · Blue"
     },
     {
       "id": "the_mother",
@@ -897,7 +1113,10 @@
       ],
       "aliases": [
         "Mother of the sea"
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 5,
+      "faction": "Seas of Blue"
     },
     {
       "id": "sinew",
@@ -918,7 +1137,10 @@
         8,
         21,
         25
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 5,
+      "faction": "Lizard · Blue"
     },
     {
       "id": "hide",
@@ -938,7 +1160,10 @@
       "refs": [
         8,
         21
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 5,
+      "faction": "New Viron · Blue"
     },
     {
       "id": "hoof",
@@ -958,7 +1183,10 @@
       "refs": [
         8,
         21
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 5,
+      "faction": "Lizard · Blue"
     },
     {
       "id": "seawrack",
@@ -980,7 +1208,10 @@
         8,
         16,
         21
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 5,
+      "faction": "Seas of Blue"
     },
     {
       "id": "silkhorn",
@@ -1007,30 +1238,41 @@
         {
           "kind": "name",
           "name": "Horn",
-          "context": "The narrator uses Horn’s name when describing the mission to find Silk."
+          "context": "The narrator uses Horn’s name when describing the mission to find Silk.",
+          "eraOrder": 5
         },
         {
           "kind": "title",
           "name": "Rajan of Gaon",
-          "context": "The opening chapters are written under this title on Blue."
+          "context": "The opening chapters are written under this title on Blue.",
+          "eraOrder": 5
         },
         {
           "kind": "alias",
           "name": "Incanto",
-          "context": "In Blanko the writer takes this name during the campaign."
+          "context": "In Blanko the writer takes this name during the campaign.",
+          "eraOrder": 5
         },
         {
           "kind": "identity",
           "name": "Silk",
-          "context": "Remora leads him to acknowledge Silk’s identity at the end of Return."
+          "context": "Remora leads him to acknowledge Silk’s identity at the end of Return.",
+          "eraOrder": 5
         },
         {
           "kind": "alias",
           "name": "Silkhorn",
           "context": "Readers use this name for an uncertain combination of personalities.",
-          "certainty": "disputed"
+          "certainty": "disputed",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 5,
+      "faction": "Gaon · New Viron",
+      "activeForms": {
+        "5": "Rajan of Gaon"
+      }
     },
     {
       "id": "jahlee",
@@ -1051,7 +1293,10 @@
         21,
         25
       ],
-      "locator": "Return · Jahlee tells Nettle the secret"
+      "locator": "Return · Jahlee tells Nettle the secret",
+      "generation": 4,
+      "eraOrder": 5,
+      "faction": "Inhumi of Green"
     },
     {
       "id": "krait",
@@ -1073,7 +1318,10 @@
         21,
         25
       ],
-      "locator": "On Blue’s Waters · the pit and Return · Jahlee on Lizard"
+      "locator": "On Blue’s Waters · the pit and Return · Jahlee on Lizard",
+      "generation": 5,
+      "eraOrder": 5,
+      "faction": "Inhumi of Green"
     },
     {
       "id": "tussah",
@@ -1095,7 +1343,11 @@
       "aliases": [
         "Caldé Tussah",
         "Calde Tussah"
-      ]
+      ],
+      "era": "Exodus from the Whorl",
+      "generation": 1,
+      "eraOrder": 4,
+      "faction": "Viron Magistracy"
     },
     {
       "id": "moly",
@@ -1115,7 +1367,11 @@
       "note": "The chem maid Hammerstone loved was called Moly. Marble later claims this identity. The memory of Moly and the parts passed between chems complicate the reunion.",
       "aliases": [
         "Moly"
-      ]
+      ],
+      "era": "Voyage of the Whorl",
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Viron Chems"
     },
     {
       "id": "olivine",
@@ -1133,7 +1389,15 @@
         21,
         23
       ],
-      "note": "The unfinished daughter of Marble and Hammerstone gives the traveler one of her eyes for her blind mother."
+      "note": "The unfinished daughter of Marble and Hammerstone gives the traveler one of her eyes for her blind mother.",
+      "era": "Exodus from the Whorl",
+      "generation": 4,
+      "eraOrder": 4,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Viron Chems"
     },
     {
       "id": "oreb",
@@ -1149,7 +1413,15 @@
       "refs": [
         21
       ],
-      "note": "The bird carries a fragment of Scylla. On the Red Sun Whorl the travelers see both bird and girl. The visit ends at the grave of Typhon’s daughter."
+      "note": "The bird carries a fragment of Scylla. On the Red Sun Whorl the travelers see both bird and girl. The visit ends at the grave of Typhon’s daughter.",
+      "era": "Exodus from the Whorl",
+      "generation": 3,
+      "eraOrder": 4,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Sun Street · Blue"
     }
   ],
   "unions": [
@@ -1602,5 +1874,111 @@
       "kind": "liaison",
       "label": "Lovers"
     }
-  ]
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "ancient-urth-typhon",
+        "label": "Ancient Urth & Typhon",
+        "shortLabel": "Ancient Urth",
+        "order": 0,
+        "dates": "Pre-Commonwealth",
+        "note": "Ancient Apu-Punchau, Monarch Typhon, and Ymar the first Autarch."
+      },
+      {
+        "id": "late-commonwealth",
+        "label": "Late Commonwealth",
+        "shortLabel": "New Sun",
+        "order": 1,
+        "dates": "Book of the New Sun",
+        "note": "Severian’s exile from Nessus, hidden bloodline through Dorcas and Ouen, and Alzabo succession."
+      },
+      {
+        "id": "flood-of-ushas",
+        "label": "Flood of Ushas",
+        "shortLabel": "Ushas Flood",
+        "order": 2,
+        "dates": "Urth of the New Sun",
+        "note": "Severian returns from Yesod as bearer of the New Sun to Valeria’s palace before the flood."
+      },
+      {
+        "id": "voyage-of-whorl",
+        "label": "Voyage of the Whorl",
+        "shortLabel": "Whorl",
+        "order": 3,
+        "dates": "Mainframe Pantheon",
+        "note": "Typhon’s digitized family (Pas, Echidna, Kypris, Scylla, Tartaros) and the generation ship’s chems."
+      },
+      {
+        "id": "exodus-long-sun",
+        "label": "Long Sun & Viron Exodus",
+        "shortLabel": "Long Sun",
+        "order": 4,
+        "dates": "Book of the Long Sun",
+        "note": "Patera Silk becomes Caldé of Viron; Mainframe gods ride mortals as the Whorl evacuates."
+      },
+      {
+        "id": "short-sun-worlds",
+        "label": "Blue, Green & Short Sun",
+        "shortLabel": "Short Sun",
+        "order": 5,
+        "dates": "Book of the Short Sun",
+        "note": "Horn and Nettle’s household on Lizard, Silkhorn’s contested fusion, Seawrack, and the Inhumi."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political",
+      "ontological"
+    ],
+    "presets": [
+      {
+        "id": "severian-commonwealth-cone",
+        "label": "Severian & Commonwealth Cone",
+        "note": "Traces Severian’s inferred family (Dorcas, Ouen, Catherine), Alzabo minds, and Yesod incarnations.",
+        "mode": "cone",
+        "focusId": "severian",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "whorl-silkhorn-ontological",
+        "label": "Whorl & Silkhorn Ontological Lens",
+        "note": "Isolates Alzabo mind-fusions, Mainframe riding, chem memory transplants, Silkhorn, and Inhumi imprinting.",
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      {
+        "id": "typhon-autarchs-urth",
+        "label": "Urth · Autarchs & Hidden Family",
+        "note": "Expands Urth from Ymar and the Old Autarch through Dorcas and Ouen to Valeria and Severian’s three stages.",
+        "mode": "panel",
+        "panelId": "urth",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "typhon-whorl-pantheon",
+        "label": "Typhon, Pas & Whorl Pantheon",
+        "note": "Expands Typhon’s upload into Pas, Mainframe gods, Viron succession, and Marble’s chem family.",
+        "mode": "panel",
+        "panelId": "whorl",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "blue-green-silkhorn-panel",
+        "label": "Blue & Green · Horn & Silkhorn",
+        "note": "Expands Horn’s family on Lizard, Silkhorn’s contested identity, Seawrack, and Jahlee and Krait.",
+        "mode": "panel",
+        "panelId": "blue-green",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
 }

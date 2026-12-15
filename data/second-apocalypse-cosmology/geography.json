@@ -837,5 +837,90 @@
         ]
       }
     ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Trace"
+      },
+      {
+        "id": "upstream",
+        "label": "Upstream Sources"
+      },
+      {
+        "id": "downstream",
+        "label": "Downstream Flow"
+      }
+    ],
+    "lenses": [
+      {
+        "id": "core",
+        "label": "The Absolute & Zero-God",
+        "group": "Metaphysical Rings"
+      },
+      {
+        "id": "the-hundred",
+        "label": "The Outside & Hundred",
+        "group": "Metaphysical Rings"
+      },
+      {
+        "id": "granary-of-souls",
+        "label": "Granary of Souls",
+        "group": "Metaphysical Rings"
+      },
+      {
+        "id": "orbitals",
+        "label": "Tekne & Blind-Spots",
+        "group": "Metaphysical Rings"
+      },
+      {
+        "id": "anomalies",
+        "label": "Blind-Spots & Shards",
+        "group": "Metaphysical Rings"
+      }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "shut-world-cascade",
+        "label": "144,000 Shut-World Cascade",
+        "note": "Follows the Inchoroi Tekne catastrophe downstream from the Zero-God and Ark through the 144,000 Seal to Mog-Pharau's carapace.",
+        "mode": "downstream",
+        "focusId": "the-ark",
+        "filterIds": [
+          "shattered"
+        ]
+      },
+      {
+        "id": "blind-spot-anomalies",
+        "label": "Blind-Spots & Chorae Salt",
+        "note": "Isolates blind conduits radiating from the insulated Dunyain Logos to Chorae trinkets and the twin-soul Kelmomas.",
+        "focusId": "dunyain-logos",
+        "filterIds": [
+          "blind"
+        ]
+      },
+      {
+        "id": "psukhe-paradox",
+        "label": "The Psukhe Paradox (Unmarked)",
+        "note": "Spotlights Fanim Water-Bearer sorcery: blind to the Mark of damnation yet still turned to salt by Inchoroi Chorae.",
+        "focusId": "psukhe"
+      },
+      {
+        "id": "outside-hundred-gods",
+        "label": "The Outside & The Hundred",
+        "note": "Isolates the outer ring of Ciphrang and the Hundred Gods — Ajokli, Yatwer, Gilgaol, and Anagke — devouring Earwa's damned souls.",
+        "lens": "the-hundred"
+      },
+      {
+        "id": "kelmomas-logos-collapse",
+        "label": "Kelmomas Twin-Soul Blind-Spot",
+        "note": "Traces upstream from Kelmomas to the Dunyain Logos, exposing the blind-spot hidden from both Kellhus and the Hundred.",
+        "mode": "upstream",
+        "focusId": "kelmomas-blindspot"
+      }
+    ]
   }
 }

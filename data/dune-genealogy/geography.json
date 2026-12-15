@@ -137,7 +137,10 @@
         8,
         21
       ],
-      "locator": "Dune · the portrait and bull’s head at Arrakeen"
+      "locator": "Dune · the portrait and bull’s head at Arrakeen",
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "House Atreides"
     },
     {
       "id": "duke_leto",
@@ -160,7 +163,10 @@
         0,
         8
       ],
-      "locator": "Dune · the betrayal in Arrakeen"
+      "locator": "Dune · the betrayal in Arrakeen",
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Atreides"
     },
     {
       "id": "baron_harkonnen",
@@ -184,7 +190,14 @@
         2,
         6
       ],
-      "locator": "Dune · the Emperor’s audience"
+      "locator": "Dune · the Emperor’s audience",
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "House Harkonnen"
     },
     {
       "id": "abulurd_harkonnen",
@@ -208,7 +221,10 @@
         7,
         9
       ],
-      "locator": "Dune · Appendix IV, Glossu Rabban"
+      "locator": "Dune · Appendix IV, Glossu Rabban",
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "House Harkonnen"
     },
     {
       "id": "glossu_rabban",
@@ -237,14 +253,22 @@
         {
           "name": "Count Rabban",
           "kind": "title",
-          "context": "Glossu holds the title of count."
+          "context": "Glossu holds the title of count.",
+          "eraOrder": 1
         },
         {
           "name": "Beast Rabban",
           "kind": "alias",
-          "context": "The name recalls his brutality on Arrakis."
+          "context": "The name recalls his brutality on Arrakis.",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Harkonnen",
+      "activeForms": {
+        "1": "Beast Rabban"
+      }
     },
     {
       "id": "feyd_rautha",
@@ -273,9 +297,16 @@
         {
           "name": "Na-Baron",
           "kind": "title",
-          "context": "The title marks Feyd as the Baron’s designated heir."
+          "context": "The title marks Feyd as the Baron’s designated heir.",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Harkonnen",
+      "activeForms": {
+        "1": "Na-Baron"
+      }
     },
     {
       "id": "mohiam",
@@ -298,7 +329,14 @@
         0,
         6
       ],
-      "locator": "Dune · Paul’s test on Caladan"
+      "locator": "Dune · Paul’s test on Caladan",
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Bene Gesserit"
     },
     {
       "id": "bg_mother_jessica",
@@ -317,7 +355,10 @@
       "refs": [
         6
       ],
-      "locator": "Children of Dune · Leto’s account of the breeding records"
+      "locator": "Children of Dune · Leto’s account of the breeding records",
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Bene Gesserit"
     },
     {
       "id": "lady_jessica",
@@ -345,14 +386,27 @@
         {
           "name": "Lady Jessica",
           "kind": "name",
-          "context": "The Bene Gesserit trains Jessica before she joins Leto’s household."
+          "context": "The Bene Gesserit trains Jessica before she joins Leto’s household.",
+          "eraOrder": 1
         },
         {
           "name": "Reverend Mother",
           "kind": "title",
-          "context": "She succeeds Ramallo among the Fremen."
+          "context": "She succeeds Ramallo among the Fremen.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Bene Gesserit · Atreides",
+      "activeForms": {
+        "1": "Lady Jessica",
+        "2": "Reverend Mother"
+      }
     },
     {
       "id": "paul_atreides",
@@ -382,24 +436,39 @@
         {
           "name": "Usul",
           "kind": "name",
-          "context": "Stilgar bestows this private sietch name."
+          "context": "Stilgar bestows this private sietch name.",
+          "eraOrder": 1
         },
         {
           "name": "Muad'Dib",
           "kind": "name",
-          "context": "Paul chooses the desert mouse for his public name."
+          "context": "Paul chooses the desert mouse for his public name.",
+          "eraOrder": 1
         },
         {
           "name": "Kwisatz Haderach",
           "kind": "title",
-          "context": "Paul realizes the capacity the Sisterhood sought in a later generation."
+          "context": "Paul realizes the capacity the Sisterhood sought in a later generation.",
+          "eraOrder": 1
         },
         {
           "name": "The Preacher",
           "kind": "identity",
-          "context": "The blind wanderer confronts his son in Children of Dune."
+          "context": "The blind wanderer confronts his son in Children of Dune.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Atreides · Fremen",
+      "activeForms": {
+        "1": "Muad'Dib",
+        "2": "The Preacher"
+      }
     },
     {
       "id": "alia_atreides",
@@ -427,19 +496,33 @@
         {
           "name": "St. Alia of the Knife",
           "kind": "title",
-          "context": "Her followers venerate her after the fall of the Corrinos."
+          "context": "Her followers venerate her after the fall of the Corrinos.",
+          "eraOrder": 1
         },
         {
           "name": "Imperial Regent",
           "kind": "title",
-          "context": "She rules for Paul’s children after he leaves."
+          "context": "She rules for Paul’s children after he leaves.",
+          "eraOrder": 2
         },
         {
           "name": "Coan-Teen",
           "kind": "alias",
-          "context": "Alia hears this hostile name during her regency."
+          "context": "Alia hears this hostile name during her regency.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Atreides Regency",
+      "activeForms": {
+        "1": "St. Alia of the Knife",
+        "2": "Imperial Regent"
+      }
     },
     {
       "id": "shaddam_iv",
@@ -462,7 +545,14 @@
         0,
         7
       ],
-      "locator": "Dune · Appendix IV, Shaddam IV"
+      "locator": "Dune · Appendix IV, Shaddam IV",
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "House Corrino"
     },
     {
       "id": "anirul",
@@ -484,7 +574,10 @@
       "refs": [
         7
       ],
-      "locator": "Dune · Appendix IV, Shaddam IV"
+      "locator": "Dune · Appendix IV, Shaddam IV",
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Bene Gesserit · Corrino"
     },
     {
       "id": "princess_irulan",
@@ -514,14 +607,27 @@
         {
           "name": "Princess Irulan",
           "kind": "title",
-          "context": "Her histories introduce chapters of Dune."
+          "context": "Her histories introduce chapters of Dune.",
+          "eraOrder": 1
         },
         {
           "name": "Imperial consort",
           "kind": "title",
-          "context": "Her marriage to Paul binds him to House Corrino."
+          "context": "Her marriage to Paul binds him to House Corrino.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Corrino · Bene Gesserit",
+      "activeForms": {
+        "1": "Princess Irulan",
+        "2": "Imperial consort"
+      }
     },
     {
       "id": "princess_wensicia",
@@ -544,7 +650,14 @@
         2,
         7
       ],
-      "locator": "Children of Dune · the Laza tigers"
+      "locator": "Children of Dune · the Laza tigers",
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Corrino"
     },
     {
       "id": "dalak_kenola",
@@ -571,15 +684,20 @@
           "name": "Dalak Kenola",
           "kind": "name",
           "context": "The surname used in The Dune Encyclopedia.",
-          "certainty": "disputed"
+          "certainty": "disputed",
+          "eraOrder": 1
         },
         {
           "name": "Dalak Fenring",
           "kind": "name",
           "context": "The surname used in the later expanded series.",
-          "certainty": "disputed"
+          "certainty": "disputed",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "House Corrino"
     },
     {
       "id": "faradn_corrino",
@@ -604,9 +722,21 @@
         {
           "name": "Harq al-Ada",
           "kind": "alias",
-          "context": "Farad’n writes under this name. His work appears in chapter epigraphs."
+          "context": "Farad’n writes under this name. His work appears in chapter epigraphs.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "House Corrino · Atreides",
+      "activeForms": {
+        "2": "Harq al-Ada",
+        "3": "Harq al-Ada"
+      }
     },
     {
       "id": "hasimir_fenring",
@@ -630,7 +760,10 @@
         7,
         13
       ],
-      "locator": "Dune · the Emperor’s last command to Fenring"
+      "locator": "Dune · the Emperor’s last command to Fenring",
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Fenring"
     },
     {
       "id": "margot_fenring",
@@ -656,9 +789,16 @@
         {
           "name": "Margot Rashino-Zea",
           "kind": "name",
-          "context": "This earlier name is used in the expanded series."
+          "context": "This earlier name is used in the expanded series.",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Bene Gesserit · Fenring",
+      "activeForms": {
+        "1": "Margot Rashino-Zea"
+      }
     },
     {
       "id": "feyd_daughter",
@@ -682,9 +822,16 @@
         {
           "name": "Marie Fenring",
           "kind": "name",
-          "context": "The name appears in Paul of Dune by Brian Herbert and Kevin J. Anderson."
+          "context": "The name appears in Paul of Dune by Brian Herbert and Kevin J. Anderson.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Bene Gesserit",
+      "activeForms": {
+        "2": "Marie Fenring"
+      }
     },
     {
       "id": "pardot_kynes",
@@ -704,7 +851,10 @@
         7,
         14
       ],
-      "locator": "Dune · Appendix I, The Ecology of Dune"
+      "locator": "Dune · Appendix I, The Ecology of Dune",
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Imperial Ecology · Fremen"
     },
     {
       "id": "liet_kynes",
@@ -730,14 +880,22 @@
         {
           "name": "Dr. Kynes",
           "kind": "title",
-          "context": "Imperial officials know him as the planetologist."
+          "context": "Imperial officials know him as the planetologist.",
+          "eraOrder": 1
         },
         {
           "name": "Liet",
           "kind": "name",
-          "context": "The Fremen use this name for their leader."
+          "context": "The Fremen use this name for their leader.",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Imperial Ecology · Fremen",
+      "activeForms": {
+        "1": "Liet"
+      }
     },
     {
       "id": "faroula",
@@ -757,7 +915,10 @@
         7,
         15
       ],
-      "locator": "God Emperor of Dune · opening translation of the Dar-es-Balat journals"
+      "locator": "God Emperor of Dune · opening translation of the Dar-es-Balat journals",
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Fremen"
     },
     {
       "id": "chani",
@@ -786,9 +947,20 @@
         {
           "name": "Sihaya",
           "kind": "alias",
-          "context": "Paul’s private name for Chani evokes the desert spring."
+          "context": "Paul’s private name for Chani evokes the desert spring.",
+          "eraOrder": 1
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Fremen",
+      "activeForms": {
+        "1": "Sihaya"
+      }
     },
     {
       "id": "leto_firstborn",
@@ -811,7 +983,14 @@
         0,
         16
       ],
-      "locator": "Dune · report of the raid in the south"
+      "locator": "Dune · report of the raid in the south",
+      "generation": 3,
+      "eraOrder": 2,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Atreides"
     },
     {
       "id": "leto_ii",
@@ -840,24 +1019,39 @@
         {
           "name": "Leto II",
           "kind": "name",
-          "context": "Paul and Chani’s second son bears the name of his grandfather."
+          "context": "Paul and Chani’s second son bears the name of his grandfather.",
+          "eraOrder": 2
         },
         {
           "name": "Sandtrout skin",
           "kind": "transformation",
-          "context": "The living skin fuses with him as he begins the Golden Path."
+          "context": "The living skin fuses with him as he begins the Golden Path.",
+          "eraOrder": 2
         },
         {
           "name": "God Emperor",
           "kind": "title",
-          "context": "Leto rules as a human and sandworm hybrid."
+          "context": "Leto rules as a human and sandworm hybrid.",
+          "eraOrder": 3
         },
         {
           "name": "The Tyrant",
           "kind": "title",
-          "context": "Later generations remember his rule by this name."
+          "context": "Later generations remember his rule by this name.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 3,
+      "eraOrder": 3,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "God Emperor · Golden Path",
+      "activeForms": {
+        "2": "Sandtrout skin",
+        "3": "God Emperor"
+      }
     },
     {
       "id": "ghanima",
@@ -881,7 +1075,10 @@
         2,
         3
       ],
-      "locator": "Children of Dune · the settlement after Alia’s death"
+      "locator": "Children of Dune · the settlement after Alia’s death",
+      "generation": 3,
+      "eraOrder": 2,
+      "faction": "House Atreides"
     },
     {
       "id": "golden_path_line",
@@ -905,7 +1102,10 @@
         3,
         17
       ],
-      "locator": "God Emperor of Dune · Leto’s account of his Atreides descendants"
+      "locator": "God Emperor of Dune · Leto’s account of his Atreides descendants",
+      "generation": 4,
+      "eraOrder": 3,
+      "faction": "Golden Path Breeding Line"
     },
     {
       "id": "moneo_atreides",
@@ -928,7 +1128,10 @@
         3,
         7
       ],
-      "locator": "God Emperor of Dune · Moneo and Siona argue about service"
+      "locator": "God Emperor of Dune · Moneo and Siona argue about service",
+      "generation": 5,
+      "eraOrder": 3,
+      "faction": "God Emperor’s Court"
     },
     {
       "id": "siona_atreides",
@@ -952,7 +1155,10 @@
         7,
         17
       ],
-      "locator": "God Emperor of Dune · the desert test and the bridge"
+      "locator": "God Emperor of Dune · the desert test and the bridge",
+      "generation": 6,
+      "eraOrder": 3,
+      "faction": "Atreides Rebels · Golden Path"
     },
     {
       "id": "duncan_original",
@@ -975,7 +1181,10 @@
         0,
         18
       ],
-      "locator": "Dune · the ecological testing station"
+      "locator": "Dune · the ecological testing station",
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Atreides"
     },
     {
       "id": "duncan_hayt",
@@ -1001,14 +1210,27 @@
         {
           "name": "Hayt",
           "kind": "name",
-          "context": "The ghola arrives under this name as a gift to Paul."
+          "context": "The ghola arrives under this name as a gift to Paul.",
+          "eraOrder": 2
         },
         {
           "name": "Duncan Idaho",
           "kind": "identity",
-          "context": "Memories of his original life return when he resists his conditioning."
+          "context": "Memories of his original life return when he resists his conditioning.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraOrders": [
+        2,
+        4
+      ],
+      "faction": "Bene Tleilax · Atreides",
+      "activeForms": {
+        "2": "Duncan Idaho",
+        "4": "Hayt"
+      }
     },
     {
       "id": "duncan_millennia",
@@ -1031,7 +1253,14 @@
         3,
         18
       ],
-      "locator": "God Emperor of Dune · the death of one Duncan and arrival of the next"
+      "locator": "God Emperor of Dune · the death of one Duncan and arrival of the next",
+      "generation": 5,
+      "eraOrder": 4,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Bene Tleilax · Golden Path"
     },
     {
       "id": "duncan_gammu",
@@ -1061,9 +1290,20 @@
         {
           "name": "Duncan Idaho",
           "kind": "identity",
-          "context": "This much later ghola recalls both the swordmaster and his successors."
+          "context": "This much later ghola recalls both the swordmaster and his successors.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 7,
+      "eraOrder": 5,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Bene Gesserit · No-Ship",
+      "activeForms": {
+        "5": "Duncan Idaho"
+      }
     },
     {
       "id": "malky",
@@ -1086,7 +1326,14 @@
         3,
         19
       ],
-      "locator": "God Emperor of Dune · Malky’s interrogation"
+      "locator": "God Emperor of Dune · Malky’s interrogation",
+      "generation": 5,
+      "eraOrder": 4,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Ixian Confederacy"
     },
     {
       "id": "hwi_noree",
@@ -1115,14 +1362,27 @@
         {
           "name": "Malky’s niece",
           "kind": "disguise",
-          "context": "The public account masks the way the Ixians created her."
+          "context": "The public account masks the way the Ixians created her.",
+          "eraOrder": 4
         },
         {
           "name": "Ambassador to Leto",
           "kind": "title",
-          "context": "She represents Ix at the Emperor’s court."
+          "context": "She represents Ix at the Emperor’s court.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 6,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Ixian Confederacy",
+      "activeForms": {
+        "3": "Ambassador to Leto",
+        "4": "Malky’s niece"
+      }
     },
     {
       "id": "miles_teg",
@@ -1152,14 +1412,22 @@
         {
           "name": "Bashar",
           "kind": "title",
-          "context": "Teg returns from retirement to supervise Duncan’s training."
+          "context": "Teg returns from retirement to supervise Duncan’s training.",
+          "eraOrder": 5
         },
         {
           "name": "Heightened speed and perception",
           "kind": "transformation",
-          "context": "The T-probe ordeal changes how quickly he can move and perceive events."
+          "context": "The T-probe ordeal changes how quickly he can move and perceive events.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 7,
+      "eraOrder": 5,
+      "faction": "Bene Gesserit",
+      "activeForms": {
+        "5": "Bashar"
+      }
     },
     {
       "id": "miles_teg_ghola",
@@ -1187,9 +1455,20 @@
         {
           "name": "Miles Teg",
           "kind": "identity",
-          "context": "The ghola accesses the memories of the Bashar who died on Rakis."
+          "context": "The ghola accesses the memories of the Bashar who died on Rakis.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 8,
+      "eraOrder": 5,
+      "eraSpan": [
+        4,
+        5
+      ],
+      "faction": "Chapterhouse Sisterhood",
+      "activeForms": {
+        "5": "Miles Teg"
+      }
     },
     {
       "id": "darwi_odrade",
@@ -1219,14 +1498,22 @@
         {
           "name": "Dar",
           "kind": "alias",
-          "context": "Taraza knows Darwi by this familiar name."
+          "context": "Taraza knows Darwi by this familiar name.",
+          "eraOrder": 5
         },
         {
           "name": "Mother Superior",
           "kind": "title",
-          "context": "Odrade leads the Sisterhood on Chapterhouse."
+          "context": "Odrade leads the Sisterhood on Chapterhouse.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 8,
+      "eraOrder": 5,
+      "faction": "Bene Gesserit",
+      "activeForms": {
+        "5": "Mother Superior"
+      }
     },
     {
       "id": "sheeana",
@@ -1257,9 +1544,16 @@
         {
           "name": "Reverend Mother",
           "kind": "title",
-          "context": "She becomes a leader of the dissenters on Chapterhouse."
+          "context": "She becomes a leader of the dissenters on Chapterhouse.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 7,
+      "eraOrder": 5,
+      "faction": "Fremen · Bene Gesserit",
+      "activeForms": {
+        "5": "Reverend Mother"
+      }
     },
     {
       "id": "murbella",
@@ -1288,19 +1582,28 @@
         {
           "name": "Honored Matre",
           "kind": "title",
-          "context": "She encounters Duncan as a member of this order."
+          "context": "She encounters Duncan as a member of this order.",
+          "eraOrder": 5
         },
         {
           "name": "Reverend Mother",
           "kind": "title",
-          "context": "Murbella survives the spice agony on Chapterhouse."
+          "context": "Murbella survives the spice agony on Chapterhouse.",
+          "eraOrder": 5
         },
         {
           "name": "Mother Superior",
           "kind": "title",
-          "context": "She succeeds Odrade while also claiming command of the Honored Matres."
+          "context": "She succeeds Odrade while also claiming command of the Honored Matres.",
+          "eraOrder": 5
         }
-      ]
+      ],
+      "generation": 7,
+      "eraOrder": 5,
+      "faction": "Honored Matres · Bene Gesserit",
+      "activeForms": {
+        "5": "Mother Superior"
+      }
     },
     {
       "id": "murbella_daughters",
@@ -1325,7 +1628,10 @@
       "refs": [
         7
       ],
-      "locator": "Hunters of Dune · Murbella recalls her daughters"
+      "locator": "Hunters of Dune · Murbella recalls her daughters",
+      "generation": 8,
+      "eraOrder": 5,
+      "faction": "New Sisterhood"
     }
   ],
   "unions": [
@@ -2289,5 +2595,110 @@
         ]
       ]
     }
-  ]
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "ancestors",
+        "label": "Ancestors & Breeding Setup",
+        "shortLabel": "Ancestors",
+        "order": 0,
+        "dates": "Pre-10191 AG",
+        "note": "Old Duke Paulus, Baron Harkonnen, Shaddam IV, Pardot Kynes, and Bene Gesserit breeding setup."
+      },
+      {
+        "id": "arrakis-crisis",
+        "label": "Arrakis Crisis",
+        "shortLabel": "Dune",
+        "order": 1,
+        "dates": "10191–10193 AG",
+        "note": "Duke Leto’s fall, Paul Muad’Dib’s Fremen rising, and the overthrow of House Corrino."
+      },
+      {
+        "id": "children-of-dune",
+        "label": "Messiah & Children of Dune",
+        "shortLabel": "Messiah · CoD",
+        "order": 2,
+        "dates": "10205–10219 AG",
+        "note": "Alia’s regency and Baron possession, Hayt’s awakening, Paul as the Preacher, and Leto II’s twins."
+      },
+      {
+        "id": "golden-path",
+        "label": "Golden Path",
+        "shortLabel": "God Emperor",
+        "order": 3,
+        "dates": "+3,500 yrs",
+        "note": "Leto II’s 3,500-year reign, the Atreides–Corrino line, Moneo, Siona, and Ixian Hwi Noree."
+      },
+      {
+        "id": "ghola-program",
+        "label": "Ghola Program",
+        "shortLabel": "Gholas",
+        "order": 4,
+        "dates": "Bene Tleilax",
+        "note": "Successive Duncan Idaho gholas across millennia and Tleilaxu / Ixian genetic engineering."
+      },
+      {
+        "id": "heretics-of-dune",
+        "label": "Heretics & Chapterhouse",
+        "shortLabel": "Heretics",
+        "order": 5,
+        "dates": "+5,000 yrs",
+        "note": "Miles Teg, Darwi Odrade, Sheeana, the Gammu Duncan composite, and Murbella’s merged order."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political",
+      "ontological"
+    ],
+    "presets": [
+      {
+        "id": "atreides-harkonnen-panel",
+        "label": "House Atreides–Harkonnen Panel",
+        "note": "Expands the Imperium houses (Atreides, Harkonnen, Corrino, Fenring, Kynes) with portals to the Golden Path.",
+        "mode": "panel",
+        "panelId": "imperium-breeding",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "kwisatz-haderach-eugenics",
+        "label": "Kwisatz Haderach Eugenics Lens",
+        "note": "Filters to Bene Gesserit breeding pairings, secret Harkonnen paternity, dynastic marriages, and Leto’s eugenics.",
+        "mode": "atlas",
+        "edgeLens": "political",
+        "showForms": false
+      },
+      {
+        "id": "duncan-gholas-ontological",
+        "label": "Duncan Gholas & Other-Memory",
+        "note": "Isolates Tleilaxu ghola clones (Duncan, Teg), Baron Harkonnen’s possession of Alia, and Ixian engineering.",
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      {
+        "id": "paul-leto-cone",
+        "label": "Paul Atreides & Leto II Cone",
+        "note": "Traces Paul from Baron Harkonnen and Duke Leto through Chani down to Leto II and Ghanima.",
+        "mode": "cone",
+        "focusId": "paul_atreides",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "golden-path-siona-panel",
+        "label": "Golden Path & Siona Line",
+        "note": "Expands the 3,500-year Siona line from Farad’n and Ghanima through Moneo and Siona to Teg and Odrade.",
+        "mode": "panel",
+        "panelId": "golden-path",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
 }

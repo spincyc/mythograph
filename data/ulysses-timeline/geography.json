@@ -115,7 +115,13 @@
         "label": "Midnight",
         "major": true
       }
-    ]
+    ],
+    "dial": {
+      "startAngle": 15,
+      "sweep": 330,
+      "innerLabel": "Bloomsday · 16 Jun 1904",
+      "secondaryCalendarLabel": "18 Episodes · 08:00–03:30"
+    }
   },
   "synchronies": [
     {
@@ -205,7 +211,10 @@
         "Part II · Morning & Midday (08:00–15:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Approximate route from morning to the following night. Sandycove Martello Tower → Dalkey → Sandymount → Freeman's Journal → National Library → Holles St → Nighttown → 7 Eccles Street."
+      "note": "Approximate route from morning to the following night. Sandycove Martello Tower → Dalkey → Sandymount → Freeman's Journal → National Library → Holles St → Nighttown → 7 Eccles Street.",
+      "actors": [
+        "stephen"
+      ]
     },
     {
       "id": "sp-2",
@@ -220,7 +229,10 @@
         "Part II · Afternoon & Nighttown (16:00–00:00)",
         "Part III · Nostos (00:00–03:00)"
       ],
-      "note": "Approximate route from morning to the following night. 7 Eccles St → Westland Row → Glasnevin → Abbey St → Davy Byrne's → Ormond → Kiernan's → Sandymount → Holles St → Nighttown → 7 Eccles St."
+      "note": "Approximate route from morning to the following night. 7 Eccles St → Westland Row → Glasnevin → Abbey St → Davy Byrne's → Ormond → Kiernan's → Sandymount → Holles St → Nighttown → 7 Eccles St.",
+      "actors": [
+        "bloom"
+      ]
     },
     {
       "id": "sp-3",
@@ -247,7 +259,11 @@
         "Part II · Wandering Rocks (15:00–16:00)",
         "Part II · Afternoon & Nighttown (16:00–00:00)"
       ],
-      "note": "Boylan’s letter anticipates his visit to Molly. On Sandymount Strand, Bloom notices that his watch has stopped."
+      "note": "Boylan’s letter anticipates his visit to Molly. On Sandymount Strand, Bloom notices that his watch has stopped.",
+      "actors": [
+        "molly",
+        "boylan"
+      ]
     }
   ],
   "events": [
@@ -269,7 +285,14 @@
         6,
         8
       ],
-      "locator": "Episodes 6 and 17"
+      "locator": "Episodes 6 and 17",
+      "readingOrder": 10,
+      "axisLabel": "1886 · Recalled",
+      "narrativeRole": "prologue",
+      "actors": [
+        "bloom"
+      ],
+      "altCalendarDate": "27 Jun 1886 · recalled Eps. 6 & 17"
     },
     {
       "id": "ul-howth",
@@ -292,7 +315,15 @@
         8
       ],
       "locator": "Episodes 8, 17 and 18",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 48,
+      "axisLabel": "1888 · Howth",
+      "narrativeRole": "prologue",
+      "actors": [
+        "bloom",
+        "molly"
+      ],
+      "altCalendarDate": "1888 · recalled Eps. 8, 17 & 18"
     },
     {
       "id": "ul-rudy",
@@ -312,7 +343,15 @@
       "refs": [
         8
       ],
-      "locator": "Episode 17"
+      "locator": "Episode 17",
+      "readingOrder": 43,
+      "axisLabel": "1893–94 · Rudy",
+      "narrativeRole": "prologue",
+      "actors": [
+        "bloom",
+        "molly"
+      ],
+      "altCalendarDate": "Dec 1893–Jan 1894 · recalled Eps. 15 & 17"
     },
     {
       "id": "ul-may",
@@ -334,7 +373,14 @@
         22
       ],
       "locator": "Episodes 1 and 15",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 2,
+      "axisLabel": "1903 · May",
+      "narrativeRole": "prologue",
+      "actors": [
+        "stephen"
+      ],
+      "altCalendarDate": "Before Bloomsday · recalled Eps. 1 & 15"
     },
     {
       "id": "ul-ep1",
@@ -354,7 +400,15 @@
       "refs": [
         9
       ],
-      "locator": "Episode 1"
+      "locator": "Episode 1",
+      "readingOrder": 1,
+      "axisLabel": "08:00 · Ep. 1",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 480,
+      "altCalendarDate": "Gilbert 08:00 · milk after eight"
     },
     {
       "id": "ul-ep4",
@@ -374,7 +428,15 @@
       "refs": [
         10
       ],
-      "locator": "Episode 4"
+      "locator": "Episode 4",
+      "readingOrder": 6,
+      "axisLabel": "08:00 · Ep. 4",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 480,
+      "altCalendarDate": "08:00 reset · funeral at 11:00"
     },
     {
       "id": "ul-key",
@@ -393,7 +455,15 @@
       "locator": "Episode 1",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 3,
+      "axisLabel": "~09:00 · Key",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 540,
+      "altCalendarDate": "Ep. 1 · Forty Foot morning"
     },
     {
       "id": "ul-ep2",
@@ -412,7 +482,15 @@
       "refs": [
         11
       ],
-      "locator": "Episode 2"
+      "locator": "Episode 2",
+      "readingOrder": 4,
+      "axisLabel": "10:00 · Ep. 2",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 600,
+      "altCalendarDate": "Gilbert 10:00 · hockey at ten"
     },
     {
       "id": "ul-ep5",
@@ -431,7 +509,15 @@
       "refs": [
         12
       ],
-      "locator": "Episode 5"
+      "locator": "Episode 5",
+      "readingOrder": 7,
+      "axisLabel": "10:00 · Ep. 5",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 600,
+      "altCalendarDate": "Gilbert 10:00 · Sweny's chemist"
     },
     {
       "id": "ul-soap",
@@ -450,7 +536,15 @@
       "locator": "Episode 5",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "~10:15 · Soap",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 615,
+      "altCalendarDate": "Ep. 5 ¶124 · 13h before Ep. 17 wash"
     },
     {
       "id": "ul-ep3",
@@ -469,7 +563,15 @@
       "refs": [
         13
       ],
-      "locator": "Episode 3"
+      "locator": "Episode 3",
+      "readingOrder": 5,
+      "axisLabel": "11:00 · Ep. 3",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 660,
+      "altCalendarDate": "Gilbert 11:00 · Ship at 12:30"
     },
     {
       "id": "ul-ep6",
@@ -489,7 +591,16 @@
       "refs": [
         6
       ],
-      "locator": "Episode 6"
+      "locator": "Episode 6",
+      "readingOrder": 9,
+      "axisLabel": "11:00 · Ep. 6",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "boylan"
+      ],
+      "clockValue": 660,
+      "altCalendarDate": "Gilbert 11:00 · 11:20 in carriage"
     },
     {
       "id": "ul-ep7",
@@ -509,7 +620,16 @@
       "refs": [
         14
       ],
-      "locator": "Episode 7"
+      "locator": "Episode 7",
+      "readingOrder": 11,
+      "axisLabel": "12:00 · Ep. 7",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 720,
+      "altCalendarDate": "Gilbert 12:00 · Aeolus near-miss"
     },
     {
       "id": "ul-ep8",
@@ -528,7 +648,16 @@
       "refs": [
         15
       ],
-      "locator": "Episode 8"
+      "locator": "Episode 8",
+      "readingOrder": 12,
+      "axisLabel": "13:00 · Ep. 8",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "boylan"
+      ],
+      "clockValue": 780,
+      "altCalendarDate": "After 13:00 · ballast time ball fallen"
     },
     {
       "id": "ul-elijah",
@@ -547,7 +676,15 @@
       "locator": "Episode 8",
       "refs": [
         15
-      ]
+      ],
+      "readingOrder": 13,
+      "axisLabel": "~13:02 · Leaflet",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 782,
+      "altCalendarDate": "Ep. 8 ¶15 · throwaway enters Liffey"
     },
     {
       "id": "ul-ep9",
@@ -567,7 +704,16 @@
       "refs": [
         16
       ],
-      "locator": "Episode 9"
+      "locator": "Episode 9",
+      "readingOrder": 14,
+      "axisLabel": "14:00 · Ep. 9",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 840,
+      "altCalendarDate": "Gilbert 14:00 · no clock in dialogue"
     },
     {
       "id": "ul-ep10-sync",
@@ -588,7 +734,15 @@
         17,
         24
       ],
-      "locator": "Episode 10 · Section 1"
+      "locator": "Episode 10 · Section 1",
+      "readingOrder": 15,
+      "axisLabel": "14:55 · §1",
+      "narrativeRole": "main",
+      "actors": [
+        "cunningham"
+      ],
+      "clockValue": 895,
+      "altCalendarDate": "Ep. 10 §1 · Conmee's watch at 14:55"
     },
     {
       "id": "ul-rocks-2",
@@ -612,7 +766,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "§2 · Kelleher",
+      "narrativeRole": "main",
+      "clockValue": 898,
+      "altCalendarDate": "Ep. 10 §2 · replays Conmee tram"
     },
     {
       "id": "ul-rocks-3",
@@ -636,7 +795,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "§3 · Eccles Coin",
+      "narrativeRole": "main",
+      "actors": [
+        "molly"
+      ],
+      "clockValue": 901,
+      "altCalendarDate": "Ep. 10 §3 · coin from 7 Eccles St"
     },
     {
       "id": "ul-rocks-4",
@@ -660,7 +827,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "§4 · Dedalus",
+      "narrativeRole": "main",
+      "clockValue": 904,
+      "altCalendarDate": "Ep. 10 §4 · leaflet passes Loopline"
     },
     {
       "id": "ul-rocks-5",
@@ -684,7 +856,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 19,
+      "axisLabel": "§5 · Boylan",
+      "narrativeRole": "main",
+      "actors": [
+        "boylan"
+      ],
+      "clockValue": 907,
+      "altCalendarDate": "Ep. 10 §5 · Thornton's fruit & phone"
     },
     {
       "id": "ul-rocks-6",
@@ -708,7 +888,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "§6 · Artifoni",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 910,
+      "altCalendarDate": "Ep. 10 §6 · Stephen & Artifoni"
     },
     {
       "id": "ul-rocks-7",
@@ -732,7 +920,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 21,
+      "axisLabel": "§7 · Telephone",
+      "narrativeRole": "main",
+      "actors": [
+        "boylan"
+      ],
+      "clockValue": 913,
+      "altCalendarDate": "Ep. 10 §7 · 16 Jun 1904; 16:00 appt"
     },
     {
       "id": "ul-rocks-8",
@@ -756,7 +952,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "§8 · Lambert",
+      "narrativeRole": "main",
+      "clockValue": 916,
+      "altCalendarDate": "Ep. 10 §8 · replays twig from §1"
     },
     {
       "id": "ul-rocks-9",
@@ -780,7 +981,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "§9 · >15:00",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 919,
+      "altCalendarDate": "Ep. 10 §9 · past 15:00 (M'Coy bound)"
     },
     {
       "id": "ul-ep10-mid",
@@ -804,7 +1013,15 @@
       "tRange": [
         895,
         960
-      ]
+      ],
+      "readingOrder": 24,
+      "axisLabel": "§10 · Bookcart",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 922,
+      "altCalendarDate": "Ep. 10 §10 · Bloom buys Sweets of Sin"
     },
     {
       "id": "ul-rocks-11",
@@ -828,7 +1045,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "§11 · Dilly",
+      "narrativeRole": "main",
+      "actors": [
+        "simon-dedalus"
+      ],
+      "clockValue": 925,
+      "altCalendarDate": "Ep. 10 §11 · police salute cavalcade"
     },
     {
       "id": "ul-rocks-12",
@@ -852,7 +1077,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "§12 · Kernan",
+      "narrativeRole": "main",
+      "clockValue": 928,
+      "altCalendarDate": "Ep. 10 §12 · leaflet returns on Liffey"
     },
     {
       "id": "ul-rocks-13",
@@ -876,7 +1106,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 27,
+      "axisLabel": "§13 · Primer",
+      "narrativeRole": "main",
+      "actors": [
+        "stephen"
+      ],
+      "clockValue": 931,
+      "altCalendarDate": "Ep. 10 §13 · vespers after §1 nones"
     },
     {
       "id": "ul-rocks-14",
@@ -900,7 +1138,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "§14 · Cowley",
+      "narrativeRole": "main",
+      "actors": [
+        "simon-dedalus"
+      ],
+      "clockValue": 934,
+      "altCalendarDate": "Ep. 10 §14 · Ormond Quay debts"
     },
     {
       "id": "ul-rocks-15",
@@ -924,7 +1170,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "§15 · Dignams",
+      "narrativeRole": "main",
+      "actors": [
+        "cunningham"
+      ],
+      "clockValue": 937,
+      "altCalendarDate": "Ep. 10 §15 · Ormond barmaids at blind"
     },
     {
       "id": "ul-rocks-16",
@@ -948,7 +1202,15 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "§16 · DBC",
+      "narrativeRole": "main",
+      "actors": [
+        "mulligan"
+      ],
+      "clockValue": 940,
+      "altCalendarDate": "Ep. 10 §16 · leaflet passes Benson's ferry"
     },
     {
       "id": "ul-rocks-17",
@@ -972,7 +1234,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 31,
+      "axisLabel": "§17 · Stripling",
+      "narrativeRole": "main",
+      "clockValue": 943,
+      "altCalendarDate": "Ep. 10 §17 · blind piano tuner"
     },
     {
       "id": "ul-rocks-18",
@@ -996,7 +1263,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "§18 · Dignam",
+      "narrativeRole": "main",
+      "clockValue": 946,
+      "altCalendarDate": "Ep. 10 §18 · porksteaks on Wicklow St"
     },
     {
       "id": "ul-rocks-19",
@@ -1020,7 +1292,12 @@
       "refs": [
         17,
         24
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "§19 · Cavalcade",
+      "narrativeRole": "main",
+      "clockValue": 949,
+      "altCalendarDate": "Ep. 10 §19 · Viceregal route overlaps Ep. 11"
     },
     {
       "id": "ul-ep11-sirens",
@@ -1040,7 +1317,16 @@
       "refs": [
         18
       ],
-      "locator": "Episode 11"
+      "locator": "Episode 11",
+      "readingOrder": 34,
+      "axisLabel": "16:00 · Ep. 11",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "boylan"
+      ],
+      "clockValue": 960,
+      "altCalendarDate": "Ep. 11 · Boylan asks if 16:00; hooves replay §19"
     },
     {
       "id": "ul-boylan-tryst",
@@ -1062,7 +1348,16 @@
         20,
         7
       ],
-      "locator": "Episode 11"
+      "locator": "Episode 11",
+      "readingOrder": 35,
+      "axisLabel": "~16:30 · Tryst",
+      "narrativeRole": "main",
+      "actors": [
+        "molly",
+        "boylan"
+      ],
+      "clockValue": 990,
+      "altCalendarDate": "Bloom's watch later found stopped at 16:30"
     },
     {
       "id": "ul-ep12",
@@ -1082,7 +1377,15 @@
       "refs": [
         19
       ],
-      "locator": "Episode 12"
+      "locator": "Episode 12",
+      "readingOrder": 36,
+      "axisLabel": "17:00 · Ep. 12",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 1020,
+      "altCalendarDate": "Gilbert 17:00 · pastiche execution hour"
     },
     {
       "id": "ul-ep13",
@@ -1101,7 +1404,15 @@
       "refs": [
         20
       ],
-      "locator": "Episode 13"
+      "locator": "Episode 13",
+      "readingOrder": 37,
+      "axisLabel": "20:00 · Ep. 13",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 1200,
+      "altCalendarDate": "Gilbert 20:00 · watch stopped at 16:30"
     },
     {
       "id": "ul-ep14",
@@ -1121,7 +1432,16 @@
       "refs": [
         21
       ],
-      "locator": "Episode 14"
+      "locator": "Episode 14",
+      "readingOrder": 38,
+      "axisLabel": "22:00 · Ep. 14",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 1320,
+      "altCalendarDate": "Gilbert 22:00 · Holles St maternity"
     },
     {
       "id": "ul-ep15",
@@ -1141,7 +1461,16 @@
       "refs": [
         22
       ],
-      "locator": "Episode 15"
+      "locator": "Episode 15",
+      "readingOrder": 39,
+      "axisLabel": "00:00 · Ep. 15",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 1440,
+      "altCalendarDate": "Gilbert 00:00 Jun 17 · stage direction"
     },
     {
       "id": "ul-carr",
@@ -1160,7 +1489,16 @@
       "locator": "Episode 15",
       "refs": [
         22
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "00:12 · Carr",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 1452,
+      "altCalendarDate": "Ep. 15 · Beaver Street altercation"
     },
     {
       "id": "ul-vision",
@@ -1179,7 +1517,15 @@
       "locator": "Episode 15",
       "refs": [
         22
-      ]
+      ],
+      "readingOrder": 41,
+      "axisLabel": "00:20 · Rudy",
+      "narrativeRole": "vision",
+      "actors": [
+        "bloom"
+      ],
+      "clockValue": 1460,
+      "altCalendarDate": "Ep. 15 · Bloom's vision over Stephen"
     },
     {
       "id": "ul-ep16",
@@ -1198,7 +1544,16 @@
       "refs": [
         23
       ],
-      "locator": "Episode 16"
+      "locator": "Episode 16",
+      "readingOrder": 42,
+      "axisLabel": "00:50 · Ep. 16",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 1490,
+      "altCalendarDate": "Gilbert 01:00 Jun 17 · Cabman's Shelter"
     },
     {
       "id": "ul-ep17",
@@ -1218,7 +1573,17 @@
       "refs": [
         8
       ],
-      "locator": "Episode 17"
+      "locator": "Episode 17",
+      "readingOrder": 44,
+      "axisLabel": "01:20 · Ep. 17",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen",
+        "molly"
+      ],
+      "clockValue": 1520,
+      "altCalendarDate": "13h since Ep. 5 soap vs. 16h schema gap"
     },
     {
       "id": "ul-parting",
@@ -1237,7 +1602,16 @@
       "locator": "Episode 17",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 45,
+      "axisLabel": "01:40 · Parting",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "stephen"
+      ],
+      "clockValue": 1540,
+      "altCalendarDate": "Ep. 17 · St George's chimes heard"
     },
     {
       "id": "ul-bed",
@@ -1256,7 +1630,16 @@
       "locator": "Episode 17",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 46,
+      "axisLabel": "01:55 · Bed",
+      "narrativeRole": "main",
+      "actors": [
+        "bloom",
+        "molly"
+      ],
+      "clockValue": 1555,
+      "altCalendarDate": "Ep. 17 · 7 Eccles Street"
     },
     {
       "id": "ul-ep18",
@@ -1276,7 +1659,15 @@
       "refs": [
         7
       ],
-      "locator": "Episode 18"
+      "locator": "Episode 18",
+      "readingOrder": 47,
+      "axisLabel": "~02:00+ · Ep. 18",
+      "narrativeRole": "main",
+      "actors": [
+        "molly"
+      ],
+      "clockValue": 1560,
+      "altCalendarDate": "Ep. 18 ¶7 · St George's bells chime 2 (open)"
     }
   ],
   "links": [
@@ -1561,5 +1952,113 @@
         7
       ]
     }
-  ]
+  ],
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "16–17 June 1904 (HH:MM) & 18 Episodes",
+    "playheadLabel": "Bloomsday",
+    "bookOrder": [
+      "Part I · Telemachia (08:00–12:00)",
+      "Part II · Morning & Midday (08:00–15:00)",
+      "Part II · Wandering Rocks (15:00–16:00)",
+      "Part II · Afternoon & Nighttown (16:00–00:00)",
+      "Part III · Nostos (00:00–03:00)"
+    ],
+    "actors": [
+      {
+        "id": "bloom",
+        "label": "Leopold Bloom",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "stephen",
+        "label": "Stephen Dedalus",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "molly",
+        "label": "Molly Bloom",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "boylan",
+        "label": "Blazes Boylan",
+        "color": "#c4680c",
+        "kind": "character"
+      },
+      {
+        "id": "mulligan",
+        "label": "Buck Mulligan",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "cunningham",
+        "label": "Martin Cunningham",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "simon-dedalus",
+        "label": "Simon Dedalus",
+        "color": "#6a3c85",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "ul-morning-parallel",
+        "label": "Morning Parallel (08:00–12:00)",
+        "note": "Compares Stephen's Telemachia (Eps. 1–3) against Bloom's Calypso through Hades (Eps. 4–6) across the 08:00–12:00 hours.",
+        "projection": "clock-strip",
+        "phaseId": "morning",
+        "fitAxes": true
+      },
+      {
+        "id": "ul-wandering-rocks-zoom",
+        "label": "Wandering Rocks Zoom (14:55–16:00 · 19 Sections)",
+        "note": "Expands Episode 10's 19 simultaneous Dublin vignettes from 5.5% horizontal crush to full canvas width.",
+        "projection": "clock-strip",
+        "books": [
+          "Part II · Wandering Rocks (15:00–16:00)"
+        ],
+        "domain": [
+          893,
+          954
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "ul-nighttown-nostos",
+        "label": "Nighttown & Nostos (20:00–02:45)",
+        "note": "Zooms into Nausicaa, Oxen of the Sun, Circe's midnight phantasmagoria, Eumaeus, Ithaca, and Molly's Penelope monologue.",
+        "projection": "clock-strip",
+        "phaseId": "nighttown-nostos",
+        "fitAxes": true
+      },
+      {
+        "id": "ul-bloomsday-dial",
+        "label": "Bloomsday Dial (16–17 Jun)",
+        "note": "Projects all four Dublin tracks onto concentric polar rings around the circular Bloomsday clock face.",
+        "projection": "clock-dial",
+        "fitAxes": false
+      },
+      {
+        "id": "ul-episode-reading-order",
+        "label": "18-Episode Reading Order (08:00 Reset)",
+        "note": "Unwinds Joyce's reading sequence Ep. 1→18 so Episode 3 (11:00) explicitly rewinds to Episode 4 (08:00).",
+        "projection": "reading",
+        "fitAxes": false
+      }
+    ]
+  }
 }

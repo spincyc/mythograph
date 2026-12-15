@@ -396,5 +396,166 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "chronological",
+    "modes": [
+      {
+        "id": "chronological",
+        "label": "Chronological"
+      },
+      {
+        "id": "density",
+        "label": "Relic Density"
+      }
+    ],
+    "scrubber": {
+      "kind": "episode",
+      "label": "Pequod Gam",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Gams",
+      "stops": [
+        {
+          "value": 0,
+          "id": "g01",
+          "label": "I · The Albatross",
+          "detail": "Ch. 52 · South Atlantic · Unanswered · Spectral Silence"
+        },
+        {
+          "value": 1,
+          "id": "g02",
+          "label": "II · The Town-Ho",
+          "detail": "Ch. 54 · Cape Ground · Prior Season · Divine Judgement (M1)"
+        },
+        {
+          "value": 2,
+          "id": "g03",
+          "label": "III · The Jeroboam",
+          "detail": "Ch. 71 · Indian Ocean · Months Ago · Mad Prophecy (M2)"
+        },
+        {
+          "value": 3,
+          "id": "g04",
+          "label": "IV · The Jungfrau",
+          "detail": "Ch. 81 · Indian Ocean · Never Heard · Empty Innocence"
+        },
+        {
+          "value": 4,
+          "id": "g05",
+          "label": "V · The Rose-Bud",
+          "detail": "Ch. 91 · Java Head · Unaware · Comic Worldliness"
+        },
+        {
+          "value": 5,
+          "id": "g06",
+          "label": "VI · Samuel Enderby",
+          "detail": "Ch. 100 · East Indies · Line Last Year · Sane Double (M3)"
+        },
+        {
+          "value": 6,
+          "id": "g07",
+          "label": "VII · The Bachelor",
+          "detail": "Ch. 115 · Japan Ground · Disbelieves · Euphoric Denial"
+        },
+        {
+          "value": 7,
+          "id": "g08",
+          "label": "VIII · The Rachel",
+          "detail": "Ch. 128 · Equatorial Pacific · Yesterday · Kinship Refused (M4)"
+        },
+        {
+          "value": 8,
+          "id": "g09",
+          "label": "IX · The Delight",
+          "detail": "Ch. 131 · Season-on-the-Line · Hours Ago · Final Death-Omen (M5)"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "atlantic",
+        "label": "Atlantic & Cape (I–II)",
+        "group": "Ocean Grounds"
+      },
+      {
+        "id": "indian",
+        "label": "Indian Ocean & Indies (III–VI)",
+        "group": "Ocean Grounds"
+      },
+      {
+        "id": "pacific",
+        "label": "Pacific & The Line (VII–IX)",
+        "group": "Ocean Grounds"
+      },
+      {
+        "id": "doubloon",
+        "label": "Spanish Doubloon",
+        "group": "Circulating Relics"
+      },
+      {
+        "id": "prophecy",
+        "label": "Omens & Prophecy",
+        "group": "Circulating Relics"
+      },
+      {
+        "id": "ivory",
+        "label": "Ivory & Harpoon",
+        "group": "Circulating Relics"
+      },
+      {
+        "id": "coffin",
+        "label": "Coffin & Mercy",
+        "group": "Circulating Relics"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "pacific-escalation",
+        "label": "Pacific Endgame (Gams VII–IX)",
+        "note": "Expands Bachelor, Rachel, and Delight to full width as sighting freshness leaps from jovial denial to yesterday and hours ago.",
+        "lens": "pacific"
+      },
+      {
+        "id": "white-whale-casualties",
+        "label": "White Whale Casualties (M1–M5)",
+        "note": "Isolates the five vessels directly scarred by Moby Dick — Town-Ho, Jeroboam, Samuel Enderby, Rachel, and Delight — culminating at the shattered Delight.",
+        "focusId": "g09",
+        "filterIds": [
+          "g02",
+          "g03",
+          "g06",
+          "g08",
+          "g09"
+        ]
+      },
+      {
+        "id": "samuel-enderby-mirror",
+        "label": "VI · Samuel Enderby (Sane Double)",
+        "note": "Focuses Ch. 100 in the East Indies: Captain Boomer lost an arm to Moby Dick yet chose sanity, sending Ahab fleeing with a cracked ivory leg.",
+        "step": 5,
+        "focusId": "g06"
+      },
+      {
+        "id": "rachel-coffin-mercy",
+        "label": "VIII · The Rachel (Mercy Refused)",
+        "note": "Spotlights Captain Gardiner's plea for his missing son and the Coffin & Mercy relic thread that ultimately buoys Ishmael alone.",
+        "step": 7,
+        "focusId": "g08",
+        "filterIds": [
+          "coffin"
+        ]
+      },
+      {
+        "id": "relic-density-order",
+        "label": "Relic & Tension Density",
+        "note": "Ranks all nine gams by circulating-relic convergence and combined Ahab, Whale, Starbuck, and Ishmael tension.",
+        "mode": "density"
+      }
+    ]
   }
 }

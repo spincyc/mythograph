@@ -787,5 +787,207 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Campaign"
+      },
+      {
+        "id": "active-only",
+        "label": "Hide Future"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Glanton Campaign Stage",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "Full Campaign (1849–1878)",
+      "stops": [
+        {
+          "value": 0,
+          "id": "nacogdoches",
+          "label": "Nacogdoches",
+          "detail": "Spr 1849 · Ch. 1 · 1 rider · 300 ft · Revival tent"
+        },
+        {
+          "value": 1,
+          "id": "hermit",
+          "label": "The Hermit's Hut",
+          "detail": "Spr 1849 · Ch. 2 · 1 rider · 520 ft · Road to Bexar"
+        },
+        {
+          "value": 2,
+          "id": "bexar",
+          "label": "San Antonio (Bexar)",
+          "detail": "Spr 1849 · Ch. 3 · 45 filibusters · 650 ft"
+        },
+        {
+          "value": 3,
+          "id": "comanche",
+          "label": "Bolson de Mapimi",
+          "detail": "Jun 1849 · Ch. 4–5 · 8 survivors · 4,100 ft · Comanche rout"
+        },
+        {
+          "value": 4,
+          "id": "chihuahua-jail",
+          "label": "Chihuahua Contract",
+          "detail": "Early Jul 1849 · Ch. 6–7 · 24 riders · 4,650 ft"
+        },
+        {
+          "value": 5,
+          "id": "corralitos-janos",
+          "label": "Corralitos & Janos",
+          "detail": "Mid-Jul 1849 · Ch. 7–10 · 26 peak · 4,520 ft · 20 scalps"
+        },
+        {
+          "value": 6,
+          "id": "lake-guzman",
+          "label": "Lake Guzman",
+          "detail": "Mid-Jul 1849 · Ch. 12 · 25 riders · 3,950 ft · 148 scalps"
+        },
+        {
+          "value": 7,
+          "id": "chihuahua-triumph",
+          "label": "Chihuahua Triumph",
+          "detail": "Jul 21–Aug 15 · Ch. 13 · 24 riders · 4,650 ft · 160 scalps"
+        },
+        {
+          "value": 8,
+          "id": "gallego-hueco",
+          "label": "Gallego & Hueco Tanks",
+          "detail": "Aut 1849 · Ch. 13–14 · 22 outlawed · 4,850 ft · 178 scalps"
+        },
+        {
+          "value": 9,
+          "id": "jesus-maria",
+          "label": "Jesus Maria",
+          "detail": "Dec 1849 · Ch. 14 · 20 riders · 7,450 ft apex · 205 scalps"
+        },
+        {
+          "value": 10,
+          "id": "sierra-elias",
+          "label": "Sierra Madre Burning Tree",
+          "detail": "Win 1849–50 · Ch. 15 · 16 riders · 6,900 ft · 215 scalps"
+        },
+        {
+          "value": 11,
+          "id": "santa-cruz-tucson",
+          "label": "Santa Cruz & Tucson",
+          "detail": "Feb–Mar 1850 · Ch. 16–17 · 15 riders · 2,400 ft · 222 scalps"
+        },
+        {
+          "value": 12,
+          "id": "yuma-ferry",
+          "label": "Yuma Crossing",
+          "detail": "Apr 23, 1850 · Ch. 18–19 · 3 survivors · 140 ft · 228 scalps"
+        },
+        {
+          "value": 13,
+          "id": "alamo-san-diego",
+          "label": "Alamo Mucho & San Diego",
+          "detail": "May 1850 · Ch. 20–21 · 1 fugitive · 110 ft · Desert pursuit"
+        },
+        {
+          "value": 14,
+          "id": "los-angeles",
+          "label": "Los Angeles",
+          "detail": "Jun 11, 1850 · Ch. 22 · 1 left · 20 ft · Brown & Toadvine hanged"
+        },
+        {
+          "value": 15,
+          "id": "fort-griffin",
+          "label": "Fort Griffin",
+          "detail": "Win 1878 · Ch. 23 · 0 left · 1,240 ft · Beehive saloon jakes"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "primary",
+        "label": "Glanton & Filibuster Column",
+        "group": "Streams & Threads"
+      },
+      {
+        "id": "judge-holden",
+        "label": "Judge Holden · Ageless Thread",
+        "group": "Streams & Threads"
+      },
+      {
+        "id": "fugitives",
+        "label": "Post-Yuma Fugitives",
+        "group": "Streams & Threads"
+      },
+      {
+        "id": "detached",
+        "label": "Brown & Webster Detachment",
+        "group": "Streams & Threads"
+      },
+      {
+        "id": "epilogue-man",
+        "label": "The Man at Fort Griffin (1878)",
+        "group": "Streams & Threads"
+      },
+      {
+        "id": "art-ears",
+        "label": "Ear-Scapular Trophy",
+        "group": "Provenance Artifacts"
+      },
+      {
+        "id": "art-ledger",
+        "label": "Holden's Erased-Art Ledger",
+        "group": "Provenance Artifacts"
+      },
+      {
+        "id": "glanton",
+        "label": "Glanton Contract",
+        "group": "Campaign Phases"
+      },
+      {
+        "id": "outlaw",
+        "label": "Outlaw Flight",
+        "group": "Campaign Phases"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "comanche-rout",
+        "label": "Bolson de Mapimi (Comanche Rout)",
+        "note": "Halts at June 1849 (Ch. 4–5), where Captain White's 45-man filibuster troop plunges to 8 survivors on the 4,100 ft plateau.",
+        "mode": "active-only",
+        "step": 3
+      },
+      {
+        "id": "sierra-madre-apex",
+        "label": "Jesus Maria (7,450 ft · 205 Scalps)",
+        "note": "December 1849 (Ch. 14): outlawed under an 8,000-peso Chihuahua bounty, Glanton's 20 riders reach peak Sierra elevation and 205 scalps.",
+        "step": 9
+      },
+      {
+        "id": "yuma-crossing-collapse",
+        "label": "Yuma Crossing Massacre (Apr 23, 1850)",
+        "note": "Caballo en Pelo's Quechan warriors kill 12 at dawn on the Colorado River ferry, dropping the company from 15 to 3 fleeing survivors.",
+        "step": 12
+      },
+      {
+        "id": "judge-holden-counter",
+        "label": "Judge Holden's Ageless Thread",
+        "note": "Isolates Holden's unbroken counter-line from Nacogdoches across the 28-year rift to the 1878 Fort Griffin jakes.",
+        "lens": "judge-holden"
+      },
+      {
+        "id": "holden-erased-ledger",
+        "label": "Holden's Erased-Art Ledger",
+        "note": "Traces Holden's sketchbook provenance across Hueco Tanks pictographs and Webster's refusal at Santa Cruz.",
+        "lens": "art-ledger"
+      }
+    ]
   }
 }

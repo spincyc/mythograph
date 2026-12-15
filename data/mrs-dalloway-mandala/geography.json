@@ -582,5 +582,210 @@
         { "glyph": "terminus", "color": "#6e2e4a", "label": "Septimus Cessation (6 PM)", "sub": "Plum stop-bar + ghosted evening arc" }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Mandala"
+      },
+      {
+        "id": "doubles",
+        "label": "Unmet Doubles"
+      },
+      {
+        "id": "chords",
+        "label": "Core Chords"
+      }
+    ],
+    "scrubber": {
+      "kind": "hour",
+      "label": "Big Ben Clock",
+      "min": 600,
+      "max": 1620,
+      "step": 15,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 18 Hours (10 AM–3 AM)",
+      "stops": [
+        {
+          "value": 600,
+          "id": "h10",
+          "label": "10:00 AM · Westminster Morning",
+          "detail": "Clarissa buys flowers on Bond Street; Bourton memory tunnel opens"
+        },
+        {
+          "value": 630,
+          "id": "cat-car",
+          "label": "10:30 AM · Bond Street Motorcar",
+          "detail": "Catalyst I: royal car backfires; Septimus freezes beside Rezia"
+        },
+        {
+          "value": 645,
+          "id": "cat-plane",
+          "label": "10:45 AM · Skywriting Aeroplane",
+          "detail": "Catalyst II: Kreemo / Glaxo smoke letters unify London onlookers"
+        },
+        {
+          "value": 660,
+          "id": "h11",
+          "label": "11:00 AM · Big Ben Strikes Eleven",
+          "detail": "Peter Walsh visits Dean's Yard as Clarissa mends her green silk dress"
+        },
+        {
+          "value": 705,
+          "id": "cat-bench",
+          "label": "11:45 AM · Regent's Park Bench",
+          "detail": "Catalyst III: Peter dreams beside Septimus hallucinating Evans"
+        },
+        {
+          "value": 720,
+          "id": "h12",
+          "label": "12:00 PM · Exact Noon Simultaneity",
+          "detail": "Noon Double chord: Clarissa's attic dress vs Bradshaw's Harley St decree"
+        },
+        {
+          "value": 810,
+          "id": "re-1330",
+          "label": "1:30 PM · Lady Bruton's Lunch",
+          "detail": "Richard Dalloway and Hugh Whitbread compose Lady Bruton's letter"
+        },
+        {
+          "value": 900,
+          "id": "h15",
+          "label": "3:00 PM · Red & White Roses",
+          "detail": "Big Ben strikes three; Richard brings Clarissa roses at Westminster"
+        },
+        {
+          "value": 930,
+          "id": "c-1530",
+          "label": "3:30 PM · Old Lady Opposite",
+          "detail": "St. Margaret's echoes; Clarissa watches her neighbor across the street"
+        },
+        {
+          "value": 1050,
+          "id": "sep-1730",
+          "label": "5:30 PM · Hat-Making Lucidity",
+          "detail": "Septimus and Rezia share one lucid hour trimming Mrs. Peters's hat"
+        },
+        {
+          "value": 1080,
+          "id": "h18",
+          "label": "6:00 PM · Septimus's Leap",
+          "detail": "Catalyst IV: Septimus leaps onto the railings; ghost ring & ambulance bell"
+        },
+        {
+          "value": 1320,
+          "id": "h22",
+          "label": "10:00 PM · Westminster Party",
+          "detail": "Clarissa welcomes Peter Walsh, Sally Seton, and Prime Minister"
+        },
+        {
+          "value": 1410,
+          "id": "cat-news",
+          "label": "11:30 PM · Bradshaw's News",
+          "detail": "Catalyst V: Lady Bradshaw reports the young man's suicide at the party"
+        },
+        {
+          "value": 1470,
+          "id": "c-0030",
+          "label": "12:30 AM · Quiet-Room Epiphany",
+          "detail": "Epiphany Double chord: Clarissa feels Septimus's plunge and Cymbeline peace"
+        },
+        {
+          "value": 1620,
+          "id": "h27",
+          "label": "3:00 AM · Small Hours Finale",
+          "detail": "Clarissa returns to Peter and Sally — 'For there she was'"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "morning",
+        "label": "Morning (10 AM–Noon)",
+        "group": "Diurnal Phases"
+      },
+      {
+        "id": "midday",
+        "label": "Midday (Noon–3:30 PM)",
+        "group": "Diurnal Phases"
+      },
+      {
+        "id": "afternoon",
+        "label": "Afternoon & Dusk (3:30–8:30 PM)",
+        "group": "Diurnal Phases"
+      },
+      {
+        "id": "night",
+        "label": "Evening Party (8:30 PM–3 AM)",
+        "group": "Diurnal Phases"
+      },
+      {
+        "id": "clarissa",
+        "label": "Clarissa Dalloway",
+        "group": "Character Rings"
+      },
+      {
+        "id": "septimus",
+        "label": "Septimus Warren Smith",
+        "group": "Character Rings"
+      },
+      {
+        "id": "peter",
+        "label": "Peter Walsh",
+        "group": "Character Rings"
+      },
+      {
+        "id": "rezia",
+        "label": "Lucrezia (Rezia) Smith",
+        "group": "Character Rings"
+      },
+      {
+        "id": "richard-elizabeth",
+        "label": "Richard & Elizabeth",
+        "group": "Character Rings"
+      },
+      {
+        "id": "society",
+        "label": "Society & Power",
+        "group": "Character Rings"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "bond-street-motorcar",
+        "label": "10:30 AM · Bond Street Motorcar",
+        "note": "Sets Big Ben's hand to Catalyst I (10:30 AM), when the backfiring car freezes Septimus and links Clarissa, Rezia, and Bond Street.",
+        "step": 630
+      },
+      {
+        "id": "exact-noon-double",
+        "label": "12:00 PM · Exact Noon Simultaneity",
+        "note": "Fires the Noon Double chord as Clarissa lays her green dress on the attic bed while Sir William Bradshaw decrees seclusion on Harley Street.",
+        "step": 720
+      },
+      {
+        "id": "six-pm-septimus-leap",
+        "label": "6:00 PM · Septimus's Leap & Ghost Ring",
+        "note": "Advances to Big Ben's six o'clock strike: Septimus leaps onto the railings, his track turns ghostly, and the Epiphany chord fires across the core.",
+        "step": 1080
+      },
+      {
+        "id": "clarissa-septimus-doubles",
+        "label": "Clarissa & Septimus · Unmet Doubles",
+        "note": "Solos Clarissa and Septimus's concentric tracks to expose Woolf's double-mirror geometry across noon and midnight.",
+        "mode": "doubles"
+      },
+      {
+        "id": "midnight-epiphany-cymbeline",
+        "label": "12:30 AM · Quiet-Room Epiphany",
+        "note": "After the Bradshaws bring word of the suicide to Westminster, Clarissa withdraws to the quiet room and feels kinship with Septimus's plunge.",
+        "mode": "chords",
+        "step": 1470
+      }
+    ]
   }
 }

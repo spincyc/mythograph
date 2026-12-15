@@ -568,5 +568,167 @@
         { "glyph": "triquetra", "color": "#e4bf74", "secondaryColor": "#7fd19e", "label": "Origin World Core (1986)", "sub": "Unsplit reality where Tannhaus's family lives" }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Triquetra"
+      },
+      {
+        "id": "chords",
+        "label": "Bootstrap Chords"
+      },
+      {
+        "id": "untie",
+        "label": "Untie the Knot"
+      }
+    ],
+    "scrubber": {
+      "kind": "meridian",
+      "label": "33-Year Meridian",
+      "min": -90,
+      "max": 270,
+      "step": 5,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "Full 165-Yr Loop",
+      "stops": [
+        {
+          "value": -90,
+          "deg": -90,
+          "id": "ep1888",
+          "label": "1888 · Sic Mundus Forge",
+          "detail": "Stranger stranded; underground God Particle forged across 33 years"
+        },
+        {
+          "value": -30,
+          "deg": -30,
+          "id": "ep1921",
+          "label": "1921 · Adam's Headquarters",
+          "detail": "Church vault HQ; Jonas-to-Adam arc closes beneath Winden"
+        },
+        {
+          "value": 30,
+          "deg": 30,
+          "id": "ep1954",
+          "label": "1954 · Tannhaus & AKW Founding",
+          "detail": "Agnes arrives with Tronte; bootstrap blueprints reach H.G. Tannhaus"
+        },
+        {
+          "value": 90,
+          "deg": 90,
+          "id": "ep1987",
+          "label": "1987 · Passage & Mikkel Jump",
+          "detail": "June 1986 nuclear incident opens the cave wormhole; Mikkel trapped -33 yrs"
+        },
+        {
+          "value": 150,
+          "deg": 150,
+          "id": "ep2020",
+          "label": "2020 · Apocalypse & Loophole",
+          "detail": "June 27, 2020 quantum split branches Adam's Basement from Eva's Golden Orb"
+        },
+        {
+          "value": 210,
+          "deg": 210,
+          "id": "ep2053",
+          "label": "2053 · God Particle & Origin Reveal",
+          "detail": "Dead Zone portal stabilizes; Claudia reveals the third Origin World to Adam"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "p1",
+        "label": "1888–1921",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "p2",
+        "label": "1921–1954",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "p3",
+        "label": "1954–1987",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "p4",
+        "label": "1987–2020",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "p5",
+        "label": "2020–2053",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "p6",
+        "label": "2053–1888 Loop",
+        "group": "33-Year Sectors"
+      },
+      {
+        "id": "worlds",
+        "label": "Adam vs. Eva Worlds",
+        "group": "Worlds & Rings"
+      },
+      {
+        "id": "adam",
+        "label": "Adam's World (Sic Mundus)",
+        "group": "Worlds & Rings"
+      },
+      {
+        "id": "eva",
+        "label": "Eva's World (Erit Lux)",
+        "group": "Worlds & Rings"
+      },
+      {
+        "id": "families",
+        "label": "Four Winden Families",
+        "group": "Worlds & Rings"
+      },
+      {
+        "id": "knot",
+        "label": "Causal Bootstrap Knot",
+        "group": "Worlds & Rings"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "apocalypse-quantum-loophole",
+        "label": "Jun 27, 2020 · Quantum Loophole",
+        "note": "Snaps the triquetra hand to 2020 (150 deg), lighting the Quantum Entanglement bridge splitting Adam's Basement from Eva's Golden Orb.",
+        "step": 150
+      },
+      {
+        "id": "mikkel-1987-wormhole",
+        "label": "1987 · Passage & Mikkel's Jump",
+        "note": "Locks onto the 1987 meridian (90 deg) with its 120-deg triquetra locks (1921 and 2053), illuminating Mikkel's -33-year chord.",
+        "step": 90
+      },
+      {
+        "id": "adam-vs-eva-symmetry",
+        "label": "Adam vs. Eva Mirror Worlds",
+        "note": "Isolates Sic Mundus (Adam) and Erit Lux (Eva) concentric rings to compare their competing apocalypse branches cleanly.",
+        "lens": "worlds"
+      },
+      {
+        "id": "bootstrap-paradox-chords",
+        "label": "Six Interior Bootstrap Chords",
+        "note": "Spotlights all six originless causal chords crossing the triquetra — Mikkel, Jonas-Adam, Martha-Eva, Charlotte-Elisabeth, The Unknown, and Claudia.",
+        "mode": "chords"
+      },
+      {
+        "id": "untie-the-knot-origin",
+        "label": "S3E8 Finale · Untying the Knot",
+        "note": "Anchored at Claudia's 2053 reveal (210 deg), dissolves Adam and Eva's knotted worlds to leave only the emerald Origin World intact.",
+        "mode": "untie",
+        "step": 210
+      }
+    ]
   }
 }

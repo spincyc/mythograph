@@ -160,7 +160,8 @@
           "label": "1786 frame",
           "major": true
         }
-      ]
+      ],
+      "shortLabel": "1786 Parlor Frame"
     },
     "axisB": {
       "id": "B",
@@ -268,7 +269,8 @@
           "label": "1786 frame",
           "major": true
         }
-      ]
+      ],
+      "shortLabel": "1752–1786 Survey & Lives"
     },
     "correspondences": [
       {
@@ -368,7 +370,12 @@
         "Part I: Latitudes and Departures"
       ],
       "note": "The first expedition takes the pair from England to the Cape and St Helena.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ]
     },
     {
       "id": "sp-2",
@@ -381,7 +388,11 @@
         "Part II: America"
       ],
       "note": "The western survey stops in October 1767. Further work in Delaware follows before the departure in 1768.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "mason",
+        "dixon"
+      ]
     },
     {
       "id": "sp-3",
@@ -394,7 +405,12 @@
         "Part II: America"
       ],
       "note": "Stories about Zhang and the duck accompany the westward survey.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "frontier",
+        "mason",
+        "dixon"
+      ]
     },
     {
       "id": "sp-4",
@@ -407,7 +423,11 @@
         "Part III: Last Transit"
       ],
       "note": "Dixon observes Venus in Norway, receives visits from Mason and dies in 1779.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "dixon",
+        "mason"
+      ]
     },
     {
       "id": "sp-5",
@@ -422,7 +442,10 @@
         "Part III: Last Transit"
       ],
       "note": "In the LeSpark house Cherrycoke’s listeners repeatedly challenge the stories they hear.",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "actors": [
+        "cherrycoke"
+      ]
     }
   ],
   "events": [
@@ -445,7 +468,18 @@
         18,
         12
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 2,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Sept 2–14, 1752",
+      "properLabel": "1786 Parlor · Calendar Act backstory",
+      "worldLabel": "Sept 2 (O.S.) → Sept 14, 1752 (N.S.) · 11 labels omitted",
+      "altCalendarDate": "Sept 2 O.S. → Sept 14 N.S.",
+      "actors": [
+        "mason",
+        "royal-society"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "md-lost-eleven-detour",
@@ -467,7 +501,18 @@
         14,
         12
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 22,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Sept 3–13, 1752?",
+      "properLabel": "1786 Parlor · Ch. 56 winter telling (disputed)",
+      "worldLabel": "Sept 3–13, 1752 · Omitted civil dates (unverified)",
+      "altCalendarDate": "Omitted Sept 3–13, 1752",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "md-rebekah-dies",
@@ -488,7 +533,16 @@
         19,
         5
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 3,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "1759",
+      "properLabel": "1786 Parlor · Mason's grief recalled",
+      "worldLabel": "1759 (N.S.) · Before the Cape voyage",
+      "actors": [
+        "mason"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "md-dog",
@@ -508,7 +562,18 @@
       ],
       "certainty": "inferred",
       "segment": "part1-transit",
-      "era": "part1-transit"
+      "era": "part1-transit",
+      "readingOrder": 4,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Late 1760",
+      "properLabel": "1786 Parlor · Portsmouth prelude",
+      "worldLabel": "Late 1760 (N.S.) · Portsmouth tavern",
+      "actors": [
+        "mason",
+        "dixon",
+        "frontier"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-seahorse-battle",
@@ -528,7 +593,18 @@
       "refs": [
         21
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 5,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Jan 1761",
+      "properLabel": "1786 Parlor · Part I opening voyage",
+      "worldLabel": "Jan 10, 1761 (N.S.) · HMS Seahorse vs. l'Grand",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-sail",
@@ -548,7 +624,18 @@
       ],
       "certainty": "inferred",
       "segment": "part1-transit",
-      "era": "part1-transit"
+      "era": "part1-transit",
+      "readingOrder": 6,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Feb 1761",
+      "properLabel": "1786 Parlor · Royal Society orders",
+      "worldLabel": "Feb 1761 (N.S.) · Second departure for Cape",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-cape-vroom",
@@ -567,7 +654,17 @@
       "refs": [
         23
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 7,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "May 1761",
+      "properLabel": "1786 Parlor · Cape Town episodes",
+      "worldLabel": "May 1761 (N.S.) · Cape Town · Vroom household",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-transit-1761",
@@ -589,7 +686,19 @@
         4,
         25
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 8,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Jun 6, 1761",
+      "properLabel": "1786 Parlor · Part I Transit climax",
+      "worldLabel": "Jun 6, 1761 (N.S.) · First Transit of Venus",
+      "altCalendarDate": "Jun 6, 1761 N.S.",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-st-helena",
@@ -608,7 +717,17 @@
       "refs": [
         26
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "1761–62",
+      "properLabel": "1786 Parlor · Part I close",
+      "worldLabel": "1761–1762 (N.S.) · St. Helena with Maskelyne",
+      "actors": [
+        "mason",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-philly-1763",
@@ -630,7 +749,17 @@
         8,
         25
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 10,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Nov 1763",
+      "properLabel": "1786 Parlor · Part II opens in Philadelphia",
+      "worldLabel": "Nov 15, 1763 (N.S.) · Arrival in Philadelphia",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-franklin",
@@ -650,7 +779,18 @@
       ],
       "certainty": "inferred",
       "segment": "part2-america",
-      "era": "part2-america"
+      "era": "part2-america",
+      "readingOrder": 11,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Late 1763",
+      "properLabel": "1786 Parlor · Apothecary intrigue",
+      "worldLabel": "Late 1763 (N.S.) · Philadelphia with Franklin",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-mount-vernon",
@@ -669,7 +809,17 @@
       "refs": [
         29
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 12,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Late 1763",
+      "properLabel": "1786 Parlor · Virginia detour",
+      "worldLabel": "Late 1763 (N.S.) · Mount Vernon visit",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-paxton-boys",
@@ -690,7 +840,19 @@
         30,
         7
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 13,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Dec 1763",
+      "properLabel": "1786 Parlor · Lancaster news",
+      "worldLabel": "Dec 14 & 27, 1763 (N.S.) · Conestoga Massacres",
+      "altCalendarDate": "Dec 14 & 27, 1763 N.S.",
+      "actors": [
+        "frontier",
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-stargazers-stone",
@@ -711,7 +873,18 @@
         10
       ],
       "locator": "II · Ch. 33 · Harlan’s Farm",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 14,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Early 1764",
+      "properLabel": "1786 Parlor · Ch. 33 observatory",
+      "worldLabel": "Jan–Mar 1764 (N.S.) · Harlan's Farm · Star-Gazers' Stone",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-post-west",
@@ -732,7 +905,17 @@
         10
       ],
       "locator": "II · Ch. 33 · Measuring south",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 15,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Spring 1764",
+      "properLabel": "1786 Parlor · Ch. 33 West Line start",
+      "worldLabel": "Spring 1764 (N.S.) · Post Mark'd West (15 mi south)",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-tangent",
@@ -753,7 +936,18 @@
       ],
       "certainty": "inferred",
       "segment": "part2-america",
-      "era": "part2-america"
+      "era": "part2-america",
+      "readingOrder": 16,
+      "readingSegment": "Part II · America",
+      "axisLabel": "1764",
+      "properLabel": "1786 Parlor · Delaware arc",
+      "worldLabel": "1764 (N.S.) · Tangent Line survey",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-lancaster-gaol",
@@ -772,7 +966,17 @@
       "refs": [
         32
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 17,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Jan 1765",
+      "properLabel": "1786 Parlor · Mason's solitary visit",
+      "worldLabel": "Jan 1765 (N.S.) · Lancaster gaol revisited",
+      "actors": [
+        "mason",
+        "frontier"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-duck",
@@ -792,7 +996,18 @@
       ],
       "certainty": "inferred",
       "segment": "part2-america",
-      "era": "part2-america"
+      "era": "part2-america",
+      "readingOrder": 18,
+      "readingSegment": "Part II · America",
+      "axisLabel": "1765",
+      "properLabel": "1786 Parlor · Chef Armand's tale",
+      "worldLabel": "1765 (N.S.) · Westward camp · Mechanical Duck",
+      "actors": [
+        "frontier",
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-zhang-duck",
@@ -812,7 +1027,18 @@
       "refs": [
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 19,
+      "readingSegment": "Part II · America",
+      "axisLabel": "1765–66",
+      "properLabel": "1786 Parlor · Feng Shui warning",
+      "worldLabel": "1765–1766 (N.S.) · Captain Zhang on the Visto",
+      "actors": [
+        "frontier",
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-winter",
@@ -833,7 +1059,17 @@
       ],
       "certainty": "inferred",
       "segment": "part2-america",
-      "era": "part2-america"
+      "era": "part2-america",
+      "readingOrder": 21,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Winter 1765–66",
+      "properLabel": "1786 Parlor · Ch. 56 fireside frame",
+      "worldLabel": "Winter 1765–1766 (N.S.) · Mason recounts 1752",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-dunkard-halt",
@@ -854,7 +1090,18 @@
         34,
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 23,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Oct 1767",
+      "properLabel": "1786 Parlor · Parlor debate on the halt",
+      "worldLabel": "Oct 18, 1767 (N.S.) · Dunkard Creek · Warrior Path",
+      "actors": [
+        "mason",
+        "dixon",
+        "frontier"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-west",
@@ -874,7 +1121,19 @@
       ],
       "certainty": "disputed",
       "segment": "part2-america",
-      "era": "part2-america"
+      "era": "part2-america",
+      "readingOrder": 25,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Imagined 1767+",
+      "properLabel": "1786 Parlor · Ch. 73 Cherrycoke counterfactual",
+      "worldLabel": "Unrecorded branch · Imagined crossing past Mississippi",
+      "actors": [
+        "cherrycoke",
+        "mason",
+        "dixon",
+        "frontier"
+      ],
+      "narrativeRole": "vision"
     },
     {
       "id": "md-baltimore-slave",
@@ -894,7 +1153,17 @@
       "refs": [
         35
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "readingSegment": "Part II · America",
+      "axisLabel": "1768",
+      "properLabel": "1786 Parlor · Ch. 72 Baltimore incident",
+      "worldLabel": "1768 (N.S.) · Baltimore · Dixon frees captives",
+      "actors": [
+        "dixon",
+        "mason"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-return-england",
@@ -913,7 +1182,17 @@
       "refs": [
         16
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 26,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Sept 1768",
+      "properLabel": "1786 Parlor · End of Part II",
+      "worldLabel": "Sept 1768 (N.S.) · Sailing from Halifax to England",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-transit-1769",
@@ -936,7 +1215,19 @@
         4,
         25
       ],
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "readingOrder": 27,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "Jun 3, 1769",
+      "properLabel": "1786 Parlor · Part III separate stations",
+      "worldLabel": "Jun 3, 1769 (N.S.) · Second Transit (Derry & Hammerfest)",
+      "altCalendarDate": "Jun 3, 1769 N.S.",
+      "actors": [
+        "mason",
+        "dixon",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-north",
@@ -957,7 +1248,17 @@
       ],
       "certainty": "disputed",
       "segment": "part3-transit",
-      "era": "part3-transit"
+      "era": "part3-transit",
+      "readingOrder": 29,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "1769+ (Told)",
+      "properLabel": "1786 Parlor · Ch. 75 Hollow-Earth tale (disputed)",
+      "worldLabel": "Post-Jun 1769 · Dixon's ice journey (as told in 1773)",
+      "actors": [
+        "dixon",
+        "frontier"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "md-visit",
@@ -977,7 +1278,17 @@
       ],
       "certainty": "inferred",
       "segment": "part3-transit",
-      "era": "part3-transit"
+      "era": "part3-transit",
+      "readingOrder": 28,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "1773",
+      "properLabel": "1786 Parlor · Ch. 75 reunion",
+      "worldLabel": "1773 (N.S.) · Mason visits Dixon en route north",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-mountain",
@@ -998,7 +1309,17 @@
       ],
       "certainty": "inferred",
       "segment": "part3-transit",
-      "era": "part3-transit"
+      "era": "part3-transit",
+      "readingOrder": 30,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "1773",
+      "properLabel": "1786 Parlor · Ch. 76 listeners object",
+      "worldLabel": "1773 (N.S.) · Schiehallion search for Maskelyne",
+      "actors": [
+        "mason",
+        "royal-society"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-durham-reunion",
@@ -1017,7 +1338,17 @@
       "refs": [
         39
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "Late 1770s",
+      "properLabel": "1786 Parlor · Ch. 77 terrier debate",
+      "worldLabel": "Late 1770s (N.S.) · Fishing on the River Wear",
+      "actors": [
+        "mason",
+        "dixon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-dixon-dies",
@@ -1038,7 +1369,17 @@
         40,
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 32,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "1779",
+      "properLabel": "1786 Parlor · Ch. 78 elegy",
+      "worldLabel": "Jan 22, 1779 (N.S.) · Death of Jeremiah Dixon",
+      "actors": [
+        "dixon",
+        "mason"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-grave",
@@ -1058,7 +1399,16 @@
       ],
       "certainty": "inferred",
       "segment": "part3-transit",
-      "era": "part3-transit"
+      "era": "part3-transit",
+      "readingOrder": 33,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "1779+",
+      "properLabel": "1786 Parlor · Ch. 78 Staindrop grave",
+      "worldLabel": "1779+ (N.S.) · Mason and Isaac at unmarked grave",
+      "actors": [
+        "mason"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-mason-dies",
@@ -1079,7 +1429,17 @@
         41,
         5
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 34,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "Oct 1786",
+      "properLabel": "1786 Parlor · Weeks before Cherrycoke arrives",
+      "worldLabel": "Oct 25, 1786 (N.S.) · Charles Mason dies in Philadelphia",
+      "actors": [
+        "mason",
+        "cherrycoke"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-frame-opens",
@@ -1099,7 +1459,16 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 1,
+      "readingSegment": "Part I · Latitudes & Departures",
+      "axisLabel": "Dec 1786",
+      "properLabel": "Christmastide 1786 · LeSpark Parlor opens (Ch. 1)",
+      "worldLabel": "Dec 1786 (N.S.) · Philadelphia · Mischianza mirror (1777/78)",
+      "actors": [
+        "cherrycoke"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-frame-debates",
@@ -1118,7 +1487,16 @@
       "refs": [
         42
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 20,
+      "readingSegment": "Part II · America",
+      "axisLabel": "Dec 1786 (II)",
+      "properLabel": "Christmastide 1786 · Tenebræ reads The Ghastly Fop",
+      "worldLabel": "Dec 1786 (N.S.) · Parlor interrupts American survey",
+      "actors": [
+        "cherrycoke"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "md-frame-sons",
@@ -1138,7 +1516,17 @@
       "refs": [
         17
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 35,
+      "readingSegment": "Part III · Last Transit",
+      "axisLabel": "Closing Voices",
+      "properLabel": "1786+ Frame · William & Isaac address Mason (Ch. 78)",
+      "worldLabel": "Undated closing · Sons remain in America",
+      "actors": [
+        "cherrycoke",
+        "mason"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -1224,5 +1612,101 @@
       17
     ],
     "travel": "Follow Mason’s winter account back to 1752. The imagined survey beyond the Warrior Path and Dixon’s northern journey are stories within the story, each with its own return."
+  },
+  "dynamic": {
+    "defaultProjection": "dual",
+    "projections": [
+      "dual",
+      "clock-a",
+      "clock-b",
+      "reading"
+    ],
+    "timeUnit": "Julian / Gregorian",
+    "playheadLabel": "Clock",
+    "bookOrder": [
+      "Part I: Latitudes and Departures",
+      "Part II: America",
+      "Part III: Last Transit"
+    ],
+    "actors": [
+      {
+        "id": "cherrycoke",
+        "label": "Rev. Wicks Cherrycoke & LeSparks",
+        "color": "#9c3543",
+        "kind": "group"
+      },
+      {
+        "id": "mason",
+        "label": "Charles Mason",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "dixon",
+        "label": "Jeremiah Dixon",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "royal-society",
+        "label": "Royal Society & Maskelyne",
+        "color": "#b57d18",
+        "kind": "faction"
+      },
+      {
+        "id": "frontier",
+        "label": "Zhang, Duck & Frontier",
+        "color": "#6a3c85",
+        "kind": "group"
+      }
+    ],
+    "presets": [
+      {
+        "id": "parlor-vs-survey",
+        "label": "1786 Parlor Frame vs. 1761–1768 Survey",
+        "note": "Dual-clock view pairing Cherrycoke's Christmastide 1786 Philadelphia parlor above with Mason and Dixon's lives below.",
+        "projection": "dual",
+        "fitAxes": false
+      },
+      {
+        "id": "missing-eleven-days",
+        "label": "Missing 11 Days (Sept 2–14, 1752)",
+        "note": "Focuses on the Calendar (New Style) Act of 1750, Britain's eleven omitted day labels, and Mason's disputed Ch. 56 pocket.",
+        "projection": "clock-b",
+        "domain": [
+          0,
+          100
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "american-survey",
+        "label": "American Survey (1763–1768)",
+        "note": "Philadelphia arrival, Conestoga massacres, Star-Gazers' Stone, Post Mark'd West, Captain Zhang, and the Warrior Path halt.",
+        "projection": "clock-b",
+        "books": [
+          "Part II: America"
+        ],
+        "domain": [
+          200,
+          315
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "parlor-frame-clock",
+        "label": "Cherrycoke's 1786 Narration Clock",
+        "note": "Projects historical episodes onto Cherrycoke's 1786 parlor frame with calendar-rift brackets and narration portals.",
+        "projection": "clock-a",
+        "fitAxes": false
+      },
+      {
+        "id": "three-part-reading",
+        "label": "Three-Part Reading Sequence",
+        "note": "Opens at Christmastide 1786 (Ch. 1) and keeps Ch. 56's 1752 detour, Ch. 73's westward fable, and Ch. 75's ice tale in textual order.",
+        "projection": "reading",
+        "fitAxes": false
+      }
+    ]
   }
 }

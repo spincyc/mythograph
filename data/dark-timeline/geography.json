@@ -87,7 +87,90 @@
     "period": 33,
     "closedLoop": true,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "harmonicUnit": "33-year solar-lunar cycle",
+    "causalRoots": [
+      "dk-o1971-crash",
+      "dk-o1986-split",
+      "dk-a2019-michael"
+    ],
+    "loops": [
+      {
+        "id": "jonas-adam-loop",
+        "label": "Jonas / Mikkel / Adam Bootstrap",
+        "kind": "bootstrap",
+        "closed": true,
+        "eventIds": [
+          "dk-a2019-michael",
+          "dk-a2019-mikkel",
+          "dk-a1986-mikkel",
+          "dk-a1953-helge",
+          "dk-a2052-jonas",
+          "dk-a2053-particle",
+          "dk-a1921-adam",
+          "dk-a1987-reopen",
+          "dk-a2020-apoc",
+          "dk-a2020-fork",
+          "dk-a2023-noah",
+          "dk-a1888-arrive",
+          "dk-a1911-hannah"
+        ],
+        "note": "Jonas guides Mikkel into 1986 so Michael can father Jonas, while the basement survivor ages into the Stranger in 1888 and Adam in 1921."
+      },
+      {
+        "id": "charlotte-elisabeth-loop",
+        "label": "Charlotte & Elisabeth Reciprocal Loop",
+        "kind": "bootstrap",
+        "closed": true,
+        "eventIds": [
+          "dk-a1888-watch",
+          "dk-a2020-apoc",
+          "dk-a2053-window",
+          "dk-a2041-abduct",
+          "dk-a1971-baby",
+          "dk-a1954-claudia",
+          "dk-a1921-noah"
+        ],
+        "note": "Charlotte and adult Elisabeth abduct baby Charlotte in 2041 and deliver her to Tannhaus in 1971 so she can grow up to bear Elisabeth."
+      },
+      {
+        "id": "tannhaus-apparatus-loop",
+        "label": "Tannhaus's Book & Portable Apparatus",
+        "kind": "bootstrap",
+        "closed": true,
+        "eventIds": [
+          "dk-a1953-tannhaus",
+          "dk-a1986-device",
+          "dk-a2019-close",
+          "dk-a1987-reopen",
+          "dk-a2020-apoc",
+          "dk-a1888-arrive"
+        ],
+        "note": "Claudia delivers plans in 1953 and the Stranger brings the worn future apparatus in 1986 so Tannhaus can complete the working device."
+      },
+      {
+        "id": "claudia-origin-loophole",
+        "label": "Claudia's Origin World Loophole",
+        "kind": "world-chain",
+        "closed": false,
+        "eventIds": [
+          "dk-o1971-crash",
+          "dk-o1986-split",
+          "dk-a2020-fork",
+          "dk-b2019-arrival",
+          "dk-b2052-eva",
+          "dk-b2019-shot",
+          "dk-a1888-orb",
+          "dk-a2053-fail",
+          "dk-a2040-claudia",
+          "dk-a2053-claudia",
+          "dk-a1986-corridor",
+          "dk-o1971-rescue",
+          "dk-o2019-dinner"
+        ],
+        "note": "Claudia traces both knotted worlds back to Tannhaus's 1986 experiment and redirects Jonas and Alt-Martha through the corridor to save Marek in 1971."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -286,7 +369,10 @@
         "Season 3 (1888 · Eva's World · Origin World)",
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)"
       ],
-      "note": "From the factory to the church vault, experiments on the portal scar the Stranger."
+      "note": "From the factory to the church vault, experiments on the portal scar the Stranger.",
+      "actors": [
+        "jonas-adam"
+      ]
     },
     {
       "id": "sp-2",
@@ -300,7 +386,10 @@
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)",
         "Season 3 (1888 · Eva's World · Origin World)"
       ],
-      "note": "The 1953 arrest begins decades in custody. The attempted rescues in June and September 1987 both fail."
+      "note": "The 1953 arrest begins decades in custody. The attempted rescues in June and September 1987 both fail.",
+      "actors": [
+        "mikkel-ulrich"
+      ]
     },
     {
       "id": "sp-3",
@@ -313,7 +402,10 @@
         "Season 1 (Nov 2019 · 1986 · 1953)",
         "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)"
       ],
-      "note": "Ines raises the displaced child. He lives long enough to become Jonas’s father."
+      "note": "Ines raises the displaced child. He lives long enough to become Jonas’s father.",
+      "actors": [
+        "mikkel-ulrich"
+      ]
     },
     {
       "id": "sp-4",
@@ -325,7 +417,10 @@
       "books": [
         "Season 3 (1888 · Eva's World · Origin World)"
       ],
-      "note": "The loss in 1971 precedes construction of the machine. The experiment culminates in June 1986."
+      "note": "The loss in 1971 precedes construction of the machine. The experiment culminates in June 1986.",
+      "actors": [
+        "tannhaus"
+      ]
     },
     {
       "id": "sp-5",
@@ -337,7 +432,10 @@
       "books": [
         "Season 3 (1888 · Eva's World · Origin World)"
       ],
-      "note": "Claudia uses the sphere and her counterpart’s identity to trace the knot back to its source."
+      "note": "Claudia uses the sphere and her counterpart’s identity to trace the knot back to its source.",
+      "actors": [
+        "claudia"
+      ]
     }
   ],
   "events": [
@@ -359,6 +457,17 @@
       "locator": "S2E8 departure · S3E2 factory",
       "refs": [
         8
+      ],
+      "readingOrder": 24,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "1888",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop",
+        "tannhaus-apparatus-loop"
       ]
     },
     {
@@ -378,6 +487,17 @@
       "locator": "S3E2–3 · Tannhaus factory",
       "refs": [
         8
+      ],
+      "readingOrder": 26,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Sep 1888",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -396,7 +516,18 @@
       ],
       "t": 43,
       "segment": "dk-1888",
-      "era": "dk-1888"
+      "era": "dk-1888",
+      "readingOrder": 27,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Sep 1888",
+      "actors": [
+        "tannhaus",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
+      ]
     },
     {
       "id": "dk-a1904-silja",
@@ -414,7 +545,14 @@
       "locator": "S3E7 · Bartosz and Silja",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 41,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "1904–10",
+      "actors": [
+        "charlotte-noah"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "dk-a1911-hannah",
@@ -433,6 +571,16 @@
       "locator": "S3E7 · Hannah brings Silja",
       "refs": [
         8
+      ],
+      "readingOrder": 42,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "1911",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -453,7 +601,14 @@
       "locator": "S2E1 · opening scene and S3E7 · family history",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 13,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 21, 1921",
+      "actors": [
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a1921-adam",
@@ -472,6 +627,16 @@
       "locator": "S2E4–5 · church vault",
       "refs": [
         8
+      ],
+      "readingOrder": 16,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 1921",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -491,6 +656,17 @@
       "locator": "S2E8 · the missing pages",
       "refs": [
         8
+      ],
+      "readingOrder": 20,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 27, 1921",
+      "actors": [
+        "charlotte-noah",
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
       ]
     },
     {
@@ -510,7 +686,14 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 4,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 10, 1953",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a1953-ulrich",
@@ -530,7 +713,14 @@
       "refs": [
         7,
         8
-      ]
+      ],
+      "readingOrder": 5,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 1953",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a1953-tannhaus",
@@ -548,6 +738,17 @@
       "locator": "S1E9 · watchmaker’s shop",
       "refs": [
         8
+      ],
+      "readingOrder": 6,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 1953",
+      "actors": [
+        "claudia",
+        "tannhaus"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "tannhaus-apparatus-loop"
       ]
     },
     {
@@ -567,7 +768,17 @@
       ],
       "t": 265,
       "segment": "dk-1953",
-      "era": "dk-1953"
+      "era": "dk-1953",
+      "readingOrder": 11,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 12, 1953",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
+      ]
     },
     {
       "id": "dk-a1954-claudia",
@@ -586,6 +797,17 @@
       "locator": "S2E3 · woods",
       "refs": [
         8
+      ],
+      "readingOrder": 15,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 1954",
+      "actors": [
+        "claudia",
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
       ]
     },
     {
@@ -605,7 +827,14 @@
       "locator": "S2E7 · Ulrich’s cell and S3E4 · the clinic",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 19,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun–Sep 1954",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-o1971-crash",
@@ -625,6 +854,16 @@
       "refs": [
         8,
         9
+      ],
+      "readingOrder": 44,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "1971 (Crash)",
+      "actors": [
+        "tannhaus"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -644,6 +883,17 @@
       "locator": "S3E7 · clock shop",
       "refs": [
         8
+      ],
+      "readingOrder": 40,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "1971 (Shop)",
+      "actors": [
+        "charlotte-noah",
+        "tannhaus"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
       ]
     },
     {
@@ -663,7 +913,19 @@
       ],
       "t": 375,
       "segment": "dk-1971",
-      "era": "dk-1971"
+      "era": "dk-1971",
+      "readingOrder": 48,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "1971 (Saved)",
+      "actors": [
+        "jonas-adam",
+        "martha-eva",
+        "tannhaus"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a1986-inc",
@@ -682,7 +944,14 @@
       "locator": "S3E6 · plant controls",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 31,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Jun 1986 (A)",
+      "actors": [
+        "martha-eva"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-b1986-inc",
@@ -700,7 +969,14 @@
       "locator": "S3E6 · paired control rooms",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 32,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Jun 1986 (B)",
+      "actors": [
+        "martha-eva"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-o1986-split",
@@ -720,6 +996,16 @@
       "refs": [
         8,
         9
+      ],
+      "readingOrder": 45,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Jun 21, 1986",
+      "actors": [
+        "tannhaus"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -738,7 +1024,18 @@
       ],
       "t": 416,
       "segment": "dk-1986",
-      "era": "dk-1986"
+      "era": "dk-1986",
+      "readingOrder": 47,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Jun 21, 1986",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a1986-chair",
@@ -757,7 +1054,15 @@
       ],
       "t": 428,
       "segment": "dk-1986",
-      "era": "dk-1986"
+      "era": "dk-1986",
+      "readingOrder": 9,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 1986",
+      "actors": [
+        "charlotte-noah",
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "dk-a1986-mikkel",
@@ -777,6 +1082,16 @@
       "refs": [
         7,
         8
+      ],
+      "readingOrder": 3,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 5, 1986",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -795,7 +1110,18 @@
       ],
       "t": 452,
       "segment": "dk-1986",
-      "era": "dk-1986"
+      "era": "dk-1986",
+      "readingOrder": 7,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 1986",
+      "actors": [
+        "jonas-adam",
+        "tannhaus"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "tannhaus-apparatus-loop"
+      ]
     },
     {
       "id": "dk-a1987-escape",
@@ -815,7 +1141,14 @@
         1,
         8
       ],
-      "locator": "S2E5 · escape toward the caves"
+      "locator": "S2E5 · escape toward the caves",
+      "readingOrder": 17,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 25, 1987",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a1987-egon",
@@ -836,7 +1169,14 @@
         5,
         8
       ],
-      "locator": "S2E7 · Egon’s flat"
+      "locator": "S2E7 · Egon’s flat",
+      "readingOrder": 18,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 26, 1987",
+      "actors": [
+        "claudia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a1987-reopen",
@@ -855,6 +1195,18 @@
       "locator": "S2E8 · cave passage",
       "refs": [
         8
+      ],
+      "readingOrder": 21,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 27, 1987",
+      "actors": [
+        "jonas-adam",
+        "claudia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop",
+        "tannhaus-apparatus-loop"
       ]
     },
     {
@@ -876,7 +1228,14 @@
         6,
         8
       ],
-      "locator": "S3E5 · lakeshore"
+      "locator": "S3E5 · lakeshore",
+      "readingOrder": 29,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Sep 1987",
+      "actors": [
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a2019-michael",
@@ -897,6 +1256,17 @@
       "refs": [
         7,
         8
+      ],
+      "readingOrder": 1,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Jun 20, 2019",
+      "actors": [
+        "mikkel-ulrich",
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -918,6 +1288,17 @@
       "refs": [
         7,
         8
+      ],
+      "readingOrder": 2,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 4, 2019",
+      "actors": [
+        "mikkel-ulrich",
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -936,7 +1317,18 @@
       ],
       "t": 518,
       "segment": "dk-2019",
-      "era": "dk-2019"
+      "era": "dk-2019",
+      "readingOrder": 25,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Nov 4, 2019 (B)",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a2019-mads",
@@ -955,7 +1347,15 @@
       ],
       "t": 530,
       "segment": "dk-2019",
-      "era": "dk-2019"
+      "era": "dk-2019",
+      "readingOrder": 8,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 4, 2019",
+      "actors": [
+        "claudia",
+        "mikkel-ulrich"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "dk-b2019-origin",
@@ -974,7 +1374,15 @@
       "locator": "S3E4 · Jonas and Martha",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 28,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Nov 2019 (B)",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-b2019-shot",
@@ -992,7 +1400,18 @@
       ],
       "t": 549,
       "segment": "dk-2019",
-      "era": "dk-2019"
+      "era": "dk-2019",
+      "readingOrder": 30,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Nov 2019 (B)",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a2019-close",
@@ -1012,6 +1431,16 @@
       "refs": [
         7,
         8
+      ],
+      "readingOrder": 10,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 12, 2019",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "tannhaus-apparatus-loop"
       ]
     },
     {
@@ -1031,7 +1460,15 @@
       "locator": "S3E6 · mirror plant",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 33,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Nov 2019 (B)",
+      "actors": [
+        "martha-eva",
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a2020-apoc",
@@ -1051,6 +1488,20 @@
       "locator": "S2E8 · barrels and Kahnwald house",
       "refs": [
         8
+      ],
+      "readingOrder": 22,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 27, 2020",
+      "actors": [
+        "jonas-adam",
+        "martha-eva",
+        "claudia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop",
+        "charlotte-elisabeth-loop",
+        "tannhaus-apparatus-loop"
       ]
     },
     {
@@ -1071,7 +1522,18 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 49,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Restored",
+      "actors": [
+        "claudia",
+        "tannhaus"
+      ],
+      "narrativeRole": "epilogue",
+      "loopGroups": [
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a2020-fork",
@@ -1090,7 +1552,19 @@
       ],
       "t": 594,
       "segment": "dk-2019",
-      "era": "dk-2019"
+      "era": "dk-2019",
+      "readingOrder": 34,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Jun 27, 2020",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop",
+        "claudia-origin-loophole"
+      ]
     },
     {
       "id": "dk-a2023-noah",
@@ -1108,7 +1582,19 @@
       ],
       "t": 607,
       "segment": "dk-2041",
-      "era": "dk-2041"
+      "era": "dk-2041",
+      "readingOrder": 37,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "2023",
+      "actors": [
+        "jonas-adam",
+        "charlotte-noah",
+        "claudia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
+      ]
     },
     {
       "id": "dk-a2040-claudia",
@@ -1127,6 +1613,16 @@
       "locator": "S3E7 · Claudia and her counterpart",
       "refs": [
         8
+      ],
+      "readingOrder": 38,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "2040",
+      "actors": [
+        "claudia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -1146,6 +1642,16 @@
       "locator": "S3E7 · the empty cradle",
       "refs": [
         8
+      ],
+      "readingOrder": 39,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "2041",
+      "actors": [
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
       ]
     },
     {
@@ -1165,7 +1671,15 @@
       "refs": [
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 43,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Pre-2052",
+      "actors": [
+        "jonas-adam",
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "dk-a2052-jonas",
@@ -1186,6 +1700,16 @@
       "refs": [
         7,
         8
+      ],
+      "readingOrder": 12,
+      "readingSegment": "Season 1 (S1E1–E10)",
+      "axisLabel": "Nov 2052",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
       ]
     },
     {
@@ -1205,6 +1729,16 @@
       "locator": "S3E6–7 · Erit Lux",
       "refs": [
         8
+      ],
+      "readingOrder": 35,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "2052 (B)",
+      "actors": [
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -1223,7 +1757,17 @@
       ],
       "t": 730,
       "segment": "dk-2052",
-      "era": "dk-2052"
+      "era": "dk-2052",
+      "readingOrder": 14,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 2053",
+      "actors": [
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "jonas-adam-loop"
+      ]
     },
     {
       "id": "dk-a2053-window",
@@ -1242,7 +1786,17 @@
       ],
       "t": 748,
       "segment": "dk-2052",
-      "era": "dk-2052"
+      "era": "dk-2052",
+      "readingOrder": 23,
+      "readingSegment": "Season 2 (S2E1–E8)",
+      "axisLabel": "Jun 2053",
+      "actors": [
+        "charlotte-noah"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "charlotte-elisabeth-loop"
+      ]
     },
     {
       "id": "dk-a2053-fail",
@@ -1262,6 +1816,17 @@
       "refs": [
         8,
         9
+      ],
+      "readingOrder": 36,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Sep 2053",
+      "actors": [
+        "jonas-adam",
+        "martha-eva"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     },
     {
@@ -1282,6 +1847,17 @@
       "refs": [
         8,
         9
+      ],
+      "readingOrder": 46,
+      "readingSegment": "Season 3 (S3E1–E8)",
+      "axisLabel": "Sep 2053",
+      "actors": [
+        "claudia",
+        "jonas-adam"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "claudia-origin-loophole"
       ]
     }
   ],
@@ -1669,6 +2245,103 @@
       7,
       8,
       9
+    ]
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "33-yr Cycle",
+    "playheadLabel": "Cycle",
+    "bookOrder": [
+      "Season 1 (Nov 2019 · 1986 · 1953)",
+      "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)",
+      "Season 3 (1888 · Eva's World · Origin World)"
+    ],
+    "actors": [
+      {
+        "id": "jonas-adam",
+        "label": "Jonas / Stranger / Adam",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "martha-eva",
+        "label": "Alt-Martha / Eva",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "claudia",
+        "label": "Claudia Tiedemann",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "mikkel-ulrich",
+        "label": "Mikkel / Michael & Ulrich",
+        "color": "#b57d18",
+        "kind": "group"
+      },
+      {
+        "id": "charlotte-noah",
+        "label": "Charlotte, Elisabeth & Noah",
+        "color": "#6a3c85",
+        "kind": "group"
+      },
+      {
+        "id": "tannhaus",
+        "label": "H.G. Tannhaus (Origin & Shop)",
+        "color": "#526b5c",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "thirty-three-year-cycles",
+        "label": "33-Year Cycles (All Three Worlds)",
+        "note": "Full 1888–2053 calendar-worlds plate highlighting 33-year cave jumps, apparatus hops, and cross-world passages.",
+        "projection": "calendar-worlds",
+        "linkFilter": "temporal",
+        "fitAxes": false
+      },
+      {
+        "id": "bootstrap-paradox-dag",
+        "label": "Bootstrap Paradox DAG",
+        "note": "Topological causal-depth layout separating forward causal chains from bootstrap feedback arcs.",
+        "projection": "causal-loop",
+        "linkFilter": "all",
+        "fitAxes": false
+      },
+      {
+        "id": "season-discovery-order",
+        "label": "Season 1–3 Discovery Order",
+        "note": "Reorders all 49 Winden events into S1E1–S3E8 broadcast reveal sequence across the three seasons.",
+        "projection": "reading",
+        "fitAxes": false
+      },
+      {
+        "id": "claudias-loophole",
+        "label": "Claudia's Origin Loophole (1971 & 1986)",
+        "note": "Isolates the June 2020 apocalypse fork, Claudia's Origin World deduction, and the 1986 light corridor to 1971.",
+        "projection": "calendar-worlds",
+        "loopId": "claudia-origin-loophole",
+        "fitAxes": true
+      },
+      {
+        "id": "eva-and-origin-worlds",
+        "label": "Eva's World & Origin World 1986",
+        "note": "Isolates World B and Origin World tracks with portal stubs showing every link crossing from Adam's World.",
+        "projection": "calendar-worlds",
+        "trackIds": [
+          "dk-worldB",
+          "dk-worldO"
+        ],
+        "fitAxes": true
+      }
     ]
   }
 }

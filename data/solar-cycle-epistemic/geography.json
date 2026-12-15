@@ -575,5 +575,163 @@
         { "kind": "persona", "label": "Persona", "color": "#6a3a7a" }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "All Layers"
+      },
+      {
+        "id": "narrator-mask",
+        "label": "Narrator Mask"
+      },
+      {
+        "id": "tier-1",
+        "label": "Canonical (I)"
+      },
+      {
+        "id": "gaps-2-3",
+        "label": "Gaps (II–III)"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Epistemic Accretion",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Claims",
+      "stops": [
+        {
+          "value": 0,
+          "id": "claim-1",
+          "label": "#1 · Severian's Alzabo Gestalt",
+          "detail": "Tier I · Urth · Thecla & ~1,000 prior Autarchs merged in Severian"
+        },
+        {
+          "value": 1,
+          "id": "claim-2",
+          "label": "#2 · Silkhorn & Rajan of Gaon",
+          "detail": "Tier I · Blue & Green · Silk's scarred body narrates under Horn's voice"
+        },
+        {
+          "value": 2,
+          "id": "claim-3",
+          "label": "#3 · Mainframe Riding & Inhumi",
+          "detail": "Tier I · Whorl & Blue · Echidna/Scylla/Kypris riding & blood-imprinting"
+        },
+        {
+          "value": 3,
+          "id": "claim-4",
+          "label": "#4 · Patera Silk = Typhon Clone",
+          "detail": "Tier II · Whorl · Calde Tussah's cold-storage embryo lineage"
+        },
+        {
+          "value": 4,
+          "id": "claim-5",
+          "label": "#5 · Severian's Hidden Family",
+          "detail": "Tier II · Urth · Waiter Ouen and resurrected grandmother Dorcas"
+        },
+        {
+          "value": 5,
+          "id": "claim-6",
+          "label": "#6 · Blue's Mother = Scylla",
+          "detail": "Tier II · Whorl & Blue · Fragmented Mainframe Scylla in Blue's sea"
+        },
+        {
+          "value": 6,
+          "id": "claim-7",
+          "label": "#7 · Gyoll Drowning Seam",
+          "detail": "Tier III · Urth · First Severian passage vs eidolon resurrection"
+        },
+        {
+          "value": 7,
+          "id": "claim-8",
+          "label": "#8 · Unnamed Twin Sister",
+          "detail": "Tier III · Urth · Guild custom echoing Little Severian and Severa"
+        },
+        {
+          "value": 8,
+          "id": "claim-9",
+          "label": "#9 · Soul Transplant vs Trauma",
+          "detail": "Tier III · Blue & Green · Neighbor merge vs Silk's dissociation"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "z-urth",
+        "label": "I · Urth (New Sun)",
+        "group": "Solar Realms"
+      },
+      {
+        "id": "z-whorl",
+        "label": "II · The Whorl (Long Sun)",
+        "group": "Solar Realms"
+      },
+      {
+        "id": "z-bg",
+        "label": "III · Blue & Green (Short Sun)",
+        "group": "Solar Realms"
+      }
+    ],
+    "narratorMask": {
+      "concealedContainers": [
+        "horn-soul-core",
+        "neighbor-membrane",
+        "inhumi-pods-hull"
+      ],
+      "concealedEntities": [
+        "ent-gyoll",
+        "ent-twin",
+        "ent-dorcas",
+        "ent-silk-whorl"
+      ],
+      "concealedTransfers": [
+        "riding",
+        "imprint"
+      ],
+      "surfaceLabel": "Severian & Silkhorn's Surface Self-Account",
+      "maskNote": "Elevates Severian's boast of eidetic recall and Silkhorn's insistence 'I am Horn' while veiling buried parentage, Gyoll seams, and Neighbor containment."
+    },
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "narrator-mask-veil",
+        "label": "Narrator Mask (Surface Self-Account)",
+        "note": "Veils buried hulls and unreliable seams while promoting Severian's and Silkhorn's self-justifying claims above canonical evidence.",
+        "mode": "narrator-mask"
+      },
+      {
+        "id": "tier-1-stated-canon",
+        "label": "Tier I · Textually Stated Canon",
+        "note": "Strips inferred and contested layers to expand the three stated pillars: Alzabo gestalt, Silkhorn narration, and Mainframe riding.",
+        "mode": "tier-1"
+      },
+      {
+        "id": "wolfe-open-seams",
+        "label": "Tiers II–III · Implied & Unreliable Seams",
+        "note": "Exposes Wolfe's critical puzzles: Silk as Typhon clone, Dorcas as grandmother, Scylla as Blue's Mother, Gyoll drowning, and twin sister.",
+        "mode": "gaps-2-3"
+      },
+      {
+        "id": "silkhorn-nested-hull",
+        "label": "Claim #9 · Silkhorn Triple-Nested Hull",
+        "note": "Focuses Blue & Green's concentric puzzle — Silk's body, Neighbor dream-essence, and Horn's voice — leaving transplant vs trauma unresolved.",
+        "lens": "z-bg",
+        "focusId": "claim-9"
+      },
+      {
+        "id": "whorl-mainframe-pantheon",
+        "label": "The Whorl · Mainframe Pantheon & Clone",
+        "note": "Isolates Typhon's digitized Pas core, Echidna/Scylla/Kypris riding vessels, and the cold-storage embryo lineage of Patera Silk.",
+        "lens": "z-whorl",
+        "focusId": "claim-4"
+      }
+    ]
   }
 }

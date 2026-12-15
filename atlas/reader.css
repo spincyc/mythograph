@@ -43,7 +43,8 @@ button {
   transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease, opacity 0.14s ease;
 }
 button:disabled { cursor: wait; opacity: 0.55; }
-:focus-visible { outline: 2.5px solid #d49635; outline-offset: 2px; }
+:focus-visible { outline: 2.5px solid #e4bf74; outline-offset: 2px; }
+#drawer :focus-visible, .popover :focus-visible, .callout :focus-visible, dialog :focus-visible, .plate-card :focus-visible, .folio-row :focus-visible, .spotlight :focus-visible { outline-color: #174942; }
 button svg, .filter-wrap svg, .hero-search svg {
   width: 15px;
   height: 15px;

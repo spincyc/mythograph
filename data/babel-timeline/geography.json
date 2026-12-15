@@ -939,7 +939,15 @@
       "books": [
         "Senlin Ascends"
       ],
-      "note": "From the market to the ship."
+      "note": "From the market to the ship.",
+      "actors": [
+        "rb-1",
+        "rb-4"
+      ],
+      "readingRange": [
+        1,
+        9
+      ]
     },
     {
       "id": "sp-2",
@@ -951,7 +959,17 @@
       "books": [
         "Arm of the Sphinx"
       ],
-      "note": "The period of piracy ends with the crew’s reassignment."
+      "note": "The period of piracy ends with the crew’s reassignment.",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-5"
+      ],
+      "readingRange": [
+        10,
+        20
+      ]
     },
     {
       "id": "sp-3",
@@ -964,7 +982,14 @@
         "Arm of the Sphinx",
         "The Fall of Babel"
       ],
-      "note": "Adam’s story overlaps the Pelphia mission and the attack on the Tower."
+      "note": "Adam’s story overlaps the Pelphia mission and the attack on the Tower.",
+      "actors": [
+        "rb-3"
+      ],
+      "readingRange": [
+        16,
+        38
+      ]
     },
     {
       "id": "sp-4",
@@ -976,7 +1001,18 @@
       "books": [
         "The Hod King"
       ],
-      "note": "The three accounts revisit the mission from different starting points."
+      "note": "The three accounts revisit the mission from different starting points.",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-4",
+        "rb-5",
+        "iren"
+      ],
+      "readingRange": [
+        21,
+        29
+      ]
     }
   ],
   "events": [
@@ -998,7 +1034,13 @@
       "refs": [
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 19,
+      "axisLabel": "Brick Layer",
+      "actors": [
+        "sphinx"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-marat-split",
@@ -1018,7 +1060,14 @@
       "refs": [
         7
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 13,
+      "axisLabel": "Marat's Schism",
+      "actors": [
+        "rb-6",
+        "sphinx"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-market",
@@ -1038,7 +1087,14 @@
       "refs": [
         12,
         6
-      ]
+      ],
+      "readingOrder": 1,
+      "axisLabel": "Market",
+      "actors": [
+        "rb-1",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-theft",
@@ -1056,7 +1112,14 @@
       "locator": "Senlin Ascends · The bag",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 2,
+      "axisLabel": "Basement",
+      "actors": [
+        "rb-1",
+        "rb-3"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-parlor",
@@ -1074,7 +1137,14 @@
       "locator": "Senlin Ascends · The interrupted performance",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 3,
+      "axisLabel": "Parlor Cage",
+      "actors": [
+        "rb-1",
+        "rb-2"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-ogier",
@@ -1092,7 +1162,14 @@
       "locator": "Senlin Ascends · Tarrou and the painter",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 4,
+      "axisLabel": "The Baths",
+      "actors": [
+        "rb-1",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-baths-heist",
@@ -1111,7 +1188,13 @@
       "locator": "Senlin Ascends · Ogier’s bargain",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Ogier's Bargain",
+      "actors": [
+        "rb-1"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-new-babel-trap",
@@ -1129,7 +1212,14 @@
       "locator": "Senlin Ascends · The return of Adam",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 6,
+      "axisLabel": "New Babel",
+      "actors": [
+        "rb-1",
+        "rb-3"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-siblings",
@@ -1148,7 +1238,14 @@
       "refs": [
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 7,
+      "axisLabel": "Adam's Past",
+      "actors": [
+        "rb-3",
+        "rb-5"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-plan",
@@ -1166,7 +1263,15 @@
       "locator": "Senlin Ascends · Rodion’s threats",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "Pirate Plan",
+      "actors": [
+        "rb-1",
+        "rb-3",
+        "rb-5"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-stone-cloud",
@@ -1185,7 +1290,16 @@
       "locator": "Senlin Ascends · The port",
       "refs": [
         12
-      ]
+      ],
+      "readingOrder": 9,
+      "axisLabel": "Stone Cloud",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-5"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-sky-piracy",
@@ -1203,7 +1317,16 @@
       "locator": "Arm of the Sphinx · Failed access to Pelphia",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 10,
+      "axisLabel": "Sky Piracy",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-5"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-windsock",
@@ -1221,7 +1344,13 @@
       "locator": "Arm of the Sphinx · Madame Bhata",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "Windsock",
+      "actors": [
+        "rb-1"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-silk-gardens",
@@ -1240,7 +1369,15 @@
       "locator": "Arm of the Sphinx · The hods’ refuge",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "Silk Reef",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-6"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-escape",
@@ -1258,7 +1395,15 @@
       "locator": "Arm of the Sphinx · Voleta’s intervention",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Arm Dark",
+      "actors": [
+        "rb-2",
+        "rb-5",
+        "rb-1"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-byron",
@@ -1276,7 +1421,15 @@
       "locator": "Arm of the Sphinx · The Bottomless Library",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 15,
+      "axisLabel": "Sphinx's Lair",
+      "actors": [
+        "rb-2",
+        "rb-1",
+        "sphinx"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-adam-collar",
@@ -1295,7 +1448,14 @@
       "locator": "Arm of the Sphinx · The last wall-walker",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "Wall-Walker",
+      "actors": [
+        "rb-2",
+        "rb-3"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-adam-nebos-trial",
@@ -1316,7 +1476,13 @@
         9,
         6
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 31,
+      "axisLabel": "Bk 4 · Nebos",
+      "actors": [
+        "rb-3"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-arm",
@@ -1334,7 +1500,14 @@
       "locator": "Arm of the Sphinx · The Sphinx’s contract",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "New Arm",
+      "actors": [
+        "rb-2",
+        "sphinx"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-ogier-paintings",
@@ -1352,7 +1525,14 @@
       "locator": "Arm of the Sphinx · The animated paintings",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "Zoetrope",
+      "actors": [
+        "rb-1",
+        "sphinx"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-sphinx-contract",
@@ -1371,7 +1551,16 @@
       "locator": "Arm of the Sphinx · New assignments",
       "refs": [
         7
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "New Orders",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-5",
+        "sphinx"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-edith-order",
@@ -1391,7 +1580,14 @@
         8,
         10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 26,
+      "axisLabel": "Pt 3 · Briefing",
+      "actors": [
+        "rb-2",
+        "sphinx"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-pelphia-secret",
@@ -1412,7 +1608,13 @@
         8,
         10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 21,
+      "axisLabel": "Pt 1 · Senlin",
+      "actors": [
+        "rb-1"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-orphans",
@@ -1431,7 +1633,13 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 32,
+      "axisLabel": "Bk 4 · Orphans",
+      "actors": [
+        "rb-3"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-voleta",
@@ -1451,7 +1659,14 @@
         8,
         10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "axisLabel": "Pt 2 · Voleta",
+      "actors": [
+        "rb-5",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-pell",
@@ -1469,7 +1684,14 @@
       "locator": "The Hod King · Meeting Duke Pell",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Pt 1 · Pell",
+      "actors": [
+        "rb-1",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-hod",
@@ -1487,7 +1709,13 @@
       "locator": "The Hod King · Pell’s trap",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Pt 1 · Colosseum",
+      "actors": [
+        "rb-1"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-concert-ambush",
@@ -1507,7 +1735,15 @@
       "refs": [
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 25,
+      "axisLabel": "Pt 2 · Ambush",
+      "actors": [
+        "rb-5",
+        "rb-4",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-rescue",
@@ -1526,7 +1762,15 @@
       "refs": [
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 27,
+      "axisLabel": "Pt 3 · Airship",
+      "actors": [
+        "rb-2",
+        "rb-5",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-warren",
@@ -1545,7 +1789,13 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 33,
+      "axisLabel": "Bk 4 · Warren",
+      "actors": [
+        "rb-3"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "bab-marya",
@@ -1563,7 +1813,14 @@
       "locator": "The Hod King · The rescue of Marya",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Pt 3 · Marya",
+      "actors": [
+        "rb-2",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-voleta-revived",
@@ -1581,7 +1838,14 @@
       "locator": "The Hod King · Voleta’s bedside",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Pt 3 · Bedside",
+      "actors": [
+        "rb-5",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-vents",
@@ -1600,7 +1864,14 @@
       "refs": [
         8
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 30,
+      "axisLabel": "Pt 3 · Vents",
+      "actors": [
+        "rb-1",
+        "rb-6"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-recording",
@@ -1619,7 +1890,13 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 34,
+      "axisLabel": "Murder Proof",
+      "actors": [
+        "rb-3"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-hod-king",
@@ -1638,7 +1915,14 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 35,
+      "axisLabel": "Hod King",
+      "actors": [
+        "rb-1",
+        "rb-6"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-refugees",
@@ -1657,7 +1941,16 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 36,
+      "axisLabel": "Refugees",
+      "actors": [
+        "rb-2",
+        "rb-4",
+        "rb-5",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-sabotage",
@@ -1675,7 +1968,14 @@
       "locator": "The Fall of Babel · Goll and Senlin’s plan",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 37,
+      "axisLabel": "Sabotage",
+      "actors": [
+        "rb-1",
+        "rb-6"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-vote",
@@ -1693,7 +1993,16 @@
       "locator": "The Fall of Babel · Arrival at the summit",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 38,
+      "axisLabel": "Summit Vote",
+      "actors": [
+        "rb-2",
+        "rb-3",
+        "rb-5",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-workshop",
@@ -1711,7 +2020,16 @@
       "locator": "The Fall of Babel · The conservatory and workshop",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 39,
+      "axisLabel": "Workshop",
+      "actors": [
+        "rb-2",
+        "rb-3",
+        "rb-5",
+        "sphinx"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-final",
@@ -1729,7 +2047,17 @@
       "locator": "The Fall of Babel · The Wakemen",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "Wakemen",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-5",
+        "rb-6",
+        "iren"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-capstone",
@@ -1748,7 +2076,14 @@
       "refs": [
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 41,
+      "axisLabel": "Capstone",
+      "actors": [
+        "rb-3",
+        "rb-5"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-olivet",
@@ -1766,7 +2101,14 @@
       "locator": "The Fall of Babel · Ann’s news",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Missing Pair",
+      "actors": [
+        "rb-1",
+        "rb-4"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "bab-nebos-launch",
@@ -1785,7 +2127,17 @@
       "locator": "The Fall of Babel · The launch",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Nebos Launch",
+      "actors": [
+        "rb-1",
+        "rb-2",
+        "rb-3",
+        "rb-4",
+        "rb-5"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -1944,5 +2296,132 @@
       11
     ],
     "travel": "Follow the volume routes for reading order. Edith’s route starts before the mission already under way in Senlin’s chapters. Adam’s line continues across the same interval in another part of the Tower."
+  },
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": [
+      "story",
+      "reading"
+    ],
+    "timeUnit": "Tower Ringdom & Ascent Phase",
+    "playheadLabel": "Ascent",
+    "bookOrder": [
+      "Senlin Ascends",
+      "Arm of the Sphinx",
+      "The Hod King",
+      "The Fall of Babel"
+    ],
+    "actors": [
+      {
+        "id": "rb-1",
+        "label": "Thomas Senlin",
+        "color": "#1652b8",
+        "kind": "character"
+      },
+      {
+        "id": "rb-2",
+        "label": "Edith Winters",
+        "color": "#b52332",
+        "kind": "character"
+      },
+      {
+        "id": "rb-3",
+        "label": "Adam Boreas",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "rb-4",
+        "label": "Marya Senlin",
+        "color": "#c4680c",
+        "kind": "character"
+      },
+      {
+        "id": "rb-5",
+        "label": "Voleta Boreas",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "rb-6",
+        "label": "Luc Marat",
+        "color": "#a8336e",
+        "kind": "character"
+      },
+      {
+        "id": "sphinx",
+        "label": "The Sphinx",
+        "color": "#6b5528",
+        "kind": "character"
+      },
+      {
+        "id": "iren",
+        "label": "Iren",
+        "color": "#4a5c6b",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "hod-king-triple-restart",
+        "label": "The Hod King Triple Restart (Reading Order)",
+        "note": "Unfolds Book 3's three overlapping Pelphia accounts in page sequence: Senlin undercover, Voleta at court, then Edith's earlier briefing.",
+        "projection": "reading",
+        "books": [
+          "The Hod King"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "hod-king-parallel",
+        "label": "Pelphia Parallel Strands (Story Time)",
+        "note": "Aligns Senlin, Voleta, and Edith simultaneously on the Pelphia timeline alongside Adam's separate years in Nebos.",
+        "projection": "story",
+        "books": [
+          "The Hod King"
+        ],
+        "domain": [
+          400,
+          500
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "senlin-ascends",
+        "label": "Senlin Ascends: Market to Stone Cloud (Book 1)",
+        "note": "Traces Thomas Senlin's first climb from losing Marya in the market to the stolen airship.",
+        "projection": "story",
+        "books": [
+          "Senlin Ascends"
+        ],
+        "domain": [
+          200,
+          300
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "adam-nebos",
+        "label": "Adam Apart: Collar to Nebos Launch",
+        "note": "Follows Adam Boreas's ribbon across his separation at the Sphinx's lair, hidden years in Nebos, and the summit launch.",
+        "projection": "story",
+        "actor": "rb-3",
+        "fitAxes": true
+      },
+      {
+        "id": "fall-of-babel",
+        "label": "The Fall of Babel & Nebos Launch (Book 4)",
+        "note": "Zooms onto the summit convergence, Marat's last stand, and the launch of Nebos.",
+        "projection": "story",
+        "books": [
+          "The Fall of Babel"
+        ],
+        "domain": [
+          500,
+          600
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

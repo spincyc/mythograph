@@ -680,5 +680,186 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "With Frontiers"
+      },
+      {
+        "id": "hidden-strings",
+        "label": "Hidden Strings"
+      },
+      {
+        "id": "apparent",
+        "label": "Apparent Boss"
+      },
+      {
+        "id": "vectors",
+        "label": "Drift Vectors"
+      },
+      {
+        "id": "raw",
+        "label": "Pure Coordinates"
+      }
+    ],
+    "scrubber": {
+      "kind": "epoch",
+      "label": "Cognitive Spectrum",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 13 Entities",
+      "stops": [
+        {
+          "value": 0,
+          "id": "heaven-uploads",
+          "label": "Heaven Uploads",
+          "detail": "Shared · X=6, Y=94 · Hypertrophied qualia, zero agency"
+        },
+        {
+          "value": 1,
+          "id": "daniel-bruks",
+          "label": "Daniel Bruks",
+          "detail": "Echopraxia · X=11, Y=78 · Baseline ego host (1 AU)"
+        },
+        {
+          "value": 2,
+          "id": "amanda-bates",
+          "label": "Amanda Bates",
+          "detail": "Blindsight · X=20, Y=67 · Military cyborg & combat drones"
+        },
+        {
+          "value": 3,
+          "id": "isaac-szpindel",
+          "label": "Isaac Szpindel",
+          "detail": "Blindsight · X=31, Y=51 · Augmented biologist"
+        },
+        {
+          "value": 4,
+          "id": "robert-cunningham",
+          "label": "Robert Cunningham",
+          "detail": "Blindsight · X=34, Y=39 · Backup biologist"
+        },
+        {
+          "value": 5,
+          "id": "susan-james",
+          "label": "Susan James / Gang of Four",
+          "detail": "Blindsight · X=41, Y=62 · Partitioned linguist hive"
+        },
+        {
+          "value": 6,
+          "id": "siri-keeton",
+          "label": "Siri Keeton",
+          "detail": "Blindsight · X=29, Y=21 · Hemispherectomy synthesist"
+        },
+        {
+          "value": 7,
+          "id": "jukka-sarasti",
+          "label": "Jukka Sarasti",
+          "detail": "Blindsight · X=56, Y=42 · Vampire commander puppet"
+        },
+        {
+          "value": 8,
+          "id": "valerie",
+          "label": "Valerie",
+          "detail": "Echopraxia · X=64, Y=34 · Sovereign vampire apex predator"
+        },
+        {
+          "value": 9,
+          "id": "bicameral-order",
+          "label": "The Bicameral Order",
+          "detail": "Echopraxia · X=65, Y=22 · Unconscious collective inference"
+        },
+        {
+          "value": 10,
+          "id": "the-captain",
+          "label": "The Captain (Theseus AI)",
+          "detail": "Blindsight · X=78, Y=22 · Quantum sovereign AI"
+        },
+        {
+          "value": 11,
+          "id": "portia",
+          "label": "Portia",
+          "detail": "Echopraxia · X=72, Y=8 · Photovore beam contagion (0.05 AU)"
+        },
+        {
+          "value": 12,
+          "id": "rorschach",
+          "label": "Rorschach / Scramblers",
+          "detail": "Blindsight · X=93, Y=6 · Pure Chinese Room (31,620 AU)"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "tl",
+        "label": "Baseline Ego Zone",
+        "group": "Cognitive Regimes"
+      },
+      {
+        "id": "bl",
+        "label": "Minimal Sentience",
+        "group": "Cognitive Regimes"
+      },
+      {
+        "id": "br",
+        "label": "The Chinese Room",
+        "group": "Cognitive Regimes"
+      },
+      {
+        "id": "shedding-corridor",
+        "label": "Post-Human Shedding Corridor",
+        "group": "Cognitive Regimes"
+      },
+      {
+        "id": "Blindsight",
+        "label": "Blindsight (Theseus / Oort)",
+        "group": "Works"
+      },
+      {
+        "id": "Echopraxia",
+        "label": "Echopraxia (Crown / Icarus)",
+        "group": "Works"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "hidden-puppetry-strings",
+        "label": "Hidden Strings & Covert Puppetry",
+        "note": "Exposes the Captain puppeteering Sarasti and Rorschach's antimatter beam contagion riding Portia from Big Ben to Icarus and Earth.",
+        "mode": "hidden-strings"
+      },
+      {
+        "id": "chinese-room-apex",
+        "label": "The Chinese Room (Rorschach)",
+        "note": "Locks crosshairs on Rorschach (X=93, Y=6) below the metabolic-tax frontier where vast intelligence operates without qualia.",
+        "lens": "br",
+        "focusId": "rorschach"
+      },
+      {
+        "id": "shedding-corridor-minds",
+        "label": "Post-Human Shedding Corridor",
+        "note": "Isolates vampires Jukka Sarasti and Valerie alongside the Bicameral Order trading human ego for raw predictive bandwidth.",
+        "lens": "shedding-corridor"
+      },
+      {
+        "id": "blindsight-oort-mission",
+        "label": "Blindsight · Theseus Expedition",
+        "note": "Filters the plot to Theseus's Oort-cloud crew — Siri, Bates, Szpindel, Cunningham, Susan James, Sarasti, Captain, and Rorschach.",
+        "lens": "Blindsight"
+      },
+      {
+        "id": "apparent-crew-illusion",
+        "label": "Apparent Command (Strings Masked)",
+        "note": "Dims covert puppetry and contagion vectors to reproduce the baseline human crew's illusion of sovereign command.",
+        "mode": "apparent"
+      }
+    ]
   }
 }

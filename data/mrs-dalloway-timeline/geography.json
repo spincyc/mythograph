@@ -157,7 +157,13 @@
         "label": "18:00",
         "major": true
       }
-    ]
+    ],
+    "dial": {
+      "startAngle": 15,
+      "sweep": 330,
+      "innerLabel": "June 1923 · London",
+      "secondaryCalendarLabel": "Big Ben & St Margaret's"
+    }
   },
   "synchronies": [
     {
@@ -267,6 +273,10 @@
       "t1Range": [
         1200,
         1650
+      ],
+      "actors": [
+        "clarissa",
+        "richard"
       ]
     },
     {
@@ -282,7 +292,11 @@
         "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
         "Afternoon, Bloomsbury & Clarissa's Party"
       ],
-      "note": "Bond Street, Regent’s Park, a noon appointment on Harley Street and the final visit from Dr Holmes before the clock strikes six."
+      "note": "Bond Street, Regent’s Park, a noon appointment on Harley Street and the final visit from Dr Holmes before the clock strikes six.",
+      "actors": [
+        "septimus",
+        "rezia"
+      ]
     },
     {
       "id": "sp-3",
@@ -301,6 +315,9 @@
       "t1Range": [
         1200,
         1650
+      ],
+      "actors": [
+        "peter"
       ]
     },
     {
@@ -339,7 +356,15 @@
         6
       ],
       "locator": "Harcourt · p. 52",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "axisLabel": "Bourton · Kiss",
+      "narrativeRole": "prologue",
+      "actors": [
+        "clarissa",
+        "sally"
+      ],
+      "altCalendarDate": "Recalled p. 52 & p. 281 (Othello line)"
     },
     {
       "id": "mdal-fountain",
@@ -361,7 +386,14 @@
         28,
         44
       ],
-      "prologue": true
+      "prologue": true,
+      "readingOrder": 11,
+      "axisLabel": "Bourton · 15:00",
+      "narrativeRole": "prologue",
+      "actors": [
+        "peter"
+      ],
+      "altCalendarDate": "Remembered 15:00 break (pp. 10, 88, 96–97)"
     },
     {
       "id": "mdal-wwi-evans",
@@ -381,7 +413,15 @@
       "refs": [
         7
       ],
-      "locator": "Harcourt · p. 130"
+      "locator": "Harcourt · p. 130",
+      "readingOrder": 13,
+      "axisLabel": "1918 · Evans",
+      "narrativeRole": "prologue",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "altCalendarDate": "Pre-Armistice 1918 · recalled pp. 36–224"
     },
     {
       "id": "mdal-influenza",
@@ -401,7 +441,14 @@
         8
       ],
       "locator": "Harcourt · p. 4",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 2,
+      "axisLabel": "Pre-Walk Illness",
+      "narrativeRole": "prologue",
+      "actors": [
+        "clarissa"
+      ],
+      "altCalendarDate": "Recalled p. 4 · attic bed"
     },
     {
       "id": "mdal-1000-flowers",
@@ -421,7 +468,15 @@
       "refs": [
         8
       ],
-      "locator": "Harcourt · p. 4"
+      "locator": "Harcourt · p. 4",
+      "readingOrder": 1,
+      "axisLabel": "~10:00 · Flowers",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa"
+      ],
+      "clockValue": 600,
+      "altCalendarDate": "Big Ben unnumbered hour (pp. 4–5)"
     },
     {
       "id": "mdal-1030-car",
@@ -441,7 +496,17 @@
       "refs": [
         9
       ],
-      "locator": "Harcourt · p. 19"
+      "locator": "Harcourt · p. 19",
+      "readingOrder": 3,
+      "axisLabel": "~10:30 · Car",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 630,
+      "altCalendarDate": "Bond St spectacle · ~10:30 est."
     },
     {
       "id": "mdal-1100-plane",
@@ -460,7 +525,16 @@
         10,
         27
       ],
-      "locator": "Harcourt · pp. 29–30"
+      "locator": "Harcourt · pp. 29–30",
+      "readingOrder": 4,
+      "axisLabel": "11:00 · Plane",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 660,
+      "altCalendarDate": "11 strokes · unnamed bells (p. 30)"
     },
     {
       "id": "mdal-railings",
@@ -480,7 +554,16 @@
       "refs": [
         45,
         46
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "~11:01 · Railings",
+      "narrativeRole": "vision",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 661,
+      "altCalendarDate": "Evans behind railings (p. 36)"
     },
     {
       "id": "mdal-visit-peter",
@@ -502,7 +585,17 @@
         32,
         33
       ],
-      "locator": "Harcourt · pp. 59–71"
+      "locator": "Harcourt · pp. 59–71",
+      "readingOrder": 7,
+      "axisLabel": "11:00–11:30 · Peter",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "peter",
+        "elizabeth"
+      ],
+      "clockValue": 662,
+      "altCalendarDate": "Clarissa calls it 11:00 (p. 59)"
     },
     {
       "id": "mdal-1130-chimes",
@@ -522,7 +615,16 @@
         12,
         34
       ],
-      "locator": "Harcourt · pp. 73–74"
+      "locator": "Harcourt · pp. 73–74",
+      "readingOrder": 8,
+      "axisLabel": "11:30 · Big Ben",
+      "narrativeRole": "main",
+      "actors": [
+        "peter",
+        "elizabeth"
+      ],
+      "clockValue": 690,
+      "altCalendarDate": "Big Ben 11:30 · St Margaret's trails (pp. 73–75)"
     },
     {
       "id": "mdal-stranger",
@@ -542,7 +644,15 @@
       "refs": [
         47,
         48
-      ]
+      ],
+      "readingOrder": 9,
+      "axisLabel": "11:34 · Whitehall",
+      "narrativeRole": "main",
+      "actors": [
+        "peter"
+      ],
+      "clockValue": 694,
+      "altCalendarDate": "After 11:30 · Trafalgar Sq to Regent's Park"
     },
     {
       "id": "mdal-1145-park",
@@ -562,7 +672,17 @@
         13,
         35
       ],
-      "locator": "Harcourt · pp. 85–88"
+      "locator": "Harcourt · pp. 85–88",
+      "readingOrder": 10,
+      "axisLabel": "~11:40 · Dream",
+      "narrativeRole": "vision",
+      "actors": [
+        "septimus",
+        "rezia",
+        "peter"
+      ],
+      "clockValue": 700,
+      "altCalendarDate": "Solitary traveller dream (pp. 85–88)"
     },
     {
       "id": "mdal-quarter",
@@ -581,7 +701,17 @@
       "refs": [
         49,
         29
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "11:45 · Quarter",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia",
+        "peter"
+      ],
+      "clockValue": 705,
+      "altCalendarDate": "Unnamed clock · 11:45 quarter (pp. 105–106)"
     },
     {
       "id": "mdal-1200-bradshaw",
@@ -600,7 +730,18 @@
       "refs": [
         14
       ],
-      "locator": "Harcourt · p. 142"
+      "locator": "Harcourt · p. 142",
+      "readingOrder": 14,
+      "axisLabel": "12:00 · Noon",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "septimus",
+        "rezia",
+        "bradshaw"
+      ],
+      "clockValue": 720,
+      "altCalendarDate": "Big Ben & London clocks · 12:00 (p. 142)"
     },
     {
       "id": "mdal-rest",
@@ -620,7 +761,17 @@
       "refs": [
         50,
         51
-      ]
+      ],
+      "readingOrder": 15,
+      "axisLabel": "12:22 · Harley St",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia",
+        "bradshaw"
+      ],
+      "clockValue": 742,
+      "altCalendarDate": "45-min consultation · after noon"
     },
     {
       "id": "mdal-1330-lunch",
@@ -638,7 +789,15 @@
       "refs": [
         15
       ],
-      "locator": "Harcourt · p. 155"
+      "locator": "Harcourt · p. 155",
+      "readingOrder": 16,
+      "axisLabel": "13:30 · Lunch",
+      "narrativeRole": "main",
+      "actors": [
+        "richard"
+      ],
+      "clockValue": 810,
+      "altCalendarDate": "Oxford St commercial clock · 13:30 (p. 155)"
     },
     {
       "id": "mdal-letter",
@@ -659,7 +818,15 @@
         52,
         53,
         54
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "~14:05 · Letter",
+      "narrativeRole": "main",
+      "actors": [
+        "richard"
+      ],
+      "clockValue": 845,
+      "altCalendarDate": "After Lady Bruton's lunch"
     },
     {
       "id": "mdal-1500-roses",
@@ -678,7 +845,16 @@
       "refs": [
         16
       ],
-      "locator": "Harcourt · p. 178"
+      "locator": "Harcourt · p. 178",
+      "readingOrder": 18,
+      "axisLabel": "15:00 · Roses",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "richard"
+      ],
+      "clockValue": 900,
+      "altCalendarDate": "Big Ben · 15:00 (p. 178)"
     },
     {
       "id": "mdal-1530-window",
@@ -699,7 +875,16 @@
         36,
         37
       ],
-      "locator": "Harcourt · pp. 185–191"
+      "locator": "Harcourt · pp. 185–191",
+      "readingOrder": 19,
+      "axisLabel": "~15:30 (+2m lag)",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "elizabeth"
+      ],
+      "clockValue": 930,
+      "altCalendarDate": "Big Ben ~15:30 · 2nd clock +2 min lag (pp. 192–194)"
     },
     {
       "id": "mdal-tea",
@@ -719,7 +904,15 @@
       "refs": [
         55,
         56
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "~16:04 · Tea",
+      "narrativeRole": "main",
+      "actors": [
+        "elizabeth"
+      ],
+      "clockValue": 964,
+      "altCalendarDate": "Army & Navy Stores · afternoon"
     },
     {
       "id": "mdal-1630-omnibus",
@@ -739,7 +932,15 @@
         18,
         38
       ],
-      "locator": "Harcourt · pp. 205–207"
+      "locator": "Harcourt · pp. 205–207",
+      "readingOrder": 21,
+      "axisLabel": "~16:30 · Fleet St",
+      "narrativeRole": "main",
+      "actors": [
+        "elizabeth"
+      ],
+      "clockValue": 990,
+      "altCalendarDate": "Elizabeth looks for clock · no reading (p. 208)"
     },
     {
       "id": "mdal-1730-hat",
@@ -760,7 +961,16 @@
         19,
         39
       ],
-      "locator": "Harcourt · pp. 214–223"
+      "locator": "Harcourt · pp. 214–223",
+      "readingOrder": 22,
+      "axisLabel": "~17:30 · Hat",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 1050,
+      "altCalendarDate": "Bloomsbury · late afternoon lucidity"
     },
     {
       "id": "mdal-papers",
@@ -780,7 +990,16 @@
       "refs": [
         57,
         58
-      ]
+      ],
+      "readingOrder": 23,
+      "axisLabel": "~17:45 · Papers",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 1065,
+      "altCalendarDate": "Before Holmes climbs stairs"
     },
     {
       "id": "mdal-1800-suicide",
@@ -801,7 +1020,16 @@
         20,
         30
       ],
-      "locator": "Harcourt · pp. 226–227"
+      "locator": "Harcourt · pp. 226–227",
+      "readingOrder": 24,
+      "axisLabel": "<18:00 · Leap",
+      "narrativeRole": "main",
+      "actors": [
+        "septimus",
+        "rezia"
+      ],
+      "clockValue": 1078,
+      "altCalendarDate": "Shortly before six strokes (pp. 226–227)"
     },
     {
       "id": "mdal-six",
@@ -819,7 +1047,15 @@
       "locator": "Harcourt · p. 227",
       "refs": [
         30
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "18:00 · Six",
+      "narrativeRole": "main",
+      "actors": [
+        "rezia"
+      ],
+      "clockValue": 1080,
+      "altCalendarDate": "Rezia counts 6 strokes · unnamed clock (p. 227)"
     },
     {
       "id": "mdal-1805-ambulance",
@@ -843,7 +1079,15 @@
       "tRange": [
         1078,
         1090
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "~18:05 · Bell",
+      "narrativeRole": "main",
+      "actors": [
+        "peter"
+      ],
+      "clockValue": 1081,
+      "altCalendarDate": "Peter hears ambulance · patient unnamed (p. 229)"
     },
     {
       "id": "mdal-envelope",
@@ -863,7 +1107,15 @@
       "refs": [
         59,
         31
-      ]
+      ],
+      "readingOrder": 27,
+      "axisLabel": "≤18:00 · Letter",
+      "narrativeRole": "main",
+      "actors": [
+        "peter"
+      ],
+      "clockValue": 1084,
+      "altCalendarDate": "Hotel letter received by 18:00 bound (p. 235)"
     },
     {
       "id": "mdal-2130-party",
@@ -888,7 +1140,19 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Party · Arrivals",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "peter",
+        "richard",
+        "elizabeth",
+        "sally"
+      ],
+      "clockValue": 1290,
+      "altCalendarDate": "Sequence-only evening order (pp. 251–260)"
     },
     {
       "id": "mdal-sally",
@@ -911,7 +1175,16 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Party · Sally",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "sally"
+      ],
+      "clockValue": 1310,
+      "altCalendarDate": "Sequence-only · Lady Rosseter (p. 260)"
     },
     {
       "id": "mdal-pm",
@@ -935,7 +1208,15 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "Party · PM",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa"
+      ],
+      "clockValue": 1330,
+      "altCalendarDate": "Sequence-only · Prime Minister (p. 261)"
     },
     {
       "id": "mdal-helena",
@@ -959,7 +1240,15 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 31,
+      "axisLabel": "Party · Helena",
+      "narrativeRole": "main",
+      "actors": [
+        "peter"
+      ],
+      "clockValue": 1370,
+      "altCalendarDate": "Sequence-only · Aunt Helena (p. 271)"
     },
     {
       "id": "mdal-2330-news",
@@ -984,7 +1273,16 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "Party · News",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa",
+        "bradshaw"
+      ],
+      "clockValue": 1410,
+      "altCalendarDate": "Sequence-only · Bradshaws arrive (p. 279)"
     },
     {
       "id": "mdal-0030-epiphany",
@@ -1008,7 +1306,15 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "Party · 3+ Beats",
+      "narrativeRole": "main",
+      "actors": [
+        "clarissa"
+      ],
+      "clockValue": 1470,
+      "altCalendarDate": "Unnamed clock · 3+ beats, open count (pp. 283–284)"
     },
     {
       "id": "mdal-0200-sally-peter",
@@ -1032,7 +1338,16 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 34,
+      "axisLabel": "Party · Reunion",
+      "narrativeRole": "main",
+      "actors": [
+        "peter",
+        "sally"
+      ],
+      "clockValue": 1560,
+      "altCalendarDate": "Sequence-only · Bourton recalled (p. 285)"
     },
     {
       "id": "mdal-0300-finale",
@@ -1056,7 +1371,18 @@
       "tRange": [
         1200,
         1650
-      ]
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Party · Finale",
+      "narrativeRole": "epilogue",
+      "actors": [
+        "clarissa",
+        "peter",
+        "richard",
+        "sally"
+      ],
+      "clockValue": 1620,
+      "altCalendarDate": "Sequence-only · For there she was (p. 296)"
     }
   ],
   "links": [
@@ -1278,5 +1604,118 @@
         22
       ]
     }
-  ]
+  ],
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "London Clock (Big Ben / St Margaret's · HH:MM)",
+    "playheadLabel": "London Clock",
+    "bookOrder": [
+      "Morning Walks & The Motor Car",
+      "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+      "Afternoon, Bloomsbury & Clarissa's Party"
+    ],
+    "actors": [
+      {
+        "id": "clarissa",
+        "label": "Clarissa Dalloway",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "septimus",
+        "label": "Septimus Warren Smith",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "rezia",
+        "label": "Lucrezia Warren Smith",
+        "color": "#0c7c66",
+        "kind": "character"
+      },
+      {
+        "id": "peter",
+        "label": "Peter Walsh",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "richard",
+        "label": "Richard Dalloway",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "elizabeth",
+        "label": "Elizabeth Dalloway",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "bradshaw",
+        "label": "Sir William Bradshaw",
+        "color": "#6a3c85",
+        "kind": "character"
+      },
+      {
+        "id": "sally",
+        "label": "Sally Seton (Lady Rosseter)",
+        "color": "#a8336e",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "mdal-morning-motor-car",
+        "label": "Morning Walk & Motor Car (10:00–12:00)",
+        "note": "Zooms into Clarissa's morning walk, the backfiring motor car, 11:00 skywriting, Peter's visit, and Big Ben / St Margaret's at 11:30.",
+        "projection": "clock-strip",
+        "phaseId": "morning",
+        "fitAxes": true
+      },
+      {
+        "id": "mdal-regents-park-noon",
+        "label": "Regent's Park & Big Ben Noon (11:30–15:30)",
+        "note": "Focuses on Regent's Park, the 11:45 quarter chime, Big Ben Noon linking Clarissa's dress and Harley Street, Oxford St's 13:30 dial, and 15:00 roses.",
+        "projection": "clock-strip",
+        "domain": [
+          685,
+          945
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "mdal-septimus-six",
+        "label": "Septimus at 18:00 & Ambulance",
+        "note": "Isolates Bloomsbury late afternoon: Rezia's hat, Septimus's leap shortly before six, Rezia counting six strokes, and Peter's ambulance.",
+        "projection": "clock-strip",
+        "domain": [
+          1046,
+          1088
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "mdal-clarissa-party",
+        "label": "Clarissa's Party (Evening Sequence)",
+        "note": "Expands the sequence-only Westminster party from first guests and Lady Rosseter to Bradshaw's news, Clarissa's quiet room, and the finale.",
+        "projection": "clock-strip",
+        "phaseId": "evening-party",
+        "fitAxes": true
+      },
+      {
+        "id": "mdal-london-clocks-dial",
+        "label": "London Clocks Dial (Big Ben & St Margaret's)",
+        "note": "Projects all five London focalization tracks onto concentric polar rings with Big Ben chimes and Bourton/WWI memory tunnels.",
+        "projection": "clock-dial",
+        "fitAxes": false
+      }
+    ]
+  }
 }

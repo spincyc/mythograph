@@ -166,7 +166,13 @@
         "label": "Jun 1300–1321",
         "major": true
       }
-    ]
+    ],
+    "dial": {
+      "startAngle": 15,
+      "sweep": 330,
+      "innerLabel": "Easter Week 1300",
+      "secondaryCalendarLabel": "Jerusalem ↔ Purgatory (12h)"
+    }
   },
   "axis": {
     "ticks": [
@@ -238,7 +244,11 @@
       "books": [
         "Inferno"
       ],
-      "note": "An estimated 24 hours separate the descent at dusk from the encounter with Lucifer on the following evening, measured on the Jerusalem meridian."
+      "note": "An estimated 24 hours separate the descent at dusk from the encounter with Lucifer on the following evening, measured on the Jerusalem meridian.",
+      "actors": [
+        "dante",
+        "virgil"
+      ]
     },
     {
       "id": "sp-2",
@@ -250,7 +260,11 @@
       "books": [
         "Inferno"
       ],
-      "note": "Virgil explains the change of local time. The travellers climb until they see stars again, before the Easter dawn. The poem gives no stopwatch duration."
+      "note": "Virgil explains the change of local time. The travellers climb until they see stars again, before the Easter dawn. The poem gives no stopwatch duration.",
+      "actors": [
+        "dante",
+        "virgil"
+      ]
     },
     {
       "id": "sp-3",
@@ -262,7 +276,12 @@
       "books": [
         "Purgatorio"
       ],
-      "note": "After sunset the pilgrims cannot climb. The dreams of the eagle, the siren and Leah mark three successive nights before Eden."
+      "note": "After sunset the pilgrims cannot climb. The dreams of the eagle, the siren and Leah mark three successive nights before Eden.",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ]
     },
     {
       "id": "sp-4",
@@ -274,7 +293,11 @@
       "books": [
         "Paradiso"
       ],
-      "note": "The order of the moving heavens gives way to the stillness of the Empyrean. Equal distances here need not mean equal hours."
+      "note": "The order of the moving heavens gives way to the stillness of the Empyrean. Equal distances here need not mean equal hours.",
+      "actors": [
+        "dante",
+        "beatrice"
+      ]
     },
     {
       "id": "sp-5",
@@ -286,7 +309,10 @@
       "books": [
         "Paradiso"
       ],
-      "note": "Events in the poet’s life appear as predictions to the pilgrim of 1300. The period of exile provides context for composition."
+      "note": "Events in the poet’s life appear as predictions to the pilgrim of 1300. The period of exile provides context for composition.",
+      "actors": [
+        "dante"
+      ]
     }
   ],
   "events": [
@@ -307,7 +333,11 @@
       "locator": "Inferno XXXIV",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Primordial Fall",
+      "narrativeRole": "prologue",
+      "altCalendarDate": "Recalled Inf XXXIV"
     },
     {
       "id": "dc-crucifixion",
@@ -329,7 +359,14 @@
         8,
         22
       ],
-      "locator": "Inferno IV, XII, XXI"
+      "locator": "Inferno IV, XII, XXI",
+      "readingOrder": 4,
+      "axisLabel": "34 CE · 1,266 yr",
+      "narrativeRole": "prologue",
+      "actors": [
+        "virgil"
+      ],
+      "altCalendarDate": "Malacoda's 1,266-yr anchor"
     },
     {
       "id": "dc-montaperti",
@@ -348,7 +385,15 @@
       "refs": [
         23,
         21
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "1260–1290",
+      "narrativeRole": "prologue",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Civic & Vita Nuova past"
     },
     {
       "id": "dc-jubilee",
@@ -368,7 +413,11 @@
         24,
         44
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 20,
+      "axisLabel": "Early 1300",
+      "narrativeRole": "prologue",
+      "altCalendarDate": "Jubilee · 3 months before Easter"
     },
     {
       "id": "dc-heavenly-chain",
@@ -387,7 +436,16 @@
       "refs": [
         6
       ],
-      "locator": "Inferno II"
+      "locator": "Inferno II",
+      "readingOrder": 2,
+      "axisLabel": "Inf II · Chain",
+      "narrativeRole": "main",
+      "actors": [
+        "virgil",
+        "beatrice",
+        "st-lucia"
+      ],
+      "altCalendarDate": "Before Virgil reaches Wood"
     },
     {
       "id": "dc-dark-wood",
@@ -406,7 +464,16 @@
         9
       ],
       "certainty": "inferred",
-      "locator": "Inferno I"
+      "locator": "Inferno I",
+      "readingOrder": 1,
+      "axisLabel": "Apr 7–8 · Dawn",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 6,
+      "altCalendarDate": "Alt. Good Friday basis: Mar 25, 1300"
     },
     {
       "id": "dc-gate-limbo",
@@ -427,7 +494,16 @@
         6,
         8
       ],
-      "locator": "Inferno II, III, IV"
+      "locator": "Inferno II, III, IV",
+      "readingOrder": 3,
+      "axisLabel": "Apr 8 · 18:00",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 18,
+      "altCalendarDate": "Jerusalem 18:00 ↔ Purgatory 06:00"
     },
     {
       "id": "dc-francesca",
@@ -445,7 +521,16 @@
       "locator": "Inferno V",
       "refs": [
         46
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Apr 8 · Night",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 21,
+      "altCalendarDate": "Jerusalem night · Inf V"
     },
     {
       "id": "dc-ciacco",
@@ -463,7 +548,16 @@
       "locator": "Inferno VI",
       "refs": [
         47
-      ]
+      ],
+      "readingOrder": 6,
+      "axisLabel": "Apr 8–9 · Night",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 23,
+      "altCalendarDate": "Jerusalem night · Florence prophecy"
     },
     {
       "id": "dc-midnight-dis",
@@ -484,7 +578,16 @@
         23,
         26
       ],
-      "locator": "Inferno VII, IX, X, XI"
+      "locator": "Inferno VII, IX, X, XI",
+      "readingOrder": 7,
+      "axisLabel": "Apr 9 · Pre-Dawn",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 3,
+      "altCalendarDate": "Jerusalem pre-dawn · Inf VII–XI"
     },
     {
       "id": "dc-gerion",
@@ -502,7 +605,16 @@
       "locator": "Inferno XVII",
       "refs": [
         48
-      ]
+      ],
+      "readingOrder": 9,
+      "axisLabel": "Apr 9 · Morning",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 6,
+      "altCalendarDate": "Jerusalem morning · Inf XVII"
     },
     {
       "id": "dc-malebolge-7am",
@@ -521,7 +633,16 @@
       "refs": [
         7
       ],
-      "locator": "Inferno XXI"
+      "locator": "Inferno XXI",
+      "readingOrder": 10,
+      "axisLabel": "Apr 9 · ~07:00",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 7,
+      "altCalendarDate": "Jerusalem ~07:00 · 5h before noon anniv."
     },
     {
       "id": "dc-bridge",
@@ -539,7 +660,16 @@
       "locator": "Inferno XXIII",
       "refs": [
         49
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "Apr 9 · Morning",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 8.5,
+      "altCalendarDate": "Jerusalem morning · Inf XXIII"
     },
     {
       "id": "dc-ulysses",
@@ -557,7 +687,16 @@
       "locator": "Inferno XXVI",
       "refs": [
         50
-      ]
+      ],
+      "readingOrder": 12,
+      "axisLabel": "Apr 9 · Late AM",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 10.5,
+      "altCalendarDate": "Jerusalem late morning · Inf XXVI"
     },
     {
       "id": "dc-moon-underfoot",
@@ -575,7 +714,16 @@
       "refs": [
         12
       ],
-      "locator": "Inferno XXIX"
+      "locator": "Inferno XXIX",
+      "readingOrder": 13,
+      "axisLabel": "Apr 9 · ~12:00",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 12,
+      "altCalendarDate": "Jerusalem ~12:00 ↔ Purgatory ~00:00"
     },
     {
       "id": "dc-ugolino",
@@ -593,7 +741,16 @@
       "locator": "Inferno XXXIII",
       "refs": [
         51
-      ]
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Apr 9 · Afternoon",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 16,
+      "altCalendarDate": "Jerusalem afternoon · Inf XXXIII"
     },
     {
       "id": "dc-cocytus-lucifer",
@@ -612,7 +769,16 @@
       "refs": [
         13
       ],
-      "locator": "Inferno XXXIV"
+      "locator": "Inferno XXXIV",
+      "readingOrder": 15,
+      "axisLabel": "Apr 9 · 18:00",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 18,
+      "altCalendarDate": "Jerusalem night nears · before hip turn"
     },
     {
       "id": "dc-antipodal-flip",
@@ -631,7 +797,16 @@
       "refs": [
         13
       ],
-      "locator": "Inferno XXXIV"
+      "locator": "Inferno XXXIV",
+      "readingOrder": 16,
+      "axisLabel": "07:30 ↔ 19:30 Flip",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 7.5,
+      "altCalendarDate": "Purgatory 07:30 ↔ Jerusalem 19:30 (12h shift)"
     },
     {
       "id": "dc-burella-climb",
@@ -649,7 +824,15 @@
       "refs": [
         13
       ],
-      "locator": "Inferno XXXIV"
+      "locator": "Inferno XXXIV",
+      "readingOrder": 18,
+      "axisLabel": "Apr 9–10 · Burella",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "altCalendarDate": "Southern hemisphere ascent (~21h)"
     },
     {
       "id": "dc-purg-dawn",
@@ -670,7 +853,16 @@
         27,
         24
       ],
-      "locator": "Purgatorio I, II"
+      "locator": "Purgatorio I, II",
+      "readingOrder": 19,
+      "axisLabel": "Apr 10 · 06:00 P / 18:00 J",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 6,
+      "altCalendarDate": "Purgatory 06:00 ↔ Jerusalem 18:00 · Ganges 00:00"
     },
     {
       "id": "dc-ante-purgatory",
@@ -691,7 +883,16 @@
         29,
         30
       ],
-      "locator": "Purgatorio III, IV, V"
+      "locator": "Purgatorio III, IV, V",
+      "readingOrder": 21,
+      "axisLabel": "Apr 10 · 12:00 P / 00:00 J",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 12,
+      "altCalendarDate": "Purgatory 12:00 ↔ Jerusalem 00:00 · +50 deg sun"
     },
     {
       "id": "dc-valley",
@@ -710,7 +911,16 @@
       "refs": [
         52,
         53
-      ]
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Apr 10 · Dusk",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 18,
+      "altCalendarDate": "Purgatory 18:00 · night ascent barred"
     },
     {
       "id": "dc-lucia-gate",
@@ -730,7 +940,17 @@
         14,
         17
       ],
-      "locator": "Purgatorio IX"
+      "locator": "Purgatorio IX",
+      "readingOrder": 23,
+      "axisLabel": "Apr 11 · >08:00",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil",
+        "st-lucia"
+      ],
+      "clockValue": 8.5,
+      "altCalendarDate": "Purgatory >2h past dawn ↔ Jerusalem eve"
     },
     {
       "id": "dc-pride",
@@ -748,7 +968,16 @@
       "locator": "Purgatorio XII",
       "refs": [
         54
-      ]
+      ],
+      "readingOrder": 24,
+      "axisLabel": "Apr 11 · Daylight",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 12,
+      "altCalendarDate": "Purgatory midday · Terrace I"
     },
     {
       "id": "dc-sloth",
@@ -767,7 +996,16 @@
       "refs": [
         55,
         56
-      ]
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Apr 11 · Dusk",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 18,
+      "altCalendarDate": "Purgatory dusk ↔ Jerusalem dawn"
     },
     {
       "id": "dc-siren",
@@ -785,7 +1023,16 @@
       "locator": "Purgatorio XIX",
       "refs": [
         18
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "Apr 12 · Pre-Dawn",
+      "narrativeRole": "vision",
+      "actors": [
+        "dante",
+        "virgil"
+      ],
+      "clockValue": 5,
+      "altCalendarDate": "Purgatory pre-dawn dream · Purg XIX"
     },
     {
       "id": "dc-statius-quake",
@@ -807,7 +1054,17 @@
         32,
         33
       ],
-      "locator": "Purgatorio XX, XXI, XXII"
+      "locator": "Purgatorio XX, XXI, XXII",
+      "readingOrder": 27,
+      "axisLabel": "Apr 12 · Morning",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ],
+      "clockValue": 10,
+      "altCalendarDate": "Purgatory morning · Statius freed"
     },
     {
       "id": "dc-forese",
@@ -825,7 +1082,17 @@
       "locator": "Purgatorio XXIII",
       "refs": [
         57
-      ]
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Apr 12 · Daylight",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ],
+      "clockValue": 14,
+      "altCalendarDate": "Purgatory afternoon · Terrace VI"
     },
     {
       "id": "dc-wall-of-fire",
@@ -844,7 +1111,17 @@
         14,
         19
       ],
-      "locator": "Purgatorio XXVII"
+      "locator": "Purgatorio XXVII",
+      "readingOrder": 29,
+      "axisLabel": "Apr 12 · 18:00 P / 06:00 J",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ],
+      "clockValue": 18,
+      "altCalendarDate": "Purgatory 18:00 ↔ Jerusalem 06:00 · Ganges 12:00"
     },
     {
       "id": "dc-leah",
@@ -862,7 +1139,17 @@
       "locator": "Purgatorio XXVII",
       "refs": [
         19
-      ]
+      ],
+      "readingOrder": 30,
+      "axisLabel": "Apr 13 · Pre-Dawn",
+      "narrativeRole": "vision",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ],
+      "clockValue": 5.5,
+      "altCalendarDate": "Purgatory pre-dawn · Leah dream"
     },
     {
       "id": "dc-eden-beatrice",
@@ -884,7 +1171,17 @@
         35,
         36
       ],
-      "locator": "Purgatorio XXVIII, XXIX, XXX"
+      "locator": "Purgatorio XXVIII, XXIX, XXX",
+      "readingOrder": 31,
+      "axisLabel": "Apr 13 · Morning",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "virgil",
+        "statius"
+      ],
+      "clockValue": 9,
+      "altCalendarDate": "Earthly Paradise morning · Virgil departs"
     },
     {
       "id": "dc-waters",
@@ -903,7 +1200,16 @@
       "refs": [
         58,
         59
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "Apr 13 · 12:00 P / 00:00 J",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "statius"
+      ],
+      "clockValue": 12,
+      "altCalendarDate": "Purgatory 12:00 ↔ Jerusalem 00:00"
     },
     {
       "id": "dc-para-lower",
@@ -924,7 +1230,16 @@
         37,
         38
       ],
-      "locator": "Paradiso I, III"
+      "locator": "Paradiso I, III",
+      "readingOrder": 33,
+      "axisLabel": "Apr 13 · Noon+",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "clockValue": 12,
+      "altCalendarDate": "Hemisphere contrast; solar clock stops here"
     },
     {
       "id": "dc-justinian",
@@ -942,7 +1257,15 @@
       "locator": "Paradiso VI",
       "refs": [
         60
-      ]
+      ],
+      "readingOrder": 34,
+      "axisLabel": "Mercury · Par VI",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · no terrestrial hours"
     },
     {
       "id": "dc-martel",
@@ -960,7 +1283,15 @@
       "locator": "Paradiso VIII",
       "refs": [
         61
-      ]
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Venus · Par VIII",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · Venus"
     },
     {
       "id": "dc-sun",
@@ -979,7 +1310,15 @@
       "refs": [
         62,
         63
-      ]
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Sun · Par XI–XII",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · Sun"
     },
     {
       "id": "dc-cacciaguida",
@@ -1000,7 +1339,15 @@
         39,
         40
       ],
-      "locator": "Paradiso XV, XVII"
+      "locator": "Paradiso XV, XVII",
+      "readingOrder": 37,
+      "axisLabel": "Mars · Par XV–XVII",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · Exile foretold"
     },
     {
       "id": "dc-eagle",
@@ -1019,7 +1366,15 @@
       "refs": [
         64,
         65
-      ]
+      ],
+      "readingOrder": 39,
+      "axisLabel": "Jupiter · Par XVIII",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · Jupiter"
     },
     {
       "id": "dc-ladder",
@@ -1038,7 +1393,15 @@
       "refs": [
         66,
         41
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "Saturn · Par XXI",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Celestial sphere · Saturn"
     },
     {
       "id": "dc-fixed-stars",
@@ -1058,7 +1421,16 @@
         41,
         42
       ],
-      "locator": "Paradiso XXII, XXIII"
+      "locator": "Paradiso XXII, XXIII",
+      "readingOrder": 41,
+      "axisLabel": "Gemini · Par XXII",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice",
+        "virgin-mary"
+      ],
+      "altCalendarDate": "Fixed Stars · Earth viewed below"
     },
     {
       "id": "dc-exams",
@@ -1078,7 +1450,15 @@
         67,
         68,
         69
-      ]
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Par XXIV–XXVI",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Fixed Stars · Three Virtues"
     },
     {
       "id": "dc-mobile",
@@ -1096,7 +1476,15 @@
       "locator": "Paradiso XXVII",
       "refs": [
         20
-      ]
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Primum Mobile",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Roots of time · Par XXVII"
     },
     {
       "id": "dc-bernard",
@@ -1115,7 +1503,15 @@
       "refs": [
         70,
         71
-      ]
+      ],
+      "readingOrder": 44,
+      "axisLabel": "Empyrean · Rose",
+      "narrativeRole": "main",
+      "actors": [
+        "dante",
+        "beatrice"
+      ],
+      "altCalendarDate": "Beyond time · St. Bernard"
     },
     {
       "id": "dc-empyrean",
@@ -1134,7 +1530,15 @@
         15,
         43
       ],
-      "locator": "Paradiso XXXIII"
+      "locator": "Paradiso XXXIII",
+      "readingOrder": 45,
+      "axisLabel": "Beyond Time",
+      "narrativeRole": "vision",
+      "actors": [
+        "dante",
+        "virgin-mary"
+      ],
+      "altCalendarDate": "Empyrean · timeless eternity"
     },
     {
       "id": "dc-priorate-exile",
@@ -1154,7 +1558,14 @@
         40,
         21,
         45
-      ]
+      ],
+      "readingOrder": 38,
+      "axisLabel": "1300–1302 Exile",
+      "narrativeRole": "epilogue",
+      "actors": [
+        "dante"
+      ],
+      "altCalendarDate": "Historical exile (foretold Par XVII)"
     },
     {
       "id": "dc-ravenna-death",
@@ -1171,7 +1582,14 @@
       "locator": "Cambridge chronology · 1321",
       "refs": [
         45
-      ]
+      ],
+      "readingOrder": 46,
+      "axisLabel": "Sep 1321 · Ravenna",
+      "narrativeRole": "epilogue",
+      "actors": [
+        "dante"
+      ],
+      "altCalendarDate": "Post-vision biography · 1321"
     }
   ],
   "links": [
@@ -1381,5 +1799,102 @@
         49
       ]
     }
-  ]
+  ],
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "Easter 1300 · Jerusalem ↔ Purgatory Solar Hours",
+    "playheadLabel": "Pilgrim Clock",
+    "bookOrder": [
+      "Inferno",
+      "Purgatorio",
+      "Paradiso"
+    ],
+    "actors": [
+      {
+        "id": "dante",
+        "label": "Dante Alighieri",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "virgil",
+        "label": "Virgil",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "beatrice",
+        "label": "Beatrice",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "statius",
+        "label": "Statius",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "st-lucia",
+        "label": "St. Lucia",
+        "color": "#742c94",
+        "kind": "character"
+      },
+      {
+        "id": "virgin-mary",
+        "label": "Virgin Mary",
+        "color": "#6a3c85",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "dc-inferno-descent",
+        "label": "Inferno Descent (24 Hours)",
+        "note": "Zooms into Inferno's 24-hour descent on Jerusalem time, anchored by Malacoda's 1,266-year Crucifixion clock (~07:00).",
+        "projection": "clock-strip",
+        "phaseId": "inferno",
+        "fitAxes": true
+      },
+      {
+        "id": "dc-purgatorio-antipodal",
+        "label": "Purgatorio Mountain (12h Antipodal Flip)",
+        "note": "Spans the turn on Lucifer's hip (Jerusalem evening becomes Purgatory morning) across three mountain nights to Earthly Paradise.",
+        "projection": "clock-strip",
+        "domain": [
+          100,
+          305
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "dc-paradiso-ascent",
+        "label": "Paradiso Ascent to Eternity",
+        "note": "Follows Dante and Beatrice from Eden's meridian noon through the nine spheres to the Primum Mobile and timeless Empyrean.",
+        "projection": "clock-strip",
+        "phaseId": "paradiso-eternity",
+        "fitAxes": true
+      },
+      {
+        "id": "dc-easter-vs-exile",
+        "label": "Easter Week 1300 vs. Exile (Unrolled)",
+        "note": "Unrolls sacred backstory, Easter Week 1300 (Apr 8 vs. Mar 25 basis), and the prophesied 1302–1321 exile with antipodal clock ticks.",
+        "projection": "unrolled",
+        "fitAxes": false
+      },
+      {
+        "id": "dc-easter-dial",
+        "label": "Four-Horizon Easter Dial",
+        "note": "Projects Inferno, Hemisphere Flip, Purgatorio, Paradiso, and Exile onto concentric rings around the solar horizon dial.",
+        "projection": "clock-dial",
+        "fitAxes": false
+      }
+    ]
+  }
 }

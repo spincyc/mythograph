@@ -595,5 +595,166 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "With Frontiers"
+      },
+      {
+        "id": "swordholder",
+        "label": "Swordholder Math"
+      },
+      {
+        "id": "vectors",
+        "label": "Civilization Arcs"
+      },
+      {
+        "id": "frontiers",
+        "label": "Strike Frontier"
+      },
+      {
+        "id": "raw",
+        "label": "Pure Coordinates"
+      }
+    ],
+    "scrubber": {
+      "kind": "epoch",
+      "label": "Cosmic Epoch",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 11 States",
+      "stops": [
+        {
+          "value": 0,
+          "id": "ye-wenjie",
+          "label": "Ye Wenjie (Red Coast I)",
+          "detail": "Common Era · X=13, Y=33 · Silent Cradle leak (1971–1979)"
+        },
+        {
+          "value": 1,
+          "id": "luo-ji",
+          "label": "Wallfacer Luo Ji",
+          "detail": "Crisis / Deterrence · X=34, Y=90 · ~100% Dark Forest MAD"
+        },
+        {
+          "value": 2,
+          "id": "thomas-wade",
+          "label": "Thomas Wade (Halo City)",
+          "detail": "Deterrence / Bunker · X=45, Y=79 · 100% deterrence candidate"
+        },
+        {
+          "value": 3,
+          "id": "cheng-xin-fail",
+          "label": "Cheng Xin (Swordholder)",
+          "detail": "Post-Deterrence · X=41, Y=14 · 15-min collapse (10%)"
+        },
+        {
+          "value": 4,
+          "id": "trisolaris",
+          "label": "Trisolaran Fleet & Droplet",
+          "detail": "Crisis–Broadcast · X=56, Y=28 · Photoid cleansed"
+        },
+        {
+          "value": 5,
+          "id": "solar-bunkers",
+          "label": "Solar Bunker Civilization",
+          "detail": "Bunker Era · X=68, Y=11 · Flattened by 2D Dual-Vector Foil"
+        },
+        {
+          "value": 6,
+          "id": "tianming-tales",
+          "label": "Tianming's 3 Fairy Tales",
+          "detail": "Broadcast Era · X=53, Y=59 · Encoded curvature & black-domain cipher"
+        },
+        {
+          "value": 7,
+          "id": "blue-space-gravity",
+          "label": "Blue Space & Gravity",
+          "detail": "Broadcast / Galaxy · X=62, Y=76 · 4D Tomb ring & broadcast"
+        },
+        {
+          "value": 8,
+          "id": "galactic-humans",
+          "label": "Galactic Humans",
+          "detail": "Galaxy Era · X=80, Y=68 · 4-world Orion diaspora survives"
+        },
+        {
+          "value": 9,
+          "id": "halo-647",
+          "label": "Halo · DX3906 & Univ. #647",
+          "detail": "2400–18.9M+ CE · X=92, Y=89 · Lightspeed & pocket sanctuary"
+        },
+        {
+          "value": 10,
+          "id": "singer",
+          "label": "Singer's Seed-Civilization",
+          "detail": "Bunker Era · X=93, Y=45 · Cosmic cleanser dispatching 2D Foil"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "bl",
+        "label": "Silent Cradle",
+        "group": "Phase Regimes"
+      },
+      {
+        "id": "tl",
+        "label": "Dark Forest Deterrence",
+        "group": "Phase Regimes"
+      },
+      {
+        "id": "br",
+        "label": "Fatal Broadcast / Cleansed",
+        "group": "Phase Regimes"
+      },
+      {
+        "id": "tr",
+        "label": "Sanctuary / Dimensional Escape",
+        "group": "Phase Regimes"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "swordholder-cliff-drop",
+        "label": "Swordholder Math (98% to 10%)",
+        "note": "Spotlights Luo Ji (98%), Thomas Wade (100%), and Cheng Xin (10%) against the 50% Dark Forest Strike Threshold.",
+        "mode": "swordholder"
+      },
+      {
+        "id": "cheng-xin-collapse",
+        "label": "2270 · 15-Minute Deterrence Collapse",
+        "note": "Locks crosshairs on the Post-Deterrence plunge (X=41, Y=14) where Trisolaran droplets strike within 15 minutes of handover.",
+        "step": 3,
+        "focusId": "cheng-xin-fail"
+      },
+      {
+        "id": "singers-dual-vector-foil",
+        "label": "2400 · Singer's 2D Dual-Vector Foil",
+        "note": "Focuses the Fatal Broadcast quadrant and Singer's cleansing strike flattening the Solar System from 3D into a 2D paper plane.",
+        "lens": "br",
+        "focusId": "singer"
+      },
+      {
+        "id": "sanctuary-escape-paths",
+        "label": "Sanctuary & Dimensional Escape",
+        "note": "Isolates every civilization above the threshold that outruns cleansing: Blue Space, Galactic Humans, and Halo Universe #647.",
+        "lens": "tr"
+      },
+      {
+        "id": "luo-ji-dark-forest-mad",
+        "label": "Wallfacer Luo Ji · Dark Forest MAD",
+        "note": "Anchors the Crisis/Deterrence apex (X=34, Y=90) where Luo Ji's dead-man switch holds Trisolaris at bay for 62 years.",
+        "lens": "tl",
+        "focusId": "luo-ji"
+      }
+    ]
   }
 }

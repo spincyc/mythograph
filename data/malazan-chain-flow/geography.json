@@ -638,5 +638,168 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full March"
+      },
+      {
+        "id": "active-only",
+        "label": "Hide Future"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Chain of Dogs Stage",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "Full March (Hissar to Aren Way)",
+      "stops": [
+        {
+          "value": 0,
+          "id": "hissar",
+          "label": "Hissar",
+          "detail": "Day 1 · Ch. 7–8 · 10,000 7th Army · 800 lg to Aren · 18k rebels"
+        },
+        {
+          "value": 1,
+          "id": "batrol-dryj",
+          "label": "Bat'rol & Dryj Spring",
+          "detail": "Week 2 · Ch. 8–10 · 9,400 soldiers · 710 lg · 36k rebels"
+        },
+        {
+          "value": 2,
+          "id": "sekala",
+          "label": "Sekala Crossing",
+          "detail": "Week 4 · Ch. 10–11 · 8,000 soldiers · 600 lg · 62k rebels"
+        },
+        {
+          "value": 3,
+          "id": "samon-patha",
+          "label": "Samon Tel & P'atha",
+          "detail": "Week 6 · Ch. 12–13 · 7,100 soldiers · 490 lg · 58k rebels"
+        },
+        {
+          "value": 4,
+          "id": "gelor-ridge",
+          "label": "Gelor Ridge",
+          "detail": "Week 8 · Ch. 13–14 · 6,100 soldiers · 390 lg · Wickan flank victory"
+        },
+        {
+          "value": 5,
+          "id": "vathar-crossing",
+          "label": "Vathar Crossing",
+          "detail": "Week 10 · Ch. 16–17 · 4,500 soldiers · 280 lg · 100k Korbolo Dom host"
+        },
+        {
+          "value": 6,
+          "id": "vathar-forest",
+          "label": "Vathar Forest",
+          "detail": "Week 11 · Ch. 18 · 3,800 soldiers · 210 lg · Ghostly forest ambush"
+        },
+        {
+          "value": 7,
+          "id": "sanimon-geleen",
+          "label": "Sanimon & Geleen",
+          "detail": "Week 13 · Ch. 19–20 · 2,200 rearguard · 110 lg · Great Division"
+        },
+        {
+          "value": 8,
+          "id": "tathimon",
+          "label": "Tathimon Ridge",
+          "detail": "Week 14 · Ch. 20 · 1,100 starving fighters · 45 lg · 108k rebels"
+        },
+        {
+          "value": 9,
+          "id": "aren-barrow",
+          "label": "Gates of Aren",
+          "detail": "Final Day · Ch. 21 · 0 soldiers left · ~30,000 refugees saved"
+        },
+        {
+          "value": 10,
+          "id": "aren-way",
+          "label": "Aren Way",
+          "detail": "Days Later · Ch. 22–24 · Pormqual surrenders 10,000 garrison · Crucified"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "primary",
+        "label": "Seventh Army (10,000 to 0)",
+        "group": "Columns & Strands"
+      },
+      {
+        "id": "secondary",
+        "label": "Malazan Refugees (38k to 30k)",
+        "group": "Columns & Strands"
+      },
+      {
+        "id": "refugee-sanctuary",
+        "label": "Refugee Sanctuary Column",
+        "group": "Columns & Strands"
+      },
+      {
+        "id": "barrow-zero",
+        "label": "Coltaine's Barrow Stand",
+        "group": "Columns & Strands"
+      },
+      {
+        "id": "pormqual-sally",
+        "label": "Pormqual's Aren Betrayal",
+        "group": "Columns & Strands"
+      },
+      {
+        "id": "coltaine-crows",
+        "label": "Coltaine's Soul-Crows",
+        "group": "Myth & Relic"
+      },
+      {
+        "id": "art-bottle",
+        "label": "Duiker's Glass Soul-Bottle",
+        "group": "Myth & Relic"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "gelor-ridge-trap",
+        "label": "Gelor Ridge Ambush (Week 8)",
+        "note": "Coltaine's feigned flight lures Kamist Reloe into a devastating Wickan flank trap while 6,100 soldiers hold 390 leagues from Aren.",
+        "mode": "active-only",
+        "step": 4
+      },
+      {
+        "id": "vathar-drowned-wagons",
+        "label": "Vathar Crossing (100k Rebel Host)",
+        "note": "Week 10: Sappers sink wagons to bridge the Vathar under Korbolo Dom's 100,000 fresh rebels; Sormo E'nath dies and Silanda evacuates wounded.",
+        "step": 5
+      },
+      {
+        "id": "great-division-sanimon",
+        "label": "Great Division at Sanimon (Week 13)",
+        "note": "Coltaine hands Duiker the glass soul-bottle and frees 30,200 civilians toward Aren while 2,200 fighters turn south.",
+        "step": 7
+      },
+      {
+        "id": "refugee-sanctuary-arc",
+        "label": "Malazan Refugee Column (30k Saved)",
+        "note": "Isolates the civilian column reaching Aren alive even as the Seventh Army protecting it falls to zero.",
+        "lens": "secondary"
+      },
+      {
+        "id": "aren-barrow-crows",
+        "label": "Gates of Aren & Coltaine's Crows",
+        "note": "Spotlights Coltaine's sacrifice beneath Pormqual's closed gates as Squint looses the mercy arrow and Wickan crows bear his spirit away.",
+        "step": 9,
+        "lens": "coltaine-crows"
+      }
+    ]
   }
 }

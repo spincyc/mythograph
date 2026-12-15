@@ -79,7 +79,85 @@
   "cycle": {
     "closedLoop": true,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "causalRoots": [
+      "big-mistake",
+      "rachel-merlin-sickness",
+      "aenea-birth"
+    ],
+    "loops": [
+      {
+        "id": "rachel-moneta-loop",
+        "label": "Rachel / Moneta Retrograde Loop",
+        "kind": "retrograde",
+        "closed": true,
+        "eventIds": [
+          "rachel-merlin-sickness",
+          "kassad-moneta",
+          "severn-dreams",
+          "tombs-open-rachel",
+          "moneta-infant",
+          "sol-future",
+          "rachel-grown",
+          "kassad-passage",
+          "kassad-future-battle"
+        ],
+        "linkIds": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "note": "Rachel ages backward from 26 toward infancy, crosses with Sol into the far future, grows up, and returns backward through the Time Tombs as Moneta."
+      },
+      {
+        "id": "raul-aenea-async-loop",
+        "label": "Aenea & Raul’s Asynchronous Loop",
+        "kind": "time-loop",
+        "closed": true,
+        "eventIds": [
+          "aenea-birth",
+          "aenea-enters-sphinx",
+          "aenea-emerges-sphinx",
+          "old-earth-separation",
+          "aenea-two-years",
+          "tien-shan-reunion",
+          "cat-box",
+          "shared-moment",
+          "aenea-martyrdom-pax-falls",
+          "raul-freecasts"
+        ],
+        "linkIds": [
+          12,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "note": "Aenea crosses 262 years inside the Sphinx and shares two years on Old Earth before T’ien Shan; Raul reaches those two years afterward by freecasting back."
+      },
+      {
+        "id": "cruciform-papal-chain",
+        "label": "Duré & Hoyt Dual-Cruciform Chain",
+        "kind": "causal",
+        "closed": false,
+        "eventIds": [
+          "dure-bikura-cruciform",
+          "hoyt-dies-dure-reborn",
+          "hoyt-pope-julius",
+          "raphael-deaths",
+          "urban-crusade",
+          "de-soya-defects-pax"
+        ],
+        "linkIds": [
+          8,
+          9
+        ],
+        "note": "The cruciforms carried out of Hyperion pass from Duré through Hoyt into the Pax papacy and resurrection-driven starships."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -245,7 +323,10 @@
         "Endymion",
         "The Rise of Endymion"
       ],
-      "note": "Cryogenic sleep and life extension let Silenus meet Raul centuries after his own departure."
+      "note": "Cryogenic sleep and life extension let Silenus meet Raul centuries after his own departure.",
+      "actors": [
+        "silenus"
+      ]
     },
     {
       "id": "sp-2",
@@ -257,7 +338,10 @@
       "books": [
         "Hyperion"
       ],
-      "note": "Siri experiences years on Maui-Covenant between Merin’s visits."
+      "note": "Siri experiences years on Maui-Covenant between Merin’s visits.",
+      "actors": [
+        "consul"
+      ]
     },
     {
       "id": "sp-3",
@@ -270,7 +354,11 @@
         "Hyperion",
         "The Fall of Hyperion"
       ],
-      "note": "The pilgrim’s daughter moves toward infancy as the outside world moves forward."
+      "note": "The pilgrim’s daughter moves toward infancy as the outside world moves forward.",
+      "actors": [
+        "rachel",
+        "sol"
+      ]
     },
     {
       "id": "sp-4",
@@ -282,7 +370,11 @@
       "books": [
         "Endymion"
       ],
-      "note": "The cruciform underpins successive pontificates."
+      "note": "The cruciform underpins successive pontificates.",
+      "actors": [
+        "dure-hoyt",
+        "desoya"
+      ]
     },
     {
       "id": "sp-5",
@@ -294,7 +386,11 @@
       "books": [
         "The Rise of Endymion"
       ],
-      "note": "About five years pass for Aenea while Raul retrieves the ship."
+      "note": "About five years pass for Aenea while Raul retrieves the ship.",
+      "actors": [
+        "raul",
+        "aenea"
+      ]
     },
     {
       "id": "sp-6",
@@ -307,7 +403,11 @@
         "The Fall of Hyperion",
         "Endymion"
       ],
-      "note": "Read this band from the future toward the opening. Rachel’s illness is a separate biological reversal."
+      "note": "Read this band from the future toward the opening. Rachel’s illness is a separate biological reversal.",
+      "actors": [
+        "rachel",
+        "kassad"
+      ]
     }
   ],
   "events": [
@@ -329,7 +429,13 @@
       "refs": [
         1,
         3
-      ]
+      ],
+      "readingOrder": 4,
+      "axisLabel": "Old Earth",
+      "actors": [
+        "silenus"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "the-hegira",
@@ -348,7 +454,13 @@
       "locator": "Hyperion · The Poet’s Tale",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Hegira",
+      "actors": [
+        "silenus"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "worldweb-founded",
@@ -368,7 +480,13 @@
         1,
         3
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "axisLabel": "WorldWeb",
+      "actors": [
+        "consul"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "siri-merin-romance",
@@ -386,7 +504,13 @@
       "locator": "Hyperion · The Consul’s Tale",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 10,
+      "axisLabel": "Maui-Covenant",
+      "actors": [
+        "consul"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "poets-city-massacre",
@@ -404,7 +528,13 @@
       "locator": "Hyperion · The Poet’s Tale",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 6,
+      "axisLabel": "Poets’ City",
+      "actors": [
+        "silenus"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "kassad-moneta",
@@ -423,6 +553,16 @@
       "refs": [
         1,
         2
+      ],
+      "readingOrder": 3,
+      "axisLabel": "Soldier’s Tale",
+      "actors": [
+        "kassad",
+        "rachel"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -443,6 +583,18 @@
       "refs": [
         1,
         13
+      ],
+      "readingOrder": 7,
+      "axisLabel": "−26 Yrs · Sphinx",
+      "actors": [
+        "rachel",
+        "sol"
+      ],
+      "narrativeRole": "flashback",
+      "properLabel": "Rachel biological age decreasing",
+      "worldLabel": "26 years prior to pilgrimage",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -463,6 +615,17 @@
       "refs": [
         1,
         11
+      ],
+      "readingOrder": 2,
+      "axisLabel": "Priest’s Tale",
+      "actors": [
+        "dure-hoyt"
+      ],
+      "narrativeRole": "flashback",
+      "properLabel": "Hoyt forecast: 20 mo fugue",
+      "worldLabel": "8-yr career lag behind peers",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -482,7 +645,13 @@
       "refs": [
         1,
         3
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "Detective’s Tale",
+      "actors": [
+        "lamia"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "final-pilgrimage-begins",
@@ -504,7 +673,20 @@
       "refs": [
         1,
         7
-      ]
+      ],
+      "readingOrder": 1,
+      "axisLabel": "Eve of Fall",
+      "actors": [
+        "consul",
+        "sol",
+        "silenus",
+        "lamia",
+        "kassad",
+        "dure-hoyt"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Sol age 68 · 5 hrs left to Hyperion",
+      "worldLabel": "Consul estimate: 6 yrs Web round-trip"
     },
     {
       "id": "consul-confession",
@@ -522,7 +704,13 @@
       "locator": "Hyperion · The Consul’s Tale",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 11,
+      "axisLabel": "Consul’s Tale",
+      "actors": [
+        "consul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "severn-dreams",
@@ -541,6 +729,19 @@
       "refs": [
         2,
         8
+      ],
+      "readingOrder": 12,
+      "axisLabel": "Severn Dreams",
+      "actors": [
+        "lamia",
+        "rachel",
+        "sol"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Rachel reported 5 days old (decreasing)",
+      "worldLabel": "Fall opening · Gladstone interview",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -560,7 +761,13 @@
       "refs": [
         2,
         8
-      ]
+      ],
+      "readingOrder": 13,
+      "axisLabel": "Web Siege",
+      "actors": [
+        "consul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "hoyt-dies-dure-reborn",
@@ -579,6 +786,15 @@
       "refs": [
         2,
         11
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Duré Reborn",
+      "actors": [
+        "dure-hoyt"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -598,6 +814,16 @@
       "refs": [
         2,
         8
+      ],
+      "readingOrder": 15,
+      "axisLabel": "Portal Leap",
+      "actors": [
+        "kassad",
+        "rachel"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -616,7 +842,13 @@
       "locator": "The Fall of Hyperion · Return to the Poets’ City",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "Tree of Pain",
+      "actors": [
+        "silenus"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "tombs-open-rachel",
@@ -636,6 +868,16 @@
       "refs": [
         2,
         8
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Tombs Open",
+      "actors": [
+        "sol",
+        "rachel"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -654,7 +896,13 @@
       "locator": "The Fall of Hyperion · Severn and Leigh Hunt in Rome",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 18,
+      "axisLabel": "Rome",
+      "actors": [
+        "lamia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "consul-warns-gladstone",
@@ -672,7 +920,13 @@
       "locator": "The Fall of Hyperion · The Consul aboard the Swarm",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 20,
+      "axisLabel": "Swarm Warning",
+      "actors": [
+        "consul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "fall-of-farcasters",
@@ -695,7 +949,14 @@
         2,
         3,
         8
-      ]
+      ],
+      "readingOrder": 21,
+      "axisLabel": "0 AF · Fall",
+      "actors": [
+        "consul",
+        "lamia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "moneta-infant",
@@ -715,6 +976,18 @@
         2,
         8,
         13
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Two Rachels",
+      "actors": [
+        "rachel",
+        "sol"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Adult Moneta carries infant self",
+      "worldLabel": "0 AF · Time Tombs opening",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -734,6 +1007,16 @@
       "refs": [
         2,
         8
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Sol’s Farewell",
+      "actors": [
+        "sol",
+        "rachel"
+      ],
+      "narrativeRole": "epilogue",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     },
     {
@@ -754,7 +1037,18 @@
         3,
         9
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 27,
+      "axisLabel": "Aenea Born",
+      "actors": [
+        "aenea",
+        "lamia",
+        "silenus"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "raul-aenea-async-loop"
+      ]
     },
     {
       "id": "hoyt-pope-julius",
@@ -774,6 +1068,15 @@
         3,
         11,
         12
+      ],
+      "readingOrder": 28,
+      "axisLabel": "Early Pax",
+      "actors": [
+        "dure-hoyt"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -795,7 +1098,19 @@
         6
       ],
       "locator": "Endymion · Silenus explains Aenea’s absence",
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 29,
+      "axisLabel": "c. 12 AF",
+      "actors": [
+        "aenea",
+        "silenus"
+      ],
+      "narrativeRole": "flashback",
+      "properLabel": "Aenea age 12 enters Sphinx",
+      "worldLabel": "c. 12 AF · start of 262-yr leap",
+      "loopGroups": [
+        "raul-aenea-async-loop"
+      ]
     },
     {
       "id": "silenus-commission",
@@ -815,7 +1130,14 @@
         3,
         6,
         9
-      ]
+      ],
+      "readingOrder": 26,
+      "axisLabel": "274 AF",
+      "actors": [
+        "silenus",
+        "raul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "aenea-emerges-sphinx",
@@ -835,7 +1157,20 @@
         3,
         6
       ],
-      "locator": "Endymion · The Pax ambush at the Tombs"
+      "locator": "Endymion · The Pax ambush at the Tombs",
+      "readingOrder": 30,
+      "axisLabel": "274 AF · +262 Yr",
+      "actors": [
+        "aenea",
+        "raul",
+        "desoya"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Aenea age 12 · zero elapsed inside",
+      "worldLabel": "274 AF · 262 years since c. 12 AF",
+      "loopGroups": [
+        "raul-aenea-async-loop"
+      ]
     },
     {
       "id": "raphael-deaths",
@@ -854,6 +1189,16 @@
       "refs": [
         3,
         9
+      ],
+      "readingOrder": 31,
+      "axisLabel": "Raphael Jumps",
+      "actors": [
+        "desoya",
+        "dure-hoyt"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -873,7 +1218,14 @@
       "refs": [
         3,
         9
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "River Tethys",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "nemes-ambush",
@@ -892,7 +1244,14 @@
       "refs": [
         3,
         9
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "God’s Grove",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "old-earth-found",
@@ -911,7 +1270,14 @@
       "refs": [
         3,
         9
-      ]
+      ],
+      "readingOrder": 34,
+      "axisLabel": "Old Earth",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "urban-crusade",
@@ -930,6 +1296,16 @@
       "refs": [
         4,
         12
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Pax Crusade",
+      "actors": [
+        "dure-hoyt",
+        "desoya"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -950,6 +1326,18 @@
       "refs": [
         4,
         10
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Aenea Age 16",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Raul departs on Hawking transit",
+      "worldLabel": "Aenea age 16 · 5-yr time-debt begins",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -968,6 +1356,18 @@
       "locator": "The Rise of Endymion · Aenea’s disclosure and the ending",
       "refs": [
         4
+      ],
+      "readingOrder": 44,
+      "axisLabel": "Async 2 Years",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "epilogue",
+      "properLabel": "Aenea pre-death · Raul post-Cat-Box",
+      "worldLabel": "Old Earth · opposite life orders",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -986,6 +1386,15 @@
       "locator": "The Rise of Endymion · Attacks on the Ousters",
       "refs": [
         4
+      ],
+      "readingOrder": 37,
+      "axisLabel": "De Soya Defects",
+      "actors": [
+        "desoya"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "cruciform-papal-chain"
       ]
     },
     {
@@ -1004,6 +1413,18 @@
       "locator": "The Rise of Endymion · T’ien Shan reunion",
       "refs": [
         4
+      ],
+      "readingOrder": 38,
+      "axisLabel": "Aenea Age 21",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Raul months · Aenea +5 yrs (age 21)",
+      "worldLabel": "T’ien Shan · after 5-yr time-debt",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -1022,7 +1443,14 @@
       "locator": "The Rise of Endymion · Attack on the Ouster biosphere",
       "refs": [
         4
-      ]
+      ],
+      "readingOrder": 39,
+      "axisLabel": "Startree",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "cat-box",
@@ -1041,6 +1469,15 @@
       "refs": [
         3,
         4
+      ],
+      "readingOrder": 40,
+      "axisLabel": "Prison Box",
+      "actors": [
+        "raul"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -1060,6 +1497,16 @@
       "locator": "The Rise of Endymion · Aenea’s last thoughts",
       "refs": [
         4
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Shared Moment",
+      "actors": [
+        "aenea",
+        "raul"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -1079,6 +1526,16 @@
       "locator": "The Rise of Endymion · Lourdusamy’s intervention",
       "refs": [
         4
+      ],
+      "readingOrder": 41,
+      "axisLabel": "Pacem",
+      "actors": [
+        "aenea",
+        "dure-hoyt"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -1097,6 +1554,18 @@
       "locator": "The Rise of Endymion · Final reunion",
       "refs": [
         4
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Raul Freecasts",
+      "actors": [
+        "raul",
+        "aenea"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Raul post-Cat-Box freecast",
+      "worldLabel": "Returns backward to Old Earth",
+      "loopGroups": [
+        "raul-aenea-async-loop"
       ]
     },
     {
@@ -1117,7 +1586,17 @@
         2,
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 23,
+      "axisLabel": "Future Tombs",
+      "actors": [
+        "rachel",
+        "sol"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "rachel-moneta-loop"
+      ]
     },
     {
       "id": "ui-shrike-forged",
@@ -1138,7 +1617,13 @@
         2,
         8
       ],
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 19,
+      "axisLabel": "Undated Future",
+      "actors": [
+        "lamia"
+      ],
+      "narrativeRole": "vision"
     },
     {
       "id": "kassad-future-battle",
@@ -1158,6 +1643,16 @@
       "refs": [
         2,
         8
+      ],
+      "readingOrder": 24,
+      "axisLabel": "Future Duel",
+      "actors": [
+        "kassad",
+        "rachel"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "rachel-moneta-loop"
       ]
     }
   ],
@@ -1512,5 +2007,134 @@
       13
     ],
     "travel": "Trace Rachel from the Sphinx to infancy and into the future. As Moneta she returns with her infant self. Follow Aenea’s two years with Raul before her death in her experience, after it in his."
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "AF Calendar (0 AF = Fall) ⇄ Retrograde & Time-Debt",
+    "playheadLabel": "Cycle",
+    "bookOrder": [
+      "Hyperion",
+      "The Fall of Hyperion",
+      "Endymion",
+      "The Rise of Endymion"
+    ],
+    "actors": [
+      {
+        "id": "rachel",
+        "label": "Rachel / Moneta",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "sol",
+        "label": "Sol Weintraub",
+        "color": "#8a5a32",
+        "kind": "character"
+      },
+      {
+        "id": "dure-hoyt",
+        "label": "Paul Duré & Lenar Hoyt",
+        "color": "#6d4c9c",
+        "kind": "group"
+      },
+      {
+        "id": "silenus",
+        "label": "Martin Silenus",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "lamia",
+        "label": "Brawne Lamia & Johnny",
+        "color": "#a8336e",
+        "kind": "group"
+      },
+      {
+        "id": "kassad",
+        "label": "Fedmahn Kassad",
+        "color": "#3d4c5c",
+        "kind": "character"
+      },
+      {
+        "id": "consul",
+        "label": "The Consul",
+        "color": "#5b6d16",
+        "kind": "character"
+      },
+      {
+        "id": "aenea",
+        "label": "Aenea",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "raul",
+        "label": "Raul Endymion",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "desoya",
+        "label": "Federico de Soya",
+        "color": "#3d7f9c",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "hyp-pilgrims-reading",
+        "label": "Pilgrims’ Tales (Reading Order)",
+        "note": "Restores Hyperion’s Canterbury-Tales framing (Priest, Soldier, Poet, Scholar, Detective, Consul) leading into the 0 AF Fall.",
+        "projection": "reading",
+        "books": [
+          "Hyperion",
+          "The Fall of Hyperion"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "hyp-rachel-retrograde",
+        "label": "Retrograde Rachel / Moneta Loop",
+        "note": "Unwraps Rachel’s backward aging, Sol’s future crossing, and Moneta’s return through the Time Tombs.",
+        "projection": "causal-loop",
+        "loopId": "rachel-moneta-loop",
+        "fitAxes": true
+      },
+      {
+        "id": "hyp-endymion-sphinx",
+        "label": "Endymion · 262-Yr Sphinx & Async Loop",
+        "note": "Expands Endymion and Rise of Endymion across Aenea’s 262-year Sphinx leap, Raul’s time-debt, and Pacem.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Endymion",
+          "The Rise of Endymion"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "hyp-raul-aenea-causal",
+        "label": "Aenea & Raul’s Asynchronous Loop",
+        "note": "Shows how the two years on Old Earth occur before death for Aenea yet after the prison box for Raul.",
+        "projection": "causal-loop",
+        "loopId": "raul-aenea-async-loop",
+        "fitAxes": true
+      },
+      {
+        "id": "hyp-timedebt-pax",
+        "label": "Time-Debt & Pax Cruciform Voyages",
+        "note": "Contrasts relativistic Hawking time-debt against Pax death-resurrection starships.",
+        "projection": "calendar-worlds",
+        "trackIds": [
+          "timedebt-voyages",
+          "web-pax"
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

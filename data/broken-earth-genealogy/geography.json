@@ -89,14 +89,22 @@
         {
           "name": "Damaya",
           "kind": "name",
-          "context": "Her family calls her Damaya in Palela."
+          "context": "Her family calls her Damaya in Palela.",
+          "eraOrder": 1
         },
         {
           "name": "Syenite",
           "kind": "name",
-          "context": "She names herself for the stone at the Fulcrum."
+          "context": "She names herself for the stone at the Fulcrum.",
+          "eraOrder": 2
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Fulcrum",
+      "activeForms": {
+        "1": "Damaya"
+      }
     },
     {
       "id": "syenite",
@@ -127,14 +135,22 @@
         {
           "name": "Syenite",
           "kind": "name",
-          "context": "The name she uses as an Imperial orogene."
+          "context": "The name she uses as an Imperial orogene.",
+          "eraOrder": 2
         },
         {
           "name": "Essun",
           "kind": "name",
-          "context": "She starts another life after the raid on Meov."
+          "context": "She starts another life after the raid on Meov.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Fulcrum · Meov",
+      "activeForms": {
+        "2": "Syenite"
+      }
     },
     {
       "id": "essun",
@@ -162,24 +178,40 @@
         {
           "name": "Damaya",
           "kind": "name",
-          "context": "Her childhood name."
+          "context": "Her childhood name.",
+          "eraOrder": 1
         },
         {
           "name": "Syenite",
           "kind": "name",
-          "context": "Her Fulcrum name."
+          "context": "Her Fulcrum name.",
+          "eraOrder": 2
         },
         {
           "name": "Essun",
           "kind": "name",
-          "context": "Her name in Tirimo and Castrima."
+          "context": "Her name in Tirimo and Castrima.",
+          "eraOrder": 3
         },
         {
           "name": "Stone eater",
           "kind": "transformation",
-          "context": "After yielding the Gate to Nassun, she emerges from a geode with Hoa beside her."
+          "context": "After yielding the Gate to Nassun, she emerges from a geode with Hoa beside her.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Tirimo · Castrima",
+      "activeForms": {
+        "1": "Damaya",
+        "2": "Syenite",
+        "3": "Stone eater"
+      }
     },
     {
       "id": "alabaster",
@@ -206,14 +238,27 @@
         {
           "name": "Alabaster",
           "kind": "name",
-          "context": "The Fulcrum sends him to Allia with Syenite."
+          "context": "The Fulcrum sends him to Allia with Syenite.",
+          "eraOrder": 2
         },
         {
           "name": "Stone eater",
           "kind": "transformation",
-          "context": "Antimony remakes him after his petrification."
+          "context": "Antimony remakes him after his petrification.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Fulcrum · Castrima",
+      "activeForms": {
+        "2": "Alabaster",
+        "3": "Stone eater"
+      }
     },
     {
       "id": "corundum",
@@ -236,7 +281,10 @@
       "locator": "The Fifth Season · Meov and chapter 22",
       "aliases": [
         "Coru"
-      ]
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Meov"
     },
     {
       "id": "jija",
@@ -256,7 +304,10 @@
         2
       ],
       "locator": "The Obelisk Gate · the departure from Tirimo and final confrontation",
-      "epithet": "Tirimo"
+      "epithet": "Tirimo",
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Tirimo"
     },
     {
       "id": "uche",
@@ -276,7 +327,10 @@
         1,
         6
       ],
-      "locator": "The Fifth Season · chapter 1"
+      "locator": "The Fifth Season · chapter 1",
+      "generation": 2,
+      "eraOrder": 3,
+      "faction": "Tirimo"
     },
     {
       "id": "nassun",
@@ -298,7 +352,10 @@
         11,
         14
       ],
-      "locator": "The Stone Sky · chapter 13"
+      "locator": "The Stone Sky · chapter 13",
+      "generation": 2,
+      "eraOrder": 3,
+      "faction": "Found Moon · Corepoint"
     },
     {
       "id": "schaffa",
@@ -322,7 +379,14 @@
       "locator": "The Obelisk Gate · chapters 9 and 11",
       "aliases": [
         "Schaffa Guardian Warrant"
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Guardians"
     },
     {
       "id": "kelenli",
@@ -343,7 +407,10 @@
         13,
         15
       ],
-      "locator": "The Stone Sky · Syl Anagist interludes"
+      "locator": "The Stone Sky · Syl Anagist interludes",
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Syl Anagist Tuners"
     },
     {
       "id": "houwha",
@@ -370,14 +437,22 @@
         {
           "name": "Houwha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Hoa",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Syl Anagist Tuners",
+      "activeForms": {
+        "0": "Houwha"
+      }
     },
     {
       "id": "hoa",
@@ -405,14 +480,27 @@
         {
           "name": "Houwha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Hoa",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Stone Eaters",
+      "activeForms": {
+        "0": "Houwha",
+        "3": "Hoa"
+      }
     },
     {
       "id": "remwha",
@@ -439,14 +527,22 @@
         {
           "name": "Remwha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Steel",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Syl Anagist Tuners",
+      "activeForms": {
+        "0": "Remwha"
+      }
     },
     {
       "id": "steel",
@@ -474,14 +570,27 @@
         {
           "name": "Remwha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Steel",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Stone Eaters",
+      "activeForms": {
+        "0": "Remwha",
+        "3": "Steel"
+      }
     },
     {
       "id": "gaewha",
@@ -508,14 +617,22 @@
         {
           "name": "Gaewha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Antimony",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Syl Anagist Tuners",
+      "activeForms": {
+        "0": "Gaewha"
+      }
     },
     {
       "id": "antimony",
@@ -544,14 +661,28 @@
         {
           "name": "Gaewha",
           "kind": "name",
-          "context": "The name used in Syl Anagist before the Shattering."
+          "context": "The name used in Syl Anagist before the Shattering.",
+          "eraOrder": 0
         },
         {
           "name": "Antimony",
           "kind": "transformation",
-          "context": "The same individual survives as a stone eater."
+          "context": "The same individual survives as a stone eater.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Stone Eaters",
+      "activeForms": {
+        "0": "Gaewha",
+        "2": "Antimony",
+        "3": "Antimony"
+      }
     },
     {
       "id": "gallat",
@@ -571,7 +702,10 @@
         13
       ],
       "locator": "The Stone Sky · Kelenli’s childhood and the visit to the amethyst",
-      "epithet": "Conductor"
+      "epithet": "Conductor",
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Syl Anagist Conductors"
     },
     {
       "id": "father_earth",
@@ -596,7 +730,14 @@
       "aliases": [
         "Earth",
         "Evil Earth"
-      ]
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Planetary Cosmos"
     },
     {
       "id": "the_moon",
@@ -617,7 +758,14 @@
         3,
         14
       ],
-      "locator": "The Stone Sky · the lost child and its return"
+      "locator": "The Stone Sky · the lost child and its return",
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Planetary Cosmos"
     },
     {
       "id": "innon",
@@ -637,7 +785,11 @@
       "epithet": "Co-parent",
       "aliases": [
         "Innon Resistant Meov"
-      ]
+      ],
+      "era": "Syenite at the Fulcrum",
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Meov"
     },
     {
       "id": "tonkee",
@@ -665,14 +817,28 @@
         {
           "name": "Binof",
           "kind": "name",
-          "context": "The child who enters the Fulcrum."
+          "context": "The child who enters the Fulcrum.",
+          "eraOrder": 1
         },
         {
           "name": "Tonkee",
           "kind": "name",
-          "context": "The name the geomest uses on the road with Essun and Hoa."
+          "context": "The name the geomest uses on the road with Essun and Hoa.",
+          "eraOrder": 3
         }
-      ]
+      ],
+      "era": "The Fifth Season",
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Castrima · University",
+      "activeForms": {
+        "1": "Binof",
+        "3": "Tonkee"
+      }
     }
   ],
   "unions": [
@@ -802,5 +968,96 @@
       "label": "Partners",
       "note": "The three adults form a household on Meov."
     }
-  ]
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "syl-anagist",
+        "label": "Syl Anagist",
+        "shortLabel": "Syl Anagist",
+        "order": 0,
+        "dates": "−40,000 yrs",
+        "note": "Ancient tuners Kelenli, Houwha, Remwha, and Gaewha; the Shattering casts away the Moon."
+      },
+      {
+        "id": "damaya-childhood",
+        "label": "Damaya’s Childhood",
+        "shortLabel": "Damaya",
+        "order": 1,
+        "dates": "Palela · Fulcrum",
+        "note": "Schaffa brings Damaya to the Fulcrum, where she explores the depths with young Binof."
+      },
+      {
+        "id": "syenite-fulcrum",
+        "label": "Syenite at the Fulcrum",
+        "shortLabel": "Syenite",
+        "order": 2,
+        "dates": "Allia · Meov",
+        "note": "Syenite’s breeding assignment with Alabaster, exile on Meov with Innon, and Corundum’s birth."
+      },
+      {
+        "id": "fifth-season",
+        "label": "The Fifth Season",
+        "shortLabel": "Fifth Season",
+        "order": 3,
+        "dates": "Tirimo → Corepoint",
+        "note": "Essun, Nassun, Schaffa, Tonkee, and the stone eaters converge at Corepoint to restore the Moon."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political",
+      "ontological"
+    ],
+    "presets": [
+      {
+        "id": "essun-nassun-cone",
+        "label": "Damaya–Syenite–Essun & Nassun",
+        "note": "Unifies the Damaya–Syenite–Essun identity capsule with Jija, Uche, and Nassun.",
+        "mode": "cone",
+        "focusId": "essun",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "hoa-stone-eaters-ontological",
+        "label": "Hoa & Stone Eaters Ontological",
+        "note": "Isolates the four identity capsules (Essun trinity and the three Syl Anagist tuners) and Earth’s lunar bond.",
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      {
+        "id": "syl-anagist-tuners-panel",
+        "label": "Syl Anagist · Tuners & Stone Eaters",
+        "note": "Expands Kelenli, Gallat, Houwha/Hoa, Remwha/Steel, Gaewha/Antimony, and Father Earth’s lost Moon.",
+        "mode": "panel",
+        "panelId": "syl-anagist",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "fulcrum-castrima-cohort",
+        "label": "Fifth Season & Castrima Cohort",
+        "note": "Scrubs to the Fifth Season era, revealing Stone eater forms for Essun, Alabaster, Hoa, Steel, and Antimony.",
+        "mode": "era",
+        "eraIndex": 3,
+        "eraMode": "cohort",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "fulcrum-stillness-panel",
+        "label": "Fulcrum, Meov & Tirimo Families",
+        "note": "Expands Essun’s households alongside Alabaster, Innon, Schaffa, and Binof/Tonkee.",
+        "mode": "panel",
+        "panelId": "stillness-essun",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
 }

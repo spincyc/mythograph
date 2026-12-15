@@ -66,7 +66,57 @@
   "cycle": {
     "closedLoop": false,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "causalRoots": [
+      "pf-nj-cuba",
+      "pf-monastery"
+    ],
+    "loops": [
+      {
+        "id": "ignacio-mobius-loop",
+        "label": "Ignacio Möbius Bootstrap Loop",
+        "kind": "bootstrap",
+        "closed": true,
+        "eventIds": [
+          "pf-nj-cuba",
+          "pf-monastery",
+          "pf-gate-slip",
+          "pf-veracruz-wedding",
+          "pf-ignacio-guards",
+          "pf-gulf-return",
+          "pf-seminary",
+          "pf-priest-miami",
+          "pf-ignacio-plan"
+        ],
+        "linkIds": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ],
+        "note": "Father Chris plans to join the Havana monastery as Brother Ignacio, follow his younger self into the late 17th century, and guard Novia in Veracruz."
+      },
+      {
+        "id": "novia-estrellita-arc",
+        "label": "Estrellita / Novia Identity Thread",
+        "kind": "causal",
+        "closed": false,
+        "eventIds": [
+          "pf-spain-estrellita",
+          "pf-novia-azuka",
+          "pf-guzman-galley",
+          "pf-novia-reveal",
+          "pf-veracruz-wedding",
+          "pf-ignacio-guards"
+        ],
+        "linkIds": [
+          1,
+          2
+        ],
+        "note": "Chris misidentifies Novia as her maid Estrellita until the captured Spanish galley untangles both women."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -198,6 +248,10 @@
       "t1Range": [
         86,
         96
+      ],
+      "actors": [
+        "chris",
+        "ignacio"
       ]
     },
     {
@@ -218,6 +272,11 @@
       "t1Range": [
         390,
         400
+      ],
+      "actors": [
+        "chris",
+        "burt",
+        "novia"
       ]
     },
     {
@@ -238,6 +297,11 @@
       "t1Range": [
         382,
         392
+      ],
+      "actors": [
+        "chris",
+        "burt",
+        "lesage"
       ]
     },
     {
@@ -258,6 +322,10 @@
       "t1Range": [
         492,
         500
+      ],
+      "actors": [
+        "chris",
+        "ignacio"
       ]
     }
   ],
@@ -283,6 +351,15 @@
       "refs": [
         0,
         7
+      ],
+      "readingOrder": 1,
+      "axisLabel": "Boyhood",
+      "actors": [
+        "chris"
+      ],
+      "narrativeRole": "prologue",
+      "loopGroups": [
+        "ignacio-mobius-loop"
       ]
     },
     {
@@ -307,6 +384,18 @@
       "refs": [
         0,
         7
+      ],
+      "readingOrder": 2,
+      "axisLabel": "Novitiate",
+      "actors": [
+        "chris",
+        "ignacio"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Young Chris + elder Ignacio",
+      "worldLabel": "21st-c. Havana monastery",
+      "loopGroups": [
+        "ignacio-mobius-loop"
       ]
     },
     {
@@ -330,7 +419,18 @@
         6,
         7
       ],
-      "locator": "Ch. 1–2 · outside the monastery"
+      "locator": "Ch. 1–2 · outside the monastery",
+      "readingOrder": 3,
+      "axisLabel": "Ch. 1–2",
+      "actors": [
+        "chris"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Teenage Chris exits gate",
+      "worldLabel": "Late 17th-c. Havana (1671–1692)",
+      "loopGroups": [
+        "ignacio-mobius-loop"
+      ]
     },
     {
       "id": "pf-santa-charita",
@@ -350,7 +450,13 @@
         0,
         7
       ],
-      "locator": "Ch. 2 · The Santa Charita"
+      "locator": "Ch. 2 · The Santa Charita",
+      "readingOrder": 4,
+      "axisLabel": "Ch. 2",
+      "actors": [
+        "chris"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-veracruz-burt",
@@ -370,7 +476,14 @@
         0,
         7
       ],
-      "locator": "Ch. 3 · Veracruz"
+      "locator": "Ch. 3 · Veracruz",
+      "readingOrder": 5,
+      "axisLabel": "Ch. 3",
+      "actors": [
+        "chris",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-spain-estrellita",
@@ -390,7 +503,17 @@
         0,
         7
       ],
-      "locator": "Ch. 4 · Spain"
+      "locator": "Ch. 4 · Spain",
+      "readingOrder": 6,
+      "axisLabel": "Ch. 4",
+      "actors": [
+        "chris",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-burt-captures",
@@ -411,7 +534,14 @@
         0,
         7
       ],
-      "locator": "Ch. 5 · Pirates"
+      "locator": "Ch. 5 · Pirates",
+      "readingOrder": 7,
+      "axisLabel": "Ch. 5",
+      "actors": [
+        "chris",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-prize",
@@ -431,7 +561,14 @@
       "certainty": "inferred",
       "t": 209,
       "segment": "buccaneer-rise",
-      "era": "buccaneer-rise"
+      "era": "buccaneer-rise",
+      "readingOrder": 8,
+      "axisLabel": "Ch. 6",
+      "actors": [
+        "chris",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-marooned",
@@ -451,7 +588,14 @@
       "certainty": "inferred",
       "t": 224,
       "segment": "buccaneer-rise",
-      "era": "buccaneer-rise"
+      "era": "buccaneer-rise",
+      "readingOrder": 9,
+      "axisLabel": "Ch. 7–8",
+      "actors": [
+        "chris",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-valentin-bush",
@@ -471,7 +615,14 @@
         0,
         7
       ],
-      "locator": "Ch. 8 · the buccaneer"
+      "locator": "Ch. 8 · the buccaneer",
+      "readingOrder": 10,
+      "axisLabel": "Ch. 8",
+      "actors": [
+        "chris",
+        "valentin"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-valentin-dead",
@@ -491,7 +642,16 @@
         5,
         8
       ],
-      "locator": "Hispaniola · Valentin’s death"
+      "locator": "Hispaniola · Valentin’s death",
+      "readingOrder": 11,
+      "axisLabel": "Hispaniola",
+      "actors": [
+        "chris",
+        "valentin",
+        "lesage",
+        "ignacio"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-tortuga-magdalena",
@@ -512,7 +672,14 @@
         0,
         7
       ],
-      "locator": "Ch. 9 · taking command"
+      "locator": "Ch. 9 · taking command",
+      "readingOrder": 12,
+      "axisLabel": "Ch. 9",
+      "actors": [
+        "chris",
+        "lesage"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-novia-azuka",
@@ -533,7 +700,17 @@
         0,
         7
       ],
-      "locator": "Ch. 10 · He Was a Woman"
+      "locator": "Ch. 10 · He Was a Woman",
+      "readingOrder": 13,
+      "axisLabel": "Ch. 10",
+      "actors": [
+        "chris",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-guzman-galley",
@@ -553,7 +730,17 @@
         0,
         7
       ],
-      "locator": "Ch. 15–18 · the galley"
+      "locator": "Ch. 15–18 · the galley",
+      "readingOrder": 14,
+      "axisLabel": "Ch. 15–18",
+      "actors": [
+        "chris",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-novia-reveal",
@@ -573,7 +760,17 @@
       "certainty": "inferred",
       "t": 329,
       "segment": "captain-chris",
-      "era": "captain-chris"
+      "era": "captain-chris",
+      "readingOrder": 15,
+      "axisLabel": "Ch. 19",
+      "actors": [
+        "chris",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-portobello",
@@ -592,7 +789,15 @@
       "certainty": "inferred",
       "t": 340,
       "segment": "captain-chris",
-      "era": "captain-chris"
+      "era": "captain-chris",
+      "readingOrder": 16,
+      "axisLabel": "Ch. 24–26",
+      "actors": [
+        "chris",
+        "burt",
+        "lesage"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-maracaibo",
@@ -611,7 +816,15 @@
       "certainty": "inferred",
       "t": 351,
       "segment": "captain-chris",
-      "era": "captain-chris"
+      "era": "captain-chris",
+      "readingOrder": 17,
+      "axisLabel": "Ch. 27–30",
+      "actors": [
+        "chris",
+        "novia",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-cape-horn",
@@ -631,7 +844,15 @@
         0,
         7
       ],
-      "locator": "Ch. 31–32 · Pacific passage"
+      "locator": "Ch. 31–32 · Pacific passage",
+      "readingOrder": 18,
+      "axisLabel": "Ch. 31–32",
+      "actors": [
+        "chris",
+        "burt",
+        "lesage"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-rio-hato",
@@ -652,7 +873,15 @@
         0,
         7
       ],
-      "locator": "Ch. 33 · Gold"
+      "locator": "Ch. 33 · Gold",
+      "readingOrder": 19,
+      "axisLabel": "Ch. 33",
+      "actors": [
+        "chris",
+        "burt",
+        "lesage"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-burt-hoard",
@@ -672,7 +901,14 @@
         0,
         7
       ],
-      "locator": "Ch. 33 · Burt’s last gift"
+      "locator": "Ch. 33 · Burt’s last gift",
+      "readingOrder": 20,
+      "axisLabel": "Ch. 33 · Hoard",
+      "actors": [
+        "chris",
+        "burt"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pf-veracruz-wedding",
@@ -693,7 +929,18 @@
         0,
         7
       ],
-      "locator": "Ch. 34 · marriage"
+      "locator": "Ch. 34 · marriage",
+      "readingOrder": 21,
+      "axisLabel": "Ch. 34 · Vows",
+      "actors": [
+        "chris",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "ignacio-mobius-loop",
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-ignacio-guards",
@@ -714,7 +961,21 @@
         0,
         7
       ],
-      "locator": "Ch. 34 · hiring Ignacio"
+      "locator": "Ch. 34 · hiring Ignacio",
+      "readingOrder": 22,
+      "axisLabel": "Veracruz",
+      "actors": [
+        "chris",
+        "ignacio",
+        "novia"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Captain Chris hires elder Ignacio",
+      "worldLabel": "Late 17th-c. Veracruz",
+      "loopGroups": [
+        "ignacio-mobius-loop",
+        "novia-estrellita-arc"
+      ]
     },
     {
       "id": "pf-gulf-return",
@@ -735,6 +996,17 @@
         0,
         5,
         7
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Gulf Wreck",
+      "actors": [
+        "chris"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Shipwrecked Chris rescued",
+      "worldLabel": "Modern era · pre-boyhood move",
+      "loopGroups": [
+        "ignacio-mobius-loop"
       ]
     },
     {
@@ -754,7 +1026,16 @@
       ],
       "t": 445,
       "segment": "confession-loop",
-      "era": "confession-loop"
+      "era": "confession-loop",
+      "readingOrder": 24,
+      "axisLabel": "Seminary",
+      "actors": [
+        "chris"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "ignacio-mobius-loop"
+      ]
     },
     {
       "id": "pf-priest-miami",
@@ -774,6 +1055,18 @@
       "refs": [
         0,
         7
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Miami Flight",
+      "actors": [
+        "chris",
+        "ignacio"
+      ],
+      "narrativeRole": "epilogue",
+      "properLabel": "Father Chris completes confession",
+      "worldLabel": "Near-future flight to Miami",
+      "loopGroups": [
+        "ignacio-mobius-loop"
       ]
     },
     {
@@ -794,7 +1087,20 @@
       "certainty": "inferred",
       "t": 491,
       "segment": "confession-loop",
-      "era": "confession-loop"
+      "era": "confession-loop",
+      "readingOrder": 26,
+      "axisLabel": "Prospective",
+      "actors": [
+        "chris",
+        "ignacio",
+        "novia"
+      ],
+      "narrativeRole": "epilogue",
+      "properLabel": "Intended return as Ignacio",
+      "worldLabel": "Closes bootstrap loop to Havana",
+      "loopGroups": [
+        "ignacio-mobius-loop"
+      ]
     }
   ],
   "links": [
@@ -937,6 +1243,94 @@
       5,
       7,
       8
+    ]
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "Personal Sequence ⇄ 1671–1692 / 21st-c. Calendar",
+    "playheadLabel": "Loop",
+    "actors": [
+      {
+        "id": "chris",
+        "label": "Chris / Father Chris",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "ignacio",
+        "label": "Brother Ignacio",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "burt",
+        "label": "Captain Abraham Burt",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "novia",
+        "label": "Novia",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "valentin",
+        "label": "Valentin",
+        "color": "#6b5b47",
+        "kind": "character"
+      },
+      {
+        "id": "lesage",
+        "label": "Lesage",
+        "color": "#7c4d6b",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "pf-ignacio-loop",
+        "label": "Ignacio Möbius Bootstrap Loop",
+        "note": "Isolates the closed self-mentoring circuit connecting novice Chris, Veracruz Ignacio, and the priest on the Miami flight.",
+        "projection": "causal-loop",
+        "loopId": "ignacio-mobius-loop",
+        "fitAxes": true
+      },
+      {
+        "id": "pf-spanish-main",
+        "label": "Spanish Main & Pacific Campaign",
+        "note": "Zooms into Chris’s late-17th-century voyages from colonial Havana through Portobello, Maracaibo, Río Hato, and Veracruz.",
+        "projection": "calendar-worlds",
+        "domain": [
+          100,
+          400
+        ],
+        "trackIds": [
+          "spanish-main",
+          "panama-veracruz"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "pf-confession-reading",
+        "label": "Confession Frame & Reading Order",
+        "note": "Follows Father Chris’s manuscript through his priestly digressions and Ch. 34 retrospective plan.",
+        "projection": "reading",
+        "fitAxes": false
+      },
+      {
+        "id": "pf-novia-thread",
+        "label": "Novia, Estrellita & Veracruz",
+        "note": "Traces the mistaken-identity arc from Spain through the captured galley to Veracruz and Ignacio’s vigil.",
+        "projection": "calendar-worlds",
+        "loopId": "novia-estrellita-arc",
+        "fitAxes": true
+      }
     ]
   }
 }

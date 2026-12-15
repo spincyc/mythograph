@@ -515,5 +515,219 @@
         }
       ]
     }
+  },
+  "dynamic": {
+    "defaultMode": "chronological",
+    "modes": [
+      {
+        "id": "chronological",
+        "label": "Chronological"
+      },
+      {
+        "id": "density",
+        "label": "Motif Density"
+      }
+    ],
+    "scrubber": {
+      "kind": "episode",
+      "label": "Bloomsday Episode",
+      "min": 0,
+      "max": 17,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 18 Episodes",
+      "stops": [
+        {
+          "value": 0,
+          "id": "ep01",
+          "label": "I · Telemachus",
+          "detail": "08:00 · Martello Tower · Theology · Narrative (young)"
+        },
+        {
+          "value": 1,
+          "id": "ep02",
+          "label": "II · Nestor",
+          "detail": "10:00 · Clifton School, Dalkey · History · Catechism (personal)"
+        },
+        {
+          "value": 2,
+          "id": "ep03",
+          "label": "III · Proteus",
+          "detail": "11:00 · Sandymount Strand · Philology · Monologue (male)"
+        },
+        {
+          "value": 3,
+          "id": "ep04",
+          "label": "IV · Calypso",
+          "detail": "08:00 reset · 7 Eccles Street · Kidney · Economics · Narrative (mature)"
+        },
+        {
+          "value": 4,
+          "id": "ep05",
+          "label": "V · Lotus-Eaters",
+          "detail": "10:00 · Westland Row & Sweny's · Genitals · Botany · Narcissism"
+        },
+        {
+          "value": 5,
+          "id": "ep06",
+          "label": "VI · Hades",
+          "detail": "11:00 · Glasnevin Cemetery · Heart · Religion · Incubism"
+        },
+        {
+          "value": 6,
+          "id": "ep07",
+          "label": "VII · Aeolus",
+          "detail": "12:00 · Freeman's Journal Office · Lungs · Rhetoric · Enthymemic"
+        },
+        {
+          "value": 7,
+          "id": "ep08",
+          "label": "VIII · Lestrygonians",
+          "detail": "13:00 · Davy Byrne's & O'Connell St · Oesophagus · Architecture · Peristaltic"
+        },
+        {
+          "value": 8,
+          "id": "ep09",
+          "label": "IX · Scylla & Charybdis",
+          "detail": "14:00 · National Library, Kildare St · Brain · Literature · Dialectic"
+        },
+        {
+          "value": 9,
+          "id": "ep10",
+          "label": "X · Wandering Rocks",
+          "detail": "15:00 · Central Dublin (19 Vignettes) · Blood · Mechanics · Labyrinth"
+        },
+        {
+          "value": 10,
+          "id": "ep11",
+          "label": "XI · Sirens",
+          "detail": "16:00 · Ormond Hotel · Ear · Music · Fuga per canonem"
+        },
+        {
+          "value": 11,
+          "id": "ep12",
+          "label": "XII · Cyclops",
+          "detail": "17:00 · Barney Kiernan's Pub · Muscle · Politics · Gigantism"
+        },
+        {
+          "value": 12,
+          "id": "ep13",
+          "label": "XIII · Nausicaa",
+          "detail": "20:00 · Sandymount Strand · Eye, Nose · Painting · Tumescence / Detumescence"
+        },
+        {
+          "value": 13,
+          "id": "ep14",
+          "label": "XIV · Oxen of the Sun",
+          "detail": "22:00 · Holles Street Maternity Hospital · Womb · Medicine · Embryonic"
+        },
+        {
+          "value": 14,
+          "id": "ep15",
+          "label": "XV · Circe",
+          "detail": "00:00 · Bella Cohen's, Nighttown · Locomotor apparatus · Magic · Hallucination"
+        },
+        {
+          "value": 15,
+          "id": "ep16",
+          "label": "XVI · Eumaeus",
+          "detail": "01:00 · Cabman's Shelter · Nerves · Navigation · Narrative (old)"
+        },
+        {
+          "value": 16,
+          "id": "ep17",
+          "label": "XVII · Ithaca",
+          "detail": "02:00 · 7 Eccles Street · Skeleton · Science · Catechism (impersonal)"
+        },
+        {
+          "value": 17,
+          "id": "ep18",
+          "label": "XVIII · Penelope",
+          "detail": "Timeless · 7 Eccles Street · Flesh · Earth · Monologue (female)"
+        }
+      ]
+    },
+    "lenses": [
+      {
+        "id": "telemachiad",
+        "label": "Part I · Telemachiad",
+        "group": "Three Parts"
+      },
+      {
+        "id": "odyssey",
+        "label": "Part II · The Odyssey",
+        "group": "Three Parts"
+      },
+      {
+        "id": "nostos",
+        "label": "Part III · Nostos",
+        "group": "Three Parts"
+      },
+      {
+        "id": "soap",
+        "label": "Lemon Soap",
+        "group": "Circulating Motifs"
+      },
+      {
+        "id": "throwaway",
+        "label": "Elijah / Throwaway",
+        "group": "Circulating Motifs"
+      },
+      {
+        "id": "key",
+        "label": "Keyless Doors",
+        "group": "Circulating Motifs"
+      },
+      {
+        "id": "plumtree",
+        "label": "Potted Meat",
+        "group": "Circulating Motifs"
+      },
+      {
+        "id": "watch",
+        "label": "16:30 Watch Stop",
+        "group": "Circulating Motifs"
+      }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "telemachiad-nostos-symmetry",
+        "label": "Part I & III Symmetry (A·B·C)",
+        "note": "Compresses Part II to align Stephen's morning (I–III) with the homecoming mirror (XVI–XVIII), exposing Joyce's Narrative, Catechism, and Monologue symmetry.",
+        "focusId": "ep01",
+        "filterIds": [
+          "telemachiad",
+          "nostos"
+        ]
+      },
+      {
+        "id": "wandering-rocks-hub",
+        "label": "X · Wandering Rocks (19 Vignettes)",
+        "note": "Spotlights the 15:00 central Dublin labyrinth (Organ: Blood, Art: Mechanics) linked to the 19-vignette cross-cut substrip.",
+        "step": 9,
+        "focusId": "ep10"
+      },
+      {
+        "id": "motif-density-ranking",
+        "label": "Motif & Presence Density",
+        "note": "Reorders all 18 episodes by circulating-artefact density and protagonist ribbon weight, surfacing Circe, Ithaca, and Lotus-Eaters.",
+        "mode": "density"
+      },
+      {
+        "id": "lemon-soap-circuit",
+        "label": "Lemon Soap Circuit (V to XVII)",
+        "note": "Isolates Sweny's fourpence lemon soap hopping from Lotus-Eaters through Lestrygonians, Nausicaa, and Circe back to 7 Eccles Street.",
+        "lens": "soap"
+      },
+      {
+        "id": "circe-nighttown-climax",
+        "label": "XV · Circe (Nighttown Convergence)",
+        "note": "Focuses midnight Bella Cohen's where Bloom rescues Stephen at peak motif convergence and hallucinatory scale.",
+        "step": 14,
+        "focusId": "ep15"
+      }
+    ]
   }
 }

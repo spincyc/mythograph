@@ -94,7 +94,95 @@
   "cycle": {
     "closedLoop": false,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "causalRoots": [
+      "sc-typhon-whorl",
+      "sc-necropolis",
+      "sc-silk-enlighten"
+    ],
+    "loops": [
+      {
+        "id": "severian-conciliator-loop",
+        "label": "Severian’s Conciliator & Apu-Punchau Loop",
+        "kind": "time-loop",
+        "closed": true,
+        "eventIds": [
+          "sc-necropolis",
+          "sc-thecla-exile",
+          "sc-dorcas",
+          "sc-stone-town",
+          "sc-ascian-war",
+          "sc-severian-autarch",
+          "sc-autarch-memoir",
+          "sc-tzadkiel-ship",
+          "sc-ship-death",
+          "sc-yesod-trial",
+          "sc-conciliator",
+          "sc-prison",
+          "sc-valeria-flood",
+          "sc-apu-punchau",
+          "sc-tomb",
+          "sc-ushas-dawn"
+        ],
+        "linkIds": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "note": "Severian voyages to Yesod, returns backward to Typhon’s reign as the Conciliator and ancient Stone Town as Apu-Punchau, then wakes on Ushas."
+      },
+      {
+        "id": "silkhorn-astral-loop",
+        "label": "Silkhorn’s Astral Bridge to Urth",
+        "kind": "world-chain",
+        "closed": false,
+        "eventIds": [
+          "sc-silk-stays",
+          "sc-pajarocu",
+          "sc-horn-green",
+          "sc-whorl-return",
+          "sc-rajan-gaon",
+          "sc-blanko-war",
+          "sc-dream",
+          "sc-dorp",
+          "sc-silkhorn-visit",
+          "sc-cilinia"
+        ],
+        "linkIds": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "note": "From Dorp on Blue, Silkhorn walks in sleep across worlds and epochs to visit apprentice Severian in Nessus."
+      },
+      {
+        "id": "typhon-pas-legacy",
+        "label": "Typhon / Pas Twin Legacy",
+        "kind": "causal",
+        "closed": false,
+        "eventIds": [
+          "sc-typhon-whorl",
+          "sc-prison",
+          "sc-typhon-awakes",
+          "sc-silk-enlighten",
+          "sc-tunnels-mamelta",
+          "sc-mainframe-pas",
+          "sc-whorl-exodus",
+          "sc-cilinia"
+        ],
+        "linkIds": [
+          0,
+          1,
+          10
+        ],
+        "note": "Typhon’s dynasty scans itself into the Whorl’s Mainframe, resurfaces on Mount Typhon, and echoes on Blue through Scylla."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -255,7 +343,11 @@
         "Lake of the Long Sun",
         "Nightside the Long Sun"
       ],
-      "note": "Aboard the ship, generations separate launch from Silk’s lifetime. The span joins two local chronologies without equating their clocks."
+      "note": "Aboard the ship, generations separate launch from Silk’s lifetime. The span joins two local chronologies without equating their clocks.",
+      "actors": [
+        "typhon",
+        "silk"
+      ]
     },
     {
       "id": "sp-2",
@@ -270,7 +362,11 @@
         "The Sword of the Lictor",
         "The Citadel of the Autarch"
       ],
-      "note": "Severian travels from Nessus through Thrax to the Ascian front."
+      "note": "Severian travels from Nessus through Thrax to the Ascian front.",
+      "actors": [
+        "severian",
+        "dorcas"
+      ]
     },
     {
       "id": "sp-3",
@@ -283,7 +379,11 @@
         "The Citadel of the Autarch",
         "The Urth of the New Sun"
       ],
-      "note": "A decade in office separates accession from the voyage toward Yesod."
+      "note": "A decade in office separates accession from the voyage toward Yesod.",
+      "actors": [
+        "severian",
+        "valeria"
+      ]
     },
     {
       "id": "sp-4",
@@ -298,7 +398,13 @@
         "Caldé of the Long Sun",
         "Exodus from the Long Sun"
       ],
-      "note": "Events move from the sale of the manteion to civil war and the flight toward Mainframe over days and weeks."
+      "note": "Events move from the sale of the manteion to civil war and the flight toward Mainframe over days and weeks.",
+      "actors": [
+        "silk",
+        "mint",
+        "oreb",
+        "horn"
+      ]
     },
     {
       "id": "sp-5",
@@ -313,7 +419,13 @@
         "In Green's Jungles",
         "Return to the Whorl"
       ],
-      "note": "The landers found scattered communities on Blue. Horn and Nettle have raised a family by the time Horn sets out."
+      "note": "The landers found scattered communities on Blue. Horn and Nettle have raised a family by the time Horn sets out.",
+      "actors": [
+        "horn",
+        "silkhorn",
+        "oreb",
+        "jahlee"
+      ]
     }
   ],
   "events": [
@@ -334,6 +446,17 @@
       "locator": "Urth · the village and eclipse",
       "refs": [
         1
+      ],
+      "readingOrder": 26,
+      "axisLabel": "Ancient Urth",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Severian · post-Flood return",
+      "worldLabel": "Ancient Stone Town · eclipse",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -352,7 +475,18 @@
       ],
       "t": 72,
       "segment": "deep-past",
-      "era": "deep-past"
+      "era": "deep-past",
+      "readingOrder": 28,
+      "axisLabel": "Stone Tomb",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Severian · eidolon resurrected",
+      "worldLabel": "Ancient Urth · Hierodules’ tomb",
+      "loopGroups": [
+        "severian-conciliator-loop"
+      ]
     },
     {
       "id": "sc-typhon-whorl",
@@ -372,6 +506,16 @@
       "refs": [
         11,
         14
+      ],
+      "readingOrder": 34,
+      "axisLabel": "Whorl Launch",
+      "actors": [
+        "typhon",
+        "silk"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -391,6 +535,17 @@
       "locator": "Urth · return from Yesod",
       "refs": [
         1
+      ],
+      "readingOrder": 23,
+      "axisLabel": "Typhon’s Era",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Severian · post-Yesod return",
+      "worldLabel": "Typhon’s reign · millennia pre-Shadow",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -409,7 +564,18 @@
       ],
       "t": 181,
       "segment": "typhon-reign",
-      "era": "typhon-reign"
+      "era": "typhon-reign",
+      "readingOrder": 24,
+      "axisLabel": "Citadel Cell",
+      "actors": [
+        "severian",
+        "typhon"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop",
+        "typhon-pas-legacy"
+      ]
     },
     {
       "id": "sc-necropolis",
@@ -428,6 +594,15 @@
       "locator": "Shadow · opening necropolis scene",
       "refs": [
         8
+      ],
+      "readingOrder": 1,
+      "axisLabel": "Necropolis",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -446,7 +621,14 @@
       ],
       "t": 209,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 2,
+      "axisLabel": "Atrium",
+      "actors": [
+        "severian",
+        "valeria"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-silkhorn-visit",
@@ -467,7 +649,19 @@
         17,
         18
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 53,
+      "axisLabel": "Astral Visit",
+      "actors": [
+        "severian",
+        "silkhorn"
+      ],
+      "narrativeRole": "vision",
+      "properLabel": "Silkhorn · astral walk from Dorp",
+      "worldLabel": "Nessus · Severian’s apprenticeship",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-thecla-exile",
@@ -486,6 +680,15 @@
       "locator": "Shadow · Thecla’s cell and Palaemon’s sentence",
       "refs": [
         8
+      ],
+      "readingOrder": 3,
+      "axisLabel": "Exile",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -504,7 +707,17 @@
       ],
       "t": 224,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 4,
+      "axisLabel": "Botanic Gardens",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
+      ]
     },
     {
       "id": "sc-nessus-gate",
@@ -522,7 +735,14 @@
       "locator": "Shadow · Agilus and the gate",
       "refs": [
         8
-      ]
+      ],
+      "readingOrder": 5,
+      "axisLabel": "Great Gate",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-green-man",
@@ -540,7 +760,14 @@
       ],
       "t": 234,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 6,
+      "axisLabel": "Saltus Fair",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-saltus-alzabo",
@@ -559,7 +786,13 @@
       "locator": "Claw · Vodalus’s banquet",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 7,
+      "axisLabel": "Vodalus’s Feast",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-house-absolute",
@@ -577,7 +810,14 @@
       "locator": "Claw · the antechamber and the mirrors",
       "refs": [
         9
-      ]
+      ],
+      "readingOrder": 8,
+      "axisLabel": "House Absolute",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-stone-town",
@@ -597,6 +837,16 @@
       "refs": [
         9,
         1
+      ],
+      "readingOrder": 9,
+      "axisLabel": "Stone Town",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -615,7 +865,14 @@
       "locator": "Sword · the archon’s feast and the Vincula",
       "refs": [
         10
-      ]
+      ],
+      "readingOrder": 10,
+      "axisLabel": "Thrax",
+      "actors": [
+        "severian",
+        "dorcas"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-alzabo",
@@ -633,7 +890,13 @@
       ],
       "t": 263,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 11,
+      "axisLabel": "Mountain Cabin",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-little-severian",
@@ -651,7 +914,13 @@
       ],
       "t": 268,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 12,
+      "axisLabel": "Carved Hand",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-typhon-awakes",
@@ -670,6 +939,16 @@
       "locator": "Sword · the two heads on the mountain",
       "refs": [
         10
+      ],
+      "readingOrder": 13,
+      "axisLabel": "Mount Typhon",
+      "actors": [
+        "severian",
+        "typhon"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -688,7 +967,13 @@
       "locator": "Sword · castle and shore",
       "refs": [
         10
-      ]
+      ],
+      "readingOrder": 14,
+      "axisLabel": "Lake Diuturna",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-lazaret",
@@ -706,7 +991,13 @@
       ],
       "t": 283,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 15,
+      "axisLabel": "Lazaret",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-lazaret-ash",
@@ -724,7 +1015,13 @@
       "locator": "Citadel · the Last House",
       "refs": [
         10
-      ]
+      ],
+      "readingOrder": 16,
+      "axisLabel": "Last House",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "vision"
     },
     {
       "id": "sc-ascian-war",
@@ -743,6 +1040,15 @@
       "locator": "Citadel · capture and succession",
       "refs": [
         10
+      ],
+      "readingOrder": 17,
+      "axisLabel": "Ascian Front",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -761,7 +1067,13 @@
       ],
       "t": 298,
       "segment": "new-sun-exile",
-      "era": "new-sun-exile"
+      "era": "new-sun-exile",
+      "readingOrder": 18,
+      "axisLabel": "Green Man",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-severian-autarch",
@@ -780,6 +1092,16 @@
       "locator": "Citadel · the Gyoll and the gate",
       "refs": [
         10
+      ],
+      "readingOrder": 19,
+      "axisLabel": "Homecoming",
+      "actors": [
+        "severian",
+        "valeria"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -800,6 +1122,16 @@
       "refs": [
         0,
         1
+      ],
+      "readingOrder": 20,
+      "axisLabel": "Autarch Writes",
+      "actors": [
+        "severian",
+        "valeria"
+      ],
+      "narrativeRole": "epilogue",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -819,6 +1151,15 @@
       "locator": "Urth · the ship’s company",
       "refs": [
         1
+      ],
+      "readingOrder": 21,
+      "axisLabel": "Tzadkiel’s Ship",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -837,7 +1178,16 @@
       ],
       "t": 365,
       "segment": "autarch-yesod",
-      "era": "autarch-yesod"
+      "era": "autarch-yesod",
+      "readingOrder": 27,
+      "axisLabel": "Ship Death",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "severian-conciliator-loop"
+      ]
     },
     {
       "id": "sc-yesod-trial",
@@ -856,6 +1206,17 @@
       "locator": "Urth · the tribunal",
       "refs": [
         1
+      ],
+      "readingOrder": 22,
+      "axisLabel": "Yesod Trial",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "main",
+      "properLabel": "Severian · post-Autarch trial",
+      "worldLabel": "Yesod · outside Briah calendar",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -875,6 +1236,16 @@
       "locator": "Urth · the throne room",
       "refs": [
         1
+      ],
+      "readingOrder": 25,
+      "axisLabel": "Urth’s Flood",
+      "actors": [
+        "severian",
+        "valeria"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -894,6 +1265,17 @@
       "locator": "Urth · the islands",
       "refs": [
         1
+      ],
+      "readingOrder": 29,
+      "axisLabel": "Ushas Dawn",
+      "actors": [
+        "severian"
+      ],
+      "narrativeRole": "epilogue",
+      "properLabel": "Severian · Sleeper on Ushas",
+      "worldLabel": "Post-Flood Urth · new sun",
+      "loopGroups": [
+        "severian-conciliator-loop"
       ]
     },
     {
@@ -915,6 +1297,16 @@
         11,
         12,
         13
+      ],
+      "readingOrder": 30,
+      "axisLabel": "Ball Court",
+      "actors": [
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -933,7 +1325,14 @@
       "locator": "Nightside · the skylight",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 31,
+      "axisLabel": "Blood’s Villa",
+      "actors": [
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-orchid-house",
@@ -951,7 +1350,14 @@
       "locator": "Nightside · the exorcism",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 32,
+      "axisLabel": "Orchid’s House",
+      "actors": [
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-lake-limna",
@@ -969,7 +1375,14 @@
       "locator": "Lake · the Pilgrim’s Way",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 33,
+      "axisLabel": "Lake Limna",
+      "actors": [
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-tunnels-mamelta",
@@ -988,6 +1401,17 @@
       "locator": "Lake · the seal of Pas",
       "refs": [
         14
+      ],
+      "readingOrder": 35,
+      "axisLabel": "Seal of Pas",
+      "actors": [
+        "silk",
+        "oreb",
+        "typhon"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -1006,7 +1430,14 @@
       "locator": "Lake · Mamelta’s repairs",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 36,
+      "axisLabel": "Airlock Wall",
+      "actors": [
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-lemur",
@@ -1025,7 +1456,14 @@
       ],
       "t": 553,
       "segment": "long-sun-revolt",
-      "era": "long-sun-revolt"
+      "era": "long-sun-revolt",
+      "readingOrder": 37,
+      "axisLabel": "Council Ruin",
+      "actors": [
+        "silk",
+        "mint"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-calde-silk",
@@ -1044,7 +1482,15 @@
       "locator": "Caldé · sacrifices in the street",
       "refs": [
         15
-      ]
+      ],
+      "readingOrder": 38,
+      "axisLabel": "Silk as Caldé",
+      "actors": [
+        "silk",
+        "mint",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-mint",
@@ -1062,7 +1508,14 @@
       ],
       "t": 568,
       "segment": "long-sun-revolt",
-      "era": "long-sun-revolt"
+      "era": "long-sun-revolt",
+      "readingOrder": 39,
+      "axisLabel": "Mint’s March",
+      "actors": [
+        "mint",
+        "silk"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-mint-airship",
@@ -1080,7 +1533,15 @@
       "locator": "Caldé · the floater",
       "refs": [
         15
-      ]
+      ],
+      "readingOrder": 40,
+      "axisLabel": "Viron Siege",
+      "actors": [
+        "mint",
+        "silk",
+        "horn"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-gondola",
@@ -1098,7 +1559,15 @@
       ],
       "t": 581,
       "segment": "long-sun-revolt",
-      "era": "long-sun-revolt"
+      "era": "long-sun-revolt",
+      "readingOrder": 41,
+      "axisLabel": "Gondola Flight",
+      "actors": [
+        "horn",
+        "silk",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-mainframe-pas",
@@ -1118,6 +1587,17 @@
       "refs": [
         11,
         16
+      ],
+      "readingOrder": 42,
+      "axisLabel": "Mainframe Pas",
+      "actors": [
+        "typhon",
+        "silk",
+        "horn"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -1136,6 +1616,16 @@
       "locator": "Exodus · Silk and Hyacinth",
       "refs": [
         16
+      ],
+      "readingOrder": 43,
+      "axisLabel": "Silk Stays",
+      "actors": [
+        "silk",
+        "horn"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop"
       ]
     },
     {
@@ -1156,6 +1646,17 @@
       "refs": [
         12,
         16
+      ],
+      "readingOrder": 44,
+      "axisLabel": "Blue Landing",
+      "actors": [
+        "horn",
+        "mint",
+        "typhon"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "typhon-pas-legacy"
       ]
     },
     {
@@ -1177,7 +1678,13 @@
         7,
         3
       ],
-      "locator": "Blue · the commission and departure"
+      "locator": "Blue · the commission and departure",
+      "readingOrder": 46,
+      "axisLabel": "Lizard Departs",
+      "actors": [
+        "horn"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-horn-pit",
@@ -1199,7 +1706,13 @@
         3
       ],
       "locator": "Blue · the island pit",
-      "certainty": "disputed"
+      "certainty": "disputed",
+      "readingOrder": 47,
+      "axisLabel": "Island Pit",
+      "actors": [
+        "horn"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-pajarocu",
@@ -1218,7 +1731,16 @@
       ],
       "t": 625,
       "segment": "short-sun-worlds",
-      "era": "short-sun-worlds"
+      "era": "short-sun-worlds",
+      "readingOrder": 48,
+      "axisLabel": "Pajarocu",
+      "actors": [
+        "horn"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-horn-green",
@@ -1239,7 +1761,17 @@
         7,
         3
       ],
-      "locator": "Green · Horn’s account of the wound"
+      "locator": "Green · Horn’s account of the wound",
+      "readingOrder": 51,
+      "axisLabel": "Green Wound",
+      "actors": [
+        "horn",
+        "silkhorn"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-whorl-return",
@@ -1261,7 +1793,17 @@
         3,
         17
       ],
-      "locator": "Return · West Pole episode reconstructed by the sons"
+      "locator": "Return · West Pole episode reconstructed by the sons",
+      "readingOrder": 54,
+      "axisLabel": "Blind Pig",
+      "actors": [
+        "silkhorn",
+        "oreb"
+      ],
+      "narrativeRole": "flashback",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-rajan-gaon",
@@ -1281,7 +1823,17 @@
         7,
         3
       ],
-      "locator": "Blue · the Rajan’s writing frame"
+      "locator": "Blue · the Rajan’s writing frame",
+      "readingOrder": 45,
+      "axisLabel": "Rajan of Gaon",
+      "actors": [
+        "silkhorn",
+        "oreb"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-blanko-war",
@@ -1299,7 +1851,18 @@
       "refs": [
         3
       ],
-      "locator": "Green · Incanto in Blanko"
+      "locator": "Green · Incanto in Blanko",
+      "readingOrder": 49,
+      "axisLabel": "Blanko War",
+      "actors": [
+        "silkhorn",
+        "oreb",
+        "jahlee"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-dream",
@@ -1317,7 +1880,17 @@
       ],
       "t": 668,
       "segment": "short-sun-worlds",
-      "era": "short-sun-worlds"
+      "era": "short-sun-worlds",
+      "readingOrder": 50,
+      "axisLabel": "Dream Travel",
+      "actors": [
+        "silkhorn",
+        "jahlee"
+      ],
+      "narrativeRole": "vision",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-dorp",
@@ -1339,7 +1912,18 @@
         3,
         17
       ],
-      "locator": "Return · the judges and the cell"
+      "locator": "Return · the judges and the cell",
+      "readingOrder": 52,
+      "axisLabel": "Dorp Cell",
+      "actors": [
+        "silkhorn",
+        "oreb",
+        "jahlee"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop"
+      ]
     },
     {
       "id": "sc-nettle",
@@ -1357,7 +1941,15 @@
       ],
       "t": 682,
       "segment": "short-sun-worlds",
-      "era": "short-sun-worlds"
+      "era": "short-sun-worlds",
+      "readingOrder": 55,
+      "axisLabel": "Lizard Beach",
+      "actors": [
+        "silkhorn",
+        "jahlee",
+        "oreb"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "sc-cilinia",
@@ -1375,7 +1967,19 @@
       ],
       "t": 689,
       "segment": "short-sun-worlds",
-      "era": "short-sun-worlds"
+      "era": "short-sun-worlds",
+      "readingOrder": 56,
+      "axisLabel": "Cilinia’s Grave",
+      "actors": [
+        "silkhorn",
+        "typhon",
+        "oreb"
+      ],
+      "narrativeRole": "main",
+      "loopGroups": [
+        "silkhorn-astral-loop",
+        "typhon-pas-legacy"
+      ]
     },
     {
       "id": "sc-hide-wedding",
@@ -1394,7 +1998,14 @@
       "locator": "Return · the ceremony and Remora’s questions",
       "refs": [
         17
-      ]
+      ],
+      "readingOrder": 57,
+      "axisLabel": "New Viron",
+      "actors": [
+        "silkhorn",
+        "oreb"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -1656,6 +2267,152 @@
       6,
       17,
       18
+    ]
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "Urth / Whorl / Blue-Green Epoch",
+    "playheadLabel": "Cycle",
+    "bookOrder": [
+      "The Shadow of the Torturer",
+      "The Claw of the Conciliator",
+      "The Sword of the Lictor",
+      "The Citadel of the Autarch",
+      "The Urth of the New Sun",
+      "Nightside the Long Sun",
+      "Lake of the Long Sun",
+      "Caldé of the Long Sun",
+      "Exodus from the Long Sun",
+      "On Blue's Waters",
+      "In Green's Jungles",
+      "Return to the Whorl"
+    ],
+    "actors": [
+      {
+        "id": "severian",
+        "label": "Severian",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "dorcas",
+        "label": "Dorcas",
+        "color": "#7c4d6b",
+        "kind": "character"
+      },
+      {
+        "id": "valeria",
+        "label": "Valeria",
+        "color": "#b04855",
+        "kind": "character"
+      },
+      {
+        "id": "typhon",
+        "label": "Typhon / Pas",
+        "color": "#6d4c9c",
+        "kind": "character"
+      },
+      {
+        "id": "silk",
+        "label": "Patera Silk",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "mint",
+        "label": "Maytera Mint",
+        "color": "#3d7f9c",
+        "kind": "character"
+      },
+      {
+        "id": "oreb",
+        "label": "Oreb",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "horn",
+        "label": "Horn",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "silkhorn",
+        "label": "Silkhorn / Incanto",
+        "color": "#1f6e62",
+        "kind": "character"
+      },
+      {
+        "id": "jahlee",
+        "label": "Jahlee",
+        "color": "#8a5a32",
+        "kind": "character"
+      }
+    ],
+    "presets": [
+      {
+        "id": "sc-severian-loop",
+        "label": "Severian’s Causal Loop",
+        "note": "Unwraps Severian’s voyage to Yesod and his backward returns as Conciliator and Apu-Punchau into one causal lifeline.",
+        "projection": "causal-loop",
+        "loopId": "severian-conciliator-loop",
+        "fitAxes": true
+      },
+      {
+        "id": "sc-new-sun",
+        "label": "Book of the New Sun (Vols. 1–4)",
+        "note": "Expands the four core New Sun volumes from Nessus apprenticeship to Severian’s Autarch memoir.",
+        "projection": "calendar-worlds",
+        "books": [
+          "The Shadow of the Torturer",
+          "The Claw of the Conciliator",
+          "The Sword of the Lictor",
+          "The Citadel of the Autarch"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "sc-long-sun",
+        "label": "Book of the Long Sun (Viron Uprising)",
+        "note": "Rescues Nightside, Lake, Caldé, and Exodus from horizontal compression by refitting the Viron uprising across the full canvas.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Nightside the Long Sun",
+          "Lake of the Long Sun",
+          "Caldé of the Long Sun",
+          "Exodus from the Long Sun"
+        ],
+        "domain": [
+          500,
+          600
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "sc-short-sun-reading",
+        "label": "Book of the Short Sun (Reading Order)",
+        "note": "Follows the Rajan writing frame on Blue, Blanko, Dorp, and Silkhorn’s astral bridge to young Severian.",
+        "projection": "reading",
+        "books": [
+          "On Blue's Waters",
+          "In Green's Jungles",
+          "Return to the Whorl"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "sc-typhon-pas",
+        "label": "Typhon & Pas Across Three Series",
+        "note": "Links Typhon’s Whorl launch, his awakening on Mount Typhon, Mainframe Pas, and Cilinia’s grave.",
+        "projection": "calendar-worlds",
+        "loopId": "typhon-pas-legacy",
+        "fitAxes": true
+      }
     ]
   }
 }

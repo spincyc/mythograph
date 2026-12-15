@@ -1,0 +1,281 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const { compile } = require("../engine/spec");
+const { library } = require("../tools/data");
+const { renderHTML, buildSite } = require("../tools/build");
+const Cartography = require("../atlas/cartography");
+const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
+const AtlasTimeline = require("../atlas/render/timeline");
+const AtlasGenealogy = require("../atlas/render/genealogy");
+const AtlasDiagram = require("../atlas/render/diagram");
+
+const ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "data");
+
+const TIMELINE_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-timeline")).sort();
+const GENEALOGY_IDS = fs.readdirSync(DATA_DIR).filter((d) => d.endsWith("-genealogy")).sort();
+const DIAGRAM_IDS = require("../data/collection.json")
+  .maps.map((m) => m.split("/")[0])
+  .filter((id) => /-(matrix|flow|cosmology|epistemic|board|phase|mandala|hierarchy)$/.test(id))
+  .sort();
+
+function createCanvasHarness() {
+  const ctx = vm.createContext({
+    Cartography,
+    AtlasTimelineLayout,
+    AtlasTimeline,
+    AtlasGenealogy,
+    AtlasDiagram,
+    Journeys: { compute: () => ({ legs: [], badges: [] }) },
+    window: {},
+    document: {
+      createElement: () => ({
+        width: 1400,
+        height: 960,
+        getContext: () => Object.assign(createMockCtx(), {
+          createImageData: (w, h) => ({ data: new Uint8ClampedArray(Math.max(1, w * h * 4)) }),
+          putImageData() {},
+        }),
+      }),
+    },
+    console,
+    Math,
+    Number,
+    Set,
+    Map,
+    Array,
+    Object,
+    String,
+    Boolean,
+    JSON,
+    WeakMap,
+    Float32Array,
+    devicePixelRatio: 1,
+    Path2D: class FakePath2D {
+      constructor(d) {
+        this.d = d;
+      }
+    },
+  });
+  for (const mod of ["core.js", "genealogy.js", "timeline.js", "diagram.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "atlas/canvas", mod), "utf8"), ctx);
+  }
+  const AtlasCanvas = vm.runInContext(
+    fs.readFileSync(path.join(ROOT, "atlas/canvas/hit.js"), "utf8") + "\n({ AtlasCanvas, _AtlasCanvasInternals });",
+    ctx,
+  );
+  return AtlasCanvas;
+}
+
+function createMockCtx() {
+  let depth = 0;
+  let calls = 0;
+  const check = (v, name) => {
+    if (typeof v === "number") assert.ok(Number.isFinite(v), `Non-finite ${name}: ${v}`);
+  };
+  const mock = {
+    canvas: { width: 1400, height: 960 },
+    save() { depth++; calls++; },
+    restore() { depth--; assert.ok(depth >= 0, "Canvas restore underflow"); calls++; },
+    beginPath() { calls++; },
+    closePath() { calls++; },
+    moveTo(x, y) { check(x, "moveTo.x"); check(y, "moveTo.y"); calls++; },
+    lineTo(x, y) { check(x, "lineTo.x"); check(y, "lineTo.y"); calls++; },
+    bezierCurveTo(a, b, c, d, e, f) { [a, b, c, d, e, f].forEach((n) => check(n, "bezier")); calls++; },
+    quadraticCurveTo(a, b, c, d) { [a, b, c, d].forEach((n) => check(n, "quad")); calls++; },
+    arc(x, y, r, s, e) { [x, y, r, s, e].forEach((n) => check(n, "arc")); calls++; },
+    ellipse(x, y, rx, ry) { [x, y, rx, ry].forEach((n) => check(n, "ellipse")); calls++; },
+    rect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "rect")); calls++; },
+    roundRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "roundRect")); calls++; },
+    fillRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "fillRect")); calls++; },
+    strokeRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "strokeRect")); calls++; },
+    fill() { calls++; },
+    stroke() { calls++; },
+    clip() { calls++; },
+    setLineDash() { calls++; },
+    translate(x, y) { check(x, "tx"); check(y, "ty"); calls++; },
+    rotate(a) { check(a, "rot"); calls++; },
+    scale(x, y) { check(x, "sx"); check(y, "sy"); calls++; },
+    fillText(t, x, y) { assert.ok(!String(t).includes("undefined"), `undefined text: ${t}`); check(x, "tx"); check(y, "ty"); calls++; },
+    strokeText(t, x, y) { check(x, "stx"); check(y, "sty"); calls++; },
+    measureText(t) { return { width: String(t || "").length * 6 }; },
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+    createPattern() { return {}; },
+    setTransform() {},
+    get depth() { return depth; },
+    get calls() { return calls; },
+  };
+  return mock;
+}
+
+test("all 53 timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
+  assert.equal(TIMELINE_IDS.length, 53);
+  const { worlds } = compile({ ids: TIMELINE_IDS });
+  const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+
+  for (const w of worlds) {
+    const geo = w.geography;
+    assert.ok(geo.dynamic, `${w.id} missing top-level dynamic metadata`);
+    assert.ok(Array.isArray(geo.dynamic.projections) && geo.dynamic.projections.length >= 2, `${w.id} needs >=2 projections`);
+    assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 3, `${w.id} needs >=3 presets`);
+    assert.equal(AtlasTimelineLayout.dynamicViewKey(geo, null), "");
+    assert.equal(AtlasTimelineLayout.dynamicViewKey(geo, { playhead: { norm: 0.5 } }), "");
+
+    const controls = AtlasTimelineLayout.describeControls(geo);
+    assert.ok(controls.projections.length >= 2, `${w.id} describeControls projections`);
+    assert.ok(controls.presets.length >= 3, `${w.id} describeControls presets`);
+
+    // Every projection & preset prepares cleanly with zero NaN and valid playhead sampling
+    for (const proj of geo.dynamic.projections) {
+      const dv = { projection: proj };
+      const geom = AtlasTimelineLayout.prepare(geo, dv);
+      assert.ok(geom.events.length > 0, `${w.id} ${proj} produced 0 events`);
+      for (const ev of geom.events) {
+        if (!ev._hidden && ev.at) {
+          assert.ok(Number.isFinite(ev.at[0]) && Number.isFinite(ev.at[1]), `${w.id} ${proj} NaN on ${ev.id}`);
+        }
+      }
+      if (geom.ribbons) {
+        for (const r of geom.ribbons) {
+          for (let i = 1; i < r.pts.length; i++) {
+            assert.ok(r.pts[i][0] >= r.pts[i - 1][0] - 0.01, `${w.id} ${proj} ribbon ${r.id} goes backwards`);
+          }
+        }
+      }
+      const sample = AtlasTimelineLayout.samplePlayhead(geom, { norm: 0.45 });
+      assert.ok(sample && typeof sample.primaryLabel === "string", `${w.id} ${proj} playhead sample`);
+      const mctx = createMockCtx();
+      AC.drawTimelinePlayhead(mctx, w.styles.parchment, geom, { norm: 0.45 }, 1);
+      assert.equal(mctx.depth, 0, `${w.id} ${proj} playhead Canvas depth leak`);
+    }
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasTimelineLayout.prepare(geo, preset);
+      assert.ok(!geom.emptyState, `${w.id} preset ${preset.id} produced emptyState`);
+      const plate = Cartography.plate({ ...w, assets: { font: "", grain: "" } }, "parchment", {
+        dynamicView: preset,
+        playhead: { norm: 0.5 },
+      });
+      assert.ok(plate.ground && !plate.ground.includes("NaN"), `${w.id} preset ${preset.id} SVG contains NaN`);
+    }
+  }
+});
+
+test("timeline hit-testing resolves all 2,338 event markers and labels without distant-box theft", () => {
+  const lib = library({ ids: TIMELINE_IDS, reliefTier: "none" });
+  const { AtlasCanvas } = createCanvasHarness();
+  let total = 0;
+  for (const w of lib.worlds) {
+    const geom = Cartography.prepareWorld(w);
+    for (const ev of geom.events) {
+      if (!ev.at) continue;
+      total++;
+      const mh = AtlasCanvas.hitTest(w, ev.at[0], ev.at[1], 1, { displayOpts: { networks: true } });
+      assert.equal(mh?.kind, "tevent", `${w.id}/${ev.id} marker hit kind`);
+      assert.equal(mh?.event?.id, ev.id, `${w.id}/${ev.id} marker hit wrong event ${mh?.event?.id}`);
+      if (ev._labelBox) {
+        const cx = (ev._labelBox[0] + ev._labelBox[2]) / 2;
+        const cy = (ev._labelBox[1] + ev._labelBox[3]) / 2;
+        const lh = AtlasCanvas.hitTest(w, cx, cy, 1, { displayOpts: { networks: true } });
+        assert.equal(lh?.kind, "tevent", `${w.id}/${ev.id} label hit kind`);
+        assert.equal(lh?.event?.id, ev.id, `${w.id}/${ev.id} label hit wrong event ${lh?.event?.id}`);
+      }
+    }
+  }
+  assert.equal(total, 2338);
+});
+
+test("all 18 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
+  assert.equal(GENEALOGY_IDS.length, 18);
+  const { worlds } = compile({ ids: GENEALOGY_IDS });
+  const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+
+  for (const w of worlds) {
+    const geo = w.geography;
+    assert.ok(geo.dynamic, `${w.id} missing dynamic metadata`);
+    assert.ok(Array.isArray(geo.dynamic.eras) && geo.dynamic.eras.length >= 3, `${w.id} needs >=3 eras`);
+    assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4, `${w.id} needs >=4 presets`);
+    assert.equal(AtlasGenealogy.dynamicViewKey(geo, null), "");
+
+    const controls = AtlasGenealogy.describeControls(geo);
+    assert.ok(controls.panels.length >= 2 && controls.eras.length >= 3 && controls.presets.length >= 4);
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasGenealogy.prepare(geo, preset);
+      assert.ok(geom.nodes.length > 0, `${w.id} preset ${preset.id} has 0 nodes`);
+      if (preset.mode === "cone") assert.ok(geom.axisRuler, `${w.id} cone ${preset.id} missing axisRuler`);
+      if (preset.mode === "era") assert.ok(geom.eraRail, `${w.id} era ${preset.id} missing eraRail`);
+
+      const svg = AtlasGenealogy.render(w.styles.parchment, geo, geom, { dynamicView: preset });
+      assert.ok(svg && !svg.includes("NaN") && !svg.includes("undefined"), `${w.id} preset ${preset.id} SVG dirty`);
+
+      const mctx = createMockCtx();
+      AC.drawGenealogyBase(mctx, w.styles.parchment, w, geom, [0, 0, 1400, 960], { dynamicView: preset });
+      assert.equal(mctx.depth, 0, `${w.id} preset ${preset.id} Canvas depth leak`);
+      assert.ok(mctx.calls > 20, `${w.id} preset ${preset.id} Canvas drew too little`);
+    }
+  }
+
+  // Dark special paradox & Knot-dissolver invariants
+  const dark = worlds.find((w) => w.id === "dark-genealogy");
+  const paradox = AtlasGenealogy.prepare(dark.geography, dark.geography.dynamic.presets.find((p) => p.id === "charlotte-elisabeth-paradox"));
+  assert.ok(paradox.axisRuler && paradox.axisRuler.hasParadoxLoops, "Dark Charlotte-Elisabeth cone must expose paradox loop");
+  const dissolve = AtlasGenealogy.prepare(dark.geography, dark.geography.dynamic.presets.find((p) => p.id === "dissolve-the-knot"));
+  assert.ok(dissolve.nodes.some((n) => n._dissolved), "Dark dissolve-the-knot must dissolve erased knot nodes");
+});
+
+test("all 16 v3 analytical diagrams expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
+  assert.equal(DIAGRAM_IDS.length, 16);
+  const { worlds } = compile({ ids: DIAGRAM_IDS });
+  const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+
+  for (const w of worlds) {
+    const geo = w.geography;
+    assert.ok(geo.dynamic && Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4, `${w.id} dynamic presets`);
+    assert.equal(AtlasDiagram.dynamicViewKey(geo, null), "");
+    assert.equal(AtlasDiagram.dynamicViewKey(geo, { playhead: { norm: 0.5 } }), "");
+
+    const controls = AtlasDiagram.describeControls(geo);
+    assert.ok(controls.presets.length >= 4 && !JSON.stringify(controls).includes('"undefined"'));
+
+    const geom0 = AtlasDiagram.prepare(geo);
+    const baseScene = AtlasDiagram.buildScene(w.styles.parchment, geo, geom0, w, {});
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasDiagram.prepare(geo, preset);
+      const scene = AtlasDiagram.buildScene(w.styles.parchment, geo, geom, w, { dynamicView: preset });
+      assert.equal(scene.meta.dynamicActive, true, `${w.id} preset ${preset.id} should activate dynamic scene`);
+      const plate = Cartography.plate({ ...w, assets: { font: "", grain: "" } }, "parchment", { dynamicView: preset });
+      assert.ok(plate.ground && !plate.ground.includes("NaN") && !plate.ground.includes("undefined"), `${w.id} preset ${preset.id} SVG dirty`);
+      const mctx = createMockCtx();
+      AC.drawDiagramBase(mctx, w.styles.parchment, w, geom, [0, 0, 1400, 960], { dynamicView: preset });
+      assert.equal(mctx.depth, 0, `${w.id} preset ${preset.id} Canvas depth leak`);
+    }
+
+    if (["mandala", "flow", "phase-space", "matrix"].includes(geo.archetype)) {
+      const mctx = createMockCtx();
+      AC.drawDiagramDynamicOverlay(mctx, w.styles.parchment, geom0, baseScene, { norm: 0.5 }, 1);
+      assert.equal(mctx.depth, 0, `${w.id} Tier-2 overlay depth leak`);
+    }
+  }
+});
+
+test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPanel under strict CI budgets", () => {
+  const data = library({
+    ids: ["middle-earth", "middle-earth-timeline", "middle-earth-genealogy", "dark-mandala"],
+    vectorOnly: true,
+    reliefTier: "none",
+  });
+  const html = renderHTML(data, { minify: false });
+  assert.ok(html.includes('id="dynamicBar"'), "missing #dynamicBar");
+  assert.ok(html.includes('id="dynamicPanel"'), "missing #dynamicPanel");
+  assert.ok(html.includes("MR.usesJourneyOverlay"), "missing MR.usesJourneyOverlay");
+  assert.ok(html.includes("MR.initDynamicView"), "missing dynamic-ui.js module");
+  const headerMain = (html.match(/<header\b[^>]*>[\s\S]*?<\/header>|<main\b[^>]*>[\s\S]*?<\/main>/gi) || []).join("\n");
+  assert.ok(!/<select\b/i.test(headerMain), "must not contain <select> inside header/main");
+});

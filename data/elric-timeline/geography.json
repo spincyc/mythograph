@@ -80,7 +80,67 @@
   "cycle": {
     "closedLoop": false,
     "topChannelHeight": 96,
-    "bottomChannelHeight": 96
+    "bottomChannelHeight": 96,
+    "causalRoots": [
+      "el-rlin-kren",
+      "el-aubec-klant",
+      "el-yyrkoon-coup"
+    ],
+    "harmonicUnit": "DAW Story Episode",
+    "loops": [
+      {
+        "id": "imrryr-runeblade-cycle",
+        "label": "Imrryr to Imrryr: Ruby Throne & Horn",
+        "kind": "cycle",
+        "closed": false,
+        "eventIds": [
+          "el-yyrkoon-coup",
+          "el-pulsing-cavern",
+          "el-regent",
+          "el-yyrkoon-usurps",
+          "el-sack-imrryr",
+          "el-dragons",
+          "el-horn",
+          "el-dragons-wake",
+          "el-end"
+        ],
+        "note": "Elric's arc begins in Imrryr's dragon caves, destroys the Dreaming City, and returns to its ruins to wake the dragons for the last war."
+      },
+      {
+        "id": "eternal-champion-conjunction",
+        "label": "Eternal Champion & Million Spheres",
+        "kind": "world-chain",
+        "closed": false,
+        "eventIds": [
+          "el-ship",
+          "el-four-who-are-one",
+          "el-saxif-gate",
+          "el-vanishing-tower",
+          "el-gray-lords",
+          "el-horn",
+          "el-end"
+        ],
+        "note": "Planar crossings linking the Four Who Are One, Corum's recognition at the Vanishing Tower, the Grey Lords, and Roland's Horn."
+      },
+      {
+        "id": "theleb-kaarna-vendetta",
+        "label": "Theleb K'aarna's Pursuit",
+        "kind": "causal",
+        "closed": false,
+        "eventIds": [
+          "el-singing-citadel",
+          "el-balo",
+          "el-myshella-quest",
+          "el-umbda",
+          "el-theft",
+          "el-rackhir",
+          "el-tanelorn",
+          "el-stealer-souls",
+          "el-nikorn"
+        ],
+        "note": "The Pan Tang sorcerer's multi-volume vendetta from Jharkor and Dhakos through Lormyr, Nadsokor, and Tanelorn to Bakshaan."
+      }
+    ]
   },
   "axis": {
     "ticks": [
@@ -214,7 +274,12 @@
         "The Sailor on the Seas of Fate",
         "The Weird of the White Wolf"
       ],
-      "note": "Elric’s rule, the regency and the fall of the city."
+      "note": "Elric’s rule, the regency and the fall of the city.",
+      "actors": [
+        "elric",
+        "yyrkoon",
+        "cymoril"
+      ]
     },
     {
       "id": "sp-2",
@@ -226,7 +291,11 @@
       "books": [
         "The Sailor on the Seas of Fate"
       ],
-      "note": "The three directions in the titles describe different encounters with time and memory."
+      "note": "The three directions in the titles describe different encounters with time and memory.",
+      "actors": [
+        "elric",
+        "champions"
+      ]
     },
     {
       "id": "sp-3",
@@ -240,7 +309,12 @@
         "The Vanishing Tower",
         "The Bane of the Black Sword"
       ],
-      "note": "The rivalry passes from Yishana’s court through the tower episodes to Bakshaan."
+      "note": "The rivalry passes from Yishana’s court through the tower episodes to Bakshaan.",
+      "actors": [
+        "elric",
+        "theleb",
+        "moonglum"
+      ]
     },
     {
       "id": "sp-4",
@@ -252,7 +326,13 @@
       "books": [
         "Stormbringer"
       ],
-      "note": "From the first abduction to the last call of the horn."
+      "note": "From the first abduction to the last call of the horn.",
+      "actors": [
+        "elric",
+        "moonglum",
+        "zarozinia",
+        "stormbringer"
+      ]
     }
   ],
   "events": [
@@ -275,7 +355,15 @@
         2,
         12
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 44,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Ancestral Past",
+      "altCalendarDate": "Pub. 1976 (Account)",
+      "actors": [
+        "elric"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "el-aubec-klant",
@@ -295,7 +383,15 @@
         9,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 24,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Pre-Elric · Aubec",
+      "altCalendarDate": "Pub. May 1964",
+      "actors": [
+        "champions"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "el-yyrkoon-coup",
@@ -314,7 +410,19 @@
       "locator": "Elric of Melniboné · Battle at sea",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 33,
+      "readingSegment": "1972 · Melniboné Origin",
+      "axisLabel": "Sea Betrayal",
+      "altCalendarDate": "Pub. 1972",
+      "actors": [
+        "elric",
+        "yyrkoon"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-arioch-pact",
@@ -332,7 +440,18 @@
       "locator": "Elric of Melniboné · Cymoril’s abduction",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 34,
+      "readingSegment": "1972 · Melniboné Origin",
+      "axisLabel": "Arioch Pact",
+      "altCalendarDate": "Pub. 1972",
+      "actors": [
+        "elric",
+        "arioch",
+        "cymoril",
+        "yyrkoon"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-pursuit",
@@ -350,7 +469,17 @@
       "locator": "Elric of Melniboné · Straasha’s ship",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 35,
+      "readingSegment": "1972 · Melniboné Origin",
+      "axisLabel": "Straasha's Ship",
+      "altCalendarDate": "Pub. 1972",
+      "actors": [
+        "elric",
+        "yyrkoon",
+        "cymoril"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-pulsing-cavern",
@@ -369,7 +498,20 @@
       "locator": "Elric of Melniboné · Cavern of the swords",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 36,
+      "readingSegment": "1972 · Melniboné Origin",
+      "axisLabel": "Pulsing Cavern",
+      "altCalendarDate": "Pub. 1972",
+      "actors": [
+        "elric",
+        "stormbringer",
+        "yyrkoon"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-regent",
@@ -387,7 +529,20 @@
       "locator": "Elric of Melniboné · Yyrkoon spared",
       "refs": [
         1
-      ]
+      ],
+      "readingOrder": 37,
+      "readingSegment": "1972 · Melniboné Origin",
+      "axisLabel": "Year of Exile",
+      "altCalendarDate": "Pub. 1972",
+      "actors": [
+        "elric",
+        "yyrkoon",
+        "cymoril"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-ship",
@@ -405,7 +560,19 @@
       "locator": "The Sailor on the Seas of Fate · The blind captain",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 38,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Ship in Mist",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric",
+        "champions"
+      ],
+      "loopGroups": [
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-four-who-are-one",
@@ -424,7 +591,19 @@
       "locator": "The Sailor on the Seas of Fate · Agak and Gagak",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 39,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Four in One",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric",
+        "champions"
+      ],
+      "loopGroups": [
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-smiorgan",
@@ -442,7 +621,15 @@
       "locator": "The Sailor on the Seas of Fate · Meeting Count Smiorgan",
       "refs": [
         2
-      ]
+      ],
+      "readingOrder": 40,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Smiorgan",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-saxif-gate",
@@ -461,7 +648,18 @@
       "refs": [
         2,
         12
-      ]
+      ],
+      "readingOrder": 41,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Crimson Gate",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric"
+      ],
+      "loopGroups": [
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-avan",
@@ -480,7 +678,15 @@
       "refs": [
         2,
         7
-      ]
+      ],
+      "readingOrder": 42,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Duke Avan",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-jade-mans-eyes",
@@ -500,7 +706,15 @@
         2,
         7,
         12
-      ]
+      ],
+      "readingOrder": 43,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "R'lin K'ren A'a",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-arioch",
@@ -519,7 +733,17 @@
       "refs": [
         2,
         12
-      ]
+      ],
+      "readingOrder": 45,
+      "readingSegment": "1976 · Sailor of Fate",
+      "axisLabel": "Jade Man Walks",
+      "altCalendarDate": "Pub. 1976",
+      "actors": [
+        "elric",
+        "stormbringer",
+        "arioch"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-yyrkoon-usurps",
@@ -538,7 +762,19 @@
       "refs": [
         9,
         13
-      ]
+      ],
+      "readingOrder": 1,
+      "readingSegment": "1961 · Dreaming City",
+      "axisLabel": "Dreaming City",
+      "altCalendarDate": "Pub. Jun 1961",
+      "actors": [
+        "elric",
+        "yyrkoon"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-sack-imrryr",
@@ -558,7 +794,21 @@
       "refs": [
         9,
         13
-      ]
+      ],
+      "readingOrder": 2,
+      "readingSegment": "1961 · Dreaming City",
+      "axisLabel": "Sack of Imrryr",
+      "altCalendarDate": "Pub. Jun 1961",
+      "actors": [
+        "elric",
+        "stormbringer",
+        "yyrkoon",
+        "cymoril"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-dragons",
@@ -576,7 +826,18 @@
       "locator": "The Weird of the White Wolf · The fleeing fleet",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 3,
+      "readingSegment": "1961 · Dreaming City",
+      "axisLabel": "Dragons Pursue",
+      "altCalendarDate": "Pub. Jun 1961",
+      "actors": [
+        "elric"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-shaarilla",
@@ -595,7 +856,15 @@
       "refs": [
         9,
         13
-      ]
+      ],
+      "readingOrder": 4,
+      "readingSegment": "1961 · Dreaming City",
+      "axisLabel": "+1 yr · Raschil",
+      "altCalendarDate": "Pub. Oct 1961",
+      "actors": [
+        "elric"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-gods-laugh",
@@ -615,7 +884,16 @@
       "refs": [
         13,
         9
-      ]
+      ],
+      "readingOrder": 5,
+      "readingSegment": "1961 · Dreaming City",
+      "axisLabel": "Dead Gods",
+      "altCalendarDate": "Pub. Oct 1961",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-singing-citadel",
@@ -634,7 +912,19 @@
       "refs": [
         13,
         9
-      ]
+      ],
+      "readingOrder": 25,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Jharkor Court",
+      "altCalendarDate": "Pub. May 1967",
+      "actors": [
+        "elric",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-balo",
@@ -652,7 +942,20 @@
       "locator": "The Weird of the White Wolf · The Singing Citadel, Dhakos",
       "refs": [
         13
-      ]
+      ],
+      "readingOrder": 26,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Dhakos · Arioch",
+      "altCalendarDate": "Pub. May 1967",
+      "actors": [
+        "elric",
+        "arioch",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-myshella-quest",
@@ -670,7 +973,20 @@
       "locator": "The Vanishing Tower · The Torment of the Last Lord",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 27,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Lormyr Castle",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "moonglum",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-umbda",
@@ -688,7 +1004,20 @@
       "locator": "The Vanishing Tower · Prince Umbda’s army",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 28,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Umbda Siege",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "moonglum",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-theft",
@@ -706,7 +1035,19 @@
       "locator": "The Vanishing Tower · The theft of the Ring of Kings",
       "refs": [
         14
-      ]
+      ],
+      "readingOrder": 29,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Ring Stolen",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-rackhir",
@@ -725,7 +1066,20 @@
       "refs": [
         14,
         15
-      ]
+      ],
+      "readingOrder": 30,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Nadsokor Trap",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "rackhir",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-tanelorn",
@@ -744,7 +1098,20 @@
       "refs": [
         15,
         14
-      ]
+      ],
+      "readingOrder": 31,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "At Tanelorn",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "moonglum",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-vanishing-tower",
@@ -764,7 +1131,19 @@
       "refs": [
         15,
         14
-      ]
+      ],
+      "readingOrder": 32,
+      "readingSegment": "1967–71 · Citadel & Tower",
+      "axisLabel": "Vanishing Tower",
+      "altCalendarDate": "Pub. 1971",
+      "actors": [
+        "elric",
+        "champions"
+      ],
+      "loopGroups": [
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-stealer-souls",
@@ -784,7 +1163,19 @@
       "refs": [
         10,
         11
-      ]
+      ],
+      "readingOrder": 6,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Bakshaan",
+      "altCalendarDate": "Pub. Feb 1962",
+      "actors": [
+        "elric",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-nikorn",
@@ -802,7 +1193,20 @@
       "locator": "The Bane of the Black Sword · The Stealer of Souls, the stairway",
       "refs": [
         11
-      ]
+      ],
+      "readingOrder": 7,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Nikorn's Siege",
+      "altCalendarDate": "Pub. Feb 1962",
+      "actors": [
+        "elric",
+        "stormbringer",
+        "theleb"
+      ],
+      "loopGroups": [
+        "theleb-kaarna-vendetta"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-kings-darkness",
@@ -821,7 +1225,17 @@
       "refs": [
         10,
         11
-      ]
+      ],
+      "readingOrder": 8,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Troos Forest",
+      "altCalendarDate": "Pub. Aug 1962",
+      "actors": [
+        "elric",
+        "moonglum",
+        "zarozinia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-org",
@@ -839,7 +1253,17 @@
       "locator": "The Bane of the Black Sword · Kings in Darkness, the tomb",
       "refs": [
         11
-      ]
+      ],
+      "readingOrder": 9,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Burial Mound",
+      "altCalendarDate": "Pub. Aug 1962",
+      "actors": [
+        "elric",
+        "zarozinia",
+        "stormbringer"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-karlaak",
@@ -858,7 +1282,17 @@
       "refs": [
         10,
         11
-      ]
+      ],
+      "readingOrder": 10,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Karlaak · 3 mos",
+      "altCalendarDate": "Pub. Oct 1962",
+      "actors": [
+        "elric",
+        "zarozinia",
+        "stormbringer"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-flame-bringers",
@@ -877,7 +1311,16 @@
       "refs": [
         11,
         10
-      ]
+      ],
+      "readingOrder": 11,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Flame Bringers",
+      "altCalendarDate": "Pub. Oct 1962",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-rescue-tanelorn",
@@ -898,7 +1341,15 @@
         10,
         0
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 12,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Rackhir Tale",
+      "altCalendarDate": "Pub. Dec 1962",
+      "actors": [
+        "rackhir"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-gray-lords",
@@ -917,7 +1368,18 @@
       "refs": [
         10
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 13,
+      "readingSegment": "1962 · Stealer & Bane",
+      "axisLabel": "Grey Lords",
+      "altCalendarDate": "Pub. Dec 1962",
+      "actors": [
+        "rackhir"
+      ],
+      "loopGroups": [
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-dead-god-home",
@@ -935,7 +1397,16 @@
       "locator": "Stormbringer · The first abduction",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 14,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "1st Abduction",
+      "altCalendarDate": "Pub. Apr 1963",
+      "actors": [
+        "elric",
+        "zarozinia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-rescue",
@@ -953,7 +1424,17 @@
       "locator": "Stormbringer · Dead God’s Homecoming, the rune",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 15,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Swords Traded",
+      "altCalendarDate": "Pub. Apr 1963",
+      "actors": [
+        "elric",
+        "stormbringer",
+        "zarozinia"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-chaos-armada",
@@ -972,7 +1453,16 @@
       "locator": "Stormbringer · Jagreen Lern’s prisoners",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 16,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Southern War",
+      "altCalendarDate": "Pub. Oct 1963",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-ships",
@@ -990,7 +1480,16 @@
       "locator": "Stormbringer · Isle of the Purple Towns",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 17,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Sea Battle",
+      "altCalendarDate": "Pub. Dec 1963",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-zarozinia-death",
@@ -1009,7 +1508,17 @@
       "locator": "Stormbringer · Sad Giant’s Shield, Camp of Chaos",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 18,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Camp of Chaos",
+      "altCalendarDate": "Pub. Dec 1963",
+      "actors": [
+        "elric",
+        "zarozinia",
+        "stormbringer"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-horn",
@@ -1027,7 +1536,19 @@
       "locator": "Stormbringer · Tower in Imrryr",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 19,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Olifant Claimed",
+      "altCalendarDate": "Pub. Feb 1964",
+      "actors": [
+        "elric"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle",
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-dragons-wake",
@@ -1045,7 +1566,19 @@
       "locator": "Stormbringer · Doomed Lord’s Passing, the dragons",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 20,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "First Blast",
+      "altCalendarDate": "Pub. Feb 1964",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-lords",
@@ -1063,7 +1596,16 @@
       "locator": "Stormbringer · Doomed Lord’s Passing, the White Lords",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 21,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Second Blast",
+      "altCalendarDate": "Pub. Feb 1964",
+      "actors": [
+        "elric",
+        "moonglum"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-horn-of-fate",
@@ -1082,7 +1624,17 @@
       "locator": "Stormbringer · Doomed Lord’s Passing, Moonglum’s sacrifice",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 22,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "Third Blast",
+      "altCalendarDate": "Pub. Feb 1964",
+      "actors": [
+        "elric",
+        "moonglum",
+        "stormbringer"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "el-end",
@@ -1100,7 +1652,20 @@
       "locator": "Stormbringer · Doomed Lord’s Passing, final scene",
       "refs": [
         6
-      ]
+      ],
+      "readingOrder": 23,
+      "readingSegment": "1963–64 · Stormbringer",
+      "axisLabel": "World's End",
+      "altCalendarDate": "Pub. Feb 1964",
+      "actors": [
+        "elric",
+        "stormbringer"
+      ],
+      "loopGroups": [
+        "imrryr-runeblade-cycle",
+        "eternal-champion-conjunction"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -1255,5 +1820,131 @@
       6
     ],
     "travel": "The Champions meet across planes. The return to the ruins of Imrryr closes Elric’s journey through the Young Kingdoms. It does not send him back to his youth."
+  },
+  "dynamic": {
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "causal-loop",
+      "reading"
+    ],
+    "timeUnit": "DAW 1977 Story Order ↔ Pub. 1961–1976",
+    "playheadLabel": "Cycle",
+    "bookOrder": [
+      "Elric of Melniboné",
+      "The Sailor on the Seas of Fate",
+      "The Weird of the White Wolf",
+      "The Vanishing Tower",
+      "The Bane of the Black Sword",
+      "Stormbringer"
+    ],
+    "actors": [
+      {
+        "id": "elric",
+        "label": "Elric of Melniboné",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "stormbringer",
+        "label": "Stormbringer",
+        "color": "#4a2433",
+        "kind": "character"
+      },
+      {
+        "id": "moonglum",
+        "label": "Moonglum",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "yyrkoon",
+        "label": "Yyrkoon",
+        "color": "#7a3f28",
+        "kind": "character"
+      },
+      {
+        "id": "cymoril",
+        "label": "Cymoril",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "zarozinia",
+        "label": "Zarozinia",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "arioch",
+        "label": "Arioch",
+        "color": "#6b242c",
+        "kind": "character"
+      },
+      {
+        "id": "rackhir",
+        "label": "Rackhir the Red Archer",
+        "color": "#8a5a2b",
+        "kind": "character"
+      },
+      {
+        "id": "theleb",
+        "label": "Theleb K'aarna",
+        "color": "#5f4b8b",
+        "kind": "character"
+      },
+      {
+        "id": "champions",
+        "label": "Corum & Eternal Champions",
+        "color": "#3a7a6d",
+        "kind": "group"
+      }
+    ],
+    "presets": [
+      {
+        "id": "publication-order",
+        "label": "Publication Order (1961 → 1976)",
+        "note": "Re-projects the cycle in Moorcock's writing sequence: The Dreaming City (1961) through Stormbringer (1964) before the 1972 and 1976 prequels.",
+        "projection": "reading"
+      },
+      {
+        "id": "imrryr-cycle",
+        "label": "Imrryr to Imrryr: Ruby Throne & Horn",
+        "note": "Isolates the Melnibonéan arc from Yyrkoon's betrayal and the sack of Imrryr to the dragon awakening.",
+        "projection": "calendar-worlds",
+        "loopId": "imrryr-runeblade-cycle",
+        "fitAxes": true
+      },
+      {
+        "id": "eternal-champion-spheres",
+        "label": "Million Spheres & Eternal Champion",
+        "note": "Traces planar crossings and causal links across the Million Spheres in the causal-loop projection.",
+        "projection": "causal-loop",
+        "loopId": "eternal-champion-conjunction",
+        "fitAxes": true
+      },
+      {
+        "id": "theleb-kaarna-arc",
+        "label": "Theleb K'aarna Vendetta (Weird → Bane)",
+        "note": "Follows the rivalry across The Singing Citadel, The Vanishing Tower, and The Stealer of Souls.",
+        "projection": "calendar-worlds",
+        "loopId": "theleb-kaarna-vendetta",
+        "fitAxes": true
+      },
+      {
+        "id": "stormbringer-end",
+        "label": "Stormbringer: Chaos War & Three Blasts",
+        "note": "Zooms onto the final DAW volume from Zarozinia's abduction through the three blasts of Olifant.",
+        "projection": "calendar-worlds",
+        "books": [
+          "Stormbringer"
+        ],
+        "domain": [
+          500,
+          600
+        ],
+        "fitAxes": true
+      }
+    ]
   }
 }

@@ -86,7 +86,13 @@
         "label": "Return · 2018",
         "major": true
       }
-    ]
+    ],
+    "dial": {
+      "startAngleDeg": -90,
+      "sweepDeg": 360,
+      "innerLabel": "House Named Years",
+      "secondaryCalendarLabel": "Gregorian 2011–2018"
+    }
   },
   "axis": {
     "ticks": [
@@ -146,7 +152,14 @@
       "books": [
         "Piranesi"
       ],
-      "note": "Numbers give way to names in the third notebook."
+      "note": "Numbers give way to names in the third notebook.",
+      "actors": [
+        "piranesi"
+      ],
+      "readingRange": [
+        3,
+        4
+      ]
     },
     {
       "id": "sp-2",
@@ -158,7 +171,15 @@
       "books": [
         "Piranesi"
       ],
-      "note": "From the November 2012 interview to the return with Raphael, about six years elapse."
+      "note": "From the November 2012 interview to the return with Raphael, about six years elapse.",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "readingRange": [
+        1,
+        26
+      ]
     },
     {
       "id": "sp-3",
@@ -170,7 +191,16 @@
       "books": [
         "Piranesi"
       ],
-      "note": "The stranger’s names, the index and the message in stones lead back to the interview."
+      "note": "The stranger’s names, the index and the message in stones lead back to the interview.",
+      "actors": [
+        "piranesi",
+        "raphael",
+        "prophet"
+      ],
+      "readingRange": [
+        12,
+        20
+      ]
     }
   ],
   "events": [
@@ -192,7 +222,17 @@
         12
       ],
       "prologue": true,
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 2,
+      "readingSegment": "Part One",
+      "clockValue": -92,
+      "axisLabel": "Before Census",
+      "altCalendarDate": "Undated remains",
+      "actors": [
+        "piranesi",
+        "ovenden"
+      ],
+      "narrativeRole": "prologue"
     },
     {
       "id": "pir-perugia",
@@ -211,7 +251,17 @@
         9,
         16
       ],
-      "prologue": true
+      "prologue": true,
+      "readingOrder": 13,
+      "readingSegment": "Part Three",
+      "clockValue": -74,
+      "axisLabel": "1987 · Perugia",
+      "altCalendarDate": "1987 (Gregorian)",
+      "actors": [
+        "prophet",
+        "ovenden"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-early-victims",
@@ -230,7 +280,17 @@
         9,
         16
       ],
-      "prologue": true
+      "prologue": true,
+      "readingOrder": 14,
+      "readingSegment": "Part Three",
+      "clockValue": -51,
+      "axisLabel": "1990 · Sylvia",
+      "altCalendarDate": "1990 (Gregorian)",
+      "actors": [
+        "prophet",
+        "ovenden"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-ritter",
@@ -250,7 +310,17 @@
         15
       ],
       "prologue": true,
-      "major": true
+      "major": true,
+      "readingOrder": 15,
+      "readingSegment": "Part Three",
+      "clockValue": -25,
+      "axisLabel": "1997 · Ritter",
+      "altCalendarDate": "1997 (Gregorian)",
+      "actors": [
+        "prophet",
+        "ritter"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-j1-start",
@@ -268,7 +338,16 @@
       "refs": [
         7,
         14
-      ]
+      ],
+      "readingOrder": 3,
+      "readingSegment": "Part One",
+      "clockValue": 14,
+      "axisLabel": "J.1 · Dec 2011",
+      "altCalendarDate": "Dec 2011–Jun 2012 (J.1)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-battersea-trap",
@@ -287,7 +366,17 @@
         11,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 21,
+      "readingSegment": "Part Five",
+      "clockValue": 49,
+      "axisLabel": "15 Nov 2012",
+      "altCalendarDate": "15 Nov 2012 (J.2–3 torn)",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-crossing",
@@ -305,7 +394,17 @@
       "refs": [
         11,
         15
-      ]
+      ],
+      "readingOrder": 22,
+      "readingSegment": "Part Five",
+      "clockValue": 64,
+      "axisLabel": "15 Nov · Entry",
+      "altCalendarDate": "15 Nov 2012 · Crossing",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-j3-weeping",
@@ -325,7 +424,16 @@
         14,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 4,
+      "readingSegment": "Part One",
+      "clockValue": 86,
+      "axisLabel": "Weeping · 12/30",
+      "altCalendarDate": "c. Dec 2012 (J.3 · Nov cancelled)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-2013-coral",
@@ -344,7 +452,16 @@
         7,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 5,
+      "readingSegment": "Part One",
+      "clockValue": 111,
+      "axisLabel": "Coral Halls",
+      "altCalendarDate": "c. 2013 (J.3–4)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-2014-stars",
@@ -363,7 +480,16 @@
         7,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 6,
+      "readingSegment": "Part One",
+      "clockValue": 127,
+      "axisLabel": "Constellations",
+      "altCalendarDate": "c. 2014 (J.4–5)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-2015-dead",
@@ -382,7 +508,16 @@
         7,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 7,
+      "readingSegment": "Part One",
+      "clockValue": 144,
+      "axisLabel": "Year of Dead",
+      "altCalendarDate": "c. 2015 (J.5–6)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-2016-ceilings",
@@ -401,7 +536,16 @@
         7,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 8,
+      "readingSegment": "Part One",
+      "clockValue": 162,
+      "axisLabel": "Two Ceilings",
+      "altCalendarDate": "c. 2016 (J.6–7)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-2017-western",
@@ -420,7 +564,16 @@
         7,
         14
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 9,
+      "readingSegment": "Part One",
+      "clockValue": 179,
+      "axisLabel": "960th Western",
+      "altCalendarDate": "c. 2017 (J.8–9)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-albatross",
@@ -439,7 +592,16 @@
         8,
         15
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 10,
+      "readingSegment": "Part Two",
+      "clockValue": 194,
+      "axisLabel": "Winter Cross",
+      "altCalendarDate": "c. Winter 2017–18 (J.9)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "flashback"
     },
     {
       "id": "pir-three-tides",
@@ -460,7 +622,16 @@
         7
       ],
       "major": true,
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 1,
+      "readingSegment": "Part One",
+      "clockValue": 206,
+      "axisLabel": "Albatross · 5/1",
+      "altCalendarDate": "c. 1 May 2018 (J.9)",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-part2-sixteen",
@@ -478,7 +649,17 @@
       "refs": [
         8,
         15
-      ]
+      ],
+      "readingOrder": 11,
+      "readingSegment": "Part Two",
+      "clockValue": 218,
+      "axisLabel": "Albatross · Pt 2",
+      "altCalendarDate": "c. May 2018 (J.10)",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-part3-prophet",
@@ -497,7 +678,18 @@
         9,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 12,
+      "readingSegment": "Part Three",
+      "clockValue": 229,
+      "axisLabel": "Albatross · Pt 3",
+      "altCalendarDate": "c. Summer 2018",
+      "actors": [
+        "piranesi",
+        "prophet",
+        "ketterley"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-index",
@@ -515,7 +707,17 @@
       "refs": [
         9,
         14
-      ]
+      ],
+      "readingOrder": 16,
+      "readingSegment": "Part Three",
+      "clockValue": 239,
+      "axisLabel": "Journal 21",
+      "altCalendarDate": "c. Summer 2018 (Index)",
+      "actors": [
+        "piranesi",
+        "ovenden"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-part4-fragments",
@@ -533,7 +735,16 @@
       "refs": [
         10,
         15
-      ]
+      ],
+      "readingOrder": 17,
+      "readingSegment": "Part Four",
+      "clockValue": 249,
+      "axisLabel": "Gull's Nest",
+      "altCalendarDate": "c. Late Summer 2018",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-chalk",
@@ -551,7 +762,17 @@
       "refs": [
         10,
         15
-      ]
+      ],
+      "readingOrder": 18,
+      "readingSegment": "Part Four",
+      "clockValue": 258,
+      "axisLabel": "Yellow Chalk",
+      "altCalendarDate": "c. Sep 2018",
+      "actors": [
+        "piranesi",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-pebbles",
@@ -570,7 +791,17 @@
         10,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 19,
+      "readingSegment": "Part Four",
+      "clockValue": 266,
+      "axisLabel": "Stone Name",
+      "altCalendarDate": "c. Sep 2018 (Matthew)",
+      "actors": [
+        "piranesi",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-part5-truth",
@@ -589,7 +820,17 @@
         11,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 20,
+      "readingSegment": "Part Five",
+      "clockValue": 275,
+      "axisLabel": "Albatross · Pt 5",
+      "altCalendarDate": "c. Sep 2018 (2012 text read)",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-warning",
@@ -607,7 +848,18 @@
       "refs": [
         12,
         15
-      ]
+      ],
+      "readingOrder": 23,
+      "readingSegment": "Part Six",
+      "clockValue": 282,
+      "axisLabel": "Before 9/27",
+      "altCalendarDate": "c. Late Sep 2018",
+      "actors": [
+        "piranesi",
+        "ketterley",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-part6-wave",
@@ -626,7 +878,18 @@
         12,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 24,
+      "readingSegment": "Part Six",
+      "clockValue": 291,
+      "axisLabel": "Albatross · 9/27",
+      "altCalendarDate": "c. 27 Sep 2018 (Flood)",
+      "actors": [
+        "piranesi",
+        "ketterley",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-raphael",
@@ -644,7 +907,17 @@
       "refs": [
         12,
         14
-      ]
+      ],
+      "readingOrder": 25,
+      "readingSegment": "Part Six",
+      "clockValue": 298,
+      "axisLabel": "After Flood",
+      "altCalendarDate": "c. Oct 2018",
+      "actors": [
+        "piranesi",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-london",
@@ -663,7 +936,17 @@
         12,
         15
       ],
-      "major": true
+      "major": true,
+      "readingOrder": 26,
+      "readingSegment": "Part Six",
+      "clockValue": 317,
+      "axisLabel": "Exit to London",
+      "altCalendarDate": "Before 26 Nov 2018",
+      "actors": [
+        "piranesi",
+        "raphael"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-nov26-return",
@@ -681,7 +964,17 @@
       "refs": [
         13,
         14
-      ]
+      ],
+      "readingOrder": 27,
+      "readingSegment": "Part Seven",
+      "clockValue": 339,
+      "axisLabel": "26 Nov 2018",
+      "altCalendarDate": "26 Nov 2018 (Gregorian)",
+      "actors": [
+        "piranesi",
+        "ketterley"
+      ],
+      "narrativeRole": "main"
     },
     {
       "id": "pir-epilogue-ritter",
@@ -699,7 +992,17 @@
       "refs": [
         13
       ],
-      "certainty": "inferred"
+      "certainty": "inferred",
+      "readingOrder": 28,
+      "readingSegment": "Part Seven",
+      "clockValue": 364,
+      "axisLabel": "Ritter's Visit",
+      "altCalendarDate": "Late 2018–19",
+      "actors": [
+        "piranesi",
+        "ritter"
+      ],
+      "narrativeRole": "epilogue"
     },
     {
       "id": "pir-city",
@@ -717,7 +1020,16 @@
       "refs": [
         13,
         14
-      ]
+      ],
+      "readingOrder": 29,
+      "readingSegment": "Part Seven",
+      "clockValue": 387,
+      "axisLabel": "London Statues",
+      "altCalendarDate": "Closing entry",
+      "actors": [
+        "piranesi"
+      ],
+      "narrativeRole": "epilogue"
     }
   ],
   "links": [
@@ -816,5 +1128,98 @@
       15
     ],
     "travel": "Follow the torn page from the 2012 interview to Part Five. The crossing back to London precedes the dated police account. Later visits are deliberate returns."
+  },
+  "dynamic": {
+    "defaultProjection": "clock-strip",
+    "projections": [
+      "clock-strip",
+      "clock-dial",
+      "unrolled",
+      "reading"
+    ],
+    "timeUnit": "House Named Years ↔ Gregorian 1987–2018",
+    "playheadLabel": "Calendar",
+    "bookOrder": [
+      "Piranesi"
+    ],
+    "actors": [
+      {
+        "id": "piranesi",
+        "label": "Piranesi / Matthew Rose Sorensen",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "ketterley",
+        "label": "The Other / Valentine Ketterley",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "raphael",
+        "label": "Sarah Raphael / #16",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "prophet",
+        "label": "The Prophet / Laurence Arne-Sayles",
+        "color": "#6b3a5c",
+        "kind": "character"
+      },
+      {
+        "id": "ritter",
+        "label": "James Ritter",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "ovenden",
+        "label": "Stanley Ovenden & Victims",
+        "color": "#5f6a73",
+        "kind": "group"
+      }
+    ],
+    "presets": [
+      {
+        "id": "house-calendar-dial",
+        "label": "House Calendar Dial (2011–2018)",
+        "note": "Wraps the four journal phases onto a 360-degree calendar dial with pre-journal 1987–1997 history beside it.",
+        "projection": "clock-dial"
+      },
+      {
+        "id": "albatross-year",
+        "label": "Year of the Albatross (Parts I–VI)",
+        "note": "Zooms onto the investigation from Day 1, Month 5 (three tides) to Day 27, Month 9 (the Flood).",
+        "projection": "clock-strip",
+        "phaseId": "year-of-the-albatross",
+        "fitAxes": true
+      },
+      {
+        "id": "london-notebooks",
+        "label": "London 2012–2018 Notebooks & Calendar Break",
+        "note": "Unrolls Gregorian notebook equivalents alongside Piranesi's Named Years across Journals 1–10 and the 26 Nov 2018 restoration.",
+        "projection": "unrolled",
+        "trackIds": [
+          "real-world",
+          "memory-epistemic"
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "detective-reading",
+        "label": "Reading-Order Detective Reveal (Parts I–VII)",
+        "note": "Re-orders the 29 events into Susanna Clarke's Part One–Seven reveal, opening on the three tides and recovering 15 Nov 2012 only in Part Five.",
+        "projection": "reading"
+      },
+      {
+        "id": "arne-sayles-prologue",
+        "label": "Arne-Sayles Circle & Pre-Journal History",
+        "note": "Isolates the 1987 Perugia circle, Sylvia D'Agostino, James Ritter, and the unidentified remains before Matthew's journals.",
+        "projection": "clock-strip",
+        "phaseId": "prologue",
+        "fitAxes": true
+      }
+    ]
   }
 }
