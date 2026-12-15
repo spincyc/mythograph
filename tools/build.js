@@ -66,6 +66,7 @@ const READER_MODULES = [
   "dynamic-ui.js",
   "compare.js",
   "search.js",
+  "cite.js",
   "export.js",
   "main.js",
 ];
