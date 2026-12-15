@@ -427,8 +427,11 @@ const AtlasTerrain = ((base) => {
 
     const blockGeoms = (land.blocks || []).map((b) => {
       const insetPts = computeInsetQuad(b.points, b.kind === "civic" ? 2.2 : 3.2);
+      // Only omitted hatches use the survey defaults. Both painters consume this geometry.
+      const automatic = !survey ? "none" : b.kind === "civic" || b.kind === "cemetery" ? "cross" : "diagonal";
       return {
         ...b,
+        hatch: b.hatch === false ? "none" : b.hatch ?? automatic,
         d: pointsToPath(b.points, true),
         box: polyBox(b.points),
         insetPts,
@@ -911,19 +914,8 @@ const AtlasTerrain = ((base) => {
       const stroke = isCivic ? c.pen : c.trim;
       const sw = isCivic ? 0.92 : 0.54;
       out += path(b.d, `fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${isCivic ? 0.82 : 0.44}"`);
-      // Architectural engraving hatch (civic landmarks get cross-hatch automatically on surveys!)
-      const effHatch =
-        b.hatch && b.hatch !== "none"
-          ? b.hatch
-          : geom.survey
-            ? isCivic
-              ? "cross"
-              : isCem
-                ? "cross"
-                : "diagonal"
-            : "none";
-      if (effHatch !== "none") {
-        const pat = effHatch === "cross" ? "blkCross" : effHatch === "horizontal" ? "blkHoriz" : "blkDiag";
+      if (b.hatch !== "none") {
+        const pat = b.hatch === "cross" ? "blkCross" : b.hatch === "horizontal" ? "blkHoriz" : "blkDiag";
         out += path(b.d, `fill="url(#${pat})" stroke="none"`);
       }
       // Ordnance Survey / Baedeker block-inset architectural courtyard or plinth framing

@@ -2278,20 +2278,14 @@ function geometry(spec, file, origin = file, options = {}) {
           record(v, loc, ["points", "kind", "hatch", "minZoom"]);
           const kind = v.kind === undefined ? "district" : string(v.kind, loc + ".kind");
           expect(blockKinds.includes(kind), loc + ".kind", "invalid block kind " + kind);
-          const hatch =
-            v.hatch === undefined
-              ? kind === "civic"
-                ? "none"
-                : kind === "cemetery"
-                  ? "cross"
-                  : "diagonal"
-              : string(v.hatch, loc + ".hatch");
+          const defaultHatch = kind === "civic" ? "none" : kind === "cemetery" ? "cross" : "diagonal";
+          const hatch = v.hatch === undefined ? defaultHatch : v.hatch === false ? "none" : string(v.hatch, loc + ".hatch");
           expect(blockHatches.includes(hatch), loc + ".hatch", "invalid block hatch " + hatch);
           const minZoom = v.minZoom === undefined ? 1 : number(v.minZoom, loc + ".minZoom", 1, 16);
           land.blocks.push({
             points: line(v.points, loc + ".points", 3, true),
             kind,
-            ...(hatch !== "none" ? { hatch } : {}),
+            ...(v.hatch !== undefined || hatch !== "none" ? { hatch } : {}),
             ...(minZoom !== 1 ? { minZoom } : {}),
           });
         }

@@ -411,16 +411,8 @@
             tracePoly(ctx, b.points, true);
             ctx.fill();
           }
-          const effHatch =
-            b.hatch && b.hatch !== "none"
-              ? b.hatch
-              : geom.survey
-                ? isCivic || isCem
-                  ? "cross"
-                  : "diagonal"
-                : "none";
-          if (effHatch !== "none" && opts.showHatch !== false) {
-            const pat = getHatchPattern(ctx, c, effHatch, pxPerWorld, true);
+          if (b.hatch !== "none" && opts.showHatch !== false) {
+            const pat = getHatchPattern(ctx, c, b.hatch, pxPerWorld, true);
             if (pat) {
               ctx.fillStyle = pat;
               ctx.globalAlpha = blockHatchAlpha;

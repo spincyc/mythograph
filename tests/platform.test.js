@@ -650,6 +650,28 @@ test("elevation cross-section charts compile, render across all three styles, an
   assert.equal(manifest.styles.elevation.relief.label, "Blueprint");
 });
 
+test("survey blocks with explicit none or false emit no SVG hatch fills", (t) => {
+  const { read } = fixture(t);
+  function render(hatch) {
+    const blocks = ["civic", "cemetery", "district"].map((kind, i) => {
+      const x = 200 + 100 * i;
+      return { kind, hatch, points: [[x, 200], [x + 80, 200], [x + 80, 260], [x, 260]] };
+    });
+    const city = read({ layout: "urban", geography: { survey: true }, land: { blocks } });
+    const { ground } = map.plate({ ...city, assets: { font: "", grain: "" } }, Object.keys(city.styles)[0]);
+    return { ground, hatches: map.prepareWorld(city).blockGeoms.map((b) => b.hatch) };
+  }
+  for (const hatch of ["none", false]) {
+    const { ground, hatches } = render(hatch);
+    assert.deepEqual(hatches, ["none", "none", "none"]);
+    assert.doesNotMatch(ground, /url\(#blk/);
+  }
+  const automatic = render();
+  assert.deepEqual(automatic.hatches, ["cross", "cross", "diagonal"]);
+  assert.equal(automatic.ground.match(/url\(#blkCross\)/g).length, 2);
+  assert.match(automatic.ground, /url\(#blkDiag\)/);
+});
+
 test("survey urban mode preserves crisp geometry, renders blocks/streets/rails/canals, and filters tiered settlements", (t) => {
   const { read } = fixture(t);
   const labelsMod = require("../atlas/render/labels");
