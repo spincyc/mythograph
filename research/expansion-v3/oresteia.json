@@ -1,0 +1,1584 @@
+{
+  "id": "oresteia",
+  "title": "Aeschylus · The Oresteia",
+  "summary": "Follow a signal, two homecomings and a verdict. At Argos the absent heir delivers news of his own death. At Athens he admits the deed for which he walks free.",
+  "confidence": "Direct readings of all three public-domain Smyth translations in Theoi’s online transcription. References use printed verse markers, including the speech that starts at each marker. Bracketed scene directions belong to this edition. No Greek collation or archaeological reconstruction. Opposed arguments at trial remain attributed claims. No numeric jury size, absolute dates or travel speeds supplied.",
+  "targets": [
+    "oresteia",
+    "oresteia-timeline",
+    "oresteia-genealogy",
+    "oresteia-relay",
+    "oresteia-returns",
+    "oresteia-hearing"
+  ],
+  "bounds": [
+    0,
+    0,
+    1200,
+    720
+  ],
+  "geometry": {
+    "evidence": "inferred",
+    "units": "diagram units",
+    "orientation": "Right to left relay above separate scene clusters. The gap between clusters has no distance value.",
+    "scale": null
+  },
+  "calendar": "Performance order in three plays. Scene ordinal resets with each play. The first watch spans a year and the chorus counts the tenth year at Ag. 1–40. No conversion to dates. Past and future references stay attached to their disclosure.",
+  "citations": [
+    {
+      "id": "A",
+      "type": "primary",
+      "label": "Aeschylus, Agamemnon, trans. Herbert Weir Smyth, Loeb Classical Library, 1926, Theoi Classical Texts Library",
+      "url": "https://www.theoi.com/Text/AeschylusAgamemnon.html"
+    },
+    {
+      "id": "L",
+      "type": "primary",
+      "label": "Aeschylus, The Libation Bearers, trans. Herbert Weir Smyth, Loeb Classical Library, 1926, Theoi Classical Texts Library",
+      "url": "https://www.theoi.com/Text/AeschylusLibation.html"
+    },
+    {
+      "id": "E",
+      "type": "primary",
+      "label": "Aeschylus, The Eumenides, trans. Herbert Weir Smyth, Loeb Classical Library, 1926, Theoi Classical Texts Library",
+      "url": "https://www.theoi.com/Text/AeschylusEumenides.html"
+    }
+  ],
+  "reading": [
+    {
+      "id": "A1",
+      "label": "Watch and the fleet at Aulis",
+      "order": 1,
+      "locator": "A 1–280",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "A2",
+      "label": "Fire route, doubts and herald",
+      "order": 2,
+      "locator": "A 281–781",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "A3",
+      "label": "The king received",
+      "order": 3,
+      "locator": "A 782–1034",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "A4",
+      "label": "Cassandra and the palace threshold",
+      "order": 4,
+      "locator": "A 1035–1371",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "A5",
+      "label": "Two justifications for the murders",
+      "order": 5,
+      "locator": "A 1372–end",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "L1",
+      "label": "Mourning and recognition",
+      "order": 6,
+      "locator": "L 1–268",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "L2",
+      "label": "Oracle recalled, lament, dream and plan",
+      "order": 7,
+      "locator": "L 269–652",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "L3",
+      "label": "The false messenger and the nurse",
+      "order": 8,
+      "locator": "L 653–868",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "L4",
+      "label": "Reversal, confession and pursuit",
+      "order": 9,
+      "locator": "L 869–end",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "E1",
+      "label": "Delphi and the waking of the Erinyes",
+      "order": 10,
+      "locator": "E 1–234",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "E2",
+      "label": "Supplication and decision to convene",
+      "order": 11,
+      "locator": "E 235–565",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "E3",
+      "label": "Examination and competing accounts of kinship",
+      "order": 12,
+      "locator": "E 566–680",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "E4",
+      "label": "Charter, ballots and oath",
+      "order": 13,
+      "locator": "E 681–776",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "E5",
+      "label": "Negotiation and procession",
+      "order": 14,
+      "locator": "E 777–end",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "events": [
+    {
+      "id": "seen",
+      "reading": "A1",
+      "order": 1,
+      "localOrder": 1,
+      "calendar": "A",
+      "place": "roof",
+      "voice": "watch",
+      "mode": "perception",
+      "label": "A fire interrupts the watch",
+      "uncertainty": "Night after a year of watching. Troy’s fate is inferred from a signal.",
+      "locator": "A 1–39",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "fleet",
+      "reading": "A1",
+      "order": 2,
+      "localOrder": 2,
+      "calendar": "A",
+      "place": "aulis",
+      "voice": "elders",
+      "mode": "memory",
+      "label": "Winds detain the fleet. The father consents to sacrifice his daughter.",
+      "uncertainty": "The chorus breaks off at the limit of its account. Compare the mother’s later assertion.",
+      "locator": "A 183–248",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary",
+      "via": "house"
+    },
+    {
+      "id": "chain",
+      "reading": "A2",
+      "order": 3,
+      "localOrder": 3,
+      "calendar": "A",
+      "place": "roof",
+      "voice": "queen",
+      "mode": "report",
+      "label": "Clytaemestra traces the message back to Ida",
+      "uncertainty": "The speech supplies sequence alone.",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary",
+      "stations": [
+        "ida",
+        "lemnos",
+        "athos",
+        "macistus",
+        "messapion",
+        "cithaeron",
+        "aegiplanctus",
+        "arachnaeus",
+        "roof"
+      ]
+    },
+    {
+      "id": "doubt",
+      "reading": "A2",
+      "order": 4,
+      "localOrder": 4,
+      "calendar": "A",
+      "place": "house",
+      "voice": "elders",
+      "mode": "challenge",
+      "label": "The elders question the reliability of the beacon",
+      "uncertainty": "No duration assigned",
+      "locator": "A 475–500",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "herald",
+      "reading": "A2",
+      "order": 5,
+      "localOrder": 5,
+      "calendar": "A",
+      "place": "house",
+      "voice": "messenger",
+      "mode": "arrival",
+      "label": "A herald greets Argos and confirms Troy’s fall",
+      "uncertainty": "Tenth year. No measured interval from the fire.",
+      "locator": "A 503–537",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary",
+      "about": "troy"
+    },
+    {
+      "id": "king",
+      "reading": "A3",
+      "order": 6,
+      "localOrder": 6,
+      "calendar": "A",
+      "place": "house",
+      "voice": "agamemnon",
+      "mode": "arrival",
+      "label": "Agamemnon greets the city",
+      "uncertainty": "Smyth places Cassandra with him in the entrance direction immediately before 782.",
+      "locator": "A 782–828",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "ward",
+      "reading": "A3",
+      "order": 7,
+      "localOrder": 7,
+      "calendar": "A",
+      "place": "phocis",
+      "voice": "queen",
+      "mode": "report",
+      "label": "The queen accounts for Orestes’ absence by placing him with Strophius",
+      "uncertainty": "Her explanation of motives stays attributed.",
+      "locator": "A 858–886",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary",
+      "via": "house"
+    },
+    {
+      "id": "forecast",
+      "reading": "A4",
+      "order": 8,
+      "localOrder": 8,
+      "calendar": "A",
+      "place": "house",
+      "voice": "cassandra",
+      "mode": "forecast",
+      "label": "Cassandra predicts Agamemnon’s death",
+      "uncertainty": "No duration assigned",
+      "locator": "A 1242–1250",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "exposed",
+      "reading": "A4",
+      "order": 9,
+      "localOrder": 9,
+      "calendar": "A",
+      "place": "house",
+      "voice": "elders",
+      "mode": "disclosure",
+      "label": "A cry comes from within. The edition discloses the bodies of Agamemnon and Cassandra.",
+      "uncertainty": "The exact staging is editorial.",
+      "locator": "A 1343–1371",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "claim",
+      "reading": "A5",
+      "order": 10,
+      "localOrder": 10,
+      "calendar": "A",
+      "place": "house",
+      "voice": "queen",
+      "mode": "admission",
+      "label": "Clytaemestra claims responsibility",
+      "uncertainty": "No duration assigned",
+      "locator": "A 1372–1392",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "daughter",
+      "reading": "A5",
+      "order": 11,
+      "localOrder": 11,
+      "calendar": "A",
+      "place": "house",
+      "voice": "queen",
+      "mode": "memory",
+      "label": "The queen names Iphigenia and invokes the sacrifice as cause",
+      "uncertainty": "Earlier sacrifice recalled after the killing.",
+      "locator": "A 1412–1425, 1521–1529",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary",
+      "about": "aulis"
+    },
+    {
+      "id": "banquet",
+      "reading": "A5",
+      "order": 12,
+      "localOrder": 12,
+      "calendar": "A",
+      "place": "house",
+      "voice": "aegisthus",
+      "mode": "memory",
+      "label": "Aegisthus recalls his father’s banquet, his own exile and his role in planning the death",
+      "uncertainty": "The banquet belongs to the earlier generation. No age or year calculated.",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "heir",
+      "reading": "L1",
+      "order": 13,
+      "localOrder": 1,
+      "calendar": "L",
+      "place": "grave",
+      "voice": "orestes",
+      "mode": "arrival",
+      "label": "Orestes returns from exile with Pylades",
+      "uncertainty": "Interplay interval unknown.",
+      "locator": "L 1–19",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "recognition",
+      "reading": "L1",
+      "order": 14,
+      "localOrder": 2,
+      "calendar": "L",
+      "place": "grave",
+      "voice": "electra",
+      "mode": "recognition",
+      "label": "Hair, footprints and weaving figure in the siblings’ recognition",
+      "uncertainty": "No duration assigned",
+      "locator": "L 169–245",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "oracle",
+      "reading": "L2",
+      "order": 15,
+      "localOrder": 3,
+      "calendar": "L",
+      "place": "grave",
+      "voice": "orestes",
+      "mode": "memory",
+      "label": "Orestes recounts Apollo’s command",
+      "uncertainty": "No duration assigned",
+      "locator": "L 269–296",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "guise",
+      "reading": "L2",
+      "order": 16,
+      "localOrder": 4,
+      "calendar": "L",
+      "place": "grave",
+      "voice": "orestes",
+      "mode": "plan",
+      "label": "The siblings agree on concealment and the visitor’s assumed identity",
+      "uncertainty": "No duration assigned",
+      "locator": "L 554–584",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "lie",
+      "reading": "L3",
+      "order": 17,
+      "localOrder": 5,
+      "calendar": "L",
+      "place": "house",
+      "voice": "orestes",
+      "mode": "deception",
+      "label": "The supposed Phocian reports Orestes dead on Strophius’ authority",
+      "uncertainty": "This is the living subject’s own fiction.",
+      "locator": "L 674–690",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary",
+      "about": "phocis",
+      "deathRecorded": false
+    },
+    {
+      "id": "summons",
+      "reading": "L3",
+      "order": 18,
+      "localOrder": 6,
+      "calendar": "L",
+      "place": "house",
+      "voice": "nurse",
+      "mode": "message",
+      "label": "The nurse receives instructions and Aegisthus answers the summons",
+      "uncertainty": "No duration assigned",
+      "locator": "L 734–782, 838–847",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pause",
+      "reading": "L4",
+      "order": 19,
+      "localOrder": 7,
+      "calendar": "L",
+      "place": "house",
+      "voice": "pylades",
+      "mode": "reminder",
+      "label": "Aegisthus is dead. At the moment of hesitation Pylades recalls the oracle.",
+      "uncertainty": "No duration assigned",
+      "locator": "L 893–903",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mother",
+      "reading": "L4",
+      "order": 20,
+      "localOrder": 8,
+      "calendar": "L",
+      "place": "house",
+      "voice": "orestes",
+      "mode": "admission",
+      "label": "Orestes displays the pair and avows killing his mother",
+      "uncertainty": "No duration assigned",
+      "locator": "L 973–979, 1021–1033",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pursuit",
+      "reading": "L4",
+      "order": 21,
+      "localOrder": 9,
+      "calendar": "L",
+      "place": "house",
+      "voice": "orestes",
+      "mode": "perception",
+      "label": "Orestes sees pursuers unseen by the women",
+      "uncertainty": "Access to the vision differs by observer.",
+      "locator": "L 1048–1062",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary",
+      "observers": [
+        "orestes"
+      ],
+      "excluded": [
+        "bearers"
+      ]
+    },
+    {
+      "id": "sanctuary",
+      "reading": "E1",
+      "order": 22,
+      "localOrder": 1,
+      "calendar": "E",
+      "place": "delphi",
+      "voice": "priestess",
+      "mode": "perception",
+      "label": "The Pythia describes the suppliant and strange sleepers. Apollo urges escape.",
+      "uncertainty": "No duration assigned",
+      "locator": "E 34–84",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "ghost",
+      "reading": "E1",
+      "order": 23,
+      "localOrder": 2,
+      "calendar": "E",
+      "place": "delphi",
+      "voice": "queen",
+      "mode": "apparition",
+      "label": "The dead Clytaemestra calls the pursuers to wake",
+      "uncertainty": "Ghost in Smyth’s direction. Preserve one identity.",
+      "locator": "E 88–139",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "image",
+      "reading": "E2",
+      "order": 24,
+      "localOrder": 3,
+      "calendar": "E",
+      "place": "image",
+      "voice": "orestes",
+      "mode": "arrival",
+      "label": "The suppliant reaches Athena’s image",
+      "uncertainty": "He refers to travel over land and sea without a route or elapsed time.",
+      "locator": "E 235–244",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "panel",
+      "reading": "E2",
+      "order": 25,
+      "localOrder": 4,
+      "calendar": "E",
+      "place": "image",
+      "voice": "athena",
+      "mode": "institution",
+      "label": "Athena resolves to select sworn judges",
+      "uncertainty": "No duration assigned",
+      "locator": "E 470–489",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "advocate",
+      "reading": "E3",
+      "order": 26,
+      "localOrder": 5,
+      "calendar": "E",
+      "place": "court",
+      "voice": "apollo",
+      "mode": "testimony",
+      "label": "Apollo claims the roles of witness, purifier and advocate",
+      "uncertainty": "No duration assigned",
+      "locator": "E 566–581",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "confession",
+      "reading": "E3",
+      "order": 27,
+      "localOrder": 6,
+      "calendar": "E",
+      "place": "court",
+      "voice": "orestes",
+      "mode": "admission",
+      "label": "Questioned by the Erinyes, Orestes acknowledges the act",
+      "uncertainty": "No duration assigned",
+      "locator": "E 582–596",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "maternal",
+      "reading": "E3",
+      "order": 28,
+      "localOrder": 7,
+      "calendar": "E",
+      "place": "court",
+      "voice": "erinyes",
+      "mode": "argument",
+      "label": "The prosecution distinguishes spouse from blood kin and insists on maternal kinship",
+      "uncertainty": "Legal argument attributed to the Erinyes.",
+      "locator": "E 599–608",
+      "sources": [
+        "E"
+      ],
+      "evidence": "disputed",
+      "opposed": "paternal"
+    },
+    {
+      "id": "paternal",
+      "reading": "E3",
+      "order": 29,
+      "localOrder": 8,
+      "calendar": "E",
+      "place": "court",
+      "voice": "apollo",
+      "mode": "argument",
+      "label": "Apollo denies maternal parenthood to support the defence",
+      "uncertainty": "Partisan argument about generation. Never rewrite the family tree.",
+      "locator": "E 657–666",
+      "sources": [
+        "E"
+      ],
+      "evidence": "disputed",
+      "opposed": "maternal"
+    },
+    {
+      "id": "vote",
+      "reading": "E4",
+      "order": 30,
+      "localOrder": 9,
+      "calendar": "E",
+      "place": "court",
+      "voice": "athena",
+      "mode": "ordinance",
+      "label": "Athena identifies the Hill of Ares and directs the judges to vote",
+      "uncertainty": "No duration assigned",
+      "locator": "E 681–710",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "rule",
+      "reading": "E4",
+      "order": 31,
+      "localOrder": 10,
+      "calendar": "E",
+      "place": "court",
+      "voice": "athena",
+      "mode": "declaration",
+      "label": "Athena declares for Orestes and states that equality favors him",
+      "uncertainty": "No inferred pre-Athena count.",
+      "locator": "E 734–743",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary",
+      "ballot": "for-orestes"
+    },
+    {
+      "id": "verdict",
+      "reading": "E4",
+      "order": 32,
+      "localOrder": 11,
+      "calendar": "E",
+      "place": "court",
+      "voice": "athena",
+      "mode": "verdict",
+      "label": "Equal casts bring acquittal",
+      "uncertainty": "No jury size or numerical split.",
+      "locator": "E 752",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary",
+      "tally": "equal",
+      "count": null,
+      "outcome": "acquitted"
+    },
+    {
+      "id": "pledge",
+      "reading": "E4",
+      "order": 33,
+      "localOrder": 12,
+      "calendar": "E",
+      "place": "court",
+      "voice": "orestes",
+      "mode": "promise",
+      "label": "Orestes promises a return and swears future goodwill to Athens",
+      "uncertainty": "No staged arrival in Argos.",
+      "locator": "E 753–776",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary",
+      "destination": "house"
+    },
+    {
+      "id": "accept",
+      "reading": "E5",
+      "order": 34,
+      "localOrder": 13,
+      "calendar": "E",
+      "place": "court",
+      "voice": "erinyes",
+      "mode": "settlement",
+      "label": "The Erinyes accept a home with Pallas",
+      "uncertainty": "No duration assigned",
+      "locator": "E 892–926",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "escort",
+      "reading": "E5",
+      "order": 35,
+      "localOrder": 14,
+      "calendar": "E",
+      "place": "court",
+      "voice": "athena",
+      "mode": "procession",
+      "label": "The escort sets out by torchlight for an underground home",
+      "uncertainty": "Processional destination only.",
+      "locator": "E 1021–end",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary",
+      "destination": "caverns"
+    }
+  ],
+  "cast": [
+    {
+      "id": "watch",
+      "label": "Watchman",
+      "role": "Reports the light",
+      "locator": "A 1–39",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "elders",
+      "label": "Argive elders",
+      "role": "First chorus, doubts the beacon",
+      "locator": "A 475–500",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "messenger",
+      "label": "Argive herald",
+      "role": "Confirms the capture",
+      "locator": "A 503–537",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "atreus",
+      "label": "Atreus",
+      "role": "Host in Aegisthus’ account",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "thyestes",
+      "label": "Thyestes",
+      "role": "Guest and father of Aegisthus",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "aegisthus",
+      "label": "Aegisthus",
+      "role": "Claims to have planned vengeance",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "agamemnon",
+      "label": "Agamemnon",
+      "role": "Returning commander",
+      "locator": "A 782–828",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "queen",
+      "label": "Clytaemestra",
+      "role": "Queen, later a ghost",
+      "locator": "A 1372–1392 / E 88–139",
+      "sources": [
+        "A",
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "cassandra",
+      "label": "Cassandra",
+      "role": "Captive with foreknowledge",
+      "locator": "A 1246–1250, 1431–1447",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "iphigenia",
+      "label": "Iphigenia",
+      "role": "Daughter remembered by her mother",
+      "locator": "A 1412–1425, 1521–1529",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "strophius",
+      "label": "Strophius",
+      "role": "Named protector and supposed source",
+      "locator": "A 858–886 / L 674–690",
+      "sources": [
+        "A",
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "orestes",
+      "label": "Orestes",
+      "role": "Heir, false messenger and defendant",
+      "locator": "L 1–19, 674–690 / E 585–596",
+      "sources": [
+        "E",
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "electra",
+      "label": "Electra",
+      "role": "Sister and recognizer",
+      "locator": "L 169–245, 554–584",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pylades",
+      "label": "Pylades",
+      "role": "Companion who invokes the oracle",
+      "locator": "L 19, 899–903",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "nurse",
+      "label": "Nurse",
+      "role": "Summoned to fetch Aegisthus",
+      "locator": "L 734–782",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "bearers",
+      "label": "Libation bearers",
+      "role": "Second chorus, challenges the vision",
+      "locator": "L 1048–1062",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "priestess",
+      "label": "Pythia",
+      "role": "Describes the shrine",
+      "locator": "E 34–59",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "apollo",
+      "label": "Apollo",
+      "role": "Advocate and witness",
+      "locator": "E 576–581",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "athena",
+      "label": "Athena",
+      "role": "Convenor who pronounces judgment",
+      "locator": "E 480–489, 734–752",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "erinyes",
+      "label": "Erinyes",
+      "role": "Third chorus, prosecutors and new residents",
+      "locator": "E 582–608, 916–926",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "judges",
+      "label": "Citizen judges",
+      "role": "Sworn panel",
+      "locator": "E 480–489, 707–710",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "relations": [
+    {
+      "id": "atreus-brother-thyestes",
+      "from": "atreus",
+      "to": "thyestes",
+      "kind": "brother",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "atreus-parent-agamemnon",
+      "from": "atreus",
+      "to": "agamemnon",
+      "kind": "parent",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "thyestes-parent-aegisthus",
+      "from": "thyestes",
+      "to": "aegisthus",
+      "kind": "parent",
+      "locator": "A 1583–1611",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "agamemnon-spouse-queen",
+      "from": "agamemnon",
+      "to": "queen",
+      "kind": "spouse",
+      "locator": "A 858–886",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "queen-lover-aegisthus",
+      "from": "queen",
+      "to": "aegisthus",
+      "kind": "lover",
+      "locator": "L 973–979",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "agamemnon-parent-iphigenia",
+      "from": "agamemnon",
+      "to": "iphigenia",
+      "kind": "parent",
+      "locator": "A 1412–1425, 1521–1529",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "queen-parent-iphigenia",
+      "from": "queen",
+      "to": "iphigenia",
+      "kind": "parent",
+      "locator": "A 1412–1425, 1521–1529",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "agamemnon-parent-orestes",
+      "from": "agamemnon",
+      "to": "orestes",
+      "kind": "parent",
+      "locator": "A 858–886 / E 598–602",
+      "sources": [
+        "A",
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "queen-parent-orestes",
+      "from": "queen",
+      "to": "orestes",
+      "kind": "parent",
+      "locator": "L 899–903 / E 585–608",
+      "sources": [
+        "E",
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "agamemnon-parent-electra",
+      "from": "agamemnon",
+      "to": "electra",
+      "kind": "parent",
+      "locator": "L 225–245, 332–339",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "electra-sister-orestes",
+      "from": "electra",
+      "to": "orestes",
+      "kind": "sister",
+      "locator": "L 225–245, 554–584",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "strophius-reportedGuardian-orestes",
+      "from": "strophius",
+      "to": "orestes",
+      "kind": "reportedGuardian",
+      "locator": "A 858–886",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pylades-companion-orestes",
+      "from": "pylades",
+      "to": "orestes",
+      "kind": "companion",
+      "locator": "L 19, 560–570",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "apollo-advocatesFor-orestes",
+      "from": "apollo",
+      "to": "orestes",
+      "kind": "advocatesFor",
+      "locator": "E 576–581",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "erinyes-prosecute-orestes",
+      "from": "erinyes",
+      "to": "orestes",
+      "kind": "prosecute",
+      "locator": "E 582–608",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "athena-appoints-judges",
+      "from": "athena",
+      "to": "judges",
+      "kind": "appoints",
+      "locator": "E 480–489",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "places": [
+    {
+      "id": "ida",
+      "label": "Ida",
+      "xy": [
+        1120,
+        100
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "lemnos",
+      "label": "Hermaean crag on Lemnos",
+      "xy": [
+        994,
+        148
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "athos",
+      "label": "Athos",
+      "xy": [
+        868,
+        100
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "macistus",
+      "label": "Macistus",
+      "xy": [
+        742,
+        148
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "messapion",
+      "label": "Messapion",
+      "xy": [
+        616,
+        100
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "cithaeron",
+      "label": "Cithaeron",
+      "xy": [
+        490,
+        148
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "aegiplanctus",
+      "label": "Aegiplanctus",
+      "xy": [
+        364,
+        100
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "arachnaeus",
+      "label": "Arachnaeus",
+      "xy": [
+        238,
+        148
+      ],
+      "role": "reported relay",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "roof",
+      "label": "Roof of the Atreidae",
+      "xy": [
+        112,
+        100
+      ],
+      "role": "reception",
+      "coordinateEvidence": "inferred",
+      "locator": "A 281–316",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "aulis",
+      "label": "Aulis",
+      "xy": [
+        990,
+        295
+      ],
+      "role": "memory",
+      "coordinateEvidence": "inferred",
+      "locator": "A 183–248",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "troy",
+      "label": "Troy",
+      "xy": [
+        1120,
+        285
+      ],
+      "role": "reported city",
+      "coordinateEvidence": "inferred",
+      "locator": "A 320–337, 519–537",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "house",
+      "label": "Argos · royal house",
+      "xy": [
+        120,
+        340
+      ],
+      "role": "scene",
+      "coordinateEvidence": "inferred",
+      "locator": "A 810–828, 1370–1392",
+      "sources": [
+        "A"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "grave",
+      "label": "Agamemnon’s tomb",
+      "xy": [
+        275,
+        390
+      ],
+      "role": "scene",
+      "coordinateEvidence": "inferred",
+      "locator": "L 1–19, 169–245",
+      "sources": [
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "phocis",
+      "label": "Phocis",
+      "xy": [
+        575,
+        300
+      ],
+      "role": "reported region",
+      "coordinateEvidence": "inferred",
+      "locator": "A 858–886 / L 674–690",
+      "sources": [
+        "A",
+        "L"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "delphi",
+      "label": "Delphi · sanctuary of Apollo",
+      "xy": [
+        600,
+        495
+      ],
+      "role": "scene",
+      "coordinateEvidence": "inferred",
+      "locator": "E 1–84",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "image",
+      "label": "Athens · image of Athena",
+      "xy": [
+        875,
+        495
+      ],
+      "role": "scene",
+      "coordinateEvidence": "inferred",
+      "locator": "E 232–244",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "court",
+      "label": "Athens · Hill of Ares",
+      "xy": [
+        1045,
+        495
+      ],
+      "role": "court named in ordinance",
+      "coordinateEvidence": "inferred",
+      "locator": "E 559–573, 681–706",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "caverns",
+      "label": "Athens · home below ground",
+      "xy": [
+        1045,
+        645
+      ],
+      "role": "processional destination",
+      "coordinateEvidence": "inferred",
+      "locator": "E 1021–end",
+      "sources": [
+        "E"
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "plates": [
+    {
+      "id": "oresteia-relay",
+      "grammar": "itinerary",
+      "inputs": [
+        "seen",
+        "chain",
+        "doubt",
+        "herald",
+        "king"
+      ],
+      "layout": "Use the nine ordered points of chain.stations. Below the last point align four receipt and challenge cards by reading order.",
+      "interaction": "Click a station for its position in the queen’s report. Toggle to the roof observer to hide all unseen stops.",
+      "invariants": [
+        "Eight transmissions. Roof is final.",
+        "Each of the herald and the king gets a distinct arrival mark."
+      ],
+      "counterexamples": [
+        "Do not insert the crossed Asopus plain as a station.",
+        "A relay edge cannot supply a voyage duration."
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "A"
+      ],
+      "locator": "A 1–39 / A 281–316 / A 475–500 / A 503–537 / A 782–828"
+    },
+    {
+      "id": "oresteia-returns",
+      "grammar": "score",
+      "inputs": [
+        "fleet",
+        "king",
+        "ward",
+        "forecast",
+        "exposed",
+        "daughter",
+        "banquet",
+        "heir",
+        "recognition",
+        "lie",
+        "mother",
+        "pursuit",
+        "ghost",
+        "pledge"
+      ],
+      "layout": "Columns follow event order. Lanes separate enacted arrival, recollection, prediction, disguise and apparition. A dotted leader links the two accounts of the sacrifice.",
+      "interaction": "Focus Orestes to compare reported absence, return to the tomb, fabricated death and promised return.",
+      "invariants": [
+        "Only king and heir have mode arrival in this projection.",
+        "The ghost reuses queen."
+      ],
+      "counterexamples": [
+        "A death record for the supposed messenger’s subject is invalid.",
+        "The pledge never creates a third homecoming."
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "A",
+        "E",
+        "L"
+      ],
+      "locator": "A 183–248 / A 782–828 / A 858–886 / A 1242–1250 / A 1343–1371 / A 1412–1425, 1521–1529 / A 1583–1611 / L 1–19 / L 169–245 / L 674–690 / L 973–979, 1021–1033 / L 1048–1062 / E 88–139 / E 753–776"
+    },
+    {
+      "id": "oresteia-hearing",
+      "grammar": "testimony",
+      "inputs": [
+        "panel",
+        "advocate",
+        "confession",
+        "maternal",
+        "paternal",
+        "vote",
+        "rule",
+        "verdict",
+        "pledge",
+        "accept",
+        "escort"
+      ],
+      "layout": "Split a central admission into two opposed kinship arguments. Rejoin at the ordinance. Follow the tied result with two separate branches for the oath and the settlement.",
+      "interaction": "Switch between Erinyes and Apollo. Highlight the same maternal edge in both views and expose the speaker’s argument beside it.",
+      "invariants": [
+        "Keep confession and acquittal visible together.",
+        "Equality is categorical. Show no numbered ballots."
+      ],
+      "counterexamples": [
+        "The defence cannot delete the mother.",
+        "Acceptance of a home cannot serve as a vote."
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "E"
+      ],
+      "locator": "E 470–489 / E 566–581 / E 582–596 / E 599–608 / E 657–666 / E 681–710 / E 734–743 / E 752 / E 753–776 / E 892–926 / E 1021–end"
+    }
+  ],
+  "selfCheck": "import json,copy\nfrom pathlib import Path\ndata=json.loads(Path('research/expansion-v3/oresteia.json').read_text())\ndef verify(d):\n    idx={}\n    for k in ('citations','reading','events','places','cast','relations','plates'):\n        idx[k]={v['id']:v for v in d[k]}\n        assert len(idx[k])==len(d[k])\n        if k!='citations': assert all(v['locator'] and v['sources'] and set(v['sources'])<=idx['citations'].keys() for v in d[k])\n    e,p,c=idx['events'],idx['places'],idx['cast']\n    a,b,x,y=d['bounds']\n    for v in p.values():\n        i,j=v['xy']\n        assert a<=i<=x and b<=j<=y and v['coordinateEvidence']=='inferred'\n    assert all(r['from'] in c and r['to'] in c for r in d['relations'])\n    assert 'queen-parent-orestes' in idx['relations']\n    for i,v in enumerate(e.values(),1):\n        assert v['voice'] in c and v['reading'] in idx['reading'] and v['place'] in p and v['order']==i\n        assert v['calendar']==v['reading'][0]==v['locator'][0]\n        for f in ['destination','via','about']:\n            if f in v: assert v[f] in p\n    assert len(idx['plates'])==3\n    for v in d['plates']: assert set(v['inputs'])<=e.keys()\n    path=e['chain']['stations']\n    assert len(set(path))==len(path)==9 and set(path)<=p.keys() and path[-1]=='roof'\n    assert [k for k,v in e.items() if v['mode']=='arrival']==['herald','king','heir','image']\n    assert e['lie']['deathRecorded'] is False and e['pledge']['mode']=='promise'\n    assert e['pursuit']['excluded']==['bearers'] and e['ghost']['voice']=='queen'\n    assert all(e[k]['mode']=='memory' for k in ('fleet','daughter','banquet'))\n    assert all(e[k]['evidence']=='disputed' and e[e[k]['opposed']]['opposed']==k for k in ('maternal','paternal'))\n    assert e['verdict']['tally']=='equal' and e['verdict']['count'] is None and e['verdict']['outcome']=='acquitted'\n    assert [k for k in e if k in ('confession','rule','verdict','accept')]==['confession','rule','verdict','accept']\nverify(data)\nfor key,field,value in [('lie','deathRecorded',True),('pledge','mode','arrival'),('chain','stations',['ida','roof']),('verdict','count',12),('maternal','evidence','primary'),('banquet','mode','arrival'),('pursuit','excluded',[])]:\n    bad=copy.deepcopy(data)\n    next(v for v in bad['events'] if v['id']==key)[field]=value\n    try: verify(bad)\n    except AssertionError: continue\n    raise AssertionError(key)\n",
+  "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa"
+}

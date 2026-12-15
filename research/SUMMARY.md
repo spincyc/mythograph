@@ -42,6 +42,12 @@ Batch C supplies 200 nodes, 15 union or session records, 240 edges, 41 era marke
 
 [bas-lag-genealogy](companions-v2/bas-lag-genealogy.md) · [gravitys-rainbow-genealogy](companions-v2/gravitys-rainbow-genealogy.md) · [mason-dixon-genealogy](companions-v2/mason-dixon-genealogy.md) · [dying-earth-genealogy](companions-v2/dying-earth-genealogy.md) · [orbital-systems](companions-v2/orbital-systems.md) · [outer-worlds](companions-v2/outer-worlds.md) · [Baseline 0f53f66](https://github.com/spincyc/mythograph/tree/0f53f66993ef08c4e0a9971f743a8b31df4bf182)
 
+### Wave 19 · Ancient epics and the Oresteia
+
+Compare descent and return across witnesses. Preserve narrative supplements, translator cuts and divine journeys separately from editorial route geometry. This batch indexes 113 reading units, 238 event anchors, 112 places, 142 cast cards, 113 relations and 18 proposed plates.
+
+[gilgamesh](expansion-v3/gilgamesh.md) · [ramayana](expansion-v3/ramayana.md) · [shahnameh](expansion-v3/shahnameh.md) · [popol-vuh](expansion-v3/popol-vuh.md) · [oresteia](expansion-v3/oresteia.md) · [argonautica](expansion-v3/argonautica.md) · [Baseline 5d556a7](https://github.com/spincyc/mythograph/tree/5d556a796de8977cc9ae2c4f5d88d938cf9afbfa)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
