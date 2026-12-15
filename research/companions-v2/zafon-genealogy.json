@@ -1,0 +1,1388 @@
+{
+  "title": "The Cemetery of Forgotten Books | The porter’s son and the two birth years",
+  "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+  "summary": "Extend the existing genealogy with the Fumero family, the missing Aldaya mother, Jacinta’s care and the Aguilar branch. Keep two birth years for Penélope and undo the apparent identity created by a passport.",
+  "confidence": "Direct Spanish scene checks for Shadow. Later-volume reports remain secondary, including the fatherhood dispute. Witness names are scoped to the cited edition.",
+  "id": "zafon-genealogy",
+  "proposedId": "zafon-households",
+  "targets": [
+    "zafon-genealogy",
+    "zafon-timeline",
+    "zafon-epistemic"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf",
+      "label": "Carlos Ruiz Zafón, La sombra del viento, Spanish 288-page transcription hosted by Università di Trieste, printed PDF numbering."
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.resumenlibro.es/libro/el-prisionero-del-cielo-carlos-ruiz-zafon.html",
+      "label": "Resumen Libro, El prisionero del cielo, chapter 12 following the Brians and Martín report."
+    },
+    {
+      "type": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits",
+      "label": "Le Labyrinthe des esprits, French plot guide, notebook episode and final list of outcomes."
+    },
+    {
+      "type": "secondary",
+      "url": "https://analistadelibros.com/el-juego-del-angel-de-carlos-ruiz-zafon/comment-page-1/",
+      "label": "Analista de libros, El juego del ángel, Isabella and Sempere hijo discussion."
+    }
+  ],
+  "access": "Consulted the Spanish first volume at the cited pages. Uncollated transcription. The apparent birth-year conflict must be checked in a licensed print edition before declaring an authorial error. No direct later-volume consultation in this batch. Expanded labels of retained nodes follow the live spelling, even where a passage supplies only a surname.",
+  "nodes": [
+    {
+      "id": "sempere-elder",
+      "name": "Señor Sempere (Elder)",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        115,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 1",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=1"
+    },
+    {
+      "id": "juan-sempere",
+      "name": "Señor Sempere",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        333,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 1",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=1"
+    },
+    {
+      "id": "isabella-gispert",
+      "name": "Isabella Gispert",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        115,
+        271
+      ],
+      "refs": [
+        3
+      ],
+      "locator": "Isabella and the final letter",
+      "evidence": "secondary",
+      "url": "https://analistadelibros.com/el-juego-del-angel-de-carlos-ruiz-zafon/comment-page-1/"
+    },
+    {
+      "id": "david-martin",
+      "name": "David Martín",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        333,
+        271
+      ],
+      "refs": [
+        2
+      ],
+      "locator": "Isabella’s notebook",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "daniel-sempere",
+      "name": "Daniel Sempere",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        115,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 1",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=1"
+    },
+    {
+      "id": "beatriz-aguilar",
+      "name": "Beatriz Aguilar",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        333,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 54",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=54"
+    },
+    {
+      "id": "julian-sempere",
+      "name": "Julián Sempere",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        115,
+        621
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 286–288",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=286"
+    },
+    {
+      "id": "isabella-sempere-younger",
+      "name": "Isabella (daughter of Bea)",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        333,
+        621
+      ],
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, second child",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "alicia-sempere",
+      "name": "Alicia (daughter of Julián)",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        115,
+        796
+      ],
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, final visit",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "ricardo-aldaya",
+      "name": "Ricardo Aldaya",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        575,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=230"
+    },
+    {
+      "id": "mrs-aldaya",
+      "name": "Señora Aldaya",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        793,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 157–158",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+    },
+    {
+      "id": "sophie-carax",
+      "name": "Sophie Carax",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        575,
+        271
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 227–230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=227"
+    },
+    {
+      "id": "antoni-fortuny",
+      "name": "Antoni Fortuny",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        793,
+        271
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 228",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=228"
+    },
+    {
+      "id": "jorge-aldaya",
+      "name": "Jorge Aldaya",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        575,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 232",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=232"
+    },
+    {
+      "id": "penelope-aldaya",
+      "name": "Penélope Aldaya",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        793,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 157–158",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+    },
+    {
+      "id": "julian-carax",
+      "name": "Julián Carax",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        575,
+        621
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 200, 227",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=200"
+    },
+    {
+      "id": "david-aldaya",
+      "name": "David Aldaya",
+      "kind": "person",
+      "action": "retain",
+      "at": [
+        793,
+        621
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 231, 251",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=231"
+    },
+    {
+      "id": "jacinta-coronado",
+      "name": "Jacinta Coronado",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        575,
+        796
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 158, 169",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=158"
+    },
+    {
+      "id": "ramon",
+      "name": "Ramón, San Gabriel porter",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1035,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 125",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=125"
+    },
+    {
+      "id": "maria-craponcia",
+      "name": "María Craponcia",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1253,
+        96
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 126, 128",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=126"
+    },
+    {
+      "id": "francisco-fumero",
+      "name": "Francisco Javier Fumero Almuñiz",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1035,
+        271
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 78, 128–129",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=78"
+    },
+    {
+      "id": "miquel-moliner",
+      "name": "Miquel Moliner",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1253,
+        271
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 238, 245–246",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=238"
+    },
+    {
+      "id": "nuria-monfort",
+      "name": "Nuria Monfort",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1035,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 217, 243",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=217"
+    },
+    {
+      "id": "fermin-romero",
+      "name": "Fermín Romero de Torres",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1253,
+        446
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 117",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=117"
+    },
+    {
+      "id": "aguilar",
+      "name": "Señor Aguilar",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1035,
+        621
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 143",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=143"
+    },
+    {
+      "id": "tomas-aguilar",
+      "name": "Tomás Aguilar",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1253,
+        621
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 54, 143",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=54"
+    },
+    {
+      "id": "niece",
+      "name": "Tomás’s daughter",
+      "kind": "person",
+      "action": "add",
+      "at": [
+        1035,
+        796
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 286",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=286"
+    }
+  ],
+  "edges": [
+    {
+      "id": "shop-transfer",
+      "era": "shop",
+      "kind": "inheritance",
+      "from": "sempere-elder",
+      "to": "juan-sempere",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 1",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=1"
+    },
+    {
+      "id": "raised",
+      "era": "shop",
+      "kind": "household-father",
+      "from": "juan-sempere",
+      "to": "daniel-sempere",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 1",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=1"
+    },
+    {
+      "id": "father-port",
+      "era": "school",
+      "kind": "parent",
+      "from": "ramon",
+      "to": "francisco-fumero",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 125",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=125"
+    },
+    {
+      "id": "mother-port",
+      "era": "school",
+      "kind": "parent",
+      "from": "maria-craponcia",
+      "to": "francisco-fumero",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 126, 162",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=126"
+    },
+    {
+      "id": "fixation",
+      "era": "school",
+      "kind": "one-sided",
+      "from": "francisco-fumero",
+      "to": "penelope-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 129, 159",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=129"
+    },
+    {
+      "id": "care",
+      "era": "school",
+      "kind": "governess",
+      "from": "jacinta-coronado",
+      "to": "penelope-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 158",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=158"
+    },
+    {
+      "id": "pupil",
+      "era": "school",
+      "kind": "governess",
+      "from": "jacinta-coronado",
+      "to": "jorge-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 157–159",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+    },
+    {
+      "id": "ag-son",
+      "era": "school",
+      "kind": "parent",
+      "from": "aguilar",
+      "to": "tomas-aguilar",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 143",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=143"
+    },
+    {
+      "id": "ag-daughter",
+      "era": "school",
+      "kind": "parent",
+      "from": "aguilar",
+      "to": "beatriz-aguilar",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 143",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=143"
+    },
+    {
+      "id": "ag-siblings",
+      "era": "school",
+      "kind": "siblings",
+      "from": "tomas-aguilar",
+      "to": "beatriz-aguilar",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 54",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=54"
+    },
+    {
+      "id": "blocked",
+      "era": "school",
+      "kind": "protects",
+      "from": "miquel-moliner",
+      "to": "julian-carax",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 129, 163",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=129"
+    },
+    {
+      "id": "hat",
+      "era": "manuscript",
+      "kind": "household-father",
+      "from": "antoni-fortuny",
+      "to": "julian-carax",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 243–244",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=243"
+    },
+    {
+      "id": "affair",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "ricardo-aldaya",
+      "to": "julian-carax",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 227, 230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=227"
+    },
+    {
+      "id": "mother",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "sophie-carax",
+      "to": "julian-carax",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 227–230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=227"
+    },
+    {
+      "id": "heir",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "ricardo-aldaya",
+      "to": "jorge-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 230, 232",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=230"
+    },
+    {
+      "id": "heir-m",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "mrs-aldaya",
+      "to": "jorge-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 157, 232",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+    },
+    {
+      "id": "daughter",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "ricardo-aldaya",
+      "to": "penelope-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 230–231",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=230"
+    },
+    {
+      "id": "daughter-m",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "mrs-aldaya",
+      "to": "penelope-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 158, 231",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=158"
+    },
+    {
+      "id": "son-p",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "penelope-aldaya",
+      "to": "david-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 231, 251",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=231"
+    },
+    {
+      "id": "son-j",
+      "era": "manuscript",
+      "kind": "parent",
+      "from": "julian-carax",
+      "to": "david-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 231, 251",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=231"
+    },
+    {
+      "id": "provocation",
+      "era": "manuscript",
+      "kind": "manipulates",
+      "from": "francisco-fumero",
+      "to": "jorge-aldaya",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 238–239",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=238"
+    },
+    {
+      "id": "passport",
+      "era": "manuscript",
+      "kind": "mistaken-identity",
+      "from": "miquel-moliner",
+      "to": "julian-carax",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 245–247",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=245"
+    },
+    {
+      "id": "testimony",
+      "era": "manuscript",
+      "kind": "manuscript",
+      "from": "nuria-monfort",
+      "to": "daniel-sempere",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 216–217, 268–269",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=216"
+    },
+    {
+      "id": "tomas-child",
+      "era": "epilogue",
+      "kind": "parent",
+      "from": "tomas-aguilar",
+      "to": "niece",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 286",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=286"
+    },
+    {
+      "id": "younger-f",
+      "era": "epilogue",
+      "kind": "parent",
+      "from": "daniel-sempere",
+      "to": "julian-sempere",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 286–288",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=286"
+    },
+    {
+      "id": "younger-m",
+      "era": "epilogue",
+      "kind": "parent",
+      "from": "beatriz-aguilar",
+      "to": "julian-sempere",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 286–287",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=286"
+    },
+    {
+      "id": "account",
+      "era": "prisoner",
+      "kind": "names-father",
+      "from": "fermin-romero",
+      "to": "juan-sempere",
+      "refs": [
+        1
+      ],
+      "locator": "Chapter 12, answer to Daniel about David",
+      "evidence": "secondary",
+      "url": "https://www.resumenlibro.es/libro/el-prisionero-del-cielo-carlos-ruiz-zafon.html"
+    },
+    {
+      "id": "biom",
+      "era": "notebook",
+      "kind": "parent",
+      "from": "isabella-gispert",
+      "to": "daniel-sempere",
+      "refs": [
+        2
+      ],
+      "locator": "Notebook read by Alicia",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "biof",
+      "era": "notebook",
+      "kind": "reported-father",
+      "from": "david-martin",
+      "to": "daniel-sempere",
+      "refs": [
+        2
+      ],
+      "locator": "Notebook read by Alicia",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "isabella-f",
+      "era": "chronicler",
+      "kind": "parent",
+      "from": "daniel-sempere",
+      "to": "isabella-sempere-younger",
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, second child",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "isabella-m",
+      "era": "chronicler",
+      "kind": "parent",
+      "from": "beatriz-aguilar",
+      "to": "isabella-sempere-younger",
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, second child",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "next",
+      "era": "chronicler",
+      "kind": "parent",
+      "from": "julian-sempere",
+      "to": "alicia-sempere",
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, last visit",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    },
+    {
+      "id": "mentor",
+      "era": "chronicler",
+      "kind": "mentors",
+      "from": "julian-carax",
+      "to": "julian-sempere",
+      "refs": [
+        2
+      ],
+      "locator": "Closing list, writing the family story",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    }
+  ],
+  "unions": [
+    {
+      "id": "porters",
+      "era": "school",
+      "kind": "marriage",
+      "partners": [
+        "ramon",
+        "maria-craponcia"
+      ],
+      "children": [
+        "francisco-fumero"
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 125–126, 162",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=125"
+    },
+    {
+      "id": "aldayas",
+      "era": "manuscript",
+      "kind": "marriage",
+      "partners": [
+        "ricardo-aldaya",
+        "mrs-aldaya"
+      ],
+      "children": [
+        "jorge-aldaya",
+        "penelope-aldaya"
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 157–158, 230–232",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+    },
+    {
+      "id": "hatters",
+      "era": "manuscript",
+      "kind": "marriage",
+      "partners": [
+        "sophie-carax",
+        "antoni-fortuny"
+      ],
+      "children": [],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=230"
+    },
+    {
+      "id": "paternity",
+      "era": "manuscript",
+      "kind": "secret",
+      "partners": [
+        "ricardo-aldaya",
+        "sophie-carax"
+      ],
+      "children": [
+        "julian-carax"
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 227–230",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=227"
+    },
+    {
+      "id": "siblings",
+      "era": "manuscript",
+      "kind": "incest",
+      "partners": [
+        "julian-carax",
+        "penelope-aldaya"
+      ],
+      "children": [
+        "david-aldaya"
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 227, 231, 251",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=227"
+    },
+    {
+      "id": "moliner",
+      "era": "manuscript",
+      "kind": "marriage",
+      "partners": [
+        "miquel-moliner",
+        "nuria-monfort"
+      ],
+      "children": [],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 243",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=243"
+    },
+    {
+      "id": "booksellers",
+      "era": "wedding",
+      "kind": "marriage",
+      "partners": [
+        "daniel-sempere",
+        "beatriz-aguilar"
+      ],
+      "children": [
+        "julian-sempere",
+        "isabella-sempere-younger"
+      ],
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 282",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=282"
+    },
+    {
+      "id": "gispert",
+      "era": "prisoner",
+      "kind": "marriage",
+      "partners": [
+        "juan-sempere",
+        "isabella-gispert"
+      ],
+      "children": [],
+      "refs": [
+        3
+      ],
+      "locator": "Marriage to Sempere hijo and final letter",
+      "evidence": "secondary",
+      "url": "https://analistadelibros.com/el-juego-del-angel-de-carlos-ruiz-zafon/comment-page-1/"
+    },
+    {
+      "id": "notebook-pair",
+      "era": "notebook",
+      "kind": "reported-parentage",
+      "partners": [
+        "david-martin",
+        "isabella-gispert"
+      ],
+      "children": [
+        "daniel-sempere"
+      ],
+      "refs": [
+        2
+      ],
+      "locator": "Notebook read by Alicia",
+      "evidence": "secondary",
+      "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+    }
+  ],
+  "eras": [
+    {
+      "id": "shop",
+      "label": "1945 opening",
+      "order": 0,
+      "timelineEvent": "zf-1945-dawn"
+    },
+    {
+      "id": "school",
+      "label": "School and family inquiries",
+      "order": 1,
+      "timelineEvent": "zf-carax-penelope"
+    },
+    {
+      "id": "manuscript",
+      "label": "Nuria’s retrospective account",
+      "order": 2,
+      "timelineEvent": "zf-manuscript"
+    },
+    {
+      "id": "wedding",
+      "label": "1956 wedding",
+      "order": 3,
+      "timelineEvent": "zf-1956-julian"
+    },
+    {
+      "id": "epilogue",
+      "label": "1966 closing visit",
+      "order": 4,
+      "timelineEvent": "zf-1966-dawn"
+    },
+    {
+      "id": "prisoner",
+      "label": "Prisoner · Daniel questions Fermín",
+      "order": 5,
+      "timelineEvent": "zf-father"
+    },
+    {
+      "id": "notebook",
+      "label": "Labyrinth · Isabella’s notebook",
+      "order": 6,
+      "timelineEvent": "zf-notebook"
+    },
+    {
+      "id": "chronicler",
+      "label": "Labyrinth · next generation",
+      "order": 7,
+      "timelineEvent": "zf-apprentice"
+    }
+  ],
+  "presets": [
+    {
+      "id": "fumero",
+      "label": "The porter’s son",
+      "focusId": "francisco-fumero",
+      "through": "manuscript",
+      "edgeIds": [
+        "father-port",
+        "mother-port",
+        "fixation",
+        "blocked",
+        "provocation"
+      ],
+      "unionIds": [
+        "porters"
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Mother and caregiver",
+      "focusId": "penelope-aldaya",
+      "through": "manuscript",
+      "edgeIds": [
+        "care",
+        "pupil",
+        "heir",
+        "heir-m",
+        "daughter",
+        "daughter-m"
+      ],
+      "unionIds": [
+        "aldayas"
+      ]
+    },
+    {
+      "id": "hidden",
+      "label": "The unrecognized siblings",
+      "focusId": "julian-carax",
+      "through": "manuscript",
+      "edgeIds": [
+        "hat",
+        "mother",
+        "affair",
+        "daughter",
+        "daughter-m",
+        "heir",
+        "heir-m",
+        "son-p",
+        "son-j"
+      ],
+      "unionIds": [
+        "hatters",
+        "paternity",
+        "siblings",
+        "aldayas"
+      ]
+    },
+    {
+      "id": "papers",
+      "label": "Who died under the passport name?",
+      "focusId": "miquel-moliner",
+      "through": "manuscript",
+      "edgeIds": [
+        "blocked",
+        "passport",
+        "testimony",
+        "provocation"
+      ],
+      "unionIds": [
+        "moliner"
+      ]
+    },
+    {
+      "id": "bookshop",
+      "label": "Two households in 1966",
+      "focusId": "daniel-sempere",
+      "through": "epilogue",
+      "edgeIds": [
+        "shop-transfer",
+        "raised",
+        "ag-son",
+        "ag-daughter",
+        "ag-siblings",
+        "tomas-child",
+        "younger-f",
+        "younger-m"
+      ],
+      "unionIds": [
+        "booksellers"
+      ]
+    },
+    {
+      "id": "answers",
+      "label": "Two answers about Daniel",
+      "focusId": "daniel-sempere",
+      "through": "notebook",
+      "edgeIds": [
+        "raised",
+        "account",
+        "biom",
+        "biof"
+      ],
+      "unionIds": [
+        "gispert",
+        "notebook-pair"
+      ]
+    },
+    {
+      "id": "names",
+      "label": "Two Juliáns and two Isabellas",
+      "focusId": "julian-sempere",
+      "through": "chronicler",
+      "edgeIds": [
+        "mother",
+        "affair",
+        "biom",
+        "younger-f",
+        "younger-m",
+        "isabella-f",
+        "isabella-m",
+        "next",
+        "mentor"
+      ],
+      "unionIds": [
+        "booksellers",
+        "paternity"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "node": "maria-craponcia",
+      "text": "Yvonne",
+      "kind": "chosen-name",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 126, 128",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=126"
+    },
+    {
+      "node": "maria-craponcia",
+      "text": "Yvonne Sotoceballos",
+      "kind": "address-by-fermin",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 171",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=171"
+    },
+    {
+      "node": "francisco-fumero",
+      "text": "Javier",
+      "kind": "school-name",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 125, 128",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=125"
+    },
+    {
+      "node": "francisco-fumero",
+      "text": "Francisco Javier Fumero Almuñiz",
+      "kind": "police-id",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 78",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=78"
+    },
+    {
+      "node": "julian-carax",
+      "text": "Julián Fortuny Carax",
+      "kind": "passport-name",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 200",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=200"
+    },
+    {
+      "node": "julian-carax",
+      "text": "Laín Coubert",
+      "kind": "borrowed-fictional-name",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 252–254",
+      "evidence": "primary",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=252"
+    },
+    {
+      "node": "julian-carax",
+      "text": "Boris Laurent",
+      "kind": "inferred-from-dedication",
+      "refs": [
+        0
+      ],
+      "locator": "La sombra del viento · PDF p. 287–288",
+      "evidence": "inferred",
+      "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=287"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "birth",
+      "evidence": "disputed",
+      "subject": "penelope-aldaya",
+      "claims": [
+        {
+          "value": "spring 1903",
+          "voice": "Jacinta sequence",
+          "refs": [
+            0
+          ],
+          "locator": "La sombra del viento · PDF p. 157",
+          "evidence": "primary",
+          "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=157"
+        },
+        {
+          "value": "1902",
+          "voice": "Crypt inscription in Nuria’s manuscript",
+          "refs": [
+            0
+          ],
+          "locator": "La sombra del viento · PDF p. 251",
+          "evidence": "primary",
+          "url": "https://moodle2.units.it/pluginfile.php/729086/mod_resource/content/1/Ruiz-Zafon-Carlos-La-Sombra-Del-Viento_54Y.pdf#page=251"
+        }
+      ]
+    },
+    {
+      "id": "father",
+      "evidence": "disputed",
+      "subject": "daniel-sempere",
+      "claims": [
+        {
+          "value": "juan-sempere",
+          "voice": "Fermín responding to Daniel",
+          "refs": [
+            1
+          ],
+          "locator": "Chapter 12, question about David",
+          "evidence": "secondary",
+          "url": "https://www.resumenlibro.es/libro/el-prisionero-del-cielo-carlos-ruiz-zafon.html"
+        },
+        {
+          "value": "david-martin",
+          "voice": "Isabella via Alicia",
+          "refs": [
+            2
+          ],
+          "locator": "Notebook read by Alicia",
+          "evidence": "secondary",
+          "url": "https://fr.wikipedia.org/wiki/Le_Labyrinthe_des_esprits"
+        }
+      ]
+    }
+  ],
+  "adapter": {
+    "evidence": "inferred",
+    "path": "data/zafon-genealogy/geography.json",
+    "action": "Append proposedId as an alternate layout only. Reuse retained IDs and leave unlisted live Mataix and Valls records intact. Coordinates are proposed for the alternate 1400 × 960 layout only. Dedupe child rails against explicit parent edges. No legal adoption can be inferred from household role.",
+    "changes": {
+      "/nodes/10/note": "Replace the post-fire origin claim. Coubert is already a purchase name on p252 before the warehouse fire. The later self-description is on p254.",
+      "/nodes/11/note": "Add both birth witnesses at pp157 and 251, with a conflict badge.",
+      "/edges/1": "Use household-father for the role, removing any legal adoption implication.",
+      "/unions/1": "Expose notebook-pair only with attributed notebook evidence. Keep Fermín’s earlier answer selectable."
+    },
+    "projection": "Order eras by disclosure across selected volumes. Show only the requested IDs. Require a visible parent edge for each displayed parent-child leg of a union. Suppress later children. Use dotted non-descent links on a separate channel. New relationship verbs need an adapter."
+  },
+  "selfCheck": "import json,copy\nfrom pathlib import Path\nx=json.loads(Path(\"research/companions-v2/zafon-genealogy.json\").read_text())\nlive=json.loads(Path(x[\"adapter\"][\"path\"]).read_text())\nids={r[\"id\"] for r in live[\"nodes\"]}\ntimeline={r[\"id\"] for r in json.loads(Path(\"data/zafon-timeline/geography.json\").read_text())[\"events\"]}\ndef check(x):\n    def table(k):\n        res={r[\"id\"]:r for r in x[k]}\n        assert len(res)==len(x[k])\n        return res\n    n,u,e,a,p=map(table,[\"nodes\",\"unions\",\"edges\",\"eras\",\"presets\"])\n    assert all((r[\"id\"] in ids)==(r[\"action\"]==\"retain\") for r in n.values())\n    assert all(t[\"timelineEvent\"] in timeline for t in a.values())\n    assert all({v[\"from\"],v[\"to\"]}<=n.keys() for v in e.values())\n    assert all(set(v[\"partners\"]+v[\"children\"])<=n.keys() for v in u.values())\n    for v in p.values():\n        assert v[\"focusId\"] in n and set(v[\"edgeIds\"])<=e.keys() and set(v[\"unionIds\"])<=u.keys()\n        assert all(a[r[\"era\"]][\"order\"]<=a[v[\"through\"]][\"order\"] for r in [*(e[k] for k in v[\"edgeIds\"]),*(u[k] for k in v[\"unionIds\"])])\n    def parents(k):return {r[\"from\"] for r in e.values() if r[\"kind\"]==\"parent\" and r[\"to\"]==k}\n    assert parents(\"francisco-fumero\")=={\"ramon\",\"maria-craponcia\"}\n    assert parents(\"julian-carax\")=={\"ricardo-aldaya\",\"sophie-carax\"}\n    assert parents(\"julian-carax\")&parents(\"penelope-aldaya\")=={\"ricardo-aldaya\"}\n    assert parents(\"penelope-aldaya\")==parents(\"jorge-aldaya\")=={\"ricardo-aldaya\",\"mrs-aldaya\"}\n    assert parents(\"david-aldaya\")==set(u[\"siblings\"][\"partners\"])\n    assert e[\"passport\"][\"kind\"]==\"mistaken-identity\" and e[\"fixation\"][\"kind\"]==\"one-sided\"\n    assert e[\"biof\"][\"evidence\"]==\"secondary\" and e[\"raised\"][\"kind\"]==\"household-father\"\n    assert [c[\"value\"] for c in x[\"disputes\"][0][\"claims\"]]==[\"spring 1903\",\"1902\"]\n    assert not any(\"francisco-fumero\" in r[\"partners\"] for r in u.values())\ncheck(x)\nfor k,v in [(\"passport\",\"identity\"),(\"care\",\"parent\"),(\"hat\",\"parent\"),(\"fixation\",\"marriage\"),(\"raised\",\"parent\"),(\"mother-port\",\"guardian\")]:\n    bad=copy.deepcopy(x)\n    next(r for r in bad[\"edges\"] if r[\"id\"]==k)[\"kind\"]=v\n    try:check(bad)\n    except AssertionError:continue\n    raise ValueError(k)\nprint(\"Kinship, IDs and six mutations passed\")\n"
+}

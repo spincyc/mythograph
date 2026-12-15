@@ -30,6 +30,12 @@ Batch A supplies 129 nodes, 12 union or session records, 177 edges, 29 era marke
 
 [dracula-genealogy](companions-v2/dracula-genealogy.md) · [name-of-the-rose-genealogy](companions-v2/name-of-the-rose-genealogy.md) · [moby-dick-genealogy](companions-v2/moby-dick-genealogy.md) · [expanse-genealogy](companions-v2/expanse-genealogy.md) · [pequod-cutaway](companions-v2/pequod-cutaway.md) · [dracula-cutaway](companions-v2/dracula-cutaway.md) · [Baseline 7ad61ff](https://github.com/spincyc/mythograph/tree/7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d)
 
+### Wave 18 · Map clan and office succession alongside four vertical worlds
+
+Batch B supplies 142 nodes, 23 union or session records, 170 edges, 39 era markers and 30 presets across four genealogy proposals. Compare office changes across the clans, Swordholder succession, the Barcelona households and Melniboné. Follow the vertical studies from fortress and mine to desert and cosmology.
+
+[green-bone-genealogy](companions-v2/green-bone-genealogy.md) · [three-body-genealogy](companions-v2/three-body-genealogy.md) · [zafon-genealogy](companions-v2/zafon-genealogy.md) · [elric-genealogy](companions-v2/elric-genealogy.md) · [castle-cutaways](companions-v2/castle-cutaways.md) · [desert-and-cosmos](companions-v2/desert-and-cosmos.md) · [Baseline f210c38](https://github.com/spincyc/mythograph/tree/f210c380ec3b48985408e57bf4a8e2b55d6fe128)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.

@@ -1,0 +1,2074 @@
+{
+  "title": "Passages, stairs and inaccessible heights",
+  "summary": "Two elevations with independent insets separate concealed routes and shifting flood access at Gormenghast from the seven circles of Minas Tirith and the broken crossing in Moria.",
+  "confidence": "Peake passages checked directly. Tolkien V.1 excerpt checked via a guide. Other Tolkien details are secondary. Coordinates and section bands are editorial.",
+  "targets": [
+    "gormenghast",
+    "middle-earth",
+    "gormenghast-passages",
+    "middle-earth-stone"
+  ],
+  "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Peake, Titus Groan, Faded Page 20240108, selected chapters",
+      "url": "https://www.fadedpage.com/books/20240108/html.php"
+    },
+    {
+      "type": "primary",
+      "label": "Peake, Gormenghast, Faded Page 20241004, selected chapters",
+      "url": "https://www.fadedpage.com/books/20241004/html.php"
+    },
+    {
+      "type": "primary",
+      "label": "Tolkien, Return of the King V.1, excerpt reproduced in Seven Gates",
+      "url": "https://tolkiengateway.net/wiki/Seven_Gates"
+    },
+    {
+      "type": "secondary",
+      "label": "Minas Tirith, Geography, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Minas_Tirith"
+    },
+    {
+      "type": "secondary",
+      "label": "Rath Dínen, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Rath_D%C3%ADnen"
+    },
+    {
+      "type": "secondary",
+      "label": "Moria, Layout, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Kazad-dum"
+    },
+    {
+      "type": "secondary",
+      "label": "Chamber of Mazarbul, Geography and appearance, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Chamber_of_Mazarbul"
+    },
+    {
+      "type": "secondary",
+      "label": "First Deep, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/First_Deep"
+    },
+    {
+      "type": "secondary",
+      "label": "Bridge of Khazad-dûm, History, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Bridge_of_Khazad-d%C3%BBm"
+    },
+    {
+      "type": "secondary",
+      "label": "Endless Stair, Tolkien Gateway",
+      "url": "https://tolkiengateway.net/wiki/Endless_Stair"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "gormenghast-passages",
+      "base": "gormenghast",
+      "title": "Gormenghast | Moving routes through the west wing and the flood",
+      "chart": "elevation",
+      "allEstimated": true,
+      "allLevels": true,
+      "bounds": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "panels": [
+        {
+          "id": "attic",
+          "bounds": [
+            55,
+            70,
+            675,
+            880
+          ],
+          "anchor": "Fuchsia's Secret Attic",
+          "levels": [
+            {
+              "level": 1,
+              "code": "base",
+              "name": "Western wing, second floor",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 756,
+              "yBottom": 842,
+              "canonical": false
+            },
+            {
+              "level": 2,
+              "code": "rise",
+              "name": "Concealed staircase",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 618,
+              "yBottom": 704,
+              "canonical": false
+            },
+            {
+              "level": 3,
+              "code": "turn",
+              "name": "Acting gallery",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 467,
+              "yBottom": 553,
+              "canonical": false
+            },
+            {
+              "level": 4,
+              "code": "store",
+              "name": "Lumber gallery",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 367,
+              "yBottom": 453,
+              "canonical": false
+            },
+            {
+              "level": 5,
+              "code": "rail",
+              "name": "Balcony",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 242,
+              "yBottom": 328,
+              "canonical": false
+            },
+            {
+              "level": 6,
+              "code": "loft",
+              "name": "Cock loft",
+              "xLeft": 75,
+              "xRight": 655,
+              "yTop": 131,
+              "yBottom": 217,
+              "canonical": false
+            }
+          ]
+        },
+        {
+          "id": "flood",
+          "bounds": [
+            710,
+            70,
+            1350,
+            880
+          ],
+          "anchor": "The Great Kitchens",
+          "levels": [
+            {
+              "level": 1,
+              "code": "water",
+              "name": "Local water surfaces",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 751,
+              "yBottom": 837,
+              "canonical": false
+            },
+            {
+              "level": 2,
+              "code": "foot",
+              "name": "Lower landing and ivy",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 640,
+              "yBottom": 726,
+              "canonical": false
+            },
+            {
+              "level": 3,
+              "code": "command",
+              "name": "Command landing and separate windows",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 506,
+              "yBottom": 592,
+              "canonical": false
+            },
+            {
+              "level": 4,
+              "code": "stores",
+              "name": "Relocated kitchens",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 372,
+              "yBottom": 458,
+              "canonical": false
+            },
+            {
+              "level": 5,
+              "code": "loft",
+              "name": "Refuge",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 240,
+              "yBottom": 326,
+              "canonical": false
+            },
+            {
+              "level": 6,
+              "code": "roof",
+              "name": "Slates",
+              "xLeft": 730,
+              "xRight": 1330,
+              "yTop": 115,
+              "yBottom": 201,
+              "canonical": false
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "id": "bed",
+          "name": "Bedroom",
+          "at": [
+            180,
+            799
+          ],
+          "panel": "attic",
+          "level": "base",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "Bed must move to expose the door."
+        },
+        {
+          "id": "door",
+          "name": "Concealed door",
+          "at": [
+            325,
+            799
+          ],
+          "panel": "attic",
+          "level": "base",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "A cupboard-like opening behind the bed."
+        },
+        {
+          "id": "stair",
+          "name": "Spiral",
+          "at": [
+            325,
+            661
+          ],
+          "panel": "attic",
+          "level": "rise",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "Roughly a hundred narrow steps. Preserve approximation."
+        },
+        {
+          "id": "lumber",
+          "name": "First gallery",
+          "at": [
+            325,
+            410
+          ],
+          "panel": "attic",
+          "level": "store",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "Lumber occupies this approach."
+        },
+        {
+          "id": "acting",
+          "name": "Second gallery",
+          "at": [
+            461,
+            510
+          ],
+          "panel": "attic",
+          "level": "turn",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "Turn a right angle and descend three steps."
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "at": [
+            461,
+            285
+          ],
+          "panel": "attic",
+          "level": "rail",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "evidence": "primary",
+          "note": "Wooden ladder at far end of the second gallery."
+        },
+        {
+          "id": "sanctum",
+          "name": "Secret room",
+          "at": [
+            461,
+            174
+          ],
+          "panel": "attic",
+          "level": "loft",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "The Body by the Window, Fuchsia returns with a candle",
+          "evidence": "primary",
+          "note": "The third room beyond the damaged door contains the intruder."
+        },
+        {
+          "id": "sill",
+          "name": "High window",
+          "at": [
+            592,
+            174
+          ],
+          "panel": "attic",
+          "level": "loft",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Dust and Ivy, closing climb",
+          "evidence": "primary",
+          "note": "The window is reachable from outside."
+        },
+        {
+          "id": "ivy",
+          "name": "Western ivy",
+          "at": [
+            592,
+            510
+          ],
+          "panel": "attic",
+          "level": "turn",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "Dust and Ivy, route across the wall",
+          "evidence": "primary",
+          "note": "The climb is exceptional. This wall is not identified with the final flooded wall."
+        },
+        {
+          "id": "ridge",
+          "name": "Roof crossing",
+          "at": [
+            592,
+            661
+          ],
+          "panel": "attic",
+          "level": "rise",
+          "position": "inferred",
+          "ref": 0,
+          "locator": "A Field of Flagstones and Over the Roofscape",
+          "evidence": "primary",
+          "note": "Steerpike climbs above the room where he was locked. Relative height to the bedroom is unknown."
+        },
+        {
+          "id": "head",
+          "name": "Countess",
+          "at": [
+            820,
+            549
+          ],
+          "panel": "flood",
+          "level": "command",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "69, salvage command",
+          "evidence": "primary",
+          "note": "A central landing overlooks another landing."
+        },
+        {
+          "id": "tread",
+          "name": "Stair flood",
+          "at": [
+            820,
+            683
+          ],
+          "panel": "flood",
+          "level": "foot",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "69, removal of the chest",
+          "evidence": "primary",
+          "note": "About the fifth tread is under water, followed by another half tread of rise."
+        },
+        {
+          "id": "food",
+          "name": "Mobile stores",
+          "at": [
+            916,
+            415
+          ],
+          "panel": "flood",
+          "level": "stores",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "72, mobile kitchens",
+          "evidence": "primary",
+          "note": "Location has shifted repeatedly. Sentries watch three doors."
+        },
+        {
+          "id": "den",
+          "name": "Barricaded loft",
+          "at": [
+            916,
+            283
+          ],
+          "panel": "flood",
+          "level": "loft",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "72, refuge above stores",
+          "evidence": "primary",
+          "note": "Distinct from Fuchsia’s rooms."
+        },
+        {
+          "id": "slates",
+          "name": "Creeper-covered slates",
+          "at": [
+            916,
+            158
+          ],
+          "panel": "flood",
+          "level": "roof",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "72, ceiling trap",
+          "evidence": "primary",
+          "note": "Exit above the refuge."
+        },
+        {
+          "id": "fall-window",
+          "name": "Fuchsia’s sill",
+          "at": [
+            1035,
+            549
+          ],
+          "panel": "flood",
+          "level": "command",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "75, closing paragraph",
+          "evidence": "primary",
+          "note": "The secret attic belongs to her recollection. The room here is unnamed."
+        },
+        {
+          "id": "fall-water",
+          "name": "Water below",
+          "at": [
+            1035,
+            794
+          ],
+          "panel": "flood",
+          "level": "water",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "75, closing paragraph",
+          "evidence": "primary",
+          "note": "She slips when turning after a knock."
+        },
+        {
+          "id": "hunt-window",
+          "name": "Titus’s window",
+          "at": [
+            1220,
+            549
+          ],
+          "panel": "flood",
+          "level": "command",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "78 §V, movement below",
+          "evidence": "primary",
+          "note": "Titus sees movement directly below."
+        },
+        {
+          "id": "cover",
+          "name": "Ivy concealment",
+          "at": [
+            1220,
+            683
+          ],
+          "panel": "flood",
+          "level": "foot",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "78 §V, ivy and barge",
+          "evidence": "primary",
+          "note": "Steerpike draws himself into wet ivy."
+        },
+        {
+          "id": "surface",
+          "name": "Flood at ivy",
+          "at": [
+            1220,
+            794
+          ],
+          "panel": "flood",
+          "level": "water",
+          "position": "inferred",
+          "ref": 1,
+          "locator": "78 §V, disturbed leaves",
+          "evidence": "primary",
+          "note": "Observed patch about a foot above local water."
+        }
+      ],
+      "connections": [
+        {
+          "id": "shift",
+          "start": "bed",
+          "end": "door",
+          "kind": "move",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "note": "Only after pulling the bed forward."
+        },
+        {
+          "id": "ascend",
+          "start": "door",
+          "end": "stair",
+          "kind": "stairs",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "note": "Interior ascent."
+        },
+        {
+          "id": "top",
+          "start": "stair",
+          "end": "lumber",
+          "kind": "stairs",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "note": "First gallery reached."
+        },
+        {
+          "id": "dip",
+          "start": "lumber",
+          "end": "acting",
+          "kind": "stairs",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "note": "Three steps down, with a right-angle turn."
+        },
+        {
+          "id": "ladder",
+          "start": "acting",
+          "end": "balcony",
+          "kind": "ladder",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Prunesquallor’s Knee-Cap, opening bedroom and stair description",
+          "note": "Up to the narrow platform."
+        },
+        {
+          "id": "hinge",
+          "start": "balcony",
+          "end": "sanctum",
+          "kind": "door",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "The Body by the Window, Fuchsia returns with a candle",
+          "note": "Pass the door hanging by one hinge."
+        },
+        {
+          "id": "cross",
+          "start": "ridge",
+          "end": "ivy",
+          "kind": "gap",
+          "evidence": "inferred",
+          "ref": 0,
+          "locator": "Dust and Ivy, route across the wall",
+          "note": "Compress the intervening roof route."
+        },
+        {
+          "id": "scale",
+          "start": "ivy",
+          "end": "sill",
+          "kind": "climb",
+          "evidence": "primary",
+          "ref": 0,
+          "locator": "Dust and Ivy, closing climb",
+          "note": "Exterior approach."
+        },
+        {
+          "id": "enter",
+          "start": "sill",
+          "end": "sanctum",
+          "kind": "climb",
+          "evidence": "inferred",
+          "ref": 0,
+          "locator": "The Body by the Window, Fuchsia returns with a candle",
+          "note": "Reconstruct the final entry from the body beneath the window."
+        },
+        {
+          "id": "look",
+          "start": "head",
+          "end": "tread",
+          "kind": "sight",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "69, removal of the chest",
+          "note": "A local gauge only."
+        },
+        {
+          "id": "hatch",
+          "start": "den",
+          "end": "slates",
+          "kind": "hatch",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "72, ceiling trap",
+          "note": "Opening in the ceiling."
+        },
+        {
+          "id": "rope",
+          "start": "den",
+          "end": "food",
+          "kind": "rope",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "72, refuge above stores",
+          "note": "Floor hatch and rope bypass sentries."
+        },
+        {
+          "id": "slip",
+          "start": "fall-window",
+          "end": "fall-water",
+          "kind": "fall",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "75, closing paragraph",
+          "note": "Involuntary descent."
+        },
+        {
+          "id": "hide",
+          "start": "surface",
+          "end": "cover",
+          "kind": "climb",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "78 §V, ivy and barge",
+          "note": "Concealment in the ivy."
+        },
+        {
+          "id": "notice",
+          "start": "hunt-window",
+          "end": "cover",
+          "kind": "sight",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "78 §V, movement below",
+          "note": "Movement attracts attention."
+        },
+        {
+          "id": "descend",
+          "start": "hunt-window",
+          "end": "cover",
+          "kind": "climb",
+          "evidence": "primary",
+          "ref": 1,
+          "locator": "78 §V, movement below",
+          "note": "Titus follows the wall down."
+        }
+      ],
+      "presets": [
+        {
+          "id": "rest",
+          "label": "Door concealed",
+          "focus": "bed",
+          "active": [],
+          "timelineEvent": null
+        },
+        {
+          "id": "fuchsia",
+          "label": "Fuchsia’s interior sequence",
+          "focus": "sanctum",
+          "active": [
+            "shift",
+            "ascend",
+            "top",
+            "dip",
+            "ladder",
+            "hinge"
+          ],
+          "timelineEvent": null
+        },
+        {
+          "id": "steerpike",
+          "label": "An exceptional exterior approach",
+          "focus": "sill",
+          "active": [
+            "cross",
+            "scale",
+            "enter"
+          ],
+          "timelineEvent": "gh-attic"
+        },
+        {
+          "id": "rise",
+          "label": "The water at the stair",
+          "focus": "head",
+          "active": [
+            "look"
+          ],
+          "timelineEvent": "gh-flood"
+        },
+        {
+          "id": "hunger",
+          "label": "Access from the garret",
+          "focus": "den",
+          "active": [
+            "hatch",
+            "rope"
+          ],
+          "timelineEvent": null
+        },
+        {
+          "id": "fall",
+          "label": "The fatal turn",
+          "focus": "fall-window",
+          "active": [
+            "slip"
+          ],
+          "timelineEvent": "gh-fuchsia"
+        },
+        {
+          "id": "hunt",
+          "label": "Two trajectories in the ivy",
+          "focus": "cover",
+          "active": [
+            "hide",
+            "notice",
+            "descend"
+          ],
+          "timelineEvent": "gh-ivy"
+        }
+      ],
+      "structures": [
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              756
+            ],
+            [
+              655,
+              756
+            ],
+            [
+              655,
+              842
+            ],
+            [
+              75,
+              842
+            ]
+          ]
+        },
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              618
+            ],
+            [
+              655,
+              618
+            ],
+            [
+              655,
+              704
+            ],
+            [
+              75,
+              704
+            ]
+          ]
+        },
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              467
+            ],
+            [
+              655,
+              467
+            ],
+            [
+              655,
+              553
+            ],
+            [
+              75,
+              553
+            ]
+          ]
+        },
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              367
+            ],
+            [
+              655,
+              367
+            ],
+            [
+              655,
+              453
+            ],
+            [
+              75,
+              453
+            ]
+          ]
+        },
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              242
+            ],
+            [
+              655,
+              242
+            ],
+            [
+              655,
+              328
+            ],
+            [
+              75,
+              328
+            ]
+          ]
+        },
+        {
+          "panel": "attic",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              75,
+              131
+            ],
+            [
+              655,
+              131
+            ],
+            [
+              655,
+              217
+            ],
+            [
+              75,
+              217
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              751
+            ],
+            [
+              1330,
+              751
+            ],
+            [
+              1330,
+              837
+            ],
+            [
+              730,
+              837
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              640
+            ],
+            [
+              1330,
+              640
+            ],
+            [
+              1330,
+              726
+            ],
+            [
+              730,
+              726
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              506
+            ],
+            [
+              1330,
+              506
+            ],
+            [
+              1330,
+              592
+            ],
+            [
+              730,
+              592
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              372
+            ],
+            [
+              1330,
+              372
+            ],
+            [
+              1330,
+              458
+            ],
+            [
+              730,
+              458
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              240
+            ],
+            [
+              1330,
+              240
+            ],
+            [
+              1330,
+              326
+            ],
+            [
+              730,
+              326
+            ]
+          ]
+        },
+        {
+          "panel": "flood",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              730,
+              115
+            ],
+            [
+              1330,
+              115
+            ],
+            [
+              1330,
+              201
+            ],
+            [
+              730,
+              201
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle-earth-stone",
+      "base": "middle-earth",
+      "title": "Minas Tirith and the depths of Moria",
+      "chart": "elevation",
+      "allEstimated": true,
+      "allLevels": true,
+      "bounds": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "panels": [
+        {
+          "id": "city",
+          "bounds": [
+            44,
+            52,
+            770,
+            904
+          ],
+          "anchor": "Minas Tirith",
+          "levels": [
+            {
+              "level": 1,
+              "code": "C1",
+              "name": "Circle 1",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 782,
+              "yBottom": 868,
+              "canonical": false
+            },
+            {
+              "level": 2,
+              "code": "C2",
+              "name": "Circle 2",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 677,
+              "yBottom": 763,
+              "canonical": false
+            },
+            {
+              "level": 3,
+              "code": "C3",
+              "name": "Circle 3",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 572,
+              "yBottom": 658,
+              "canonical": false
+            },
+            {
+              "level": 4,
+              "code": "C4",
+              "name": "Circle 4",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 467,
+              "yBottom": 553,
+              "canonical": false
+            },
+            {
+              "level": 5,
+              "code": "C5",
+              "name": "Circle 5",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 362,
+              "yBottom": 448,
+              "canonical": false
+            },
+            {
+              "level": 6,
+              "code": "C6",
+              "name": "Circle 6",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 257,
+              "yBottom": 343,
+              "canonical": false
+            },
+            {
+              "level": 7,
+              "code": "C7",
+              "name": "Circle 7",
+              "xLeft": 64,
+              "xRight": 750,
+              "yTop": 152,
+              "yBottom": 238,
+              "canonical": false
+            }
+          ]
+        },
+        {
+          "id": "mine",
+          "bounds": [
+            800,
+            52,
+            1365,
+            904
+          ],
+          "anchor": "Moria",
+          "levels": [
+            {
+              "level": 1,
+              "code": "below",
+              "name": "Unnumbered depths",
+              "xLeft": 820,
+              "xRight": 1345,
+              "yTop": 774,
+              "yBottom": 860,
+              "canonical": false
+            },
+            {
+              "level": 2,
+              "code": "D1",
+              "name": "First Deep",
+              "xLeft": 820,
+              "xRight": 1345,
+              "yTop": 617,
+              "yBottom": 703,
+              "canonical": false
+            },
+            {
+              "level": 3,
+              "code": "L1",
+              "name": "Gate datum",
+              "xLeft": 820,
+              "xRight": 1345,
+              "yTop": 467,
+              "yBottom": 553,
+              "canonical": false
+            },
+            {
+              "level": 4,
+              "code": "L7",
+              "name": "Seventh Level",
+              "xLeft": 820,
+              "xRight": 1345,
+              "yTop": 262,
+              "yBottom": 348,
+              "canonical": false
+            },
+            {
+              "level": 5,
+              "code": "peak",
+              "name": "Celebdil",
+              "xLeft": 820,
+              "xRight": 1345,
+              "yTop": 92,
+              "yBottom": 178,
+              "canonical": false
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "id": "g1",
+          "name": "Great Gate",
+          "at": [
+            380,
+            825
+          ],
+          "panel": "city",
+          "level": "C1",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "east",
+          "facingEvidence": "primary"
+        },
+        {
+          "id": "g2",
+          "name": "Gate II",
+          "at": [
+            220,
+            720
+          ],
+          "panel": "city",
+          "level": "C2",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "half south",
+          "facingEvidence": "primary"
+        },
+        {
+          "id": "g3",
+          "name": "Gate III",
+          "at": [
+            540,
+            615
+          ],
+          "panel": "city",
+          "level": "C3",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "half north",
+          "facingEvidence": "primary"
+        },
+        {
+          "id": "g4",
+          "name": "Gate IV",
+          "at": [
+            220,
+            510
+          ],
+          "panel": "city",
+          "level": "C4",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "southward",
+          "facingEvidence": "inferred"
+        },
+        {
+          "id": "g5",
+          "name": "Gate V",
+          "at": [
+            540,
+            405
+          ],
+          "panel": "city",
+          "level": "C5",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "northward",
+          "facingEvidence": "inferred"
+        },
+        {
+          "id": "g6",
+          "name": "Gate VI",
+          "at": [
+            220,
+            300
+          ],
+          "panel": "city",
+          "level": "C6",
+          "position": "inferred",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "primary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "southward",
+          "facingEvidence": "inferred"
+        },
+        {
+          "id": "g7",
+          "name": "Citadel gate",
+          "at": [
+            380,
+            195
+          ],
+          "panel": "city",
+          "level": "C7",
+          "position": "inferred",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "secondary",
+          "note": "A gate in the enclosing wall. Horizontal displacement encodes facing only.",
+          "facing": "east",
+          "facingEvidence": "secondary"
+        },
+        {
+          "id": "healing",
+          "name": "Houses of Healing",
+          "at": [
+            480,
+            300
+          ],
+          "panel": "city",
+          "level": "C6",
+          "position": "inferred",
+          "ref": 3,
+          "locator": "Return V.8, Houses of Healing",
+          "evidence": "secondary",
+          "note": "Within the sixth circle."
+        },
+        {
+          "id": "silent",
+          "name": "Fen Hollen",
+          "at": [
+            655,
+            300
+          ],
+          "panel": "city",
+          "level": "C6",
+          "position": "inferred",
+          "ref": 4,
+          "locator": "Return V.7, The Pyre of Denethor",
+          "evidence": "secondary",
+          "note": "A side entrance in the rear wall, normally closed."
+        },
+        {
+          "id": "tombs",
+          "name": "Rath Dínen",
+          "at": [
+            655,
+            405
+          ],
+          "panel": "city",
+          "level": "C5",
+          "position": "inferred",
+          "ref": 4,
+          "locator": "Return V.7, route into the Hallows",
+          "evidence": "secondary",
+          "note": "On the shoulder outside the concentric sequence. C5 is a drawing lane only.",
+          "offCircuit": true
+        },
+        {
+          "id": "court",
+          "name": "Fountain court",
+          "at": [
+            525,
+            195
+          ],
+          "panel": "city",
+          "level": "C7",
+          "position": "inferred",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "secondary",
+          "note": "Citadel court."
+        },
+        {
+          "id": "tower",
+          "name": "White Tower",
+          "at": [
+            675,
+            195
+          ],
+          "panel": "city",
+          "level": "C7",
+          "position": "inferred",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "evidence": "secondary",
+          "note": "Summit of the built skyline.",
+          "heightReference": "Guide reports 1,000 ft overall and 700 ft to the Citadel. No per-tier heights derived."
+        },
+        {
+          "id": "hall21",
+          "name": "Twenty-first Hall",
+          "at": [
+            900,
+            305
+          ],
+          "panel": "mine",
+          "level": "L7",
+          "position": "inferred",
+          "ref": 6,
+          "locator": "Fellowship II.4, closing discovery",
+          "evidence": "secondary",
+          "note": "The chamber lies off the hall."
+        },
+        {
+          "id": "records",
+          "name": "Mazarbul",
+          "at": [
+            1110,
+            305
+          ],
+          "panel": "mine",
+          "level": "L7",
+          "position": "inferred",
+          "ref": 6,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "Two doors. The passage out leads toward stairs."
+        },
+        {
+          "id": "second",
+          "name": "Second Hall",
+          "at": [
+            920,
+            660
+          ],
+          "panel": "mine",
+          "level": "D1",
+          "position": "inferred",
+          "ref": 7,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "The guide counts seven descending flights."
+        },
+        {
+          "id": "bridge",
+          "name": "Bridge",
+          "at": [
+            1110,
+            660
+          ],
+          "panel": "mine",
+          "level": "D1",
+          "position": "inferred",
+          "ref": 8,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "Make the crossing unavailable after the break."
+        },
+        {
+          "id": "first",
+          "name": "First Hall",
+          "at": [
+            1110,
+            510
+          ],
+          "panel": "mine",
+          "level": "L1",
+          "position": "inferred",
+          "ref": 5,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "Aligned with the East-gate."
+        },
+        {
+          "id": "east",
+          "name": "East-gate",
+          "at": [
+            1265,
+            510
+          ],
+          "panel": "mine",
+          "level": "L1",
+          "position": "inferred",
+          "ref": 5,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "Local datum shared only with the First Hall here."
+        },
+        {
+          "id": "abyss",
+          "name": "Unnumbered depth",
+          "at": [
+            1080,
+            817
+          ],
+          "panel": "mine",
+          "level": "below",
+          "position": "inferred",
+          "ref": 8,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "evidence": "secondary",
+          "note": "Gandalf falls. No surveyed bottom."
+        },
+        {
+          "id": "stair",
+          "name": "Endless Stair",
+          "at": [
+            1280,
+            817
+          ],
+          "panel": "mine",
+          "level": "below",
+          "position": "inferred",
+          "ref": 9,
+          "locator": "Two Towers III.5, The White Rider",
+          "evidence": "secondary",
+          "note": "Lower approach compressed."
+        },
+        {
+          "id": "peak",
+          "name": "Durin’s Tower",
+          "at": [
+            1280,
+            135
+          ],
+          "panel": "mine",
+          "level": "peak",
+          "position": "inferred",
+          "ref": 9,
+          "locator": "Two Towers III.5, The White Rider",
+          "evidence": "secondary",
+          "note": "The named summit terminates the ascent."
+        }
+      ],
+      "connections": [
+        {
+          "id": "climb2",
+          "start": "g1",
+          "end": "g2",
+          "kind": "street",
+          "evidence": "primary",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "climb3",
+          "start": "g2",
+          "end": "g3",
+          "kind": "street",
+          "evidence": "primary",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "climb4",
+          "start": "g3",
+          "end": "g4",
+          "kind": "street",
+          "evidence": "primary",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "climb5",
+          "start": "g4",
+          "end": "g5",
+          "kind": "street",
+          "evidence": "primary",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "climb6",
+          "start": "g5",
+          "end": "g6",
+          "kind": "street",
+          "evidence": "primary",
+          "ref": 2,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "climb7",
+          "start": "g6",
+          "end": "g7",
+          "kind": "street",
+          "evidence": "secondary",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Following the winding road. No equal rise assumed."
+        },
+        {
+          "id": "branch",
+          "start": "g6",
+          "end": "silent",
+          "kind": "street",
+          "evidence": "inferred",
+          "ref": 4,
+          "locator": "Return V.7, The Pyre of Denethor",
+          "note": "Access from the sixth circle. Exact street omitted."
+        },
+        {
+          "id": "funeral",
+          "start": "silent",
+          "end": "tombs",
+          "kind": "door",
+          "evidence": "secondary",
+          "ref": 4,
+          "locator": "Return V.7, route into the Hallows",
+          "note": "Funerary route only."
+        },
+        {
+          "id": "care",
+          "start": "g6",
+          "end": "healing",
+          "kind": "street",
+          "evidence": "inferred",
+          "ref": 3,
+          "locator": "Return V.8, Houses of Healing",
+          "note": "Same level. Internal course unverified."
+        },
+        {
+          "id": "fountain",
+          "start": "g7",
+          "end": "court",
+          "kind": "street",
+          "evidence": "secondary",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Citadel arrival."
+        },
+        {
+          "id": "skyline",
+          "start": "court",
+          "end": "tower",
+          "kind": "context",
+          "evidence": "secondary",
+          "ref": 3,
+          "locator": "Return of the King V.1, approach to the city",
+          "note": "Vertical landmark, no stair plan supplied."
+        },
+        {
+          "id": "find",
+          "start": "hall21",
+          "end": "records",
+          "kind": "door",
+          "evidence": "secondary",
+          "ref": 6,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "Passage off the hall."
+        },
+        {
+          "id": "flee",
+          "start": "records",
+          "end": "second",
+          "kind": "stairs",
+          "evidence": "secondary",
+          "ref": 7,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "Compress escape and stairs. Intermediate levels omitted."
+        },
+        {
+          "id": "span",
+          "start": "second",
+          "end": "bridge",
+          "kind": "street",
+          "evidence": "secondary",
+          "ref": 8,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "Approach the crossing."
+        },
+        {
+          "id": "exit",
+          "start": "bridge",
+          "end": "first",
+          "kind": "stairs",
+          "evidence": "secondary",
+          "ref": 5,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "Crossing and rise to the First Hall."
+        },
+        {
+          "id": "out",
+          "start": "first",
+          "end": "east",
+          "kind": "door",
+          "evidence": "secondary",
+          "ref": 5,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "Exit eastward."
+        },
+        {
+          "id": "drop",
+          "start": "bridge",
+          "end": "abyss",
+          "kind": "fall",
+          "evidence": "secondary",
+          "ref": 8,
+          "locator": "Fellowship II.5, The Bridge of Khazad-dûm",
+          "note": "No walking edge."
+        },
+        {
+          "id": "below",
+          "start": "abyss",
+          "end": "stair",
+          "kind": "gap",
+          "evidence": "inferred",
+          "ref": 9,
+          "locator": "Two Towers III.5, The White Rider",
+          "note": "Omitted intervening passages."
+        },
+        {
+          "id": "up",
+          "start": "stair",
+          "end": "peak",
+          "kind": "stairs",
+          "evidence": "secondary",
+          "ref": 9,
+          "locator": "Two Towers III.5, The White Rider",
+          "note": "Narrated retrospectively by Gandalf."
+        }
+      ],
+      "presets": [
+        {
+          "id": "climb",
+          "label": "The winding road",
+          "focus": "g7",
+          "active": [
+            "climb2",
+            "climb3",
+            "climb4",
+            "climb5",
+            "climb6",
+            "climb7",
+            "fountain",
+            "skyline"
+          ],
+          "timelineEvent": null
+        },
+        {
+          "id": "hallows",
+          "label": "A branch from the sixth circle",
+          "focus": "silent",
+          "active": [
+            "branch",
+            "funeral"
+          ],
+          "timelineEvent": null
+        },
+        {
+          "id": "recovery",
+          "label": "Houses of Healing",
+          "focus": "healing",
+          "active": [
+            "care"
+          ],
+          "timelineEvent": null
+        },
+        {
+          "id": "company",
+          "label": "Fellowship escape",
+          "focus": "bridge",
+          "active": [
+            "find",
+            "flee",
+            "span",
+            "exit",
+            "out"
+          ],
+          "timelineEvent": "me-khazad-dum"
+        },
+        {
+          "id": "break",
+          "label": "The crossing fails",
+          "focus": "bridge",
+          "active": [
+            "drop"
+          ],
+          "timelineEvent": "me-khazad-dum"
+        },
+        {
+          "id": "gandalf",
+          "label": "Retrospective ascent",
+          "focus": "stair",
+          "active": [
+            "below",
+            "up"
+          ],
+          "timelineEvent": null
+        }
+      ],
+      "structures": [
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              782
+            ],
+            [
+              750,
+              782
+            ],
+            [
+              750,
+              868
+            ],
+            [
+              64,
+              868
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              677
+            ],
+            [
+              750,
+              677
+            ],
+            [
+              750,
+              763
+            ],
+            [
+              64,
+              763
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              572
+            ],
+            [
+              750,
+              572
+            ],
+            [
+              750,
+              658
+            ],
+            [
+              64,
+              658
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              467
+            ],
+            [
+              750,
+              467
+            ],
+            [
+              750,
+              553
+            ],
+            [
+              64,
+              553
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              362
+            ],
+            [
+              750,
+              362
+            ],
+            [
+              750,
+              448
+            ],
+            [
+              64,
+              448
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              257
+            ],
+            [
+              750,
+              257
+            ],
+            [
+              750,
+              343
+            ],
+            [
+              64,
+              343
+            ]
+          ]
+        },
+        {
+          "panel": "city",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              64,
+              152
+            ],
+            [
+              750,
+              152
+            ],
+            [
+              750,
+              238
+            ],
+            [
+              64,
+              238
+            ]
+          ]
+        },
+        {
+          "panel": "mine",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              820,
+              774
+            ],
+            [
+              1345,
+              774
+            ],
+            [
+              1345,
+              860
+            ],
+            [
+              820,
+              860
+            ]
+          ]
+        },
+        {
+          "panel": "mine",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              820,
+              617
+            ],
+            [
+              1345,
+              617
+            ],
+            [
+              1345,
+              703
+            ],
+            [
+              820,
+              703
+            ]
+          ]
+        },
+        {
+          "panel": "mine",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              820,
+              467
+            ],
+            [
+              1345,
+              467
+            ],
+            [
+              1345,
+              553
+            ],
+            [
+              820,
+              553
+            ]
+          ]
+        },
+        {
+          "panel": "mine",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              820,
+              262
+            ],
+            [
+              1345,
+              262
+            ],
+            [
+              1345,
+              348
+            ],
+            [
+              820,
+              348
+            ]
+          ]
+        },
+        {
+          "panel": "mine",
+          "kind": "interior",
+          "hatch": "none",
+          "points": [
+            [
+              820,
+              92
+            ],
+            [
+              1345,
+              92
+            ],
+            [
+              1345,
+              178
+            ],
+            [
+              820,
+              178
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "selfCheck": "import json,copy\nfrom pathlib import Path\nd=json.loads(Path('research/companions-v2/castle-cutaways.json').read_text())\ndef idx(a):\n z={e['id']:e for e in a}\n assert len(a)==len(z)\n return z\ndef verify(s):\n q,p,c,r=map(idx,[s[k] for k in ('panels','points','connections','presets')])\n a,b=q.values()\n assert a['bounds'][2]<b['bounds'][0]\n data=Path('data')/s['base']\n anchors=json.loads((data/'places.json').read_text())['settlements']\n timelines=json.loads(Path(str(data)+'-timeline/geography.json').read_text())['events']\n assert all(g['anchor'] in anchors for g in q.values())\n for z in p.values():\n  l,=[l for l in q[z['panel']]['levels'] if l['code']==z['level']]\n  x,y=z['at']\n  assert l['xLeft']<=x<=l['xRight'] and l['yTop']<=y<=l['yBottom']\n for z in [*p.values(),*c.values()]:\n  assert z['locator'] and d['citations'][z['ref']]['type'] in (z['evidence'],'primary','secondary')\n  if z['evidence']=='primary':assert d['citations'][z['ref']]['type']=='primary'\n for e in c.values():assert p[e['start']]['panel']==p[e['end']]['panel']\n for t in r.values():\n  assert all(p[c[e]['start']]['panel']==p[t['focus']]['panel'] for e in t['active'])\n  assert t['timelineEvent'] is None or any(e['id']==t['timelineEvent'] for e in timelines)\n if 'city' in q:\n  assert len(a['levels'])==7 and [p['g'+str(i)]['level'] for i in range(1,8)]==[f'C{i}' for i in range(1,8)]\n  assert p['silent']['level']=='C6' and p['tombs']['offCircuit']\n  assert p['records']['level']=='L7' and p['second']['level']=='D1'\n  assert 'exit' not in r['break']['active'] and c['drop']['kind']=='fall'\n else:\n  assert p['acting']['at'][1]>p['lumber']['at'][1]\n  assert c['slip']['start']=='fall-window' and c['rope']['end']=='food'\n  assert not r['rest']['active'] and 'shift' in r['fuchsia']['active']\nassert len(idx(d['sheets']))==2\nfor s in d['sheets']:verify(s)\nfor i,group,k,field,v in [(0,'connections','slip','start','sanctum'),(0,'presets','rest','active',['ascend']),(1,'connections','exit','end','g1'),(1,'presets','break','active',['exit']),(1,'points','records','level','D1')]:\n s=copy.deepcopy(d['sheets'][i]);idx(s[group])[k][field]=v\n try:verify(s)\n except AssertionError:continue\n raise ValueError(k)\nprint('Castle sections OK, 5 negative tests')"
+}
