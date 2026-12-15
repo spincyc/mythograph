@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 465 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 473 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -139,6 +139,12 @@ Two route ledgers compare Christian and Christiana at sixteen shared sites. Nine
 The Space Trilogy pairs three Canadian digital witnesses with the corresponding British editions. Lewis’s local clocks, the abridgment of That Hideous Strength and the unfinished Dark Tower manuscript each receive separate treatment.
 
 [out-of-the-silent-planet](space-trilogy/out-of-the-silent-planet.md) · [perelandra](space-trilogy/perelandra.md) · [that-hideous-strength](space-trilogy/that-hideous-strength.md) · [series-guide](space-trilogy/series-guide.md)
+
+### Wave 39 · Reconcile both orders and seven journeys through Narnia
+
+All seven Chronicles have named textual witnesses and a reading-order concordance. Three clocks preserve English years, Narnian years and publication dates separately, including the story nested inside the reign at Cair Paravel.
+
+[lion-witch-wardrobe](narnia/lion-witch-wardrobe.md) · [prince-caspian](narnia/prince-caspian.md) · [voyage-of-the-dawn-treader](narnia/voyage-of-the-dawn-treader.md) · [silver-chair](narnia/silver-chair.md) · [horse-and-his-boy](narnia/horse-and-his-boy.md) · [magicians-nephew](narnia/magicians-nephew.md) · [last-battle](narnia/last-battle.md) · [series-guide](narnia/series-guide.md)
 
 ## Waves 29–35
 
