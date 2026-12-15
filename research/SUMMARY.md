@@ -253,3 +253,13 @@ Across 24,199 adjacent pairs, 318 cross a declared panel boundary. Use the 371 g
 * [Distances between witnesses and places](cartography/real-world-gazetteers.md) · [data](cartography/real-world-gazetteers.json) — 371 geographic references and 64 measured baselines separate addresses, towns, disputed sites and survey stones. Two adjacent mile pairs in the preservation inventory run east on the westward line.
 * [What the journey actually measures](cartography/fictional-constraints.md) · [data](cartography/fictional-constraints.json) — 55 constraints across 19 collections accompany 2,313 atlas fields for review. The Westeros scale makes a part of the Wall longer than the whole. An Earthsea control shows the risk of confusing a report’s subject with its origin.
 * [Which map distances survive a change of frame?](cartography/map-audit.md) · [data](cartography/map-audit.json) — Test 24,199 adjacent stop pairs on 74 maps. 318 cross declared panels. 18 of 960 land comparisons warrant review. The Wall fails a conditional length bound. 1,269 expansion entries have separate local keys.
+
+## Wave 10 · Scenes and competing chronologies
+
+### Align the Gospels, apostolic journeys and royal histories
+
+The Gospel table partitions 3,778 verses and supplies 376 pairwise comparisons. Chronological links touch 115 of 432 Pauline and Acts sections and 181 of 1,623 royal and prophetic sections. Keep uncoupled passages addressable.
+
+* [Four Gospels in their own order](scenes/gospel-harmony.md) · [data](scenes/gospel-harmony.json) — 238 units partition 3,778 verses. 144 units have several witnesses. 376 exact token comparisons and 1,228 pairwise reversals of first mention give separate tests of wording and sequence.
+* [A journey remembered, a journey promised](scenes/paul-acts.md) · [data](scenes/paul-acts.json) — 35 comparisons test the thirteen letters naming Paul against Acts and retain Hebrews as an independent witness. 432 guide sections cover 3,337 verses. 115 sections intersect an indexed comparison.
+* [Rulers, rival counts and the date of the news](scenes/kings-chronicles-prophets.md) · [data](scenes/kings-chronicles-prophets.json) — 68 reading units cover all 4,804 verses of the four books of Kings and both Paralipomenons. 44 rulers and claimants, 92 clock observations and 38 comparisons connect these histories to all 18 prophetic books.

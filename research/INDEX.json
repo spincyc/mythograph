@@ -2161,6 +2161,45 @@
       ],
       "confidence": "Exact grid arithmetic and inventory on the pinned data. Interpretive screens depend on projection, edition, time and site identity.",
       "summary": "Test 24,199 adjacent stop pairs on 74 maps. 318 cross declared panels. 18 of 960 land comparisons warrant review. The Wall fails a conditional length bound. 1,269 expansion entries have separate local keys."
+    },
+    {
+      "path": "research/scenes/gospel-harmony.json",
+      "brief": "research/scenes/gospel-harmony.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "Four Gospels in their own order",
+      "targets": [
+        "bible"
+      ],
+      "confidence": "Exact transcription positions and mechanical differences. Editorial boundaries and parallels, open event identity.",
+      "summary": "238 units partition 3,778 verses. 144 units have several witnesses. 376 exact token comparisons and 1,228 pairwise reversals of first mention give separate tests of wording and sequence."
+    },
+    {
+      "path": "research/scenes/paul-acts.json",
+      "brief": "research/scenes/paul-acts.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "A journey remembered, a journey promised",
+      "targets": [
+        "bible"
+      ],
+      "confidence": "High for verse boundaries, reported durations and language of intention. Proposed writing windows and event identity are conditional.",
+      "summary": "35 comparisons test the thirteen letters naming Paul against Acts and retain Hebrews as an independent witness. 432 guide sections cover 3,337 verses. 115 sections intersect an indexed comparison."
+    },
+    {
+      "path": "research/scenes/kings-chronicles-prophets.json",
+      "brief": "research/scenes/kings-chronicles-prophets.md",
+      "track": "scenes",
+      "wave": 10,
+      "status": "review-ready",
+      "title": "Rulers, rival counts and the date of the news",
+      "targets": [
+        "bible"
+      ],
+      "confidence": "Complete verse partition of the six royal histories. Regnal and prophetic joins remain interpretations of the linked notices. No absolute chronology assumed.",
+      "summary": "68 reading units cover all 4,804 verses of the four books of Kings and both Paralipomenons. 44 rulers and claimants, 92 clock observations and 38 comparisons connect these histories to all 18 prophetic books."
     }
   ],
   "batches": [
@@ -2428,6 +2467,16 @@
         "research/cartography/real-world-gazetteers.json",
         "research/cartography/fictional-constraints.json",
         "research/cartography/map-audit.json"
+      ]
+    },
+    {
+      "wave": 10,
+      "title": "Align the Gospels, apostolic journeys and royal histories",
+      "findings": "The Gospel table partitions 3,778 verses and supplies 376 pairwise comparisons. Chronological links touch 115 of 432 Pauline and Acts sections and 181 of 1,623 royal and prophetic sections. Keep uncoupled passages addressable.",
+      "paths": [
+        "research/scenes/gospel-harmony.json",
+        "research/scenes/paul-acts.json",
+        "research/scenes/kings-chronicles-prophets.json"
       ]
     }
   ]
