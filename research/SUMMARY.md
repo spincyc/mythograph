@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 392 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 399 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -55,6 +55,12 @@ Five four-sheet collections compile with the live engine. Place 55 cards and rep
 The other twenty sheets add 39 genealogy cards and 98 events. Check the 180th meridian seam on Fogg’s journey, the concealed marriages in Holmes and the ten closing voices in the Decameron. The 40 sheets remain standalone previews.
 
 [wuthering-heights](blueprints/wuthering-heights.md) · [eighty-days](blueprints/eighty-days.md) · [sherlock-holmes](blueprints/sherlock-holmes.md) · [anabasis](blueprints/anabasis.md) · [decameron](blueprints/decameron.md)
+
+### Wave 39 · Read Fionavar, three contested landscapes and Ysabel
+
+Guy Gavriel Kay supplement, part one. Seven novels contribute 205 observations. Reconstruct the interruption beside the Latham twice, follow the boys across the square in Tigana and compare a supposed return to a deliberate wait in Ysabel. Direct readings cover authorized selections.
+
+[the-summer-tree](kay/the-summer-tree.md) · [the-wandering-fire](kay/the-wandering-fire.md) · [the-darkest-road](kay/the-darkest-road.md) · [tigana](kay/tigana.md) · [a-song-for-arbonne](kay/a-song-for-arbonne.md) · [the-lions-of-al-rassan](kay/the-lions-of-al-rassan.md) · [ysabel](kay/ysabel.md)
 
 ## Waves 29–35
 
