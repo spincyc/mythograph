@@ -1,0 +1,938 @@
+{
+  "id": "story-of-an-hour",
+  "title": "The Story of an Hour | Who knows what Louise feels?",
+  "summary": "A second telegram convinces Richards, a closed door worries Josephine, and a latchkey overturns the reported death. Compare the years Louise imagines with the few movements anyone else can see.",
+  "baseline": "c417d682871f80bcabcd76f111fdd62ce3bfe8cf",
+  "targets": [
+    "story-of-an-hour-testimony",
+    "story-of-an-hour-timeline",
+    "story-of-an-hour-blocking"
+  ],
+  "confidence": "Complete reading of the public-domain story in the Society’s English web text. Two periodical page images checked at the heading, paragraph 14 and the friend’s name in the penultimate sentence. No manuscript inspection or complete print collation. Modern site content and image files are linked only.",
+  "source": {
+    "file": "chopin",
+    "url": "https://www.katechopin.org/story-hour/",
+    "bytes": 59064,
+    "sha256": "8ac9ad42509cb3879cdede507123997aa3790603389d8ac84704d576815815f6",
+    "id": "society",
+    "edition": "Kate Chopin International Society, The Story of an Hour, HTML text. Title and byline 628–629. Paragraphs 630–652. Publication note 654.",
+    "lines": 782,
+    "locator": "One-based inclusive UTF-8 raw HTML splitlines, including initial blanks. Exactly one story paragraph per line. For a portable body digest remove each enclosing p tag, decode character references once, preserve spacing and punctuation, join with LF and omit any appended newline.",
+    "bodyLines": [
+      630,
+      652
+    ],
+    "bodySha256": "de4c84234b25796f9739d8760bbdb26db6170868722950ad8bb91d3a011bf280"
+  },
+  "printWitnesses": [
+    {
+      "id": "vogue",
+      "evidence": "primary",
+      "title": "The Dream of an Hour",
+      "label": "Vogue, 6 December 1894",
+      "locator": "Heading above left column. Right column, third text line from top, opening sentence of the paragraph on living for oneself.",
+      "pronoun": false,
+      "file": "VogueDream.jpg",
+      "url": "https://www.katechopin.org/wp-content/uploads/2014/10/VogueDream.jpg",
+      "bytes": 118253,
+      "sha256": "96bd518130d5b4a98e5b350db4b7f5fea79c58c5c442ddd94b42c6a8a7169427",
+      "friendSpelling": "Richards",
+      "friendLocator": "Right column, penultimate sentence of the story, immediately before the doctors arrive."
+    },
+    {
+      "id": "life",
+      "evidence": "primary",
+      "title": "The Dream of an Hour",
+      "label": "St. Louis Life, 5 January 1895",
+      "locator": "Page 5. Heading above left column. Right column, fourth text line from top, corresponding sentence.",
+      "pronoun": true,
+      "file": "LifeDream.jpg",
+      "url": "https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg",
+      "bytes": 122327,
+      "sha256": "9d2dcd3b9a95c5d6dbf68ed5b2cf6cf1182c0938eda6b1bcd7c28c830e1c8e36",
+      "friendSpelling": "Richard",
+      "friendLocator": "Right column, penultimate sentence of the story, immediately before the doctors arrive."
+    }
+  ],
+  "secondary": {
+    "file": "notes",
+    "url": "https://www.katechopin.org/the-story-of-an-hour/",
+    "bytes": 94053,
+    "sha256": "dd0f1c3792996a2b63361680e70f13b924e3e5e30487de8c77cc300bf8d55d26",
+    "lines": [
+      [
+        651,
+        652
+      ],
+      [
+        672,
+        672
+      ],
+      [
+        694,
+        699
+      ]
+    ],
+    "note": "The Society dates publication and reprinting, describes a marked clipping, reports competing attributions of the changes and names Per Seyersted’s text as its basis. Keep the issue dates as metadata."
+  },
+  "disputed": [
+    {
+      "id": "printed-word",
+      "witnesses": [
+        "vogue",
+        "life",
+        "society"
+      ],
+      "anchor": "will",
+      "scope": "Vogue runs live for directly into during. St. Louis Life and the Society include her between them. The scans establish the readings. Responsibility for the change remains open."
+    },
+    {
+      "id": "fatality",
+      "witnesses": [
+        "office",
+        "return"
+      ],
+      "anchor": "return",
+      "scope": "The list names Brently among the dead. His entrance disproves that report. Preserve the earlier belief through the preceding paragraphs."
+    }
+  ],
+  "inferred": [
+    "The title sets an hour as a reading frame. There are no clock readings for individual actions. Keep elapsed minutes null.",
+    "The identification of the final joy with relief at seeing Brently is a possible reading of the doctors’ words. No final thought from Louise is given.",
+    "A room above the entry follows from the descent. Placement of the stairs relative to the window remains schematic."
+  ],
+  "anchors": [
+    {
+      "id": "care",
+      "lines": [
+        630,
+        630
+      ],
+      "paragraph": 1,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Her heart trouble affects the precautions taken in telling her of a supposed death.",
+      "paragraphSha256": "e98a1e275cb59ff86e88052cedf4a57efb885c0964338fefb2fad803a98d4c0f"
+    },
+    {
+      "id": "office",
+      "lines": [
+        631,
+        631
+      ],
+      "paragraph": 2,
+      "evidence": "primary",
+      "focus": "Richards",
+      "clock": "prior",
+      "claim": "Josephine breaks the news. A report received at the newspaper office listed Brently first among the dead. Richards relied on a second telegram.",
+      "paragraphSha256": "1c45d47185d4f91348e638388b1521b9cd4519ff8a00b06a37e6563bf31003fb"
+    },
+    {
+      "id": "retreat",
+      "lines": [
+        632,
+        632
+      ],
+      "paragraph": 3,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Louise weeps in her sister’s arms, then withdraws alone.",
+      "paragraphSha256": "c37378a1a438736c4f467be4f22280a43ed0e1fcc5e9053b8136f7c05b56a10f"
+    },
+    {
+      "id": "chair",
+      "lines": [
+        633,
+        633
+      ],
+      "paragraph": 4,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "She sinks into an armchair facing an open window.",
+      "paragraphSha256": "b0da213c5563582ef5764677a55aff32af4c3673ac04e0c6e5070297685b9049"
+    },
+    {
+      "id": "square",
+      "lines": [
+        634,
+        634
+      ],
+      "paragraph": 5,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She sees the square and trees. A peddler, distant singing and sparrows are audible.",
+      "paragraphSha256": "ff31703db46ec6940e12e7148bd00b81c959ce4f08ec2cf58c69b75a8fd8785e"
+    },
+    {
+      "id": "west",
+      "lines": [
+        635,
+        635
+      ],
+      "paragraph": 6,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She sees patches of blue through clouds in the west.",
+      "paragraphSha256": "67a3f70b986bbd2d3ed7d3a1e4e3f1d46c324495411fff455259aedd946ec738"
+    },
+    {
+      "id": "sob",
+      "lines": [
+        636,
+        636
+      ],
+      "paragraph": 7,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Sobs interrupt her stillness.",
+      "paragraphSha256": "c9463c15c98ddc886a50ad8bb370027c8d1e8f3b19934e411028a33b90285ddf"
+    },
+    {
+      "id": "gaze",
+      "lines": [
+        637,
+        637
+      ],
+      "paragraph": 8,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Her gaze rests on blue sky. The narrator describes a pause in thought.",
+      "paragraphSha256": "282045e999b987c04d5b03a595ce11be2f52866050d978f70c28d1ce29d0a962"
+    },
+    {
+      "id": "approach",
+      "lines": [
+        638,
+        638
+      ],
+      "paragraph": 9,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "Something as yet unnamed seems to approach through her senses.",
+      "paragraphSha256": "8cc78d0c8d69bef42b3aba76b22450496e7133591539fbcc940de5f3ebda0cc6"
+    },
+    {
+      "id": "resist",
+      "lines": [
+        639,
+        639
+      ],
+      "paragraph": 10,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She begins to recognise it and tries to resist.",
+      "paragraphSha256": "7fd7887d0414bcd9829defd06df5233736b62f6f9636580595ad6b8ea98c8015"
+    },
+    {
+      "id": "whisper",
+      "lines": [
+        640,
+        640
+      ],
+      "paragraph": 11,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She repeats a word of freedom, her eyes brighten and warmth spreads.",
+      "paragraphSha256": "66de7d0cfd610a7172eaec2fc89e6f000ca8775aa4858717d8de210c6e433e16"
+    },
+    {
+      "id": "joy",
+      "lines": [
+        641,
+        641
+      ],
+      "paragraph": 12,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She dismisses a question about the character of her joy.",
+      "paragraphSha256": "c5cf9ed34e1f8861cb22b46074c9fff23bb7b1ae4ca7e387d4e24628a96f785d"
+    },
+    {
+      "id": "funeral",
+      "lines": [
+        642,
+        642
+      ],
+      "paragraph": 13,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "imagined",
+      "claim": "She expects renewed grief at the sight of her husband’s body and imagines years belonging to herself.",
+      "paragraphSha256": "83841231b18f644c7aca8fc9b9621dfde9ce6235268023572dac09cbf6c3d4bc"
+    },
+    {
+      "id": "will",
+      "lines": [
+        643,
+        643
+      ],
+      "paragraph": 14,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "imagined",
+      "claim": "She imagines living for herself and considers the imposition of another will.",
+      "paragraphSha256": "cc80f7eb9c4ec705afea414243d084874c27f06944f92ea819fda3a7a27296b2"
+    },
+    {
+      "id": "love",
+      "lines": [
+        644,
+        644
+      ],
+      "paragraph": 15,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "prior",
+      "claim": "She recalls loving him sometimes and often feeling otherwise.",
+      "paragraphSha256": "a038048fc89c07c56aaef8519fee43a2a73653ee4257b6df7b96cb8fc576025b"
+    },
+    {
+      "id": "freedom",
+      "lines": [
+        645,
+        645
+      ],
+      "paragraph": 16,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "She keeps whispering about bodily and spiritual freedom.",
+      "paragraphSha256": "8bca00f023956353180880e9029023f1d102dd266e9b560eb19298e57ed93431"
+    },
+    {
+      "id": "keyhole",
+      "lines": [
+        646,
+        646
+      ],
+      "paragraph": 17,
+      "evidence": "primary",
+      "focus": "Josephine",
+      "clock": "present",
+      "claim": "Josephine pleads through the closed door and fears Louise will make herself ill.",
+      "paragraphSha256": "9096d2541cd2a3f60b3dfe1448831d2c891d51a49b48e7a87988ba2839c35207"
+    },
+    {
+      "id": "answer",
+      "lines": [
+        647,
+        647
+      ],
+      "paragraph": 18,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "present",
+      "claim": "Louise denies making herself ill. The narrator returns to the open window.",
+      "paragraphSha256": "db49dde07a8050b3baa08eb0f7e49fd6d1e76bc00b6b8416e7aa997725609884"
+    },
+    {
+      "id": "years",
+      "lines": [
+        648,
+        648
+      ],
+      "paragraph": 19,
+      "evidence": "primary",
+      "focus": "Louise",
+      "clock": "imagined",
+      "claim": "She welcomes future seasons and prays for length of life, recalling yesterday’s dread of the same prospect.",
+      "paragraphSha256": "27d73ba92e618cf10216e783b487d8bf66b72691917895c4e2e310a89963eab6"
+    },
+    {
+      "id": "stairs",
+      "lines": [
+        649,
+        649
+      ],
+      "paragraph": 20,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Louise opens the door and descends with Josephine. Richards waits below.",
+      "paragraphSha256": "eba89ad349246bd45a7f5535c72d2f401e7438ec04fceff783ea4f871e8152e7"
+    },
+    {
+      "id": "return",
+      "lines": [
+        650,
+        650
+      ],
+      "paragraph": 21,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Brently enters with his own key. He had been far from the accident and knew nothing of it. Richards tries to shield Louise’s view.",
+      "paragraphSha256": "26e0843b86748c072b4f7e1af276b3e32facf2b6f2498d907e06954352d8cdde"
+    },
+    {
+      "id": "late",
+      "lines": [
+        651,
+        651
+      ],
+      "paragraph": 22,
+      "evidence": "primary",
+      "focus": "narrator",
+      "clock": "present",
+      "claim": "Richards acts too late.",
+      "paragraphSha256": "7558248b7386b11af965acea2c58d217398d7d1f307429811a1a4e706b2366ae"
+    },
+    {
+      "id": "doctors",
+      "lines": [
+        652,
+        652
+      ],
+      "paragraph": 23,
+      "evidence": "primary",
+      "focus": "doctors",
+      "clock": "later",
+      "claim": "The doctors attribute Louise’s death to heart disease and fatal joy.",
+      "paragraphSha256": "490f0782757c1e7c101c47ece1d804343518d191df1ffd87f1a3e1640c25aca7"
+    }
+  ],
+  "readingIndex": [
+    {
+      "id": "s1",
+      "label": "A report reaches the house",
+      "lines": [
+        630,
+        632
+      ],
+      "anchors": [
+        "care",
+        "office",
+        "retreat"
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "The outward gaze",
+      "lines": [
+        633,
+        637
+      ],
+      "anchors": [
+        "chair",
+        "square",
+        "west",
+        "sob",
+        "gaze"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "An unnamed feeling acquires a word",
+      "lines": [
+        638,
+        641
+      ],
+      "anchors": [
+        "approach",
+        "resist",
+        "whisper",
+        "joy"
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "The future imagined and love remembered",
+      "lines": [
+        642,
+        645
+      ],
+      "anchors": [
+        "funeral",
+        "will",
+        "love",
+        "freedom"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "Two voices at a closed door",
+      "lines": [
+        646,
+        648
+      ],
+      "anchors": [
+        "keyhole",
+        "answer",
+        "years"
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "Two openings and one failed intervention",
+      "lines": [
+        649,
+        651
+      ],
+      "anchors": [
+        "stairs",
+        "return",
+        "late"
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "An explanation arrives",
+      "lines": [
+        652,
+        652
+      ],
+      "anchors": [
+        "doctors"
+      ]
+    }
+  ],
+  "cast": {
+    "louise": "Louise Mallard",
+    "brently": "Brently Mallard",
+    "josephine": "Josephine",
+    "richards": "Richards",
+    "doctors": "Doctors, collective voice"
+  },
+  "links": [
+    {
+      "source": "josephine",
+      "target": "louise",
+      "relation": "sister and messenger",
+      "anchor": "office"
+    },
+    {
+      "source": "brently",
+      "target": "louise",
+      "relation": "husband",
+      "anchor": "office"
+    },
+    {
+      "source": "richards",
+      "target": "brently",
+      "relation": "friend",
+      "anchor": "office"
+    },
+    {
+      "source": "josephine",
+      "target": "louise",
+      "relation": "asks for access",
+      "anchor": "keyhole"
+    },
+    {
+      "source": "louise",
+      "target": "josephine",
+      "relation": "opens door and descends with",
+      "anchor": "stairs"
+    },
+    {
+      "source": "richards",
+      "target": "louise",
+      "relation": "attempts to screen her view",
+      "anchor": "return"
+    },
+    {
+      "source": "doctors",
+      "target": "louise",
+      "relation": "attribute cause of death",
+      "anchor": "doctors"
+    }
+  ],
+  "gazetteer": {
+    "basis": "Schematic only. The town, newspaper office address, accident location and travel route are unnamed. No city coordinates or inferred rail itinerary.",
+    "places": [
+      {
+        "id": "office",
+        "label": "Newspaper office",
+        "anchor": "office",
+        "lonLat": null
+      },
+      {
+        "id": "accident",
+        "label": "Railroad disaster site",
+        "anchor": "return",
+        "lonLat": null
+      },
+      {
+        "id": "room",
+        "label": "Louise’s room",
+        "anchor": "retreat",
+        "lonLat": null
+      },
+      {
+        "id": "window",
+        "label": "Open window",
+        "anchor": "chair",
+        "lonLat": null
+      },
+      {
+        "id": "square",
+        "label": "Square and street below",
+        "anchor": "square",
+        "lonLat": null
+      },
+      {
+        "id": "door",
+        "label": "Closed room door",
+        "anchor": "keyhole",
+        "lonLat": null
+      },
+      {
+        "id": "stairs",
+        "label": "Stairway",
+        "anchor": "stairs",
+        "lonLat": null
+      },
+      {
+        "id": "foot",
+        "label": "Foot of stairs",
+        "anchor": "stairs",
+        "lonLat": null
+      },
+      {
+        "id": "front",
+        "label": "Front door",
+        "anchor": "return",
+        "lonLat": null
+      }
+    ]
+  },
+  "fixture": {
+    "report": [
+      {
+        "anchor": "office",
+        "voice": "richards",
+        "subject": "brently",
+        "status": "reported-dead"
+      },
+      {
+        "anchor": "return",
+        "voice": "narrator",
+        "subject": "brently",
+        "status": "alive"
+      },
+      {
+        "anchor": "doctors",
+        "voice": "doctors",
+        "subject": "louise",
+        "status": "attributed-cause"
+      }
+    ],
+    "times": [
+      {
+        "anchor": "office",
+        "plane": "recalled",
+        "minutes": null
+      },
+      {
+        "anchor": "retreat",
+        "plane": "present",
+        "minutes": null
+      },
+      {
+        "anchor": "funeral",
+        "plane": "projected",
+        "minutes": null
+      },
+      {
+        "anchor": "will",
+        "plane": "projected",
+        "minutes": null
+      },
+      {
+        "anchor": "years",
+        "plane": "yesterday",
+        "minutes": null
+      },
+      {
+        "anchor": "years",
+        "plane": "projected",
+        "minutes": null
+      },
+      {
+        "anchor": "stairs",
+        "plane": "present",
+        "minutes": null
+      },
+      {
+        "anchor": "return",
+        "plane": "present",
+        "minutes": null
+      },
+      {
+        "anchor": "doctors",
+        "plane": "later",
+        "minutes": null
+      }
+    ],
+    "edges": [
+      {
+        "anchor": "chair",
+        "source": "room",
+        "target": "window",
+        "channel": "faces"
+      },
+      {
+        "anchor": "square",
+        "source": "window",
+        "target": "square",
+        "channel": "view"
+      },
+      {
+        "anchor": "keyhole",
+        "source": "door",
+        "target": "room",
+        "channel": "voice"
+      },
+      {
+        "anchor": "answer",
+        "source": "room",
+        "target": "door",
+        "channel": "voice"
+      },
+      {
+        "anchor": "stairs",
+        "source": "room",
+        "target": "stairs",
+        "channel": "walk"
+      },
+      {
+        "anchor": "stairs",
+        "source": "stairs",
+        "target": "foot",
+        "channel": "walk"
+      },
+      {
+        "anchor": "return",
+        "source": "front",
+        "target": "foot",
+        "channel": "attempted-screen"
+      }
+    ],
+    "readings": [
+      {
+        "witness": "vogue",
+        "her": false
+      },
+      {
+        "witness": "life",
+        "her": true
+      },
+      {
+        "witness": "society",
+        "her": true
+      }
+    ]
+  },
+  "plates": [
+    {
+      "id": "story-of-an-hour-testimony",
+      "grammar": "testimony",
+      "title": "Two confident explanations",
+      "anchors": [
+        "care",
+        "office",
+        "return",
+        "late",
+        "doctors"
+      ],
+      "draw": "Draw one lane each for the office report, household belief, narrated action and doctors. Label the second telegram as a check by Richards.",
+      "interaction": "Advance to the return. Strike through only the reported fatality. Keep a speech border around the last explanation.",
+      "counterexample": "A second telegram does not establish two independent witnesses. The narrator never confirms the emotion at death."
+    },
+    {
+      "id": "story-of-an-hour-timeline",
+      "grammar": "timeline",
+      "title": "The borrowed future",
+      "anchors": [
+        "retreat",
+        "whisper",
+        "joy",
+        "funeral",
+        "will",
+        "love",
+        "years",
+        "stairs",
+        "return",
+        "doctors"
+      ],
+      "draw": "Set paragraphs on the horizontal axis. Place yesterday below and imagined seasons above the present. Use dashed outlines for every unfulfilled future.",
+      "interaction": "Switch from discourse order to the moment of imagining. Expand paragraph 19 into prayer, memory and prospect without advancing the room clock. Toggle the two print readings at 14.",
+      "counterexample": "An imagined funeral cannot become a dated death. Paragraph counts supply no minutes."
+    },
+    {
+      "id": "story-of-an-hour-blocking",
+      "grammar": "blocking",
+      "title": "Who can hear through the door?",
+      "anchors": [
+        "chair",
+        "square",
+        "keyhole",
+        "answer",
+        "stairs",
+        "return",
+        "late"
+      ],
+      "draw": "Draw the open window and closed door on opposite margins of a schematic room. Use labelled arcs for sight and voice and a solid path for the descent.",
+      "interaction": "Step from the keyhole to the opening, then the front door. Keep the effort to screen the view as an attempted gesture.",
+      "counterexample": "The ability to answer Josephine cannot give her access to Louise’s private thoughts. A window view cannot become a walk."
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:mythograph:story-of-an-hour:v1",
+    "type": "object",
+    "properties": {
+      "report": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "voice": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "subject": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "status": {
+              "enum": [
+                "reported-dead",
+                "alive",
+                "attributed-cause"
+              ]
+            }
+          },
+          "required": [
+            "anchor",
+            "voice",
+            "subject",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "uniqueItems": true
+      },
+      "times": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "plane": {
+              "enum": [
+                "recalled",
+                "present",
+                "projected",
+                "yesterday",
+                "later"
+              ]
+            },
+            "minutes": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "anchor",
+            "plane",
+            "minutes"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 9,
+        "maxItems": 9,
+        "uniqueItems": true
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "channel": {
+              "enum": [
+                "faces",
+                "view",
+                "voice",
+                "walk",
+                "attempted-screen"
+              ]
+            }
+          },
+          "required": [
+            "anchor",
+            "source",
+            "target",
+            "channel"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 7,
+        "maxItems": 7,
+        "uniqueItems": true
+      },
+      "readings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "witness": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "her": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "witness",
+            "her"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "report",
+      "times",
+      "edges",
+      "readings"
+    ],
+    "additionalProperties": false
+  },
+  "selfCheck": "import hashlib,html,os,re,json,copy\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nd=json.loads(Path('research/expansion-v6/story-of-an-hour.json').read_text())\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\ndigest=lambda b:hashlib.sha256(b).hexdigest()\ndef check(x):\n f=x['fixture']\n validator.validate(f)\n a={r['id']:r for r in x['anchors']}\n assert len(a)==len(x['anchors'])==23\n assert [k for s in x['readingIndex'] for k in s['anchors']]==list(a)\n assert [n for s in x['readingIndex'] for n in range(s['lines'][0],s['lines'][1]+1)]==list(range(630,653))\n for i,r in enumerate(a.values(),1):\n  assert r['paragraph']==i and r['lines']==[629+i]*2 and r['evidence']=='primary'\n for s in x['readingIndex']:\n  assert [a[k]['lines'][0] for k in s['anchors']]==list(range(s['lines'][0],s['lines'][1]+1))\n assert [(q['anchor'],q['voice'],q['subject'],q['status']) for q in f['report']]==[('office','richards','brently','reported-dead'),('return','narrator','brently','alive'),('doctors','doctors','louise','attributed-cause')]\n assert [(q['anchor'],q['plane']) for q in f['times']]==[('office','recalled'),('retreat','present'),('funeral','projected'),('will','projected'),('years','yesterday'),('years','projected'),('stairs','present'),('return','present'),('doctors','later')]\n assert [(q['witness'],q['her']) for q in f['readings']]==[('vogue',False),('life',True),('society',True)]\n assert [q['friendSpelling'] for q in x['printWitnesses']]==['Richards','Richard']\n assert [q['pronoun'] for q in x['printWitnesses']]==[False,True]\n places={q['id'] for q in x['gazetteer']['places'] if q['lonLat'] is None and q['anchor'] in a}\n assert len(places)==9\n for q in f['edges']: assert q['anchor'] in a and {q['source'],q['target']}<=places\n assert [q['channel'] for q in f['edges']]==['faces','view','voice','voice','walk','walk','attempted-screen']\n for q in x['links']: assert q['anchor'] in a and {q['source'],q['target']}<=x['cast'].keys()\n assert [q['id'] for q in x['plates']]==x['targets'] and len(x['targets'])==3\n for q in x['plates']:assert set(q['anchors'])<=a.keys()\ncheck(d)\nif os.getenv('CHOPIN_SOURCES'):\n folder=Path(os.environ['CHOPIN_SOURCES'])\n for ref in [d['source'],d['secondary'],*d['printWitnesses']]:\n  raw=(folder/ref['file']).read_bytes()\n  assert len(raw)==ref['bytes'] and digest(raw)==ref['sha256']\n lines=(folder/'chopin').read_text().splitlines()\n body=[html.unescape(re.fullmatch(r'<p style=\"text-align: justify;\">([^<]+)</p>',s)[1]) for s in lines[629:652]]\n assert digest('\\n'.join(body).encode())==d['source']['bodySha256']\n assert [digest(t.encode()) for t in body]==[q['paragraphSha256'] for q in d['anchors']]\n assert 'live for her during' in body[13]\ncases=[lambda x:x['fixture']['times'][2].update(minutes=25),lambda x:x['fixture'].update(extra=1),lambda x:x['readingIndex'][0].update(lines=[630,633]),lambda x:x['fixture']['report'][2].update(voice='narrator'),lambda x:x['fixture']['report'][0].update(status='alive'),lambda x:x['fixture']['edges'][1].update(channel='walk'),lambda x:x['fixture']['readings'][0].update(her=True),lambda x:x['fixture']['times'][2].update(plane='present'),lambda x:x['gazetteer']['places'][0].update(lonLat=[0,0]),lambda x:x['printWitnesses'][1].update(friendSpelling='Richards')]\nfor i,change in enumerate(cases):\n x=copy.deepcopy(d)\n change(x)\n try:check(x)\n except ValidationError:\n  assert i<2\n  continue\n except AssertionError:\n  assert i>=2\n  continue\n raise AssertionError('accepted mutation')\nprint('story-of-an-hour: 23 continuous paragraphs, 3 report states, 9 time marks, 7 spatial relations, 10 mutations rejected')"
+}

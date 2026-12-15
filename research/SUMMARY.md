@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 357 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 362 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -114,6 +114,12 @@ Thirty timeline cards, 26 verse cards and 24 separate starter references follow 
 The final five lenses add 31 timeline observations, 36 verses and 19 starter links. The [combined replay](unification-v4/last-stands.md#replaying-comparisons-2640-together) resolves 176 cards to 153 distinct destinations across the fifteen proposals. It keeps 60 starter references off the live rail and exercises 30 broken navigation cases. Adding the unfiltered proposals would cost 87,110 bytes of compact comparison JSON.
 
 [retreats](unification-v4/retreats.md) · [inheritances](unification-v4/inheritances.md) · [migrations](unification-v4/migrations.md) · [scarcity](unification-v4/scarcity.md) · [last-stands](unification-v4/last-stands.md) · [Baseline c0bb779](https://github.com/spincyc/mythograph/tree/c0bb7790c11306ba3d088615159a13e169831ac7)
+
+### Wave 34 · Short-story supplement · Owl Creek and four revelations
+
+Five complete short stories add 47 reading units, 131 anchors and 15 plate proposals. [Read the endings together](expansion-v6/owl-creek.md#read-the-ending-twice) and compare the watch and homecoming in two editions of Bierce. The Chopin scans preserve both a consequential pronoun variant and two spellings of the friend’s name. Unknown locations stay schematic.
+
+[owl-creek](expansion-v6/owl-creek.md) · [chickamauga](expansion-v6/chickamauga.md) · [signal-man](expansion-v6/signal-man.md) · [open-window](expansion-v6/open-window.md) · [story-of-an-hour](expansion-v6/story-of-an-hour.md) · [Baseline c417d68](https://github.com/spincyc/mythograph/tree/c417d682871f80bcabcd76f111fdd62ce3bfe8cf)
 
 ## Waves 22–28
 
