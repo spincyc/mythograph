@@ -1,0 +1,3263 @@
+{
+  "id": "lost",
+  "title": "Lost | Two flights, three clocks and a borrowed face",
+  "summary": "Index 121 split episodes across six seasons. Compare two different 120-entry catalogues, follow the two arrivals of Ajira 316 and separate the dead Locke from the figure entering the statue.",
+  "confidence": "Checked distributor metadata, series indexes and selected episode recaps. Scene descriptions are secondary. No complete episodes, authorized scripts, transcripts or cut-specific timecodes were available for direct verification. Geography and chronology projections are editorial.",
+  "targets": [
+    "lost",
+    "lost-timeline",
+    "lost-genealogy",
+    "lost-replays",
+    "lost-arrivals",
+    "lost-identity"
+  ],
+  "baseline": "67f58d6ee95ba08b1ce0e0495e54bd465a8e7a0b",
+  "sources": [
+    {
+      "id": "guide",
+      "evidence": "primary",
+      "url": "https://www.hulu.com/guides/lost",
+      "locator": "Opening guide paragraph, six seasons, 121 episodes including an uncut finale. Distributor metadata only."
+    },
+    {
+      "id": "shelf",
+      "evidence": "primary",
+      "url": "https://www.hulu.com/series/466b3994-b574-44f1-88bc-63707507a6cb",
+      "locator": "Series header, six seasons and 122 episodes. Catalogue total only."
+    },
+    {
+      "id": "maze",
+      "evidence": "secondary",
+      "url": "https://api.tvmaze.com/shows/123/episodes",
+      "locator": "Regular episodes in API order. Each row retains its exact TVmaze episode URL."
+    },
+    {
+      "id": "official",
+      "evidence": "secondary",
+      "url": "https://thetvdb.com/series/lost/allseasons/official",
+      "locator": "Aired Order heading and episode labels, S01E24 and S06E17–18"
+    },
+    {
+      "id": "alternate",
+      "evidence": "secondary",
+      "url": "https://thetvdb.com/series/lost/allseasons/alternate",
+      "locator": "Alternate Order heading and labels, S01E24–25 and S06E17"
+    },
+    {
+      "id": "time",
+      "evidence": "secondary",
+      "url": "https://lostpedia.fandom.com/wiki/Timeline",
+      "locator": "Post-crash, post-moving and post-return brackets"
+    },
+    {
+      "id": "order",
+      "evidence": "secondary",
+      "url": "https://www.thepopverse.com/tv-lost-watch-order-guide-chronological-release",
+      "locator": "Chronological order by year, 1954 and 1974–77"
+    },
+    {
+      "id": "church",
+      "evidence": "secondary",
+      "url": "https://www.cbsnews.com/news/lost-series-finale-theories-what-happened-on-and-off-the-island-during-the-final-episode/",
+      "locator": "Sideways discussion of Christian’s explanation and different deaths"
+    },
+    {
+      "id": "map",
+      "evidence": "secondary",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/fns-2018-0021/html",
+      "locator": "Reconstructing LOST, discussion of the changing Lostpedia Island article. Mapping context only."
+    }
+  ],
+  "catalogueConflict": {
+    "evidence": "disputed",
+    "guide": 121,
+    "shelf": 122,
+    "extraSlotIdentity": null,
+    "policy": "These two totals describe provider displays. Do not label the difference as a particular cut or invent an additional story event."
+  },
+  "readingIndex": [
+    {
+      "id": "S01E01",
+      "order": 1,
+      "title": "Pilot",
+      "aired": "2004-09-22",
+      "url": "https://www.tvmaze.com/episodes/10140/lost-1x01-pilot",
+      "official": {
+        "key": "S01E01",
+        "title": "Pilot (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/127131"
+      },
+      "alternate": {
+        "key": "S01E01",
+        "title": "Pilot (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/127131"
+      }
+    },
+    {
+      "id": "S01E02",
+      "order": 2,
+      "title": "Pilot",
+      "aired": "2004-09-29",
+      "url": "https://www.tvmaze.com/episodes/10141/lost-1x02-pilot",
+      "official": {
+        "key": "S01E02",
+        "title": "Pilot (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/127132"
+      },
+      "alternate": {
+        "key": "S01E02",
+        "title": "Pilot (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/127132"
+      }
+    },
+    {
+      "id": "S01E03",
+      "order": 3,
+      "title": "Tabula Rasa",
+      "aired": "2004-10-06",
+      "url": "https://www.tvmaze.com/episodes/10142/lost-1x03-tabula-rasa",
+      "official": {
+        "key": "S01E03",
+        "title": "Tabula Rasa",
+        "url": "https://thetvdb.com/series/lost/episodes/127133"
+      },
+      "alternate": {
+        "key": "S01E03",
+        "title": "Tabula Rasa",
+        "url": "https://thetvdb.com/series/lost/episodes/127133"
+      }
+    },
+    {
+      "id": "S01E04",
+      "order": 4,
+      "title": "Walkabout",
+      "aired": "2004-10-13",
+      "url": "https://www.tvmaze.com/episodes/10143/lost-1x04-walkabout",
+      "official": {
+        "key": "S01E04",
+        "title": "Walkabout",
+        "url": "https://thetvdb.com/series/lost/episodes/127134"
+      },
+      "alternate": {
+        "key": "S01E04",
+        "title": "Walkabout",
+        "url": "https://thetvdb.com/series/lost/episodes/127134"
+      }
+    },
+    {
+      "id": "S01E05",
+      "order": 5,
+      "title": "White Rabbit",
+      "aired": "2004-10-20",
+      "url": "https://www.tvmaze.com/episodes/10144/lost-1x05-white-rabbit",
+      "official": {
+        "key": "S01E05",
+        "title": "White Rabbit",
+        "url": "https://thetvdb.com/series/lost/episodes/127135"
+      },
+      "alternate": {
+        "key": "S01E05",
+        "title": "White Rabbit",
+        "url": "https://thetvdb.com/series/lost/episodes/127135"
+      }
+    },
+    {
+      "id": "S01E06",
+      "order": 6,
+      "title": "House of the Rising Sun",
+      "aired": "2004-10-27",
+      "url": "https://www.tvmaze.com/episodes/10145/lost-1x06-house-of-the-rising-sun",
+      "official": {
+        "key": "S01E06",
+        "title": "House of the Rising Sun",
+        "url": "https://thetvdb.com/series/lost/episodes/127136"
+      },
+      "alternate": {
+        "key": "S01E06",
+        "title": "House of the Rising Sun",
+        "url": "https://thetvdb.com/series/lost/episodes/127136"
+      }
+    },
+    {
+      "id": "S01E07",
+      "order": 7,
+      "title": "The Moth",
+      "aired": "2004-11-03",
+      "url": "https://www.tvmaze.com/episodes/10146/lost-1x07-the-moth",
+      "official": {
+        "key": "S01E07",
+        "title": "The Moth",
+        "url": "https://thetvdb.com/series/lost/episodes/127137"
+      },
+      "alternate": {
+        "key": "S01E07",
+        "title": "The Moth",
+        "url": "https://thetvdb.com/series/lost/episodes/127137"
+      }
+    },
+    {
+      "id": "S01E08",
+      "order": 8,
+      "title": "Confidence Man",
+      "aired": "2004-11-10",
+      "url": "https://www.tvmaze.com/episodes/10147/lost-1x08-confidence-man",
+      "official": {
+        "key": "S01E08",
+        "title": "Confidence Man",
+        "url": "https://thetvdb.com/series/lost/episodes/127138"
+      },
+      "alternate": {
+        "key": "S01E08",
+        "title": "Confidence Man",
+        "url": "https://thetvdb.com/series/lost/episodes/127138"
+      }
+    },
+    {
+      "id": "S01E09",
+      "order": 9,
+      "title": "Solitary",
+      "aired": "2004-11-17",
+      "url": "https://www.tvmaze.com/episodes/10148/lost-1x09-solitary",
+      "official": {
+        "key": "S01E09",
+        "title": "Solitary",
+        "url": "https://thetvdb.com/series/lost/episodes/127139"
+      },
+      "alternate": {
+        "key": "S01E09",
+        "title": "Solitary",
+        "url": "https://thetvdb.com/series/lost/episodes/127139"
+      }
+    },
+    {
+      "id": "S01E10",
+      "order": 10,
+      "title": "Raised by Another",
+      "aired": "2004-12-01",
+      "url": "https://www.tvmaze.com/episodes/10149/lost-1x10-raised-by-another",
+      "official": {
+        "key": "S01E10",
+        "title": "Raised by Another",
+        "url": "https://thetvdb.com/series/lost/episodes/127140"
+      },
+      "alternate": {
+        "key": "S01E10",
+        "title": "Raised by Another",
+        "url": "https://thetvdb.com/series/lost/episodes/127140"
+      }
+    },
+    {
+      "id": "S01E11",
+      "order": 11,
+      "title": "All the Best Cowboys Have Daddy Issues",
+      "aired": "2004-12-08",
+      "url": "https://www.tvmaze.com/episodes/10150/lost-1x11-all-the-best-cowboys-have-daddy-issues",
+      "official": {
+        "key": "S01E11",
+        "title": "All the Best Cowboys Have Daddy Issues",
+        "url": "https://thetvdb.com/series/lost/episodes/127141"
+      },
+      "alternate": {
+        "key": "S01E11",
+        "title": "All the Best Cowboys Have Daddy Issues",
+        "url": "https://thetvdb.com/series/lost/episodes/127141"
+      }
+    },
+    {
+      "id": "S01E12",
+      "order": 12,
+      "title": "Whatever the Case May Be",
+      "aired": "2005-01-05",
+      "url": "https://www.tvmaze.com/episodes/10151/lost-1x12-whatever-the-case-may-be",
+      "official": {
+        "key": "S01E12",
+        "title": "Whatever the Case May Be",
+        "url": "https://thetvdb.com/series/lost/episodes/127142"
+      },
+      "alternate": {
+        "key": "S01E12",
+        "title": "Whatever the Case May Be",
+        "url": "https://thetvdb.com/series/lost/episodes/127142"
+      }
+    },
+    {
+      "id": "S01E13",
+      "order": 13,
+      "title": "Hearts and Minds",
+      "aired": "2005-01-12",
+      "url": "https://www.tvmaze.com/episodes/10152/lost-1x13-hearts-and-minds",
+      "official": {
+        "key": "S01E13",
+        "title": "Hearts and Minds",
+        "url": "https://thetvdb.com/series/lost/episodes/127143"
+      },
+      "alternate": {
+        "key": "S01E13",
+        "title": "Hearts and Minds",
+        "url": "https://thetvdb.com/series/lost/episodes/127143"
+      }
+    },
+    {
+      "id": "S01E14",
+      "order": 14,
+      "title": "Special",
+      "aired": "2005-01-19",
+      "url": "https://www.tvmaze.com/episodes/10153/lost-1x14-special",
+      "official": {
+        "key": "S01E14",
+        "title": "Special",
+        "url": "https://thetvdb.com/series/lost/episodes/127144"
+      },
+      "alternate": {
+        "key": "S01E14",
+        "title": "Special",
+        "url": "https://thetvdb.com/series/lost/episodes/127144"
+      }
+    },
+    {
+      "id": "S01E15",
+      "order": 15,
+      "title": "Homecoming",
+      "aired": "2005-02-09",
+      "url": "https://www.tvmaze.com/episodes/10154/lost-1x15-homecoming",
+      "official": {
+        "key": "S01E15",
+        "title": "Homecoming",
+        "url": "https://thetvdb.com/series/lost/episodes/127145"
+      },
+      "alternate": {
+        "key": "S01E15",
+        "title": "Homecoming",
+        "url": "https://thetvdb.com/series/lost/episodes/127145"
+      }
+    },
+    {
+      "id": "S01E16",
+      "order": 16,
+      "title": "Outlaws",
+      "aired": "2005-02-16",
+      "url": "https://www.tvmaze.com/episodes/10155/lost-1x16-outlaws",
+      "official": {
+        "key": "S01E16",
+        "title": "Outlaws",
+        "url": "https://thetvdb.com/series/lost/episodes/127146"
+      },
+      "alternate": {
+        "key": "S01E16",
+        "title": "Outlaws",
+        "url": "https://thetvdb.com/series/lost/episodes/127146"
+      }
+    },
+    {
+      "id": "S01E17",
+      "order": 17,
+      "title": "...In Translation",
+      "aired": "2005-02-23",
+      "url": "https://www.tvmaze.com/episodes/10156/lost-1x17-in-translation",
+      "official": {
+        "key": "S01E17",
+        "title": "...In Translation",
+        "url": "https://thetvdb.com/series/lost/episodes/127147"
+      },
+      "alternate": {
+        "key": "S01E17",
+        "title": "...In Translation",
+        "url": "https://thetvdb.com/series/lost/episodes/127147"
+      }
+    },
+    {
+      "id": "S01E18",
+      "order": 18,
+      "title": "Numbers",
+      "aired": "2005-03-02",
+      "url": "https://www.tvmaze.com/episodes/10157/lost-1x18-numbers",
+      "official": {
+        "key": "S01E18",
+        "title": "Numbers",
+        "url": "https://thetvdb.com/series/lost/episodes/127148"
+      },
+      "alternate": {
+        "key": "S01E18",
+        "title": "Numbers",
+        "url": "https://thetvdb.com/series/lost/episodes/127148"
+      }
+    },
+    {
+      "id": "S01E19",
+      "order": 19,
+      "title": "Deus ex Machina",
+      "aired": "2005-03-30",
+      "url": "https://www.tvmaze.com/episodes/10158/lost-1x19-deus-ex-machina",
+      "official": {
+        "key": "S01E19",
+        "title": "Deus Ex Machina",
+        "url": "https://thetvdb.com/series/lost/episodes/127149"
+      },
+      "alternate": {
+        "key": "S01E19",
+        "title": "Deus Ex Machina",
+        "url": "https://thetvdb.com/series/lost/episodes/127149"
+      }
+    },
+    {
+      "id": "S01E20",
+      "order": 20,
+      "title": "Do No Harm",
+      "aired": "2005-04-06",
+      "url": "https://www.tvmaze.com/episodes/10159/lost-1x20-do-no-harm",
+      "official": {
+        "key": "S01E20",
+        "title": "Do No Harm",
+        "url": "https://thetvdb.com/series/lost/episodes/127150"
+      },
+      "alternate": {
+        "key": "S01E20",
+        "title": "Do No Harm",
+        "url": "https://thetvdb.com/series/lost/episodes/127150"
+      }
+    },
+    {
+      "id": "S01E21",
+      "order": 21,
+      "title": "The Greater Good",
+      "aired": "2005-05-04",
+      "url": "https://www.tvmaze.com/episodes/10160/lost-1x21-the-greater-good",
+      "official": {
+        "key": "S01E21",
+        "title": "The Greater Good (a.k.a. Sides)",
+        "url": "https://thetvdb.com/series/lost/episodes/127152"
+      },
+      "alternate": {
+        "key": "S01E21",
+        "title": "The Greater Good (a.k.a. Sides)",
+        "url": "https://thetvdb.com/series/lost/episodes/127152"
+      }
+    },
+    {
+      "id": "S01E22",
+      "order": 22,
+      "title": "Born to Run",
+      "aired": "2005-05-11",
+      "url": "https://www.tvmaze.com/episodes/10161/lost-1x22-born-to-run",
+      "official": {
+        "key": "S01E22",
+        "title": "Born to Run",
+        "url": "https://thetvdb.com/series/lost/episodes/127153"
+      },
+      "alternate": {
+        "key": "S01E22",
+        "title": "Born to Run",
+        "url": "https://thetvdb.com/series/lost/episodes/127153"
+      }
+    },
+    {
+      "id": "S01E23",
+      "order": 23,
+      "title": "Exodus (1)",
+      "aired": "2005-05-18",
+      "url": "https://www.tvmaze.com/episodes/10162/lost-1x23-exodus-1",
+      "official": {
+        "key": "S01E23",
+        "title": "Exodus (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/127154"
+      },
+      "alternate": {
+        "key": "S01E23",
+        "title": "Exodus (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/127154"
+      }
+    },
+    {
+      "id": "S01E24",
+      "order": 24,
+      "title": "Exodus (2)",
+      "aired": "2005-05-25",
+      "url": "https://www.tvmaze.com/episodes/10163/lost-1x24-exodus-2",
+      "official": {
+        "key": "S01E24",
+        "title": "Exodus (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/7515891"
+      },
+      "alternate": {
+        "key": "S01E24",
+        "title": "Exodus (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/9304794"
+      }
+    },
+    {
+      "id": "S01E25",
+      "order": 25,
+      "title": "Exodus (3)",
+      "aired": "2005-05-25",
+      "url": "https://www.tvmaze.com/episodes/10164/lost-1x25-exodus-3",
+      "official": {
+        "key": "S01E24",
+        "title": "Exodus (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/7515891"
+      },
+      "alternate": {
+        "key": "S01E25",
+        "title": "Exodus (3)",
+        "url": "https://thetvdb.com/series/lost/episodes/7515913"
+      }
+    },
+    {
+      "id": "S02E01",
+      "order": 26,
+      "title": "Man of Science, Man of Faith",
+      "aired": "2005-09-21",
+      "url": "https://www.tvmaze.com/episodes/10165/lost-2x01-man-of-science-man-of-faith",
+      "official": {
+        "key": "S02E01",
+        "title": "Man of Science, Man of Faith",
+        "url": "https://thetvdb.com/series/lost/episodes/302656"
+      },
+      "alternate": {
+        "key": "S02E01",
+        "title": "Man of Science, Man of Faith",
+        "url": "https://thetvdb.com/series/lost/episodes/302656"
+      }
+    },
+    {
+      "id": "S02E02",
+      "order": 27,
+      "title": "Adrift",
+      "aired": "2005-09-28",
+      "url": "https://www.tvmaze.com/episodes/10166/lost-2x02-adrift",
+      "official": {
+        "key": "S02E02",
+        "title": "Adrift",
+        "url": "https://thetvdb.com/series/lost/episodes/302657"
+      },
+      "alternate": {
+        "key": "S02E02",
+        "title": "Adrift",
+        "url": "https://thetvdb.com/series/lost/episodes/302657"
+      }
+    },
+    {
+      "id": "S02E03",
+      "order": 28,
+      "title": "Orientation",
+      "aired": "2005-10-05",
+      "url": "https://www.tvmaze.com/episodes/10167/lost-2x03-orientation",
+      "official": {
+        "key": "S02E03",
+        "title": "Orientation",
+        "url": "https://thetvdb.com/series/lost/episodes/301905"
+      },
+      "alternate": {
+        "key": "S02E03",
+        "title": "Orientation",
+        "url": "https://thetvdb.com/series/lost/episodes/301905"
+      }
+    },
+    {
+      "id": "S02E04",
+      "order": 29,
+      "title": "Everybody Hates Hugo",
+      "aired": "2005-10-12",
+      "url": "https://www.tvmaze.com/episodes/10168/lost-2x04-everybody-hates-hugo",
+      "official": {
+        "key": "S02E04",
+        "title": "Everybody Hates Hugo",
+        "url": "https://thetvdb.com/series/lost/episodes/302658"
+      },
+      "alternate": {
+        "key": "S02E04",
+        "title": "Everybody Hates Hugo",
+        "url": "https://thetvdb.com/series/lost/episodes/302658"
+      }
+    },
+    {
+      "id": "S02E05",
+      "order": 30,
+      "title": "...And Found",
+      "aired": "2005-10-19",
+      "url": "https://www.tvmaze.com/episodes/10169/lost-2x05-and-found",
+      "official": {
+        "key": "S02E05",
+        "title": "...And Found",
+        "url": "https://thetvdb.com/series/lost/episodes/304795"
+      },
+      "alternate": {
+        "key": "S02E05",
+        "title": "...And Found",
+        "url": "https://thetvdb.com/series/lost/episodes/304795"
+      }
+    },
+    {
+      "id": "S02E06",
+      "order": 31,
+      "title": "Abandoned",
+      "aired": "2005-11-09",
+      "url": "https://www.tvmaze.com/episodes/10170/lost-2x06-abandoned",
+      "official": {
+        "key": "S02E06",
+        "title": "Abandoned",
+        "url": "https://thetvdb.com/series/lost/episodes/301495"
+      },
+      "alternate": {
+        "key": "S02E06",
+        "title": "Abandoned",
+        "url": "https://thetvdb.com/series/lost/episodes/301495"
+      }
+    },
+    {
+      "id": "S02E07",
+      "order": 32,
+      "title": "The Other 48 Days",
+      "aired": "2005-11-16",
+      "url": "https://www.tvmaze.com/episodes/10171/lost-2x07-the-other-48-days",
+      "official": {
+        "key": "S02E07",
+        "title": "The Other 48 Days",
+        "url": "https://thetvdb.com/series/lost/episodes/304796"
+      },
+      "alternate": {
+        "key": "S02E07",
+        "title": "The Other 48 Days",
+        "url": "https://thetvdb.com/series/lost/episodes/304796"
+      }
+    },
+    {
+      "id": "S02E08",
+      "order": 33,
+      "title": "Collision",
+      "aired": "2005-11-23",
+      "url": "https://www.tvmaze.com/episodes/10172/lost-2x08-collision",
+      "official": {
+        "key": "S02E08",
+        "title": "Collision (a.k.a. Old Habits)",
+        "url": "https://thetvdb.com/series/lost/episodes/304797"
+      },
+      "alternate": {
+        "key": "S02E08",
+        "title": "Collision (a.k.a. Old Habits)",
+        "url": "https://thetvdb.com/series/lost/episodes/304797"
+      }
+    },
+    {
+      "id": "S02E09",
+      "order": 34,
+      "title": "What Kate Did",
+      "aired": "2005-11-30",
+      "url": "https://www.tvmaze.com/episodes/10173/lost-2x09-what-kate-did",
+      "official": {
+        "key": "S02E09",
+        "title": "What Kate Did",
+        "url": "https://thetvdb.com/series/lost/episodes/305929"
+      },
+      "alternate": {
+        "key": "S02E09",
+        "title": "What Kate Did",
+        "url": "https://thetvdb.com/series/lost/episodes/305929"
+      }
+    },
+    {
+      "id": "S02E10",
+      "order": 35,
+      "title": "The 23rd Psalm",
+      "aired": "2006-01-11",
+      "url": "https://www.tvmaze.com/episodes/10174/lost-2x10-the-23rd-psalm",
+      "official": {
+        "key": "S02E10",
+        "title": "The 23rd Psalm",
+        "url": "https://thetvdb.com/series/lost/episodes/305724"
+      },
+      "alternate": {
+        "key": "S02E10",
+        "title": "The 23rd Psalm",
+        "url": "https://thetvdb.com/series/lost/episodes/305724"
+      }
+    },
+    {
+      "id": "S02E11",
+      "order": 36,
+      "title": "The Hunting Party",
+      "aired": "2006-01-18",
+      "url": "https://www.tvmaze.com/episodes/10175/lost-2x11-the-hunting-party",
+      "official": {
+        "key": "S02E11",
+        "title": "The Hunting Party",
+        "url": "https://thetvdb.com/series/lost/episodes/305725"
+      },
+      "alternate": {
+        "key": "S02E11",
+        "title": "The Hunting Party",
+        "url": "https://thetvdb.com/series/lost/episodes/305725"
+      }
+    },
+    {
+      "id": "S02E12",
+      "order": 37,
+      "title": "Fire + Water",
+      "aired": "2006-01-25",
+      "url": "https://www.tvmaze.com/episodes/10176/lost-2x12-fire-water",
+      "official": {
+        "key": "S02E12",
+        "title": "Fire + Water",
+        "url": "https://thetvdb.com/series/lost/episodes/305726"
+      },
+      "alternate": {
+        "key": "S02E12",
+        "title": "Fire + Water",
+        "url": "https://thetvdb.com/series/lost/episodes/305726"
+      }
+    },
+    {
+      "id": "S02E13",
+      "order": 38,
+      "title": "The Long Con",
+      "aired": "2006-02-08",
+      "url": "https://www.tvmaze.com/episodes/10177/lost-2x13-the-long-con",
+      "official": {
+        "key": "S02E13",
+        "title": "The Long Con",
+        "url": "https://thetvdb.com/series/lost/episodes/306352"
+      },
+      "alternate": {
+        "key": "S02E13",
+        "title": "The Long Con",
+        "url": "https://thetvdb.com/series/lost/episodes/306352"
+      }
+    },
+    {
+      "id": "S02E14",
+      "order": 39,
+      "title": "One of Them",
+      "aired": "2006-02-15",
+      "url": "https://www.tvmaze.com/episodes/10178/lost-2x14-one-of-them",
+      "official": {
+        "key": "S02E14",
+        "title": "One of Them",
+        "url": "https://thetvdb.com/series/lost/episodes/306936"
+      },
+      "alternate": {
+        "key": "S02E14",
+        "title": "One of Them",
+        "url": "https://thetvdb.com/series/lost/episodes/306936"
+      }
+    },
+    {
+      "id": "S02E15",
+      "order": 40,
+      "title": "Maternity Leave",
+      "aired": "2006-03-01",
+      "url": "https://www.tvmaze.com/episodes/10179/lost-2x15-maternity-leave",
+      "official": {
+        "key": "S02E15",
+        "title": "Maternity Leave",
+        "url": "https://thetvdb.com/series/lost/episodes/306937"
+      },
+      "alternate": {
+        "key": "S02E15",
+        "title": "Maternity Leave",
+        "url": "https://thetvdb.com/series/lost/episodes/306937"
+      }
+    },
+    {
+      "id": "S02E16",
+      "order": 41,
+      "title": "The Whole Truth",
+      "aired": "2006-03-22",
+      "url": "https://www.tvmaze.com/episodes/10180/lost-2x16-the-whole-truth",
+      "official": {
+        "key": "S02E16",
+        "title": "The Whole Truth",
+        "url": "https://thetvdb.com/series/lost/episodes/306938"
+      },
+      "alternate": {
+        "key": "S02E16",
+        "title": "The Whole Truth",
+        "url": "https://thetvdb.com/series/lost/episodes/306938"
+      }
+    },
+    {
+      "id": "S02E17",
+      "order": 42,
+      "title": "Lockdown",
+      "aired": "2006-03-29",
+      "url": "https://www.tvmaze.com/episodes/10181/lost-2x17-lockdown",
+      "official": {
+        "key": "S02E17",
+        "title": "Lockdown",
+        "url": "https://thetvdb.com/series/lost/episodes/306939"
+      },
+      "alternate": {
+        "key": "S02E17",
+        "title": "Lockdown",
+        "url": "https://thetvdb.com/series/lost/episodes/306939"
+      }
+    },
+    {
+      "id": "S02E18",
+      "order": 43,
+      "title": "Dave",
+      "aired": "2006-04-05",
+      "url": "https://www.tvmaze.com/episodes/10182/lost-2x18-dave",
+      "official": {
+        "key": "S02E18",
+        "title": "Dave",
+        "url": "https://thetvdb.com/series/lost/episodes/323312"
+      },
+      "alternate": {
+        "key": "S02E18",
+        "title": "Dave",
+        "url": "https://thetvdb.com/series/lost/episodes/323312"
+      }
+    },
+    {
+      "id": "S02E19",
+      "order": 44,
+      "title": "S.O.S.",
+      "aired": "2006-04-12",
+      "url": "https://www.tvmaze.com/episodes/10183/lost-2x19-sos",
+      "official": {
+        "key": "S02E19",
+        "title": "S.O.S.",
+        "url": "https://thetvdb.com/series/lost/episodes/307343"
+      },
+      "alternate": {
+        "key": "S02E19",
+        "title": "S.O.S.",
+        "url": "https://thetvdb.com/series/lost/episodes/307343"
+      }
+    },
+    {
+      "id": "S02E20",
+      "order": 45,
+      "title": "Two for the Road",
+      "aired": "2006-05-03",
+      "url": "https://www.tvmaze.com/episodes/10184/lost-2x20-two-for-the-road",
+      "official": {
+        "key": "S02E20",
+        "title": "Two for the Road",
+        "url": "https://thetvdb.com/series/lost/episodes/323552"
+      },
+      "alternate": {
+        "key": "S02E20",
+        "title": "Two for the Road",
+        "url": "https://thetvdb.com/series/lost/episodes/323552"
+      }
+    },
+    {
+      "id": "S02E21",
+      "order": 46,
+      "title": "?",
+      "aired": "2006-05-10",
+      "url": "https://www.tvmaze.com/episodes/10185/lost-2x21",
+      "official": {
+        "key": "S02E21",
+        "title": "?",
+        "url": "https://thetvdb.com/series/lost/episodes/309661"
+      },
+      "alternate": {
+        "key": "S02E21",
+        "title": "?",
+        "url": "https://thetvdb.com/series/lost/episodes/309661"
+      }
+    },
+    {
+      "id": "S02E22",
+      "order": 47,
+      "title": "Three Minutes",
+      "aired": "2006-05-17",
+      "url": "https://www.tvmaze.com/episodes/10186/lost-2x22-three-minutes",
+      "official": {
+        "key": "S02E22",
+        "title": "Three Minutes",
+        "url": "https://thetvdb.com/series/lost/episodes/309662"
+      },
+      "alternate": {
+        "key": "S02E22",
+        "title": "Three Minutes",
+        "url": "https://thetvdb.com/series/lost/episodes/309662"
+      }
+    },
+    {
+      "id": "S02E23",
+      "order": 48,
+      "title": "Live Together, Die Alone (1)",
+      "aired": "2006-05-24",
+      "url": "https://www.tvmaze.com/episodes/10187/lost-2x23-live-together-die-alone-1",
+      "official": {
+        "key": "S02E23",
+        "title": "Live Together, Die Alone (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/307342"
+      },
+      "alternate": {
+        "key": "S02E23",
+        "title": "Live Together, Die Alone (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/307342"
+      }
+    },
+    {
+      "id": "S02E24",
+      "order": 49,
+      "title": "Live Together, Die Alone (2)",
+      "aired": "2006-05-24",
+      "url": "https://www.tvmaze.com/episodes/10188/lost-2x24-live-together-die-alone-2",
+      "official": {
+        "key": "S02E24",
+        "title": "Live Together, Die Alone (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/323553"
+      },
+      "alternate": {
+        "key": "S02E24",
+        "title": "Live Together, Die Alone (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/323553"
+      }
+    },
+    {
+      "id": "S03E01",
+      "order": 50,
+      "title": "A Tale of Two Cities",
+      "aired": "2006-10-04",
+      "url": "https://www.tvmaze.com/episodes/10189/lost-3x01-a-tale-of-two-cities",
+      "official": {
+        "key": "S03E01",
+        "title": "A Tale of Two Cities",
+        "url": "https://thetvdb.com/series/lost/episodes/307435"
+      },
+      "alternate": {
+        "key": "S03E01",
+        "title": "A Tale of Two Cities",
+        "url": "https://thetvdb.com/series/lost/episodes/307435"
+      }
+    },
+    {
+      "id": "S03E02",
+      "order": 51,
+      "title": "The Glass Ballerina",
+      "aired": "2006-10-11",
+      "url": "https://www.tvmaze.com/episodes/10190/lost-3x02-the-glass-ballerina",
+      "official": {
+        "key": "S03E02",
+        "title": "The Glass Ballerina",
+        "url": "https://thetvdb.com/series/lost/episodes/308048"
+      },
+      "alternate": {
+        "key": "S03E02",
+        "title": "The Glass Ballerina",
+        "url": "https://thetvdb.com/series/lost/episodes/308048"
+      }
+    },
+    {
+      "id": "S03E03",
+      "order": 52,
+      "title": "Further Instructions",
+      "aired": "2006-10-18",
+      "url": "https://www.tvmaze.com/episodes/10191/lost-3x03-further-instructions",
+      "official": {
+        "key": "S03E03",
+        "title": "Further Instructions",
+        "url": "https://thetvdb.com/series/lost/episodes/308049"
+      },
+      "alternate": {
+        "key": "S03E03",
+        "title": "Further Instructions",
+        "url": "https://thetvdb.com/series/lost/episodes/308049"
+      }
+    },
+    {
+      "id": "S03E04",
+      "order": 53,
+      "title": "Every Man for Himself",
+      "aired": "2006-10-25",
+      "url": "https://www.tvmaze.com/episodes/10192/lost-3x04-every-man-for-himself",
+      "official": {
+        "key": "S03E04",
+        "title": "Every Man for Himself",
+        "url": "https://thetvdb.com/series/lost/episodes/308050"
+      },
+      "alternate": {
+        "key": "S03E04",
+        "title": "Every Man for Himself",
+        "url": "https://thetvdb.com/series/lost/episodes/308050"
+      }
+    },
+    {
+      "id": "S03E05",
+      "order": 54,
+      "title": "The Cost of Living",
+      "aired": "2006-11-01",
+      "url": "https://www.tvmaze.com/episodes/10193/lost-3x05-the-cost-of-living",
+      "official": {
+        "key": "S03E05",
+        "title": "The Cost of Living",
+        "url": "https://thetvdb.com/series/lost/episodes/308051"
+      },
+      "alternate": {
+        "key": "S03E05",
+        "title": "The Cost of Living",
+        "url": "https://thetvdb.com/series/lost/episodes/308051"
+      }
+    },
+    {
+      "id": "S03E06",
+      "order": 55,
+      "title": "I Do",
+      "aired": "2006-11-08",
+      "url": "https://www.tvmaze.com/episodes/10194/lost-3x06-i-do",
+      "official": {
+        "key": "S03E06",
+        "title": "I Do",
+        "url": "https://thetvdb.com/series/lost/episodes/312127"
+      },
+      "alternate": {
+        "key": "S03E06",
+        "title": "I Do",
+        "url": "https://thetvdb.com/series/lost/episodes/312127"
+      }
+    },
+    {
+      "id": "S03E07",
+      "order": 56,
+      "title": "Not in Portland",
+      "aired": "2007-02-07",
+      "url": "https://www.tvmaze.com/episodes/10195/lost-3x07-not-in-portland",
+      "official": {
+        "key": "S03E07",
+        "title": "Not In Portland",
+        "url": "https://thetvdb.com/series/lost/episodes/312423"
+      },
+      "alternate": {
+        "key": "S03E07",
+        "title": "Not In Portland",
+        "url": "https://thetvdb.com/series/lost/episodes/312423"
+      }
+    },
+    {
+      "id": "S03E08",
+      "order": 57,
+      "title": "Flashes Before Your Eyes",
+      "aired": "2007-02-14",
+      "url": "https://www.tvmaze.com/episodes/10196/lost-3x08-flashes-before-your-eyes",
+      "official": {
+        "key": "S03E08",
+        "title": "Flashes Before Your Eyes",
+        "url": "https://thetvdb.com/series/lost/episodes/312424"
+      },
+      "alternate": {
+        "key": "S03E08",
+        "title": "Flashes Before Your Eyes",
+        "url": "https://thetvdb.com/series/lost/episodes/312424"
+      }
+    },
+    {
+      "id": "S03E09",
+      "order": 58,
+      "title": "Stranger in a Strange Land",
+      "aired": "2007-02-21",
+      "url": "https://www.tvmaze.com/episodes/10197/lost-3x09-stranger-in-a-strange-land",
+      "official": {
+        "key": "S03E09",
+        "title": "Stranger In A Strange Land",
+        "url": "https://thetvdb.com/series/lost/episodes/312425"
+      },
+      "alternate": {
+        "key": "S03E09",
+        "title": "Stranger In A Strange Land",
+        "url": "https://thetvdb.com/series/lost/episodes/312425"
+      }
+    },
+    {
+      "id": "S03E10",
+      "order": 59,
+      "title": "Tricia Tanaka is Dead",
+      "aired": "2007-02-28",
+      "url": "https://www.tvmaze.com/episodes/10198/lost-3x10-tricia-tanaka-is-dead",
+      "official": {
+        "key": "S03E10",
+        "title": "Tricia Tanaka is Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/323645"
+      },
+      "alternate": {
+        "key": "S03E10",
+        "title": "Tricia Tanaka is Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/323645"
+      }
+    },
+    {
+      "id": "S03E11",
+      "order": 60,
+      "title": "Enter 77",
+      "aired": "2007-03-07",
+      "url": "https://www.tvmaze.com/episodes/10199/lost-3x11-enter-77",
+      "official": {
+        "key": "S03E11",
+        "title": "Enter 77",
+        "url": "https://thetvdb.com/series/lost/episodes/312426"
+      },
+      "alternate": {
+        "key": "S03E11",
+        "title": "Enter 77",
+        "url": "https://thetvdb.com/series/lost/episodes/312426"
+      }
+    },
+    {
+      "id": "S03E12",
+      "order": 61,
+      "title": "Par Avion",
+      "aired": "2007-03-14",
+      "url": "https://www.tvmaze.com/episodes/10200/lost-3x12-par-avion",
+      "official": {
+        "key": "S03E12",
+        "title": "Par Avion",
+        "url": "https://thetvdb.com/series/lost/episodes/314260"
+      },
+      "alternate": {
+        "key": "S03E12",
+        "title": "Par Avion",
+        "url": "https://thetvdb.com/series/lost/episodes/314260"
+      }
+    },
+    {
+      "id": "S03E13",
+      "order": 62,
+      "title": "The Man from Tallahassee",
+      "aired": "2007-03-21",
+      "url": "https://www.tvmaze.com/episodes/10201/lost-3x13-the-man-from-tallahassee",
+      "official": {
+        "key": "S03E13",
+        "title": "The Man From Tallahassee",
+        "url": "https://thetvdb.com/series/lost/episodes/314769"
+      },
+      "alternate": {
+        "key": "S03E13",
+        "title": "The Man From Tallahassee",
+        "url": "https://thetvdb.com/series/lost/episodes/314769"
+      }
+    },
+    {
+      "id": "S03E14",
+      "order": 63,
+      "title": "Exposé",
+      "aired": "2007-03-28",
+      "url": "https://www.tvmaze.com/episodes/10202/lost-3x14-expose",
+      "official": {
+        "key": "S03E14",
+        "title": "Exposé",
+        "url": "https://thetvdb.com/series/lost/episodes/315962"
+      },
+      "alternate": {
+        "key": "S03E14",
+        "title": "Exposé",
+        "url": "https://thetvdb.com/series/lost/episodes/315962"
+      }
+    },
+    {
+      "id": "S03E15",
+      "order": 64,
+      "title": "Left Behind",
+      "aired": "2007-04-04",
+      "url": "https://www.tvmaze.com/episodes/10203/lost-3x15-left-behind",
+      "official": {
+        "key": "S03E15",
+        "title": "Left Behind",
+        "url": "https://thetvdb.com/series/lost/episodes/320755"
+      },
+      "alternate": {
+        "key": "S03E15",
+        "title": "Left Behind",
+        "url": "https://thetvdb.com/series/lost/episodes/320755"
+      }
+    },
+    {
+      "id": "S03E16",
+      "order": 65,
+      "title": "One of Us",
+      "aired": "2007-04-11",
+      "url": "https://www.tvmaze.com/episodes/10204/lost-3x16-one-of-us",
+      "official": {
+        "key": "S03E16",
+        "title": "One of Us",
+        "url": "https://thetvdb.com/series/lost/episodes/323554"
+      },
+      "alternate": {
+        "key": "S03E16",
+        "title": "One of Us",
+        "url": "https://thetvdb.com/series/lost/episodes/323554"
+      }
+    },
+    {
+      "id": "S03E17",
+      "order": 66,
+      "title": "Catch-22",
+      "aired": "2007-04-18",
+      "url": "https://www.tvmaze.com/episodes/10205/lost-3x17-catch-22",
+      "official": {
+        "key": "S03E17",
+        "title": "Catch-22",
+        "url": "https://thetvdb.com/series/lost/episodes/323555"
+      },
+      "alternate": {
+        "key": "S03E17",
+        "title": "Catch-22",
+        "url": "https://thetvdb.com/series/lost/episodes/323555"
+      }
+    },
+    {
+      "id": "S03E18",
+      "order": 67,
+      "title": "D.O.C.",
+      "aired": "2007-04-25",
+      "url": "https://www.tvmaze.com/episodes/10206/lost-3x18-doc",
+      "official": {
+        "key": "S03E18",
+        "title": "D.O.C.",
+        "url": "https://thetvdb.com/series/lost/episodes/323556"
+      },
+      "alternate": {
+        "key": "S03E18",
+        "title": "D.O.C.",
+        "url": "https://thetvdb.com/series/lost/episodes/323556"
+      }
+    },
+    {
+      "id": "S03E19",
+      "order": 68,
+      "title": "The Brig",
+      "aired": "2007-05-02",
+      "url": "https://www.tvmaze.com/episodes/10207/lost-3x19-the-brig",
+      "official": {
+        "key": "S03E19",
+        "title": "The Brig",
+        "url": "https://thetvdb.com/series/lost/episodes/327130"
+      },
+      "alternate": {
+        "key": "S03E19",
+        "title": "The Brig",
+        "url": "https://thetvdb.com/series/lost/episodes/327130"
+      }
+    },
+    {
+      "id": "S03E20",
+      "order": 69,
+      "title": "The Man Behind the Curtain",
+      "aired": "2007-05-09",
+      "url": "https://www.tvmaze.com/episodes/10208/lost-3x20-the-man-behind-the-curtain",
+      "official": {
+        "key": "S03E20",
+        "title": "The Man Behind the Curtain",
+        "url": "https://thetvdb.com/series/lost/episodes/327131"
+      },
+      "alternate": {
+        "key": "S03E20",
+        "title": "The Man Behind the Curtain",
+        "url": "https://thetvdb.com/series/lost/episodes/327131"
+      }
+    },
+    {
+      "id": "S03E21",
+      "order": 70,
+      "title": "Greatest Hits",
+      "aired": "2007-05-16",
+      "url": "https://www.tvmaze.com/episodes/10209/lost-3x21-greatest-hits",
+      "official": {
+        "key": "S03E21",
+        "title": "Greatest Hits",
+        "url": "https://thetvdb.com/series/lost/episodes/327132"
+      },
+      "alternate": {
+        "key": "S03E21",
+        "title": "Greatest Hits",
+        "url": "https://thetvdb.com/series/lost/episodes/327132"
+      }
+    },
+    {
+      "id": "S03E22",
+      "order": 71,
+      "title": "Through the Looking Glass (1)",
+      "aired": "2007-05-23",
+      "url": "https://www.tvmaze.com/episodes/10210/lost-3x22-through-the-looking-glass-1",
+      "official": {
+        "key": "S03E22",
+        "title": "Through The Looking Glass (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/328230"
+      },
+      "alternate": {
+        "key": "S03E22",
+        "title": "Through The Looking Glass (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/328230"
+      }
+    },
+    {
+      "id": "S03E23",
+      "order": 72,
+      "title": "Through the Looking Glass (2)",
+      "aired": "2007-05-23",
+      "url": "https://www.tvmaze.com/episodes/10211/lost-3x23-through-the-looking-glass-2",
+      "official": {
+        "key": "S03E23",
+        "title": "Through The Looking Glass (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/328231"
+      },
+      "alternate": {
+        "key": "S03E23",
+        "title": "Through The Looking Glass (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/328231"
+      }
+    },
+    {
+      "id": "S04E01",
+      "order": 73,
+      "title": "The Beginning of the End",
+      "aired": "2008-01-31",
+      "url": "https://www.tvmaze.com/episodes/10212/lost-4x01-the-beginning-of-the-end",
+      "official": {
+        "key": "S04E01",
+        "title": "The Beginning of the End",
+        "url": "https://thetvdb.com/series/lost/episodes/344941"
+      },
+      "alternate": {
+        "key": "S04E01",
+        "title": "The Beginning of the End",
+        "url": "https://thetvdb.com/series/lost/episodes/344941"
+      }
+    },
+    {
+      "id": "S04E02",
+      "order": 74,
+      "title": "Confirmed Dead",
+      "aired": "2008-02-07",
+      "url": "https://www.tvmaze.com/episodes/10213/lost-4x02-confirmed-dead",
+      "official": {
+        "key": "S04E02",
+        "title": "Confirmed Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/344942"
+      },
+      "alternate": {
+        "key": "S04E02",
+        "title": "Confirmed Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/344942"
+      }
+    },
+    {
+      "id": "S04E03",
+      "order": 75,
+      "title": "The Economist",
+      "aired": "2008-02-14",
+      "url": "https://www.tvmaze.com/episodes/10214/lost-4x03-the-economist",
+      "official": {
+        "key": "S04E03",
+        "title": "The Economist",
+        "url": "https://thetvdb.com/series/lost/episodes/344943"
+      },
+      "alternate": {
+        "key": "S04E03",
+        "title": "The Economist",
+        "url": "https://thetvdb.com/series/lost/episodes/344943"
+      }
+    },
+    {
+      "id": "S04E04",
+      "order": 76,
+      "title": "Eggtown",
+      "aired": "2008-02-21",
+      "url": "https://www.tvmaze.com/episodes/10215/lost-4x04-eggtown",
+      "official": {
+        "key": "S04E04",
+        "title": "Eggtown",
+        "url": "https://thetvdb.com/series/lost/episodes/344944"
+      },
+      "alternate": {
+        "key": "S04E04",
+        "title": "Eggtown",
+        "url": "https://thetvdb.com/series/lost/episodes/344944"
+      }
+    },
+    {
+      "id": "S04E05",
+      "order": 77,
+      "title": "The Constant",
+      "aired": "2008-02-28",
+      "url": "https://www.tvmaze.com/episodes/10216/lost-4x05-the-constant",
+      "official": {
+        "key": "S04E05",
+        "title": "The Constant",
+        "url": "https://thetvdb.com/series/lost/episodes/344945"
+      },
+      "alternate": {
+        "key": "S04E05",
+        "title": "The Constant",
+        "url": "https://thetvdb.com/series/lost/episodes/344945"
+      }
+    },
+    {
+      "id": "S04E06",
+      "order": 78,
+      "title": "The Other Woman",
+      "aired": "2008-03-06",
+      "url": "https://www.tvmaze.com/episodes/10217/lost-4x06-the-other-woman",
+      "official": {
+        "key": "S04E06",
+        "title": "The Other Woman",
+        "url": "https://thetvdb.com/series/lost/episodes/344946"
+      },
+      "alternate": {
+        "key": "S04E06",
+        "title": "The Other Woman",
+        "url": "https://thetvdb.com/series/lost/episodes/344946"
+      }
+    },
+    {
+      "id": "S04E07",
+      "order": 79,
+      "title": "Ji Yeon",
+      "aired": "2008-03-13",
+      "url": "https://www.tvmaze.com/episodes/10218/lost-4x07-ji-yeon",
+      "official": {
+        "key": "S04E07",
+        "title": "Ji Yeon",
+        "url": "https://thetvdb.com/series/lost/episodes/352690"
+      },
+      "alternate": {
+        "key": "S04E07",
+        "title": "Ji Yeon",
+        "url": "https://thetvdb.com/series/lost/episodes/352690"
+      }
+    },
+    {
+      "id": "S04E08",
+      "order": 80,
+      "title": "Meet Kevin Johnson",
+      "aired": "2008-03-20",
+      "url": "https://www.tvmaze.com/episodes/10219/lost-4x08-meet-kevin-johnson",
+      "official": {
+        "key": "S04E08",
+        "title": "Meet Kevin Johnson",
+        "url": "https://thetvdb.com/series/lost/episodes/352691"
+      },
+      "alternate": {
+        "key": "S04E08",
+        "title": "Meet Kevin Johnson",
+        "url": "https://thetvdb.com/series/lost/episodes/352691"
+      }
+    },
+    {
+      "id": "S04E09",
+      "order": 81,
+      "title": "The Shape of Things to Come",
+      "aired": "2008-04-24",
+      "url": "https://www.tvmaze.com/episodes/10220/lost-4x09-the-shape-of-things-to-come",
+      "official": {
+        "key": "S04E09",
+        "title": "The Shape of Things to Come",
+        "url": "https://thetvdb.com/series/lost/episodes/359058"
+      },
+      "alternate": {
+        "key": "S04E09",
+        "title": "The Shape of Things to Come",
+        "url": "https://thetvdb.com/series/lost/episodes/359058"
+      }
+    },
+    {
+      "id": "S04E10",
+      "order": 82,
+      "title": "Something Nice Back Home",
+      "aired": "2008-05-01",
+      "url": "https://www.tvmaze.com/episodes/10221/lost-4x10-something-nice-back-home",
+      "official": {
+        "key": "S04E10",
+        "title": "Something Nice Back Home",
+        "url": "https://thetvdb.com/series/lost/episodes/361107"
+      },
+      "alternate": {
+        "key": "S04E10",
+        "title": "Something Nice Back Home",
+        "url": "https://thetvdb.com/series/lost/episodes/361107"
+      }
+    },
+    {
+      "id": "S04E11",
+      "order": 83,
+      "title": "Cabin Fever",
+      "aired": "2008-05-08",
+      "url": "https://www.tvmaze.com/episodes/10222/lost-4x11-cabin-fever",
+      "official": {
+        "key": "S04E11",
+        "title": "Cabin Fever",
+        "url": "https://thetvdb.com/series/lost/episodes/361816"
+      },
+      "alternate": {
+        "key": "S04E11",
+        "title": "Cabin Fever",
+        "url": "https://thetvdb.com/series/lost/episodes/361816"
+      }
+    },
+    {
+      "id": "S04E12",
+      "order": 84,
+      "title": "There's No Place Like Home (1)",
+      "aired": "2008-05-15",
+      "url": "https://www.tvmaze.com/episodes/10223/lost-4x12-theres-no-place-like-home-1",
+      "official": {
+        "key": "S04E12",
+        "title": "There's No Place Like Home (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/361817"
+      },
+      "alternate": {
+        "key": "S04E12",
+        "title": "There's No Place Like Home (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/361817"
+      }
+    },
+    {
+      "id": "S04E13",
+      "order": 85,
+      "title": "There's No Place Like Home (2)",
+      "aired": "2008-05-29",
+      "url": "https://www.tvmaze.com/episodes/10224/lost-4x13-theres-no-place-like-home-2",
+      "official": {
+        "key": "S04E13",
+        "title": "There's No Place Like Home (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/363372"
+      },
+      "alternate": {
+        "key": "S04E13",
+        "title": "There's No Place Like Home (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/363372"
+      }
+    },
+    {
+      "id": "S04E14",
+      "order": 86,
+      "title": "There's No Place Like Home (3)",
+      "aired": "2008-05-29",
+      "url": "https://www.tvmaze.com/episodes/10225/lost-4x14-theres-no-place-like-home-3",
+      "official": {
+        "key": "S04E14",
+        "title": "There's No Place Like Home (3)",
+        "url": "https://thetvdb.com/series/lost/episodes/363373"
+      },
+      "alternate": {
+        "key": "S04E14",
+        "title": "There's No Place Like Home (3)",
+        "url": "https://thetvdb.com/series/lost/episodes/363373"
+      }
+    },
+    {
+      "id": "S05E01",
+      "order": 87,
+      "title": "Because You Left",
+      "aired": "2009-01-21",
+      "url": "https://www.tvmaze.com/episodes/10226/lost-5x01-because-you-left",
+      "official": {
+        "key": "S05E01",
+        "title": "Because You Left",
+        "url": "https://thetvdb.com/series/lost/episodes/382841"
+      },
+      "alternate": {
+        "key": "S05E01",
+        "title": "Because You Left",
+        "url": "https://thetvdb.com/series/lost/episodes/382841"
+      }
+    },
+    {
+      "id": "S05E02",
+      "order": 88,
+      "title": "The Lie",
+      "aired": "2009-01-21",
+      "url": "https://www.tvmaze.com/episodes/10227/lost-5x02-the-lie",
+      "official": {
+        "key": "S05E02",
+        "title": "The Lie",
+        "url": "https://thetvdb.com/series/lost/episodes/407452"
+      },
+      "alternate": {
+        "key": "S05E02",
+        "title": "The Lie",
+        "url": "https://thetvdb.com/series/lost/episodes/407452"
+      }
+    },
+    {
+      "id": "S05E03",
+      "order": 89,
+      "title": "Jughead",
+      "aired": "2009-01-28",
+      "url": "https://www.tvmaze.com/episodes/10228/lost-5x03-jughead",
+      "official": {
+        "key": "S05E03",
+        "title": "Jughead",
+        "url": "https://thetvdb.com/series/lost/episodes/407453"
+      },
+      "alternate": {
+        "key": "S05E03",
+        "title": "Jughead",
+        "url": "https://thetvdb.com/series/lost/episodes/407453"
+      }
+    },
+    {
+      "id": "S05E04",
+      "order": 90,
+      "title": "The Little Prince",
+      "aired": "2009-02-04",
+      "url": "https://www.tvmaze.com/episodes/10229/lost-5x04-the-little-prince",
+      "official": {
+        "key": "S05E04",
+        "title": "The Little Prince",
+        "url": "https://thetvdb.com/series/lost/episodes/407454"
+      },
+      "alternate": {
+        "key": "S05E04",
+        "title": "The Little Prince",
+        "url": "https://thetvdb.com/series/lost/episodes/407454"
+      }
+    },
+    {
+      "id": "S05E05",
+      "order": 91,
+      "title": "This Place is Death",
+      "aired": "2009-02-11",
+      "url": "https://www.tvmaze.com/episodes/10230/lost-5x05-this-place-is-death",
+      "official": {
+        "key": "S05E05",
+        "title": "This Place Is Death",
+        "url": "https://thetvdb.com/series/lost/episodes/407455"
+      },
+      "alternate": {
+        "key": "S05E05",
+        "title": "This Place Is Death",
+        "url": "https://thetvdb.com/series/lost/episodes/407455"
+      }
+    },
+    {
+      "id": "S05E06",
+      "order": 92,
+      "title": "316",
+      "aired": "2009-02-18",
+      "url": "https://www.tvmaze.com/episodes/10231/lost-5x06-316",
+      "official": {
+        "key": "S05E06",
+        "title": "316",
+        "url": "https://thetvdb.com/series/lost/episodes/414142"
+      },
+      "alternate": {
+        "key": "S05E06",
+        "title": "316",
+        "url": "https://thetvdb.com/series/lost/episodes/414142"
+      }
+    },
+    {
+      "id": "S05E07",
+      "order": 93,
+      "title": "The Life and Death of Jeremy Bentham",
+      "aired": "2009-02-25",
+      "url": "https://www.tvmaze.com/episodes/10232/lost-5x07-the-life-and-death-of-jeremy-bentham",
+      "official": {
+        "key": "S05E07",
+        "title": "The Life and Death of Jeremy Bentham",
+        "url": "https://thetvdb.com/series/lost/episodes/407456"
+      },
+      "alternate": {
+        "key": "S05E07",
+        "title": "The Life and Death of Jeremy Bentham",
+        "url": "https://thetvdb.com/series/lost/episodes/407456"
+      }
+    },
+    {
+      "id": "S05E08",
+      "order": 94,
+      "title": "LaFleur",
+      "aired": "2009-03-04",
+      "url": "https://www.tvmaze.com/episodes/10233/lost-5x08-lafleur",
+      "official": {
+        "key": "S05E08",
+        "title": "LaFleur",
+        "url": "https://thetvdb.com/series/lost/episodes/415946"
+      },
+      "alternate": {
+        "key": "S05E08",
+        "title": "LaFleur",
+        "url": "https://thetvdb.com/series/lost/episodes/415946"
+      }
+    },
+    {
+      "id": "S05E09",
+      "order": 95,
+      "title": "Namaste",
+      "aired": "2009-03-18",
+      "url": "https://www.tvmaze.com/episodes/10234/lost-5x09-namaste",
+      "official": {
+        "key": "S05E09",
+        "title": "Namaste",
+        "url": "https://thetvdb.com/series/lost/episodes/415947"
+      },
+      "alternate": {
+        "key": "S05E09",
+        "title": "Namaste",
+        "url": "https://thetvdb.com/series/lost/episodes/415947"
+      }
+    },
+    {
+      "id": "S05E10",
+      "order": 96,
+      "title": "He's Our You",
+      "aired": "2009-03-25",
+      "url": "https://www.tvmaze.com/episodes/10235/lost-5x10-hes-our-you",
+      "official": {
+        "key": "S05E10",
+        "title": "He's Our You",
+        "url": "https://thetvdb.com/series/lost/episodes/415948"
+      },
+      "alternate": {
+        "key": "S05E10",
+        "title": "He's Our You",
+        "url": "https://thetvdb.com/series/lost/episodes/415948"
+      }
+    },
+    {
+      "id": "S05E11",
+      "order": 97,
+      "title": "Whatever Happened, Happened",
+      "aired": "2009-04-01",
+      "url": "https://www.tvmaze.com/episodes/10236/lost-5x11-whatever-happened-happened",
+      "official": {
+        "key": "S05E11",
+        "title": "Whatever Happened, Happened",
+        "url": "https://thetvdb.com/series/lost/episodes/422570"
+      },
+      "alternate": {
+        "key": "S05E11",
+        "title": "Whatever Happened, Happened",
+        "url": "https://thetvdb.com/series/lost/episodes/422570"
+      }
+    },
+    {
+      "id": "S05E12",
+      "order": 98,
+      "title": "Dead is Dead",
+      "aired": "2009-04-08",
+      "url": "https://www.tvmaze.com/episodes/10237/lost-5x12-dead-is-dead",
+      "official": {
+        "key": "S05E12",
+        "title": "Dead Is Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/428846"
+      },
+      "alternate": {
+        "key": "S05E12",
+        "title": "Dead Is Dead",
+        "url": "https://thetvdb.com/series/lost/episodes/428846"
+      }
+    },
+    {
+      "id": "S05E13",
+      "order": 99,
+      "title": "Some Like It Hoth",
+      "aired": "2009-04-15",
+      "url": "https://www.tvmaze.com/episodes/10238/lost-5x13-some-like-it-hoth",
+      "official": {
+        "key": "S05E13",
+        "title": "Some Like It Hoth",
+        "url": "https://thetvdb.com/series/lost/episodes/435901"
+      },
+      "alternate": {
+        "key": "S05E13",
+        "title": "Some Like It Hoth",
+        "url": "https://thetvdb.com/series/lost/episodes/435901"
+      }
+    },
+    {
+      "id": "S05E14",
+      "order": 100,
+      "title": "The Variable",
+      "aired": "2009-04-29",
+      "url": "https://www.tvmaze.com/episodes/10239/lost-5x14-the-variable",
+      "official": {
+        "key": "S05E14",
+        "title": "The Variable",
+        "url": "https://thetvdb.com/series/lost/episodes/435902"
+      },
+      "alternate": {
+        "key": "S05E14",
+        "title": "The Variable",
+        "url": "https://thetvdb.com/series/lost/episodes/435902"
+      }
+    },
+    {
+      "id": "S05E15",
+      "order": 101,
+      "title": "Follow the Leader",
+      "aired": "2009-05-06",
+      "url": "https://www.tvmaze.com/episodes/10240/lost-5x15-follow-the-leader",
+      "official": {
+        "key": "S05E15",
+        "title": "Follow the Leader",
+        "url": "https://thetvdb.com/series/lost/episodes/442314"
+      },
+      "alternate": {
+        "key": "S05E15",
+        "title": "Follow the Leader",
+        "url": "https://thetvdb.com/series/lost/episodes/442314"
+      }
+    },
+    {
+      "id": "S05E16",
+      "order": 102,
+      "title": "The Incident (1)",
+      "aired": "2009-05-13",
+      "url": "https://www.tvmaze.com/episodes/10241/lost-5x16-the-incident-1",
+      "official": {
+        "key": "S05E16",
+        "title": "The Incident (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/447071"
+      },
+      "alternate": {
+        "key": "S05E16",
+        "title": "The Incident (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/447071"
+      }
+    },
+    {
+      "id": "S05E17",
+      "order": 103,
+      "title": "The Incident (2)",
+      "aired": "2009-05-13",
+      "url": "https://www.tvmaze.com/episodes/10242/lost-5x17-the-incident-2",
+      "official": {
+        "key": "S05E17",
+        "title": "The Incident (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/447081"
+      },
+      "alternate": {
+        "key": "S05E17",
+        "title": "The Incident (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/447081"
+      }
+    },
+    {
+      "id": "S06E01",
+      "order": 104,
+      "title": "LA X (1)",
+      "aired": "2010-02-02",
+      "url": "https://www.tvmaze.com/episodes/10243/lost-6x01-la-x-1",
+      "official": {
+        "key": "S06E01",
+        "title": "LA X (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/978171"
+      },
+      "alternate": {
+        "key": "S06E01",
+        "title": "LA X (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/978171"
+      }
+    },
+    {
+      "id": "S06E02",
+      "order": 105,
+      "title": "LA X (2)",
+      "aired": "2010-02-02",
+      "url": "https://www.tvmaze.com/episodes/10244/lost-6x02-la-x-2",
+      "official": {
+        "key": "S06E02",
+        "title": "LA X (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/1660501"
+      },
+      "alternate": {
+        "key": "S06E02",
+        "title": "LA X (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/1660501"
+      }
+    },
+    {
+      "id": "S06E03",
+      "order": 106,
+      "title": "What Kate Does",
+      "aired": "2010-02-09",
+      "url": "https://www.tvmaze.com/episodes/10245/lost-6x03-what-kate-does",
+      "official": {
+        "key": "S06E03",
+        "title": "What Kate Does",
+        "url": "https://thetvdb.com/series/lost/episodes/1155321"
+      },
+      "alternate": {
+        "key": "S06E03",
+        "title": "What Kate Does",
+        "url": "https://thetvdb.com/series/lost/episodes/1155321"
+      }
+    },
+    {
+      "id": "S06E04",
+      "order": 107,
+      "title": "The Substitute",
+      "aired": "2010-02-16",
+      "url": "https://www.tvmaze.com/episodes/10246/lost-6x04-the-substitute",
+      "official": {
+        "key": "S06E04",
+        "title": "The Substitute",
+        "url": "https://thetvdb.com/series/lost/episodes/1155331"
+      },
+      "alternate": {
+        "key": "S06E04",
+        "title": "The Substitute",
+        "url": "https://thetvdb.com/series/lost/episodes/1155331"
+      }
+    },
+    {
+      "id": "S06E05",
+      "order": 108,
+      "title": "Lighthouse",
+      "aired": "2010-02-23",
+      "url": "https://www.tvmaze.com/episodes/10247/lost-6x05-lighthouse",
+      "official": {
+        "key": "S06E05",
+        "title": "Lighthouse",
+        "url": "https://thetvdb.com/series/lost/episodes/1155311"
+      },
+      "alternate": {
+        "key": "S06E05",
+        "title": "Lighthouse",
+        "url": "https://thetvdb.com/series/lost/episodes/1155311"
+      }
+    },
+    {
+      "id": "S06E06",
+      "order": 109,
+      "title": "Sundown",
+      "aired": "2010-03-02",
+      "url": "https://www.tvmaze.com/episodes/10248/lost-6x06-sundown",
+      "official": {
+        "key": "S06E06",
+        "title": "Sundown",
+        "url": "https://thetvdb.com/series/lost/episodes/1349241"
+      },
+      "alternate": {
+        "key": "S06E06",
+        "title": "Sundown",
+        "url": "https://thetvdb.com/series/lost/episodes/1349241"
+      }
+    },
+    {
+      "id": "S06E07",
+      "order": 110,
+      "title": "Dr. Linus",
+      "aired": "2010-03-09",
+      "url": "https://www.tvmaze.com/episodes/10249/lost-6x07-dr-linus",
+      "official": {
+        "key": "S06E07",
+        "title": "Dr. Linus",
+        "url": "https://thetvdb.com/series/lost/episodes/1349251"
+      },
+      "alternate": {
+        "key": "S06E07",
+        "title": "Dr. Linus",
+        "url": "https://thetvdb.com/series/lost/episodes/1349251"
+      }
+    },
+    {
+      "id": "S06E08",
+      "order": 111,
+      "title": "Recon",
+      "aired": "2010-03-16",
+      "url": "https://www.tvmaze.com/episodes/10250/lost-6x08-recon",
+      "official": {
+        "key": "S06E08",
+        "title": "Recon",
+        "url": "https://thetvdb.com/series/lost/episodes/1349261"
+      },
+      "alternate": {
+        "key": "S06E08",
+        "title": "Recon",
+        "url": "https://thetvdb.com/series/lost/episodes/1349261"
+      }
+    },
+    {
+      "id": "S06E09",
+      "order": 112,
+      "title": "Ab Aeterno",
+      "aired": "2010-03-23",
+      "url": "https://www.tvmaze.com/episodes/10251/lost-6x09-ab-aeterno",
+      "official": {
+        "key": "S06E09",
+        "title": "Ab Aeterno",
+        "url": "https://thetvdb.com/series/lost/episodes/1349331"
+      },
+      "alternate": {
+        "key": "S06E09",
+        "title": "Ab Aeterno",
+        "url": "https://thetvdb.com/series/lost/episodes/1349331"
+      }
+    },
+    {
+      "id": "S06E10",
+      "order": 113,
+      "title": "The Package",
+      "aired": "2010-03-30",
+      "url": "https://www.tvmaze.com/episodes/10252/lost-6x10-the-package",
+      "official": {
+        "key": "S06E10",
+        "title": "The Package",
+        "url": "https://thetvdb.com/series/lost/episodes/1665361"
+      },
+      "alternate": {
+        "key": "S06E10",
+        "title": "The Package",
+        "url": "https://thetvdb.com/series/lost/episodes/1665361"
+      }
+    },
+    {
+      "id": "S06E11",
+      "order": 114,
+      "title": "Happily Ever After",
+      "aired": "2010-04-06",
+      "url": "https://www.tvmaze.com/episodes/10253/lost-6x11-happily-ever-after",
+      "official": {
+        "key": "S06E11",
+        "title": "Happily Ever After",
+        "url": "https://thetvdb.com/series/lost/episodes/1684931"
+      },
+      "alternate": {
+        "key": "S06E11",
+        "title": "Happily Ever After",
+        "url": "https://thetvdb.com/series/lost/episodes/1684931"
+      }
+    },
+    {
+      "id": "S06E12",
+      "order": 115,
+      "title": "Everybody Loves Hugo",
+      "aired": "2010-04-13",
+      "url": "https://www.tvmaze.com/episodes/10254/lost-6x12-everybody-loves-hugo",
+      "official": {
+        "key": "S06E12",
+        "title": "Everybody Loves Hugo",
+        "url": "https://thetvdb.com/series/lost/episodes/1685071"
+      },
+      "alternate": {
+        "key": "S06E12",
+        "title": "Everybody Loves Hugo",
+        "url": "https://thetvdb.com/series/lost/episodes/1685071"
+      }
+    },
+    {
+      "id": "S06E13",
+      "order": 116,
+      "title": "The Last Recruit",
+      "aired": "2010-04-20",
+      "url": "https://www.tvmaze.com/episodes/10255/lost-6x13-the-last-recruit",
+      "official": {
+        "key": "S06E13",
+        "title": "The Last Recruit",
+        "url": "https://thetvdb.com/series/lost/episodes/1685161"
+      },
+      "alternate": {
+        "key": "S06E13",
+        "title": "The Last Recruit",
+        "url": "https://thetvdb.com/series/lost/episodes/1685161"
+      }
+    },
+    {
+      "id": "S06E14",
+      "order": 117,
+      "title": "The Candidate",
+      "aired": "2010-05-04",
+      "url": "https://www.tvmaze.com/episodes/10256/lost-6x14-the-candidate",
+      "official": {
+        "key": "S06E14",
+        "title": "The Candidate",
+        "url": "https://thetvdb.com/series/lost/episodes/1685171"
+      },
+      "alternate": {
+        "key": "S06E14",
+        "title": "The Candidate",
+        "url": "https://thetvdb.com/series/lost/episodes/1685171"
+      }
+    },
+    {
+      "id": "S06E15",
+      "order": 118,
+      "title": "Across the Sea",
+      "aired": "2010-05-11",
+      "url": "https://www.tvmaze.com/episodes/10257/lost-6x15-across-the-sea",
+      "official": {
+        "key": "S06E15",
+        "title": "Across the Sea",
+        "url": "https://thetvdb.com/series/lost/episodes/1685181"
+      },
+      "alternate": {
+        "key": "S06E15",
+        "title": "Across the Sea",
+        "url": "https://thetvdb.com/series/lost/episodes/1685181"
+      }
+    },
+    {
+      "id": "S06E16",
+      "order": 119,
+      "title": "What They Died For",
+      "aired": "2010-05-18",
+      "url": "https://www.tvmaze.com/episodes/10258/lost-6x16-what-they-died-for",
+      "official": {
+        "key": "S06E16",
+        "title": "What They Died For",
+        "url": "https://thetvdb.com/series/lost/episodes/1685191"
+      },
+      "alternate": {
+        "key": "S06E16",
+        "title": "What They Died For",
+        "url": "https://thetvdb.com/series/lost/episodes/1685191"
+      }
+    },
+    {
+      "id": "S06E17",
+      "order": 120,
+      "title": "The End (1)",
+      "aired": "2010-05-23",
+      "url": "https://www.tvmaze.com/episodes/10259/lost-6x17-the-end-1",
+      "official": {
+        "key": "S06E17",
+        "title": "The End (1)",
+        "url": "https://thetvdb.com/series/lost/episodes/1685201"
+      },
+      "alternate": {
+        "key": "S06E17",
+        "title": "The End",
+        "url": "https://thetvdb.com/series/lost/episodes/9321408"
+      }
+    },
+    {
+      "id": "S06E18",
+      "order": 121,
+      "title": "The End (2)",
+      "aired": "2010-05-23",
+      "url": "https://www.tvmaze.com/episodes/10260/lost-6x18-the-end-2",
+      "official": {
+        "key": "S06E18",
+        "title": "The End (2)",
+        "url": "https://thetvdb.com/series/lost/episodes/1685211"
+      },
+      "alternate": {
+        "key": "S06E17",
+        "title": "The End",
+        "url": "https://thetvdb.com/series/lost/episodes/9321408"
+      }
+    }
+  ],
+  "sameDate": [
+    {
+      "date": "2005-05-25",
+      "units": [
+        "S01E24",
+        "S01E25"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2006-05-24",
+      "units": [
+        "S02E23",
+        "S02E24"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2007-05-23",
+      "units": [
+        "S03E22",
+        "S03E23"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2008-05-29",
+      "units": [
+        "S04E13",
+        "S04E14"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2009-01-21",
+      "units": [
+        "S05E01",
+        "S05E02"
+      ],
+      "form": "different titles"
+    },
+    {
+      "date": "2009-05-13",
+      "units": [
+        "S05E16",
+        "S05E17"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2010-02-02",
+      "units": [
+        "S06E01",
+        "S06E02"
+      ],
+      "form": "parts of one title"
+    },
+    {
+      "date": "2010-05-23",
+      "units": [
+        "S06E17",
+        "S06E18"
+      ],
+      "form": "parts of one title"
+    }
+  ],
+  "policy": {
+    "readingIndex": "Secondary TVmaze regular episode order, excluding recaps, web shorts and the DVD epilogue. One-based split slots are stable. Same air date is a grouping key only. For a many-to-one row take the maximum slot as the optional completion gate. Never infer synchronized runtimes.",
+    "anchors": "Secondary recap cues. Resolve the first and last keys inclusively. A combined locator makes no claim about the exact split edit. The record locates an action within the named scene. Use the linked recap and the split episode URLs for review.",
+    "clock": "Inferred era bands from time and order sources, stored independently of episode air dates. Text labels without digits are deliberately unplaced. Sideways chronology has no sortable year. Reuse a replay key to link views of an event without duplicating it.",
+    "layout": "Inferred 1200 × 760 canvas, origin upper left. Group by setting. No mileage, route bearing or scale follows. Keep the sideways inset outside the island projection.",
+    "graph": "Secondary relationship claims point to anchor IDs. Identity, disguise, family and succession are separate directed relations. The false identity is a claim attributed to the impostor."
+  },
+  "places": [
+    {
+      "id": "bamboo",
+      "xy": [
+        270,
+        410
+      ],
+      "layer": "island",
+      "name": "Bamboo grove"
+    },
+    {
+      "id": "beach",
+      "xy": [
+        230,
+        575
+      ],
+      "layer": "island",
+      "name": "Fuselage camp"
+    },
+    {
+      "id": "ridge",
+      "xy": [
+        460,
+        350
+      ],
+      "layer": "island",
+      "name": "High ground"
+    },
+    {
+      "id": "tail",
+      "xy": [
+        610,
+        150
+      ],
+      "layer": "island",
+      "name": "Tail beach"
+    },
+    {
+      "id": "swan",
+      "xy": [
+        370,
+        460
+      ],
+      "layer": "island",
+      "name": "Swan site"
+    },
+    {
+      "id": "balloon",
+      "xy": [
+        520,
+        245
+      ],
+      "layer": "island",
+      "name": "Balloon grave"
+    },
+    {
+      "id": "barracks",
+      "xy": [
+        345,
+        240
+      ],
+      "layer": "island",
+      "name": "Barracks"
+    },
+    {
+      "id": "orchid",
+      "xy": [
+        205,
+        195
+      ],
+      "layer": "island",
+      "name": "Orchid and wheel"
+    },
+    {
+      "id": "statue",
+      "xy": [
+        105,
+        380
+      ],
+      "layer": "island",
+      "name": "Statue base"
+    },
+    {
+      "id": "heart",
+      "xy": [
+        310,
+        330
+      ],
+      "layer": "island",
+      "name": "Heart"
+    },
+    {
+      "id": "camp",
+      "xy": [
+        510,
+        120
+      ],
+      "layer": "island",
+      "name": "Others’ camp"
+    },
+    {
+      "id": "fire",
+      "xy": [
+        475,
+        530
+      ],
+      "layer": "island",
+      "name": "Jacob’s campfire"
+    },
+    {
+      "id": "hydra",
+      "xy": [
+        715,
+        95
+      ],
+      "layer": "satellite",
+      "name": "Hydra island"
+    },
+    {
+      "id": "glass",
+      "xy": [
+        185,
+        695
+      ],
+      "layer": "sea",
+      "name": "Looking Glass"
+    },
+    {
+      "id": "raft",
+      "xy": [
+        620,
+        615
+      ],
+      "layer": "sea",
+      "name": "Raft"
+    },
+    {
+      "id": "ship",
+      "xy": [
+        720,
+        455
+      ],
+      "layer": "sea",
+      "name": "Kahana"
+    },
+    {
+      "id": "australia",
+      "xy": [
+        960,
+        105
+      ],
+      "layer": "mainland",
+      "name": "Australia"
+    },
+    {
+      "id": "london",
+      "xy": [
+        1070,
+        165
+      ],
+      "layer": "mainland",
+      "name": "London"
+    },
+    {
+      "id": "oxford",
+      "xy": [
+        910,
+        165
+      ],
+      "layer": "mainland",
+      "name": "Oxford"
+    },
+    {
+      "id": "la",
+      "xy": [
+        915,
+        270
+      ],
+      "layer": "mainland",
+      "name": "Los Angeles"
+    },
+    {
+      "id": "korea",
+      "xy": [
+        1040,
+        355
+      ],
+      "layer": "mainland",
+      "name": "Korea"
+    },
+    {
+      "id": "tenerife",
+      "xy": [
+        980,
+        445
+      ],
+      "layer": "mainland",
+      "name": "Tenerife"
+    },
+    {
+      "id": "arrival",
+      "xy": [
+        900,
+        610
+      ],
+      "layer": "sideways",
+      "name": "Flight and airport"
+    },
+    {
+      "id": "marina",
+      "xy": [
+        1040,
+        610
+      ],
+      "layer": "sideways",
+      "name": "Marina"
+    },
+    {
+      "id": "church",
+      "xy": [
+        990,
+        700
+      ],
+      "layer": "sideways",
+      "name": "Church"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "wake",
+      "start": "S01E01",
+      "end": "S01E01",
+      "place": "bamboo",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Jack wakes among bamboo before reaching the fuselage survivors.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Pilot_(Lost)"
+    },
+    {
+      "id": "loop",
+      "start": "S01E02",
+      "end": "S01E02",
+      "place": "ridge",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Shannon translates the repeating French signal during the hike for reception.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Pilot_(Lost)"
+    },
+    {
+      "id": "chair",
+      "start": "S01E04",
+      "end": "S01E04",
+      "place": "australia",
+      "era": "pre-crash",
+      "mode": "flashback",
+      "cue": "The refusal of Locke’s walkabout reveals his wheelchair.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Walkabout_(Lost)"
+    },
+    {
+      "id": "legs",
+      "start": "S01E04",
+      "end": "S01E04",
+      "place": "beach",
+      "era": "2004",
+      "mode": "replay",
+      "cue": "At the wreck Locke discovers he can stand.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Walkabout_(Lost)"
+    },
+    {
+      "id": "walt",
+      "start": "S01E24",
+      "end": "S01E25",
+      "place": "raft",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Michael loses his son Walt to the party intercepting the raft.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Exodus_(Lost)"
+    },
+    {
+      "id": "door",
+      "start": "S01E24",
+      "end": "S01E25",
+      "place": "swan",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Jack and Locke peer down through the opened hatch.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Exodus_(Lost)"
+    },
+    {
+      "id": "timer",
+      "start": "S02E03",
+      "end": "S02E03",
+      "place": "swan",
+      "era": "2004",
+      "mode": "present",
+      "cue": "The orientation film assigns a 108-minute cycle to the Swan.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Orientation_(Lost)"
+    },
+    {
+      "id": "tail",
+      "start": "S02E07",
+      "end": "S02E07",
+      "place": "tail",
+      "era": "2004",
+      "mode": "replay",
+      "cue": "The rear section falls into the sea and survivors swim ashore.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Other_48_Days"
+    },
+    {
+      "id": "grave",
+      "start": "S02E17",
+      "end": "S02E17",
+      "place": "balloon",
+      "era": "2004",
+      "mode": "report",
+      "cue": "Sayid reports finding the real Henry Gale’s identification in the grave.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Lockdown_(Lost)"
+    },
+    {
+      "id": "first-failure",
+      "start": "S02E23",
+      "end": "S02E24",
+      "place": "swan",
+      "era": "2004",
+      "mode": "reconstruction",
+      "cue": "Desmond relates the earlier missed reset to Flight 815’s fall.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Live_Together,_Die_Alone"
+    },
+    {
+      "id": "failsafe",
+      "start": "S02E23",
+      "end": "S02E24",
+      "place": "swan",
+      "era": "2004",
+      "mode": "present",
+      "cue": "The later countdown runs out and Desmond intervenes with the fail-safe.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Live_Together,_Die_Alone"
+    },
+    {
+      "id": "club",
+      "start": "S03E01",
+      "end": "S03E01",
+      "place": "barracks",
+      "era": "2004",
+      "mode": "replay",
+      "cue": "Ben and the book-club party watch the breakup overhead.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities_(Lost)"
+    },
+    {
+      "id": "ring",
+      "start": "S03E08",
+      "end": "S03E08",
+      "place": "london",
+      "era": "1996",
+      "mode": "displacement",
+      "cue": "After the implosion Desmond relives his time with Penny and meets Eloise in the shop.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Flashes_Before_Your_Eyes"
+    },
+    {
+      "id": "warning",
+      "start": "S03E22",
+      "end": "S03E23",
+      "place": "glass",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Charlie passes Desmond the warning about the freighter after contacting Penny.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Through_the_Looking_Glass_(Lost)"
+    },
+    {
+      "id": "kin",
+      "start": "S03E22",
+      "end": "S03E23",
+      "place": "ridge",
+      "era": "2004",
+      "mode": "present",
+      "cue": "On the way to the tower Danielle and her daughter Alex meet. Ben raised Alex.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Through_the_Looking_Glass_(Lost)"
+    },
+    {
+      "id": "airport",
+      "start": "S03E22",
+      "end": "S03E23",
+      "place": "la",
+      "era": "post-rescue",
+      "mode": "flashforward",
+      "cue": "Kate’s arrival reveals the direction of Jack’s off-island sequence.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Through_the_Looking_Glass_(Lost)"
+    },
+    {
+      "id": "lab",
+      "start": "S04E05",
+      "end": "S04E05",
+      "place": "oxford",
+      "era": "1996",
+      "mode": "consciousness",
+      "cue": "Desmond seeks out the younger Daniel Faraday.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Constant"
+    },
+    {
+      "id": "number",
+      "start": "S04E05",
+      "end": "S04E05",
+      "place": "london",
+      "era": "1996",
+      "mode": "consciousness",
+      "cue": "Desmond asks Penny to keep her number for a call on Christmas Eve 2004.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Constant"
+    },
+    {
+      "id": "call",
+      "start": "S04E05",
+      "end": "S04E05",
+      "place": "ship",
+      "era": "2004",
+      "mode": "consciousness",
+      "cue": "On the freighter Desmond reaches Penny by telephone.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Constant"
+    },
+    {
+      "id": "panda",
+      "start": "S04E07",
+      "end": "S04E07",
+      "place": "korea",
+      "era": "pre-crash",
+      "mode": "flashback",
+      "cue": "Newly married Jin brings a panda for another family.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Ji_Yeon_(Lost)"
+    },
+    {
+      "id": "birth",
+      "start": "S04E07",
+      "end": "S04E07",
+      "place": "korea",
+      "era": "post-rescue",
+      "mode": "flashforward",
+      "cue": "Sun gives birth to Ji Yeon.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Ji_Yeon_(Lost)"
+    },
+    {
+      "id": "wheel",
+      "start": "S04E13",
+      "end": "S04E14",
+      "place": "orchid",
+      "era": "2004",
+      "mode": "present",
+      "cue": "Ben turns the wheel below the Orchid and the island vanishes from view.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/There's_No_Place_Like_Home_(Lost)"
+    },
+    {
+      "id": "coffin",
+      "start": "S04E13",
+      "end": "S04E14",
+      "place": "la",
+      "era": "2007",
+      "mode": "flashforward",
+      "cue": "Jack’s visit reveals the body in the coffin as Locke’s.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/There's_No_Place_Like_Home_(Lost)"
+    },
+    {
+      "id": "compass",
+      "start": "S05E03",
+      "end": "S05E03",
+      "place": "camp",
+      "era": "1954",
+      "mode": "displacement",
+      "cue": "Locke approaches Richard with the compass and asks for a visit after his birth.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Jughead_(Lost)"
+    },
+    {
+      "id": "bentham",
+      "start": "S05E07",
+      "end": "S05E07",
+      "place": "la",
+      "era": "2007",
+      "mode": "flashback",
+      "cue": "Ben kills Locke during the latter’s mainland mission under the Bentham name.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Life_and_Death_of_Jeremy_Bentham"
+    },
+    {
+      "id": "lafleur",
+      "start": "S05E08",
+      "end": "S05E08",
+      "place": "barracks",
+      "era": "1974",
+      "mode": "displacement",
+      "cue": "Sawyer gives Horace the name James LaFleur and a shipwreck story.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/LaFleur_(Lost)"
+    },
+    {
+      "id": "security",
+      "start": "S05E08",
+      "end": "S05E08",
+      "place": "barracks",
+      "era": "1977",
+      "mode": "displacement",
+      "cue": "Three years on, Sawyer heads security and shares a home with Juliet.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/LaFleur_(Lost)"
+    },
+    {
+      "id": "newcomers",
+      "start": "S05E09",
+      "end": "S05E09",
+      "place": "barracks",
+      "era": "1977",
+      "mode": "displacement",
+      "cue": "Sawyer places Jack, Kate and Hurley among the new recruits.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Namaste_(Lost)"
+    },
+    {
+      "id": "landing",
+      "start": "S05E09",
+      "end": "S05E09",
+      "place": "hydra",
+      "era": "2007",
+      "mode": "present",
+      "cue": "The remaining passengers of Ajira 316 land apart from those displaced.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Namaste_(Lost)"
+    },
+    {
+      "id": "photo",
+      "start": "S05E09",
+      "end": "S05E09",
+      "place": "barracks",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Sun and Frank see the recruits’ photograph from 1977.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Namaste_(Lost)"
+    },
+    {
+      "id": "son",
+      "start": "S05E14",
+      "end": "S05E14",
+      "place": "camp",
+      "era": "1977",
+      "mode": "displacement",
+      "cue": "Daniel tells the younger Eloise she is his mother as he dies.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Variable"
+    },
+    {
+      "id": "incident",
+      "start": "S05E16",
+      "end": "S05E17",
+      "place": "swan",
+      "era": "1977",
+      "mode": "displacement",
+      "cue": "Juliet falls into the shaft at the Swan construction site. A white flash closes the sequence.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Incident_(Lost)"
+    },
+    {
+      "id": "mask",
+      "start": "S05E16",
+      "end": "S05E17",
+      "place": "statue",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Ilana shows Locke’s corpse outside as Ben kills Jacob inside at the urging of the man wearing Locke’s appearance.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_Incident_(Lost)"
+    },
+    {
+      "id": "landing-x",
+      "start": "S06E01",
+      "end": "S06E02",
+      "place": "arrival",
+      "era": null,
+      "mode": "sideways",
+      "cue": "Flight 815 reaches Los Angeles in the apparent alternative.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/LA_X"
+    },
+    {
+      "id": "rubble",
+      "start": "S06E01",
+      "end": "S06E02",
+      "place": "swan",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Sawyer and the others find Juliet in the ruined station after the flash.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/LA_X"
+    },
+    {
+      "id": "smoke",
+      "start": "S06E01",
+      "end": "S06E02",
+      "place": "statue",
+      "era": "2007",
+      "mode": "present",
+      "cue": "The figure in Locke’s shape becomes the smoke monster in the statue chamber.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/LA_X"
+    },
+    {
+      "id": "ricardo",
+      "start": "S06E09",
+      "end": "S06E09",
+      "place": "tenerife",
+      "era": "1867",
+      "mode": "flashback",
+      "cue": "Ricardo’s search for medicine for Isabella precedes his departure.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Ab_Aeterno"
+    },
+    {
+      "id": "glass-x",
+      "start": "S06E11",
+      "end": "S06E11",
+      "place": "marina",
+      "era": null,
+      "mode": "sideways",
+      "cue": "Charlie’s submerged hand prompts Desmond’s memory of the warning.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Happily_Ever_After_(Lost)"
+    },
+    {
+      "id": "brothers",
+      "start": "S06E15",
+      "end": "S06E15",
+      "place": "heart",
+      "era": "ancient",
+      "mode": "flashback",
+      "cue": "Jacob takes over the guardianship and his brother’s entry into the light precedes the emergence of smoke.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/Across_the_Sea_(Lost)"
+    },
+    {
+      "id": "volunteer",
+      "start": "S06E16",
+      "end": "S06E16",
+      "place": "fire",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Jack volunteers to take over from Jacob at the campfire.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/What_They_Died_For"
+    },
+    {
+      "id": "handoff",
+      "start": "S06E17",
+      "end": "S06E18",
+      "place": "heart",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Jack entrusts the role to Hurley and restores the light.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_End_(Lost)"
+    },
+    {
+      "id": "last",
+      "start": "S06E17",
+      "end": "S06E18",
+      "place": "bamboo",
+      "era": "2007",
+      "mode": "present",
+      "cue": "Jack sees the departing aircraft with Vincent beside him.",
+      "evidence": "secondary",
+      "url": "https://en.wikipedia.org/wiki/The_End_(Lost)"
+    },
+    {
+      "id": "reunion",
+      "start": "S06E17",
+      "end": "S06E18",
+      "place": "church",
+      "era": null,
+      "mode": "sideways",
+      "cue": "Christian explains to Jack that the people gathering have died at different times.",
+      "evidence": "secondary",
+      "url": "https://www.cbsnews.com/news/lost-series-finale-theories-what-happened-on-and-off-the-island-during-the-final-episode/"
+    }
+  ],
+  "joins": [
+    {
+      "id": "815",
+      "type": "views-of-one-crash",
+      "anchors": [
+        "wake",
+        "legs",
+        "tail",
+        "first-failure",
+        "club"
+      ],
+      "evidence": "inferred",
+      "year": 2004,
+      "rule": "Select a single incident with distinct before, during and aftermath views. Desmond’s reconstruction is an attributed cause."
+    },
+    {
+      "id": "316",
+      "type": "arrival-partition",
+      "anchors": [
+        "landing",
+        "newcomers",
+        "photo"
+      ],
+      "evidence": "secondary",
+      "year": 2007,
+      "displaced1977": [
+        "jack",
+        "kate",
+        "hurley",
+        "sayid"
+      ],
+      "remaining2007": [
+        "sun",
+        "ben",
+        "frank"
+      ],
+      "inPhoto": [
+        "jack",
+        "kate",
+        "hurley"
+      ],
+      "rule": "Shown people only. Sayid travels to 1977 but is outside the three-person recruit group. Photo year is distinct from viewing year."
+    },
+    {
+      "id": "constant",
+      "type": "memory-link",
+      "anchors": [
+        "lab",
+        "number",
+        "call"
+      ],
+      "evidence": "secondary",
+      "rule": "One consciousness alternates. No physical Oxford–freighter transit and no additional Desmond."
+    },
+    {
+      "id": "panda",
+      "type": "false-simultaneity",
+      "anchors": [
+        "panda",
+        "birth"
+      ],
+      "evidence": "secondary",
+      "rule": "The panda is for a different family. Never align these births."
+    },
+    {
+      "id": "failure",
+      "type": "different-incidents",
+      "anchors": [
+        "first-failure",
+        "failsafe"
+      ],
+      "evidence": "secondary",
+      "rule": "Do not collapse the two counter expirations."
+    },
+    {
+      "id": "white",
+      "type": "cut",
+      "anchors": [
+        "incident",
+        "landing-x",
+        "rubble"
+      ],
+      "evidence": "inferred",
+      "causesSideways": null,
+      "rule": "Presentation order here carries no alternate-history causal edge."
+    },
+    {
+      "id": "recall",
+      "type": "memory-link",
+      "anchors": [
+        "warning",
+        "glass-x"
+      ],
+      "evidence": "secondary",
+      "rule": "The hand reappears as a memory across domains."
+    },
+    {
+      "id": "frame",
+      "type": "bookends",
+      "anchors": [
+        "wake",
+        "last",
+        "reunion"
+      ],
+      "evidence": "inferred",
+      "rule": "The bamboo scenes bracket Jack’s island story. The reunion is outside calendar time."
+    }
+  ],
+  "edges": [
+    {
+      "id": "michael-parent-walt",
+      "source": "michael",
+      "target": "walt",
+      "relation": "parent",
+      "anchor": "walt",
+      "evidence": "secondary"
+    },
+    {
+      "id": "danielle-parent-alex",
+      "source": "danielle",
+      "target": "alex",
+      "relation": "parent",
+      "anchor": "kin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ben-adoptive-parent-alex",
+      "source": "ben",
+      "target": "alex",
+      "relation": "adoptive-parent",
+      "anchor": "kin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "desmond-partner-penny",
+      "source": "desmond",
+      "target": "penny",
+      "relation": "partner",
+      "anchor": "number",
+      "evidence": "secondary"
+    },
+    {
+      "id": "jin-spouse-sun",
+      "source": "jin",
+      "target": "sun",
+      "relation": "spouse",
+      "anchor": "panda",
+      "evidence": "secondary"
+    },
+    {
+      "id": "sun-parent-ji-yeon",
+      "source": "sun",
+      "target": "ji-yeon",
+      "relation": "parent",
+      "anchor": "birth",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ben-assumed-name-henry-gale",
+      "source": "ben",
+      "target": "henry-gale",
+      "relation": "assumed-name",
+      "anchor": "grave",
+      "evidence": "secondary"
+    },
+    {
+      "id": "locke-assumed-name-jeremy-bentham",
+      "source": "locke",
+      "target": "jeremy-bentham",
+      "relation": "assumed-name",
+      "anchor": "bentham",
+      "evidence": "secondary"
+    },
+    {
+      "id": "sawyer-assumed-name-james-lafleur",
+      "source": "sawyer",
+      "target": "james-lafleur",
+      "relation": "assumed-name",
+      "anchor": "lafleur",
+      "evidence": "secondary"
+    },
+    {
+      "id": "sawyer-partner-juliet",
+      "source": "sawyer",
+      "target": "juliet",
+      "relation": "partner",
+      "anchor": "security",
+      "evidence": "secondary"
+    },
+    {
+      "id": "eloise-parent-daniel",
+      "source": "eloise",
+      "target": "daniel",
+      "relation": "parent",
+      "anchor": "son",
+      "evidence": "secondary"
+    },
+    {
+      "id": "widmore-parent-daniel",
+      "source": "widmore",
+      "target": "daniel",
+      "relation": "parent",
+      "anchor": "son",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ben-kills-locke",
+      "source": "ben",
+      "target": "locke",
+      "relation": "kills",
+      "anchor": "bentham",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ben-kills-jacob",
+      "source": "ben",
+      "target": "jacob",
+      "relation": "kills",
+      "anchor": "mask",
+      "evidence": "secondary"
+    },
+    {
+      "id": "man-in-black-impersonates-locke",
+      "source": "man-in-black",
+      "target": "locke",
+      "relation": "impersonates",
+      "anchor": "mask",
+      "evidence": "secondary"
+    },
+    {
+      "id": "man-in-black-manifests-as-smoke-monster",
+      "source": "man-in-black",
+      "target": "smoke-monster",
+      "relation": "manifests-as",
+      "anchor": "smoke",
+      "evidence": "secondary"
+    },
+    {
+      "id": "jacob-sibling-man-in-black",
+      "source": "jacob",
+      "target": "man-in-black",
+      "relation": "sibling",
+      "anchor": "brothers",
+      "evidence": "secondary"
+    },
+    {
+      "id": "mother-passes-duty-jacob",
+      "source": "mother",
+      "target": "jacob",
+      "relation": "passes-duty",
+      "anchor": "brothers",
+      "evidence": "secondary"
+    },
+    {
+      "id": "jacob-passes-duty-jack",
+      "source": "jacob",
+      "target": "jack",
+      "relation": "passes-duty",
+      "anchor": "volunteer",
+      "evidence": "secondary"
+    },
+    {
+      "id": "jack-passes-duty-hurley",
+      "source": "jack",
+      "target": "hurley",
+      "relation": "passes-duty",
+      "anchor": "handoff",
+      "evidence": "secondary"
+    },
+    {
+      "id": "christian-parent-jack",
+      "source": "christian",
+      "target": "jack",
+      "relation": "parent",
+      "anchor": "reunion",
+      "evidence": "secondary"
+    }
+  ],
+  "people": {
+    "michael": "Michael",
+    "walt": "Walt",
+    "sun": "Sun",
+    "ben": "Ben",
+    "frank": "Frank Lapidus",
+    "jack": "Jack",
+    "kate": "Kate",
+    "hurley": "Hurley",
+    "sayid": "Sayid",
+    "danielle": "Danielle",
+    "alex": "Alex",
+    "desmond": "Desmond",
+    "penny": "Penny",
+    "jin": "Jin",
+    "ji-yeon": "Ji Yeon",
+    "henry-gale": "Henry Gale (identity on recovered ID)",
+    "locke": "John Locke",
+    "jeremy-bentham": "Jeremy Bentham",
+    "sawyer": "James Ford (Sawyer)",
+    "james-lafleur": "James Lafleur",
+    "juliet": "Juliet",
+    "eloise": "Eloise",
+    "daniel": "Daniel Faraday",
+    "widmore": "Charles Widmore",
+    "jacob": "Jacob",
+    "man-in-black": "Man in Black",
+    "smoke-monster": "Smoke Monster",
+    "mother": "Mother (guardian)",
+    "christian": "Christian"
+  },
+  "plates": [
+    {
+      "id": "lost-replays",
+      "grammar": "matrix",
+      "question": "Whose view of Flight 815 is new?",
+      "rows": [
+        "815",
+        "failure",
+        "frame"
+      ],
+      "columns": "split slot ascending",
+      "select": "Brush one incident to outline the shared 2004 views and dim the other reset. Label every source viewpoint.",
+      "reject": "Multiple camera positions must not raise the crash count."
+    },
+    {
+      "id": "lost-arrivals",
+      "grammar": "itinerary",
+      "question": "Who can appear together in the recruitment photograph?",
+      "rows": [
+        "316",
+        "constant",
+        "panda"
+      ],
+      "columns": "1977 · 1996 · 2004 · 2007 · relative only",
+      "select": "Select Sun in 2007 and open the 1977 image beside her. Use a dashed connector for remembered information and no route through it.",
+      "reject": "No Sayid in the three-person recruit selection and no shared maternity visit."
+    },
+    {
+      "id": "lost-identity",
+      "grammar": "stemma",
+      "question": "Can two Lockes be present at the statue?",
+      "rows": [
+        "white",
+        "recall",
+        "frame"
+      ],
+      "columns": "body · claimed name · appearance · office · memory",
+      "select": "Select mask and trace the impersonation arc back to the actual body. Toggle the succession edges separately. Show sideways recollections in an inset.",
+      "reject": "No biological or resurrection edge from the appearance alone."
+    }
+  ],
+  "selfCheck": "import json,copy,hashlib,datetime\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('assertions required')\nd=json.loads(Path('research/scenes-v2/lost.json').read_text())\ndef check(z):\n rows=z['readingIndex']\n ids=['S%02dE%02d'%(s,k) for s,n in enumerate([25,24,23,14,17,18],1) for k in range(1,n+1)]\n assert [e['id'] for e in rows]==ids and [e['order'] for e in rows]==list(range(1,122)),'split slots'\n groups={}\n for row in rows:\n  groups.setdefault(row['aired'],[]).append(row['id'])\n  datetime.date.fromisoformat(row['aired'])\n assert list(groups)==sorted(groups) and len(groups)==113 and [u for u in groups.values() if len(u)>1]==[g['units'] for g in z['sameDate']],'dates'\n assert next(g for g in z['sameDate'] if g['date']=='2009-01-21')['form']=='different titles','double bill'\n for source,pair in [('official',['S01E24','S01E25']),('alternate',['S06E17','S06E18'])]:\n  agg={}\n  for r in rows:agg.setdefault(r[source]['url'],[]).append(r['id'])\n  assert len(agg)==120 and [u for u in agg.values() if len(u)>1]==[pair],'version'\n assert z['catalogueConflict']['extraSlotIdentity'] is None,'catalogue'\n A={a['id']:a for a in z['anchors']}\n P={p['id']:p for p in z['places']}\n J={j['id']:j for j in z['joins']}\n assert len(A)==len(z['anchors'])==43 and len(P)==len(z['places'])==25 and len(J)==8,'coverage'\n for p in P.values():\n  x,y=p['xy']\n  assert 0<x<1200 and 0<y<760,'extent'\n for a in A.values():\n  assert a['evidence']=='secondary' and a['url'].startswith('https://'),'access'\n  assert ids.index(a['start'])<=ids.index(a['end']) and a['start'][:3]==a['end'][:3],'locator'\n  assert (P[a['place']]['layer']=='sideways')==(a['mode']=='sideways')==(a['era'] is None),'sideways'\n for j in J.values():assert set(j['anchors'])<=A.keys(),'join'\n assert J['white']['causesSideways'] is None,'causation'\n assert set(J['815']['anchors'])=={'wake','legs','tail','first-failure','club'} and all(A[k]['era']=='2004' for k in J['815']['anchors']),'crash'\n assert [A[k]['era'] for k in J['constant']['anchors']]==['1996','1996','2004'] and J['constant']['type']=='memory-link','mind'\n assert [A[k]['mode'] for k in J['panda']['anchors']]==['flashback','flashforward'],'panda'\n j=J['316']\n assert set(j['displaced1977'])-set(j['inPhoto'])=={'sayid'} and set(j['inPhoto'])=={'jack','kate','hurley'} and set(j['remaining2007'])=={'sun','ben','frank'},'photo'\n assert [A[k]['era'] for k in ['lafleur','security','newcomers','photo']]==['1974','1977','1977','2007'],'barracks'\n E={(e['source'],e['relation'],e['target']) for e in z['edges']}\n assert len(E)==len(z['edges'])==21 and all(a in z['people'] and b in z['people'] for a,r,b in E) and all(e['anchor'] in A for e in z['edges']),'graph'\n assert ('man-in-black','impersonates','locke') in E and ('ben','kills','locke') in E and ('locke','assumed-name','jeremy-bentham') in E,'identity'\n assert {(a,b) for a,r,b in E if r=='passes-duty'}=={('mother','jacob'),('jacob','jack'),('jack','hurley')},'succession'\n assert len(z['plates'])==3 and {k for p in z['plates'] for k in p['rows']}==set(J),'plates'\n assert hashlib.sha256(json.dumps({k:v for k,v in z.items() if k!='selfCheck'},sort_keys=True).encode()).hexdigest()=='b02ddeeb27b17fbe7a1189d8c80b1cb641bcce486d67db605d624065fb9551a7','content drift'\ncheck(d)\nfor label,change in [\n ('split slots',lambda z:z['readingIndex'].pop()),\n ('double bill',lambda z:z['sameDate'][4].update(form='one title')),\n ('version',lambda z:z['readingIndex'][24]['official'].update(url='extra')),\n ('catalogue',lambda z:z['catalogueConflict'].update(extraSlotIdentity='S06E19')),\n ('access',lambda z:z['anchors'][0].update(evidence='primary')),\n ('extent',lambda z:z['places'][0].update(xy=[1201,10])),\n ('sideways',lambda z:z['anchors'][-1].update(era='2004')),\n ('causation',lambda z:z['joins'][5].update(causesSideways=True)),\n ('crash',lambda z:z['joins'][0]['anchors'].append('failsafe')),\n ('mind',lambda z:z['joins'][2].update(type='travel')),\n ('photo',lambda z:z['joins'][1]['inPhoto'].append('sayid')),\n ('identity',lambda z:z['edges'][14].update(relation='assumed-name')),\n ('succession',lambda z:z['edges'][19].update(target='ben'))]:\n z=copy.deepcopy(d)\n change(z)\n try:check(z)\n except AssertionError as exc:assert str(exc)==label,(label,str(exc))\n else:raise AssertionError('accepted '+label)\nprint('Lost 121 slots, 43 anchors, 13 mutations rejected')\n"
+}

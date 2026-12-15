@@ -1,0 +1,2990 @@
+{
+  "id": "twin-peaks",
+  "title": "Twin Peaks | The house at the end of the road",
+  "summary": "Follow 48 television episodes and one film from Laura’s discovery to Carrie’s visit. Compare the discovery with the changed shoreline, and the filmed prequel’s diary warning with its recovery decades later.",
+  "confidence": "The distributor index and Criterion edition metadata were checked directly. Scene locators are guide-level. The year of the return, the status of the rewritten past and the last identities remain unresolved.",
+  "targets": [
+    "twin-peaks",
+    "twin-peaks-timeline",
+    "twin-peaks-genealogy",
+    "twin-peaks-forks",
+    "twin-peaks-testimony",
+    "twin-peaks-ledger"
+  ],
+  "baseline": "67f58d6ee95ba08b1ce0e0495e54bd465a8e7a0b",
+  "access": {
+    "primary": "Paramount+ US episode headings and numbering, plus Criterion’s 1992 film edition listing, checked directly. Primary here covers publication metadata only.",
+    "secondary": "Episode dates and narrative anchors are keyed to the cited synopsis rows or critical recaps. No licensed video, screenplay, subtitles, frame or playback time was inspected. All dialogue is paraphrased.",
+    "inferred": "The default viewing order, graph design, schematic positions and plate interactions are proposed editorial choices.",
+    "disputed": "Retain alternatives without a winning branch. A character claim, a visual resemblance and a name in a letter have different force.",
+    "excluded": "Use the US series pilot. Exclude its international alternate ending, Log Lady introductions, novels, audio releases and The Missing Pieces. Criterion lists the latter separately as ninety minutes of deleted and alternate material."
+  },
+  "sources": {
+    "p1": {
+      "evidence": "primary",
+      "label": "Paramount+ US, Twin Peaks, season 1 episode headings",
+      "url": "https://www.paramountplus.com/shows/twin_peaks/episodes/1/"
+    },
+    "p2": {
+      "evidence": "primary",
+      "label": "Paramount+ US, Twin Peaks, season 2 episode headings",
+      "url": "https://www.paramountplus.com/shows/twin_peaks/episodes/2/"
+    },
+    "pr": {
+      "evidence": "primary",
+      "label": "Paramount+ US, Twin Peaks The Return, standalone season 1",
+      "url": "https://www.paramountplus.com/shows/twin-peaks-the-return/episodes/"
+    },
+    "criterion": {
+      "evidence": "primary",
+      "label": "Criterion film edition, film info and special features",
+      "url": "https://www.criterion.com/films/29237-twin-peaks-fire-walk-with-me"
+    },
+    "original": {
+      "evidence": "secondary",
+      "label": "Episode and US air date guide, series and film rows",
+      "url": "https://en.wikipedia.org/wiki/List_of_Twin_Peaks_episodes"
+    },
+    "revival": {
+      "evidence": "secondary",
+      "label": "Return episode guide, broadcast dates and synopsis by part",
+      "url": "https://en.wikipedia.org/wiki/Twin_Peaks_season_3"
+    },
+    "prologue": {
+      "evidence": "secondary",
+      "label": "Film synopsis, Deer Meadow Prologue",
+      "url": "https://en.wikipedia.org/wiki/Twin_Peaks:_Fire_Walk_with_Me#Deer_Meadow_Prologue"
+    },
+    "week": {
+      "evidence": "secondary",
+      "label": "Film synopsis, The Last Seven Days of Laura Palmer",
+      "url": "https://en.wikipedia.org/wiki/Twin_Peaks:_Fire_Walk_with_Me#The_Last_Seven_Days_of_Laura_Palmer"
+    },
+    "eight": {
+      "evidence": "secondary",
+      "label": "The Guardian, Part 8 recap, the projection and unnamed girl",
+      "url": "https://www.theguardian.com/tv-and-radio/2017/jun/26/twin-peaks-recap-episode-eight-the-most-mind-melting-majestic-outing-yet"
+    },
+    "finale": {
+      "evidence": "secondary",
+      "label": "The Guardian, Parts 17–18 recap, sheriff’s office through the final scream",
+      "url": "https://www.theguardian.com/tv-and-radio/2017/sep/04/twin-peaks-finale-recap-something-very-special-happened-here"
+    },
+    "relative": {
+      "evidence": "secondary",
+      "label": "Blue Rose Archive, Part 1, The Calendar Note and opening clues",
+      "url": "https://bluerosearchive.com/series/return/part-01-my-log-has-a-message-for-you/"
+    },
+    "fall": {
+      "evidence": "secondary",
+      "label": "25 Years Later, Ten days in the fall, proposed October 2016 synchronization",
+      "url": "https://25yearslatersite.com/tv/features/ten-days-in-the-fall-dale-coopers-season-three-timeline/"
+    }
+  },
+  "viewing": [
+    {
+      "id": "s1e01",
+      "order": 1,
+      "tvSlot": 1,
+      "guideNumber": "Pilot",
+      "catalogue": "p1",
+      "heading": "Pilot",
+      "locator": "S1 E1",
+      "usDate": "1990-04-08",
+      "guide": "original",
+      "anchor": "#ep1"
+    },
+    {
+      "id": "s1e02",
+      "order": 2,
+      "tvSlot": 2,
+      "guideNumber": "Episode 1",
+      "catalogue": "p1",
+      "heading": "Traces to Nowhere",
+      "locator": "S1 E2",
+      "usDate": "1990-04-12",
+      "guide": "original",
+      "anchor": "#ep2"
+    },
+    {
+      "id": "s1e03",
+      "order": 3,
+      "tvSlot": 3,
+      "guideNumber": "Episode 2",
+      "catalogue": "p1",
+      "heading": "Zen, or the Skill to Catch a Killer",
+      "locator": "S1 E3",
+      "usDate": "1990-04-19",
+      "guide": "original",
+      "anchor": "#ep3"
+    },
+    {
+      "id": "s1e04",
+      "order": 4,
+      "tvSlot": 4,
+      "guideNumber": "Episode 3",
+      "catalogue": "p1",
+      "heading": "Rest in Pain",
+      "locator": "S1 E4",
+      "usDate": "1990-04-26",
+      "guide": "original",
+      "anchor": "#ep4"
+    },
+    {
+      "id": "s1e05",
+      "order": 5,
+      "tvSlot": 5,
+      "guideNumber": "Episode 4",
+      "catalogue": "p1",
+      "heading": "The One-Armed Man",
+      "locator": "S1 E5",
+      "usDate": "1990-05-03",
+      "guide": "original",
+      "anchor": "#ep5"
+    },
+    {
+      "id": "s1e06",
+      "order": 6,
+      "tvSlot": 6,
+      "guideNumber": "Episode 5",
+      "catalogue": "p1",
+      "heading": "Cooper's Dreams",
+      "locator": "S1 E6",
+      "usDate": "1990-05-10",
+      "guide": "original",
+      "anchor": "#ep6"
+    },
+    {
+      "id": "s1e07",
+      "order": 7,
+      "tvSlot": 7,
+      "guideNumber": "Episode 6",
+      "catalogue": "p1",
+      "heading": "Realization Time",
+      "locator": "S1 E7",
+      "usDate": "1990-05-17",
+      "guide": "original",
+      "anchor": "#ep7"
+    },
+    {
+      "id": "s1e08",
+      "order": 8,
+      "tvSlot": 8,
+      "guideNumber": "Episode 7",
+      "catalogue": "p1",
+      "heading": "The Last Evening",
+      "locator": "S1 E8",
+      "usDate": "1990-05-23",
+      "guide": "original",
+      "anchor": "#ep8"
+    },
+    {
+      "id": "s2e01",
+      "order": 9,
+      "tvSlot": 9,
+      "guideNumber": "Episode 8",
+      "catalogue": "p2",
+      "heading": "May The Giant Be With You",
+      "locator": "S2 E1",
+      "usDate": "1990-09-30",
+      "guide": "original",
+      "anchor": "#ep9"
+    },
+    {
+      "id": "s2e02",
+      "order": 10,
+      "tvSlot": 10,
+      "guideNumber": "Episode 9",
+      "catalogue": "p2",
+      "heading": "Coma",
+      "locator": "S2 E2",
+      "usDate": "1990-10-06",
+      "guide": "original",
+      "anchor": "#ep10"
+    },
+    {
+      "id": "s2e03",
+      "order": 11,
+      "tvSlot": 11,
+      "guideNumber": "Episode 10",
+      "catalogue": "p2",
+      "heading": "The Man Behind The Glass",
+      "locator": "S2 E3",
+      "usDate": "1990-10-13",
+      "guide": "original",
+      "anchor": "#ep11"
+    },
+    {
+      "id": "s2e04",
+      "order": 12,
+      "tvSlot": 12,
+      "guideNumber": "Episode 11",
+      "catalogue": "p2",
+      "heading": "Laura's Secret Diary",
+      "locator": "S2 E4",
+      "usDate": "1990-10-20",
+      "guide": "original",
+      "anchor": "#ep12"
+    },
+    {
+      "id": "s2e05",
+      "order": 13,
+      "tvSlot": 13,
+      "guideNumber": "Episode 12",
+      "catalogue": "p2",
+      "heading": "The Orchids Curse",
+      "locator": "S2 E5",
+      "usDate": "1990-10-27",
+      "guide": "original",
+      "anchor": "#ep13",
+      "guideTitleVariant": "The Orchid's Curse"
+    },
+    {
+      "id": "s2e06",
+      "order": 14,
+      "tvSlot": 14,
+      "guideNumber": "Episode 13",
+      "catalogue": "p2",
+      "heading": "Demons",
+      "locator": "S2 E6",
+      "usDate": "1990-11-03",
+      "guide": "original",
+      "anchor": "#ep14"
+    },
+    {
+      "id": "s2e07",
+      "order": 15,
+      "tvSlot": 15,
+      "guideNumber": "Episode 14",
+      "catalogue": "p2",
+      "heading": "Lonely Souls",
+      "locator": "S2 E7",
+      "usDate": "1990-11-10",
+      "guide": "original",
+      "anchor": "#ep15"
+    },
+    {
+      "id": "s2e08",
+      "order": 16,
+      "tvSlot": 16,
+      "guideNumber": "Episode 15",
+      "catalogue": "p2",
+      "heading": "Drive with a Dead Girl",
+      "locator": "S2 E8",
+      "usDate": "1990-11-17",
+      "guide": "original",
+      "anchor": "#ep16"
+    },
+    {
+      "id": "s2e09",
+      "order": 17,
+      "tvSlot": 17,
+      "guideNumber": "Episode 16",
+      "catalogue": "p2",
+      "heading": "Arbitrary Law",
+      "locator": "S2 E9",
+      "usDate": "1990-12-01",
+      "guide": "original",
+      "anchor": "#ep17"
+    },
+    {
+      "id": "s2e10",
+      "order": 18,
+      "tvSlot": 18,
+      "guideNumber": "Episode 17",
+      "catalogue": "p2",
+      "heading": "Dispute Between Brothers",
+      "locator": "S2 E10",
+      "usDate": "1990-12-08",
+      "guide": "original",
+      "anchor": "#ep18"
+    },
+    {
+      "id": "s2e11",
+      "order": 19,
+      "tvSlot": 19,
+      "guideNumber": "Episode 18",
+      "catalogue": "p2",
+      "heading": "Masked Ball",
+      "locator": "S2 E11",
+      "usDate": "1990-12-15",
+      "guide": "original",
+      "anchor": "#ep19"
+    },
+    {
+      "id": "s2e12",
+      "order": 20,
+      "tvSlot": 20,
+      "guideNumber": "Episode 19",
+      "catalogue": "p2",
+      "heading": "The Black Widow",
+      "locator": "S2 E12",
+      "usDate": "1991-01-12",
+      "guide": "original",
+      "anchor": "#ep20"
+    },
+    {
+      "id": "s2e13",
+      "order": 21,
+      "tvSlot": 21,
+      "guideNumber": "Episode 20",
+      "catalogue": "p2",
+      "heading": "Checkmate",
+      "locator": "S2 E13",
+      "usDate": "1991-01-19",
+      "guide": "original",
+      "anchor": "#ep21"
+    },
+    {
+      "id": "s2e14",
+      "order": 22,
+      "tvSlot": 22,
+      "guideNumber": "Episode 21",
+      "catalogue": "p2",
+      "heading": "Double Play",
+      "locator": "S2 E14",
+      "usDate": "1991-02-02",
+      "guide": "original",
+      "anchor": "#ep22"
+    },
+    {
+      "id": "s2e15",
+      "order": 23,
+      "tvSlot": 23,
+      "guideNumber": "Episode 22",
+      "catalogue": "p2",
+      "heading": "Slaves and Masters",
+      "locator": "S2 E15",
+      "usDate": "1991-02-09",
+      "guide": "original",
+      "anchor": "#ep23"
+    },
+    {
+      "id": "s2e16",
+      "order": 24,
+      "tvSlot": 24,
+      "guideNumber": "Episode 23",
+      "catalogue": "p2",
+      "heading": "The Condemned Woman",
+      "locator": "S2 E16",
+      "usDate": "1991-02-16",
+      "guide": "original",
+      "anchor": "#ep24"
+    },
+    {
+      "id": "s2e17",
+      "order": 25,
+      "tvSlot": 25,
+      "guideNumber": "Episode 24",
+      "catalogue": "p2",
+      "heading": "Wounds and Scars",
+      "locator": "S2 E17",
+      "usDate": "1991-03-28",
+      "guide": "original",
+      "anchor": "#ep25"
+    },
+    {
+      "id": "s2e18",
+      "order": 26,
+      "tvSlot": 26,
+      "guideNumber": "Episode 25",
+      "catalogue": "p2",
+      "heading": "On the Wings of Love",
+      "locator": "S2 E18",
+      "usDate": "1991-04-04",
+      "guide": "original",
+      "anchor": "#ep26"
+    },
+    {
+      "id": "s2e19",
+      "order": 27,
+      "tvSlot": 27,
+      "guideNumber": "Episode 26",
+      "catalogue": "p2",
+      "heading": "Variations and Revelations",
+      "locator": "S2 E19",
+      "usDate": "1991-04-11",
+      "guide": "original",
+      "anchor": "#ep27",
+      "guideTitleVariant": "Variations on Relations"
+    },
+    {
+      "id": "s2e20",
+      "order": 28,
+      "tvSlot": 28,
+      "guideNumber": "Episode 27",
+      "catalogue": "p2",
+      "heading": "The Path To The Black House",
+      "locator": "S2 E20",
+      "usDate": "1991-04-18",
+      "guide": "original",
+      "anchor": "#ep28",
+      "guideTitleVariant": "The Path to the Black Lodge"
+    },
+    {
+      "id": "s2e21",
+      "order": 29,
+      "tvSlot": 29,
+      "guideNumber": "Episode 28",
+      "catalogue": "p2",
+      "heading": "Miss Twin Peaks",
+      "locator": "S2 E21",
+      "usDate": "1991-06-10",
+      "guide": "original",
+      "anchor": "#ep29"
+    },
+    {
+      "id": "s2e22",
+      "order": 30,
+      "tvSlot": 30,
+      "guideNumber": "Episode 29",
+      "catalogue": "p2",
+      "heading": "Beyond Life and Death",
+      "locator": "S2 E22",
+      "usDate": "1991-06-10",
+      "guide": "original",
+      "anchor": "#ep30"
+    },
+    {
+      "id": "fwwm",
+      "order": 31,
+      "tvSlot": null,
+      "guideNumber": "Feature",
+      "catalogue": "criterion",
+      "heading": "Twin Peaks: Fire Walk with Me",
+      "locator": "1992 feature, Criterion 135-minute listing",
+      "usDate": "1992-08-28",
+      "guide": "original",
+      "anchor": "#Twin_Peaks:_Fire_Walk_with_Me_(1992)"
+    },
+    {
+      "id": "r01",
+      "order": 32,
+      "tvSlot": 31,
+      "guideNumber": "S3 E1",
+      "catalogue": "pr",
+      "heading": "Part 1",
+      "locator": "The Return S1 E1",
+      "usDate": "2017-05-21",
+      "guide": "revival",
+      "anchor": "#ep31"
+    },
+    {
+      "id": "r02",
+      "order": 33,
+      "tvSlot": 32,
+      "guideNumber": "S3 E2",
+      "catalogue": "pr",
+      "heading": "Part 2",
+      "locator": "The Return S1 E2",
+      "usDate": "2017-05-21",
+      "guide": "revival",
+      "anchor": "#ep32"
+    },
+    {
+      "id": "r03",
+      "order": 34,
+      "tvSlot": 33,
+      "guideNumber": "S3 E3",
+      "catalogue": "pr",
+      "heading": "Part 3",
+      "locator": "The Return S1 E3",
+      "usDate": "2017-05-28",
+      "guide": "revival",
+      "anchor": "#ep33"
+    },
+    {
+      "id": "r04",
+      "order": 35,
+      "tvSlot": 34,
+      "guideNumber": "S3 E4",
+      "catalogue": "pr",
+      "heading": "Part 4",
+      "locator": "The Return S1 E4",
+      "usDate": "2017-05-28",
+      "guide": "revival",
+      "anchor": "#ep34"
+    },
+    {
+      "id": "r05",
+      "order": 36,
+      "tvSlot": 35,
+      "guideNumber": "S3 E5",
+      "catalogue": "pr",
+      "heading": "Part 5",
+      "locator": "The Return S1 E5",
+      "usDate": "2017-06-04",
+      "guide": "revival",
+      "anchor": "#ep35"
+    },
+    {
+      "id": "r06",
+      "order": 37,
+      "tvSlot": 36,
+      "guideNumber": "S3 E6",
+      "catalogue": "pr",
+      "heading": "Part 6",
+      "locator": "The Return S1 E6",
+      "usDate": "2017-06-11",
+      "guide": "revival",
+      "anchor": "#ep36"
+    },
+    {
+      "id": "r07",
+      "order": 38,
+      "tvSlot": 37,
+      "guideNumber": "S3 E7",
+      "catalogue": "pr",
+      "heading": "Part 7",
+      "locator": "The Return S1 E7",
+      "usDate": "2017-06-18",
+      "guide": "revival",
+      "anchor": "#ep37"
+    },
+    {
+      "id": "r08",
+      "order": 39,
+      "tvSlot": 38,
+      "guideNumber": "S3 E8",
+      "catalogue": "pr",
+      "heading": "Part 8",
+      "locator": "The Return S1 E8",
+      "usDate": "2017-06-25",
+      "guide": "revival",
+      "anchor": "#ep38"
+    },
+    {
+      "id": "r09",
+      "order": 40,
+      "tvSlot": 39,
+      "guideNumber": "S3 E9",
+      "catalogue": "pr",
+      "heading": "Part 9",
+      "locator": "The Return S1 E9",
+      "usDate": "2017-07-09",
+      "guide": "revival",
+      "anchor": "#ep39"
+    },
+    {
+      "id": "r10",
+      "order": 41,
+      "tvSlot": 40,
+      "guideNumber": "S3 E10",
+      "catalogue": "pr",
+      "heading": "Part 10",
+      "locator": "The Return S1 E10",
+      "usDate": "2017-07-16",
+      "guide": "revival",
+      "anchor": "#ep40"
+    },
+    {
+      "id": "r11",
+      "order": 42,
+      "tvSlot": 41,
+      "guideNumber": "S3 E11",
+      "catalogue": "pr",
+      "heading": "Part 11",
+      "locator": "The Return S1 E11",
+      "usDate": "2017-07-23",
+      "guide": "revival",
+      "anchor": "#ep41"
+    },
+    {
+      "id": "r12",
+      "order": 43,
+      "tvSlot": 42,
+      "guideNumber": "S3 E12",
+      "catalogue": "pr",
+      "heading": "Part 12",
+      "locator": "The Return S1 E12",
+      "usDate": "2017-07-30",
+      "guide": "revival",
+      "anchor": "#ep42"
+    },
+    {
+      "id": "r13",
+      "order": 44,
+      "tvSlot": 43,
+      "guideNumber": "S3 E13",
+      "catalogue": "pr",
+      "heading": "Part 13",
+      "locator": "The Return S1 E13",
+      "usDate": "2017-08-06",
+      "guide": "revival",
+      "anchor": "#ep43"
+    },
+    {
+      "id": "r14",
+      "order": 45,
+      "tvSlot": 44,
+      "guideNumber": "S3 E14",
+      "catalogue": "pr",
+      "heading": "Part 14",
+      "locator": "The Return S1 E14",
+      "usDate": "2017-08-13",
+      "guide": "revival",
+      "anchor": "#ep44"
+    },
+    {
+      "id": "r15",
+      "order": 46,
+      "tvSlot": 45,
+      "guideNumber": "S3 E15",
+      "catalogue": "pr",
+      "heading": "Part 15",
+      "locator": "The Return S1 E15",
+      "usDate": "2017-08-20",
+      "guide": "revival",
+      "anchor": "#ep45"
+    },
+    {
+      "id": "r16",
+      "order": 47,
+      "tvSlot": 46,
+      "guideNumber": "S3 E16",
+      "catalogue": "pr",
+      "heading": "Part 16",
+      "locator": "The Return S1 E16",
+      "usDate": "2017-08-27",
+      "guide": "revival",
+      "anchor": "#ep46"
+    },
+    {
+      "id": "r17",
+      "order": 48,
+      "tvSlot": 47,
+      "guideNumber": "S3 E17",
+      "catalogue": "pr",
+      "heading": "Part 17",
+      "locator": "The Return S1 E17",
+      "usDate": "2017-09-03",
+      "guide": "revival",
+      "anchor": "#ep47"
+    },
+    {
+      "id": "r18",
+      "order": 49,
+      "tvSlot": 48,
+      "guideNumber": "S3 E18",
+      "catalogue": "pr",
+      "heading": "Part 18",
+      "locator": "The Return S1 E18",
+      "usDate": "2017-09-03",
+      "guide": "revival",
+      "anchor": "#ep48"
+    }
+  ],
+  "key": {
+    "order": "One-based viewing rank. Same-day double bills retain part order. US dates are secondary guide broadcast or theatrical dates, independent of festival, streaming or story dates.",
+    "tvSlot": "Series-wide one-based count with the US pilot. The film consumes no TV slot.",
+    "catalogue": "Resolve primary heading and locator by sources[catalogue].url. Variant titles belong only to the separate guide.",
+    "anchor": "Append to sources[guide].url for the exact secondary index row. Secondary scene locators inherit that URL except where refs supplies a film section.",
+    "scene": "Select by unit plus cue. Scene IDs are stable. Array order within one unit is thematic and makes no cut-order assertion. Each time value selects a lane, with no shared numeric coordinate between lanes.",
+    "relationships": "Each row has its own ID. from and to refer to people. The scene provides a citation. The reveal threshold can only increase when several fields are combined.",
+    "spoilers": "Full by default. For optional gated reading, hide scenes beyond the current viewing rank, filter links by all cited endpoints and suppress unused names including aliases. Every plate is gated at the largest rank of all linked scenes."
+  },
+  "spatial": {
+    "evidence": "inferred",
+    "frame": [
+      1200,
+      800
+    ],
+    "units": "Editorial points from top left. x increases rightward and y downward. Places are grouped by setting, with a distinct band for dream and passage spaces. No geographic scale, bearing or shared coordinate reference system is asserted.",
+    "places": [
+      {
+        "id": "bank",
+        "name": "Shoreline",
+        "band": "Twin Peaks",
+        "x": 171,
+        "y": 80
+      },
+      {
+        "id": "palmer",
+        "name": "Palmer house",
+        "band": "Twin Peaks",
+        "x": 343,
+        "y": 80
+      },
+      {
+        "id": "hotel",
+        "name": "Great Northern",
+        "band": "Twin Peaks",
+        "x": 514,
+        "y": 80
+      },
+      {
+        "id": "roadhouse",
+        "name": "Roadhouse",
+        "band": "Twin Peaks",
+        "x": 686,
+        "y": 80
+      },
+      {
+        "id": "rr",
+        "name": "Double R",
+        "band": "Twin Peaks",
+        "x": 857,
+        "y": 80
+      },
+      {
+        "id": "station",
+        "name": "Sheriff’s station",
+        "band": "Twin Peaks",
+        "x": 1029,
+        "y": 80
+      },
+      {
+        "id": "town",
+        "name": "Town, exact room unassigned",
+        "band": "Twin Peaks",
+        "x": 171,
+        "y": 180
+      },
+      {
+        "id": "tremond",
+        "name": "Tremond address",
+        "band": "Twin Peaks",
+        "x": 343,
+        "y": 180
+      },
+      {
+        "id": "smith",
+        "name": "Harold’s home",
+        "band": "Twin Peaks",
+        "x": 514,
+        "y": 180
+      },
+      {
+        "id": "briggs",
+        "name": "Briggs home",
+        "band": "Twin Peaks",
+        "x": 686,
+        "y": 180
+      },
+      {
+        "id": "farm",
+        "name": "Dead Dog Farm",
+        "band": "Twin Peaks",
+        "x": 857,
+        "y": 180
+      },
+      {
+        "id": "stage",
+        "name": "Miss Twin Peaks venue",
+        "band": "Twin Peaks",
+        "x": 1029,
+        "y": 180
+      },
+      {
+        "id": "border",
+        "name": "One Eyed Jacks",
+        "band": "Edges",
+        "x": 171,
+        "y": 280
+      },
+      {
+        "id": "mill",
+        "name": "Sawmill",
+        "band": "Edges",
+        "x": 343,
+        "y": 280
+      },
+      {
+        "id": "cabin",
+        "name": "Jacques’s cabin",
+        "band": "Edges",
+        "x": 514,
+        "y": 280
+      },
+      {
+        "id": "rail",
+        "name": "Train car",
+        "band": "Edges",
+        "x": 686,
+        "y": 280
+      },
+      {
+        "id": "grove",
+        "name": "Wooded grove",
+        "band": "Edges",
+        "x": 857,
+        "y": 280
+      },
+      {
+        "id": "rabbit",
+        "name": "Jack Rabbit’s Palace",
+        "band": "Edges",
+        "x": 1029,
+        "y": 280
+      },
+      {
+        "id": "deer",
+        "name": "Deer Meadow",
+        "band": "Story outside town",
+        "x": 171,
+        "y": 380
+      },
+      {
+        "id": "philly",
+        "name": "Philadelphia FBI",
+        "band": "Story outside town",
+        "x": 343,
+        "y": 380
+      },
+      {
+        "id": "ny",
+        "name": "New York glass box",
+        "band": "Story outside town",
+        "x": 514,
+        "y": 380
+      },
+      {
+        "id": "buck",
+        "name": "Buckhorn",
+        "band": "Story outside town",
+        "x": 686,
+        "y": 380
+      },
+      {
+        "id": "jail",
+        "name": "South Dakota prison",
+        "band": "Story outside town",
+        "x": 857,
+        "y": 380
+      },
+      {
+        "id": "nm",
+        "name": "New Mexico",
+        "band": "Story outside town",
+        "x": 1029,
+        "y": 380
+      },
+      {
+        "id": "casino",
+        "name": "Casino",
+        "band": "Las Vegas",
+        "x": 200,
+        "y": 480
+      },
+      {
+        "id": "jones",
+        "name": "Jones home",
+        "band": "Las Vegas",
+        "x": 400,
+        "y": 480
+      },
+      {
+        "id": "work",
+        "name": "Lucky 7",
+        "band": "Las Vegas",
+        "x": 600,
+        "y": 480
+      },
+      {
+        "id": "vegas",
+        "name": "Las Vegas area",
+        "band": "Las Vegas",
+        "x": 800,
+        "y": 480
+      },
+      {
+        "id": "hospital",
+        "name": "Hospital",
+        "band": "Las Vegas",
+        "x": 1000,
+        "y": 480
+      },
+      {
+        "id": "red",
+        "name": "Red Room",
+        "band": "Passage",
+        "x": 200,
+        "y": 580
+      },
+      {
+        "id": "sea",
+        "name": "Purple sea structure",
+        "band": "Passage",
+        "x": 400,
+        "y": 580
+      },
+      {
+        "id": "fire",
+        "name": "Fireman’s room",
+        "band": "Passage",
+        "x": 600,
+        "y": 580
+      },
+      {
+        "id": "store",
+        "name": "Convenience store",
+        "band": "Passage",
+        "x": 800,
+        "y": 580
+      },
+      {
+        "id": "unknown",
+        "name": "Location withheld",
+        "band": "Passage",
+        "x": 1000,
+        "y": 580
+      },
+      {
+        "id": "road",
+        "name": "Crossing road",
+        "band": "Final journey",
+        "x": 200,
+        "y": 680
+      },
+      {
+        "id": "motel",
+        "name": "Motels before and after",
+        "band": "Final journey",
+        "x": 400,
+        "y": 680
+      },
+      {
+        "id": "odessa",
+        "name": "Judy’s diner in Odessa",
+        "band": "Final journey",
+        "x": 600,
+        "y": 680
+      },
+      {
+        "id": "carrie",
+        "name": "Carrie’s house",
+        "band": "Final journey",
+        "x": 800,
+        "y": 680
+      },
+      {
+        "id": "door",
+        "name": "Returned-to house",
+        "band": "Final journey",
+        "x": 1000,
+        "y": 680
+      }
+    ],
+    "links": [
+      {
+        "id": "link-01",
+        "start": "locket",
+        "end": "carriage",
+        "kind": "compare",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-02",
+        "start": "fire",
+        "end": "shot",
+        "kind": "montage",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-03",
+        "start": "warning",
+        "end": "maddy",
+        "kind": "montage",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-04",
+        "start": "entry",
+        "end": "promise",
+        "kind": "passage",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-05",
+        "start": "promise",
+        "end": "reflection",
+        "kind": "discontinuity",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-06",
+        "start": "ring",
+        "end": "carriage",
+        "kind": "object",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-07",
+        "start": "message",
+        "end": "hidden",
+        "kind": "document",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-08",
+        "start": "glass",
+        "end": "box",
+        "kind": "replay",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-09",
+        "start": "lever",
+        "end": "replacement",
+        "kind": "passage",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-10",
+        "start": "replacement",
+        "end": "mail",
+        "kind": "object",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-11",
+        "start": "naido",
+        "end": "reveal",
+        "kind": "transformation",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-12",
+        "start": "collision",
+        "end": "threshold",
+        "kind": "transition",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-13",
+        "start": "threshold",
+        "end": "intervention",
+        "kind": "passage",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-14",
+        "start": "discovery",
+        "end": "absence",
+        "kind": "replay",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-15",
+        "start": "lost",
+        "end": "cross",
+        "kind": "discontinuity",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-16",
+        "start": "cross",
+        "end": "letter",
+        "kind": "discontinuity",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-17",
+        "start": "letter",
+        "end": "diner",
+        "kind": "transition",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-18",
+        "start": "diner",
+        "end": "carrie",
+        "kind": "address",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-19",
+        "start": "carrie",
+        "end": "question",
+        "kind": "road",
+        "evidence": "inferred",
+        "distance": null
+      },
+      {
+        "id": "link-20",
+        "start": "window",
+        "end": "question",
+        "kind": "compare",
+        "evidence": "inferred",
+        "distance": null
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "discovery",
+      "unit": "s1e01",
+      "place": "bank",
+      "time": "original",
+      "cue": "Laura Palmer’s body is found at the water’s edge.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "case",
+      "unit": "s1e01",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper joins Harry Truman after Ronette survives. The letter under Laura’s nail recalls another case.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "locket",
+      "unit": "s1e01",
+      "place": "rail",
+      "time": "original",
+      "cue": "Deputies locate half a locket at the abandoned carriage.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "audrey",
+      "unit": "s1e02",
+      "place": "hotel",
+      "time": "original",
+      "cue": "Audrey meets Cooper in her father Ben’s hotel.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "bottle",
+      "unit": "s1e03",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper tests suspects’ names against the bottle.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "whisper",
+      "unit": "s1e03",
+      "place": "red",
+      "time": "vision",
+      "cue": "An older Cooper receives a whispered clue from a woman resembling Laura.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "cousin",
+      "unit": "s1e04",
+      "place": "town",
+      "time": "original",
+      "cue": "Maddy Ferguson arrives for her cousin Laura’s funeral.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "gerard",
+      "unit": "s1e05",
+      "place": "town",
+      "time": "original",
+      "cue": "Hawk traces the one-armed figure to Philip Gerard.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "bird",
+      "unit": "s1e06",
+      "place": "cabin",
+      "time": "original",
+      "cue": "The search party finds a bird and a broken chip at Jacques’s cabin.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "standin",
+      "unit": "s1e07",
+      "place": "town",
+      "time": "original",
+      "cue": "Maddy impersonates Laura to lure Jacoby away while James and Donna search.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "fire",
+      "unit": "s1e08",
+      "place": "mill",
+      "time": "original",
+      "cue": "Shelly is trapped when the mill burns.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "shot",
+      "unit": "s1e08",
+      "place": "hotel",
+      "time": "original",
+      "cue": "Cooper is shot before reading Audrey’s message.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "giant",
+      "unit": "s2e01",
+      "place": "hotel",
+      "time": "vision",
+      "cue": "A giant gives the wounded agent clues.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "corn",
+      "unit": "s2e02",
+      "place": "tremond",
+      "time": "original",
+      "cue": "Donna sees the corn change hands during a delivery.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "letters",
+      "unit": "s2e03",
+      "place": "town",
+      "time": "original",
+      "cue": "Ronette’s nail supplies a letter to compare with Laura’s and Teresa’s.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "keeper",
+      "unit": "s2e04",
+      "place": "smith",
+      "time": "original",
+      "cue": "Harold reads Laura’s diary but withholds it from Donna.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "raid",
+      "unit": "s2e05",
+      "place": "border",
+      "time": "original",
+      "cue": "Cooper and Truman attempt Audrey’s rescue.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "failed",
+      "unit": "s2e06",
+      "place": "smith",
+      "time": "original",
+      "cue": "Donna and Maddy fail to secure the diary.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "rebuild",
+      "unit": "s2e07",
+      "place": "smith",
+      "time": "original",
+      "cue": "Hawk finds Harold dead. Investigators piece together the journal.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "warning",
+      "unit": "s2e07",
+      "place": "roadhouse",
+      "time": "original",
+      "cue": "The giant interrupts Cooper’s evening with a warning.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "maddy",
+      "unit": "s2e07",
+      "place": "palmer",
+      "time": "original",
+      "cue": "Leland kills Maddy as the episode alternates with reactions at the Roadhouse. BOB’s presence complicates the image.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "tie",
+      "unit": "s2e08",
+      "place": "palmer",
+      "time": "original",
+      "cue": "The mirror gives back BOB’s face as Leland adjusts his tie.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "page",
+      "unit": "s2e09",
+      "place": "tremond",
+      "time": "original",
+      "cue": "Another claimant to the Tremond address yields a page linking Laura’s dream with Cooper’s.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "recall",
+      "unit": "s2e09",
+      "place": "roadhouse",
+      "time": "original",
+      "cue": "Cooper recovers the whispered identification of Laura’s father.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "death",
+      "unit": "s2e09",
+      "place": "station",
+      "time": "original",
+      "cue": "Leland dies in Cooper’s arms after the arrest.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "comfort",
+      "unit": "s2e10",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper offers Sarah his account of Leland’s responsibility.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "lodges",
+      "unit": "s2e11",
+      "place": "town",
+      "time": "original",
+      "cue": "Hawk explains the Lodge tradition to Cooper.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "tracks",
+      "unit": "s2e12",
+      "place": "farm",
+      "time": "original",
+      "cue": "Cooper finds tire traces during a property visit.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "owl",
+      "unit": "s2e13",
+      "place": "town",
+      "time": "original",
+      "cue": "Major Briggs recalls a vision and describes the institutional search for the Lodge.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "caroline",
+      "unit": "s2e14",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper discloses his shared assignment with Windom Earle involving Caroline.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "poem",
+      "unit": "s2e15",
+      "place": "unknown",
+      "time": "original",
+      "cue": "Earle forces Leo to transcribe a poem.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "josie",
+      "unit": "s2e16",
+      "place": "town",
+      "time": "original",
+      "cue": "Albert identifies Josie as the source of Cooper’s wound.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "annie",
+      "unit": "s2e17",
+      "place": "town",
+      "time": "original",
+      "cue": "Annie Blackburn arrives after leaving a convent.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "bonsai",
+      "unit": "s2e18",
+      "place": "station",
+      "time": "original",
+      "cue": "A plant delivered to Truman conceals Earle’s listening device.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "cave",
+      "unit": "s2e19",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper and Truman connect Earle to Owl Cave.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "certificate",
+      "unit": "s2e20",
+      "place": "town",
+      "time": "original",
+      "cue": "Donna finds an empty field for her father on her birth certificate.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "planets",
+      "unit": "s2e21",
+      "place": "town",
+      "time": "original",
+      "cue": "Cooper proposes an opening keyed to Jupiter and Saturn.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "pageant",
+      "unit": "s2e21",
+      "place": "stage",
+      "time": "original",
+      "cue": "Annie wins. Earle and Annie vanish during the disruption.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "entry",
+      "unit": "s2e22",
+      "place": "grove",
+      "time": "original",
+      "cue": "Earle and Annie vanish behind curtains. Cooper follows.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "promise",
+      "unit": "s2e22",
+      "place": "red",
+      "time": "vision",
+      "cue": "Laura gives Cooper a twenty-five-year horizon before a double pursues him.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "reflection",
+      "unit": "s2e22",
+      "place": "hotel",
+      "time": "original",
+      "cue": "The returned figure breaks a mirror revealing BOB’s face.",
+      "refs": [
+        "original"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "ring",
+      "unit": "fwwm",
+      "place": "deer",
+      "time": "prologue",
+      "cue": "Desmond disappears while tracing Teresa Banks’s ring.",
+      "refs": [
+        "prologue"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "jeffries",
+      "unit": "fwwm",
+      "place": "philly",
+      "time": "prologue",
+      "cue": "Jeffries interrupts the FBI team and disappears.",
+      "refs": [
+        "prologue"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "diary",
+      "unit": "fwwm",
+      "place": "smith",
+      "time": "last-week",
+      "cue": "Laura entrusts her damaged diary to Harold.",
+      "refs": [
+        "week"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "window",
+      "unit": "fwwm",
+      "place": "palmer",
+      "time": "last-week",
+      "cue": "Laura sees BOB inside and her father leaving the house.",
+      "refs": [
+        "week"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "message",
+      "unit": "fwwm",
+      "place": "palmer",
+      "time": "vision",
+      "cue": "Annie appears in Laura’s bed and requests a diary entry about the trapped Dale.",
+      "refs": [
+        "week"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "carriage",
+      "unit": "fwwm",
+      "place": "rail",
+      "time": "last-week",
+      "cue": "MIKE sends the ring to Laura. Ronette escapes and Leland kills Laura.",
+      "refs": [
+        "week"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "angel",
+      "unit": "fwwm",
+      "place": "red",
+      "time": "vision",
+      "cue": "Laura is comforted by Cooper and sees an angel.",
+      "refs": [
+        "week"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "numbers",
+      "unit": "r01",
+      "place": "fire",
+      "time": "vision",
+      "cue": "The Fireman supplies Cooper with 430 and the names Richard and Linda.",
+      "refs": [
+        "revival",
+        "relative"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "glass",
+      "unit": "r01",
+      "place": "ny",
+      "time": "return",
+      "cue": "Sam’s monitoring assignment turns fatal.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "body",
+      "unit": "r01",
+      "place": "buck",
+      "time": "return",
+      "cue": "Ruth Davenport’s head and an unidentified body launch the Buckhorn case.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "return-rule",
+      "unit": "r02",
+      "place": "red",
+      "time": "vision",
+      "cue": "The Arm explains the condition involving Cooper’s double.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "box",
+      "unit": "r02",
+      "place": "ny",
+      "time": "vision",
+      "cue": "Cooper falls through the glass box during a replay of the visitors’ encounter.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "lever",
+      "unit": "r03",
+      "place": "sea",
+      "time": "vision",
+      "cue": "Naido pulls a lever as Cooper seeks an exit.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "seed",
+      "unit": "r03",
+      "place": "red",
+      "time": "vision",
+      "cue": "The manufactured Dougie dissolves.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "replacement",
+      "unit": "r03",
+      "place": "vegas",
+      "time": "return",
+      "cue": "Cooper takes Dougie’s place and Jade finds the hotel key.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "family",
+      "unit": "r04",
+      "place": "jones",
+      "time": "return",
+      "cue": "Janey-E welcomes the person she takes to be her husband.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "interview",
+      "unit": "r04",
+      "place": "jail",
+      "time": "return",
+      "cue": "Cole and his team question the man claiming to be Cooper.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "wedding",
+      "unit": "r05",
+      "place": "buck",
+      "time": "return",
+      "cue": "The body yields Dougie’s wedding band.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "mail",
+      "unit": "r05",
+      "place": "vegas",
+      "time": "return",
+      "cue": "Jade posts the Great Northern key.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "drawings",
+      "unit": "r06",
+      "place": "work",
+      "time": "return",
+      "cue": "The drawings on insurance files lead Bushnell to a pattern.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "hidden",
+      "unit": "r06",
+      "place": "station",
+      "time": "return",
+      "cue": "Hawk finds torn pages inside a stall door.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "read",
+      "unit": "r07",
+      "place": "station",
+      "time": "return",
+      "cue": "Hawk and Frank read the warning Annie gave Laura.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "doubt",
+      "unit": "r07",
+      "place": "jail",
+      "time": "return",
+      "cue": "Diane rejects the prisoner’s claim to be Cooper.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "test",
+      "unit": "r08",
+      "place": "nm",
+      "time": "1945",
+      "cue": "New Mexico sequence interrupts the contemporary narrative.",
+      "refs": [
+        "revival",
+        "eight"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "orb",
+      "unit": "r08",
+      "place": "fire",
+      "time": "vision",
+      "cue": "A golden globe bears Laura’s likeness.",
+      "refs": [
+        "revival",
+        "eight"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "radio",
+      "unit": "r08",
+      "place": "nm",
+      "time": "1956",
+      "cue": "A broadcast reaches the town. Keep the girl unidentified in this screen-only view.",
+      "refs": [
+        "revival",
+        "eight"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "cylinder",
+      "unit": "r09",
+      "place": "briggs",
+      "time": "return",
+      "cue": "Bobby’s mother passes on the message Major Briggs prepared for his visitors.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "intercept",
+      "unit": "r10",
+      "place": "town",
+      "time": "return",
+      "cue": "Richard attempts to stop a witness’s letter.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "daughter",
+      "unit": "r11",
+      "place": "rr",
+      "time": "return",
+      "cue": "Shelly and Bobby meet their daughter Becky after the disturbance at Gersten’s apartment.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "coordinates",
+      "unit": "r11",
+      "place": "buck",
+      "time": "return",
+      "cue": "Investigators find coordinates on Ruth’s arm.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "billy",
+      "unit": "r12",
+      "place": "unknown",
+      "time": "return",
+      "cue": "Audrey asks Charlie to help find Billy.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "montana",
+      "unit": "r13",
+      "place": "unknown",
+      "time": "return",
+      "cue": "Cooper’s double confronts Ray in Montana.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "naido",
+      "unit": "r14",
+      "place": "rabbit",
+      "time": "return",
+      "cue": "Frank, Hawk, Bobby and Andy find Naido.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "andy",
+      "unit": "r14",
+      "place": "fire",
+      "time": "vision",
+      "cue": "Andy receives images from the Fireman.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "machine",
+      "unit": "r15",
+      "place": "store",
+      "time": "return",
+      "cue": "The double receives coordinates from a mechanical manifestation associated with Jeffries.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "outlet",
+      "unit": "r15",
+      "place": "jones",
+      "time": "return",
+      "cue": "Hearing a familiar name on television precedes Cooper’s collapse.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "son",
+      "unit": "r16",
+      "place": "unknown",
+      "time": "return",
+      "cue": "Mr C calls Richard his son after sending him ahead.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "wake",
+      "unit": "r16",
+      "place": "hospital",
+      "time": "return",
+      "cue": "Cooper regains his memory and asks MIKE for another copy.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "copy",
+      "unit": "r16",
+      "place": "red",
+      "time": "vision",
+      "cue": "The Diane who accompanied the team dissolves. Tammy identifies a tulpa.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "dance",
+      "unit": "r16",
+      "place": "roadhouse",
+      "time": "return",
+      "cue": "Audrey’s interrupted dance cuts to a mirror in an unexplained space.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "collision",
+      "unit": "r17",
+      "place": "station",
+      "time": "return",
+      "cue": "Frank receives Cooper’s call while the double is present. Lucy intervenes.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "glove",
+      "unit": "r17",
+      "place": "station",
+      "time": "return",
+      "cue": "Freddie breaks the BOB orb.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "reveal",
+      "unit": "r17",
+      "place": "station",
+      "time": "return",
+      "cue": "Naido becomes Diane.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "threshold",
+      "unit": "r17",
+      "place": "hotel",
+      "time": "return",
+      "cue": "Cooper opens a door at the Great Northern.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "intervention",
+      "unit": "r17",
+      "place": "grove",
+      "time": "reprise",
+      "cue": "Cooper meets Laura in the woods on the night of her death.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "absence",
+      "unit": "r17",
+      "place": "bank",
+      "time": "reprise",
+      "cue": "The shoreline discovery is replayed with the body removed.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "portrait",
+      "unit": "r17",
+      "place": "palmer",
+      "time": "unplaced",
+      "cue": "Sarah attacks Laura’s photograph.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "home",
+      "unit": "r18",
+      "place": "jones",
+      "time": "return",
+      "cue": "A newly created Dougie joins Janey-E and Sonny Jim.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "lost",
+      "unit": "r18",
+      "place": "grove",
+      "time": "reprise",
+      "cue": "Laura disappears from Cooper’s grasp.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "cross",
+      "unit": "r18",
+      "place": "road",
+      "time": "crossing",
+      "cue": "Cooper and Diane drive 430 miles and cross a threshold.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "letter",
+      "unit": "r18",
+      "place": "motel",
+      "time": "after",
+      "cue": "A note to Richard signed Linda replaces the departing companion.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "diner",
+      "unit": "r18",
+      "place": "odessa",
+      "time": "after",
+      "cue": "Cooper obtains a waitress’s address at Judy’s.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "carrie",
+      "unit": "r18",
+      "place": "carrie",
+      "time": "after",
+      "cue": "Carrie Page agrees to accompany Cooper.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "question",
+      "unit": "r18",
+      "place": "door",
+      "time": "after",
+      "cue": "The occupants disconfirm the expected household. Cooper asks about the year and Carrie screams.",
+      "refs": [
+        "revival",
+        "finale"
+      ],
+      "evidence": "secondary"
+    },
+    {
+      "id": "echo",
+      "unit": "r18",
+      "place": "red",
+      "time": "vision",
+      "cue": "The closing image repeats the whisper.",
+      "refs": [
+        "revival"
+      ],
+      "evidence": "secondary"
+    }
+  ],
+  "time": {
+    "evidence": "inferred",
+    "lanes": {
+      "1945": "New Mexico, Return Part 8 historical insert",
+      "1956": "New Mexico, Return Part 8 radio sequence",
+      "prologue": "Teresa Banks case, 1988 in the series guide",
+      "last-week": "Laura’s final week, one year after the prologue",
+      "original": "Discovery and original investigation, 1989 story frame",
+      "vision": "Dream, Lodge, visionary or recalled image. Internal duration unknown.",
+      "return": "Contemporary revival scenes, absolute year disputed",
+      "reprise": "Return Parts 17–18 revisiting the final night. Order of images differs from story order.",
+      "unplaced": "Sarah and the portrait. Story position unknown.",
+      "crossing": "430 miles reported as distance only",
+      "after": "After crossing. Civil year unknown."
+    },
+    "controls": [
+      {
+        "id": "broadcast",
+        "mode": "ordinal",
+        "field": "viewing.order",
+        "note": "Group by episode. No duration or within-episode sorting implied."
+      },
+      {
+        "id": "case",
+        "mode": "partial-order",
+        "strands": [
+          [
+            "test",
+            "radio",
+            "ring",
+            "diary",
+            "carriage",
+            "discovery",
+            "case"
+          ],
+          [
+            "whisper",
+            "recall",
+            "entry",
+            "reflection"
+          ],
+          [
+            "diary",
+            "keeper",
+            "failed",
+            "rebuild",
+            "hidden",
+            "read"
+          ],
+          [
+            "seed",
+            "replacement",
+            "family",
+            "outlet",
+            "wake",
+            "home"
+          ]
+        ],
+        "note": "Read each strand left to right. Other pairs stay unordered. The filmed warning in the dream remains a reference across periods."
+      },
+      {
+        "id": "shore",
+        "mode": "parallel",
+        "strands": [
+          [
+            "carriage",
+            "discovery"
+          ],
+          [
+            "intervention",
+            "absence"
+          ],
+          [
+            "intervention",
+            "lost"
+          ]
+        ],
+        "note": "Keep two shore images and a separate loss of contact. The original history stays selectable after the second image."
+      },
+      {
+        "id": "calendar",
+        "mode": "competing",
+        "selectedYear": null,
+        "options": [
+          {
+            "year": 2014,
+            "evidence": "disputed",
+            "refs": [
+              "relative",
+              "revival"
+            ],
+            "reason": "Count 25 years from the fictional 1989 season, as in the guide to Part 1."
+          },
+          {
+            "year": 2016,
+            "evidence": "disputed",
+            "refs": [
+              "fall"
+            ],
+            "reason": "An alternative autumn reconstruction uses calendar clues and the 1991 broadcast interval. Its proposed Las Vegas arrival predates the woods encounter."
+          }
+        ],
+        "note": "Show a hypothesis label on every affected scene. Never apply either year to the final question."
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "laura",
+      "name": "Laura Palmer"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah Palmer"
+    },
+    {
+      "id": "leland",
+      "name": "Leland Palmer"
+    },
+    {
+      "id": "bob",
+      "name": "BOB"
+    },
+    {
+      "id": "maddy",
+      "name": "Maddy Ferguson"
+    },
+    {
+      "id": "ronette",
+      "name": "Ronette Pulaski"
+    },
+    {
+      "id": "donna",
+      "name": "Donna Hayward"
+    },
+    {
+      "id": "james",
+      "name": "James Hurley"
+    },
+    {
+      "id": "harold",
+      "name": "Harold Smith"
+    },
+    {
+      "id": "teresa",
+      "name": "Teresa Banks"
+    },
+    {
+      "id": "desmond",
+      "name": "Chester Desmond"
+    },
+    {
+      "id": "jeffries",
+      "name": "Phillip Jeffries"
+    },
+    {
+      "id": "cole",
+      "name": "Gordon Cole"
+    },
+    {
+      "id": "dale",
+      "name": "Dale Cooper"
+    },
+    {
+      "id": "double",
+      "name": "Mr C"
+    },
+    {
+      "id": "dougie",
+      "name": "Manufactured Dougie Jones"
+    },
+    {
+      "id": "newdougie",
+      "name": "Later Dougie"
+    },
+    {
+      "id": "janey",
+      "name": "Janey-E Jones"
+    },
+    {
+      "id": "sonny",
+      "name": "Sonny Jim"
+    },
+    {
+      "id": "mike",
+      "name": "MIKE"
+    },
+    {
+      "id": "annie",
+      "name": "Annie Blackburn"
+    },
+    {
+      "id": "earle",
+      "name": "Windom Earle"
+    },
+    {
+      "id": "harry",
+      "name": "Harry Truman"
+    },
+    {
+      "id": "frank",
+      "name": "Frank Truman"
+    },
+    {
+      "id": "hawk",
+      "name": "Hawk"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy"
+    },
+    {
+      "id": "andy",
+      "name": "Andy"
+    },
+    {
+      "id": "fireman",
+      "name": "Fireman"
+    },
+    {
+      "id": "naido",
+      "name": "Naido"
+    },
+    {
+      "id": "diane",
+      "name": "Diane after the station reveal"
+    },
+    {
+      "id": "tulpa",
+      "name": "Diane with the task force"
+    },
+    {
+      "id": "richard",
+      "name": "Richard of the motel note"
+    },
+    {
+      "id": "linda",
+      "name": "Linda of the motel note"
+    },
+    {
+      "id": "carrie",
+      "name": "Carrie Page"
+    },
+    {
+      "id": "richardh",
+      "name": "Richard Horne"
+    },
+    {
+      "id": "audrey",
+      "name": "Audrey Horne"
+    },
+    {
+      "id": "ben",
+      "name": "Ben Horne"
+    },
+    {
+      "id": "bobby",
+      "name": "Bobby Briggs"
+    },
+    {
+      "id": "briggs",
+      "name": "Major Briggs"
+    },
+    {
+      "id": "shelly",
+      "name": "Shelly"
+    },
+    {
+      "id": "becky",
+      "name": "Becky"
+    },
+    {
+      "id": "jade",
+      "name": "Jade"
+    },
+    {
+      "id": "freddie",
+      "name": "Freddie"
+    },
+    {
+      "id": "giant",
+      "name": "Giant"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-01",
+      "from": "sarah",
+      "to": "laura",
+      "kind": "mother",
+      "scene": "discovery",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-02",
+      "from": "leland",
+      "to": "laura",
+      "kind": "father",
+      "scene": "window",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-03",
+      "from": "laura",
+      "to": "maddy",
+      "kind": "cousin",
+      "scene": "cousin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-04",
+      "from": "maddy",
+      "to": "laura",
+      "kind": "impersonates",
+      "scene": "standin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-05",
+      "from": "donna",
+      "to": "maddy",
+      "kind": "investigates-with",
+      "scene": "standin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-06",
+      "from": "james",
+      "to": "donna",
+      "kind": "investigates-with",
+      "scene": "standin",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-07",
+      "from": "laura",
+      "to": "harold",
+      "kind": "entrusts-diary",
+      "scene": "diary",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-08",
+      "from": "leland",
+      "to": "maddy",
+      "kind": "kills",
+      "scene": "maddy",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-09",
+      "from": "leland",
+      "to": "laura",
+      "kind": "kills",
+      "scene": "carriage",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-10",
+      "from": "bob",
+      "to": "leland",
+      "kind": "appears-through",
+      "scene": "tie",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-11",
+      "from": "bob",
+      "to": "double",
+      "kind": "appears-through",
+      "scene": "glove",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-12",
+      "from": "laura",
+      "to": "ronette",
+      "kind": "shares-captivity",
+      "scene": "carriage",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-13",
+      "from": "mike",
+      "to": "laura",
+      "kind": "sends-ring",
+      "scene": "carriage",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-14",
+      "from": "desmond",
+      "to": "teresa",
+      "kind": "investigates",
+      "scene": "ring",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-15",
+      "from": "jeffries",
+      "to": "cole",
+      "kind": "appears-before",
+      "scene": "jeffries",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-16",
+      "from": "dale",
+      "to": "harry",
+      "kind": "investigates-with",
+      "scene": "case",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-17",
+      "from": "earle",
+      "to": "annie",
+      "kind": "abducts",
+      "scene": "entry",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-18",
+      "from": "dale",
+      "to": "annie",
+      "kind": "follows",
+      "scene": "entry",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-19",
+      "from": "annie",
+      "to": "laura",
+      "kind": "dream-message",
+      "scene": "message",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-20",
+      "from": "hawk",
+      "to": "frank",
+      "kind": "reads-with",
+      "scene": "read",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-21",
+      "from": "giant",
+      "to": "dale",
+      "kind": "warns",
+      "scene": "warning",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-22",
+      "from": "fireman",
+      "to": "dale",
+      "kind": "instructs",
+      "scene": "numbers",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-23",
+      "from": "fireman",
+      "to": "andy",
+      "kind": "shows-images",
+      "scene": "andy",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-24",
+      "from": "dale",
+      "to": "double",
+      "kind": "counterpart",
+      "scene": "promise",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-25",
+      "from": "dale",
+      "to": "dougie",
+      "kind": "occupies-role",
+      "scene": "replacement",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-26",
+      "from": "jade",
+      "to": "dale",
+      "kind": "assists",
+      "scene": "replacement",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-27",
+      "from": "janey",
+      "to": "dougie",
+      "kind": "spouse",
+      "scene": "family",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-28",
+      "from": "dale",
+      "to": "janey",
+      "kind": "received-as-husband",
+      "scene": "family",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-29",
+      "from": "mike",
+      "to": "newdougie",
+      "kind": "creates",
+      "scene": "home",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-30",
+      "from": "newdougie",
+      "to": "sonny",
+      "kind": "reunites-with",
+      "scene": "home",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-31",
+      "from": "newdougie",
+      "to": "janey",
+      "kind": "reunites-with",
+      "scene": "home",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-32",
+      "from": "dale",
+      "to": "mike",
+      "kind": "requests-copy",
+      "scene": "wake",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-33",
+      "from": "lucy",
+      "to": "double",
+      "kind": "intervenes-against",
+      "scene": "collision",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-34",
+      "from": "freddie",
+      "to": "bob",
+      "kind": "breaks-orb",
+      "scene": "glove",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-35",
+      "from": "naido",
+      "to": "diane",
+      "kind": "manifests-as",
+      "scene": "reveal",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-36",
+      "from": "tulpa",
+      "to": "diane",
+      "kind": "manufactured-counterpart",
+      "scene": "copy",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-37",
+      "from": "diane",
+      "to": "dale",
+      "kind": "crosses-with",
+      "scene": "cross",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-38",
+      "from": "double",
+      "to": "richardh",
+      "kind": "claims-son",
+      "scene": "son",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-39",
+      "from": "ben",
+      "to": "audrey",
+      "kind": "father",
+      "scene": "audrey",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-40",
+      "from": "briggs",
+      "to": "bobby",
+      "kind": "father",
+      "scene": "cylinder",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-41",
+      "from": "shelly",
+      "to": "becky",
+      "kind": "mother",
+      "scene": "daughter",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-42",
+      "from": "bobby",
+      "to": "becky",
+      "kind": "father",
+      "scene": "daughter",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-43",
+      "from": "dale",
+      "to": "carrie",
+      "kind": "accompanies",
+      "scene": "question",
+      "evidence": "secondary"
+    },
+    {
+      "id": "rel-44",
+      "from": "carrie",
+      "to": "laura",
+      "kind": "possible-correspondence",
+      "scene": "carrie",
+      "evidence": "disputed"
+    },
+    {
+      "id": "rel-45",
+      "from": "dale",
+      "to": "richard",
+      "kind": "possible-address",
+      "scene": "letter",
+      "evidence": "disputed"
+    },
+    {
+      "id": "rel-46",
+      "from": "diane",
+      "to": "linda",
+      "kind": "possible-signature",
+      "scene": "letter",
+      "evidence": "disputed"
+    },
+    {
+      "id": "rel-47",
+      "from": "giant",
+      "to": "fireman",
+      "kind": "possible-continuity",
+      "scene": "numbers",
+      "evidence": "inferred"
+    }
+  ],
+  "variants": [
+    {
+      "id": "faces",
+      "members": [
+        "laura",
+        "maddy",
+        "carrie"
+      ],
+      "merge": false,
+      "note": "Cousin, impersonation and a resemblance in Odessa are distinct claims.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "coopers",
+      "members": [
+        "dale",
+        "double",
+        "dougie",
+        "newdougie",
+        "richard"
+      ],
+      "merge": false,
+      "note": "Track the Vegas guest with Dale’s ID and a temporary display name. The manufactured occupant and the later homecoming keep separate IDs.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "dianes",
+      "members": [
+        "naido",
+        "diane",
+        "tulpa",
+        "linda"
+      ],
+      "merge": false,
+      "note": "Distinguish a transformation from a manufactured counterpart and a letter signature.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "richards",
+      "members": [
+        "richard",
+        "richardh"
+      ],
+      "merge": false,
+      "note": "A shared given name cannot connect the note to Audrey’s son.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "presence",
+      "members": [
+        "bob",
+        "leland",
+        "double"
+      ],
+      "merge": false,
+      "note": "Presence does not erase the human actor or transfer kinship.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "guides",
+      "members": [
+        "giant",
+        "fireman"
+      ],
+      "merge": false,
+      "note": "Permit a paired view but do not promote a resemblance to a canonical identity.",
+      "evidence": "inferred"
+    }
+  ],
+  "plates": [
+    {
+      "id": "twin-peaks-forks",
+      "grammar": "forks",
+      "scenes": [
+        "discovery",
+        "carriage",
+        "intervention",
+        "absence",
+        "portrait",
+        "lost",
+        "question",
+        "echo"
+      ],
+      "reveal": 49,
+      "axes": "Rows for each witness, columns for woods, shoreline, house and closing image.",
+      "interaction": "Pin discovery. Fade its image in the replay lane alone when absence is selected. Keep portrait unplaced.",
+      "reject": "A single surviving discovery or a dated final house fails.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "twin-peaks-testimony",
+      "grammar": "testimony",
+      "scenes": [
+        "keeper",
+        "failed",
+        "rebuild",
+        "page",
+        "diary",
+        "message",
+        "hidden",
+        "read"
+      ],
+      "reveal": 38,
+      "axes": "Columns for possession, reported dream, recovered excerpt and interpretation.",
+      "interaction": "Trace Annie to the later readers. Include the page from the Tremond address as a distinct witness with no asserted physical match.",
+      "reject": "Reject a continuous custody chain from the address to the station.",
+      "evidence": "inferred"
+    },
+    {
+      "id": "twin-peaks-ledger",
+      "grammar": "ledger",
+      "scenes": [
+        "seed",
+        "replacement",
+        "family",
+        "wedding",
+        "mail",
+        "outlet",
+        "wake",
+        "home"
+      ],
+      "reveal": 49,
+      "axes": "Rows for Dale, the first Dougie, Mr C and the later Dougie. Columns for role, hotel key, wedding band and arrival home.",
+      "interaction": "Select the key to link Jade to the hotel. Leave the wedding band on the Buckhorn evidence row. Use open cells for unknown handoffs.",
+      "reject": "Fail if a wedding band is treated as the hotel key or if the replacement is counted as a second Dale.",
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import json,copy,datetime,hashlib,urllib.parse\nfrom pathlib import Path\nif not __debug__:raise RuntimeError('Run with assertions enabled')\nd=json.loads(Path('research/scenes-v2/twin-peaks.json').read_text())\ndef digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\ndef idx(rows):\n result={r['id']:r for r in rows}\n assert len(result)==len(rows),'id collision'\n return result\ndef verify(d):\n v=idx(d['viewing']); s=idx(d['scenes']); p=idx(d['spatial']['places']); h=idx(d['people']); refs=d['sources']\n assert all(urllib.parse.urlparse(r['url']).scheme=='https' and urllib.parse.urlparse(r['url']).netloc for r in refs.values()),'source'\n assert list(v)==[f's1e{i:02}' for i in range(1,9)]+[f's2e{i:02}' for i in range(1,23)]+['fwwm']+[f'r{i:02}' for i in range(1,19)],'viewing order'\n assert [r['order'] for r in v.values()]==list(range(1,50)),'rank'\n assert [r['tvSlot'] for r in v.values()]==list(range(1,31))+[None]+list(range(31,49)),'television slots'\n assert v['s2e22']['guideNumber']=='Episode 29' and v['r18']['locator']=='The Return S1 E18','alias'\n assert digest(d['viewing'])=='866c57a02d876fcc85ae44a3f54ed82dea2513af0178c8a5b02076aeba8991c3','catalogue snapshot'\n dates=[datetime.date.fromisoformat(r['usDate']) for r in v.values()]\n assert dates==sorted(dates) and len(dates)>len(set(dates)),'double bill'\n assert len(s)==96 and {r['unit'] for r in s.values()}==set(v),'coverage'\n assert all(r['evidence']=='secondary' and r['refs'] and all(refs[k]['evidence']=='secondary' for k in r['refs']) and r['cue'] for r in s.values()),'scene access'\n assert all(r['place'] in p and r['time'] in d['time']['lanes'] for r in s.values()),'scene reference'\n assert len(p)==39 and len({(r['x'],r['y']) for r in p.values()})==39 and all(0<r['x']<1200 and 0<r['y']<800 for r in p.values()),'schematic'\n assert all(l['distance'] is None and l['start'] in s and l['end'] in s for l in idx(d['spatial']['links']).values()),'metric fiction'\n controls=idx(d['time']['controls']);cal=controls['calendar']\n assert cal['selectedYear'] is None and {r['year'] for r in cal['options'] if r['evidence']=='disputed'}=={2014,2016},'calendar'\n assert (s['test']['time'],s['radio']['time'])==('1945','1956') and all(s[k]['unit']=='r08' for k in ['test','radio']),'inserts'\n assert [s[k]['time'] for k in ['discovery','absence','question']]==['original','reprise','after'] and s['portrait']['time']=='unplaced','shore'\n assert s['question']['place']!='palmer' and s['message']['time']=='vision','boundary'\n for control in controls.values():\n  for a in control.get('strands',[]):assert set(a)<=s.keys() and len(set(a))==len(a),'strand'\n assert len(h)==44 and all(r['from'] in h and r['to'] in h and r['scene'] in s for r in idx(d['relationships']).values()),'graph'\n assert all(r['merge'] is False and set(r['members'])<=h.keys() for r in idx(d['variants']).values()),'identity'\n assert {r['to'] for r in d['relationships'] if r['evidence']=='disputed'}=={'laura','richard','linda'},'hypothesis'\n assert {r['to'] for r in d['relationships'] if r['from']=='mike' and r['kind']=='creates'}=={'newdougie'},'copy'\n assert len(idx(d['plates']))==3 and all(a['reveal']==max(v[s[k]['unit']]['order'] for k in a['scenes']) for a in d['plates']),'gate'\n assert digest({k:r for k,r in d.items() if k!='selfCheck'})=='a56bd4f93ccd454e9f99037b9e770884b92e5e0528da392e3d9d5a2dac7af682','reviewed payload'\nverify(d)\ncases=[('television slots',['viewing',30,'tvSlot'],31),('alias',['viewing',29,'guideNumber'],'Episode 30'),('scene access',['scenes',0,'evidence'],'primary'),('schematic',['spatial','places',0,'x'],-1),('metric fiction',['spatial','links',0,'distance'],430),('calendar',['time','controls',3,'selectedYear'],2014),('identity',['variants',1,'merge'],True),('gate',['plates',0,'reveal'],1)]\nfor label,scene,val in [('inserts','test','1956'),('shore','absence','original'),('boundary','message','last-week')]:\n cases.append((label,['scenes',next(i for i,r in enumerate(d['scenes']) if r['id']==scene),'time'],val))\nfor label,kind,field,val in [('hypothesis','possible-address','evidence','secondary'),('copy','creates','to','dougie')]:\n cases.append((label,['relationships',next(i for i,r in enumerate(d['relationships']) if r['kind']==kind),field],val))\nfor label,path,val in cases:\n b=copy.deepcopy(d); q=b\n for k in path[:-1]:q=q[k]\n q[path[-1]]=val\n try:verify(b)\n except AssertionError as e:\n  if str(e)!=label:raise\n else:raise AssertionError('accepted '+label)\nprint('twin-peaks passed',len(cases),'mutations rejected')\n"
+}
