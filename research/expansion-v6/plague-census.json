@@ -1,0 +1,532 @@
+{
+  "id": "plague-census",
+  "title": "Counting survivors in The Last Man | Who enters the count?",
+  "summary": "Recover the eighty emigrants at Dijon, separate missing people from confirmed deaths and test a four-person census at Ferney.",
+  "baseline": "31700a470f2e0572ff97484643df1b0cea534510",
+  "targets": [
+    "last-man",
+    "last-man-ferney-loft",
+    "last-man-dijon-gate",
+    "last-man-two-orders"
+  ],
+  "confidence": "Population study extending the Wave 25 starter. Direct reading of PG 18247 only. No independent print collation or historical epidemiological claim.",
+  "edition": {
+    "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+    "title": "Mary Wollstonecraft Shelley, The Last Man. PG 18247, updated 12 October 2026. Title page credits Henry Colburn, London, 1826.",
+    "sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+    "lines": 16922,
+    "unit": "Raw edition bytes. One-based inclusive lines after UTF-8 splitlines(). Chapter and passage hashes join lines with LF, without terminal newline. Include headings and notes, exclude volume separators and contents.",
+    "evidence": "primary"
+  },
+  "readingIndex": {
+    "foreignKey": "research/expansion-v4/last-man.json#/index",
+    "key": "id",
+    "seal": "91de1a5c64d4032b4e4f0c134c3347375dc561ae59ed659dd665051343197e37",
+    "units": 31
+  },
+  "lineProtocol": "One-based inclusive with header and blanks. UTF-8 SHA256 over lines joined by LF without terminal separator. Seals use Python json.dumps with sort_keys=True.",
+  "anchors": [
+    {
+      "id": "missing",
+      "chapter": "v3c06",
+      "lines": [
+        14139,
+        14143
+      ],
+      "type": "primary",
+      "claim": "Three fail to answer the Fontainebleau muster. Lionel’s informant collapses.",
+      "sha256": "ba004109bce45ef76e0d0fd6467b15ee369e4358af511d9b6a36914919bd59b8"
+    },
+    {
+      "id": "wait",
+      "chapter": "v3c06",
+      "lines": [
+        14151,
+        14156
+      ],
+      "type": "primary",
+      "claim": "Several die over four days. The party presses to leave without Adrian.",
+      "sha256": "43d7af25d6c6d4c72168e93eb1bb467c4e41c40e40399c7418d1802f41ea271d"
+    },
+    {
+      "id": "public",
+      "chapter": "v3c06",
+      "lines": [
+        14165,
+        14168
+      ],
+      "type": "primary",
+      "claim": "On day five Adrian’s public letters order the party to proceed to Auxerre and wait.",
+      "sha256": "25000c67171aadc58477e1eba0a2a86927658e158cc105539e3b87a6dffbbf2d"
+    },
+    {
+      "id": "private",
+      "chapter": "v3c06",
+      "lines": [
+        14168,
+        14170
+      ],
+      "type": "primary",
+      "claim": "Lionel privately receives discretion to plan his own course.",
+      "sha256": "43cb617ddecf4ebbb8a3ec35f3a4b64e4a05ab055602dc12a86a703cf46f8343"
+    },
+    {
+      "id": "oral",
+      "chapter": "v3c06",
+      "lines": [
+        14170,
+        14176
+      ],
+      "type": "primary",
+      "claim": "The messenger fills gaps orally. Concealment and subsequent exaggeration compromise reports of the toll.",
+      "sha256": "d59024addad2f687483984d56e2b20937ae68f815a501626a8e7e5e2037244b3"
+    },
+    {
+      "id": "refusal",
+      "chapter": "v3c06",
+      "lines": [
+        14198,
+        14210
+      ],
+      "type": "primary",
+      "claim": "The party rejects a return to Versailles, attributes Adrian’s delay to plague alone and leaves for Auxerre.",
+      "sha256": "c574335ceba2002807cda99dc6010a0d99dbaf5f5299e571b20da0eedf2804fd"
+    },
+    {
+      "id": "route",
+      "chapter": "v3c06",
+      "lines": [
+        14216,
+        14220
+      ],
+      "type": "primary",
+      "claim": "Lionel travels with them as far as Villeneuve-la-Guiard that night.",
+      "sha256": "c1b287d848c366ce3b789e76a9a6e8a4753bddfcec04aa39f471e47029481839"
+    },
+    {
+      "id": "accessions",
+      "chapter": "v3c07",
+      "lines": [
+        14423,
+        14432
+      ],
+      "type": "primary",
+      "claim": "The column gains a few people while suffering heavy losses across France.",
+      "sha256": "a9ca6b7393a5a6280a7f9c42a208d9dec6bda8eeb7034b8b069de3c47b44f15d"
+    },
+    {
+      "id": "outsider",
+      "chapter": "v3c07",
+      "lines": [
+        14500,
+        14513
+      ],
+      "type": "primary",
+      "claim": "A French nobleman follows at a distance and dies without joining.",
+      "sha256": "1fe5c6b1acf008b4ea4a4a8e8c8193d4b8b80e1ca1372cd89316899b95463600"
+    },
+    {
+      "id": "gate",
+      "chapter": "v3c07",
+      "lines": [
+        14518,
+        14523
+      ],
+      "type": "primary",
+      "claim": "Exactly eighty emigrants enter Dijon on 1 August.",
+      "sha256": "627c6d3e2d601639d6e43202b791d2aee8b966d4cf4aec3904da3a88b1c2300b"
+    },
+    {
+      "id": "care",
+      "chapter": "v3c07",
+      "lines": [
+        14656,
+        14676
+      ],
+      "type": "primary",
+      "claim": "The Countess commends Clara to her uncle’s care and asks her to nurse Adrian.",
+      "sha256": "a7c5295fd4c84af139818b8309904af516f46e64f4b02bcd0ebbb2cf906bc2d2"
+    },
+    {
+      "id": "last-day",
+      "chapter": "v3c07",
+      "lines": [
+        14678,
+        14689
+      ],
+      "type": "primary",
+      "claim": "The Countess lives another twenty-four hours after the conversation.",
+      "sha256": "3928e7a474803838943e0abc5452cb964f20a478018a2c06d74d092f44dfffa8"
+    },
+    {
+      "id": "ferney",
+      "chapter": "v3c07",
+      "lines": [
+        14814,
+        14818
+      ],
+      "type": "primary",
+      "claim": "On the way to Geneva the party hears music at Ferney.",
+      "sha256": "298920105706bc9edda7be84a36c34c593373a8ecc90e1b53025aba1eb8423c3"
+    },
+    {
+      "id": "visitors",
+      "chapter": "v3c07",
+      "lines": [
+        14830,
+        14837
+      ],
+      "type": "primary",
+      "claim": "Adrian and Lionel enter the village church.",
+      "sha256": "7db89f910afe4c34ae93f313dfc22b6fc45f2cc38658c122be9670710a20f124"
+    },
+    {
+      "id": "players",
+      "chapter": "v3c07",
+      "lines": [
+        14837,
+        14852
+      ],
+      "type": "primary",
+      "claim": "An older man sits at the bellows and a young woman plays the keys.",
+      "sha256": "5e04b57de308b65b7aa180f0393c703e64c761a7c88618ad69dd2fb8217e80ef"
+    },
+    {
+      "id": "kin",
+      "chapter": "v3c07",
+      "lines": [
+        14854,
+        14868
+      ],
+      "type": "primary",
+      "claim": "The two are father and daughter. Her lover has already died.",
+      "sha256": "1709065ab097c6b80adb7bc34e38010bebb22d1f747782ab590f8fbe15f32618"
+    },
+    {
+      "id": "burial",
+      "chapter": "v3c07",
+      "lines": [
+        14885,
+        14896
+      ],
+      "type": "primary",
+      "claim": "The daughter dies first. Her father dies twelve hours later. They share the burial site with her lover.",
+      "sha256": "55e09dee88f93954ed704290bce13cfd764c20f8c338d42045e1625d590ca9bf"
+    }
+  ],
+  "anchorSeal": "cadf8e8c95fbe62648ae2697aaa5e49ad2e3fe976692f9e3953443acb91a1cf4",
+  "stockRefs": {
+    "halt": {
+      "id": "halt",
+      "chapter": "v3c07",
+      "lines": [
+        14691,
+        14693
+      ],
+      "sha256": "6be06252b22a5781f26ac383ac8d1c8259a20688a4146ebdec85ddae2268389d",
+      "focus": "dijon",
+      "people": [],
+      "cue": "The week at Dijon costs thirty lives.",
+      "evidence": "primary"
+    },
+    "jura": {
+      "id": "jura",
+      "chapter": "v3c07",
+      "lines": [
+        14691,
+        14701
+      ],
+      "sha256": "26aa09c5d69a6dbdd003375ed124a1587cc456413c2143df4551dbcd8f8a2dda",
+      "focus": "jura",
+      "people": [],
+      "cue": "Fifty assemble at the foot of the Jura on the second day after leaving Dijon.",
+      "evidence": "primary"
+    }
+  },
+  "cast": {
+    "linked": {
+      "lionel": "Lionel Verney",
+      "adrian": "Adrian, second Earl of Windsor",
+      "clara": "Clara",
+      "countess": "Former queen, Countess of Windsor"
+    },
+    "local": {
+      "organist": "Unnamed daughter from Saxony",
+      "musician": "Her father",
+      "student": "Her deceased lover"
+    },
+    "edgeColumns": [
+      "subject",
+      "relation",
+      "object",
+      "anchor"
+    ],
+    "edges": [
+      [
+        "musician",
+        "parent",
+        "organist",
+        "kin"
+      ],
+      [
+        "student",
+        "loved",
+        "organist",
+        "kin"
+      ],
+      [
+        "clara",
+        "nursed",
+        "countess",
+        "care"
+      ],
+      [
+        "countess",
+        "requests care for",
+        "adrian",
+        "care"
+      ]
+    ]
+  },
+  "places": [
+    {
+      "id": "fontainebleau",
+      "name": "Fontainebleau",
+      "geonameId": "3018074",
+      "latLon": [
+        48.40908,
+        2.70177
+      ],
+      "anchor": "missing",
+      "url": "https://www.geonames.org/3018074/",
+      "type": "inferred"
+    },
+    {
+      "id": "auxerre",
+      "name": "Auxerre",
+      "geonameId": "3035843",
+      "latLon": [
+        47.7996,
+        3.57033
+      ],
+      "anchor": "public",
+      "url": "https://www.geonames.org/3035843/",
+      "type": "inferred"
+    },
+    {
+      "id": "dijon",
+      "name": "Dijon",
+      "geonameId": "3021372",
+      "latLon": [
+        47.31344,
+        5.01391
+      ],
+      "anchor": "gate",
+      "url": "https://www.geonames.org/3021372/",
+      "type": "inferred"
+    },
+    {
+      "id": "ferney",
+      "name": "Ferney-Voltaire",
+      "geonameId": "3018679",
+      "latLon": [
+        46.25858,
+        6.11063
+      ],
+      "anchor": "ferney",
+      "url": "https://www.geonames.org/3018679/",
+      "type": "inferred"
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "geonameId": "2660646",
+      "latLon": [
+        46.20222,
+        6.14569
+      ],
+      "anchor": "ferney",
+      "url": "https://www.geonames.org/2660646/",
+      "type": "inferred"
+    }
+  ],
+  "placeSeal": "3b8c64c5d235caf61a32cbae303493f83d7b661b776b05267de3de6ba4f863ca",
+  "geoSource": {
+    "url": "https://download.geonames.org/export/dump/cities1000.zip",
+    "credit": "GeoNames, CC BY 4.0",
+    "sha256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8",
+    "unit": "Decompressed cities1000.txt. Modern WGS84 locality controls only. Status describes this particular mention. Anchoring a road to its namesake does not imply arrival."
+  },
+  "evidence": {
+    "primary": "Observed events and attributed speech in the cited file.",
+    "secondary": "GeoNames cities1000, contemporary locality controls only.",
+    "inferred": "Cohort boundaries, place matches, subtraction and role labels are editorial. The Ferney church has no precise pin.",
+    "disputed": "At 14694–14695 Lionel treats the assembled fifty as humanity’s survivors. The Ferney encounter exposes the limit of his survey. Retain the claim beside the encounter without converting it into a global count."
+  },
+  "schemaSeal": "f7b87c5c523ff6022bad52f4167d4e1acac7593223db47589b85fd6050c83fa9",
+  "plates": [
+    {
+      "id": "ferney-loft",
+      "grammar": "census",
+      "title": "Four in the loft",
+      "schema": "research/diagrams-v4/census.json#/schema",
+      "dataset": {
+        "grammar": "census",
+        "id": "ferney-loft",
+        "scope": "Four people observed in the church. Roles record seating or presence on entry. Visitors retain last observed active status. The ending here is local.",
+        "unit": "people",
+        "steps": [
+          "loft",
+          "daughter-dies",
+          "twelve-hours-later"
+        ],
+        "exclusive": [
+          "Keys",
+          "Bellows"
+        ],
+        "citations": [
+          {
+            "id": "visitors",
+            "type": "primary",
+            "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+            "locator": "v3c07 lines 14830–14837",
+            "claim": "Adrian and Lionel enter the village church."
+          },
+          {
+            "id": "players",
+            "type": "primary",
+            "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+            "locator": "v3c07 lines 14837–14852",
+            "claim": "An older man sits at the bellows and a young woman plays the keys."
+          },
+          {
+            "id": "kin",
+            "type": "primary",
+            "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+            "locator": "v3c07 lines 14854–14868",
+            "claim": "The two are father and daughter. Her lover has already died."
+          },
+          {
+            "id": "burial",
+            "type": "primary",
+            "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+            "locator": "v3c07 lines 14885–14896",
+            "claim": "The daughter dies first. Her father dies twelve hours later. They share the burial site with her lover."
+          }
+        ],
+        "roster": [
+          {
+            "id": "lionel",
+            "label": "Lionel Verney",
+            "group": "Travellers",
+            "role": "Visitor",
+            "source": "visitors"
+          },
+          {
+            "id": "adrian",
+            "label": "Adrian, second Earl of Windsor",
+            "group": "Travellers",
+            "role": "Visitor",
+            "source": "visitors"
+          },
+          {
+            "id": "organist",
+            "label": "Unnamed daughter from Saxony",
+            "group": "Residents",
+            "role": "Keys",
+            "source": "players"
+          },
+          {
+            "id": "musician",
+            "label": "Her father",
+            "group": "Residents",
+            "role": "Bellows",
+            "source": "players"
+          }
+        ],
+        "changes": [
+          {
+            "at": "daughter-dies",
+            "person": "organist",
+            "state": "dead",
+            "role": null,
+            "source": "burial"
+          },
+          {
+            "at": "twelve-hours-later",
+            "person": "musician",
+            "state": "dead",
+            "role": null,
+            "source": "burial"
+          }
+        ],
+        "final": {
+          "active": 2,
+          "dead": 2,
+          "absent": 0,
+          "lost": 0,
+          "survived": 0
+        }
+      },
+      "layout": "People by observation, with separate keys and bellows rows. Use labelled crosses and an HTML table.",
+      "interaction": "Switch between household and visitors, retaining the full denominator and last observed status.",
+      "counterexample": "The student already lies buried. Adding him at entry inflates both sample and losses."
+    },
+    {
+      "id": "dijon-gate",
+      "grammar": "ledger",
+      "title": "An August headcount",
+      "observations": [
+        {
+          "amount": 80,
+          "kind": "stock",
+          "source": "gate"
+        },
+        {
+          "amount": 30,
+          "kind": "loss",
+          "source": "halt"
+        },
+        {
+          "amount": 50,
+          "kind": "stock",
+          "source": "jura"
+        }
+      ],
+      "inferredRemainder": 50,
+      "worldPopulation": null,
+      "missingAsDead": null,
+      "layout": "Two stock columns around a separate weekly loss column. Put the calculated remainder in a dashed marginal cell.",
+      "interaction": "Select Dijon for gate evidence. Show the arithmetic only on request. Expand the outsider and accessions rows to examine membership.",
+      "counterexample": "The arithmetic agrees with the later count. It cannot establish an unchanged roster or a count of humanity."
+    },
+    {
+      "id": "two-orders",
+      "grammar": "testimony",
+      "title": "When will Adrian arrive?",
+      "claims": [
+        {
+          "channel": "public",
+          "anchor": "public"
+        },
+        {
+          "channel": "private",
+          "anchor": "private"
+        },
+        {
+          "channel": "oral",
+          "anchor": "oral"
+        },
+        {
+          "channel": "troop",
+          "anchor": "refusal"
+        }
+      ],
+      "layout": "Separate message lanes from actions. Draw competing return and advance proposals as branches and connect the observed departure to Auxerre.",
+      "interaction": "Compare letters, add the messenger’s account and open the party’s explanation. Tab to the night stop at route.",
+      "counterexample": "An instruction to go to Auxerre supplies no arrival there that night. Three missing at muster supply no confirmed death count."
+    }
+  ],
+  "plateSeal": "5d4ea653e5fa75279bad2213c8da44a77c520f031de27179ae4f07b4116343f4",
+  "selfCheck": "import json,copy,hashlib,os\nfrom pathlib import Path\nread=lambda p:json.loads(Path(p).read_text())\ndoc=read('research/expansion-v6/plague-census.json')\nparent=read('research/expansion-v4/last-man.json')\nschema=read('research/diagrams-v4/census.json')['schema']\nunits={c['id']:c for c in parent['index']}\nsha=lambda b:hashlib.sha256(b).hexdigest()\nseal=lambda x:sha(json.dumps(x,sort_keys=True).encode())\nif os.getenv('MYTHOGRAPH_PG_DIR'):\n    raw=(Path(os.environ['MYTHOGRAPH_PG_DIR'])/'18247.txt').read_bytes()\n    assert sha(raw)==parent['edition']['sha256']\n    text=raw.decode().splitlines()\n    for x in doc['anchors']:\n        a,b=x['lines']\n        assert sha('\\n'.join(text[a-1:b]).encode())==x['sha256']\ntry:\n    from jsonschema import Draft202012Validator\nexcept ImportError:\n    validator=None\nelse:\n    Draft202012Validator.check_schema(schema)\n    validator=Draft202012Validator(schema)\ndef check(d):\n    assert d['edition']==parent['edition'] and len(units)==31\n    assert seal(parent['index'])==d['readingIndex']['seal'] and seal(schema)==d['schemaSeal']\n    assert all(k in parent['people'] and parent['people'][k]==v for k,v in d['cast']['linked'].items())\n    assert {x['id']:x for x in parent['anchors'] if x['id'] in ('halt','jura')}==d['stockRefs']\n    a={x['id']:x for x in d['anchors']}\n    assert len(a)==len(d['anchors'])==17\n    for x in a.values():\n        u=units[x['chapter']]; lo,hi=x['lines']\n        assert u['start']<=lo<=hi<=u['end'] and x['type']=='primary'\n        assert all(hi<y['lines'][0] or lo>y['lines'][1] for y in parent['anchors'])\n    assert seal(d['anchors'])==d['anchorSeal']\n    assert [p['id'] for p in d['places']]==['fontainebleau','auxerre','dijon','ferney','geneva']\n    assert seal(d['places'])==d['placeSeal']\n    c,b,t=d['plates']\n    q=c['dataset']\n    if validator: assert validator.is_valid(q)\n    assert q['unit']=='people' and q['steps']==['loft','daughter-dies','twelve-hours-later']\n    assert {x['id'] for x in q['citations']}=={'visitors','players','kin','burial'}\n    roles={r['id']:r['role'] for r in q['roster']}\n    assert len(q['roster'])==4 and roles==dict(lionel='Visitor',adrian='Visitor',organist='Keys',musician='Bellows')\n    assert q['exclusive']==['Keys','Bellows'] and len(q['changes'])==2\n    for i,(ev,k) in enumerate(zip(q['changes'],['organist','musician']),1):\n        assert ev==dict(person=k,at=q['steps'][i],state='dead',role=None,source='burial')\n        del roles[k]\n        assert len(roles)==4-i\n    assert q['final']==dict(active=len(roles),dead=2,absent=0,survived=0,lost=0)\n    assert [z['amount'] for z in b['observations']]==[80,30,50]\n    assert [z['kind'] for z in b['observations']]==['stock','loss','stock']\n    assert b['inferredRemainder']==80-30 and b['worldPopulation'] is None and b['missingAsDead'] is None\n    assert [x['channel'] for x in t['claims']]==['public','private','oral','troop']\n    assert all(x['anchor'] in a for x in t['claims'])\n    assert seal(d['plates'])==d['plateSeal']\ncheck(doc)\nbad=[('readingIndex.seal',''),('anchors.0.lines',[1,2]),('stockRefs.halt.lines',[2,4]),('places.3.latLon',[0,0]),('plates.0.dataset.unit','families'),('plates.0.dataset.roster.0.role','Keys'),('plates.0.dataset.changes.1.at','daughter-dies'),('plates.0.dataset.final.dead',3),('plates.1.observations.0.amount',None),('plates.1.observations.1.kind','stock'),('plates.1.worldPopulation',50),('plates.1.missingAsDead',3),('plates.2.claims.1.channel','public')]\nfor path,v in bad:\n    d=copy.deepcopy(doc); p=d\n    *keys,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n    for j in keys:p=p[j]\n    p[k]=v\n    try:check(d)\n    except AssertionError:continue\n    raise RuntimeError(path)\nprint('Plague census positive passed,',len(bad),'mutations rejected, Draft 2020-12 validation',bool(validator))\n"
+}

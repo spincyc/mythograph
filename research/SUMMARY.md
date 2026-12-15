@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 325 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 329 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -66,6 +66,12 @@ Read all 175 letters in the French Laclos witness, follow the stair in Udolpho a
 Compare the 291 laisses of Roland, the twelve tales in Guest’s Mabinogion, all 78 Laxdæla chapters and the twelve books of Pan Tadeusz. New evidence on shelter links Laxdæla to the existing Wave 25 Grettir starter. Keep both outlaw histories separate.
 
 [roland](expansion-v6/roland.md) · [mabinogion](expansion-v6/mabinogion.md) · [laxdaela](expansion-v6/laxdaela.md) · [pan-tadeusz](expansion-v6/pan-tadeusz.md) · [Baseline 1247369](https://github.com/spincyc/mythograph/tree/1247369594aedb99470e7b139884504fce8518b2)
+
+### Wave 31 · Compare voices and count the people still in view
+
+Index 246 Spoon River headings, 25 Winesburg units and 49 sections in Tagore’s English translation. The new Last Man study reuses the Wave 25 chapter index and adds seventeen passages, including a four-person census at Ferney. A witness can mistake a local group for everyone left alive.
+
+[spoon-river](expansion-v6/spoon-river.md) · [winesburg](expansion-v6/winesburg.md) · [home-world](expansion-v6/home-world.md) · [plague-census](expansion-v6/plague-census.md) · [Baseline 31700a4](https://github.com/spincyc/mythograph/tree/31700a470f2e0572ff97484643df1b0cea534510)
 
 ## Waves 22–28
 
