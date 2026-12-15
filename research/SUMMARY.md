@@ -24,6 +24,12 @@ Each grammar includes a draft 2020-12 schema for one dataset. All 18 examples va
 
 [plan-section](diagrams-v3/plan-section.md) · [stemma](diagrams-v3/stemma.md) · [isochrone](diagrams-v3/isochrone.md) · [minard](diagrams-v3/minard.md) · [blocking](diagrams-v3/blocking.md) · [ephemeris](diagrams-v3/ephemeris.md) · [Baseline be134d7](https://github.com/spincyc/mythograph/tree/be134d7c224d6ffb264c7a81d632bf03e9d35725)
 
+### Wave 18 · Trace four households and institutions with ship and castle cutaways
+
+Batch A supplies 129 nodes, 12 union or session records, 177 edges, 29 era markers and 27 presets across four proposed genealogies. Keep transfers, offices, whaling contracts and political patronage distinct. The two elevations separate witnessed routes from schematic deck and room placement.
+
+[dracula-genealogy](companions-v2/dracula-genealogy.md) · [name-of-the-rose-genealogy](companions-v2/name-of-the-rose-genealogy.md) · [moby-dick-genealogy](companions-v2/moby-dick-genealogy.md) · [expanse-genealogy](companions-v2/expanse-genealogy.md) · [pequod-cutaway](companions-v2/pequod-cutaway.md) · [dracula-cutaway](companions-v2/dracula-cutaway.md) · [Baseline 7ad61ff](https://github.com/spincyc/mythograph/tree/7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
