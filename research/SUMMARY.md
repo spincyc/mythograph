@@ -328,3 +328,13 @@ Across 53 timeline collections, 37 starters and the Douay-Rheims Bible, 197 endp
 * [Time in transit · Feedback, deep time, delay, voyages and missing days](unification-deep/atlases-time.md) · [data](unification-deep/atlases-time.json) — Five walks separate the age of a message, the time a passenger experiences, the duration of a crossing and the calendar that names the destination. A backward journey and a self-causing record require different tests.
 * [Witnesses and forms · Archives, houses, selves, maps and editorial frames](unification-deep/atlases-reading.md) · [data](unification-deep/atlases-reading.json) — Five comparative walks separate changes to a document, the reachability of a room, recognition of a person, authority over a map and responsibility for transmission.
 * [A round trip from an identity to a passage](unification-deep/cross-sheet-graph.md) · [data](unification-deep/cross-sheet-graph.json) — Resolve 161 sheets, 37 starters and 35,811 verses. A six-edge test opens the washing scene in Butler from Odysseus’s disguise and can retrace the exact path.
+
+## Wave 14 · Canon checks
+
+### Verify expansion claims and audit primary citation scope
+
+The 37 starters supply 353 checks with positive and broken inputs. The citation screen identifies secondary-only events, verifies edition anchors and supplies narrower source replacements. Keep proposed evidence joins separate from direct checks.
+
+* [Wave 5 starters · Verification oracles](verification/legacy-expansion-oracles.md) · [data](verification/legacy-expansion-oracles.json) — Targeted regression checks for 12 expansion starters with local operand paths, edition witnesses, passing fixtures and deliberately broken inputs. Each comparison stays within one work and one relation.
+* [Wave 8 starters · Verification oracles](verification/broad-expansion-oracles.md) · [data](verification/broad-expansion-oracles.json) — Targeted regression checks for 25 expansion starters with local operand paths, edition witnesses, passing fixtures and deliberately broken inputs. Each comparison stays within one work and one relation.
+* [Which primary links actually reach the passage?](verification/citation-oracles.md) · [data](verification/citation-oracles.json) — Check 128 register labels, 161 sheet source arrays and 37 starter bibliographies. 913 events rely entirely on recognized secondary hosts. All 217 distinct Gutenberg fragments checked in sheet geography files have HTML targets. Sixteen secondary checks extend the Dark dialogue index to season three.

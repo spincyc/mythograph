@@ -1,0 +1,6831 @@
+{
+  "title": "Wave 5 starters · Verification oracles",
+  "targets": [
+    "aeneid",
+    "dracula",
+    "frankenstein",
+    "great-expectations",
+    "hamlet",
+    "iliad",
+    "monte-cristo",
+    "pride-prejudice",
+    "tale-two-cities",
+    "tempest",
+    "treasure-island",
+    "war-worlds"
+  ],
+  "summary": "Targeted regression checks for 12 expansion starters with local operand paths, edition witnesses, passing fixtures and deliberately broken inputs. Each comparison stays within one work and one relation.",
+  "confidence": "High for local ID resolution and fixture behavior. Review relations are witness-specific, inferred, contested or mediated.",
+  "wave": 14,
+  "cohort": "legacy-expansion",
+  "coverage": [
+    {
+      "collection": "aeneid",
+      "title": "The Aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "assert": 7,
+      "review": 2
+    },
+    {
+      "collection": "dracula",
+      "title": "Dracula",
+      "sheet": "research/expansion/dracula.json",
+      "assert": 10,
+      "review": 0
+    },
+    {
+      "collection": "frankenstein",
+      "title": "Frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "assert": 8,
+      "review": 0
+    },
+    {
+      "collection": "great-expectations",
+      "title": "Great Expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "assert": 10,
+      "review": 0
+    },
+    {
+      "collection": "hamlet",
+      "title": "Hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "assert": 7,
+      "review": 2
+    },
+    {
+      "collection": "iliad",
+      "title": "The Iliad",
+      "sheet": "research/expansion/iliad.json",
+      "assert": 8,
+      "review": 0
+    },
+    {
+      "collection": "monte-cristo",
+      "title": "The Count of Monte Cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "assert": 11,
+      "review": 0
+    },
+    {
+      "collection": "pride-prejudice",
+      "title": "Pride and Prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "assert": 9,
+      "review": 0
+    },
+    {
+      "collection": "tale-two-cities",
+      "title": "A Tale of Two Cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "assert": 11,
+      "review": 0
+    },
+    {
+      "collection": "tempest",
+      "title": "The Tempest",
+      "sheet": "research/expansion/tempest.json",
+      "assert": 8,
+      "review": 1
+    },
+    {
+      "collection": "treasure-island",
+      "title": "Treasure Island",
+      "sheet": "research/expansion/treasure-island.json",
+      "assert": 9,
+      "review": 1
+    },
+    {
+      "collection": "war-worlds",
+      "title": "The War of the Worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "assert": 8,
+      "review": 0
+    }
+  ],
+  "counts": {
+    "must_precede": {
+      "assert": 40,
+      "review": 0
+    },
+    "must_overlap": {
+      "assert": 1,
+      "review": 1
+    },
+    "forbidden_merges": {
+      "assert": 10,
+      "review": 0
+    },
+    "same_entity_forms": {
+      "assert": 13,
+      "review": 0
+    },
+    "must_be_co_located": {
+      "assert": 24,
+      "review": 0
+    },
+    "disputed_pair": {
+      "assert": 0,
+      "review": 4
+    },
+    "distinct_entities": {
+      "assert": 4,
+      "review": 0
+    },
+    "known_cycles": {
+      "assert": 0,
+      "review": 1
+    },
+    "min_gap": {
+      "assert": 1,
+      "review": 0
+    },
+    "compass_constraints": {
+      "assert": 1,
+      "review": 0
+    },
+    "citation_role": {
+      "assert": 12,
+      "review": 0
+    }
+  },
+  "contract": {
+    "scope": "Resolve operandScopes as absolute JSON Pointers within sheet. Read id on a record, name on a form and the literal string on an alias. Match operands exactly before evaluating. Reject stale paths and missing values as unresolved.",
+    "proof": "proof pointers address citation-bearing records in sheet. All refs index this table’s citations from zero. Each citation.index is the original source index within the indicated collection. The sources array follows table order.",
+    "force": "assert is an explicit test on the scoped evidence. review routes a failure to an editor. A review failure cannot authorize rewriting the witness.",
+    "axes": "Reading rank uses order and breaks ties by transcript row. Story rank is supplied by the tested chronology, resolving retrospection to the represented action. A missing fine rank is unresolved.",
+    "fixtures": "Evaluate example and then counterexample.observed under operator. Expect pass then fail. Numerical fixture values are synthetic ranks or unit boundary probes.",
+    "direction": "A lies in direction relative to B. Convert page coordinates to the positive axis before testing. Never infer a magnitude.",
+    "citationAudit": "Test the supplied negative URL as a string. On failure return the approved URL, locator and citation in refs. Never assign primary status from the hosting domain alone. A match authenticates only the registered witness for this passage."
+  },
+  "operators": {
+    "lt": "Two ranks [a,b] satisfy a < b. A common coarse bucket permits different event ranks.",
+    "gap": "Two reported instants in the stated unit satisfy b - a >= value. Evaluate within the account that supplies the measurement.",
+    "overlap": "Two closed windows [[a,b],[c,d]] satisfy a <= b and c <= d and max(a,c) <= min(b,d). A death instant requires point intervals.",
+    "different": "The two resolved entity or realm keys differ.",
+    "same": "For identity compare the canonical owner IDs. For a site compare the event anchor ID with the gazetteer ID. Require equality.",
+    "sign": "Compare the sign of position[A] - position[B] with sign. East, north and up are positive.",
+    "witness": "Require all elements in required to occur in the observed array by deep equality. Preserve the roles, child and source of contested attributions.",
+    "cycle": "Each triple in required must survive with direction and type intact. Check closure after projecting those triples onto the undirected operand ring. Reject a repeated vertex or missing side.",
+    "citation": "Candidate url equals approved and proposed equals role for this passage. A different edition or transcription requires its own locator mapping and review."
+  },
+  "limits": [
+    "Coverage is sampled. Unlisted relations are unknown. Daily travel limits require a distance, a defensible elapsed interval and a bound on that mode of travel. The selected passages do not supply all three.",
+    "A reported interval tests a representation of that claim. It cannot synchronize independent calendars. No distance follows from sheet geometry.",
+    "Every proof inherits the edition named in citations. Block, row and line numbering are local to that witness. The citation replacement is for the named passage only."
+  ],
+  "citations": [
+    {
+      "collection": "aeneid",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "label": "Virgil, Aeneid, translated by John Dryden, Project Gutenberg 228, books 1–12"
+    },
+    {
+      "collection": "dracula",
+      "index": 6,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 7"
+    },
+    {
+      "collection": "dracula",
+      "index": 4,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap05",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 5"
+    },
+    {
+      "collection": "dracula",
+      "index": 11,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 12"
+    },
+    {
+      "collection": "dracula",
+      "index": 26,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap27",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 27"
+    },
+    {
+      "collection": "dracula",
+      "index": 8,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap09",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 9"
+    },
+    {
+      "collection": "dracula",
+      "index": 12,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap13",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 13"
+    },
+    {
+      "collection": "dracula",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 1"
+    },
+    {
+      "collection": "dracula",
+      "index": 7,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap08",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 8"
+    },
+    {
+      "collection": "dracula",
+      "index": 24,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25",
+      "label": "Bram Stoker, Dracula, Grosset & Dunlap text, Project Gutenberg 345 · Chapter 25"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 8,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap05",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 5"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 3,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#letter4",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Letter 4"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 14,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap11",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 11"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 13,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap10",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 10"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 27,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 24"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 4,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap01",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 1"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 10,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap07",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 7"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 7,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap04",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Chapter 4"
+    },
+    {
+      "collection": "frankenstein",
+      "index": 2,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#letter3",
+      "label": "Mary Shelley, Frankenstein, revised narrative, Project Gutenberg 84 · Letter 3"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap01",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 1"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 2,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap03",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 3"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 10,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap11",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 11"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 20,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap21",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 21"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 58,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap59",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 59"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 21,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap22",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 22"
+    },
+    {
+      "collection": "great-expectations",
+      "index": 1,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap02",
+      "label": "Charles Dickens, Great Expectations, 1867 edition, Project Gutenberg 1400 · Chapter 2"
+    },
+    {
+      "collection": "hamlet",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+      "label": "William Shakespeare, Hamlet, Folger Shakespeare Library online edition, acts 1–5"
+    },
+    {
+      "collection": "iliad",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "label": "Homer, Iliad, translated by Samuel Butler, Project Gutenberg 2199, books 1–24"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 3,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0004",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 4"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 4,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0005",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 5"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 6,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0007",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 7"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 7,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0008",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 8"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 13,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0014",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 14"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 1"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 1,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0002",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 2"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 43,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0044",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 44"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 55,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0056",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 56"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 63,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0064",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 64"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 2,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0003",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 3"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 26,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0027",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 27"
+    },
+    {
+      "collection": "monte-cristo",
+      "index": 85,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0086",
+      "label": "Alexandre Dumas père, The Count of Monte Cristo, English text in five volumes, Project Gutenberg 1184 · Chapter 86"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 6,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 7"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 18,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIX",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 19"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 21,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXII",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 22"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 57,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LVIII",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 58"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#Chapter_I",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 1"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 2,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_III",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 3"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 3,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_IV",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 4"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 1,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_II",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 2"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 12,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIII",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 13"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 60,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LXI",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 61"
+    },
+    {
+      "collection": "pride-prejudice",
+      "index": 4,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_V",
+      "label": "Jane Austen, Pride and Prejudice, illustrated George Allen text, Project Gutenberg 1342 · Chapter 5"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 8,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0011",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 2, chapter 3"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 9,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0012",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 2, chapter 4"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 39,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0043",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 10"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 38,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0042",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 9"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 42,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0046",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 13"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 44,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0048",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 15"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 10,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0013",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 2, chapter 5"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 7,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0010",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 2, chapter 2"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 29,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0032",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 2, chapter 24"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 36,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0040",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 7"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 37,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0041",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 8"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 5,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0007",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 1, chapter 6"
+    },
+    {
+      "collection": "tale-two-cities",
+      "index": 34,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0038",
+      "label": "Charles Dickens, A Tale of Two Cities, Project Gutenberg 98 · Book 3, chapter 5"
+    },
+    {
+      "collection": "tempest",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+      "label": "William Shakespeare, The Tempest, Folger Shakespeare Library online edition, acts 1–5 and Epilogue"
+    },
+    {
+      "collection": "treasure-island",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+      "label": "Robert Louis Stevenson, Treasure Island, Project Gutenberg 120, Louis Rhead illustrated edition, text transcription"
+    },
+    {
+      "collection": "war-worlds",
+      "index": 0,
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/36/pg36.txt",
+      "label": "H. G. Wells, The War of the Worlds, Project Gutenberg 36, books 1 and 2"
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap05",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap27",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap09",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap13",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap08",
+    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap05",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#letter4",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap11",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap10",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap01",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap07",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap04",
+    "https://www.gutenberg.org/files/84/84-h/84-h.htm#letter3",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap01",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap03",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap11",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap21",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap59",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap22",
+    "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap02",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+    "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0004",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0005",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0007",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0008",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0014",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0002",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0044",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0056",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0064",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0003",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0027",
+    "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0086",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIX",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXII",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LVIII",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#Chapter_I",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_III",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_IV",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_II",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIII",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LXI",
+    "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_V",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0011",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0012",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0043",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0042",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0046",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0048",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0013",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0010",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0032",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0040",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0041",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0007",
+    "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0038",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+    "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+    "https://www.gutenberg.org/cache/epub/36/pg36.txt"
+  ],
+  "oracles": [
+    {
+      "id": "aeneid.must_precede.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "must_precede",
+      "operands": [
+        "depart",
+        "father"
+      ],
+      "operandScopes": [
+        "/timeline/events/8",
+        "/timeline/events/19"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 2 · block 25 ↔ Book 3 · block 33",
+      "claim": "The family leaves Troy before the loss of Anchises at Drepanum.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/8",
+          "locator": "Book 2 · block 25",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/timeline/events/19",
+          "locator": "Book 3 · block 33",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.must_precede.2",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "must_precede",
+      "operands": [
+        "father",
+        "arrival"
+      ],
+      "operandScopes": [
+        "/timeline/events/19",
+        "/timeline/events/1"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 3 · block 33 ↔ Book 1 · block 10",
+      "claim": "Aeneas has already lost Anchises by the time he lands in Africa.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/19",
+          "locator": "Book 3 · block 33",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/timeline/events/1",
+          "locator": "Book 1 · block 10",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.must_precede.3",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "must_precede",
+      "operands": [
+        "belt",
+        "end"
+      ],
+      "operandScopes": [
+        "/timeline/events/47",
+        "/timeline/events/54"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 10 · block 37 ↔ Book 12 · block 80",
+      "claim": "Taking the belt precedes recognition at the final encounter.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/47",
+          "locator": "Book 10 · block 37",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/timeline/events/54",
+          "locator": "Book 12 · block 80",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.must_overlap.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "must_overlap",
+      "operands": [
+        "arrival",
+        "join"
+      ],
+      "operandScopes": [
+        "/timeline/events/1",
+        "/timeline/events/20"
+      ],
+      "axis": "arrival",
+      "evidence": "inferred",
+      "force": "review",
+      "refs": [
+        0
+      ],
+      "locator": "Book 1 · block 10 ↔ Book 3 · block 33",
+      "claim": "Two occurrences of the African arrival must share a story window.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/1",
+          "locator": "Book 1 · block 10",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/timeline/events/20",
+          "locator": "Book 3 · block 33",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "overlap",
+      "example": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "counterexample": {
+        "mutation": "separate-intervals",
+        "observed": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.forbidden_merges.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "cu",
+        "i"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/5",
+        "/genealogy/nodes/4"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 1 · block 35 ↔ Book 1 · block 17 ↔ Book 1",
+      "claim": "Cupid’s impersonation cannot consume Ascanius.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/5",
+          "locator": "Book 1 · block 35",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4",
+          "locator": "Book 1 · block 17",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/5",
+          "locator": "Book 1",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "cu",
+        "i"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "cu",
+          "cu"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.same_entity_forms.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "i",
+        "Iulus"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/4",
+        "/genealogy/nodes/4/forms/0"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 1 · block 17 ↔ Book 1",
+      "claim": "Iulus names the son who is replaced at court.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/4",
+          "locator": "Book 1 · block 17",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4/forms/0",
+          "locator": "Book 1",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "i",
+        "i"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "i",
+          "a"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.must_be_co_located.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "guest",
+        "hall"
+      ],
+      "operandScopes": [
+        "/timeline/events/4",
+        "/gazetteer/4"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 1 · block 36 ↔ Book 1 · block 33",
+      "claim": "Attach the substitution to Dido’s court.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/4",
+          "locator": "Book 1 · block 36",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/gazetteer/4",
+          "locator": "Book 1 · block 33",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "hall",
+        "hall"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "tyre",
+          "hall"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.disputed_pair.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "disputed_pair",
+      "operands": [
+        "cave",
+        "deny"
+      ],
+      "operandScopes": [
+        "/timeline/events/21",
+        "/timeline/events/23"
+      ],
+      "required": [
+        "cave",
+        "deny"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "refs": [
+        0
+      ],
+      "locator": "Book 4 · block 12 ↔ Book 4 · block 23",
+      "claim": "Dido’s reading of the relationship and Aeneas’s denial remain competing claims.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/21",
+          "locator": "Book 4 · block 12",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "pointer": "/timeline/events/23",
+          "locator": "Book 4 · block 23",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "witness",
+      "example": [
+        "cave",
+        "deny"
+      ],
+      "counterexample": {
+        "mutation": "drop-second-account",
+        "observed": [
+          "cave"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_precede.1",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_precede",
+      "operands": [
+        "load",
+        "shipwreck"
+      ],
+      "operandScopes": [
+        "/events/12",
+        "/events/11"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        1
+      ],
+      "locator": "Chapter 7 ↔ Chapter 7",
+      "claim": "Loading at Varna precedes the wreck despite the later appearance of the log.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "pointer": "/events/11",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_precede.2",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_precede",
+      "operands": [
+        "proposals",
+        "death"
+      ],
+      "operandScopes": [
+        "/events/8",
+        "/events/21"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        2,
+        3
+      ],
+      "locator": "Chapter 5 ↔ Chapter 12",
+      "claim": "Lucy reports the proposals before Seward’s death entry.",
+      "proof": [
+        {
+          "pointer": "/events/8",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "pointer": "/events/21",
+          "locator": "Chapter 12",
+          "evidence": "primary",
+          "refs": [
+            3
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_precede.3",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_precede",
+      "operands": [
+        "final",
+        "note"
+      ],
+      "operandScopes": [
+        "/events/41",
+        "/events/42"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        4
+      ],
+      "locator": "Chapter 27 ↔ Chapter 27",
+      "claim": "Jonathan’s retrospective follows the final confrontation.",
+      "proof": [
+        {
+          "pointer": "/events/41",
+          "locator": "Chapter 27",
+          "evidence": "primary",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "pointer": "/events/42",
+          "locator": "Chapter 27",
+          "evidence": "primary",
+          "refs": [
+            4
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.forbidden_merges.1",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "q",
+        "boy"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/7",
+        "/genealogy/nodes/16"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        2,
+        4
+      ],
+      "locator": "Chapter 5 ↔ Chapter 27 ↔ Chapter 27 ↔ Chapter 27",
+      "claim": "Quincey Morris and his namesake in the last note require separate records.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/7",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/16",
+          "locator": "Chapter 27",
+          "evidence": "primary",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/1",
+          "locator": "Chapter 27",
+          "evidence": "primary",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/2",
+          "locator": "Chapter 27",
+          "evidence": "primary",
+          "refs": [
+            4
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "q",
+        "boy"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "q",
+          "q"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.same_entity_forms.1",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Mina Murray",
+        "Mina Harker"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/2/forms/0",
+        "/genealogy/nodes/2/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        2,
+        5
+      ],
+      "locator": "Chapter 5 ↔ Chapter 9",
+      "claim": "Mina’s change of surname preserves her identity.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/2/forms/0",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/2/forms/1",
+          "locator": "Chapter 9",
+          "evidence": "primary",
+          "refs": [
+            5
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "m",
+        "m"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "m",
+          "j"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.same_entity_forms.2",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Arthur Holmwood",
+        "Lord Godalming"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/5/forms/0",
+        "/genealogy/nodes/5/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        2,
+        6
+      ],
+      "locator": "Chapter 5 ↔ Chapter 13",
+      "claim": "Arthur and Lord Godalming must resolve to one person.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/5/forms/0",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/5/forms/1",
+          "locator": "Chapter 13",
+          "evidence": "primary",
+          "refs": [
+            6
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "a",
+        "a"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "a",
+          "j"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_be_co_located.1",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "wedding",
+        "bud"
+      ],
+      "operandScopes": [
+        "/events/16",
+        "/gazetteer/2"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        5,
+        7,
+        8
+      ],
+      "locator": "Chapter 9 ↔ Chapter 1 · Chapter 8",
+      "claim": "Anchor the marriage account at Buda-Pesth.",
+      "proof": [
+        {
+          "pointer": "/events/16",
+          "locator": "Chapter 9",
+          "evidence": "primary",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "pointer": "/gazetteer/2",
+          "locator": "Chapter 1 · Chapter 8",
+          "evidence": "primary",
+          "refs": [
+            7,
+            8
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "bud",
+        "bud"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mun",
+          "bud"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_be_co_located.2",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "load",
+        "varna"
+      ],
+      "operandScopes": [
+        "/events/12",
+        "/gazetteer/19"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        1
+      ],
+      "locator": "Chapter 7 ↔ Chapter 7",
+      "claim": "The Demeter’s loading belongs to Varna.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "pointer": "/gazetteer/19",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "varna",
+        "varna"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mun",
+          "varna"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.must_be_co_located.3",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "redirect",
+        "gal"
+      ],
+      "operandScopes": [
+        "/events/36",
+        "/gazetteer/47"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        9
+      ],
+      "locator": "Chapter 25 ↔ Chapter 25",
+      "claim": "The redirected report concerns Galatz, distinct from the original forecast.",
+      "proof": [
+        {
+          "pointer": "/events/36",
+          "locator": "Chapter 25",
+          "evidence": "primary",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "pointer": "/gazetteer/47",
+          "locator": "Chapter 25",
+          "evidence": "primary",
+          "refs": [
+            9
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "gal",
+        "gal"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mun",
+          "gal"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_precede.1",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_precede",
+      "operands": [
+        "life",
+        "rescue"
+      ],
+      "operandScopes": [
+        "/events/12",
+        "/events/4"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        10,
+        11
+      ],
+      "locator": "Chapter 5 ↔ Letter 4",
+      "claim": "The animation precedes Victor’s rescue in the Arctic frame.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "pointer": "/events/4",
+          "locator": "Letter 4",
+          "evidence": "primary",
+          "refs": [
+            11
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_precede.2",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_precede",
+      "operands": [
+        "woods",
+        "meet"
+      ],
+      "operandScopes": [
+        "/events/20",
+        "/events/19"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        12,
+        13
+      ],
+      "locator": "Chapter 11 ↔ Chapter 10",
+      "claim": "Early shelter belongs before the later hearing that recounts it.",
+      "proof": [
+        {
+          "pointer": "/events/20",
+          "locator": "Chapter 11",
+          "evidence": "primary",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "pointer": "/events/19",
+          "locator": "Chapter 10",
+          "evidence": "primary",
+          "refs": [
+            13
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_precede.3",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_precede",
+      "operands": [
+        "sledge",
+        "rescue"
+      ],
+      "operandScopes": [
+        "/events/3",
+        "/events/4"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        11
+      ],
+      "locator": "Letter 4 ↔ Letter 4",
+      "claim": "The distant sledge is seen before Walton receives his guest.",
+      "proof": [
+        {
+          "pointer": "/events/3",
+          "locator": "Letter 4",
+          "evidence": "primary",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "pointer": "/events/4",
+          "locator": "Letter 4",
+          "evidence": "primary",
+          "refs": [
+            11
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_precede.4",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_precede",
+      "operands": [
+        "death",
+        "departure"
+      ],
+      "operandScopes": [
+        "/events/43",
+        "/events/44"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        14
+      ],
+      "locator": "Chapter 24 ↔ Chapter 24",
+      "claim": "The creature’s final departure follows Victor’s death.",
+      "proof": [
+        {
+          "pointer": "/events/43",
+          "locator": "Chapter 24",
+          "evidence": "primary",
+          "refs": [
+            14
+          ]
+        },
+        {
+          "pointer": "/events/44",
+          "locator": "Chapter 24",
+          "evidence": "primary",
+          "refs": [
+            14
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.distinct_entities.1",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "distinct_entities",
+      "operands": [
+        "v",
+        "x"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/2",
+        "/genealogy/nodes/14"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        15,
+        16,
+        10,
+        12,
+        17
+      ],
+      "locator": "Chapter 1 · Chapter 7 ↔ Chapter 5 · Chapter 11 ↔ Chapter 4 · Chapter 5",
+      "claim": "The narrator of the creation and the created speaker are different people.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/2",
+          "locator": "Chapter 1 · Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            15,
+            16
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/14",
+          "locator": "Chapter 5 · Chapter 11",
+          "evidence": "primary",
+          "refs": [
+            10,
+            12
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/14",
+          "locator": "Chapter 4 · Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            17,
+            10
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "v",
+        "x"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "v",
+          "v"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_be_co_located.1",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "life",
+        "lab"
+      ],
+      "operandScopes": [
+        "/events/12",
+        "/gazetteer/12"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        10,
+        17
+      ],
+      "locator": "Chapter 5 ↔ Chapter 4 · Chapter 5",
+      "claim": "Anchor the first awakening to Victor’s workroom.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "pointer": "/gazetteer/12",
+          "locator": "Chapter 4 · Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            17,
+            10
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "lab",
+        "lab"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "st",
+          "lab"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.must_be_co_located.2",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "rescue",
+        "sea"
+      ],
+      "operandScopes": [
+        "/events/4",
+        "/gazetteer/3"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        11,
+        18
+      ],
+      "locator": "Letter 4 ↔ Letter 3 · Letter 4",
+      "claim": "The crew receives Victor aboard Walton’s vessel.",
+      "proof": [
+        {
+          "pointer": "/events/4",
+          "locator": "Letter 4",
+          "evidence": "primary",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "pointer": "/gazetteer/3",
+          "locator": "Letter 3 · Letter 4",
+          "evidence": "primary",
+          "refs": [
+            18,
+            11
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "sea",
+        "sea"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "st",
+          "sea"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.must_precede.1",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "must_precede",
+      "operands": [
+        "coercion",
+        "delivery"
+      ],
+      "operandScopes": [
+        "/events/0",
+        "/events/2"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19,
+        20
+      ],
+      "locator": "Chapter 1 ↔ Chapter 3",
+      "claim": "The demand in the churchyard precedes delivery of provisions.",
+      "proof": [
+        {
+          "pointer": "/events/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "pointer": "/events/2",
+          "locator": "Chapter 3",
+          "evidence": "primary",
+          "refs": [
+            20
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.must_precede.2",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "must_precede",
+      "operands": [
+        "contest",
+        "recognition"
+      ],
+      "operandScopes": [
+        "/events/11",
+        "/events/21"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        21,
+        22
+      ],
+      "locator": "Chapter 11 ↔ Chapter 21",
+      "claim": "The pale boy encounter precedes recognition in London.",
+      "proof": [
+        {
+          "pointer": "/events/11",
+          "locator": "Chapter 11",
+          "evidence": "primary",
+          "refs": [
+            21
+          ]
+        },
+        {
+          "pointer": "/events/21",
+          "locator": "Chapter 21",
+          "evidence": "primary",
+          "refs": [
+            22
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.must_precede.3",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "must_precede",
+      "operands": [
+        "recognition",
+        "child"
+      ],
+      "operandScopes": [
+        "/events/21",
+        "/events/68"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        22,
+        23
+      ],
+      "locator": "Chapter 21 ↔ Chapter 59",
+      "claim": "Recognition in London belongs before the return to the namesake.",
+      "proof": [
+        {
+          "pointer": "/events/21",
+          "locator": "Chapter 21",
+          "evidence": "primary",
+          "refs": [
+            22
+          ]
+        },
+        {
+          "pointer": "/events/68",
+          "locator": "Chapter 59",
+          "evidence": "primary",
+          "refs": [
+            23
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.forbidden_merges.1",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "p",
+        "pa"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19,
+        23
+      ],
+      "locator": "Chapter 1 ↔ Chapter 1 · Chapter 59 ↔ Chapter 1 · Chapter 59",
+      "claim": "Pip and his father share the name Philip Pirrip.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/1",
+          "locator": "Chapter 1 · Chapter 59",
+          "evidence": "primary",
+          "refs": [
+            19,
+            23
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/1",
+          "locator": "Chapter 1 · Chapter 59",
+          "evidence": "primary",
+          "refs": [
+            19,
+            23
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "p",
+        "pa"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "p",
+          "p"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.forbidden_merges.2",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "p",
+        "bj"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/12"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19,
+        23
+      ],
+      "locator": "Chapter 1 ↔ Chapter 59",
+      "claim": "The visitor at the forge and Little Pip are two people.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/12",
+          "locator": "Chapter 59",
+          "evidence": "primary",
+          "refs": [
+            23
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "p",
+        "bj"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "p",
+          "p"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.same_entity_forms.1",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Pip",
+        "Handel"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0/forms/0",
+        "/genealogy/nodes/0/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19,
+        24
+      ],
+      "locator": "Chapter 1 ↔ Chapter 22",
+      "claim": "Herbert’s Handel is the narrator.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0/forms/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/0/forms/1",
+          "locator": "Chapter 22",
+          "evidence": "primary",
+          "refs": [
+            24
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "p",
+        "p"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "p",
+          "pa"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.same_entity_forms.2",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Pale young gentleman",
+        "Herbert Pocket"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/24/forms/0",
+        "/genealogy/nodes/24/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        21,
+        24
+      ],
+      "locator": "Chapter 11 ↔ Chapter 22",
+      "claim": "Resolve the pale boy to Herbert Pocket only after the later disclosure.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/24/forms/0",
+          "locator": "Chapter 11",
+          "evidence": "primary",
+          "refs": [
+            21
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/24/forms/1",
+          "locator": "Chapter 22",
+          "evidence": "primary",
+          "refs": [
+            24
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "he",
+        "he"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "he",
+          "p"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.must_be_co_located.1",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "coercion",
+        "church"
+      ],
+      "operandScopes": [
+        "/events/0",
+        "/gazetteer/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19
+      ],
+      "locator": "Chapter 1 ↔ Chapter 1",
+      "claim": "The demand occurs in the churchyard.",
+      "proof": [
+        {
+          "pointer": "/events/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        },
+        {
+          "pointer": "/gazetteer/1",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "church",
+        "church"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "village",
+          "church"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.must_be_co_located.2",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "child",
+        "forge"
+      ],
+      "operandScopes": [
+        "/events/68",
+        "/gazetteer/3"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        23,
+        25
+      ],
+      "locator": "Chapter 59 ↔ Chapter 2",
+      "claim": "The encounter with the namesake takes place at the forge.",
+      "proof": [
+        {
+          "pointer": "/events/68",
+          "locator": "Chapter 59",
+          "evidence": "primary",
+          "refs": [
+            23
+          ]
+        },
+        {
+          "pointer": "/gazetteer/3",
+          "locator": "Chapter 2",
+          "evidence": "primary",
+          "refs": [
+            25
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "forge",
+        "forge"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "village",
+          "forge"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.must_precede.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "must_precede",
+      "operands": [
+        "garden-play",
+        "lights"
+      ],
+      "operandScopes": [
+        "/timeline/events/15",
+        "/timeline/events/16"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 3.2 · line 287 ↔ Scene 3.2 · line 296",
+      "claim": "Lucianus’s action precedes the interruption.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/15",
+          "locator": "Scene 3.2 · line 287",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.2.287"
+        },
+        {
+          "pointer": "/timeline/events/16",
+          "locator": "Scene 3.2 · line 296",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.2.296"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.must_precede.2",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "must_precede",
+      "operands": [
+        "lights",
+        "admit"
+      ],
+      "operandScopes": [
+        "/timeline/events/16",
+        "/timeline/events/17"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 3.2 · line 296 ↔ Scene 3.3 · line 42",
+      "claim": "The interruption precedes Claudius’s private acknowledgement.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/16",
+          "locator": "Scene 3.2 · line 296",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.2.296"
+        },
+        {
+          "pointer": "/timeline/events/17",
+          "locator": "Scene 3.3 · line 42",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.3.42"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.must_precede.3",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "must_precede",
+      "operands": [
+        "swap",
+        "pirates"
+      ],
+      "operandScopes": [
+        "/timeline/events/32",
+        "/timeline/events/25"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 5.2 · line 53 ↔ Scene 4.6 · line 16",
+      "claim": "Hamlet places his substitution before the encounter, though the letter appears earlier.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/32",
+          "locator": "Scene 5.2 · line 53",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-5.2.53"
+        },
+        {
+          "pointer": "/timeline/events/25",
+          "locator": "Scene 4.6 · line 16",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-4.6.16"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.known_cycles.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "known_cycles",
+      "operands": [
+        "old",
+        "gert",
+        "claud"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/3",
+        "/genealogy/nodes/4"
+      ],
+      "projection": "undirected-kinship",
+      "required": [
+        [
+          "old",
+          "marriage",
+          "gert"
+        ],
+        [
+          "claud",
+          "marriage",
+          "gert"
+        ],
+        [
+          "old",
+          "kin",
+          "claud"
+        ]
+      ],
+      "evidence": "inferred",
+      "force": "review",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 1.1 · line 56 ↔ Scene 1.2 ↔ Scene 1.2 ↔ Scene 1.2 ↔ Scene 1.2 ↔ Scene 1.2",
+      "claim": "Both marriages and the brothers’ kinship must be recoverable after collapsing households.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Scene 1.1 · line 56",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-1.1.56"
+        },
+        {
+          "pointer": "/genealogy/nodes/3",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/2",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/4",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/3",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        }
+      ],
+      "operator": "cycle",
+      "example": [
+        [
+          "old",
+          "marriage",
+          "gert"
+        ],
+        [
+          "claud",
+          "marriage",
+          "gert"
+        ],
+        [
+          "old",
+          "kin",
+          "claud"
+        ]
+      ],
+      "counterexample": {
+        "mutation": "prune-closing-link",
+        "observed": [
+          [
+            "old",
+            "marriage",
+            "gert"
+          ],
+          [
+            "claud",
+            "marriage",
+            "gert"
+          ]
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.forbidden_merges.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "old",
+        "ham"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/2"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 1.1 · line 56 ↔ Scene 1.2 ↔ Scene 1.2",
+      "claim": "Hamlet and his father must retain separate identities.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Scene 1.1 · line 56",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-1.1.56"
+        },
+        {
+          "pointer": "/genealogy/nodes/2",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/0",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "old",
+        "ham"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "old",
+          "old"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.forbidden_merges.2",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "fort",
+        "fort-old"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/9",
+        "/genealogy/nodes/10"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 1.1 · line 107 ↔ Scene 1.1 · line 98 ↔ Scene 1.2",
+      "claim": "The future victor and his father are two people.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/9",
+          "locator": "Scene 1.1 · line 107",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-1.1.107"
+        },
+        {
+          "pointer": "/genealogy/nodes/10",
+          "locator": "Scene 1.1 · line 98",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-1.1.98"
+        },
+        {
+          "pointer": "/genealogy/edges/8",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            26
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "fort",
+        "fort-old"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "fort",
+          "fort"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.must_be_co_located.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "arras",
+        "chamber"
+      ],
+      "operandScopes": [
+        "/timeline/events/18",
+        "/gazetteer/6"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 3.4 · line 30 ↔ Scene 3.3 · line 29",
+      "claim": "Polonius dies behind the arras in the queen’s closet.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/18",
+          "locator": "Scene 3.4 · line 30",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.4.30"
+        },
+        {
+          "pointer": "/gazetteer/6",
+          "locator": "Scene 3.3 · line 29",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.3.29"
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "chamber",
+        "chamber"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "den",
+          "chamber"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.disputed_pair.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "disputed_pair",
+      "operands": [
+        "drowning",
+        "doubt"
+      ],
+      "operandScopes": [
+        "/timeline/events/27",
+        "/timeline/events/28"
+      ],
+      "required": [
+        "drowning",
+        "doubt"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 4.7 · line 190 ↔ Scene 5.1 · line 1",
+      "claim": "Separate Gertrude’s account from the gravediggers’ dispute over intent.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/27",
+          "locator": "Scene 4.7 · line 190",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-4.7.190"
+        },
+        {
+          "pointer": "/timeline/events/28",
+          "locator": "Scene 5.1 · line 1",
+          "evidence": "disputed",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-5.1.1"
+        }
+      ],
+      "operator": "witness",
+      "example": [
+        "drowning",
+        "doubt"
+      ],
+      "counterexample": {
+        "mutation": "drop-second-account",
+        "observed": [
+          "drowning"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_precede.1",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_precede",
+      "operands": [
+        "refuse",
+        "quarrel"
+      ],
+      "operandScopes": [
+        "/timeline/events/0",
+        "/timeline/events/2"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 1 · block 2 ↔ Book 1 · block 7",
+      "claim": "The refusal of ransom precedes the assembly dispute.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/0",
+          "locator": "Book 1 · block 2",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/timeline/events/2",
+          "locator": "Book 1 · block 7",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_precede.2",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_precede",
+      "operands": [
+        "build",
+        "breach"
+      ],
+      "operandScopes": [
+        "/timeline/events/16",
+        "/timeline/events/22"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 7 · block 32 ↔ Book 12 · block 21",
+      "claim": "The wall must exist before Hector breaches it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/16",
+          "locator": "Book 7 · block 32",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/timeline/events/22",
+          "locator": "Book 12 · block 21",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_precede.3",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_precede",
+      "operands": [
+        "breach",
+        "erase"
+      ],
+      "operandScopes": [
+        "/timeline/events/22",
+        "/timeline/events/21"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 12 · block 21 ↔ Book 12 · block 1",
+      "claim": "The wartime breach precedes the anticipated postwar destruction.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/22",
+          "locator": "Book 12 · block 21",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/timeline/events/21",
+          "locator": "Book 12 · block 1",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_precede.4",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_precede",
+      "operands": [
+        "terms",
+        "bury"
+      ],
+      "operandScopes": [
+        "/timeline/events/41",
+        "/timeline/events/43"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 24 · block 45 ↔ Book 24 · block 55",
+      "claim": "Priam’s proposal precedes raising Hector’s mound.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/41",
+          "locator": "Book 24 · block 45",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/timeline/events/43",
+          "locator": "Book 24 · block 55",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.forbidden_merges.1",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "aj1",
+        "aj2"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/11",
+        "/genealogy/nodes/12"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 2 · block 36 ↔ Book 2 · block 36",
+      "claim": "The Salaminian and Locrian Ajaxes have different fathers.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/11",
+          "locator": "Book 2 · block 36",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/12",
+          "locator": "Book 2 · block 36",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "aj1",
+        "aj2"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "aj1",
+          "aj1"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_be_co_located.1",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "breach",
+        "wall"
+      ],
+      "operandScopes": [
+        "/timeline/events/22",
+        "/gazetteer/16"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 12 · block 21 ↔ Book 7 · block 32",
+      "claim": "The breach belongs to the Achaean wall.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/22",
+          "locator": "Book 12 · block 21",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/gazetteer/16",
+          "locator": "Book 7 · block 32",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "wall",
+        "wall"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "sea",
+          "wall"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.must_be_co_located.2",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "erase",
+        "wall"
+      ],
+      "operandScopes": [
+        "/timeline/events/21",
+        "/gazetteer/16"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 12 · block 1 ↔ Book 7 · block 32",
+      "claim": "The forecast concerns that same structure.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/21",
+          "locator": "Book 12 · block 1",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        },
+        {
+          "pointer": "/gazetteer/16",
+          "locator": "Book 7 · block 32",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "wall",
+        "wall"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "sea",
+          "wall"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_precede.1",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_precede",
+      "operands": [
+        "letter",
+        "arrest"
+      ],
+      "operandScopes": [
+        "/events/4",
+        "/events/5"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        28,
+        29
+      ],
+      "locator": "Chapter 4 ↔ Chapter 5",
+      "claim": "Composition of the denunciation precedes the interrupted feast.",
+      "proof": [
+        {
+          "pointer": "/events/4",
+          "locator": "Chapter 4",
+          "evidence": "primary",
+          "refs": [
+            28
+          ]
+        },
+        {
+          "pointer": "/events/5",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            29
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_precede.2",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_precede",
+      "operands": [
+        "arrest",
+        "fire"
+      ],
+      "operandScopes": [
+        "/events/5",
+        "/events/7"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        29,
+        30
+      ],
+      "locator": "Chapter 5 ↔ Chapter 7",
+      "claim": "Villefort destroys the letter after the arrest.",
+      "proof": [
+        {
+          "pointer": "/events/5",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            29
+          ]
+        },
+        {
+          "pointer": "/events/7",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            30
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_precede.3",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_precede",
+      "operands": [
+        "fire",
+        "prison"
+      ],
+      "operandScopes": [
+        "/events/7",
+        "/events/9"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        30,
+        31
+      ],
+      "locator": "Chapter 7 ↔ Chapter 8",
+      "claim": "The interrogation precedes arrival at the fortress.",
+      "proof": [
+        {
+          "pointer": "/events/7",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            30
+          ]
+        },
+        {
+          "pointer": "/events/9",
+          "locator": "Chapter 8",
+          "evidence": "primary",
+          "refs": [
+            31
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_precede.4",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_precede",
+      "operands": [
+        "prison",
+        "count"
+      ],
+      "operandScopes": [
+        "/events/9",
+        "/events/18"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        31,
+        32
+      ],
+      "locator": "Chapter 8 ↔ Chapter 14",
+      "claim": "Dantès reaches prison before he starts his tally.",
+      "proof": [
+        {
+          "pointer": "/events/9",
+          "locator": "Chapter 8",
+          "evidence": "primary",
+          "refs": [
+            31
+          ]
+        },
+        {
+          "pointer": "/events/18",
+          "locator": "Chapter 14",
+          "evidence": "primary",
+          "refs": [
+            32
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.distinct_entities.1",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "distinct_entities",
+      "operands": [
+        "e",
+        "dad"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        33,
+        34
+      ],
+      "locator": "Chapter 1 ↔ Chapter 2 ↔ Chapter 2",
+      "claim": "Edmond and his father remain different persons.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            33
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/1",
+          "locator": "Chapter 2",
+          "evidence": "primary",
+          "refs": [
+            34
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/0",
+          "locator": "Chapter 2",
+          "evidence": "primary",
+          "refs": [
+            34
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "e",
+        "dad"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "e",
+          "e"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.same_entity_forms.1",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Edmond Dantès",
+        "Number 34"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0/forms/0",
+        "/genealogy/nodes/0/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        33,
+        32
+      ],
+      "locator": "Chapter 1 ↔ Chapter 14",
+      "claim": "The prisoner number belongs to Dantès.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0/forms/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            33
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/0/forms/1",
+          "locator": "Chapter 14",
+          "evidence": "primary",
+          "refs": [
+            32
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "e",
+        "e"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "e",
+          "dad"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.same_entity_forms.2",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Benedetto",
+        "Andrea Cavalcanti"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/49/forms/0",
+        "/genealogy/nodes/49/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        35,
+        36,
+        37
+      ],
+      "locator": "Chapter 44 ↔ Chapter 56 · Chapter 64",
+      "claim": "The Cavalcanti identity belongs to Benedetto.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/49/forms/0",
+          "locator": "Chapter 44",
+          "evidence": "primary",
+          "refs": [
+            35
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/49/forms/1",
+          "locator": "Chapter 56 · Chapter 64",
+          "evidence": "primary",
+          "refs": [
+            36,
+            37
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "ben",
+        "ben"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "ben",
+          "e"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.same_entity_forms.3",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Fernand",
+        "Count of Morcerf"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/4/forms/0",
+        "/genealogy/nodes/4/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        38,
+        39,
+        40
+      ],
+      "locator": "Chapter 3 ↔ Chapter 27 · Chapter 86",
+      "claim": "Fernand and the Count of Morcerf share one record.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/4/forms/0",
+          "locator": "Chapter 3",
+          "evidence": "primary",
+          "refs": [
+            38
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4/forms/1",
+          "locator": "Chapter 27 · Chapter 86",
+          "evidence": "primary",
+          "refs": [
+            39,
+            40
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "f",
+        "f"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "f",
+          "e"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_be_co_located.1",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "prison",
+        "if"
+      ],
+      "operandScopes": [
+        "/events/9",
+        "/gazetteer/19"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        31
+      ],
+      "locator": "Chapter 8 ↔ Chapter 8",
+      "claim": "The confinement is at the Château d’If.",
+      "proof": [
+        {
+          "pointer": "/events/9",
+          "locator": "Chapter 8",
+          "evidence": "primary",
+          "refs": [
+            31
+          ]
+        },
+        {
+          "pointer": "/gazetteer/19",
+          "locator": "Chapter 8",
+          "evidence": "primary",
+          "refs": [
+            31
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "if",
+        "if"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "smy",
+          "if"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.must_be_co_located.2",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "arrest",
+        "res"
+      ],
+      "operandScopes": [
+        "/events/5",
+        "/gazetteer/13"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        29
+      ],
+      "locator": "Chapter 5 ↔ Chapter 5",
+      "claim": "Anchor the arrest to La Réserve.",
+      "proof": [
+        {
+          "pointer": "/events/5",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            29
+          ]
+        },
+        {
+          "pointer": "/gazetteer/13",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            29
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "res",
+        "res"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "smy",
+          "res"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.must_precede.1",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "must_precede",
+      "operands": [
+        "walk",
+        "no"
+      ],
+      "operandScopes": [
+        "/events/7",
+        "/events/19"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        41,
+        42
+      ],
+      "locator": "Chapter 7 ↔ Chapter 19",
+      "claim": "Elizabeth’s visit to the ailing Jane precedes the Collins proposal.",
+      "proof": [
+        {
+          "pointer": "/events/7",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            41
+          ]
+        },
+        {
+          "pointer": "/events/19",
+          "locator": "Chapter 19",
+          "evidence": "primary",
+          "refs": [
+            42
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.must_precede.2",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "must_precede",
+      "operands": [
+        "no",
+        "yes"
+      ],
+      "operandScopes": [
+        "/events/19",
+        "/events/22"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        42,
+        43
+      ],
+      "locator": "Chapter 19 ↔ Chapter 22",
+      "claim": "Collins receives Elizabeth’s refusal before Charlotte accepts him.",
+      "proof": [
+        {
+          "pointer": "/events/19",
+          "locator": "Chapter 19",
+          "evidence": "primary",
+          "refs": [
+            42
+          ]
+        },
+        {
+          "pointer": "/events/22",
+          "locator": "Chapter 22",
+          "evidence": "primary",
+          "refs": [
+            43
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.must_precede.3",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "must_precede",
+      "operands": [
+        "yes",
+        "answer"
+      ],
+      "operandScopes": [
+        "/events/22",
+        "/events/68"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        43,
+        44
+      ],
+      "locator": "Chapter 22 ↔ Chapter 58",
+      "claim": "The Lucas engagement precedes Elizabeth’s later answer to Darcy.",
+      "proof": [
+        {
+          "pointer": "/events/22",
+          "locator": "Chapter 22",
+          "evidence": "primary",
+          "refs": [
+            43
+          ]
+        },
+        {
+          "pointer": "/events/68",
+          "locator": "Chapter 58",
+          "evidence": "primary",
+          "refs": [
+            44
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.distinct_entities.1",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "distinct_entities",
+      "operands": [
+        "e",
+        "j"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/2",
+        "/genealogy/nodes/3"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        45,
+        46,
+        47,
+        48,
+        41,
+        49
+      ],
+      "locator": "Chapter 1 ↔ Chapter 3 · Chapter 4 ↔ Chapter 1 · Chapter 2 · Chapter 7 · Chapter 13 ↔ Chapter 1 · Chapter 2 · Chapter 7 · Chapter 13",
+      "claim": "Elizabeth and Jane are distinct sisters.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/2",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            45
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/3",
+          "locator": "Chapter 3 · Chapter 4",
+          "evidence": "primary",
+          "refs": [
+            46,
+            47
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/1",
+          "locator": "Chapter 1 · Chapter 2 · Chapter 7 · Chapter 13",
+          "evidence": "primary",
+          "refs": [
+            45,
+            48,
+            41,
+            49
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/2",
+          "locator": "Chapter 1 · Chapter 2 · Chapter 7 · Chapter 13",
+          "evidence": "primary",
+          "refs": [
+            45,
+            48,
+            41,
+            49
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "e",
+        "j"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "e",
+          "e"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.same_entity_forms.1",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Lizzy",
+        "Mrs Darcy"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/2/forms/0",
+        "/genealogy/nodes/2/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        45,
+        50
+      ],
+      "locator": "Chapter 1 ↔ Chapter 61",
+      "claim": "Lizzy and the later Mrs Darcy have one identity.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/2/forms/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            45
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/2/forms/1",
+          "locator": "Chapter 61",
+          "evidence": "primary",
+          "refs": [
+            50
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "e",
+        "e"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "e",
+          "b"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.same_entity_forms.2",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Kitty",
+        "Catherine"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/4/forms/0",
+        "/genealogy/nodes/4/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        48,
+        41
+      ],
+      "locator": "Chapter 2 ↔ Chapter 7",
+      "claim": "Kitty and Catherine identify the same Bennet sister.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/4/forms/0",
+          "locator": "Chapter 2",
+          "evidence": "primary",
+          "refs": [
+            48
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4/forms/1",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            41
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "k",
+        "k"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "k",
+          "b"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.must_be_co_located.1",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "no",
+        "long"
+      ],
+      "operandScopes": [
+        "/events/19",
+        "/gazetteer/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        42,
+        46
+      ],
+      "locator": "Chapter 19 ↔ Chapter 3",
+      "claim": "The refusal belongs to Longbourn.",
+      "proof": [
+        {
+          "pointer": "/events/19",
+          "locator": "Chapter 19",
+          "evidence": "primary",
+          "refs": [
+            42
+          ]
+        },
+        {
+          "pointer": "/gazetteer/1",
+          "locator": "Chapter 3",
+          "evidence": "primary",
+          "refs": [
+            46
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "long",
+        "long"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "her",
+          "long"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.must_be_co_located.2",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "yes",
+        "luc"
+      ],
+      "operandScopes": [
+        "/events/22",
+        "/gazetteer/5"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        43,
+        51
+      ],
+      "locator": "Chapter 22 ↔ Chapter 5",
+      "claim": "Charlotte’s acceptance belongs to Lucas Lodge.",
+      "proof": [
+        {
+          "pointer": "/events/22",
+          "locator": "Chapter 22",
+          "evidence": "primary",
+          "refs": [
+            43
+          ]
+        },
+        {
+          "pointer": "/gazetteer/5",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            51
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "luc",
+        "luc"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "her",
+          "luc"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_precede.1",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_precede",
+      "operands": [
+        "likeness",
+        "supper"
+      ],
+      "operandScopes": [
+        "/events/8",
+        "/events/9"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        52,
+        53
+      ],
+      "locator": "Book 2, chapter 3 ↔ Book 2, chapter 4",
+      "claim": "The trial use of resemblance precedes the supper.",
+      "proof": [
+        {
+          "pointer": "/events/8",
+          "locator": "Book 2, chapter 3",
+          "evidence": "primary",
+          "refs": [
+            52
+          ]
+        },
+        {
+          "pointer": "/events/9",
+          "locator": "Book 2, chapter 4",
+          "evidence": "primary",
+          "refs": [
+            53
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_precede.2",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_precede",
+      "operands": [
+        "writing",
+        "read"
+      ],
+      "operandScopes": [
+        "/events/46",
+        "/events/43"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        54,
+        55
+      ],
+      "locator": "Book 3, chapter 10 ↔ Book 3, chapter 9",
+      "claim": "The document is written before it is read, despite the order of revelation.",
+      "proof": [
+        {
+          "pointer": "/events/46",
+          "locator": "Book 3, chapter 10",
+          "evidence": "primary",
+          "refs": [
+            54
+          ]
+        },
+        {
+          "pointer": "/events/43",
+          "locator": "Book 3, chapter 9",
+          "evidence": "primary",
+          "refs": [
+            55
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_precede.3",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_precede",
+      "operands": [
+        "read",
+        "exchange"
+      ],
+      "operandScopes": [
+        "/events/43",
+        "/events/51"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        55,
+        56
+      ],
+      "locator": "Book 3, chapter 9 ↔ Book 3, chapter 13",
+      "claim": "The denunciation comes before the substitution.",
+      "proof": [
+        {
+          "pointer": "/events/43",
+          "locator": "Book 3, chapter 9",
+          "evidence": "primary",
+          "refs": [
+            55
+          ]
+        },
+        {
+          "pointer": "/events/51",
+          "locator": "Book 3, chapter 13",
+          "evidence": "primary",
+          "refs": [
+            56
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_precede.4",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_precede",
+      "operands": [
+        "exchange",
+        "execution"
+      ],
+      "operandScopes": [
+        "/events/51",
+        "/events/54"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        56,
+        57
+      ],
+      "locator": "Book 3, chapter 13 ↔ Book 3, chapter 15",
+      "claim": "The substitution precedes the final journey of Carton.",
+      "proof": [
+        {
+          "pointer": "/events/51",
+          "locator": "Book 3, chapter 13",
+          "evidence": "primary",
+          "refs": [
+            56
+          ]
+        },
+        {
+          "pointer": "/events/54",
+          "locator": "Book 3, chapter 15",
+          "evidence": "primary",
+          "refs": [
+            57
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.forbidden_merges.1",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "s",
+        "d"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/5",
+        "/genealogy/nodes/4"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        58,
+        59,
+        60,
+        61,
+        56
+      ],
+      "locator": "Book 2, chapter 5 ↔ Book 2, chapter 2 · Book 2, chapter 24 · Book 3, chapter 7 ↔ Book 3, chapter 13",
+      "claim": "A likeness that defeats identification cannot merge Carton with Darnay.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/5",
+          "locator": "Book 2, chapter 5",
+          "evidence": "primary",
+          "refs": [
+            58
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4",
+          "locator": "Book 2, chapter 2 · Book 2, chapter 24 · Book 3, chapter 7",
+          "evidence": "primary",
+          "refs": [
+            59,
+            60,
+            61
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/22",
+          "locator": "Book 3, chapter 13",
+          "evidence": "primary",
+          "refs": [
+            56
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "s",
+        "d"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "s",
+          "s"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.same_entity_forms.1",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "Charles Darnay",
+        "Charles Evrémonde"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/4/forms/0",
+        "/genealogy/nodes/4/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        59,
+        61
+      ],
+      "locator": "Book 2, chapter 2 ↔ Book 3, chapter 7",
+      "claim": "Darnay and Evrémonde refer to the same defendant.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/4/forms/0",
+          "locator": "Book 2, chapter 2",
+          "evidence": "primary",
+          "refs": [
+            59
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/4/forms/1",
+          "locator": "Book 3, chapter 7",
+          "evidence": "primary",
+          "refs": [
+            61
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "d",
+        "d"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "d",
+          "m"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.same_entity_forms.2",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "John Barsad",
+        "Solomon"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/13/forms/0",
+        "/genealogy/nodes/13/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        52,
+        62
+      ],
+      "locator": "Book 2, chapter 3 ↔ Book 3, chapter 8",
+      "claim": "Pross’s identification preserves the identity behind Barsad.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/13/forms/0",
+          "locator": "Book 2, chapter 3",
+          "evidence": "primary",
+          "refs": [
+            52
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/13/forms/1",
+          "locator": "Book 3, chapter 8",
+          "evidence": "primary",
+          "refs": [
+            62
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "b",
+        "b"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "b",
+          "m"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.same_entity_forms.3",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "same_entity_forms",
+      "operands": [
+        "One Hundred and Five, North Tower",
+        "Alexandre Manette"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0/forms/0",
+        "/genealogy/nodes/0/forms/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        63,
+        54
+      ],
+      "locator": "Book 1, chapter 6 ↔ Book 3, chapter 10",
+      "claim": "The prison designation resolves to Manette.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0/forms/0",
+          "locator": "Book 1, chapter 6",
+          "evidence": "primary",
+          "refs": [
+            63
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/0/forms/1",
+          "locator": "Book 3, chapter 10",
+          "evidence": "primary",
+          "refs": [
+            54
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "m",
+        "m"
+      ],
+      "counterexample": {
+        "mutation": "detach-alias",
+        "observed": [
+          "m",
+          "l"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_be_co_located.1",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "exchange",
+        "con"
+      ],
+      "operandScopes": [
+        "/events/51",
+        "/gazetteer/35"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        56,
+        64
+      ],
+      "locator": "Book 3, chapter 13 ↔ Book 3, chapter 5",
+      "claim": "The substitution occurs inside the prison.",
+      "proof": [
+        {
+          "pointer": "/events/51",
+          "locator": "Book 3, chapter 13",
+          "evidence": "primary",
+          "refs": [
+            56
+          ]
+        },
+        {
+          "pointer": "/gazetteer/35",
+          "locator": "Book 3, chapter 5",
+          "evidence": "primary",
+          "refs": [
+            64
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "con",
+        "con"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "eng",
+          "con"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.must_be_co_located.2",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "execution",
+        "scaf"
+      ],
+      "operandScopes": [
+        "/events/54",
+        "/gazetteer/43"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        57
+      ],
+      "locator": "Book 3, chapter 15 ↔ Book 3, chapter 15",
+      "claim": "Carton reaches the scaffold.",
+      "proof": [
+        {
+          "pointer": "/events/54",
+          "locator": "Book 3, chapter 15",
+          "evidence": "primary",
+          "refs": [
+            57
+          ]
+        },
+        {
+          "pointer": "/gazetteer/43",
+          "locator": "Book 3, chapter 15",
+          "evidence": "primary",
+          "refs": [
+            57
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "scaf",
+        "scaf"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "eng",
+          "scaf"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.must_precede.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "must_precede",
+      "operands": [
+        "exile",
+        "storm"
+      ],
+      "operandScopes": [
+        "/timeline/events/1",
+        "/timeline/events/0"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 154 ↔ Scene 1.1 · line 62",
+      "claim": "The overthrow precedes the staged storm.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/1",
+          "locator": "Scene 1.2 · line 154",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.154"
+        },
+        {
+          "pointer": "/timeline/events/0",
+          "locator": "Scene 1.1 · line 62",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.1.62"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.must_precede.2",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "must_precede",
+      "operands": [
+        "prison",
+        "released"
+      ],
+      "operandScopes": [
+        "/timeline/events/7",
+        "/timeline/events/8"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 330 ↔ Scene 1.2 · line 347",
+      "claim": "Prospero places Ariel’s confinement before his own intervention.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/7",
+          "locator": "Scene 1.2 · line 330",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.330"
+        },
+        {
+          "pointer": "/timeline/events/8",
+          "locator": "Scene 1.2 · line 347",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.347"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.min_gap.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "min_gap",
+      "operands": [
+        "prison",
+        "released"
+      ],
+      "operandScopes": [
+        "/timeline/events/7",
+        "/timeline/events/8"
+      ],
+      "value": 12,
+      "unit": "years",
+      "axis": "reported-interval",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 330 ↔ Scene 1.2 · line 347",
+      "claim": "Prospero reports a twelve-year confinement in the tree.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/7",
+          "locator": "Scene 1.2 · line 330",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.330"
+        },
+        {
+          "pointer": "/timeline/events/8",
+          "locator": "Scene 1.2 · line 347",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.347"
+        }
+      ],
+      "operator": "gap",
+      "example": [
+        0,
+        12
+      ],
+      "counterexample": {
+        "mutation": "shorten-reported-interval",
+        "observed": [
+          0,
+          11
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.must_precede.3",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "must_precede",
+      "operands": [
+        "clock",
+        "hour"
+      ],
+      "operandScopes": [
+        "/timeline/events/5",
+        "/timeline/events/25"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 285 ↔ Scene 5.1 · line 4",
+      "claim": "The named deadline precedes the report of its arrival.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/5",
+          "locator": "Scene 1.2 · line 285",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.285"
+        },
+        {
+          "pointer": "/timeline/events/25",
+          "locator": "Scene 5.1 · line 4",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-5.1.4"
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.distinct_entities.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "distinct_entities",
+      "operands": [
+        "pros",
+        "ant"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/2"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 ↔ Scene 1.2 · line 84 ↔ Scene 1.2",
+      "claim": "The displaced duke and the brother who takes power remain distinct.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            65
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/2",
+          "locator": "Scene 1.2 · line 84",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.84"
+        },
+        {
+          "pointer": "/genealogy/edges/1",
+          "locator": "Scene 1.2",
+          "evidence": "primary",
+          "refs": [
+            65
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "pros",
+        "ant"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "pros",
+          "pros"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.must_be_co_located.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "prison",
+        "pine"
+      ],
+      "operandScopes": [
+        "/timeline/events/7",
+        "/gazetteer/11"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 330 ↔ Scene 1.2 · line 330",
+      "claim": "The confinement belongs to the cloven pine.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/7",
+          "locator": "Scene 1.2 · line 330",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.330"
+        },
+        {
+          "pointer": "/gazetteer/11",
+          "locator": "Scene 1.2 · line 330",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.330"
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "pine",
+        "pine"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "sea",
+          "pine"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.must_be_co_located.2",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "released",
+        "pine"
+      ],
+      "operandScopes": [
+        "/timeline/events/8",
+        "/gazetteer/11"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 347 ↔ Scene 1.2 · line 330",
+      "claim": "Prospero locates the release in that same tree.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/8",
+          "locator": "Scene 1.2 · line 347",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.347"
+        },
+        {
+          "pointer": "/gazetteer/11",
+          "locator": "Scene 1.2 · line 330",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.330"
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "pine",
+        "pine"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "sea",
+          "pine"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.disputed_pair.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "disputed_pair",
+      "operands": [
+        "storm",
+        "ship"
+      ],
+      "operandScopes": [
+        "/timeline/events/0",
+        "/timeline/events/4"
+      ],
+      "required": [
+        "storm",
+        "ship"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.1 · line 62 ↔ Scene 1.2 · line 269",
+      "claim": "Keep the passengers’ expectation of foundering separate from Ariel’s account of the intact vessel.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/0",
+          "locator": "Scene 1.1 · line 62",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.1.62"
+        },
+        {
+          "pointer": "/timeline/events/4",
+          "locator": "Scene 1.2 · line 269",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.269"
+        }
+      ],
+      "operator": "witness",
+      "example": [
+        "storm",
+        "ship"
+      ],
+      "counterexample": {
+        "mutation": "drop-second-account",
+        "observed": [
+          "storm"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_precede.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_precede",
+      "operands": [
+        "packet",
+        "chart"
+      ],
+      "operandScopes": [
+        "/timeline/events/4",
+        "/timeline/events/6"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 4 · block 25 ↔ Chapter 6 · block 41",
+      "claim": "Jim must obtain the packet before the chart can be inspected.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/4",
+          "locator": "Chapter 4 · block 25",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/timeline/events/6",
+          "locator": "Chapter 6 · block 41",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_precede.2",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_precede",
+      "operands": [
+        "chart",
+        "copy"
+      ],
+      "operandScopes": [
+        "/timeline/events/6",
+        "/timeline/events/12"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 6 · block 41 ↔ Chapter 12 · block 9",
+      "claim": "The marked chart precedes the display of its incomplete copy.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/6",
+          "locator": "Chapter 6 · block 41",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/timeline/events/12",
+          "locator": "Chapter 12 · block 9",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_precede.3",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_precede",
+      "operands": [
+        "move",
+        "empty"
+      ],
+      "operandScopes": [
+        "/timeline/events/37",
+        "/timeline/events/36"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 33 · block 26 ↔ Chapter 32 · block 46",
+      "claim": "Ben’s removal explains the empty excavation found before the reader hears of the move.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/37",
+          "locator": "Chapter 33 · block 26",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/timeline/events/36",
+          "locator": "Chapter 32 · block 46",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_precede.4",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_precede",
+      "operands": [
+        "deal",
+        "vote"
+      ],
+      "operandScopes": [
+        "/timeline/events/38",
+        "/timeline/events/33"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 33 · block 27 ↔ Chapter 29 · block 28",
+      "claim": "Receiving the chart precedes displaying it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/38",
+          "locator": "Chapter 33 · block 27",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/timeline/events/33",
+          "locator": "Chapter 29 · block 28",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.forbidden_merges.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "bill",
+        "capt"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/8",
+        "/genealogy/nodes/5"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 2 · block 38 ↔ Chapter 18 · block 38",
+      "claim": "Billy Bones and the captain of the Hispaniola are distinct.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/8",
+          "locator": "Chapter 2 · block 38",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/5",
+          "locator": "Chapter 18 · block 38",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "bill",
+        "capt"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "bill",
+          "bill"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_be_co_located.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "packet",
+        "inn"
+      ],
+      "operandScopes": [
+        "/timeline/events/4",
+        "/gazetteer/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 4 · block 25 ↔ Chapter 3 · block 16",
+      "claim": "The Admiral Benbow is the retrieval site.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/4",
+          "locator": "Chapter 4 · block 25",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/gazetteer/1",
+          "locator": "Chapter 3 · block 16",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "inn",
+        "inn"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "cove",
+          "inn"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.must_be_co_located.2",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "copy",
+        "ship"
+      ],
+      "operandScopes": [
+        "/timeline/events/12",
+        "/gazetteer/9"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 12 · block 9 ↔ Chapter 9 · block 1",
+      "claim": "The copy is shown aboard the Hispaniola.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/12",
+          "locator": "Chapter 12 · block 9",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/gazetteer/9",
+          "locator": "Chapter 9 · block 1",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "ship",
+        "ship"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "cove",
+          "ship"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.compass_constraints.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "compass_constraints",
+      "operands": [
+        "anchor",
+        "island"
+      ],
+      "operandScopes": [
+        "/gazetteer/12",
+        "/gazetteer/11"
+      ],
+      "direction": "south",
+      "axis": "northing",
+      "sign": -1,
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 12 · block 10 ↔ Chapter 6 · block 41 ↔ Chapter 12",
+      "claim": "The anchorage lies on the southern side of the island.",
+      "proof": [
+        {
+          "pointer": "/gazetteer/12",
+          "locator": "Chapter 12 · block 10",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/gazetteer/11",
+          "locator": "Chapter 6 · block 41",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/topology/3",
+          "locator": "Chapter 12",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "sign",
+      "example": [
+        -1,
+        0
+      ],
+      "counterexample": {
+        "mutation": "invert-axis",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.disputed_pair.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "disputed_pair",
+      "operands": [
+        "cry",
+        "echo"
+      ],
+      "operandScopes": [
+        "/timeline/events/14",
+        "/timeline/events/20"
+      ],
+      "required": [
+        "cry",
+        "echo"
+      ],
+      "evidence": "disputed",
+      "force": "review",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 14 · block 15 ↔ Chapter 16 · block 8",
+      "claim": "A shared sound is possible but the observers do not establish a unique source.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/14",
+          "locator": "Chapter 14 · block 15",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        },
+        {
+          "pointer": "/timeline/events/20",
+          "locator": "Chapter 16 · block 8",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "witness",
+      "example": [
+        "cry",
+        "echo"
+      ],
+      "counterexample": {
+        "mutation": "drop-second-account",
+        "observed": [
+          "cry"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_precede.1",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_precede",
+      "operands": [
+        "news",
+        "flight"
+      ],
+      "operandScopes": [
+        "/timeline/events/14",
+        "/timeline/events/17"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 1.14 · block 1 ↔ Book.chapter 1.16 · block 4",
+      "claim": "The brother learns about the landing before leaving London.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/14",
+          "locator": "Book.chapter 1.14 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/timeline/events/17",
+          "locator": "Book.chapter 1.16 · block 4",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_precede.2",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_precede",
+      "operands": [
+        "rewind",
+        "pony"
+      ],
+      "operandScopes": [
+        "/timeline/events/22",
+        "/timeline/events/20"
+      ],
+      "axis": "story",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 2.1 · block 1 ↔ Book.chapter 1.17 · block 9",
+      "claim": "The resumed Sunday narrative precedes the Essex episode in story order.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/22",
+          "locator": "Book.chapter 2.1 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/timeline/events/20",
+          "locator": "Book.chapter 1.17 · block 9",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "lt",
+      "example": [
+        0,
+        1
+      ],
+      "counterexample": {
+        "mutation": "reverse-order",
+        "observed": [
+          1,
+          0
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_overlap.1",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_overlap",
+      "operands": [
+        "bridge",
+        "sync"
+      ],
+      "operandScopes": [
+        "/timeline/events/15",
+        "/timeline/events/16"
+      ],
+      "axis": "explicit-synchronism",
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 1.14 · block 26 ↔ Book.chapter 1.15 · block 1",
+      "claim": "The narrator explicitly synchronizes the conversation and the brother’s view of flight in London.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/15",
+          "locator": "Book.chapter 1.14 · block 26",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/timeline/events/16",
+          "locator": "Book.chapter 1.15 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "overlap",
+      "example": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "counterexample": {
+        "mutation": "separate-intervals",
+        "observed": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.forbidden_merges.1",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "forbidden_merges",
+      "operands": [
+        "n",
+        "b"
+      ],
+      "operandScopes": [
+        "/genealogy/nodes/0",
+        "/genealogy/nodes/2"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 1.1 · block 10 ↔ Book.chapter 1.14 · block 1 ↔ Book.chapter 1.14",
+      "claim": "The two brothers retain separate tracks through the synchronized episode.",
+      "proof": [
+        {
+          "pointer": "/genealogy/nodes/0",
+          "locator": "Book.chapter 1.1 · block 10",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/genealogy/nodes/2",
+          "locator": "Book.chapter 1.14 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/genealogy/edges/1",
+          "locator": "Book.chapter 1.14",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "different",
+      "example": [
+        "n",
+        "b"
+      ],
+      "counterexample": {
+        "mutation": "collapse-identifiers",
+        "observed": [
+          "n",
+          "n"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_be_co_located.1",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "sync",
+        "hall"
+      ],
+      "operandScopes": [
+        "/timeline/events/16",
+        "/gazetteer/16"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 1.15 · block 1 ↔ Book.chapter 1.15 · block 1",
+      "claim": "The conversation takes place near Halliford.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/16",
+          "locator": "Book.chapter 1.15 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/gazetteer/16",
+          "locator": "Book.chapter 1.15 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "hall",
+        "hall"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mars",
+          "hall"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_be_co_located.2",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "trap",
+        "house"
+      ],
+      "operandScopes": [
+        "/timeline/events/24",
+        "/gazetteer/35"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 2.1 · block 20 ↔ Book.chapter 2.1 · block 18",
+      "claim": "The impact strands the pair in the house.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/24",
+          "locator": "Book.chapter 2.1 · block 20",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/gazetteer/35",
+          "locator": "Book.chapter 2.1 · block 18",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "house",
+        "house"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mars",
+          "house"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.must_be_co_located.3",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "must_be_co_located",
+      "operands": [
+        "ruin",
+        "leather"
+      ],
+      "operandScopes": [
+        "/timeline/events/37",
+        "/gazetteer/10"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 2.9 · block 3 ↔ Book.chapter 1.10 · block 1",
+      "claim": "The later report concerns Leatherhead.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/37",
+          "locator": "Book.chapter 2.9 · block 3",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        },
+        {
+          "pointer": "/gazetteer/10",
+          "locator": "Book.chapter 1.10 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "same",
+      "example": [
+        "leather",
+        "leather"
+      ],
+      "counterexample": {
+        "mutation": "relocate-anchor",
+        "observed": [
+          "mars",
+          "leather"
+        ],
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "aeneid.citation_role.1",
+      "collection": "aeneid",
+      "sheet": "research/expansion/aeneid.json",
+      "kind": "citation_role",
+      "operands": [
+        "depart"
+      ],
+      "operandScopes": [
+        "/timeline/events/8"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        0
+      ],
+      "locator": "Book 2 · block 25",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/8",
+          "locator": "Book 2 · block 25",
+          "evidence": "primary",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "dracula.citation_role.1",
+      "collection": "dracula",
+      "sheet": "research/expansion/dracula.json",
+      "kind": "citation_role",
+      "operands": [
+        "load"
+      ],
+      "operandScopes": [
+        "/events/12"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        1
+      ],
+      "locator": "Chapter 7",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            1
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "frankenstein.citation_role.1",
+      "collection": "frankenstein",
+      "sheet": "research/expansion/frankenstein.json",
+      "kind": "citation_role",
+      "operands": [
+        "life"
+      ],
+      "operandScopes": [
+        "/events/12"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        10
+      ],
+      "locator": "Chapter 5",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/12",
+          "locator": "Chapter 5",
+          "evidence": "primary",
+          "refs": [
+            10
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap05",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap05",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "great-expectations.citation_role.1",
+      "collection": "great-expectations",
+      "sheet": "research/expansion/great-expectations.json",
+      "kind": "citation_role",
+      "operands": [
+        "coercion"
+      ],
+      "operandScopes": [
+        "/events/0"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        19
+      ],
+      "locator": "Chapter 1",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/0",
+          "locator": "Chapter 1",
+          "evidence": "primary",
+          "refs": [
+            19
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap01",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/1400/1400-h/1400-h.htm#chap01",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "hamlet.citation_role.1",
+      "collection": "hamlet",
+      "sheet": "research/expansion/hamlet.json",
+      "kind": "citation_role",
+      "operands": [
+        "garden-play"
+      ],
+      "operandScopes": [
+        "/timeline/events/15"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        26
+      ],
+      "locator": "Scene 3.2 · line 287",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/15",
+          "locator": "Scene 3.2 · line 287",
+          "evidence": "primary",
+          "refs": [
+            26
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/#line-3.2.287"
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+      "role": "primary",
+      "example": {
+        "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "iliad.citation_role.1",
+      "collection": "iliad",
+      "sheet": "research/expansion/iliad.json",
+      "kind": "citation_role",
+      "operands": [
+        "refuse"
+      ],
+      "operandScopes": [
+        "/timeline/events/0"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        27
+      ],
+      "locator": "Book 1 · block 2",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/0",
+          "locator": "Book 1 · block 2",
+          "evidence": "primary",
+          "refs": [
+            27
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "monte-cristo.citation_role.1",
+      "collection": "monte-cristo",
+      "sheet": "research/expansion/monte-cristo.json",
+      "kind": "citation_role",
+      "operands": [
+        "letter"
+      ],
+      "operandScopes": [
+        "/events/4"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        28
+      ],
+      "locator": "Chapter 4",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/4",
+          "locator": "Chapter 4",
+          "evidence": "primary",
+          "refs": [
+            28
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0004",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0004",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "pride-prejudice.citation_role.1",
+      "collection": "pride-prejudice",
+      "sheet": "research/expansion/pride-prejudice.json",
+      "kind": "citation_role",
+      "operands": [
+        "walk"
+      ],
+      "operandScopes": [
+        "/events/7"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        41
+      ],
+      "locator": "Chapter 7",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/7",
+          "locator": "Chapter 7",
+          "evidence": "primary",
+          "refs": [
+            41
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tale-two-cities.citation_role.1",
+      "collection": "tale-two-cities",
+      "sheet": "research/expansion/tale-two-cities.json",
+      "kind": "citation_role",
+      "operands": [
+        "likeness"
+      ],
+      "operandScopes": [
+        "/events/8"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        52
+      ],
+      "locator": "Book 2, chapter 3",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/events/8",
+          "locator": "Book 2, chapter 3",
+          "evidence": "primary",
+          "refs": [
+            52
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0011",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/files/98/98-h/98-h.htm#link2H_4_0011",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "tempest.citation_role.1",
+      "collection": "tempest",
+      "sheet": "research/expansion/tempest.json",
+      "kind": "citation_role",
+      "operands": [
+        "exile"
+      ],
+      "operandScopes": [
+        "/timeline/events/1"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        65
+      ],
+      "locator": "Scene 1.2 · line 154",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/1",
+          "locator": "Scene 1.2 · line 154",
+          "evidence": "primary",
+          "refs": [
+            65
+          ],
+          "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/#line-1.2.154"
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+      "role": "primary",
+      "example": {
+        "url": "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "treasure-island.citation_role.1",
+      "collection": "treasure-island",
+      "sheet": "research/expansion/treasure-island.json",
+      "kind": "citation_role",
+      "operands": [
+        "packet"
+      ],
+      "operandScopes": [
+        "/timeline/events/4"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        66
+      ],
+      "locator": "Chapter 4 · block 25",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/4",
+          "locator": "Chapter 4 · block 25",
+          "evidence": "primary",
+          "refs": [
+            66
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    },
+    {
+      "id": "war-worlds.citation_role.1",
+      "collection": "war-worlds",
+      "sheet": "research/expansion/war-worlds.json",
+      "kind": "citation_role",
+      "operands": [
+        "news"
+      ],
+      "operandScopes": [
+        "/timeline/events/14"
+      ],
+      "evidence": "primary",
+      "force": "assert",
+      "refs": [
+        67
+      ],
+      "locator": "Book.chapter 1.14 · block 1",
+      "claim": "Permit this witness for the indexed passage only. A general encyclopedia page cannot replace it.",
+      "proof": [
+        {
+          "pointer": "/timeline/events/14",
+          "locator": "Book.chapter 1.14 · block 1",
+          "evidence": "primary",
+          "refs": [
+            67
+          ]
+        }
+      ],
+      "operator": "citation",
+      "approved": "https://www.gutenberg.org/cache/epub/36/pg36.txt",
+      "role": "primary",
+      "example": {
+        "url": "https://www.gutenberg.org/cache/epub/36/pg36.txt",
+        "proposed": "primary"
+      },
+      "counterexample": {
+        "mutation": "substitute-wiki",
+        "observed": {
+          "url": "https://en.wikipedia.org/wiki/Novel",
+          "proposed": "primary"
+        },
+        "expected": "fail"
+      }
+    }
+  ]
+}
