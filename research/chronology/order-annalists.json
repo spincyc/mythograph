@@ -1,0 +1,429 @@
+{
+  "title": "Whose past can an annalist recover?",
+  "targets": [
+    "malazan-timeline",
+    "black-company-timeline",
+    "malazan-genealogy"
+  ],
+  "summary": "A printed year conflicts with a reconstructed order in Malazan. At Dejagore a declared death belongs to the writer’s knowledge. Both problems can be represented without changing event identity.",
+  "confidence": "High for the four Tor excerpts. Conditional for the cross-volume order, elapsed time and events verified through guides.",
+  "scope": "Research overlay. Event keys bind to geography.events[].id. Refs index this dossier’s sources from zero. Remap by URL into sheet sources before import.",
+  "evidenceKey": {
+    "primary": "Passage or primary document consulted directly. A character’s assertion is evidence of the assertion.",
+    "secondary": "Mediated by a catalogue, interview, guide or index. Check the named passage before promotion.",
+    "inferred": "Editorial comparison of cited loci.",
+    "disputed": "A conflict or competing interpretation is retained."
+  },
+  "sources": [
+    "https://us.macmillan.com/books/9780765348814/houseofchains/",
+    "https://us.macmillan.com/books/9781429926935/midnighttides/",
+    "https://reactormag.com/steven-erikson-answers-your-midnight-tides-questions/",
+    "https://malazanexplorer.com/pages/sources/05-midnight-tides",
+    "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+    "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
+    "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/",
+    "https://www.blackgate.com/2018/07/17/a-ball-of-confusion-bleak-seasons-by-glen-cook/",
+    "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-eight/",
+    "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-nine/",
+    "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-twenty-five-part-one/"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "url": "https://us.macmillan.com/books/9780765348814/houseofchains/",
+      "label": "Steven Erikson, House of Chains, Tor prologue, ISBN 9780765348814"
+    },
+    {
+      "type": "primary",
+      "url": "https://us.macmillan.com/books/9781429926935/midnighttides/",
+      "label": "Steven Erikson, Midnight Tides, Tor chapter 1, ISBN 9781429926935"
+    },
+    {
+      "type": "secondary",
+      "url": "https://reactormag.com/steven-erikson-answers-your-midnight-tides-questions/",
+      "label": "Erikson, Reactor Q&A on Trull’s frame, indexed answer"
+    },
+    {
+      "type": "secondary",
+      "url": "https://malazanexplorer.com/pages/sources/05-midnight-tides",
+      "label": "Malazan Explorer, Midnight Tides, chapters 8–9 and 25, concordance only"
+    },
+    {
+      "type": "primary",
+      "url": "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
+      "label": "Glen Cook, Dreams of Steel, chapter 1, Lady’s preamble"
+    },
+    {
+      "type": "primary",
+      "url": "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
+      "label": "Glen Cook, Bleak Seasons in The Return of the Black Company, opening sections 1–4"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/",
+      "label": "Black Gate, review of Dreams of Steel, recapping the Shadow Games ending"
+    },
+    {
+      "type": "secondary",
+      "url": "https://www.blackgate.com/2018/07/17/a-ball-of-confusion-bleak-seasons-by-glen-cook/",
+      "label": "Black Gate, review of Bleak Seasons on chapters 1 and 13 and Smoke"
+    },
+    {
+      "type": "secondary",
+      "url": "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-eight/",
+      "label": "Reactor reread, Midnight Tides 8"
+    },
+    {
+      "type": "secondary",
+      "url": "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-nine/",
+      "label": "Reactor reread, Midnight Tides 9"
+    },
+    {
+      "type": "secondary",
+      "url": "https://reactormag.com/malazan-re-read-of-the-fallen-midnight-tides-chapter-twenty-five-part-one/",
+      "label": "Reactor reread, Midnight Tides 25, part 1"
+    }
+  ],
+  "claims": [
+    {
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "locator": "House of Chains, prologue heading and ritual",
+      "events": [
+        "mal-trull-shorn"
+      ],
+      "finding": "The Nascent heading pairs day 943 of the Search with 1159 Burn’s Sleep. The rite removes Trull from the family’s social reckoning. It leaves the record of birth intelligible.",
+      "coordinates": [
+        {
+          "calendar": "Search",
+          "day": 943
+        },
+        {
+          "calendar": "Burn’s Sleep",
+          "year": 1159
+        }
+      ]
+    },
+    {
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "locator": "Midnight Tides 1, heading and the Calach seal hunt",
+      "events": [],
+      "finding": "The Late Frost heading places the chapter a year before the Letherii Seventh Closure. Trull expects the Great Meeting in two lunar cycles and still counts Fear as his elder brother.",
+      "offsets": [
+        {
+          "origin": "Letherii Seventh Closure",
+          "value": -1,
+          "unit": "year"
+        },
+        {
+          "origin": "Great Meeting anticipated by Trull",
+          "value": -2,
+          "unit": "lunar cycle"
+        }
+      ]
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        2
+      ],
+      "locator": "House of Chains, closing Trull frame, compared with Midnight Tides 1",
+      "events": [
+        "mal-trull-shorn"
+      ],
+      "finding": "Erikson describes Trull telling his story to the T’lan Imass and acknowledges material beyond Trull’s knowledge. Preserve both the teller and each local viewpoint."
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        3,
+        8,
+        9,
+        10
+      ],
+      "locator": "Midnight Tides 8, 9 and 25",
+      "events": [
+        "mal-sword",
+        "mal-return",
+        "mal-midnight-tides"
+      ],
+      "finding": "The Jheck encounter precedes Rhulad’s revival and the fighting at Letheras. The chapter references are indexing aids pending text collation."
+    },
+    {
+      "evidence": "disputed",
+      "refs": [
+        0,
+        1,
+        3
+      ],
+      "locator": "House of Chains, prologue, compared with Midnight Tides 1 and 25",
+      "events": [
+        "mal-midnight-tides",
+        "mal-trull-shorn"
+      ],
+      "finding": "The atlas’s approximate 1161 placement of the conquest, an exile after it and the printed 1159 cannot all hold on a single increasing BS axis. Chapter 1 supplies no BS conversion. Keep the heading attached to the exile."
+    },
+    {
+      "evidence": "primary",
+      "refs": [
+        4
+      ],
+      "locator": "Dreams of Steel 1, opening and signature",
+      "events": [
+        "bc-lady-taglios"
+      ],
+      "finding": "Lady writes after months of events, acknowledges lost details, hearsay and conjecture, and signs as Captain and Annalist. The preamble is a later writing act."
+    },
+    {
+      "evidence": "primary",
+      "refs": [
+        5
+      ],
+      "locator": "Bleak Seasons 1 → 2 → 4",
+      "events": [
+        "bc-siege"
+      ],
+      "finding": "The opening concerns fragments of two volumes covering four years. Section 2 names the besieged city three ways, Dejagore, Stormgard and Jaicur. In 4 Murgen claims the dead Croaker’s role unofficially."
+    },
+    {
+      "evidence": "disputed",
+      "refs": [
+        5,
+        6
+      ],
+      "locator": "Bleak Seasons 4 and Shadow Games, closing captivity disclosure",
+      "events": [
+        "bc-siege",
+        "bc-captivity"
+      ],
+      "finding": "Murgen’s stated reason for keeping the Annals presupposes Croaker’s death. The account of captivity contradicts this. Attach the belief to Murgen at the siege."
+    },
+    {
+      "evidence": "inferred",
+      "refs": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "locator": "Dreams of Steel 1, Bleak Seasons 1–4 and the later return at 13",
+      "events": [
+        "bc-lady-taglios",
+        "bc-siege",
+        "bc-murgen-slips",
+        "bc-smoke"
+      ],
+      "finding": "Lady’s account and Murgen’s siege occupy intersecting intervals. The retrospective frame, involuntary returns and conscious looking through Smoke need different navigation. Four years of lost records alone cannot date the lapse since relief."
+    }
+  ],
+  "projections": [
+    {
+      "sheet": "malazan-timeline",
+      "passages": [
+        {
+          "occurrence": "shorn",
+          "event": "mal-trull-shorn",
+          "locator": "House of Chains · Prologue",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "occurrence": "seals",
+          "locator": "Midnight Tides · 1 · Calach",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "occurrence": "sword",
+          "event": "mal-sword",
+          "locator": "Midnight Tides · 8",
+          "refs": [
+            3,
+            8
+          ]
+        },
+        {
+          "occurrence": "revival",
+          "event": "mal-return",
+          "locator": "Midnight Tides · 9",
+          "refs": [
+            3,
+            9
+          ]
+        },
+        {
+          "occurrence": "capital",
+          "event": "mal-midnight-tides",
+          "locator": "Midnight Tides · 25 · battle",
+          "refs": [
+            3,
+            10
+          ]
+        }
+      ],
+      "storyConstraints": [
+        {
+          "relation": "before",
+          "sequence": [
+            "seals",
+            "sword",
+            "revival",
+            "capital",
+            "shorn"
+          ],
+          "evidence": "inferred",
+          "refs": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "conflict": {
+        "reportedEvent": "mal-trull-shorn",
+        "keepFields": [
+          "tAlt",
+          "altDate"
+        ],
+        "relax": "Approximate BS conversion at mal-midnight-tides",
+        "evidence": "disputed",
+        "refs": [
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "sheet": "black-company-timeline",
+      "passages": [
+        {
+          "occurrence": "defeat",
+          "event": "bc-dejagore-trap",
+          "locator": "Shadow Games · final engagement",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "occurrence": "lady-writing",
+          "locator": "Dreams of Steel · 1",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "occurrence": "army",
+          "event": "bc-lady-taglios",
+          "locator": "Dreams of Steel · rebuilding",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "occurrence": "fragments",
+          "locator": "Bleak Seasons · 1",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "occurrence": "siege",
+          "event": "bc-siege",
+          "locator": "Bleak Seasons · 2",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "occurrence": "murgen-claim",
+          "event": "bc-siege",
+          "locator": "Bleak Seasons · 4",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "occurrence": "return",
+          "event": "bc-murgen-slips",
+          "locator": "Bleak Seasons · 13",
+          "refs": [
+            7
+          ]
+        }
+      ],
+      "storyConstraints": [
+        {
+          "relation": "before",
+          "sequence": [
+            "defeat",
+            "siege",
+            "return"
+          ],
+          "evidence": "inferred",
+          "refs": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "relation": "overlap",
+          "sequence": [
+            "army",
+            "siege"
+          ],
+          "evidence": "inferred",
+          "refs": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "claimsByWitness": [
+        {
+          "occurrence": "murgen-claim",
+          "agent": "Murgen",
+          "subject": "Croaker",
+          "predicate": "dead",
+          "certainty": "false-belief",
+          "counterEvent": "bc-captivity",
+          "refs": [
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "identityBindings": [
+    {
+      "sheet": "malazan-genealogy",
+      "nodes": [
+        "trull-sengar",
+        "fear-sengar",
+        "tomad-sengar"
+      ],
+      "refs": [
+        0,
+        1
+      ],
+      "action": "Flag social exclusion at the Shorning while retaining biological descent."
+    }
+  ],
+  "acceptanceTests": [
+    "Switching dates never removes trull-sengar from the family graph.",
+    "Changing the identity of the Annalist never adds a death to Croaker’s timeline.",
+    "A search for Jaicur at Bleak Seasons 2 lands at the siege, without drawing three stops.",
+    "Only the loss of two volumes carries the explicit four-year extent in the checked opening."
+  ]
+}

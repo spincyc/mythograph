@@ -1,0 +1,1807 @@
+{
+  "title": "Generation rulers for eighteen pedigrees",
+  "targets": [
+    "middle-earth-genealogy",
+    "wheel-of-time-genealogy",
+    "asoiaf-genealogy",
+    "first-law-genealogy",
+    "elderlings-genealogy",
+    "malazan-genealogy",
+    "second-apocalypse-genealogy",
+    "green-bone-genealogy",
+    "little-big-genealogy",
+    "solar-cycle-genealogy",
+    "broken-earth-genealogy",
+    "dune-genealogy",
+    "hyperion-genealogy",
+    "red-rising-genealogy",
+    "dark-genealogy",
+    "odyssey-genealogy",
+    "zafon-genealogy",
+    "vineland-genealogy"
+  ],
+  "confidence": "High for field presence and layout constraints. Ranks are derived viewing aids.",
+  "summary": "Every one of 708 cards has a computed row. 72 omit era, including all 55 Dark cards with dates. Three omit house. Preserve explanations for those gaps and expose cycles before drawing descent.",
+  "evidence": "inferred",
+  "snapshot": "a27137e",
+  "method": [
+    "All indices and ranks start at zero. Arrays refer to the named geography file. Merge explicitly canonical identity for layout only. Preserve every display ID.",
+    "Use parent and secret-parent plus partner to child arcs on unions. Include unmarked and canonical assertions. Keep inferred, disputed and false-belief arcs visible outside the solver. Unmarked denotes a sheet default, never a source-quality guarantee.",
+    "Collapse mutually reachable nodes. Rank each component by maximum path length from any component without parents. Isolates also get row zero. Ignore spouse equality, ancestry shortcuts, every overlay type other than canonical identity, and screen coordinates.",
+    "For sensitivity only, repeat after accepting unmarked identity. Report changes in cycles. Do not adopt those merges for navigation."
+  ],
+  "sheets": {
+    "middle-earth-genealogy": {
+      "ranks": [
+        [
+          "aragorn",
+          "beren",
+          "bilbo",
+          "celeborn",
+          "dain",
+          "denethor",
+          "elendil",
+          "eomer",
+          "eowyn",
+          "finwe",
+          "frodo",
+          "gil-galad",
+          "gloin",
+          "hurin",
+          "melian",
+          "merry",
+          "old-took",
+          "orodreth",
+          "pippin",
+          "samwise",
+          "theoden",
+          "thingol",
+          "thorin",
+          "tuor"
+        ],
+        [
+          "boromir",
+          "elanor",
+          "faramir",
+          "feanor",
+          "finarfin",
+          "fingolfin",
+          "gimli",
+          "isildur",
+          "luthien",
+          "nienor",
+          "turin"
+        ],
+        [
+          "dior",
+          "fingon",
+          "finrod",
+          "galadriel",
+          "turgon"
+        ],
+        [
+          "celebrian",
+          "elwing",
+          "idril"
+        ],
+        [
+          "earendil"
+        ],
+        [
+          "elrond",
+          "elros"
+        ],
+        [
+          "arwen"
+        ],
+        [
+          "eldarion"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/middle-earth-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 8,
+          "from": "finarfin",
+          "to": "orodreth",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 9,
+          "from": "orodreth",
+          "to": "gil-galad",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 10,
+          "from": "fingon",
+          "to": "gil-galad",
+          "kind": "parent",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "wheel-of-time-genealogy": {
+      "ranks": [
+        [
+          "akarrin-line",
+          "aviendha",
+          "aviendha-children",
+          "dalresin",
+          "egwene",
+          "faile",
+          "hawkwing",
+          "ilyena",
+          "isam",
+          "janduin",
+          "kari",
+          "laman",
+          "lews-therin",
+          "mat",
+          "min",
+          "mordrellen",
+          "morgase",
+          "moridin",
+          "nynaeve",
+          "perrin",
+          "slayer",
+          "tam",
+          "thom",
+          "tuon"
+        ],
+        [
+          "lan",
+          "luc",
+          "moiraine",
+          "taringail",
+          "tigraine"
+        ],
+        [
+          "elayne",
+          "galad",
+          "gawyn",
+          "rand"
+        ],
+        [
+          "rand-heirs"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/wheel-of-time-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [
+          "min"
+        ],
+        "status": []
+      },
+      "reviewEdges": [],
+      "secretOrQualifiedUnions": [
+        7
+      ]
+    },
+    "asoiaf-genealogy": {
+      "ranks": [
+        [
+          "aegon-iv",
+          "catelyn",
+          "elia",
+          "jon-snow",
+          "rickard-stark",
+          "tywin",
+          "young-griff"
+        ],
+        [
+          "benjen",
+          "bittersteel",
+          "bloodraven",
+          "cersei",
+          "daemon-i",
+          "daeron-ii",
+          "eddard",
+          "jaime",
+          "lyanna",
+          "tyrion"
+        ],
+        [
+          "arya",
+          "baelor-breakspear",
+          "bran",
+          "daemon-ii",
+          "joffrey",
+          "maekar",
+          "myrcella",
+          "rickon",
+          "robb",
+          "sansa",
+          "tommen"
+        ],
+        [
+          "aemon",
+          "aerion",
+          "egg"
+        ],
+        [
+          "jaehaerys-ii",
+          "rhaelle"
+        ],
+        [
+          "aerys-ii",
+          "rhaella",
+          "steffon"
+        ],
+        [
+          "daenerys",
+          "renly",
+          "rhaegar",
+          "robert",
+          "stannis",
+          "viserys"
+        ],
+        [
+          "aegon-infant",
+          "edric-storm",
+          "gendry",
+          "rhaenys"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/asoiaf-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 5,
+          "from": "daemon-i",
+          "to": "young-griff",
+          "kind": "ancestor",
+          "certainty": "disputed"
+        },
+        {
+          "index": 26,
+          "from": "robert",
+          "to": "joffrey",
+          "kind": "parent",
+          "certainty": "false-belief"
+        },
+        {
+          "index": 29,
+          "from": "rhaegar",
+          "to": "jon-snow",
+          "kind": "secret-parent",
+          "certainty": "inferred"
+        },
+        {
+          "index": 30,
+          "from": "lyanna",
+          "to": "jon-snow",
+          "kind": "secret-parent",
+          "certainty": "inferred"
+        },
+        {
+          "index": 40,
+          "from": "aegon-infant",
+          "to": "young-griff",
+          "kind": "identity",
+          "certainty": "disputed"
+        },
+        {
+          "index": 49,
+          "from": "robert",
+          "to": "myrcella",
+          "kind": "parent",
+          "certainty": "false-belief"
+        },
+        {
+          "index": 50,
+          "from": "robert",
+          "to": "tommen",
+          "kind": "parent",
+          "certainty": "false-belief"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "first-law-genealogy": {
+      "ranks": [
+        [
+          "ardee",
+          "bayaz",
+          "bedesh",
+          "bethod",
+          "dogman",
+          "euz",
+          "glokta",
+          "glustrod",
+          "grand-duke-orso",
+          "guslav",
+          "harod-brock",
+          "jezal",
+          "juvens",
+          "kanedias",
+          "kroy",
+          "logen",
+          "monza",
+          "pit",
+          "quai",
+          "ro",
+          "rogont",
+          "shivers",
+          "shy"
+        ],
+        [
+          "calder",
+          "finree",
+          "jappo",
+          "rikke",
+          "savine",
+          "scale",
+          "terez",
+          "tolomei"
+        ],
+        [
+          "leo",
+          "orso-luthar",
+          "stour"
+        ],
+        [
+          "ardee-brock",
+          "brock-twins"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/first-law-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 5,
+          "from": "guslav",
+          "to": "jezal",
+          "kind": "parent",
+          "certainty": "false-belief"
+        },
+        {
+          "index": 13,
+          "from": "rogont",
+          "to": "jappo",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 14,
+          "from": "shivers",
+          "to": "jappo",
+          "kind": "secret-parent",
+          "certainty": "inferred"
+        }
+      ],
+      "secretOrQualifiedUnions": [
+        1,
+        7
+      ]
+    },
+    "elderlings-genealogy": {
+      "ranks": [
+        [
+          "bounty",
+          "brashen",
+          "burrich",
+          "elliania",
+          "ephron-vestrit",
+          "etta",
+          "fool",
+          "icefyre",
+          "kennit",
+          "kettle",
+          "kettricken",
+          "kyle",
+          "molly",
+          "nighteyes",
+          "paragon",
+          "patience",
+          "reyn",
+          "ronica",
+          "sintara",
+          "thymara",
+          "tintaglia",
+          "verity-dragon",
+          "vivacia",
+          "wolf-west"
+        ],
+        [
+          "althea",
+          "chade",
+          "keffria",
+          "kennitsson",
+          "shrewd",
+          "swift"
+        ],
+        [
+          "chivalry",
+          "lant",
+          "malta",
+          "regal",
+          "selden",
+          "shun",
+          "verity",
+          "wintrow"
+        ],
+        [
+          "fitz",
+          "phron"
+        ],
+        [
+          "bee",
+          "dutiful",
+          "nettle"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/elderlings-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 1,
+          "from": "bounty",
+          "to": "chade",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 5,
+          "from": "chade",
+          "to": "lant",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 6,
+          "from": "chade",
+          "to": "shun",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 23,
+          "from": "fitz",
+          "to": "dutiful",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 24,
+          "from": "fool",
+          "to": "bee",
+          "kind": "creation",
+          "certainty": "inferred"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "malazan-genealogy": {
+      "ranks": [
+        [
+          "apsalar",
+          "aranatha",
+          "bellurdan",
+          "dancer",
+          "draconus",
+          "dying-god",
+          "felisin-younger",
+          "galdan",
+          "gothos",
+          "house-beddict-parents",
+          "house-paran-parents",
+          "kellanved",
+          "krul",
+          "laseen",
+          "mael",
+          "mother-dark",
+          "nightchill",
+          "nimander-purake",
+          "olar-ethil",
+          "pahlk-orlong",
+          "phaed",
+          "pran-chole",
+          "sandalath-drukorlat",
+          "sarlis",
+          "seren-pedac",
+          "tattersail",
+          "the-mhybe",
+          "tomad-sengar",
+          "uruth-sengar",
+          "vatha-urusander"
+        ],
+        [
+          "andarist",
+          "anomander-rake",
+          "arathan",
+          "binadas-sengar",
+          "brys-beddict",
+          "envy",
+          "fear-sengar",
+          "felisin-paran",
+          "ganoes-paran",
+          "hull-beddict",
+          "icarium",
+          "korlat",
+          "malice",
+          "orfantal",
+          "osserc",
+          "rhulad-sengar",
+          "silchas-ruin",
+          "silverfox",
+          "spite",
+          "synyg-orlong",
+          "tavore-paran",
+          "tehol-beddict",
+          "trull-sengar"
+        ],
+        [
+          "karsa-orlong",
+          "loric",
+          "nimander-golit",
+          "trull-seren-child"
+        ],
+        [
+          "delas-fana",
+          "rant",
+          "tonith-agra"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/malazan-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "galdan",
+          "sarlis",
+          "mael",
+          "laseen",
+          "dying-god",
+          "aranatha"
+        ],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 6,
+          "from": "anomander-rake",
+          "to": "phaed",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 31,
+          "from": "olar-ethil",
+          "to": "envy",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 32,
+          "from": "olar-ethil",
+          "to": "spite",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 38,
+          "from": "olar-ethil",
+          "to": "malice",
+          "kind": "parent",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": [
+        2
+      ]
+    },
+    "second-apocalypse-genealogy": {
+      "ranks": [
+        [
+          "achamian",
+          "ajokli",
+          "ark-inchoroi",
+          "aurang",
+          "aurax",
+          "celmomas-ii",
+          "cnaiur",
+          "esmenet",
+          "ganrelka-ii",
+          "ikurei-conphas",
+          "ikurei-istriya",
+          "ishual-breeding",
+          "moenghus-elder",
+          "mutilated",
+          "no-god-first",
+          "no-god-second",
+          "serwe",
+          "seswatha",
+          "shauriatas"
+        ],
+        [
+          "ikurei-xerius",
+          "kellhus",
+          "maithanet",
+          "mimara",
+          "moenghus-younger",
+          "nau-cayuti"
+        ],
+        [
+          "inrilatas",
+          "kayutas",
+          "kelmomas",
+          "koringhus",
+          "mimara-child",
+          "samarmas",
+          "serwa",
+          "theliopa",
+          "twin-child"
+        ],
+        [
+          "koringhus-son"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/second-apocalypse-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 1,
+          "from": "seswatha",
+          "to": "nau-cayuti",
+          "kind": "secret-parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 2,
+          "from": "celmomas-ii",
+          "to": "ganrelka-ii",
+          "kind": "parent",
+          "certainty": "inferred"
+        },
+        {
+          "index": 3,
+          "from": "ganrelka-ii",
+          "to": "ishual-breeding",
+          "kind": "eugenics",
+          "certainty": "inferred"
+        },
+        {
+          "index": 12,
+          "from": "cnaiur",
+          "to": "moenghus-younger",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 17,
+          "from": "ajokli",
+          "to": "cnaiur",
+          "kind": "possession",
+          "certainty": "disputed"
+        },
+        {
+          "index": 22,
+          "from": "shauriatas",
+          "to": "no-god-first",
+          "kind": "creation",
+          "certainty": "inferred"
+        },
+        {
+          "index": 29,
+          "from": "ajokli",
+          "to": "kellhus",
+          "kind": "possession",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "green-bone-genealogy": {
+      "ranks": [
+        [
+          "aun-uremayada",
+          "ayt-eodo",
+          "ayt-im",
+          "ayt-mada",
+          "ayt-yu",
+          "emery-father",
+          "haru-eyni",
+          "kaul-ria",
+          "kaul-sen",
+          "kaul-wen",
+          "maik-kehn",
+          "maik-parents",
+          "maik-tar",
+          "woon-papen"
+        ],
+        [
+          "ayt-ato",
+          "emery-anden",
+          "kaul-du"
+        ],
+        [
+          "kaul-hilo",
+          "kaul-lan",
+          "kaul-shae"
+        ],
+        [
+          "kaul-jaya",
+          "kaul-niko",
+          "kaul-ru",
+          "kaul-tia"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/green-bone-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "maik-parents"
+        ],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [],
+      "secretOrQualifiedUnions": []
+    },
+    "little-big-genealogy": {
+      "ranks": [
+        [
+          "amy-meadows",
+          "ariel-hawksquill",
+          "bruno",
+          "changeling",
+          "chris-woods",
+          "dr-bramble",
+          "harvey-cloud",
+          "john-drinkwater",
+          "lionel-mouse",
+          "oliver-hawksquill",
+          "phyllis-townes",
+          "smoky",
+          "sophie-dale-mother",
+          "sylvie"
+        ],
+        [
+          "alex-mouse",
+          "violet-bramble"
+        ],
+        [
+          "august-drinkwater",
+          "nora-cloud",
+          "timothea",
+          "uncle-auberon"
+        ],
+        [
+          "doc-drinkwater",
+          "raymond-mouse",
+          "stanley-mouse"
+        ],
+        [
+          "daily-alice",
+          "franz-mouse",
+          "george-mouse",
+          "sophie"
+        ],
+        [
+          "auberon-ii",
+          "lilac",
+          "lily",
+          "lucy",
+          "tacey"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/little-big-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 3,
+          "from": "smoky",
+          "to": "lilac",
+          "kind": "secret-parent",
+          "certainty": "false-belief"
+        },
+        {
+          "index": 5,
+          "from": "oliver-hawksquill",
+          "to": "uncle-auberon",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 6,
+          "from": "violet-bramble",
+          "to": "uncle-auberon",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 7,
+          "from": "george-mouse",
+          "to": "lilac",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 8,
+          "from": "sophie",
+          "to": "lilac",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "solar-cycle-genealogy": {
+      "ranks": [
+        [
+          "catherine",
+          "dorcas",
+          "echidna",
+          "hammerstone",
+          "horn",
+          "hyacinth",
+          "jahlee",
+          "kypris",
+          "maytera_marble",
+          "maytera_rose",
+          "merryn_severa",
+          "moly",
+          "mucor",
+          "nettle",
+          "old_autarch",
+          "old_boatman",
+          "oreb",
+          "ouen",
+          "pas",
+          "patera_pike",
+          "patera_silk",
+          "seawrack",
+          "severian",
+          "severian_apu_punchau",
+          "severian_flood",
+          "silkhorn",
+          "the_mother",
+          "thecla",
+          "tussah",
+          "typhon",
+          "valeria",
+          "ymar"
+        ],
+        [
+          "blood",
+          "chenille",
+          "hide",
+          "hoof",
+          "krait",
+          "olivine",
+          "scylla",
+          "sinew",
+          "tartaros"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/solar-cycle-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "catherine",
+          "patera_pike",
+          "tussah",
+          "moly",
+          "olivine",
+          "oreb"
+        ],
+        "house": [],
+        "status": [
+          "tussah",
+          "moly",
+          "olivine",
+          "oreb"
+        ]
+      },
+      "reviewEdges": [
+        {
+          "index": 0,
+          "from": "ymar",
+          "to": "old_autarch",
+          "kind": "composite",
+          "certainty": "inferred"
+        },
+        {
+          "index": 3,
+          "from": "severian_apu_punchau",
+          "to": "severian",
+          "kind": "identity"
+        },
+        {
+          "index": 4,
+          "from": "severian",
+          "to": "severian_flood",
+          "kind": "identity"
+        },
+        {
+          "index": 12,
+          "from": "kypris",
+          "to": "hyacinth",
+          "kind": "possession",
+          "certainty": "disputed"
+        },
+        {
+          "index": 16,
+          "from": "horn",
+          "to": "silkhorn",
+          "kind": "composite",
+          "certainty": "inferred"
+        }
+      ],
+      "secretOrQualifiedUnions": [
+        0,
+        1,
+        5
+      ]
+    },
+    "broken-earth-genealogy": {
+      "ranks": [
+        [
+          "alabaster",
+          "antimony",
+          "damaya",
+          "essun",
+          "father_earth",
+          "gaewha",
+          "gallat",
+          "hoa",
+          "houwha",
+          "innon",
+          "jija",
+          "kelenli",
+          "remwha",
+          "schaffa",
+          "steel",
+          "syenite",
+          "the_moon",
+          "tonkee"
+        ],
+        [
+          "corundum",
+          "nassun",
+          "uche"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/broken-earth-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "innon",
+          "tonkee"
+        ],
+        "house": [],
+        "status": [
+          "innon",
+          "tonkee"
+        ]
+      },
+      "reviewEdges": [
+        {
+          "index": 0,
+          "from": "damaya",
+          "to": "syenite",
+          "kind": "identity",
+          "certainty": "canonical"
+        },
+        {
+          "index": 1,
+          "from": "syenite",
+          "to": "essun",
+          "kind": "identity",
+          "certainty": "canonical"
+        },
+        {
+          "index": 4,
+          "from": "houwha",
+          "to": "hoa",
+          "kind": "identity",
+          "certainty": "canonical"
+        },
+        {
+          "index": 5,
+          "from": "remwha",
+          "to": "steel",
+          "kind": "identity",
+          "certainty": "canonical"
+        },
+        {
+          "index": 6,
+          "from": "gaewha",
+          "to": "antimony",
+          "kind": "identity",
+          "certainty": "canonical"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "dune-genealogy": {
+      "ranks": [
+        [
+          "abulurd_harkonnen",
+          "anirul",
+          "baron_harkonnen",
+          "bg_mother_jessica",
+          "dalak_kenola",
+          "duncan_gammu",
+          "duncan_hayt",
+          "duncan_millennia",
+          "duncan_original",
+          "faroula",
+          "hasimir_fenring",
+          "hwi_noree",
+          "malky",
+          "margot_fenring",
+          "miles_teg",
+          "miles_teg_ghola",
+          "mohiam",
+          "moneo_atreides",
+          "murbella",
+          "pardot_kynes",
+          "paulus_atreides",
+          "shaddam_iv",
+          "sheeana"
+        ],
+        [
+          "darwi_odrade",
+          "duke_leto",
+          "feyd_rautha",
+          "glossu_rabban",
+          "lady_jessica",
+          "liet_kynes",
+          "murbella_daughters",
+          "princess_irulan",
+          "princess_wensicia",
+          "siona_atreides"
+        ],
+        [
+          "alia_atreides",
+          "chani",
+          "faradn_corrino",
+          "feyd_daughter",
+          "paul_atreides"
+        ],
+        [
+          "ghanima",
+          "leto_firstborn",
+          "leto_ii"
+        ],
+        [
+          "golden_path_line"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/dune-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 16,
+          "from": "siona_atreides",
+          "to": "sheeana",
+          "kind": "eugenics",
+          "certainty": "inferred"
+        },
+        {
+          "index": 19,
+          "from": "baron_harkonnen",
+          "to": "lady_jessica",
+          "kind": "secret-parent",
+          "certainty": "canonical"
+        },
+        {
+          "index": 32,
+          "from": "bg_mother_jessica",
+          "to": "mohiam",
+          "kind": "identity",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "hyperion-genealogy": {
+      "ranks": [
+        [
+          "byron_lamia",
+          "gresha",
+          "john_keats_hist",
+          "johnny_cybrid",
+          "joseph_severn",
+          "kassad",
+          "lenar_hoyt",
+          "merin_aspic",
+          "paul_dure",
+          "pope_julius_xiv",
+          "raul_endymion",
+          "sarai_weintraub",
+          "siri",
+          "sol_weintraub",
+          "the_consul",
+          "the_shrike"
+        ],
+        [
+          "alon_aspic",
+          "alon_consul",
+          "brawne_lamia",
+          "donel_aspic",
+          "rachel_merlin",
+          "rachel_weintraub"
+        ],
+        [
+          "aenea"
+        ],
+        [
+          "aenea_raul_child"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/hyperion-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "siri",
+          "alon_aspic"
+        ],
+        "house": [],
+        "status": [
+          "siri",
+          "alon_aspic"
+        ]
+      },
+      "reviewEdges": [
+        {
+          "index": 0,
+          "from": "rachel_merlin",
+          "to": "rachel_weintraub",
+          "kind": "identity",
+          "certainty": "canonical"
+        },
+        {
+          "index": 2,
+          "from": "kassad",
+          "to": "the_shrike",
+          "kind": "bootstrap",
+          "certainty": "inferred"
+        },
+        {
+          "index": 8,
+          "from": "donel_aspic",
+          "to": "the_consul",
+          "kind": "parent",
+          "certainty": "inferred"
+        },
+        {
+          "index": 11,
+          "from": "lenar_hoyt",
+          "to": "pope_julius_xiv",
+          "kind": "identity",
+          "certainty": "canonical"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "red-rising-genealogy": {
+      "ranks": [
+        [
+          "abomination",
+          "agrippina_julii",
+          "akari_raa",
+          "alexandar_arcos",
+          "alia_snowsparrow",
+          "bryn_barca",
+          "dale_lykos",
+          "deanna_lykos",
+          "dido_raa",
+          "eo",
+          "ephraim_horn",
+          "fitchner_barca",
+          "gaia_raa",
+          "julia_bellona",
+          "kavax_telemanus",
+          "lilath_faran",
+          "lorn_arcos",
+          "magnus_grimmus",
+          "nero_augustus",
+          "niobe_telemanus",
+          "ovidius_lune",
+          "revus_raa",
+          "silenius_lune",
+          "tiberius_bellona",
+          "volga_fjorgan",
+          "volsung_fa"
+        ],
+        [
+          "adrius_augustus",
+          "aja_grimmus",
+          "antonia_julii",
+          "atalantia_grimmus",
+          "atlas_raa",
+          "brutus_arcos",
+          "cassius_bellona",
+          "claudius_augustus",
+          "darrow",
+          "daxo_telemanus",
+          "julian_bellona",
+          "karnus_bellona",
+          "kieran_lykos",
+          "octavia_lune",
+          "pax_telemanus",
+          "ragnar_volarus",
+          "romulus_raa",
+          "sefi_quiet",
+          "sevro_barca",
+          "thraxa_telemanus",
+          "victra_julii",
+          "virginia_augustus"
+        ],
+        [
+          "ajax_grimmus",
+          "anastasia_lune",
+          "calypso_barca",
+          "diana_barca",
+          "diomedes_raa",
+          "electra_barca",
+          "pax_augustus",
+          "rhonna_lykos",
+          "seraphina_raa",
+          "ulysses_barca"
+        ],
+        [
+          "lysander_lune"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/red-rising-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [
+          "lilath_faran",
+          "ephraim_horn"
+        ],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 22,
+          "from": "volsung_fa",
+          "to": "sefi_quiet",
+          "kind": "parent",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    },
+    "dark-genealogy": {
+      "ranks": [
+        [
+          "adam",
+          "albers",
+          "aleksander",
+          "alt-claudia",
+          "alt-katharina",
+          "alt-ulrich",
+          "anatol",
+          "benni",
+          "bernd",
+          "daniel",
+          "doris",
+          "egon",
+          "eva",
+          "greta",
+          "hannah-o",
+          "heinrich",
+          "hermann",
+          "hg-clockmaker",
+          "jana",
+          "katharina-o",
+          "michael",
+          "peter-o",
+          "regina-o",
+          "sebastian",
+          "sonja",
+          "torben",
+          "ulla"
+        ],
+        [
+          "alt-martha",
+          "claudia",
+          "gustav",
+          "hannah",
+          "helge",
+          "ines",
+          "katharina"
+        ],
+        [
+          "jonas",
+          "leopold",
+          "peter",
+          "regina",
+          "silja"
+        ],
+        [
+          "bartosz",
+          "hg-tannhaus",
+          "unknown"
+        ],
+        [
+          "agnes",
+          "marek",
+          "noah"
+        ],
+        [
+          "charlotte",
+          "charlotte-o",
+          "elisabeth",
+          "tronte"
+        ],
+        [
+          "franziska",
+          "mads",
+          "ulrich"
+        ],
+        [
+          "magnus",
+          "martha",
+          "mikkel"
+        ]
+      ],
+      "cycles": [
+        [
+          "charlotte",
+          "elisabeth"
+        ]
+      ],
+      "path": "data/dark-genealogy/geography.json",
+      "missing": {
+        "era": [
+          "anatol",
+          "greta",
+          "bernd",
+          "egon",
+          "doris",
+          "daniel",
+          "sebastian",
+          "albers",
+          "helge",
+          "ulla",
+          "claudia",
+          "silja",
+          "bartosz",
+          "ines",
+          "peter",
+          "regina",
+          "aleksander",
+          "noah",
+          "agnes",
+          "unknown",
+          "charlotte",
+          "elisabeth",
+          "franziska",
+          "jana",
+          "tronte",
+          "michael",
+          "hannah",
+          "mads",
+          "ulrich",
+          "katharina",
+          "jonas",
+          "magnus",
+          "martha",
+          "mikkel",
+          "adam",
+          "alt-ulrich",
+          "alt-martha",
+          "eva",
+          "alt-claudia",
+          "heinrich",
+          "gustav",
+          "leopold",
+          "hg-tannhaus",
+          "marek",
+          "sonja",
+          "charlotte-o",
+          "torben",
+          "benni",
+          "hannah-o",
+          "katharina-o",
+          "peter-o",
+          "regina-o",
+          "hermann",
+          "alt-katharina",
+          "hg-clockmaker"
+        ],
+        "house": [],
+        "status": [
+          "anatol",
+          "greta",
+          "bernd",
+          "egon",
+          "doris",
+          "daniel",
+          "sebastian",
+          "albers",
+          "helge",
+          "ulla",
+          "claudia",
+          "bartosz",
+          "ines",
+          "peter",
+          "regina",
+          "aleksander",
+          "jana",
+          "hannah",
+          "katharina",
+          "alt-claudia",
+          "heinrich",
+          "gustav",
+          "leopold",
+          "hg-tannhaus",
+          "marek",
+          "sonja",
+          "charlotte-o",
+          "torben",
+          "benni",
+          "hannah-o",
+          "katharina-o",
+          "peter-o",
+          "regina-o",
+          "hermann",
+          "alt-katharina",
+          "hg-clockmaker"
+        ]
+      },
+      "reviewEdges": [
+        {
+          "index": 7,
+          "from": "egon",
+          "to": "silja",
+          "kind": "secret-parent"
+        },
+        {
+          "index": 9,
+          "from": "tronte",
+          "to": "regina",
+          "kind": "parent",
+          "certainty": "false-belief"
+        },
+        {
+          "index": 12,
+          "from": "mikkel",
+          "to": "michael",
+          "kind": "identity"
+        },
+        {
+          "index": 13,
+          "from": "jonas",
+          "to": "adam",
+          "kind": "identity"
+        },
+        {
+          "index": 16,
+          "from": "alt-martha",
+          "to": "eva",
+          "kind": "identity"
+        }
+      ],
+      "secretOrQualifiedUnions": [
+        0,
+        4,
+        7
+      ],
+      "conditionalCyclesIncludingUnmarkedIdentity": [
+        [
+          "charlotte",
+          "elisabeth"
+        ],
+        [
+          "adam",
+          "jonas",
+          "michael",
+          "mikkel",
+          "tronte",
+          "ulrich",
+          "unknown"
+        ]
+      ]
+    },
+    "odyssey-genealogy": {
+      "ranks": [
+        [
+          "apollo",
+          "arcesius",
+          "artemis",
+          "athena",
+          "atlas",
+          "autolycus",
+          "cronus",
+          "eurylochus",
+          "eurymedon",
+          "helen",
+          "hermes",
+          "hyperion",
+          "icarius",
+          "leda",
+          "minos",
+          "oebalus",
+          "pelops",
+          "perse",
+          "phorcys",
+          "polyphemus",
+          "rhea",
+          "tyndareus",
+          "tyro"
+        ],
+        [
+          "anticlea",
+          "atreus",
+          "calypso",
+          "circe",
+          "clytemnestra",
+          "hades",
+          "helios",
+          "hera",
+          "iphthime",
+          "laertes",
+          "neleus",
+          "penelope",
+          "periboea",
+          "poseidon",
+          "thoosa",
+          "thyestes",
+          "zeus"
+        ],
+        [
+          "aegisthus",
+          "agamemnon",
+          "ctimene",
+          "menelaus",
+          "nausithous",
+          "nestor",
+          "odysseus"
+        ],
+        [
+          "alcinous",
+          "electra",
+          "hermione",
+          "iphigenia",
+          "megapenthes",
+          "orestes",
+          "pisistratus",
+          "rhexenor",
+          "telegonus",
+          "telemachus"
+        ],
+        [
+          "arete"
+        ],
+        [
+          "nausicaa"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/odyssey-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 7,
+          "from": "zeus",
+          "to": "arcesius",
+          "kind": "divine",
+          "certainty": "disputed"
+        },
+        {
+          "index": 11,
+          "from": "oebalus",
+          "to": "icarius",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 12,
+          "from": "oebalus",
+          "to": "tyndareus",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 36,
+          "from": "leda",
+          "to": "helen",
+          "kind": "parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 49,
+          "from": "circe",
+          "to": "telegonus",
+          "kind": "parent",
+          "certainty": "disputed"
+        }
+      ],
+      "secretOrQualifiedUnions": [
+        5
+      ]
+    },
+    "zafon-genealogy": {
+      "ranks": [
+        [
+          "antoni-fortuny",
+          "beatriz-aguilar",
+          "david-martin",
+          "elena-valls",
+          "isabella-gispert",
+          "mauricio-valls",
+          "miguel-ubach",
+          "ricardo-aldaya",
+          "sempere-elder",
+          "sophie-carax",
+          "susana-mataix",
+          "victor-mataix"
+        ],
+        [
+          "ariadna-mataix",
+          "daniel-sempere",
+          "jorge-aldaya",
+          "juan-sempere",
+          "julian-carax",
+          "mercedes-valls-sonia",
+          "penelope-aldaya"
+        ],
+        [
+          "david-aldaya",
+          "isabella-sempere-younger",
+          "julian-sempere"
+        ],
+        [
+          "alicia-sempere"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/zafon-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [],
+      "secretOrQualifiedUnions": [
+        1,
+        4
+      ]
+    },
+    "vineland-genealogy": {
+      "ranks": [
+        [
+          "becker-pinkerton",
+          "brock-vond",
+          "deuce-kindred",
+          "estrella-briggs",
+          "flash-fletcher",
+          "hubbell-gates",
+          "jess-traverse",
+          "mayva-dash",
+          "moody-chastain",
+          "noreen-chastain",
+          "takeshi",
+          "traverse-becker-clan",
+          "webb-traverse",
+          "weed",
+          "zoyd-wheeler"
+        ],
+        [
+          "dl-chastain",
+          "eula-becker",
+          "frank-traverse",
+          "kit-traverse",
+          "lake-traverse",
+          "reef-traverse"
+        ],
+        [
+          "jesse-traverse",
+          "sasha-gates"
+        ],
+        [
+          "frenesi-gates"
+        ],
+        [
+          "justin-fletcher",
+          "prairie-wheeler"
+        ]
+      ],
+      "cycles": [],
+      "path": "data/vineland-genealogy/geography.json",
+      "missing": {
+        "era": [],
+        "house": [],
+        "status": []
+      },
+      "reviewEdges": [
+        {
+          "index": 1,
+          "from": "brock-vond",
+          "to": "prairie-wheeler",
+          "kind": "secret-parent",
+          "certainty": "disputed"
+        },
+        {
+          "index": 4,
+          "from": "jesse-traverse",
+          "to": "jess-traverse",
+          "kind": "identity",
+          "certainty": "inferred"
+        }
+      ],
+      "secretOrQualifiedUnions": []
+    }
+  },
+  "controls": [
+    {
+      "sheet": "dark-genealogy",
+      "locator": "S1E5, Michael’s letter, and S2E6, anniversary, as indexed on michael",
+      "evidence": "inferred",
+      "sources": [
+        "https://www.netflix.com/title/80100172",
+        "data/dark-genealogy/geography.json",
+        "atlas/reader/journeys-ui.js"
+      ],
+      "rule": "Test the cycle with Mikkel and Michael as one life. Keep it conditional until identity certainty is explicit. S2E8 and S3E7 are the separate check for the Charlotte and Elisabeth loop. The Netflix episode listing is a finding aid."
+    },
+    {
+      "sheet": "asoiaf-genealogy",
+      "evidence": "disputed",
+      "locator": "A Game of Thrones, Eddard XII, confrontation with Cersei. Compare the sheet’s Robert edges and its separate Jon theories.",
+      "rule": "Keep legal acknowledgement and claimed biological descent in different layers. Switching a Jon hypothesis must never convert the Robert edges into canonical descent."
+    },
+    {
+      "sheet": "odyssey-genealogy",
+      "evidence": "primary",
+      "locator": "Odyssey VII, Butler, directions by the girl with the pitcher",
+      "sources": [
+        "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap07"
+      ],
+      "rule": "Arete is daughter of Rhexenor and marries his brother Alcinous. Do not impose a spouse-equality constraint on the two generations."
+    }
+  ]
+}

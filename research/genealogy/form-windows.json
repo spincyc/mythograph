@@ -1,0 +1,2475 @@
+{
+  "title": "Book filters for names, offices and transformations",
+  "targets": [
+    "middle-earth-genealogy",
+    "wheel-of-time-genealogy",
+    "asoiaf-genealogy",
+    "first-law-genealogy",
+    "elderlings-genealogy",
+    "malazan-genealogy",
+    "second-apocalypse-genealogy",
+    "green-bone-genealogy",
+    "little-big-genealogy",
+    "solar-cycle-genealogy",
+    "broken-earth-genealogy",
+    "dune-genealogy",
+    "hyperion-genealogy",
+    "red-rising-genealogy",
+    "dark-genealogy",
+    "odyssey-genealogy",
+    "zafon-genealogy",
+    "vineland-genealogy"
+  ],
+  "confidence": "Mixed. Exact card indices and selection labels. Proposed book associations require collation unless directly checked.",
+  "summary": "74 forms on 18 selected cards now have candidate book windows. All 558 existing forms carry context, but only 22 supply a local source override. A card locator may attest a late identity while leaving its earlier names unsupported.",
+  "semantics": "Book means a useful focus for the period or disclosure, never exclusive use, a first occurrence or a verified word search. Each index is zero-based on the named node. nodeRefs belong to the source geography, often inherited and not necessarily proof for a particular name. Treat inferred entries as paired reading assignments from locator plus baselineLocator and form.context. Do not promote automatically.",
+  "windows": [
+    {
+      "sheet": "middle-earth-genealogy",
+      "node": "aragorn",
+      "source": "data/middle-earth-genealogy/geography.json",
+      "timeline": "middle-earth-timeline",
+      "baselineLocator": "The Lord of the Rings · Appendix A, The Tale of Aragorn and Arwen and The Stewards",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Estel",
+          "kind": "alias",
+          "books": [
+            "The Return of the King"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            35
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Aragorn",
+          "kind": "name",
+          "books": [
+            "The Return of the King"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            35
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Thorongil",
+          "kind": "disguise",
+          "books": [
+            "The Return of the King"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            35
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Strider",
+          "kind": "alias",
+          "books": [
+            "The Fellowship of the Ring"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            35
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Elessar",
+          "kind": "title",
+          "books": [
+            "The Return of the King"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            35
+          ]
+        }
+      ],
+      "locator": "Appendix A I(v), youth and heirlooms, I(iv) service in Gondor. Fellowship I.10. Return VI.5.",
+      "rule": "Keep the disclosure in Appendix A separate from the earlier life of Estel."
+    },
+    {
+      "sheet": "wheel-of-time-genealogy",
+      "node": "rand",
+      "source": "data/wheel-of-time-genealogy/geography.json",
+      "timeline": "wheel-of-time-timeline",
+      "baselineLocator": "Lord of Chaos · ch. 16, The Gathering Storm · Veins of Gold and A Memory of Light · epilogue",
+      "forms": [
+        {
+          "index": 0,
+          "name": "The Dragon Reborn",
+          "kind": "incarnation",
+          "books": [
+            "The Eye of the World"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            36,
+            37,
+            38,
+            39,
+            7,
+            40
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Car'a'carn",
+          "kind": "title",
+          "books": [
+            "The Shadow Rising"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            36,
+            37,
+            38,
+            39,
+            7,
+            40
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Tomas Trakand",
+          "kind": "disguise",
+          "books": [
+            "A Crown of Swords"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            36,
+            37,
+            38,
+            39,
+            7,
+            40
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Nuli",
+          "kind": "disguise",
+          "books": [
+            "Winter's Heart"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            36,
+            37,
+            38,
+            39,
+            7,
+            40
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Rand in Moridin’s body",
+          "kind": "transformation",
+          "books": [
+            "A Memory of Light"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            36,
+            37,
+            38,
+            39,
+            7,
+            40
+          ]
+        }
+      ],
+      "locator": "Eye, opening and ending. Shadow Rising, Rhuidean and Alcair Dal. A Crown of Swords ch. 35. Winter’s Heart, palace. Memory of Light, epilogue.",
+      "rule": "The body change must not turn Moridin into a childhood alias."
+    },
+    {
+      "sheet": "asoiaf-genealogy",
+      "node": "arya",
+      "source": "data/asoiaf-genealogy/geography.json",
+      "timeline": "asoiaf-timeline",
+      "baselineLocator": "A Dance with Dragons · The blind girl and the ugly little girl",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Arry",
+          "kind": "disguise",
+          "books": [
+            "A Clash of Kings"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Weasel",
+          "kind": "disguise",
+          "books": [
+            "A Clash of Kings"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Nan",
+          "kind": "disguise",
+          "books": [
+            "A Clash of Kings"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Salty",
+          "kind": "disguise",
+          "books": [
+            "A Feast for Crows"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Cat of the Canals",
+          "kind": "disguise",
+          "books": [
+            "A Feast for Crows"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Blind Beth",
+          "kind": "disguise",
+          "books": [
+            "A Dance with Dragons"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        },
+        {
+          "index": 6,
+          "name": "The ugly little girl",
+          "kind": "disguise",
+          "books": [
+            "A Dance with Dragons"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            38,
+            39
+          ]
+        }
+      ],
+      "locator": "Clash, road north and Harrenhal. Feast, Arya I and Cat of the Canals. Dance, The Blind Girl and The Ugly Little Girl.",
+      "rule": "Weasel is borrowed. Keep a link to the child distinct from house affiliation."
+    },
+    {
+      "sheet": "first-law-genealogy",
+      "node": "glokta",
+      "source": "data/first-law-genealogy/geography.json",
+      "timeline": "first-law-timeline",
+      "baselineLocator": "The Wisdom of Crowds · The architect of the Great Change",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Inquisitor Glokta",
+          "kind": "title",
+          "books": [
+            "The Blade Itself"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            20,
+            15,
+            21
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Arch Lector Glokta",
+          "kind": "title",
+          "books": [
+            "A Little Hatred"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            20,
+            15,
+            21
+          ]
+        },
+        {
+          "index": 2,
+          "name": "The Weaver",
+          "kind": "alias",
+          "books": [
+            "The Wisdom of Crowds"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            20,
+            15,
+            21
+          ]
+        }
+      ],
+      "locator": "Blade, opening investigation. A Little Hatred, Savine’s household. Wisdom, disclosure to Savine.",
+      "rule": "Separate the office, hidden agency and other people acting for the Weaver."
+    },
+    {
+      "sheet": "elderlings-genealogy",
+      "node": "fitz",
+      "source": "data/elderlings-genealogy/geography.json",
+      "timeline": "elderlings-timeline",
+      "baselineLocator": "Fool’s Quest · recognition in Buckkeep’s Great Hall",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Keppet",
+          "kind": "name",
+          "books": [
+            "Assassin's Apprentice"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Fitz",
+          "kind": "name",
+          "books": [
+            "Assassin's Apprentice"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Newboy",
+          "kind": "alias",
+          "books": [
+            "Assassin's Apprentice"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Tom Badgerlock",
+          "kind": "alias",
+          "books": [
+            "Fool's Errand"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Lord Feldspar",
+          "kind": "disguise",
+          "books": [
+            "Fool's Quest"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 5,
+          "name": "Prince FitzChivalry",
+          "kind": "title",
+          "books": [
+            "Fool's Quest"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        },
+        {
+          "index": 6,
+          "name": "Wolf of the West",
+          "kind": "transformation",
+          "books": [
+            "Assassin's Fate"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            17,
+            8,
+            18,
+            19,
+            59,
+            4
+          ]
+        }
+      ],
+      "locator": "Apprentice, arrival and Buckkeep Town. Fool’s Errand, service with Lord Golden. Fool’s Quest, Winterfest and recognition. Assassin’s Fate, stone wolf.",
+      "rule": "The childhood name is a period cue. Verify the location of the recalled word separately. The composite must remain plural."
+    },
+    {
+      "sheet": "malazan-genealogy",
+      "node": "dancer",
+      "source": "data/malazan-genealogy/geography.json",
+      "timeline": "malazan-timeline",
+      "baselineLocator": "Deadhouse Gates · chapters 4–5, Apsalar’s memories",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Dorin Rav",
+          "kind": "name",
+          "books": [
+            "Dancer's Lament"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            60,
+            64,
+            65,
+            66,
+            63
+          ],
+          "checkedAt": "https://reactormag.com/excerpts-malazan-ian-cameron-esslemont-dancers-lament-chapter-1/"
+        },
+        {
+          "index": 1,
+          "name": "Dancer",
+          "kind": "alias",
+          "books": [
+            "Deadhouse Landing"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            60,
+            64,
+            65,
+            66,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Cotillion",
+          "kind": "transformation",
+          "books": [
+            "Deadhouse Gates"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            60,
+            64,
+            65,
+            66,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "name": "The Rope",
+          "kind": "title",
+          "books": [
+            "Gardens of the Moon"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            60,
+            64,
+            65,
+            66,
+            63
+          ]
+        }
+      ],
+      "locator": "Dancer’s Lament ch. 1, Trunk Road. Deadhouse Landing, partnership. Deadhouse Gates chs. 4–5. Gardens ch. 1.",
+      "rule": "The title and ascended name can overlap. Possession of Sorry grants no route equality."
+    },
+    {
+      "sheet": "second-apocalypse-genealogy",
+      "node": "kellhus",
+      "source": "data/second-apocalypse-genealogy/geography.json",
+      "timeline": "second-apocalypse-timeline",
+      "baselineLocator": "The Thousandfold Thought · Shimeh and the coronation",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Prince of Nothing",
+          "kind": "title",
+          "books": [
+            "The Darkness That Comes Before"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            15,
+            11,
+            16,
+            9
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Warrior-Prophet",
+          "kind": "title",
+          "books": [
+            "The Warrior-Prophet"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            15,
+            11,
+            16,
+            9
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Holy Aspect-Emperor",
+          "kind": "title",
+          "books": [
+            "The Thousandfold Thought"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            15,
+            11,
+            16,
+            9
+          ]
+        }
+      ],
+      "locator": "Darkness, Holy War. Warrior-Prophet, Circumfixion. Thousandfold Thought, Shimeh.",
+      "rule": "Show the title as an office or acclamation. A title alone does not establish divinity."
+    },
+    {
+      "sheet": "green-bone-genealogy",
+      "node": "kaul-wen",
+      "source": "data/green-bone-genealogy/geography.json",
+      "timeline": "green-bone-timeline",
+      "baselineLocator": "Jade Legacy · Replacing her brother",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Maik Wenruxian",
+          "kind": "name",
+          "books": [
+            "Jade City"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            7,
+            13,
+            18
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Kaul Maik Wenruxian",
+          "kind": "name",
+          "books": [
+            "Jade War"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            7,
+            13,
+            18
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Pillarman",
+          "kind": "title",
+          "books": [
+            "Jade Legacy"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            7,
+            13,
+            18
+          ]
+        }
+      ],
+      "locator": "Jade City, Maik siblings. Jade War, family roster. Jade Legacy, succession to Tar.",
+      "rule": "Preserve the birth family alongside the marriage and office."
+    },
+    {
+      "sheet": "little-big-genealogy",
+      "node": "daily-alice",
+      "source": "data/little-big-genealogy/geography.json",
+      "timeline": "little-big-timeline",
+      "baselineLocator": "Book One · A City Mouse and Book Six · The departure",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Alice Dale Drinkwater",
+          "kind": "name",
+          "books": [
+            "Book One: Edgewood"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            6,
+            9,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Daily Alice",
+          "kind": "alias",
+          "books": [
+            "Book One: Edgewood"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            6,
+            9,
+            7
+          ],
+          "checkedAt": "https://littlebig25.com/LB25bk1ch1.pdf#page=11"
+        },
+        {
+          "index": 2,
+          "name": "Spirit of the new realm",
+          "kind": "transformation",
+          "books": [
+            "Book Six: The Fairies' Parliament"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            6,
+            9,
+            7
+          ]
+        }
+      ],
+      "locator": "Edgewood I.1, introduction to Smoky. Fairies’ Parliament, departure.",
+      "rule": "The familiar name is active at the meeting. Mark the final role as interpretation."
+    },
+    {
+      "sheet": "solar-cycle-genealogy",
+      "node": "severian",
+      "source": "data/solar-cycle-genealogy/geography.json",
+      "timeline": "solar-cycle-timeline",
+      "baselineLocator": "New Sun · Thrax and the succession, then Urth · the return from Yesod",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Lictor of Thrax",
+          "kind": "title",
+          "books": [
+            "The Sword of the Lictor"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Autarch",
+          "kind": "title",
+          "books": [
+            "The Citadel of the Autarch"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "index": 2,
+          "name": "The Conciliator",
+          "kind": "title",
+          "books": [
+            "The Urth of the New Sun"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "index": 3,
+          "name": "The New Sun",
+          "kind": "title",
+          "books": [
+            "The Urth of the New Sun"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Apu-Punchau",
+          "kind": "incarnation",
+          "books": [
+            "The Urth of the New Sun"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            9,
+            11,
+            13,
+            14
+          ]
+        }
+      ],
+      "locator": "Sword, Thrax. Citadel, succession. Urth, return from Yesod, flood and village.",
+      "rule": "Point to narration in Urth even when the story ruler jumps to antiquity."
+    },
+    {
+      "sheet": "broken-earth-genealogy",
+      "node": "essun",
+      "source": "data/broken-earth-genealogy/geography.json",
+      "timeline": "broken-earth-timeline",
+      "baselineLocator": "The Stone Sky · the coda",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Damaya",
+          "kind": "name",
+          "books": [
+            "The Fifth Season"
+          ],
+          "evidence": "secondary",
+          "nodeRefs": [
+            1,
+            3,
+            6,
+            14
+          ],
+          "checkedAt": "https://openlibrary.org/books/OL25941433M/The_Fifth_Season"
+        },
+        {
+          "index": 1,
+          "name": "Syenite",
+          "kind": "name",
+          "books": [
+            "The Fifth Season"
+          ],
+          "evidence": "secondary",
+          "nodeRefs": [
+            1,
+            3,
+            6,
+            14
+          ],
+          "checkedAt": "https://openlibrary.org/books/OL25941433M/The_Fifth_Season"
+        },
+        {
+          "index": 2,
+          "name": "Essun",
+          "kind": "name",
+          "books": [
+            "The Fifth Season"
+          ],
+          "evidence": "secondary",
+          "nodeRefs": [
+            1,
+            3,
+            6,
+            14
+          ],
+          "checkedAt": "https://openlibrary.org/books/OL25941433M/The_Fifth_Season"
+        },
+        {
+          "index": 3,
+          "name": "Stone eater",
+          "kind": "transformation",
+          "books": [
+            "The Stone Sky"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            1,
+            3,
+            6,
+            14
+          ]
+        }
+      ],
+      "locator": "Fifth Season chs. 2, 4 and 1 respectively. Stone Sky, coda.",
+      "rule": "The names are in life sequence. Preserve all three first-volume entry points."
+    },
+    {
+      "sheet": "dune-genealogy",
+      "node": "paul_atreides",
+      "source": "data/dune-genealogy/geography.json",
+      "timeline": "dune-timeline",
+      "baselineLocator": "Children of Dune · the desert encounter with Leto",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Usul",
+          "kind": "name",
+          "books": [
+            "Dune"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Muad'Dib",
+          "kind": "name",
+          "books": [
+            "Dune"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Kwisatz Haderach",
+          "kind": "title",
+          "books": [
+            "Dune"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "index": 3,
+          "name": "The Preacher",
+          "kind": "identity",
+          "books": [
+            "Children of Dune"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "locator": "Dune II, naming by Stilgar and choice of mouse name. III, water of life. Children, desert meeting.",
+      "rule": "Private and public names coexist. The Preacher is disclosed later."
+    },
+    {
+      "sheet": "hyperion-genealogy",
+      "node": "lenar_hoyt",
+      "source": "data/hyperion-genealogy/geography.json",
+      "timeline": "hyperion-timeline",
+      "baselineLocator": "Hyperion · The Priest’s Tale",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Lenar Hoyt",
+          "kind": "name",
+          "books": [
+            "Hyperion"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Pope Julius VI",
+          "kind": "title",
+          "books": [
+            "Endymion"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Pope Julius XIV",
+          "kind": "title",
+          "books": [
+            "Endymion"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Pope Urban XVI",
+          "kind": "title",
+          "books": [
+            "The Rise of Endymion"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "locator": "Priest’s Tale. Endymion, papal background and reign. Rise, successive pontificates.",
+      "rule": "Index the remembered earlier Julius separately from the serving pontiff. Verify numerals before allowing a regnal search."
+    },
+    {
+      "sheet": "red-rising-genealogy",
+      "node": "darrow",
+      "source": "data/red-rising-genealogy/geography.json",
+      "timeline": "red-rising-timeline",
+      "baselineLocator": "Red Rising · chs. 9–14, Morning Star · Phobos and Iron Gold · the prison on Earth",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Helldiver",
+          "kind": "title",
+          "books": [
+            "Red Rising"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            11,
+            12,
+            13,
+            4,
+            14,
+            15
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Darrow au Andromedus",
+          "kind": "transformation",
+          "books": [
+            "Red Rising"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            11,
+            12,
+            13,
+            4,
+            14,
+            15
+          ]
+        },
+        {
+          "index": 2,
+          "name": "The Reaper",
+          "kind": "alias",
+          "books": [
+            "Red Rising"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            11,
+            12,
+            13,
+            4,
+            14,
+            15
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Artullius au Vinda",
+          "kind": "disguise",
+          "books": [
+            "Iron Gold"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            11,
+            12,
+            13,
+            4,
+            14,
+            15
+          ]
+        },
+        {
+          "index": 4,
+          "name": "ArchImperator",
+          "kind": "title",
+          "books": [
+            "Iron Gold"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            11,
+            12,
+            13,
+            4,
+            14,
+            15
+          ]
+        }
+      ],
+      "locator": "Red Rising, mine, carving and Institute. Iron Gold, prison visit and Republic command.",
+      "rule": "The prison cover does not replace the command title."
+    },
+    {
+      "sheet": "dark-genealogy",
+      "node": "michael",
+      "source": "data/dark-genealogy/geography.json",
+      "timeline": "dark-timeline",
+      "baselineLocator": "S1E5 and S2E6 · letter and anniversary",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Mikkel Nielsen",
+          "kind": "name",
+          "books": [
+            "Season 1 (Nov 2019 · 1986 · 1953)"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            5,
+            9,
+            12
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Michael Kahnwald",
+          "kind": "name",
+          "books": [
+            "Season 1 (Nov 2019 · 1986 · 1953)"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            5,
+            9,
+            12
+          ]
+        }
+      ],
+      "locator": "S1E1 disappearance, S1E5 letter. Revisit in S2E6.",
+      "rule": "Do not hide the child when highlighting the adult in a different year."
+    },
+    {
+      "sheet": "odyssey-genealogy",
+      "node": "odysseus",
+      "source": "data/odyssey-genealogy/geography.json",
+      "timeline": "odyssey-timeline",
+      "baselineLocator": "Odyssey IV, IX, XIII–XIV, XVI, XIX and XXIV",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Nobody",
+          "kind": "alias",
+          "books": [
+            "The Great Wanderings & Apologoi (Books V–XII)"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            7
+          ],
+          "checkedAt": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap09"
+        },
+        {
+          "index": 1,
+          "name": "Beggar of Ithaca",
+          "kind": "disguise",
+          "books": [
+            "The Return & Ithaca (Books XIII–XXIV)"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            10,
+            33
+          ],
+          "checkedAt": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap13"
+        },
+        {
+          "index": 2,
+          "name": "Cretan wanderer",
+          "kind": "disguise",
+          "books": [
+            "The Return & Ithaca (Books XIII–XXIV)"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            40
+          ],
+          "checkedAt": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap14"
+        },
+        {
+          "index": 3,
+          "name": "Aethon",
+          "kind": "alias",
+          "books": [
+            "The Return & Ithaca (Books XIII–XXIV)"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            29
+          ],
+          "checkedAt": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19"
+        },
+        {
+          "index": 4,
+          "name": "Eperitus",
+          "kind": "alias",
+          "books": [
+            "The Return & Ithaca (Books XIII–XXIV)"
+          ],
+          "evidence": "primary",
+          "nodeRefs": [
+            14
+          ],
+          "checkedAt": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap24"
+        }
+      ],
+      "locator": "IX, XIII, XIV, XIX, XXIV. See odyssey-appearances.",
+      "rule": "Preserve the three different fictive families."
+    },
+    {
+      "sheet": "zafon-genealogy",
+      "node": "julian-carax",
+      "source": "data/zafon-genealogy/geography.json",
+      "timeline": "zafon-timeline",
+      "baselineLocator": "Shadow · Nuria’s account and the final book",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Laín Coubert",
+          "kind": "alias",
+          "books": [
+            "The Shadow of the Wind"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            8
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Boris Laurent",
+          "kind": "alias",
+          "books": [
+            "The Shadow of the Wind"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            21
+          ]
+        }
+      ],
+      "locator": "Shadow, the stranger and the later book in Nuria’s aftermath.",
+      "rule": "Keep a borrowed character name separate from the name on a publication."
+    },
+    {
+      "sheet": "vineland-genealogy",
+      "node": "dl-chastain",
+      "source": "data/vineland-genealogy/geography.json",
+      "timeline": "vineland-timeline",
+      "baselineLocator": "Vineland · Chapters 7–9 · The wedding and the Tokyo mission",
+      "forms": [
+        {
+          "index": 0,
+          "name": "Darryl Louise Chastain",
+          "kind": "name",
+          "books": [
+            "Vineland"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            18,
+            22,
+            20
+          ]
+        },
+        {
+          "index": 1,
+          "name": "DL",
+          "kind": "alias",
+          "books": [
+            "Vineland"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            18,
+            22,
+            20
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Disguised as Frenesi",
+          "kind": "disguise",
+          "books": [
+            "Vineland"
+          ],
+          "evidence": "inferred",
+          "nodeRefs": [
+            18,
+            22,
+            20
+          ]
+        }
+      ],
+      "locator": "Chs. 7–9, Wayvone wedding and Tokyo.",
+      "rule": "Disguised as Frenesi indexes the person wearing the disguise."
+    }
+  ],
+  "inventory": [
+    {
+      "sheet": "middle-earth-genealogy",
+      "count": 56,
+      "inheritedByNode": {
+        "feanor": [
+          0,
+          1,
+          2
+        ],
+        "finrod": [
+          0,
+          1
+        ],
+        "galadriel": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "celeborn": [
+          0
+        ],
+        "thingol": [
+          0,
+          1,
+          2
+        ],
+        "luthien": [
+          0,
+          1
+        ],
+        "beren": [
+          0,
+          1
+        ],
+        "elwing": [
+          0
+        ],
+        "turin": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "nienor": [
+          0,
+          1
+        ],
+        "arwen": [
+          0
+        ],
+        "elros": [
+          0
+        ],
+        "aragorn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bilbo": [
+          0
+        ],
+        "frodo": [
+          0,
+          1
+        ],
+        "merry": [
+          0,
+          1
+        ],
+        "pippin": [
+          0,
+          1,
+          2
+        ],
+        "samwise": [
+          0,
+          1
+        ],
+        "thorin": [
+          0,
+          1
+        ],
+        "dain": [
+          0,
+          1
+        ],
+        "gimli": [
+          0,
+          1
+        ],
+        "faramir": [
+          0,
+          1
+        ],
+        "eomer": [
+          0,
+          1
+        ],
+        "eowyn": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "wheel-of-time-genealogy",
+      "count": 55,
+      "inheritedByNode": {
+        "lews-therin": [
+          0,
+          1
+        ],
+        "ilyena": [
+          0,
+          1
+        ],
+        "moridin": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "tigraine": [
+          0,
+          1
+        ],
+        "luc": [
+          0
+        ],
+        "morgase": [
+          0,
+          1
+        ],
+        "moiraine": [
+          0,
+          1
+        ],
+        "thom": [
+          0,
+          1
+        ],
+        "slayer": [
+          0,
+          1
+        ],
+        "rand": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "galad": [
+          0,
+          1
+        ],
+        "elayne": [
+          0,
+          1,
+          2
+        ],
+        "egwene": [
+          0,
+          1,
+          2
+        ],
+        "aviendha": [
+          0,
+          1
+        ],
+        "lan": [
+          0,
+          1,
+          2
+        ],
+        "nynaeve": [
+          0,
+          1
+        ],
+        "perrin": [
+          0,
+          1
+        ],
+        "faile": [
+          0,
+          1,
+          2
+        ],
+        "mat": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "tuon": [
+          0,
+          1,
+          2
+        ],
+        "min": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "sheet": "asoiaf-genealogy",
+      "count": 37,
+      "inheritedByNode": {
+        "daemon-i": [
+          0,
+          1
+        ],
+        "daemon-ii": [
+          0,
+          1
+        ],
+        "bloodraven": [
+          0,
+          1,
+          2
+        ],
+        "aemon": [
+          0,
+          1
+        ],
+        "egg": [
+          0,
+          1
+        ],
+        "rhaegar": [
+          0
+        ],
+        "daenerys": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "young-griff": [
+          0,
+          1
+        ],
+        "lyanna": [
+          0
+        ],
+        "catelyn": [
+          0,
+          1,
+          2
+        ],
+        "sansa": [
+          0
+        ],
+        "arya": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jaime": [
+          0,
+          1
+        ],
+        "cersei": [
+          0
+        ],
+        "tyrion": [
+          0,
+          1
+        ],
+        "gendry": [
+          0
+        ]
+      }
+    },
+    {
+      "sheet": "first-law-genealogy",
+      "count": 35,
+      "inheritedByNode": {
+        "kanedias": [
+          0
+        ],
+        "tolomei": [
+          0
+        ],
+        "jezal": [
+          0,
+          1
+        ],
+        "terez": [
+          0,
+          1
+        ],
+        "ardee": [
+          0,
+          1
+        ],
+        "glokta": [
+          0,
+          1,
+          2
+        ],
+        "scale": [
+          0,
+          1
+        ],
+        "calder": [
+          0,
+          1
+        ],
+        "monza": [
+          0,
+          1
+        ],
+        "orso-luthar": [
+          0,
+          1
+        ],
+        "savine": [
+          0,
+          1,
+          2
+        ],
+        "leo": [
+          0,
+          1,
+          2
+        ],
+        "rikke": [
+          0,
+          1,
+          2
+        ],
+        "stour": [
+          0,
+          1
+        ],
+        "bayaz": [
+          0,
+          1,
+          2
+        ],
+        "logen": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "elderlings-genealogy",
+      "count": 45,
+      "inheritedByNode": {
+        "chade": [
+          0,
+          1
+        ],
+        "chivalry": [
+          0
+        ],
+        "verity": [
+          0,
+          1,
+          2
+        ],
+        "regal": [
+          0
+        ],
+        "fitz": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "molly": [
+          0,
+          1,
+          2
+        ],
+        "fool": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "nighteyes": [
+          0,
+          1
+        ],
+        "dutiful": [
+          0
+        ],
+        "elliania": [
+          0
+        ],
+        "nettle": [
+          0
+        ],
+        "bee": [
+          0
+        ],
+        "lant": [
+          0,
+          1
+        ],
+        "shun": [
+          0
+        ],
+        "malta": [
+          0,
+          1
+        ],
+        "reyn": [
+          0
+        ],
+        "selden": [
+          0
+        ],
+        "kennit": [
+          0,
+          1
+        ],
+        "vivacia": [
+          0,
+          1
+        ],
+        "paragon": [
+          0
+        ],
+        "thymara": [
+          0
+        ],
+        "kettle": [
+          0
+        ],
+        "sintara": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "sheet": "malazan-genealogy",
+      "count": 57,
+      "inheritedByNode": {
+        "mother-dark": [
+          0,
+          1
+        ],
+        "draconus": [
+          0,
+          1
+        ],
+        "krul": [
+          0,
+          1
+        ],
+        "vatha-urusander": [
+          0,
+          1
+        ],
+        "envy": [
+          0,
+          1
+        ],
+        "spite": [
+          0,
+          1
+        ],
+        "anomander-rake": [
+          0,
+          1,
+          2
+        ],
+        "andarist": [
+          0,
+          1
+        ],
+        "sandalath-drukorlat": [
+          0,
+          1
+        ],
+        "ganoes-paran": [
+          0,
+          1
+        ],
+        "tavore-paran": [
+          0,
+          1
+        ],
+        "felisin-paran": [
+          0,
+          1
+        ],
+        "felisin-younger": [
+          0,
+          1,
+          2
+        ],
+        "nightchill": [
+          0,
+          1
+        ],
+        "silverfox": [
+          0,
+          1
+        ],
+        "karsa-orlong": [
+          0,
+          1,
+          2
+        ],
+        "kellanved": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "dancer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "apsalar": [
+          0,
+          1
+        ],
+        "trull-sengar": [
+          0,
+          1
+        ],
+        "rhulad-sengar": [
+          0,
+          1
+        ],
+        "tehol-beddict": [
+          0,
+          1
+        ],
+        "brys-beddict": [
+          0,
+          1
+        ],
+        "mael": [
+          0,
+          1
+        ],
+        "laseen": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "second-apocalypse-genealogy",
+      "count": 19,
+      "inheritedByNode": {
+        "seswatha": [
+          0,
+          1
+        ],
+        "moenghus-elder": [
+          0,
+          1
+        ],
+        "kellhus": [
+          0,
+          1,
+          2
+        ],
+        "maithanet": [
+          0
+        ],
+        "koringhus": [
+          0
+        ],
+        "esmenet": [
+          0
+        ],
+        "achamian": [
+          0
+        ],
+        "cnaiur": [
+          0,
+          1
+        ],
+        "moenghus-younger": [
+          0,
+          1
+        ],
+        "ikurei-conphas": [
+          0,
+          1
+        ],
+        "shauriatas": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "green-bone-genealogy",
+      "count": 17,
+      "inheritedByNode": {
+        "kaul-hilo": [
+          0,
+          1
+        ],
+        "kaul-wen": [
+          0,
+          1,
+          2
+        ],
+        "maik-kehn": [
+          0,
+          1
+        ],
+        "maik-tar": [
+          0,
+          1
+        ],
+        "kaul-shae": [
+          0
+        ],
+        "woon-papen": [
+          0,
+          1,
+          2
+        ],
+        "kaul-niko": [
+          0
+        ],
+        "ayt-ato": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "sheet": "little-big-genealogy",
+      "count": 10,
+      "inheritedByNode": {
+        "august-drinkwater": [
+          0
+        ],
+        "nora-cloud": [
+          0
+        ],
+        "doc-drinkwater": [
+          0
+        ],
+        "ariel-hawksquill": [
+          0
+        ],
+        "daily-alice": [
+          0,
+          1,
+          2
+        ],
+        "smoky": [
+          0
+        ],
+        "auberon-ii": [
+          0
+        ],
+        "sylvie": [
+          0
+        ]
+      }
+    },
+    {
+      "sheet": "solar-cycle-genealogy",
+      "count": 26,
+      "inheritedByNode": {
+        "old_boatman": [
+          0
+        ],
+        "ymar": [
+          0
+        ],
+        "old_autarch": [
+          0
+        ],
+        "severian_apu_punchau": [
+          0
+        ],
+        "severian": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "severian_flood": [
+          0
+        ],
+        "valeria": [
+          0
+        ],
+        "typhon": [
+          0
+        ],
+        "pas": [
+          0
+        ],
+        "scylla": [
+          0,
+          1
+        ],
+        "patera_silk": [
+          0,
+          1
+        ],
+        "maytera_marble": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "silkhorn": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "sheet": "broken-earth-genealogy",
+      "count": 24,
+      "inheritedByNode": {
+        "damaya": [
+          0,
+          1
+        ],
+        "syenite": [
+          0,
+          1
+        ],
+        "essun": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "alabaster": [
+          0,
+          1
+        ],
+        "houwha": [
+          0,
+          1
+        ],
+        "hoa": [
+          0,
+          1
+        ],
+        "remwha": [
+          0,
+          1
+        ],
+        "steel": [
+          0,
+          1
+        ],
+        "gaewha": [
+          0,
+          1
+        ],
+        "antimony": [
+          0,
+          1
+        ],
+        "tonkee": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "dune-genealogy",
+      "count": 40,
+      "inheritedByNode": {
+        "glossu_rabban": [
+          0,
+          1
+        ],
+        "feyd_rautha": [
+          0
+        ],
+        "lady_jessica": [
+          0,
+          1
+        ],
+        "paul_atreides": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "alia_atreides": [
+          0,
+          1,
+          2
+        ],
+        "princess_irulan": [
+          0,
+          1
+        ],
+        "dalak_kenola": [
+          0,
+          1
+        ],
+        "faradn_corrino": [
+          0
+        ],
+        "margot_fenring": [
+          0
+        ],
+        "feyd_daughter": [
+          0
+        ],
+        "liet_kynes": [
+          0,
+          1
+        ],
+        "chani": [
+          0
+        ],
+        "leto_ii": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "duncan_hayt": [
+          0,
+          1
+        ],
+        "duncan_gammu": [
+          0
+        ],
+        "hwi_noree": [
+          0,
+          1
+        ],
+        "miles_teg": [
+          0,
+          1
+        ],
+        "miles_teg_ghola": [
+          0
+        ],
+        "darwi_odrade": [
+          0,
+          1
+        ],
+        "sheeana": [
+          0
+        ],
+        "murbella": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "sheet": "hyperion-genealogy",
+      "count": 22,
+      "inheritedByNode": {
+        "rachel_merlin": [
+          0,
+          1,
+          2
+        ],
+        "rachel_weintraub": [
+          0,
+          1,
+          2
+        ],
+        "johnny_cybrid": [
+          0,
+          1
+        ],
+        "joseph_severn": [
+          0
+        ],
+        "aenea": [
+          0,
+          1
+        ],
+        "the_consul": [
+          0
+        ],
+        "paul_dure": [
+          0,
+          1
+        ],
+        "lenar_hoyt": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pope_julius_xiv": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "sheet": "red-rising-genealogy",
+      "count": 51,
+      "inheritedByNode": {
+        "kieran_lykos": [
+          0
+        ],
+        "darrow": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "eo": [
+          0,
+          1
+        ],
+        "virginia_augustus": [
+          0,
+          1
+        ],
+        "adrius_augustus": [
+          0,
+          1,
+          2
+        ],
+        "lilath_faran": [
+          0,
+          1,
+          2
+        ],
+        "fitchner_barca": [
+          0,
+          1,
+          2
+        ],
+        "sevro_barca": [
+          0,
+          1
+        ],
+        "victra_julii": [
+          0,
+          1
+        ],
+        "diana_barca": [
+          0,
+          1
+        ],
+        "cassius_bellona": [
+          0,
+          1,
+          2
+        ],
+        "lorn_arcos": [
+          0,
+          1
+        ],
+        "lysander_lune": [
+          0,
+          1,
+          2
+        ],
+        "romulus_raa": [
+          0,
+          1
+        ],
+        "dido_raa": [
+          0,
+          1
+        ],
+        "atlas_raa": [
+          0,
+          1,
+          2
+        ],
+        "magnus_grimmus": [
+          0
+        ],
+        "atalantia_grimmus": [
+          0
+        ],
+        "volsung_fa": [
+          0,
+          1
+        ],
+        "ragnar_volarus": [
+          0,
+          1
+        ],
+        "sefi_quiet": [
+          0,
+          1,
+          2
+        ],
+        "volga_fjorgan": [
+          0
+        ],
+        "ephraim_horn": [
+          0
+        ]
+      }
+    },
+    {
+      "sheet": "dark-genealogy",
+      "count": 22,
+      "inheritedByNode": {
+        "claudia": [
+          0
+        ],
+        "aleksander": [
+          0,
+          1,
+          2
+        ],
+        "noah": [
+          0,
+          1,
+          2
+        ],
+        "michael": [
+          0,
+          1
+        ],
+        "hannah": [
+          0,
+          1,
+          2
+        ],
+        "katharina": [
+          0,
+          1
+        ],
+        "jonas": [
+          0,
+          1,
+          2
+        ],
+        "mikkel": [
+          0
+        ],
+        "adam": [
+          0,
+          1
+        ],
+        "alt-martha": [
+          0
+        ],
+        "eva": [
+          0
+        ]
+      }
+    },
+    {
+      "sheet": "odyssey-genealogy",
+      "count": 15,
+      "inheritedByNode": {}
+    },
+    {
+      "sheet": "zafon-genealogy",
+      "count": 11,
+      "inheritedByNode": {
+        "juan-sempere": [
+          0
+        ],
+        "ariadna-mataix": [
+          0
+        ],
+        "mercedes-valls-sonia": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "sheet": "vineland-genealogy",
+      "count": 16,
+      "inheritedByNode": {
+        "webb-traverse": [
+          0
+        ],
+        "mayva-dash": [
+          0,
+          1
+        ],
+        "reef-traverse": [
+          0
+        ],
+        "estrella-briggs": [
+          0
+        ],
+        "frank-traverse": [
+          0,
+          1
+        ],
+        "lake-traverse": [
+          0
+        ],
+        "eula-becker": [
+          0,
+          1
+        ],
+        "sasha-gates": [
+          0,
+          1
+        ],
+        "dl-chastain": [
+          0,
+          1,
+          2
+        ],
+        "weed": [
+          0
+        ]
+      }
+    }
+  ]
+}

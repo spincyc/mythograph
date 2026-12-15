@@ -101,6 +101,122 @@
       ],
       "confidence": "High for reported values, conditional for projections and predictions",
       "summary": "Blindsight gives independent one-way and feedback estimates. Hyperion gives a planned career cost, a ship’s remaining journey and a child’s decreasing age. The same time readout would answer a different question in each scene."
+    },
+    {
+      "path": "research/genealogy/ranks.json",
+      "brief": "research/genealogy/ranks.md",
+      "track": "genealogy",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Generation rulers for eighteen pedigrees",
+      "targets": [
+        "middle-earth-genealogy",
+        "wheel-of-time-genealogy",
+        "asoiaf-genealogy",
+        "first-law-genealogy",
+        "elderlings-genealogy",
+        "malazan-genealogy",
+        "second-apocalypse-genealogy",
+        "green-bone-genealogy",
+        "little-big-genealogy",
+        "solar-cycle-genealogy",
+        "broken-earth-genealogy",
+        "dune-genealogy",
+        "hyperion-genealogy",
+        "red-rising-genealogy",
+        "dark-genealogy",
+        "odyssey-genealogy",
+        "zafon-genealogy",
+        "vineland-genealogy"
+      ],
+      "confidence": "High for field presence and layout constraints. Ranks are derived viewing aids.",
+      "summary": "Every one of 708 cards has a computed row. 72 omit era, including all 55 Dark cards with dates. Three omit house. Preserve explanations for those gaps and expose cycles before drawing descent."
+    },
+    {
+      "path": "research/genealogy/form-windows.json",
+      "brief": "research/genealogy/form-windows.md",
+      "track": "genealogy",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Book filters for names, offices and transformations",
+      "targets": [
+        "middle-earth-genealogy",
+        "wheel-of-time-genealogy",
+        "asoiaf-genealogy",
+        "first-law-genealogy",
+        "elderlings-genealogy",
+        "malazan-genealogy",
+        "second-apocalypse-genealogy",
+        "green-bone-genealogy",
+        "little-big-genealogy",
+        "solar-cycle-genealogy",
+        "broken-earth-genealogy",
+        "dune-genealogy",
+        "hyperion-genealogy",
+        "red-rising-genealogy",
+        "dark-genealogy",
+        "odyssey-genealogy",
+        "zafon-genealogy",
+        "vineland-genealogy"
+      ],
+      "confidence": "Mixed. Exact card indices and selection labels. Proposed book associations require collation unless directly checked.",
+      "summary": "74 forms on 18 selected cards now have candidate book windows. All 558 existing forms carry context, but only 22 supply a local source override. A card locator may attest a late identity while leaving its earlier names unsupported."
+    },
+    {
+      "path": "research/chronology/order-odyssey.json",
+      "brief": "research/chronology/order-odyssey.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "The Odyssey’s many tellings of one homecoming",
+      "targets": [
+        "odyssey-timeline"
+      ],
+      "confidence": "High for selected book-level occurrences in Butler. Local ordering is ordinal and the day reconstruction remains independent.",
+      "summary": "Book VII reaches Ogygia before XII. The voyage told to Penelope in XXIII crosses the same ground again. A reading projection needs a passage index alongside the existing event index."
+    },
+    {
+      "path": "research/chronology/order-annalists.json",
+      "brief": "research/chronology/order-annalists.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Whose past can an annalist recover?",
+      "targets": [
+        "malazan-timeline",
+        "black-company-timeline",
+        "malazan-genealogy"
+      ],
+      "confidence": "High for the four Tor excerpts. Conditional for the cross-volume order, elapsed time and events verified through guides.",
+      "summary": "A printed year conflicts with a reconstructed order in Malazan. At Dejagore a declared death belongs to the writer’s knowledge. Both problems can be represented without changing event identity."
+    },
+    {
+      "path": "research/chronology/order-parallel-books.json",
+      "brief": "research/chronology/order-parallel-books.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "When parallel chapters share a day or a scene",
+      "targets": [
+        "middle-earth-timeline",
+        "asoiaf-timeline"
+      ],
+      "confidence": "High for indexed order and Martin’s publishing rationale. Verify scene boundaries and edition-specific dates against the printed volumes before replacing evidence.",
+      "summary": "Separate calendar agreement from shared action. Two Tolkien episodes can share a date while the Castle Black conversation has one action and two focalizers."
+    },
+    {
+      "path": "research/chronology/clock-piranesi.json",
+      "brief": "research/chronology/clock-piranesi.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Piranesi | Date the journal before dating the House",
+      "targets": [
+        "piranesi-timeline",
+        "piranesi"
+      ],
+      "confidence": "high for notebook labels, conditional for civil equivalences",
+      "summary": "Notebook 3 preserves a cancelled month and a replacement date. The first printed entry belongs within notebook 9’s range. The inventory that explains the system already belongs to notebook 10."
     }
   ],
   "batches": [
@@ -123,6 +239,19 @@
         "research/chronology/clock-dante.json",
         "research/chronology/dual-hadrian.json",
         "research/chronology/dual-delay.json"
+      ]
+    },
+    {
+      "wave": 1,
+      "title": "Audit descent and recover interrupted reading sequences",
+      "findings": "Use the rank lists for placement only. The form inventory locates inherited evidence on every genealogy. Test a change of witness across parallel novels, annalists and the House notebooks without converting uncertainty into a date.",
+      "paths": [
+        "research/genealogy/ranks.json",
+        "research/genealogy/form-windows.json",
+        "research/chronology/order-odyssey.json",
+        "research/chronology/order-annalists.json",
+        "research/chronology/order-parallel-books.json",
+        "research/chronology/clock-piranesi.json"
       ]
     }
   ]

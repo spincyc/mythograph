@@ -1,0 +1,714 @@
+{
+  "title": "When parallel chapters share a day or a scene",
+  "targets": [
+    "middle-earth-timeline",
+    "asoiaf-timeline"
+  ],
+  "summary": "Separate calendar agreement from shared action. Two Tolkien episodes can share a date while the Castle Black conversation has one action and two focalizers.",
+  "confidence": "High for indexed order and Martin’s publishing rationale. Verify scene boundaries and edition-specific dates against the printed volumes before replacing evidence.",
+  "scope": "Research overlay. Event keys bind to geography.events[].id. Refs index this dossier’s sources from zero. Remap by URL into sheet sources before import.",
+  "evidenceKey": {
+    "primary": "Passage or primary document consulted directly. A character’s assertion is evidence of the assertion.",
+    "secondary": "Mediated by a catalogue, interview, guide or index. Check the named passage before promotion.",
+    "inferred": "Editorial comparison of cited loci.",
+    "disputed": "A conflict or competing interpretation is retained."
+  },
+  "sources": [
+    "https://www.chronology.org/tolkientable/chronological-expanded.html",
+    "https://tolkiengateway.net/wiki/29_February",
+    "https://tolkiengateway.net/wiki/Downfall_of_Barad-d%C3%BBr",
+    "https://www.hammondandscull.com/addenda/readers_by_date.html",
+    "https://tolkiengateway.net/wiki/February_15",
+    "https://georgerrmartin.com/notablog/2011/05/19/",
+    "https://awoiaf.westeros.org/index.php/Chapters_Table_of_contents",
+    "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows-Chapter_5",
+    "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Jon_II",
+    "https://awoiaf.westeros.org/index.php/Unella",
+    "https://beta.tolkiengateway.net/wiki/Frodo_Baggins/Timeline",
+    "https://muse.jhu.edu/issue/48264"
+  ],
+  "citations": [
+    {
+      "type": "secondary",
+      "url": "https://www.chronology.org/tolkientable/chronological-expanded.html",
+      "label": "Larry King, Chronological Tolkien, rows SC–TG. Secondary reading table"
+    },
+    {
+      "type": "secondary",
+      "url": "https://tolkiengateway.net/wiki/29_February",
+      "label": "Index to Tolkien, The Return of the King, Appendix B, 29 February 3019"
+    },
+    {
+      "type": "secondary",
+      "url": "https://tolkiengateway.net/wiki/Downfall_of_Barad-d%C3%BBr",
+      "label": "Index to Tolkien, The Return of the King, VI.3–4 and Appendix B, 25 March"
+    },
+    {
+      "type": "research",
+      "url": "https://www.hammondandscull.com/addenda/readers_by_date.html",
+      "label": "Hammond and Scull, A Reader’s Companion addenda, discussion of the February emendation"
+    },
+    {
+      "type": "secondary",
+      "url": "https://tolkiengateway.net/wiki/February_15",
+      "label": "Edition variant for Appendix B, February 3019"
+    },
+    {
+      "type": "primary",
+      "url": "https://georgerrmartin.com/notablog/2011/05/19/",
+      "label": "George R. R. Martin, completion report, 19 May 2011. Primary for the publication decision"
+    },
+    {
+      "type": "secondary",
+      "url": "https://awoiaf.westeros.org/index.php/Chapters_Table_of_contents",
+      "label": "A Wiki of Ice and Fire, indices for Feast and Dance, counting prologues as 0"
+    },
+    {
+      "type": "secondary",
+      "url": "https://awoiaf.westeros.org/index.php/A_Feast_for_Crows-Chapter_5",
+      "label": "Index to A Feast for Crows, Samwell I"
+    },
+    {
+      "type": "secondary",
+      "url": "https://awoiaf.westeros.org/index.php/A_Dance_with_Dragons-Jon_II",
+      "label": "Index to A Dance with Dragons, Jon II"
+    },
+    {
+      "type": "secondary",
+      "url": "https://awoiaf.westeros.org/index.php/Unella",
+      "label": "Index to Cersei’s confinement and walk"
+    },
+    {
+      "type": "secondary",
+      "url": "https://beta.tolkiengateway.net/wiki/Frodo_Baggins/Timeline",
+      "label": "Frodo Baggins chronology, March 3019, rescue and escape"
+    },
+    {
+      "type": "research",
+      "url": "https://muse.jhu.edu/issue/48264",
+      "label": "J. R. R. Tolkien, ed. William Cloud Hicklin, Tolkien Studies 19 supplement, manuscript time schemes. Further collation only"
+    }
+  ],
+  "claims": [
+    {
+      "evidence": "disputed",
+      "refs": [
+        3,
+        4
+      ],
+      "locator": "The Fellowship of the Ring II.7–8 and The Return of the King, Appendix B, February 3019",
+      "events": [
+        "me-mirror"
+      ],
+      "finding": "The emended Mirror date is 15 February. Preserve 14 as a variant when an earlier printing is selected. These readings concern one scene.",
+      "variants": [
+        {
+          "day": 14,
+          "month": 2,
+          "year": 3019,
+          "witness": "earlier Appendix B"
+        },
+        {
+          "day": 15,
+          "month": 2,
+          "year": 3019,
+          "witness": "emended Appendix B"
+        }
+      ]
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1
+      ],
+      "locator": "The Two Towers III.4 and IV.1, Appendix B, 29 February 3019",
+      "events": [
+        "me-treebeard",
+        "me-gollum"
+      ],
+      "finding": "The encounters in Fangorn and the Emyn Muil occupy one calendar day on different strands. A day match says nothing about the hour.",
+      "relation": "same-day"
+    },
+    {
+      "evidence": "inferred",
+      "refs": [
+        0,
+        10
+      ],
+      "locator": "The Return of the King V.6 and VI.1, Appendix B, 14–15 March",
+      "events": [
+        "me-pelennor",
+        "me-rescue"
+      ],
+      "finding": "Reading VI.1 returns to Sam’s rescue on the 14th after the Pelennor battle on the 15th. Escape from the tower belongs on the 15th. A chapter cannot be assigned to just the day of its opening.",
+      "relation": "read-first-happens-later"
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        0,
+        2
+      ],
+      "locator": "The Return of the King V.10 and VI.3–4, Appendix B, 25 March",
+      "events": [
+        "me-gate",
+        "me-mount-doom"
+      ],
+      "finding": "Preserve two events for the diversion at the gate and the destruction at the mountain. VI.4 returns the reader to the other theatre.",
+      "relation": "same-day"
+    },
+    {
+      "evidence": "secondary",
+      "refs": [
+        5
+      ],
+      "locator": "A Feast for Crows, author’s afterword, and A Dance with Dragons, chronology note. Compare Martin, 19 May 2011",
+      "events": [
+        "asoiaf-sam-jon-mirror",
+        "asoiaf-cersei-arrest",
+        "asoiaf-walk"
+      ],
+      "finding": "Martin describes a parallel division followed by a longer span in Dance. No single chapter forms a universal join for all threads."
+    },
+    {
+      "evidence": "inferred",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "locator": "A Feast for Crows, Samwell I (5) and A Dance with Dragons, Jon II (7)",
+      "events": [
+        "asoiaf-sam-jon-mirror"
+      ],
+      "finding": "Only the conversation about Sam’s departure is identical in story time. Jon’s private instructions to Gilly and Sam’s time in the library remain separate from the overlap.",
+      "relation": "shared-scene"
+    },
+    {
+      "evidence": "inferred",
+      "refs": [
+        6,
+        9
+      ],
+      "locator": "A Feast for Crows, Cersei X (43) and A Dance with Dragons, Cersei II (65)",
+      "events": [
+        "asoiaf-cersei-arrest",
+        "asoiaf-walk"
+      ],
+      "finding": "The walk presupposes imprisonment. Keep this directed constraint separate from the mirror at Castle Black.",
+      "relation": "before"
+    }
+  ],
+  "occurrences": [
+    {
+      "event": "me-mirror",
+      "book": 2,
+      "chapter": 7,
+      "locator": "Mirror",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 434,
+      "role": "passage"
+    },
+    {
+      "event": "me-amon-hen",
+      "book": 2,
+      "chapter": 10,
+      "locator": "Breaking",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 438,
+      "role": "passage"
+    },
+    {
+      "event": "me-boromir",
+      "book": 3,
+      "chapter": 1,
+      "locator": "Departure of Boromir",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 438,
+      "role": "passage"
+    },
+    {
+      "event": "me-treebeard",
+      "book": 3,
+      "chapter": 4,
+      "locator": "Treebeard",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 440,
+      "role": "passage"
+    },
+    {
+      "event": "me-helms-deep",
+      "book": 3,
+      "chapter": 7,
+      "locator": "Helm’s Deep",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 445,
+      "role": "passage"
+    },
+    {
+      "event": "me-ents",
+      "book": 3,
+      "chapter": 9,
+      "locator": "Flotsam and Jetsam, report of attack",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 444,
+      "role": "passage"
+    },
+    {
+      "event": "me-gollum",
+      "book": 4,
+      "chapter": 1,
+      "locator": "Taming of Sméagol",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 440,
+      "role": "passage"
+    },
+    {
+      "event": "me-morannon",
+      "book": 4,
+      "chapter": 3,
+      "locator": "Black Gate",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 447,
+      "role": "passage"
+    },
+    {
+      "event": "me-faramir",
+      "book": 4,
+      "chapter": 5,
+      "locator": "Window on the West",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 449,
+      "role": "passage"
+    },
+    {
+      "event": "me-faramir",
+      "book": 4,
+      "chapter": 6,
+      "locator": "Forbidden Pool",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 449,
+      "role": "passage"
+    },
+    {
+      "event": "me-cirith-ungol",
+      "book": 4,
+      "chapter": 9,
+      "locator": "Shelob’s Lair",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 451,
+      "role": "passage"
+    },
+    {
+      "event": "me-cirith-ungol",
+      "book": 4,
+      "chapter": 10,
+      "locator": "Choices of Master Samwise",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 451,
+      "role": "passage"
+    },
+    {
+      "event": "me-paths",
+      "book": 5,
+      "chapter": 2,
+      "locator": "Passing of the Grey Company",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 450,
+      "role": "passage"
+    },
+    {
+      "event": "me-pelennor",
+      "book": 5,
+      "chapter": 6,
+      "locator": "Pelennor Fields",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 456,
+      "role": "passage"
+    },
+    {
+      "event": "me-gate",
+      "book": 5,
+      "chapter": 10,
+      "locator": "Black Gate Opens",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 463,
+      "role": "passage"
+    },
+    {
+      "event": "me-rescue",
+      "book": 6,
+      "chapter": 1,
+      "locator": "Tower of Cirith Ungol",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 453,
+      "role": "passage"
+    },
+    {
+      "event": "me-mount-doom",
+      "book": 6,
+      "chapter": 3,
+      "locator": "Mount Doom",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 463,
+      "role": "passage"
+    },
+    {
+      "event": "me-gate",
+      "book": 6,
+      "chapter": 4,
+      "locator": "Field of Cormallen, return to battle",
+      "evidence": "secondary",
+      "refs": [
+        0,
+        1,
+        2,
+        10
+      ],
+      "atlasT": 463,
+      "role": "revisit"
+    },
+    {
+      "event": "asoiaf-sam-jon-mirror",
+      "book": 4,
+      "chapter": 5,
+      "locator": "Samwell I",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 424,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-kingsmoot",
+      "book": 4,
+      "chapter": 19,
+      "locator": "The Drowned Man",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 416,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-arya-braavos",
+      "book": 4,
+      "chapter": 22,
+      "locator": "Arya II",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 431,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-oldtown",
+      "book": 4,
+      "chapter": 35,
+      "locator": "Samwell IV, voyage context",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 458,
+      "role": "context"
+    },
+    {
+      "event": "asoiaf-cersei-arrest",
+      "book": 4,
+      "chapter": 43,
+      "locator": "Cersei X",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 444,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-oldtown",
+      "book": 4,
+      "chapter": 45,
+      "locator": "Samwell V, arrival",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 458,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-sam-jon-mirror",
+      "book": 5,
+      "chapter": 7,
+      "locator": "Jon II",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 424,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-bran-bloodraven",
+      "book": 5,
+      "chapter": 13,
+      "locator": "Bran II",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 450,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-game",
+      "book": 5,
+      "chapter": 22,
+      "locator": "Tyrion VI",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 435,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-roots",
+      "book": 5,
+      "chapter": 34,
+      "locator": "Bran III",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 454,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-daznak",
+      "book": 5,
+      "chapter": 52,
+      "locator": "Daenerys IX",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 476,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-griff-landing",
+      "book": 5,
+      "chapter": 61,
+      "locator": "The Griffin Reborn",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 464,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-walk",
+      "book": 5,
+      "chapter": 65,
+      "locator": "Cersei II",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 468,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-quentyn",
+      "book": 5,
+      "chapter": 68,
+      "locator": "The Dragontamer",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 483,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-ides-winter",
+      "book": 5,
+      "chapter": 69,
+      "locator": "Jon XIII",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 487,
+      "role": "passage"
+    },
+    {
+      "event": "asoiaf-kevan",
+      "book": 5,
+      "chapter": 72,
+      "locator": "Epilogue",
+      "evidence": "secondary",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "atlasT": 494,
+      "role": "passage"
+    }
+  ],
+  "readingKey": [
+    "book",
+    "chapter"
+  ],
+  "unitDefinition": {
+    "middle-earth-timeline": "internal books I–VI",
+    "asoiaf-timeline": "main novel ordinal and chapter number excluding prologue"
+  },
+  "collationGap": "No continuous licensed chapter text checked here for either series. The chapter indices crosswalk atlas passage labels. S11 identifies the manuscript edition for comparison, separate from published Appendix B.",
+  "acceptanceTests": [
+    "A selection on me-mirror survives switching printings and changes only its reported date.",
+    "A 29 February filter returns two encounters without a meeting link between them.",
+    "Samwell IV is context for Oldtown. Jump to arrival must select V.",
+    "The Wall scene has two reading anchors and one story ID. No global interleaving is imposed."
+  ]
+}
