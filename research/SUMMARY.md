@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 268 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 273 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -89,6 +89,12 @@ The five dossiers carry 379 passage records. Xenophon’s rolls have changing sc
 The twenty named starter dossiers now cover 22 Gutenberg editions. Compare the two ladder visits in Stendhal, the cab ride in Rouen, the rival routes east and Antigone’s two paths to Oedipus. Gatsby and Tristram Shandy have independent indexes and six plates. Their joint comparison checks eleven passages, six original illustration files from the Gutenberg edition and eight labels on the volume V curve.
 
 [red-and-black](expansion-v4/red-and-black.md) · [madame-bovary](expansion-v4/madame-bovary.md) · [nibelungenlied](expansion-v4/nibelungenlied.md) · [theban-plays](expansion-v4/theban-plays.md) · [gatsby-shandy](expansion-v4/gatsby-shandy.md) · [Baseline 35570be](https://github.com/spincyc/mythograph/tree/35570bec64b033fe90159d52b60fbbfb31ac8714)
+
+### Wave 25 · Complete the published top twenty
+
+The named batches omit five entries from the Wave 19 top twenty. This supplement adds ranks 9, 10, 15, 17 and 20. The selection field in this INDEX batch crosswalks 25 dossiers to 27 full Gutenberg files, including the named extras at ranks 21, 22, 23, 25, 27, 32 and 38. File hashes cover 455,875 lines including headers. The Jacob and Grimmelshausen editions abridge their sources. Follow the documented gaps.
+
+[moll-flanders](expansion-v4/moll-flanders.md) · [hindoo-tales](expansion-v4/hindoo-tales.md) · [last-man](expansion-v4/last-man.md) · [simplicissimus](expansion-v4/simplicissimus.md) · [grettir](expansion-v4/grettir.md) · [Baseline c52f2f3](https://github.com/spincyc/mythograph/tree/c52f2f3df095b3fd8e1e9d47458529a3edb9fd81)
 
 ## Waves 15–21
 

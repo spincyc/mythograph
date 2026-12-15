@@ -5922,6 +5922,89 @@
       ],
       "confidence": "Full Gutenberg editions with exact lines. The comparison is editorial. The works retain independent hypotheses, dates and spatial controls.",
       "summary": "Follow Nick’s displaced account of Dan Cody and Toby’s suspended answer across two independent reading indexes and six plate proposals."
+    },
+    {
+      "path": "research/expansion-v4/moll-flanders.json",
+      "brief": "research/expansion-v4/moll-flanders.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "Moll Flanders | Who knows whose name?",
+      "targets": [
+        "moll-flanders",
+        "moll-flanders-timeline",
+        "moll-flanders-genealogy",
+        "moll-flanders-blocking"
+      ],
+      "confidence": "Complete PG 370 witness. All numbered sections editorial. Primary records what the title, preface or speaker claims. Historical identity, prison register, legal validity and plantation sites unverified. Modern GeoNames matches and staging inferred.",
+      "summary": "Trace the five marriages through a changed name, a shared mother and a son introduced as a cousin. Return to Newgate and distinguish a sentence from a stay in Virginia and Maryland."
+    },
+    {
+      "path": "research/expansion-v4/hindoo-tales.json",
+      "brief": "research/expansion-v4/hindoo-tales.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "Hindoo Tales | A marriage played before its witnesses",
+      "targets": [
+        "hindoo-wedding",
+        "hindoo-houses",
+        "hindoo-voices"
+      ],
+      "confidence": "Primary in Jacob’s abridged 1873 translation only. Literal samples, glossary and notes are distinct editorial witnesses. Geographic identifications remain proposals.",
+      "summary": "Trace ten companions through foster households, a staged marriage and nine personal narratives. Keep the final tale open and test the glossary against the speakers."
+    },
+    {
+      "path": "research/expansion-v4/last-man.json",
+      "brief": "research/expansion-v4/last-man.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "The Last Man | Who is left to read?",
+      "targets": [
+        "last-man",
+        "last-man-timeline",
+        "last-man-genealogy",
+        "last-man-minard"
+      ],
+      "confidence": "Primary full PG text. Geography matches and narrative sequencing inferred. Repeated headings preserved. The final claim of human solitude remains Lionel’s.",
+      "summary": "Keep both chapters headed IV, track the three sons and Clara across two families, and distinguish survivors from casualties on the road out of Versailles."
+    },
+    {
+      "path": "research/expansion-v4/simplicissimus.json",
+      "brief": "research/expansion-v4/simplicissimus.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "The Adventurous Simplicissimus · Who inherits the name?",
+      "targets": [
+        "The Adventurous Simplicissimus"
+      ],
+      "confidence": "Primary English prose for the translated passages. Editorial summaries and chronological reconstruction are secondary. Routes, dossier IDs and stage positions are inferred.",
+      "summary": "A shepherd becomes a fool, a huntsman, an actor, a messenger and a hermit. An impostor uses his title and two households each raise a young Simplicissimus."
+    },
+    {
+      "path": "research/expansion-v4/grettir.json",
+      "brief": "research/expansion-v4/grettir.md",
+      "track": "expansion-v4",
+      "wave": 25,
+      "status": "review-ready",
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "The Saga of Grettir the Strong | The price of one more summer",
+      "targets": [
+        "grettir",
+        "grettir-timeline",
+        "grettir-genealogy",
+        "grettir-law",
+        "grettir-remains",
+        "grettir-blocking"
+      ],
+      "confidence": "Full English text inspected. The judgments, magic and chronology belong to this narrative. No Old Norse collation, historical reconstruction of Icelandic law or geographic precision below a named feature.",
+      "summary": "Track the disputed term of outlawry, separate the journeys of head and body, then follow a half-brother through a second ordeal in Constantinople."
     }
   ],
   "batches": [
@@ -6646,6 +6729,302 @@
         "research/expansion-v4/theban-plays.json",
         "research/expansion-v4/gatsby-shandy.json"
       ]
+    },
+    {
+      "wave": 25,
+      "baseline": "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+      "title": "Complete the published top twenty",
+      "findings": "The named batches omit five entries from the Wave 19 top twenty. This supplement adds ranks 9, 10, 15, 17 and 20. The selection field in this INDEX batch crosswalks 25 dossiers to 27 full Gutenberg files, including the named extras at ranks 21, 22, 23, 25, 27, 32 and 38. File hashes cover 455,875 lines including headers. The Jacob and Grimmelshausen editions abridge their sources. Follow the documented gaps.",
+      "paths": [
+        "research/expansion-v4/moll-flanders.json",
+        "research/expansion-v4/hindoo-tales.json",
+        "research/expansion-v4/last-man.json",
+        "research/expansion-v4/simplicissimus.json",
+        "research/expansion-v4/grettir.json"
+      ],
+      "selection": {
+        "ranking": "research/expansion-v3/ranking.json",
+        "namedPairs": 20,
+        "addedRanks": [
+          9,
+          10,
+          15,
+          17,
+          20
+        ],
+        "editions": [
+          {
+            "rank": 1,
+            "candidate": "anna-karenina",
+            "score": 50,
+            "pg": 1399,
+            "path": "research/expansion-v4/anna-karenina.json",
+            "text": "https://www.gutenberg.org/cache/epub/1399/pg1399.txt",
+            "sha256": "a3e29e08c15c63bb22069f4256316c2ebebd422ecb5c33462ddc00ae00b27571",
+            "lines": 40229
+          },
+          {
+            "rank": 2,
+            "candidate": "betrothed",
+            "score": 47,
+            "pg": 35155,
+            "path": "research/expansion-v4/betrothed.json",
+            "text": "https://www.gutenberg.org/cache/epub/35155/pg35155.txt",
+            "sha256": "8294b2a37ed541d3a2935d524e5b1aa89ee57270388c3aec29afeff04cc1440c",
+            "lines": 17890
+          },
+          {
+            "rank": 3,
+            "candidate": "njal",
+            "score": 46,
+            "pg": 597,
+            "path": "research/expansion-v4/burnt-njal.json",
+            "text": "https://www.gutenberg.org/cache/epub/597/pg597.txt",
+            "sha256": "a12338eb349f109cc7570606d2a3e6bc95b77abf534728e0d4848b3af0e51a73",
+            "lines": 16917
+          },
+          {
+            "rank": 4,
+            "candidate": "noli",
+            "score": 46,
+            "pg": 6737,
+            "path": "research/expansion-v4/rizal.json",
+            "text": "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
+            "sha256": "edaff46d61e92a7eeea5236280d2c9db7a304210379fa2d65148d097ad02b59e",
+            "lines": 20979
+          },
+          {
+            "rank": 5,
+            "candidate": "tom-jones",
+            "score": 44,
+            "pg": 6593,
+            "path": "research/expansion-v4/tom-jones.json",
+            "text": "https://www.gutenberg.org/cache/epub/6593/pg6593.txt",
+            "sha256": "7cfe88bd437e85a46407d85a5ccc4e62db030878270eedaaa0580cd91d3da9e1",
+            "lines": 35652
+          },
+          {
+            "rank": 6,
+            "candidate": "dead-souls",
+            "score": 43,
+            "pg": 1081,
+            "path": "research/expansion-v4/dead-souls.json",
+            "text": "https://www.gutenberg.org/cache/epub/1081/pg1081.txt",
+            "sha256": "99b2454e60deebfe3cf27cdef00a78bf3bae319ecb273b3a93d47f961366771b",
+            "lines": 15004
+          },
+          {
+            "rank": 7,
+            "candidate": "germinal",
+            "score": 43,
+            "pg": 56528,
+            "path": "research/expansion-v4/germinal.json",
+            "text": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt",
+            "sha256": "5419b224014248f2fb4682a89365bf65559c65e31872a3fc535d6d4e2436b4e8",
+            "lines": 19647
+          },
+          {
+            "rank": 8,
+            "candidate": "golden-ass",
+            "score": 43,
+            "pg": 1666,
+            "path": "research/expansion-v4/golden-ass.json",
+            "text": "https://www.gutenberg.org/cache/epub/1666/pg1666.txt",
+            "sha256": "8f7a21a1a88f14a1b9b1f848ca37112feed069891e4cfaaa3a3940c681bda1a7",
+            "lines": 7551
+          },
+          {
+            "rank": 9,
+            "candidate": "moll",
+            "score": 43,
+            "pg": 370,
+            "path": "research/expansion-v4/moll-flanders.json",
+            "text": "https://www.gutenberg.org/cache/epub/370/pg370.txt",
+            "sha256": "24798589d70239a14baa9cb7b8c70c067395e0798f24482aa9a1bb06f41c182f",
+            "lines": 12422
+          },
+          {
+            "rank": 10,
+            "candidate": "ten-princes",
+            "score": 43,
+            "pg": 11738,
+            "path": "research/expansion-v4/hindoo-tales.json",
+            "text": "https://www.gutenberg.org/cache/epub/11738/pg11738.txt",
+            "sha256": "7fbf558599468e0a5c8a5fdc7fc90e927af7e08f37991be7eca10f6769d351c6",
+            "lines": 6137
+          },
+          {
+            "rank": 11,
+            "candidate": "middlemarch",
+            "score": 42,
+            "pg": 145,
+            "path": "research/expansion-v4/middlemarch.json",
+            "text": "https://www.gutenberg.org/cache/epub/145/pg145.txt",
+            "sha256": "dc2e0107e6ae07e8e33da934b2ec4e8e600826a2e0cd48df265119cd02e5fb50",
+            "lines": 33661
+          },
+          {
+            "rank": 12,
+            "candidate": "woman-white",
+            "score": 42,
+            "pg": 583,
+            "path": "research/expansion-v4/woman-in-white.json",
+            "text": "https://www.gutenberg.org/cache/epub/583/pg583.txt",
+            "sha256": "c8cb8872f6c0a2a5b6489873c6c7b8c39f006c3fa44219738186a96f2c1d1254",
+            "lines": 26264
+          },
+          {
+            "rank": 13,
+            "candidate": "anabasis",
+            "score": 41,
+            "pg": 1170,
+            "path": "research/expansion-v4/anabasis.json",
+            "text": "https://www.gutenberg.org/cache/epub/1170/pg1170.txt",
+            "sha256": "48785a24a81d7aacd7a59593d2846ed2208e30242f5fe2e7f0a596282d710b87",
+            "lines": 9300
+          },
+          {
+            "rank": 14,
+            "candidate": "crusoe",
+            "score": 41,
+            "pg": 521,
+            "path": "research/expansion-v4/robinson-crusoe.json",
+            "text": "https://www.gutenberg.org/cache/epub/521/pg521.txt",
+            "sha256": "6c5c1dc78db2ecd92905b6dd75779eba2361d7ee38e55300002e5cbedda63778",
+            "lines": 10552
+          },
+          {
+            "rank": 15,
+            "candidate": "last-man",
+            "score": 41,
+            "pg": 18247,
+            "path": "research/expansion-v4/last-man.json",
+            "text": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+            "sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+            "lines": 16922
+          },
+          {
+            "rank": 16,
+            "candidate": "lusiad",
+            "score": 41,
+            "pg": 32528,
+            "path": "research/expansion-v4/lusiads.json",
+            "text": "https://www.gutenberg.org/cache/epub/32528/pg32528.txt",
+            "sha256": "370af2900c620b935e0c6cc80297776a49444b2486639cbecefbfc8e780edf13",
+            "lines": 20012
+          },
+          {
+            "rank": 17,
+            "candidate": "simplicissimus",
+            "score": 41,
+            "pg": 33858,
+            "path": "research/expansion-v4/simplicissimus.json",
+            "text": "https://www.gutenberg.org/cache/epub/33858/pg33858.txt",
+            "sha256": "c736bd0174f17b4a1084f54aa1ac0792b48b3995bd3eac676cc097e8cc00a654",
+            "lines": 15170
+          },
+          {
+            "rank": 18,
+            "candidate": "tain",
+            "score": 40,
+            "pg": 14391,
+            "path": "research/expansion-v4/tain.json",
+            "text": "https://www.gutenberg.org/cache/epub/14391/pg14391.txt",
+            "sha256": "03021e4990500f6a94445eae5cd20ee89e88ffd184768faa6d016d8e9c5241b3",
+            "lines": 5788
+          },
+          {
+            "rank": 19,
+            "candidate": "fili",
+            "score": 40,
+            "pg": 10676,
+            "path": "research/expansion-v4/rizal.json",
+            "text": "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+            "sha256": "db7bceada578acc26fe3e55c9e26ffd7d870f227877e9bad910d0758a7871377",
+            "lines": 13888
+          },
+          {
+            "rank": 20,
+            "candidate": "grettir",
+            "score": 40,
+            "pg": 347,
+            "path": "research/expansion-v4/grettir.json",
+            "text": "https://www.gutenberg.org/cache/epub/347/pg347.txt",
+            "sha256": "1fe7d90f6525102222560392e23ab414788f816f40a08c75b2f5ce52d7b61f25",
+            "lines": 7956
+          },
+          {
+            "rank": 21,
+            "candidate": "jane-eyre",
+            "score": 40,
+            "pg": 1260,
+            "path": "research/expansion-v4/jane-eyre.json",
+            "text": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+            "sha256": "13414dee2951c3ee731d76d2ffd822016b2479c892162760c5d0eb2aa5fa7631",
+            "lines": 21385
+          },
+          {
+            "rank": 22,
+            "candidate": "scarlet-black",
+            "score": 40,
+            "pg": 44747,
+            "path": "research/expansion-v4/red-and-black.json",
+            "text": "https://www.gutenberg.org/cache/epub/44747/pg44747.txt",
+            "sha256": "8340b1d412be834fe71ed41f932ce354286c3577750f83694981c9f6ffa2af85",
+            "lines": 21747
+          },
+          {
+            "rank": 23,
+            "candidate": "bovary",
+            "score": 39,
+            "pg": 2413,
+            "path": "research/expansion-v4/madame-bovary.json",
+            "text": "https://www.gutenberg.org/cache/epub/2413/pg2413.txt",
+            "sha256": "9692881a32f5e37772d373770c4eeda121e9018a4a09fd228839b0179754ac47",
+            "lines": 13859
+          },
+          {
+            "rank": 25,
+            "candidate": "nibelungen",
+            "score": 39,
+            "pg": 1151,
+            "path": "research/expansion-v4/nibelungenlied.json",
+            "text": "https://www.gutenberg.org/cache/epub/1151/pg1151.txt",
+            "sha256": "012a4172ee642d6bf6e6470e68c823dab08fa3bb523faf41ad4c0659f99239fe",
+            "lines": 10656
+          },
+          {
+            "rank": 27,
+            "candidate": "thebes",
+            "score": 38,
+            "pg": 31,
+            "path": "research/expansion-v4/theban-plays.json",
+            "text": "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+            "sha256": "2f4ec8ea09c52412660e94d5df578bfe71f6b81bcaa21226213a0c5483f402b9",
+            "lines": 9206
+          },
+          {
+            "rank": 32,
+            "candidate": "gatsby",
+            "score": 36,
+            "pg": 64317,
+            "path": "research/expansion-v4/gatsby-shandy.json",
+            "text": "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+            "sha256": "ce760ec377accd352b41bb8f64504a72d7aa18ab3afb42ded2b56cecacf29e35",
+            "lines": 6785
+          },
+          {
+            "rank": 38,
+            "candidate": "tristram",
+            "score": 35,
+            "pg": 1079,
+            "path": "research/expansion-v4/gatsby-shandy.json",
+            "text": "https://www.gutenberg.org/cache/epub/1079/pg1079.txt",
+            "sha256": "267f318e2b8095769aee0ba984bb9273ec380bb415ea25c1bad9358cc0f7b493",
+            "lines": 20296
+          }
+        ]
+      }
     }
   ]
 }
