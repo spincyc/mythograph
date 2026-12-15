@@ -6304,6 +6304,76 @@
       ],
       "confidence": "Copyrighted novel. No continuous text or page images of the Viking edition inspected. Located through indexed quotations, scholarship and guides. Viking pages are secondary locators. Contemporary coordinates are references. The London Picture Archive checks concern sheet coverage and legends only. No building-level damage or prisoner identity asserted.",
       "summary": "Compare London addresses, imagined interiors and the London County Council record of civilian loss. Give the unnamed woman at Dora a separate reading stop alongside the memorial’s collection of survivor testimony."
+    },
+    {
+      "path": "research/craft-v2/typography-and-labels.json",
+      "brief": "research/craft-v2/typography-and-labels.md",
+      "track": "craft-v2",
+      "wave": 27,
+      "status": "review-ready",
+      "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+      "title": "A legible bend in the Liffey | Curved type and callouts",
+      "targets": [
+        "ulysses"
+      ],
+      "confidence": "Primary renderer and font inspection, headless Chromium measurements and direct Dublin coordinates. Curves, optical thresholds and collision rules are proposed. No production renderer changes, proof print, browser-wide comparison or complex script shaping claim.",
+      "summary": "Measure seven Dublin labels at three screen densities. Place three titles by arc length, reverse the reading guide when needed and route a National Library leader around occupied marks. Reserve text and leaders in the same layout passed to SVG, Canvas and journey badges."
+    },
+    {
+      "path": "research/craft-v2/cartographic-ornament.json",
+      "brief": "research/craft-v2/cartographic-ornament.md",
+      "track": "craft-v2",
+      "wave": 27,
+      "status": "review-ready",
+      "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+      "title": "A wind rose is a claim • Six small ornaments for two renderers",
+      "targets": [
+        "atlas/render/ornament.js",
+        "atlas/canvas/ornament.js",
+        "atlas/canvas/core.js",
+        "atlas/canvas/land.js",
+        "atlas/cartography.js",
+        "atlas/render/sky.js",
+        "atlas/render/elevation.js"
+      ],
+      "confidence": "Historical motifs documented in catalogues and drawings. Geometry and year ranges are editorial. Renderer prototypes tested separately from production.",
+      "summary": "Six procedurally drawn examples share SVG paths and Canvas2D commands. An explicit historical model, one reserved slot and a strict byte ceiling govern every plate."
+    },
+    {
+      "path": "research/craft-v2/print-export-spec.json",
+      "brief": "research/craft-v2/print-export-spec.md",
+      "track": "craft-v2",
+      "wave": 27,
+      "status": "review-ready",
+      "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+      "title": "What survives the print button? A folio with a return address",
+      "targets": [
+        "atlas/reader/export.js",
+        "atlas/reader/state.js",
+        "atlas/reader/dynamic-ui.js",
+        "atlas/canvas/hit.js",
+        "atlas/journeys.js",
+        "tools/export.js"
+      ],
+      "confidence": "Primary implementation evidence from local source and headless Chromium on a local build. PDF tests are browser proofs of existing SVG. Proposed folio composition, press geometry and streaming are design fixtures. No physical press proof, certified PDF/A or PDF/X output, RIP test or mobile run.",
+      "summary": "Freeze three measured dynamic views, reopen them by resolved link, then compose all four landscape formats from one scene. Includes press boxes, marks, custom legend, colophon and exact tile windows."
+    },
+    {
+      "path": "research/craft-v2/theme-proofing-20.json",
+      "brief": "research/craft-v2/theme-proofing-20.md",
+      "track": "craft-v2",
+      "wave": 27,
+      "status": "review-ready",
+      "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+      "title": "Which marks survive the paper? | Twenty grammars in three themes",
+      "targets": [
+        "atlas/render/diagram.js",
+        "atlas/render/diagram-00-scene.js",
+        "engine/styles",
+        "research/diagrams-v3"
+      ],
+      "confidence": "Computed on compiled command attributes and explicit adjacent surfaces. The broad survey is a stress test. No pixel-level or WCAG certification, printer profile, or observer study. Six grammars have contractual tests only.",
+      "summary": "Audit 65 live sheets at default and 326 preset views in three styles. Test 18 proposed cells separately. Two builders leave 231 non-neutral paint uses in Ink. Each candidate retains its command locator and conditional remedy."
     }
   ],
   "batches": [
@@ -7373,6 +7443,18 @@
         "research/companions-v3/urban-insets/inherent-vice.json",
         "research/companions-v3/urban-insets/suttree.json",
         "research/companions-v3/urban-insets/gravitys-rainbow.json"
+      ]
+    },
+    {
+      "wave": 27,
+      "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+      "title": "Test type, ornament, export state and contrast across twenty grammars",
+      "findings": "Three path labels and a 14-obstacle callout exercise the placement rules. Eighteen ornament instances pass the byte budget and 72 browser comparisons. Three print states reopen and one PNG reaches 8,400 pixels. The 60 theme cells pair 42 live probes with 18 Wave 17 fixtures. Review 231 coloured Ink uses separately from conditional foreground tests. Press proofing remains open.",
+      "paths": [
+        "research/craft-v2/typography-and-labels.json",
+        "research/craft-v2/cartographic-ornament.json",
+        "research/craft-v2/print-export-spec.json",
+        "research/craft-v2/theme-proofing-20.json"
       ]
     }
   ]

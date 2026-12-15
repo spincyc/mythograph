@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 291 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 295 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -119,6 +119,12 @@ Four insets contain 126 controls and 78 route legs. Compare 22 street entries di
 The last four insets supply 127 controls. A Barcelona building and its literary café have separate histories. Leave Gordita Beach open. The Knoxville comparison preserves the 38 m difference between Citico readings. Keep a fictional London grid separate from civil archives and the Mittelbau-Dora memorial. Copyrighted passage access varies by work.
 
 [zafon](companions-v3/urban-insets/zafon.md) · [inherent-vice](companions-v3/urban-insets/inherent-vice.md) · [suttree](companions-v3/urban-insets/suttree.md) · [gravitys-rainbow](companions-v3/urban-insets/gravitys-rainbow.md) · [Baseline 3310385](https://github.com/spincyc/mythograph/tree/3310385c74207afa2e04332fb30eedcb9d919f36)
+
+### Wave 27 · Test type, ornament, export state and contrast across twenty grammars
+
+Three path labels and a 14-obstacle callout exercise the placement rules. Eighteen ornament instances pass the byte budget and 72 browser comparisons. Three print states reopen and one PNG reaches 8,400 pixels. The 60 theme cells pair 42 live probes with 18 Wave 17 fixtures. Review 231 coloured Ink uses separately from conditional foreground tests. Press proofing remains open.
+
+[typography-and-labels](craft-v2/typography-and-labels.md) · [cartographic-ornament](craft-v2/cartographic-ornament.md) · [print-export-spec](craft-v2/print-export-spec.md) · [theme-proofing-20](craft-v2/theme-proofing-20.md) · [Baseline 2d3a726](https://github.com/spincyc/mythograph/tree/2d3a72685b3542cd3685d5c6c31c6056dad907a5)
 
 ## Waves 15–21
 

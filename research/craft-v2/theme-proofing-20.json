@@ -1,0 +1,6982 @@
+{
+  "id": "theme-proofing-20",
+  "title": "Which marks survive the paper? | Twenty grammars in three themes",
+  "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+  "targets": [
+    "atlas/render/diagram.js",
+    "atlas/render/diagram-00-scene.js",
+    "engine/styles",
+    "research/diagrams-v3"
+  ],
+  "summary": "Audit 65 live sheets at default and 326 preset views in three styles. Test 18 proposed cells separately. Two builders leave 231 non-neutral paint uses in Ink. Each candidate retains its command locator and conditional remedy.",
+  "confidence": "Computed on compiled command attributes and explicit adjacent surfaces. The broad survey is a stress test. No pixel-level or WCAG certification, printer profile, or observer study. Six grammars have contractual tests only.",
+  "thresholds": {
+    "text": 4.5,
+    "graphic": 3,
+    "reviewDeltaOK": 0.03
+  },
+  "designSHA": "645e7419b36553d3c65b9fcf4badfb1ef9187d5b9c4c88efb7da6d8f5f2c51c2",
+  "mathSHA": "28dd768cc83f09919dd71317045e78c65de1379eefba93b19a6599dbb8a5e6bf",
+  "extractorSHA": "f660ddeb8dee1dfe640e7c567bfc5b051b49a09d3caf295e2284a27dad0903e1",
+  "models": [
+    "original",
+    "deuteranopia",
+    "protanopia",
+    "tritanopia",
+    "grayscale"
+  ],
+  "designs": {
+    "matrix": [
+      "phase, occupied cell, gap, row key, selected cell",
+      "Print the row key and a hatch for absence. Box the active intersection."
+    ],
+    "flow": [
+      "inflow, outflow, transfer, residual, active stream",
+      "Separate ribbons by a paper gap. Label values on rails and point arrows downstream."
+    ],
+    "cosmology": [
+      "sphere, boundary, route, threshold, selected body",
+      "Number shells, interrupt the boundary at each gate and give the body a pointer."
+    ],
+    "epistemic": [
+      "knows, suspects, denies, missing, reveal",
+      "Spell out the state beside each witness and use separate shapes."
+    ],
+    "faction-board": [
+      "seat, ally, enemy, defector, focus",
+      "Badge the seat and add relation glyphs. Carry the name across a defection."
+    ],
+    "phase-space": [
+      "branch, orbit, return, divergence, cursor",
+      "Add direction arrows and use different endpoint symbols."
+    ],
+    "mandala": [
+      "ring, spoke, sector, void, selection",
+      "Keep a radial index and label each spoke at the rim."
+    ],
+    "cast-hierarchy": [
+      "office, incumbent, succession, vacancy, chosen office",
+      "Use vacancy hatching and distinguish the office ID from the person."
+    ],
+    "itinerary": [
+      "visited, proposed, missed, repeated, active stop",
+      "Number visits. Repeat station labels and label planned legs explicitly."
+    ],
+    "ledger": [
+      "debit, credit, subtotal, unknown, selected row",
+      "Use signed numerals with column rules and spell out unknown values."
+    ],
+    "testimony": [
+      "claim, witness, contradiction, gap, compared passage",
+      "Print speaker codes and a cross for contradiction."
+    ],
+    "forks": [
+      "trunk, alternative, convergence, closed path, chosen path",
+      "Label both outcomes. Use a ring at the join and a bar at the closed branch."
+    ],
+    "score": [
+      "voice, overlap, rest, refrain, playhead",
+      "Maintain named staves and a double bar cursor."
+    ],
+    "concordance": [
+      "lemma, variant, parallel, omitted, active occurrence",
+      "Add line numbers, omission marks and underlined spans."
+    ],
+    "minard": [
+      "advance, retreat, detached, uncertain count, current tally",
+      "Repeat direction arrows and the tally. Use a broken casing at uncertain counts."
+    ],
+    "plan-section": [
+      "cut, projection, void, datum, active storey",
+      "Use a heavy section cut, labeled elevation ticks and explicit void symbols."
+    ],
+    "blocking": [
+      "speaker, listener, occluded, overheard, selected beat",
+      "Use named actors and lettered sight and hearing keys."
+    ],
+    "isochrone": [
+      "source, reachable, blocked, unknown, time contour",
+      "Label elapsed units on each isoline and hatch blocked cells."
+    ],
+    "stemma": [
+      "witness, copy, lost, contamination, selected exemplar",
+      "Use sigla and dotted outlines for lost exemplars. Label each incoming edge."
+    ],
+    "ephemeris": [
+      "body, horizon, observed, inferred, current hour",
+      "Use printed times and a horizon tick. Alternate filled and hollow glyphs."
+    ]
+  },
+  "sheets": {
+    "aegypt-forks": {
+      "grammar": "forks",
+      "presets": [
+        "enacted-history-only",
+        "counter-histories-only",
+        "flip-fuel-pump-gate",
+        "trace-bruno-1600",
+        "stage-incompatible-versions"
+      ]
+    },
+    "aeneid-itinerary": {
+      "grammar": "itinerary",
+      "presets": [
+        "aeneas-banquet-tale",
+        "narrator-frame-italy",
+        "confirmed-dwells-audit",
+        "verified-primary-stops",
+        "carthage-twin-join"
+      ]
+    },
+    "asoiaf-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "rivals-council-view",
+        "private-jaime-bargain",
+        "seal-to-bargain-spine",
+        "conditional-claimants-only",
+        "tyrion-ego-network"
+      ]
+    },
+    "babel-flow": {
+      "grammar": "flow",
+      "presets": [
+        "market-separation-split",
+        "marya-last-observed",
+        "projected-plans-only",
+        "everymans-guide-failure",
+        "tower-ringdom-ascent"
+      ]
+    },
+    "banished-hierarchy": {
+      "grammar": "cast-hierarchy",
+      "presets": [
+        "base-official-offices",
+        "other-ties-and-vonn",
+        "edana-displaced-household",
+        "evnis-cambren-coalition",
+        "domhain-brothers-split"
+      ]
+    },
+    "bas-lag-forks": {
+      "grammar": "forks",
+      "presets": [
+        "enacted-bas-lag",
+        "counterfactual-branches",
+        "flip-time-golem-gate",
+        "trace-armada-scar",
+        "stage-closing-states"
+      ]
+    },
+    "between-two-fires-itinerary": {
+      "grammar": "itinerary",
+      "presets": [
+        "confirmed-road-dwells",
+        "verified-stops-only",
+        "matthieu-pilgrimage",
+        "paris-statues-crisis",
+        "avignon-reckoning-panel"
+      ]
+    },
+    "black-company-flow": {
+      "grammar": "flow",
+      "presets": [
+        "barrowland-nadir",
+        "dejagore-false-death",
+        "annalist-custody-chain",
+        "fifteen-year-stasis",
+        "shivetya-glittering-plain"
+      ]
+    },
+    "blood-meridian-flow": {
+      "grammar": "flow",
+      "presets": [
+        "comanche-rout",
+        "sierra-madre-apex",
+        "yuma-crossing-collapse",
+        "judge-holden-counter",
+        "holden-erased-ledger"
+      ]
+    },
+    "border-trilogy-itinerary": {
+      "grammar": "itinerary",
+      "presets": [
+        "billy-three-crossings",
+        "john-grady-coahuila-loop",
+        "confirmed-ranch-and-prison-dwells",
+        "verified-stops-excluding-gaps",
+        "cross-fours-1952-convergence"
+      ]
+    },
+    "coldfire-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "nightborn-overrun",
+        "merentha-dark-dominion",
+        "casca-and-civic-sacrifice",
+        "mount-shaitan-inversion",
+        "exchange-law-frontier"
+      ]
+    },
+    "covenant-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "disputed-40yr-gap",
+        "twin-millennial-dilations",
+        "linden-waynhim-retrograde",
+        "berek-10k-caesure",
+        "arch-restoration-arc"
+      ]
+    },
+    "dark-mandala": {
+      "grammar": "mandala",
+      "presets": [
+        "apocalypse-quantum-loophole",
+        "mikkel-1987-wormhole",
+        "adam-vs-eva-symmetry",
+        "bootstrap-paradox-chords",
+        "untie-the-knot-origin"
+      ]
+    },
+    "divine-comedy-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "expand-violence-three-rounds",
+        "fraud-two-circles",
+        "cocytus-betrayal-core",
+        "scholarly-reason-commentary",
+        "force-to-three-objects"
+      ]
+    },
+    "dracula-testimony": {
+      "grammar": "testimony",
+      "presets": [
+        "dr-attested-access",
+        "dr-gaps-and-coercion",
+        "dr-wax-to-typescript",
+        "dr-shorthand-provenance",
+        "dr-late-galatz-wire"
+      ]
+    },
+    "dune-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "caladan-opening-briefing",
+        "census-blind-spot",
+        "title-to-seizure-chain",
+        "leto-poisoned-fief",
+        "fremen-desert-autonomy"
+      ]
+    },
+    "dying-earth-ledger": {
+      "grammar": "ledger",
+      "presets": [
+        "observed-custody-transfers",
+        "unpaid-offers-and-claims",
+        "disputed-rackets-and-seizures",
+        "iucounu-creditor-account",
+        "spatterlight-chain-to-manse"
+      ]
+    },
+    "earthsea-epistemic": {
+      "grammar": "epistemic",
+      "presets": [
+        "base-story-order",
+        "stated-naming-acts",
+        "continuity-and-whisper-limits",
+        "sparrowhawk-persists",
+        "retrospect-before-rite"
+      ]
+    },
+    "elderlings-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "fitz-ego-web",
+        "hidden-succession-chain",
+        "concealed-lineages",
+        "tawny-man-crisis",
+        "buckkeep-crown-hub"
+      ]
+    },
+    "elric-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "chaos-pact-and-runeblades",
+        "tanelorn-balance-core",
+        "four-who-are-one",
+        "horn-of-fate-apocalypse",
+        "planar-time-anomalies"
+      ]
+    },
+    "empire-of-salt-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "reapers-eve-conspiracy",
+        "shiang-feal-siege",
+        "conspiracy-master-chain",
+        "tellius-exile-rumors",
+        "elias-deeds-network"
+      ]
+    },
+    "expanse-flow": {
+      "grammar": "flow",
+      "presets": [
+        "double-spike-breach",
+        "medina-revocation",
+        "freehold-smuggler-track",
+        "conditional-loss-branch",
+        "drummer-delayed-replay"
+      ]
+    },
+    "firefall-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "hidden-puppetry-strings",
+        "chinese-room-apex",
+        "shedding-corridor-minds",
+        "blindsight-oort-mission",
+        "apparent-crew-illusion"
+      ]
+    },
+    "first-law-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "debt-leash-chain",
+        "weavers-master-coup",
+        "bayaz-khalul-rivalry",
+        "styrian-breakaway",
+        "age-of-madness-era"
+      ]
+    },
+    "foundation-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "mule-exception",
+        "stacked-recovery-conflict",
+        "palver-cover-restored",
+        "trevize-doubter-turn",
+        "seldon-regular-constraints"
+      ]
+    },
+    "gormenghast-matrix": {
+      "grammar": "matrix",
+      "presets": [
+        "base-script-without-departures",
+        "countess-departures-lens",
+        "christening-lawn-break",
+        "library-warbler-interruption",
+        "disruption-density-rank"
+      ]
+    },
+    "gravitys-rainbow-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "comparison-two-surfaces",
+        "critical-gloss-gr64",
+        "claim-validity-floor",
+        "pointsman-overreach",
+        "excluded-middle-domain"
+      ]
+    },
+    "green-bone-ledger": {
+      "grammar": "ledger",
+      "presets": [
+        "observed-jade-custody",
+        "unexecuted-deals-claims",
+        "coercive-and-disputed",
+        "anden-jade-arc",
+        "euman-to-ayt-exile"
+      ]
+    },
+    "hyperion-epistemic": {
+      "grammar": "epistemic",
+      "presets": [
+        "base-briefing-only",
+        "suspicion-boundary-rule",
+        "consul-strategic-bluff",
+        "ouster-scope-alternatives",
+        "procedural-certainty-tier1"
+      ]
+    },
+    "iliad-ledger": {
+      "grammar": "ledger",
+      "presets": [
+        "verified-custody-only",
+        "unaccepted-offers-audit",
+        "coercive-seizures",
+        "achilles-swimlane",
+        "book-ix-embassy-step",
+        "book-xxiv-ransom-step"
+      ]
+    },
+    "inherent-vice-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "doc-ego-web",
+        "heroin-20kg-chain",
+        "paranoia-hypotheses",
+        "golden-fang-hub",
+        "wolfmann-act-1"
+      ]
+    },
+    "journey-to-the-west-hierarchy": {
+      "grammar": "cast-hierarchy",
+      "presets": [
+        "wukong-six-tier-arc",
+        "five-pilgrim-redemptions",
+        "escaped-mount-patronage",
+        "daoist-lingxiao-court",
+        "vulture-peak-apotheosis"
+      ]
+    },
+    "little-big-mandala": {
+      "grammar": "mandala",
+      "presets": [
+        "midsummer-frame-chords",
+        "least-trumps-ring",
+        "edgewood-book-one",
+        "art-of-memory-palace",
+        "fairies-parliament-crossing"
+      ]
+    },
+    "malazan-chain-flow": {
+      "grammar": "flow",
+      "presets": [
+        "gelor-ridge-trap",
+        "vathar-drowned-wagons",
+        "great-division-sanimon",
+        "refugee-sanctuary-arc",
+        "aren-barrow-crows"
+      ]
+    },
+    "malazan-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "shattered-emurlahn",
+        "krul-arterial-warrens",
+        "elder-holds-ring",
+        "high-house-death-kin",
+        "high-house-chains-scar"
+      ]
+    },
+    "mason-dixon-itinerary": {
+      "grammar": "itinerary",
+      "presets": [
+        "verified-survey-stations-only",
+        "confirmed-observatory-dwells",
+        "charles-mason-track",
+        "jeremiah-dixon-track",
+        "missing-eleven-days-and-frame"
+      ]
+    },
+    "middle-earth-mandala": {
+      "grammar": "mandala",
+      "presets": [
+        "base-count-only",
+        "dominion-claim-arrows",
+        "script-vs-black-speech",
+        "elven-three-sector",
+        "mortal-nine-sector"
+      ]
+    },
+    "moby-dick-concordance": {
+      "grammar": "concordance",
+      "presets": [
+        "exact-tokens-only",
+        "merge-doubloon-lemma",
+        "density-per-1k-rank",
+        "ch99-doubloon-peak",
+        "ch36-measured-zero"
+      ]
+    },
+    "moby-dick-hierarchy": {
+      "grammar": "cast-hierarchy",
+      "presets": [
+        "base-rank-hierarchy",
+        "boats-layer-pairs",
+        "starbuck-queequeg-col",
+        "flask-daggoo-col",
+        "ch48-scope-guard"
+      ]
+    },
+    "moby-dick-ledger": {
+      "grammar": "ledger",
+      "presets": [
+        "observed-transfers-only",
+        "offers-and-multipliers",
+        "doubloon-dependency-chain",
+        "ahab-day1-self-claim",
+        "forecastle-lays"
+      ]
+    },
+    "moby-dick-matrix": {
+      "grammar": "matrix",
+      "presets": [
+        "pacific-escalation",
+        "white-whale-casualties",
+        "samuel-enderby-mirror",
+        "rachel-coffin-mercy",
+        "relic-density-order"
+      ]
+    },
+    "monte-cristo-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "reckoning-spine-chain",
+        "conspiracy-1815-era",
+        "janina-morcerf-fall",
+        "auteuil-cavalcanti-trap",
+        "danglars-financial-ruin"
+      ]
+    },
+    "mrs-dalloway-mandala": {
+      "grammar": "mandala",
+      "presets": [
+        "bond-street-motorcar",
+        "exact-noon-double",
+        "six-pm-septimus-leap",
+        "clarissa-septimus-doubles",
+        "midnight-epiphany-cymbeline"
+      ]
+    },
+    "mrs-dalloway-score": {
+      "grammar": "score",
+      "presets": [
+        "external-bells-only",
+        "recollections-and-ties",
+        "eleven-thirty-double-chime",
+        "clarissa-midnight-tie",
+        "spoken-voices-solo"
+      ]
+    },
+    "name-of-the-rose-testimony": {
+      "grammar": "testimony",
+      "presets": [
+        "suppress-coerced-testimony",
+        "false-patterns-and-coercion",
+        "trace-poisoned-codex",
+        "trace-cipher-and-manuscript",
+        "confrontation-finis-africae"
+      ]
+    },
+    "odyssey-itinerary": {
+      "grammar": "itinerary",
+      "presets": [
+        "confirmed-dwells-only",
+        "verified-landfalls",
+        "scheria-day18-sighting",
+        "telemachus-embassy",
+        "ogygia-raft-clock"
+      ]
+    },
+    "odyssey-matrix": {
+      "grammar": "matrix",
+      "presets": [
+        "scar-recurrence",
+        "living-trees-motif",
+        "penelope-counter-test",
+        "four-evidence-signs",
+        "sign-convergence-density"
+      ]
+    },
+    "outer-dark-testimony": {
+      "grammar": "testimony",
+      "presets": [
+        "attested-firsthand-witnesses",
+        "lies-rumors-and-offstage-gaps",
+        "rinthy-search-provenance",
+        "salter-boots-and-triune-wake",
+        "second-fire-reckoning"
+      ]
+    },
+    "piranesi-concordance": {
+      "grammar": "concordance",
+      "presets": [
+        "exact-base-only",
+        "merged-plurals-erasure",
+        "density-rank-parts",
+        "part6-flood-surge",
+        "statues-across-worlds"
+      ]
+    },
+    "piranesi-epistemic": {
+      "grammar": "epistemic",
+      "presets": [
+        "piranesi-innocent-world",
+        "verified-roster-sixteen",
+        "erasure-and-cult-gaps",
+        "ketterley-amnesia-trap",
+        "raphael-london-rescue"
+      ]
+    },
+    "pirate-freedom-forks": {
+      "grammar": "forks",
+      "presets": [
+        "enacted-pirate-spine",
+        "counterfactual-loop-conditions",
+        "flip-veracruz-departure",
+        "valentin-and-open-ending",
+        "miami-flight-loop-gate"
+      ]
+    },
+    "red-rising-hierarchy": {
+      "grammar": "cast-hierarchy",
+      "presets": [
+        "compact-highcolor-apex",
+        "four-subversion-breaches",
+        "solar-republic-reform",
+        "eidmi-extinction-lock",
+        "lowcolor-revolt-base"
+      ]
+    },
+    "rifters-flow": {
+      "grammar": "flow",
+      "presets": [
+        "cascadia-containment-breach",
+        "five-year-clock-split",
+        "maelstrom-digital-amplification",
+        "seppuku-prognosis-shift",
+        "clarke-seabed-to-sudbury"
+      ]
+    },
+    "second-apocalypse-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "shut-world-cascade",
+        "blind-spot-anomalies",
+        "psukhe-paradox",
+        "outside-hundred-gods",
+        "kelmomas-logos-collapse"
+      ]
+    },
+    "solar-cycle-epistemic": {
+      "grammar": "epistemic",
+      "presets": [
+        "narrator-mask-veil",
+        "tier-1-stated-canon",
+        "wolfe-open-seams",
+        "silkhorn-nested-hull",
+        "whorl-mainframe-pantheon"
+      ]
+    },
+    "sorcerers-house-testimony": {
+      "grammar": "testimony",
+      "presets": [
+        "attested-firsthand",
+        "letter44-disputes",
+        "carrier-derivations",
+        "trace-letter-44",
+        "step-martha-deed"
+      ]
+    },
+    "sun-eater-board": {
+      "grammar": "faction-board",
+      "presets": [
+        "ch1-forum-memory",
+        "ch3-retrospect-correction",
+        "hearsay-and-belief-audit",
+        "reception-spine-steps",
+        "marlowe-ego-web"
+      ]
+    },
+    "suttree-concordance": {
+      "grammar": "concordance",
+      "presets": [
+        "exact-lexical-anchors",
+        "merged-thematic-recurrence",
+        "density-rate-ranking",
+        "twin-and-dead-double",
+        "typhoid-and-mcanally-finale"
+      ]
+    },
+    "three-body-phase": {
+      "grammar": "phase-space",
+      "presets": [
+        "swordholder-cliff-drop",
+        "cheng-xin-collapse",
+        "singers-dual-vector-foil",
+        "sanctuary-escape-paths",
+        "luo-ji-dark-forest-mad"
+      ]
+    },
+    "ulysses-matrix": {
+      "grammar": "matrix",
+      "presets": [
+        "telemachiad-nostos-symmetry",
+        "wandering-rocks-hub",
+        "motif-density-ranking",
+        "lemon-soap-circuit",
+        "circe-nighttown-climax"
+      ]
+    },
+    "ulysses-score": {
+      "grammar": "score",
+      "presets": [
+        "street-and-piano-cues",
+        "ormond-sung-arias",
+        "echoes-and-stopped-watch",
+        "blind-tuner-tap-chain",
+        "sirens-mappari-climax"
+      ]
+    },
+    "vineland-testimony": {
+      "grammar": "testimony",
+      "presets": [
+        "attested-archival-access",
+        "rumors-and-vond-claim",
+        "film-reel-derivation",
+        "trace-prairie-provenance",
+        "step-rex84-recall"
+      ]
+    },
+    "wheel-of-time-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "third-age-local-wind",
+        "fading-story-to-oblivion",
+        "editorial-seven-spokes",
+        "seven-unweighted-ages",
+        "age-returns-recurrence"
+      ]
+    },
+    "wizard-knight-cosmology": {
+      "grammar": "cosmology",
+      "presets": [
+        "seven-worlds-higher-ascent",
+        "lower-worlds-aelfrice-niflheim",
+        "skai-twenty-year-dilation",
+        "letter-to-ben-parallel",
+        "mythgarthr-middle-axis"
+      ]
+    },
+    "zafon-epistemic": {
+      "grammar": "epistemic",
+      "presets": [
+        "official-surface-veil",
+        "bibliographic-imprints-tier1",
+        "isabella-revised-testimony",
+        "david-martin-unreliable",
+        "stolen-identities-vargas"
+      ]
+    }
+  },
+  "profiles": {
+    "Folio": {
+      "surfaces": {
+        "paper": "#f6efe0",
+        "panel": "#fbf6ea",
+        "panelAlt": "#efe5cf"
+      },
+      "roles": {
+        "accent": {
+          "from": "#9c2f24",
+          "to": "#9c2f24",
+          "AA": 3,
+          "before": [
+            5.896291,
+            5.220281,
+            7.378261,
+            5.90165,
+            5.896291
+          ],
+          "after": [
+            5.896291,
+            5.220281,
+            7.378261,
+            5.90165,
+            5.896291
+          ]
+        },
+        "accent2": {
+          "from": "#1f5a7a",
+          "to": "#154c68",
+          "AA": 3,
+          "before": [
+            5.988699,
+            6.37723,
+            5.445851,
+            5.679105,
+            5.988699
+          ],
+          "after": [
+            7.406065,
+            7.843699,
+            6.786678,
+            7.028582,
+            7.406065
+          ]
+        },
+        "accent3": {
+          "from": "#2b6144",
+          "to": "#387755",
+          "AA": 3,
+          "before": [
+            5.793674,
+            6.063919,
+            5.424809,
+            5.811283,
+            5.793674
+          ],
+          "after": [
+            4.260698,
+            4.478933,
+            3.966447,
+            4.276841,
+            4.260698
+          ]
+        },
+        "accent4": {
+          "from": "#6a3a7a",
+          "to": "#51275c",
+          "AA": 3,
+          "before": [
+            6.714005,
+            6.563871,
+            6.90392,
+            6.560244,
+            6.714005
+          ],
+          "after": [
+            9.349564,
+            9.174365,
+            9.570442,
+            9.173121,
+            9.349564
+          ]
+        },
+        "highlight": {
+          "from": "#c68924",
+          "to": "#a97521",
+          "AA": 3,
+          "before": [
+            2.395307,
+            2.260633,
+            2.64798,
+            2.417939,
+            2.395307
+          ],
+          "after": [
+            3.193858,
+            3.028337,
+            3.500177,
+            3.221221,
+            3.193858
+          ]
+        },
+        "border": {
+          "from": "#bda986",
+          "to": "#928065",
+          "AA": 3,
+          "before": [
+            1.827127,
+            1.805136,
+            1.86412,
+            1.832435,
+            1.827127
+          ],
+          "after": [
+            3.051933,
+            3.013734,
+            3.115558,
+            3.059109,
+            3.051933
+          ]
+        },
+        "grid": {
+          "from": "#cbb998",
+          "to": "#908168",
+          "AA": 3,
+          "before": [
+            1.5348,
+            1.520912,
+            1.558036,
+            1.538322,
+            1.5348
+          ],
+          "after": [
+            3.036428,
+            3.008032,
+            3.083553,
+            3.042401,
+            3.036428
+          ]
+        },
+        "pen": {
+          "from": "#261b11",
+          "to": "#261b11",
+          "AA": 4.5,
+          "before": [
+            13.452354,
+            13.440971,
+            13.462027,
+            13.428795,
+            13.452354
+          ],
+          "after": [
+            13.452354,
+            13.440971,
+            13.462027,
+            13.428795,
+            13.452354
+          ]
+        },
+        "muted": {
+          "from": "#5f4e3a",
+          "to": "#5f4e3a",
+          "AA": 4.5,
+          "before": [
+            6.361819,
+            6.276034,
+            6.502614,
+            6.370952,
+            6.361819
+          ],
+          "after": [
+            6.361819,
+            6.276034,
+            6.502614,
+            6.370952,
+            6.361819
+          ]
+        },
+        "trim": {
+          "from": "#6b4319",
+          "to": "#6b4319",
+          "AA": 4.5,
+          "before": [
+            6.870786,
+            6.57516,
+            7.396325,
+            6.899877,
+            6.870786
+          ],
+          "after": [
+            6.870786,
+            6.57516,
+            7.396325,
+            6.899877,
+            6.870786
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "pair": [
+            "accent",
+            "accent2"
+          ],
+          "before": [
+            0.221645,
+            0.159121,
+            0.134467,
+            0.26344,
+            0.003612
+          ],
+          "after": [
+            0.226727,
+            0.173348,
+            0.109497,
+            0.264106,
+            0.053409
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent3"
+          ],
+          "before": [
+            0.203272,
+            0.068114,
+            0.074386,
+            0.254127,
+            0.004077
+          ],
+          "after": [
+            0.215906,
+            0.066877,
+            0.145947,
+            0.264867,
+            0.075748
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent4"
+          ],
+          "before": [
+            0.159572,
+            0.162442,
+            0.145643,
+            0.143136,
+            0.030268
+          ],
+          "after": [
+            0.187194,
+            0.194076,
+            0.145654,
+            0.184952,
+            0.110672
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "highlight"
+          ],
+          "before": [
+            0.23229,
+            0.209573,
+            0.254374,
+            0.216708,
+            0.217716
+          ],
+          "after": [
+            0.168501,
+            0.133203,
+            0.183797,
+            0.15519,
+            0.145006
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent3"
+          ],
+          "before": [
+            0.098289,
+            0.09546,
+            0.095249,
+            0.018925,
+            0.007689
+          ],
+          "after": [
+            0.157797,
+            0.158263,
+            0.155691,
+            0.11555,
+            0.129157
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent4"
+          ],
+          "before": [
+            0.128601,
+            0.006869,
+            0.063913,
+            0.132246,
+            0.026656
+          ],
+          "after": [
+            0.124233,
+            0.038806,
+            0.087816,
+            0.129972,
+            0.057264
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "highlight"
+          ],
+          "before": [
+            0.310745,
+            0.318272,
+            0.252695,
+            0.301238,
+            0.221329
+          ],
+          "after": [
+            0.27772,
+            0.284145,
+            0.22472,
+            0.267245,
+            0.198415
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "accent4"
+          ],
+          "before": [
+            0.187081,
+            0.097826,
+            0.138062,
+            0.12598,
+            0.034345
+          ],
+          "after": [
+            0.245809,
+            0.189426,
+            0.239313,
+            0.210043,
+            0.186421
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "highlight"
+          ],
+          "before": [
+            0.269704,
+            0.26072,
+            0.19447,
+            0.298741,
+            0.21364
+          ],
+          "after": [
+            0.159509,
+            0.127273,
+            0.076858,
+            0.201106,
+            0.069258
+          ]
+        },
+        {
+          "pair": [
+            "accent4",
+            "highlight"
+          ],
+          "before": [
+            0.318809,
+            0.324381,
+            0.312797,
+            0.257799,
+            0.247984
+          ],
+          "after": [
+            0.307896,
+            0.313292,
+            0.30246,
+            0.261612,
+            0.255678
+          ]
+        }
+      ]
+    },
+    "Obsidian": {
+      "surfaces": {
+        "paper": "#0d161f",
+        "panel": "#14202c",
+        "panelAlt": "#1a2938"
+      },
+      "roles": {
+        "accent": {
+          "from": "#e56a62",
+          "to": "#e56a62",
+          "AA": 3,
+          "before": [
+            4.632332,
+            5.302623,
+            3.645594,
+            4.593679,
+            4.632332
+          ],
+          "after": [
+            4.632332,
+            5.302623,
+            3.645594,
+            4.593679,
+            4.632332
+          ]
+        },
+        "accent2": {
+          "from": "#5ac8dc",
+          "to": "#46abc1",
+          "AA": 3,
+          "before": [
+            7.565848,
+            7.205529,
+            8.092504,
+            7.706189,
+            7.565848
+          ],
+          "after": [
+            5.539148,
+            5.271227,
+            5.932685,
+            5.700286,
+            5.539148
+          ]
+        },
+        "accent3": {
+          "from": "#7fd19e",
+          "to": "#7fd19e",
+          "AA": 3,
+          "before": [
+            8.120361,
+            7.919294,
+            8.379979,
+            8.020821,
+            8.120361
+          ],
+          "after": [
+            8.120361,
+            7.919294,
+            8.379979,
+            8.020821,
+            8.120361
+          ]
+        },
+        "accent4": {
+          "from": "#c09cff",
+          "to": "#c09cff",
+          "AA": 3,
+          "before": [
+            6.656793,
+            6.778372,
+            6.488436,
+            6.785403,
+            6.656793
+          ],
+          "after": [
+            6.656793,
+            6.778372,
+            6.488436,
+            6.785403,
+            6.656793
+          ]
+        },
+        "highlight": {
+          "from": "#f3c766",
+          "to": "#f3c766",
+          "AA": 3,
+          "before": [
+            9.287933,
+            9.836843,
+            8.439758,
+            8.961448,
+            9.287933
+          ],
+          "after": [
+            9.287933,
+            9.836843,
+            8.439758,
+            8.961448,
+            9.287933
+          ]
+        },
+        "border": {
+          "from": "#365066",
+          "to": "#627480",
+          "AA": 3,
+          "before": [
+            1.760101,
+            1.733883,
+            1.800103,
+            1.765908,
+            1.760101
+          ],
+          "after": [
+            3.052592,
+            3.040226,
+            3.069728,
+            3.050046,
+            3.052592
+          ]
+        },
+        "grid": {
+          "from": "#2c4459",
+          "to": "#64737c",
+          "AA": 3,
+          "before": [
+            1.465374,
+            1.447178,
+            1.493238,
+            1.469717,
+            1.465374
+          ],
+          "after": [
+            3.021576,
+            3.019317,
+            3.023131,
+            3.016304,
+            3.021576
+          ]
+        },
+        "pen": {
+          "from": "#f0e7d5",
+          "to": "#f0e7d5",
+          "AA": 4.5,
+          "before": [
+            12.054864,
+            12.337385,
+            11.615625,
+            11.967266,
+            12.054864
+          ],
+          "after": [
+            12.054864,
+            12.337385,
+            11.615625,
+            11.967266,
+            12.054864
+          ]
+        },
+        "muted": {
+          "from": "#9bb0c2",
+          "to": "#9bb0c2",
+          "AA": 4.5,
+          "before": [
+            6.616019,
+            6.592276,
+            6.649939,
+            6.614241,
+            6.616019
+          ],
+          "after": [
+            6.616019,
+            6.592276,
+            6.649939,
+            6.614241,
+            6.616019
+          ]
+        },
+        "trim": {
+          "from": "#e4bf74",
+          "to": "#e4bf74",
+          "AA": 4.5,
+          "before": [
+            8.463748,
+            8.912634,
+            7.769893,
+            8.336884,
+            8.463748
+          ],
+          "after": [
+            8.463748,
+            8.912634,
+            7.769893,
+            8.336884,
+            8.463748
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "pair": [
+            "accent",
+            "accent2"
+          ],
+          "before": [
+            0.278697,
+            0.164971,
+            0.232387,
+            0.347189,
+            0.133463
+          ],
+          "after": [
+            0.2524,
+            0.141509,
+            0.15544,
+            0.318596,
+            0.046825
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent3"
+          ],
+          "before": [
+            0.269509,
+            0.119121,
+            0.224823,
+            0.3144,
+            0.154105
+          ],
+          "after": [
+            0.269509,
+            0.119121,
+            0.224823,
+            0.3144,
+            0.154105
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent4"
+          ],
+          "before": [
+            0.222918,
+            0.211895,
+            0.230736,
+            0.210642,
+            0.097068
+          ],
+          "after": [
+            0.222918,
+            0.211895,
+            0.230736,
+            0.210642,
+            0.097068
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "highlight"
+          ],
+          "before": [
+            0.22718,
+            0.181806,
+            0.240157,
+            0.207059,
+            0.194421
+          ],
+          "after": [
+            0.22718,
+            0.181806,
+            0.240157,
+            0.207059,
+            0.194421
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent3"
+          ],
+          "before": [
+            0.100916,
+            0.102591,
+            0.098294,
+            0.04503,
+            0.020643
+          ],
+          "after": [
+            0.145268,
+            0.149488,
+            0.139684,
+            0.102686,
+            0.10728
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent4"
+          ],
+          "before": [
+            0.174406,
+            0.062412,
+            0.10695,
+            0.147125,
+            0.036395
+          ],
+          "after": [
+            0.180871,
+            0.091389,
+            0.088368,
+            0.146745,
+            0.050243
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "highlight"
+          ],
+          "before": [
+            0.217141,
+            0.207682,
+            0.168126,
+            0.226296,
+            0.060958
+          ],
+          "after": [
+            0.256767,
+            0.256954,
+            0.196699,
+            0.252401,
+            0.147596
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "accent4"
+          ],
+          "before": [
+            0.241526,
+            0.164387,
+            0.196849,
+            0.11677,
+            0.057038
+          ],
+          "after": [
+            0.241526,
+            0.164387,
+            0.196849,
+            0.11677,
+            0.057038
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "highlight"
+          ],
+          "before": [
+            0.146849,
+            0.109279,
+            0.070314,
+            0.182876,
+            0.040315
+          ],
+          "after": [
+            0.146849,
+            0.109279,
+            0.070314,
+            0.182876,
+            0.040315
+          ]
+        },
+        {
+          "pair": [
+            "accent4",
+            "highlight"
+          ],
+          "before": [
+            0.270024,
+            0.2679,
+            0.26249,
+            0.12268,
+            0.097353
+          ],
+          "after": [
+            0.270024,
+            0.2679,
+            0.26249,
+            0.12268,
+            0.097353
+          ]
+        }
+      ]
+    },
+    "Ink": {
+      "surfaces": {
+        "paper": "#ffffff",
+        "panel": "#ffffff",
+        "panelAlt": "#f3f3f3"
+      },
+      "roles": {
+        "accent": {
+          "from": "#121212",
+          "to": "#121212",
+          "AA": 3,
+          "before": [
+            16.882945,
+            16.882936,
+            16.882948,
+            16.882945,
+            16.882945
+          ],
+          "after": [
+            16.882945,
+            16.882936,
+            16.882948,
+            16.882945,
+            16.882945
+          ]
+        },
+        "accent2": {
+          "from": "#333333",
+          "to": "#333333",
+          "AA": 3,
+          "before": [
+            11.386463,
+            11.386459,
+            11.386464,
+            11.386463,
+            11.386463
+          ],
+          "after": [
+            11.386463,
+            11.386459,
+            11.386464,
+            11.386463,
+            11.386463
+          ]
+        },
+        "accent3": {
+          "from": "#4a4a4a",
+          "to": "#4a4a4a",
+          "AA": 3,
+          "before": [
+            7.986867,
+            7.986865,
+            7.986867,
+            7.986867,
+            7.986867
+          ],
+          "after": [
+            7.986867,
+            7.986865,
+            7.986867,
+            7.986867,
+            7.986867
+          ]
+        },
+        "accent4": {
+          "from": "#666666",
+          "to": "#666666",
+          "AA": 3,
+          "before": [
+            5.174594,
+            5.174593,
+            5.174594,
+            5.174594,
+            5.174594
+          ],
+          "after": [
+            5.174594,
+            5.174593,
+            5.174594,
+            5.174594,
+            5.174594
+          ]
+        },
+        "highlight": {
+          "from": "#121212",
+          "to": "#7a7a7a",
+          "AA": 3,
+          "before": [
+            16.882945,
+            16.882936,
+            16.882948,
+            16.882945,
+            16.882945
+          ],
+          "after": [
+            3.868358,
+            3.868358,
+            3.868358,
+            3.868358,
+            3.868358
+          ]
+        },
+        "border": {
+          "from": "#2a2a2a",
+          "to": "#2a2a2a",
+          "AA": 3,
+          "before": [
+            12.935418,
+            12.935413,
+            12.93542,
+            12.935418,
+            12.935418
+          ],
+          "after": [
+            12.935418,
+            12.935413,
+            12.93542,
+            12.935418,
+            12.935418
+          ]
+        },
+        "grid": {
+          "from": "#888888",
+          "to": "#888888",
+          "AA": 3,
+          "before": [
+            3.194683,
+            3.194683,
+            3.194683,
+            3.194683,
+            3.194683
+          ],
+          "after": [
+            3.194683,
+            3.194683,
+            3.194683,
+            3.194683,
+            3.194683
+          ]
+        },
+        "pen": {
+          "from": "#121212",
+          "to": "#121212",
+          "AA": 4.5,
+          "before": [
+            16.882945,
+            16.882936,
+            16.882948,
+            16.882945,
+            16.882945
+          ],
+          "after": [
+            16.882945,
+            16.882936,
+            16.882948,
+            16.882945,
+            16.882945
+          ]
+        },
+        "muted": {
+          "from": "#4d4d4d",
+          "to": "#4d4d4d",
+          "AA": 4.5,
+          "before": [
+            7.618084,
+            7.618082,
+            7.618084,
+            7.618084,
+            7.618084
+          ],
+          "after": [
+            7.618084,
+            7.618082,
+            7.618084,
+            7.618084,
+            7.618084
+          ]
+        },
+        "trim": {
+          "from": "#262626",
+          "to": "#262626",
+          "AA": 4.5,
+          "before": [
+            13.638472,
+            13.638466,
+            13.638473,
+            13.638472,
+            13.638472
+          ],
+          "after": [
+            13.638472,
+            13.638466,
+            13.638473,
+            13.638472,
+            13.638472
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "pair": [
+            "accent",
+            "accent2"
+          ],
+          "before": [
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889
+          ],
+          "after": [
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent3"
+          ],
+          "before": [
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916
+          ],
+          "after": [
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "accent4"
+          ],
+          "before": [
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075
+          ],
+          "after": [
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075
+          ]
+        },
+        {
+          "pair": [
+            "accent",
+            "highlight"
+          ],
+          "before": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "after": [
+            0.397306,
+            0.397306,
+            0.397306,
+            0.397306,
+            0.397306
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent3"
+          ],
+          "before": [
+            0.088027,
+            0.088027,
+            0.088027,
+            0.088027,
+            0.088027
+          ],
+          "after": [
+            0.088027,
+            0.088027,
+            0.088027,
+            0.088027,
+            0.088027
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "accent4"
+          ],
+          "before": [
+            0.189186,
+            0.189186,
+            0.189186,
+            0.189186,
+            0.189186
+          ],
+          "after": [
+            0.189186,
+            0.189186,
+            0.189186,
+            0.189186,
+            0.189186
+          ]
+        },
+        {
+          "pair": [
+            "accent2",
+            "highlight"
+          ],
+          "before": [
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889,
+            0.138889
+          ],
+          "after": [
+            0.258417,
+            0.258417,
+            0.258417,
+            0.258417,
+            0.258417
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "accent4"
+          ],
+          "before": [
+            0.101158,
+            0.101158,
+            0.101158,
+            0.101158,
+            0.101158
+          ],
+          "after": [
+            0.101158,
+            0.101158,
+            0.101158,
+            0.101158,
+            0.101158
+          ]
+        },
+        {
+          "pair": [
+            "accent3",
+            "highlight"
+          ],
+          "before": [
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916,
+            0.226916
+          ],
+          "after": [
+            0.17039,
+            0.17039,
+            0.17039,
+            0.17039,
+            0.17039
+          ]
+        },
+        {
+          "pair": [
+            "accent4",
+            "highlight"
+          ],
+          "before": [
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075,
+            0.328075
+          ],
+          "after": [
+            0.069232,
+            0.069232,
+            0.069232,
+            0.069232,
+            0.069232
+          ]
+        }
+      ]
+    }
+  },
+  "cells": [
+    {
+      "id": "matrix|Folio",
+      "grammar": "matrix",
+      "theme": "Folio",
+      "fixture": "phase, occupied cell, gap, row key, selected cell",
+      "backup": "Print the row key and a hatch for absence. Box the active intersection.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 16598,
+        "signatures": 526,
+        "fingerprint": "92cc2b30c10741382bbdc6a021ab4d837e006803e96b251a857cf6e33b71e952",
+        "text": {
+          "tested": 6269,
+          "review": 1451,
+          "chromatic": 6269,
+          "near": {
+            "ratio": 4.34990828,
+            "paint": "text|#3e6f8c|1000000",
+            "locator": [
+              "odyssey-matrix",
+              "base",
+              149,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 13828,
+          "review": 10364,
+          "chromatic": 13716,
+          "near": {
+            "ratio": 2.93319957,
+            "paint": "graphic|#2b7a57|780000",
+            "locator": [
+              "gormenghast-matrix",
+              "base",
+              425,
+              "links",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "matrix|Obsidian",
+      "grammar": "matrix",
+      "theme": "Obsidian",
+      "fixture": "phase, occupied cell, gap, row key, selected cell",
+      "backup": "Print the row key and a hatch for absence. Box the active intersection.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 16598,
+        "signatures": 552,
+        "fingerprint": "ddcc0ae756a33cb7d3c4da000d51235926b40285714362ac98ed451ac6967de7",
+        "text": {
+          "tested": 6269,
+          "review": 1470,
+          "chromatic": 6269,
+          "near": {
+            "ratio": 4.48789252,
+            "paint": "text|#649977|1000000",
+            "locator": [
+              "gormenghast-matrix",
+              "base",
+              585,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 13828,
+          "review": 9730,
+          "chromatic": 13716,
+          "near": {
+            "ratio": 2.97340305,
+            "paint": "graphic|#b57d18|760000",
+            "locator": [
+              "ulysses-matrix",
+              "base",
+              999,
+              "links",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "matrix|Ink",
+      "grammar": "matrix",
+      "theme": "Ink",
+      "fixture": "phase, occupied cell, gap, row key, selected cell",
+      "backup": "Print the row key and a hatch for absence. Box the active intersection.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 16584,
+        "signatures": 305,
+        "fingerprint": "c8db181ff75d40a9e11bed8d5111de28112271581aeefa17a2bfd2fbf50d39b3",
+        "text": {
+          "tested": 6269,
+          "review": 1297,
+          "chromatic": 0,
+          "near": {
+            "ratio": 3.32548732,
+            "paint": "text|#858585|1000000",
+            "locator": [
+              "moby-dick-matrix",
+              "base",
+              29,
+              "legend",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 13832,
+          "review": 8129,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.99115723,
+            "paint": "graphic|#8d8d8d|1000000",
+            "locator": [
+              "ulysses-matrix",
+              "base",
+              268,
+              "nodes",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "flow|Folio",
+      "grammar": "flow",
+      "theme": "Folio",
+      "fixture": "inflow, outflow, transfer, residual, active stream",
+      "backup": "Separate ribbons by a paper gap. Label values on rails and point arrows downstream.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 24282,
+        "signatures": 851,
+        "fingerprint": "f19326896700d171814ed5ba6f458e191625cdd0b84d0f4d44420a7450a07bd6",
+        "text": {
+          "tested": 8992,
+          "review": 2652,
+          "chromatic": 8992,
+          "near": {
+            "ratio": 4.344667,
+            "paint": "text|#9a5a24|1000000",
+            "locator": [
+              "black-company-flow",
+              "base",
+              43,
+              "legend",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 21308,
+          "review": 13886,
+          "chromatic": 21308,
+          "near": {
+            "ratio": 2.97358871,
+            "paint": "graphic|#b87618|1000000",
+            "locator": [
+              "expanse-flow",
+              "base",
+              57,
+              "grid",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "flow|Obsidian",
+      "grammar": "flow",
+      "theme": "Obsidian",
+      "fixture": "inflow, outflow, transfer, residual, active stream",
+      "backup": "Separate ribbons by a paper gap. Label values on rails and point arrows downstream.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 24282,
+        "signatures": 869,
+        "fingerprint": "e0642e4136f652d223aaf9cebf1672ebcfd8c9eca65d25464934aa0ccbb7dafe",
+        "text": {
+          "tested": 8992,
+          "review": 2416,
+          "chromatic": 8992,
+          "near": {
+            "ratio": 3.97872142,
+            "paint": "text|#b87618|1000000",
+            "locator": [
+              "rifters-flow",
+              "base",
+              46,
+              "legend",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 21308,
+          "review": 13239,
+          "chromatic": 21308,
+          "near": {
+            "ratio": 2.95823107,
+            "paint": "graphic|#7f8f88|720000",
+            "locator": [
+              "blood-meridian-flow",
+              "base",
+              604,
+              "links",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "flow|Ink",
+      "grammar": "flow",
+      "theme": "Ink",
+      "fixture": "inflow, outflow, transfer, residual, active stream",
+      "backup": "Separate ribbons by a paper gap. Label values on rails and point arrows downstream.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 25202,
+        "signatures": 257,
+        "fingerprint": "446968da733daff8e26b617d6e4e8b04a69730dfc0fbd98fd6a616dee38368c3",
+        "text": {
+          "tested": 8992,
+          "review": 2335,
+          "chromatic": 0,
+          "near": {
+            "ratio": 1.86857969,
+            "paint": "text|#121212|280000",
+            "locator": [
+              "babel-flow",
+              "marya-last-observed",
+              567,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 20286,
+          "review": 11908,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.99115723,
+            "paint": "graphic|#8d8d8d|1000000",
+            "locator": [
+              "babel-flow",
+              "base",
+              213,
+              "bands",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cosmology|Folio",
+      "grammar": "cosmology",
+      "theme": "Folio",
+      "fixture": "sphere, boundary, route, threshold, selected body",
+      "backup": "Number shells, interrupt the boundary at each gate and give the body a pointer.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 36320,
+        "signatures": 741,
+        "fingerprint": "f6a1f6e7f9b2691ab6423ebd4b6d32e5ff4799db3c00e1748bbe8293db75645b",
+        "text": {
+          "tested": 17458,
+          "review": 12050,
+          "chromatic": 17458,
+          "near": {
+            "ratio": 4.47635553,
+            "paint": "text|#736651|1000000",
+            "locator": [
+              "malazan-cosmology",
+              "base",
+              64,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 13738,
+          "review": 11759,
+          "chromatic": 13738,
+          "near": {
+            "ratio": 2.96449847,
+            "paint": "graphic|#ae6d46|920000",
+            "locator": [
+              "divine-comedy-cosmology",
+              "base",
+              303,
+              "links",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cosmology|Obsidian",
+      "grammar": "cosmology",
+      "theme": "Obsidian",
+      "fixture": "sphere, boundary, route, threshold, selected body",
+      "backup": "Number shells, interrupt the boundary at each gate and give the body a pointer.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 40640,
+        "signatures": 860,
+        "fingerprint": "f31f5f59935887ecc12bfc4edc7d405525ae676e355584c65e4026f1641baab0",
+        "text": {
+          "tested": 17458,
+          "review": 6956,
+          "chromatic": 17458,
+          "near": {
+            "ratio": 1.56595277,
+            "paint": "text|#faf3e4|160000",
+            "locator": [
+              "divine-comedy-cosmology",
+              "expand-violence-three-rounds",
+              645,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 18058,
+          "review": 14382,
+          "chromatic": 18058,
+          "near": {
+            "ratio": 2.97993046,
+            "paint": "graphic|#c95b63|850000",
+            "locator": [
+              "wizard-knight-cosmology",
+              "base",
+              721,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cosmology|Ink",
+      "grammar": "cosmology",
+      "theme": "Ink",
+      "fixture": "sphere, boundary, route, threshold, selected body",
+      "backup": "Number shells, interrupt the boundary at each gate and give the body a pointer.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 36230,
+        "signatures": 155,
+        "fingerprint": "849793aff80826da94473123cc2bd9a94b6d0f34c067060efb9a660930e5fd6b",
+        "text": {
+          "tested": 17458,
+          "review": 6956,
+          "chromatic": 0,
+          "near": {
+            "ratio": 1.40404298,
+            "paint": "text|#121212|160000",
+            "locator": [
+              "divine-comedy-cosmology",
+              "expand-violence-three-rounds",
+              342,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 13576,
+          "review": 8504,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.83892416,
+            "paint": "graphic|#555555|620000",
+            "locator": [
+              "malazan-cosmology",
+              "base",
+              752,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "epistemic|Folio",
+      "grammar": "epistemic",
+      "theme": "Folio",
+      "fixture": "knows, suspects, denies, missing, reveal",
+      "backup": "Spell out the state beside each witness and use separate shapes.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11960,
+        "signatures": 613,
+        "fingerprint": "ef4b5f97449a8527a75c0bff8631de9e75a855ac38506b8f9bc2bcbac6656303",
+        "text": {
+          "tested": 4004,
+          "review": 1832,
+          "chromatic": 4004,
+          "near": {
+            "ratio": 4.41881546,
+            "paint": "text|#8e5f14|1000000",
+            "locator": [
+              "earthsea-epistemic",
+              "base",
+              83,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9943,
+          "review": 6787,
+          "chromatic": 9943,
+          "near": {
+            "ratio": 2.90727003,
+            "paint": "graphic|#8c2b40|600000",
+            "locator": [
+              "earthsea-epistemic",
+              "base",
+              51,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "epistemic|Obsidian",
+      "grammar": "epistemic",
+      "theme": "Obsidian",
+      "fixture": "knows, suspects, denies, missing, reveal",
+      "backup": "Spell out the state beside each witness and use separate shapes.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11960,
+        "signatures": 650,
+        "fingerprint": "ea651005c306900ee9b8458304d67c1bfe7ac371c4de3e55b6575104d575ac75",
+        "text": {
+          "tested": 4004,
+          "review": 1467,
+          "chromatic": 4004,
+          "near": {
+            "ratio": 4.48044064,
+            "paint": "text|#bb7e75|1000000",
+            "locator": [
+              "earthsea-epistemic",
+              "base",
+              163,
+              "nodes",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9943,
+          "review": 6943,
+          "chromatic": 9943,
+          "near": {
+            "ratio": 2.78384014,
+            "paint": "graphic|#83a083|600000",
+            "locator": [
+              "hyperion-epistemic",
+              "base",
+              55,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "epistemic|Ink",
+      "grammar": "epistemic",
+      "theme": "Ink",
+      "fixture": "knows, suspects, denies, missing, reveal",
+      "backup": "Spell out the state beside each witness and use separate shapes.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11987,
+        "signatures": 175,
+        "fingerprint": "d5411b0460c51b098486af12f12fe48527e79c8c7ba71a907d3d6ba523a1bd70",
+        "text": {
+          "tested": 4004,
+          "review": 1722,
+          "chromatic": 0,
+          "near": {
+            "ratio": 1.69314901,
+            "paint": "text|#121212|240000",
+            "locator": [
+              "earthsea-epistemic",
+              "base-story-order",
+              93,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9808,
+          "review": 5770,
+          "chromatic": 213,
+          "near": {
+            "ratio": 2.47118686,
+            "paint": "graphic|#555555|550000",
+            "locator": [
+              "hyperion-epistemic",
+              "base",
+              31,
+              "bands",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "faction-board|Folio",
+      "grammar": "faction-board",
+      "theme": "Folio",
+      "fixture": "seat, ally, enemy, defector, focus",
+      "backup": "Badge the seat and add relation glyphs. Carry the name across a defection.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 48,
+        "commands": 34473,
+        "signatures": 333,
+        "fingerprint": "9f1335e394fe3871138278d17a809a9832d772eebe9ee7a0b547d72af586ebaa",
+        "text": {
+          "tested": 8719,
+          "review": 4462,
+          "chromatic": 8719,
+          "near": {
+            "ratio": 4.4663891,
+            "paint": "text|#1f6a4e|920000",
+            "locator": [
+              "asoiaf-board",
+              "base",
+              215,
+              "titles",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 22572,
+          "review": 16996,
+          "chromatic": 22572,
+          "near": {
+            "ratio": 2.97358871,
+            "paint": "graphic|#b87618|1000000",
+            "locator": [
+              "asoiaf-board",
+              "base",
+              131,
+              "legend",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "faction-board|Obsidian",
+      "grammar": "faction-board",
+      "theme": "Obsidian",
+      "fixture": "seat, ally, enemy, defector, focus",
+      "backup": "Badge the seat and add relation glyphs. Carry the name across a defection.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 48,
+        "commands": 34473,
+        "signatures": 387,
+        "fingerprint": "47f0e6b0e4db8bb190f6071056518bd2c2efa2a697d3759413364ac59eef2e45",
+        "text": {
+          "tested": 8719,
+          "review": 3172,
+          "chromatic": 8719,
+          "near": {
+            "ratio": 4.48339325,
+            "paint": "text|#a88397|1000000",
+            "locator": [
+              "elderlings-board",
+              "base",
+              740,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 22572,
+          "review": 15565,
+          "chromatic": 22572,
+          "near": {
+            "ratio": 2.97014016,
+            "paint": "graphic|#e4bf74|467500",
+            "locator": [
+              "asoiaf-board",
+              "rivals-council-view",
+              218,
+              "bands",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "faction-board|Ink",
+      "grammar": "faction-board",
+      "theme": "Ink",
+      "fixture": "seat, ally, enemy, defector, focus",
+      "backup": "Badge the seat and add relation glyphs. Carry the name across a defection.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 48,
+        "commands": 34425,
+        "signatures": 257,
+        "fingerprint": "90c98cd2f4a1ca88af536d7b34f6eab963be19f2a756df5d28e452b423234f99",
+        "text": {
+          "tested": 8719,
+          "review": 3921,
+          "chromatic": 0,
+          "near": {
+            "ratio": 4.42415663,
+            "paint": "text|#505050|800000",
+            "locator": [
+              "sun-eater-board",
+              "marlowe-ego-web",
+              506,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 22572,
+          "review": 14812,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.96210186,
+            "paint": "graphic|#121212|450000",
+            "locator": [
+              "asoiaf-board",
+              "base",
+              195,
+              "bands",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "phase-space|Folio",
+      "grammar": "phase-space",
+      "theme": "Folio",
+      "fixture": "branch, orbit, return, divergence, cursor",
+      "backup": "Add direction arrows and use different endpoint symbols.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 19076,
+        "signatures": 847,
+        "fingerprint": "98d2aa710b2f4b93404b2c392cb6579941151556b34b97559f4ac9753e01043e",
+        "text": {
+          "tested": 5540,
+          "review": 1811,
+          "chromatic": 5540,
+          "near": {
+            "ratio": 4.23967567,
+            "paint": "text|#2b6144|850000",
+            "locator": [
+              "firefall-phase",
+              "apparent-crew-illusion",
+              441,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 15568,
+          "review": 10703,
+          "chromatic": 15568,
+          "near": {
+            "ratio": 2.93809883,
+            "paint": "graphic|#1f5a7a|650000",
+            "locator": [
+              "coldfire-phase",
+              "base",
+              404,
+              "links",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "phase-space|Obsidian",
+      "grammar": "phase-space",
+      "theme": "Obsidian",
+      "fixture": "branch, orbit, return, divergence, cursor",
+      "backup": "Add direction arrows and use different endpoint symbols.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 19076,
+        "signatures": 858,
+        "fingerprint": "2db7110739b5d88e163b597cdc22232ca61f30f46f1fc9a44d0032f562363755",
+        "text": {
+          "tested": 5540,
+          "review": 1712,
+          "chromatic": 5540,
+          "near": {
+            "ratio": 4.39501137,
+            "paint": "text|#7fd19e|660000",
+            "locator": [
+              "coldfire-phase",
+              "base",
+              29,
+              "bands",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 15568,
+          "review": 10215,
+          "chromatic": 15568,
+          "near": {
+            "ratio": 2.88271558,
+            "paint": "graphic|#e56a62|691200",
+            "locator": [
+              "coldfire-phase",
+              "mount-shaitan-inversion",
+              227,
+              "labels",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "phase-space|Ink",
+      "grammar": "phase-space",
+      "theme": "Ink",
+      "fixture": "branch, orbit, return, divergence, cursor",
+      "backup": "Add direction arrows and use different endpoint symbols.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 36,
+        "commands": 18395,
+        "signatures": 558,
+        "fingerprint": "f5e72efb6a280658ead50dfec4f30f4cc4cad998dbac5dfe134515a6a15645d7",
+        "text": {
+          "tested": 5540,
+          "review": 1703,
+          "chromatic": 0,
+          "near": {
+            "ratio": 3.78903896,
+            "paint": "text|#4d4d4d|720000",
+            "locator": [
+              "coldfire-phase",
+              "base",
+              25,
+              "bands",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 14929,
+          "review": 9436,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.97174581,
+            "paint": "graphic|#444444|580000",
+            "locator": [
+              "firefall-phase",
+              "base",
+              472,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mandala|Folio",
+      "grammar": "mandala",
+      "theme": "Folio",
+      "fixture": "ring, spoke, sector, void, selection",
+      "backup": "Keep a radial index and label each spoke at the rim.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 18475,
+        "signatures": 751,
+        "fingerprint": "784088aeb029ff83527c918f4c15c87b5e5320d628d8850293302a493f347f75",
+        "text": {
+          "tested": 10319,
+          "review": 4522,
+          "chromatic": 10319,
+          "near": {
+            "ratio": 4.4975771,
+            "paint": "text|#9c3543|880000",
+            "locator": [
+              "little-big-mandala",
+              "fairies-parliament-crossing",
+              168,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 8894,
+          "review": 6772,
+          "chromatic": 8894,
+          "near": {
+            "ratio": 2.99527591,
+            "paint": "graphic|#3d6f8e|780000",
+            "locator": [
+              "little-big-mandala",
+              "base",
+              207,
+              "bands",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mandala|Obsidian",
+      "grammar": "mandala",
+      "theme": "Obsidian",
+      "fixture": "ring, spoke, sector, void, selection",
+      "backup": "Keep a radial index and label each spoke at the rim.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 18475,
+        "signatures": 760,
+        "fingerprint": "b74d48d7f4e9e28a8f2f260919ce818937276927498690b62d213f04b3d41ce7",
+        "text": {
+          "tested": 10319,
+          "review": 4439,
+          "chromatic": 10319,
+          "near": {
+            "ratio": 4.47998017,
+            "paint": "text|#be7c7a|1000000",
+            "locator": [
+              "mrs-dalloway-mandala",
+              "base",
+              472,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 8894,
+          "review": 4758,
+          "chromatic": 8894,
+          "near": {
+            "ratio": 2.97176999,
+            "paint": "graphic|#ab7f7b|740000",
+            "locator": [
+              "mrs-dalloway-mandala",
+              "base",
+              240,
+              "links",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mandala|Ink",
+      "grammar": "mandala",
+      "theme": "Ink",
+      "fixture": "ring, spoke, sector, void, selection",
+      "backup": "Keep a radial index and label each spoke at the rim.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 18450,
+        "signatures": 301,
+        "fingerprint": "53cbc0500741f786643793b2fc50bbfd1fb02756963bb21fecf440585fd8be7a",
+        "text": {
+          "tested": 10319,
+          "review": 4414,
+          "chromatic": 0,
+          "near": {
+            "ratio": 4.36553173,
+            "paint": "text|#4d4d4d|780000",
+            "locator": [
+              "dark-mandala",
+              "apocalypse-quantum-loophole",
+              771,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 8892,
+          "review": 4954,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.89946846,
+            "paint": "graphic|#4d4d4d|600000",
+            "locator": [
+              "dark-mandala",
+              "base",
+              137,
+              "grid",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cast-hierarchy|Folio",
+      "grammar": "cast-hierarchy",
+      "theme": "Folio",
+      "fixture": "office, incumbent, succession, vacancy, chosen office",
+      "backup": "Use vacancy hatching and distinguish the office ID from the person.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 14583,
+        "signatures": 2128,
+        "fingerprint": "55c3fff0045139278de9a8224e48abb95e4532b34fe0e41fc652c45406c24d9f",
+        "text": {
+          "tested": 4610,
+          "review": 2287,
+          "chromatic": 4610,
+          "near": {
+            "ratio": 4.49857561,
+            "paint": "text|#9c3224|860000",
+            "locator": [
+              "moby-dick-hierarchy",
+              "ch48-scope-guard",
+              27,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 12321,
+          "review": 9139,
+          "chromatic": 12321,
+          "near": {
+            "ratio": 2.99902113,
+            "paint": "graphic|#40352a|560000",
+            "locator": [
+              "red-rising-hierarchy",
+              "four-subversion-breaches",
+              84,
+              "bands",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cast-hierarchy|Obsidian",
+      "grammar": "cast-hierarchy",
+      "theme": "Obsidian",
+      "fixture": "office, incumbent, succession, vacancy, chosen office",
+      "backup": "Use vacancy hatching and distinguish the office ID from the person.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 14583,
+        "signatures": 2256,
+        "fingerprint": "2eab911f6ea8a4d82747efddaaf17a9842653606272bd7233856346c2742ed4e",
+        "text": {
+          "tested": 4610,
+          "review": 2111,
+          "chromatic": 4610,
+          "near": {
+            "ratio": 4.39057479,
+            "paint": "text|#9bb0c2|750000",
+            "locator": [
+              "banished-hierarchy",
+              "base-official-offices",
+              514,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 12321,
+          "review": 8466,
+          "chromatic": 12321,
+          "near": {
+            "ratio": 2.99913427,
+            "paint": "graphic|#80a07d|650000",
+            "locator": [
+              "banished-hierarchy",
+              "base",
+              116,
+              "bands",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cast-hierarchy|Ink",
+      "grammar": "cast-hierarchy",
+      "theme": "Ink",
+      "fixture": "office, incumbent, succession, vacancy, chosen office",
+      "backup": "Use vacancy hatching and distinguish the office ID from the person.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 24,
+        "commands": 14535,
+        "signatures": 301,
+        "fingerprint": "0842e5d283f45774fb82eb3dbaff1acc940aeeb83639bad4e8f8cb0f5020712c",
+        "text": {
+          "tested": 4610,
+          "review": 2084,
+          "chromatic": 18,
+          "near": {
+            "ratio": 4.36553173,
+            "paint": "text|#4d4d4d|780000",
+            "locator": [
+              "banished-hierarchy",
+              "domhain-brothers-split",
+              395,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 12297,
+          "review": 7354,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.96210186,
+            "paint": "graphic|#121212|450000",
+            "locator": [
+              "banished-hierarchy",
+              "other-ties-and-vonn",
+              360,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "itinerary|Folio",
+      "grammar": "itinerary",
+      "theme": "Folio",
+      "fixture": "visited, proposed, missed, repeated, active stop",
+      "backup": "Number visits. Repeat station labels and label planned legs explicitly.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 13283,
+        "signatures": 246,
+        "fingerprint": "4ca626bf6fff18776fc792fd5ba3de11a286186bce2ea16896090747c182292d",
+        "text": {
+          "tested": 4776,
+          "review": 1139,
+          "chromatic": 4776,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "text|#c68924|1000000",
+            "locator": [
+              "aeneid-itinerary",
+              "base",
+              289,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 10168,
+          "review": 7856,
+          "chromatic": 10168,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "graphic|#c68924|1000000",
+            "locator": [
+              "aeneid-itinerary",
+              "base",
+              29,
+              "legend",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "itinerary|Obsidian",
+      "grammar": "itinerary",
+      "theme": "Obsidian",
+      "fixture": "visited, proposed, missed, repeated, active stop",
+      "backup": "Number visits. Repeat station labels and label planned legs explicitly.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 13283,
+        "signatures": 279,
+        "fingerprint": "72d4683ac257b66140f4a0a8c103a92e9847b9fb9556b7d1056103bb135f3aa3",
+        "text": {
+          "tested": 4776,
+          "review": 1101,
+          "chromatic": 4776,
+          "near": {
+            "ratio": 2.29784583,
+            "paint": "text|#f3c766|340000",
+            "locator": [
+              "aeneid-itinerary",
+              "confirmed-dwells-audit",
+              289,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 10168,
+          "review": 7687,
+          "chromatic": 10168,
+          "near": {
+            "ratio": 2.85296589,
+            "paint": "graphic|#e4bf74|450000",
+            "locator": [
+              "aeneid-itinerary",
+              "base",
+              242,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "itinerary|Ink",
+      "grammar": "itinerary",
+      "theme": "Ink",
+      "fixture": "visited, proposed, missed, repeated, active stop",
+      "backup": "Number visits. Repeat station labels and label planned legs explicitly.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 13427,
+        "signatures": 173,
+        "fingerprint": "0409e54cac11b751198e9c8a224e1e0368bb72c312521fb3c211d8f04e75b7fd",
+        "text": {
+          "tested": 4776,
+          "review": 1008,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.16363204,
+            "paint": "text|#141414|340000",
+            "locator": [
+              "aeneid-itinerary",
+              "confirmed-dwells-audit",
+              291,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 10342,
+          "review": 7000,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.86051253,
+            "paint": "graphic|#181818|450000",
+            "locator": [
+              "aeneid-itinerary",
+              "base",
+              237,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ledger|Folio",
+      "grammar": "ledger",
+      "theme": "Folio",
+      "fixture": "debit, credit, subtotal, unknown, selected row",
+      "backup": "Use signed numerals with column rules and spell out unknown values.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 25,
+        "commands": 10112,
+        "signatures": 140,
+        "fingerprint": "71429006527392c8acdc64a5bf5472c5f8335e71677af3ab14781d92e2f25ef2",
+        "text": {
+          "tested": 4199,
+          "review": 1154,
+          "chromatic": 4199,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "text|#c68924|1000000",
+            "locator": [
+              "dying-earth-ledger",
+              "base",
+              25,
+              "legend",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 7643,
+          "review": 5795,
+          "chromatic": 7643,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "graphic|#c68924|1000000",
+            "locator": [
+              "dying-earth-ledger",
+              "base",
+              22,
+              "legend",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ledger|Obsidian",
+      "grammar": "ledger",
+      "theme": "Obsidian",
+      "fixture": "debit, credit, subtotal, unknown, selected row",
+      "backup": "Use signed numerals with column rules and spell out unknown values.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 25,
+        "commands": 10112,
+        "signatures": 148,
+        "fingerprint": "7a10eb53372bf39c2463cf5f55331d9fee332aeb8e561b55974f25d9931e8068",
+        "text": {
+          "tested": 4199,
+          "review": 938,
+          "chromatic": 4199,
+          "near": {
+            "ratio": 2.04098064,
+            "paint": "text|#f0e7d5|250000",
+            "locator": [
+              "dying-earth-ledger",
+              "iucounu-creditor-account",
+              66,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 7643,
+          "review": 5270,
+          "chromatic": 7643,
+          "near": {
+            "ratio": 1.76010143,
+            "paint": "graphic|#365066|1000000",
+            "locator": [
+              "dying-earth-ledger",
+              "base",
+              16,
+              "legend",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ledger|Ink",
+      "grammar": "ledger",
+      "theme": "Ink",
+      "fixture": "debit, credit, subtotal, unknown, selected row",
+      "backup": "Use signed numerals with column rules and spell out unknown values.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 25,
+        "commands": 10087,
+        "signatures": 97,
+        "fingerprint": "e9feb0aefd904c2fa81c77e0976489e8209981f690ea3cf7294765f6ab713ef6",
+        "text": {
+          "tested": 4199,
+          "review": 938,
+          "chromatic": 0,
+          "near": {
+            "ratio": 1.73483814,
+            "paint": "text|#121212|250000",
+            "locator": [
+              "dying-earth-ledger",
+              "iucounu-creditor-account",
+              65,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 7643,
+          "review": 4653,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.1948957,
+            "paint": "graphic|#888888|720000",
+            "locator": [
+              "dying-earth-ledger",
+              "base",
+              63,
+              "grid",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "testimony|Folio",
+      "grammar": "testimony",
+      "theme": "Folio",
+      "fixture": "claim, witness, contradiction, gap, compared passage",
+      "backup": "Print speaker codes and a cross for contradiction.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11609,
+        "signatures": 177,
+        "fingerprint": "6490295a3440a74f44fec1775d4dc5fc0e1e430c913f0ae7985af8c8f1c7fb1b",
+        "text": {
+          "tested": 4209,
+          "review": 1381,
+          "chromatic": 4209,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "text|#c68924|1000000",
+            "locator": [
+              "dracula-testimony",
+              "base",
+              285,
+              "titles",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9954,
+          "review": 6930,
+          "chromatic": 9954,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "graphic|#c68924|1000000",
+            "locator": [
+              "dracula-testimony",
+              "base",
+              28,
+              "legend",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "testimony|Obsidian",
+      "grammar": "testimony",
+      "theme": "Obsidian",
+      "fixture": "claim, witness, contradiction, gap, compared passage",
+      "backup": "Print speaker codes and a cross for contradiction.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11609,
+        "signatures": 193,
+        "fingerprint": "cdc41a4dd1dd929b1fb1adac98ec4f2dbeb2b0ab17ce6e8c4da0d61eea3c65e7",
+        "text": {
+          "tested": 4209,
+          "review": 1305,
+          "chromatic": 4209,
+          "near": {
+            "ratio": 2.67624605,
+            "paint": "text|#f0e7d5|340000",
+            "locator": [
+              "dracula-testimony",
+              "dr-wax-to-typescript",
+              264,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9954,
+          "review": 6510,
+          "chromatic": 9954,
+          "near": {
+            "ratio": 2.29784583,
+            "paint": "graphic|#f3c766|340000",
+            "locator": [
+              "sorcerers-house-testimony",
+              "carrier-derivations",
+              292,
+              "nodes",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "testimony|Ink",
+      "grammar": "testimony",
+      "theme": "Ink",
+      "fixture": "claim, witness, contradiction, gap, compared passage",
+      "backup": "Print speaker codes and a cross for contradiction.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 30,
+        "commands": 11579,
+        "signatures": 105,
+        "fingerprint": "ff7a821ff613a256212be90a3fb04097b372f20777245afdc31ec9c770f24905",
+        "text": {
+          "tested": 4209,
+          "review": 1305,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.18098348,
+            "paint": "text|#121212|340000",
+            "locator": [
+              "dracula-testimony",
+              "dr-wax-to-typescript",
+              263,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 9954,
+          "review": 6025,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.12948081,
+            "paint": "graphic|#181818|340000",
+            "locator": [
+              "sorcerers-house-testimony",
+              "carrier-derivations",
+              235,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "forks|Folio",
+      "grammar": "forks",
+      "theme": "Folio",
+      "fixture": "trunk, alternative, convergence, closed path, chosen path",
+      "backup": "Label both outcomes. Use a ring at the join and a bar at the closed branch.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 6721,
+        "signatures": 179,
+        "fingerprint": "59d8053d77b6807a1740cd096fc3d8784118a0e3d827371b979db118c3a2a7e2",
+        "text": {
+          "tested": 2217,
+          "review": 591,
+          "chromatic": 2217,
+          "near": {
+            "ratio": 3.25851243,
+            "paint": "text|#b86b11|1000000",
+            "locator": [
+              "aegypt-forks",
+              "flip-fuel-pump-gate",
+              36,
+              "hud",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 5333,
+          "review": 3410,
+          "chromatic": 5333,
+          "near": {
+            "ratio": 2.9139782,
+            "paint": "graphic|#a13528|650000",
+            "locator": [
+              "aegypt-forks",
+              "base",
+              82,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "forks|Obsidian",
+      "grammar": "forks",
+      "theme": "Obsidian",
+      "fixture": "trunk, alternative, convergence, closed path, chosen path",
+      "backup": "Label both outcomes. Use a ring at the join and a bar at the closed branch.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 6721,
+        "signatures": 178,
+        "fingerprint": "721e0b7dab59db59ba4fbb394fbc1597fdb3da7558fb3841a6d5333560e2cc2f",
+        "text": {
+          "tested": 2217,
+          "review": 558,
+          "chromatic": 2217,
+          "near": {
+            "ratio": 2.52632834,
+            "paint": "text|#f0e7d5|320000",
+            "locator": [
+              "aegypt-forks",
+              "enacted-history-only",
+              312,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 5333,
+          "review": 3371,
+          "chromatic": 5333,
+          "near": {
+            "ratio": 2.8125125,
+            "paint": "graphic|#7fd19e|450000",
+            "locator": [
+              "aegypt-forks",
+              "base",
+              177,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "forks|Ink",
+      "grammar": "forks",
+      "theme": "Ink",
+      "fixture": "trunk, alternative, convergence, closed path, chosen path",
+      "backup": "Label both outcomes. Use a ring at the join and a bar at the closed branch.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 6541,
+        "signatures": 146,
+        "fingerprint": "26ced3c4a95e6e3b66152c6a86d79e16dccd727601b3c24edd96b33672ee984d",
+        "text": {
+          "tested": 2217,
+          "review": 558,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.06952348,
+            "paint": "text|#121212|320000",
+            "locator": [
+              "aegypt-forks",
+              "enacted-history-only",
+              303,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 5171,
+          "review": 2957,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.99701296,
+            "paint": "graphic|#101010|450000",
+            "locator": [
+              "aegypt-forks",
+              "flip-fuel-pump-gate",
+              221,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "score|Folio",
+      "grammar": "score",
+      "theme": "Folio",
+      "fixture": "voice, overlap, rest, refrain, playhead",
+      "backup": "Maintain named staves and a double bar cursor.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 12,
+        "commands": 5262,
+        "signatures": 180,
+        "fingerprint": "c7dc2b844ebe88ac3c117a1ed737a3b10614f2b23dfd32c516725d5e25cd467f",
+        "text": {
+          "tested": 1471,
+          "review": 706,
+          "chromatic": 1471,
+          "near": {
+            "ratio": 3.66926998,
+            "paint": "text|#261b11|560000",
+            "locator": [
+              "mrs-dalloway-score",
+              "recollections-and-ties",
+              184,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 4439,
+          "review": 3481,
+          "chromatic": 4439,
+          "near": {
+            "ratio": 2.57132583,
+            "paint": "graphic|#9c2f24|560000",
+            "locator": [
+              "mrs-dalloway-score",
+              "recollections-and-ties",
+              173,
+              "nodes",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "score|Obsidian",
+      "grammar": "score",
+      "theme": "Obsidian",
+      "fixture": "voice, overlap, rest, refrain, playhead",
+      "backup": "Maintain named staves and a double bar cursor.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 12,
+        "commands": 5262,
+        "signatures": 184,
+        "fingerprint": "29d7402a03f684708393b89a617939479f297f4ced34b52637958492622fc813",
+        "text": {
+          "tested": 1471,
+          "review": 694,
+          "chromatic": 1471,
+          "near": {
+            "ratio": 3.84722381,
+            "paint": "text|#b0761e|1000000",
+            "locator": [
+              "mrs-dalloway-score",
+              "base",
+              105,
+              "titles",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 4439,
+          "review": 3470,
+          "chromatic": 4439,
+          "near": {
+            "ratio": 2.47496215,
+            "paint": "graphic|#809795|560000",
+            "locator": [
+              "ulysses-score",
+              "echoes-and-stopped-watch",
+              321,
+              "nodes",
+              "fill",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "score|Ink",
+      "grammar": "score",
+      "theme": "Ink",
+      "fixture": "voice, overlap, rest, refrain, playhead",
+      "backup": "Maintain named staves and a double bar cursor.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 12,
+        "commands": 5250,
+        "signatures": 141,
+        "fingerprint": "b4f16df358ff5d61b09a3893265fe687dc15fec15638739711a93057b35f5891",
+        "text": {
+          "tested": 1471,
+          "review": 643,
+          "chromatic": 0,
+          "near": {
+            "ratio": 4.15233635,
+            "paint": "text|#121212|560000",
+            "locator": [
+              "mrs-dalloway-score",
+              "recollections-and-ties",
+              178,
+              "annotations",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 4439,
+          "review": 2976,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.70113692,
+            "paint": "graphic|#484848|550000",
+            "locator": [
+              "mrs-dalloway-score",
+              "base",
+              328,
+              "annotations",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "concordance|Folio",
+      "grammar": "concordance",
+      "theme": "Folio",
+      "fixture": "lemma, variant, parallel, omitted, active occurrence",
+      "backup": "Add line numbers, omission marks and underlined spans.",
+      "status": "live probe",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 11880,
+        "signatures": 412,
+        "fingerprint": "afb4795f08ad1395aacc61a36d83253340dbec9732b7424844bedd15c1fb51ab",
+        "text": {
+          "tested": 3224,
+          "review": 1004,
+          "chromatic": 3224,
+          "near": {
+            "ratio": 3.87438549,
+            "paint": "text|#3a7a8a|1000000",
+            "locator": [
+              "piranesi-concordance",
+              "base",
+              209,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 11436,
+          "review": 8248,
+          "chromatic": 11436,
+          "near": {
+            "ratio": 2.395307,
+            "paint": "graphic|#c68924|1000000",
+            "locator": [
+              "moby-dick-concordance",
+              "ch99-doubloon-peak",
+              481,
+              "hud",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "concordance|Obsidian",
+      "grammar": "concordance",
+      "theme": "Obsidian",
+      "fixture": "lemma, variant, parallel, omitted, active occurrence",
+      "backup": "Add line numbers, omission marks and underlined spans.",
+      "status": "live probe",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 11880,
+        "signatures": 428,
+        "fingerprint": "131e342ad64987d06d45bfa9a410f7f363f6b483c2925764c40918af75742c82",
+        "text": {
+          "tested": 3224,
+          "review": 916,
+          "chromatic": 3224,
+          "near": {
+            "ratio": 3.84722381,
+            "paint": "text|#b0761e|1000000",
+            "locator": [
+              "moby-dick-concordance",
+              "ch99-doubloon-peak",
+              512,
+              "labels",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 11436,
+          "review": 8232,
+          "chromatic": 11436,
+          "near": {
+            "ratio": 2.94587969,
+            "paint": "graphic|#f3c766|440000",
+            "locator": [
+              "moby-dick-concordance",
+              "merge-doubloon-lemma",
+              256,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "concordance|Ink",
+      "grammar": "concordance",
+      "theme": "Ink",
+      "fixture": "lemma, variant, parallel, omitted, active occurrence",
+      "backup": "Add line numbers, omission marks and underlined spans.",
+      "status": "live probe",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": {
+        "scenes": 18,
+        "commands": 11862,
+        "signatures": 199,
+        "fingerprint": "419827a2204f20478420fb1055322a089b7ee16d87876a3fbf6b793fa7c3e716",
+        "text": {
+          "tested": 3224,
+          "review": 912,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.87712331,
+            "paint": "text|#121212|440000",
+            "locator": [
+              "moby-dick-concordance",
+              "merge-doubloon-lemma",
+              252,
+              "titles",
+              "fill",
+              null,
+              null
+            ]
+          }
+        },
+        "graphic": {
+          "tested": 11436,
+          "review": 7002,
+          "chromatic": 0,
+          "near": {
+            "ratio": 2.92772095,
+            "paint": "graphic|#141414|450000",
+            "locator": [
+              "moby-dick-concordance",
+              "base",
+              89,
+              "nodes",
+              "stroke",
+              null,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minard|Folio",
+      "grammar": "minard",
+      "theme": "Folio",
+      "fixture": "advance, retreat, detached, uncertain count, current tally",
+      "backup": "Repeat direction arrows and the tally. Use a broken casing at uncertain counts.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "minard|Obsidian",
+      "grammar": "minard",
+      "theme": "Obsidian",
+      "fixture": "advance, retreat, detached, uncertain count, current tally",
+      "backup": "Repeat direction arrows and the tally. Use a broken casing at uncertain counts.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "minard|Ink",
+      "grammar": "minard",
+      "theme": "Ink",
+      "fixture": "advance, retreat, detached, uncertain count, current tally",
+      "backup": "Repeat direction arrows and the tally. Use a broken casing at uncertain counts.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    },
+    {
+      "id": "plan-section|Folio",
+      "grammar": "plan-section",
+      "theme": "Folio",
+      "fixture": "cut, projection, void, datum, active storey",
+      "backup": "Use a heavy section cut, labeled elevation ticks and explicit void symbols.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "plan-section|Obsidian",
+      "grammar": "plan-section",
+      "theme": "Obsidian",
+      "fixture": "cut, projection, void, datum, active storey",
+      "backup": "Use a heavy section cut, labeled elevation ticks and explicit void symbols.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "plan-section|Ink",
+      "grammar": "plan-section",
+      "theme": "Ink",
+      "fixture": "cut, projection, void, datum, active storey",
+      "backup": "Use a heavy section cut, labeled elevation ticks and explicit void symbols.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    },
+    {
+      "id": "blocking|Folio",
+      "grammar": "blocking",
+      "theme": "Folio",
+      "fixture": "speaker, listener, occluded, overheard, selected beat",
+      "backup": "Use named actors and lettered sight and hearing keys.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "blocking|Obsidian",
+      "grammar": "blocking",
+      "theme": "Obsidian",
+      "fixture": "speaker, listener, occluded, overheard, selected beat",
+      "backup": "Use named actors and lettered sight and hearing keys.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "blocking|Ink",
+      "grammar": "blocking",
+      "theme": "Ink",
+      "fixture": "speaker, listener, occluded, overheard, selected beat",
+      "backup": "Use named actors and lettered sight and hearing keys.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    },
+    {
+      "id": "isochrone|Folio",
+      "grammar": "isochrone",
+      "theme": "Folio",
+      "fixture": "source, reachable, blocked, unknown, time contour",
+      "backup": "Label elapsed units on each isoline and hatch blocked cells.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "isochrone|Obsidian",
+      "grammar": "isochrone",
+      "theme": "Obsidian",
+      "fixture": "source, reachable, blocked, unknown, time contour",
+      "backup": "Label elapsed units on each isoline and hatch blocked cells.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "isochrone|Ink",
+      "grammar": "isochrone",
+      "theme": "Ink",
+      "fixture": "source, reachable, blocked, unknown, time contour",
+      "backup": "Label elapsed units on each isoline and hatch blocked cells.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    },
+    {
+      "id": "stemma|Folio",
+      "grammar": "stemma",
+      "theme": "Folio",
+      "fixture": "witness, copy, lost, contamination, selected exemplar",
+      "backup": "Use sigla and dotted outlines for lost exemplars. Label each incoming edge.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "stemma|Obsidian",
+      "grammar": "stemma",
+      "theme": "Obsidian",
+      "fixture": "witness, copy, lost, contamination, selected exemplar",
+      "backup": "Use sigla and dotted outlines for lost exemplars. Label each incoming edge.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "stemma|Ink",
+      "grammar": "stemma",
+      "theme": "Ink",
+      "fixture": "witness, copy, lost, contamination, selected exemplar",
+      "backup": "Use sigla and dotted outlines for lost exemplars. Label each incoming edge.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    },
+    {
+      "id": "ephemeris|Folio",
+      "grammar": "ephemeris",
+      "theme": "Folio",
+      "fixture": "body, horizon, observed, inferred, current hour",
+      "backup": "Use printed times and a horizon tick. Alternate filled and hollow glyphs.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.36182,
+        "graphic": 1.5348,
+        "deltaOK": [
+          0.098289,
+          0.006869,
+          0.063913,
+          0.018925,
+          0.003612
+        ],
+        "flagged": [
+          [
+            "accent",
+            "accent2"
+          ],
+          [
+            "accent",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent3"
+          ],
+          [
+            "accent2",
+            "accent4"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.36182,
+        "graphic": 3.03643,
+        "deltaOK": [
+          0.124233,
+          0.038806,
+          0.076858,
+          0.11555,
+          0.053409
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#154c68",
+        "accent3": "#387755",
+        "accent4": "#51275c",
+        "highlight": "#a97521",
+        "border": "#928065",
+        "grid": "#908168"
+      },
+      "stress": null
+    },
+    {
+      "id": "ephemeris|Obsidian",
+      "grammar": "ephemeris",
+      "theme": "Obsidian",
+      "fixture": "body, horizon, observed, inferred, current hour",
+      "backup": "Use printed times and a horizon tick. Alternate filled and hollow glyphs.",
+      "status": "proposed contract",
+      "before": {
+        "text": 6.61602,
+        "graphic": 1.46537,
+        "deltaOK": [
+          0.100916,
+          0.062412,
+          0.070314,
+          0.04503,
+          0.020643
+        ],
+        "flagged": [
+          [
+            "accent2",
+            "accent3"
+          ]
+        ]
+      },
+      "after": {
+        "text": 6.61602,
+        "graphic": 3.02158,
+        "deltaOK": [
+          0.145268,
+          0.091389,
+          0.070314,
+          0.102686,
+          0.040315
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "accent2": "#46abc1",
+        "border": "#627480",
+        "grid": "#64737c"
+      },
+      "stress": null
+    },
+    {
+      "id": "ephemeris|Ink",
+      "grammar": "ephemeris",
+      "theme": "Ink",
+      "fixture": "body, horizon, observed, inferred, current hour",
+      "backup": "Use printed times and a horizon tick. Alternate filled and hollow glyphs.",
+      "status": "proposed contract",
+      "before": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flagged": [
+          [
+            "accent",
+            "highlight"
+          ]
+        ]
+      },
+      "after": {
+        "text": 7.61808,
+        "graphic": 3.19468,
+        "deltaOK": [
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232,
+          0.069232
+        ],
+        "flagged": []
+      },
+      "patch": {
+        "highlight": "#7a7a7a"
+      },
+      "stress": null
+    }
+  ],
+  "inkFixes": [
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "base",
+        206,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 4,
+      "fromPaint": "text|#f7f2e6|1000000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 14.75487,
+      "after": 16.48298
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "base",
+        207,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 2,
+      "fromPaint": "text|#d5ccb8|1000000",
+      "inside": "#1f1f1f",
+      "toHex": "#dedede",
+      "opacity": 1,
+      "before": 10.32816,
+      "after": 12.25173
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "five-pilgrim-redemptions",
+        206,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 2,
+      "fromPaint": "text|#f7f2e6|560000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 5.52311,
+      "after": 16.48298
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "five-pilgrim-redemptions",
+        207,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#d5ccb8|560000",
+      "inside": "#1f1f1f",
+      "toHex": "#dedede",
+      "opacity": 1,
+      "before": 4.18572,
+      "after": 12.25173
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "escaped-mount-patronage",
+        206,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#f7f2e6|200000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.83786,
+      "after": 16.48298
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "escaped-mount-patronage",
+        207,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#d5ccb8|200000",
+      "inside": "#1f1f1f",
+      "toHex": "#dedede",
+      "opacity": 1,
+      "before": 1.63272,
+      "after": 12.25173
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "daoist-lingxiao-court",
+        206,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 2,
+      "fromPaint": "text|#f7f2e6|720000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 8.22662,
+      "after": 16.48298
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "daoist-lingxiao-court",
+        207,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#d5ccb8|720000",
+      "inside": "#1f1f1f",
+      "toHex": "#dedede",
+      "opacity": 1,
+      "before": 6.00341,
+      "after": 12.25173
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "vulture-peak-apotheosis",
+        206,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 2,
+      "fromPaint": "text|#f7f2e6|170000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.6636,
+      "after": 16.48298
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "journey-to-the-west-hierarchy",
+        "vulture-peak-apotheosis",
+        207,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#d5ccb8|170000",
+      "inside": "#1f1f1f",
+      "toHex": "#dedede",
+      "opacity": 1,
+      "before": 1.50584,
+      "after": 12.25173
+    },
+    {
+      "grammar": "cast-hierarchy|Ink",
+      "first": [
+        "red-rising-hierarchy",
+        "eidmi-extinction-lock",
+        232,
+        "labels",
+        "fill",
+        null,
+        null
+      ],
+      "uses": 1,
+      "fromPaint": "text|#f7f2e6|880000",
+      "inside": "#1f1f1f",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 11.66487,
+      "after": 16.48298
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "earthsea-epistemic",
+        "base",
+        130,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 119,
+      "fromPaint": "graphic|#fbf6ea|600000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 4.33923,
+      "after": 9.43854
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "earthsea-epistemic",
+        "base-story-order",
+        194,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 29,
+      "fromPaint": "graphic|#fbf6ea|80000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.24827,
+      "after": 9.43854
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "earthsea-epistemic",
+        "sparrowhawk-persists",
+        130,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 32,
+      "fromPaint": "graphic|#fbf6ea|100000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.31887,
+      "after": 9.43854
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "earthsea-epistemic",
+        "sparrowhawk-persists",
+        275,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 25,
+      "fromPaint": "graphic|#fbf6ea|130000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.43137,
+      "after": 9.43854
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "hyperion-epistemic",
+        "base-briefing-only",
+        115,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 4,
+      "fromPaint": "graphic|#fbf6ea|140000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.47066,
+      "after": 9.43854
+    },
+    {
+      "grammar": "epistemic|Ink",
+      "first": [
+        "hyperion-epistemic",
+        "procedural-certainty-tier1",
+        115,
+        "nodes",
+        "stroke",
+        null,
+        null
+      ],
+      "uses": 4,
+      "fromPaint": "graphic|#fbf6ea|90000",
+      "inside": "#464646",
+      "toHex": "#ffffff",
+      "opacity": 1,
+      "before": 1.28313,
+      "after": 9.43854
+    }
+  ],
+  "redundancy": [
+    {
+      "role": "accent",
+      "symbol": "circle",
+      "dash": "solid"
+    },
+    {
+      "role": "accent2",
+      "symbol": "square",
+      "dash": "7 3"
+    },
+    {
+      "role": "accent3",
+      "symbol": "diamond",
+      "dash": "2 3"
+    },
+    {
+      "role": "accent4",
+      "symbol": "triangle",
+      "dash": "7 2 2 2"
+    },
+    {
+      "role": "highlight",
+      "symbol": "double ring",
+      "dash": "double stroke"
+    }
+  ],
+  "citations": [
+    {
+      "id": "wcag",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "locator": "1.4.1, 1.4.3, 1.4.11",
+      "evidence": "primary"
+    },
+    {
+      "id": "adjacent",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "locator": "Adjacent colors and necessary graphics",
+      "evidence": "secondary"
+    },
+    {
+      "id": "alpha",
+      "url": "https://www.w3.org/TR/compositing-1/#simplealphacompositing",
+      "locator": "5.1 simple compositing",
+      "evidence": "primary"
+    },
+    {
+      "id": "cvd",
+      "url": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+      "locator": "Machado, Oliveira and Fernandes. Severity 1.0 rows",
+      "evidence": "primary"
+    },
+    {
+      "id": "ok",
+      "url": "https://www.w3.org/TR/css-color-4/#color-difference-OK",
+      "locator": "Distance in Oklab",
+      "evidence": "primary"
+    },
+    {
+      "id": "diagram",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/atlas/render/diagram.js#L1161-L1218",
+      "locator": "prepare and buildScene",
+      "evidence": "primary"
+    },
+    {
+      "id": "theme",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/atlas/render/diagram-00-scene.js#L138-L165",
+      "locator": "role resolution",
+      "evidence": "primary"
+    },
+    {
+      "id": "svg",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/atlas/render/diagram-00-scene.js#L1072-L1203",
+      "locator": "paint attributes",
+      "evidence": "primary"
+    },
+    {
+      "id": "cast",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/atlas/render/diagram-08-hierarchy.js#L1623-L1636",
+      "locator": "dark header text",
+      "evidence": "primary"
+    },
+    {
+      "id": "implied",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/atlas/render/diagram-04-epistemic.js#L194-L204",
+      "locator": "implied ring",
+      "evidence": "primary"
+    },
+    {
+      "id": "folio",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/engine/styles/10-parchment.json#L105",
+      "locator": "diagram palette",
+      "evidence": "primary"
+    },
+    {
+      "id": "obsidian",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/engine/styles/20-relief.json#L77",
+      "locator": "diagram palette",
+      "evidence": "primary"
+    },
+    {
+      "id": "ink",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/engine/styles/30-ink.json#L77",
+      "locator": "diagram palette",
+      "evidence": "primary"
+    },
+    {
+      "id": "math",
+      "url": "https://github.com/spincyc/mythograph/blob/2d3a72685b3542cd3685d5c6c31c6056dad907a5/research/craft/accessible-palettes.json",
+      "locator": "/math matrices and D65 Oklab conversion",
+      "evidence": "primary"
+    }
+  ],
+  "locator": [
+    "sheet",
+    "preset or base",
+    "zero-based command",
+    "layer",
+    "channel",
+    "definition or null",
+    "stop or null"
+  ],
+  "signature": "type|sRGB hex|opacity product in millionths",
+  "extractor": "const fs=require('node:fs'), {compile}=require('./engine/spec'), atlas=require('./atlas/render/diagram');\nconst ids=require('./data/collection.json').maps.map(s=>s.split('/')[0]).filter(s=>JSON.parse(fs.readFileSync('data/'+s+'/geography.json')).chart==='diagram').sort();\nconst {worlds}=compile({ids}), sample=worlds[0];\nconst names='paper panel panelAlt pen trim muted accent accent2 accent3 accent4 highlight border grid'.split(' ');\nconst tokens=Object.fromEntries(Object.entries(sample.styles).map(([k,v])=>[v.label,Object.fromEntries(names.map(n=>[n,v[n]]))]));\nconst report={}, sheets={};\nlet full=process.env.MYTHOGRAPH_PAINTS==='1';\nfor(const w of worlds){\n const g=w.geography,key=g.archetype;\n const states=[null,...g.dynamic.presets];\n sheets[w.id]={grammar:key,presets:states.slice(1).map(r=>r.id)};\n for(const c of Object.values(w.styles)){\n  if(names.some(n=>tokens[c.label][n]!==c[n]))throw Error('new palette '+w.id);\n  const row=report[key+'|'+c.label]??={scenes:0,commands:0,unsupported:0,paints:{}};\n  for(const v of states){\n   const geom=v?atlas.prepare(g,v):atlas.prepare(g);\n   const scene=atlas.buildScene(c,g,geom,w,v?{dynamicView:v}:{});\n   row.scenes++;row.commands+=scene.cmds.length;\n   scene.cmds.forEach((cmd,idx)=>{\n    const type=cmd.op==='text'?'text':'graphic';\n    if(['bg','ornaments'].includes(cmd.layer))return;\n    for(const prop of ['fill','stroke']){\n     let color=cmd[prop];\n     if(!color||color==='none'||color==='transparent') continue;\n     if(prop==='stroke'&&(cmd.sw??cmd.width??1)<=0)continue;\n     const id=/^url\\(#(.+)\\)$/.exec(color)?.[1];\n     const grad=scene.defs.grads.find(z=>z.id===id), pat=scene.defs.patterns.find(z=>z.id===id);\n     const stops=grad?.stops??(pat?[pat]:[{color,op:1}]);\n     for (const [i,stop] of stops.entries()){\n     color=stop.color;\n     if(color==='white')color='#ffffff';\n     if(color==='black')color='#000000';\n     if(/^#[a-f0-9]{3}$/i.test(color))color=color[0]+color.slice(1).split('').map(q=>q+q).join('');\n     if(!/^#[a-f0-9]{6}$/i.test(color)){row.unsupported++;continue}\n     const rnd=q=>Math.round(q*100)/100;\n     const alpha=rnd(cmd.opacity??1)*rnd(stop.op??1)*rnd(type==='text'?1:cmd[prop+'Op']??1);\n     if(alpha<=0)continue;\n     const signature=[type,color.toLowerCase(),Math.round(alpha*1e6)].join('|');\n     const source=[w.id,v?.id??'base',idx,cmd.layer??null,prop,id??null,id?i:null];\n     const rec=row.paints[signature]??=[0,source];rec[0]++;\n     if(full)process.stdout.write(JSON.stringify([key,c.label,signature,source])+'\\n');\n    }\n    }\n   });\n  }\n }\n}\nif(!full)console.log(JSON.stringify({tokens,sheets,report}));\n",
+  "selfCheck": "import json,math,itertools,hashlib,os,copy,subprocess,functools\nfrom pathlib import Path\nif not __debug__:raise RuntimeError('Enable Python assertions')\ndef digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()\ndef rgb(h):return tuple(int(h[i:i+2],16)/255 for i in [1,3,5])\ndef decode(v):return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4\ndef dot(a,b):return sum(x*y for x,y in zip(a,b))\ndef transform(mat,v):return tuple(dot(row,v) for row in mat)\nmaths=json.loads(Path('research/craft/accessible-palettes.json').read_text())['math']\ndef lum(v):return dot(maths['Y'],v)\ndef contrast(a,b):return (max(a,b)+.05)/(min(a,b)+.05)\n@functools.lru_cache(None)\ndef simulate(h,i):\n    lin=tuple(decode(c) for c in rgb(h))\n    v=[max(0,min(1,c)) for c in transform(maths['matrices'][i],lin)]\n    cube=[max(c,0)**(1/3) for c in transform(maths['linearToLMS'],v)]\n    return lum(v),transform(maths['cubeRootLMSToOklab'],cube)\ndef minimum(h,t,i=0):\n    return min(contrast(simulate(h,i)[0],simulate(t[bg],i)[0]) for bg in fields)\nfields=['paper','panel','panelAlt']\nmarks=['accent','accent2','accent3','accent4','highlight']\nlabels=['pen','muted','trim']\nroles=marks+['border','grid']+labels\ndef limit(r):return 4.5 if r in labels else 3\ndef mix(a,b,i):return '#'+''.join('%02x'%round(x*(255-i)+y*i) for x,y in zip(rgb(a),rgb(b)))\ndef profile(t):\n    after=t.copy()\n    values={}\n    for r in roles:\n        old=t[r]\n        new=next(v for i in range(256) if min(minimum(v:=mix(old,t['pen'],i),t,j) for j in range(5))>=limit(r))\n        if r=='highlight' and old==t['accent']:new='#7a7a7a'\n        new={'#1f5a7a':'#154c68','#2b6144':'#387755','#6a3a7a':'#51275c','#5ac8dc':'#46abc1'}.get(old,new)\n        after[r]=new\n        values[r]={'from':old,'to':new,'AA':limit(r),'before':[round(minimum(old,t,j),6) for j in range(5)],'after':[round(minimum(new,t,j),6) for j in range(5)]}\n        assert all(minimum(new,t,j)>=limit(r) for j in range(5))\n    pairs=[]\n    for r,s in itertools.combinations(marks,2):\n        def table(colors):return [round(math.dist(simulate(colors[r],j)[1],simulate(colors[s],j)[1]),6)for j in range(5)]\n        pairs.append(dict(pair=[r,s],before=table(t),after=table(after)))\n    return dict(surfaces={k:t[k] for k in fields},roles=values,pairs=pairs)\ndef stress(token,alpha,t):\n    fg=rgb(token)\n    result=[]\n    for k in fields:\n        bg=rgb(t[k])\n        fgY=lum([decode(alpha*f+(1-alpha)*b)for f,b in zip(fg,bg)])\n        result.append(contrast(fgY,simulate(t[k],0)[0]))\n    return min(result)\ndef survey(row,t,theme):\n    bins={k:dict(tested=0,review=0,chromatic=0) for k in ['text','graphic']}\n    for signature,(occurrences,example) in row['paints'].items():\n        kind,hexcode,a=signature.split('|')\n        result=stress(hexcode,int(a)/1000000,t)\n        rec=bins[kind]\n        threshold=4.5 if kind=='text' else 3\n        rec['tested']+=occurrences\n        if len(set(rgb(hexcode)))>1:rec['chromatic']+=occurrences\n        if result<threshold:\n            rec['review']+=occurrences\n            # Nearest miss is useful for regression at decision boundaries.\n            if result>rec.get('near',{}).get('ratio',-1):\n                rec['near']=dict(ratio=round(result,8),paint=signature,locator=example)\n    assert row['unsupported']==0\n    return dict(scenes=row['scenes'],commands=row['commands'],signatures=len(row['paints']),fingerprint=digest(row['paints']),**bins)\ndef matrix(features,live):\n    profiles={label:profile(t) for label,t in live['tokens'].items()}\n    cells=[]\n    for typ,meaning in features.items():\n        installed=typ in {v['grammar'] for v in live['sheets'].values()}\n        if not installed:assert Path('research/diagrams-v3/'+typ+'.json').is_file()\n        for label,tok in live['tokens'].items():\n            p=profiles[label]\n            key=typ+'|'+label\n            test=survey(live['report'][key],tok,label) if installed else None\n            def summary(state):\n                def low(what):return round(min(p['roles'][r][state][0] for r in what),5)\n                return dict(text=low(labels),graphic=low(roles[:-3]),deltaOK=[min(q[state][j] for q in p['pairs']) for j in range(5)],flagged=[q['pair'] for q in p['pairs'] if min(q[state])<.03])\n            cells.append(dict(id=key,grammar=typ,theme=label,fixture=meaning[0],backup=meaning[1],status='live probe' if test else 'proposed contract',before=summary('before'),after=summary('after'),patch={k:v['to'] for k,v in p['roles'].items() if v['to']!=v['from']},stress=test))\n    return profiles,cells\ndef inkcases(live):\n    rows=[]\n    for k,row in live['report'].items():\n        if not k.endswith('|Ink'):continue\n        for sig,(count,loc) in row['paints'].items():\n            kind,h,alpha=sig.split('|')\n            if len(set(rgb(h)))==1:continue\n            bg='#1f1f1f' if kind=='text' else '#464646'\n            to={'#f7f2e6':'#ffffff','#d5ccb8':'#dedede','#fbf6ea':'#ffffff'}[h]\n            surface=dict.fromkeys(fields,bg)\n            rows.append(dict(grammar=k,first=loc,uses=count,fromPaint=sig,inside=bg,toHex=to,opacity=1,before=round(stress(h,int(alpha)/1e6,surface),5),after=round(stress(to,1,surface),5)))\n    return rows\ndef patch(theme,signature,tok,after):\n    kind,h,a=signature.split('|')\n    if theme=='Ink' and len(set(rgb(h)))>1:\n        return 'inside',{'#f7f2e6':'#ffffff','#d5ccb8':'#dedede','#fbf6ea':'#ffffff'}[h],1\n    threshold=4.5 if kind=='text' else 3\n    if stress(h,int(a)/1e6,tok)>=threshold:return None\n    key='pen' if kind=='text' else next((r for r in marks+['border','grid'] if tok[r]==h),'pen')\n    return 'isolate',after['roles'][key]['to'],1\np=Path('research/craft-v2/theme-proofing-20.json')\nd=json.loads(p.read_text())\ndef extract():\n    return json.loads(subprocess.check_output(['node','-e',d['extractor']],env={k:v for k,v in os.environ.items() if k!='MYTHOGRAPH_PAINTS'}))\nlive=extract()\nassert digest(maths)==d['mathSHA'] and len(live['sheets'])==65\nassert sum(1+len(v['presets']) for v in live['sheets'].values())==391\nassert len(live['report'])==42\nassert d['extractorSHA']==hashlib.sha256(d['extractor'].encode()).hexdigest()\nprofiles,cells=matrix(d['designs'],live)\ncases=inkcases(live)\ndef verify(x):\n    assert len(x['designs'])==20 and digest(x['designs'])==x['designSHA']\n    assert x['sheets']==live['sheets'] and x['profiles']==profiles\n    assert x['cells']==cells and len(cells)==60 and len({r['id'] for r in cells})==60\n    assert sum(r['stress'] is None for r in cells)==18\n    assert x['inkFixes']==cases and sum(q['uses'] for q in cases)==231\n    assert all(q['after']>=4.5 and len(set(rgb(q['toHex'])))==1 for q in cases)\n    assert len({(q['symbol'],q['dash']) for q in x['redundancy']})==5\n    assert all(c['after']['text']>=4.5 and c['after']['graphic']>=3 and not c['after']['flagged'] for c in cells)\n    assert x['thresholds']==dict(text=4.5,graphic=3,reviewDeltaOK=.03)\n    assert abs(contrast(0,1)-21)<1e-10 and abs(decode(.04045)-.04045/12.92)<1e-12\n    assert 4.47<minimum('#777777',dict.fromkeys(fields,'#ffffff'))<4.5\n    assert stress('#000000',.25,dict.fromkeys(fields,'#ffffff'))<3\nverify(d)\nchanges=[('cells.0.before.text',0),('cells.1.after.graphic',2.99999),('cells.2.stress.commands',1),('cells.3.stress.fingerprint','drift'),('cells.59.status','live probe'),('profiles.Ink.roles.highlight.to','#121212'),('profiles.Folio.roles.grid.to','#cbb998'),('profiles.Obsidian.pairs.0.after',[0]*5),('inkFixes.0.toHex','#fffcee'),('thresholds.text',3),('thresholds.reviewDeltaOK',0),('redundancy.1',d['redundancy'][0]),('sheets',{}),('designs.minard.0','')]\nfor path,val in changes:\n    trial=copy.deepcopy(d)\n    q=trial\n    *keys,j=path.split('.')\n    for k in keys:q=q[int(k) if k.isdigit() else k]\n    q[int(j) if j.isdigit() else j]=val\n    try:verify(trial)\n    except AssertionError:continue\n    raise AssertionError(path)\n# Validate every candidate recipe. This is a diagnostic for possible essential marks.\nfor k,row in live['report'].items():\n    theme=k.split('|')[1];t=live['tokens'][theme]\n    for signature in row['paints']:\n        action=patch(theme,signature,t,profiles[theme])\n        if not action:continue\n        role,h,a=action\n        if role=='isolate':\n            assert stress(h,a,t)>=(4.5 if signature.startswith('text') else 3)\n        else:assert any(q['fromPaint']==signature and h==q['toHex'] for q in cases)\n        if theme=='Ink':assert len(set(rgb(h)))==1\nif os.environ.get('MYTHOGRAPH_PAINTS')=='1':\n    # JSONL on stdout. Include only candidates where the role requires review.\n    proc=subprocess.Popen(['node','-e',d['extractor']],stdout=subprocess.PIPE,text=True)\n    cache={}\n    for line in proc.stdout:\n        grammar,theme,sig,loc=json.loads(line)\n        if (theme,sig) not in cache:cache[theme,sig]=patch(theme,sig,live[\"tokens\"][theme],profiles[theme])\n        action=cache[theme,sig]\n        if action:print(json.dumps([grammar,theme,loc,sig,action],separators=(',',':')))\n    assert proc.wait()==0\nelse:print('60 cells, 1173 scenes, 14 rejected mutations')\n"
+}

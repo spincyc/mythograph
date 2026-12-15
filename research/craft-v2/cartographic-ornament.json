@@ -1,0 +1,299 @@
+{
+  "id": "cartographic-ornament",
+  "title": "A wind rose is a claim • Six small ornaments for two renderers",
+  "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+  "summary": "Six procedurally drawn examples share SVG paths and Canvas2D commands. An explicit historical model, one reserved slot and a strict byte ceiling govern every plate.",
+  "confidence": "Historical motifs documented in catalogues and drawings. Geometry and year ranges are editorial. Renderer prototypes tested separately from production.",
+  "targets": [
+    "atlas/render/ornament.js",
+    "atlas/canvas/ornament.js",
+    "atlas/canvas/core.js",
+    "atlas/canvas/land.js",
+    "atlas/cartography.js",
+    "atlas/render/sky.js",
+    "atlas/render/elevation.js"
+  ],
+  "styles": [
+    "engine/styles/10-parchment.json",
+    "engine/styles/20-relief.json",
+    "engine/styles/30-ink.json"
+  ],
+  "generator": "function plate(profile, palette, options) {\n  const {id,chart,interval,tradition}=profile\n  const {x,y,year,geo,layers,blocked,datapoint}=options\n  const disp=options.displayOpts || options.display || {}\n  if (options.skipOrnaments || disp.ornaments===false || disp.ornament===false || !layers.frame || !options.reserved || options.occupied) return null\n  if (chart!==geo.chart || tradition!==options.tradition || !Number.isInteger(year) || year<interval[0] || year>interval[1]) return null\n  if (['dial','web'].includes(id) && (geo.polar || !layers.compass || options.mixedProjection)) return null\n  if (id==='datum' && (!layers.axis || !datapoint || !datapoint.label || datapoint.y!==y+56 || !geo.axis?.ticks?.some(t=>t.label===datapoint.label && t.y===datapoint.y))) return null\n  if (![x,y].every(Number.isInteger) || x<18 || x>1270 || y<18 || y>830 || !Array.isArray(blocked)) return null\n  if (blocked.some(([l,t,r,b])=>x-5<r && x+117>l && y-5<b && y+117>t)) return null\n  const {pen,trim,ink}=palette\n  if (![pen,trim].every(v=>/^#[0-9a-f]{6}$/i.test(v))) return null\n  const commands=[]\n  const emit=(d,stroke=pen,width=1,fill='none')=>commands.push({type:'path',d,stroke,width,fill})\n  const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')\n  const circle=(a,b,r)=>'M'+(a-r)+' '+b+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z'\n  const at=(i,n,r)=>[Math.round(56+r*Math.sin(2*Math.PI*i/n)),Math.round(56-r*Math.cos(2*Math.PI*i/n))]\n  const pt=(...args)=>at(...args).join(' ')\n  if(id==='web'){\n    const nodes=Array.from({length:8},(_,i)=>at(i,8,46))\n    const lines=k=>rep(k===4?4:8,i=>'M'+nodes[i].join(' ')+'L'+nodes[(i+k)%8].join(' '))\n    emit(lines(1)+lines(3),trim,.75)\n    emit(lines(2)+lines(4),pen,1)\n    emit(nodes.map(p=>circle(...p,3)).join('')+circle(56,56,5),pen,1.2)\n  } else if(id==='survey'){\n    const slope=(i,s)=>{\n      const x=12+4*i,h=33+Math.abs(i-11)*2\n      return 'M'+x+' '+h+'l'+Math.sign(i-11)*(s?2:5)+' '+(s?6:11+6*(i%3))\n    }\n    emit(rep(23,i=>slope(i,false)),trim,.95)\n    emit(rep(12,i=>slope(i*2,true)),pen,1.65)\n    const station=(x,y)=>'M'+x+' '+(y-4)+'l-4 7h8ZM'+(x-7)+' '+y+'h4m6 0h4M'+x+' '+(y-8)+'v4'\n    emit('M17 88L56 16L95 88Z',trim,.8)\n    emit(station(17,88)+station(56,16)+station(95,88),pen,1.35)\n  } else if(id==='rubric'){\n    const red=ink?pen:'#9f2531',blue=ink?trim:'#254990'\n    const leaf='q1 10 8 12q-1 -9 -8 -12Z'\n    const leafY='q10 1 12 8q-9 -1 -12 -8Z'\n    emit('M8 105V8H105M13 105V13H105M23 8V23H8',red,1.45)\n    emit('M18 105V18H105M8 28H28V8',blue,1)\n    emit(rep(4,i=>'M'+(30+i*19)+' 13'+leaf+'M13 '+(30+i*19)+leafY),'none',1,red)\n    emit(rep(4,i=>'M'+(39+i*19)+' 18'+leaf+'M18 '+(39+i*19)+leafY),'none',1,blue)\n    emit('M34 34Q58 35 44 51Q40 39 34 34Q35 58 51 44Q39 40 34 34Z',red,1.3)\n  } else if(id==='dial'){\n    emit(circle(56,56,49)+circle(56,56,44)+circle(56,56,8),trim,1.1)\n    emit(rep(16,i=>'M'+pt(i,16,i%2?28:43)+'L'+pt(i+.5,16,10)+'L56 56L'+pt(i-.5,16,10)+'Z'),pen,.9)\n    emit(rep(16,i=>'M'+pt(i,16,i%2?28:43)+'L'+pt(i+.5,16,10)+'L56 56Z'),'none',1,trim)\n  } else if(id==='rete'){\n    emit(circle(56,56,48)+circle(56,42,32)+circle(56,42,27)+circle(56,56,4),trim,2)\n    emit('M8 56H52M60 56H104M56 60V104M56 8V15',pen,2.5)\n    emit(rep(12,i=>{\n      const p=r=>[Math.round(56+r*Math.sin(i*Math.PI/6)),Math.round(42-r*Math.cos(i*Math.PI/6))].join(' ')\n      return 'M'+p(27)+'L'+p(32)\n    }),pen,1.2)\n    emit('M56 83C24 90 20 61 45 72C33 73 44 83 56 83ZM56 83C88 90 92 61 67 72C79 73 68 83 56 83ZM16 56Q7 40 25 30Q16 44 20 56ZM96 56Q105 40 87 30Q96 44 92 56Z','none',1,pen)\n  } else if(id==='datum'){\n    emit('M7 56H105M76 49V63M98 49V63',pen,1.45)\n    emit('M12 42H40L26 56ZM26 56H40V42',pen,1.3)\n    emit('M12 42H26V56Z','none',1,pen)\n    emit(rep(5,i=>'M'+(47+i*5)+' 56l-5 7'),trim,1)\n  } else return null\n  const paths=commands.map(c=>'<path d=\"'+c.d+'\" fill=\"'+c.fill+'\" stroke=\"'+c.stroke+'\" stroke-width=\"'+c.width+'\"/>').join('')\n  const svg='<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"'+x+'\" y=\"'+y+'\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\">'+paths+'</svg>'\n  const canvas={x,y,commands}\n  const bytes=s=>new TextEncoder().encode(s).length\n  const sizes=[bytes(svg),bytes(JSON.stringify(canvas))]\n  return sizes.every(n=>n<2000)?{svg,canvas,sizes}:null\n}\n",
+  "canvasAdapter": "function paint(ctx, ac, plate) {\n  if (!plate || typeof Path2D==='undefined') return false\n  const {x,y,commands}=plate.canvas\n  ctx.save()\n  try {\n    ctx.translate(x,y)\n    ctx.globalAlpha=1\n    ctx.globalCompositeOperation='source-over'\n    ctx.miterLimit=4\n    ctx.shadowColor='transparent'\n    ctx.filter='none'\n    ac.execCommands(ctx,commands,1)\n  } finally { ctx.restore() }\n  return true\n}\n",
+  "nodeProbe": "const assert=require('node:assert/strict'),fs=require('fs'),data=JSON.parse(fs.readFileSync(0,'utf8'))\nconst ornament=require('./atlas/render/ornament')\nconst g=require('./data/dracula/geography.json'),eco=require('./data/name-of-the-rose/geography.json')\nconst base=require('./engine/styles/10-parchment.json')\nconst c={...base.land,...base.land.palette}, demo={name:'Dracula',title:'Dracula',geography:g}\nconst hit=ornament(c,demo)\nassert(hit.includes('250 MILES')&&hit.includes('translate(508 710)'))\nassert(ornament.compass(c,g.compass,{polar:true}).includes('POLAR INDEX'))\nassert(!ornament.compass(c,g.compass,{polar:true}).includes('>N<'))\nassert.equal(ornament.scaleNote(eco),'SCHEMATIC · POSITIONS ESTIMATED')\nassert.deepEqual(ornament.cornerFiligreeCommands(c).map(q=>q.type),['path','path','circle'])\nassert(ornament.scrollworkCommands(c)[0].d.startsWith('M-118'))\nconst off=[{displayOpts:{ornaments:false}},{display:{ornament:false}},{skipOrnaments:true}]\nfor (const o of off)assert.equal(ornament(c,demo,o),'')\nconst make=eval('('+data.generator+')'),samples=[]\nlet count=0\nfor(const a of data.profiles) for(const f of data.styles){\n const style=require('./'+f), st=style[a.chart],ref=base[a.chart],pal={...ref.palette,...st.palette,ink:!!st.ink}\n const opt={x:1122,y:342,year:a.year,tradition:a.tradition,layers:{...ref.layers,...st.layers},geo:a.id==='datum'?eco:{chart:a.chart},reserved:true,blocked:[],datapoint:eco.axis.ticks[3]}\n const sample=make(a,pal,opt)\n assert(sample)\n assert.deepEqual(make(a,pal,opt),sample)\n assert.deepEqual(sample.sizes,[Buffer.byteLength(sample.svg),Buffer.byteLength(JSON.stringify(sample.canvas))])\n assert(sample.sizes.every(n=>n<2000))\n const bad=[...off,{year:a.interval[0]-1},{year:a.interval[1]+1},{tradition:'unknown'},{reserved:false},{occupied:true},{layers:{...opt.layers,frame:false}},{x:0},{blocked:[[1235,358,1237,427]]}]\n if (['web','dial'].includes(a.id))bad.push({geo:{chart:a.chart,polar:true}},{mixedProjection:true},{layers:{...opt.layers,compass:false}})\n if (a.id==='datum')bad.push({datapoint:null},{datapoint:{label:'invented',y:398}},{y:100},{layers:{...opt.layers,axis:false}})\n for(const mutation of bad){ assert.equal(make(a,pal,{...opt,...mutation}),null); count++ }\n samples.push({key:a.id+'/'+style.id,...sample})\n}\nprocess.stdout.write(JSON.stringify({samples,count}))\n",
+  "browserProbe": "async samples=>{\n const results=[]\n for (const z of samples) for (const scale of [1,2,3,6]) {\n  const n=112*scale\n  const cv=()=>{const c=document.createElement('canvas');c.width=c.height=n;return c.getContext('2d',{willReadFrequently:true})}\n  const a=cv(), b=cv(), {x,y}=z.canvas\n  const pic=new Image()\n  pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(z.svg)\n  await pic.decode()\n  a.drawImage(pic,0,0,n,n)\n  b.scale(scale,scale); b.translate(-x,-y); b.globalAlpha=.32\n  if(!paint(b,_AtlasCanvasInternals,z)||Math.abs(b.globalAlpha-.32)>1e-6||b.getTransform().e!==-x*scale)throw Error('state')\n  const A=a.getImageData(0,0,n,n).data,B=b.getImageData(0,0,n,n).data\n  let mass=0,delta=0,edge=false\n  for(let i=0;i<A.length;i+=4){\n    const u=A[i+3],v=B[i+3]\n    const x=i/4%n,y=Math.floor(i/4/n)\n    if ((u||v)&&(!x||!y||x===n-1||y===n-1)) edge=true\n    mass+=u\n    for(let j=0;j<3;j++)delta+=Math.abs(A[i+j]*u-B[i+j]*v)/765\n    delta+=Math.abs(u-v)\n  }\n  results.push([z.key,scale,mass/255/scale/scale,delta/mass,edge])\n }\n return results\n}\n",
+  "sources": {
+    "sea": {
+      "evidence": "secondary",
+      "url": "https://www.loc.gov/item/2010588182/",
+      "locator": "Library of Congress, G5672.M4P5 1550 .P6, Notes. Tentative date c.1550. North right. Eleven roses in a circle around Sicily with two more in Iberia and connecting lines"
+    },
+    "hill": {
+      "evidence": "secondary",
+      "url": "https://www.ordnancesurvey.co.uk/documents/resources/map-makers-britain-history.pdf#page=69",
+      "locator": "OS, printed p. 60, James and the One-inch. The 1860s criticism identifies deteriorating engraved hill hachures"
+    },
+    "tri": {
+      "evidence": "secondary",
+      "url": "https://www.ordnancesurvey.co.uk/about/history",
+      "locator": "Early OS history. Triangulation as the framework for detailed survey"
+    },
+    "book": {
+      "evidence": "secondary",
+      "url": "https://searcharchives.bl.uk/catalog/040-001103253",
+      "locator": "British Library Cotton MS Vespasian B XIV, Decoration and Date Range. Folio 33r, 1275–99. Red and blue foliate half-border and puzzle initial"
+    },
+    "winds": {
+      "evidence": "secondary",
+      "url": "https://fantasy.bnf.fr/en/grand/fan_303.php",
+      "locator": "BnF Espagnol 30. Catalan Atlas, 1375, catalogue description of the rose and rhumb lines"
+    },
+    "sicily": {
+      "evidence": "secondary",
+      "url": "https://www.mhs.ox.ac.uk/epact/catalogue.php?ENumber=61781&Level=Detail",
+      "locator": "Epact 61781, details. Anonymous fourteenth-century Sicilian brass astrolabe, 21 unnamed pointers, four quatrefoils, ecliptic ring"
+    },
+    "level": {
+      "evidence": "primary",
+      "url": "https://default.sfplanning.org/meetingarchive/planning_dept/sf-planning.org/ftp/files/notice/2013.0791V.pdf#page=4",
+      "locator": "San Francisco planning archive, drawing A0.0, SYMBOLS, PDF p. 4. Section reference and datum/elevation symbol are distinct"
+    },
+    "axis": {
+      "evidence": "primary",
+      "url": "data/name-of-the-rose/geography.json",
+      "locator": "/axis/ticks/3 is SCRIPTORIUM at y=398. A categorical tier on an allEstimated sheet, verified as implementation data only"
+    }
+  },
+  "profiles": [
+    {
+      "id": "web",
+      "chart": "land",
+      "year": 1550,
+      "interval": [
+        1500,
+        1599
+      ],
+      "tradition": "Mediterranean-portolan",
+      "sources": [
+        "sea"
+      ],
+      "construction": "Eight perimeter hubs on a 46-unit radius. Draw 28 distinct chords grouped by cyclic separation, and circle the center. Intersections imply no sailing headings",
+      "evidence": "inferred"
+    },
+    {
+      "id": "survey",
+      "chart": "land",
+      "year": 1865,
+      "interval": [
+        1837,
+        1900
+      ],
+      "tradition": "British-one-inch",
+      "sources": [
+        "hill",
+        "tri"
+      ],
+      "construction": "Twenty-three strokes spaced four units along an invented ridge. Reinforce alternating heads. A triangle carries three open stations with registration ticks. No measured elevation or survey station",
+      "evidence": "inferred"
+    },
+    {
+      "id": "rubric",
+      "chart": "land",
+      "year": 1280,
+      "interval": [
+        1275,
+        1299
+      ],
+      "tradition": "English-manuscript",
+      "sources": [
+        "book"
+      ],
+      "construction": "Two red rules and a blue return frame opposing runs of eight leaves per side. Preserve offset stems and unequal widths in monochrome",
+      "evidence": "inferred"
+    },
+    {
+      "id": "dial",
+      "chart": "land",
+      "year": 1375,
+      "interval": [
+        1375,
+        1499
+      ],
+      "tradition": "Catalan-chart",
+      "sources": [
+        "winds"
+      ],
+      "construction": "Sixteen two-part points alternate radii 43 and 28. Fill one side per point. No cardinal, degree scale, fleur or dominant north point",
+      "evidence": "inferred"
+    },
+    {
+      "id": "rete",
+      "chart": "stars",
+      "year": 1350,
+      "interval": [
+        1300,
+        1399
+      ],
+      "tradition": "Sicilian-instrument",
+      "sources": [
+        "sicily"
+      ],
+      "construction": "Rim radius 48. Offset ring centered 14 units above pivot with twelve equal decorative divisions and four flame fragments. No observed stars or functional reading",
+      "evidence": "inferred"
+    },
+    {
+      "id": "datum",
+      "chart": "elevation",
+      "year": 2020,
+      "interval": [
+        2014,
+        2099
+      ],
+      "tradition": "Contemporary-drafting",
+      "sources": [
+        "level",
+        "axis"
+      ],
+      "construction": "Triangle tip and rule at local y=56 align with an existing tick. Short cut strokes stop before the twin registration bars. Preserve the separate written level and unit policy",
+      "evidence": "inferred"
+    }
+  ],
+  "contract": {
+    "slot": [
+      112,
+      112
+    ],
+    "margin": 5,
+    "budgetExclusive": 2000,
+    "accounting": "One optional instance per sheet, charged as a standalone UTF-8 SVG including wrapper or a compact UTF-8 Canvas placement and command object. Both encodings must fit. Shared program and existing atlas layers excluded. Reject on overflow or collision.",
+    "gates": "Use the explicitly chosen historical reference date and tradition. Intervals are conservative editorial windows, not dates of invention. Missing context disables output. Modern analytical drawings have their own date independent of subject.",
+    "placement": "One reserved cartouche or margin slot, in the 1400 × 960 master frame. Supply excluded labels, marks, other adornments, panel borders and hit regions as [left,top,right,bottom]. Pass occupied after the first accepted ornament. Never inherit the fixture slot without checking geometry.",
+    "evidence": "Repository functions and primary drawings verify their own content. Historical catalogue descriptions are secondary. No facsimile or historical standards compliance is claimed."
+  },
+  "rejections": 228,
+  "proofs": [
+    {
+      "key": "web/parchment",
+      "svgBytes": 1006,
+      "canvasBytes": 910,
+      "digest": "676615b2a09b37de6e1f2e285738e2fa50f0db5904281ba235cef53d3edebd9b",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M56 10L89 23M89 23L102 56M102 56L89 89M89 89L56 102M56 102L23 89M23 89L10 56M10 56L23 23M23 23L56 10M56 10L89 89M89 23L56 102M102 56L23 89M89 89L10 56M56 102L23 23M23 89L56 10M10 56L89 23M23 23L102 56\" fill=\"none\" stroke=\"#5e3814\" stroke-width=\"0.75\"/><path d=\"M56 10L102 56M89 23L89 89M102 56L56 102M89 89L23 89M56 102L10 56M23 89L23 23M10 56L56 10M23 23L89 23M56 10L56 102M89 23L23 89M102 56L10 56M89 89L23 23\" fill=\"none\" stroke=\"#312212\" stroke-width=\"1\"/><path d=\"M53 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM86 23a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM99 56a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM86 89a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM53 102a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM20 89a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM7 56a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM20 23a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM51 56a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\" fill=\"none\" stroke=\"#312212\" stroke-width=\"1.2\"/></svg>"
+    },
+    {
+      "key": "web/relief",
+      "svgBytes": 1006,
+      "canvasBytes": 910,
+      "digest": "e7c3104d5c765aa092448592b8e43643add9372696db8db85866121f7d9cb06b"
+    },
+    {
+      "key": "web/ink",
+      "svgBytes": 1006,
+      "canvasBytes": 910,
+      "digest": "d888bafae37a99f58b4acee0d10676643df9e27de7722c5300940bf2795591a9"
+    },
+    {
+      "key": "survey/parchment",
+      "svgBytes": 912,
+      "canvasBytes": 824,
+      "digest": "20486770da22898e92cbcb1adf3302e22d24a4a1392480743d2ad38b083957db",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M12 55l-5 11M16 53l-5 17M20 51l-5 23M24 49l-5 11M28 47l-5 17M32 45l-5 23M36 43l-5 11M40 41l-5 17M44 39l-5 23M48 37l-5 11M52 35l-5 17M56 33l0 23M60 35l5 11M64 37l5 17M68 39l5 23M72 41l5 11M76 43l5 17M80 45l5 23M84 47l5 11M88 49l5 17M92 51l5 23M96 53l5 11M100 55l5 17\" fill=\"none\" stroke=\"#5e3814\" stroke-width=\"0.95\"/><path d=\"M12 55l-2 6M20 51l-2 6M28 47l-2 6M36 43l-2 6M44 39l-2 6M52 35l-2 6M60 35l2 6M68 39l2 6M76 43l2 6M84 47l2 6M92 51l2 6M100 55l2 6\" fill=\"none\" stroke=\"#312212\" stroke-width=\"1.65\"/><path d=\"M17 88L56 16L95 88Z\" fill=\"none\" stroke=\"#5e3814\" stroke-width=\"0.8\"/><path d=\"M17 84l-4 7h8ZM10 88h4m6 0h4M17 80v4M56 12l-4 7h8ZM49 16h4m6 0h4M56 8v4M95 84l-4 7h8ZM88 88h4m6 0h4M95 80v4\" fill=\"none\" stroke=\"#312212\" stroke-width=\"1.35\"/></svg>"
+    },
+    {
+      "key": "survey/relief",
+      "svgBytes": 912,
+      "canvasBytes": 824,
+      "digest": "7f3aeffe05f54ab6a8719c51953c7fca7ce6cb560133210c111485bcc4b760e1"
+    },
+    {
+      "key": "survey/ink",
+      "svgBytes": 912,
+      "canvasBytes": 824,
+      "digest": "e9d598989ab9f867300073ba164389d92e4de9270ab77a1be306a41dab13a0c9"
+    },
+    {
+      "key": "rubric/parchment",
+      "svgBytes": 1041,
+      "canvasBytes": 961,
+      "digest": "396d5c1f95b4c1eebdb6d9b8a8502cb66eba910d78b131a5d4432fa80d976791",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M8 105V8H105M13 105V13H105M23 8V23H8\" fill=\"none\" stroke=\"#9f2531\" stroke-width=\"1.45\"/><path d=\"M18 105V18H105M8 28H28V8\" fill=\"none\" stroke=\"#254990\" stroke-width=\"1\"/><path d=\"M30 13q1 10 8 12q-1 -9 -8 -12ZM13 30q10 1 12 8q-9 -1 -12 -8ZM49 13q1 10 8 12q-1 -9 -8 -12ZM13 49q10 1 12 8q-9 -1 -12 -8ZM68 13q1 10 8 12q-1 -9 -8 -12ZM13 68q10 1 12 8q-9 -1 -12 -8ZM87 13q1 10 8 12q-1 -9 -8 -12ZM13 87q10 1 12 8q-9 -1 -12 -8Z\" fill=\"#9f2531\" stroke=\"none\" stroke-width=\"1\"/><path d=\"M39 18q1 10 8 12q-1 -9 -8 -12ZM18 39q10 1 12 8q-9 -1 -12 -8ZM58 18q1 10 8 12q-1 -9 -8 -12ZM18 58q10 1 12 8q-9 -1 -12 -8ZM77 18q1 10 8 12q-1 -9 -8 -12ZM18 77q10 1 12 8q-9 -1 -12 -8ZM96 18q1 10 8 12q-1 -9 -8 -12ZM18 96q10 1 12 8q-9 -1 -12 -8Z\" fill=\"#254990\" stroke=\"none\" stroke-width=\"1\"/><path d=\"M34 34Q58 35 44 51Q40 39 34 34Q35 58 51 44Q39 40 34 34Z\" fill=\"none\" stroke=\"#9f2531\" stroke-width=\"1.3\"/></svg>"
+    },
+    {
+      "key": "rubric/relief",
+      "svgBytes": 1041,
+      "canvasBytes": 961,
+      "digest": "396d5c1f95b4c1eebdb6d9b8a8502cb66eba910d78b131a5d4432fa80d976791"
+    },
+    {
+      "key": "rubric/ink",
+      "svgBytes": 1041,
+      "canvasBytes": 961,
+      "digest": "c598f107b240dea93a1a3e99775780e63dacc0fddc4d0d77e757acc3bbc48d3d"
+    },
+    {
+      "key": "dial/parchment",
+      "svgBytes": 1154,
+      "canvasBytes": 1058,
+      "digest": "a9127ce07c8085be783fd3f2b226a2af5b0868298b781e7cf6060c21be89cca8",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M7 56a49 49 0 1 0 98 0a49 49 0 1 0 -98 0ZM12 56a44 44 0 1 0 88 0a44 44 0 1 0 -88 0ZM48 56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\" fill=\"none\" stroke=\"#5e3814\" stroke-width=\"1.1\"/><path d=\"M56 13L58 46L56 56L54 46ZM67 30L62 48L56 56L58 46ZM86 26L64 50L56 56L62 48ZM82 45L66 54L56 56L64 50ZM99 56L66 58L56 56L66 54ZM82 67L64 62L56 56L66 58ZM86 86L62 64L56 56L64 62ZM67 82L58 66L56 56L62 64ZM56 99L54 66L56 56L58 66ZM45 82L50 64L56 56L54 66ZM26 86L48 62L56 56L50 64ZM30 67L46 58L56 56L48 62ZM13 56L46 54L56 56L46 58ZM30 45L48 50L56 56L46 54ZM26 26L50 48L56 56L48 50ZM45 30L54 46L56 56L50 48Z\" fill=\"none\" stroke=\"#312212\" stroke-width=\"0.9\"/><path d=\"M56 13L58 46L56 56ZM67 30L62 48L56 56ZM86 26L64 50L56 56ZM82 45L66 54L56 56ZM99 56L66 58L56 56ZM82 67L64 62L56 56ZM86 86L62 64L56 56ZM67 82L58 66L56 56ZM56 99L54 66L56 56ZM45 82L50 64L56 56ZM26 86L48 62L56 56ZM30 67L46 58L56 56ZM13 56L46 54L56 56ZM30 45L48 50L56 56ZM26 26L50 48L56 56ZM45 30L54 46L56 56Z\" fill=\"#5e3814\" stroke=\"none\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "key": "dial/relief",
+      "svgBytes": 1154,
+      "canvasBytes": 1058,
+      "digest": "d43873f023b52eb81ce2e00c628a595dcf95705674455d17d8fbbe26aa30f52d"
+    },
+    {
+      "key": "dial/ink",
+      "svgBytes": 1154,
+      "canvasBytes": 1058,
+      "digest": "94ac8679c49349e69f6732b11fd5e590e9c43a91a6274beafa06989b7124e557"
+    },
+    {
+      "key": "rete/parchment",
+      "svgBytes": 876,
+      "canvasBytes": 788,
+      "digest": "37a61fd03958f1082a688e362b3c9ca28ea433c313571b014eabd81c679776ef",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M8 56a48 48 0 1 0 96 0a48 48 0 1 0 -96 0ZM24 42a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM29 42a27 27 0 1 0 54 0a27 27 0 1 0 -54 0ZM52 56a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"none\" stroke=\"#e7c178\" stroke-width=\"2\"/><path d=\"M8 56H52M60 56H104M56 60V104M56 8V15\" fill=\"none\" stroke=\"#f6e8c8\" stroke-width=\"2.5\"/><path d=\"M56 15L56 10M70 19L72 14M79 28L84 26M83 42L88 42M79 55L84 58M70 65L72 70M56 69L56 74M43 65L40 70M33 56L28 58M29 42L24 42M33 28L28 26M42 19L40 14\" fill=\"none\" stroke=\"#f6e8c8\" stroke-width=\"1.2\"/><path d=\"M56 83C24 90 20 61 45 72C33 73 44 83 56 83ZM56 83C88 90 92 61 67 72C79 73 68 83 56 83ZM16 56Q7 40 25 30Q16 44 20 56ZM96 56Q105 40 87 30Q96 44 92 56Z\" fill=\"#f6e8c8\" stroke=\"none\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "key": "rete/relief",
+      "svgBytes": 876,
+      "canvasBytes": 788,
+      "digest": "c27e51294d6a78d6ea18ae5d383f6fae482da3fe258f75250b87e6abb155dd9b"
+    },
+    {
+      "key": "rete/ink",
+      "svgBytes": 876,
+      "canvasBytes": 788,
+      "digest": "9a7252821567ace437850155aca28fb5600810741fd4cc14ae3ef708f7589551"
+    },
+    {
+      "key": "datum/parchment",
+      "svgBytes": 511,
+      "canvasBytes": 423,
+      "digest": "c0b3b7c2a4c38de3dfad9fa2bc22c4ed0cce97341405aa8113ba3fd4206a59a7",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"1122\" y=\"342\" width=\"112\" height=\"112\" viewBox=\"0 0 112 112\" aria-hidden=\"true\" pointer-events=\"none\"><path d=\"M7 56H105M76 49V63M98 49V63\" fill=\"none\" stroke=\"#2d2014\" stroke-width=\"1.45\"/><path d=\"M12 42H40L26 56ZM26 56H40V42\" fill=\"none\" stroke=\"#2d2014\" stroke-width=\"1.3\"/><path d=\"M12 42H26V56Z\" fill=\"#2d2014\" stroke=\"none\" stroke-width=\"1\"/><path d=\"M47 56l-5 7M52 56l-5 7M57 56l-5 7M62 56l-5 7M67 56l-5 7\" fill=\"none\" stroke=\"#5e3814\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "key": "datum/relief",
+      "svgBytes": 511,
+      "canvasBytes": 423,
+      "digest": "10780b2737e6cac86a1e6b2b5c8cc454a979f58281b2d63ffa181ddd36b2d957"
+    },
+    {
+      "key": "datum/ink",
+      "svgBytes": 511,
+      "canvasBytes": 423,
+      "digest": "ddccf7eb1aa140f82be256e7ec29e94ff84c4860a601eb3182ae92264a3902d5"
+    }
+  ],
+  "browserResults": {
+    "version": "159.0.8154.58",
+    "tests": 72,
+    "minInk": 393.0811546840959,
+    "maxDifference": 0,
+    "clipping": 0,
+    "method": "Headless Chromium. Compare isolated SVG image and Canvas2D execCommands in transparent 112-unit tiles at 1×, 2×, 3× and 6×. Sum absolute alpha differences and mean premultiplied RGB differences over SVG alpha mass. Reject any outermost pixel touched or empty tile. Cartography object stubbed to load the core in isolation."
+  },
+  "selfCheck": "import json,hashlib,subprocess,os,copy,pathlib,xml.etree.ElementTree as ET\nd=json.load(open('research/craft-v2/cartographic-ornament.json'))\ndef run(d):\n return json.loads(subprocess.check_output(['node','-e',d['nodeProbe']],input=json.dumps(d).encode()))\ndef budget(value):\n return 0<len(value.encode('utf-8'))<2000\nassert budget('é'*999+'a') and not budget('é'*1000)\nr=run(d)\nassert len(r['samples'])==18 and r['count']==d['rejections']==228\ndef valid(z):\n assert z['contract']['budgetExclusive']==2000\n keys=['web','survey','rubric','dial','rete','datum']\n assert [p['id'] for p in z['profiles']]==keys\n assert [(p['interval'],p['chart']) for p in z['profiles']]==[([1500,1599],'land'),([1837,1900],'land'),([1275,1299],'land'),([1375,1499],'land'),([1300,1399],'stars'),([2014,2099],'elevation')]\n for profile in z['profiles']:\n  assert profile['evidence']=='inferred' and set(profile['sources'])<=z['sources'].keys()\n assert z['sources']['sea']['evidence']=='secondary'\n assert len(z['proofs'])==18\n assert len({q['key'] for q in z['proofs']})==18\n for proof,row in zip(z['proofs'],r['samples']):\n  assert proof['key']==row['key']\n  svg=proof.get('svg',row['svg'])\n  assert budget(svg) and svg==row['svg']\n  assert proof['digest']==hashlib.sha256(svg.encode()).hexdigest()\n  cv=json.dumps(row['canvas'],separators=(',',':'),ensure_ascii=False)\n  assert budget(cv) and [len(svg.encode()),len(cv.encode())]==[proof['svgBytes'],proof['canvasBytes']]\n  root=ET.fromstring(svg)\n  assert root.get('pointer-events')=='none' and root.get('aria-hidden')=='true'\n  assert [int(root.get(k)) for k in ['x','y']]==[row['canvas']['x'],row['canvas']['y']]\n  commands=row['canvas']['commands']\n  assert len(root)==len(commands)>0\n  for e,c in zip(root,commands):\n   assert e.tag=='{http://www.w3.org/2000/svg}path' and c['type']=='path'\n   assert all(e.get(k)==c[k] for k in ['d','fill','stroke']) and float(e.get('stroke-width'))==c['width']\n  if row['key'].startswith('web/'):assert sum(c['d'].count('M') for c in commands[:2])==28\n  if row['key'].startswith('survey/'):assert commands[0]['d'].count('M')==23\n  if row['key'].startswith('dial/'):assert commands[-1]['d'].count('Z')==16\n  if row['key'].startswith('rete/'):assert commands[2]['d'].count('M')==12\nvalid(d)\ncases=[('profiles',0,'interval',[1,1599]),('profiles',3,'evidence','primary'),('profiles',5,'chart','land'),('sources','sea','evidence','primary'),('proofs',0,'svg','é'*1000),('proofs',1,'canvasBytes',2000),('proofs',4,'digest',''),('proofs',6,'svg',d['proofs'][6]['svg'].replace('pointer-events=\"none\"','pointer-events=\"all\"'))]\nfor a,i,k,bad in cases:\n m=copy.deepcopy(d);m[a][i][k]=bad\n try:valid(m)\n except AssertionError:continue\n raise AssertionError(k)\nif os.getenv('MYTHOGRAPH_ORNAMENT_BROWSER')=='1':\n from playwright.sync_api import sync_playwright\n with sync_playwright() as w:\n  browser=w.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'))\n  page=browser.new_page()\n  page.add_script_tag(content='const Cartography={}')\n  for n in ['render/base','render/ornament','canvas/core','canvas/ornament']:page.add_script_tag(path='atlas/'+n+'.js')\n  page.add_script_tag(content=d['canvasAdapter'])\n  evidence=page.evaluate(d['browserProbe'],r['samples'])\n  assert len(evidence)==72 and all(mass>10 and diff<=.02 and not clip for _,_,mass,diff,clip in evidence)\n  print(browser.version,'72 comparisons, max relative pixel error',max(q[3] for q in evidence))\nprint('cartographic-ornament: 18 plate proofs, live control tests, 228 suppressions and 8 data mutations passed')"
+}

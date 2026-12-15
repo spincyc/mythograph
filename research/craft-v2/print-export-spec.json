@@ -1,0 +1,2347 @@
+{
+  "id": "print-export-spec",
+  "title": "What survives the print button? A folio with a return address",
+  "baseline": "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+  "targets": [
+    "atlas/reader/export.js",
+    "atlas/reader/state.js",
+    "atlas/reader/dynamic-ui.js",
+    "atlas/canvas/hit.js",
+    "atlas/journeys.js",
+    "tools/export.js"
+  ],
+  "summary": "Freeze three measured dynamic views, reopen them by resolved link, then compose all four landscape formats from one scene. Includes press boxes, marks, custom legend, colophon and exact tile windows.",
+  "confidence": "Primary implementation evidence from local source and headless Chromium on a local build. PDF tests are browser proofs of existing SVG. Proposed folio composition, press geometry and streaming are design fixtures. No physical press proof, certified PDF/A or PDF/X output, RIP test or mobile run.",
+  "sources": [
+    {
+      "path": "atlas/reader/state.js",
+      "lines": [
+        561,
+        655
+      ],
+      "evidence": "primary",
+      "locator": "Resolved hash fields, encoded arrays and timeline domain rounded to hundredths",
+      "sha256": "370be5cd2140b4a5d84570bbb2d4fa03db3c568591ddcaf5d745c2ab571a85ce"
+    },
+    {
+      "path": "atlas/reader/dynamic-ui.js",
+      "lines": [
+        1892,
+        1945
+      ],
+      "evidence": "primary",
+      "locator": "Preset precedes explicit edits",
+      "sha256": "200ddc832d9030deb2763a896f4ef6b125e58791653dd26e60286c659ce587d4"
+    },
+    {
+      "path": "atlas/reader/export.js",
+      "lines": [
+        12,
+        20
+      ],
+      "evidence": "primary",
+      "locator": "Current crop excludes the left drawer",
+      "sha256": "8236b7fb941c1c261b7ce1a14d16f084da44c6d8df5d2a28a4e06233d7753267"
+    },
+    {
+      "path": "atlas/reader/export.js",
+      "lines": [
+        157,
+        240
+      ],
+      "evidence": "primary",
+      "locator": "Snapshot inputs, shallow dynamic copy, asynchronous relief and timeline region exception",
+      "sha256": "5b49cb8f87cd866d428d285d26345838e05ccb0a50b64a3a09925816442d95ed"
+    },
+    {
+      "path": "atlas/reader/export.js",
+      "lines": [
+        241,
+        285
+      ],
+      "evidence": "primary",
+      "locator": "Paired SVG and Canvas paths, fallback and cap notice",
+      "sha256": "eeec9c2d4a12dd10ecd5c7c97f507fae80a5b09a4157732de11a78600db89666"
+    },
+    {
+      "path": "atlas/journeys.js",
+      "lines": [
+        1366,
+        1404
+      ],
+      "evidence": "primary",
+      "locator": "Region slice versus preserveCrop, shared label layout",
+      "sha256": "1a95036829c57030bd59c3c50b6626e96f2ba087d68fee98de36f9ac381c4e28"
+    },
+    {
+      "path": "atlas/canvas/hit.js",
+      "lines": [
+        849,
+        914
+      ],
+      "evidence": "primary",
+      "locator": "Device cap, output canvas allocation and stripes",
+      "sha256": "aba9cf65ef84d5f1bc6a58e54c2ce025fee3434884064df80459c568d40c29c0"
+    },
+    {
+      "path": "atlas/canvas/hit.js",
+      "lines": [
+        986,
+        1014
+      ],
+      "evidence": "primary",
+      "locator": "Final blob contract",
+      "sha256": "9930085520c2c0fb25b708a98380dcf4888f85600d0add4f8d82e5e379642bf5"
+    },
+    {
+      "url": "https://www.w3.org/TR/css-values-4/#absolute-lengths",
+      "locator": "Absolute lengths, units and equivalences",
+      "evidence": "secondary"
+    },
+    {
+      "url": "https://www.w3.org/TR/png-3/#11pHYs",
+      "locator": "Physical pixel dimensions, metre unit and chunk order",
+      "evidence": "secondary"
+    },
+    {
+      "url": "https://www.adobe.com/uk/creativecloud/design/discover/a2-format.html",
+      "locator": "A-series table, dimensions in mm",
+      "evidence": "secondary"
+    },
+    {
+      "url": "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/crop-pages.html",
+      "locator": "Set page boxes, crop and trim",
+      "evidence": "secondary"
+    },
+    {
+      "url": "research/craft/print-editions.md",
+      "locator": "One master, three compositions and Press and proof",
+      "evidence": "secondary"
+    }
+  ],
+  "measured": [
+    {
+      "sheet": "dark-timeline",
+      "view": {
+        "projection": "causal-loop",
+        "activeBooks": [],
+        "fitAxes": false,
+        "domain": null,
+        "actor": null,
+        "trackIds": null,
+        "phaseId": null,
+        "loopId": null,
+        "linkFilter": "all",
+        "variantDate": false,
+        "traceEventId": null,
+        "playhead": null
+      },
+      "key": "causal-loop|0|1|all|0|||||||||||||",
+      "style": "parchment",
+      "display": {
+        "settlements": true,
+        "titles": true,
+        "zoomLandmarks": true,
+        "terrain": true,
+        "networks": true,
+        "genealogyOverlays": true,
+        "edgeLabels": false,
+        "focusActiveBooks": true,
+        "boundaries": true,
+        "ornaments": true,
+        "routes": true,
+        "chevrons": true,
+        "badges": true,
+        "presenceRings": true,
+        "allLevels": false
+      },
+      "world": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "hash": "#dark-timeline?proj=causal-loop&fit=0",
+      "summary": "Causal Loop",
+      "selectedBooks": [],
+      "svg": {
+        "width": "8400",
+        "height": "5760",
+        "viewBox": "0 0 1400 960",
+        "textNodes": 152,
+        "paths": 157,
+        "uri": "mythograph-the-33-year-cycles-timeline-causal-loop-chronicle.svg"
+      },
+      "canvas": [
+        8400,
+        5760,
+        false,
+        8400,
+        5760
+      ],
+      "browserProof": {
+        "pages": 1,
+        "searchable": true
+      },
+      "seed": "#dark-timeline?preset=bootstrap-paradox-dag",
+      "roundTrip": true,
+      "browser": "159.0.8154.58"
+    },
+    {
+      "sheet": "middle-earth-genealogy",
+      "view": {
+        "mode": "cone",
+        "panelId": null,
+        "focusId": "finwe",
+        "direction": "descendants",
+        "depth": 4,
+        "edgeLens": "all",
+        "eraIndex": null,
+        "eraMode": "cumulative",
+        "showForms": true,
+        "dissolveErased": false
+      },
+      "key": "cone:all:F1:D0:finwe:descendants:4:S1",
+      "style": "parchment",
+      "display": {
+        "settlements": true,
+        "titles": true,
+        "zoomLandmarks": true,
+        "terrain": true,
+        "networks": true,
+        "genealogyOverlays": true,
+        "edgeLabels": false,
+        "focusActiveBooks": true,
+        "boundaries": true,
+        "ornaments": true,
+        "routes": true,
+        "chevrons": true,
+        "badges": true,
+        "presenceRings": true,
+        "allLevels": false
+      },
+      "world": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "hash": "#middle-earth-genealogy?mode=cone&focus=finwe&dir=descendants&depth=4&forms=1",
+      "summary": "Lineage Cone · Finwë (±4) · With forms",
+      "selectedBooks": [],
+      "svg": {
+        "width": "8400",
+        "height": "5760",
+        "viewBox": "0 0 1400 960",
+        "textNodes": 74,
+        "paths": 55,
+        "uri": "mythograph-the-lord-of-the-rings-genealogy-lineage-cone-finw-4-with-forms-pedigree.svg"
+      },
+      "browserProof": {
+        "pages": 1,
+        "searchable": true
+      },
+      "seed": "#middle-earth-genealogy?preset=house-finwe&depth=4",
+      "roundTrip": true,
+      "browser": "159.0.8154.58"
+    },
+    {
+      "sheet": "ulysses-matrix",
+      "view": {
+        "mode": null,
+        "lens": null,
+        "focusId": "ep01",
+        "hops": 1,
+        "filterIds": [
+          "telemachiad",
+          "nostos"
+        ],
+        "step": null,
+        "playhead": null
+      },
+      "key": "f=ep01;k=nostos,telemachiad",
+      "style": "parchment",
+      "display": {
+        "settlements": true,
+        "titles": true,
+        "zoomLandmarks": true,
+        "terrain": true,
+        "networks": true,
+        "genealogyOverlays": true,
+        "edgeLabels": false,
+        "focusActiveBooks": true,
+        "boundaries": true,
+        "ornaments": true,
+        "routes": true,
+        "chevrons": true,
+        "badges": true,
+        "presenceRings": true,
+        "allLevels": false
+      },
+      "world": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "hash": "#ulysses-matrix?focus=ep01&filters=telemachiad%2Cnostos",
+      "summary": "Focus · ep01",
+      "selectedBooks": [],
+      "svg": {
+        "width": "8400",
+        "height": "5760",
+        "viewBox": "0 0 1400 960",
+        "textNodes": 239,
+        "paths": 41,
+        "uri": "mythograph-ulysses-schema-matrix-focus-ep01-folio.svg"
+      },
+      "browserProof": {
+        "pages": 1,
+        "searchable": true
+      },
+      "seed": "#ulysses-matrix?preset=telemachiad-nostos-symmetry",
+      "roundTrip": true,
+      "browser": "159.0.8154.58"
+    }
+  ],
+  "siteBuild": {
+    "appJsSha256": "2427313b592b7e74053826a58ec50fd1cc9b83cbe4bcccddb437d0292ea0618c",
+    "viewportCssPx": [
+      1280,
+      900
+    ],
+    "serviceWorkers": "block",
+    "scope": "world",
+    "probe": "Local offline Chromium. Each seed and resolved hash opened in separate clean tabs. Live SVG downloads parsed as XML. Browser A3 proofs use 12 mm inset, print background and text extraction. The first sheet also called exportTiledPNG directly. No comparison of rendered pixels implied."
+  },
+  "recipes": [
+    {
+      "id": "dark-timeline",
+      "evidence": "inferred",
+      "path": "data/dark-timeline/geography.json",
+      "sha256": "667b1b816a9ce55805b3c695586a7f2af5d5c09e4235bd5e68d2ebc686ef79be",
+      "preset": {
+        "id": "bootstrap-paradox-dag",
+        "label": "Bootstrap Paradox DAG",
+        "note": "Topological causal-depth layout separating forward causal chains from bootstrap feedback arcs.",
+        "projection": "causal-loop",
+        "linkFilter": "all",
+        "fitAxes": false
+      },
+      "edited": {},
+      "permalink": "https://spincyc.github.io/mythograph/#dark-timeline?proj=causal-loop&fit=0",
+      "title": "What closes a loop?",
+      "units": "Causal depth",
+      "legend": [
+        {
+          "id": "1-1",
+          "code": "A",
+          "text": "Forward chain",
+          "sample": "square"
+        },
+        {
+          "id": "1-2",
+          "code": "B",
+          "text": "Feedback arc",
+          "sample": "ring"
+        }
+      ],
+      "colophon": [
+        "dark-timeline · 2d3a72685b35 · bootstrap-paradox-dag",
+        "All links. Horizontal span does not measure years.",
+        "https://spincyc.github.io/mythograph/#dark-timeline?proj=causal-loop&fit=0"
+      ],
+      "facingLeaf": "data/dark-timeline/geography.json#/dynamic/presets/1"
+    },
+    {
+      "id": "middle-earth-genealogy",
+      "evidence": "inferred",
+      "path": "data/middle-earth-genealogy/geography.json",
+      "sha256": "9aaf4f6c2315df5c94d3c5efe3b09ef8ebf7c18d25a7085e68369178021a3bb1",
+      "preset": {
+        "id": "house-finwe",
+        "label": "House of Finwë & Noldor Exile",
+        "note": "Traces Finwë’s three sons, the disputed parentage of Gil-galad, and the line through Turgon and Finarfin.",
+        "mode": "cone",
+        "focusId": "finwe",
+        "direction": "descendants",
+        "depth": 3,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      "edited": {
+        "depth": 4
+      },
+      "permalink": "https://spincyc.github.io/mythograph/#middle-earth-genealogy?mode=cone&focus=finwe&dir=descendants&depth=4&forms=1",
+      "title": "Four generations below Finwë",
+      "units": "Generations",
+      "legend": [
+        {
+          "id": "2-1",
+          "code": "A",
+          "text": "Finwë",
+          "sample": "square"
+        },
+        {
+          "id": "2-2",
+          "code": "B",
+          "text": "Descendants through 4 levels",
+          "sample": "ring"
+        }
+      ],
+      "colophon": [
+        "middle-earth-genealogy · 2d3a72685b35 · house-finwe",
+        "Forms included. Direction is descendants even if the summary says ±4.",
+        "https://spincyc.github.io/mythograph/#middle-earth-genealogy?mode=cone&focus=finwe&dir=descendants&depth=4&forms=1"
+      ],
+      "facingLeaf": "data/middle-earth-genealogy/geography.json#/dynamic/presets/0"
+    },
+    {
+      "id": "ulysses-matrix",
+      "evidence": "inferred",
+      "path": "data/ulysses-matrix/geography.json",
+      "sha256": "3cf5448103ea6e1524b9f2a122e71d03394d749e4915385a4e1ac31e20a89703",
+      "preset": {
+        "id": "telemachiad-nostos-symmetry",
+        "label": "Part I & III Symmetry (A·B·C)",
+        "note": "Compresses Part II to align Stephen's morning (I–III) with the homecoming mirror (XVI–XVIII), exposing Joyce's Narrative, Catechism, and Monologue symmetry.",
+        "focusId": "ep01",
+        "filterIds": [
+          "telemachiad",
+          "nostos"
+        ]
+      },
+      "edited": {},
+      "permalink": "https://spincyc.github.io/mythograph/#ulysses-matrix?focus=ep01&filters=telemachiad%2Cnostos",
+      "title": "Which episodes answer one another?",
+      "units": "Episode order",
+      "legend": [
+        {
+          "id": "3-1",
+          "code": "A",
+          "text": "I–III · opening",
+          "sample": "square"
+        },
+        {
+          "id": "3-2",
+          "code": "B",
+          "text": "XVI–XVIII · return",
+          "sample": "ring"
+        }
+      ],
+      "colophon": [
+        "ulysses-matrix · 2d3a72685b35 · telemachiad-nostos-symmetry",
+        "Focus I. Part II is filtered.",
+        "https://spincyc.github.io/mythograph/#ulysses-matrix?focus=ep01&filters=telemachiad%2Cnostos"
+      ],
+      "facingLeaf": "data/ulysses-matrix/geography.json#/dynamic/presets/0"
+    }
+  ],
+  "press": {
+    "evidence": "inferred",
+    "bleedMm": 3,
+    "mediaAllowanceMm": 10,
+    "markStrokeMm": 0.18,
+    "markOffsetMm": 5,
+    "markLengthMm": 4,
+    "ink": "K only for marks, butt caps",
+    "units": "Rectangles in layoutMm are trim-relative x,y,width,height. Marks use x1,y1,x2,y2 with y down. PDF boxes are llx,lly,urx,ury with y up. Pixel windows are half-open left,top,right,bottom.",
+    "minTypePt": 12,
+    "renderTilePx": 2048,
+    "haloPx": 32
+  },
+  "formats": [
+    {
+      "id": "A3",
+      "trimMm": [
+        420,
+        297
+      ],
+      "layoutMm": {
+        "title": [
+          12,
+          12,
+          396,
+          20
+        ],
+        "plot": [
+          12,
+          37,
+          332,
+          223
+        ],
+        "legend": [
+          349,
+          37,
+          59,
+          223
+        ],
+        "footer": [
+          12,
+          265,
+          396,
+          20
+        ],
+        "art": [
+          15.39583,
+          37.0,
+          325.20833,
+          223.0
+        ]
+      },
+      "mmPerSceneUnit": 0.232291667,
+      "minimum12ptSceneUnits": 18.225,
+      "svgMedia": [
+        -10,
+        -10,
+        440,
+        317
+      ],
+      "pdfPressPt": {
+        "MediaBox": [
+          0.0,
+          0.0,
+          1247.24409,
+          898.58268
+        ],
+        "CropBox": [
+          0.0,
+          0.0,
+          1247.24409,
+          898.58268
+        ],
+        "TrimBox": [
+          28.34646,
+          28.34646,
+          1218.89764,
+          870.23622
+        ],
+        "BleedBox": [
+          19.84252,
+          19.84252,
+          1227.40157,
+          878.74016
+        ]
+      },
+      "pdfReaderPt": [
+        0,
+        0,
+        1190.55118,
+        841.88976
+      ],
+      "marksMm": [
+        [
+          -5,
+          0,
+          -9,
+          0
+        ],
+        [
+          0,
+          -5,
+          0,
+          -9
+        ],
+        [
+          -5,
+          297,
+          -9,
+          297
+        ],
+        [
+          0,
+          302,
+          0,
+          306
+        ],
+        [
+          425,
+          0,
+          429,
+          0
+        ],
+        [
+          420,
+          -5,
+          420,
+          -9
+        ],
+        [
+          425,
+          297,
+          429,
+          297
+        ],
+        [
+          420,
+          302,
+          420,
+          306
+        ]
+      ],
+      "trimPx": [
+        8400,
+        5940
+      ],
+      "ppi": 508.0,
+      "pHYs": [
+        20000,
+        20000,
+        1
+      ],
+      "atLeast300ppi": [
+        4961,
+        3508
+      ],
+      "tiles": [
+        {
+          "id": "A3-0-0",
+          "core": [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          "read": [
+            0,
+            0,
+            2080,
+            2080
+          ],
+          "retain": [
+            0,
+            0,
+            2048,
+            2048
+          ]
+        },
+        {
+          "id": "A3-0-1",
+          "core": [
+            2048,
+            0,
+            4096,
+            2048
+          ],
+          "read": [
+            2016,
+            0,
+            4128,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A3-0-2",
+          "core": [
+            4096,
+            0,
+            6144,
+            2048
+          ],
+          "read": [
+            4064,
+            0,
+            6176,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A3-0-3",
+          "core": [
+            6144,
+            0,
+            8192,
+            2048
+          ],
+          "read": [
+            6112,
+            0,
+            8224,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A3-0-4",
+          "core": [
+            8192,
+            0,
+            8400,
+            2048
+          ],
+          "read": [
+            8160,
+            0,
+            8400,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            240,
+            2048
+          ]
+        },
+        {
+          "id": "A3-1-0",
+          "core": [
+            0,
+            2048,
+            2048,
+            4096
+          ],
+          "read": [
+            0,
+            2016,
+            2080,
+            4128
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            2080
+          ]
+        },
+        {
+          "id": "A3-1-1",
+          "core": [
+            2048,
+            2048,
+            4096,
+            4096
+          ],
+          "read": [
+            2016,
+            2016,
+            4128,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A3-1-2",
+          "core": [
+            4096,
+            2048,
+            6144,
+            4096
+          ],
+          "read": [
+            4064,
+            2016,
+            6176,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A3-1-3",
+          "core": [
+            6144,
+            2048,
+            8192,
+            4096
+          ],
+          "read": [
+            6112,
+            2016,
+            8224,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A3-1-4",
+          "core": [
+            8192,
+            2048,
+            8400,
+            4096
+          ],
+          "read": [
+            8160,
+            2016,
+            8400,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            2080
+          ]
+        },
+        {
+          "id": "A3-2-0",
+          "core": [
+            0,
+            4096,
+            2048,
+            5940
+          ],
+          "read": [
+            0,
+            4064,
+            2080,
+            5940
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            1876
+          ]
+        },
+        {
+          "id": "A3-2-1",
+          "core": [
+            2048,
+            4096,
+            4096,
+            5940
+          ],
+          "read": [
+            2016,
+            4064,
+            4128,
+            5940
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1876
+          ]
+        },
+        {
+          "id": "A3-2-2",
+          "core": [
+            4096,
+            4096,
+            6144,
+            5940
+          ],
+          "read": [
+            4064,
+            4064,
+            6176,
+            5940
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1876
+          ]
+        },
+        {
+          "id": "A3-2-3",
+          "core": [
+            6144,
+            4096,
+            8192,
+            5940
+          ],
+          "read": [
+            6112,
+            4064,
+            8224,
+            5940
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1876
+          ]
+        },
+        {
+          "id": "A3-2-4",
+          "core": [
+            8192,
+            4096,
+            8400,
+            5940
+          ],
+          "read": [
+            8160,
+            4064,
+            8400,
+            5940
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            1876
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "trimMm": [
+        594,
+        420
+      ],
+      "layoutMm": {
+        "title": [
+          16,
+          16,
+          562,
+          26
+        ],
+        "plot": [
+          16,
+          48,
+          476,
+          326
+        ],
+        "legend": [
+          498,
+          48,
+          80,
+          326
+        ],
+        "footer": [
+          16,
+          380,
+          562,
+          24
+        ],
+        "art": [
+          16.29167,
+          48.0,
+          475.41667,
+          326.0
+        ]
+      },
+      "mmPerSceneUnit": 0.339583333,
+      "minimum12ptSceneUnits": 12.467,
+      "svgMedia": [
+        -10,
+        -10,
+        614,
+        440
+      ],
+      "pdfPressPt": {
+        "MediaBox": [
+          0.0,
+          0.0,
+          1740.47244,
+          1247.24409
+        ],
+        "CropBox": [
+          0.0,
+          0.0,
+          1740.47244,
+          1247.24409
+        ],
+        "TrimBox": [
+          28.34646,
+          28.34646,
+          1712.12598,
+          1218.89764
+        ],
+        "BleedBox": [
+          19.84252,
+          19.84252,
+          1720.62992,
+          1227.40157
+        ]
+      },
+      "pdfReaderPt": [
+        0,
+        0,
+        1683.77953,
+        1190.55118
+      ],
+      "marksMm": [
+        [
+          -5,
+          0,
+          -9,
+          0
+        ],
+        [
+          0,
+          -5,
+          0,
+          -9
+        ],
+        [
+          -5,
+          420,
+          -9,
+          420
+        ],
+        [
+          0,
+          425,
+          0,
+          429
+        ],
+        [
+          599,
+          0,
+          603,
+          0
+        ],
+        [
+          594,
+          -5,
+          594,
+          -9
+        ],
+        [
+          599,
+          420,
+          603,
+          420
+        ],
+        [
+          594,
+          425,
+          594,
+          429
+        ]
+      ],
+      "trimPx": [
+        8400,
+        5939
+      ],
+      "ppi": 359.1919,
+      "pHYs": [
+        14141,
+        14141,
+        1
+      ],
+      "atLeast300ppi": [
+        7016,
+        4961
+      ],
+      "tiles": [
+        {
+          "id": "A2-0-0",
+          "core": [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          "read": [
+            0,
+            0,
+            2080,
+            2080
+          ],
+          "retain": [
+            0,
+            0,
+            2048,
+            2048
+          ]
+        },
+        {
+          "id": "A2-0-1",
+          "core": [
+            2048,
+            0,
+            4096,
+            2048
+          ],
+          "read": [
+            2016,
+            0,
+            4128,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A2-0-2",
+          "core": [
+            4096,
+            0,
+            6144,
+            2048
+          ],
+          "read": [
+            4064,
+            0,
+            6176,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A2-0-3",
+          "core": [
+            6144,
+            0,
+            8192,
+            2048
+          ],
+          "read": [
+            6112,
+            0,
+            8224,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A2-0-4",
+          "core": [
+            8192,
+            0,
+            8400,
+            2048
+          ],
+          "read": [
+            8160,
+            0,
+            8400,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            240,
+            2048
+          ]
+        },
+        {
+          "id": "A2-1-0",
+          "core": [
+            0,
+            2048,
+            2048,
+            4096
+          ],
+          "read": [
+            0,
+            2016,
+            2080,
+            4128
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            2080
+          ]
+        },
+        {
+          "id": "A2-1-1",
+          "core": [
+            2048,
+            2048,
+            4096,
+            4096
+          ],
+          "read": [
+            2016,
+            2016,
+            4128,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A2-1-2",
+          "core": [
+            4096,
+            2048,
+            6144,
+            4096
+          ],
+          "read": [
+            4064,
+            2016,
+            6176,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A2-1-3",
+          "core": [
+            6144,
+            2048,
+            8192,
+            4096
+          ],
+          "read": [
+            6112,
+            2016,
+            8224,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A2-1-4",
+          "core": [
+            8192,
+            2048,
+            8400,
+            4096
+          ],
+          "read": [
+            8160,
+            2016,
+            8400,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            2080
+          ]
+        },
+        {
+          "id": "A2-2-0",
+          "core": [
+            0,
+            4096,
+            2048,
+            5939
+          ],
+          "read": [
+            0,
+            4064,
+            2080,
+            5939
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            1875
+          ]
+        },
+        {
+          "id": "A2-2-1",
+          "core": [
+            2048,
+            4096,
+            4096,
+            5939
+          ],
+          "read": [
+            2016,
+            4064,
+            4128,
+            5939
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1875
+          ]
+        },
+        {
+          "id": "A2-2-2",
+          "core": [
+            4096,
+            4096,
+            6144,
+            5939
+          ],
+          "read": [
+            4064,
+            4064,
+            6176,
+            5939
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1875
+          ]
+        },
+        {
+          "id": "A2-2-3",
+          "core": [
+            6144,
+            4096,
+            8192,
+            5939
+          ],
+          "read": [
+            6112,
+            4064,
+            8224,
+            5939
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1875
+          ]
+        },
+        {
+          "id": "A2-2-4",
+          "core": [
+            8192,
+            4096,
+            8400,
+            5939
+          ],
+          "read": [
+            8160,
+            4064,
+            8400,
+            5939
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            1875
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "trimMm": [
+        841,
+        594
+      ],
+      "layoutMm": {
+        "title": [
+          22,
+          22,
+          797,
+          34
+        ],
+        "plot": [
+          22,
+          64,
+          677,
+          470
+        ],
+        "legend": [
+          707,
+          64,
+          112,
+          470
+        ],
+        "footer": [
+          22,
+          542,
+          797,
+          30
+        ],
+        "art": [
+          22.0,
+          66.88571,
+          677.0,
+          464.22857
+        ]
+      },
+      "mmPerSceneUnit": 0.483571429,
+      "minimum12ptSceneUnits": 8.755,
+      "svgMedia": [
+        -10,
+        -10,
+        861,
+        614
+      ],
+      "pdfPressPt": {
+        "MediaBox": [
+          0.0,
+          0.0,
+          2440.62992,
+          1740.47244
+        ],
+        "CropBox": [
+          0.0,
+          0.0,
+          2440.62992,
+          1740.47244
+        ],
+        "TrimBox": [
+          28.34646,
+          28.34646,
+          2412.28346,
+          1712.12598
+        ],
+        "BleedBox": [
+          19.84252,
+          19.84252,
+          2420.7874,
+          1720.62992
+        ]
+      },
+      "pdfReaderPt": [
+        0,
+        0,
+        2383.93701,
+        1683.77953
+      ],
+      "marksMm": [
+        [
+          -5,
+          0,
+          -9,
+          0
+        ],
+        [
+          0,
+          -5,
+          0,
+          -9
+        ],
+        [
+          -5,
+          594,
+          -9,
+          594
+        ],
+        [
+          0,
+          599,
+          0,
+          603
+        ],
+        [
+          846,
+          0,
+          850,
+          0
+        ],
+        [
+          841,
+          -5,
+          841,
+          -9
+        ],
+        [
+          846,
+          594,
+          850,
+          594
+        ],
+        [
+          841,
+          599,
+          841,
+          603
+        ]
+      ],
+      "trimPx": [
+        8400,
+        5933
+      ],
+      "ppi": 253.698,
+      "pHYs": [
+        9988,
+        9988,
+        1
+      ],
+      "atLeast300ppi": [
+        9934,
+        7016
+      ],
+      "tiles": [
+        {
+          "id": "A1-0-0",
+          "core": [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          "read": [
+            0,
+            0,
+            2080,
+            2080
+          ],
+          "retain": [
+            0,
+            0,
+            2048,
+            2048
+          ]
+        },
+        {
+          "id": "A1-0-1",
+          "core": [
+            2048,
+            0,
+            4096,
+            2048
+          ],
+          "read": [
+            2016,
+            0,
+            4128,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A1-0-2",
+          "core": [
+            4096,
+            0,
+            6144,
+            2048
+          ],
+          "read": [
+            4064,
+            0,
+            6176,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A1-0-3",
+          "core": [
+            6144,
+            0,
+            8192,
+            2048
+          ],
+          "read": [
+            6112,
+            0,
+            8224,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "A1-0-4",
+          "core": [
+            8192,
+            0,
+            8400,
+            2048
+          ],
+          "read": [
+            8160,
+            0,
+            8400,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            240,
+            2048
+          ]
+        },
+        {
+          "id": "A1-1-0",
+          "core": [
+            0,
+            2048,
+            2048,
+            4096
+          ],
+          "read": [
+            0,
+            2016,
+            2080,
+            4128
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            2080
+          ]
+        },
+        {
+          "id": "A1-1-1",
+          "core": [
+            2048,
+            2048,
+            4096,
+            4096
+          ],
+          "read": [
+            2016,
+            2016,
+            4128,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A1-1-2",
+          "core": [
+            4096,
+            2048,
+            6144,
+            4096
+          ],
+          "read": [
+            4064,
+            2016,
+            6176,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A1-1-3",
+          "core": [
+            6144,
+            2048,
+            8192,
+            4096
+          ],
+          "read": [
+            6112,
+            2016,
+            8224,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "A1-1-4",
+          "core": [
+            8192,
+            2048,
+            8400,
+            4096
+          ],
+          "read": [
+            8160,
+            2016,
+            8400,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            2080
+          ]
+        },
+        {
+          "id": "A1-2-0",
+          "core": [
+            0,
+            4096,
+            2048,
+            5933
+          ],
+          "read": [
+            0,
+            4064,
+            2080,
+            5933
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            1869
+          ]
+        },
+        {
+          "id": "A1-2-1",
+          "core": [
+            2048,
+            4096,
+            4096,
+            5933
+          ],
+          "read": [
+            2016,
+            4064,
+            4128,
+            5933
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1869
+          ]
+        },
+        {
+          "id": "A1-2-2",
+          "core": [
+            4096,
+            4096,
+            6144,
+            5933
+          ],
+          "read": [
+            4064,
+            4064,
+            6176,
+            5933
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1869
+          ]
+        },
+        {
+          "id": "A1-2-3",
+          "core": [
+            6144,
+            4096,
+            8192,
+            5933
+          ],
+          "read": [
+            6112,
+            4064,
+            8224,
+            5933
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1869
+          ]
+        },
+        {
+          "id": "A1-2-4",
+          "core": [
+            8192,
+            4096,
+            8400,
+            5933
+          ],
+          "read": [
+            8160,
+            4064,
+            8400,
+            5933
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            1869
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24x36",
+      "trimMm": [
+        914.4,
+        609.6
+      ],
+      "layoutMm": {
+        "title": [
+          23,
+          23,
+          868.4,
+          36
+        ],
+        "plot": [
+          23,
+          68,
+          731.4,
+          477.6
+        ],
+        "legend": [
+          763.4,
+          68,
+          128,
+          477.6
+        ],
+        "footer": [
+          23,
+          554.6,
+          868.4,
+          32
+        ],
+        "art": [
+          40.45,
+          68.0,
+          696.5,
+          477.6
+        ]
+      },
+      "mmPerSceneUnit": 0.4975,
+      "minimum12ptSceneUnits": 8.51,
+      "svgMedia": [
+        -10,
+        -10,
+        934.4,
+        629.6
+      ],
+      "pdfPressPt": {
+        "MediaBox": [
+          0.0,
+          0.0,
+          2648.69291,
+          1784.69291
+        ],
+        "CropBox": [
+          0.0,
+          0.0,
+          2648.69291,
+          1784.69291
+        ],
+        "TrimBox": [
+          28.34646,
+          28.34646,
+          2620.34646,
+          1756.34646
+        ],
+        "BleedBox": [
+          19.84252,
+          19.84252,
+          2628.85039,
+          1764.85039
+        ]
+      },
+      "pdfReaderPt": [
+        0,
+        0,
+        2592.0,
+        1728.0
+      ],
+      "marksMm": [
+        [
+          -5,
+          0,
+          -9,
+          0
+        ],
+        [
+          0,
+          -5,
+          0,
+          -9
+        ],
+        [
+          -5,
+          609.6,
+          -9,
+          609.6
+        ],
+        [
+          0,
+          614.6,
+          0,
+          618.6
+        ],
+        [
+          919.4,
+          0,
+          923.4,
+          0
+        ],
+        [
+          914.4,
+          -5,
+          914.4,
+          -9
+        ],
+        [
+          919.4,
+          609.6,
+          923.4,
+          609.6
+        ],
+        [
+          914.4,
+          614.6,
+          914.4,
+          618.6
+        ]
+      ],
+      "trimPx": [
+        8400,
+        5600
+      ],
+      "ppi": 233.3333,
+      "pHYs": [
+        9186,
+        9186,
+        1
+      ],
+      "atLeast300ppi": [
+        10800,
+        7200
+      ],
+      "tiles": [
+        {
+          "id": "24x36-0-0",
+          "core": [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          "read": [
+            0,
+            0,
+            2080,
+            2080
+          ],
+          "retain": [
+            0,
+            0,
+            2048,
+            2048
+          ]
+        },
+        {
+          "id": "24x36-0-1",
+          "core": [
+            2048,
+            0,
+            4096,
+            2048
+          ],
+          "read": [
+            2016,
+            0,
+            4128,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "24x36-0-2",
+          "core": [
+            4096,
+            0,
+            6144,
+            2048
+          ],
+          "read": [
+            4064,
+            0,
+            6176,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "24x36-0-3",
+          "core": [
+            6144,
+            0,
+            8192,
+            2048
+          ],
+          "read": [
+            6112,
+            0,
+            8224,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            2080,
+            2048
+          ]
+        },
+        {
+          "id": "24x36-0-4",
+          "core": [
+            8192,
+            0,
+            8400,
+            2048
+          ],
+          "read": [
+            8160,
+            0,
+            8400,
+            2080
+          ],
+          "retain": [
+            32,
+            0,
+            240,
+            2048
+          ]
+        },
+        {
+          "id": "24x36-1-0",
+          "core": [
+            0,
+            2048,
+            2048,
+            4096
+          ],
+          "read": [
+            0,
+            2016,
+            2080,
+            4128
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            2080
+          ]
+        },
+        {
+          "id": "24x36-1-1",
+          "core": [
+            2048,
+            2048,
+            4096,
+            4096
+          ],
+          "read": [
+            2016,
+            2016,
+            4128,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "24x36-1-2",
+          "core": [
+            4096,
+            2048,
+            6144,
+            4096
+          ],
+          "read": [
+            4064,
+            2016,
+            6176,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "24x36-1-3",
+          "core": [
+            6144,
+            2048,
+            8192,
+            4096
+          ],
+          "read": [
+            6112,
+            2016,
+            8224,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            2080
+          ]
+        },
+        {
+          "id": "24x36-1-4",
+          "core": [
+            8192,
+            2048,
+            8400,
+            4096
+          ],
+          "read": [
+            8160,
+            2016,
+            8400,
+            4128
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            2080
+          ]
+        },
+        {
+          "id": "24x36-2-0",
+          "core": [
+            0,
+            4096,
+            2048,
+            5600
+          ],
+          "read": [
+            0,
+            4064,
+            2080,
+            5600
+          ],
+          "retain": [
+            0,
+            32,
+            2048,
+            1536
+          ]
+        },
+        {
+          "id": "24x36-2-1",
+          "core": [
+            2048,
+            4096,
+            4096,
+            5600
+          ],
+          "read": [
+            2016,
+            4064,
+            4128,
+            5600
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1536
+          ]
+        },
+        {
+          "id": "24x36-2-2",
+          "core": [
+            4096,
+            4096,
+            6144,
+            5600
+          ],
+          "read": [
+            4064,
+            4064,
+            6176,
+            5600
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1536
+          ]
+        },
+        {
+          "id": "24x36-2-3",
+          "core": [
+            6144,
+            4096,
+            8192,
+            5600
+          ],
+          "read": [
+            6112,
+            4064,
+            8224,
+            5600
+          ],
+          "retain": [
+            32,
+            32,
+            2080,
+            1536
+          ]
+        },
+        {
+          "id": "24x36-2-4",
+          "core": [
+            8192,
+            4096,
+            8400,
+            5600
+          ],
+          "read": [
+            8160,
+            4064,
+            8400,
+            5600
+          ],
+          "retain": [
+            32,
+            32,
+            240,
+            1536
+          ]
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "state": "state.json",
+    "text": "reading-order.txt",
+    "master": "plate.svg",
+    "press": "press.pdf",
+    "reader": "reader.pdf",
+    "raster": "trim.png",
+    "resources": "assets/",
+    "manifest": "SHA256SUMS",
+    "requiredState": [
+      "schema",
+      "revision",
+      "sheet",
+      "dataDigest",
+      "authoredPreset",
+      "explicitEdits",
+      "resolvedView",
+      "dynamicKey",
+      "selectedBooks",
+      "activeBooks",
+      "selectedHit",
+      "playhead",
+      "displayOpts",
+      "routeKeys",
+      "routeStops",
+      "style",
+      "frameKind",
+      "frameBounds",
+      "resolvedCrop",
+      "visibleIds",
+      "revealBounds",
+      "sourceEdition",
+      "sourceLocators",
+      "assetDigests",
+      "permalink",
+      "legend",
+      "colophon",
+      "pagePlan"
+    ],
+    "order": [
+      "freeze",
+      "resolve",
+      "measure",
+      "preflight",
+      "compose",
+      "encode",
+      "reopen",
+      "publish"
+    ]
+  },
+  "browserReplay": "import json,shutil,os,subprocess\nfrom pathlib import Path\nfrom http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer\nfrom threading import Thread\nfrom functools import partial\nfrom playwright.sync_api import sync_playwright\nfrom xml.etree import ElementTree as ET\nclass Quiet(SimpleHTTPRequestHandler):\n def log_message(self,*args):pass\ndef probe(site):\n result=[]\n with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=site)) as srv,sync_playwright() as p:\n  Thread(target=srv.serve_forever,daemon=True).start()\n  try:\n   origin='http://127.0.0.1:%d/'%srv.server_port\n   b=p.chromium.launch(executable_path=shutil.which('chromium'))\n   ctx=b.new_context(service_workers='block',viewport={'width':1280,'height':900})\n   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())\n   for seed in ['#dark-timeline?preset=bootstrap-paradox-dag','#middle-earth-genealogy?preset=house-finwe&depth=4','#ulysses-matrix?preset=telemachiad-nostos-symmetry']:\n    sheet=seed.split('?')[0][1:]\n    def load(route):\n     pg=ctx.new_page()\n     pg.set_default_timeout(12000)\n     pg.goto(origin+route,wait_until='domcontentloaded')\n     pg.wait_for_function(\"s=>window._MR?.data?.id===s&&_MR.dynamicViewKey()\",arg=sheet)\n     pg.evaluate('()=>document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))')\n     o=pg.evaluate(\"\"\"()=>{const m=_MR;return {sheet:m.data.id,view:m.dynamicView,key:m.dynamicViewKey(),style:m.style,display:m.displayOpts,world:m.world,hash:m.formatHashRoute(m.data.id,m.serializeDynamicParams()),summary:m.getDynamicSummary(),selectedBooks:m.selectedBooks?.map(b=>b.title)||[]}}\"\"\")\n     return pg,o\n    page,s=load(seed)\n    again,a=load(s['hash'])\n    print(seed,s,a==s,flush=True)\n    assert a['key']==s['key']\n    again.close()\n    page.evaluate(\"\"\"()=>{document.getElementById('export').click();document.getElementById('framing').value='world';document.getElementById('format').value='svg'}\"\"\")\n    with page.expect_download(timeout=45000) as dl:\n     page.evaluate(\"()=>document.getElementById('saveFile').click()\")\n    svg=Path(dl.value.path()).read_bytes()\n    el=ET.fromstring(svg)\n    s['svg']={k:el.get(k)for k in ['width','height','viewBox']}\n    s['svg']['textNodes']=sum(e.tag.split('}')[-1]=='text' for e in el.iter())\n    s['svg']['paths']=sum(e.tag.split('}')[-1]=='path' for e in el.iter())\n    s['svg']['uri']=dl.value.suggested_filename\n    print(s['svg'],flush=True)\n    if sheet=='dark-timeline':\n     s['canvas']=page.evaluate(\"\"\"async()=>{let m=_MR,{width,height,capped,blob}=await m.renderer.exportTiledPNG(m.data,m.style,{size:8400,displayOpts:m.displayOpts,dynamicView:m.dynamicView,dynamicKey:m.dynamicViewKey(),playhead:m.dynamicView.playhead});const h=new DataView(await blob.slice(0,24).arrayBuffer());return [width,height,capped,h.getUint32(16),h.getUint32(20)]}\"\"\")\n     print(s['canvas'],flush=True)\n    page.close()\n    proof=ctx.new_page()\n    proof.set_content('<style>@page{size:420mm 297mm;margin:0}body{margin:0}svg{display:block;width:396mm;height:273mm;margin:12mm}</style>'+svg.decode('utf8'))\n    pdf=proof.pdf(prefer_css_page_size=True,print_background=True)\n    txt=subprocess.check_output(['pdftotext','-','-'],input=pdf,stderr=subprocess.DEVNULL).decode()\n    s['browserProof']={'pages':txt.count(chr(12)),'searchable':len(txt.strip())>20}\n    print(s['browserProof'])\n    proof.close()\n    s.update(seed=seed,roundTrip=a=={k:s[k]for k in a},browser=b.version)\n    result.append(s)\n   b.close()\n  finally:srv.shutdown()\n return result\n",
+  "selfCheck": "import copy,hashlib,json,math,os,xml.etree.ElementTree as ET\nfrom pathlib import Path\ndef geometry(k,w,h,margin,gap,top,foot,key):\n pt=lambda n:round(n*72/25.4,5)\n rect=lambda x,y,a,b:[round(v,5)for v in (x,y,a,b)]\n pw,ph=w-2*margin-key-gap,h-2*margin-top-foot-gap*2\n s=min(pw/1400,ph/960)\n x,y=margin,margin+top+gap\n layout=dict(title=rect(x,x,w-2*x,top),plot=rect(x,y,pw,ph),legend=rect(x+pw+gap,y,key,ph),footer=rect(x,h-x-foot,w-2*x,foot),art=rect(x+(pw-s*1400)/2,y+(ph-s*960)/2,s*1400,s*960))\n box=lambda m:[pt(10-m),pt(10-m),pt(10+w+m),pt(10+h+m)]\n pdf=dict(MediaBox=box(10),CropBox=box(10),TrimBox=box(0),BleedBox=box(3))\n marks=[]\n for x,u in [(0,-1),(w,1)]:\n  for y,v in [(0,-1),(h,1)]:\n   marks.extend([rect(x+u*5,y,x+u*9,y),rect(x,y+v*5,x,y+v*9)])\n W,H=8400,int(8400*h/w+0.5)\n ppm=int(W*1000/w+0.5)\n tiles=[]\n for j in range(0,H,2048):\n  for i in range(0,W,2048):\n   r,b=min(i+2048,W),min(j+2048,H)\n   x,y=max(0,i-32),max(0,j-32)\n   tiles.append(dict(id=f'{k}-{j//2048}-{i//2048}',core=[i,j,r,b],read=[x,y,min(W,r+32),min(H,b+32)],retain=[i-x,j-y,r-x,b-y]))\n return dict(id=k,trimMm=[w,h],layoutMm=layout,mmPerSceneUnit=round(s,9),minimum12ptSceneUnits=math.ceil(12*25.4/72/s*1000)/1000,svgMedia=[-10,-10,round(w+20,5),round(h+20,5)],pdfPressPt=pdf,pdfReaderPt=[0,0,pt(w),pt(h)],marksMm=marks,trimPx=[W,H],ppi=round(25.4*W/w,4),pHYs=[ppm,ppm,1],atLeast300ppi=[math.ceil(w*300/25.4-1e-9),math.ceil(h*300/25.4-1e-9)],tiles=tiles)\nspecs=[('A3',420,297,12,5,20,20,59),('A2',594,420,16,6,26,24,80),('A1',841,594,22,8,34,30,112),('24x36',914.4,609.6,23,9,36,32,128)]\nd=json.loads(Path('research/craft-v2/print-export-spec.json').read_text())\ndef check(z):\n assert len(z['formats'])==4 and len(z['recipes'])==len(z['measured'])==3\n p=z['press']\n assert [p[k]for k in ('bleedMm','mediaAllowanceMm','markStrokeMm','markOffsetMm','markLengthMm','minTypePt','renderTilePx','haloPx')]==[3,10,0.18,5,4,12,2048,32]\n for f,sp in zip(z['formats'],specs):\n  assert f==geometry(*sp)\n  W,H=f['trimPx']\n  assert sum((r-l)*(b-t) for l,t,r,b in [q['core']for q in f['tiles']])==W*H\n  for t in f['tiles']:\n   x,y,r,b=t['read']\n   assert (r-x)*(b-y)<=2112**2\n   assert [a+v for a,v in zip(t['retain'],[x,y,x,y])]==t['core']\n  assert f['minimum12ptSceneUnits']*f['mmPerSceneUnit']*72/25.4>=12\n for ref in z['sources']:\n  if ref['evidence']=='primary':\n   i,j=ref['lines']\n   assert hashlib.sha256('\\n'.join(Path(ref['path']).read_text().splitlines()[i-1:j]).encode()).hexdigest()==ref['sha256']\n for i,(r,s) in enumerate(zip(z['recipes'],z['measured'])):\n  data=Path(r['path']).read_bytes()\n  assert hashlib.sha256(data).hexdigest()==r['sha256']\n  assert r['preset'] in json.loads(data)['dynamic']['presets']\n  assert s['sheet']==r['id'] and s['seed'].startswith('#'+r['id']+'?preset='+r['preset']['id'])\n  assert s['roundTrip'] and s['browserProof']==dict(searchable=True,pages=1)\n  assert s['svg']['width']=='8400' and s['svg']['height']=='5760' and s['svg']['viewBox']=='0 0 1400 960' and s['svg']['textNodes']>0 and s['svg']['paths']>0\n  for k,v in {**r['preset'],**r['edited']}.items():\n   if k not in ['label','note','id']:assert s['view'][k]==v\n  assert r['permalink']==r['colophon'][2]=='https://spincyc.github.io/mythograph/'+s['hash']\n  assert s['hash']==['#dark-timeline?proj=causal-loop&fit=0','#middle-earth-genealogy?mode=cone&focus=finwe&dir=descendants&depth=4&forms=1','#ulysses-matrix?focus=ep01&filters=telemachiad%2Cnostos'][i]\n  assert [a['code']for a in r['legend']]==['A','B'] and all(a['text'].strip() for a in r['legend'])\n  snap=json.dumps({'recipe':r,'measurement':s},ensure_ascii=False,sort_keys=True,allow_nan=False)\n  tag=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',viewBox=s['svg']['viewBox'])\n  ET.SubElement(tag,'metadata').text=snap\n  ET.SubElement(tag,'a',href=r['permalink']).text=r['title']\n  tree=ET.fromstring(ET.tostring(tag))\n  assert json.loads(tree[0].text)=={'recipe':r,'measurement':s} and tree[1].get('href')==r['permalink']\n assert z['measured'][0]['canvas']==[8400,5760,False,8400,5760]\n assert z['recipes'][1]['edited']=={'depth':4}\ncheck(d)\ncases=[(['formats',0,'marksMm',0,0],-1),(['formats',1,'pdfPressPt','BleedBox',0],0),(['formats',2,'tiles',1,'core',0],2047),(['formats',3,'tiles',2,'read',0],4096),(['formats',3,'pHYs',0],300),(['formats',0,'ppi'],300),(['measured',0,'view','projection'],'reading'),(['measured',1,'view','depth'],3),(['measured',2,'view','filterIds'],[]),(['recipes',1,'legend',1,'code'],'A'),(['recipes',2,'colophon',2],'#ulysses-matrix'),(['measured',0,'canvas',2],True),(['recipes',0,'sha256'],''),(['measured',2,'svg','paths'],0)]\nfor path,v in cases:\n z=copy.deepcopy(d);t=z\n for k in path[:-1]:t=t[k]\n t[path[-1]]=v\n try:check(z)\n except AssertionError:continue\n raise AssertionError(path)\nif os.getenv('MYTHOGRAPH_PRINT_SITE'):\n env={}\n exec(d['browserReplay'],env)\n for row,expected in zip(env['probe'](os.environ['MYTHOGRAPH_PRINT_SITE']),d['measured']):\n  assert all(row[k]==expected[k] for k in expected if k!='browser')\nprint('print-export-spec: 3 views, 4 sheets, 60 tiles, 14 mutations rejected')\n"
+}
