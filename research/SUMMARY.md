@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 352 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 357 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -108,6 +108,12 @@ The five proposals connect 23 timeline observations and 30 Douay-Rheims verses t
 Thirty timeline cards, 26 verse cards and 24 separate starter references follow what a witness can hear, read or promise. The signature order in Monte Cristo does not prove the spouses signed. The horn in Inferno XXXI has a source reference only. The reader rehearsal checked both the full lists and the primary-only view.
 
 [oaths](unification-v4/oaths.md) · [ciphers](unification-v4/ciphers.md) · [lost-books](unification-v4/lost-books.md) · [mirrors](unification-v4/mirrors.md) · [signals](unification-v4/signals.md) · [Baseline 7f1b0ae](https://github.com/spincyc/mythograph/tree/7f1b0aeff3f696ead53fc133ec9f127291eb0e50)
+
+### Wave 34 · Comparisons 36–40 · Movement, fate and collapse
+
+The final five lenses add 31 timeline observations, 36 verses and 19 starter links. The [combined replay](unification-v4/last-stands.md#replaying-comparisons-2640-together) resolves 176 cards to 153 distinct destinations across the fifteen proposals. It keeps 60 starter references off the live rail and exercises 30 broken navigation cases. Adding the unfiltered proposals would cost 87,110 bytes of compact comparison JSON.
+
+[retreats](unification-v4/retreats.md) · [inheritances](unification-v4/inheritances.md) · [migrations](unification-v4/migrations.md) · [scarcity](unification-v4/scarcity.md) · [last-stands](unification-v4/last-stands.md) · [Baseline c0bb779](https://github.com/spincyc/mythograph/tree/c0bb7790c11306ba3d088615159a13e169831ac7)
 
 ## Waves 22–28
 

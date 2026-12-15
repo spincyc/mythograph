@@ -1,0 +1,580 @@
+{
+  "id": "inheritances",
+  "number": 37,
+  "title": "Inheritances, Dowries & Disputed Wills",
+  "summary": "Follow a diamond, a field and two competing wills. Separate a beneficiary’s name from possession and distinguish a specific marriage condition from a ban on all marriage.",
+  "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+  "confidence": "Primary English electronic witnesses and local Douay-Rheims text. State names are editorial. No French or Greek collation, independent probate record or claim of legal enforceability.",
+  "targets": [
+    "iliad-timeline",
+    "moby-dick-timeline",
+    "monte-cristo-timeline",
+    "bible",
+    "data/comparisons.json"
+  ],
+  "atlas": {
+    "id": "inheritances",
+    "domain": "Power & Institutions",
+    "title": "Inheritances, Dowries & Disputed Wills",
+    "question": "Which conditions change who can take property, and when does an apparent gift remain a proposal?",
+    "methodNote": "Trace each asset through offer, condition, revision and receipt. Keep waived rights, withdrawn wills and projected income out of transfer totals. The verse order follows the local Douay-Rheims text.",
+    "entries": [
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Night 25 · Embassy Fails at Achilles' Tent",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "IX, Butler · 4838–4851, 4925–4936",
+        "quoteOrFact": "The embassy offers Achilles a choice among three daughters, a dower and seven cities. Achilles refuses the marriage.",
+        "deepLinkHash": "#iliad-timeline?event=il-embassy-fails",
+        "evidence": "primary",
+        "facet": "marriage offer"
+      },
+      {
+        "work": "Moby-Dick",
+        "worldId": "moby-dick-timeline",
+        "chart": "timeline",
+        "targetLabel": "Ishmael Makes His Will",
+        "localCalendarOrScope": "Voyage sequence and chapter numbers · Primary witness",
+        "locator": "49, The Hyena · 9222–9241",
+        "quoteOrFact": "Ishmael asks Queequeg to serve as lawyer, executor and legatee. He counts this as his fourth such occasion at sea and describes his relief.",
+        "deepLinkHash": "#moby-dick-timeline?event=will",
+        "evidence": "primary",
+        "facet": "roles in a draft"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Sinbad Saves Morrel & Son",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 30 · 14136–14148",
+        "quoteOrFact": "Morrel finds a receipted bill for 287,000 francs at one end of the purse and a diamond labelled as Julie’s dowry at the other.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-morrel-saved",
+        "evidence": "primary",
+        "facet": "designated dowry"
+      },
+      {
+        "work": "The Count of Monte Cristo",
+        "worldId": "monte-cristo-timeline",
+        "chart": "timeline",
+        "targetLabel": "Saint-Méran & Barrois Poisonings",
+        "localCalendarOrScope": "1498 · 1815–1838 CE (Restoration & July Monarchy) · Primary witness",
+        "locator": "Chapter 75 with context from 59 and 78 · 41129–41152, 32950–32966, 32990–33023, 42811–42818, 42836–42845",
+        "quoteOrFact": "Noirtier identifies himself to Franz as the man who killed his father. After the marriage arrangement ends, the first will is destroyed and the second names Valentine on condition that she stay with Noirtier.",
+        "deepLinkHash": "#monte-cristo-timeline?event=mc-saint-meran-poisons",
+        "evidence": "primary",
+        "facet": "revised provision"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 27:3 · petition",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 27:3",
+        "quoteOrFact": "The daughters say their father left no sons and ask for a possession among his kinsmen.",
+        "deepLinkHash": "#bible/NUM/27:3",
+        "evidence": "primary",
+        "facet": "petition",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "27:3"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 27:6 · award",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 27:6",
+        "quoteOrFact": "The daughters of Salphaad are to succeed him in his inheritance.",
+        "deepLinkHash": "#bible/NUM/27:6",
+        "evidence": "primary",
+        "facet": "award",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "27:6"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Numbers 36:6 · marriage condition",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Numbers 36:6",
+        "quoteOrFact": "The daughters may choose husbands within their own tribe.",
+        "deepLinkHash": "#bible/NUM/36:6",
+        "evidence": "primary",
+        "facet": "marriage condition",
+        "bibleRef": {
+          "code": "NUM",
+          "cv": "36:6"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 4:4 · priority",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 4:4",
+        "quoteOrFact": "Booz offers the nearer kinsman first choice. The man says he will buy the field.",
+        "deepLinkHash": "#bible/RUT/4:4",
+        "evidence": "primary",
+        "facet": "priority",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "4:4"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 4:5 · attached duty",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 4:5",
+        "quoteOrFact": "Booz says the buyer must also take Ruth to maintain the name of the deceased in his inheritance.",
+        "deepLinkHash": "#bible/RUT/4:5",
+        "evidence": "primary",
+        "facet": "attached duty",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "4:5"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 4:6 · waiver",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 4:6",
+        "quoteOrFact": "The nearer kinsman yields his privilege to protect his own family’s posterity.",
+        "deepLinkHash": "#bible/RUT/4:6",
+        "evidence": "primary",
+        "facet": "waiver",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "4:6"
+        }
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "const": "inheritances"
+      },
+      "domain": {
+        "enum": [
+          "Power & Institutions",
+          "Time & Causality",
+          "Reading, Witnesses & Architecture"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+[?]event=[a-z0-9-]+$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "inferred",
+                    "disputed"
+                  ]
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "pattern": "^[A-Z0-9]{3}$",
+                      "type": "string"
+                    },
+                    "cv": {
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "additionalProperties": false
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                }
+              },
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "evidence",
+                "worldId",
+                "chart",
+                "bibleRef",
+                "deepLinkHash"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 5,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "links": {
+    "#iliad-timeline?event=il-embassy-fails": {
+      "source": "2199",
+      "ranges": [
+        [
+          4838,
+          4851
+        ],
+        [
+          4925,
+          4936
+        ]
+      ],
+      "state": "refused",
+      "localMark": "Night 25",
+      "sha256": "63f12d3937a793945e2126584a29fb3dee5cb7758da56260dcc47863d2623584"
+    },
+    "#moby-dick-timeline?event=will": {
+      "source": "2701",
+      "ranges": [
+        [
+          9222,
+          9241
+        ]
+      ],
+      "state": "draft",
+      "localMark": "Ch. 49",
+      "sha256": "3b452cb5312e55075f598c35b081f886602a270154353974a0f2fc240a41ae1c"
+    },
+    "#monte-cristo-timeline?event=mc-morrel-saved": {
+      "source": "1184",
+      "ranges": [
+        [
+          14136,
+          14148
+        ]
+      ],
+      "state": "designated",
+      "localMark": "5 September 1829",
+      "sha256": "c9977de6b1c267b7f17769e868a7c6a3cee1aca1270c4ee7057706f02ffd3d8c"
+    },
+    "#monte-cristo-timeline?event=mc-saint-meran-poisons": {
+      "source": "1184",
+      "ranges": [
+        [
+          41129,
+          41152
+        ],
+        [
+          32950,
+          32966
+        ],
+        [
+          32990,
+          33023
+        ],
+        [
+          42811,
+          42818
+        ],
+        [
+          42836,
+          42845
+        ]
+      ],
+      "state": "conditional",
+      "localMark": "July – August 1838",
+      "sha256": "941bd61b4e7f0269d3dc443043fae055ab62db1065eb1ddcb4b1c94d9eff36f1"
+    },
+    "#bible/NUM/27:3": {
+      "source": "dra",
+      "ranges": [
+        [
+          4553,
+          4553
+        ]
+      ],
+      "state": "petition",
+      "localMark": "Numbers 27:3",
+      "sha256": "78f51cffeecffa746f586859a5c0f8b684a23117b00186459163379b083b3031"
+    },
+    "#bible/NUM/27:6": {
+      "source": "dra",
+      "ranges": [
+        [
+          4556,
+          4556
+        ]
+      ],
+      "state": "award",
+      "localMark": "Numbers 27:6",
+      "sha256": "504811e2f42a021dd9fef2470ffc01b41282fcf3cd3cb64fe7a320b5e5da331d"
+    },
+    "#bible/NUM/36:6": {
+      "source": "dra",
+      "ranges": [
+        [
+          4881,
+          4881
+        ]
+      ],
+      "state": "restricted",
+      "localMark": "Numbers 36:6",
+      "sha256": "f936ded07088e34af5d878728ef22f590f724f6c27592d2095ab7b0f328e6db2"
+    },
+    "#bible/RUT/4:4": {
+      "source": "dra",
+      "ranges": [
+        [
+          7190,
+          7190
+        ]
+      ],
+      "state": "intent",
+      "localMark": "Ruth 4:4",
+      "sha256": "e3756f5930b4e665e98a48ac83c82dd3d3e35283ef5902e1e00cfa57c1b3437e"
+    },
+    "#bible/RUT/4:5": {
+      "source": "dra",
+      "ranges": [
+        [
+          7191,
+          7191
+        ]
+      ],
+      "state": "condition",
+      "localMark": "Ruth 4:5",
+      "sha256": "698b2f0c7793a05d5d007fcd3ad5dda4a96b36018f5effdc8394660b51de7636"
+    },
+    "#bible/RUT/4:6": {
+      "source": "dra",
+      "ranges": [
+        [
+          7192,
+          7192
+        ]
+      ],
+      "state": "waiver",
+      "localMark": "Ruth 4:6",
+      "sha256": "8acd427deb5be897359ffe6c5cfa6d7a7f7953faa7fc05f215f8d5546ceb56d5"
+    }
+  },
+  "starters": [
+    {
+      "path": "research/expansion-v6/pan-tadeusz.json",
+      "collection": "chronology",
+      "anchor": "dowry",
+      "claim": "The Judge couples his own fortune with a cash dowry from Jacek for a proposed marriage of Thaddeus and Zosia.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+      "source": "28240",
+      "ranges": [
+        [
+          2641,
+          2652
+        ]
+      ],
+      "state": "proposal",
+      "localMark": "Book III · the Judge’s proposal",
+      "sha256": "8b5845dc323feee843ae3d8945d62c45794052559cd7b3c55977d6d8b2d06c03"
+    },
+    {
+      "path": "research/expansion-v4/middlemarch.json",
+      "collection": "scenes",
+      "anchor": "inherit",
+      "claim": "Celia identifies marriage to Ladislaw as the condition of loss under Casaubon’s codicil. Dorothea’s son later inherits Brooke’s estate.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/145/pg145.txt",
+      "source": "145",
+      "ranges": [
+        [
+          19568,
+          19576
+        ],
+        [
+          33268,
+          33280
+        ]
+      ],
+      "state": "distinct estates",
+      "localMark": "Chapter L and Finale",
+      "sha256": "e759ffc97030b6dc3189776c6bf2e92c3432c183a2910376e587a64f7ceedf2e"
+    }
+  ],
+  "sources": {
+    "2199": {
+      "title": "Homer, Iliad, Samuel Butler",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077"
+    },
+    "2701": {
+      "title": "Melville, Moby-Dick",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "sha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d"
+    },
+    "1184": {
+      "title": "Dumas, The Count of Monte Cristo, English text",
+      "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+      "sha256": "99245b8f3f6b637a3670d37305bb1ba52003f05797b6638571562999fd623f9c"
+    },
+    "28240": {
+      "title": "Mickiewicz, Pan Tadeusz, G. R. Noyes",
+      "url": "https://www.gutenberg.org/cache/epub/28240/pg28240.txt",
+      "sha256": "1dbbb58e998873cd9d2f213385a900682dc0473235827f2a9131f1a3f9517ca6"
+    },
+    "145": {
+      "title": "Eliot, Middlemarch",
+      "url": "https://www.gutenberg.org/cache/epub/145/pg145.txt",
+      "sha256": "dc2e0107e6ae07e8e33da934b2ec4e8e600826a2e0cd48df265119cd02e5fb50"
+    },
+    "dra": {
+      "title": "Douay-Rheims 1899",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0"
+    }
+  },
+  "separation": {
+    "billFrancs": 287000,
+    "diamondFrancs": null,
+    "contestedInCourt": null,
+    "firstWill": "destroyed",
+    "secondWill": "conditional",
+    "payment": null
+  },
+  "seal": "15fe4f672db03e78de7e19e7b37237aec82796fcc64564d12b8a3d58d8b4b2b9",
+  "selfCheck": "import json,hashlib,os,copy\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/inheritances.json')\nsha=lambda x:hashlib.sha256(x).hexdigest()\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\ncanon={r['code']:r['name'] for r in read('data/bible/canon.json')}\ngeo={k:read('data/'+k+'/geography.json') for k in ('iliad-timeline','moby-dick-timeline','monte-cristo-timeline')}\nbible=Path('data/bible/dra.txt').read_bytes()\nassert sha(bible)==d['sources']['dra']['sha256']\nverses=bible.decode().splitlines()\ndef check(x):\n a=x['atlas']; validator.validate(a)\n assert x['number']==37 and a['domain'] in read('data/comparisons.json')['domains']\n cards=a['entries']\n assert [r['deepLinkHash'] for r in cards]==list(x['links']) and len(cards)==10\n for r in cards:\n    h=r['deepLinkHash'];p=x['links'][h];k=r['worldId']\n    assert r['evidence']=='primary' and all(0<i<=j for i,j in p['ranges'])\n    if k=='engDRA':\n        code,cv=r['bibleRef']['code'],r['bibleRef']['cv']\n        assert h==f'#bible/{code}/{cv}' and r['locator']==canon[code]+' '+cv\n        l=p['ranges'][0][0];t=verses[l-1]\n        assert t.startswith(code+' '+cv+' ') and sha(t.encode())==p['sha256']\n        scope='Douay-Rheims 1899'\n    else:\n        assert k in geo and h.startswith('#'+k+'?event=')\n        es=[e for e in geo[k]['events'] if e['id']==h.split('=')[1]]\n        assert len(es)==1 and es[0]['name']==r['targetLabel'] and es[0]['date']==p['localMark']\n        scope=geo[k]['calendar']\n    assert r['localCalendarOrScope']==scope+' · Primary witness'\n assert x['links']['#bible/RUT/4:6']['state']=='waiver'\n assert x['links']['#iliad-timeline?event=il-embassy-fails']['state']=='refused'\n assert x['links']['#moby-dick-timeline?event=will']['state']=='draft'\n assert x['separation']==dict(billFrancs=287000,diamondFrancs=None,contestedInCourt=None,firstWill='destroyed',secondWill='conditional',payment=None)\n assert [z['anchor'] for z in x['starters']]==['dowry','inherit']\n for s in x['starters']:\n    doc=read(s['path']);rows=doc[s['collection']]\n    p=rows.get(s['anchor']) if isinstance(rows,dict) else next((r for r in rows if r['id']==s['anchor']),None)\n    assert p and p['evidence']=='primary' and p['lines']==s['ranges'][-1]\n    edition=doc.get('source',doc.get('edition'))\n    assert edition['sha256']==x['sources'][s['source']]['sha256'] and edition['url']==s['url']\n assert sha(json.dumps([a,x['links'],x['starters'],x['sources']],sort_keys=True).encode())==x['seal']\ncheck(d)\nif os.getenv('INHERITANCES_DIR'):\n for ref in [*d['links'].values(),*d['starters']]:\n    n=ref['source']\n    if n=='dra':continue\n    raw=(Path(os.environ['INHERITANCES_DIR'])/(n+'.txt')).read_bytes()\n    assert sha(raw)==d['sources'][n]['sha256']\n    t=raw.decode().splitlines()\n    assert sha('\\n'.join(line for i,j in ref['ranges'] for line in t[i-1:j]).encode())==ref['sha256']\nbad=[('atlas.entries.0.chart','map'),('atlas.entries.1.deepLinkHash','#moby-dick-timeline?event=bad'),('atlas.entries.2.evidence','inferred'),('atlas.entries.3.targetLabel','First will'),('atlas.entries.4.bibleRef.cv','27:6'),('atlas.entries.5.localCalendarOrScope','year 1'),('links.#bible/RUT/4:6.state','purchase'),('links.#iliad-timeline?event=il-embassy-fails.state','given'),('separation.diamondFrancs',287000),('separation.contestedInCourt',True),('separation.payment',0),('separation.firstWill','effective'),('starters.0.anchor','promise'),('starters.1.ranges',[[1,2]])]\nfor path,value in bad:\n x=copy.deepcopy(d);p=x\n *steps,k=[int(i) if i.isdigit() else i for i in path.split('.')]\n for j in steps:p=p[j]\n p[k]=value\n try:check(x)\n except (AssertionError,ValidationError):continue\n raise RuntimeError(path)\nprint('Inheritances: schema, 4 live marks, 6 verses, 2 starter links passed,',len(bad),'mutations rejected')\n"
+}

@@ -7351,6 +7351,91 @@
       ],
       "confidence": "Primary checks in seven US public-domain Gutenberg files and the local Douay-Rheims text. Homer through Butler, Dante through Longfellow and Roland through Scott-Moncrieff. No collation of original languages, historical sound reconstruction or conversion of poetic distances into physical measurements.",
       "summary": "When one song reaches a whole hall, the sound that stops it may reach only one person. Compare the listeners at Scheria with two men beneath a Dublin bell and the divided audience for Roland’s horn."
+    },
+    {
+      "path": "research/unification-v4/retreats.json",
+      "brief": "research/unification-v4/retreats.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Retreats, Routs & Winter Marches",
+      "targets": [
+        "data/comparisons.json",
+        "tests/canon-oracles.test.js"
+      ],
+      "confidence": "Primary for narrated events and attributed words in Butler’s Homer, Dryden’s Virgil, the local Douay-Rheims, Dakyns’s Xenophon and Crawley’s Thucydides. No original-language collation, historical totals or independent weather records. The note on Xenophon is secondary apparatus.",
+      "summary": "Follow a rush to the ships, a runner from battle and a winter story told to obtain a cloak. Compare what listeners hear with what the narrator has already shown."
+    },
+    {
+      "path": "research/unification-v4/inheritances.json",
+      "brief": "research/unification-v4/inheritances.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Inheritances, Dowries & Disputed Wills",
+      "targets": [
+        "iliad-timeline",
+        "moby-dick-timeline",
+        "monte-cristo-timeline",
+        "bible",
+        "data/comparisons.json"
+      ],
+      "confidence": "Primary English electronic witnesses and local Douay-Rheims text. State names are editorial. No French or Greek collation, independent probate record or claim of legal enforceability.",
+      "summary": "Follow a diamond, a field and two competing wills. Separate a beneficiary’s name from possession and distinguish a specific marriage condition from a ban on all marriage."
+    },
+    {
+      "path": "research/unification-v4/migrations.json",
+      "brief": "research/unification-v4/migrations.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Migrations, Exoduses & Foundings",
+      "targets": [
+        "data/comparisons.json",
+        "engDRA",
+        "aeneid-timeline",
+        "odyssey-timeline"
+      ],
+      "confidence": "Four directly checked local verses and five English editions. No Greek, Latin or Hebrew collation. The proposed rows compare claims and institutions, without identifying modern sites or reconstructing populations.",
+      "summary": "Read the distribution of land at Scheria, a purchase at Carthage and two uses of Pergamus against a wilderness camp and inherited cities. Compare orders to rebuild with later grants of rights."
+    },
+    {
+      "path": "research/unification-v4/scarcity.json",
+      "brief": "research/unification-v4/scarcity.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Plagues, Famines & Receding Populations",
+      "targets": [
+        "data/comparisons.json",
+        "aeneid-timeline",
+        "odyssey-timeline",
+        "bible"
+      ],
+      "confidence": "Primary observations in Dryden, Butler, Shelley, the PG Caesar and local Douay-Rheims. No original-language collation or historical population estimates. Narrative reports remain attributed.",
+      "summary": "Follow food from field to table. Healthy crops can coexist with missing harvesters, exhausted buyers or an empty household."
+    },
+    {
+      "path": "research/unification-v4/last-stands.json",
+      "brief": "research/unification-v4/last-stands.md",
+      "track": "unification-v4",
+      "wave": 34,
+      "status": "review-ready",
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Last Stands, Pyres & Aftermaths",
+      "targets": [
+        "iliad-timeline",
+        "odyssey-timeline",
+        "aeneid-timeline",
+        "bible",
+        "data/comparisons.json"
+      ],
+      "confidence": "Direct readings in six US public-domain Gutenberg files and the local Douay-Rheims. Homer through Butler, Virgil through Dryden, Herodotus through Macaulay and Roland through Scott-Moncrieff. No independent Greek, Latin, Old French or manuscript collation. Biblical labels follow the project canon.",
+      "summary": "What happens between a last request and a finished grave? Follow two golden urns, a sailor’s oar, a queen’s funeral pile and the successive resting places of a king."
     }
   ],
   "batches": [
@@ -8593,6 +8678,19 @@
         "research/unification-v4/lost-books.json",
         "research/unification-v4/mirrors.json",
         "research/unification-v4/signals.json"
+      ]
+    },
+    {
+      "wave": 34,
+      "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+      "title": "Comparisons 36–40 · Movement, fate and collapse",
+      "findings": "The final five lenses add 31 timeline observations, 36 verses and 19 starter links. The [combined replay](unification-v4/last-stands.md#replaying-comparisons-2640-together) resolves 176 cards to 153 distinct destinations across the fifteen proposals. It keeps 60 starter references off the live rail and exercises 30 broken navigation cases. Adding the unfiltered proposals would cost 87,110 bytes of compact comparison JSON.",
+      "paths": [
+        "research/unification-v4/retreats.json",
+        "research/unification-v4/inheritances.json",
+        "research/unification-v4/migrations.json",
+        "research/unification-v4/scarcity.json",
+        "research/unification-v4/last-stands.json"
       ]
     }
   ]

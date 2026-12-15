@@ -1,0 +1,756 @@
+{
+  "id": "scarcity",
+  "number": 39,
+  "title": "Plagues, Famines & Receding Populations",
+  "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+  "summary": "Follow food from field to table. Healthy crops can coexist with missing harvesters, exhausted buyers or an empty household.",
+  "confidence": "Primary observations in Dryden, Butler, Shelley, the PG Caesar and local Douay-Rheims. No original-language collation or historical population estimates. Narrative reports remain attributed.",
+  "targets": [
+    "data/comparisons.json",
+    "aeneid-timeline",
+    "odyssey-timeline",
+    "bible"
+  ],
+  "policy": "Display only passage observations as primary. Mark dates and certainty belong to live navigation. Keep editorial pairings separate and preserve local order.",
+  "locator": "UTF-8 splitlines, one-based inclusive including headers. SHA-256 on raw file and on LF-joined selected lines without terminal LF.",
+  "atlas": {
+    "id": "scarcity",
+    "title": "Plagues, Famines & Receding Populations",
+    "domain": "Power & Institutions",
+    "question": "When food remains, who can still bring it to the table?",
+    "methodNote": "Read crop condition, access and household testimony independently. Verse order, voyage episodes and a reported ration estimate use separate clocks.",
+    "entries": [
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Delos Oracle & Crete Plague",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book III · after planting on Crete · PG 228 lines 2544–2564",
+        "quoteOrFact": "Aeneas recalls the young tilling the land, then blighted corn, suffering beasts and men stricken with fever.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-delos-crete",
+        "evidence": "primary",
+        "facet": "Crop failure"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Caieta, Tiber & Eating the Tables",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book VII · meal on shore · PG 228 lines 7075–7099",
+        "quoteOrFact": "The Trojans eat their bread platters. Ascanius notices and Aeneas identifies the prophesied famine.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-tiber-tables",
+        "evidence": "primary",
+        "facet": "Omen"
+      },
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "The Cattle of the Sun",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "Book XII · month of adverse winds · PG 1727 lines 5597–5618",
+        "quoteOrFact": "The ship runs out of food. Eurylochus urges the hungry men to offer cattle in sacrifice.",
+        "deepLinkHash": "#odyssey-timeline?event=od-thrinacia",
+        "evidence": "primary",
+        "facet": "Stores exhausted"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Genesis 47:15 · Money exhausted",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Genesis 47:15",
+        "quoteOrFact": "Buyers without money ask Joseph for bread.",
+        "deepLinkHash": "#bible/GEN/47:15",
+        "evidence": "primary",
+        "facet": "Money exhausted",
+        "bibleRef": {
+          "code": "GEN",
+          "cv": "47:15"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Genesis 47:17 · Exchange",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Genesis 47:17",
+        "quoteOrFact": "Joseph sustains them for that year in exchange for livestock.",
+        "deepLinkHash": "#bible/GEN/47:17",
+        "evidence": "primary",
+        "facet": "Exchange",
+        "bibleRef": {
+          "code": "GEN",
+          "cv": "47:17"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Genesis 47:18 · Assets exhausted",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Genesis 47:18",
+        "quoteOrFact": "In the second year the people say that only bodies and land remain.",
+        "deepLinkHash": "#bible/GEN/47:18",
+        "evidence": "primary",
+        "facet": "Assets exhausted",
+        "bibleRef": {
+          "code": "GEN",
+          "cv": "47:18"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Genesis 47:19 · Future harvest",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Genesis 47:19",
+        "quoteOrFact": "They ask for seed and fear the land will lack tillers.",
+        "deepLinkHash": "#bible/GEN/47:19",
+        "evidence": "primary",
+        "facet": "Future harvest",
+        "bibleRef": {
+          "code": "GEN",
+          "cv": "47:19"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Genesis 47:22 · Exception",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Genesis 47:22",
+        "quoteOrFact": "The priests receive food from public stores and retain their land.",
+        "deepLinkHash": "#bible/GEN/47:22",
+        "evidence": "primary",
+        "facet": "Exception",
+        "bibleRef": {
+          "code": "GEN",
+          "cv": "47:22"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 1:1 · Departure",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 1:1",
+        "quoteOrFact": "During famine a family leaves Bethlehem Juda for Moab.",
+        "deepLinkHash": "#bible/RUT/1:1",
+        "evidence": "primary",
+        "facet": "Departure",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "1:1"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 1:6 · Report",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 1:6",
+        "quoteOrFact": "News that the Lord has provided food prompts the journey home.",
+        "deepLinkHash": "#bible/RUT/1:6",
+        "evidence": "primary",
+        "facet": "Report",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "1:6"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 1:21 · Testimony",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 1:21",
+        "quoteOrFact": "Noemi describes herself as having left full and returned empty.",
+        "deepLinkHash": "#bible/RUT/1:21",
+        "evidence": "primary",
+        "facet": "Testimony",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "1:21"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "Ruth 1:22 · Harvest",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "Ruth 1:22",
+        "quoteOrFact": "Noemi and Ruth arrive at Bethlehem as the barley harvest begins.",
+        "deepLinkHash": "#bible/RUT/1:22",
+        "evidence": "primary",
+        "facet": "Harvest",
+        "bibleRef": {
+          "code": "RUT",
+          "cv": "1:22"
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "entry": 0,
+      "mark": "aen-delos-crete",
+      "clock": "Book III · after planting on Crete",
+      "markDate": "Years 2–3 · Aegean",
+      "markCertainty": "inferred",
+      "markLocator": "Book III",
+      "path": "data/aeneid-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "lines": [
+        2544,
+        2564
+      ],
+      "fileSha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "sha256": "d6266e4be4b08d95aacce1fe7799312041f42cdd6bf152107608c85ca1628539"
+    },
+    {
+      "entry": 1,
+      "mark": "aen-tiber-tables",
+      "clock": "Book VII · meal on shore",
+      "markDate": "Book VII",
+      "markCertainty": "canonical",
+      "markLocator": "Book VII",
+      "path": "data/aeneid-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "lines": [
+        7075,
+        7099
+      ],
+      "fileSha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "sha256": "49d8fd6156944a63136f83a6b0afec4c981a086fb97b5bcdc4e30a6a3be9058c"
+    },
+    {
+      "entry": 2,
+      "mark": "od-thrinacia",
+      "clock": "Book XII · month of adverse winds",
+      "markDate": "Before Ogygia",
+      "markCertainty": "inferred",
+      "markLocator": "Book XII",
+      "path": "data/odyssey-timeline/geography.json",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "lines": [
+        5597,
+        5618
+      ],
+      "fileSha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69",
+      "sha256": "6694207749a59760d4dea661d7a629906a175a4ded24950a45d0448f8c4c2b1f"
+    },
+    {
+      "entry": 3,
+      "mark": "GEN 47:15",
+      "clock": "Genesis 47:15",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L1436-L1436",
+      "lines": [
+        1436,
+        1436
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "7f1b9fb09ced000988aa47244bacfcd5d12bd1fde5d9bce678b7606e646bdb37"
+    },
+    {
+      "entry": 4,
+      "mark": "GEN 47:17",
+      "clock": "Genesis 47:17",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L1438-L1438",
+      "lines": [
+        1438,
+        1438
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "bc5a2e8dbd412ea8b8e18ff292049c3365b40e591bee3adb09ca54df1b71173d"
+    },
+    {
+      "entry": 5,
+      "mark": "GEN 47:18",
+      "clock": "Genesis 47:18",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L1439-L1439",
+      "lines": [
+        1439,
+        1439
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "65086ad6b76e81c9f91aae71ac43c0fe51b91a6e3eba7c097c256f1a2fcd9081"
+    },
+    {
+      "entry": 6,
+      "mark": "GEN 47:19",
+      "clock": "Genesis 47:19",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L1440-L1440",
+      "lines": [
+        1440,
+        1440
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "53adcbeb4f251e4f3b2d2382f1a3b01fbaa3780ccdb90336c748e971bfc91357"
+    },
+    {
+      "entry": 7,
+      "mark": "GEN 47:22",
+      "clock": "Genesis 47:22",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L1443-L1443",
+      "lines": [
+        1443,
+        1443
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "4a5bd3519951495f4c27776dd79167a95c1a831157c7dcf498745d7ff06548c1"
+    },
+    {
+      "entry": 8,
+      "mark": "RUT 1:1",
+      "clock": "Ruth 1:1",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L7124-L7124",
+      "lines": [
+        7124,
+        7124
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "8880de5fe765edabafe4b04825aec3e52d6be89b78b2915f51fa079063a31b25"
+    },
+    {
+      "entry": 9,
+      "mark": "RUT 1:6",
+      "clock": "Ruth 1:6",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L7129-L7129",
+      "lines": [
+        7129,
+        7129
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "92c0c21e816e69d837ab7698d58d2c6d2a3225783e1ac0445642ebbc16179f25"
+    },
+    {
+      "entry": 10,
+      "mark": "RUT 1:21",
+      "clock": "Ruth 1:21",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L7144-L7144",
+      "lines": [
+        7144,
+        7144
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "cbd2c7233bfcd8fd6da88adce48cd008ab03eee98d6675caca787c3a7683cf1e"
+    },
+    {
+      "entry": 11,
+      "mark": "RUT 1:22",
+      "clock": "Ruth 1:22",
+      "path": "data/bible/dra.txt",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt#L7145-L7145",
+      "lines": [
+        7145,
+        7145
+      ],
+      "fileSha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "sha256": "02a6943d5136b85e28d1dbe60f6762f1465dd46d72b9ad675b279fae9aa695d4"
+    }
+  ],
+  "starters": [
+    {
+      "path": "research/expansion-v5/gallic-war.json",
+      "collection": "anchors",
+      "anchor": "ration",
+      "clock": "VII.71 · reported calculation",
+      "claim": "Caesar reports that Vercingetorix reckons barely thirty days of corn, longer with economy.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+      "lines": [
+        7001,
+        7011
+      ],
+      "fileSha256": "7e1a58776d28d7385752c4be7931f80ad385d6aad28309f56e28f4bcd38f4789",
+      "sha256": "4960e108107d4d20d7983042fd261a077d0997bdde8ad6542a733a6110207002"
+    },
+    {
+      "path": "research/expansion-v4/last-man.json",
+      "collection": "index",
+      "anchor": "v2c08",
+      "clock": "Summer to autumn",
+      "claim": "Corn rots in abundance beside a plague-stricken gatherer. Animals graze freely.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+      "lines": [
+        9727,
+        9738
+      ],
+      "fileSha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+      "sha256": "d6dd0650191778b1c020ee053bf4b1be176541a0b323df90bcbdc203983ac348"
+    },
+    {
+      "path": "research/expansion-v4/last-man.json",
+      "collection": "index",
+      "anchor": "v3c10",
+      "clock": "Rome · residence",
+      "claim": "The narrator describes himself as the sole inhabitant and chooses Indian corn from stocked granaries for its ease of preparation.",
+      "evidence": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+      "lines": [
+        16369,
+        16378
+      ],
+      "fileSha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+      "sha256": "bf85a732cc9f9e11067234ebac184c776adfce286576f66c7fa1fa628acc8031"
+    }
+  ],
+  "interpretation": {
+    "status": "inferred",
+    "pairs": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ]
+    ],
+    "design": "Within each group show supply, access and household in three distinct text columns. Unknown stays blank with accessible label. Selecting an entry opens its local destination. Keep starter rows in a separate source drawer."
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "domain",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "properties": {
+      "id": {
+        "const": "scarcity"
+      },
+      "title": {
+        "const": "Plagues, Famines & Receding Populations"
+      },
+      "domain": {
+        "enum": [
+          "Power & Institutions",
+          "Time & Causality",
+          "Reading, Witnesses & Architecture"
+        ]
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "uniqueItems": true,
+        "minItems": 5,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "pattern": "^[a-z0-9-]+-timeline$",
+                  "type": "string"
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence",
+                "bibleRef"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cv": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "contains": {
+          "type": "object",
+          "required": [
+            "work",
+            "targetLabel",
+            "localCalendarOrScope",
+            "locator",
+            "quoteOrFact",
+            "facet",
+            "worldId",
+            "chart",
+            "deepLinkHash",
+            "evidence",
+            "bibleRef"
+          ],
+          "properties": {
+            "work": {
+              "type": "string",
+              "minLength": 1
+            },
+            "targetLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "localCalendarOrScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quoteOrFact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facet": {
+              "type": "string",
+              "minLength": 1
+            },
+            "worldId": {
+              "const": "engDRA"
+            },
+            "chart": {
+              "const": "bible"
+            },
+            "deepLinkHash": {
+              "type": "string",
+              "pattern": "^#bible/[A-Z0-9]{3}/[1-9][0-9]*:[1-9][0-9]*$"
+            },
+            "evidence": {
+              "const": "primary"
+            },
+            "bibleRef": {
+              "type": "object",
+              "required": [
+                "code",
+                "cv"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cv": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "minContains": 2,
+        "allOf": [
+          {
+            "contains": {
+              "type": "object",
+              "required": [
+                "work",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "facet",
+                "worldId",
+                "chart",
+                "deepLinkHash",
+                "evidence"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "pattern": "^[a-z0-9-]+-timeline$",
+                  "type": "string"
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minContains": 3
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "seal": "4fb1d51497d88f5dbd72025292da5b5ae532a7b70dcdc2f15c1cd82f6e6502f2",
+  "selfCheck": "from pathlib import Path\nimport copy,hashlib,json\nfrom jsonschema import Draft202012Validator, ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/scarcity.json')\nDraft202012Validator.check_schema(d['schema'])\nv=Draft202012Validator(d['schema'])\nworlds=set(read('data/collection.json')['maps'])\nbooks={c['code']:c['name'] for c in read('data/bible/canon.json')}\ndra=Path('data/bible/dra.txt').read_text().splitlines()\nassert d['id'] not in {a['id'] for a in read('data/comparisons.json')['atlases']}\ndef check(x):\n    a=x['atlas']\n    v.validate(a)\n    assert len(x['links'])==len(a['entries'])==12\n    assert x['interpretation']['status']=='inferred'\n    assert [i for pair in x['interpretation']['pairs'] for i in pair]==list(range(12))\n    live=set()\n    for i,(e,source) in enumerate(zip(a['entries'],x['links'])):\n        assert i==source['entry'] and e['evidence']=='primary'\n        w=e['worldId']\n        lo,hi=source['lines']\n        assert 1<=lo<=hi\n        if w=='engDRA':\n            code,cv=[e['bibleRef'][k] for k in ('code','cv')]\n            assert source['mark']==code+' '+cv and dra[lo-1].startswith(code+' '+cv+' ')\n            assert lo==hi and hashlib.sha256(dra[lo-1].encode()).hexdigest()==source['sha256']\n            assert e['deepLinkHash']==f'#bible/{code}/{cv}' and e['locator']==books[code]+' '+cv\n            assert e['localCalendarOrScope']=='Douay-Rheims 1899 · Primary witness'\n        else:\n            live.add(w)\n            assert w+'/map.json' in worlds and source['path']=='data/'+w+'/geography.json'\n            g=read(source['path'])\n            m=next((m for m in g['events'] if m['id']==source['mark']),None)\n            assert m and e['targetLabel']==m['name'] and e['chart']==g['chart']\n            assert m['date']==source['markDate'] and m['locator']==source['markLocator']\n            assert e['deepLinkHash']=='#'+w+'?event='+m['id']\n            assert e['localCalendarOrScope']==g['calendar']+' · Primary witness'\n            assert e['locator'].startswith(source['clock']+' · ') and e['locator'].endswith(f'{lo}–{hi}')\n            assert m['certainty']==source['markCertainty']\n    assert len(live)==2 and len({s['path'] for s in x['starters']})==2\n    for s in x['starters']:\n        st=read(s['path'])\n        r=next((r for r in st[s['collection']] if r['id']==s['anchor']),None)\n        ms=st.get('source') or st['edition']\n        assert r and s['url']==ms['url'] and s['fileSha256']==ms['sha256']\n        if 'start' in r: assert r['start']<=s['lines'][0]<=s['lines'][1]<=r['end']\n        else: assert r['lines']==s['lines']\n    import os,re\n    dig=lambda b:hashlib.sha256(b).hexdigest()\n    for s in x['links']+x['starters']:\n        if s['path']=='data/bible/dra.txt': b=Path(s['path']).read_bytes()\n        elif os.getenv('SCARCITY_PG'):\n            n=re.search(r'/pg([0-9]+)[.]txt$',s['url']).group(1)\n            b=(Path(os.environ['SCARCITY_PG'])/n).read_bytes()\n        else: continue\n        lo,hi=s['lines']\n        assert dig(b)==s['fileSha256'] and dig(chr(10).join(b.decode().splitlines()[lo-1:hi]).encode())==s['sha256']\n    assert dig(json.dumps([a,x['links'],x['starters']],sort_keys=True).encode())==x['seal']\ncheck(d)\ncases=[('entries',0,'deepLinkHash','#aeneid-timeline?event=aen-tiber-tables'),('entries',4,'evidence','inferred'),('entries',6,'localCalendarOrScope','Year 5'),('entries',3,'bibleRef',{'code':'GEN','cv':'47:16'}),('links',4,'lines',[1439,1439]),('links',0,'markCertainty','canonical'),('starters',2,'anchor','v1c01'),('links',0,'sha256','0'*64)]\nfor section,i,key,val in cases:\n    x=copy.deepcopy(d)\n    (x['atlas'] if section=='entries' else x)[section][i][key]=val\n    try: check(x)\n    except (ValidationError,AssertionError):continue\n    raise AssertionError(key)\nprint('scarcity 12 live destinations, 3 starter anchors, 8 mutations rejected')\n"
+}

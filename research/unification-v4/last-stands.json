@@ -1,0 +1,852 @@
+{
+  "id": "last-stands",
+  "number": 40,
+  "title": "Last Stands, Pyres & Aftermaths",
+  "summary": "What happens between a last request and a finished grave? Follow two golden urns, a sailor’s oar, a queen’s funeral pile and the successive resting places of a king.",
+  "baseline": "c0bb7790c11306ba3d088615159a13e169831ac7",
+  "targets": [
+    "iliad-timeline",
+    "odyssey-timeline",
+    "aeneid-timeline",
+    "bible",
+    "data/comparisons.json"
+  ],
+  "confidence": "Direct readings in six US public-domain Gutenberg files and the local Douay-Rheims. Homer through Butler, Virgil through Dryden, Herodotus through Macaulay and Roland through Scott-Moncrieff. No independent Greek, Latin, Old French or manuscript collation. Biblical labels follow the project canon.",
+  "atlas": {
+    "id": "last-stands",
+    "domain": "Reading, Witnesses & Architecture",
+    "title": "Last Stands, Pyres & Aftermaths",
+    "question": "When a story gives us a monument, what does it tell us about the body?",
+    "methodNote": "Separate a last request, a witness’s report, a transfer of remains and a completed rite. Keep competing accounts of Saul’s death in parallel. Do not infer the contents of a mound from its appearance or synchronise local funeral days with another work.",
+    "entries": [
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Day 27 · Chase at Twin Springs & Hector's Death",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book XXII, Butler · 12766–12775, 12805–12832",
+        "quoteOrFact": "Hector finds himself alone and hopes for a deed people will remember. He asks for his body to go home for funeral fire. Achilles refuses. Hector dies.",
+        "deepLinkHash": "#iliad-timeline?event=il-hector-death",
+        "evidence": "primary",
+        "facet": "refusal"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Days 28–29 · Patroclus's Pyre & Games",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book XXIII, Butler · 13215–13237",
+        "quoteOrFact": "Achilles asks for a modest mound now and a larger one after his death. Patroclus’s bones go into a golden urn. The urn goes inside the tent and a mound is raised.",
+        "deepLinkHash": "#iliad-timeline?event=il-funeral-games",
+        "evidence": "primary",
+        "facet": "tent"
+      },
+      {
+        "work": "The Iliad",
+        "worldId": "iliad-timeline",
+        "chart": "timeline",
+        "targetLabel": "Days 50–51 · Cremation & Hector's Mound",
+        "localCalendarOrScope": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure · Primary witness",
+        "locator": "Book XXIV, Butler · 14565–14591",
+        "quoteOrFact": "The Trojans collect wood for nine days and light Hector’s pyre on the tenth. On the eleventh they place his bones in a golden urn in a grave, raise a barrow and feast.",
+        "deepLinkHash": "#iliad-timeline?event=il-hector-mound",
+        "evidence": "primary",
+        "facet": "grave"
+      },
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "The Dead Speak to Odysseus",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "Book XI, Butler · 4833–4854",
+        "quoteOrFact": "Elpenor’s ghost asks Ulysses for cremation, a mound by the sea and his rowing oar over the grave. Ulysses promises to comply.",
+        "deepLinkHash": "#odyssey-timeline?event=od-nekyia",
+        "evidence": "primary",
+        "facet": "request"
+      },
+      {
+        "work": "The Odyssey",
+        "worldId": "odyssey-timeline",
+        "chart": "timeline",
+        "targetLabel": "Elpenor’s Grave",
+        "localCalendarOrScope": "Forty-day reconstruction with earlier voyages · Primary witness",
+        "locator": "Book XII, Butler · 5325–5337",
+        "quoteOrFact": "At dawn after the return to Aeaea, the men fetch Elpenor’s body. They burn it with his armour and fix his oar at the top of a cairn.",
+        "deepLinkHash": "#odyssey-timeline?event=od-burial",
+        "evidence": "primary",
+        "facet": "marker"
+      },
+      {
+        "work": "The Aeneid",
+        "worldId": "aeneid-timeline",
+        "chart": "timeline",
+        "targetLabel": "Dido Dies on Her Pyre",
+        "localCalendarOrScope": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y) · Primary witness",
+        "locator": "Book IV, Dryden · 4098–4122, 4365–4408",
+        "quoteOrFact": "Anna obeys without discerning the funeral purpose of the pile. Later she asks why she helped raise it. She embraces the dying queen. Iris releases Dido’s soul.",
+        "deepLinkHash": "#aeneid-timeline?event=aen-dido-pyre",
+        "evidence": "primary",
+        "facet": "concealment"
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Kings 31:4 · narration",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "1 Kings 31:4",
+        "quoteOrFact": "The armourbearer refuses Saul’s request. The narrator describes Saul acting against himself.",
+        "deepLinkHash": "#bible/1SA/31:4",
+        "evidence": "primary",
+        "facet": "narration",
+        "bibleRef": {
+          "code": "1SA",
+          "cv": "31:4"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Kings 31:5 · witness",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "1 Kings 31:5",
+        "quoteOrFact": "The armourbearer sees that Saul is dead.",
+        "deepLinkHash": "#bible/1SA/31:5",
+        "evidence": "primary",
+        "facet": "witness",
+        "bibleRef": {
+          "code": "1SA",
+          "cv": "31:5"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "2 Kings 1:10 · claim",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "2 Kings 1:10",
+        "quoteOrFact": "The messenger tells David that he himself killed Saul and brings the diadem and bracelet.",
+        "deepLinkHash": "#bible/2SA/1:10",
+        "evidence": "primary",
+        "facet": "claim",
+        "bibleRef": {
+          "code": "2SA",
+          "cv": "1:10"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "2 Kings 1:12 · mourning",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "2 Kings 1:12",
+        "quoteOrFact": "David’s party mourns Saul, Jonathan and the fallen people and fasts until evening.",
+        "deepLinkHash": "#bible/2SA/1:12",
+        "evidence": "primary",
+        "facet": "mourning",
+        "bibleRef": {
+          "code": "2SA",
+          "cv": "1:12"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Kings 31:12 · retrieval",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "1 Kings 31:12",
+        "quoteOrFact": "The men travel all night, recover the bodies of Saul and his sons from the wall of Bethsan and burn them at Jabes Galaad.",
+        "deepLinkHash": "#bible/1SA/31:12",
+        "evidence": "primary",
+        "facet": "retrieval",
+        "bibleRef": {
+          "code": "1SA",
+          "cv": "31:12"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Kings 31:13 · wood",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "1 Kings 31:13",
+        "quoteOrFact": "They bury the bones in the wood of Jabes and fast seven days.",
+        "deepLinkHash": "#bible/1SA/31:13",
+        "evidence": "primary",
+        "facet": "wood",
+        "bibleRef": {
+          "code": "1SA",
+          "cv": "31:13"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "1 Paralipomenon 10:12 · oak",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "1 Paralipomenon 10:12",
+        "quoteOrFact": "The men bring the bodies to Jabes, bury the bones under the oak and fast seven days.",
+        "deepLinkHash": "#bible/1CH/10:12",
+        "evidence": "primary",
+        "facet": "oak",
+        "bibleRef": {
+          "code": "1CH",
+          "cv": "10:12"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "2 Kings 21:12 · transfer",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "2 Kings 21:12",
+        "quoteOrFact": "David takes Saul’s and Jonathan’s bones from the men of Jabes Galaad. This account names the street of Bethsan.",
+        "deepLinkHash": "#bible/2SA/21:12",
+        "evidence": "primary",
+        "facet": "transfer",
+        "bibleRef": {
+          "code": "2SA",
+          "cv": "21:12"
+        }
+      },
+      {
+        "work": "Douay-Rheims Bible",
+        "worldId": "engDRA",
+        "chart": "bible",
+        "targetLabel": "2 Kings 21:14 · sepulchre",
+        "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+        "locator": "2 Kings 21:14",
+        "quoteOrFact": "The burial includes the bones of Saul and Jonathan in the sepulchre of Cis in Benjamin.",
+        "deepLinkHash": "#bible/2SA/21:14",
+        "evidence": "primary",
+        "facet": "sepulchre",
+        "bibleRef": {
+          "code": "2SA",
+          "cv": "21:14"
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "dra",
+      "url": "https://github.com/spincyc/mythograph/blob/c0bb7790c11306ba3d088615159a13e169831ac7/data/bible/dra.txt",
+      "sha256": "f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0",
+      "lines": 35811
+    },
+    {
+      "id": "2199",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": 14948
+    },
+    {
+      "id": "1727",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+      "sha256": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69",
+      "lines": 12244
+    },
+    {
+      "id": "228",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+      "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+      "lines": 14872
+    },
+    {
+      "id": "2456",
+      "url": "https://www.gutenberg.org/cache/epub/2456/pg2456.txt",
+      "sha256": "7b28f25dbed0064cd8f66c662eaa776cccd535cdeb6e3ff94c37dd1cc2a752db",
+      "lines": 14436
+    },
+    {
+      "id": "391",
+      "url": "https://www.gutenberg.org/cache/epub/391/pg391.txt",
+      "sha256": "5d65c011d753c05d38930798f14b1dc8bff037b609757607f3b654c8932d1c57",
+      "lines": 5463
+    },
+    {
+      "id": "1252",
+      "url": "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+      "sha256": "6f3e7106e1e8264f06b7f72611de942b45ab84c53d5dbbae771395397899a575",
+      "lines": 18423
+    }
+  ],
+  "locatorPolicy": "Raw lines count inclusively from one, including headers. Span digests cover UTF-8 lines joined with LF without an appended newline. Chapter and verse numbers are edition-local. Event labels follow atlas data. Their absolute day numbers are editorial.",
+  "anchors": [
+    {
+      "facet": "refusal",
+      "source": "2199",
+      "clock": "Day 27 · Afternoon",
+      "event": "il-hector-death",
+      "eventLocator": "Book XXII.136–366",
+      "spans": [
+        {
+          "lines": [
+            12766,
+            12775
+          ],
+          "sha256": "61d3b98aa2c301b2c23b789af70e5d34fdcd6d274239b1c309725abfc0798f76"
+        },
+        {
+          "lines": [
+            12805,
+            12832
+          ],
+          "sha256": "67d1de8649e3c88fa420e06782a0af4ba3f412294707f2aee075d872c3af13c4"
+        }
+      ],
+      "entryDigest": "640a4b8ac3225b11f0f7b4db2cc20b5d06b9a7b6480b6cdbaab291f134a92820"
+    },
+    {
+      "facet": "tent",
+      "source": "2199",
+      "clock": "Days 28–29",
+      "event": "il-funeral-games",
+      "eventLocator": "Book XXIII.109–897",
+      "spans": [
+        {
+          "lines": [
+            13215,
+            13237
+          ],
+          "sha256": "64099c58e83ba1eb5ecef09a0a8f9dfea17c92fca543a450bbc8f0014059f9a7"
+        }
+      ],
+      "entryDigest": "a25c91980e74a1df5e4771f2c05a7d6d5f6b375e5042cef5346d397bf2297036"
+    },
+    {
+      "facet": "grave",
+      "source": "2199",
+      "clock": "Days 50–51",
+      "event": "il-hector-mound",
+      "eventLocator": "Book XXIV.782–804",
+      "spans": [
+        {
+          "lines": [
+            14565,
+            14591
+          ],
+          "sha256": "b46387ca2915f94ce9e526926e6187ab1f93b1be604c0fa7c8addf8116c06ac6"
+        }
+      ],
+      "entryDigest": "9637fc0641e6be73558f373294a268fc6a651624d3d4d3d9468ac81695f65e98"
+    },
+    {
+      "facet": "request",
+      "source": "1727",
+      "clock": "Before Ogygia",
+      "event": "od-nekyia",
+      "eventLocator": "Book XI",
+      "spans": [
+        {
+          "lines": [
+            4833,
+            4854
+          ],
+          "sha256": "8f2994e1444c011fb3642b9f7799c16424750674cc972979a00262aa545be9fa"
+        }
+      ],
+      "entryDigest": "788afa23f7db86aff42db08319690a7ba108560a5d9ee3d9dc3a7bf1638cf411"
+    },
+    {
+      "facet": "marker",
+      "source": "1727",
+      "clock": "Return to Aeaea",
+      "event": "od-burial",
+      "eventLocator": "Book XII",
+      "spans": [
+        {
+          "lines": [
+            5325,
+            5337
+          ],
+          "sha256": "a0f96c04d0a29cc977944e3582cc3b83f3f8d79066baad7335b49092ea244cd8"
+        }
+      ],
+      "entryDigest": "0f26d75e1c1234cc43e9c3f7b8c54933d6bc44b408ea405ccac2b348303d4600"
+    },
+    {
+      "facet": "concealment",
+      "source": "228",
+      "clock": "Year 7 · Book IV",
+      "event": "aen-dido-pyre",
+      "eventLocator": "Book IV",
+      "spans": [
+        {
+          "lines": [
+            4098,
+            4122
+          ],
+          "sha256": "e9b54544076c72f56e47bb02128fe4757d97dbed8c9264e916c32c165267bcc0"
+        },
+        {
+          "lines": [
+            4365,
+            4408
+          ],
+          "sha256": "a65237d6bb0712b35a9f3f09a369a9d9bcb2d6edf5622420cb8ad39fd6aed5ab"
+        }
+      ],
+      "entryDigest": "04bcde23b5347f01c67794b16ae2922693dbe9687739d50d090e0759a5590a63"
+    },
+    {
+      "facet": "narration",
+      "source": "dra",
+      "clock": "1 Kings 31:4",
+      "spans": [
+        {
+          "lines": [
+            8010,
+            8010
+          ],
+          "sha256": "170c14a07e1f5c7aa74c9827af80aadbcb70176404de1f3ba8b8712e799d05bb"
+        }
+      ],
+      "standalone": "bible.html#1SA/31:4",
+      "entryDigest": "a05b5b3ed09f4d4bb9a6125eb22bf067dcd2934d6cd1ae313a065bd5f399b8a8"
+    },
+    {
+      "facet": "witness",
+      "source": "dra",
+      "clock": "1 Kings 31:5",
+      "spans": [
+        {
+          "lines": [
+            8011,
+            8011
+          ],
+          "sha256": "5430615c60adc5d58457eed12765f2951c1242611c7544c816c02a2d1208f7cb"
+        }
+      ],
+      "standalone": "bible.html#1SA/31:5",
+      "entryDigest": "d991a49ac58b2c1efe87abf612296696a113869f8f5557c072f8adbf7ad6d32c"
+    },
+    {
+      "facet": "claim",
+      "source": "dra",
+      "clock": "2 Kings 1:10",
+      "spans": [
+        {
+          "lines": [
+            8029,
+            8029
+          ],
+          "sha256": "cdfcecf250520a03f43abcef26c92a1476ce6128d4701c855afb1ec2d752e1ae"
+        }
+      ],
+      "standalone": "bible.html#2SA/1:10",
+      "entryDigest": "608f093cdf029df8c30f9ea1e0ca4a332968a5f55e99d761c55653dd04b158ea"
+    },
+    {
+      "facet": "mourning",
+      "source": "dra",
+      "clock": "2 Kings 1:12",
+      "spans": [
+        {
+          "lines": [
+            8031,
+            8031
+          ],
+          "sha256": "6a4f25a2b0b6b3abe530fe9e451cd1505b599184f44df43e414ba221cc99d560"
+        }
+      ],
+      "standalone": "bible.html#2SA/1:12",
+      "entryDigest": "6abeaee76bb72921b27bb6bfb9abec75b29ac7dd0c81535d1aba0aafac0b0de8"
+    },
+    {
+      "facet": "retrieval",
+      "source": "dra",
+      "clock": "1 Kings 31:12",
+      "spans": [
+        {
+          "lines": [
+            8018,
+            8018
+          ],
+          "sha256": "8ec06b608ae5343b99ecaa4bbf65c458c6ff5b37926136623408f87dbf48b24f"
+        }
+      ],
+      "standalone": "bible.html#1SA/31:12",
+      "entryDigest": "6b8814f4aa3a4767f4ddb8d8662480b745166a48d7952c454f14f043bd601e73"
+    },
+    {
+      "facet": "wood",
+      "source": "dra",
+      "clock": "1 Kings 31:13",
+      "spans": [
+        {
+          "lines": [
+            8019,
+            8019
+          ],
+          "sha256": "e3e3b04794b6c4598e272b626c6c4075204be8bf835751f3d7e799a955354052"
+        }
+      ],
+      "standalone": "bible.html#1SA/31:13",
+      "entryDigest": "40babbe7e43b9700cd7a4ab08606e9c3d25a64e140c192aa7d08e0aa18788847"
+    },
+    {
+      "facet": "oak",
+      "source": "dra",
+      "clock": "1 Paralipomenon 10:12",
+      "spans": [
+        {
+          "lines": [
+            10669,
+            10669
+          ],
+          "sha256": "e40193e994073edbf3ca5e9357f9680b130c3fa5b44dc355efccf67765aa4945"
+        }
+      ],
+      "standalone": "bible.html#1CH/10:12",
+      "entryDigest": "85e7b4387863bc9dcef654066994267363ab0818f516aefc5ef52423d23568ba"
+    },
+    {
+      "facet": "transfer",
+      "source": "dra",
+      "clock": "2 Kings 21:12",
+      "spans": [
+        {
+          "lines": [
+            8589,
+            8589
+          ],
+          "sha256": "d31e65ad316afa6e58399aba05cc56ec0dfd744cd8305a424c46a89cdf3dcbb9"
+        }
+      ],
+      "standalone": "bible.html#2SA/21:12",
+      "entryDigest": "25e0fefef256f0270adba19bcd02d48776b877303c855d82ad84a9a272190b24"
+    },
+    {
+      "facet": "sepulchre",
+      "source": "dra",
+      "clock": "2 Kings 21:14",
+      "spans": [
+        {
+          "lines": [
+            8591,
+            8591
+          ],
+          "sha256": "078abb80eebc86eb6a095a0730e9006d33b6bbf3b584ad26b61aabc4dd0c2330"
+        }
+      ],
+      "standalone": "bible.html#2SA/21:14",
+      "entryDigest": "ea5ce53812a00e298bf51bbdab32033e456a2a9bd5c6060fb8d70bf075db63e4"
+    }
+  ],
+  "starters": [
+    {
+      "id": "herodotus-loss",
+      "path": "research/expansion-v5/herodotus.json",
+      "pointer": "/anchors/46",
+      "anchor": "loss",
+      "localScope": "7.224",
+      "claim": "Leonidas falls at Thermopylae.",
+      "evidence": "primary",
+      "source": "2456",
+      "url": "https://www.gutenberg.org/cache/epub/2456/pg2456.txt",
+      "lines": [
+        8270,
+        8277
+      ],
+      "sha256": "9273b330827519270fe5a751793ed8f53a035bcd80e456a188b40688d4960655"
+    },
+    {
+      "id": "roland-wagons",
+      "path": "research/expansion-v6/roland.json",
+      "pointer": "/anchors/49",
+      "anchor": "wagons",
+      "localScope": "l213",
+      "claim": "Three bodies are prepared for transport. The hearts have separate containers.",
+      "evidence": "primary",
+      "source": "391",
+      "url": "https://www.gutenberg.org/cache/epub/391/pg391.txt",
+      "lines": [
+        3773,
+        3784
+      ],
+      "sha256": "2495f6312778e50440ccce4d3de7bc007253e37919c71e64d1aded62d4f0973f"
+    },
+    {
+      "id": "roland-burial",
+      "path": "research/expansion-v6/roland.json",
+      "pointer": "/anchors/58",
+      "anchor": "burial",
+      "localScope": "l267",
+      "claim": "After the Girunde crossing Roland, Oliver and the Archbishop are buried at Saint Romain in Blaive.",
+      "evidence": "primary",
+      "source": "391",
+      "url": "https://www.gutenberg.org/cache/epub/391/pg391.txt",
+      "lines": [
+        4700,
+        4706
+      ],
+      "sha256": "d1175a6254ed7efa7e9e32cce82d968393a8d87d8414e3bf6588cbc659f913ca"
+    },
+    {
+      "id": "malory-tomb",
+      "path": "research/expansion-v5/malory.json",
+      "pointer": "/anchors/63",
+      "anchor": "tomb",
+      "localScope": "b21-c06",
+      "claim": "The hermit can only guess the identity of the body. Bedivere identifies it as Arthur.",
+      "evidence": "primary",
+      "source": "1252",
+      "url": "https://www.gutenberg.org/cache/epub/1252/pg1252.txt",
+      "lines": [
+        16904,
+        16920
+      ],
+      "sha256": "51b1263d51b69d94fb3086fd570daac54534572bef2adcca60c87c8601ccda10"
+    }
+  ],
+  "witnessPolicy": {
+    "primary": "A primary badge attests the statement, including a claim by a messenger. It does not settle the truth of that claim.",
+    "secondary": "No outside commentary completes an unreported rite.",
+    "inferred": "Reading the pyres through custody, public memory and witness knowledge is editorial. The two Jabes descriptions may be compatible. Silence about fire in 1 Paralipomenon cannot prove an unburnt burial.",
+    "disputed": "The 1 Kings death sequence and the messenger’s claim in 2 Kings 1 remain incompatible accounts of agency. Preserve the wall in 1 Kings 31:12 and the street in 2 Kings 21:12 without conjecturing a path between them."
+  },
+  "display": {
+    "groups": [
+      [
+        "refusal",
+        "tent",
+        "grave"
+      ],
+      [
+        "request",
+        "marker"
+      ],
+      [
+        "concealment"
+      ],
+      [
+        "narration",
+        "witness",
+        "claim",
+        "mourning"
+      ],
+      [
+        "retrieval",
+        "wood",
+        "oak",
+        "transfer",
+        "sepulchre"
+      ]
+    ],
+    "channels": [
+      "voice",
+      "remains",
+      "monument",
+      "time"
+    ],
+    "controls": "Pin the deceased and select request, transport or rite. A hollow square names a proposal, a filled square a performed act and a dashed leader a witness claim. Use separate boxes for urn and monument. A missing link remains blank. Compare the two Jabes rows on the same retrieval while retaining both textual references. Return by facet and restore focus. Include a keyboard-accessible table and text labels in monochrome.",
+    "clocks": "Use the tenth and eleventh days only within Hector’s funeral sequence. Keep the epic day labels on the parent event. Show the Jabes fast beside the separate mourning until evening. Never sum them."
+  },
+  "counterexamples": [
+    "A mound over Patroclus’s pyre does not place his urn under it.",
+    "A promised oar in XI becomes a marker only in XII.",
+    "Anna’s practical help cannot count as informed assent.",
+    "Two death witnesses do not imply two deaths.",
+    "The Roland heart containers and subsequent burial coffers cannot be identified by colour alone."
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:mythograph:atlas:last-stands",
+    "type": "object",
+    "required": [
+      "id",
+      "domain",
+      "title",
+      "question",
+      "methodNote",
+      "entries"
+    ],
+    "properties": {
+      "id": {
+        "const": "last-stands"
+      },
+      "domain": {
+        "const": "Reading, Witnesses & Architecture"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "methodNote": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "minItems": 5,
+        "uniqueItems": true,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "chart": {
+                  "const": "timeline"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#[a-z0-9-]+-timeline[?]event=[a-z0-9-]+$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "work",
+                "worldId",
+                "chart",
+                "targetLabel",
+                "localCalendarOrScope",
+                "locator",
+                "quoteOrFact",
+                "deepLinkHash",
+                "evidence",
+                "facet",
+                "bibleRef"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worldId": {
+                  "const": "engDRA"
+                },
+                "chart": {
+                  "const": "bible"
+                },
+                "targetLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "localCalendarOrScope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quoteOrFact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deepLinkHash": {
+                  "type": "string",
+                  "pattern": "^#bible/(1SA|2SA|1CH)/[1-9][0-9]*:[1-9][0-9]*$"
+                },
+                "evidence": {
+                  "const": "primary"
+                },
+                "facet": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bibleRef": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "cv"
+                  ],
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "1SA",
+                        "2SA",
+                        "1CH"
+                      ]
+                    },
+                    "cv": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "readerReplay": {
+    "language": "Node.js",
+    "program": "const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');\nconst read = p => fs.readFileSync(p, 'utf8'), load = p => JSON.parse(read(p));\nconst cmp = load('data/comparisons.json'), dir = 'research/unification-v4/';\nconst proposals = fs.readdirSync(dir).filter(f => f.endsWith('.json'))\n  .map(f => load(dir + f)).sort((a,b) => a.number - b.number);\nassert.equal(cmp.atlases.length, 25);\nassert.equal(proposals.length, 15);\nconst maps = new Map(load('data/collection.json').maps.map(path => {\n  const id = path.split('/')[0];\n  return [id, {id, geography: load('data/' + id + '/geography.json')}];\n}));\nassert.equal(maps.size, 228);\nconst verses = new Set(read('data/bible/dra.txt').trim().split(/\\r?\\n/).map(l => l.split(' ',2).join('/')));\nconst names = new Map(load('data/bible/canon.json').map(b => [b.code,b.name]));\nconst body = {}, hits = [];\nconst MR = {\n  worldsById: maps, fold: s => s.toLowerCase(),\n  esc: s => String(s).replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;'),\n  $: id => id === 'compareBody' ? body : null, dom: {main:{hidden:false}}, navToken: 0,\n  openShelf: w => { MR.data = w; return true; },\n  focusTimelinePlayheadOn: ev => hits.push('event=' + ev.id),\n  openBible: (book,cv) => hits.push(book + '/' + cv),\n  pushNavReturn: s => MR.returnTo = s\n};\nconst state = read('atlas/reader/state.js');\nvm.runInNewContext(state.slice(state.indexOf('MR.parseHashRoute = function'),\n  state.indexOf('MR.parseHashWorldId = function')), {MR, URLSearchParams});\nconst reader = read('atlas/reader/compare.js').replace('MR.loadComparisons = loadComparisons;',\n  'MR.state = cmpState; MR.enter = openCompareEntry; MR.render = renderCompareBody;');\nvm.runInNewContext(reader, {_MR:MR});\nconst start = Buffer.byteLength(JSON.stringify(cmp)), seen = new Set();\nfor (const p of proposals) {\n  const a = p.atlas;\n  assert.equal(p.number, cmp.atlases.length + 1);\n  assert(cmp.domains.includes(a.domain));\n  assert(!cmp.atlases.some(old => old.id === a.id || old.title === a.title));\n  cmp.atlases.push(a);\n  assert(p.starters.length >= 2);\n}\nMR.state.data = cmp;\nasync function verify() {\n  let bible = 0, timeline = 0, starters = 0, negatives = 0;\n  for (const p of proposals) {\n    const a = p.atlas, entries = a.entries;\n    starters += p.starters.length;\n    const route = MR.parseHashRoute('#compare/' + encodeURIComponent(a.id));\n    assert.equal(route.worldId, 'compare/' + a.id);\n    MR.state.activeId = route.worldId.slice(8);\n    for (const primary of [true,false]) {\n      MR.state.primaryOnly = primary;\n      MR.render();\n      const want = entries.flatMap((e,i) => !primary || e.evidence === 'primary' ? [i] : []);\n      const buttons = [...body.innerHTML.matchAll(/data-cmp-open=\"(\\d+)\"/g)].map(m => +m[1]);\n      assert.deepEqual(buttons, want);\n      assert(!/data-cmp-open=\"\\d+\" disabled/.test(body.innerHTML));\n      assert(body.innerHTML.includes('class=\"cmp-atlas-title\">' + MR.esc(a.title) + '</h4>'));\n    }\n    let t = 0, b = 0;\n    const works = new Set();\n    for (const [i,e] of entries.entries()) {\n      const {worldId:w, deepLinkHash:h, chart:c} = e;\n      for (const k of ['work','worldId','chart','targetLabel','localCalendarOrScope','locator',\n                        'quoteOrFact','deepLinkHash','evidence','facet']) assert(e[k]?.trim(), a.id + '/' + k);\n      if (e.evidence === 'inferred') {\n        assert(p.release?.holdTogether.includes(i) && !p.release.projectNow.includes(i));\n      }\n      hits.length = 0;\n      MR.returnTo = null;\n      assert(await MR.enter(i),h);\n      seen.add(h);\n      if (c === 'bible') {\n        const {code,cv} = e.bibleRef;\n        assert.equal(h, '#bible/' + code + '/' + cv);\n        assert(verses.has(h.slice(7)));\n        assert.deepEqual(hits, [h.slice(7)]);\n        assert.equal(e.locator, names.get(code) + ' ' + cv);\n        bible++; b++;\n      } else {\n        assert.equal(c, 'timeline');\n        assert.equal(c, maps.get(w).geography.chart);\n        assert.equal(w, MR.data.id);\n        assert.equal(MR.returnTo.atlasId, a.id);\n        assert.equal(MR.returnTo.entryIdx, i);\n        assert.deepEqual(hits, [h.split('?')[1]], h);\n        timeline++; t++; works.add(e.work);\n      }\n    }\n    assert(b >= 2 && t >= 3 && works.size >= 2, a.id);\n    const ti = entries.findIndex(e => e.chart === 'timeline');\n    const e = entries[ti], original = e.deepLinkHash;\n    e.deepLinkHash = '#' + e.worldId + '?event=absent-in-the-witness';\n    hits.length = 0;\n    await MR.enter(ti);\n    assert.equal(hits.length, 0);\n    e.deepLinkHash = original;\n    assert.equal(await MR.enter(entries.length), false);\n    negatives += 2;\n  }\n  const bytes = Buffer.byteLength(JSON.stringify(cmp)) - start;\n  const totals = {bible,timeline,starters,unique:seen.size,bytes,negatives};\n  console.log(JSON.stringify(totals));\n}\nverify().catch(error => { console.error(error); process.exitCode = 1; });\n",
+    "expected": {
+      "bible": 92,
+      "timeline": 84,
+      "starters": 60,
+      "unique": 153,
+      "bytes": 87110,
+      "negatives": 30
+    }
+  },
+  "selfCheck": "import json,copy,os,hashlib\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator,ValidationError\nread=lambda p:json.loads(Path(p).read_text())\nd=read('research/unification-v4/last-stands.json')\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\nsha=lambda b:hashlib.sha256(b).hexdigest()\nsources={x['id']:x for x in d['sources']}\nbooks={x['code']:x['name'] for x in read('data/bible/canon.json')}\nraw={}\nfor k,s in sources.items():\n if k=='dra': p=Path('data/bible/dra.txt')\n elif os.getenv('LAST_STANDS_SOURCES'): p=Path(os.environ['LAST_STANDS_SOURCES'])/k\n else: continue\n assert sha(p.read_bytes())==s['sha256']\n raw[k]=p.read_text().splitlines()\ndef sample(k,x):\n a,b=x['lines']\n assert 1<=a<=b<=sources[k]['lines']\n if k in raw: assert sha('\\n'.join(raw[k][a-1:b]).encode())==x['sha256']\ndef check(x):\n a=x['atlas']\n validator.validate(a)\n assert a['domain'] in read('data/comparisons.json')['domains']\n assert [e['facet'] for e in a['entries']]==[k for g in x['display']['groups'] for k in g]\n assert len(a['entries'])==len(x['anchors'])==15\n marks=set()\n for e,p in zip(a['entries'],x['anchors']):\n  assert e['facet']==p['facet']\n  for v in p['spans']: sample(p['source'],v)\n  if e['chart']=='bible':\n   c,cv=e['bibleRef']['code'],e['bibleRef']['cv']\n   assert e['deepLinkHash']=='#bible/'+c+'/'+cv and p['standalone']=='bible.html#'+c+'/'+cv\n   assert raw['dra'][p['spans'][0]['lines'][0]-1].startswith(c+' '+cv+' ')\n   assert e['locator']==books[c]+' '+cv==p['clock']\n   assert e['localCalendarOrScope']=='Douay-Rheims 1899 · Primary witness'\n  else:\n   w=e['worldId']\n   assert e['deepLinkHash']=='#'+w+'?event='+p['event']\n   m=read('data/'+w+'/map.json')\n   g=read('data/'+w+'/geography.json')\n   assert m['id']==w and m['title']==e['work'] and g['chart']==e['chart']\n   assert e['localCalendarOrScope']==g['calendar']+' · Primary witness'\n   ev=[q for q in g['events'] if q['id']==p['event']]\n   assert len(ev)==1 and (ev[0]['name'],ev[0]['date'],ev[0]['locator'])==(e['targetLabel'],p['clock'],p['eventLocator'])\n   assert any('/'+p['source']+'/' in g['sources'][i] for i in ev[0]['refs'])\n   marks.add(e['deepLinkHash'])\n  assert sha(json.dumps(e,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==p['entryDigest']\n assert len(marks)==6\n assert len({s['path'] for s in x['starters']})==3 and len(x['starters'])==4\n for s in x['starters']:\n  f=read(s['path'])\n  _,group,pos=s['pointer'].split('/')\n  r=f[group][int(pos)]\n  assert r['id']==s['anchor'] and s['id']==f['id']+'-'+s['anchor']\n  assert r['lines']==s['lines'] and r.get('claim',r.get('observation'))==s['claim']\n  assert r.get('type',r.get('evidence'))==s['evidence']=='primary'\n  src=f['edition']['volumes'][1] if f['id']=='herodotus' else f['sources'][1] if f['id']=='malory' else f['source']\n  assert src['sha256']==sources[s['source']]['sha256'] and src['url']==s['url']\n  assert s['localScope']==r.get('laisse',r.get('section',r.get('chapter')))\n  sample(s['source'],s)\ncheck(d)\ncases=[lambda x:x['atlas'].update(extra=True),lambda x:x['atlas']['entries'][6].pop('bibleRef'),lambda x:x['atlas']['entries'][8].update(deepLinkHash='#bible/1SA/31:5'),lambda x:x['atlas']['entries'][3].update(deepLinkHash='#odyssey-timeline?event=od-burial'),lambda x:x['anchors'][1].update(clock='Days 50–51'),lambda x:x['starters'][1].update(anchor='burial'),lambda x:x['atlas']['entries'][1].update(quoteOrFact='The urn is interred under the mound.'),lambda x:x['anchors'][11]['spans'][0].update(lines=[10669,10669])]\nfor i,change in enumerate(cases):\n x=copy.deepcopy(d)\n change(x)\n try: check(x)\n except ValidationError:\n  assert i<2\n  continue\n except AssertionError:\n  assert i>=2\n  continue\n raise AssertionError('mutation accepted')\nprint('last-stands: 6 live events, 9 verses, 4 starter links, 8 rejected mutations')\nimport subprocess, hashlib\nprogram = d['readerReplay']['program']\nassert hashlib.sha256(program.encode()).hexdigest() == '65f5f99b0293229b7db1c5c72818bd83095a3fcaf720ea385a7fc79619849de8'\nactual = json.loads(subprocess.check_output(['node','-e',program], timeout=30))\nassert actual == d['readerReplay']['expected']\nprint('Comparison reader across all 15 proposals',actual)\n"
+}
