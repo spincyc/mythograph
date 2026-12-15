@@ -1,0 +1,173 @@
+{
+  "title": "One interface for the new research graphs",
+  "targets": [
+    "research/expansion/ranking.json",
+    "research/genealogy/ranks.json"
+  ],
+  "confidence": "High for local reference checks. Topology and identity remain editorial.",
+  "summary": "The twelve starters resolve 672 selected events, 582 place entries and 335 cards. Eight further family proposals resolve 217 cards with separate association and kin layers.",
+  "evidence": "inferred",
+  "program": "from pathlib import Path\nimport json\nfrom urllib.parse import quote\ndef read(path):\n    return json.loads(Path(path).read_text())\ndef normalize(path):\n    d=read(path)\n    work=Path(path).stem\n    assert d['targets']==[work]\n    def key(kind,name):\n        return kind+'/'+work+'/'+quote(str(name),safe='')\n    def checkrefs(o):\n        if isinstance(o,dict):\n            if 'refs' in o:\n                assert all(isinstance(i,int) and 0<=i<len(d['sources']) for i in o['refs']),o\n            for v in o.values():checkrefs(v)\n        if isinstance(o,list):\n            for v in o:checkrefs(v)\n    checkrefs(d)\n    def index(kind,rows):\n        table={r['id']:dict(key=key(kind,r['id']),record=r) for r in rows}\n        assert len(table)==len(rows)\n        return table\n    places=index('place',d['gazetteer'])\n    cards=index('card',d['genealogy']['nodes'])\n    eventRows=d['events'] if 'events' in d else d['timeline']['events']\n    events=index('event',eventRows)\n    for e in events.values():\n        row=e['record']\n        ids=row.get('places',[row['place']] if 'place' in row else [])\n        e['placeContext']=[places[i]['key'] for i in ids]\n        e['cardContext']=[cards[i]['key'] for i in row.get('people',[])]\n        e['sources']=[d['sources'][i] for i in row['refs']]\n    spatial=[]\n    for j,r in enumerate(d['topology']):\n        seq=r['stops'] if 'stops' in r else [r['from'],r['to']]\n        spatial.append(dict(key=key('topology',j),record=r,orderedArguments=[places[i]['key'] for i in seq]))\n    routes=[]\n    for r in d.get('routes',[]):\n        stops=[]\n        for name in r['stops']:\n            hits=[z['key'] for z in places.values() if z['record']['name']==name]\n            assert len(hits)==1,(work,name)\n            stops.append(hits[0])\n        routes.append(dict(record=r,stops=stops))\n    relations=[]\n    for layer,rows in [('genealogy',d['genealogy']['edges']),('association',d.get('associations',d.get('network',[])))]:\n        for j,r in enumerate(rows):\n            relations.append(dict(key=key(layer,j),record=r,layer=layer,endpoints=[cards[r[k]]['key'] for k in ['from','to']]))\n    panels=[]\n    for j,r in enumerate(d['diagrams']):\n        focus=r.get('events',r.get('focus',[]))\n        assert focus\n        panels.append(dict(key=key('diagram',j),record=r,focus=[events[i]['key'] for i in focus]))\n    return dict(events=events,places=places,cards=cards,spatial=spatial,relations=relations,panels=panels,routes=routes,source=d)\nranked=read('research/expansion/ranking.json')['candidates']\nmodels={r['id']:normalize(r['starter']) for r in ranked if 'starter' in r}\nassert list(models)==[c['id'] for c in ranked[:12]]\ncounts={i:{k:len(v) for k,v in d.items() if k!='source'} for i,d in models.items()}\nproposed={}\nfor path in sorted(Path('research/genealogy').glob('new-*.json')):\n    for graph in read(path)['graphs']:\n        w=graph['collection']\n        assert w not in proposed and w not in models\n        ids={n['id']:'proposal/'+w+'/'+quote(n['id'],safe='') for n in graph['nodes']}\n        assert len(ids)==len(graph['nodes'])\n        eventIDs={e['id'] for e in read('data/'+w+'-timeline/geography.json')['events']}\n        for claim in graph['evidence'].values():\n            assert set(claim.get('timelineEvents',[]))<=eventIDs\n            assert all(0<=i<len(graph['sources']) for i in claim['refs'])\n        arcs=[]\n        for group in ['edges','associations','unions']:\n            for item in graph[group]:\n                endpoints=item['partners']+item.get('children',[]) if group=='unions' else [item['from'],item['to']]\n                arcs.append(dict(group=group,record=item,endpoints=[ids[i] for i in endpoints],witness=graph['evidence'][item['evidenceKey']]))\n        proposed[w]=dict(ids=ids,relations=arcs,source=graph)\nassert len(proposed)==8\nresult=dict(starters=counts,proposed={w:dict(cards=len(v['ids']),relations=len(v['relations'])) for w,v in proposed.items()})\nprint(json.dumps(result))",
+  "expected": {
+    "starters": {
+      "aeneid": {
+        "events": 55,
+        "places": 48,
+        "cards": 33,
+        "spatial": 23,
+        "relations": 33,
+        "panels": 2,
+        "routes": 3
+      },
+      "monte-cristo": {
+        "events": 135,
+        "places": 106,
+        "cards": 54,
+        "spatial": 78,
+        "relations": 74,
+        "panels": 3,
+        "routes": 0
+      },
+      "dracula": {
+        "events": 43,
+        "places": 56,
+        "cards": 17,
+        "spatial": 32,
+        "relations": 18,
+        "panels": 2,
+        "routes": 0
+      },
+      "frankenstein": {
+        "events": 45,
+        "places": 59,
+        "cards": 23,
+        "spatial": 27,
+        "relations": 29,
+        "panels": 2,
+        "routes": 0
+      },
+      "iliad": {
+        "events": 44,
+        "places": 34,
+        "cards": 39,
+        "spatial": 15,
+        "relations": 37,
+        "panels": 2,
+        "routes": 3
+      },
+      "great-expectations": {
+        "events": 70,
+        "places": 61,
+        "cards": 39,
+        "spatial": 37,
+        "relations": 52,
+        "panels": 2,
+        "routes": 0
+      },
+      "tale-two-cities": {
+        "events": 56,
+        "places": 44,
+        "cards": 32,
+        "spatial": 27,
+        "relations": 33,
+        "panels": 2,
+        "routes": 0
+      },
+      "hamlet": {
+        "events": 36,
+        "places": 23,
+        "cards": 17,
+        "spatial": 12,
+        "relations": 21,
+        "panels": 2,
+        "routes": 2
+      },
+      "treasure-island": {
+        "events": 42,
+        "places": 35,
+        "cards": 19,
+        "spatial": 16,
+        "relations": 16,
+        "panels": 2,
+        "routes": 3
+      },
+      "war-worlds": {
+        "events": 41,
+        "places": 53,
+        "cards": 12,
+        "spatial": 13,
+        "relations": 14,
+        "panels": 2,
+        "routes": 5
+      },
+      "pride-prejudice": {
+        "events": 72,
+        "places": 40,
+        "cards": 35,
+        "spatial": 25,
+        "relations": 44,
+        "panels": 2,
+        "routes": 0
+      },
+      "tempest": {
+        "events": 33,
+        "places": 23,
+        "cards": 15,
+        "spatial": 13,
+        "relations": 17,
+        "panels": 2,
+        "routes": 3
+      }
+    },
+    "proposed": {
+      "blood-meridian": {
+        "cards": 30,
+        "relations": 34
+      },
+      "border-trilogy": {
+        "cards": 25,
+        "relations": 34
+      },
+      "expanse": {
+        "cards": 33,
+        "relations": 23
+      },
+      "black-company": {
+        "cards": 14,
+        "relations": 18
+      },
+      "sun-eater": {
+        "cards": 31,
+        "relations": 38
+      },
+      "gormenghast": {
+        "cards": 21,
+        "relations": 25
+      },
+      "earthsea": {
+        "cards": 31,
+        "relations": 31
+      },
+      "foundation": {
+        "cards": 32,
+        "relations": 32
+      }
+    }
+  },
+  "starterTotals": {
+    "events": 672,
+    "places": 582,
+    "cards": 335,
+    "spatial": 318,
+    "relations": 388,
+    "panels": 25,
+    "routes": 19
+  },
+  "fields": {
+    "models": "Keyed by proposed work slug. Use source for every original field, including limits, variant readings, hypotheses, directions and bibliographies.",
+    "proposed": "Eight genealogy and association graphs for existing works. Evidence keys are local to one graph. No claims promote into the live reader automatically.",
+    "spatial": "orderedArguments preserves the arguments of a statement. Read record.kind before making any journey. A sighting, mention, fear or plan creates no travel by itself.",
+    "routes": "Only dedicated routes arrays yield explicit route objects. For other starters inspect the ordered stops and classification in topology.",
+    "relations": "The group or layer separates pedigree assertions from employment, office and testimony. Never project every association into a genealogy edge."
+  }
+}

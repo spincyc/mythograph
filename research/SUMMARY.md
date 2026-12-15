@@ -154,3 +154,14 @@ All twelve starters are now paired. They index 464 reading units across the sele
 * [The Count of Monte Cristo](expansion/monte-cristo.md) · [data](expansion/monte-cristo.json) — A returned prisoner moves through several households as a sponsor, witness and stranger. Follow evidence across aliases and preserve dates that contradict the later testimony.
 * [Great Expectations](expansion/great-expectations.md) · [data](expansion/great-expectations.json) — Pip is wrong about where his fortune comes from and unusually careful about concealing the fortune he makes possible for Herbert. Read the two gifts as asymmetric transfers.
 * [A Tale of Two Cities](expansion/tale-two-cities.md) · [data](expansion/tale-two-cities.json) — Two documents compete over who inherits a debt. A letter brings Darnay back to France. A buried statement turns the very parent who saves him into an accuser.
+
+## Wave 6 · Cross-sheet identity
+
+### Resolve atlas records and compare five themes without merging witnesses
+
+Use the registry to address live records and the import adapter to check proposed ones. The assertion schema separates the witness from the claim. Five comparative atlases offer 21 reversible links and preserve every local calendar.
+
+* [What persists when an atlas changes its mind?](unification/assertions.md) · [data](unification/assertions.json) — Separate an entity from its appearances and every appearance from the claim that identifies it. A record can support a report even when its content remains disputed.
+* [A reproducible cross-sheet registry](unification/registry.md) · [data](unification/registry.json) — 110,244 scoped records and 159,690 directed links resolve in memory. All visits retain their own indices. 1,525 individual route names yield one exact genealogy candidate inside their collection.
+* [One interface for the new research graphs](unification/import.md) · [data](unification/import.json) — The twelve starters resolve 672 selected events, 582 place entries and 335 cards. Eight further family proposals resolve 217 cards with separate association and kin layers.
+* [Five comparative atlases with reversible links](unification/comparisons.md) · [data](unification/comparisons.json) — Five questions connect 23 timeline passages and three Douay-Rheims verses. Compare a mechanism or an observation while retaining the local speaker, calendar and source.

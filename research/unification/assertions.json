@@ -1,0 +1,369 @@
+{
+  "title": "What persists when an atlas changes its mind?",
+  "targets": [
+    "docs/maps.md",
+    "atlas/reader/journeys-ui.js",
+    "data/bible/index.json",
+    "studies/index.html"
+  ],
+  "confidence": "Proposed contract. Example witnesses include primary, textual, editorial and disputed material.",
+  "summary": "Separate an entity from its appearances and every appearance from the claim that identifies it. A record can support a report even when its content remains disputed.",
+  "entityKinds": [
+    "work",
+    "edition",
+    "person",
+    "form",
+    "place",
+    "event",
+    "occurrence",
+    "visit",
+    "artifact",
+    "concept",
+    "claim",
+    "citation",
+    "record",
+    "study",
+    "office",
+    "group"
+  ],
+  "assertionSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "subject",
+      "predicate",
+      "object",
+      "scope",
+      "evidence",
+      "witnesses"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1
+      },
+      "predicate": {
+        "enum": [
+          "attests",
+          "denotes",
+          "appearsAs",
+          "reports",
+          "precedes",
+          "placedAt",
+          "descendsFrom",
+          "heldBy",
+          "sameAccount",
+          "relatedMotif",
+          "addresses",
+          "renders",
+          "borrowsFace",
+          "disputes",
+          "derivedFrom",
+          "visits",
+          "indexCandidate"
+        ]
+      },
+      "object": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "object",
+        "required": [
+          "work",
+          "edition"
+        ],
+        "properties": {
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "calendar": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interpretation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "evidence": {
+        "enum": [
+          "primary",
+          "secondary",
+          "inferred",
+          "disputed"
+        ]
+      },
+      "witnesses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "source",
+            "locator"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "text",
+                "guide",
+                "analysis",
+                "data",
+                "translation"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "status": {
+        "enum": [
+          "canonical",
+          "inferred",
+          "disputed",
+          "erased",
+          "false-belief",
+          "unreviewed"
+        ]
+      },
+      "rule": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "evidence": {
+              "enum": [
+                "inferred",
+                "disputed"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "rule"
+          ],
+          "properties": {
+            "witnesses": {
+              "minItems": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "claim/mentor",
+      "subject": "person/odyssey/athena",
+      "predicate": "borrowsFace",
+      "object": "person/odyssey/mentor",
+      "scope": {
+        "work": "odyssey",
+        "edition": "Butler 1727",
+        "passage": "Athena approaches Telemachus"
+      },
+      "evidence": "primary",
+      "witnesses": [
+        {
+          "source": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap02",
+          "locator": "II, shore after the assembly"
+        }
+      ]
+    },
+    {
+      "id": "claim/second-father",
+      "subject": "occurrence/odyssey/aethon",
+      "predicate": "reports",
+      "object": "claim/odyssey/deucalion-as-father",
+      "scope": {
+        "work": "odyssey",
+        "edition": "Butler 1727",
+        "speaker": "Odysseus as Aethon"
+      },
+      "evidence": "primary",
+      "witnesses": [
+        {
+          "source": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19",
+          "locator": "XIX, Cretan exchange before washing"
+        }
+      ]
+    },
+    {
+      "id": "claim/competing-fathers",
+      "subject": "claim/odyssey/deucalion-as-father",
+      "predicate": "disputes",
+      "object": "claim/odyssey/apheidas-as-father",
+      "scope": {
+        "work": "odyssey",
+        "edition": "Butler 1727"
+      },
+      "evidence": "inferred",
+      "witnesses": [
+        {
+          "source": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap19",
+          "locator": "XIX, Aethon"
+        },
+        {
+          "source": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm#chap24",
+          "locator": "XXIV, Eperitus"
+        }
+      ],
+      "rule": "The guest changes his asserted father with the audience. Retain both speeches without adding biological parents."
+    },
+    {
+      "id": "claim/mind",
+      "subject": "card/malazan-genealogy/dancer",
+      "predicate": "denotes",
+      "object": "person/malazan/dancer",
+      "scope": {
+        "work": "malazan",
+        "edition": "a27137e"
+      },
+      "evidence": "inferred",
+      "witnesses": [
+        {
+          "source": "data/malazan-genealogy/geography.json",
+          "locator": "dancer, forms and routeNames"
+        },
+        {
+          "source": "studies/names/index.html",
+          "locator": "first seal, assassin"
+        }
+      ],
+      "rule": "Use the curated card and the seal together. Both describe the same atlas decision. Apsalar remains a different account."
+    },
+    {
+      "id": "claim/paul",
+      "subject": "bibleVisit/paul/19",
+      "predicate": "addresses",
+      "object": "verse/engDRA/ACT/14%3A20",
+      "scope": {
+        "work": "engDRA",
+        "edition": "1899 American"
+      },
+      "evidence": "inferred",
+      "witnesses": [
+        {
+          "source": "https://ebible.org/engDRA/ACT14.htm#V20",
+          "locator": "Acts 14:20, third named return"
+        },
+        {
+          "source": "data/bible/travels/acts.json",
+          "locator": "paul, stops[19]"
+        }
+      ],
+      "rule": "Use the route to distinguish the Antioch candidate. Preserve the verse text as printed."
+    },
+    {
+      "id": "claim/closure",
+      "subject": "claim/dark/closure-1986",
+      "predicate": "disputes",
+      "object": "claim/dark/instruction-2019",
+      "scope": {
+        "work": "dark",
+        "edition": "Netflix official guide",
+        "branch": "Adam"
+      },
+      "evidence": "disputed",
+      "witnesses": [
+        {
+          "source": "https://dark.netflix.io/version/1653376168543/js/2.js",
+          "locator": "O06E3 and O25E4"
+        },
+        {
+          "source": "https://dark.netflix.io/version/1653376168543/js/2.js",
+          "locator": "C28E17"
+        }
+      ],
+      "rule": "The year labels describe an operation and an instruction. Ask whether they refer to the same act before combining dates."
+    }
+  ],
+  "conventions": {
+    "key": "type/work/localKey for editorial records, assigned once and versioned. Snapshot keys in registry resolve independently to source locations. Maintain a redirect table for splits, merges and tombstones.",
+    "source": "URL plus edition plus selector. Resolve refs against the owner. Never key a citation by its position alone.",
+    "dates": "Store original literal, units, clock, lower and upper where stated and mode among point, bound, interval, alternative, ordinal, unknown. Omit unspecified bounds. Each reading position points to an occurrence. Unknown supplies no sort priority.",
+    "identity": "Within one world compute a disjoint-set closure of reviewed canonical sameAccount only. Keep raw IDs, component members, witness edges, branch and validity. Erasure affects visibility. Undo a claim by recomputing its original connected region.",
+    "comparison": "A concept can have many relatedMotif links across works. Do not treat that predicate as equivalence, transitive closure or historical influence.",
+    "importOrder": [
+      "entities and source records",
+      "scoped appearances and claim stubs",
+      "witness resolution",
+      "constraint checks and review",
+      "read-only derived indices",
+      "projection and export"
+    ]
+  },
+  "reject": [
+    "A bare string merges across works or worlds.",
+    "A derivative of one witness is counted as independent corroboration.",
+    "An assertion has a dangling selector, an inferred reading lacks two loci, or one source index leaks into another owner.",
+    "A biological parent edge is synthesized from marriage, adoption, title, an allegory, substitution or a dream.",
+    "A reader’s hypothesis edits the underlying assertion or the selected witness."
+  ],
+  "bibliography": [
+    {
+      "url": "https://www.w3.org/TR/annotation-model/",
+      "label": "Web Annotation Data Model, Specific Resources and Selectors",
+      "type": "research"
+    },
+    {
+      "url": "https://www.w3.org/TR/prov-o/",
+      "label": "PROV-O, derivation, attribution and qualified relations",
+      "type": "research"
+    },
+    {
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "label": "SKOS Reference, section 10, mapping properties",
+      "type": "research"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6901",
+      "label": "JSON Pointer sections 3–4",
+      "type": "research"
+    }
+  ]
+}
