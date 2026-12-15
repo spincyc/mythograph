@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 302 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 307 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -23,6 +23,12 @@ The [starting revision](https://github.com/spincyc/mythograph/tree/dcb46f12ad942
 Five starters link 269 passage anchors to 75 Pleiades controls and fifteen proposed plates. Preserve missing section markers, distinguish captured ships from prisoners, and leave the gap after Caesar open in Plutarch. The witnesses are English translations.
 
 [herodotus](expansion-v5/herodotus.md) · [thucydides](expansion-v5/thucydides.md) · [gallic-war](expansion-v5/gallic-war.md) · [tacitus](expansion-v5/tacitus.md) · [parallel-lives](expansion-v5/parallel-lives.md) · [Baseline dcb46f1](https://github.com/spincyc/mythograph/tree/dcb46f12ad942e4956854f6e875b8c890b36ed22)
+
+### Wave 29 · Distinguish itineraries from reports and alternative endings
+
+The five reading indices contain 282 evidence rows. Compare the two Jaffa mileages, the limits of Lee’s abridgment, the 503 chapter headings in Malory and the rival endings of the rescue in Spenser. Use 63 geographic controls and two ordinal house fixtures.
+
+[marco-polo](expansion-v5/marco-polo.md) · [mandeville](expansion-v5/mandeville.md) · [ibn-battuta](expansion-v5/ibn-battuta.md) · [malory](expansion-v5/malory.md) · [faerie-queene](expansion-v5/faerie-queene.md) · [Baseline 20e1cdb](https://github.com/spincyc/mythograph/tree/20e1cdb8ef23b12fdfd344f92e90358106a546ba)
 
 ## Waves 22–28
 

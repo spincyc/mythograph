@@ -6492,6 +6492,88 @@
       ],
       "confidence": "Direct English edition evidence for headings and narrated alternatives. Historical truth, Greek wording, lost sections and locations within settlements remain open.",
       "summary": "Index every Life and comparison heading. Read four pairs in edition order, preserve the missing third panel after Caesar and test the two possible fathers of Demetrius."
+    },
+    {
+      "path": "research/expansion-v5/marco-polo.json",
+      "brief": "research/expansion-v5/marco-polo.md",
+      "track": "expansion-v5",
+      "wave": 29,
+      "status": "review-ready",
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "Marco Polo | Where the traveller stops and the book continues",
+      "targets": [
+        "marco-polo-route",
+        "marco-polo-testimony",
+        "marco-polo-embassy"
+      ],
+      "confidence": "Directly checked against Yule’s English text in Cordier’s edition. Visits and eyewitness claims are ascribed by this book. No independent manuscript collation or verification of the journeys.",
+      "summary": "Separate two Polo journeys from the narrative circuit through Karakorum. Compare the Kinsay letter with the later visit and test two incompatible voyage tallies."
+    },
+    {
+      "path": "research/expansion-v5/mandeville.json",
+      "brief": "research/expansion-v5/mandeville.md",
+      "track": "expansion-v5",
+      "wave": 29,
+      "status": "review-ready",
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "Mandeville | Who crossed the valley?",
+      "targets": [
+        "mandeville-map",
+        "mandeville-testimony",
+        "mandeville-minard"
+      ],
+      "confidence": "Primary for statements in the Cotton version as modernised in 1900. Historical authorship, sightings, units and routes remain unconfirmed.",
+      "summary": "Compare two Jaffa mileages, trace the source of the Paradise description and leave the fate of five companions unresolved. The pilgrimage instructions branch before the stories of marvels begin."
+    },
+    {
+      "path": "research/expansion-v5/ibn-battuta.json",
+      "brief": "research/expansion-v5/ibn-battuta.md",
+      "track": "expansion-v5",
+      "wave": 29,
+      "status": "review-ready",
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "Ibn Battuta | The two endings at Fez",
+      "targets": [
+        "ibn-battuta",
+        "ibn-battuta-route",
+        "ibn-battuta-timeline",
+        "ibn-battuta-testimony"
+      ],
+      "confidence": "Direct English page and OCR evidence from the 1829 translation of an abridgment. No Arabic collation, precise track reconstruction or independent verification of travel. Historical identifications are proposals.",
+      "summary": "Read 25 chapters of Samuel Lee’s abridged witness from Tangier to Fez twice over. Separate a failed passage from a later crossing, and a contested visit to Bulgar from a journey the narrator explicitly declined."
+    },
+    {
+      "path": "research/expansion-v5/malory.json",
+      "brief": "research/expansion-v5/malory.md",
+      "track": "expansion-v5",
+      "wave": 29,
+      "status": "review-ready",
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "Le Morte d’Arthur | How many sat together?",
+      "targets": [
+        "malory-genealogy",
+        "malory-itinerary",
+        "malory-testimony"
+      ],
+      "confidence": "High for readings in the two Gutenberg files. Book divisions and spelling follow the printed tradition represented there. No independent original print, Winchester manuscript or French collation. Modern coordinates identify reference towns only.",
+      "summary": "Navigate 503 chapter headings against a preface claiming 507. Follow the split at Vagon, the two visits to Carbonek, and the break between transferred authority and invented succession."
+    },
+    {
+      "path": "research/expansion-v5/faerie-queene.json",
+      "brief": "research/expansion-v5/faerie-queene.md",
+      "track": "expansion-v5",
+      "wave": 29,
+      "status": "review-ready",
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "The Faerie Queene | A door that opens twice",
+      "targets": [
+        "faerie-queene",
+        "faerie-queene-braid",
+        "faerie-queene-alma",
+        "faerie-queene-busirane"
+      ],
+      "confidence": "High for the sequence of six books and three surviving Mutability units in the cited transcription. The house plans and braid sample are editorial. No continuous Book VII assumed.",
+      "summary": "Track a narrator’s decision to leave one boat at sea, read two chronicles inside the house of Alma and replay the rescue of Amoret with incompatible endings."
     }
   ],
   "batches": [
@@ -7596,6 +7678,19 @@
         "research/expansion-v5/gallic-war.json",
         "research/expansion-v5/tacitus.json",
         "research/expansion-v5/parallel-lives.json"
+      ]
+    },
+    {
+      "wave": 29,
+      "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+      "title": "Distinguish itineraries from reports and alternative endings",
+      "findings": "The five reading indices contain 282 evidence rows. Compare the two Jaffa mileages, the limits of Lee’s abridgment, the 503 chapter headings in Malory and the rival endings of the rescue in Spenser. Use 63 geographic controls and two ordinal house fixtures.",
+      "paths": [
+        "research/expansion-v5/marco-polo.json",
+        "research/expansion-v5/mandeville.json",
+        "research/expansion-v5/ibn-battuta.json",
+        "research/expansion-v5/malory.json",
+        "research/expansion-v5/faerie-queene.json"
       ]
     }
   ]

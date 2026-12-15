@@ -1,0 +1,2840 @@
+{
+  "id": "faerie-queene",
+  "title": "The Faerie Queene | A door that opens twice",
+  "baseline": "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+  "targets": [
+    "faerie-queene",
+    "faerie-queene-braid",
+    "faerie-queene-alma",
+    "faerie-queene-busirane"
+  ],
+  "summary": "Track a narrator’s decision to leave one boat at sea, read two chronicles inside the house of Alma and replay the rescue of Amoret with incompatible endings.",
+  "confidence": "High for the sequence of six books and three surviving Mutability units in the cited transcription. The house plans and braid sample are editorial. No continuous Book VII assumed.",
+  "sources": [
+    {
+      "id": "se",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page",
+      "edition": "Standard Ebooks, transcription by Emma Sweeney, first released 2022-12-22 per colophon. Six books and Mutability. The last canto is headed Unperfite.",
+      "sha256": "816cc524299fce72cd5e5b14f129807312f45b177f9511471793f46113a32211",
+      "locator": "One-based UTF-8 XHTML source lines including markup. Stanzas count nine-line verse paragraphs after each argument or prologue title. Verse numbers restart at each canto or prologue, excluding argument. The first and last content lines of each stanza are captured by the index rule.",
+      "scope": "English public-domain poem. The witness defines reading order. No diplomatic facsimile, conjectural completion, modernized quotation or line-by-line collation."
+    },
+    {
+      "id": "ws",
+      "url": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590",
+      "revision": "https://en.wikisource.org/w/index.php?oldid=15817546#pageindex_590",
+      "edition": "Wikisource, Book III, 1590, Canto XII, scan leaves 590–591. Page numbering in the transcription repeats 589 elsewhere. Cite scan index.",
+      "scope": "The ending was checked separately. Other Wikisource links come from six book directories and are parallel navigation only. The first three books can diverge from the base text."
+    }
+  ],
+  "evidencePolicy": {
+    "primary": "Text of the verse within the named witness, including what a character reports.",
+    "secondary": "Edition labels, attribution and parallel links.",
+    "inferred": "Ordinal alignments, suggested geometry or projection.",
+    "disputed": "Do not combine these readings or choose a single outcome."
+  },
+  "books": [
+    {
+      "id": "book-1",
+      "virtue": "Holiness",
+      "headerLine": 1671,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I"
+    },
+    {
+      "id": "book-2",
+      "virtue": "Temperance",
+      "headerLine": 13685,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II"
+    },
+    {
+      "id": "book-3",
+      "virtue": "Chastity",
+      "headerLine": 26974,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III"
+    },
+    {
+      "id": "book-4",
+      "virtue": "Friendship",
+      "headerLine": 40151,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV"
+    },
+    {
+      "id": "book-5",
+      "virtue": "Justice",
+      "headerLine": 51732,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V"
+    },
+    {
+      "id": "book-6",
+      "virtue": "Courtesy",
+      "headerLine": 62891,
+      "wikisource": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI"
+    }
+  ],
+  "readingIndex": [
+    {
+      "id": "book-1-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-1-prologue",
+      "lines": [
+        1673,
+        1750
+      ],
+      "stanzas": 4,
+      "firstLine": 1675,
+      "lastLine": 1748,
+      "extended": {}
+    },
+    {
+      "id": "canto-1-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-1",
+      "lines": [
+        1751,
+        2812
+      ],
+      "stanzas": 55,
+      "firstLine": 1768,
+      "lastLine": 2810,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_I"
+    },
+    {
+      "id": "canto-1-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-2",
+      "lines": [
+        2813,
+        3684
+      ],
+      "stanzas": 45,
+      "firstLine": 2830,
+      "lastLine": 3682,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_II"
+    },
+    {
+      "id": "canto-1-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-3",
+      "lines": [
+        3685,
+        4537
+      ],
+      "stanzas": 44,
+      "firstLine": 3702,
+      "lastLine": 4535,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_III"
+    },
+    {
+      "id": "canto-1-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-4",
+      "lines": [
+        4538,
+        5523
+      ],
+      "stanzas": 51,
+      "firstLine": 4555,
+      "lastLine": 5521,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_IV"
+    },
+    {
+      "id": "canto-1-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-5",
+      "lines": [
+        5524,
+        6547
+      ],
+      "stanzas": 53,
+      "firstLine": 5541,
+      "lastLine": 6545,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_V"
+    },
+    {
+      "id": "canto-1-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-6",
+      "lines": [
+        6548,
+        7476
+      ],
+      "stanzas": 48,
+      "firstLine": 6565,
+      "lastLine": 7474,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_VI"
+    },
+    {
+      "id": "canto-1-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-7",
+      "lines": [
+        7477,
+        8481
+      ],
+      "stanzas": 52,
+      "firstLine": 7494,
+      "lastLine": 8479,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_VII"
+    },
+    {
+      "id": "canto-1-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-8",
+      "lines": [
+        8482,
+        9448
+      ],
+      "stanzas": 50,
+      "firstLine": 8499,
+      "lastLine": 9446,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_VIII"
+    },
+    {
+      "id": "canto-1-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-9",
+      "lines": [
+        9449,
+        10491
+      ],
+      "stanzas": 54,
+      "firstLine": 9466,
+      "lastLine": 10489,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_IX"
+    },
+    {
+      "id": "canto-1-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-10",
+      "lines": [
+        10492,
+        11800
+      ],
+      "stanzas": 68,
+      "firstLine": 10509,
+      "lastLine": 11798,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_X"
+    },
+    {
+      "id": "canto-1-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-11",
+      "lines": [
+        11801,
+        12862
+      ],
+      "stanzas": 55,
+      "firstLine": 11818,
+      "lastLine": 12860,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_XI"
+    },
+    {
+      "id": "canto-1-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-1-12",
+      "lines": [
+        12863,
+        13677
+      ],
+      "stanzas": 42,
+      "firstLine": 12880,
+      "lastLine": 13675,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_I/Canto_XII"
+    },
+    {
+      "id": "book-2-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-2-prologue",
+      "lines": [
+        13687,
+        13783
+      ],
+      "stanzas": 5,
+      "firstLine": 13689,
+      "lastLine": 13781,
+      "extended": {}
+    },
+    {
+      "id": "canto-2-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-1",
+      "lines": [
+        13784,
+        14961
+      ],
+      "stanzas": 61,
+      "firstLine": 13801,
+      "lastLine": 14959,
+      "extended": {
+        "55": 2
+      },
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_I"
+    },
+    {
+      "id": "canto-2-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-2",
+      "lines": [
+        14962,
+        15852
+      ],
+      "stanzas": 46,
+      "firstLine": 14979,
+      "lastLine": 15850,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_II"
+    },
+    {
+      "id": "canto-2-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-3",
+      "lines": [
+        15853,
+        16743
+      ],
+      "stanzas": 46,
+      "firstLine": 15870,
+      "lastLine": 16741,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_III"
+    },
+    {
+      "id": "canto-2-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-4",
+      "lines": [
+        16744,
+        17634
+      ],
+      "stanzas": 46,
+      "firstLine": 16761,
+      "lastLine": 17632,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_IV"
+    },
+    {
+      "id": "canto-2-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-5",
+      "lines": [
+        17635,
+        18373
+      ],
+      "stanzas": 38,
+      "firstLine": 17652,
+      "lastLine": 18371,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_V"
+    },
+    {
+      "id": "canto-2-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-6",
+      "lines": [
+        18374,
+        19359
+      ],
+      "stanzas": 51,
+      "firstLine": 18391,
+      "lastLine": 19357,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_VI"
+    },
+    {
+      "id": "canto-2-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-7",
+      "lines": [
+        19360,
+        20630
+      ],
+      "stanzas": 66,
+      "firstLine": 19377,
+      "lastLine": 20628,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_VII"
+    },
+    {
+      "id": "canto-2-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-8",
+      "lines": [
+        20631,
+        21711
+      ],
+      "stanzas": 56,
+      "firstLine": 20648,
+      "lastLine": 21709,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_VIII"
+    },
+    {
+      "id": "canto-2-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-9",
+      "lines": [
+        21712,
+        22868
+      ],
+      "stanzas": 60,
+      "firstLine": 21729,
+      "lastLine": 22866,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_IX"
+    },
+    {
+      "id": "canto-2-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-10",
+      "lines": [
+        22869,
+        24348
+      ],
+      "stanzas": 77,
+      "firstLine": 22886,
+      "lastLine": 24346,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_X"
+    },
+    {
+      "id": "canto-2-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-11",
+      "lines": [
+        24349,
+        25296
+      ],
+      "stanzas": 49,
+      "firstLine": 24366,
+      "lastLine": 25294,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_XI"
+    },
+    {
+      "id": "canto-2-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-2-12",
+      "lines": [
+        25297,
+        26966
+      ],
+      "stanzas": 87,
+      "firstLine": 25314,
+      "lastLine": 26964,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_II/Canto_XII"
+    },
+    {
+      "id": "book-3-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-3-prologue",
+      "lines": [
+        26976,
+        27072
+      ],
+      "stanzas": 5,
+      "firstLine": 26978,
+      "lastLine": 27070,
+      "extended": {}
+    },
+    {
+      "id": "canto-3-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-1",
+      "lines": [
+        27073,
+        28362
+      ],
+      "stanzas": 67,
+      "firstLine": 27090,
+      "lastLine": 28360,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_I"
+    },
+    {
+      "id": "canto-3-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-2",
+      "lines": [
+        28363,
+        29369
+      ],
+      "stanzas": 52,
+      "firstLine": 28380,
+      "lastLine": 29367,
+      "extended": {
+        "25": 2
+      },
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_II"
+    },
+    {
+      "id": "canto-3-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-3",
+      "lines": [
+        29370,
+        30564
+      ],
+      "stanzas": 62,
+      "firstLine": 29387,
+      "lastLine": 30562,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_III"
+    },
+    {
+      "id": "canto-3-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-4",
+      "lines": [
+        30565,
+        31740
+      ],
+      "stanzas": 61,
+      "firstLine": 30582,
+      "lastLine": 31738,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_IIII"
+    },
+    {
+      "id": "canto-3-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-5",
+      "lines": [
+        31741,
+        32802
+      ],
+      "stanzas": 55,
+      "firstLine": 31758,
+      "lastLine": 32800,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_V"
+    },
+    {
+      "id": "canto-3-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-6",
+      "lines": [
+        32803,
+        33845
+      ],
+      "stanzas": 54,
+      "firstLine": 32820,
+      "lastLine": 33843,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_VI"
+    },
+    {
+      "id": "canto-3-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-7",
+      "lines": [
+        33846,
+        35021
+      ],
+      "stanzas": 61,
+      "firstLine": 33863,
+      "lastLine": 35019,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_VII"
+    },
+    {
+      "id": "canto-3-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-8",
+      "lines": [
+        35022,
+        36026
+      ],
+      "stanzas": 52,
+      "firstLine": 35039,
+      "lastLine": 36024,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_VIII"
+    },
+    {
+      "id": "canto-3-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-9",
+      "lines": [
+        36027,
+        37050
+      ],
+      "stanzas": 53,
+      "firstLine": 36044,
+      "lastLine": 37048,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_IX"
+    },
+    {
+      "id": "canto-3-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-10",
+      "lines": [
+        37051,
+        38207
+      ],
+      "stanzas": 60,
+      "firstLine": 37068,
+      "lastLine": 38205,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_X"
+    },
+    {
+      "id": "canto-3-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-11",
+      "lines": [
+        38208,
+        39271
+      ],
+      "stanzas": 55,
+      "firstLine": 38225,
+      "lastLine": 39269,
+      "extended": {
+        "49": 2
+      },
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XI"
+    },
+    {
+      "id": "canto-3-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-12",
+      "lines": [
+        39272,
+        40143
+      ],
+      "stanzas": 45,
+      "firstLine": 39289,
+      "lastLine": 40141,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII"
+    },
+    {
+      "id": "book-4-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-4-prologue",
+      "lines": [
+        40153,
+        40249
+      ],
+      "stanzas": 5,
+      "firstLine": 40155,
+      "lastLine": 40247,
+      "extended": {}
+    },
+    {
+      "id": "canto-4-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-1",
+      "lines": [
+        40250,
+        41292
+      ],
+      "stanzas": 54,
+      "firstLine": 40267,
+      "lastLine": 41290,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_I"
+    },
+    {
+      "id": "canto-4-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-2",
+      "lines": [
+        41293,
+        42335
+      ],
+      "stanzas": 54,
+      "firstLine": 41310,
+      "lastLine": 42333,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_II"
+    },
+    {
+      "id": "canto-4-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-3",
+      "lines": [
+        42336,
+        43226
+      ],
+      "stanzas": 46,
+      "firstLine": 42353,
+      "lastLine": 43224,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_III"
+    },
+    {
+      "id": "canto-4-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-4",
+      "lines": [
+        43227,
+        44155
+      ],
+      "stanzas": 48,
+      "firstLine": 43244,
+      "lastLine": 44153,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_IV"
+    },
+    {
+      "id": "canto-4-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-5",
+      "lines": [
+        44156,
+        45046
+      ],
+      "stanzas": 46,
+      "firstLine": 44173,
+      "lastLine": 45044,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_V"
+    },
+    {
+      "id": "canto-4-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-6",
+      "lines": [
+        45047,
+        45956
+      ],
+      "stanzas": 47,
+      "firstLine": 45064,
+      "lastLine": 45954,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_VI"
+    },
+    {
+      "id": "canto-4-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-7",
+      "lines": [
+        45957,
+        46866
+      ],
+      "stanzas": 47,
+      "firstLine": 45974,
+      "lastLine": 46864,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_VII"
+    },
+    {
+      "id": "canto-4-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-8",
+      "lines": [
+        46867,
+        48099
+      ],
+      "stanzas": 64,
+      "firstLine": 46884,
+      "lastLine": 48097,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_VIII"
+    },
+    {
+      "id": "canto-4-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-9",
+      "lines": [
+        48100,
+        48895
+      ],
+      "stanzas": 41,
+      "firstLine": 48117,
+      "lastLine": 48893,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_IX"
+    },
+    {
+      "id": "canto-4-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-10",
+      "lines": [
+        48896,
+        50018
+      ],
+      "stanzas": 58,
+      "firstLine": 48913,
+      "lastLine": 50016,
+      "extended": {
+        "8": 4
+      },
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_X"
+    },
+    {
+      "id": "canto-4-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-11",
+      "lines": [
+        50019,
+        51042
+      ],
+      "stanzas": 53,
+      "firstLine": 50036,
+      "lastLine": 51040,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_XI"
+    },
+    {
+      "id": "canto-4-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-12",
+      "lines": [
+        51043,
+        51724
+      ],
+      "stanzas": 35,
+      "firstLine": 51060,
+      "lastLine": 51722,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_IV/Canto_XII"
+    },
+    {
+      "id": "book-5-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-5-prologue",
+      "lines": [
+        51734,
+        51944
+      ],
+      "stanzas": 11,
+      "firstLine": 51736,
+      "lastLine": 51942,
+      "extended": {}
+    },
+    {
+      "id": "canto-5-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-1",
+      "lines": [
+        51945,
+        52531
+      ],
+      "stanzas": 30,
+      "firstLine": 51962,
+      "lastLine": 52529,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_I"
+    },
+    {
+      "id": "canto-5-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-2",
+      "lines": [
+        52532,
+        53574
+      ],
+      "stanzas": 54,
+      "firstLine": 52549,
+      "lastLine": 53572,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_II"
+    },
+    {
+      "id": "canto-5-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-3",
+      "lines": [
+        53575,
+        54351
+      ],
+      "stanzas": 40,
+      "firstLine": 53592,
+      "lastLine": 54349,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_III"
+    },
+    {
+      "id": "canto-5-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-4",
+      "lines": [
+        54352,
+        55337
+      ],
+      "stanzas": 51,
+      "firstLine": 54369,
+      "lastLine": 55335,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_IIII"
+    },
+    {
+      "id": "canto-5-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-5",
+      "lines": [
+        55338,
+        56437
+      ],
+      "stanzas": 57,
+      "firstLine": 55355,
+      "lastLine": 56435,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_V"
+    },
+    {
+      "id": "canto-5-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-6",
+      "lines": [
+        56438,
+        57214
+      ],
+      "stanzas": 40,
+      "firstLine": 56455,
+      "lastLine": 57212,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_VI"
+    },
+    {
+      "id": "canto-5-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-7",
+      "lines": [
+        57215,
+        58086
+      ],
+      "stanzas": 45,
+      "firstLine": 57232,
+      "lastLine": 58084,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_VII"
+    },
+    {
+      "id": "canto-5-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-8",
+      "lines": [
+        58087,
+        59072
+      ],
+      "stanzas": 51,
+      "firstLine": 58104,
+      "lastLine": 59070,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_VIII"
+    },
+    {
+      "id": "canto-5-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-9",
+      "lines": [
+        59073,
+        60039
+      ],
+      "stanzas": 50,
+      "firstLine": 59090,
+      "lastLine": 60037,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_IX"
+    },
+    {
+      "id": "canto-5-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-10",
+      "lines": [
+        60040,
+        60797
+      ],
+      "stanzas": 39,
+      "firstLine": 60057,
+      "lastLine": 60795,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_X"
+    },
+    {
+      "id": "canto-5-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-11",
+      "lines": [
+        60798,
+        62049
+      ],
+      "stanzas": 65,
+      "firstLine": 60815,
+      "lastLine": 62047,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_XI"
+    },
+    {
+      "id": "canto-5-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-5-12",
+      "lines": [
+        62050,
+        62883
+      ],
+      "stanzas": 43,
+      "firstLine": 62067,
+      "lastLine": 62881,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_V/Canto_XII"
+    },
+    {
+      "id": "book-6-prologue",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#book-6-prologue",
+      "lines": [
+        62893,
+        63027
+      ],
+      "stanzas": 7,
+      "firstLine": 62895,
+      "lastLine": 63025,
+      "extended": {}
+    },
+    {
+      "id": "canto-6-1",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-1",
+      "lines": [
+        63028,
+        63937
+      ],
+      "stanzas": 47,
+      "firstLine": 63045,
+      "lastLine": 63935,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_I"
+    },
+    {
+      "id": "canto-6-2",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-2",
+      "lines": [
+        63938,
+        64866
+      ],
+      "stanzas": 48,
+      "firstLine": 63955,
+      "lastLine": 64864,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_II"
+    },
+    {
+      "id": "canto-6-3",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-3",
+      "lines": [
+        64867,
+        65852
+      ],
+      "stanzas": 51,
+      "firstLine": 64884,
+      "lastLine": 65850,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_III"
+    },
+    {
+      "id": "canto-6-4",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-4",
+      "lines": [
+        65853,
+        66629
+      ],
+      "stanzas": 40,
+      "firstLine": 65870,
+      "lastLine": 66627,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_IIII"
+    },
+    {
+      "id": "canto-6-5",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-5",
+      "lines": [
+        66630,
+        67425
+      ],
+      "stanzas": 41,
+      "firstLine": 66647,
+      "lastLine": 67423,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_V"
+    },
+    {
+      "id": "canto-6-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-6",
+      "lines": [
+        67426,
+        68278
+      ],
+      "stanzas": 44,
+      "firstLine": 67443,
+      "lastLine": 68276,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_VI"
+    },
+    {
+      "id": "canto-6-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-7",
+      "lines": [
+        68279,
+        69245
+      ],
+      "stanzas": 50,
+      "firstLine": 68296,
+      "lastLine": 69243,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_VII"
+    },
+    {
+      "id": "canto-6-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-8",
+      "lines": [
+        69246,
+        70231
+      ],
+      "stanzas": 51,
+      "firstLine": 69263,
+      "lastLine": 70229,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_VIII"
+    },
+    {
+      "id": "canto-6-9",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-9",
+      "lines": [
+        70232,
+        71122
+      ],
+      "stanzas": 46,
+      "firstLine": 70249,
+      "lastLine": 71120,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_IX"
+    },
+    {
+      "id": "canto-6-10",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-10",
+      "lines": [
+        71123,
+        71975
+      ],
+      "stanzas": 44,
+      "firstLine": 71140,
+      "lastLine": 71973,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_X"
+    },
+    {
+      "id": "canto-6-11",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-11",
+      "lines": [
+        71976,
+        72961
+      ],
+      "stanzas": 51,
+      "firstLine": 71993,
+      "lastLine": 72959,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_XI"
+    },
+    {
+      "id": "canto-6-12",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-12",
+      "lines": [
+        72962,
+        73757
+      ],
+      "stanzas": 41,
+      "firstLine": 72979,
+      "lastLine": 73755,
+      "extended": {},
+      "parallel": "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_4_to_6_(1596)/Book_VI/Canto_XII"
+    },
+    {
+      "id": "mutability-canto-6",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#mutability-canto-6",
+      "lines": [
+        73764,
+        74825
+      ],
+      "stanzas": 55,
+      "firstLine": 73781,
+      "lastLine": 74823,
+      "extended": {}
+    },
+    {
+      "id": "mutability-canto-7",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#mutability-canto-7",
+      "lines": [
+        74826,
+        75963
+      ],
+      "stanzas": 59,
+      "firstLine": 74843,
+      "lastLine": 75961,
+      "extended": {}
+    },
+    {
+      "id": "mutability-canto-8",
+      "url": "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#mutability-canto-8",
+      "lines": [
+        75964,
+        76010
+      ],
+      "stanzas": 2,
+      "firstLine": 75973,
+      "lastLine": 76008,
+      "extended": {}
+    }
+  ],
+  "lineRule": "Start at firstLine. A stanza ends sixteen XHTML lines later. Add the indicated extra line count when its ordinal appears in extended, owing to a multiline span. Advance three more lines from the end to the next stanza. These are source line numbers, not byte positions. Each unit has a direct fragment. Dedications and prefatory prose precede this verse index.",
+  "anchors": [
+    {
+      "id": "pair",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-1-1",
+      "stanzas": [
+        1,
+        4
+      ],
+      "verseLines": [
+        1,
+        36
+      ],
+      "lines": [
+        1768,
+        1841
+      ],
+      "when": "opening",
+      "claim": "A knight rides with a veiled lady who leads a lamb."
+    },
+    {
+      "id": "service",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-1-12",
+      "stanzas": [
+        18,
+        19
+      ],
+      "verseLines": [
+        154,
+        171
+      ],
+      "lines": [
+        13203,
+        13238
+      ],
+      "when": "after the exploit",
+      "claim": "The knight owes six years of service. His host envisages a return after that term."
+    },
+    {
+      "id": "rites",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-1-12",
+      "stanzas": [
+        36,
+        38
+      ],
+      "verseLines": [
+        316,
+        342
+      ],
+      "lines": [
+        13545,
+        13599
+      ],
+      "when": "ceremony",
+      "claim": "Rites bind the daughter to the knight. Preserve the earlier delay beside the ceremony."
+    },
+    {
+      "id": "company",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        2,
+        2
+      ],
+      "verseLines": [
+        10,
+        18
+      ],
+      "lines": [
+        21748,
+        21764
+      ],
+      "when": "on the road",
+      "claim": "The prince and Guyon proceed together."
+    },
+    {
+      "id": "welcome",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        17,
+        20
+      ],
+      "verseLines": [
+        145,
+        180
+      ],
+      "lines": [
+        22033,
+        22106
+      ],
+      "when": "second approach",
+      "claim": "Alma receives the knights after the earlier refusal. They ask to see her castle."
+    },
+    {
+      "id": "gate",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        21,
+        23
+      ],
+      "verseLines": [
+        181,
+        207
+      ],
+      "lines": [
+        22109,
+        22163
+      ],
+      "when": "tour begins",
+      "claim": "The tour moves to the wall. Mixed geometric forms and two gates appear."
+    },
+    {
+      "id": "hall",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        27,
+        28
+      ],
+      "verseLines": [
+        235,
+        252
+      ],
+      "lines": [
+        22223,
+        22258
+      ],
+      "when": "tour",
+      "claim": "Diet is steward. Appetite marshals guests and food. Alma takes the visitors into the kitchen."
+    },
+    {
+      "id": "kitchen",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        31,
+        31
+      ],
+      "verseLines": [
+        271,
+        279
+      ],
+      "lines": [
+        22299,
+        22315
+      ],
+      "when": "tour",
+      "claim": "Concoction cooks and Digestion acts as clerk."
+    },
+    {
+      "id": "parlour",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        33,
+        33
+      ],
+      "verseLines": [
+        289,
+        297
+      ],
+      "lines": [
+        22337,
+        22353
+      ],
+      "when": "tour",
+      "claim": "Alma leads them back and into the parlour."
+    },
+    {
+      "id": "steps",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        44,
+        44
+      ],
+      "verseLines": [
+        388,
+        396
+      ],
+      "lines": [
+        22546,
+        22562
+      ],
+      "when": "ascent",
+      "claim": "Ten alabaster steps lead up to the turret."
+    },
+    {
+      "id": "faculties",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        49,
+        49
+      ],
+      "verseLines": [
+        433,
+        441
+      ],
+      "lines": [
+        22641,
+        22657
+      ],
+      "when": "tour",
+      "claim": "The sequence runs from foresight through present counsel to recollection."
+    },
+    {
+      "id": "first",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        52,
+        52
+      ],
+      "verseLines": [
+        460,
+        468
+      ],
+      "lines": [
+        22698,
+        22714
+      ],
+      "when": "first room",
+      "claim": "Phantastes sits here."
+    },
+    {
+      "id": "second",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        53,
+        54
+      ],
+      "verseLines": [
+        469,
+        486
+      ],
+      "lines": [
+        22717,
+        22752
+      ],
+      "when": "second room",
+      "claim": "Images of institutions surround a mature man. Alma takes the knights on to the hindmost chamber."
+    },
+    {
+      "id": "library",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        56,
+        58
+      ],
+      "verseLines": [
+        496,
+        522
+      ],
+      "lines": [
+        22774,
+        22828
+      ],
+      "when": "third room",
+      "claim": "Anamnestes retrieves misplaced things for Eumnestes, keeper of memory."
+    },
+    {
+      "id": "books",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-9",
+      "stanzas": [
+        59,
+        60
+      ],
+      "verseLines": [
+        523,
+        540
+      ],
+      "lines": [
+        22831,
+        22866
+      ],
+      "when": "before the chronicle",
+      "claim": "The prince and Guyon find different books and obtain leave to read."
+    },
+    {
+      "id": "boat",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-11",
+      "stanzas": [
+        3,
+        4
+      ],
+      "verseLines": [
+        19,
+        36
+      ],
+      "lines": [
+        24404,
+        24439
+      ],
+      "when": "before dawn",
+      "claim": "Guyon and the Palmer set off. They take a boat. The narrator elects to stay with the prince."
+    },
+    {
+      "id": "sea",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-2-12",
+      "stanzas": [
+        1,
+        2
+      ],
+      "verseLines": [
+        1,
+        18
+      ],
+      "lines": [
+        25314,
+        25349
+      ],
+      "when": "third morning",
+      "claim": "The account returns to a voyage after two days at sea."
+    },
+    {
+      "id": "depart",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-1",
+      "stanzas": [
+        1,
+        2
+      ],
+      "verseLines": [
+        1,
+        18
+      ],
+      "lines": [
+        27090,
+        27125
+      ],
+      "when": "departure",
+      "claim": "The companions leave Alma. The captive Acrasia travels separately."
+    },
+    {
+      "id": "split",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-1",
+      "stanzas": [
+        15,
+        19
+      ],
+      "verseLines": [
+        127,
+        171
+      ],
+      "lines": [
+        27356,
+        27448
+      ],
+      "when": "forest",
+      "claim": "The prince and Guyon follow the fleeing lady. Timias follows her pursuer. Britomart waits, then travels on."
+    },
+    {
+      "id": "twins",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-6",
+      "stanzas": [
+        4,
+        5
+      ],
+      "verseLines": [
+        28,
+        45
+      ],
+      "lines": [
+        32877,
+        32912
+      ],
+      "when": "retrospect",
+      "claim": "Chrysogonee, daughter of Amphisa, bears the twins Belphoebe and Amoretta."
+    },
+    {
+      "id": "report",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-11",
+      "stanzas": [
+        16,
+        17
+      ],
+      "verseLines": [
+        136,
+        153
+      ],
+      "lines": [
+        38510,
+        38545
+      ],
+      "when": "before entry",
+      "claim": "The knight describes a dungeon and coercion. The dungeon belongs to his report."
+    },
+    {
+      "id": "fire",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-11",
+      "stanzas": [
+        25,
+        26
+      ],
+      "verseLines": [
+        217,
+        234
+      ],
+      "lines": [
+        38681,
+        38716
+      ],
+      "when": "first entry",
+      "claim": "Britomart passes through the fire. Scudamour has to retreat."
+    },
+    {
+      "id": "arras",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-11",
+      "stanzas": [
+        27,
+        30
+      ],
+      "verseLines": [
+        235,
+        270
+      ],
+      "lines": [
+        38719,
+        38792
+      ],
+      "when": "interior",
+      "claim": "The narrator turns to woven scenes of divine desire."
+    },
+    {
+      "id": "door",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-11",
+      "stanzas": [
+        50,
+        50
+      ],
+      "verseLines": [
+        442,
+        450
+      ],
+      "lines": [
+        39158,
+        39174
+      ],
+      "when": "interior",
+      "claim": "Britomart reads the first injunction and advances."
+    },
+    {
+      "id": "warning",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-11",
+      "stanzas": [
+        54,
+        55
+      ],
+      "verseLines": [
+        478,
+        495
+      ],
+      "lines": [
+        39234,
+        39269
+      ],
+      "when": "until evening",
+      "claim": "Another door bears a caution. The text calls it iron. She waits."
+    },
+    {
+      "id": "masque",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        26,
+        27
+      ],
+      "verseLines": [
+        226,
+        243
+      ],
+      "lines": [
+        39764,
+        39799
+      ],
+      "when": "first night",
+      "claim": "The company circles three times and withdraws. The door closes before Britomart can enter."
+    },
+    {
+      "id": "watch",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        28,
+        29
+      ],
+      "verseLines": [
+        244,
+        261
+      ],
+      "lines": [
+        39802,
+        39837
+      ],
+      "when": "next evening, near the end of the second watch",
+      "claim": "She enters when the door described as brass opens again."
+    },
+    {
+      "id": "pillar",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        30,
+        31
+      ],
+      "verseLines": [
+        262,
+        279
+      ],
+      "lines": [
+        39840,
+        39875
+      ],
+      "when": "after entry",
+      "claim": "The figures vanish. The woman is bound by a pillar and the enchanter writes."
+    },
+    {
+      "id": "reverse",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        34,
+        38
+      ],
+      "verseLines": [
+        298,
+        342
+      ],
+      "lines": [
+        39916,
+        40008
+      ],
+      "when": "release",
+      "claim": "The captive intervenes. Britomart spares the enchanter to reverse the spell. The woman is restored."
+    },
+    {
+      "id": "exit",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        42,
+        43
+      ],
+      "verseLines": [
+        370,
+        387
+      ],
+      "lines": [
+        40068,
+        40103
+      ],
+      "when": "return",
+      "claim": "The rooms vanish and the fire is out."
+    },
+    {
+      "id": "absent",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-3-12",
+      "stanzas": [
+        44,
+        45
+      ],
+      "verseLines": [
+        388,
+        405
+      ],
+      "lines": [
+        40106,
+        40141
+      ],
+      "when": "outside",
+      "claim": "The knight and the squire are gone. He had feared Britomart lost."
+    },
+    {
+      "id": "wedding",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-1",
+      "stanzas": [
+        1,
+        3
+      ],
+      "verseLines": [
+        1,
+        27
+      ],
+      "lines": [
+        40267,
+        40321
+      ],
+      "when": "retrospect",
+      "claim": "Scudamour had wed Amoret. Busyran exploited the wedding masque to take her away."
+    },
+    {
+      "id": "couples",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-3",
+      "stanzas": [
+        43,
+        46
+      ],
+      "verseLines": [
+        379,
+        414
+      ],
+      "lines": [
+        43151,
+        43224
+      ],
+      "when": "after reconciliation",
+      "claim": "Triamond marries Canacee. Cambel marries Cambina."
+    },
+    {
+      "id": "mirror",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-6",
+      "stanzas": [
+        26,
+        26
+      ],
+      "verseLines": [
+        226,
+        234
+      ],
+      "lines": [
+        45539,
+        45555
+      ],
+      "when": "recognition",
+      "claim": "Britomart recognizes Artegall from the glass in her father’s hall."
+    },
+    {
+      "id": "pledge",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-6",
+      "stanzas": [
+        40,
+        42
+      ],
+      "verseLines": [
+        352,
+        378
+      ],
+      "lines": [
+        45805,
+        45859
+      ],
+      "when": "before parting",
+      "claim": "Artegall courts Britomart and takes leave of his betrothed."
+    },
+    {
+      "id": "pause",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-6",
+      "stanzas": [
+        46,
+        47
+      ],
+      "verseLines": [
+        406,
+        423
+      ],
+      "lines": [
+        45919,
+        45954
+      ],
+      "when": "search",
+      "claim": "Britomart and Scudamour search for Amoret. The narrator delays the explanation."
+    },
+    {
+      "id": "forest",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-4-7",
+      "stanzas": [
+        2,
+        4
+      ],
+      "verseLines": [
+        10,
+        36
+      ],
+      "lines": [
+        45993,
+        46047
+      ],
+      "when": "earlier disappearance",
+      "claim": "Amoret was taken while Britomart slept."
+    },
+    {
+      "id": "silence",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-5-6",
+      "stanzas": [
+        9,
+        11
+      ],
+      "verseLines": [
+        73,
+        99
+      ],
+      "lines": [
+        56607,
+        56661
+      ],
+      "when": "news",
+      "claim": "Talus pauses before telling Britomart of Artegall’s captivity."
+    },
+    {
+      "id": "prison",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-5-7",
+      "stanzas": [
+        37,
+        38
+      ],
+      "verseLines": [
+        325,
+        342
+      ],
+      "lines": [
+        57916,
+        57951
+      ],
+      "when": "reunion",
+      "claim": "Britomart enters the prison and finds her lover."
+    },
+    {
+      "id": "furrow",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-6-9",
+      "stanzas": [
+        1,
+        2
+      ],
+      "verseLines": [
+        1,
+        18
+      ],
+      "lines": [
+        70249,
+        70284
+      ],
+      "when": "resumption",
+      "claim": "The narrator admits leaving Calidore’s pursuit unfinished while the knight continued travelling."
+    },
+    {
+      "id": "island",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-6-10",
+      "stanzas": [
+        41,
+        44
+      ],
+      "verseLines": [
+        361,
+        396
+      ],
+      "lines": [
+        71900,
+        71973
+      ],
+      "when": "night removal",
+      "claim": "The captives include Coridon and Pastorell. The island dwelling has an underground approach. The narrator defers the next episode."
+    },
+    {
+      "id": "mother",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-6-12",
+      "stanzas": [
+        15,
+        21
+      ],
+      "verseLines": [
+        127,
+        189
+      ],
+      "lines": [
+        73245,
+        73375
+      ],
+      "when": "recognition",
+      "claim": "A remembered rose mark, further questions and comparison of times establish Pastorella as Claribell’s daughter."
+    },
+    {
+      "id": "escape",
+      "source": "se",
+      "basis": "primary",
+      "unit": "canto-6-12",
+      "stanzas": [
+        38,
+        40
+      ],
+      "verseLines": [
+        334,
+        360
+      ],
+      "lines": [
+        73682,
+        73736
+      ],
+      "when": "long after restraint",
+      "claim": "The beast escapes Calidore’s restraint. Cause remains open between fate and human fault."
+    },
+    {
+      "id": "claim",
+      "source": "se",
+      "basis": "primary",
+      "unit": "mutability-canto-6",
+      "stanzas": [
+        1,
+        2
+      ],
+      "verseLines": [
+        1,
+        18
+      ],
+      "lines": [
+        73781,
+        73816
+      ],
+      "when": "reported tradition",
+      "claim": "The speaker recounts Mutability’s bid for sovereignty and her Titan descent."
+    },
+    {
+      "id": "seasons",
+      "source": "se",
+      "basis": "primary",
+      "unit": "mutability-canto-7",
+      "stanzas": [
+        28,
+        31
+      ],
+      "verseLines": [
+        244,
+        279
+      ],
+      "lines": [
+        75356,
+        75429
+      ],
+      "when": "procession",
+      "claim": "The seasons proceed from spring through winter."
+    },
+    {
+      "id": "months",
+      "source": "se",
+      "basis": "primary",
+      "unit": "mutability-canto-7",
+      "stanzas": [
+        32,
+        43
+      ],
+      "verseLines": [
+        280,
+        387
+      ],
+      "lines": [
+        75432,
+        75657
+      ],
+      "when": "procession",
+      "claim": "The monthly sequence starts with March and ends with February."
+    },
+    {
+      "id": "verdict",
+      "source": "se",
+      "basis": "primary",
+      "unit": "mutability-canto-7",
+      "stanzas": [
+        57,
+        59
+      ],
+      "verseLines": [
+        505,
+        531
+      ],
+      "lines": [
+        75907,
+        75961
+      ],
+      "when": "after silence",
+      "claim": "Nature distinguishes change from sovereignty. Jove keeps his seat. The assembly disperses."
+    },
+    {
+      "id": "fragment",
+      "source": "se",
+      "basis": "primary",
+      "unit": "mutability-canto-8",
+      "stanzas": [
+        1,
+        2
+      ],
+      "verseLines": [
+        1,
+        18
+      ],
+      "lines": [
+        75973,
+        76008
+      ],
+      "when": "reflection",
+      "claim": "The speaker reconsiders the force of change and prays for rest. The surviving unit ends here."
+    },
+    {
+      "id": "embrace",
+      "source": "ws",
+      "basis": "primary",
+      "unit": "ws-3-12",
+      "scanLeaves": [
+        590,
+        591
+      ],
+      "when": "outside",
+      "claim": "Scudamour is present and embraces the rescued lady. Britomart envies their reunion."
+    }
+  ],
+  "variants": [
+    {
+      "id": "outside",
+      "basis": "disputed",
+      "witnesses": [
+        {
+          "anchor": "absent",
+          "present": false
+        },
+        {
+          "anchor": "embrace",
+          "present": true
+        }
+      ],
+      "rule": "Switch at the return. Disable the onward Book IV continuation when previewing the 1590 ending."
+    },
+    {
+      "id": "metal",
+      "basis": "inferred",
+      "anchors": [
+        "warning",
+        "watch"
+      ],
+      "rule": "Retain iron and brass as separate descriptors. The fixture treats the thresholds as one narrative transition. Neither a material change nor two separate physical doors is proven."
+    }
+  ],
+  "links": [
+    {
+      "id": "redcrosse-bound-to-una",
+      "start": "redcrosse",
+      "end": "una",
+      "relation": "bound-to",
+      "anchor": "rites",
+      "basis": "primary"
+    },
+    {
+      "id": "alma-guides-guyon",
+      "start": "alma",
+      "end": "guyon",
+      "relation": "guides",
+      "anchor": "welcome",
+      "basis": "primary"
+    },
+    {
+      "id": "alma-guides-arthur",
+      "start": "alma",
+      "end": "arthur",
+      "relation": "guides",
+      "anchor": "welcome",
+      "basis": "primary"
+    },
+    {
+      "id": "diet-directs-appetite",
+      "start": "diet",
+      "end": "appetite",
+      "relation": "directs",
+      "anchor": "hall",
+      "basis": "primary"
+    },
+    {
+      "id": "anamnestes-assists-eumnestes",
+      "start": "anamnestes",
+      "end": "eumnestes",
+      "relation": "assists",
+      "anchor": "library",
+      "basis": "primary"
+    },
+    {
+      "id": "palmer-accompanies-guyon",
+      "start": "palmer",
+      "end": "guyon",
+      "relation": "accompanies",
+      "anchor": "boat",
+      "basis": "primary"
+    },
+    {
+      "id": "timias-follows-forester",
+      "start": "timias",
+      "end": "forester",
+      "relation": "follows",
+      "anchor": "split",
+      "basis": "primary"
+    },
+    {
+      "id": "amphisa-parent-chrysogonee",
+      "start": "amphisa",
+      "end": "chrysogonee",
+      "relation": "parent",
+      "anchor": "twins",
+      "basis": "primary"
+    },
+    {
+      "id": "chrysogonee-parent-belphoebe",
+      "start": "chrysogonee",
+      "end": "belphoebe",
+      "relation": "parent",
+      "anchor": "twins",
+      "basis": "primary"
+    },
+    {
+      "id": "chrysogonee-parent-amoret",
+      "start": "chrysogonee",
+      "end": "amoret",
+      "relation": "parent",
+      "anchor": "twins",
+      "basis": "primary"
+    },
+    {
+      "id": "amoret-twin-belphoebe",
+      "start": "amoret",
+      "end": "belphoebe",
+      "relation": "twin",
+      "anchor": "twins",
+      "basis": "primary"
+    },
+    {
+      "id": "britomart-rescues-amoret",
+      "start": "britomart",
+      "end": "amoret",
+      "relation": "rescues",
+      "anchor": "reverse",
+      "basis": "primary"
+    },
+    {
+      "id": "scudamour-spouse-amoret",
+      "start": "scudamour",
+      "end": "amoret",
+      "relation": "spouse",
+      "anchor": "wedding",
+      "basis": "primary"
+    },
+    {
+      "id": "busirane-abducts-amoret",
+      "start": "busirane",
+      "end": "amoret",
+      "relation": "abducts",
+      "anchor": "wedding",
+      "basis": "primary"
+    },
+    {
+      "id": "triamond-spouse-canacee",
+      "start": "triamond",
+      "end": "canacee",
+      "relation": "spouse",
+      "anchor": "couples",
+      "basis": "primary"
+    },
+    {
+      "id": "cambel-spouse-cambina",
+      "start": "cambel",
+      "end": "cambina",
+      "relation": "spouse",
+      "anchor": "couples",
+      "basis": "primary"
+    },
+    {
+      "id": "britomart-betrothed-artegall",
+      "start": "britomart",
+      "end": "artegall",
+      "relation": "betrothed",
+      "anchor": "pledge",
+      "basis": "primary"
+    },
+    {
+      "id": "britomart-searches-with-scudamour",
+      "start": "britomart",
+      "end": "scudamour",
+      "relation": "searches-with",
+      "anchor": "pause",
+      "basis": "primary"
+    },
+    {
+      "id": "talus-informs-britomart",
+      "start": "talus",
+      "end": "britomart",
+      "relation": "informs",
+      "anchor": "silence",
+      "basis": "primary"
+    },
+    {
+      "id": "claribell-parent-pastorella",
+      "start": "claribell",
+      "end": "pastorella",
+      "relation": "parent",
+      "anchor": "mother",
+      "basis": "primary"
+    },
+    {
+      "id": "calidore-restrains-beast",
+      "start": "calidore",
+      "end": "beast",
+      "relation": "restrains",
+      "anchor": "escape",
+      "basis": "primary"
+    },
+    {
+      "id": "titans-ancestors-mutability",
+      "start": "titans",
+      "end": "mutability",
+      "relation": "ancestors",
+      "anchor": "claim",
+      "basis": "primary"
+    },
+    {
+      "id": "nature-confirms-jove",
+      "start": "nature",
+      "end": "jove",
+      "relation": "confirms",
+      "anchor": "verdict",
+      "basis": "primary"
+    }
+  ],
+  "cast": [
+    {
+      "id": "alma",
+      "label": "Alma"
+    },
+    {
+      "id": "amoret",
+      "label": "Amoret / Amoretta"
+    },
+    {
+      "id": "amphisa",
+      "label": "Amphisa"
+    },
+    {
+      "id": "anamnestes",
+      "label": "Anamnestes"
+    },
+    {
+      "id": "appetite",
+      "label": "Appetite"
+    },
+    {
+      "id": "artegall",
+      "label": "Artegall"
+    },
+    {
+      "id": "arthur",
+      "label": "Arthur, the Briton prince"
+    },
+    {
+      "id": "beast",
+      "label": "Blatant Beast"
+    },
+    {
+      "id": "belphoebe",
+      "label": "Belphoebe"
+    },
+    {
+      "id": "britomart",
+      "label": "Britomart"
+    },
+    {
+      "id": "busirane",
+      "label": "Busirane / Busyran"
+    },
+    {
+      "id": "calidore",
+      "label": "Calidore"
+    },
+    {
+      "id": "cambel",
+      "label": "Cambel"
+    },
+    {
+      "id": "cambina",
+      "label": "Cambina"
+    },
+    {
+      "id": "canacee",
+      "label": "Canacee"
+    },
+    {
+      "id": "chrysogonee",
+      "label": "Chrysogonee"
+    },
+    {
+      "id": "claribell",
+      "label": "Claribell"
+    },
+    {
+      "id": "diet",
+      "label": "Diet"
+    },
+    {
+      "id": "eumnestes",
+      "label": "Eumnestes"
+    },
+    {
+      "id": "forester",
+      "label": "Forester"
+    },
+    {
+      "id": "guyon",
+      "label": "Guyon"
+    },
+    {
+      "id": "jove",
+      "label": "Jove"
+    },
+    {
+      "id": "mutability",
+      "label": "Mutability"
+    },
+    {
+      "id": "nature",
+      "label": "Nature"
+    },
+    {
+      "id": "palmer",
+      "label": "Palmer"
+    },
+    {
+      "id": "pastorella",
+      "label": "Pastorella / Pastorell"
+    },
+    {
+      "id": "redcrosse",
+      "label": "Redcrosse"
+    },
+    {
+      "id": "scudamour",
+      "label": "Scudamour / Scudamore"
+    },
+    {
+      "id": "talus",
+      "label": "Talus"
+    },
+    {
+      "id": "timias",
+      "label": "Timias"
+    },
+    {
+      "id": "titans",
+      "label": "Titans"
+    },
+    {
+      "id": "triamond",
+      "label": "Triamond"
+    },
+    {
+      "id": "una",
+      "label": "Una"
+    }
+  ],
+  "castPolicy": "Relations follow the cited passages. Resolving roles, pronouns and spelling variants to these recurring IDs is inferred.",
+  "plates": [
+    {
+      "id": "faerie-queene-braid",
+      "grammar": "interlace",
+      "basis": "inferred",
+      "question": "What happens during a pause in telling?",
+      "columns": [
+        "anchor",
+        "thread",
+        "operation"
+      ],
+      "events": [
+        [
+          "books",
+          "Arthur + Guyon",
+          "parallel reading"
+        ],
+        [
+          "boat",
+          "Guyon + Palmer",
+          "suspend"
+        ],
+        [
+          "boat",
+          "Arthur",
+          "retain"
+        ],
+        [
+          "sea",
+          "Guyon + Palmer",
+          "resume"
+        ],
+        [
+          "depart",
+          "Arthur + Guyon",
+          "joint departure"
+        ],
+        [
+          "depart",
+          "Acrasia",
+          "separate route"
+        ],
+        [
+          "split",
+          "Arthur + Guyon",
+          "follow lady"
+        ],
+        [
+          "split",
+          "Timias",
+          "follow forester"
+        ],
+        [
+          "split",
+          "Britomart",
+          "wait and continue"
+        ],
+        [
+          "pause",
+          "Amoret",
+          "defer explanation"
+        ],
+        [
+          "forest",
+          "Amoret",
+          "rewind"
+        ],
+        [
+          "furrow",
+          "Calidore",
+          "resume"
+        ]
+      ],
+      "layout": "Order by passage. Use keyed lanes, hollow circles at suspensions and a hooked arrow for retrospective narration. Break disconnected samples.",
+      "interaction": "Toggle reading order and local durations. Highlight the two days at sea independently of the number of stanzas passed over.",
+      "counterexample": "II.xi.4 to II.xii.2 skips 46 intervening stanzas. This does not measure how many days Arthur spends fighting."
+    },
+    {
+      "id": "faerie-queene-alma",
+      "grammar": "plan-section",
+      "basis": "inferred",
+      "fixture": "alma",
+      "layout": "Stack the three rooms over the tour sequence. Display future, present and past as ordered badges. Draw ten stair ticks, without an elevation scale.",
+      "interaction": "Select either book to preview a distinct nested reading. The tour remains at the library. Tab in traversal order.",
+      "counterexample": "Swapping the two readers silently turns Guyon into the reader of the British history.",
+      "readers": {
+        "arthur": "Briton Moniments",
+        "guyon": "Antiquitee of Faery lond"
+      },
+      "timeOrder": [
+        "future",
+        "present",
+        "past"
+      ],
+      "steps": 10
+    },
+    {
+      "id": "faerie-queene-busirane",
+      "grammar": "topology",
+      "basis": "inferred",
+      "fixture": "busirane",
+      "layout": "Display four abstract zones. Pair each threshold with a time and actor label. Use broken paths for unsuccessful attempts and an outlined ghost of vanished rooms.",
+      "interaction": "Switch actor, then evening. At exit, replace only the outside scene when the witness changes. Announce the resulting last reachable zone.",
+      "counterexample": "The masquers enter the inner chamber on the first night. Britomart cannot share their access."
+    }
+  ],
+  "gazetteerBasis": "Two non-geographic gazetteers. An edge denotes the next narrated location, not a surveyed doorway or scale. The dungeon of the earlier report stays outside the toured rooms.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "enum": [
+          "alma",
+          "busirane"
+        ]
+      },
+      "space": {
+        "const": "ordinal"
+      },
+      "places": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "anchor"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "actor": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "phase": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "allowed": {
+              "type": "boolean"
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "actor",
+            "phase",
+            "allowed",
+            "anchor"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "space",
+      "places",
+      "edges"
+    ],
+    "additionalProperties": false
+  },
+  "fixtures": [
+    {
+      "id": "alma",
+      "space": "ordinal",
+      "places": [
+        {
+          "id": "gate",
+          "label": "Castle gate",
+          "anchor": "welcome"
+        },
+        {
+          "id": "hall",
+          "label": "Hall",
+          "anchor": "hall"
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "anchor": "kitchen"
+        },
+        {
+          "id": "parlour",
+          "label": "Parlour",
+          "anchor": "parlour"
+        },
+        {
+          "id": "turret",
+          "label": "Turret",
+          "anchor": "steps"
+        },
+        {
+          "id": "fore",
+          "label": "Phantastes",
+          "anchor": "first"
+        },
+        {
+          "id": "middle",
+          "label": "Present counsel",
+          "anchor": "second"
+        },
+        {
+          "id": "rear",
+          "label": "Library of Eumnestes",
+          "anchor": "books"
+        }
+      ],
+      "edges": [
+        {
+          "start": "gate",
+          "end": "hall",
+          "actor": "guests",
+          "phase": "reception",
+          "allowed": true,
+          "anchor": "welcome"
+        },
+        {
+          "start": "hall",
+          "end": "kitchen",
+          "actor": "guests",
+          "phase": "tour",
+          "allowed": true,
+          "anchor": "hall"
+        },
+        {
+          "start": "kitchen",
+          "end": "parlour",
+          "actor": "guests",
+          "phase": "tour",
+          "allowed": true,
+          "anchor": "parlour"
+        },
+        {
+          "start": "parlour",
+          "end": "turret",
+          "actor": "guests",
+          "phase": "ascent",
+          "allowed": true,
+          "anchor": "steps"
+        },
+        {
+          "start": "turret",
+          "end": "fore",
+          "actor": "guests",
+          "phase": "tour",
+          "allowed": true,
+          "anchor": "first"
+        },
+        {
+          "start": "fore",
+          "end": "middle",
+          "actor": "guests",
+          "phase": "tour",
+          "allowed": true,
+          "anchor": "second"
+        },
+        {
+          "start": "middle",
+          "end": "rear",
+          "actor": "guests",
+          "phase": "tour",
+          "allowed": true,
+          "anchor": "second"
+        }
+      ]
+    },
+    {
+      "id": "busirane",
+      "space": "ordinal",
+      "places": [
+        {
+          "id": "outside",
+          "label": "Porch and approach",
+          "anchor": "fire"
+        },
+        {
+          "id": "arras",
+          "label": "Tapestry room",
+          "anchor": "arras"
+        },
+        {
+          "id": "masque",
+          "label": "Masque chamber",
+          "anchor": "warning"
+        },
+        {
+          "id": "pillar",
+          "label": "Inner chamber",
+          "anchor": "pillar"
+        }
+      ],
+      "edges": [
+        {
+          "start": "outside",
+          "end": "arras",
+          "actor": "britomart",
+          "phase": "arrival",
+          "allowed": true,
+          "anchor": "fire"
+        },
+        {
+          "start": "outside",
+          "end": "arras",
+          "actor": "scudamour",
+          "phase": "arrival",
+          "allowed": false,
+          "anchor": "fire"
+        },
+        {
+          "start": "arras",
+          "end": "masque",
+          "actor": "britomart",
+          "phase": "arrival",
+          "allowed": true,
+          "anchor": "door"
+        },
+        {
+          "start": "masque",
+          "end": "pillar",
+          "actor": "masquers",
+          "phase": "first-night",
+          "allowed": true,
+          "anchor": "masque"
+        },
+        {
+          "start": "masque",
+          "end": "pillar",
+          "actor": "britomart",
+          "phase": "first-night",
+          "allowed": false,
+          "anchor": "masque"
+        },
+        {
+          "start": "masque",
+          "end": "pillar",
+          "actor": "britomart",
+          "phase": "second-night",
+          "allowed": true,
+          "anchor": "watch"
+        },
+        {
+          "start": "pillar",
+          "end": "outside",
+          "actor": "britomart",
+          "phase": "after-release",
+          "allowed": true,
+          "anchor": "exit"
+        }
+      ]
+    }
+  ],
+  "selfCheck": "import json,os,copy,hashlib\nfrom pathlib import Path\ndoc=json.loads(Path('research/expansion-v5/faerie-queene.json').read_text())\ndef verify(d):\n R={x['id']:x for x in d['readingIndex']}\n expected=[k for i in range(1,7) for k in [f'book-{i}-prologue']+[f'canto-{i}-{n}' for n in range(1,13)]]+[f'mutability-canto-{n}' for n in (6,7,8)]\n assert list(R)==expected and len(d['readingIndex'])==81\n assert sum(x['stanzas'] for x in R.values())==3842\n assert [R[k]['stanzas'] for k in expected[-3:]]==[55,59,2]\n def begin(x,n):\n  return x['firstLine']+19*(n-1)+sum(v for k,v in x['extended'].items() if int(k)<n)\n last=0\n for k,x in R.items():\n  assert x['url'].endswith('#'+k) and last<x['lines'][0]<x['firstLine']\n  assert x['lastLine']==begin(x,x['stanzas']+1)-3<x['lines'][1]\n  last=x['lines'][1]\n A={x['id']:x for x in d['anchors']}\n assert len(A)==len(d['anchors'])==49\n for x in A.values():\n  if x['source']=='ws':\n   assert x['id']=='embrace' and x['scanLeaves']==[590,591]\n   continue\n  y=R[x['unit']]\n  a,b=x['stanzas']\n  assert 1<=a<=b<=y['stanzas']\n  assert x['lines']==[begin(y,a),begin(y,b+1)-3] and x['verseLines']==[9*a-8,9*b]\n ids={x['id'] for x in d['cast']}\n assert all({e['start'],e['end']}<=ids and e['anchor'] in A for e in d['links'])\n assert {e['end'] for e in d['links'] if e['start']=='chrysogonee'}=={'amoret','belphoebe'}\n assert d['variants'][0]['witnesses']==[dict(anchor='absent',present=False),dict(anchor='embrace',present=True)]\n braid,alma,bus=d['plates']\n assert all(e[0] in A for e in braid['events'])\n assert R['canto-2-11']['stanzas']-A['boat']['stanzas'][1]+A['sea']['stanzas'][1]-1==46\n assert alma['readers']['guyon']=='Antiquitee of Faery lond' and alma['steps']==10\n assert alma['timeOrder']==['future','present','past']\n for f,p in zip(d['fixtures'],[alma,bus],strict=True):\n  assert f['space']=='ordinal' and f['id']==p['fixture']\n  nodes={z['id'] for z in f['places']}\n  assert len(nodes)==len(f['places']) and all(z['anchor'] in A for z in f['places'])\n  assert all({e['start'],e['end']}<=nodes and e['anchor'] in A and type(e['allowed'])==bool for e in f['edges'])\n a,b=d['fixtures']\n assert [x['end'] for x in a['edges']]==['hall','kitchen','parlour','turret','fore','middle','rear']\n assert [(e['actor'],e['phase'],e['allowed']) for e in b['edges'] if e['end']=='pillar']==[('masquers','first-night',True),('britomart','first-night',False),('britomart','second-night',True)]\n assert not b['edges'][1]['allowed']\nverify(doc)\nmutations=[(('readingIndex',80,'stanzas'),12),(('anchors',0,'lines'),[1,4]),(('links',0,'end'),'ghost'),(('variants',0,'witnesses',1,'present'),False),(('plates',1,'steps'),9),(('plates',1,'readers','guyon'),'Briton Moniments'),(('plates',1,'timeOrder',0),'past'),(('fixtures',0,'space'),'earth'),(('fixtures',0,'edges',4,'end'),'rear'),(('fixtures',1,'edges',1,'allowed'),True),(('fixtures',1,'edges',4,'allowed'),True),(('fixtures',1,'edges',5,'phase'),'first-night')]\nfor path,value in mutations:\n d=copy.deepcopy(doc)\n x=d\n for key in path[:-1]:x=x[key]\n x[path[-1]]=value\n try:verify(d)\n except AssertionError:continue\n raise AssertionError(path)\nif os.getenv('SPENSER_XHTML'):\n raw=Path(os.environ['SPENSER_XHTML']).read_bytes()\n assert hashlib.sha256(raw).hexdigest()==doc['sources'][0]['sha256']\n lines=raw.decode().splitlines()\n for x in doc['readingIndex']:\n  assert ('id=\"'+x['id']+'\"') in lines[x['lines'][0]-1]\n  assert sum('<span' in line for line in lines[x['firstLine']-1:x['lastLine']])==9*x['stanzas']\nprint('faerie-queene: positive passed, 81 units, 49 anchors,',len(mutations),'mutations rejected')\n"
+}
