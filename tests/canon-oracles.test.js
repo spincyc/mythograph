@@ -1,0 +1,760 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { isDeepStrictEqual } = require("node:util");
+const path = require("node:path");
+const diagram = require("../atlas/render/diagram");
+const timeline = require("../atlas/render/timeline-layout");
+const genealogy = require("../atlas/render/genealogy");
+
+// Use the dossiers as data only. Their replay programs describe the pre-audit build.
+const sheets = require("../research/verification-v2/live-sheets.json");
+const comparisons = require("../research/verification-v2/live-comparisons.json");
+const { inventory } = require("../research/audit-v2/diagrams-65-audit.json");
+const { anchorReview } = require("../research/audit-v2/novels-audit.json");
+const { witnesses } = require("../research/audit-v2/comparisons-audit.json");
+const { atlases, domains } = require("../data/comparisons.json");
+const worlds = new Set(require("../data/collection.json").maps.map(file => file.split("/")[0]));
+const geography = id => require(`../data/${id}/geography.json`);
+const ids = rows => rows.map(row => row.id);
+const pointer = (root, path) => path.split("/").slice(1).reduce((value, key) => value[key], root);
+
+function byId(rows, id) {
+  const matches = rows.filter(row => row.id === id);
+  assert.equal(matches.length, 1, `expected one record for ${id}`);
+  return matches[0];
+}
+
+function projection(g, preset) {
+  const { id } = preset;
+  if (g.chart === "timeline") {
+    const view = timeline.prepare(g, preset);
+    return { id, events: ids(view.events), tracks: ids(view.tracks) };
+  }
+  if (g.chart === "genealogy") {
+    const view = genealogy.prepare(g, preset);
+    return {
+      id, members: ids(view.nodes).sort(), edges: view.edges.length, unions: view.unions.length,
+      portals: view.portals?.length ?? 0, paradox: !!view.axisRuler?.hasParadoxLoops,
+    };
+  }
+  const view = diagram.prepare(g, preset);
+  diagram.buildScene({}, g, view, {}, { dynamicView: preset });
+  return {
+    id, key: view._dynamicKey, hotspots: new Set(ids(view.hits)).size,
+    active: view.meta?.dynamicActive ?? null,
+  };
+}
+
+// Only reviewed changes to the Wave 21 expectations belong here.
+function expectedProjection(sheet, original) {
+  const p = { ...original };
+  const hotspots = {
+    "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
+    "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
+  };
+  if (sheet === "aeneid-itinerary") p.hotspots += 3;
+  if (p.id === "part6-flood-surge") p.hotspots = 79;
+  if (sheet === "suttree-concordance") {
+    p.hotspots = ["twin-and-dead-double", "typhoid-and-mcanally-finale"].includes(p.id) ? 79 : 81;
+  }
+  if (sheet in hotspots) p.hotspots = hotspots[sheet];
+  if (p.id === "confrontation-finis-africae") p.key = "f=act-11;s=18";
+  if (p.id === "book-xxiv-ransom-step") p.key = "s=8";
+  if (p.id === "forecastle-lays") p.key = "f=queequeg-lay;s=1";
+  if (p.id === "achilles-aeacid-cone") {
+    p.members = ["achilles", "aeacus", "patroclus", "peleus", "zeus"];
+    p.edges = 4;
+  }
+  if (p.id === "tenar-oak-farm-cone") {
+    p.members = [...p.members, "irian", "kalessin"].sort();
+    p.edges = 6;
+  }
+  if (["croaker-annalist-cone", "hadrian-marlowe-cone"].includes(p.id)) p.paradox = false;
+  if (sheet === "dracula-timeline") {
+    p.events = p.events.flatMap(id => id === "dr-shorthand-read" ? ["dr-mina-reads", "dr-mina-types", id] : [id]);
+    if (p.id === "dr-black-sea-pursuit") p.tracks = ["tr-transylvania", "tr-maritime"];
+  }
+  if (p.id === "imprisonment-and-escape") {
+    p.events = [p.events[0], "mc-denunciation", ...p.events.slice(1)];
+  }
+  if (p.id === "reading-order-disclosures") {
+    p.events = ids(anchorReview.filter(r => r.sheet === sheet).sort((a, b) => a.proposed - b.proposed));
+  }
+  if (sheet === "name-of-the-rose-timeline") {
+    p.events = p.events.flatMap(id => {
+      if (id === "nr-d3-nones") return ["nr-d3-cipher", id];
+      if (id === "nr-d5-compline") return ["nr-d5-vespers", id];
+      if (p.id === "nr-climax-two-nights" && id === "nr-last-page") return [];
+      if (p.id === "nr-canonical-dial" && !/^nr-d[1-6]-/.test(id)) return [];
+      return [id];
+    });
+  }
+  return p;
+}
+
+test("Wave 21 · all added sheets and their 314 preset projections, including swapped settings", () => {
+  const previous = new Set(sheets.previous);
+  assert.deepEqual([...worlds].filter(id => !previous.has(id)).sort(), ids(sheets.fixtures));
+  assert.equal(sheets.fixtures.length, 67);
+  let count = 0;
+  for (const { id, chart, projections } of sheets.fixtures) {
+    const g = geography(id);
+    assert.equal(g.chart, chart, id);
+    const presets = g.dynamic?.presets ?? [];
+    assert.deepEqual(ids(presets), ids(projections), id);
+    const expected = projections.map(p => expectedProjection(id, p));
+    for (const [i, preset] of presets.entries()) {
+      assert.deepEqual(projection(g, preset), expected[i], `${id}/${preset.id}`);
+      count++;
+    }
+    if (!presets.length) continue;
+    const [first, donor] = presets;
+    const swapped = projection(g, { ...donor, id: first.id, label: first.label, note: first.note });
+    assert.deepEqual(swapped, { ...expected[1], id: first.id }, id);
+    assert.notDeepEqual(swapped, expected[0], id);
+  }
+  assert.equal(count, 314);
+});
+
+test("lateral kin stay out of the paradox rail while Dark retains its family loop", () => {
+  const { records } = require("../research/audit-v2/diagrams-65-audit.json");
+  for (const { id, coneSweep } of records.filter(r => r.coneSweep)) {
+    const { mode, direction, depth, edgeLens, showForms, tested, trialParadoxFoci } = coneSweep;
+    const g = geography(id);
+    assert.equal(g.nodes.length, tested, id);
+    const loops = g.nodes.filter(node => {
+      const view = genealogy.prepare(g, { mode, direction, depth, edgeLens, showForms, focusId: node.id });
+      return view.axisRuler.hasParadoxLoops;
+    });
+    assert.deepEqual(ids(loops).sort(), trialParadoxFoci, id);
+  }
+  const dark = geography("dark-genealogy");
+  assert.ok(projection(dark, byId(dark.dynamic.presets, "charlotte-elisabeth-paradox")).paradox);
+});
+
+test("Arkady’s era card pairs the byline with her distinct given name", () => {
+  const g = geography("foundation-genealogy");
+  const era = genealogy.prepare(g, { mode: "era", eraIndex: 3 });
+  const { _rect, _activeForm } = byId(era.nodes, "arkady");
+  assert.equal(_activeForm.name, "Arkady Darell");
+  assert.equal(_rect.displayName, "Arkady Darell");
+  assert.match(_rect.sub, /^Arcadia Darell\b/);
+});
+
+function checkContent(fixture, rule, g) {
+  const { id } = fixture;
+  const s = g.spec;
+  const event = key => byId(g.events, key);
+  const expected = inventory.find(row => row.id === id);
+  switch (rule) {
+    case "spatial-order": {
+      const [a, b, axis] = fixture.order;
+      assert.ok(g.settlements[a].at[axis] < g.settlements[b].at[axis], id);
+      break;
+    }
+    case "tier-order": {
+      const [, a, b] = g.strata;
+      assert.match(a.label, /Library/);
+      assert.match(b.label, /Scriptorium/);
+      assert.ok(a.top < a.bottom && a.bottom <= b.top && b.top < b.bottom, id);
+      break;
+    }
+    case "typed-kin": {
+      const [from, to, kind] = fixture.relation;
+      assert.ok(g.edges.some(e => e.from === from && e.to === to && e.kind === kind), id);
+      break;
+    }
+    case "wall-order": {
+      const flood = event("il-wall-erasure"), breach = event("il-wall-breached");
+      assert.equal(flood.narrativeRole, "vision", id);
+      assert.ok(flood.t > breach.t && flood.readingOrder < breach.readingOrder, id);
+      break;
+    }
+    case "future":
+      assert.equal(event("aen-parade-heroes").narrativeRole, "vision", id);
+      break;
+    case "clipping": {
+      const log = event("dr-demeter-load");
+      assert.ok(log.t < log.tAlt, id);
+      break;
+    }
+    case "prison": {
+      const arrest = event("mc-betrothal-arrest").t;
+      assert.ok(event("mc-pharaon-arrival").t < arrest && arrest < event("mc-escape-tiboulen").t, id);
+      break;
+    }
+    case "night": {
+      const second = event("nr-d7-night2").readingOrder;
+      assert.ok(event("nr-d7-night1").readingOrder < second && second < event("nr-last-page").readingOrder, id);
+      break;
+    }
+    case "postings": {
+      const posted = s.entries.filter(e => ["transfer", "forfeited", "seized"].includes(e.kind));
+      let entries = expected.postingIds;
+      if (id === "green-bone-ledger") entries = entries.filter(e => e !== "anden-refusal");
+      if (id === "iliad-ledger") {
+        entries = ["e3-briseis-seized", "e2-chryseis-return", "e5-loan", ...entries.slice(2)];
+        const talents = posted.filter(e => e.unit === "talent").reduce((sum, e) => sum + e.amount, 0);
+        assert.equal(talents, 20, id);
+      }
+      assert.deepEqual(ids(posted), entries, id);
+      break;
+    }
+    case "dwells": {
+      const dwells = expected.dwells.filter(k => k !== "btf-barn-stay")
+        .map(k => k === "s12-sicily-games" ? "s12-feasts" : k);
+      assert.deepEqual(ids(s.samples.filter(e => e.kind === "dwell")), dwells, id);
+      break;
+    }
+    case "enacted":
+      assert.deepEqual(ids(s.transitions.filter(e => e.mode === "enacted")), expected.enactedOnly, id);
+      break;
+    case "reprise":
+      assert.deepEqual(s.cues.filter(e => e.echoOf).map(e => [e.id, e.echoOf]), expected.echoes, id);
+      break;
+    case "access":
+      assert.equal(s.actions.filter(e => e.kind === "read").length, id === "name-of-the-rose-testimony" ? 7 : expected.actionKinds.read, id);
+      break;
+    case "missing":
+      assert.deepEqual(ids(s.rows.filter(r => r.unavailable)), ["ch-96"], id);
+      assert.equal(s.rows.filter(r => r.sha256).reduce((sum, r) => sum + r.tokens, 0), 13652, id);
+      assert.deepEqual(s.rows[0].positions.find(p => p.term === "doubloon").offsets, [], id);
+      break;
+    case "unsupported":
+      assert.ok(s.units.length && s.cells.length, id);
+      assert.ok(s.units.every(u => u.unavailable && u.tokens === 0 && !("sha256" in u)), id);
+      assert.ok(s.cells.every(c => c.unavailable && !Object.keys(c).some(key => /offsets$/i.test(key))), id);
+      break;
+    default: assert.fail(`unknown rule ${rule}`);
+  }
+}
+
+test("Wave 21 · forty spatial, chronology, relation and analytical counterexamples", () => {
+  let count = 0;
+  for (const fixture of sheets.fixtures) {
+    for (const { rule, pointer: target, value, reject } of fixture.mutations) {
+      if (rule === "preset-binding") continue;
+      const g = require(`../${fixture.path}`);
+      checkContent(fixture, rule, g);
+      const changed = structuredClone(g);
+      const field = target.split("/").pop();
+      let record = pointer(changed, target.slice(0, target.lastIndexOf("/")));
+      // The revised sequences change the array index of these witnesses.
+      if (rule === "night") record = byId(changed.events, "nr-d7-night2");
+      if (rule === "typed-kin") {
+        const [from, to] = fixture.relation;
+        record = changed.edges.find(e => e.from === from && e.to === to);
+      }
+      if (fixture.id === "name-of-the-rose-testimony") record = byId(changed.spec.actions, "act-2");
+      if (fixture.id === "outer-dark-testimony") record = byId(changed.spec.actions, "act-04-tinker-rescue");
+      assert.notEqual(record[field], value, reject);
+      record[field] = value;
+      assert.throws(() => checkContent(fixture, rule, changed), assert.AssertionError, reject);
+      count++;
+    }
+  }
+  assert.equal(count, 40);
+});
+
+test("Wave 15 · corrected clocks, handovers and map scales", () => {
+  const iliad = geography("iliad-timeline").events;
+  for (const [before, after, rank] of [
+    ["il-glaucus-pedigree", "il-glaucus-exchange", 10],
+    ["il-aeneas-pedigree", "il-aeneas-rescue", 24],
+    ["il-patroclus-childhood", "il-funeral-games", 28],
+  ]) {
+    assert.equal(byId(iliad, before).readingOrder, rank);
+    assert.equal(byId(iliad, after).readingOrder, rank + 1);
+  }
+  assert.equal(byId(iliad, "il-chryseis-restored").t, 10.5);
+  const wire = byId(geography("dracula-timeline").events, "dr-galatz-redirect");
+  assert.equal(wire.date, "28 Oct");
+  assert.match(byId(geography("dracula-testimony").spec.actions, "act-varna-receive").locator, /28 Oct/);
+  const abbey = geography("name-of-the-rose-testimony").spec.actions;
+  assert.equal(byId(abbey, "act-1").kind, "act");
+  assert.partialDeepStrictEqual(byId(abbey, "act-benno-handoff"), { actor: "Benno", recipient: "Malachi" });
+  const hour = byId(geography("name-of-the-rose-timeline").events, "nr-d2-matins").clockValue;
+  assert.ok(hour >= 300 && hour <= 360, "Venantius discovered at Lauds");
+
+  assert.equal(geography("iliad").scale.width, undefined);
+  for (const [world, units, width] of [["aeneid", "nmi", 154.4], ["dracula", "mi", 156.5], ["monte-cristo", "km", 97.1]]) {
+    assert.partialDeepStrictEqual(geography(world).scale, { units, width }, world);
+  }
+});
+
+const books = new Map(require("../data/bible/canon.json").map(book => [book.code, book.name]));
+const verses = new Map();
+const dra = fs.readFileSync(path.join(__dirname, "../data/bible/dra.txt"), "utf8");
+for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
+  const split = line.indexOf(" ", 4);
+  verses.set(line.slice(0, split), { line: i + 1, text: line.slice(split + 1) });
+}
+
+const destinations = {
+  "siege/7": { state: { lens: "secondary" } },
+  "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
+  "flight/3": { date: "Galaxy year 409", eventLocator: "Death's End · Part VI, Our Star" },
+  "calendar/9": { step: 930 },
+  "houses/4": { state: { lens: "departures" } },
+  "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
+};
+
+// A valid link can still be the wrong witness. Keep the resolved target
+// separate from the address so each can be varied independently in memory.
+function checkTarget(entry, card, { page = card.standalone, target } = {}) {
+  const { worldId, chart, deepLinkHash, evidence, localCalendarOrScope, bibleRef } = entry;
+  const badge = evidence[0].toUpperCase() + evidence.slice(1);
+  const check = (ok, reason) => assert.ok(ok, `${card.id} ${reason}`);
+  if (chart === "bible") {
+    const { code, cv } = bibleRef;
+    check(/^#bible\/[A-Z0-9]{3}\/[1-9]\d*:[1-9]\d*$/.test(deepLinkHash), "SHAPE");
+    check(deepLinkHash === `#bible/${code}/${cv}` && Object.keys(bibleRef).length === 2, "BUTTON");
+    const verse = target ?? verses.get(`${code} ${cv}`);
+    check(verse, "VERSE_BOUND");
+    check(page === `bible.html#${code}/${cv}`, "STANDALONE");
+    check(!card.button || isDeepStrictEqual(card.button, bibleRef), "DESTINATION");
+    assert.equal(worldId, "engDRA", card.id);
+    assert.equal(localCalendarOrScope, `Douay-Rheims 1899 · ${badge} witness`, card.id);
+    check(entry.locator === `${books.get(code)} ${cv}`, "LOCATOR");
+    check(verse.line === card.line && (!card.contains || verse.text.includes(card.contains)), "TARGET");
+    return;
+  }
+  assert.equal(bibleRef, undefined, card.id);
+  assert.ok(worlds.has(worldId), card.id);
+  const g = geography(worldId);
+  assert.equal(chart, g.chart, card.id);
+  const selector = chart === "timeline" ? "event" : card.step ? "step" : "preset";
+  const [head, query, extra] = deepLinkHash.split("?");
+  check(head === "#" + worldId && extra === undefined, "SHAPE");
+  const [key, value, duplicate] = query?.split("=") ?? [];
+  const singleSelector = key === selector && duplicate === undefined && /^[a-z0-9-]+$/i.test(value ?? "");
+  check(card.places ? query === undefined : singleSelector, "SHAPE");
+  check(!card.route || card.route === deepLinkHash, "DESTINATION");
+  if (chart === "timeline") {
+    const event = target ?? byId(g.events, value);
+    assert.equal(localCalendarOrScope, `${g.calendar} · ${badge} witness`, card.id);
+    if (card.eventLocator) {
+      check(event.date === card.date && event.locator === card.eventLocator, "TARGET");
+    } else {
+      const label = card.dated ? `${event.name} (${event.date})` : event.name;
+      assert.equal(entry.targetLabel, label, card.id);
+    }
+  } else if (card.places) {
+    const places = target ?? require(`../data/${worldId}/places.json`);
+    check(card.places.every(key => pointer(places, "/" + key)), "TARGET");
+  } else if (card.step) {
+    const stops = target ?? g.dynamic.scrubber.stops;
+    check(stops.some(s => s.value === card.step && String(s.value) === value), "TARGET");
+  } else {
+    const { id, label, note, ...state } = target ?? byId(g.dynamic.presets, value);
+    check(isDeepStrictEqual(state, card.state), "TARGET");
+  }
+}
+
+function checkCard(card, entry, index, options) {
+  const check = (ok, reason) => assert.ok(ok, `${card.id} ${reason}`);
+  check(card.index === index, "RETURN");
+  check(entry.evidence === card.badge, "BADGE");
+  check(entry.localCalendarOrScope === card.scope, "SCOPE");
+  check(entry.quoteOrFact.includes(card.claimWindow), "CLAIM");
+  checkTarget(entry, card, options);
+  check(entry.locator === card.locator, "LOCATOR");
+  assert.equal(entry.worldId, card.world, card.id);
+  assert.equal(entry.chart, card.chart, card.id);
+  assert.equal(entry.targetLabel, card.label, card.id);
+  assert.equal(entry.work, card.work, card.id);
+  assert.equal(entry.facet, card.facet, card.id);
+}
+
+function reviewedCard(card) {
+  const patch = byId(witnesses, card.id).replaceFields ?? {};
+  return {
+    ...card, ...destinations[card.id],
+    route: patch.deepLinkHash ?? card.route,
+    label: patch.targetLabel ?? card.label,
+    scope: patch.localCalendarOrScope ?? card.scope,
+    badge: patch.evidence ?? card.badge,
+    locator: patch.locator ?? card.locator,
+    claimWindow: patch.quoteOrFact ?? card.claimWindow,
+  };
+}
+
+test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () => {
+  assert.equal(books.size, 73);
+  assert.equal(verses.size, 35811);
+  const originals = atlases.slice(0, 15);
+  assert.deepEqual(ids(originals), comparisons.targets);
+  const entries = originals.flatMap(a => a.entries);
+  assert.equal(entries.length, 144);
+  // Flight cards 3 and 4 now share the DX3906 event.
+  assert.equal(new Set(entries.map(e => e.deepLinkHash)).size, 133);
+  const rejected = new Map(comparisons.mutations.map(({ id }) => [id, 0]));
+  function reject(id, reason, run) {
+    assert.throws(run, { name: "AssertionError", message: `${id} ${reason}` });
+    rejected.set(reason, rejected.get(reason) + 1);
+  }
+
+  for (const [j, fixture] of comparisons.fixtures.entries()) {
+    const atlas = originals[j];
+    assert.equal(atlas.domain, fixture.domain, fixture.id);
+    assert.equal(atlas.entries.length, fixture.cards.length, fixture.id);
+    // The Aren refugee count now carries a secondary badge.
+    const primary = fixture.id === "siege" ? fixture.primaryIndices.filter(i => i !== 7) : fixture.primaryIndices;
+    const visible = atlas.entries.flatMap((e, i) => e.evidence === "primary" ? [i] : []);
+    const checkIndices = indices => assert.ok(isDeepStrictEqual(indices, primary), `${fixture.id} PRIMARY_LIST`);
+    checkIndices(visible);
+    const compressed = visible.map((_, i) => i);
+    const damaged = isDeepStrictEqual(compressed, visible) ? visible.slice(0, -1) : compressed;
+    reject(fixture.id, "PRIMARY_LIST", () => checkIndices(damaged));
+
+    for (const [i, original] of fixture.cards.entries()) {
+      const card = reviewedCard(original);
+      const entry = atlas.entries[i];
+      assert.equal(card.id, `${atlas.id}/${i}`);
+      checkCard(card, entry, i);
+      const mutate = (reason, fields, options) =>
+        reject(card.id, reason, () => checkCard(card, { ...entry, ...fields }, i, options));
+      const same = atlas.entries.findIndex((other, k) => k !== i && other.deepLinkHash === card.route);
+      const sibling = same < 0 ? (i + 1) % atlas.entries.length : same;
+      reject(card.id, "RETURN", () => checkCard(card, entry, sibling));
+      for (const [reason, key] of [["SCOPE", "localCalendarOrScope"], ["BADGE", "evidence"], ["CLAIM", "quoteOrFact"]]) {
+        const other = [atlas.entries[sibling], ...entries].find(e =>
+          key === "quoteOrFact" ? !e[key].includes(card.claimWindow) : e[key] !== entry[key]);
+        mutate(reason, { [key]: other[key] });
+      }
+      const locator = entries.find(e => e.locator !== entry.locator).locator;
+      if (card.button) {
+        const { code, cv } = card.button;
+        const [chapter, verse] = cv.split(":").map(Number);
+        let last = verse;
+        while (verses.has(`${code} ${chapter}:${last + 1}`)) last++;
+        const next = verse === last ? 1 : verse + 1;
+        const ref = v => ({ code, cv: `${chapter}:${v}` });
+        const move = (reason, v) => mutate(reason, {
+          bibleRef: ref(v), deepLinkHash: `#bible/${code}/${chapter}:${v}`, locator: `${books.get(code)} ${chapter}:${v}`,
+        }, { page: `bible.html#${code}/${chapter}:${v}` });
+        move("DESTINATION", next);
+        move("VERSE_BOUND", last + 1);
+        mutate("BUTTON", { bibleRef: ref(next) });
+        mutate("STANDALONE", {}, { page: "bible.html" + card.route });
+        mutate("SHAPE", { deepLinkHash: card.route + "/Map" });
+        const otherVerse = verses.get(`${code} ${chapter}:${next}`);
+        const text = otherVerse.text.includes(card.contains) ? verses.get("GEN 1:1").text : otherVerse.text;
+        mutate("TARGET", {}, { target: { line: card.line, text } });
+      } else if (card.places) {
+        const other = entries.find(e => e.chart === card.chart && e.worldId !== card.world);
+        mutate("DESTINATION", { worldId: other.worldId, deepLinkHash: other.deepLinkHash });
+        mutate("SHAPE", { deepLinkHash: card.route + "?point=0" });
+        const [group, site] = card.places[0].split("/");
+        const places = require(`../data/${card.world}/places.json`);
+        const target = { ...places, [group]: { ...places[group] } };
+        delete target[group][site];
+        mutate("TARGET", {}, { target });
+      } else {
+        const g = geography(card.world);
+        const [head, value] = card.route.split("=");
+        const group = card.step ? g.dynamic.scrubber.stops : card.event ? g.events : g.dynamic.presets;
+        const alternate = group.find(e => String(card.step ? e.value : e.id) !== value);
+        mutate("DESTINATION", { deepLinkHash: head + "=" + (card.step ? alternate.value : alternate.id) });
+        mutate("SHAPE", { deepLinkHash: card.route + "&" + card.route.split("?")[1] });
+        if (card.step) {
+          mutate("TARGET", {}, { target: group.filter(e => e.value !== card.step) });
+        } else {
+          const target = { ...byId(group, value) };
+          if (card.event) target.date = group.find(e => e.date && e.date !== target.date).date;
+          else delete target[Object.keys(card.state)[0]];
+          mutate("TARGET", {}, { target });
+        }
+      }
+      mutate("LOCATOR", { locator });
+    }
+  }
+  const bibleOnly = ["BUTTON", "STANDALONE", "VERSE_BOUND"];
+  for (const [reason, count] of rejected) {
+    const expected = reason === "PRIMARY_LIST" ? 15 : bibleOnly.includes(reason) ? 29 : 144;
+    assert.equal(count, expected, reason);
+  }
+  assert.equal([...rejected.values()].reduce((a, b) => a + b), comparisons.expected.negative);
+});
+
+test("all ten additional atlases include exactly the 82 live witnesses", () => {
+  const added = ["shipwrecks", "underworlds", "late-letters", "homecomings", "trials",
+    "objects", "feasts", "chroniclers", "law", "omens"];
+  assert.deepEqual(ids(atlases.slice(15)), added);
+  for (const id of added) {
+    const source = require(`../research/unification-v2/${id}.json`);
+    const { entries, ...metadata } = byId(atlases, id);
+    assert.ok(domains.includes(metadata.domain));
+    const { domain, title, question, methodNote } = source;
+    assert.deepEqual(metadata, { id, domain, title, question, methodNote }, id);
+    const live = source.entries.filter(c => c.chart !== "starter");
+    assert.equal(entries.length, live.length, id);
+    for (const [i, card] of live.entries()) {
+      const { work, worldId, chart, locator, quoteOrFact, deepLinkHash, evidence, facet } = card;
+      const expected = { work, worldId, chart, locator, quoteOrFact, deepLinkHash, evidence, facet };
+      if (chart === "bible") Object.assign(expected, { bibleRef: card.bibleRef, targetLabel: card.targetLabel });
+      assert.partialDeepStrictEqual(entries[i], expected, `${id}/${card.id}`);
+      checkTarget(entries[i], {
+        id: `${id}/${card.id}`, line: card.destination.line,
+        standalone: card.destination.url.split("/mythograph/")[1],
+        dated: !["objects", "homecomings", "feasts"].includes(id),
+      });
+    }
+  }
+  const entries = atlases.slice(15).flatMap(a => a.entries);
+  assert.equal(entries.filter(c => c.chart === "bible").length, 30);
+  assert.equal(entries.filter(c => c.chart === "timeline").length, 52);
+});
+
+// Wave 14 includes starter records and editorial questions alongside executable
+// observations. Only use ranks, links and names represented in the published data.
+const cohorts = ["journeys", "kingdoms", "futures", "thresholds"].map(
+  name => require(`../research/verification/${name}-oracles.json`),
+);
+const rules = cohorts.flatMap(c => c.oracles);
+
+test("Wave 14 · timeline precedence, simultaneous bands and separate realm clocks", () => {
+  for (const r of rules.filter(r => r.sheet.endsWith("-timeline"))) {
+    const g = geography(r.sheet);
+    const event = id => byId(g.events, id);
+    if (r.kind === "must_precede") {
+      // A composite scene has one passage locator and no independent ranks.
+      if (r.operands[0] === r.operands[1]) {
+        assert.equal(event(r.operands[0]).locator, r.locator, r.id);
+        continue;
+      }
+      const ranks = r.operands.map(id => event(id).t);
+      assert.ok(ranks.every((t, i) => Number.isFinite(t) && (!i || t > ranks[i - 1])), r.id);
+    } else if (r.kind === "disputed_pair") {
+      const [a, b] = r.operands.map(event);
+      assert.notEqual(a.id, b.id, r.id);
+      if (r.collection === "broken-earth") {
+        assert.equal(a.date, b.date);
+        assert.notEqual(a.track, b.track);
+      } else if (r.collection === "dark") {
+        assert.match(a.date, /Original outcome/);
+        assert.match(b.date, /Revised outcome/);
+      } else if (r.collection === "empire-of-salt") {
+        assert.equal(b.certainty, "inferred");
+      }
+    } else if (r.kind === "must_be_co_located") {
+      // The siege plate explicitly groups the city's alternate names.
+      assert.ok(geography("black-company-flow").stops.some(stop => stop.name === r.operands.join(" / ")), r.id);
+      assert.ok(event(r.event).note.includes(r.control[0]), r.id);
+    } else if (r.kind === "must_overlap") {
+      const [a, b] = r.operands.map(event);
+      assert.equal(a.t, b.t, r.id);
+      assert.notEqual(a.track, b.track, r.id);
+    } else if (r.kind === "must_be_distinct_realms") {
+      const e = event(r.event);
+      assert.match(e.axisLabel + " " + e.properLabel, new RegExp(r.operands[0], "i"), r.id);
+      assert.match(e.worldLabel, new RegExp(r.operands[1], "i"), r.id);
+    }
+  }
+  // Read elapsed years from labels. Drawing coordinates also encode breaks.
+  const hadrian = geography("sun-eater-timeline").events;
+  const year = id => Number(byId(hadrian, id).date.match(/ISD (\d+)/)[1]);
+  assert.ok(year("pharaoh") - year("hadrian-born-delos") >= 102);
+  const expanse = byId(geography("expanse-timeline").events, "julie-scorpuli");
+  const titus = byId(geography("gormenghast-timeline").events, "gh-seven");
+  assert.match(expanse.axisLabel, /Day 8\b/);
+  assert.match(titus.axisLabel, /Age 7\b/);
+});
+
+test("Wave 14 · distinguish alternate forms, disputed kin, separate people and directed cycles", () => {
+  for (const r of rules.filter(r => r.sheet.endsWith("-genealogy"))) {
+    const { nodes, edges } = geography(r.sheet);
+    const [a, b] = r.operands;
+    const first = byId(nodes, a);
+    if (r.form) {
+      const [owner, ref] = b.split("#");
+      assert.equal(owner, first.id, r.id);
+      assert.equal(pointer(first, ref).name, r.form, r.id);
+      continue;
+    }
+    byId(nodes, b);
+    const pair = edges.filter(e => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+    const identity = pair.some(e => e.kind === "identity" && e.certainty === "canonical");
+    switch (r.kind) {
+      case "known_cycles":
+        for (const [from, to, kind] of r.required) {
+          assert.ok(edges.some(e => e.from === from && e.to === to && e.kind === kind), r.id);
+        }
+        break;
+      case "same_entity_forms": assert.ok(identity, r.id); break;
+      case "distinct_entities":
+      case "forbidden_merges":
+        assert.notEqual(a, b, r.id);
+        assert.ok(!identity, r.id);
+        break;
+      case "disputed_pair":
+      case "disputed_parentage":
+        assert.ok(pair.some(e => e.certainty === "disputed"), r.id);
+        assert.ok(!identity, r.id);
+        break;
+      default: assert.fail(r.id);
+    }
+  }
+});
+
+test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
+  // Two stop pointers shifted. Titus’s Earling is now outdoors on the lake,
+  // so his old indoor route must no longer share Fuchsia’s Great Hall stop.
+  const corrected = {
+    "exp-02.json#/routes/19/stops/2": "exp-02.json#/routes/18/stops/2",
+    "md-01.json#/routes/1/stops/10": "md-01.json#/routes/1/stops/7",
+  };
+  const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");
+  assert.equal(places.length, 74);
+  for (const r of places) {
+    const gazetteer = require(`../data/${r.sheet}/places.json`);
+    const stops = r.operands.map(operand => {
+      const [file, ref] = (corrected[operand] ?? operand).split("#");
+      return pointer(require(`../data/${r.sheet}/${file}`), ref);
+    });
+    assert.ok(gazetteer[r.index][r.place], r.id);
+    if (r.id === "gormenghast.must_be_co_located.1") {
+      assert.deepEqual(stops, ["Nursery & Nannie Slagg's Rooms", "Great Hall of Groan"]);
+      assert.match(byId(geography("gormenghast-timeline").events, "gh-earling").locator, /lake ceremony/);
+    } else {
+      assert.deepEqual(stops, r.control, r.id);
+    }
+  }
+});
+
+test("Wave 14 · supporting sources and shared citations retain their roles", () => {
+  const citations = require("../data/citations.json");
+  const { inventory } = require("../research/verification/citation-oracles.json");
+  const roles = new Map(citations.map(c => [c.url, c.type]));
+  for (const { url, declared } of inventory.shared) assert.equal(roles.get(url), declared, url);
+  for (const { oracles, supportingHosts } of cohorts) {
+    for (const r of oracles.filter(r => r.kind === "citation_role" && r.sheet !== "bible")) {
+      const url = pointer(geography(r.sheet), r.operands[0]);
+      assert.equal(url, r.control[0], r.id);
+      const host = new URL(url).hostname;
+      assert.ok(supportingHosts.some(h => h === host || host.endsWith("." + h)), r.id);
+      assert.notEqual(roles.get(url), "primary", r.id);
+    }
+  }
+});
+
+test("Wave 14 · Douay-Rheims narrative order, aliases and the tent between Bethel and Hai", () => {
+  const { entities } = require("../data/bible/index.json");
+  const index = new Map(entities.map(e => [e.key, e]));
+  for (const r of rules.filter(r => r.sheet === "bible")) {
+    const [a, b] = r.operands;
+    if (r.kind === "must_precede") {
+      assert.deepEqual(r.operands.map(ref => verses.get(ref).line), r.control, r.id);
+    } else if (r.kind === "same_entity_forms") {
+      const [owner, ref] = b.split("#");
+      assert.equal(owner, a, r.id);
+      assert.equal(pointer(index.get(a), ref), a.startsWith("Paul@") ? "Saul" : "Abram", r.id);
+    } else if (r.kind === "distinct_entities" || r.kind === "forbidden_merges") {
+      assert.deepEqual(r.operands.map(key => index.get(key).key), r.control, r.id);
+    } else if (r.kind === "compass_constraints") {
+      assert.ok(index.get(a).at[0] < index.get(b).at[0], r.id);
+      assert.match(verses.get("GEN 12:8").text, /Bethel on the west, and Hai on the east/);
+      assert.match(verses.get("GEN 13:3").text, /tent between Bethel and Hai/);
+    }
+  }
+});
+
+test("Wave 14 · separate reports keep their distinctive Douay-Rheims readings", () => {
+  for (const [address, phrase] of [
+    ["JOH 2:15", "scourge of little cords"], ["MAR 11:15", "chairs of them that sold doves"],
+    ["ACT 9:7", "hearing indeed a voice"], ["ACT 22:9", "heard not the voice"],
+    ["ACT 15:2", "apostles and priests"], ["GAL 2:1", "taking Titus also"],
+    ["MAT 1:16", "Jacob begot Joseph"], ["LUK 3:23", "Joseph, who was of Heli"],
+    ["ACT 13:9", "Saul, otherwise Paul"],
+  ]) assert.ok(verses.get(address).text.includes(phrase), address);
+});
+
+test("Wave 14 · expansion scenes with independent live timeline events preserve story order", () => {
+  const legacy = require("../research/verification/legacy-expansion-oracles.json");
+  const broad = require("../research/verification/broad-expansion-oracles.json");
+  // Some starter scenes share one live event, e.g. Dantès’s arrest and the
+  // burning of the letter. A single rank cannot measure their internal order.
+  const scenes = {
+    iliad: {
+      refuse: "il-chryses-refused", quarrel: "il-quarrel-briseis", build: "il-wall-built",
+      breach: "il-wall-breached", erase: "il-wall-erasure", terms: "il-priam-ransom", bury: "il-hector-mound",
+    },
+    aeneid: {
+      depart: "aen-flight-creusa", father: "aen-anchises-dies", arrival: "aen-libyan-landing",
+      belt: "aen-pallas-belt", end: "aen-turnus-belt",
+    },
+    dracula: {
+      load: "dr-demeter-load", shipwreck: "dr-demeter-wreck", proposals: "dr-proposals",
+      death: "dr-lucy-death", final: "dr-borgo-climax", note: "dr-final-note",
+    },
+    "monte-cristo": { letter: "mc-denunciation", arrest: "mc-betrothal-arrest", fire: "mc-betrothal-arrest", prison: "mc-detention" },
+    "name-of-the-rose": { horse: "nr-d1-prime", request: "nr-d1-terce", vat: "nr-d2-matins", fire: "nr-d7-night2", ruin: "nr-last-page" },
+  };
+  let checked = 0;
+  for (const r of [...legacy.oracles, ...broad.oracles]) {
+    if (r.kind !== "must_precede" || !scenes[r.collection]) continue;
+    const [before, after] = r.operands.map(key => scenes[r.collection][key]);
+    // Chapter 14's tally is absent from the live Monte Cristo timeline.
+    if (r.id === "monte-cristo.must_precede.4" || before === after) continue;
+    const { events } = geography(r.collection + "-timeline");
+    assert.ok(byId(events, before).t < byId(events, after).t, r.id);
+    checked++;
+  }
+  assert.equal(checked, 15);
+});
+
+test("Wave 14 · aliases stay on one record and relatives retain their own identities", () => {
+  const forms = (work, id) => byId(geography(work + "-genealogy").nodes, id).forms.map(f => f.name);
+  const parent = (work, from, to) => geography(work + "-genealogy").edges.some(
+    edge => edge.from === from && edge.to === to && edge.kind === "parent",
+  );
+  assert.ok(parent("iliad", "telamon", "ajax-telamon"));
+  assert.ok(parent("iliad", "oileus", "ajax-oileus"));
+  assert.ok(parent("monte-cristo", "old-dantes", "edmond-dantes"));
+  assert.ok(forms("aeneid", "ascanius").includes("Iulus"));
+  assert.ok(forms("monte-cristo", "edmond-dantes").includes("Prisoner No. 34"));
+  assert.ok(forms("monte-cristo", "benedetto").includes("Andrea Cavalcanti"));
+  assert.ok(forms("monte-cristo", "fernand-mondego").includes("Count of Morcerf"));
+
+  const { routes } = require("../data/dracula/dracula-02.json");
+  const mina = routes.find(r => r.name === "Mina Murray / Harker");
+  assert.deepEqual(mina.aliases, ["Mina Murray", "Mina Harker"]);
+  assert.match(routes.find(r => r.name.includes("Arthur Holmwood")).note, /Lord Godalming/);
+  const dracula = geography("dracula-timeline").events;
+  assert.match(byId(dracula, "dr-borgo-climax").note, /Morris falls mortally wounded/);
+  assert.match(byId(dracula, "dr-final-note").note, /their son Quincey/);
+  const abbey = geography("name-of-the-rose-timeline").events;
+  assert.match(byId(abbey, "nr-manuscript").note, /editor.*Adso/);
+  assert.deepEqual(byId(abbey, "nr-prologue").actors, ["adso", "william"]);
+});
+
+test("Wave 14 · the projected scenes retain their places and passage sources", () => {
+  for (const [work, id, place] of [
+    ["aeneid", "aen-cupid-banquet", /Dido's banquet/],
+    ["iliad", "il-wall-breached", /Wall gate/],
+    ["iliad", "il-wall-erasure", /Achaean Wall/],
+    ["dracula", "dr-buda-wedding", /Buda-Pesth/],
+    ["dracula", "dr-demeter-load", /from Varna/],
+    ["dracula", "dr-galatz-redirect", /entered Galatz/],
+    ["monte-cristo", "mc-detention", /Château d’If/],
+    ["monte-cristo", "mc-betrothal-arrest", /La Réserve/],
+    ["name-of-the-rose", "nr-d7-night2", /Y of YSPANIA/],
+  ]) {
+    const e = byId(geography(work + "-timeline").events, id);
+    assert.match(e.name + " " + e.note, place, id);
+  }
+  const { routes } = require("../data/name-of-the-rose/rose-01.json");
+  assert.ok(routes.find(r => r.name === "William of Baskerville").stops.includes("Pigsty & Slaughterhouse"));
+
+  for (const [work, id, source] of [
+    ["aeneid", "aen-flight-creusa", "pg228.txt"],
+    ["iliad", "il-chryses-refused", "pg2199.txt"],
+    ["dracula", "dr-demeter-load", "345-h.htm#chap07"],
+    ["monte-cristo", "mc-denunciation", "1184-h.htm#linkC2HCH0004"],
+    ["name-of-the-rose", "nr-d1-prime", "Name-Of-The-Rose-Umberto-Eco.pdf"],
+  ]) {
+    const g = geography(work + "-timeline");
+    assert.ok(byId(g.events, id).refs.some(ref => g.sources[ref].endsWith(source)), id);
+  }
+});
