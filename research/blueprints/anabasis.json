@@ -1,0 +1,3306 @@
+{
+  "id": "blueprint-anabasis",
+  "title": "Anabasis · Two ends of a column",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "starter": "research/expansion-v4/anabasis.json",
+  "summary": "Separate a sighting from its relay, a review from the wider company and a proposed marriage from a union. Compare the outward march with the coastal return in discrete steps.",
+  "confidence": "Primary passages follow Dakyns · PG 1170. The selected story order, layout and routes are editorial. Each sheet compiles independently. Coverage is selective.",
+  "evidence": {
+    "primary": "Text, actions and reported speech in the cited edition. A report can be wrong.",
+    "secondary": "External base layers and gazetteer coordinates where present.",
+    "inferred": "All layout choices, joins, pins, paths between selected anchors and ordinal spacing.",
+    "disputed": "Alternative readings retained within the stated witness scope."
+  },
+  "edition": "Dakyns · PG 1170",
+  "citations": [
+    {
+      "id": "pg1170",
+      "type": "primary",
+      "url": "https://www.gutenberg.org/cache/epub/1170/pg1170.txt",
+      "label": "Xenophon, Anabasis, H. G. Dakyns, Gutenberg updated 29 October 2024, lines 11–20",
+      "sha256": "48785a24a81d7aacd7a59593d2846ed2208e30242f5fe2e7f0a596282d710b87",
+      "lineCount": 9300,
+      "digest": "One-based inclusive raw lines, joined with LF without a terminal newline for passage SHA-256. Source hash on original bytes."
+    }
+  ],
+  "cartography": {
+    "frame": "anabasis",
+    "pack": "research/cartography-v2/proj-classical-aegean-near-east.json",
+    "positionEvidence": "inferred",
+    "referenceEvidence": "secondary",
+    "pins": [
+      {
+        "id": "p550867",
+        "name": "Sardis",
+        "locator": "I.II · L238–245",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          358.97,
+          387.77
+        ],
+        "url": "https://pleiades.stoa.org/places/550867",
+        "lonLat": [
+          28.040286,
+          38.488314
+        ],
+        "credit": "C. Foss, G. Reger, S. Mitchell",
+        "identification": "inferred"
+      },
+      {
+        "id": "p638811",
+        "name": "Colossae",
+        "locator": "I.II · L258–268",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          418.74,
+          431.47
+        ],
+        "url": "https://pleiades.stoa.org/places/638811",
+        "lonLat": [
+          29.2599208967,
+          37.7867946862
+        ],
+        "credit": "C. Foss, S. Mitchell",
+        "identification": "inferred"
+      },
+      {
+        "id": "p638751",
+        "name": "Celaenae",
+        "locator": "I.II · L283–290",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          463.41,
+          413.88
+        ],
+        "url": "https://pleiades.stoa.org/places/638751",
+        "lonLat": [
+          30.1716213761,
+          38.07007556
+        ],
+        "credit": "C. Foss, S. Mitchell",
+        "identification": "inferred"
+      },
+      {
+        "id": "p648789",
+        "name": "Tarsus",
+        "locator": "I.II · L401–409",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          694.93,
+          485.27
+        ],
+        "url": "https://pleiades.stoa.org/places/648789",
+        "lonLat": [
+          34.8964666591,
+          36.9140431335
+        ],
+        "credit": "S. Mitchell",
+        "identification": "inferred"
+      },
+      {
+        "id": "p658490",
+        "name": "Issi",
+        "locator": "I.IV · L584–600",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          756.69,
+          488.97
+        ],
+        "url": "https://pleiades.stoa.org/places/658490",
+        "lonLat": [
+          36.1570387516,
+          36.8536681114
+        ],
+        "credit": "T. Sinclair, P.-L. Gatier",
+        "identification": "inferred"
+      },
+      {
+        "id": "p857359",
+        "name": "Trapezus",
+        "locator": "IV.VIII · L4843–4851",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          931.44,
+          227.4
+        ],
+        "url": "https://pleiades.stoa.org/places/857359",
+        "lonLat": [
+          39.7233115,
+          41.0042695
+        ],
+        "credit": "T. Sinclair, David Braund",
+        "identification": "inferred"
+      },
+      {
+        "id": "p857183",
+        "name": "Cerasus E?",
+        "locator": "V.III · L5180–5185",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          911.63,
+          223.9
+        ],
+        "url": "https://pleiades.stoa.org/places/857183",
+        "lonLat": [
+          39.319029,
+          41.05814
+        ],
+        "credit": "T. Sinclair, David Braund",
+        "identification": "disputed"
+      },
+      {
+        "id": "p857185",
+        "name": "Cerasus W?",
+        "locator": "V.III · L5180–5185",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          866.5,
+          232.92
+        ],
+        "url": "https://pleiades.stoa.org/places/857185",
+        "lonLat": [
+          38.397931,
+          40.919134
+        ],
+        "credit": "T. Sinclair, David Braund",
+        "identification": "disputed"
+      },
+      {
+        "id": "p857200",
+        "name": "Cotyora",
+        "locator": "V.V · L5465–5469",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          840.65,
+          227.78
+        ],
+        "url": "https://pleiades.stoa.org/places/857200",
+        "lonLat": [
+          37.870358,
+          40.998428
+        ],
+        "credit": "T. Sinclair, David Braund",
+        "identification": "inferred"
+      },
+      {
+        "id": "p844865",
+        "name": "Harmene",
+        "locator": "VI.I · L6274–6283",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          702.05,
+          159.0
+        ],
+        "url": "https://pleiades.stoa.org/places/844865",
+        "lonLat": [
+          35.041878,
+          42.049231
+        ],
+        "credit": "C. Foss",
+        "identification": "inferred"
+      },
+      {
+        "id": "p844944",
+        "name": "Heraclea",
+        "locator": "VI.II · L6415–6424",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          524.45,
+          209.25
+        ],
+        "url": "https://pleiades.stoa.org/places/844944",
+        "lonLat": [
+          31.4174136667,
+          41.2832553333
+        ],
+        "credit": "C. Foss",
+        "identification": "inferred"
+      },
+      {
+        "id": "p511285",
+        "name": "Calpe",
+        "locator": "VI.IV · L6694–6707",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          464.63,
+          218.35
+        ],
+        "url": "https://pleiades.stoa.org/places/511285",
+        "lonLat": [
+          30.1965195,
+          41.1435155
+        ],
+        "credit": "C. Foss",
+        "identification": "inferred"
+      },
+      {
+        "id": "p520985",
+        "name": "Byzantium",
+        "locator": "VII.I · L7294–7301",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          404.72,
+          227.29
+        ],
+        "url": "https://pleiades.stoa.org/places/520985",
+        "lonLat": [
+          28.9738815,
+          41.005902
+        ],
+        "credit": "C. Foss",
+        "identification": "inferred"
+      },
+      {
+        "id": "p501570",
+        "name": "Lampsacus",
+        "locator": "VII.VIII · L8789–8795",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          293.26,
+          269.89
+        ],
+        "url": "https://pleiades.stoa.org/places/501570",
+        "lonLat": [
+          26.699162,
+          40.346685
+        ],
+        "credit": "E.N. Borza",
+        "identification": "inferred"
+      },
+      {
+        "id": "p550812",
+        "name": "Pergamus",
+        "locator": "VII.VIII · L8825–8829",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          317.02,
+          347.26
+        ],
+        "url": "https://pleiades.stoa.org/places/550812",
+        "lonLat": [
+          27.184167,
+          39.1325
+        ],
+        "credit": "C. Foss, G. Reger, S. Mitchell",
+        "identification": "inferred"
+      }
+    ],
+    "terrain": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "credit": "Natural Earth · 1:110m land",
+      "evidence": "secondary",
+      "processing": "Exterior rings clipped to the plate. Omit small islands below 32 square units. Douglas–Peucker tolerance 3.2 units globally and 2 regionally. Exclude Antarctica. Coast is orientation only."
+    },
+    "credit": "Pleiades · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "kinshipEvidence": [
+    {
+      "id": "darius-parent-artaxerxes",
+      "nodes": [
+        "darius",
+        "artaxerxes"
+      ],
+      "locator": "I.I · L120–128",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "darius-parent-artaxerxes"
+      ]
+    },
+    {
+      "id": "darius-parent-cyrus",
+      "nodes": [
+        "darius",
+        "cyrus"
+      ],
+      "locator": "I.I · L120–128",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "darius-parent-cyrus"
+      ]
+    },
+    {
+      "id": "parysatis-parent-artaxerxes",
+      "nodes": [
+        "parysatis",
+        "artaxerxes"
+      ],
+      "locator": "I.I · L120–128",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "parysatis-parent-artaxerxes"
+      ]
+    },
+    {
+      "id": "parysatis-parent-cyrus",
+      "nodes": [
+        "parysatis",
+        "cyrus"
+      ],
+      "locator": "I.I · L120–128",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "parysatis-parent-cyrus"
+      ]
+    },
+    {
+      "id": "artaxerxes-parent-princess",
+      "nodes": [
+        "artaxerxes",
+        "princess"
+      ],
+      "locator": "II.IV · L1989–1995",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "artaxerxes-parent-princess"
+      ]
+    },
+    {
+      "id": "cilicia",
+      "nodes": [
+        "epyaxa",
+        "syennesis"
+      ],
+      "locator": "I.II · L401–409",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "epyaxa-spouse-syennesis"
+      ]
+    },
+    {
+      "id": "royal",
+      "nodes": [
+        "princess",
+        "orontas-bridegroom"
+      ],
+      "locator": "II.IV · L1989–1995",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "orontas-bridegroom-spouse-princess"
+      ]
+    }
+  ],
+  "reversal": {
+    "earlier": "guest",
+    "later": "sardis",
+    "evidence": "inferred",
+    "scope": "Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning."
+  },
+  "targets": [
+    "anabasis",
+    "anabasis-genealogy",
+    "anabasis-timeline",
+    "anabasis-itinerary"
+  ],
+  "sheets": [
+    {
+      "version": 1,
+      "id": "anabasis",
+      "title": "Anabasis",
+      "name": "Ascent and return",
+      "author": "Xenophon",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "land",
+        "survey": true,
+        "climate": "none",
+        "cartouche": [
+          981,
+          690
+        ],
+        "compass": [
+          1260,
+          310
+        ],
+        "allEstimated": false,
+        "symbolScale": 0.78,
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/1170/pg1170.txt",
+          "https://pleiades.stoa.org/places/550867",
+          "https://pleiades.stoa.org/places/638811",
+          "https://pleiades.stoa.org/places/638751",
+          "https://pleiades.stoa.org/places/648789",
+          "https://pleiades.stoa.org/places/658490",
+          "https://pleiades.stoa.org/places/857359",
+          "https://pleiades.stoa.org/places/857183",
+          "https://pleiades.stoa.org/places/857185",
+          "https://pleiades.stoa.org/places/857200",
+          "https://pleiades.stoa.org/places/844865",
+          "https://pleiades.stoa.org/places/844944",
+          "https://pleiades.stoa.org/places/511285",
+          "https://pleiades.stoa.org/places/520985",
+          "https://pleiades.stoa.org/places/501570",
+          "https://pleiades.stoa.org/places/550812",
+          "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
+        ],
+        "scale": {
+          "label": "200 KM",
+          "units": "km",
+          "width": 110.097920978
+        },
+        "note": "Ancient Pleiades proxies support selected segments only. The interior retreat is a gap. Both Cerasus candidates remain visible. Neither enters the coastal route. The ancient review count covers troops under arms. Scale bar valid along 37° N. Pleiades contributors, CC BY 4.0. See credits at the linked place records."
+      },
+      "land": {
+        "coast": [
+          [
+            [
+              679.25,
+              560.81
+            ],
+            [
+              646.14,
+              586.42
+            ],
+            [
+              651.24,
+              602.46
+            ],
+            [
+              601.01,
+              626.69
+            ],
+            [
+              577.02,
+              618.96
+            ],
+            [
+              565.58,
+              594.97
+            ],
+            [
+              592.32,
+              592.44
+            ],
+            [
+              599.4,
+              577.96
+            ],
+            [
+              634.69,
+              578.77
+            ]
+          ],
+          [
+            [
+              146.3,
+              558.79
+            ],
+            [
+              173.09,
+              579.08
+            ],
+            [
+              211.23,
+              575.66
+            ],
+            [
+              247.69,
+              579.92
+            ],
+            [
+              246.51,
+              590.37
+            ],
+            [
+              273.21,
+              583.17
+            ],
+            [
+              267.08,
+              600.85
+            ],
+            [
+              196.52,
+              605.93
+            ],
+            [
+              197.02,
+              596.06
+            ],
+            [
+              137.23,
+              584.37
+            ]
+          ],
+          [
+            [
+              1400.0,
+              884.02
+            ],
+            [
+              1383.12,
+              873.84
+            ],
+            [
+              1364.84,
+              895.94
+            ],
+            [
+              1335.75,
+              893.17
+            ],
+            [
+              1345.98,
+              918.09
+            ],
+            [
+              1341.6,
+              930.92
+            ],
+            [
+              1352.47,
+              960.0
+            ],
+            [
+              690.73,
+              960.0
+            ],
+            [
+              697.85,
+              928.09
+            ],
+            [
+              696.21,
+              919.96
+            ],
+            [
+              682.44,
+              942.53
+            ],
+            [
+              678.08,
+              960.0
+            ],
+            [
+              599.73,
+              960.0
+            ],
+            [
+              573.74,
+              900.23
+            ],
+            [
+              568.7,
+              905.34
+            ],
+            [
+              587.44,
+              960.0
+            ],
+            [
+              0.0,
+              960.0
+            ],
+            [
+              0.0,
+              741.76
+            ],
+            [
+              6.87,
+              736.46
+            ],
+            [
+              40.61,
+              728.51
+            ],
+            [
+              106.9,
+              740.45
+            ],
+            [
+              123.61,
+              766.39
+            ],
+            [
+              141.85,
+              766.63
+            ],
+            [
+              157.45,
+              776.5
+            ],
+            [
+              206.13,
+              783.27
+            ],
+            [
+              218.08,
+              802.3
+            ],
+            [
+              283.27,
+              801.35
+            ],
+            [
+              401.76,
+              842.36
+            ],
+            [
+              439.49,
+              824.24
+            ],
+            [
+              459.66,
+              807.8
+            ],
+            [
+              502.87,
+              803.07
+            ],
+            [
+              537.72,
+              810.32
+            ],
+            [
+              551.06,
+              838.73
+            ],
+            [
+              562.43,
+              820.04
+            ],
+            [
+              601.7,
+              833.56
+            ],
+            [
+              639.9,
+              836.79
+            ],
+            [
+              664.01,
+              822.38
+            ],
+            [
+              678.27,
+              803.47
+            ],
+            [
+              674.92,
+              800.21
+            ],
+            [
+              687.88,
+              773.26
+            ],
+            [
+              697.82,
+              729.44
+            ],
+            [
+              723.63,
+              666.19
+            ],
+            [
+              748.93,
+              622.34
+            ],
+            [
+              744.35,
+              576.55
+            ],
+            [
+              756.35,
+              551.76
+            ],
+            [
+              738.32,
+              524.27
+            ],
+            [
+              756.88,
+              501.38
+            ],
+            [
+              727.0,
+              506.58
+            ],
+            [
+              686.01,
+              492.53
+            ],
+            [
+              652.32,
+              527.61
+            ],
+            [
+              577.95,
+              534.44
+            ],
+            [
+              538.29,
+              501.77
+            ],
+            [
+              485.46,
+              499.72
+            ],
+            [
+              474.16,
+              524.99
+            ],
+            [
+              440.3,
+              532.21
+            ],
+            [
+              392.91,
+              499.78
+            ],
+            [
+              339.42,
+              500.88
+            ],
+            [
+              310.4,
+              439.73
+            ],
+            [
+              274.6,
+              405.27
+            ],
+            [
+              298.43,
+              356.51
+            ],
+            [
+              267.37,
+              326.29
+            ],
+            [
+              321.72,
+              265.16
+            ],
+            [
+              397.19,
+              262.59
+            ],
+            [
+              417.77,
+              213.36
+            ],
+            [
+              511.15,
+              221.98
+            ],
+            [
+              570.06,
+              179.6
+            ],
+            [
+              627.15,
+              160.99
+            ],
+            [
+              708.22,
+              159.59
+            ],
+            [
+              793.74,
+              205.84
+            ],
+            [
+              864.04,
+              231.0
+            ],
+            [
+              921.12,
+              220.99
+            ],
+            [
+              963.3,
+              226.79
+            ],
+            [
+              1021.15,
+              192.75
+            ],
+            [
+              1028.46,
+              164.68
+            ],
+            [
+              1016.22,
+              119.5
+            ],
+            [
+              987.9,
+              94.87
+            ],
+            [
+              960.75,
+              87.15
+            ],
+            [
+              942.8,
+              66.53
+            ],
+            [
+              880.33,
+              9.11
+            ],
+            [
+              860.66,
+              0.0
+            ],
+            [
+              651.13,
+              0.0
+            ],
+            [
+              645.24,
+              3.53
+            ],
+            [
+              638.35,
+              0.0
+            ],
+            [
+              392.33,
+              0.0
+            ],
+            [
+              384.35,
+              48.11
+            ],
+            [
+              358.92,
+              76.09
+            ],
+            [
+              341.02,
+              123.97
+            ],
+            [
+              356.84,
+              161.76
+            ],
+            [
+              362.66,
+              187.04
+            ],
+            [
+              405.44,
+              208.16
+            ],
+            [
+              396.52,
+              224.11
+            ],
+            [
+              338.33,
+              227.68
+            ],
+            [
+              276.55,
+              282.38
+            ],
+            [
+              261.12,
+              252.43
+            ],
+            [
+              261.79,
+              239.08
+            ],
+            [
+              231.94,
+              237.24
+            ],
+            [
+              206.37,
+              231.11
+            ],
+            [
+              147.03,
+              247.95
+            ],
+            [
+              181.0,
+              284.11
+            ],
+            [
+              156.1,
+              294.54
+            ],
+            [
+              128.81,
+              294.6
+            ],
+            [
+              102.89,
+              261.56
+            ],
+            [
+              93.69,
+              275.68
+            ],
+            [
+              104.63,
+              313.86
+            ],
+            [
+              129.15,
+              343.62
+            ],
+            [
+              110.68,
+              357.46
+            ],
+            [
+              137.97,
+              386.41
+            ],
+            [
+              162.23,
+              404.53
+            ],
+            [
+              162.96,
+              439.63
+            ],
+            [
+              117.64,
+              423.2
+            ],
+            [
+              132.09,
+              454.77
+            ],
+            [
+              100.98,
+              461.24
+            ],
+            [
+              119.56,
+              515.3
+            ],
+            [
+              87.02,
+              516.05
+            ],
+            [
+              46.84,
+              489.49
+            ],
+            [
+              28.46,
+              440.25
+            ],
+            [
+              19.89,
+              398.9
+            ],
+            [
+              0.0,
+              368.98
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1400.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "places": {
+        "settlements": {
+          "Sardis": {
+            "at": [
+              358.97,
+              387.77
+            ],
+            "offset": [
+              -11,
+              -7
+            ],
+            "major": true
+          },
+          "Colossae": {
+            "at": [
+              418.74,
+              431.47
+            ],
+            "offset": [
+              -7,
+              20
+            ],
+            "major": true
+          },
+          "Celaenae": {
+            "at": [
+              463.41,
+              413.88
+            ],
+            "offset": [
+              10,
+              -11
+            ],
+            "major": true
+          },
+          "Tarsus": {
+            "at": [
+              694.93,
+              485.27
+            ],
+            "offset": [
+              -12,
+              18
+            ],
+            "major": true
+          },
+          "Issi": {
+            "at": [
+              756.69,
+              488.97
+            ],
+            "offset": [
+              13,
+              10
+            ],
+            "major": true
+          },
+          "Trapezus": {
+            "at": [
+              931.44,
+              227.4
+            ],
+            "offset": [
+              11,
+              -5
+            ],
+            "major": true
+          },
+          "Cerasus E?": {
+            "at": [
+              911.63,
+              223.9
+            ],
+            "offset": [
+              17,
+              26
+            ],
+            "major": true
+          },
+          "Cerasus W?": {
+            "at": [
+              866.5,
+              232.92
+            ],
+            "offset": [
+              -1,
+              36
+            ],
+            "major": true
+          },
+          "Cotyora": {
+            "at": [
+              840.65,
+              227.78
+            ],
+            "offset": [
+              -8,
+              -18
+            ],
+            "major": true
+          },
+          "Harmene": {
+            "at": [
+              702.05,
+              159.0
+            ],
+            "offset": [
+              7,
+              -12
+            ],
+            "major": true
+          },
+          "Heraclea": {
+            "at": [
+              524.45,
+              209.25
+            ],
+            "offset": [
+              10,
+              -12
+            ],
+            "major": true
+          },
+          "Calpe": {
+            "at": [
+              464.63,
+              218.35
+            ],
+            "offset": [
+              -12,
+              -14
+            ],
+            "major": true
+          },
+          "Byzantium": {
+            "at": [
+              404.72,
+              227.29
+            ],
+            "offset": [
+              -10,
+              17
+            ],
+            "major": true
+          },
+          "Lampsacus": {
+            "at": [
+              293.26,
+              269.89
+            ],
+            "offset": [
+              -12,
+              -4
+            ],
+            "major": true
+          },
+          "Pergamus": {
+            "at": [
+              317.02,
+              347.26
+            ],
+            "offset": [
+              10,
+              -11
+            ],
+            "major": true
+          }
+        },
+        "regions": {
+          "Cilicia": [
+            536,
+            331,
+            377,
+            320
+          ],
+          "Euxine": [
+            236,
+            79,
+            930,
+            280
+          ]
+        },
+        "titles": {
+          "EUXINE": [
+            781,
+            101,
+            0,
+            20,
+            "sea"
+          ],
+          "CILICIA": [
+            659,
+            443,
+            0,
+            14,
+            "region"
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Routes and references",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+          ],
+          "routes": [
+            {
+              "name": "Ascent",
+              "stops": [
+                "Sardis",
+                "Colossae",
+                "Celaenae",
+                "Tarsus",
+                "Issi"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Book I. Skip intermediate halts. · I.II · L238–245, I.II · L258–268, I.II · L283–290, I.II · L401–409, I.IV · L584–600"
+            },
+            {
+              "name": "Return coast",
+              "stops": [
+                "Trapezus",
+                "Cotyora",
+                "Harmene",
+                "Heraclea",
+                "Calpe",
+                "Byzantium"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Books IV–VII. The company divides and later converges. No universal passenger list. · IV.VIII · L4843–4851, V.V · L5465–5469, VI.I · L6274–6283, VI.II · L6415–6424, VI.IV · L6694–6707, VII.I · L7294–7301"
+            },
+            {
+              "name": "Last crossing",
+              "stops": [
+                "Lampsacus",
+                "Pergamus"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Book VII. Selected final leg. · VII.VIII · L8789–8795, VII.VIII · L8825–8829"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "anabasis-genealogy",
+      "title": "Anabasis",
+      "name": "The royal succession",
+      "author": "Xenophon",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "genealogy",
+        "cartouche": [
+          285,
+          42
+        ],
+        "note": "Shared parentage is recorded by individual edges. The later Orontas travels with his bride. The prisoner of Book I is kept out of that card. The offer to Xenophon in VII.II is not a completed union.",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "The succession",
+            "left": 32,
+            "right": 1368,
+            "top": 101,
+            "bottom": 306,
+            "kind": "house",
+            "tint": "#295779"
+          },
+          {
+            "id": "row-2",
+            "label": "Two sons and the Cilician pair",
+            "left": 32,
+            "right": 1368,
+            "top": 376,
+            "bottom": 581,
+            "kind": "house",
+            "tint": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "label": "The royal bride and her husband",
+            "left": 32,
+            "right": 1368,
+            "top": 651,
+            "bottom": 856,
+            "kind": "house",
+            "tint": "#24604d"
+          }
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "The succession",
+            "color": "#295779"
+          },
+          {
+            "id": "row-2",
+            "name": "Two sons and the Cilician pair",
+            "color": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "name": "The royal bride and her husband",
+            "color": "#24604d"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "darius",
+            "name": "Darius",
+            "at": [
+              399,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "King",
+            "refs": [
+              0
+            ],
+            "locator": "I.I · L120–128",
+            "major": true
+          },
+          {
+            "id": "parysatis",
+            "name": "Parysatis",
+            "at": [
+              989,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Intercedes for Cyrus",
+            "refs": [
+              0
+            ],
+            "locator": "I.I · L120–128",
+            "major": true
+          },
+          {
+            "id": "artaxerxes",
+            "name": "Artaxerxes",
+            "at": [
+              203,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Successor",
+            "refs": [
+              0
+            ],
+            "locator": "I.I · L120–128",
+            "major": true
+          },
+          {
+            "id": "cyrus",
+            "name": "Cyrus",
+            "at": [
+              527,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Younger son",
+            "refs": [
+              0
+            ],
+            "locator": "I.I · L120–128",
+            "major": true
+          },
+          {
+            "id": "epyaxa",
+            "name": "Epyaxa",
+            "at": [
+              879,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Precedes Cyrus",
+            "refs": [
+              0
+            ],
+            "locator": "I.II · L401–409",
+            "major": true
+          },
+          {
+            "id": "syennesis",
+            "name": "Syennesis",
+            "at": [
+              1197,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Cilician king",
+            "refs": [
+              0
+            ],
+            "locator": "I.II · L401–409",
+            "major": true
+          },
+          {
+            "id": "princess",
+            "name": "Princess",
+            "at": [
+              203,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Daughter of the king",
+            "refs": [
+              0
+            ],
+            "locator": "II.IV · L1989–1995",
+            "major": true
+          },
+          {
+            "id": "orontas-bridegroom",
+            "name": "Orontas Bridegroom",
+            "at": [
+              600,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "II.IV · bridegroom",
+            "refs": [
+              0
+            ],
+            "locator": "II.IV · L1989–1995",
+            "major": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "darius",
+            "to": "artaxerxes",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "I.I · L120–128",
+            "label": "Darius Parent Artaxerxes"
+          },
+          {
+            "from": "darius",
+            "to": "cyrus",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "I.I · L120–128",
+            "label": "Darius Parent Cyrus"
+          },
+          {
+            "from": "parysatis",
+            "to": "artaxerxes",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "I.I · L120–128",
+            "label": "Parysatis Parent Artaxerxes"
+          },
+          {
+            "from": "parysatis",
+            "to": "cyrus",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "I.I · L120–128",
+            "label": "Parysatis Parent Cyrus"
+          },
+          {
+            "from": "artaxerxes",
+            "to": "princess",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "II.IV · L1989–1995",
+            "label": "Artaxerxes Parent Princess"
+          }
+        ],
+        "unions": [
+          {
+            "id": "cilicia",
+            "partners": [
+              "epyaxa",
+              "syennesis"
+            ],
+            "at": [
+              1038.0,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "I.II · L401–409"
+          },
+          {
+            "id": "royal",
+            "partners": [
+              "princess",
+              "orontas-bridegroom"
+            ],
+            "at": [
+              401.5,
+              753.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "II.IV · L1989–1995"
+          }
+        ]
+      },
+      "books": [
+        {
+          "title": "Households",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+          ],
+          "routes": [
+            {
+              "name": "Cilicia",
+              "stops": [
+                "Epyaxa",
+                "Syennesis"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "I.II · L401–409"
+            },
+            {
+              "name": "Royal",
+              "stops": [
+                "Princess",
+                "Orontas Bridegroom"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "II.IV · L1989–1995"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "anabasis-timeline",
+      "title": "Anabasis",
+      "name": "March and memory",
+      "author": "Xenophon",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          263,
+          39
+        ],
+        "calendar": "Dakyns I–VII · selected stages",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+        ],
+        "note": "Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning.",
+        "chronology": {
+          "basis": "Dakyns I–VII · selected stages",
+          "uncertainty": "Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning.",
+          "travel": "No speed inference from screen distance.",
+          "refs": [
+            0
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t0",
+            "label": "Command",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 160,
+            "yBottom": 400,
+            "kind": "thread",
+            "tint": "#265976"
+          },
+          {
+            "id": "t1",
+            "label": "Movement",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 406,
+            "yBottom": 646,
+            "kind": "thread",
+            "tint": "#964319"
+          },
+          {
+            "id": "t2",
+            "label": "Knowledge",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 652,
+            "yBottom": 892,
+            "kind": "thread",
+            "tint": "#364f40"
+          }
+        ],
+        "events": [
+          {
+            "id": "guest",
+            "name": "Proxenus invites",
+            "track": "t2",
+            "t": 1,
+            "readingOrder": 9,
+            "segment": "seq",
+            "date": "III.I · L2528–2533",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Proxenus had invited Xenophon privately. Relative placement before the assembly is inferred.",
+            "locator": "III.I · L2528–2533",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              231.3,
+              811.5
+            ]
+          },
+          {
+            "id": "delphi",
+            "name": "Socrates advises",
+            "track": "t2",
+            "t": 2,
+            "readingOrder": 10,
+            "segment": "seq",
+            "date": "III.I · L2544–2552",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The Athenian Socrates recommends Delphi. Relative placement before the assembly is inferred.",
+            "locator": "III.I · L2544–2552",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              282.6,
+              811.5
+            ]
+          },
+          {
+            "id": "sardis",
+            "name": "Assembly",
+            "track": "t1",
+            "t": 3,
+            "readingOrder": 1,
+            "segment": "seq",
+            "date": "I.II · L238–245",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Five commanders arrive with contingents.",
+            "locator": "I.II · L238–245",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              333.9,
+              552.2
+            ]
+          },
+          {
+            "id": "review",
+            "name": "First review",
+            "track": "t0",
+            "t": 4,
+            "readingOrder": 2,
+            "segment": "seq",
+            "date": "I.II · L283–290",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The review at Celaenae follows another set of arrivals.",
+            "locator": "I.II · L283–290",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              385.2,
+              283.7
+            ]
+          },
+          {
+            "id": "tarsus",
+            "name": "Tarsus",
+            "track": "t1",
+            "t": 5,
+            "readingOrder": 3,
+            "segment": "seq",
+            "date": "I.II · L401–409",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Epyaxa precedes Cyrus into Tarsus.",
+            "locator": "I.II · L401–409",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              436.5,
+              552.2
+            ]
+          },
+          {
+            "id": "issi",
+            "name": "Reinforcements",
+            "track": "t1",
+            "t": 6,
+            "readingOrder": 4,
+            "segment": "seq",
+            "date": "I.IV · L584–600",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Fleet and two infantry reinforcements arrive.",
+            "locator": "I.IV · L584–600",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              487.8,
+              552.2
+            ]
+          },
+          {
+            "id": "thapsacus",
+            "name": "Goal revealed",
+            "track": "t2",
+            "t": 7,
+            "readingOrder": 5,
+            "segment": "seq",
+            "date": "I.IV · L664–680",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The goal is announced. Cyrus offers a conditional payment.",
+            "locator": "I.IV · L664–680",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              539.1,
+              811.5
+            ]
+          },
+          {
+            "id": "fall",
+            "name": "Cyrus dies",
+            "track": "t0",
+            "t": 8,
+            "readingOrder": 6,
+            "segment": "seq",
+            "date": "I.VIII · L1211–1226",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Cyrus dies. Two endings circulate for his attendant.",
+            "locator": "I.VIII · L1211–1226",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              590.4,
+              283.7
+            ]
+          },
+          {
+            "id": "message",
+            "name": "News arrives",
+            "track": "t2",
+            "t": 9,
+            "readingOrder": 7,
+            "segment": "seq",
+            "date": "II.I · L1518–1530",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "News reaches the generals at sunrise.",
+            "locator": "II.I · L1518–1530",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              641.7,
+              811.5
+            ]
+          },
+          {
+            "id": "seizure",
+            "name": "Generals seized",
+            "track": "t0",
+            "t": 10,
+            "readingOrder": 8,
+            "segment": "seq",
+            "date": "II.V · L2249–2267",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Five generals go inside and are seized.",
+            "locator": "II.V · L2249–2267",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              693,
+              283.7
+            ]
+          },
+          {
+            "id": "election",
+            "name": "Successors",
+            "track": "t0",
+            "t": 11,
+            "readingOrder": 11,
+            "segment": "seq",
+            "date": "III.I · L2760–2764",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Five successors are elected.",
+            "locator": "III.I · L2760–2764",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              744.3,
+              283.7
+            ]
+          },
+          {
+            "id": "snow",
+            "name": "Snow losses",
+            "track": "t1",
+            "t": 12,
+            "readingOrder": 12,
+            "segment": "seq",
+            "date": "IV.V · L4217–4227",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The losses in snow include unnumbered enslaved people and animals.",
+            "locator": "IV.V · L4217–4227",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              795.7,
+              552.2
+            ]
+          },
+          {
+            "id": "cry",
+            "name": "Front sees sea",
+            "track": "t2",
+            "t": 13,
+            "readingOrder": 13,
+            "segment": "seq",
+            "date": "IV.VII · L4658–4663",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The front sees the sea. The rear interprets the sound differently.",
+            "locator": "IV.VII · L4658–4663",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              847,
+              811.5
+            ]
+          },
+          {
+            "id": "sea",
+            "name": "Rear receives word",
+            "track": "t2",
+            "t": 14,
+            "readingOrder": 14,
+            "segment": "seq",
+            "date": "IV.VII · L4680–4688",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The message reaches the rear.",
+            "locator": "IV.VII · L4680–4688",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              898.3,
+              811.5
+            ]
+          },
+          {
+            "id": "shore",
+            "name": "Trapezus",
+            "track": "t1",
+            "t": 15,
+            "readingOrder": 15,
+            "segment": "seq",
+            "date": "IV.VIII · L4843–4851",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Trapezus offers a market on the Euxine.",
+            "locator": "IV.VIII · L4843–4851",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              949.6,
+              552.2
+            ]
+          },
+          {
+            "id": "embark",
+            "name": "Ship and road",
+            "track": "t1",
+            "t": 16,
+            "readingOrder": 16,
+            "segment": "seq",
+            "date": "V.III · L5172–5179",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The party divides between ships and road.",
+            "locator": "V.III · L5172–5179",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1000.9,
+              552.2
+            ]
+          },
+          {
+            "id": "cerasus",
+            "name": "Under arms",
+            "track": "t0",
+            "t": 17,
+            "readingOrder": 17,
+            "segment": "seq",
+            "date": "V.III · L5180–5185",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The review counts troops under arms.",
+            "locator": "V.III · L5180–5185",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1052.2,
+              283.7
+            ]
+          },
+          {
+            "id": "cotyora",
+            "name": "Cotyora",
+            "track": "t1",
+            "t": 18,
+            "readingOrder": 18,
+            "segment": "seq",
+            "date": "V.V · L5465–5469",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The column reaches a colony of Sinope.",
+            "locator": "V.V · L5465–5469",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1103.5,
+              552.2
+            ]
+          },
+          {
+            "id": "branches",
+            "name": "Three divisions",
+            "track": "t0",
+            "t": 19,
+            "readingOrder": 19,
+            "segment": "seq",
+            "date": "VI.II · L6520–6526",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Three divisions are enumerated.",
+            "locator": "VI.II · L6520–6526",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1154.8,
+              283.7
+            ]
+          },
+          {
+            "id": "haven",
+            "name": "Calpe",
+            "track": "t1",
+            "t": 20,
+            "readingOrder": 20,
+            "segment": "seq",
+            "date": "VI.IV · L6694–6707",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Calpe lies between Byzantium and Heraclea.",
+            "locator": "VI.IV · L6694–6707",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1206.1,
+              552.2
+            ]
+          },
+          {
+            "id": "byzantium",
+            "name": "Crossing",
+            "track": "t1",
+            "t": 21,
+            "readingOrder": 21,
+            "segment": "seq",
+            "date": "VII.I · L7294–7301",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The crossing brings an order to leave instead of payment.",
+            "locator": "VII.I · L7294–7301",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1257.4,
+              552.2
+            ]
+          },
+          {
+            "id": "handover",
+            "name": "Transfer",
+            "track": "t0",
+            "t": 22,
+            "readingOrder": 22,
+            "segment": "seq",
+            "date": "VII.VIII · L8925–8927",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Thibron absorbs the troops into a larger force.",
+            "locator": "VII.VIII · L8925–8927",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1308.7,
+              283.7
+            ]
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Selected episode",
+          "bookOrder": [
+            "Selected passages"
+          ],
+          "presets": [
+            {
+              "id": "sequence",
+              "label": "Story order",
+              "projection": "story"
+            },
+            {
+              "id": "pages",
+              "label": "Passage order",
+              "projection": "reading"
+            },
+            {
+              "id": "thread",
+              "label": "Movement",
+              "projection": "story",
+              "trackIds": [
+                "t1"
+              ]
+            }
+          ]
+        },
+        "axis": {
+          "y": 135,
+          "xLeft": 180,
+          "xRight": 1360,
+          "label": "EPISODE RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 16,
+              "label": "16",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 19,
+              "label": "19",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 22,
+              "label": "22",
+              "major": true,
+              "segment": "seq"
+            }
+          ]
+        },
+        "scale": {
+          "unit": "step",
+          "xLeft": 180,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "seq",
+              "t0": 0,
+              "t1": 23,
+              "weight": 1,
+              "mode": "linear"
+            }
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Selected passages",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+          ],
+          "routes": [
+            {
+              "name": "Command",
+              "stops": [
+                "First review",
+                "Cyrus dies",
+                "Generals seized",
+                "Successors",
+                "Under arms",
+                "Three divisions",
+                "Transfer"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning."
+            },
+            {
+              "name": "Movement",
+              "stops": [
+                "Assembly",
+                "Tarsus",
+                "Reinforcements",
+                "Snow losses",
+                "Trapezus",
+                "Ship and road",
+                "Cotyora",
+                "Calpe",
+                "Crossing"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning."
+            },
+            {
+              "name": "Knowledge",
+              "stops": [
+                "Proxenus invites",
+                "Socrates advises",
+                "Goal revealed",
+                "News arrives",
+                "Front sees sea",
+                "Rear receives word"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Place Xenophon’s invitation and the consultation before assembly as backstory. The specific interval is open. The rear learns about the sea after the front sees it. The last transfer postdates the return reckoning."
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "anabasis-itinerary",
+      "title": "Anabasis",
+      "name": "Two ends of a column",
+      "author": "Xenophon",
+      "category": "Classical & mythic",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "diagram",
+        "archetype": "itinerary",
+        "subtitle": "When does the rear learn what the front has seen?",
+        "edition": "Dakyns · PG 1170",
+        "note": "Selected episodes in narrative sequence. A sighting precedes landfall by the sea. The review at Cerasus counts troops under arms. Row spacing gives no distances or headcounts.",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/1170/pg1170.txt"
+        ],
+        "spec": {
+          "title": "Anabasis · Two ends of a column",
+          "work": "Anabasis",
+          "edition": "Dakyns · PG 1170",
+          "ordinate": "stop-sequence",
+          "colophon": "Selected episodes in narrative sequence. A sighting precedes landfall by the sea. The review at Cerasus counts troops under arms. Row spacing gives no distances or headcounts.",
+          "travelers": [
+            {
+              "id": "march",
+              "name": "Main column",
+              "role": "Collective episodes with changing membership"
+            }
+          ],
+          "stations": [
+            {
+              "id": "site-sardis",
+              "name": "Sardis",
+              "row": 1
+            },
+            {
+              "id": "site-tarsus",
+              "name": "Tarsus",
+              "row": 2
+            },
+            {
+              "id": "site-thapsacus",
+              "name": "Thapsacus",
+              "row": 3
+            },
+            {
+              "id": "site-frontier",
+              "name": "Centrites",
+              "row": 4
+            },
+            {
+              "id": "site-cry",
+              "name": "Mountain",
+              "row": 5
+            },
+            {
+              "id": "site-shore",
+              "name": "Trapezus",
+              "row": 6
+            },
+            {
+              "id": "site-cerasus",
+              "name": "Cerasus",
+              "row": 7
+            },
+            {
+              "id": "site-cotyora",
+              "name": "Cotyora",
+              "row": 8
+            },
+            {
+              "id": "site-harmene",
+              "name": "Harmene",
+              "row": 9
+            },
+            {
+              "id": "site-heraclea",
+              "name": "Heraclea",
+              "row": 10
+            },
+            {
+              "id": "site-haven",
+              "name": "Calpe",
+              "row": 11
+            },
+            {
+              "id": "site-byzantium",
+              "name": "Byzantium",
+              "row": 12
+            }
+          ],
+          "panels": [
+            {
+              "id": "steps",
+              "label": "Selected stages",
+              "unit": "step",
+              "min": 0,
+              "max": 14
+            }
+          ],
+          "samples": [
+            {
+              "id": "sardis-march",
+              "order": 1,
+              "stationId": "site-sardis",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 1,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "I.II · L238–245",
+              "label": "Contingents",
+              "note": "Five commanders arrive with contingents.",
+              "refs": [
+                0
+              ],
+              "anchor": "sardis"
+            },
+            {
+              "id": "tarsus-march",
+              "order": 2,
+              "stationId": "site-tarsus",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 2,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "I.II · L401–409",
+              "label": "Cyrus",
+              "note": "Epyaxa precedes Cyrus into Tarsus.",
+              "refs": [
+                0
+              ],
+              "anchor": "tarsus"
+            },
+            {
+              "id": "thapsacus-march",
+              "order": 3,
+              "stationId": "site-thapsacus",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 3,
+              "kind": "stop",
+              "evidence": "primary",
+              "locator": "I.IV · L664–680",
+              "label": "Goal declared",
+              "note": "The goal is announced. Cyrus offers a conditional payment.",
+              "refs": [
+                0
+              ],
+              "anchor": "thapsacus"
+            },
+            {
+              "id": "frontier-march",
+              "order": 4,
+              "stationId": "site-frontier",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 4,
+              "kind": "stop",
+              "evidence": "primary",
+              "locator": "IV.III · L3897–3904",
+              "label": "Frontier",
+              "note": "The Centrites marks the Armenian frontier.",
+              "refs": [
+                0
+              ],
+              "anchor": "frontier"
+            },
+            {
+              "id": "cry-march",
+              "order": 5,
+              "stationId": "site-cry",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 5,
+              "kind": "sighting",
+              "evidence": "primary",
+              "locator": "IV.VII · L4658–4663",
+              "label": "Front sees",
+              "note": "The front sees the sea. The rear interprets the sound differently.",
+              "refs": [
+                0
+              ],
+              "anchor": "cry"
+            },
+            {
+              "id": "sea-march",
+              "order": 6,
+              "stationId": "site-cry",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 6,
+              "kind": "report",
+              "evidence": "primary",
+              "locator": "IV.VII · L4680–4688",
+              "label": "Rear hears",
+              "note": "The message reaches the rear.",
+              "refs": [
+                0
+              ],
+              "anchor": "sea"
+            },
+            {
+              "id": "shore-march",
+              "order": 7,
+              "stationId": "site-shore",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 7,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "IV.VIII · L4843–4851",
+              "label": "Market",
+              "note": "Trapezus offers a market on the Euxine.",
+              "refs": [
+                0
+              ],
+              "anchor": "shore"
+            },
+            {
+              "id": "cerasus-march",
+              "order": 8,
+              "stationId": "site-cerasus",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 8,
+              "kind": "stop",
+              "evidence": "primary",
+              "locator": "V.III · L5180–5185",
+              "label": "Review",
+              "note": "The review counts troops under arms.",
+              "refs": [
+                0
+              ],
+              "anchor": "cerasus"
+            },
+            {
+              "id": "cotyora-march",
+              "order": 9,
+              "stationId": "site-cotyora",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 9,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "V.V · L5465–5469",
+              "label": "Colony",
+              "note": "The column reaches a colony of Sinope.",
+              "refs": [
+                0
+              ],
+              "anchor": "cotyora"
+            },
+            {
+              "id": "harmene-march",
+              "order": 10,
+              "stationId": "site-harmene",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 10,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "VI.I · L6274–6283",
+              "label": "Ships",
+              "note": "The ships reach Harmene near Sinope.",
+              "refs": [
+                0
+              ],
+              "anchor": "harmene"
+            },
+            {
+              "id": "heraclea-march",
+              "order": 11,
+              "stationId": "site-heraclea",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 11,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "VI.II · L6415–6424",
+              "label": "Harbour",
+              "note": "A two-day voyage brings Heraclea.",
+              "refs": [
+                0
+              ],
+              "anchor": "heraclea"
+            },
+            {
+              "id": "haven-march",
+              "order": 12,
+              "stationId": "site-haven",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 12,
+              "kind": "stop",
+              "evidence": "primary",
+              "locator": "VI.IV · L6694–6707",
+              "label": "Calpe",
+              "note": "Calpe lies between Byzantium and Heraclea.",
+              "refs": [
+                0
+              ],
+              "anchor": "haven"
+            },
+            {
+              "id": "byzantium-march",
+              "order": 13,
+              "stationId": "site-byzantium",
+              "travelerId": "march",
+              "panelId": "steps",
+              "clock": "Episode order",
+              "unit": "step",
+              "position": 13,
+              "kind": "arrival",
+              "evidence": "primary",
+              "locator": "VII.I · L7294–7301",
+              "label": "New orders",
+              "note": "The crossing brings an order to leave instead of payment.",
+              "refs": [
+                0
+              ],
+              "anchor": "byzantium"
+            }
+          ]
+        },
+        "stops": [
+          {
+            "name": "1 · Contingents",
+            "at": [
+              269.29,
+              238
+            ],
+            "major": true,
+            "note": "Five commanders arrive with contingents. · I.II · L238–245"
+          },
+          {
+            "name": "2 · Cyrus",
+            "at": [
+              324.57,
+              282.27
+            ],
+            "major": true,
+            "note": "Epyaxa precedes Cyrus into Tarsus. · I.II · L401–409"
+          },
+          {
+            "name": "3 · Goal declared",
+            "at": [
+              379.86,
+              326.55
+            ],
+            "major": true,
+            "note": "The goal is announced. Cyrus offers a conditional payment. · I.IV · L664–680"
+          },
+          {
+            "name": "4 · Frontier",
+            "at": [
+              435.14,
+              370.82
+            ],
+            "major": true,
+            "note": "The Centrites marks the Armenian frontier. · IV.III · L3897–3904"
+          },
+          {
+            "name": "5 · Front sees",
+            "at": [
+              490.43,
+              401.09
+            ],
+            "major": true,
+            "note": "The front sees the sea. The rear interprets the sound differently. · IV.VII · L4658–4663"
+          },
+          {
+            "name": "6 · Rear hears",
+            "at": [
+              545.71,
+              415.09
+            ],
+            "major": true,
+            "note": "The message reaches the rear. · IV.VII · L4680–4688"
+          },
+          {
+            "name": "7 · Market",
+            "at": [
+              601,
+              459.36
+            ],
+            "major": true,
+            "note": "Trapezus offers a market on the Euxine. · IV.VIII · L4843–4851"
+          },
+          {
+            "name": "8 · Review",
+            "at": [
+              656.29,
+              503.64
+            ],
+            "major": true,
+            "note": "The review counts troops under arms. · V.III · L5180–5185"
+          },
+          {
+            "name": "9 · Colony",
+            "at": [
+              711.57,
+              547.91
+            ],
+            "major": true,
+            "note": "The column reaches a colony of Sinope. · V.V · L5465–5469"
+          },
+          {
+            "name": "10 · Ships",
+            "at": [
+              766.86,
+              592.18
+            ],
+            "major": true,
+            "note": "The ships reach Harmene near Sinope. · VI.I · L6274–6283"
+          },
+          {
+            "name": "11 · Harbour",
+            "at": [
+              822.14,
+              636.45
+            ],
+            "major": true,
+            "note": "A two-day voyage brings Heraclea. · VI.II · L6415–6424"
+          },
+          {
+            "name": "12 · Calpe",
+            "at": [
+              877.43,
+              680.73
+            ],
+            "major": true,
+            "note": "Calpe lies between Byzantium and Heraclea. · VI.IV · L6694–6707"
+          },
+          {
+            "name": "13 · New orders",
+            "at": [
+              932.71,
+              725
+            ],
+            "major": true,
+            "note": "The crossing brings an order to leave instead of payment. · VII.I · L7294–7301"
+          }
+        ]
+      },
+      "books": []
+    }
+  ],
+  "geometryProof": {
+    "cards": [
+      [
+        "darius",
+        287,
+        172,
+        224,
+        62
+      ],
+      [
+        "parysatis",
+        877,
+        172,
+        224,
+        62
+      ],
+      [
+        "artaxerxes",
+        91,
+        447,
+        224,
+        62
+      ],
+      [
+        "cyrus",
+        415,
+        447,
+        224,
+        62
+      ],
+      [
+        "epyaxa",
+        767,
+        447,
+        224,
+        62
+      ],
+      [
+        "syennesis",
+        1085,
+        447,
+        224,
+        62
+      ],
+      [
+        "princess",
+        91,
+        722,
+        224,
+        62
+      ],
+      [
+        "orontas-bridegroom",
+        488,
+        722,
+        224,
+        62
+      ]
+    ],
+    "anchors": [
+      [
+        "sardis-march",
+        [
+          269.29,
+          238
+        ]
+      ],
+      [
+        "tarsus-march",
+        [
+          324.57,
+          282.27
+        ]
+      ],
+      [
+        "thapsacus-march",
+        [
+          379.86,
+          326.55
+        ]
+      ],
+      [
+        "frontier-march",
+        [
+          435.14,
+          370.82
+        ]
+      ],
+      [
+        "cry-march",
+        [
+          490.43,
+          401.09
+        ]
+      ],
+      [
+        "sea-march",
+        [
+          545.71,
+          415.09
+        ]
+      ],
+      [
+        "shore-march",
+        [
+          601,
+          459.36
+        ]
+      ],
+      [
+        "cerasus-march",
+        [
+          656.29,
+          503.64
+        ]
+      ],
+      [
+        "cotyora-march",
+        [
+          711.57,
+          547.91
+        ]
+      ],
+      [
+        "harmene-march",
+        [
+          766.86,
+          592.18
+        ]
+      ],
+      [
+        "heraclea-march",
+        [
+          822.14,
+          636.45
+        ]
+      ],
+      [
+        "haven-march",
+        [
+          877.43,
+          680.73
+        ]
+      ],
+      [
+        "byzantium-march",
+        [
+          932.71,
+          725
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      3406,
+      2767,
+      1640,
+      1332
+    ],
+    "projections": {
+      "story": {
+        "guest": [
+          231.3,
+          811.5
+        ],
+        "delphi": [
+          282.6,
+          811.5
+        ],
+        "sardis": [
+          333.9,
+          552.2
+        ],
+        "review": [
+          385.2,
+          283.7
+        ],
+        "tarsus": [
+          436.5,
+          552.2
+        ],
+        "issi": [
+          487.8,
+          552.2
+        ],
+        "thapsacus": [
+          539.1,
+          811.5
+        ],
+        "fall": [
+          590.4,
+          283.7
+        ],
+        "message": [
+          641.7,
+          811.5
+        ],
+        "seizure": [
+          693,
+          283.7
+        ],
+        "election": [
+          744.3,
+          283.7
+        ],
+        "snow": [
+          795.7,
+          552.2
+        ],
+        "cry": [
+          847,
+          811.5
+        ],
+        "sea": [
+          898.3,
+          811.5
+        ],
+        "shore": [
+          949.6,
+          552.2
+        ],
+        "embark": [
+          1000.9,
+          552.2
+        ],
+        "cerasus": [
+          1052.2,
+          283.7
+        ],
+        "cotyora": [
+          1103.5,
+          552.2
+        ],
+        "branches": [
+          1154.8,
+          283.7
+        ],
+        "haven": [
+          1206.1,
+          552.2
+        ],
+        "byzantium": [
+          1257.4,
+          552.2
+        ],
+        "handover": [
+          1308.7,
+          283.7
+        ]
+      },
+      "reading": {
+        "sardis": [
+          193.2,
+          552.2
+        ],
+        "review": [
+          242.9,
+          283.7
+        ],
+        "tarsus": [
+          292.6,
+          552.2
+        ],
+        "issi": [
+          342.4,
+          552.2
+        ],
+        "thapsacus": [
+          392.1,
+          811.5
+        ],
+        "fall": [
+          441.9,
+          283.7
+        ],
+        "message": [
+          491.6,
+          811.5
+        ],
+        "seizure": [
+          541.3,
+          283.7
+        ],
+        "guest": [
+          607.7,
+          811.5
+        ],
+        "delphi": [
+          657.4,
+          811.5
+        ],
+        "election": [
+          707.1,
+          283.7
+        ],
+        "snow": [
+          756.9,
+          552.2
+        ],
+        "cry": [
+          806.6,
+          811.5
+        ],
+        "sea": [
+          856.4,
+          811.5
+        ],
+        "shore": [
+          906.1,
+          552.2
+        ],
+        "embark": [
+          955.8,
+          552.2
+        ],
+        "cerasus": [
+          1019.3,
+          283.7
+        ],
+        "cotyora": [
+          1083,
+          552.2
+        ],
+        "branches": [
+          1146.7,
+          283.7
+        ],
+        "haven": [
+          1210.3,
+          552.2
+        ],
+        "byzantium": [
+          1274,
+          552.2
+        ],
+        "handover": [
+          1337.7,
+          283.7
+        ]
+      },
+      "thread": {
+        "sardis": [
+          333.9,
+          554.3
+        ],
+        "tarsus": [
+          436.5,
+          554.3
+        ],
+        "issi": [
+          487.8,
+          554.3
+        ],
+        "snow": [
+          795.7,
+          554.3
+        ],
+        "shore": [
+          949.6,
+          554.3
+        ],
+        "embark": [
+          1000.9,
+          554.3
+        ],
+        "cotyora": [
+          1103.5,
+          554.3
+        ],
+        "haven": [
+          1206.1,
+          554.3
+        ],
+        "byzantium": [
+          1257.4,
+          554.3
+        ]
+      }
+    }
+  },
+  "eventEvidence": {
+    "guest": "primary",
+    "delphi": "primary",
+    "sardis": "primary",
+    "review": "primary",
+    "tarsus": "primary",
+    "issi": "primary",
+    "thapsacus": "primary",
+    "fall": "primary",
+    "message": "primary",
+    "seizure": "primary",
+    "election": "primary",
+    "snow": "primary",
+    "cry": "primary",
+    "sea": "primary",
+    "shore": "primary",
+    "embark": "primary",
+    "cerasus": "primary",
+    "cotyora": "primary",
+    "branches": "primary",
+    "haven": "primary",
+    "byzantium": "primary",
+    "handover": "primary"
+  },
+  "sheetsSha256": "924af8ab7bb34f35d7320ade2393d29887a77c716d0794c03d78afdaa99b709e",
+  "selfCheck": "import hashlib,json,copy,itertools,math,subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Use Python with assertions enabled')\ndef load(f): return json.loads(Path(f).read_text())\ndef by(items):\n    result={r['id']:r for r in items}\n    assert len(result)==len(items)\n    return result\ndoc=load('research/blueprints/anabasis.json')\nstarter=load(doc['starter'])\nsource=by(starter.get('anchors') or starter['events'])\ndef unique_rectangles(rects):\n    for x,y,w,h in rects:\n        assert 0<=x<x+w<=1400 and 0<=y<y+h<=960\n    for (x,y,w,h),(u,v,p,q) in itertools.combinations(rects,2):\n        assert x+w+8<=u or u+p+8<=x or y+h+8<=v or v+q+8<=y\ndef check(maps):\n    assert list(by(maps))==doc['targets']\n    assert all(m['preview']==[0,0,1400,960] for m in maps)\n    m,g,t,d=[m['geography'] for m in maps]\n    assert [m['chart'],g['chart'],t['chart'],d['chart']]==['land','genealogy','timeline','diagram']\n    assert d['archetype']=='itinerary'\n    route_stops=maps[0]['places']['settlements']\n    pins=doc['cartography']\n    assert len(by(pins['pins']))==len(route_stops)\n    expected_urls=[x['url'] for x in doc['citations']]\n    assert all(g0['sources'][:len(expected_urls)]==expected_urls for g0 in [m,g,t,d])\n    assert set(route_stops)=={p['name'] for p in pins['pins']}\n    for p in pins['pins']:\n        assert route_stops[p['name']]['at']==p['at']\n    if pins['frame']=='schematic':\n        assert m['allEstimated'] and 'width' not in m['scale']\n    else:\n        frame=by(load(pins['pack'])['frames'])[pins['frame']]\n        assert not m['allEstimated'] and m['scale']==frame['scale']\n        def M(v):return v if frame['kind']=='equirectangular' else math.degrees(math.asinh(math.tan(math.radians(v))))\n        for p in pins['pins']:\n            lon,lat=p['lonLat']\n            xy=[700+frame['k']*(lon-frame['lon0']),480-frame['k']*(M(lat)-M(frame['lat0']))]\n            assert math.dist(p['at'],xy)<0.0071\n    bands=[[b['left'],b['top'],b['right']-b['left'],b['bottom']-b['top']] for b in g['bands']]\n    unique_rectangles(bands)\n    boxes=[]\n    for n in g['nodes']:\n        x,y=n['at']\n        w,h=n['w'],n['h']\n        boxes.append([x-w/2,y-h/2,w,h])\n        assert n['locator'] and n['refs']\n        assert sum(a+8<=x-w/2 and x+w/2<=a+c-8 and b+32<=y-h/2 and y+h/2<=b+v-8 for a,b,c,v in bands)==1\n    for u in g['unions']:\n        x,y=u['at']\n        boxes.append([x-14,y-14,28,28])\n        assert len(set(u['partners']))==2 and not set(u['children']) & set(u['partners'])\n    unique_rectangles(boxes)\n    assert t['dynamic']['projections']==['story','reading']\n    assert [p['projection'] for p in t['dynamic']['presets']]==['story','reading','story']\n    events=by(t['events'])\n    ids=sorted(events,key=lambda k:list(source).index(k))\n    for i,k in enumerate(ids,1):\n        r=source[k]\n        ev=events[k]\n        assert ev['readingOrder']==i and ev['refs'] and ev['locator']\n        if 'locator' in r: assert ev['locator'].startswith(r['locator'])\n        else: assert ev['locator']==r['chapter']+' · L%d–%d'%tuple(r['lines']) and r['type']=='primary'\n        assert (ev['certainty']=='disputed')==(r.get('evidence')=='disputed')\n    f=doc['reversal']\n    first,last=f['earlier'],f['later']\n    assert events[first]['t']<events[last]['t'] and events[first]['readingOrder']>events[last]['readingOrder']\n    plate=d['spec']\n    cells=plate['samples']\n    assert len(by(cells))==13==len(d['stops'])\n    for cell in cells:\n        assert cell['refs'] and cell['locator']\n        if 'anchor' in cell:\n            r=source[cell['anchor']]\n            assert cell['evidence']==(r.get('type') or r['evidence'])\n    assert [(r['anchor'],r['kind']) for r in cells[4:7]]==[('cry','sighting'),('sea','report'),('shore','arrival')]\n    assert 'orontas-prisoner' not in by(g['nodes'])\n    assert sum(p.get('identification')=='disputed' for p in pins['pins'])==2\n    assert not any('Cerasus' in k for route in maps[0]['books'][0]['routes'] for k in route['stops'])\n    body=json.dumps({'version':1,'maps':maps})\n    proc=subprocess.run(['node','-e',\"\"\"const {worlds} = require('./engine/spec').compile({spec:'/dev/stdin'});\nconst [land,kin,time,plate] = worlds.map(w => w.geography);\nconst gen = require('./atlas/render/genealogy').prepare(kin);\nconst timeline = require('./atlas/render/timeline-layout');\nconst diagram = require('./atlas/render/diagram');\nconst { renderThumbSVG } = require('./tools/build');\nconst assert = require('node:assert/strict');\nconst views = {};\nfor(const p of time.dynamic.presets){\n  const r=timeline.prepare(time,{presetId:p.id});\n  assert.equal(r._dynamic?.projection || 'story',p.projection);\n  for (const [i,v] of r.events.entries()){\n    const [l,u,b,t]=v._labelBox;\n    assert(l>=0 && u>=0 && b<=1400 && t<=960,'label outside frame');\n    for(const q of r.events.slice(0,i)){\n      const [x,y,h,w]=q._labelBox;\n      assert(x>=b || h<=l || y>=t || w<=u,'overlapping labels');\n    }\n  }\n  views[p.id]=Object.fromEntries(r.events.map(v=>[v.id,v.at]));\n}\nconst hits = diagram.buildScene(worlds[3].styles.parchment,plate,diagram.prepare(plate),worlds[3]).hits;\nconst points = rows => Object.fromEntries(rows.map(v => [v.id,v.at]));\nconst cells = plate.spec.actions || plate.spec.samples || plate.spec.cues;\nconst positions = Object.fromEntries(cells.map(v => [v.id,hits.find(h => h.id===v.id).at]));\nconsole.log(JSON.stringify({\n  thumbnails: worlds.map(w => Buffer.byteLength(renderThumbSVG(w))),\n  cards: Object.fromEntries(gen.nodes.map(({id,_rect:r}) => [id,[r.x,r.y,r.w,r.h]])),\n  events: points(time.events),\n  views,\n  positions\n}));\"\"\"],input=body,text=True,capture_output=True)\n    assert proc.returncode==0,proc.stderr\n    result=json.loads(proc.stdout)\n    assert all(v<10000 for v in result['thumbnails'])\n    proof=doc['geometryProof']\n    assert result['thumbnails']==proof['thumbnailBytes']\n    assert [[k,*v] for k,v in result['cards'].items()]==proof['cards']\n    assert list(map(list,result['positions'].items()))==proof['anchors']\n    assert list(result['cards'].values())==boxes[:len(g['nodes'])]\n    assert result['events']=={k:r['at'] for k,r in events.items()}\n    views=result['views']\n    assert proof['projections']=={'reading':views['pages'],'story':views['sequence'],'thread':views['thread']}\n    assert set(views['thread'])=={k for k,r in events.items() if r['track']=='t1'}\n    assert set(views['sequence'])==set(views['pages'])==set(events)\n    assert views['sequence'][first][0]<views['sequence'][last][0]\n    assert views['pages'][first][0]>views['pages'][last][0]\n    assert all(0<=x<=1400 and 0<=y<=960 for frame in views.values() for x,y in frame.values())\n    assert [r['at'] for r in d['stops']]==list(result['positions'].values())\n    assert hashlib.sha256(json.dumps(maps,sort_keys=True).encode()).hexdigest()==doc['sheetsSha256']\ncheck(doc['sheets'])\ndef reject(change,reason=''):\n    maps=copy.deepcopy(doc['sheets'])\n    change(maps)\n    try:\n        check(maps)\n    except AssertionError as err:\n        assert reason in str(err),str(err)\n        return\n    raise AssertionError('mutation accepted')\nfailures=[\n    lambda m:m[0]['preview'].__setitem__(2,1399),\n    lambda m:m[0]['geography']['scale'].update(width=3),\n    lambda m:m[1]['geography']['nodes'][0].update(at=m[1]['geography']['nodes'][1]['at']),\n    lambda m:m[1]['geography']['bands'][1].update(top=88),\n    lambda m:m[1]['geography']['unions'][0].update(at=m[1]['geography']['nodes'][0]['at']),\n    lambda m:m[2]['geography']['events'][0].update(readingOrder=900),\n    lambda m:m[2]['geography']['dynamic']['presets'][1].update(projection='story'),\n    lambda m:m[3]['geography']['spec']['samples'][0].update(evidence='secondary'),\n    lambda m:m[3]['geography']['stops'][0].update(at=[1,2]),\n    lambda m:m[2]['geography']['events'][0].update(at=[1,2]),\n    lambda m:m[1]['geography']['unions'][0].update(note='unsupported change'),\n    lambda m:m[3]['geography']['spec']['samples'][4].update(kind='arrival')\n]\nfor mutation in failures:reject(mutation)\nreject(lambda m:m[0]['books'][0]['routes'][0]['stops'].append('Lost stop'),'visits unknown stop Lost stop')\nreject(lambda m:m[1]['geography']['nodes'][0].update(refs=[555]),'bad geography source index')\nprint('PASS',len(failures)+2)\n"
+}

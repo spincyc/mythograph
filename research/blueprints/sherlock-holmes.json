@@ -1,0 +1,1957 @@
+{
+  "id": "blueprint-sherlock-holmes",
+  "title": "Sherlock Holmes · A name on a wall",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "starter": "research/expansion-v3/sherlock-holmes.json",
+  "summary": "Trace Watson’s London introductions, step back to the Ferriers in Utah and test the readings of RACHE. Compare two concealed marriages without inventing a shared case calendar.",
+  "confidence": "Primary passages follow PG 244 and 2852. The selected story order, layout and routes are editorial. Each sheet compiles independently. Coverage is selective.",
+  "evidence": {
+    "primary": "Text, actions and reported speech in the cited edition. A report can be wrong.",
+    "secondary": "External base layers and gazetteer coordinates where present.",
+    "inferred": "All layout choices, joins, pins, paths between selected anchors and ordinal spacing.",
+    "disputed": "Alternative readings retained within the stated witness scope."
+  },
+  "edition": "PG 244 and 2852",
+  "citations": [
+    {
+      "id": "pg244",
+      "type": "primary",
+      "label": "Arthur Conan Doyle, A Study in Scarlet, Project Gutenberg 244, plain text updated September 6, 2026",
+      "url": "https://www.gutenberg.org/cache/epub/244/pg244.txt"
+    },
+    {
+      "id": "pg2852",
+      "type": "primary",
+      "label": "Arthur Conan Doyle, The Hound of the Baskervilles, Project Gutenberg 2852, plain text updated October 22, 2026",
+      "url": "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+    }
+  ],
+  "cartography": {
+    "frame": "london",
+    "pack": "research/cartography-v2/proj-europe-london-paris.json",
+    "positionEvidence": "inferred",
+    "referenceEvidence": "secondary",
+    "pins": [
+      {
+        "id": "strand",
+        "name": "Strand",
+        "locator": "stud Part I · Chapter I L119–129",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          739.21,
+          477.58
+        ],
+        "url": "https://www.geonames.org/6640323/",
+        "lonLat": [
+          -0.11924,
+          51.51126
+        ]
+      },
+      {
+        "id": "holborn",
+        "name": "Holborn",
+        "locator": "stud Part I · Chapter I L138–159",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          732.19,
+          419.14
+        ],
+        "url": "https://www.geonames.org/2646781/",
+        "lonLat": [
+          -0.12045,
+          51.51753
+        ]
+      },
+      {
+        "id": "baker-street",
+        "name": "Baker Street",
+        "locator": "stud Part I · Chapter II L409–420",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          515.68,
+          366.1
+        ],
+        "url": "https://www.geonames.org/6691486/",
+        "lonLat": [
+          -0.15778,
+          51.52322
+        ]
+      },
+      {
+        "id": "euston",
+        "name": "Euston",
+        "locator": "stud Part I · Chapter VI L1844–1848",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          651.69,
+          314.83
+        ],
+        "url": "https://www.geonames.org/2649853/",
+        "lonLat": [
+          -0.13433,
+          51.52872
+        ]
+      },
+      {
+        "id": "waterloo",
+        "name": "Waterloo",
+        "locator": "houn Chapter 3 L1019–1023",
+        "refs": [
+          1
+        ],
+        "evidence": "primary",
+        "at": [
+          774.88,
+          558.55
+        ],
+        "url": "https://www.geonames.org/2634688/",
+        "lonLat": [
+          -0.11309,
+          51.50257
+        ]
+      },
+      {
+        "id": "charing-cross",
+        "name": "Charing Cross",
+        "locator": "houn Chapter 4 L1310–1316",
+        "refs": [
+          1
+        ],
+        "evidence": "primary",
+        "at": [
+          706.21,
+          503.48
+        ],
+        "url": "https://www.geonames.org/2653341/",
+        "lonLat": [
+          -0.12493,
+          51.50848
+        ]
+      },
+      {
+        "id": "paddington",
+        "name": "Paddington",
+        "locator": "houn Chapter 5 L2123–2137",
+        "refs": [
+          1
+        ],
+        "evidence": "primary",
+        "at": [
+          408.26,
+          437.32
+        ],
+        "url": "https://www.geonames.org/2640692/",
+        "lonLat": [
+          -0.1763,
+          51.51558
+        ]
+      }
+    ],
+    "credit": "GeoNames · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "kinshipEvidence": [
+    {
+      "id": "adoption",
+      "nodes": [
+        "ferrier",
+        "lucy"
+      ],
+      "locator": "stud Part II · Chapter II L2998–3005",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "ferrier-adopts-lucy"
+      ]
+    },
+    {
+      "id": "forced",
+      "nodes": [
+        "lucy",
+        "drebber"
+      ],
+      "locator": "stud Part II · Chapter V L3998–4032",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "lucy-forced-marriage-drebber"
+      ]
+    },
+    {
+      "id": "charles-sibling-middle",
+      "nodes": [
+        "charles",
+        "middle"
+      ],
+      "locator": "houn Chapter 3 L1012–1022",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "inputs": [
+        "charles-sibling-middle"
+      ]
+    },
+    {
+      "id": "charles-sibling-rodger",
+      "nodes": [
+        "charles",
+        "rodger"
+      ],
+      "locator": "houn Chapter 3 L1012–1022",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "inputs": [
+        "charles-sibling-rodger"
+      ]
+    },
+    {
+      "id": "rodger-parent-stapleton",
+      "nodes": [
+        "rodger",
+        "stapleton"
+      ],
+      "locator": "houn Chapter 15 L7036–7044",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "inputs": [
+        "rodger-parent-stapleton"
+      ]
+    },
+    {
+      "id": "middle-parent-henry",
+      "nodes": [
+        "middle",
+        "henry"
+      ],
+      "locator": "houn Chapter 3 L1012–1022",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "inputs": [
+        "middle-parent-henry"
+      ]
+    },
+    {
+      "id": "concealed",
+      "nodes": [
+        "stapleton",
+        "beryl"
+      ],
+      "locator": "houn Chapter 15 L7036–7045",
+      "evidence": "primary",
+      "refs": [
+        1
+      ],
+      "inputs": [
+        "stapleton-spouse-beryl"
+      ]
+    }
+  ],
+  "reversal": {
+    "earlier": "adopt",
+    "later": "intro",
+    "evidence": "inferred",
+    "scope": "Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open."
+  },
+  "targets": [
+    "sherlock-holmes",
+    "sherlock-holmes-genealogy",
+    "sherlock-holmes-timeline",
+    "sherlock-holmes-testimony"
+  ],
+  "sheets": [
+    {
+      "version": 1,
+      "id": "sherlock-holmes",
+      "title": "Sherlock Holmes",
+      "name": "Watson’s London",
+      "author": "Arthur Conan Doyle",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "land",
+        "survey": true,
+        "climate": "none",
+        "cartouche": [
+          268,
+          90
+        ],
+        "compass": [
+          1260,
+          822
+        ],
+        "allEstimated": false,
+        "symbolScale": 0.78,
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+          "https://www.gutenberg.org/cache/epub/2852/pg2852.txt",
+          "https://www.geonames.org/6640323/",
+          "https://www.geonames.org/2646781/",
+          "https://www.geonames.org/6691486/",
+          "https://www.geonames.org/2649853/",
+          "https://www.geonames.org/2634688/",
+          "https://www.geonames.org/2653341/",
+          "https://www.geonames.org/2640692/"
+        ],
+        "scale": {
+          "label": "1 KM",
+          "units": "km",
+          "width": 83.54483758
+        },
+        "note": "Projected GeoNames reference points. Baker Street stands for a neighbourhood, Strand and Holborn for localities. Neither the flat nor the hotel is geocoded. Separate visit, newspaper, plan and postmark routes. The Thames bend is sketched for orientation. Scale bar valid along 51.511° N. GeoNames, CC BY 4.0."
+      },
+      "land": {
+        "rivers": [
+          [
+            [
+              647.8,
+              899.16
+            ],
+            [
+              711.6,
+              703.6
+            ],
+            [
+              723.2,
+              601.13
+            ],
+            [
+              734.8,
+              535.91
+            ],
+            [
+              763.8,
+              498.64
+            ],
+            [
+              816.0,
+              489.32
+            ],
+            [
+              874.0,
+              498.64
+            ],
+            [
+              978.4,
+              526.59
+            ],
+            [
+              1048.0,
+              554.55
+            ],
+            [
+              1169.8,
+              507.96
+            ],
+            [
+              1251.0,
+              675.66
+            ]
+          ]
+        ]
+      },
+      "places": {
+        "settlements": {
+          "Strand": {
+            "at": [
+              739.21,
+              477.58
+            ],
+            "offset": [
+              15,
+              -6
+            ],
+            "major": true
+          },
+          "Holborn": {
+            "at": [
+              732.19,
+              419.14
+            ],
+            "offset": [
+              13,
+              -8
+            ],
+            "major": true
+          },
+          "Baker Street": {
+            "at": [
+              515.68,
+              366.1
+            ],
+            "offset": [
+              -14,
+              -6
+            ],
+            "major": true
+          },
+          "Euston": {
+            "at": [
+              651.69,
+              314.83
+            ],
+            "offset": [
+              12,
+              -8
+            ],
+            "major": true
+          },
+          "Waterloo": {
+            "at": [
+              774.88,
+              558.55
+            ],
+            "offset": [
+              14,
+              8
+            ],
+            "major": true
+          },
+          "Charing Cross": {
+            "at": [
+              706.21,
+              503.48
+            ],
+            "offset": [
+              4,
+              31
+            ],
+            "major": true
+          },
+          "Paddington": {
+            "at": [
+              408.26,
+              437.32
+            ],
+            "offset": [
+              -12,
+              7
+            ],
+            "major": true
+          }
+        },
+        "regions": {
+          "London core": [
+            278,
+            217,
+            695,
+            510
+          ]
+        },
+        "titles": {
+          "THAMES": [
+            935,
+            534,
+            8,
+            16,
+            "river"
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Routes and references",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+            "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+          ],
+          "routes": [
+            {
+              "name": "Watson",
+              "stops": [
+                "Strand",
+                "Holborn",
+                "Baker Street"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Selected districts in scene order. Criterion and the laboratory omitted. · stud Part I · Chapter I L119–129, stud Part I · Chapter I L138–159, stud Part I · Chapter II L409–420"
+            },
+            {
+              "name": "Press report",
+              "stops": [
+                "Euston"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Printed claim concerning Drebber and Stangerson. · stud Part I · Chapter VI L1844–1848"
+            },
+            {
+              "name": "Postmark",
+              "stops": [
+                "Charing Cross"
+              ],
+              "refs": [
+                1
+              ],
+              "note": "A mark on an envelope in The Hound of the Baskervilles. · houn Chapter 4 L1310–1316"
+            },
+            {
+              "name": "Mortimer’s plan",
+              "stops": [
+                "Waterloo"
+              ],
+              "refs": [
+                1
+              ],
+              "note": "Proposed station meeting in the Hound. · houn Chapter 3 L1019–1023"
+            },
+            {
+              "name": "Watson’s plan",
+              "stops": [
+                "Paddington"
+              ],
+              "refs": [
+                1
+              ],
+              "note": "Proposed departure for Devon. · houn Chapter 5 L2123–2137"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "sherlock-holmes-genealogy",
+      "title": "Sherlock Holmes",
+      "name": "Two concealed histories",
+      "author": "Arthur Conan Doyle",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "genealogy",
+        "cartouche": [
+          285,
+          42
+        ],
+        "note": "Two cases share the page. Lucy is adopted. The marriage to Drebber is coerced. The supposed sister in the Hound is a wife, so no sibling edge joins her to Stapleton.",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+          "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "A Study in Scarlet · adoption and coercion",
+            "left": 32,
+            "right": 1368,
+            "top": 101,
+            "bottom": 306,
+            "kind": "house",
+            "tint": "#295779"
+          },
+          {
+            "id": "row-2",
+            "label": "The Hound of the Baskervilles · three brothers",
+            "left": 32,
+            "right": 1368,
+            "top": 376,
+            "bottom": 581,
+            "kind": "house",
+            "tint": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "label": "A missing branch",
+            "left": 32,
+            "right": 1368,
+            "top": 651,
+            "bottom": 856,
+            "kind": "house",
+            "tint": "#24604d"
+          }
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "A Study in Scarlet · adoption and coercion",
+            "color": "#295779"
+          },
+          {
+            "id": "row-2",
+            "name": "The Hound of the Baskervilles · three brothers",
+            "color": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "name": "A missing branch",
+            "color": "#24604d"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ferrier",
+            "name": "John Ferrier",
+            "at": [
+              225,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Adoptive father",
+            "refs": [
+              0
+            ],
+            "locator": "stud Part II · Chapter I L2882–2892",
+            "major": true
+          },
+          {
+            "id": "lucy",
+            "name": "Lucy Ferrier",
+            "at": [
+              660,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Ferrier’s daughter",
+            "refs": [
+              0
+            ],
+            "locator": "stud Part II · Chapter I L2882–2892",
+            "major": true
+          },
+          {
+            "id": "drebber",
+            "name": "Enoch Drebber",
+            "at": [
+              1110,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Coerced marriage",
+            "refs": [
+              0
+            ],
+            "locator": "stud Part I · Chapter III L1084–1085",
+            "major": true
+          },
+          {
+            "id": "middle",
+            "name": "Unnamed middle brother",
+            "at": [
+              230,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Henry’s father",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 3 L1012–1022",
+            "major": true
+          },
+          {
+            "id": "charles",
+            "name": "Sir Charles Baskerville",
+            "at": [
+              591,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Elder generation",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 3 L1012–1022",
+            "major": true
+          },
+          {
+            "id": "rodger",
+            "name": "Rodger Baskerville senior",
+            "at": [
+              920,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "The elder Rodger",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 3 L1012–1022",
+            "major": true
+          },
+          {
+            "id": "henry",
+            "name": "Sir Henry Baskerville",
+            "at": [
+              230,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Reported last heir",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 3 L1012–1022",
+            "major": true
+          },
+          {
+            "id": "stapleton",
+            "name": "Rodger Baskerville junior",
+            "at": [
+              920,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Stapleton · Vandeleur",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 15 L7036–7052",
+            "major": true,
+            "aliases": [
+              "Vandeleur",
+              "Stapleton"
+            ]
+          },
+          {
+            "id": "beryl",
+            "name": "Beryl Garcia",
+            "at": [
+              1232,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Presented as sister",
+            "refs": [
+              1
+            ],
+            "locator": "houn Chapter 15 L7036–7052",
+            "major": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "ferrier",
+            "to": "lucy",
+            "kind": "adoptive",
+            "certainty": "canonical",
+            "note": "stud Part II · Chapter II L2998–3005",
+            "label": "Adoption"
+          },
+          {
+            "from": "charles",
+            "to": "middle",
+            "kind": "kin",
+            "certainty": "canonical",
+            "note": "houn Chapter 3 L1012–1022",
+            "label": "Charles Sibling Middle"
+          },
+          {
+            "from": "charles",
+            "to": "rodger",
+            "kind": "kin",
+            "certainty": "canonical",
+            "note": "houn Chapter 3 L1012–1022",
+            "label": "Charles Sibling Rodger"
+          },
+          {
+            "from": "rodger",
+            "to": "stapleton",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "houn Chapter 15 L7036–7044",
+            "label": "Rodger Parent Stapleton"
+          },
+          {
+            "from": "middle",
+            "to": "henry",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "houn Chapter 3 L1012–1022",
+            "label": "Middle Parent Henry"
+          }
+        ],
+        "unions": [
+          {
+            "id": "forced",
+            "partners": [
+              "lucy",
+              "drebber"
+            ],
+            "at": [
+              885.0,
+              203.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "Forced marriage · stud Part II · Chapter V L3998–4032"
+          },
+          {
+            "id": "concealed",
+            "partners": [
+              "stapleton",
+              "beryl"
+            ],
+            "at": [
+              1076.0,
+              753.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "The later account revises the sister presentation in chapter 7 · houn Chapter 15 L7036–7045"
+          }
+        ]
+      },
+      "books": [
+        {
+          "title": "Households",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+            "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+          ],
+          "routes": [
+            {
+              "name": "Forced",
+              "stops": [
+                "Lucy Ferrier",
+                "Enoch Drebber"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Forced marriage · stud Part II · Chapter V L3998–4032"
+            },
+            {
+              "name": "Concealed",
+              "stops": [
+                "Rodger Baskerville junior",
+                "Beryl Garcia"
+              ],
+              "refs": [
+                1
+              ],
+              "note": "The later account revises the sister presentation in chapter 7 · houn Chapter 15 L7036–7045"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "sherlock-holmes-timeline",
+      "title": "Sherlock Holmes",
+      "name": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          263,
+          39
+        ],
+        "calendar": "A Study in Scarlet · two parts, relative order",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+          "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+        ],
+        "note": "Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open.",
+        "chronology": {
+          "basis": "A Study in Scarlet · two parts, relative order",
+          "uncertainty": "Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open.",
+          "travel": "No speed inference from screen distance.",
+          "refs": [
+            0
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t0",
+            "label": "American past",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 160,
+            "yBottom": 400,
+            "kind": "thread",
+            "tint": "#265976"
+          },
+          {
+            "id": "t1",
+            "label": "London",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 406,
+            "yBottom": 646,
+            "kind": "thread",
+            "tint": "#964319"
+          },
+          {
+            "id": "t2",
+            "label": "Clues",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 652,
+            "yBottom": 892,
+            "kind": "thread",
+            "tint": "#364f40"
+          }
+        ],
+        "events": [
+          {
+            "id": "adopt",
+            "name": "Ferrier and Lucy",
+            "track": "t0",
+            "t": 1,
+            "readingOrder": 11,
+            "segment": "seq",
+            "date": "earlier American history",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Ferrier claims the rescued child as Lucy.",
+            "locator": "stud Part II · Chapter I L2882–2892",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              258.7,
+              270.6
+            ]
+          },
+          {
+            "id": "love",
+            "name": "Hope courts Lucy",
+            "track": "t0",
+            "t": 2,
+            "readingOrder": 12,
+            "segment": "seq",
+            "date": "summer",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Hope seeks Lucy’s consent.",
+            "locator": "stud Part II · Chapter II L3174–3204",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              337.3,
+              270.6
+            ]
+          },
+          {
+            "id": "forced",
+            "name": "Forced marriage",
+            "track": "t0",
+            "t": 3,
+            "readingOrder": 13,
+            "segment": "seq",
+            "date": "before the pursuit",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Hope learns of the forced marriage.",
+            "locator": "stud Part II · Chapter V L3998–4031",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              416,
+              270.6
+            ]
+          },
+          {
+            "id": "strand",
+            "name": "Hotel",
+            "track": "t1",
+            "t": 4,
+            "readingOrder": 1,
+            "segment": "seq",
+            "date": "after service",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Watson stays in a private hotel.",
+            "locator": "stud Part I · Chapter I L119–129",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              494.7,
+              516.8
+            ]
+          },
+          {
+            "id": "criterion",
+            "name": "Old acquaintance",
+            "track": "t1",
+            "t": 5,
+            "readingOrder": 2,
+            "segment": "seq",
+            "date": "same day",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Stamford recognizes Watson.",
+            "locator": "stud Part I · Chapter I L131–138",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              573.3,
+              516.8
+            ]
+          },
+          {
+            "id": "intro",
+            "name": "The laboratory",
+            "track": "t1",
+            "t": 6,
+            "readingOrder": 3,
+            "segment": "seq",
+            "date": "after lunch",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Stamford introduces Watson to Holmes.",
+            "locator": "stud Part I · Chapter I L244–265",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              652,
+              516.8
+            ]
+          },
+          {
+            "id": "move",
+            "name": "The flat",
+            "track": "t1",
+            "t": 7,
+            "readingOrder": 4,
+            "segment": "seq",
+            "date": "next day",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "They take rooms at 221B.",
+            "locator": "stud Part I · Chapter II L409–420",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              730.7,
+              516.8
+            ]
+          },
+          {
+            "id": "message",
+            "name": "Gregson writes",
+            "track": "t2",
+            "t": 8,
+            "readingOrder": 5,
+            "segment": "seq",
+            "date": "overnight",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Gregson reports a body off Brixton Road.",
+            "locator": "stud Part I · Chapter III L840–859",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              809.3,
+              790
+            ]
+          },
+          {
+            "id": "rachel",
+            "name": "An unfinished name?",
+            "track": "t2",
+            "t": 9,
+            "readingOrder": 6,
+            "segment": "seq",
+            "date": "local sequence only",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lestrade reads the inscription as an unfinished name.",
+            "locator": "stud Part I · Chapter III L1148–1171",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              888,
+              790
+            ]
+          },
+          {
+            "id": "revenge",
+            "name": "A German noun",
+            "track": "t2",
+            "t": 10,
+            "readingOrder": 7,
+            "segment": "seq",
+            "date": "local sequence only",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Holmes supplies the German sense.",
+            "locator": "stud Part I · Chapter III L1240–1244",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              966.7,
+              790
+            ]
+          },
+          {
+            "id": "court",
+            "name": "Rance speaks",
+            "track": "t2",
+            "t": 11,
+            "readingOrder": 8,
+            "segment": "seq",
+            "date": "after 13:00 departure",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Rance gives his account.",
+            "locator": "stud Part I · Chapter IV L1367–1394",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1045.3,
+              790
+            ]
+          },
+          {
+            "id": "notice",
+            "name": "Ring notice",
+            "track": "t2",
+            "t": 12,
+            "readingOrder": 9,
+            "segment": "seq",
+            "date": "20:00–21:00 requested",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The ring advertisement names Watson.",
+            "locator": "stud Part I · Chapter V L1603–1607",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1124,
+              790
+            ]
+          },
+          {
+            "id": "arrest",
+            "name": "Hope identified",
+            "track": "t1",
+            "t": 13,
+            "readingOrder": 10,
+            "segment": "seq",
+            "date": "local sequence only",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Holmes identifies Jefferson Hope.",
+            "locator": "stud Part I · Chapter VII L2502–2528",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1202.7,
+              516.8
+            ]
+          },
+          {
+            "id": "decoy",
+            "name": "Hope explains",
+            "track": "t2",
+            "t": 14,
+            "readingOrder": 14,
+            "segment": "seq",
+            "date": "retrospective",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Hope explains the deliberate misdirection. The speech is retrospective.",
+            "locator": "stud Part II · Chapter VI L4481–4489",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1281.3,
+              790
+            ]
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Selected episode",
+          "bookOrder": [
+            "Selected passages"
+          ],
+          "presets": [
+            {
+              "id": "sequence",
+              "label": "Story order",
+              "projection": "story"
+            },
+            {
+              "id": "pages",
+              "label": "Passage order",
+              "projection": "reading"
+            },
+            {
+              "id": "thread",
+              "label": "London",
+              "projection": "story",
+              "trackIds": [
+                "t1"
+              ]
+            }
+          ]
+        },
+        "axis": {
+          "y": 135,
+          "xLeft": 180,
+          "xRight": 1360,
+          "label": "EPISODE RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true,
+              "segment": "seq"
+            }
+          ]
+        },
+        "scale": {
+          "unit": "step",
+          "xLeft": 180,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "seq",
+              "t0": 0,
+              "t1": 15,
+              "weight": 1,
+              "mode": "linear"
+            }
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Selected passages",
+          "sources": [
+            "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+            "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+          ],
+          "routes": [
+            {
+              "name": "American past",
+              "stops": [
+                "Ferrier and Lucy",
+                "Hope courts Lucy",
+                "Forced marriage"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open."
+            },
+            {
+              "name": "London",
+              "stops": [
+                "Hotel",
+                "Old acquaintance",
+                "The laboratory",
+                "The flat",
+                "Hope identified"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open."
+            },
+            {
+              "name": "Clues",
+              "stops": [
+                "Gregson writes",
+                "An unfinished name?",
+                "A German noun",
+                "Rance speaks",
+                "Ring notice",
+                "Hope explains"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Only this novel is ordered. The Utah events precede the London investigation. The final clue is Hope’s explanation in custody, distinct from the earlier act he describes. Keep the year of 4 March open."
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "sherlock-holmes-testimony",
+      "title": "Sherlock Holmes",
+      "name": "A name on a wall",
+      "author": "Arthur Conan Doyle",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "diagram",
+        "archetype": "testimony",
+        "subtitle": "What can one inscription prove?",
+        "edition": "PG 244 and 2852",
+        "note": "A Study in Scarlet. A reported address prompts a visit. Two readings of the inscription precede Hope’s account of his motive. Keep the police inquiry independent of the wall.",
+        "sources": [
+          "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+          "https://www.gutenberg.org/cache/epub/2852/pg2852.txt"
+        ],
+        "spec": {
+          "title": "Sherlock Holmes · A name on a wall",
+          "work": "Sherlock Holmes",
+          "edition": "PG 244 and 2852",
+          "propositions": [
+            {
+              "id": "p-letter",
+              "key": "letter",
+              "label": "Gregson’s report",
+              "summary": "A body is reported off Brixton Road.",
+              "locator": "stud Part I · Chapter III L840–859",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-wall",
+              "key": "wall",
+              "label": "RACHE",
+              "summary": "An incomplete name or a German noun?",
+              "locator": "stud Part I · Chapter III L1148–1171",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-testimony",
+              "key": "testimony",
+              "label": "Hope’s account",
+              "summary": "The writer reports his purpose.",
+              "locator": "stud Part II · Chapter VI L4481–4489",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-wire",
+              "key": "wire",
+              "label": "The police inquiry",
+              "summary": "The answer supplies a name.",
+              "locator": "stud Part II · Chapter VII L4690–4696",
+              "evidence": "primary"
+            }
+          ],
+          "carriers": [
+            {
+              "id": "c-letter",
+              "label": "Gregson’s report",
+              "medium": "letter",
+              "contentKey": "letter",
+              "locator": "stud Part I · Chapter III L840–859",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-wall",
+              "label": "RACHE",
+              "medium": "inscription",
+              "contentKey": "wall",
+              "locator": "stud Part I · Chapter III L1148–1171",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-testimony",
+              "label": "Hope’s account",
+              "medium": "speech",
+              "contentKey": "testimony",
+              "locator": "stud Part II · Chapter VI L4481–4489",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-wire",
+              "label": "The police inquiry",
+              "medium": "telegram",
+              "contentKey": "wire",
+              "locator": "stud Part II · Chapter VII L4690–4696",
+              "evidence": "primary"
+            }
+          ],
+          "actions": [
+            {
+              "id": "message-gregson",
+              "order": 1,
+              "actor": "Gregson",
+              "carrier": "c-letter",
+              "kind": "compose",
+              "claim": "Reports a body off Brixton Road.",
+              "locator": "stud Part I · Chapter III L840–859",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "message"
+            },
+            {
+              "id": "rachel-lestrade",
+              "order": 2,
+              "actor": "Lestrade",
+              "carrier": "c-wall",
+              "kind": "read",
+              "claim": "Reads an unfinished Rachel.",
+              "locator": "stud Part I · Chapter III L1148–1171",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "rachel"
+            },
+            {
+              "id": "revenge-holmes",
+              "order": 3,
+              "actor": "Sherlock Holmes",
+              "carrier": "c-wall",
+              "kind": "read",
+              "claim": "Gives the German sense of revenge.",
+              "locator": "stud Part I · Chapter III L1240–1244",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "revenge"
+            },
+            {
+              "id": "decoy-hope",
+              "order": 4,
+              "actor": "Jefferson Hope",
+              "carrier": "c-testimony",
+              "kind": "report",
+              "claim": "Explains the writing as a decoy.",
+              "locator": "stud Part II · Chapter VI L4481–4489",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "decoy"
+            },
+            {
+              "id": "cable-holmes",
+              "order": 5,
+              "actor": "Sherlock Holmes",
+              "carrier": "c-wire",
+              "kind": "report",
+              "claim": "Explains how he learned Hope’s name.",
+              "locator": "stud Part II · Chapter VII L4690–4696",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "cable"
+            }
+          ],
+          "attributions": [
+            {
+              "id": "a-rachel",
+              "label": "Unfinished name",
+              "speaker": "Lestrade",
+              "carrier": "c-wall",
+              "status": "disputed",
+              "locator": "stud Part I · Chapter III L1148–1171",
+              "note": "The reading belongs to Lestrade."
+            },
+            {
+              "id": "a-revenge",
+              "label": "Translation",
+              "speaker": "Holmes",
+              "carrier": "c-wall",
+              "status": "reported",
+              "locator": "stud Part I · Chapter III L1240–1244",
+              "note": "A translation alone does not establish motive."
+            },
+            {
+              "id": "a-decoy",
+              "label": "Deliberate decoy",
+              "speaker": "Hope",
+              "carrier": "c-testimony",
+              "status": "reported",
+              "locator": "stud Part II · Chapter VI L4481–4489",
+              "note": "A retrospective account of intent."
+            }
+          ],
+          "colophon": "A Study in Scarlet. A reported address prompts a visit. Two readings of the inscription precede Hope’s account of his motive. Keep the police inquiry independent of the wall."
+        },
+        "stops": [
+          {
+            "name": "1 · Gregson",
+            "at": [
+              389.09,
+              274
+            ],
+            "major": true,
+            "note": "Reports a body off Brixton Road. · stud Part I · Chapter III L840–859"
+          },
+          {
+            "name": "2 · Lestrade",
+            "at": [
+              531.05,
+              319.33
+            ],
+            "major": true,
+            "note": "Reads an unfinished Rachel. · stud Part I · Chapter III L1148–1171"
+          },
+          {
+            "name": "3 · Sherlock Holmes",
+            "at": [
+              673,
+              319.33
+            ],
+            "major": true,
+            "note": "Gives the German sense of revenge. · stud Part I · Chapter III L1240–1244"
+          },
+          {
+            "name": "4 · Jefferson Hope",
+            "at": [
+              814.95,
+              364.67
+            ],
+            "major": true,
+            "note": "Explains the writing as a decoy. · stud Part II · Chapter VI L4481–4489"
+          },
+          {
+            "name": "5 · Sherlock Holmes",
+            "at": [
+              956.91,
+              410
+            ],
+            "major": true,
+            "note": "Explains how he learned Hope’s name. · stud Part II · Chapter VII L4690–4696"
+          }
+        ]
+      },
+      "books": []
+    }
+  ],
+  "geometryProof": {
+    "cards": [
+      [
+        "ferrier",
+        113,
+        172,
+        224,
+        62
+      ],
+      [
+        "lucy",
+        548,
+        172,
+        224,
+        62
+      ],
+      [
+        "drebber",
+        998,
+        172,
+        224,
+        62
+      ],
+      [
+        "middle",
+        118,
+        447,
+        224,
+        62
+      ],
+      [
+        "charles",
+        479,
+        447,
+        224,
+        62
+      ],
+      [
+        "rodger",
+        808,
+        447,
+        224,
+        62
+      ],
+      [
+        "henry",
+        118,
+        722,
+        224,
+        62
+      ],
+      [
+        "stapleton",
+        808,
+        722,
+        224,
+        62
+      ],
+      [
+        "beryl",
+        1120,
+        722,
+        224,
+        62
+      ]
+    ],
+    "anchors": [
+      [
+        "message-gregson",
+        [
+          389.09,
+          274
+        ]
+      ],
+      [
+        "rachel-lestrade",
+        [
+          531.05,
+          319.33
+        ]
+      ],
+      [
+        "revenge-holmes",
+        [
+          673,
+          319.33
+        ]
+      ],
+      [
+        "decoy-hope",
+        [
+          814.95,
+          364.67
+        ]
+      ],
+      [
+        "cable-holmes",
+        [
+          956.91,
+          410
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      1792,
+      2944,
+      1341,
+      2402
+    ],
+    "projections": {
+      "story": {
+        "adopt": [
+          258.7,
+          270.6
+        ],
+        "love": [
+          337.3,
+          270.6
+        ],
+        "forced": [
+          416,
+          270.6
+        ],
+        "strand": [
+          494.7,
+          516.8
+        ],
+        "criterion": [
+          573.3,
+          516.8
+        ],
+        "intro": [
+          652,
+          516.8
+        ],
+        "move": [
+          730.7,
+          516.8
+        ],
+        "message": [
+          809.3,
+          790
+        ],
+        "rachel": [
+          888,
+          790
+        ],
+        "revenge": [
+          966.7,
+          790
+        ],
+        "court": [
+          1045.3,
+          790
+        ],
+        "notice": [
+          1124,
+          790
+        ],
+        "arrest": [
+          1202.7,
+          516.8
+        ],
+        "decoy": [
+          1281.3,
+          790
+        ]
+      },
+      "reading": {
+        "strand": [
+          208.3,
+          516.8
+        ],
+        "criterion": [
+          292.9,
+          516.8
+        ],
+        "intro": [
+          377.4,
+          516.8
+        ],
+        "move": [
+          462,
+          516.8
+        ],
+        "message": [
+          546.6,
+          790
+        ],
+        "rachel": [
+          631.1,
+          790
+        ],
+        "revenge": [
+          715.7,
+          790
+        ],
+        "court": [
+          812.3,
+          790
+        ],
+        "notice": [
+          896.9,
+          790
+        ],
+        "arrest": [
+          981.4,
+          516.8
+        ],
+        "adopt": [
+          1066,
+          270.6
+        ],
+        "love": [
+          1150.6,
+          270.6
+        ],
+        "forced": [
+          1235.1,
+          270.6
+        ],
+        "decoy": [
+          1319.7,
+          790
+        ]
+      },
+      "thread": {
+        "strand": [
+          356.9,
+          554.3
+        ],
+        "criterion": [
+          541.1,
+          554.3
+        ],
+        "intro": [
+          725.3,
+          554.3
+        ],
+        "move": [
+          909.5,
+          554.3
+        ],
+        "arrest": [
+          1232.2,
+          554.3
+        ]
+      }
+    }
+  },
+  "eventEvidence": {
+    "adopt": "primary",
+    "love": "primary",
+    "forced": "primary",
+    "strand": "primary",
+    "criterion": "primary",
+    "intro": "primary",
+    "move": "primary",
+    "message": "primary",
+    "rachel": "primary",
+    "revenge": "primary",
+    "court": "primary",
+    "notice": "primary",
+    "arrest": "primary",
+    "decoy": "primary"
+  },
+  "sheetsSha256": "616694c61a0626a1fb2b8c68e96d9bb6a76ccf37f916ea80dcb1e5ba5b620931",
+  "selfCheck": "import hashlib,json,copy,itertools,math,subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Use Python with assertions enabled')\ndef load(f): return json.loads(Path(f).read_text())\ndef by(items):\n    result={r['id']:r for r in items}\n    assert len(result)==len(items)\n    return result\ndoc=load('research/blueprints/sherlock-holmes.json')\nstarter=load(doc['starter'])\nsource=by(starter.get('anchors') or starter['events'])\ndef unique_rectangles(rects):\n    for x,y,w,h in rects:\n        assert 0<=x<x+w<=1400 and 0<=y<y+h<=960\n    for (x,y,w,h),(u,v,p,q) in itertools.combinations(rects,2):\n        assert x+w+8<=u or u+p+8<=x or y+h+8<=v or v+q+8<=y\ndef check(maps):\n    assert list(by(maps))==doc['targets']\n    assert all(m['preview']==[0,0,1400,960] for m in maps)\n    m,g,t,d=[m['geography'] for m in maps]\n    assert [m['chart'],g['chart'],t['chart'],d['chart']]==['land','genealogy','timeline','diagram']\n    assert d['archetype']=='testimony'\n    route_stops=maps[0]['places']['settlements']\n    pins=doc['cartography']\n    assert len(by(pins['pins']))==len(route_stops)\n    expected_urls=[x['url'] for x in doc['citations']]\n    assert all(g0['sources'][:len(expected_urls)]==expected_urls for g0 in [m,g,t,d])\n    assert set(route_stops)=={p['name'] for p in pins['pins']}\n    for p in pins['pins']:\n        assert route_stops[p['name']]['at']==p['at']\n    if pins['frame']=='schematic':\n        assert m['allEstimated'] and 'width' not in m['scale']\n    else:\n        frame=by(load(pins['pack'])['frames'])[pins['frame']]\n        assert not m['allEstimated'] and m['scale']==frame['scale']\n        def M(v):return v if frame['kind']=='equirectangular' else math.degrees(math.asinh(math.tan(math.radians(v))))\n        for p in pins['pins']:\n            lon,lat=p['lonLat']\n            xy=[700+frame['k']*(lon-frame['lon0']),480-frame['k']*(M(lat)-M(frame['lat0']))]\n            assert math.dist(p['at'],xy)<0.0071\n    bands=[[b['left'],b['top'],b['right']-b['left'],b['bottom']-b['top']] for b in g['bands']]\n    unique_rectangles(bands)\n    boxes=[]\n    for n in g['nodes']:\n        x,y=n['at']\n        w,h=n['w'],n['h']\n        boxes.append([x-w/2,y-h/2,w,h])\n        assert n['locator'] and n['refs']\n        assert sum(a+8<=x-w/2 and x+w/2<=a+c-8 and b+32<=y-h/2 and y+h/2<=b+v-8 for a,b,c,v in bands)==1\n    for u in g['unions']:\n        x,y=u['at']\n        boxes.append([x-14,y-14,28,28])\n        assert len(set(u['partners']))==2 and not set(u['children']) & set(u['partners'])\n    unique_rectangles(boxes)\n    assert t['dynamic']['projections']==['story','reading']\n    assert [p['projection'] for p in t['dynamic']['presets']]==['story','reading','story']\n    events=by(t['events'])\n    ids=sorted(events,key=lambda k:list(source).index(k))\n    for i,k in enumerate(ids,1):\n        r=source[k]\n        ev=events[k]\n        assert ev['readingOrder']==i and ev['refs'] and ev['locator']\n        if 'locator' in r: assert ev['locator'].startswith(r['locator'])\n        else: assert ev['locator']==r['chapter']+' · L%d–%d'%tuple(r['lines']) and r['type']=='primary'\n        assert (ev['certainty']=='disputed')==(r.get('evidence')=='disputed')\n    f=doc['reversal']\n    first,last=f['earlier'],f['later']\n    assert events[first]['t']<events[last]['t'] and events[first]['readingOrder']>events[last]['readingOrder']\n    plate=d['spec']\n    cells=plate['actions']\n    assert len(by(cells))==5==len(d['stops'])\n    for cell in cells:\n        assert cell['refs'] and cell['locator']\n        if 'anchor' in cell:\n            r=source[cell['anchor']]\n            assert cell['evidence']==(r.get('type') or r['evidence'])\n    assert cells[1]['carrier']==cells[2]['carrier']=='c-wall' and cells[4]['carrier']=='c-wire'\n    assert [(r['kind'],r['from'],r['to']) for r in g['edges'] if r['to']=='lucy']==[('adoptive','ferrier','lucy')]\n    assert by(g['unions'])['concealed']['partners']==['stapleton','beryl']\n    assert all(source[k]['reading']=='stud' for k in events)\n    body=json.dumps({'version':1,'maps':maps})\n    proc=subprocess.run(['node','-e',\"\"\"const {worlds} = require('./engine/spec').compile({spec:'/dev/stdin'});\nconst [land,kin,time,plate] = worlds.map(w => w.geography);\nconst gen = require('./atlas/render/genealogy').prepare(kin);\nconst timeline = require('./atlas/render/timeline-layout');\nconst diagram = require('./atlas/render/diagram');\nconst { renderThumbSVG } = require('./tools/build');\nconst assert = require('node:assert/strict');\nconst views = {};\nfor(const p of time.dynamic.presets){\n  const r=timeline.prepare(time,{presetId:p.id});\n  assert.equal(r._dynamic?.projection || 'story',p.projection);\n  for (const [i,v] of r.events.entries()){\n    const [l,u,b,t]=v._labelBox;\n    assert(l>=0 && u>=0 && b<=1400 && t<=960,'label outside frame');\n    for(const q of r.events.slice(0,i)){\n      const [x,y,h,w]=q._labelBox;\n      assert(x>=b || h<=l || y>=t || w<=u,'overlapping labels');\n    }\n  }\n  views[p.id]=Object.fromEntries(r.events.map(v=>[v.id,v.at]));\n}\nconst hits = diagram.buildScene(worlds[3].styles.parchment,plate,diagram.prepare(plate),worlds[3]).hits;\nconst points = rows => Object.fromEntries(rows.map(v => [v.id,v.at]));\nconst cells = plate.spec.actions || plate.spec.samples || plate.spec.cues;\nconst positions = Object.fromEntries(cells.map(v => [v.id,hits.find(h => h.id===v.id).at]));\nconsole.log(JSON.stringify({\n  thumbnails: worlds.map(w => Buffer.byteLength(renderThumbSVG(w))),\n  cards: Object.fromEntries(gen.nodes.map(({id,_rect:r}) => [id,[r.x,r.y,r.w,r.h]])),\n  events: points(time.events),\n  views,\n  positions\n}));\"\"\"],input=body,text=True,capture_output=True)\n    assert proc.returncode==0,proc.stderr\n    result=json.loads(proc.stdout)\n    assert all(v<10000 for v in result['thumbnails'])\n    proof=doc['geometryProof']\n    assert result['thumbnails']==proof['thumbnailBytes']\n    assert [[k,*v] for k,v in result['cards'].items()]==proof['cards']\n    assert list(map(list,result['positions'].items()))==proof['anchors']\n    assert list(result['cards'].values())==boxes[:len(g['nodes'])]\n    assert result['events']=={k:r['at'] for k,r in events.items()}\n    views=result['views']\n    assert proof['projections']=={'reading':views['pages'],'story':views['sequence'],'thread':views['thread']}\n    assert set(views['thread'])=={k for k,r in events.items() if r['track']=='t1'}\n    assert set(views['sequence'])==set(views['pages'])==set(events)\n    assert views['sequence'][first][0]<views['sequence'][last][0]\n    assert views['pages'][first][0]>views['pages'][last][0]\n    assert all(0<=x<=1400 and 0<=y<=960 for frame in views.values() for x,y in frame.values())\n    assert [r['at'] for r in d['stops']]==list(result['positions'].values())\n    assert hashlib.sha256(json.dumps(maps,sort_keys=True).encode()).hexdigest()==doc['sheetsSha256']\ncheck(doc['sheets'])\ndef reject(change,reason=''):\n    maps=copy.deepcopy(doc['sheets'])\n    change(maps)\n    try:\n        check(maps)\n    except AssertionError as err:\n        assert reason in str(err),str(err)\n        return\n    raise AssertionError('mutation accepted')\nfailures=[\n    lambda m:m[0]['preview'].__setitem__(2,1399),\n    lambda m:m[0]['geography']['scale'].update(width=3),\n    lambda m:m[1]['geography']['nodes'][0].update(at=m[1]['geography']['nodes'][1]['at']),\n    lambda m:m[1]['geography']['bands'][1].update(top=88),\n    lambda m:m[1]['geography']['unions'][0].update(at=m[1]['geography']['nodes'][0]['at']),\n    lambda m:m[2]['geography']['events'][0].update(readingOrder=900),\n    lambda m:m[2]['geography']['dynamic']['presets'][1].update(projection='story'),\n    lambda m:m[3]['geography']['spec']['actions'][0].update(evidence='secondary'),\n    lambda m:m[3]['geography']['stops'][0].update(at=[1,2]),\n    lambda m:m[2]['geography']['events'][0].update(at=[1,2]),\n    lambda m:m[1]['geography']['unions'][0].update(note='unsupported change'),\n    lambda m:m[3]['geography']['spec']['actions'][1].update(carrier='c-wire')\n]\nfor mutation in failures:reject(mutation)\nreject(lambda m:m[0]['books'][0]['routes'][0]['stops'].append('Lost stop'),'visits unknown stop Lost stop')\nreject(lambda m:m[1]['geography']['nodes'][0].update(refs=[555]),'bad geography source index')\nprint('PASS',len(failures)+2)\n"
+}

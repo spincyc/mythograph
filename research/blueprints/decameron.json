@@ -1,0 +1,2865 @@
+{
+  "id": "blueprint-decameron",
+  "title": "The Decameron · Who gets the last word?",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "starter": "research/expansion-v3/decameron.json",
+  "summary": "Compare all ten rulers with the opening and closing tellers. Recover two pairs of rest days, separate the retreat from the tale worlds and reunite Griselda’s children.",
+  "confidence": "Primary passages follow Payne · PG 23700 and Rigg · PG 13102. The selected story order, layout and routes are editorial. Each sheet compiles independently. Coverage is selective.",
+  "evidence": {
+    "primary": "Text, actions and reported speech in the cited edition. A report can be wrong.",
+    "secondary": "External base layers and gazetteer coordinates where present.",
+    "inferred": "All layout choices, joins, pins, paths between selected anchors and ordinal spacing.",
+    "disputed": "Alternative readings retained within the stated witness scope."
+  },
+  "edition": "Payne · PG 23700 and Rigg · PG 13102",
+  "citations": [
+    {
+      "id": "payne",
+      "type": "primary",
+      "label": "Giovanni Boccaccio, The Decameron, John Payne translation (originally Villon Society, 1886), Project Gutenberg 23700, HTML text and anchors",
+      "url": "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm"
+    },
+    {
+      "id": "rigg",
+      "type": "primary",
+      "label": "Boccaccio, The Decameron, J. M. Rigg translation, Volume II, Project Gutenberg 13102, X.8 opening",
+      "url": "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+    }
+  ],
+  "cartography": {
+    "frame": "schematic",
+    "positionEvidence": "inferred",
+    "pins": [
+      {
+        "id": "church",
+        "name": "Santa Maria Novella",
+        "locator": "I introduction, Tuesday assembly and X close",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          1150,
+          315
+        ]
+      },
+      {
+        "id": "hill",
+        "name": "First palace",
+        "locator": "I introduction, Wednesday departure",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          833,
+          179
+        ]
+      },
+      {
+        "id": "meadow",
+        "name": "Meadow",
+        "locator": "I and II introductions before the first speaker",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          868,
+          345
+        ]
+      },
+      {
+        "id": "palace",
+        "name": "Second palace",
+        "locator": "III introduction, Sunday westward walk",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          548,
+          190
+        ]
+      },
+      {
+        "id": "fountain",
+        "name": "Fountain lawn",
+        "locator": "III–VI openings and VIII introduction",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          529,
+          340
+        ]
+      },
+      {
+        "id": "valley",
+        "name": "Ladies’ Valley",
+        "locator": "VI close, Elisa’s excursion and VII opening",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          186,
+          350
+        ]
+      },
+      {
+        "id": "burgundy",
+        "name": "Burgundy",
+        "locator": "I.1 debt collection",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          180,
+          632
+        ]
+      },
+      {
+        "id": "rome",
+        "name": "Rome",
+        "locator": "I.2 Abraham’s inspection",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          418,
+          632
+        ]
+      },
+      {
+        "id": "naples",
+        "name": "Naples",
+        "locator": "II.5 horse market",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          656,
+          632
+        ]
+      },
+      {
+        "id": "messina",
+        "name": "Messina",
+        "locator": "IV.5 three brothers",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          894,
+          632
+        ]
+      },
+      {
+        "id": "certaldo",
+        "name": "Certaldo",
+        "locator": "VI.10 Cipolla arrives",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          1132,
+          632
+        ]
+      },
+      {
+        "id": "mugnone",
+        "name": "Mugnone",
+        "locator": "VIII.3 search",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          180,
+          797
+        ]
+      },
+      {
+        "id": "alexandria",
+        "name": "Alexandria",
+        "locator": "X.9 captive Torello",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          418,
+          797
+        ]
+      },
+      {
+        "id": "pavia",
+        "name": "Pavia",
+        "locator": "X.9 waking in church",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          656,
+          797
+        ]
+      },
+      {
+        "id": "saluzzo",
+        "name": "Saluzzo",
+        "locator": "X.10 Gualtieri’s court",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          894,
+          797
+        ]
+      }
+    ]
+  },
+  "kinshipEvidence": [
+    {
+      "id": "father",
+      "nodes": [
+        "giannucolo",
+        "griselda"
+      ],
+      "locator": "X.10 · marriage request at the cottage",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": []
+    },
+    {
+      "id": "saluzzo",
+      "nodes": [
+        "griselda",
+        "gualtieri",
+        "girl",
+        "boy"
+      ],
+      "locator": "X.10 recognition scene, p. 523 · X.10 · pp. 521–523",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "spouses"
+      ]
+    },
+    {
+      "id": "kin",
+      "nodes": [
+        "gualtieri",
+        "relative"
+      ],
+      "locator": "X.10 · pp. 521–522",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": []
+    },
+    {
+      "id": "bologna",
+      "nodes": [
+        "relative",
+        "panago"
+      ],
+      "locator": "X.10 · pp. 521–522",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": []
+    }
+  ],
+  "reversal": {
+    "earlier": "back",
+    "later": "pause-10",
+    "evidence": "inferred",
+    "scope": "Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred."
+  },
+  "targets": [
+    "decameron",
+    "decameron-genealogy",
+    "decameron-timeline",
+    "decameron-voices"
+  ],
+  "sheets": [
+    {
+      "version": 1,
+      "id": "decameron",
+      "title": "The Decameron",
+      "name": "The company and the tales",
+      "author": "Giovanni Boccaccio",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "land",
+        "survey": true,
+        "climate": "none",
+        "cartouche": [
+          250,
+          100
+        ],
+        "allEstimated": true,
+        "symbolScale": 0.78,
+        "sources": [
+          "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+          "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+        ],
+        "scale": {
+          "label": "SCHEMATIC · NO DISTANCE SCALE"
+        },
+        "note": "The upper stage contains the frame only. Each setting below belongs to an embedded story. The valley excursion on Day VI and the group gathering on VII differ. Later session sites remain open.",
+        "boundaries": [
+          [
+            [
+              59,
+              462
+            ],
+            [
+              1341,
+              462
+            ]
+          ]
+        ]
+      },
+      "land": {
+        "lakes": [
+          [
+            [
+              116,
+              240
+            ],
+            [
+              175,
+              213
+            ],
+            [
+              261,
+              242
+            ],
+            [
+              287,
+              294
+            ],
+            [
+              168,
+              306
+            ]
+          ]
+        ],
+        "blocks": [
+          [
+            [
+              790,
+              130
+            ],
+            [
+              971,
+              130
+            ],
+            [
+              971,
+              211
+            ],
+            [
+              790,
+              211
+            ]
+          ],
+          [
+            [
+              480,
+              150
+            ],
+            [
+              714,
+              150
+            ],
+            [
+              714,
+              223
+            ],
+            [
+              480,
+              223
+            ]
+          ]
+        ]
+      },
+      "places": {
+        "settlements": {
+          "Santa Maria Novella": {
+            "at": [
+              1150,
+              315
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "First palace": {
+            "at": [
+              833,
+              179
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Meadow": {
+            "at": [
+              868,
+              345
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Second palace": {
+            "at": [
+              548,
+              190
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Fountain lawn": {
+            "at": [
+              529,
+              340
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Ladies’ Valley": {
+            "at": [
+              186,
+              350
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Burgundy": {
+            "at": [
+              180,
+              632
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Rome": {
+            "at": [
+              418,
+              632
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Naples": {
+            "at": [
+              656,
+              632
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Messina": {
+            "at": [
+              894,
+              632
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Certaldo": {
+            "at": [
+              1132,
+              632
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Mugnone": {
+            "at": [
+              180,
+              797
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Alexandria": {
+            "at": [
+              418,
+              797
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Pavia": {
+            "at": [
+              656,
+              797
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Saluzzo": {
+            "at": [
+              894,
+              797
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          }
+        },
+        "regions": {
+          "Frame": [
+            35,
+            40,
+            1330,
+            405
+          ],
+          "Tales": [
+            35,
+            472,
+            1330,
+            430
+          ]
+        },
+        "titles": {
+          "THE COMPANY": [
+            694,
+            93,
+            0,
+            18,
+            "region"
+          ],
+          "SETTINGS WITHIN THE TALES": [
+            695,
+            536,
+            0,
+            18,
+            "region"
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Routes and references",
+          "sources": [
+            "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+            "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+          ],
+          "routes": [
+            {
+              "name": "Company",
+              "stops": [
+                "Santa Maria Novella",
+                "First palace",
+                "Meadow",
+                "Second palace",
+                "Fountain lawn",
+                "Ladies’ Valley",
+                "Second palace",
+                "Santa Maria Novella"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Selected frame movements through Day VII and the eventual return to Florence. VIII–X compressed. · I introduction, Tuesday assembly and X close, I introduction, Wednesday departure, I and II introductions before the first speaker, III introduction, Sunday westward walk, III–VI openings and VIII introduction, VI close, Elisa’s excursion and VII opening, III introduction, Sunday westward walk, I introduction, Tuesday assembly and X close"
+            },
+            {
+              "name": "Torello",
+              "stops": [
+                "Alexandria",
+                "Pavia"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "X.9. Supernatural return in a single story. · X.9 captive Torello, X.9 waking in church"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "decameron-genealogy",
+      "title": "The Decameron",
+      "name": "Griselda’s children",
+      "author": "Giovanni Boccaccio",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "genealogy",
+        "cartouche": [
+          285,
+          42
+        ],
+        "note": "X.10 is an embedded family, separate from the ten speakers. Gualtieri’s kinswoman rears his children in Bologna. His pretence about a new bride creates no second marriage.",
+        "sources": [
+          "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+          "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "X.10 · Griselda’s father",
+            "left": 32,
+            "right": 1368,
+            "top": 101,
+            "bottom": 306,
+            "kind": "generation",
+            "tint": "#295779"
+          },
+          {
+            "id": "row-2",
+            "label": "Saluzzo and Bologna",
+            "left": 32,
+            "right": 1368,
+            "top": 376,
+            "bottom": 581,
+            "kind": "generation",
+            "tint": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "label": "The children survive",
+            "left": 32,
+            "right": 1368,
+            "top": 651,
+            "bottom": 856,
+            "kind": "generation",
+            "tint": "#24604d"
+          }
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "X.10 · Griselda’s father",
+            "color": "#295779"
+          },
+          {
+            "id": "row-2",
+            "name": "Saluzzo and Bologna",
+            "color": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "name": "The children survive",
+            "color": "#24604d"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "giannucolo",
+            "name": "Giannucolo",
+            "at": [
+              177,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Keeps her clothing",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 · Gualtieri visits the cottage",
+            "major": true
+          },
+          {
+            "id": "griselda",
+            "name": "Griselda",
+            "at": [
+              177,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Returns to her father",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 reunion, p. 523",
+            "major": true
+          },
+          {
+            "id": "gualtieri",
+            "name": "Gualtieri",
+            "at": [
+              502,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Marquess of Saluzzo",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 reunion, p. 523",
+            "major": true
+          },
+          {
+            "id": "relative",
+            "name": "Kinswoman in Bologna",
+            "at": [
+              893,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Of Gualtieri’s family",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 · pp. 521–522",
+            "major": true
+          },
+          {
+            "id": "panago",
+            "name": "Gentleman of Panago",
+            "at": [
+              1218,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Panago household",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 · pp. 521–522",
+            "major": true
+          },
+          {
+            "id": "girl",
+            "name": "Daughter",
+            "at": [
+              177,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Twelve on return",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 · pp. 521–523",
+            "major": true
+          },
+          {
+            "id": "boy",
+            "name": "Son",
+            "at": [
+              502,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 224,
+            "h": 62,
+            "epithet": "Six on return",
+            "refs": [
+              0
+            ],
+            "locator": "X.10 · pp. 521–523",
+            "major": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "giannucolo",
+            "to": "griselda",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "X.10 · marriage request at the cottage",
+            "label": "Father"
+          },
+          {
+            "from": "gualtieri",
+            "to": "relative",
+            "kind": "kin",
+            "certainty": "canonical",
+            "note": "X.10 · pp. 521–522",
+            "label": "Kin"
+          }
+        ],
+        "unions": [
+          {
+            "id": "saluzzo",
+            "partners": [
+              "griselda",
+              "gualtieri"
+            ],
+            "at": [
+              339.5,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [
+              "girl",
+              "boy"
+            ],
+            "note": "X.10 recognition scene, p. 523 · X.10 · pp. 521–523",
+            "busY": 598.0
+          },
+          {
+            "id": "bologna",
+            "partners": [
+              "relative",
+              "panago"
+            ],
+            "at": [
+              1055.5,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "X.10 · pp. 521–522"
+          }
+        ]
+      },
+      "books": [
+        {
+          "title": "Households",
+          "sources": [
+            "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+            "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+          ],
+          "routes": [
+            {
+              "name": "Saluzzo",
+              "stops": [
+                "Griselda",
+                "Gualtieri",
+                "Daughter",
+                "Son"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "X.10 recognition scene, p. 523 · X.10 · pp. 521–523"
+            },
+            {
+              "name": "Bologna",
+              "stops": [
+                "Kinswoman in Bologna",
+                "Gentleman of Panago"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "X.10 · pp. 521–522"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "decameron-timeline",
+      "title": "The Decameron",
+      "name": "The company’s calendar",
+      "author": "Giovanni Boccaccio",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          263,
+          39
+        ],
+        "calendar": "1348 · relative weekdays from Tuesday assembly",
+        "sources": [
+          "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+          "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+        ],
+        "note": "Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred.",
+        "chronology": {
+          "basis": "1348 · relative weekdays from Tuesday assembly",
+          "uncertainty": "Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred.",
+          "travel": "No speed inference from screen distance.",
+          "refs": [
+            0
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t0",
+            "label": "Frame",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 160,
+            "yBottom": 400,
+            "kind": "thread",
+            "tint": "#265976"
+          },
+          {
+            "id": "t1",
+            "label": "Ten sessions",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 406,
+            "yBottom": 646,
+            "kind": "thread",
+            "tint": "#964319"
+          },
+          {
+            "id": "t2",
+            "label": "Rest days",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 652,
+            "yBottom": 892,
+            "kind": "thread",
+            "tint": "#364f40"
+          }
+        ],
+        "events": [
+          {
+            "id": "meet",
+            "name": "Assembly",
+            "track": "t0",
+            "t": 0,
+            "readingOrder": 1,
+            "segment": "seq",
+            "date": "Slot 0 · Tuesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Seven women and three men assemble.",
+            "locator": "I introduction, plague year and Tuesday",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              249.4,
+              262.8
+            ]
+          },
+          {
+            "id": "session-1",
+            "name": "Pampinea",
+            "track": "t1",
+            "t": 1,
+            "readingOrder": 2,
+            "segment": "seq",
+            "date": "Slot 1 · Wednesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Pampinea presides over ten stories.",
+            "locator": "Day 1 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              318.8,
+              537
+            ]
+          },
+          {
+            "id": "session-2",
+            "name": "Filomena",
+            "track": "t1",
+            "t": 2,
+            "readingOrder": 3,
+            "segment": "seq",
+            "date": "Slot 2 · Thursday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Filomena presides over ten stories.",
+            "locator": "Day 2 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              388.2,
+              537
+            ]
+          },
+          {
+            "id": "pause-3",
+            "name": "Friday pause I",
+            "track": "t2",
+            "t": 3,
+            "readingOrder": 4,
+            "segment": "seq",
+            "date": "Slot 3 · Friday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Pause for Friday devotion.",
+            "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              457.6,
+              815.2
+            ]
+          },
+          {
+            "id": "pause-4",
+            "name": "Saturday pause I",
+            "track": "t2",
+            "t": 4,
+            "readingOrder": 5,
+            "segment": "seq",
+            "date": "Slot 4 · Saturday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Saturday pause continues.",
+            "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              527.1,
+              815.2
+            ]
+          },
+          {
+            "id": "session-3",
+            "name": "Neifile",
+            "track": "t1",
+            "t": 5,
+            "readingOrder": 6,
+            "segment": "seq",
+            "date": "Slot 5 · Sunday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Neifile presides over ten stories.",
+            "locator": "Day 3 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              596.5,
+              537
+            ]
+          },
+          {
+            "id": "session-4",
+            "name": "Filostrato",
+            "track": "t1",
+            "t": 6,
+            "readingOrder": 7,
+            "segment": "seq",
+            "date": "Slot 6 · Monday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Filostrato presides over ten stories.",
+            "locator": "Day 4 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              665.9,
+              537
+            ]
+          },
+          {
+            "id": "session-5",
+            "name": "Fiammetta",
+            "track": "t1",
+            "t": 7,
+            "readingOrder": 8,
+            "segment": "seq",
+            "date": "Slot 7 · Tuesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Fiammetta presides over ten stories.",
+            "locator": "Day 5 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              735.3,
+              537
+            ]
+          },
+          {
+            "id": "session-6",
+            "name": "Elisa",
+            "track": "t1",
+            "t": 8,
+            "readingOrder": 9,
+            "segment": "seq",
+            "date": "Slot 8 · Wednesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Elisa presides over ten stories.",
+            "locator": "Day 6 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              804.7,
+              537
+            ]
+          },
+          {
+            "id": "session-7",
+            "name": "Dioneo",
+            "track": "t1",
+            "t": 9,
+            "readingOrder": 10,
+            "segment": "seq",
+            "date": "Slot 9 · Thursday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Dioneo presides over ten stories.",
+            "locator": "Day 7 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              874.1,
+              537
+            ]
+          },
+          {
+            "id": "back",
+            "name": "Palace return",
+            "track": "t0",
+            "t": 9,
+            "readingOrder": 13,
+            "segment": "seq",
+            "date": "Slot 9 · Thursday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Return to the palace after supper.",
+            "locator": "VII conclusion, before dancing",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              874.1,
+              262.8
+            ]
+          },
+          {
+            "id": "pause-10",
+            "name": "Friday pause II",
+            "track": "t2",
+            "t": 10,
+            "readingOrder": 11,
+            "segment": "seq",
+            "date": "Slot 10 · Friday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Pause for Friday devotion.",
+            "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              943.5,
+              815.2
+            ]
+          },
+          {
+            "id": "pause-11",
+            "name": "Saturday pause II",
+            "track": "t2",
+            "t": 11,
+            "readingOrder": 12,
+            "segment": "seq",
+            "date": "Slot 11 · Saturday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Saturday pause continues.",
+            "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1012.9,
+              815.2
+            ]
+          },
+          {
+            "id": "session-8",
+            "name": "Lauretta",
+            "track": "t1",
+            "t": 12,
+            "readingOrder": 14,
+            "segment": "seq",
+            "date": "Slot 12 · Sunday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lauretta presides over ten stories.",
+            "locator": "Day 8 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1082.4,
+              537
+            ]
+          },
+          {
+            "id": "session-9",
+            "name": "Emilia",
+            "track": "t1",
+            "t": 13,
+            "readingOrder": 15,
+            "segment": "seq",
+            "date": "Slot 13 · Monday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Emilia presides over ten stories.",
+            "locator": "Day 9 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1151.8,
+              537
+            ]
+          },
+          {
+            "id": "session-10",
+            "name": "Pamfilo",
+            "track": "t1",
+            "t": 14,
+            "readingOrder": 16,
+            "segment": "seq",
+            "date": "Slot 14 · Tuesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Pamfilo presides over ten stories.",
+            "locator": "Day 10 opening assembly through tenth tale",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1221.2,
+              537
+            ]
+          },
+          {
+            "id": "home",
+            "name": "Florence",
+            "track": "t0",
+            "t": 15,
+            "readingOrder": 17,
+            "segment": "seq",
+            "date": "Slot 15 · Wednesday",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The company returns to Florence and separates.",
+            "locator": "X conclusion, departure proposal and final paragraph",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1290.6,
+              262.8
+            ]
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Frame day",
+          "bookOrder": [
+            "Selected passages"
+          ],
+          "presets": [
+            {
+              "id": "sequence",
+              "label": "Story order",
+              "projection": "story"
+            },
+            {
+              "id": "pages",
+              "label": "Passage order",
+              "projection": "reading"
+            },
+            {
+              "id": "thread",
+              "label": "Ten sessions",
+              "projection": "story",
+              "trackIds": [
+                "t1"
+              ]
+            }
+          ]
+        },
+        "axis": {
+          "y": 135,
+          "xLeft": 180,
+          "xRight": 1360,
+          "label": "FRAME DAY",
+          "ticks": [
+            {
+              "t": 0,
+              "label": "0",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 2,
+              "label": "2",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 6,
+              "label": "6",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 8,
+              "label": "8",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 12,
+              "label": "12",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 14,
+              "label": "14",
+              "major": true,
+              "segment": "seq"
+            }
+          ]
+        },
+        "scale": {
+          "unit": "day",
+          "xLeft": 180,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "seq",
+              "t0": -1,
+              "t1": 16,
+              "weight": 1,
+              "mode": "linear"
+            }
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Selected passages",
+          "sources": [
+            "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+            "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+          ],
+          "routes": [
+            {
+              "name": "Frame",
+              "stops": [
+                "Assembly",
+                "Palace return",
+                "Florence"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred."
+            },
+            {
+              "name": "Ten sessions",
+              "stops": [
+                "Pampinea",
+                "Filomena",
+                "Neifile",
+                "Filostrato",
+                "Fiammetta",
+                "Elisa",
+                "Dioneo",
+                "Lauretta",
+                "Emilia",
+                "Pamfilo"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred."
+            },
+            {
+              "name": "Rest days",
+              "stops": [
+                "Friday pause I",
+                "Saturday pause I",
+                "Friday pause II",
+                "Saturday pause II"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. Tuesday assembly is slot zero. Two Friday and Saturday pairs intervene. Day VII and its closing return share slot nine. The text announces a pause before describing the evening return. No month or hour inferred."
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "decameron-voices",
+      "title": "The Decameron",
+      "name": "Who gets the last word?",
+      "author": "Giovanni Boccaccio",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "diagram",
+        "archetype": "score",
+        "subtitle": "How often does the ruler close the session?",
+        "edition": "Payne · PG 23700 and Rigg · PG 13102",
+        "note": "Ten sessions, three cues each. The stave separates the ruler, the first voice and the last voice. Day I closes before Dioneo acquires the privilege.",
+        "sources": [
+          "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm",
+          "https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671"
+        ],
+        "spec": {
+          "title": "The Decameron · Who gets the last word?",
+          "work": "The Decameron",
+          "edition": "Payne · PG 23700 and Rigg · PG 13102",
+          "axis": "Selected cue",
+          "summary": "Ten sessions, three cues each. The stave separates the ruler, the first voice and the last voice. Day I closes before Dioneo acquires the privilege.",
+          "header": {
+            "title": "The Decameron · Who gets the last word?",
+            "subtitle": "Ten sessions, three cues each. The stave separates the ruler, the first voice and the last voice. Day I closes before Dioneo acquires the privilege.",
+            "footerLeft": "Day heading → tale one → tale ten. Relative order only."
+          },
+          "staves": [
+            {
+              "id": "ruler",
+              "label": "Presiding ruler",
+              "category": "external",
+              "order": 0,
+              "staffLines": 3
+            },
+            {
+              "id": "first",
+              "label": "Opening voice",
+              "category": "voice",
+              "order": 1,
+              "staffLines": 3
+            },
+            {
+              "id": "last",
+              "label": "Closing voice",
+              "category": "voice",
+              "order": 2,
+              "staffLines": 3
+            }
+          ],
+          "sections": [
+            {
+              "label": "DAY 1",
+              "startLine": 1,
+              "endLine": 3
+            },
+            {
+              "label": "DAY 2",
+              "startLine": 4,
+              "endLine": 6
+            },
+            {
+              "label": "DAY 3",
+              "startLine": 7,
+              "endLine": 9
+            },
+            {
+              "label": "DAY 4",
+              "startLine": 10,
+              "endLine": 12
+            },
+            {
+              "label": "DAY 5",
+              "startLine": 13,
+              "endLine": 15
+            },
+            {
+              "label": "DAY 6",
+              "startLine": 16,
+              "endLine": 18
+            },
+            {
+              "label": "DAY 7",
+              "startLine": 19,
+              "endLine": 21
+            },
+            {
+              "label": "DAY 8",
+              "startLine": 22,
+              "endLine": 24
+            },
+            {
+              "label": "DAY 9",
+              "startLine": 25,
+              "endLine": 27
+            },
+            {
+              "label": "DAY 10",
+              "startLine": 28,
+              "endLine": 30
+            }
+          ],
+          "cues": [
+            {
+              "id": "day-1",
+              "line": 1,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Pampinea",
+              "sound": "Presides",
+              "locator": "Day 1 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Open choice"
+            },
+            {
+              "id": "d01-t01",
+              "line": 2,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Pamfilo",
+              "sound": "Ciappelletto’s sainthood",
+              "locator": "Day 1, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Ciappelletto’s sainthood · open"
+            },
+            {
+              "id": "d01-t10",
+              "line": 3,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Pampinea",
+              "sound": "Alberto answers mockery",
+              "locator": "Day 1, story 10, rubric and opening handoff and ruler from day heading",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Alberto answers mockery · open"
+            },
+            {
+              "id": "day-2",
+              "line": 4,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Filomena",
+              "sound": "Presides",
+              "locator": "Day 2 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Unexpected good fortune after reverses"
+            },
+            {
+              "id": "d02-t01",
+              "line": 5,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Neifile",
+              "sound": "Martellino’s false cure",
+              "locator": "Day 2, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Martellino’s false cure · assigned"
+            },
+            {
+              "id": "d02-t10",
+              "line": 6,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Paganino and a choice",
+              "locator": "Day 2, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Paganino and a choice · optional"
+            },
+            {
+              "id": "day-3",
+              "line": 7,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Neifile",
+              "sound": "Presides",
+              "locator": "Day 3 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Obtaining or recovering something by effort"
+            },
+            {
+              "id": "d03-t01",
+              "line": 8,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Filostrato",
+              "sound": "Masetto’s silence",
+              "locator": "Day 3, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Masetto’s silence · assigned"
+            },
+            {
+              "id": "d03-t10",
+              "line": 9,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Alibech in the desert",
+              "locator": "Day 3, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Alibech in the desert · optional"
+            },
+            {
+              "id": "day-4",
+              "line": 10,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Filostrato",
+              "sound": "Presides",
+              "locator": "Day 4 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Love ending unhappily"
+            },
+            {
+              "id": "d04-t01",
+              "line": 11,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Fiammetta",
+              "sound": "Ghismonda and Guiscardo",
+              "locator": "Day 4, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Ghismonda and Guiscardo · assigned"
+            },
+            {
+              "id": "d04-t10",
+              "line": 12,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "A chest and a supposed corpse",
+              "locator": "Day 4, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "A chest and a supposed corpse · optional"
+            },
+            {
+              "id": "day-5",
+              "line": 13,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Fiammetta",
+              "sound": "Presides",
+              "locator": "Day 5 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Love ending happily after adversity"
+            },
+            {
+              "id": "d05-t01",
+              "line": 14,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Pamfilo",
+              "sound": "Cimon at sea",
+              "locator": "Day 5, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Cimon at sea · assigned"
+            },
+            {
+              "id": "d05-t10",
+              "line": 15,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Pietro comes home",
+              "locator": "Day 5, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Pietro comes home · optional"
+            },
+            {
+              "id": "day-6",
+              "line": 16,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Elisa",
+              "sound": "Presides",
+              "locator": "Day 6 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Escaping danger or embarrassment by wit"
+            },
+            {
+              "id": "d06-t01",
+              "line": 17,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Filomena",
+              "sound": "Oretta interrupts",
+              "locator": "Day 6, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Oretta interrupts · assigned"
+            },
+            {
+              "id": "d06-t10",
+              "line": 18,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Cipolla’s coals",
+              "locator": "Day 6, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Cipolla’s coals · optional"
+            },
+            {
+              "id": "day-7",
+              "line": 19,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Dioneo",
+              "sound": "Presides",
+              "locator": "Day 7 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Wives deceiving husbands"
+            },
+            {
+              "id": "d07-t01",
+              "line": 20,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Emilia",
+              "sound": "Gianni hears knocking",
+              "locator": "Day 7, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Gianni hears knocking · assigned"
+            },
+            {
+              "id": "d07-t10",
+              "line": 21,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "News from beyond",
+              "locator": "Day 7, story 10, rubric and opening handoff and ruler from day heading",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "News from beyond · optional"
+            },
+            {
+              "id": "day-8",
+              "line": 22,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Lauretta",
+              "sound": "Presides",
+              "locator": "Day 8 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Tricks between women and men or among men"
+            },
+            {
+              "id": "d08-t01",
+              "line": 23,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Neifile",
+              "sound": "Gulfardo’s loan",
+              "locator": "Day 8, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Gulfardo’s loan · assigned"
+            },
+            {
+              "id": "d08-t10",
+              "line": 24,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "A merchant’s countertrick",
+              "locator": "Day 8, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "A merchant’s countertrick · optional"
+            },
+            {
+              "id": "day-9",
+              "line": 25,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Emilia",
+              "sound": "Presides",
+              "locator": "Day 9 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Open choice"
+            },
+            {
+              "id": "d09-t01",
+              "line": 26,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Filomena",
+              "sound": "Francesca’s tests",
+              "locator": "Day 9, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Francesca’s tests · open"
+            },
+            {
+              "id": "d09-t10",
+              "line": 27,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Gianni’s transformation",
+              "locator": "Day 9, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Gianni’s transformation · open"
+            },
+            {
+              "id": "day-10",
+              "line": 28,
+              "lane": "ruler",
+              "kind": "direction",
+              "agent": "Pamfilo",
+              "sound": "Presides",
+              "locator": "Day 10 heading and opening assembly",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Generosity or magnificence"
+            },
+            {
+              "id": "d10-t01",
+              "line": 29,
+              "lane": "first",
+              "kind": "spoken",
+              "agent": "Neifile",
+              "sound": "A knight’s reward",
+              "locator": "Day 10, story 1, rubric and last paragraph before rubric for speaker",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "A knight’s reward · assigned"
+            },
+            {
+              "id": "d10-t10",
+              "line": 30,
+              "lane": "last",
+              "kind": "spoken",
+              "agent": "Dioneo",
+              "sound": "Griselda’s children",
+              "locator": "Day 10, story 10, rubric and opening handoff",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "note": "Griselda’s children · optional"
+            }
+          ]
+        },
+        "stops": [
+          {
+            "name": "1 · Pampinea · Presides",
+            "at": [
+              270.53,
+              232.75
+            ],
+            "major": true,
+            "note": "Open choice · Day 1 heading and opening assembly"
+          },
+          {
+            "name": "2 · Pamfilo · Ciappelletto’s sainthood",
+            "at": [
+              305.07,
+              425.75
+            ],
+            "major": true,
+            "note": "Ciappelletto’s sainthood · open · Day 1, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "3 · Pampinea · Alberto answers mockery",
+            "at": [
+              339.59,
+              618.75
+            ],
+            "major": true,
+            "note": "Alberto answers mockery · open · Day 1, story 10, rubric and opening handoff and ruler from day heading"
+          },
+          {
+            "name": "4 · Filomena · Presides",
+            "at": [
+              374.12,
+              232.75
+            ],
+            "major": true,
+            "note": "Unexpected good fortune after reverses · Day 2 heading and opening assembly"
+          },
+          {
+            "name": "5 · Neifile · Martellino’s false cure",
+            "at": [
+              426.65,
+              425.75
+            ],
+            "major": true,
+            "note": "Martellino’s false cure · assigned · Day 2, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "6 · Dioneo · Paganino and a choice",
+            "at": [
+              461.19,
+              618.75
+            ],
+            "major": true,
+            "note": "Paganino and a choice · optional · Day 2, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "7 · Neifile · Presides",
+            "at": [
+              477.71,
+              232.75
+            ],
+            "major": true,
+            "note": "Obtaining or recovering something by effort · Day 3 heading and opening assembly"
+          },
+          {
+            "name": "8 · Filostrato · Masetto’s silence",
+            "at": [
+              530.24,
+              425.75
+            ],
+            "major": true,
+            "note": "Masetto’s silence · assigned · Day 3, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "9 · Dioneo · Alibech in the desert",
+            "at": [
+              564.77,
+              618.75
+            ],
+            "major": true,
+            "note": "Alibech in the desert · optional · Day 3, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "10 · Filostrato · Presides",
+            "at": [
+              581.3,
+              232.75
+            ],
+            "major": true,
+            "note": "Love ending unhappily · Day 4 heading and opening assembly"
+          },
+          {
+            "name": "11 · Fiammetta · Ghismonda and Guiscardo",
+            "at": [
+              633.83,
+              425.75
+            ],
+            "major": true,
+            "note": "Ghismonda and Guiscardo · assigned · Day 4, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "12 · Dioneo · A chest and a supposed corpse",
+            "at": [
+              686.36,
+              618.75
+            ],
+            "major": true,
+            "note": "A chest and a supposed corpse · optional · Day 4, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "13 · Fiammetta · Presides",
+            "at": [
+              684.89,
+              232.75
+            ],
+            "major": true,
+            "note": "Love ending happily after adversity · Day 5 heading and opening assembly"
+          },
+          {
+            "name": "14 · Pamfilo · Cimon at sea",
+            "at": [
+              737.43,
+              425.75
+            ],
+            "major": true,
+            "note": "Cimon at sea · assigned · Day 5, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "15 · Dioneo · Pietro comes home",
+            "at": [
+              753.95,
+              692.25
+            ],
+            "major": true,
+            "note": "Pietro comes home · optional · Day 5, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "16 · Elisa · Presides",
+            "at": [
+              788.48,
+              232.75
+            ],
+            "major": true,
+            "note": "Escaping danger or embarrassment by wit · Day 6 heading and opening assembly"
+          },
+          {
+            "name": "17 · Filomena · Oretta interrupts",
+            "at": [
+              823.01,
+              425.75
+            ],
+            "major": true,
+            "note": "Oretta interrupts · assigned · Day 6, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "18 · Dioneo · Cipolla’s coals",
+            "at": [
+              857.54,
+              618.75
+            ],
+            "major": true,
+            "note": "Cipolla’s coals · optional · Day 6, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "19 · Dioneo · Presides",
+            "at": [
+              892.06,
+              232.75
+            ],
+            "major": true,
+            "note": "Wives deceiving husbands · Day 7 heading and opening assembly"
+          },
+          {
+            "name": "20 · Emilia · Gianni hears knocking",
+            "at": [
+              926.59,
+              425.75
+            ],
+            "major": true,
+            "note": "Gianni hears knocking · assigned · Day 7, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "21 · Dioneo · News from beyond",
+            "at": [
+              961.13,
+              618.75
+            ],
+            "major": true,
+            "note": "News from beyond · optional · Day 7, story 10, rubric and opening handoff and ruler from day heading"
+          },
+          {
+            "name": "22 · Lauretta · Presides",
+            "at": [
+              995.65,
+              232.75
+            ],
+            "major": true,
+            "note": "Tricks between women and men or among men · Day 8 heading and opening assembly"
+          },
+          {
+            "name": "23 · Neifile · Gulfardo’s loan",
+            "at": [
+              1030.19,
+              425.75
+            ],
+            "major": true,
+            "note": "Gulfardo’s loan · assigned · Day 8, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "24 · Dioneo · A merchant’s countertrick",
+            "at": [
+              1064.72,
+              618.75
+            ],
+            "major": true,
+            "note": "A merchant’s countertrick · optional · Day 8, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "25 · Emilia · Presides",
+            "at": [
+              1099.24,
+              232.75
+            ],
+            "major": true,
+            "note": "Open choice · Day 9 heading and opening assembly"
+          },
+          {
+            "name": "26 · Filomena · Francesca’s tests",
+            "at": [
+              1133.78,
+              425.75
+            ],
+            "major": true,
+            "note": "Francesca’s tests · open · Day 9, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "27 · Dioneo · Gianni’s transformation",
+            "at": [
+              1186.3,
+              618.75
+            ],
+            "major": true,
+            "note": "Gianni’s transformation · open · Day 9, story 10, rubric and opening handoff"
+          },
+          {
+            "name": "28 · Pamfilo · Presides",
+            "at": [
+              1202.83,
+              232.75
+            ],
+            "major": true,
+            "note": "Generosity or magnificence · Day 10 heading and opening assembly"
+          },
+          {
+            "name": "29 · Neifile · A knight’s reward",
+            "at": [
+              1237.36,
+              425.75
+            ],
+            "major": true,
+            "note": "A knight’s reward · assigned · Day 10, story 1, rubric and last paragraph before rubric for speaker"
+          },
+          {
+            "name": "30 · Dioneo · Griselda’s children",
+            "at": [
+              1289.89,
+              618.75
+            ],
+            "major": true,
+            "note": "Griselda’s children · optional · Day 10, story 10, rubric and opening handoff"
+          }
+        ]
+      },
+      "books": []
+    }
+  ],
+  "geometryProof": {
+    "cards": [
+      [
+        "giannucolo",
+        65,
+        172,
+        224,
+        62
+      ],
+      [
+        "griselda",
+        65,
+        447,
+        224,
+        62
+      ],
+      [
+        "gualtieri",
+        390,
+        447,
+        224,
+        62
+      ],
+      [
+        "relative",
+        781,
+        447,
+        224,
+        62
+      ],
+      [
+        "panago",
+        1106,
+        447,
+        224,
+        62
+      ],
+      [
+        "girl",
+        65,
+        722,
+        224,
+        62
+      ],
+      [
+        "boy",
+        390,
+        722,
+        224,
+        62
+      ]
+    ],
+    "anchors": [
+      [
+        "day-1",
+        [
+          270.53,
+          232.75
+        ]
+      ],
+      [
+        "d01-t01",
+        [
+          305.07,
+          425.75
+        ]
+      ],
+      [
+        "d01-t10",
+        [
+          339.59,
+          618.75
+        ]
+      ],
+      [
+        "day-2",
+        [
+          374.12,
+          232.75
+        ]
+      ],
+      [
+        "d02-t01",
+        [
+          426.65,
+          425.75
+        ]
+      ],
+      [
+        "d02-t10",
+        [
+          461.19,
+          618.75
+        ]
+      ],
+      [
+        "day-3",
+        [
+          477.71,
+          232.75
+        ]
+      ],
+      [
+        "d03-t01",
+        [
+          530.24,
+          425.75
+        ]
+      ],
+      [
+        "d03-t10",
+        [
+          564.77,
+          618.75
+        ]
+      ],
+      [
+        "day-4",
+        [
+          581.3,
+          232.75
+        ]
+      ],
+      [
+        "d04-t01",
+        [
+          633.83,
+          425.75
+        ]
+      ],
+      [
+        "d04-t10",
+        [
+          686.36,
+          618.75
+        ]
+      ],
+      [
+        "day-5",
+        [
+          684.89,
+          232.75
+        ]
+      ],
+      [
+        "d05-t01",
+        [
+          737.43,
+          425.75
+        ]
+      ],
+      [
+        "d05-t10",
+        [
+          753.95,
+          692.25
+        ]
+      ],
+      [
+        "day-6",
+        [
+          788.48,
+          232.75
+        ]
+      ],
+      [
+        "d06-t01",
+        [
+          823.01,
+          425.75
+        ]
+      ],
+      [
+        "d06-t10",
+        [
+          857.54,
+          618.75
+        ]
+      ],
+      [
+        "day-7",
+        [
+          892.06,
+          232.75
+        ]
+      ],
+      [
+        "d07-t01",
+        [
+          926.59,
+          425.75
+        ]
+      ],
+      [
+        "d07-t10",
+        [
+          961.13,
+          618.75
+        ]
+      ],
+      [
+        "day-8",
+        [
+          995.65,
+          232.75
+        ]
+      ],
+      [
+        "d08-t01",
+        [
+          1030.19,
+          425.75
+        ]
+      ],
+      [
+        "d08-t10",
+        [
+          1064.72,
+          618.75
+        ]
+      ],
+      [
+        "day-9",
+        [
+          1099.24,
+          232.75
+        ]
+      ],
+      [
+        "d09-t01",
+        [
+          1133.78,
+          425.75
+        ]
+      ],
+      [
+        "d09-t10",
+        [
+          1186.3,
+          618.75
+        ]
+      ],
+      [
+        "day-10",
+        [
+          1202.83,
+          232.75
+        ]
+      ],
+      [
+        "d10-t01",
+        [
+          1237.36,
+          425.75
+        ]
+      ],
+      [
+        "d10-t10",
+        [
+          1289.89,
+          618.75
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      2809,
+      2567,
+      1453,
+      1704
+    ],
+    "projections": {
+      "story": {
+        "meet": [
+          249.4,
+          262.8
+        ],
+        "session-1": [
+          318.8,
+          537
+        ],
+        "session-2": [
+          388.2,
+          537
+        ],
+        "pause-3": [
+          457.6,
+          815.2
+        ],
+        "pause-4": [
+          527.1,
+          815.2
+        ],
+        "session-3": [
+          596.5,
+          537
+        ],
+        "session-4": [
+          665.9,
+          537
+        ],
+        "session-5": [
+          735.3,
+          537
+        ],
+        "session-6": [
+          804.7,
+          537
+        ],
+        "session-7": [
+          874.1,
+          537
+        ],
+        "back": [
+          874.1,
+          262.8
+        ],
+        "pause-10": [
+          943.5,
+          815.2
+        ],
+        "pause-11": [
+          1012.9,
+          815.2
+        ],
+        "session-8": [
+          1082.4,
+          537
+        ],
+        "session-9": [
+          1151.8,
+          537
+        ],
+        "session-10": [
+          1221.2,
+          537
+        ],
+        "home": [
+          1290.6,
+          262.8
+        ]
+      },
+      "reading": {
+        "meet": [
+          209.2,
+          262.8
+        ],
+        "session-1": [
+          273.9,
+          537
+        ],
+        "session-2": [
+          338.5,
+          537
+        ],
+        "pause-3": [
+          403.1,
+          815.2
+        ],
+        "pause-4": [
+          467.8,
+          815.2
+        ],
+        "session-3": [
+          532.4,
+          537
+        ],
+        "session-4": [
+          597,
+          537
+        ],
+        "session-5": [
+          661.6,
+          537
+        ],
+        "session-6": [
+          726.3,
+          537
+        ],
+        "session-7": [
+          822.9,
+          537
+        ],
+        "pause-10": [
+          894,
+          815.2
+        ],
+        "pause-11": [
+          965.1,
+          815.2
+        ],
+        "back": [
+          1036.2,
+          262.8
+        ],
+        "session-8": [
+          1107.3,
+          537
+        ],
+        "session-9": [
+          1178.4,
+          537
+        ],
+        "session-10": [
+          1249.5,
+          537
+        ],
+        "home": [
+          1320.6,
+          262.8
+        ]
+      },
+      "thread": {
+        "session-1": [
+          318.8,
+          554.3
+        ],
+        "session-2": [
+          388.2,
+          554.3
+        ],
+        "session-3": [
+          596.5,
+          554.3
+        ],
+        "session-4": [
+          665.9,
+          554.3
+        ],
+        "session-5": [
+          735.3,
+          554.3
+        ],
+        "session-6": [
+          804.7,
+          554.3
+        ],
+        "session-7": [
+          874.1,
+          554.3
+        ],
+        "session-8": [
+          1082.4,
+          554.3
+        ],
+        "session-9": [
+          1151.8,
+          554.3
+        ],
+        "session-10": [
+          1221.2,
+          554.3
+        ]
+      }
+    }
+  },
+  "eventEvidence": {
+    "meet": "primary",
+    "session-1": "primary",
+    "session-2": "primary",
+    "pause-3": "primary",
+    "pause-4": "primary",
+    "session-3": "primary",
+    "session-4": "primary",
+    "session-5": "primary",
+    "session-6": "primary",
+    "session-7": "primary",
+    "back": "primary",
+    "pause-10": "primary",
+    "pause-11": "primary",
+    "session-8": "primary",
+    "session-9": "primary",
+    "session-10": "primary",
+    "home": "primary"
+  },
+  "sheetsSha256": "99af526d5c923a52cfbee33960d18a10ed5bbc11ef20094853fcfb5eb80925d3",
+  "selfCheck": "import hashlib,json,copy,itertools,math,subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Use Python with assertions enabled')\ndef load(f): return json.loads(Path(f).read_text())\ndef by(items):\n    result={r['id']:r for r in items}\n    assert len(result)==len(items)\n    return result\ndoc=load('research/blueprints/decameron.json')\nstarter=load(doc['starter'])\nsource=by(starter.get('anchors') or starter['events'])\ndef unique_rectangles(rects):\n    for x,y,w,h in rects:\n        assert 0<=x<x+w<=1400 and 0<=y<y+h<=960\n    for (x,y,w,h),(u,v,p,q) in itertools.combinations(rects,2):\n        assert x+w+8<=u or u+p+8<=x or y+h+8<=v or v+q+8<=y\ndef check(maps):\n    assert list(by(maps))==doc['targets']\n    assert all(m['preview']==[0,0,1400,960] for m in maps)\n    m,g,t,d=[m['geography'] for m in maps]\n    assert [m['chart'],g['chart'],t['chart'],d['chart']]==['land','genealogy','timeline','diagram']\n    assert d['archetype']=='score'\n    route_stops=maps[0]['places']['settlements']\n    pins=doc['cartography']\n    assert len(by(pins['pins']))==len(route_stops)\n    expected_urls=[x['url'] for x in doc['citations']]\n    assert all(g0['sources'][:len(expected_urls)]==expected_urls for g0 in [m,g,t,d])\n    assert set(route_stops)=={p['name'] for p in pins['pins']}\n    for p in pins['pins']:\n        assert route_stops[p['name']]['at']==p['at']\n    if pins['frame']=='schematic':\n        assert m['allEstimated'] and 'width' not in m['scale']\n    else:\n        frame=by(load(pins['pack'])['frames'])[pins['frame']]\n        assert not m['allEstimated'] and m['scale']==frame['scale']\n        def M(v):return v if frame['kind']=='equirectangular' else math.degrees(math.asinh(math.tan(math.radians(v))))\n        for p in pins['pins']:\n            lon,lat=p['lonLat']\n            xy=[700+frame['k']*(lon-frame['lon0']),480-frame['k']*(M(lat)-M(frame['lat0']))]\n            assert math.dist(p['at'],xy)<0.0071\n    bands=[[b['left'],b['top'],b['right']-b['left'],b['bottom']-b['top']] for b in g['bands']]\n    unique_rectangles(bands)\n    boxes=[]\n    for n in g['nodes']:\n        x,y=n['at']\n        w,h=n['w'],n['h']\n        boxes.append([x-w/2,y-h/2,w,h])\n        assert n['locator'] and n['refs']\n        assert sum(a+8<=x-w/2 and x+w/2<=a+c-8 and b+32<=y-h/2 and y+h/2<=b+v-8 for a,b,c,v in bands)==1\n    for u in g['unions']:\n        x,y=u['at']\n        boxes.append([x-14,y-14,28,28])\n        assert len(set(u['partners']))==2 and not set(u['children']) & set(u['partners'])\n    unique_rectangles(boxes)\n    assert t['dynamic']['projections']==['story','reading']\n    assert [p['projection'] for p in t['dynamic']['presets']]==['story','reading','story']\n    events=by(t['events'])\n    ids=sorted(events,key=lambda k:list(source).index(k))\n    for i,k in enumerate(ids,1):\n        r=source[k]\n        ev=events[k]\n        assert ev['readingOrder']==i and ev['refs'] and ev['locator']\n        if 'locator' in r: assert ev['locator'].startswith(r['locator'])\n        else: assert ev['locator']==r['chapter']+' · L%d–%d'%tuple(r['lines']) and r['type']=='primary'\n        assert (ev['certainty']=='disputed')==(r.get('evidence')=='disputed')\n    f=doc['reversal']\n    first,last=f['earlier'],f['later']\n    assert events[first]['t']<events[last]['t'] and events[first]['readingOrder']>events[last]['readingOrder']\n    plate=d['spec']\n    cells=plate['cues']\n    assert len(by(cells))==30==len(d['stops'])\n    for cell in cells:\n        assert cell['refs'] and cell['locator']\n        if 'anchor' in cell:\n            r=source[cell['anchor']]\n            assert cell['evidence']==(r.get('type') or r['evidence'])\n    assert all(r['evidence']=='primary' and r['line']==i for i,r in enumerate(cells,1))\n    for c in cells:\n        anchor=by(starter['days']+starter['reading'])[c['id']]\n        assert (anchor.get('ruler') or anchor['narrator']).title()==c['agent']\n    assert [r['agent'] for r in cells[2::3]]==['Pampinea']+['Dioneo']*9\n    assert [r['t'] for r in events.values() if r['track']=='t2']==[3,4,10,11]\n    assert by(g['unions'])['saluzzo']['children']==['girl','boy']\n    body=json.dumps({'version':1,'maps':maps})\n    proc=subprocess.run(['node','-e',\"\"\"const {worlds} = require('./engine/spec').compile({spec:'/dev/stdin'});\nconst [land,kin,time,plate] = worlds.map(w => w.geography);\nconst gen = require('./atlas/render/genealogy').prepare(kin);\nconst timeline = require('./atlas/render/timeline-layout');\nconst diagram = require('./atlas/render/diagram');\nconst { renderThumbSVG } = require('./tools/build');\nconst assert = require('node:assert/strict');\nconst views = {};\nfor(const p of time.dynamic.presets){\n  const r=timeline.prepare(time,{presetId:p.id});\n  assert.equal(r._dynamic?.projection || 'story',p.projection);\n  for (const [i,v] of r.events.entries()){\n    const [l,u,b,t]=v._labelBox;\n    assert(l>=0 && u>=0 && b<=1400 && t<=960,'label outside frame');\n    for(const q of r.events.slice(0,i)){\n      const [x,y,h,w]=q._labelBox;\n      assert(x>=b || h<=l || y>=t || w<=u,'overlapping labels');\n    }\n  }\n  views[p.id]=Object.fromEntries(r.events.map(v=>[v.id,v.at]));\n}\nconst hits = diagram.buildScene(worlds[3].styles.parchment,plate,diagram.prepare(plate),worlds[3]).hits;\nconst points = rows => Object.fromEntries(rows.map(v => [v.id,v.at]));\nconst cells = plate.spec.actions || plate.spec.samples || plate.spec.cues;\nconst positions = Object.fromEntries(cells.map(v => [v.id,hits.find(h => h.id===v.id).at]));\nconsole.log(JSON.stringify({\n  thumbnails: worlds.map(w => Buffer.byteLength(renderThumbSVG(w))),\n  cards: Object.fromEntries(gen.nodes.map(({id,_rect:r}) => [id,[r.x,r.y,r.w,r.h]])),\n  events: points(time.events),\n  views,\n  positions\n}));\"\"\"],input=body,text=True,capture_output=True)\n    assert proc.returncode==0,proc.stderr\n    result=json.loads(proc.stdout)\n    assert all(v<10000 for v in result['thumbnails'])\n    proof=doc['geometryProof']\n    assert result['thumbnails']==proof['thumbnailBytes']\n    assert [[k,*v] for k,v in result['cards'].items()]==proof['cards']\n    assert list(map(list,result['positions'].items()))==proof['anchors']\n    assert list(result['cards'].values())==boxes[:len(g['nodes'])]\n    assert result['events']=={k:r['at'] for k,r in events.items()}\n    views=result['views']\n    assert proof['projections']=={'reading':views['pages'],'story':views['sequence'],'thread':views['thread']}\n    assert set(views['thread'])=={k for k,r in events.items() if r['track']=='t1'}\n    assert set(views['sequence'])==set(views['pages'])==set(events)\n    assert views['sequence'][first][0]<views['sequence'][last][0]\n    assert views['pages'][first][0]>views['pages'][last][0]\n    assert all(0<=x<=1400 and 0<=y<=960 for frame in views.values() for x,y in frame.values())\n    assert [r['at'] for r in d['stops']]==list(result['positions'].values())\n    assert hashlib.sha256(json.dumps(maps,sort_keys=True).encode()).hexdigest()==doc['sheetsSha256']\ncheck(doc['sheets'])\ndef reject(change,reason=''):\n    maps=copy.deepcopy(doc['sheets'])\n    change(maps)\n    try:\n        check(maps)\n    except AssertionError as err:\n        assert reason in str(err),str(err)\n        return\n    raise AssertionError('mutation accepted')\nfailures=[\n    lambda m:m[0]['preview'].__setitem__(2,1399),\n    lambda m:m[0]['geography']['scale'].update(width=3),\n    lambda m:m[1]['geography']['nodes'][0].update(at=m[1]['geography']['nodes'][1]['at']),\n    lambda m:m[1]['geography']['bands'][1].update(top=88),\n    lambda m:m[1]['geography']['unions'][0].update(at=m[1]['geography']['nodes'][0]['at']),\n    lambda m:m[2]['geography']['events'][0].update(readingOrder=900),\n    lambda m:m[2]['geography']['dynamic']['presets'][1].update(projection='story'),\n    lambda m:m[3]['geography']['spec']['cues'][0].update(evidence='secondary'),\n    lambda m:m[3]['geography']['stops'][0].update(at=[1,2]),\n    lambda m:m[2]['geography']['events'][0].update(at=[1,2]),\n    lambda m:m[1]['geography']['unions'][0].update(note='unsupported change'),\n    lambda m:m[3]['geography']['spec']['cues'][2].update(agent='Dioneo')\n]\nfor mutation in failures:reject(mutation)\nreject(lambda m:m[0]['books'][0]['routes'][0]['stops'].append('Lost stop'),'visits unknown stop Lost stop')\nreject(lambda m:m[1]['geography']['nodes'][0].update(refs=[555]),'bad geography source index')\nprint('PASS',len(failures)+2)\n"
+}

@@ -1,0 +1,2501 @@
+{
+  "id": "blueprint-wuthering-heights",
+  "title": "Wuthering Heights · Reading the ledge",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "starter": "research/expansion-v3/wuthering-heights.json",
+  "summary": "Compare Lockwood’s mistaken match with four marriages. Switch from his discovery of the ledge to the childhood it records and follow two conflicting accounts of the moor.",
+  "confidence": "Primary passages follow PG 768. The selected story order, layout and routes are editorial. Each sheet compiles independently. Coverage is selective.",
+  "evidence": {
+    "primary": "Text, actions and reported speech in the cited edition. A report can be wrong.",
+    "secondary": "External base layers and gazetteer coordinates where present.",
+    "inferred": "All layout choices, joins, pins, paths between selected anchors and ordinal spacing.",
+    "disputed": "Alternative readings retained within the stated witness scope."
+  },
+  "edition": "PG 768",
+  "citations": [
+    {
+      "id": "G",
+      "type": "primary",
+      "label": "Emily Brontë, Wuthering Heights, Project Gutenberg ebook 768, HTML, chapters I–XXXIV",
+      "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+    }
+  ],
+  "cartography": {
+    "frame": "schematic",
+    "positionEvidence": "inferred",
+    "pins": [
+      {
+        "id": "heights",
+        "name": "Wuthering Heights",
+        "locator": "I ¶8–12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          377,
+          269
+        ]
+      },
+      {
+        "id": "room",
+        "name": "Oak closet",
+        "locator": "III ¶2–6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          263,
+          194
+        ]
+      },
+      {
+        "id": "grange",
+        "name": "Thrushcross Grange",
+        "locator": "VI ¶6–13",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          978,
+          695
+        ]
+      },
+      {
+        "id": "park",
+        "name": "Grange park",
+        "locator": "XVIII ¶1–6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          1026,
+          572
+        ]
+      },
+      {
+        "id": "crags",
+        "name": "Penistone Crags",
+        "locator": "XVIII ¶6–17",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          811,
+          190
+        ]
+      },
+      {
+        "id": "cross",
+        "name": "Guide-stone",
+        "locator": "XXVI ¶1–2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          670,
+          498
+        ]
+      },
+      {
+        "id": "near",
+        "name": "Changed meeting",
+        "locator": "XXVI ¶1–6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          502,
+          374
+        ]
+      },
+      {
+        "id": "chapel",
+        "name": "Gimmerton Chapel",
+        "locator": "IX ¶125",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          266,
+          656
+        ]
+      },
+      {
+        "id": "graves",
+        "name": "Three graves",
+        "locator": "XVI ¶20",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          378,
+          789
+        ]
+      },
+      {
+        "id": "village",
+        "name": "Gimmerton",
+        "locator": "XXVIII ¶2–4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          175,
+          524
+        ]
+      },
+      {
+        "id": "moor",
+        "name": "Moor",
+        "locator": "XXXIV ¶69–72",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "at": [
+          788,
+          350
+        ]
+      }
+    ]
+  },
+  "kinshipEvidence": [
+    {
+      "id": "earnshaw-son",
+      "nodes": [
+        "earnshaw",
+        "hindley"
+      ],
+      "locator": "VI ¶1",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "parent-1"
+      ]
+    },
+    {
+      "id": "earnshaw-daughter",
+      "nodes": [
+        "earnshaw",
+        "elder"
+      ],
+      "locator": "V ¶5–8",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "parent-2"
+      ]
+    },
+    {
+      "id": "taken-in",
+      "nodes": [
+        "earnshaw",
+        "heath"
+      ],
+      "locator": "IV ¶34–39",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "takesIn-1"
+      ]
+    },
+    {
+      "id": "siblings",
+      "nodes": [
+        "edgar",
+        "isabella"
+      ],
+      "locator": "XIII ¶7",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "sibling-1"
+      ]
+    },
+    {
+      "id": "hindley-frances",
+      "nodes": [
+        "hindley",
+        "frances",
+        "hareton"
+      ],
+      "locator": "VII ¶1 · IV ¶34 · VIII ¶1–14",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "spouse-1",
+        "parent-3",
+        "parent-4"
+      ]
+    },
+    {
+      "id": "elder-edgar",
+      "nodes": [
+        "elder",
+        "edgar",
+        "younger"
+      ],
+      "locator": "IX ¶125–126 · XVI ¶1",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "spouse-2",
+        "parent-5",
+        "parent-6"
+      ]
+    },
+    {
+      "id": "isabella-heath",
+      "nodes": [
+        "isabella",
+        "heath",
+        "linton"
+      ],
+      "locator": "XIII ¶7,27 · XVII ¶66 · XX ¶1–26",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "spouse-3",
+        "parent-7",
+        "parent-8"
+      ]
+    },
+    {
+      "id": "younger-linton",
+      "nodes": [
+        "younger",
+        "linton"
+      ],
+      "locator": "XXVIII ¶11,36",
+      "evidence": "primary",
+      "refs": [
+        0
+      ],
+      "inputs": [
+        "spouse-4"
+      ]
+    }
+  ],
+  "reversal": {
+    "earlier": "key",
+    "later": "edgarDeath",
+    "evidence": "inferred",
+    "scope": "An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity."
+  },
+  "targets": [
+    "wuthering-heights",
+    "wuthering-heights-genealogy",
+    "wuthering-heights-timeline",
+    "wuthering-heights-disclosure"
+  ],
+  "sheets": [
+    {
+      "version": 1,
+      "id": "wuthering-heights",
+      "title": "Wuthering Heights",
+      "name": "Heights and Grange",
+      "author": "Emily Brontë",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "land",
+        "survey": true,
+        "climate": "none",
+        "cartouche": [
+          1186,
+          170
+        ],
+        "allEstimated": true,
+        "symbolScale": 0.78,
+        "sources": [
+          "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+        ],
+        "scale": {
+          "label": "SCHEMATIC · NO DISTANCE SCALE"
+        },
+        "note": "Both estates and every position are schematic. The guide-stone appointment changes before the detention. The changed ground is said to be scarcely a quarter mile from Linton’s door (XXVI ¶1–4)."
+      },
+      "land": {
+        "blocks": [
+          [
+            [
+              200,
+              150
+            ],
+            [
+              565,
+              150
+            ],
+            [
+              565,
+              310
+            ],
+            [
+              200,
+              310
+            ]
+          ],
+          [
+            [
+              867,
+              540
+            ],
+            [
+              1230,
+              540
+            ],
+            [
+              1230,
+              750
+            ],
+            [
+              867,
+              750
+            ]
+          ]
+        ],
+        "ridges": [
+          [
+            [
+              678,
+              207
+            ],
+            [
+              756,
+              134
+            ],
+            [
+              911,
+              116
+            ],
+            [
+              1054,
+              154
+            ]
+          ]
+        ],
+        "roads": [
+          {
+            "kind": "track",
+            "minZoom": 1,
+            "points": [
+              [
+                175,
+                524
+              ],
+              [
+                266,
+                656
+              ],
+              [
+                378,
+                789
+              ]
+            ]
+          },
+          {
+            "kind": "track",
+            "minZoom": 1,
+            "points": [
+              [
+                978,
+                695
+              ],
+              [
+                1026,
+                572
+              ],
+              [
+                670,
+                498
+              ],
+              [
+                502,
+                374
+              ],
+              [
+                377,
+                269
+              ]
+            ]
+          },
+          {
+            "kind": "track",
+            "minZoom": 1,
+            "points": [
+              [
+                670,
+                498
+              ],
+              [
+                788,
+                350
+              ],
+              [
+                811,
+                190
+              ]
+            ]
+          }
+        ]
+      },
+      "places": {
+        "settlements": {
+          "Wuthering Heights": {
+            "at": [
+              377,
+              269
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Oak closet": {
+            "at": [
+              263,
+              194
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Thrushcross Grange": {
+            "at": [
+              978,
+              695
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Grange park": {
+            "at": [
+              1026,
+              572
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Penistone Crags": {
+            "at": [
+              811,
+              190
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Guide-stone": {
+            "at": [
+              670,
+              498
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Changed meeting": {
+            "at": [
+              502,
+              374
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Gimmerton Chapel": {
+            "at": [
+              266,
+              656
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Three graves": {
+            "at": [
+              378,
+              789
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Gimmerton": {
+            "at": [
+              175,
+              524
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          },
+          "Moor": {
+            "at": [
+              788,
+              350
+            ],
+            "offset": [
+              10,
+              3
+            ],
+            "major": true
+          }
+        },
+        "regions": {
+          "Heights": [
+            170,
+            104,
+            460,
+            323
+          ],
+          "Park": [
+            800,
+            460,
+            534,
+            340
+          ]
+        },
+        "titles": {}
+      },
+      "books": [
+        {
+          "title": "Routes and references",
+          "sources": [
+            "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+          ],
+          "routes": [
+            {
+              "name": "Younger Catherine and Ellen",
+              "stops": [
+                "Thrushcross Grange",
+                "Grange park",
+                "Guide-stone",
+                "Changed meeting",
+                "Wuthering Heights"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Compressed sequence of two appointments. The guide-stone is a reference for the change of plan. XXVI–XXVII. · VI ¶6–13, XVIII ¶1–6, XXVI ¶1–2, XXVI ¶1–6, I ¶8–12"
+            },
+            {
+              "name": "Lockwood",
+              "stops": [
+                "Thrushcross Grange",
+                "Wuthering Heights",
+                "Oak closet"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "First and second visit condensed. The closet is inside the house. I–III. · VI ¶6–13, I ¶8–12, III ¶2–6"
+            },
+            {
+              "name": "Final visit",
+              "stops": [
+                "Wuthering Heights",
+                "Three graves"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Lockwood goes to the kirkyard. XXXIV ¶83–84. · I ¶8–12, XVI ¶20"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "wuthering-heights-genealogy",
+      "title": "Wuthering Heights",
+      "name": "Earnshaw and Linton",
+      "author": "Emily Brontë",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "genealogy",
+        "cartouche": [
+          285,
+          42
+        ],
+        "note": "Three generations, two Catherines. The father takes Heathcliff in without establishing biological descent. The younger Catherine’s prospective wedding with Hareton stays outside the union register.",
+        "sources": [
+          "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+        ],
+        "bands": [
+          {
+            "id": "row-1",
+            "label": "The Earnshaw household",
+            "left": 32,
+            "right": 1368,
+            "top": 101,
+            "bottom": 306,
+            "kind": "generation",
+            "tint": "#295779"
+          },
+          {
+            "id": "row-2",
+            "label": "Three households",
+            "left": 32,
+            "right": 1368,
+            "top": 376,
+            "bottom": 581,
+            "kind": "generation",
+            "tint": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "label": "The cousins",
+            "left": 32,
+            "right": 1368,
+            "top": 651,
+            "bottom": 856,
+            "kind": "generation",
+            "tint": "#24604d"
+          }
+        ],
+        "houses": [
+          {
+            "id": "row-1",
+            "name": "The Earnshaw household",
+            "color": "#295779"
+          },
+          {
+            "id": "row-2",
+            "name": "Three households",
+            "color": "#963b2d"
+          },
+          {
+            "id": "row-3",
+            "name": "The cousins",
+            "color": "#24604d"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "earnshaw",
+            "name": "Mr Earnshaw",
+            "at": [
+              700,
+              203
+            ],
+            "house": "row-1",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Takes in Heathcliff",
+            "refs": [
+              0
+            ],
+            "locator": "IV ¶34–39",
+            "major": true
+          },
+          {
+            "id": "frances",
+            "name": "Frances",
+            "at": [
+              149,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Hareton’s mother",
+            "refs": [
+              0
+            ],
+            "locator": "VIII ¶1–14",
+            "major": true
+          },
+          {
+            "id": "hindley",
+            "name": "Hindley Earnshaw",
+            "at": [
+              363,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Hareton’s father",
+            "refs": [
+              0
+            ],
+            "locator": "IV ¶34",
+            "major": true
+          },
+          {
+            "id": "elder",
+            "name": "Catherine Earnshaw",
+            "at": [
+              593,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "The elder Catherine",
+            "refs": [
+              0
+            ],
+            "locator": "IX ¶125–126",
+            "major": true
+          },
+          {
+            "id": "edgar",
+            "name": "Edgar Linton",
+            "at": [
+              807,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Isabella’s brother",
+            "refs": [
+              0
+            ],
+            "locator": "XVI ¶1–2",
+            "major": true
+          },
+          {
+            "id": "isabella",
+            "name": "Isabella Linton",
+            "at": [
+              1037,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Edgar’s sister",
+            "refs": [
+              0
+            ],
+            "locator": "XIII ¶7–12",
+            "major": true
+          },
+          {
+            "id": "heath",
+            "name": "Heathcliff",
+            "at": [
+              1251,
+              478
+            ],
+            "house": "row-2",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Linton’s father",
+            "refs": [
+              0
+            ],
+            "locator": "XVII ¶92",
+            "major": true
+          },
+          {
+            "id": "hareton",
+            "name": "Hareton Earnshaw",
+            "at": [
+              256,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Books and lessons",
+            "refs": [
+              0
+            ],
+            "locator": "IV ¶23–34",
+            "major": true
+          },
+          {
+            "id": "younger",
+            "name": "Catherine Linton",
+            "at": [
+              700,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "The younger Catherine",
+            "refs": [
+              0
+            ],
+            "locator": "IV ¶10–23",
+            "major": true
+          },
+          {
+            "id": "linton",
+            "name": "Linton Heathcliff",
+            "at": [
+              1144,
+              753
+            ],
+            "house": "row-3",
+            "kind": "person",
+            "w": 168,
+            "h": 62,
+            "epithet": "Son of Isabella",
+            "refs": [
+              0
+            ],
+            "locator": "XVII ¶66–70",
+            "major": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "earnshaw",
+            "to": "hindley",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "VI ¶1",
+            "label": "Earnshaw Son"
+          },
+          {
+            "from": "earnshaw",
+            "to": "elder",
+            "kind": "parent",
+            "certainty": "canonical",
+            "note": "V ¶5–8",
+            "label": "Earnshaw Daughter"
+          },
+          {
+            "from": "earnshaw",
+            "to": "heath",
+            "kind": "foster",
+            "certainty": "canonical",
+            "note": "IV ¶34–39",
+            "label": "Taken In"
+          },
+          {
+            "from": "edgar",
+            "to": "isabella",
+            "kind": "kin",
+            "certainty": "canonical",
+            "note": "XIII ¶7",
+            "label": "Siblings"
+          }
+        ],
+        "unions": [
+          {
+            "id": "hindley-frances",
+            "partners": [
+              "hindley",
+              "frances"
+            ],
+            "at": [
+              256.0,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [
+              "hareton"
+            ],
+            "note": "VII ¶1 · IV ¶34 · VIII ¶1–14",
+            "busY": 598.0
+          },
+          {
+            "id": "elder-edgar",
+            "partners": [
+              "elder",
+              "edgar"
+            ],
+            "at": [
+              700.0,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [
+              "younger"
+            ],
+            "note": "IX ¶125–126 · XVI ¶1",
+            "busY": 598.0
+          },
+          {
+            "id": "isabella-heath",
+            "partners": [
+              "isabella",
+              "heath"
+            ],
+            "at": [
+              1144.0,
+              478.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [
+              "linton"
+            ],
+            "note": "XIII ¶7,27 · XVII ¶66 · XX ¶1–26",
+            "busY": 598.0
+          },
+          {
+            "id": "younger-linton",
+            "partners": [
+              "younger",
+              "linton"
+            ],
+            "at": [
+              922.0,
+              753.0
+            ],
+            "kind": "marriage",
+            "certainty": "canonical",
+            "children": [],
+            "note": "Reported marriage after confinement · XXVIII ¶11,36"
+          }
+        ]
+      },
+      "books": [
+        {
+          "title": "Households",
+          "sources": [
+            "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+          ],
+          "routes": [
+            {
+              "name": "Hindley Frances",
+              "stops": [
+                "Hindley Earnshaw",
+                "Frances",
+                "Hareton Earnshaw"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "VII ¶1 · IV ¶34 · VIII ¶1–14"
+            },
+            {
+              "name": "Elder Edgar",
+              "stops": [
+                "Catherine Earnshaw",
+                "Edgar Linton",
+                "Catherine Linton"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "IX ¶125–126 · XVI ¶1"
+            },
+            {
+              "name": "Isabella Heath",
+              "stops": [
+                "Isabella Linton",
+                "Heathcliff",
+                "Linton Heathcliff"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "XIII ¶7,27 · XVII ¶66 · XX ¶1–26"
+            },
+            {
+              "name": "Younger Linton",
+              "stops": [
+                "Catherine Linton",
+                "Linton Heathcliff"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Reported marriage after confinement · XXVIII ¶11,36"
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "wuthering-heights-timeline",
+      "title": "Wuthering Heights",
+      "name": "Nelly’s account",
+      "author": "Emily Brontë",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "timeline",
+        "archetype": "chronicle",
+        "cartouche": [
+          263,
+          39
+        ],
+        "calendar": "1801 and September 1802 · relative family sequence",
+        "sources": [
+          "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+        ],
+        "note": "An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity.",
+        "chronology": {
+          "basis": "1801 and September 1802 · relative family sequence",
+          "uncertainty": "An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity.",
+          "travel": "No speed inference from screen distance.",
+          "refs": [
+            0
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t0",
+            "label": "Early history",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 160,
+            "yBottom": 400,
+            "kind": "thread",
+            "tint": "#265976"
+          },
+          {
+            "id": "t1",
+            "label": "Next generation",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 406,
+            "yBottom": 646,
+            "kind": "thread",
+            "tint": "#964319"
+          },
+          {
+            "id": "t2",
+            "label": "Lockwood",
+            "xLeft": 180,
+            "xRight": 1360,
+            "yTop": 652,
+            "yBottom": 892,
+            "kind": "thread",
+            "tint": "#364f40"
+          }
+        ],
+        "events": [
+          {
+            "id": "brought",
+            "name": "The foundling",
+            "track": "t0",
+            "t": 1,
+            "readingOrder": 6,
+            "segment": "seq",
+            "date": "third evening of absence",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "A child enters the household and receives the name of a deceased son",
+            "locator": "IV ¶35–39",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              231.3,
+              267.9
+            ]
+          },
+          {
+            "id": "hearing",
+            "name": "An incomplete hearing",
+            "track": "t0",
+            "t": 2,
+            "readingOrder": 7,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Nelly sees Heathcliff leave before the explanation is complete",
+            "locator": "IX ¶83–91",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              282.6,
+              267.9
+            ]
+          },
+          {
+            "id": "wedding",
+            "name": "Chapel wedding",
+            "track": "t0",
+            "t": 3,
+            "readingOrder": 8,
+            "segment": "seq",
+            "date": "three years after Edgar’s father died",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Edgar marries Catherine and Nelly moves with her",
+            "locator": "IX ¶125–126",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              333.9,
+              267.9
+            ]
+          },
+          {
+            "id": "birth",
+            "name": "Catherine born",
+            "track": "t1",
+            "t": 4,
+            "readingOrder": 9,
+            "segment": "seq",
+            "date": "about midnight",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Birth of the younger Catherine",
+            "locator": "XVI ¶1",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              385.2,
+              513.7
+            ]
+          },
+          {
+            "id": "loss",
+            "name": "Her mother dies",
+            "track": "t0",
+            "t": 5,
+            "readingOrder": 10,
+            "segment": "seq",
+            "date": "two hours after birth",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Death of the elder Catherine",
+            "locator": "XVI ¶1",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              436.5,
+              267.9
+            ]
+          },
+          {
+            "id": "birthday",
+            "name": "Sixteenth birthday",
+            "track": "t1",
+            "t": 6,
+            "readingOrder": 11,
+            "segment": "seq",
+            "date": "20 March, age 16",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "A sixteenth birthday shares the anniversary of maternal death",
+            "locator": "XXI ¶5–6",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              487.8,
+              513.7
+            ]
+          },
+          {
+            "id": "detain",
+            "name": "Confinement",
+            "track": "t1",
+            "t": 7,
+            "readingOrder": 12,
+            "segment": "seq",
+            "date": "seven days later, Nelly held five nights and four days",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Another meeting leads to confinement and a demand for marriage",
+            "locator": "XXVII ¶1,39,51,67,81",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              539.1,
+              513.7
+            ]
+          },
+          {
+            "id": "key",
+            "name": "Escape",
+            "track": "t1",
+            "t": 8,
+            "readingOrder": 14,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Cathy explains how Linton enabled her escape",
+            "locator": "XXVIII ¶37",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              590.4,
+              513.7
+            ]
+          },
+          {
+            "id": "edgarDeath",
+            "name": "Edgar dies",
+            "track": "t1",
+            "t": 9,
+            "readingOrder": 13,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Cathy reaches her father before his death",
+            "locator": "XXVIII ¶30–36",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              641.7,
+              513.7
+            ]
+          },
+          {
+            "id": "widow",
+            "name": "Linton dies",
+            "track": "t1",
+            "t": 10,
+            "readingOrder": 15,
+            "segment": "seq",
+            "date": "Before Lockwood’s mistaken guess",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Zillah recounts the death of Linton",
+            "locator": "XXX ¶1–16",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              693,
+              513.7
+            ]
+          },
+          {
+            "id": "arrival",
+            "name": "The inscription",
+            "track": "t2",
+            "t": 11,
+            "readingOrder": 1,
+            "segment": "seq",
+            "date": "1801",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lockwood visits his landlord and notices an inscription",
+            "locator": "I ¶1–11",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              744.3,
+              789.5
+            ]
+          },
+          {
+            "id": "guess",
+            "name": "A mistaken match",
+            "track": "t2",
+            "t": 12,
+            "readingOrder": 2,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The host corrects Lockwood’s guess that Hareton is the young woman’s husband",
+            "locator": "II ¶44–52",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              795.7,
+              789.5
+            ]
+          },
+          {
+            "id": "ledge",
+            "name": "Three names",
+            "track": "t2",
+            "t": 13,
+            "readingOrder": 3,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lockwood reads three forms of the name Catherine",
+            "locator": "III ¶4–6",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              847,
+              789.5
+            ]
+          },
+          {
+            "id": "window",
+            "name": "A dream",
+            "track": "t2",
+            "t": 14,
+            "readingOrder": 4,
+            "segment": "seq",
+            "date": "night of second visit",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "A child at the window gives the name Catherine Linton in Lockwood’s dream.",
+            "locator": "III ¶26–33",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              898.3,
+              789.5
+            ]
+          },
+          {
+            "id": "clarify",
+            "name": "Nelly explains",
+            "track": "t2",
+            "t": 15,
+            "readingOrder": 5,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Nelly distinguishes the young widow and her cousins",
+            "locator": "IV ¶10–23",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              949.6,
+              789.5
+            ]
+          },
+          {
+            "id": "books",
+            "name": "The quarrel",
+            "track": "t1",
+            "t": 16,
+            "readingOrder": 16,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "The cousins quarrel over books",
+            "locator": "XXXI ¶12–18",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1000.9,
+              513.7
+            ]
+          },
+          {
+            "id": "friendship",
+            "name": "Learning to read",
+            "track": "t1",
+            "t": 17,
+            "readingOrder": 20,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Nelly describes the rapprochement through reading",
+            "locator": "XXXII ¶76–86",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1052.2,
+              513.7
+            ]
+          },
+          {
+            "id": "death",
+            "name": "Heathcliff dies",
+            "track": "t0",
+            "t": 18,
+            "readingOrder": 21,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Nelly finds Heathcliff dead",
+            "locator": "XXXIV ¶63–68",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "milestone",
+            "certainty": "canonical",
+            "at": [
+              1103.5,
+              267.9
+            ]
+          },
+          {
+            "id": "return",
+            "name": "September return",
+            "track": "t2",
+            "t": 19,
+            "readingOrder": 17,
+            "segment": "seq",
+            "date": "September 1802",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lockwood returns to the district",
+            "locator": "XXXII ¶1–6",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1154.8,
+              789.5
+            ]
+          },
+          {
+            "id": "lesson",
+            "name": "Lockwood observes",
+            "track": "t2",
+            "t": 20,
+            "readingOrder": 18,
+            "segment": "seq",
+            "date": "undated",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "He observes teaching and affection",
+            "locator": "XXXII ¶18–22",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1206.1,
+              789.5
+            ]
+          },
+          {
+            "id": "news",
+            "name": "Ellen reports",
+            "track": "t2",
+            "t": 21,
+            "readingOrder": 19,
+            "segment": "seq",
+            "date": "September visit · death reported as three months earlier",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Ellen tells him Heathcliff died",
+            "locator": "XXXII ¶33–35",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1257.4,
+              789.5
+            ]
+          },
+          {
+            "id": "stones",
+            "name": "Three stones",
+            "track": "t2",
+            "t": 22,
+            "readingOrder": 22,
+            "segment": "seq",
+            "date": "after the September account",
+            "books": [
+              "Selected passages"
+            ],
+            "note": "Lockwood visits three headstones",
+            "locator": "XXXIV ¶83–84",
+            "refs": [
+              0
+            ],
+            "major": true,
+            "kind": "revelation",
+            "certainty": "canonical",
+            "at": [
+              1308.7,
+              789.5
+            ]
+          }
+        ],
+        "dynamic": {
+          "defaultProjection": "story",
+          "projections": [
+            "story",
+            "reading"
+          ],
+          "timeUnit": "Selected episode",
+          "bookOrder": [
+            "Selected passages"
+          ],
+          "presets": [
+            {
+              "id": "sequence",
+              "label": "Story order",
+              "projection": "story"
+            },
+            {
+              "id": "pages",
+              "label": "Passage order",
+              "projection": "reading"
+            },
+            {
+              "id": "thread",
+              "label": "Next generation",
+              "projection": "story",
+              "trackIds": [
+                "t1"
+              ]
+            }
+          ]
+        },
+        "axis": {
+          "y": 135,
+          "xLeft": 180,
+          "xRight": 1360,
+          "label": "EPISODE RANK",
+          "ticks": [
+            {
+              "t": 1,
+              "label": "1",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 4,
+              "label": "4",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 7,
+              "label": "7",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 10,
+              "label": "10",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 13,
+              "label": "13",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 16,
+              "label": "16",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 19,
+              "label": "19",
+              "major": true,
+              "segment": "seq"
+            },
+            {
+              "t": 22,
+              "label": "22",
+              "major": true,
+              "segment": "seq"
+            }
+          ]
+        },
+        "scale": {
+          "unit": "step",
+          "xLeft": 180,
+          "xRight": 1360,
+          "segments": [
+            {
+              "id": "seq",
+              "t0": 0,
+              "t1": 23,
+              "weight": 1,
+              "mode": "linear"
+            }
+          ]
+        }
+      },
+      "books": [
+        {
+          "title": "Selected passages",
+          "sources": [
+            "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+          ],
+          "routes": [
+            {
+              "name": "Early history",
+              "stops": [
+                "The foundling",
+                "An incomplete hearing",
+                "Chapel wedding",
+                "Her mother dies",
+                "Heathcliff dies"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity."
+            },
+            {
+              "name": "Next generation",
+              "stops": [
+                "Catherine born",
+                "Sixteenth birthday",
+                "Confinement",
+                "Escape",
+                "Edgar dies",
+                "Linton dies",
+                "The quarrel",
+                "Learning to read"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity."
+            },
+            {
+              "name": "Lockwood",
+              "stops": [
+                "The inscription",
+                "A mistaken match",
+                "Three names",
+                "A dream",
+                "Nelly explains",
+                "September return",
+                "Lockwood observes",
+                "Ellen reports",
+                "Three stones"
+              ],
+              "refs": [
+                0
+              ],
+              "note": "Read the event locators in this thread. An inferred sequence of underlying episodes. The key belongs before Edgar’s death. Ellen’s later announcement of Heathcliff’s death is a separate speech act. The dream supplies no identity."
+            }
+          ],
+          "unit": "overview"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "wuthering-heights-disclosure",
+      "title": "Wuthering Heights",
+      "name": "Reading the ledge",
+      "author": "Emily Brontë",
+      "category": "Literary & historical",
+      "preview": [
+        0,
+        0,
+        1400,
+        960
+      ],
+      "layout": "dense",
+      "geography": {
+        "chart": "diagram",
+        "archetype": "testimony",
+        "subtitle": "What does Lockwood learn at the window?",
+        "edition": "PG 768",
+        "note": "Selected disclosures in Lockwood’s record. Keep Isabella’s letter distinct from the childhood entry. Hearing about a sighting on the moor cannot confirm what appeared.",
+        "sources": [
+          "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+        ],
+        "spec": {
+          "title": "Wuthering Heights · Reading the ledge",
+          "work": "Wuthering Heights",
+          "edition": "PG 768",
+          "propositions": [
+            {
+              "id": "p-diary",
+              "key": "diary",
+              "label": "The child’s entry",
+              "summary": "A child describes discipline.",
+              "locator": "III ¶6–10",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-isabella",
+              "key": "isabella",
+              "label": "Isabella to Ellen",
+              "summary": "A new wife describes the house.",
+              "locator": "XIII ¶9–12,27",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-bedside",
+              "key": "bedside",
+              "label": "Zillah’s account",
+              "summary": "News of Linton passes through Ellen.",
+              "locator": "XXX ¶1–16",
+              "evidence": "primary"
+            },
+            {
+              "id": "p-moor",
+              "key": "moor",
+              "label": "The boy on the moor",
+              "summary": "Two witnesses differ about a sighting.",
+              "locator": "XXXIV ¶69–71",
+              "evidence": "disputed"
+            }
+          ],
+          "carriers": [
+            {
+              "id": "c-diary",
+              "label": "The child’s entry",
+              "medium": "writing",
+              "contentKey": "diary",
+              "locator": "III ¶6–10",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-isabella",
+              "label": "Isabella to Ellen",
+              "medium": "letter",
+              "contentKey": "isabella",
+              "locator": "XIII ¶9–12,27",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-bedside",
+              "label": "Zillah’s account",
+              "medium": "speech",
+              "contentKey": "bedside",
+              "locator": "XXX ¶1–16",
+              "evidence": "primary"
+            },
+            {
+              "id": "c-moor",
+              "label": "The boy on the moor",
+              "medium": "speech",
+              "contentKey": "moor",
+              "locator": "XXXIV ¶69–71",
+              "evidence": "disputed"
+            }
+          ],
+          "actions": [
+            {
+              "id": "diary-elder",
+              "order": 1,
+              "actor": "Catherine Earnshaw",
+              "carrier": "c-diary",
+              "kind": "compose",
+              "claim": "A child records Sunday discipline.",
+              "locator": "III ¶6–10",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "diary"
+            },
+            {
+              "id": "diary-lock",
+              "order": 2,
+              "actor": "Mr Lockwood",
+              "carrier": "c-diary",
+              "kind": "read",
+              "claim": "Lockwood reads the account.",
+              "locator": "III ¶6–10",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "diary"
+            },
+            {
+              "id": "letter-isabella",
+              "order": 3,
+              "actor": "Isabella Linton",
+              "carrier": "c-isabella",
+              "kind": "compose",
+              "claim": "Isabella addresses Ellen about the Heights.",
+              "locator": "XIII ¶9–12,27",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "letter"
+            },
+            {
+              "id": "widow-zillah",
+              "order": 4,
+              "actor": "Zillah",
+              "carrier": "c-bedside",
+              "kind": "report",
+              "claim": "Zillah tells of Linton’s death.",
+              "locator": "XXX ¶1–16",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "widow",
+              "recipient": "Ellen Dean (Nelly)"
+            },
+            {
+              "id": "widow-nelly",
+              "order": 5,
+              "actor": "Ellen Dean (Nelly)",
+              "carrier": "c-bedside",
+              "kind": "report",
+              "claim": "Ellen relays Zillah’s story to Lockwood.",
+              "locator": "XXX ¶1–16",
+              "evidence": "primary",
+              "refs": [
+                0
+              ],
+              "anchor": "widow",
+              "recipient": "Mr Lockwood"
+            },
+            {
+              "id": "boySees-boy",
+              "order": 6,
+              "actor": "Boy on the moor",
+              "carrier": "c-moor",
+              "kind": "report",
+              "claim": "The boy reports two figures.",
+              "locator": "XXXIV ¶69–71",
+              "evidence": "disputed",
+              "refs": [
+                0
+              ],
+              "anchor": "boySees"
+            },
+            {
+              "id": "noSight-nelly",
+              "order": 7,
+              "actor": "Ellen Dean (Nelly)",
+              "carrier": "c-moor",
+              "kind": "report",
+              "claim": "Ellen sees neither figure.",
+              "locator": "XXXIV ¶72",
+              "evidence": "disputed",
+              "refs": [
+                0
+              ],
+              "anchor": "noSight"
+            }
+          ],
+          "attributions": [
+            {
+              "id": "a-widow",
+              "label": "Two relays",
+              "speaker": "Ellen",
+              "carrier": "c-bedside",
+              "status": "reported",
+              "locator": "XXX ¶1–16",
+              "note": "Zillah mediates the account before Ellen speaks."
+            },
+            {
+              "id": "a-noSight",
+              "label": "Sighting unresolved",
+              "speaker": "Ellen",
+              "carrier": "c-moor",
+              "status": "disputed",
+              "locator": "XXXIV ¶72",
+              "note": "Her own observation differs from the boy’s report."
+            }
+          ],
+          "colophon": "Selected disclosures in Lockwood’s record. Keep Isabella’s letter distinct from the childhood entry. Hearing about a sighting on the moor cannot confirm what appeared."
+        },
+        "stops": [
+          {
+            "name": "1 · Catherine Earnshaw",
+            "at": [
+              372.27,
+              274
+            ],
+            "major": true,
+            "note": "A child records Sunday discipline. · III ¶6–10"
+          },
+          {
+            "name": "2 · Mr Lockwood",
+            "at": [
+              472.51,
+              274
+            ],
+            "major": true,
+            "note": "Lockwood reads the account. · III ¶6–10"
+          },
+          {
+            "name": "3 · Isabella Linton",
+            "at": [
+              572.76,
+              319.33
+            ],
+            "major": true,
+            "note": "Isabella addresses Ellen about the Heights. · XIII ¶9–12,27"
+          },
+          {
+            "name": "4 · Zillah",
+            "at": [
+              673,
+              364.67
+            ],
+            "major": true,
+            "note": "Zillah tells of Linton’s death. · XXX ¶1–16"
+          },
+          {
+            "name": "5 · Ellen Dean (Nelly)",
+            "at": [
+              773.24,
+              364.67
+            ],
+            "major": true,
+            "note": "Ellen relays Zillah’s story to Lockwood. · XXX ¶1–16"
+          },
+          {
+            "name": "6 · Boy on the moor",
+            "at": [
+              873.49,
+              410
+            ],
+            "major": true,
+            "note": "The boy reports two figures. · XXXIV ¶69–71"
+          },
+          {
+            "name": "7 · Ellen Dean (Nelly)",
+            "at": [
+              973.73,
+              410
+            ],
+            "major": true,
+            "note": "Ellen sees neither figure. · XXXIV ¶72"
+          }
+        ]
+      },
+      "books": []
+    }
+  ],
+  "geometryProof": {
+    "cards": [
+      [
+        "earnshaw",
+        616,
+        172,
+        168,
+        62
+      ],
+      [
+        "frances",
+        65,
+        447,
+        168,
+        62
+      ],
+      [
+        "hindley",
+        279,
+        447,
+        168,
+        62
+      ],
+      [
+        "elder",
+        509,
+        447,
+        168,
+        62
+      ],
+      [
+        "edgar",
+        723,
+        447,
+        168,
+        62
+      ],
+      [
+        "isabella",
+        953,
+        447,
+        168,
+        62
+      ],
+      [
+        "heath",
+        1167,
+        447,
+        168,
+        62
+      ],
+      [
+        "hareton",
+        172,
+        722,
+        168,
+        62
+      ],
+      [
+        "younger",
+        616,
+        722,
+        168,
+        62
+      ],
+      [
+        "linton",
+        1060,
+        722,
+        168,
+        62
+      ]
+    ],
+    "anchors": [
+      [
+        "diary-elder",
+        [
+          372.27,
+          274
+        ]
+      ],
+      [
+        "diary-lock",
+        [
+          472.51,
+          274
+        ]
+      ],
+      [
+        "letter-isabella",
+        [
+          572.76,
+          319.33
+        ]
+      ],
+      [
+        "widow-zillah",
+        [
+          673,
+          364.67
+        ]
+      ],
+      [
+        "widow-nelly",
+        [
+          773.24,
+          364.67
+        ]
+      ],
+      [
+        "boySees-boy",
+        [
+          873.49,
+          410
+        ]
+      ],
+      [
+        "noSight-nelly",
+        [
+          973.73,
+          410
+        ]
+      ]
+    ],
+    "thumbnailBytes": [
+      2500,
+      3223,
+      1640,
+      2402
+    ],
+    "projections": {
+      "story": {
+        "brought": [
+          231.3,
+          267.9
+        ],
+        "hearing": [
+          282.6,
+          267.9
+        ],
+        "wedding": [
+          333.9,
+          267.9
+        ],
+        "birth": [
+          385.2,
+          513.7
+        ],
+        "loss": [
+          436.5,
+          267.9
+        ],
+        "birthday": [
+          487.8,
+          513.7
+        ],
+        "detain": [
+          539.1,
+          513.7
+        ],
+        "key": [
+          590.4,
+          513.7
+        ],
+        "edgarDeath": [
+          641.7,
+          513.7
+        ],
+        "widow": [
+          693,
+          513.7
+        ],
+        "arrival": [
+          744.3,
+          789.5
+        ],
+        "guess": [
+          795.7,
+          789.5
+        ],
+        "ledge": [
+          847,
+          789.5
+        ],
+        "window": [
+          898.3,
+          789.5
+        ],
+        "clarify": [
+          949.6,
+          789.5
+        ],
+        "books": [
+          1000.9,
+          513.7
+        ],
+        "friendship": [
+          1052.2,
+          513.7
+        ],
+        "death": [
+          1103.5,
+          267.9
+        ],
+        "return": [
+          1154.8,
+          789.5
+        ],
+        "lesson": [
+          1206.1,
+          789.5
+        ],
+        "news": [
+          1257.4,
+          789.5
+        ],
+        "stones": [
+          1308.7,
+          789.5
+        ]
+      },
+      "reading": {
+        "arrival": [
+          193.2,
+          789.5
+        ],
+        "guess": [
+          242.9,
+          789.5
+        ],
+        "ledge": [
+          292.6,
+          789.5
+        ],
+        "window": [
+          342.4,
+          789.5
+        ],
+        "clarify": [
+          392.1,
+          789.5
+        ],
+        "brought": [
+          441.9,
+          267.9
+        ],
+        "hearing": [
+          491.6,
+          267.9
+        ],
+        "wedding": [
+          541.3,
+          267.9
+        ],
+        "birth": [
+          607.7,
+          513.7
+        ],
+        "loss": [
+          657.4,
+          267.9
+        ],
+        "birthday": [
+          707.1,
+          513.7
+        ],
+        "detain": [
+          756.9,
+          513.7
+        ],
+        "edgarDeath": [
+          806.6,
+          513.7
+        ],
+        "key": [
+          856.4,
+          513.7
+        ],
+        "widow": [
+          906.1,
+          513.7
+        ],
+        "books": [
+          955.8,
+          513.7
+        ],
+        "return": [
+          1019.3,
+          789.5
+        ],
+        "lesson": [
+          1083,
+          789.5
+        ],
+        "news": [
+          1146.7,
+          789.5
+        ],
+        "friendship": [
+          1210.3,
+          513.7
+        ],
+        "death": [
+          1274,
+          267.9
+        ],
+        "stones": [
+          1337.7,
+          789.5
+        ]
+      },
+      "thread": {
+        "birth": [
+          289.9,
+          554.3
+        ],
+        "birthday": [
+          518.8,
+          554.3
+        ],
+        "detain": [
+          633.2,
+          554.3
+        ],
+        "key": [
+          747.6,
+          554.3
+        ],
+        "edgarDeath": [
+          862.1,
+          554.3
+        ],
+        "widow": [
+          976.5,
+          554.3
+        ],
+        "books": [
+          1188.4,
+          554.3
+        ],
+        "friendship": [
+          1276,
+          554.3
+        ]
+      }
+    }
+  },
+  "eventEvidence": {
+    "brought": "primary",
+    "hearing": "primary",
+    "wedding": "primary",
+    "birth": "primary",
+    "loss": "primary",
+    "birthday": "primary",
+    "detain": "primary",
+    "key": "primary",
+    "edgarDeath": "primary",
+    "widow": "primary",
+    "arrival": "primary",
+    "guess": "primary",
+    "ledge": "primary",
+    "window": "primary",
+    "clarify": "primary",
+    "books": "primary",
+    "friendship": "primary",
+    "death": "primary",
+    "return": "primary",
+    "lesson": "primary",
+    "news": "primary",
+    "stones": "primary"
+  },
+  "sheetsSha256": "6cdce4080f4f222ee145f966eb5343f24c7cd781c3ccabb6df686ca11c522fd5",
+  "selfCheck": "import hashlib,json,copy,itertools,math,subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Use Python with assertions enabled')\ndef load(f): return json.loads(Path(f).read_text())\ndef by(items):\n    result={r['id']:r for r in items}\n    assert len(result)==len(items)\n    return result\ndoc=load('research/blueprints/wuthering-heights.json')\nstarter=load(doc['starter'])\nsource=by(starter.get('anchors') or starter['events'])\ndef unique_rectangles(rects):\n    for x,y,w,h in rects:\n        assert 0<=x<x+w<=1400 and 0<=y<y+h<=960\n    for (x,y,w,h),(u,v,p,q) in itertools.combinations(rects,2):\n        assert x+w+8<=u or u+p+8<=x or y+h+8<=v or v+q+8<=y\ndef check(maps):\n    assert list(by(maps))==doc['targets']\n    assert all(m['preview']==[0,0,1400,960] for m in maps)\n    m,g,t,d=[m['geography'] for m in maps]\n    assert [m['chart'],g['chart'],t['chart'],d['chart']]==['land','genealogy','timeline','diagram']\n    assert d['archetype']=='testimony'\n    route_stops=maps[0]['places']['settlements']\n    pins=doc['cartography']\n    assert len(by(pins['pins']))==len(route_stops)\n    expected_urls=[x['url'] for x in doc['citations']]\n    assert all(g0['sources'][:len(expected_urls)]==expected_urls for g0 in [m,g,t,d])\n    assert set(route_stops)=={p['name'] for p in pins['pins']}\n    for p in pins['pins']:\n        assert route_stops[p['name']]['at']==p['at']\n    if pins['frame']=='schematic':\n        assert m['allEstimated'] and 'width' not in m['scale']\n    else:\n        frame=by(load(pins['pack'])['frames'])[pins['frame']]\n        assert not m['allEstimated'] and m['scale']==frame['scale']\n        def M(v):return v if frame['kind']=='equirectangular' else math.degrees(math.asinh(math.tan(math.radians(v))))\n        for p in pins['pins']:\n            lon,lat=p['lonLat']\n            xy=[700+frame['k']*(lon-frame['lon0']),480-frame['k']*(M(lat)-M(frame['lat0']))]\n            assert math.dist(p['at'],xy)<0.0071\n    bands=[[b['left'],b['top'],b['right']-b['left'],b['bottom']-b['top']] for b in g['bands']]\n    unique_rectangles(bands)\n    boxes=[]\n    for n in g['nodes']:\n        x,y=n['at']\n        w,h=n['w'],n['h']\n        boxes.append([x-w/2,y-h/2,w,h])\n        assert n['locator'] and n['refs']\n        assert sum(a+8<=x-w/2 and x+w/2<=a+c-8 and b+32<=y-h/2 and y+h/2<=b+v-8 for a,b,c,v in bands)==1\n    for u in g['unions']:\n        x,y=u['at']\n        boxes.append([x-14,y-14,28,28])\n        assert len(set(u['partners']))==2 and not set(u['children']) & set(u['partners'])\n    unique_rectangles(boxes)\n    assert t['dynamic']['projections']==['story','reading']\n    assert [p['projection'] for p in t['dynamic']['presets']]==['story','reading','story']\n    events=by(t['events'])\n    ids=sorted(events,key=lambda k:list(source).index(k))\n    for i,k in enumerate(ids,1):\n        r=source[k]\n        ev=events[k]\n        assert ev['readingOrder']==i and ev['refs'] and ev['locator']\n        if 'locator' in r: assert ev['locator'].startswith(r['locator'])\n        else: assert ev['locator']==r['chapter']+' · L%d–%d'%tuple(r['lines']) and r['type']=='primary'\n        assert (ev['certainty']=='disputed')==(r.get('evidence')=='disputed')\n    f=doc['reversal']\n    first,last=f['earlier'],f['later']\n    assert events[first]['t']<events[last]['t'] and events[first]['readingOrder']>events[last]['readingOrder']\n    plate=d['spec']\n    cells=plate['actions']\n    assert len(by(cells))==7==len(d['stops'])\n    for cell in cells:\n        assert cell['refs'] and cell['locator']\n        if 'anchor' in cell:\n            r=source[cell['anchor']]\n            assert cell['evidence']==(r.get('type') or r['evidence'])\n    assert [r['carrier'] for r in cells]==['c-diary','c-diary','c-isabella','c-bedside','c-bedside','c-moor','c-moor']\n    assert cells[3]['recipient']==cells[4]['actor'] and cells[4]['recipient']=='Mr Lockwood'\n    assert all(set(r['partners'])!={'younger','hareton'} for r in g['unions'])\n    assert events['birth']['t']<events['loss']['t'] and events['death']['t']<events['news']['t']\n    body=json.dumps({'version':1,'maps':maps})\n    proc=subprocess.run(['node','-e',\"\"\"const {worlds} = require('./engine/spec').compile({spec:'/dev/stdin'});\nconst [land,kin,time,plate] = worlds.map(w => w.geography);\nconst gen = require('./atlas/render/genealogy').prepare(kin);\nconst timeline = require('./atlas/render/timeline-layout');\nconst diagram = require('./atlas/render/diagram');\nconst { renderThumbSVG } = require('./tools/build');\nconst assert = require('node:assert/strict');\nconst views = {};\nfor(const p of time.dynamic.presets){\n  const r=timeline.prepare(time,{presetId:p.id});\n  assert.equal(r._dynamic?.projection || 'story',p.projection);\n  for (const [i,v] of r.events.entries()){\n    const [l,u,b,t]=v._labelBox;\n    assert(l>=0 && u>=0 && b<=1400 && t<=960,'label outside frame');\n    for(const q of r.events.slice(0,i)){\n      const [x,y,h,w]=q._labelBox;\n      assert(x>=b || h<=l || y>=t || w<=u,'overlapping labels');\n    }\n  }\n  views[p.id]=Object.fromEntries(r.events.map(v=>[v.id,v.at]));\n}\nconst hits = diagram.buildScene(worlds[3].styles.parchment,plate,diagram.prepare(plate),worlds[3]).hits;\nconst points = rows => Object.fromEntries(rows.map(v => [v.id,v.at]));\nconst cells = plate.spec.actions || plate.spec.samples || plate.spec.cues;\nconst positions = Object.fromEntries(cells.map(v => [v.id,hits.find(h => h.id===v.id).at]));\nconsole.log(JSON.stringify({\n  thumbnails: worlds.map(w => Buffer.byteLength(renderThumbSVG(w))),\n  cards: Object.fromEntries(gen.nodes.map(({id,_rect:r}) => [id,[r.x,r.y,r.w,r.h]])),\n  events: points(time.events),\n  views,\n  positions\n}));\"\"\"],input=body,text=True,capture_output=True)\n    assert proc.returncode==0,proc.stderr\n    result=json.loads(proc.stdout)\n    assert all(v<10000 for v in result['thumbnails'])\n    proof=doc['geometryProof']\n    assert result['thumbnails']==proof['thumbnailBytes']\n    assert [[k,*v] for k,v in result['cards'].items()]==proof['cards']\n    assert list(map(list,result['positions'].items()))==proof['anchors']\n    assert list(result['cards'].values())==boxes[:len(g['nodes'])]\n    assert result['events']=={k:r['at'] for k,r in events.items()}\n    views=result['views']\n    assert proof['projections']=={'reading':views['pages'],'story':views['sequence'],'thread':views['thread']}\n    assert set(views['thread'])=={k for k,r in events.items() if r['track']=='t1'}\n    assert set(views['sequence'])==set(views['pages'])==set(events)\n    assert views['sequence'][first][0]<views['sequence'][last][0]\n    assert views['pages'][first][0]>views['pages'][last][0]\n    assert all(0<=x<=1400 and 0<=y<=960 for frame in views.values() for x,y in frame.values())\n    assert [r['at'] for r in d['stops']]==list(result['positions'].values())\n    assert hashlib.sha256(json.dumps(maps,sort_keys=True).encode()).hexdigest()==doc['sheetsSha256']\ncheck(doc['sheets'])\ndef reject(change,reason=''):\n    maps=copy.deepcopy(doc['sheets'])\n    change(maps)\n    try:\n        check(maps)\n    except AssertionError as err:\n        assert reason in str(err),str(err)\n        return\n    raise AssertionError('mutation accepted')\nfailures=[\n    lambda m:m[0]['preview'].__setitem__(2,1399),\n    lambda m:m[0]['geography']['scale'].update(width=3),\n    lambda m:m[1]['geography']['nodes'][0].update(at=m[1]['geography']['nodes'][1]['at']),\n    lambda m:m[1]['geography']['bands'][1].update(top=88),\n    lambda m:m[1]['geography']['unions'][0].update(at=m[1]['geography']['nodes'][0]['at']),\n    lambda m:m[2]['geography']['events'][0].update(readingOrder=900),\n    lambda m:m[2]['geography']['dynamic']['presets'][1].update(projection='story'),\n    lambda m:m[3]['geography']['spec']['actions'][0].update(evidence='secondary'),\n    lambda m:m[3]['geography']['stops'][0].update(at=[1,2]),\n    lambda m:m[2]['geography']['events'][0].update(at=[1,2]),\n    lambda m:m[1]['geography']['unions'][0].update(note='unsupported change'),\n    lambda m:m[3]['geography']['spec']['actions'][3].update(recipient='Mr Lockwood')\n]\nfor mutation in failures:reject(mutation)\nreject(lambda m:m[0]['books'][0]['routes'][0]['stops'].append('Lost stop'),'visits unknown stop Lost stop')\nreject(lambda m:m[1]['geography']['nodes'][0].update(refs=[555]),'bad geography source index')\nprint('PASS',len(failures)+2)\n"
+}
