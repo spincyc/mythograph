@@ -8,7 +8,7 @@ The [engineering backlog](improvements/backlog.md) ranks 41 findings. Its [struc
 
 For cross-sheet work, start with the [record registry](unification/registry.md) for existing sheets and the [import adapter](unification/import.md) for the twelve starters and eight family proposals. The [assertion schema](unification/assertions.md) keeps conflicting testimony attached to its witnesses. All three operate on research data or read-only snapshots.
 
-The 69 paired dossiers cover all seven tracks. Inventory coverage and textual verification differ. The event inventory addresses every stored event. Chapter readings, kinship and gazetteers cover selected passages. Where a text or edition could only be checked indirectly, keep the proposed date, line or location under review.
+The first 69 paired dossiers cover Waves 1–7. Subsequent batches start from the [dynamic engine revision](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25). Inventory coverage and textual verification differ. The event inventory addresses every stored event. Chapter readings, kinship and gazetteers cover selected passages. Where a text or edition could only be checked indirectly, keep the proposed date, line or location under review.
 
 ## Using the evidence
 
@@ -16,7 +16,7 @@ The 69 paired dossiers cover all seven tracks. Inventory coverage and textual ve
 * **Secondary** covers interpretive scholarship, interviews and supporting accounts. A publisher’s description can establish a premise but cannot substitute for a chapter when dating a scene.
 * **Inferred** marks a reconstruction or design decision. **Disputed** retains incompatible witnesses or readings. Missing evidence stays open.
 * **Review-ready** means the dossier is available for editorial use. Review the stated limits on each finding. Preserve existing IDs, translate dossier-local references by URL into the target sheet or book, and keep source classification separate from the certainty of the claim. Only the target file defines the scope of its zero-based indices. The [specification](../docs/maps.md) defines the supported fields.
-* Compare [chronology](../docs/chronology.md), [representations](../docs/representations.md) and [visual studies](../docs/visual-studies.md) before adding a view. The baseline has no dedicated analytical chart renderer. Analytical proposals describe future capabilities.
+* Compare [chronology](../docs/chronology.md), [representations](../docs/representations.md) and [visual studies](../docs/visual-studies.md) before adding a view. The baseline has no dedicated analytical chart renderer. Wave 4 predates the live analytical plates. Check the current implementation before adopting those proposals.
 
 ## Wave 1 · Timeline and genealogy audit
 
@@ -185,3 +185,15 @@ Start with 781 incorrect marker selections at unit scale and 54 wrong-book resul
 * [Companion search, scoped Bible journeys and eight study handoffs](improvements/companions.md) · [data](improvements/companions.json) — Across 219 route and book combinations, 54 scoped clicks opened a different book. The atlas offers out-of-range verses and no study hits. All 176 Psalm excerpts and raw word codes agree with the bundled edition.
 * [What the citation labels actually cover](improvements/citations.md) · [data](improvements/citations.json) — 191 of 2,338 events on 21 timelines cite a URL labeled primary in the shared register. Every event still has a locator and local reference. Audit the labels and the evidence separately.
 * [Geographic audit of the 74 literary and screen maps](improvements/geographic-audit.md) · [data](improvements/geographic-audit.json) — Of 3,659 place keys, 2,233 carry an estimated position when the whole-sheet flag is included. Twelve passage checks identify cases where the map needs a distinction between location, reported visit and narrative viewpoint.
+
+## Wave 8 · World, sacred, experimental and interactive narratives
+
+### Rank 45 works and map four epic and court narratives
+
+The four reading indices span 204 books or chapters. Test the return of an heir in two tellings, the two nines in Milton, a forecast of partition and a child’s answer across the Rokujo estate.
+
+* [Forty-five structural tests across five traditions](expansion-v2/ranking-broad.md) · [data](expansion-v2/ranking-broad.json) — Nine candidates per tradition. Equal weights reward both visual questions and inspectable editions. The commission selects 25 works or paired corpora independently of rank.
+* [Mahabharata · Who hears the history of the Kurus?](expansion-v2/mahabharata.md) · [data](expansion-v2/mahabharata.json) — At Naimisha a traveller remembers an audience at the snake sacrifice. The family list inside that performance already reaches its listener. Keep the story of descent selectable through all three levels.
+* [Paradise Lost · Three clocks above the abyss](expansion-v2/paradise-lost.md) · [data](expansion-v2/paradise-lost.json) — The narrator measures a pause in Hell. Raphael measures the fall that preceded it. Michael then takes Adam beyond the horizon of his own lifetime. Each interval needs a speaker and a reference frame.
+* [Three Kingdoms · Prediction, coalition and succession](expansion-v2/three-kingdoms.md) · [data](expansion-v2/three-kingdoms.json) — The three-way strategy in chapter 38 precedes the Red Cliffs alliance. The later imperial successions begin on different pages. Keep all three political clocks out of the opening oath.
+* [Genji · Who answers from which house?](expansion-v2/genji.md) · [data](expansion-v2/genji.json) — A mother sends a New Year poem to a daughter raised elsewhere. A father prompts the reply. The two poems and the intervention give the court chart three relations where a pedigree alone would show two.
