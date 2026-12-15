@@ -243,3 +243,13 @@ Four Rashomon accounts, 60 Obra Dinn identities, a resetting solar clock and 60 
 * [Return of the Obra Dinn · Where a memory begins](expansion-v2/obra-dinn.md) · [data](expansion-v2/obra-dinn.json) — Index 60 people against 49 memories. The returned ship offers access to events which took place elsewhere. A separate parcel opens five scenes from the middle of the voyage.
 * [Outer Wilds · Which clock survives the loop?](expansion-v2/outer-wilds.md) · [data](expansion-v2/outer-wilds.json) — Compare a nominal 22-minute transfer with measured orbital periods, three active archives and a reversible discovery graph. A research question in one ruin can be answered on another world.
 * [The Wire · Who decides what counts?](expansion-v2/the-wire.md) · [data](expansion-v2/the-wire.json) — Follow 60 episodes across six institutions. The same pressure travels from a district review to school testing and eventually to a newspaper’s choice of a story. Two incompatible kin labels survive the pilot.
+
+## Wave 9 · Cartographic evidence
+
+### Measure historical controls and screen 74 route networks
+
+Across 24,199 adjacent pairs, 318 cross a declared panel boundary. Use the 371 geographic references and 55 narrative constraints to review selected displacements. These tests cannot certify every travel time or location.
+
+* [Distances between witnesses and places](cartography/real-world-gazetteers.md) · [data](cartography/real-world-gazetteers.json) — 371 geographic references and 64 measured baselines separate addresses, towns, disputed sites and survey stones. Two adjacent mile pairs in the preservation inventory run east on the westward line.
+* [What the journey actually measures](cartography/fictional-constraints.md) · [data](cartography/fictional-constraints.json) — 55 constraints across 19 collections accompany 2,313 atlas fields for review. The Westeros scale makes a part of the Wall longer than the whole. An Earthsea control shows the risk of confusing a report’s subject with its origin.
+* [Which map distances survive a change of frame?](cartography/map-audit.md) · [data](cartography/map-audit.json) — Test 24,199 adjacent stop pairs on 74 maps. 318 cross declared panels. 18 of 960 land comparisons warrant review. The Wall fails a conditional length bound. 1,269 expansion entries have separate local keys.
