@@ -1,0 +1,579 @@
+{
+  "id": "late-letters",
+  "ordinal": 19,
+  "title": "Letters That Arrive Too Late",
+  "domain": "Time & Causality",
+  "summary": "Twelve encounters with messages trace the distance between finding a recipient and reaching someone who can still act.",
+  "question": "Which opportunity has already closed when the addressee first gets access to the message?",
+  "methodNote": "Compare each message with its own occasion for action. Distinguish the date on the document, custody, receipt and reading. Count hours late only when a witness supplies them. An unposted draft and a retrospective report can both lack a delivery interval for different reasons.",
+  "confidence": "All twelve observations come from the inspected public-domain editions below and the repository’s Douay-Rheims text. No unavailable copyrighted passages are required. Plain-text line numbers record the inspected copies and may shift on reissue. Chapter and verse locators control. All thresholds, visual categories and reading orders are interpretations. A timeline event can supply context or contain an error. The Galatz correction takes precedence over its live alternate label.",
+  "targets": [
+    "don-quixote",
+    "dracula-timeline",
+    "engDRA",
+    "les-miserables",
+    "moby-dick-timeline",
+    "mrs-dalloway-timeline",
+    "pride-prejudice",
+    "ulysses-timeline"
+  ],
+  "citations": [
+    {
+      "id": "stoker",
+      "type": "primary",
+      "label": "Bram Stoker, Dracula, Gutenberg 345, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+    },
+    {
+      "id": "melville",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Gutenberg 2701, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt"
+    },
+    {
+      "id": "woolf",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt 1925, Gutenberg 71865, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+    },
+    {
+      "id": "joyce",
+      "type": "primary",
+      "label": "James Joyce, Ulysses, Gutenberg 4300, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+    },
+    {
+      "id": "austen",
+      "type": "primary",
+      "label": "Jane Austen, Pride and Prejudice, illustrated text, Gutenberg 1342, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "id": "cervantes",
+      "type": "primary",
+      "label": "Miguel de Cervantes, Don Quixote, tr. John Ormsby, Gutenberg 996, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt"
+    },
+    {
+      "id": "hugo",
+      "type": "primary",
+      "label": "Victor Hugo, Les Misérables, tr. Isabel F. Hapgood, Gutenberg 135, plain text",
+      "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt"
+    },
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Douay-Rheims 1899, data/bible/dra.txt lines 12821 and 26645, indexed with data/bible/canon.json",
+      "url": "https://github.com/spincyc/mythograph/blob/7b9839198fcd817a689c44932e546b735bba0bc4/data/bible/dra.txt"
+    }
+  ],
+  "entries": [
+    {
+      "id": "macey",
+      "sources": [
+        "melville"
+      ],
+      "evidence": "primary",
+      "facet": "unreachable reader",
+      "locator": "Ch. 71, final exchange with the Jeroboam",
+      "quoteOrFact": "Ahab deciphers Harry Macey’s name after learning of his death. Gabriel sends the letter back to the Pequod. The sender’s identity is a guess by Ahab.",
+      "work": "Moby-Dick",
+      "worldId": "moby-dick-timeline",
+      "chart": "timeline",
+      "targetLabel": "Ship 3 · The Jeroboam (Ch. 71)",
+      "localCalendarOrScope": "Voyage sequence and chapter numbers · Primary witness",
+      "deepLinkHash": "#moby-dick-timeline?event=md-gam3-jeroboam",
+      "livePointer": "data/moby-dick-timeline/geography.json#/events/16",
+      "linkScope": "direct",
+      "model": {
+        "document": "macey-letter",
+        "stage": "returned",
+        "threshold": "Macey’s death precedes the attempted transfer",
+        "relation": "closed",
+        "evidence": "inferred"
+      },
+      "sourceLines": "12578–12609",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#moby-dick-timeline?event=md-gam3-jeroboam",
+        "pointer": "/events/16",
+        "sha256": "66da5f764a699de395ba4289550e8437bfd462a324c03329b20e21c2c3a719a5"
+      }
+    },
+    {
+      "id": "sussex",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "facet": "missed watch",
+      "locator": "Ch. XI, Antwerp wire of 17 September and Seward’s diary of 18 September",
+      "quoteOrFact": "The missing county sends the wire to Carfax in Sussex. The heading gives twenty-two hours of delay. Seward learns of the request after the night he was asked to cover.",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "Wolf & Mrs Westenra (17–18 Sept)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-wolf-window",
+      "livePointer": "data/dracula-timeline/geography.json#/events/17",
+      "linkScope": "Hillingham episode only. The telegram and the reported delay are in chapter XI, outside the event label.",
+      "model": {
+        "document": "watch-wire",
+        "stage": "received",
+        "threshold": "Watch at Hillingham on 17 September",
+        "relation": "closed",
+        "evidence": "inferred"
+      },
+      "sourceLines": "5757–5774",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-wolf-window",
+        "pointer": "/events/17",
+        "sha256": "61b5920416545d0ce76f7104683c34b7e45d8b8e88dd78cf55dfaa5eb800efa3"
+      }
+    },
+    {
+      "id": "lambton",
+      "sources": [
+        "austen"
+      ],
+      "evidence": "primary",
+      "facet": "misdirection",
+      "locator": "Ch. XLVI, opening and second letter’s salutation",
+      "quoteOrFact": "Two letters reach Elizabeth together. The misdirected one began five days earlier and continues under a later date. Jane’s next letter assumes its predecessor has arrived.",
+      "work": "Pride and Prejudice",
+      "worldId": "pride-prejudice",
+      "chart": "starter",
+      "targetLabel": "Jane reports the elopement and the broken trail",
+      "localCalendarOrScope": "Ch. 46 · Lambton mornings and relative letter dates",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion/pride-prejudice.json",
+        "pointer": "/events/52",
+        "eventId": "flight"
+      },
+      "linkScope": "direct",
+      "model": {
+        "document": "jane-pair",
+        "stage": "received",
+        "threshold": "Jane’s expectation of separate receipt",
+        "relation": "overtaken",
+        "evidence": "inferred"
+      },
+      "sourceLines": "10273–10294, 10317–10326",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/7b9839198fcd817a689c44932e546b735bba0bc4/research/expansion/pride-prejudice.json#L2711-L2731",
+        "lines": [
+          2711,
+          2731
+        ],
+        "offset": 61540,
+        "sha256": "47ea6d309750ae7ba385cd9d83ab185f6d919d866264ff3b197bf7bc25f6dbb5"
+      }
+    },
+    {
+      "id": "notebook",
+      "sources": [
+        "cervantes"
+      ],
+      "evidence": "primary",
+      "facet": "failed handoff",
+      "locator": "I.XXV, Dulcinea letter and I.XXVI, Sancho’s search",
+      "quoteOrFact": "Don Quixote writes in a notebook he retains. Sancho cannot produce it for the curate to copy. His memory supplies a separate version.",
+      "work": "Don Quixote",
+      "worldId": "don-quixote",
+      "chart": "starter",
+      "targetLabel": "The knight drafts a letter to Dulcinea",
+      "localCalendarOrScope": "Ormsby I.XXV–XXVI · Sierra Morena and inn sequence",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v2/don-quixote.json",
+        "pointer": "/timeline/events/26",
+        "eventId": "letter"
+      },
+      "linkScope": "Draft only. The following chapter establishes the failed transfer.",
+      "model": {
+        "document": "dulcinea",
+        "stage": "retained",
+        "threshold": "Planned copying at the first village",
+        "relation": "blocked",
+        "evidence": "inferred"
+      },
+      "sourceLines": "10764–10779, 11085–11139",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/7b9839198fcd817a689c44932e546b735bba0bc4/research/expansion-v2/don-quixote.json#L2561-L2574",
+        "lines": [
+          2561,
+          2574
+        ],
+        "offset": 46374,
+        "sha256": "a874eab0ade0df8e50f654c21de4b4c98e7b4b281c421f3061786be5c0bc2bc7"
+      }
+    },
+    {
+      "id": "plumet",
+      "sources": [
+        "hugo"
+      ],
+      "evidence": "primary",
+      "facet": "interception",
+      "locator": "IV.XIV.7, candle reading and retrospective explanation",
+      "quoteOrFact": "Cosette dates her message June 4 and entrusts it to a disguised Éponine for immediate delivery. Éponine pockets it. England remains a plan.",
+      "work": "Les Misérables",
+      "worldId": "les-miserables",
+      "chart": "starter",
+      "targetLabel": "Cosette writes to Marius. Éponine retains the message. England is a projected destination.",
+      "localCalendarOrScope": "Document · 4 June 1832 in the starter chronology",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/les-miserables.json",
+        "pointer": "/events/23",
+        "eventId": "message"
+      },
+      "linkScope": "direct",
+      "model": {
+        "document": "cosette",
+        "stage": "retained",
+        "threshold": "Instruction for immediate delivery",
+        "relation": "blocked",
+        "evidence": "inferred"
+      },
+      "sourceLines": "57476–57525",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/7b9839198fcd817a689c44932e546b735bba0bc4/research/expansion-v3/les-miserables.json#L1668-L1685",
+        "lines": [
+          1668,
+          1685
+        ],
+        "offset": 32506,
+        "sha256": "16db847c737de22273dfcb0af3a7d5076024af67e672dfb99cc4734154d5762c"
+      }
+    },
+    {
+      "id": "barricade",
+      "sources": [
+        "hugo"
+      ],
+      "evidence": "primary",
+      "facet": "belated access",
+      "locator": "IV.XIV.6, pocket and handover, then IV.XIV.7, candle",
+      "quoteOrFact": "Marius takes the paper before Éponine dies. He opens it after her death. The note reaches him after he has already sought Cosette in vain.",
+      "work": "Les Misérables",
+      "worldId": "les-miserables",
+      "chart": "starter",
+      "targetLabel": "Éponine hands over the note before dying.",
+      "localCalendarOrScope": "Plot · barricade sequence, no hour assigned",
+      "deepLinkHash": null,
+      "starter": {
+        "path": "research/expansion-v3/les-miserables.json",
+        "pointer": "/events/25",
+        "eventId": "receipt"
+      },
+      "linkScope": "Handover in chapter 6. Chapter 7 supplies the opening and the earlier missed meeting.",
+      "model": {
+        "document": "cosette",
+        "stage": "read",
+        "threshold": "Evening visit to the deserted rendezvous",
+        "relation": "overtaken",
+        "evidence": "inferred"
+      },
+      "sourceLines": "57400–57414, 57450–57480",
+      "destination": {
+        "url": "https://github.com/spincyc/mythograph/blob/7b9839198fcd817a689c44932e546b735bba0bc4/research/expansion-v3/les-miserables.json#L1699-L1712",
+        "lines": [
+          1699,
+          1712
+        ],
+        "offset": 33230,
+        "sha256": "d1219ea3ad9159923365ead233b961c29f672fb9aaa29fe22a0899405c351551"
+      }
+    },
+    {
+      "id": "bistritz",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "facet": "postdating",
+      "locator": "Ch. IV, Harker’s journal for 19 May",
+      "quoteOrFact": "Harker reports a request made the previous night. The Count specifies June 12, 19 and 29 for the three documents. These dates cannot timestamp delivery.",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "Coerced Post-Dated Letters (19 May)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-postdated",
+      "livePointer": "data/dracula-timeline/geography.json#/events/4",
+      "linkScope": "Use the journal heading for the anchor. Distinguish the prior request from the date of that entry.",
+      "model": {
+        "document": "coerced-set",
+        "stage": "specified",
+        "threshold": "Future departures asserted in letters",
+        "relation": "unknown",
+        "evidence": "inferred"
+      },
+      "sourceLines": "1656–1681",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-postdated",
+        "pointer": "/events/4",
+        "sha256": "be846d596c9debc0d11b9f69b22d28cc83c0c80bc140bbd70d60a5ec65cd6361"
+      }
+    },
+    {
+      "id": "varna",
+      "sources": [
+        "stoker"
+      ],
+      "evidence": "primary",
+      "facet": "correction",
+      "locator": "Ch. XXV, Smith and Seward on 28 October, then XXVI, 29–30 October",
+      "quoteOrFact": "Smith reports the ship entering Galatz. Seward records the group’s reaction on 28 October, travel on the 29th and approach on the 30th. The wire reaches them on the 28th.",
+      "work": "Dracula",
+      "worldId": "dracula-timeline",
+      "chart": "timeline",
+      "targetLabel": "Galatz & Late Wire (28 Oct)",
+      "localCalendarOrScope": "May 3 – Nov 6 (1893) · Plus Note, 7 Years Later · Primary witness",
+      "deepLinkHash": "#dracula-timeline?event=dr-galatz-redirect",
+      "livePointer": "data/dracula-timeline/geography.json#/events/28",
+      "linkScope": "Correction required. The live alternate label wrongly assigns receipt to 30 October. Keep the event for the redirect and suppress its lag in this comparison.",
+      "model": {
+        "document": "galatz-wire",
+        "stage": "received",
+        "threshold": "Before the party’s rail approach to Galatz",
+        "relation": "before",
+        "evidence": "inferred"
+      },
+      "sourceLines": "13771–13788, 14023, 14117",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#dracula-timeline?event=dr-galatz-redirect",
+        "pointer": "/events/28",
+        "sha256": "055504299469d481ebd5d21118a2885426bf168a5fb695cc48dbeb4c1f294b37"
+      }
+    },
+    {
+      "id": "peter",
+      "sources": [
+        "woolf"
+      ],
+      "evidence": "primary",
+      "facet": "upper bound",
+      "locator": "Harcourt pp. 234–235, blue envelope at the hotel",
+      "quoteOrFact": "Peter recognizes Clarissa’s hand and reasons backwards from receipt by six. His reconstruction of how quickly she wrote belongs to him.",
+      "work": "Mrs Dalloway",
+      "worldId": "mrs-dalloway-timeline",
+      "chart": "timeline",
+      "targetLabel": "A Letter Waiting for Peter (Around six)",
+      "localCalendarOrScope": "London clock · reconstructed · Primary witness",
+      "deepLinkHash": "#mrs-dalloway-timeline?event=mdal-envelope",
+      "livePointer": "data/mrs-dalloway-timeline/geography.json#/events/26",
+      "linkScope": "direct",
+      "model": {
+        "document": "blue-envelope",
+        "stage": "read",
+        "threshold": "By six in Peter’s reconstruction",
+        "relation": "by",
+        "evidence": "inferred"
+      },
+      "sourceLines": "5074–5079, 5099–5106",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#mrs-dalloway-timeline?event=mdal-envelope",
+        "pointer": "/events/26",
+        "sha256": "6f3e5f6de406aed41726c600724a911ed7cb4e7e8df0a57aba0af5b96716f9a6"
+      }
+    },
+    {
+      "id": "flower",
+      "sources": [
+        "joyce"
+      ],
+      "evidence": "primary",
+      "facet": "requested reply",
+      "locator": "Episode 5, Westland Row counter and Martha’s letter",
+      "quoteOrFact": "Bloom collects mail addressed to Henry Flower and reads Martha’s request for a reply by return. The request concerns the next letter.",
+      "work": "Ulysses",
+      "worldId": "ulysses-timeline",
+      "chart": "timeline",
+      "targetLabel": "~10:00 · Ep. 5 Lotus-Eaters (Jun 16 · ~10:00)",
+      "localCalendarOrScope": "Bloomsday · approximate hours · Primary witness",
+      "deepLinkHash": "#ulysses-timeline?event=ul-ep5",
+      "livePointer": "data/ulysses-timeline/geography.json#/events/8",
+      "linkScope": "direct",
+      "model": {
+        "document": "martha",
+        "stage": "read",
+        "threshold": "Requested turnaround belongs to outgoing reply",
+        "relation": "unknown",
+        "evidence": "inferred"
+      },
+      "sourceLines": "3317–3334, 3583–3601",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/#ulysses-timeline?event=ul-ep5",
+        "pointer": "/events/8",
+        "sha256": "511490db2f06e88375779f4af28b7b811465d5346c8c70af6bd38e6d9203ea4f"
+      }
+    },
+    {
+      "id": "posts",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "facet": "countermand",
+      "locator": "Esther 8:10",
+      "quoteOrFact": "New sealed letters go out by post to forestall earlier ones. The verse describes the commission without reporting which recipient gets either text first.",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "targetLabel": "Esther 8:10 · countermand",
+      "bibleRef": {
+        "code": "EST",
+        "cv": "8:10"
+      },
+      "deepLinkHash": "#bible/EST/8:10",
+      "linkScope": "direct",
+      "model": {
+        "document": "royal-posts",
+        "stage": "sent",
+        "threshold": "Forestall the operation of earlier letters",
+        "relation": "unknown",
+        "evidence": "inferred"
+      },
+      "sourceLines": "12821",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#EST/8:10",
+        "line": 12821,
+        "sha256": "9cc4af2d1b0492a3dee0a3b5d56fbc98f8d077846b8540a77c68c8dab3926707"
+      }
+    },
+    {
+      "id": "galilee",
+      "sources": [
+        "dra"
+      ],
+      "evidence": "primary",
+      "facet": "concurrent claims",
+      "locator": "1 Machabees 5:14",
+      "quoteOrFact": "As the letters are still being read, other messengers arrive from Galilee. Their arrival overlaps the reading of the earlier appeal.",
+      "work": "Douay-Rheims Bible",
+      "worldId": "engDRA",
+      "chart": "bible",
+      "localCalendarOrScope": "Douay-Rheims 1899 · Primary witness",
+      "targetLabel": "1 Machabees 5:14 · concurrent claims",
+      "bibleRef": {
+        "code": "1MA",
+        "cv": "5:14"
+      },
+      "deepLinkHash": "#bible/1MA/5:14",
+      "linkScope": "direct",
+      "model": {
+        "document": "judas",
+        "stage": "reading",
+        "threshold": "Arrival of the second delegation",
+        "relation": "overlap",
+        "evidence": "inferred"
+      },
+      "sourceLines": "26645",
+      "destination": {
+        "url": "https://spincyc.github.io/mythograph/bible.html#1MA/5:14",
+        "line": 26645,
+        "sha256": "565d4cfed89c05a71d7b30e581a1f0f69c8e10c2b4bc875685d95b4e1f0f9502"
+      }
+    }
+  ],
+  "reading": [
+    {
+      "id": "deadline",
+      "title": "Begin with two closed windows",
+      "members": [
+        "macey",
+        "sussex"
+      ],
+      "text": "An envelope comes within reach of the right ship. The man named on it can never open it. At Hillingham the addressee can read every word, yet the night he was asked to cover has passed. Keep the paper, the human reader and the occasion for action on separate lines. Only Seward’s case supplies an explicit number of hours late. Neither licenses a claim about what a punctual delivery would have changed."
+    },
+    {
+      "id": "custody",
+      "title": "Follow the document through changes of custody",
+      "members": [
+        "lambton",
+        "notebook",
+        "plumet",
+        "barricade"
+      ],
+      "text": "Jane imagines a sister who already knows yesterday’s news. The two envelopes travel together only at the point where we see them arrive. Sancho sets out without the notebook. Éponine has precisely what the intended carrier should have and deliberately keeps it. Turn the two Hugo cards over into chapter order. The reader sees the handover first and learns how the carrier came by the paper later. The document count stays at one."
+    },
+    {
+      "id": "clocks",
+      "title": "Test the clock behind each conclusion",
+      "members": [
+        "bistritz",
+        "varna",
+        "peter",
+        "flower"
+      ],
+      "text": "Read four dates as four different kinds of claim. A dateline can be dictated in advance. A passenger can reach a port days after a telegram redirected the journey. A recipient can infer when somebody must have written. A demand for speed can apply to the reply still unwritten. In each case a subtraction done before identifying the two events would manufacture evidence of delay."
+    },
+    {
+      "id": "public",
+      "title": "Move the comparison into a public reading",
+      "members": [
+        "posts",
+        "galilee"
+      ],
+      "text": "Esther supplies a purpose for haste without a table of successful deliveries. The appeal in 1 Machabees gives us something rarer, a moment when receiving the next message and reading an earlier one coexist. End on the overlap. An urgent second arrival can change the company of listeners and the demands on their attention while the first message is still open."
+    }
+  ],
+  "projection": "Use a fixed order of reading sequence, date on document, custody, reader and local threshold as labelled columns. Each row shows its stage at custody or reader and a word badge for the threshold relation. Use a barred circle for closed, a double stripe for overtaken, an open envelope for blocked, an overlap bracket for overlap, a tick labelled before or by for those bounds and a question mark for unknown. Stage gives one attested observation per card. Never fill preceding stages automatically. Reuse the Cosette document key for both occurrences and draw a bracket between them. In chapter order reverse just those two rows. Preserve the row key and heading on return from a link.\n\nStart in all. In missed select closed or overtaken. In transit show only explicit hours late, presently Sussex. In controls show before, by, overlap and unknown. In custody show the notebook and both Hugo witnesses. These sets can overlap. Row heights follow wrapped text and do not encode time. No work shares a horizontal calendar with any other. Dates follow the source headings. Show 1893 only inside the inherited live calendar label. Treat Peter’s six as an upper bound in his reasoning. Under Varna place a persistent correction before the jump and never source a duration from tAlt. See research/audit-v2/novels-audit.md, opening paragraph, and data/dracula-timeline/geography.json#/events/28/altDate.\n\nUse native radio groups for mode and Hugo order, one visible label per link with work and locus, and announce the resulting card count politely. Keep source and scope notes in the expanded row. For narrow screens and print use labelled stacked rows with the correction in full. Include no animated carrier paths. Provide searchable citations offline. The live fragment and Bible handler receive only the exact registered hashes. Starter cards open their cited research records with no simulated timeline route.",
+  "modes": {
+    "all": [
+      "macey",
+      "sussex",
+      "lambton",
+      "notebook",
+      "plumet",
+      "barricade",
+      "bistritz",
+      "varna",
+      "peter",
+      "flower",
+      "posts",
+      "galilee"
+    ],
+    "missed": [
+      "macey",
+      "sussex",
+      "lambton",
+      "barricade"
+    ],
+    "transit": [
+      "sussex"
+    ],
+    "controls": [
+      "bistritz",
+      "varna",
+      "peter",
+      "flower",
+      "posts",
+      "galilee"
+    ],
+    "custody": [
+      "notebook",
+      "plumet",
+      "barricade"
+    ]
+  },
+  "explicitHoursLate": {
+    "macey": null,
+    "sussex": 22,
+    "lambton": null,
+    "notebook": null,
+    "plumet": null,
+    "barricade": null,
+    "bistritz": null,
+    "varna": null,
+    "peter": null,
+    "flower": null,
+    "posts": null,
+    "galilee": null
+  },
+  "selfCheck": "import json,copy\nfrom pathlib import Path\ndef load_late(path):return json.loads(Path(path).read_text())\ndef verify_late(d):\n    e=d['entries']\n    assert len(e)==len({x['id'] for x in e})==12\n    assert d['domain'] in load_late('data/comparisons.json')['domains']\n    assert [x['id'] for x in e]==[id for g in d['reading'] for id in g['members']]==d['modes']['all']\n    b=Path('data/bible/dra.txt').read_text().splitlines()\n    canon={x['code']:x['name'] for x in load_late('data/bible/canon.json')}\n    for x in e:\n        assert x['evidence']=='primary' and x['model']['evidence']=='inferred'\n        assert x['sources'] and set(x['sources'])<={a['id'] for a in d['citations']}\n        key=x['worldId']\n        if x['chart']=='timeline':\n            path,pointer=x['livePointer'].split('#')\n            assert path=='data/'+key+'/geography.json'\n            g=load_late(path)\n            y=g['events'][int(pointer.split('/')[-1])]\n            assert x['targetLabel']==y['name']+' ('+y['date']+')'\n            assert x['deepLinkHash']=='#'+key+'?event='+y['id']\n            assert x['localCalendarOrScope']==g['calendar']+' · Primary witness'\n        elif x['chart']=='bible':\n            code,cv=x['bibleRef']['code'],x['bibleRef']['cv']\n            assert key=='engDRA' and x['locator']==canon[code]+' '+cv\n            assert b[int(x['sourceLines'])-1].startswith(code+' '+cv+' ')\n            assert x['deepLinkHash']=='#bible/'+code+'/'+cv\n        else:\n            s=x['starter']\n            assert x['chart']=='starter' and x['deepLinkHash'] is None and Path(s['path']).stem==key\n            y=load_late(s['path'])\n            for part in s['pointer'][1:].split('/'):y=y[int(part)] if isinstance(y,list) else y[part]\n            assert s['eventId']==y['id'] and x['targetLabel']==y.get('name',y.get('label'))\n    r={x['id']:x for x in e}\n    assert d['explicitHoursLate']=={k:22 if k=='sussex' else None for k in r}\n    assert d['modes']['missed']==[k for k in r if r[k]['model']['relation'] in ('closed','overtaken')]\n    assert d['modes']['controls']==[k for k in r if r[k]['model']['relation'] in ('before','by','overlap','unknown')]\n    assert r['plumet']['model']['document']==r['barricade']['model']['document']=='cosette'\n    assert r['macey']['model']['stage']=='returned' and r['galilee']['model']['relation']=='overlap'\n    assert 'Correction required' in r['varna']['linkScope'] and 'on the 28th' in r['varna']['quoteOrFact']\nlate=load_late('research/unification-v2/late-letters.json')\nverify_late(late)\nfor i,key,val in [(0,'deepLinkHash','#moby-dick-timeline'),(3,'deepLinkHash','#don-quixote'),(5,'document','second-letter'),(7,'hours',48),(9,'relation','closed'),(10,'locator','Esther 8:14')]:\n    bad=copy.deepcopy(late)\n    row=bad['entries'][i]\n    if key=='hours':bad['explicitHoursLate'][row['id']]=val\n    elif key in ('document','relation'):row['model'][key]=val\n    else:row[key]=val\n    try:verify_late(bad)\n    except AssertionError:pass\n    else:raise AssertionError(key)\n\n\ndef resolveComparisonTargets(d):\n    import json,hashlib,re\n    from pathlib import Path\n    def fetch(p):return json.loads(Path(p).read_text())\n    known=fetch('data/comparisons.json')\n    assert d['domain'] in known['domains'] and d['id'] not in {t['id']for t in known['atlases']}\n    source='https://github.com/spincyc/mythograph/blob/'+d['baseline']+'/'\n    site='https://spincyc.github.io/mythograph/'\n    canon={z['code']:z['name'] for z in fetch('data/bible/canon.json')}\n    lines=Path('data/bible/dra.txt').read_text().splitlines()\n    maps=set(fetch('data/collection.json')['maps'])\n    events=set()\n    def point(root,ptr):\n        for t in ptr.split('/')[1:]:root=root[int(t)] if isinstance(root,list) else root[t]\n        return root\n    def ref(x):\n        w=x['worldId']\n        typ=x['chart']\n        h=x['deepLinkHash']\n        addr=x['destination']\n        if typ=='starter':\n            r=x['starter']\n            f=r['path']\n            assert re.fullmatch(r'research/expansion(?:-v[23])?/[a-z0-9-]+[.]json',f)\n            assert Path(f).stem==w and h is None\n            assert re.fullmatch('/(timeline/)?events/[0-9]+',r['pointer'])\n            obj=point(fetch(f),r['pointer'])\n            assert obj['id']==r['eventId']\n            raw=Path(f).read_text()\n            a,b=addr['lines']\n            assert a<=b and json.JSONDecoder().raw_decode(raw,addr['offset'])[0]==obj\n            assert raw.count(chr(10),0,addr['offset'])+1==a\n            assert raw.count(chr(10),0,json.JSONDecoder().raw_decode(raw,addr['offset'])[1])+1==b\n            url=source+f+'#L'+str(a)+'-L'+str(b)\n        elif typ=='bible':\n            ref=x['bibleRef']\n            code,cv=ref['code'],ref['cv']\n            assert w=='engDRA' and h=='#bible/'+code+'/'+cv and x['locator']==canon[code]+' '+cv\n            obj=lines[addr['line']-1]\n            assert obj.startswith(code+' '+cv+' ')\n            url=site+'bible.html#'+code+'/'+cv\n        else:\n            assert w+'/map.json' in maps and h.partition('?')[0]=='#'+w\n            g=fetch('data/'+w+'/geography.json')\n            assert g['chart']==typ\n            if typ=='timeline':\n                assert x['localCalendarOrScope']==g['calendar']+' · '+x['evidence'].title()+' witness'\n                opts,field=g['events'],'event'\n            else:\n                assert typ in ('diagram','genealogy')\n                opts,field=g['dynamic']['presets'],'preset'\n            obj=point(g,addr['pointer'])\n            assert obj in opts and h=='#'+w+'?'+field+'='+obj['id']\n            url=site+h\n        assert url==addr['url']\n        assert hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==addr['sha256']\n    for e in d['entries']:\n        assert e['id'] not in events\n        events.add(e['id'])\n        ref(e)\n        try:ref(dict(e,deepLinkHash='#missing'))\n        except AssertionError:continue\n        raise AssertionError(e['id'])\nimport json\nfrom pathlib import Path\nresolveComparisonTargets(json.loads(Path('research/unification-v2/late-letters.json').read_text()))\n",
+  "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4"
+}
