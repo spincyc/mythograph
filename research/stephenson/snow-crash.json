@@ -1,0 +1,203 @@
+{
+  "id": "stephenson/snow-crash",
+  "title": "Snow Crash | The last four minutes and thirty-seven seconds",
+  "summary": "Track a delivery through a change of courier, then measure the Street on its own terms. The novel gives enough information for a circular distance scale and an elapsed timer.",
+  "confidence": "First editions follow the SFE bibliography. Only the marked passages have direct textual support here. Plot summaries and reviews supply secondary leads. The diagrams are proposals. No full text or map is reproduced.",
+  "targets": [
+    "snow-crash",
+    "One order, two carriers",
+    "The Street in 256 sectors",
+    "Who moves when the view changes?"
+  ],
+  "books": [
+    {
+      "title": "Snow Crash",
+      "year": 1992
+    }
+  ],
+  "sources": {
+    "penguin": "https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf",
+    "prh": "https://www.penguinrandomhouse.com/books/172832/snow-crash-by-neal-stephenson/",
+    "bibliography": "https://sf-encyclopedia.com/entry/stephenson_neal"
+  },
+  "anchors": [
+    {
+      "key": "polity",
+      "source": "prh",
+      "locator": "Description, Los Angeles",
+      "evidence": "secondary",
+      "layer": "Region",
+      "claim": "Commercial franchises and autonomous settlements complicate who governs each segment of a delivery."
+    },
+    {
+      "key": "pool",
+      "source": "penguin",
+      "locator": "Printed pp. 19–20, fence",
+      "evidence": "primary",
+      "layer": "Road",
+      "claim": "Hiro breaks through a fence into a dry backyard pool. The car stops. The delivery display reads 25:17."
+    },
+    {
+      "key": "handoff",
+      "source": "penguin",
+      "locator": "Printed p. 20, destination",
+      "evidence": "primary",
+      "layer": "Road",
+      "claim": "The courier asks where the order belongs. The named destination is 5 Oglethorpe Circle in White Columns. A destination alone says nothing about where the pool lies."
+    },
+    {
+      "key": "border",
+      "source": "penguin",
+      "locator": "Printed p. 38, visa",
+      "evidence": "primary",
+      "layer": "Road",
+      "claim": "Y.T. reaches White Columns with a visa. The gated settlement belongs to a larger chain."
+    },
+    {
+      "key": "led",
+      "source": "penguin",
+      "locator": "Printed p. 39, LEDs",
+      "evidence": "primary",
+      "layer": "Road",
+      "claim": "At the top of the driveway Y.T. sees 29:54 on the display as the pizza lands on the customer’s shoes."
+    },
+    {
+      "key": "delta",
+      "source": "penguin",
+      "locator": "Printed pp. 20 and 39, displays",
+      "evidence": "inferred",
+      "layer": "Interval",
+      "claim": "The difference is 277 seconds. A half-hour limit leaves six seconds at the later reading. The interval includes the conversation."
+    },
+    {
+      "key": "ring",
+      "source": "penguin",
+      "locator": "Printed p. 29, equator",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "The Street circles a black sphere. Its 65,536 km circuit is explicit. The radius is approximate."
+    },
+    {
+      "key": "lot",
+      "source": "penguin",
+      "locator": "Printed pp. 29–30, frontage",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "The developers acquire frontage. The early neighborhood becomes valuable as the built area thickens."
+    },
+    {
+      "key": "downtown",
+      "source": "penguin",
+      "locator": "Printed p. 30, Downtown",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "The density of buildings falls away outside the busiest section. Equal sectors on a diagram need not hold equal populations."
+    },
+    {
+      "key": "arrival",
+      "source": "penguin",
+      "locator": "Printed p. 43, House and Port",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "Houses support private entry. Public terminals bring their users to Ports. Walking and riding then describe movement within this space."
+    },
+    {
+      "key": "spacing",
+      "source": "penguin",
+      "locator": "Printed p. 43, Express and Local",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "The 256 Express locations sit 256 km apart. Local spacing divides each interval into one-kilometer steps."
+    },
+    {
+      "key": "club",
+      "source": "penguin",
+      "locator": "Printed pp. 46–47, Black Sun",
+      "evidence": "primary",
+      "layer": "Street",
+      "claim": "The club and its waiting avatars form a destination distinct from the general arrival infrastructure."
+    },
+    {
+      "key": "alias",
+      "source": "penguin",
+      "locator": "Printed p. 43, clothing",
+      "evidence": "primary",
+      "layer": "Identity",
+      "claim": "Hiro’s avatar can retain the same kimono when his physical dress changes. Identity links the views while each retains its own position."
+    },
+    {
+      "key": "language",
+      "source": "prh",
+      "locator": "Description, investigation",
+      "evidence": "secondary",
+      "layer": "Later",
+      "claim": "The publisher connects the investigation with Sumerian language and religion. That connection belongs to the novel’s argument and supplies no historical itinerary."
+    }
+  ],
+  "plates": [
+    {
+      "title": "One order, two carriers",
+      "anchors": [
+        "polity",
+        "pool",
+        "handoff",
+        "border",
+        "led",
+        "delta"
+      ],
+      "design": "Use elapsed seconds along the bottom. Mark the readings at 1,517 and 1,794, six seconds before the limit in the second case. Leave the handoff floating between them. Give the car a terminal marker at the pool.",
+      "model": {
+        "seconds": [
+          1517,
+          1794
+        ],
+        "delta": 277,
+        "limit": 1800,
+        "slack": 6,
+        "carEnd": "pool",
+        "handoffAt": null
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "The Street in 256 sectors",
+      "anchors": [
+        "ring",
+        "lot",
+        "downtown",
+        "arrival",
+        "spacing",
+        "club"
+      ],
+      "design": "Start with one ring. Zoom into one interval and subdivide it into 256 equal parts. Wrap sector 255 back to zero. Keep club crowds off the scale bar and avoid assigning Downtown a canonical zero.",
+      "model": {
+        "periodKm": 65536,
+        "sectors": 256,
+        "expressKm": 256,
+        "localKm": 1,
+        "zero": null
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "Who moves when the view changes?",
+      "anchors": [
+        "alias",
+        "language",
+        "arrival",
+        "border"
+      ],
+      "design": "Use a person-to-avatar connection between two independent maps. The account of ancient language gets a third strip for intellectual history. No lines from a Californian road to an archaeological site.",
+      "model": {
+        "edges": [
+          "person-avatar",
+          "historical reference"
+        ],
+        "continuousRoute": false
+      },
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nx=json.loads(Path('research/stephenson/snow-crash.json').read_text())\ndef check(d):\n    assert d['id']=='stephenson/snow-crash' and d['books']==[{\"title\":\"Snow Crash\",\"year\":1992}]\n    a={s['key']:s for s in d['anchors']}\n    assert len(a)==len(d['anchors'])==14\n    assert list(a)==[\"polity\",\"pool\",\"handoff\",\"border\",\"led\",\"delta\",\"ring\",\"lot\",\"downtown\",\"arrival\",\"spacing\",\"club\",\"alias\",\"language\"]\n    assert all(s['evidence'] in {'primary','secondary','inferred','disputed'} and s['locator'] and s['claim'] and d['sources'][s['source']].startswith('https://') for s in a.values())\n    assert all(s['source'] in [\"penguin\"] for s in a.values() if s['evidence']=='primary')\n    p=d['plates']\n    assert len(p)==3 and all(m['evidence']=='inferred' and set(m['anchors'])<=set(a) and m['anchors'] for m in p)\n    assert set(a)==set().union(*(m['anchors'] for m in p))\n    r,s,t=[v['model'] for v in p]\n    assert r['seconds']==[25*60+17,29*60+54] and r['limit']==1800\n    assert r['delta']==r['seconds'][1]-r['seconds'][0]==277 and r['slack']==r['limit']-r['seconds'][1]\n    assert r['handoffAt'] is None and r['carEnd']=='pool'\n    assert s['periodKm']==s['sectors']*s['expressKm']==65536 and s['sectors']==256 and s['localKm']==1 and s['zero'] is None\n    assert t['continuousRoute'] is False and a['delta']['evidence']=='inferred' and a['language']['evidence']=='secondary'\ncheck(x)\ncases=[(['books',0,'year'],2000),(['anchors',0,'key'],'duplicate'),(['anchors',1,'locator'],''),(['anchors',2,'evidence'],'canon'),(['plates',1,'evidence'],'primary'),(['plates',0,'anchors'],['absent']),(['plates',0,'model','seconds',1],1800),(['plates',0,'model','delta'],437),(['plates',0,'model','handoffAt'],1517),(['plates',1,'model','sectors'],255),(['plates',1,'model','periodKm'],40075),(['plates',2,'model','continuousRoute'],True),(['anchors',5,'evidence'],'primary')]\nfor path,value in cases:\n    y=copy.deepcopy(x)\n    v=y\n    for step in path[:-1]: v=v[step]\n    v[path[-1]]=value\n    try: check(y)\n    except AssertionError:\n        continue\n    raise AssertionError(path)\nprint('PASS',len(cases))",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}

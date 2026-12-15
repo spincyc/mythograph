@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 434 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 440 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -103,6 +103,12 @@ The three novels and the guide keep Jorg’s chronology, Katherine’s journal a
 Ten Apt novels, four Tales collections and the three Echoes novels share a documented connection. The other guides separate generations, conflicting clocks and archival material, including a deleted Children of Time chapter and the Final Architecture graphic novel. An extended German sample is now available here only through its recorded search extract.
 
 [shadows-of-the-apt](tchaikovsky/shadows-of-the-apt.md) · [echoes-of-the-fall](tchaikovsky/echoes-of-the-fall.md) · [children-of-time](tchaikovsky/children-of-time.md) · [final-architecture](tchaikovsky/final-architecture.md) · [dogs-of-war](tchaikovsky/dogs-of-war.md)
+
+### Wave 39 · Trace Stephenson from the Plex to the Baroque Cycle and Fall
+
+Ten novels from the Plex to Fall include eight internal books across the Baroque Cycle’s three volumes. The readings locate specific handoffs and changes of witness. A displayed time in Snow Crash and a contemplated crossing in The Diamond Age test how easily a map can add an event the source never reports.
+
+[early-novels](stephenson/early-novels.md) · [snow-crash](stephenson/snow-crash.md) · [diamond-age](stephenson/diamond-age.md) · [baroque-cycle](stephenson/baroque-cycle.md) · [cryptonomicon](stephenson/cryptonomicon.md) · [reamde-and-fall](stephenson/reamde-and-fall.md)
 
 ## Waves 29–35
 

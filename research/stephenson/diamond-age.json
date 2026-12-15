@@ -1,0 +1,195 @@
+{
+  "id": "stephenson/diamond-age",
+  "title": "The Diamond Age | Who is reading to Nell?",
+  "summary": "Follow the paths of an object, a story and a voice. A copy reaches an unintended reader. The person performing its stories can know that reader intimately without sharing her room.",
+  "confidence": "First editions follow the SFE bibliography. Only the marked passages have direct textual support here. Plot summaries and reviews supply secondary leads. The diagrams are proposals. No full text or map is reproduced.",
+  "targets": [
+    "diamond-age",
+    "A sound above the street",
+    "Three intended or actual readers",
+    "The person behind the book"
+  ],
+  "books": [
+    {
+      "title": "The Diamond Age",
+      "year": 1995
+    }
+  ],
+  "sources": {
+    "prh": "https://penguinrandomhousehighereducation.com/book/?isbn=9780553380965",
+    "review": "https://www.eyrie.org/~eagle/reviews/books/0-553-57331-4.html",
+    "bibliography": "https://sf-encyclopedia.com/entry/stephenson_neal"
+  },
+  "anchors": [
+    {
+      "key": "bells",
+      "source": "prh",
+      "locator": "Excerpt, first paragraph",
+      "evidence": "primary",
+      "layer": "Acoustic",
+      "claim": "Bud hears St. Mark’s on the mountain while skating to the parlor. Draw the bells as an audible landmark, with no visit to the church."
+    },
+    {
+      "key": "budget",
+      "source": "prh",
+      "locator": "Excerpt, last pay",
+      "evidence": "primary",
+      "layer": "Memory",
+      "claim": "Clothes, skates and the intended parlor expense divide the last payment in the narrator’s account. Only the third belongs to the present errand."
+    },
+    {
+      "key": "causeway",
+      "source": "prh",
+      "locator": "Excerpt, cost comparison",
+      "evidence": "primary",
+      "layer": "Counterfactual",
+      "claim": "A cheaper alternative would require the Causeway to Shanghai. The narrator considers the crossing and leaves Bud on the original errand."
+    },
+    {
+      "key": "fog",
+      "source": "prh",
+      "locator": "Excerpt, music and fog",
+      "evidence": "primary",
+      "layer": "Acoustic",
+      "claim": "Turning up personal music does not remove the bells. The acoustic field crosses into a private listening environment."
+    },
+    {
+      "key": "queue",
+      "source": "prh",
+      "locator": "Excerpt, three people waiting",
+      "evidence": "primary",
+      "layer": "Room",
+      "claim": "Bud sits down in the waiting area. The sheet picked up from a table changes in response to his spoken request."
+    },
+    {
+      "key": "commission",
+      "source": "prh",
+      "locator": "About, first paragraph",
+      "evidence": "secondary",
+      "layer": "Commission",
+      "claim": "A duke wants a particular education for his grandchild. The designer Hackworth also wants a copy for his own daughter."
+    },
+    {
+      "key": "variant",
+      "source": "review",
+      "locator": "Plot synopsis, Victorian engineer",
+      "evidence": "disputed",
+      "layer": "Kinship",
+      "claim": "The review shortens the patron’s relation to daughter where the publisher says grandchild. Prefer the publisher for display pending direct collation. The engineer’s own child is a separate person."
+    },
+    {
+      "key": "harv",
+      "source": "prh",
+      "locator": "About, second paragraph",
+      "evidence": "secondary",
+      "layer": "Custody",
+      "claim": "Harv and Nell are siblings. After the group encounters Hackworth, Harv brings the Primer to Nell."
+    },
+    {
+      "key": "tutor",
+      "source": "review",
+      "locator": "Nell and the lessons",
+      "evidence": "secondary",
+      "layer": "Fiction within fiction",
+      "claim": "The tales adapt to the girl’s circumstances. She can try what she learns in daily life, giving a causal link from a story to a later action."
+    },
+    {
+      "key": "voice",
+      "source": "review",
+      "locator": "Miranda’s assignments",
+      "evidence": "secondary",
+      "layer": "Performance",
+      "claim": "An actor receives work without knowing the full arrangement. Repeated reading creates the possibility of a lasting bond."
+    },
+    {
+      "key": "search",
+      "source": "review",
+      "locator": "Miranda and the Drummers",
+      "evidence": "secondary",
+      "layer": "Journey",
+      "claim": "The review distinguishes professional contact from a later search for Nell. Keep the duration of that search open."
+    },
+    {
+      "key": "feed",
+      "source": "review",
+      "locator": "Opening world description",
+      "evidence": "secondary",
+      "layer": "Household",
+      "claim": "A common supply supports domestic fabrication across different households. A shared material system leaves social position unequal."
+    },
+    {
+      "key": "pair",
+      "source": "prh",
+      "locator": "Excerpt, waiting area and About, Primer",
+      "evidence": "inferred",
+      "layer": "Comparison",
+      "claim": "Contrast an interface that immediately responds to its viewer with an education in which another person continues to respond over time."
+    }
+  ],
+  "plates": [
+    {
+      "title": "A sound above the street",
+      "anchors": [
+        "bells",
+        "budget",
+        "causeway",
+        "fog",
+        "queue"
+      ],
+      "design": "Draw two solid nodes for the skater’s approach and the waiting area. Use a separate acoustic arc for the bells. Grey out the cheaper alternative. A pay strip can show why it entered his thoughts.",
+      "model": {
+        "traversed": [
+          "approach",
+          "parlor"
+        ],
+        "heard": "St. Mark’s",
+        "considered": "Causeway",
+        "waiting": 3
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "Three intended or actual readers",
+      "anchors": [
+        "commission",
+        "variant",
+        "harv"
+      ],
+      "design": "Split the commission from the illicit copy. Give the patron’s family a qualified label. Follow only the copied object as it leaves Hackworth. An unrealized intention cannot transfer physical possession.",
+      "model": {
+        "commission": "grandchild",
+        "variant": "daughter",
+        "copyFor": "Hackworth’s daughter",
+        "copyPath": [
+          "Hackworth",
+          "Harv",
+          "Nell"
+        ]
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "The person behind the book",
+      "anchors": [
+        "tutor",
+        "voice",
+        "search",
+        "feed",
+        "pair"
+      ],
+      "design": "Draw the feed as infrastructure, the book as property, the tale as an inset and Miranda as a performer. Let users suppress the voice layer without losing the book. Represent the search as a new question about location.",
+      "model": {
+        "performance": [
+          "Miranda",
+          "Nell"
+        ],
+        "kinship": false,
+        "coLocated": null,
+        "searchDuration": null
+      },
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nx=json.loads(Path('research/stephenson/diamond-age.json').read_text())\ndef check(d):\n    assert d['id']=='stephenson/diamond-age' and d['books']==[{\"title\":\"The Diamond Age\",\"year\":1995}]\n    a={s['key']:s for s in d['anchors']}\n    assert len(a)==len(d['anchors'])==13\n    assert list(a)==[\"bells\",\"budget\",\"causeway\",\"fog\",\"queue\",\"commission\",\"variant\",\"harv\",\"tutor\",\"voice\",\"search\",\"feed\",\"pair\"]\n    assert all(s['evidence'] in {'primary','secondary','inferred','disputed'} and s['locator'] and s['claim'] and d['sources'][s['source']].startswith('https://') for s in a.values())\n    assert all(s['source'] in [\"prh\"] for s in a.values() if s['evidence']=='primary')\n    p=d['plates']\n    assert len(p)==3 and all(m['evidence']=='inferred' and set(m['anchors'])<=set(a) and m['anchors'] for m in p)\n    assert set(a)==set().union(*(m['anchors'] for m in p))\n    r,s,t=[v['model'] for v in p]\n    assert r['traversed']==['approach','parlor'] and r['considered']=='Causeway' and r['waiting']==3\n    assert a['commission']['evidence']=='secondary' and a['variant']['evidence']=='disputed'\n    assert s['commission']=='grandchild' and s['variant']=='daughter' and s['copyFor']=='Hackworth’s daughter'\n    assert s['copyPath']==['Hackworth','Harv','Nell']\n    assert a['pair']['evidence']=='inferred' and a['voice']['evidence']=='secondary'\n    assert t['performance']==['Miranda','Nell'] and t['coLocated'] is t['searchDuration'] is None and t['kinship'] is False\ncheck(x)\ncases=[(['books',0,'year'],2000),(['anchors',0,'key'],'duplicate'),(['anchors',1,'locator'],''),(['anchors',2,'evidence'],'canon'),(['plates',1,'evidence'],'primary'),(['plates',0,'anchors'],['absent']),(['plates',0,'model','traversed',0],'Causeway'),(['plates',1,'model','copyPath',1],'Miranda'),(['plates',2,'model','kinship'],True),(['plates',2,'model','coLocated'],True),(['anchors',6,'evidence'],'secondary'),(['anchors',9,'evidence'],'primary')]\nfor path,value in cases:\n    y=copy.deepcopy(x)\n    v=y\n    for step in path[:-1]: v=v[step]\n    v[path[-1]]=value\n    try: check(y)\n    except AssertionError:\n        continue\n    raise AssertionError(path)\nprint('PASS',len(cases))",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}

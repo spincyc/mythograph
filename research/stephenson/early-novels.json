@@ -1,0 +1,211 @@
+{
+  "id": "stephenson/early-novels",
+  "title": "The Big U and Zodiac | Which way is out?",
+  "summary": "The campus satire compresses a university into towers. The environmental detective story follows a cyclist from a garden through a city and up an office stair. The order of those crossings matters more than the mileage.",
+  "confidence": "First editions follow the SFE bibliography. Only the marked passages have direct textual support here. Plot summaries and reviews supply secondary leads. The diagrams are proposals. No full text or map is reproduced.",
+  "targets": [
+    "early-novels",
+    "An institution in section",
+    "A bicycle and four flights",
+    "Who pays for water?"
+  ],
+  "books": [
+    {
+      "title": "The Big U",
+      "year": 1984
+    },
+    {
+      "title": "Zodiac",
+      "year": 1988
+    }
+  ],
+  "sources": {
+    "review": "https://www.kirkusreviews.com/book-reviews/neal-stephenson/the-big-u/",
+    "grove": "https://groveatlantic.com/book/zodiac/",
+    "publisher": "https://openroadmedia.com/ebook/zodiac/9780802198570",
+    "bibliography": "https://sf-encyclopedia.com/entry/stephenson_neal"
+  },
+  "anchors": [
+    {
+      "key": "plex",
+      "source": "review",
+      "locator": "Opening account of American Megaversity",
+      "evidence": "secondary",
+      "layer": "The Big U",
+      "claim": "The Plex groups high-rise campus buildings into a single administrative place. The review supplies neither their number nor a reliable section through them."
+    },
+    {
+      "key": "roles",
+      "source": "review",
+      "locator": "Sarah Jane Johnson and Casimir Radon",
+      "evidence": "secondary",
+      "layer": "The Big U",
+      "claim": "An elected student officer and a physics student give two institutional entry points. Do not infer kinship from shared opposition."
+    },
+    {
+      "key": "functions",
+      "source": "review",
+      "locator": "Second paragraph",
+      "evidence": "secondary",
+      "layer": "The Big U",
+      "claim": "Dorms and a cafeteria bring collective living and eating into the crisis. A functional adjacency diagram can preserve both while leaving their floors open."
+    },
+    {
+      "key": "budget",
+      "source": "bibliography",
+      "locator": "Opening paragraph, first novel",
+      "evidence": "secondary",
+      "layer": "The Big U",
+      "claim": "The encyclopedia connects university financing with waste disposal. This is an economic connection, insufficient to site a facility under the towers."
+    },
+    {
+      "key": "garden",
+      "source": "grove",
+      "locator": "Excerpt, Roscommon’s annual visit",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "The narrator times garden damage an hour after dawn. He treats it as a recurring event and connects the dispute with who pays for water."
+    },
+    {
+      "key": "tv",
+      "source": "grove",
+      "locator": "Excerpt, kitchen and cable television",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "A southern river flickers across the screen. The viewers stay in the kitchen."
+    },
+    {
+      "key": "brighton",
+      "source": "grove",
+      "locator": "Excerpt, tire tracks and rubble",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "The exposed pumpkins draw damage away from food planted along the edges. The narrator locates the unusually large lot in Brighton."
+    },
+    {
+      "key": "junction",
+      "source": "grove",
+      "locator": "Excerpt, Comm Ave at Charlesgate West",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "The ride encounters an intersection under pressure. The reference to the university describes the extent of traffic."
+    },
+    {
+      "key": "bridge",
+      "source": "grove",
+      "locator": "Excerpt, midpoint of Mass Ave Bridge",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "Taylor pauses over the Charles. He speculates about upstream pollution. This scene supports an observation station and leaves the source open."
+    },
+    {
+      "key": "mit",
+      "source": "grove",
+      "locator": "Excerpt, ride through MIT",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "The bicycle carries him through campus and a commercial strip to the office square. A party and the previous year’s gate incident enter as memories."
+    },
+    {
+      "key": "office",
+      "source": "grove",
+      "locator": "Excerpt, risers and radiator",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "Four flights of stairs put the campaign slogans in his field of view before he meets Tricia. Carrying the bicycle ends at the office radiator."
+    },
+    {
+      "key": "future",
+      "source": "grove",
+      "locator": "Excerpt, Fotex discussion",
+      "evidence": "primary",
+      "layer": "Zodiac",
+      "claim": "Tomorrow’s New Jersey assignment is prospective here. The earlier conversation about a different target belongs on yesterday’s row."
+    },
+    {
+      "key": "harbor",
+      "source": "publisher",
+      "locator": "Publisher description, closing the case",
+      "evidence": "secondary",
+      "layer": "Zodiac",
+      "claim": "The publisher identifies Boston Harbor as a later locus and television networks as participants. Neither the crossing nor the office supplies the final itinerary."
+    },
+    {
+      "key": "comparison",
+      "source": "bibliography",
+      "locator": "Opening paragraph, paired novels",
+      "evidence": "inferred",
+      "layer": "Comparison",
+      "claim": "Link the university budget to the water bill by theme. Both accounts make it worth asking which tenants can challenge the terms of occupancy."
+    }
+  ],
+  "plates": [
+    {
+      "title": "An institution in section",
+      "anchors": [
+        "plex",
+        "roles",
+        "functions",
+        "budget"
+      ],
+      "design": "Stack the functions as unordered strips beside the two roles. Add the financing relation outside the building. With the money layer hidden, every room must retain the same unknown elevation.",
+      "model": {
+        "floors": null,
+        "roles": [
+          "president",
+          "physics student"
+        ],
+        "funding": "off-plan"
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "A bicycle and four flights",
+      "anchors": [
+        "garden",
+        "tv",
+        "brighton",
+        "junction",
+        "bridge",
+        "mit",
+        "office",
+        "future",
+        "harbor"
+      ],
+      "design": "Draw the observed sequence once. Break at the bridge for a callout about uncertainty. Turn the GEE stair upright. Selecting the kitchen screen or tomorrow’s assignment should leave the rider in place.",
+      "model": {
+        "sequence": [
+          "brighton",
+          "junction",
+          "bridge",
+          "mit",
+          "office"
+        ],
+        "cutaways": [
+          "tv",
+          "future",
+          "harbor"
+        ],
+        "flights": 4,
+        "confirmedSource": null
+      },
+      "evidence": "inferred"
+    },
+    {
+      "title": "Who pays for water?",
+      "anchors": [
+        "garden",
+        "budget",
+        "comparison"
+      ],
+      "design": "Align recurring payment and recurring damage on separate strips. Compare the campus arrangement by function. Do not splice either fictional map into the other.",
+      "model": {
+        "edge": "thematic",
+        "sharedWorld": false
+      },
+      "evidence": "inferred"
+    }
+  ],
+  "selfCheck": "import copy,json\nfrom pathlib import Path\nx=json.loads(Path('research/stephenson/early-novels.json').read_text())\ndef check(d):\n    assert d['id']=='stephenson/early-novels' and d['books']==[{\"title\":\"The Big U\",\"year\":1984},{\"title\":\"Zodiac\",\"year\":1988}]\n    a={s['key']:s for s in d['anchors']}\n    assert len(a)==len(d['anchors'])==14\n    assert list(a)==[\"plex\",\"roles\",\"functions\",\"budget\",\"garden\",\"tv\",\"brighton\",\"junction\",\"bridge\",\"mit\",\"office\",\"future\",\"harbor\",\"comparison\"]\n    assert all(s['evidence'] in {'primary','secondary','inferred','disputed'} and s['locator'] and s['claim'] and d['sources'][s['source']].startswith('https://') for s in a.values())\n    assert all(s['source'] in [\"grove\"] for s in a.values() if s['evidence']=='primary')\n    p=d['plates']\n    assert len(p)==3 and all(m['evidence']=='inferred' and set(m['anchors'])<=set(a) and m['anchors'] for m in p)\n    assert set(a)==set().union(*(m['anchors'] for m in p))\n    assert all(a[k]['evidence']=='secondary' for k in ['plex','roles','functions','budget','harbor'])\n    assert a['comparison']['evidence']=='inferred'\n    assert p[0]['model']['floors']==None and p[0]['model']['funding']=='off-plan'\n    m=p[1]['model']\n    assert m['sequence']==['brighton','junction','bridge','mit','office'] and m['cutaways']==['tv','future','harbor']\n    assert m['flights']==4 and m['confirmedSource'] is None\n    assert p[2]['model']=={'edge':'thematic','sharedWorld':False}\ncheck(x)\ncases=[(['books',0,'year'],2000),(['anchors',0,'key'],'duplicate'),(['anchors',1,'locator'],''),(['anchors',2,'evidence'],'canon'),(['plates',1,'evidence'],'primary'),(['plates',0,'anchors'],['absent']),(['anchors',0,'evidence'],'primary'),(['plates',0,'model','floors'],6),(['plates',1,'model','sequence',1],'tv'),(['plates',1,'model','sequence',4],'future'),(['plates',1,'model','confirmedSource'],'Fotex'),(['plates',1,'model','flights'],3),(['plates',2,'model','sharedWorld'],True)]\nfor path,value in cases:\n    y=copy.deepcopy(x)\n    v=y\n    for step in path[:-1]: v=v[step]\n    v[path[-1]]=value\n    try: check(y)\n    except AssertionError:\n        continue\n    raise AssertionError(path)\nprint('PASS',len(cases))",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932"
+}
