@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 473 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 478 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -145,6 +145,12 @@ The Space Trilogy pairs three Canadian digital witnesses with the corresponding 
 All seven Chronicles have named textual witnesses and a reading-order concordance. Three clocks preserve English years, Narnian years and publication dates separately, including the story nested inside the reign at Cair Paravel.
 
 [lion-witch-wardrobe](narnia/lion-witch-wardrobe.md) · [prince-caspian](narnia/prince-caspian.md) · [voyage-of-the-dawn-treader](narnia/voyage-of-the-dawn-treader.md) · [silver-chair](narnia/silver-chair.md) · [horse-and-his-boy](narnia/horse-and-his-boy.md) · [magicians-nephew](narnia/magicians-nephew.md) · [last-battle](narnia/last-battle.md) · [series-guide](narnia/series-guide.md)
+
+### Wave 39 · Read the four volumes of the Dandelion Dynasty across two shores
+
+The four Dandelion Dynasty novels and the guide compare cast lists, glossary terms and two orientations of Ken Liu’s world. The author’s maps put north at the top, while the Saga maps place it to the right. The guide keeps the two sides of the Wall on their own clocks.
+
+[grace-of-kings](dandelion-dynasty/grace-of-kings.md) · [wall-of-storms](dandelion-dynasty/wall-of-storms.md) · [veiled-throne](dandelion-dynasty/veiled-throne.md) · [speaking-bones](dandelion-dynasty/speaking-bones.md) · [series-guide](dandelion-dynasty/series-guide.md)
 
 ## Waves 29–35
 
