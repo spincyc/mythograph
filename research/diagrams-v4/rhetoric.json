@@ -1,0 +1,994 @@
+{
+  "id": "rhetoric",
+  "number": 26,
+  "title": "Rhetoric | Which audience decided?",
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "targets": [
+    "engine/rhetoric.js",
+    "atlas/rhetoric.py",
+    "tests/test_rhetoric.py"
+  ],
+  "summary": "Follow a claim from admission to verdict, a single letter through two incompatible readings and an appeal across two distinct silences.",
+  "confidence": "Direct English edition readings. The selected turns compress or omit intervening text. Roles, group labels, response links and propositional summaries are editorial. No Greek or Russian collation.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "actors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2
+      },
+      "exhibits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 0
+      },
+      "turns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "speaker": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "move": {
+              "enum": [
+                "testify",
+                "direct",
+                "question",
+                "reply",
+                "exhibit",
+                "argument",
+                "interrupt",
+                "quiet",
+                "appeal",
+                "report",
+                "rule",
+                "verdict",
+                "reaction"
+              ]
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "object": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "sense": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "speaker",
+            "to",
+            "move",
+            "parent",
+            "object",
+            "lines",
+            "sense",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2
+      },
+      "audience": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "group": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "proposition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stance": {
+              "enum": [
+                "expects",
+                "accepts",
+                "rejects",
+                "unsettled",
+                "unknown"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "spoken",
+                "narrated",
+                "inferred"
+              ]
+            }
+          },
+          "required": [
+            "at",
+            "group",
+            "proposition",
+            "stance",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "grammar": {
+        "const": "rhetoric"
+      }
+    },
+    "required": [
+      "id",
+      "edition",
+      "url",
+      "sha256",
+      "actors",
+      "exhibits",
+      "turns",
+      "audience",
+      "grammar"
+    ],
+    "additionalProperties": false,
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:mythograph:rhetoric:1"
+  },
+  "datasets": [
+    {
+      "id": "athens",
+      "edition": "Aeschylus, The Furies, E. D. A. Morshead",
+      "url": "https://www.gutenberg.org/cache/epub/8604/pg8604.txt",
+      "sha256": "45a053562a54a4cd710a045029189de7e8d785d394064ffa048c26e509a5abaf",
+      "actors": [
+        {
+          "id": "apollo",
+          "role": "witness and advocate"
+        },
+        {
+          "id": "athena",
+          "role": "chair and voter"
+        },
+        {
+          "id": "chorus",
+          "role": "collective accuser"
+        },
+        {
+          "id": "orestes",
+          "role": "respondent"
+        },
+        {
+          "id": "court",
+          "role": "assembled court"
+        },
+        {
+          "id": "voters",
+          "role": "ballot collective"
+        }
+      ],
+      "exhibits": [],
+      "turns": [
+        {
+          "id": "standing",
+          "speaker": "apollo",
+          "to": "court",
+          "move": "testify",
+          "parent": null,
+          "object": null,
+          "lines": [
+            5201,
+            5208
+          ],
+          "sense": "Apollo claims both witness status and an interest in the cause.",
+          "sha256": "4c29d8cf9146ad99f28fb46f2b6915997cbc7de0e5f78ff4d371ed98f3f8c3f4"
+        },
+        {
+          "id": "floor",
+          "speaker": "athena",
+          "to": "chorus",
+          "move": "direct",
+          "parent": null,
+          "object": null,
+          "lines": [
+            5210,
+            5213
+          ],
+          "sense": "The accusers speak first.",
+          "sha256": "de05027e013abed9aa1f276ac0f9c09cfcfd6f572068a043e0d3f8ea6b044b7b"
+        },
+        {
+          "id": "act",
+          "speaker": "chorus",
+          "to": "orestes",
+          "move": "question",
+          "parent": "floor",
+          "object": null,
+          "lines": [
+            5215,
+            5218
+          ],
+          "sense": "They ask whether he killed his mother.",
+          "sha256": "01afd75574c30615108b431290ed980b8a004eb7af24590c8b12641f154c0292"
+        },
+        {
+          "id": "admit",
+          "speaker": "orestes",
+          "to": "chorus",
+          "move": "reply",
+          "parent": "act",
+          "object": null,
+          "lines": [
+            5220,
+            5221
+          ],
+          "sense": "He acknowledges the act.",
+          "sha256": "637d5f0b7cbd54a1e90180f8da4f006e83cbeef1ff7c9ae12845a94ede764360"
+        },
+        {
+          "id": "point",
+          "speaker": "chorus",
+          "to": "orestes",
+          "move": "argument",
+          "parent": "admit",
+          "object": null,
+          "lines": [
+            5223,
+            5224
+          ],
+          "sense": "One fall in a wrestling match.",
+          "sha256": "f6ea521c9934f48e4700774e9abc0fb76d98483c2369d8f7cfa9df886b764c8d"
+        },
+        {
+          "id": "contest",
+          "speaker": "orestes",
+          "to": "chorus",
+          "move": "reply",
+          "parent": "point",
+          "object": null,
+          "lines": [
+            5226,
+            5227
+          ],
+          "sense": "This fall decides nothing yet.",
+          "sha256": "6be5356015cc92a53a23a8b26a60e7000a994811182baf06189a3e37b3f78b79"
+        },
+        {
+          "id": "agency",
+          "speaker": "chorus",
+          "to": "orestes",
+          "move": "question",
+          "parent": null,
+          "object": null,
+          "lines": [
+            5235,
+            5236
+          ],
+          "sense": "Who prompted the deed?",
+          "sha256": "3a8d33492a5e4ba05e56e33f7febce78fcf4f612ad7723192d3d134b2ce78cb5"
+        },
+        {
+          "id": "oracle",
+          "speaker": "orestes",
+          "to": "chorus",
+          "move": "reply",
+          "parent": "agency",
+          "object": null,
+          "lines": [
+            5238,
+            5239
+          ],
+          "sense": "The witness’s oracle.",
+          "sha256": "5f4ed9fde7470c0b0c08b18d086987f9f0ce91f996a7dbd620f9feb122baeaab"
+        },
+        {
+          "id": "confirm",
+          "speaker": "chorus",
+          "to": "orestes",
+          "move": "question",
+          "parent": "oracle",
+          "object": null,
+          "lines": [
+            5241,
+            5242
+          ],
+          "sense": "Was this a command?",
+          "sha256": "f9a1631039a62b41475fd62f0a0fe13a8e7242fc4a905e7bd5bfc0aaed97d2d0"
+        },
+        {
+          "id": "yes",
+          "speaker": "orestes",
+          "to": "chorus",
+          "move": "reply",
+          "parent": "confirm",
+          "object": null,
+          "lines": [
+            5244,
+            5245
+          ],
+          "sense": "He confirms it.",
+          "sha256": "af16c37041093fe2caf528234a1777cdacf8a4b9f613fcc67807168ea900fb6f"
+        },
+        {
+          "id": "ballot",
+          "speaker": "athena",
+          "to": "voters",
+          "move": "direct",
+          "parent": null,
+          "object": null,
+          "lines": [
+            5427,
+            5432
+          ],
+          "sense": "The judges begin voting.",
+          "sha256": "e9525d3d4ebfe5c91beaa0c0318a2982d4438c9dde11e7303f473dec7797bba8"
+        },
+        {
+          "id": "tie",
+          "speaker": "athena",
+          "to": "court",
+          "move": "rule",
+          "parent": "ballot",
+          "object": null,
+          "lines": [
+            5479,
+            5491
+          ],
+          "sense": "Athena favours Orestes and declares the effect of equality.",
+          "sha256": "1d0b7e197ab1124123ffe5c9dfa92f6ee3257e534d89d1a9b53e5e7a21ade425"
+        },
+        {
+          "id": "release",
+          "speaker": "athena",
+          "to": "court",
+          "move": "verdict",
+          "parent": "tie",
+          "object": null,
+          "lines": [
+            5515,
+            5517
+          ],
+          "sense": "Equal votes leave Orestes free.",
+          "sha256": "b4f5ad13fd648569a79a71df31d33107238e2aa934866cae4c8b5762139cde5a"
+        }
+      ],
+      "audience": [
+        {
+          "at": "admit",
+          "group": "voters",
+          "proposition": "Orestes should be acquitted",
+          "stance": "unknown",
+          "basis": "inferred"
+        },
+        {
+          "at": "tie",
+          "group": "athena",
+          "proposition": "Orestes should be acquitted",
+          "stance": "accepts",
+          "basis": "spoken"
+        },
+        {
+          "at": "release",
+          "group": "voters",
+          "proposition": "Orestes should be acquitted",
+          "stance": "unsettled",
+          "basis": "spoken"
+        }
+      ],
+      "grammar": "rhetoric"
+    },
+    {
+      "id": "dmitri",
+      "edition": "Dostoyevsky, The Brothers Karamazov XII, Constance Garnett",
+      "url": "https://www.gutenberg.org/cache/epub/28054/pg28054.txt",
+      "sha256": "2e75c187cb750df3f7c910fa90970b264b9a4fee212be2a73c6bb507d9ad22fe",
+      "actors": [
+        {
+          "id": "katerina",
+          "role": "witness"
+        },
+        {
+          "id": "chair",
+          "role": "president"
+        },
+        {
+          "id": "state",
+          "role": "prosecution"
+        },
+        {
+          "id": "counsel",
+          "role": "defence"
+        },
+        {
+          "id": "jury",
+          "role": "decision body"
+        },
+        {
+          "id": "public",
+          "role": "spectators"
+        },
+        {
+          "id": "optimists",
+          "role": "expectant spectators"
+        },
+        {
+          "id": "foreman",
+          "role": "jury spokesperson"
+        },
+        {
+          "id": "court",
+          "role": "whole assembly"
+        }
+      ],
+      "exhibits": [
+        {
+          "id": "letter",
+          "label": "Letter from the Metropolis tavern"
+        }
+      ],
+      "turns": [
+        {
+          "id": "produce",
+          "speaker": "katerina",
+          "to": "chair",
+          "move": "exhibit",
+          "parent": null,
+          "object": "letter",
+          "lines": [
+            33276,
+            33294
+          ],
+          "sense": "The witness submits a letter through the usher.",
+          "sha256": "e597167939405c187a6d0812c0939a36e11040470d425701e8b7892bdd2f8b71"
+        },
+        {
+          "id": "plan",
+          "speaker": "state",
+          "to": "jury",
+          "move": "argument",
+          "parent": "produce",
+          "object": "letter",
+          "lines": [
+            34386,
+            34391
+          ],
+          "sense": "The prosecutor reads it as a programme.",
+          "sha256": "04cebc80120ca1a5608bec6953f5c42e088af7692b0728739092c0f414100614"
+        },
+        {
+          "id": "rebut",
+          "speaker": "counsel",
+          "to": "jury",
+          "move": "reply",
+          "parent": "plan",
+          "object": "letter",
+          "lines": [
+            35324,
+            35336
+          ],
+          "sense": "Writing a threat does not prove execution.",
+          "sha256": "37ce2d9259141bde698248f646d79eb036977336581e48d268b9364ad41c3508"
+        },
+        {
+          "id": "address",
+          "speaker": "counsel",
+          "to": "jury",
+          "move": "argument",
+          "parent": null,
+          "object": null,
+          "lines": [
+            35642,
+            35647
+          ],
+          "sense": "A new appeal starts.",
+          "sha256": "0aaa7ecc1af135d3a71bcff6e3e3f545b556775a0774c6aad0d935f33a5904a0"
+        },
+        {
+          "id": "clap",
+          "speaker": "public",
+          "to": "counsel",
+          "move": "interrupt",
+          "parent": "address",
+          "object": null,
+          "lines": [
+            35648,
+            35651
+          ],
+          "sense": "Applause interrupts the defence.",
+          "sha256": "b4556f7aab434272ccea92b86d47ffa1a7d99f76c5126af8094227769c4e44b8"
+        },
+        {
+          "id": "warn",
+          "speaker": "chair",
+          "to": "public",
+          "move": "direct",
+          "parent": "clap",
+          "object": null,
+          "lines": [
+            35652,
+            35653
+          ],
+          "sense": "The President threatens to clear the room.",
+          "sha256": "1a748e1d4db7965e6380df6e29ee0dadd5cf2e610f10738f48b3560231d2cdb7"
+        },
+        {
+          "id": "hush",
+          "speaker": "public",
+          "to": "chair",
+          "move": "quiet",
+          "parent": "warn",
+          "object": null,
+          "lines": [
+            35653,
+            35655
+          ],
+          "sense": "The audience falls silent.",
+          "sha256": "4aa93eb71a7646dc72fa8eca4863f46531ee6f244166fb3d2f1da6fd04085ba2"
+        },
+        {
+          "id": "predict",
+          "speaker": "counsel",
+          "to": "public",
+          "move": "report",
+          "parent": null,
+          "object": null,
+          "lines": [
+            36102,
+            36116
+          ],
+          "sense": "The narrator reports a private assurance of victory.",
+          "sha256": "7be262bed9124cddc75485bcb418661dbef343da3205ebf124942b479e7dd773"
+        },
+        {
+          "id": "wait",
+          "speaker": "public",
+          "to": "jury",
+          "move": "quiet",
+          "parent": null,
+          "object": null,
+          "lines": [
+            36210,
+            36217
+          ],
+          "sense": "The room waits in silence after an hour of deliberation.",
+          "sha256": "9785f35585239218e4a314bfbfb1a62deef5f5eaebacd9959e9d1e1ae393843c"
+        },
+        {
+          "id": "finding",
+          "speaker": "foreman",
+          "to": "court",
+          "move": "verdict",
+          "parent": null,
+          "object": null,
+          "lines": [
+            36217,
+            36225
+          ],
+          "sense": "Guilt on every question.",
+          "sha256": "63a934eba9829a75f4b08bfe8b043578dd12661632ceadbea818aad08297dec1"
+        },
+        {
+          "id": "shock",
+          "speaker": "public",
+          "to": "foreman",
+          "move": "reaction",
+          "parent": "finding",
+          "object": null,
+          "lines": [
+            36226,
+            36233
+          ],
+          "sense": "Stillness gives way to divided reactions.",
+          "sha256": "b2a43cc18c32656f30899b28d02e7b03b2c1b332f8701a16bba5c014a24fd9d7"
+        }
+      ],
+      "audience": [
+        {
+          "at": "clap",
+          "group": "jury",
+          "proposition": "Acquittal",
+          "stance": "unknown",
+          "basis": "inferred"
+        },
+        {
+          "at": "predict",
+          "group": "optimists",
+          "proposition": "Acquittal",
+          "stance": "expects",
+          "basis": "narrated"
+        },
+        {
+          "at": "predict",
+          "group": "counsel",
+          "proposition": "Acquittal",
+          "stance": "expects",
+          "basis": "spoken"
+        },
+        {
+          "at": "finding",
+          "group": "jury",
+          "proposition": "Acquittal",
+          "stance": "rejects",
+          "basis": "spoken"
+        },
+        {
+          "at": "shock",
+          "group": "public",
+          "proposition": "Approval of the finding",
+          "stance": "unsettled",
+          "basis": "narrated"
+        }
+      ],
+      "grammar": "rhetoric"
+    },
+    {
+      "id": "embassy",
+      "edition": "Homer, Iliad IX, Samuel Butler",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "actors": [
+        {
+          "id": "ulysses",
+          "role": "envoy"
+        },
+        {
+          "id": "achilles",
+          "role": "host"
+        },
+        {
+          "id": "envoys",
+          "role": "visitors"
+        },
+        {
+          "id": "phoenix",
+          "role": "mentor"
+        },
+        {
+          "id": "ajax",
+          "role": "envoy"
+        },
+        {
+          "id": "agamemnon",
+          "role": "king"
+        },
+        {
+          "id": "council",
+          "role": "receiving group"
+        },
+        {
+          "id": "diomed",
+          "role": "next speaker"
+        }
+      ],
+      "exhibits": [],
+      "turns": [
+        {
+          "id": "offer",
+          "speaker": "ulysses",
+          "to": "achilles",
+          "move": "appeal",
+          "parent": null,
+          "object": null,
+          "lines": [
+            4788,
+            4857
+          ],
+          "sense": "Danger and gifts lead to an appeal for the army.",
+          "sha256": "b5c4a1f97df35cf10c20176e4d75583d143085d47ae9b234b75e9db31070447e"
+        },
+        {
+          "id": "refuse",
+          "speaker": "achilles",
+          "to": "ulysses",
+          "move": "reply",
+          "parent": "offer",
+          "object": null,
+          "lines": [
+            4859,
+            4956
+          ],
+          "sense": "He refuses and offers Phoenix lodging.",
+          "sha256": "e54e1c8e916afc53236e2369932e7803bf0047ad076dd854224919c48effa75f"
+        },
+        {
+          "id": "pause",
+          "speaker": "envoys",
+          "to": "achilles",
+          "move": "quiet",
+          "parent": "refuse",
+          "object": null,
+          "lines": [
+            4958,
+            4960
+          ],
+          "sense": "The party falls silent.",
+          "sha256": "862a14cd090aaccf5724c48fe92ba251a4bcbd7447811305962222e66b5c45aa"
+        },
+        {
+          "id": "father",
+          "speaker": "phoenix",
+          "to": "achilles",
+          "move": "appeal",
+          "parent": "refuse",
+          "object": null,
+          "lines": [
+            4959,
+            5103
+          ],
+          "sense": "Phoenix invokes upbringing and precedent.",
+          "sha256": "a4274724af32d77478e8ac233188c61ea4e9d1d9488bf538d74e7bd5be0a64d7"
+        },
+        {
+          "id": "defer",
+          "speaker": "achilles",
+          "to": "phoenix",
+          "move": "reply",
+          "parent": "father",
+          "object": null,
+          "lines": [
+            5104,
+            5114
+          ],
+          "sense": "Decision on leaving is deferred to dawn.",
+          "sha256": "2e571bbe4ab76efb42c61ca34da9a65bb4756a8c3f379f09fb274d77f30e307b"
+        },
+        {
+          "id": "withdraw",
+          "speaker": "ajax",
+          "to": "ulysses",
+          "move": "appeal",
+          "parent": "defer",
+          "object": null,
+          "lines": [
+            5118,
+            5133
+          ],
+          "sense": "Ajax urges departure while reproaching Achilles.",
+          "sha256": "a9ff5958f72688b0a864353eea7546a670c69c15906b02abf4f2ec48ce03d7e4"
+        },
+        {
+          "id": "limit",
+          "speaker": "achilles",
+          "to": "ajax",
+          "move": "reply",
+          "parent": "withdraw",
+          "object": null,
+          "lines": [
+            5135,
+            5143
+          ],
+          "sense": "He sets a condition involving Hector and the ships.",
+          "sha256": "228ad511ce28538cde5a01c0b615dfbb1fb5b8bce13adcc6c3d8782f67a402b6"
+        },
+        {
+          "id": "ask",
+          "speaker": "agamemnon",
+          "to": "ulysses",
+          "move": "question",
+          "parent": null,
+          "object": null,
+          "lines": [
+            5158,
+            5161
+          ],
+          "sense": "The king asks for the answer.",
+          "sha256": "4c14e1f00fa4e68daa0279b4df26f154723e4b41804afb40b654a6d4799d835f"
+        },
+        {
+          "id": "retell",
+          "speaker": "ulysses",
+          "to": "agamemnon",
+          "move": "report",
+          "parent": "ask",
+          "object": null,
+          "lines": [
+            5162,
+            5175
+          ],
+          "sense": "The envoy reports anger and departure plans.",
+          "sha256": "56df0e7b74c91f4357990502775f81fe9c57b1001b01c390db88d0b74d6ef848"
+        },
+        {
+          "id": "second",
+          "speaker": "council",
+          "to": "ulysses",
+          "move": "quiet",
+          "parent": "retell",
+          "object": null,
+          "lines": [
+            5177,
+            5179
+          ],
+          "sense": "The receiving council is silent.",
+          "sha256": "33c6371882fa1d931f0819f6d876637d64d6c1fa419418aab178de19f17f69ec"
+        },
+        {
+          "id": "next",
+          "speaker": "diomed",
+          "to": "agamemnon",
+          "move": "argument",
+          "parent": "retell",
+          "object": null,
+          "lines": [
+            5179,
+            5183
+          ],
+          "sense": "Diomed challenges the appeal itself.",
+          "sha256": "c17d82ca22495104d11651a64bfda11c235dc10a7073b45d7566225bf3e03804"
+        }
+      ],
+      "audience": [
+        {
+          "at": "refuse",
+          "group": "achilles",
+          "proposition": "Return now",
+          "stance": "rejects",
+          "basis": "spoken"
+        },
+        {
+          "at": "defer",
+          "group": "achilles",
+          "proposition": "Leave at dawn",
+          "stance": "unsettled",
+          "basis": "spoken"
+        },
+        {
+          "at": "withdraw",
+          "group": "ajax",
+          "proposition": "Embassy will succeed",
+          "stance": "rejects",
+          "basis": "spoken"
+        },
+        {
+          "at": "second",
+          "group": "council",
+          "proposition": "Accept the advice to sail",
+          "stance": "unknown",
+          "basis": "inferred"
+        }
+      ],
+      "grammar": "rhetoric"
+    }
+  ],
+  "evidence": {
+    "primary": "UTF-8 raw lines one-based including header. Hash spans joined by LF without a final LF. A narration of reported speech stays attributed.",
+    "inferred": "Graph links, paraphrase and stance coding. Unknown is an explicit limit.",
+    "disputed": "The prosecution and defence contest the probative value of the same letter. Do not duplicate the document."
+  },
+  "layout": {
+    "key": "dataset + turn id",
+    "order": "array order within a selection. Source lines may meet or overlap.",
+    "row": 48,
+    "column": 164,
+    "padding": 24,
+    "projection": [
+      "floor",
+      "response ancestry",
+      "exhibit",
+      "audience at prefix"
+    ]
+  },
+  "render": {
+    "svg": "One labelled group per turn with keyed path to addressee, hollow ring for quiet and square for exhibit.",
+    "canvas": "Same scene and z order. Hit targets 44 CSS px, device-pixel scaling only at paint. DOM list authoritative.",
+    "ink": "Black on white, dashed reply, double verdict, hollow silence. No hue-only distinctions."
+  },
+  "invariants": [
+    "Unique IDs in each namespace. Replies and interruptions have earlier parents.",
+    "Audience beliefs are scoped by observer and proposition. Never infer votes from applause.",
+    "Every referenced object must first be introduced in one exhibit turn."
+  ],
+  "selfCheck": "import copy,json,os,hashlib\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator as Validator, ValidationError\nd=json.loads(Path('research/diagrams-v4/rhetoric.json').read_text())\nValidator.check_schema(d['schema']);v=Validator(d['schema'])\ndef check(x):\n v.validate(x)\n def keys(rows):\n  ids={r['id'] for r in rows};assert len(ids)==len(rows);return ids\n actors=keys(x['actors']);objects=keys(x['exhibits']);turns=keys(x['turns']);seen={};used=set();start=0\n for row in x['turns']:\n  i,m,p,o=(row[k] for k in ('id','move','parent','object'))\n  l,h=row['lines'];assert start<=l<=h;start=l\n  assert {row['speaker'],row['to']}<=actors and (p is None or p in seen)\n  if m in ('reply','interrupt'):assert p in seen\n  if m=='exhibit':assert o in objects-used;used.add(o)\n  if o:assert o in used\n  seen[i]=row\n assert objects==used\n for r in x['audience']:\n  assert r['group'] in actors and r['at'] in turns\n  if seen[r['at']]['move']=='quiet':assert r['stance']=='unknown'\n if x['id']=='dmitri':\n  assert [i['object'] for i in x['turns'][:3]]==['letter']*3\n  assert [(s['at'],s['stance']) for s in x['audience'] if s['group']=='jury']==[('clap','unknown'),('finding','rejects')]\n if x['id']=='athens':assert seen['release']['parent']=='tie' and seen['admit']['move']=='reply'\n if x['id']=='embassy':assert [i['speaker'] for i in x['turns'] if i['move']=='quiet']==['envoys','council']\nassert [x['id'] for x in d['datasets']]==['athens','dmitri','embassy']\nfor x in d['datasets']:\n check(x)\n if os.getenv('RHETORIC_TEXTS'):\n  b=(Path(os.environ['RHETORIC_TEXTS'])/x['url'].split('/')[-2]).read_bytes()\n  assert hashlib.sha256(b).hexdigest()==x['sha256']\n  for row in x['turns']:\n   i,j=row['lines'];assert hashlib.sha256(chr(10).join(b.decode().splitlines()[i-1:j]).encode()).hexdigest()==row['sha256']\nfor j,field,n,patch in [(0,'turns',0,dict(move='guess')),(0,'turns',3,dict(parent='release')),(0,'turns',-1,dict(parent='admit')),(1,'turns',2,dict(object=None)),(1,'audience',0,dict(stance='accepts')),(2,'turns',-2,dict(speaker='envoys')),(2,'audience',-1,dict(stance='accepts'))]:\n t=copy.deepcopy(d['datasets'][j]);t[field][n].update(patch)\n try:check(t)\n except (ValidationError,AssertionError):continue\n raise AssertionError(patch)\nprint('Rhetoric 3 schema-valid controls, 7 mutations rejected')",
+  "grammar": "rhetoric",
+  "interaction": {
+    "key": [
+      "dataset",
+      "turn",
+      "projection",
+      "prefix",
+      "observer",
+      "object"
+    ],
+    "step": "Replay observations to the selected turn by group and proposition, retaining the latest attribution. An empty state means unknown. A lens never advances the prefix.",
+    "keyboard": "Up/Down visits a turn. Enter opens evidence. Escape restores focus.",
+    "counterexample": "A spectator reaction cannot update an unobserved jury."
+  },
+  "inks": {
+    "minimumTextContrast": 4.5,
+    "minimumGraphicalContrast": 3,
+    "focus": "outline and transcript button",
+    "targetCssPx": 44,
+    "monochrome": "Label all roles, dot quiet turns with hollow rings and double the verdict rule."
+  }
+}

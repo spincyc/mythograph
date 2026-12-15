@@ -6574,6 +6574,106 @@
       ],
       "confidence": "High for the sequence of six books and three surviving Mutability units in the cited transcription. The house plans and braid sample are editorial. No continuous Book VII assumed.",
       "summary": "Track a narrator’s decision to leave one boat at sea, read two chronicles inside the house of Alma and replay the rescue of Amoret with incompatible endings."
+    },
+    {
+      "path": "research/diagrams-v4/recursion.json",
+      "brief": "research/diagrams-v4/recursion.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Recursion | Where does the listener return?",
+      "targets": [
+        "thousand-nights",
+        "frankenstein",
+        "wuthering-heights"
+      ],
+      "confidence": "The selected episodes were checked in three English texts. Levels, threshold tests and projections are editorial. None of the passages compels a literal metaleptic crossing.",
+      "summary": "Save five nested levels across dawn, distinguish two audiences for the creature and keep a childhood diary separate from a nightmare. Compare changes of teller with crossings of the boundary between worlds."
+    },
+    {
+      "path": "research/diagrams-v4/interlace.json",
+      "brief": "research/diagrams-v4/interlace.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Interlace | How long did we leave a thread?",
+      "targets": [
+        "orlando-furioso",
+        "asoiaf",
+        "anna-karenina"
+      ],
+      "confidence": "Direct stanza and chapter samples in Rose and Garnett. The Feast and Dance ordering uses a secondary chapter list. All assignments of attention and convergence are editorial. Counts apply only to the stated windows.",
+      "summary": "Compute narrative switches, returns and thread shares over five bounded reading windows. A shared vision can join two searches without a meeting. Two volumes can run beside one another without an invented common clock."
+    },
+    {
+      "path": "research/diagrams-v4/census.json",
+      "brief": "research/diagrams-v4/census.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Census | Who still holds the office?",
+      "targets": [
+        "obra-dinn",
+        "moby-dick",
+        "iliad"
+      ],
+      "confidence": "Direct English editions for the two printed works. The game roster and outcomes are guide-mediated. State cutoffs, selected cohorts and the grouping of offices are editorial.",
+      "summary": "Replay sixty manifest entries, six Pequod roles and five Catalogue leaders. Compare the disappearance of an incumbent with the appointment of a successor. Hold the number of people fixed when switching to offices."
+    },
+    {
+      "path": "research/diagrams-v4/lexicon.json",
+      "brief": "research/diagrams-v4/lexicon.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Lexicon | How much of a mountain is translation?",
+      "targets": [
+        "iliad-lexicon",
+        "divine-comedy-lexicon",
+        "aeneid-lexicon"
+      ],
+      "confidence": "Printed forms and local contexts checked in seven files. Alignments, interpretation and negative findings apply only to the specified windows. No inference of translator intent, manuscript priority or direct descent.",
+      "summary": "Compare seven witnesses across fourteen local alignments. Count a changed quantity once, keep an omitted epithet separate and follow a metaphor through two English readings."
+    },
+    {
+      "path": "research/diagrams-v4/topology.json",
+      "brief": "research/diagrams-v4/topology.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "25 · Topology | Can the same route be walked twice?",
+      "targets": [
+        "engine/spec.js",
+        "engine/validation.js",
+        "atlas/",
+        "tests/",
+        "piranesi",
+        "name-of-the-rose",
+        "house-of-leaves"
+      ],
+      "confidence": "Direct opening preview of Piranesi and three leaves of an English Eco PDF. Secondary guides only for House of Leaves. All rule encodings are inferred. A path certifies only the specified model.",
+      "summary": "Search a directed graph of locations and local conditions. Keep a rising tide separate from a walker, change a mirror without clearing a second entrance and test a shifting passage in a hypothetical replay."
+    },
+    {
+      "path": "research/diagrams-v4/rhetoric.json",
+      "brief": "research/diagrams-v4/rhetoric.md",
+      "track": "diagrams-v4",
+      "wave": 30,
+      "status": "review-ready",
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Rhetoric | Which audience decided?",
+      "targets": [
+        "engine/rhetoric.js",
+        "atlas/rhetoric.py",
+        "tests/test_rhetoric.py"
+      ],
+      "confidence": "Direct English edition readings. The selected turns compress or omit intervening text. Roles, group labels, response links and propositional summaries are editorial. No Greek or Russian collation.",
+      "summary": "Follow a claim from admission to verdict, a single letter through two incompatible readings and an appeal across two distinct silences."
     }
   ],
   "batches": [
@@ -7691,6 +7791,20 @@
         "research/expansion-v5/ibn-battuta.json",
         "research/expansion-v5/malory.json",
         "research/expansion-v5/faerie-queene.json"
+      ]
+    },
+    {
+      "wave": 30,
+      "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+      "title": "Compare six grammars for narrative evidence",
+      "findings": "Grammars 21–26 supply eighteen Draft 2020-12 datasets. Replay nested voices, thread switches, officeholders, aligned readings, conditional paths and changes of audience. The six programs reject 75 structural and semantic mutations. Some modern examples depend on previews or guides.",
+      "paths": [
+        "research/diagrams-v4/recursion.json",
+        "research/diagrams-v4/interlace.json",
+        "research/diagrams-v4/census.json",
+        "research/diagrams-v4/lexicon.json",
+        "research/diagrams-v4/topology.json",
+        "research/diagrams-v4/rhetoric.json"
       ]
     }
   ]

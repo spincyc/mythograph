@@ -1,0 +1,1251 @@
+{
+  "id": "interlace",
+  "grammar": "interlace",
+  "number": 22,
+  "title": "Interlace | How long did we leave a thread?",
+  "summary": "Compute narrative switches, returns and thread shares over five bounded reading windows. A shared vision can join two searches without a meeting. Two volumes can run beside one another without an invented common clock.",
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "targets": [
+    "orlando-furioso",
+    "asoiaf",
+    "anna-karenina"
+  ],
+  "confidence": "Direct stanza and chapter samples in Rose and Garnett. The Feast and Dance ordering uses a secondary chapter list. All assignments of attention and convergence are editorial. Counts apply only to the stated windows.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/spincyc/mythograph/raw/main/research/diagrams-v4/interlace.json",
+    "title": "Interlace sample v1",
+    "$defs": {
+      "beat": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "focus": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cue": {
+            "enum": [
+              "open",
+              "hold",
+              "cut",
+              "meanwhile",
+              "return"
+            ]
+          },
+          "reading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "knot": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "encounter",
+                      "comparison"
+                    ]
+                  },
+                  "withThreads": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "withThreads"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ordinal",
+          "focus",
+          "locator",
+          "cue",
+          "reading",
+          "knot"
+        ],
+        "additionalProperties": false
+      },
+      "window": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "enum": [
+              "stanza",
+              "chapter"
+            ]
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/beat"
+            },
+            "minItems": 2,
+            "uniqueItems": false
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "thread": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "thread",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": false
+          },
+          "switches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "leaves": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "enters": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "pause": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "at",
+                "leaves",
+                "enters",
+                "pause"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "scope",
+          "unit",
+          "beats",
+          "counts",
+          "switches"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "work": {
+        "type": "string",
+        "minLength": 1
+      },
+      "classification": {
+        "const": "inferred"
+      },
+      "threads": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2,
+        "uniqueItems": false
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "type": {
+              "enum": [
+                "primary",
+                "secondary"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^ ]+$"
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "limit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "url",
+            "edition",
+            "sha256",
+            "limit"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      },
+      "windows": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/window"
+        },
+        "minItems": 1,
+        "uniqueItems": false
+      }
+    },
+    "required": [
+      "id",
+      "work",
+      "classification",
+      "threads",
+      "sources",
+      "windows"
+    ],
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "id": "furioso",
+      "work": "Orlando Furioso",
+      "classification": "inferred",
+      "threads": [
+        {
+          "id": "levy",
+          "label": "Scottish royal response"
+        },
+        {
+          "id": "rinaldo",
+          "label": "Rinaldo’s embassy"
+        },
+        {
+          "id": "angelica",
+          "label": "Angelica’s flight and return"
+        },
+        {
+          "id": "orlando",
+          "label": "Roland searches"
+        },
+        {
+          "id": "rogero",
+          "label": "Rogero searches"
+        },
+        {
+          "id": "atlantes",
+          "label": "Atlantes and the spell"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pg615",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/615/pg615.txt",
+          "edition": "William Stewart Rose",
+          "sha256": "875202b305ce36c698f0e1f994c2006f09a12d6266d0f7ce125d43c1887514c3",
+          "limit": "One-based plain-text lines including header, inclusive. Selected evidence within units. No original-language collation."
+        }
+      ],
+      "windows": [
+        {
+          "id": "viol",
+          "source": "pg615",
+          "scope": "Canto VIII",
+          "unit": "stanza",
+          "beats": [
+            {
+              "id": "viol-23",
+              "ordinal": 23,
+              "focus": "levy",
+              "locator": "Canto VIII, stanza 23, lines 6054–6062",
+              "cue": "open",
+              "reading": "The king pledges support.",
+              "knot": null
+            },
+            {
+              "id": "viol-24",
+              "ordinal": 24,
+              "focus": "levy",
+              "locator": "Canto VIII, stanza 24, lines 6064–6072",
+              "cue": "hold",
+              "reading": "The king anticipates his son’s return.",
+              "knot": null
+            },
+            {
+              "id": "viol-25",
+              "ordinal": 25,
+              "focus": "rinaldo",
+              "locator": "Canto VIII, stanza 25, lines 6074–6082",
+              "cue": "meanwhile",
+              "reading": "The levy continues as Rinaldo leaves for England. The turn occurs within the stanza.",
+              "knot": null
+            },
+            {
+              "id": "viol-26",
+              "ordinal": 26,
+              "focus": "rinaldo",
+              "locator": "Canto VIII, stanza 26, lines 6084–6092",
+              "cue": "hold",
+              "reading": "The sea crossing reaches London.",
+              "knot": null
+            },
+            {
+              "id": "viol-27",
+              "ordinal": 27,
+              "focus": "rinaldo",
+              "locator": "Canto VIII, stanza 27, lines 6094–6102",
+              "cue": "hold",
+              "reading": "Letters and the earlier commission enter the account.",
+              "knot": null
+            },
+            {
+              "id": "viol-28",
+              "ordinal": 28,
+              "focus": "rinaldo",
+              "locator": "Canto VIII, stanza 28, lines 6104–6112",
+              "cue": "hold",
+              "reading": "The prince sets the muster.",
+              "knot": null
+            },
+            {
+              "id": "viol-29",
+              "ordinal": 29,
+              "focus": "angelica",
+              "locator": "Canto VIII, stanza 29, lines 6114–6122",
+              "cue": "return",
+              "reading": "The narrator compares the change to changing pitch and recalls the anchorite. Charge the hinge to the incoming subject.",
+              "knot": null
+            },
+            {
+              "id": "viol-30",
+              "ordinal": 30,
+              "focus": "angelica",
+              "locator": "Canto VIII, stanza 30, lines 6124–6132",
+              "cue": "hold",
+              "reading": "Fear of Rinaldo motivates flight. Mention alone does not reactivate his mission.",
+              "knot": null
+            }
+          ],
+          "counts": [
+            {
+              "thread": "angelica",
+              "count": 2
+            },
+            {
+              "thread": "levy",
+              "count": 2
+            },
+            {
+              "thread": "rinaldo",
+              "count": 4
+            }
+          ],
+          "switches": [
+            {
+              "at": "viol-25",
+              "leaves": "levy",
+              "enters": "rinaldo",
+              "pause": null
+            },
+            {
+              "at": "viol-29",
+              "leaves": "rinaldo",
+              "enters": "angelica",
+              "pause": null
+            }
+          ]
+        },
+        {
+          "id": "hall",
+          "source": "pg615",
+          "scope": "Canto XII",
+          "unit": "stanza",
+          "beats": [
+            {
+              "id": "hall-15",
+              "ordinal": 15,
+              "focus": "orlando",
+              "locator": "Canto XII, stanza 15, lines 9852–9860",
+              "cue": "open",
+              "reading": "Roland thinks he hears Angelica.",
+              "knot": null
+            },
+            {
+              "id": "hall-16",
+              "ordinal": 16,
+              "focus": "orlando",
+              "locator": "Canto XII, stanza 16, lines 9862–9870",
+              "cue": "hold",
+              "reading": "The apparent voice draws him through the rooms.",
+              "knot": null
+            },
+            {
+              "id": "hall-17",
+              "ordinal": 17,
+              "focus": "rogero",
+              "locator": "Canto XII, stanza 17, lines 9872–9880",
+              "cue": "return",
+              "reading": "The narrator resumes Rogero at the portal.",
+              "knot": null
+            },
+            {
+              "id": "hall-18",
+              "ordinal": 18,
+              "focus": "rogero",
+              "locator": "Canto XII, stanza 18, lines 9882–9890",
+              "cue": "hold",
+              "reading": "His quarry vanishes.",
+              "knot": null
+            },
+            {
+              "id": "hall-19",
+              "ordinal": 19,
+              "focus": "rogero",
+              "locator": "Canto XII, stanza 19, lines 9892–9900",
+              "cue": "hold",
+              "reading": "The voice calls him back too.",
+              "knot": null
+            },
+            {
+              "id": "hall-20",
+              "ordinal": 20,
+              "focus": "rogero",
+              "locator": "Canto XII, stanza 20, lines 9902–9910",
+              "cue": "hold",
+              "reading": "One appearance, different identifications. Carry the previous focus through the comparison.",
+              "knot": {
+                "kind": "comparison",
+                "withThreads": [
+                  "orlando"
+                ]
+              }
+            },
+            {
+              "id": "hall-21",
+              "ordinal": 21,
+              "focus": "atlantes",
+              "locator": "Canto XII, stanza 21, lines 9912–9920",
+              "cue": "cut",
+              "reading": "The motive for the spell enters.",
+              "knot": null
+            },
+            {
+              "id": "hall-22",
+              "ordinal": 22,
+              "focus": "atlantes",
+              "locator": "Canto XII, stanza 22, lines 9922–9930",
+              "cue": "hold",
+              "reading": "The narration explains provisions for the captives.",
+              "knot": null
+            },
+            {
+              "id": "hall-23",
+              "ordinal": 23,
+              "focus": "angelica",
+              "locator": "Canto XII, stanza 23, lines 9932–9940",
+              "cue": "return",
+              "reading": "The ring and her projected journey restore Angelica as subject.",
+              "knot": null
+            }
+          ],
+          "counts": [
+            {
+              "thread": "angelica",
+              "count": 1
+            },
+            {
+              "thread": "atlantes",
+              "count": 2
+            },
+            {
+              "thread": "orlando",
+              "count": 2
+            },
+            {
+              "thread": "rogero",
+              "count": 4
+            }
+          ],
+          "switches": [
+            {
+              "at": "hall-17",
+              "leaves": "orlando",
+              "enters": "rogero",
+              "pause": null
+            },
+            {
+              "at": "hall-21",
+              "leaves": "rogero",
+              "enters": "atlantes",
+              "pause": null
+            },
+            {
+              "at": "hall-23",
+              "leaves": "atlantes",
+              "enters": "angelica",
+              "pause": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feast-dance",
+      "work": "A Song of Ice and Fire",
+      "classification": "inferred",
+      "threads": [
+        {
+          "id": "arya",
+          "label": "Arya"
+        },
+        {
+          "id": "bran",
+          "label": "Bran"
+        },
+        {
+          "id": "brienne",
+          "label": "Brienne"
+        },
+        {
+          "id": "cersei",
+          "label": "Cersei"
+        },
+        {
+          "id": "daenerys",
+          "label": "Daenerys"
+        },
+        {
+          "id": "davos",
+          "label": "Davos"
+        },
+        {
+          "id": "jaime",
+          "label": "Jaime"
+        },
+        {
+          "id": "jon",
+          "label": "Jon"
+        },
+        {
+          "id": "merchant",
+          "label": "The Merchant’s Man"
+        },
+        {
+          "id": "samwell",
+          "label": "Samwell"
+        },
+        {
+          "id": "sansa",
+          "label": "Sansa"
+        },
+        {
+          "id": "tyrion",
+          "label": "Tyrion"
+        }
+      ],
+      "sources": [
+        {
+          "id": "wiki",
+          "type": "secondary",
+          "url": "https://awoiaf.westeros.org/index.php/Chapters",
+          "edition": "A Wiki of Ice and Fire, Chapters, separate Feast and Dance lists",
+          "sha256": null,
+          "limit": "Guide headings checked by volume and local chapter. Prologues omitted. No access to copyrighted prose, no alignment by date, no inference of meetings."
+        }
+      ],
+      "windows": [
+        {
+          "id": "feast",
+          "source": "wiki",
+          "scope": "A Feast for Crows",
+          "unit": "chapter",
+          "beats": [
+            {
+              "id": "feast-3",
+              "ordinal": 3,
+              "focus": "cersei",
+              "locator": "A Feast for Crows, chapter 3, Cersei I",
+              "cue": "open",
+              "reading": "Guide heading assigned to Cersei I.",
+              "knot": null
+            },
+            {
+              "id": "feast-4",
+              "ordinal": 4,
+              "focus": "brienne",
+              "locator": "A Feast for Crows, chapter 4, Brienne I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Brienne I.",
+              "knot": null
+            },
+            {
+              "id": "feast-5",
+              "ordinal": 5,
+              "focus": "samwell",
+              "locator": "A Feast for Crows, chapter 5, Samwell I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Samwell I.",
+              "knot": null
+            },
+            {
+              "id": "feast-6",
+              "ordinal": 6,
+              "focus": "arya",
+              "locator": "A Feast for Crows, chapter 6, Arya I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Arya I.",
+              "knot": null
+            },
+            {
+              "id": "feast-7",
+              "ordinal": 7,
+              "focus": "cersei",
+              "locator": "A Feast for Crows, chapter 7, Cersei II",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Cersei II.",
+              "knot": null
+            },
+            {
+              "id": "feast-8",
+              "ordinal": 8,
+              "focus": "jaime",
+              "locator": "A Feast for Crows, chapter 8, Jaime I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Jaime I.",
+              "knot": null
+            },
+            {
+              "id": "feast-9",
+              "ordinal": 9,
+              "focus": "brienne",
+              "locator": "A Feast for Crows, chapter 9, Brienne II",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Brienne II.",
+              "knot": null
+            },
+            {
+              "id": "feast-10",
+              "ordinal": 10,
+              "focus": "sansa",
+              "locator": "A Feast for Crows, chapter 10, Sansa I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Sansa I.",
+              "knot": null
+            }
+          ],
+          "counts": [
+            {
+              "thread": "arya",
+              "count": 1
+            },
+            {
+              "thread": "brienne",
+              "count": 2
+            },
+            {
+              "thread": "cersei",
+              "count": 2
+            },
+            {
+              "thread": "jaime",
+              "count": 1
+            },
+            {
+              "thread": "samwell",
+              "count": 1
+            },
+            {
+              "thread": "sansa",
+              "count": 1
+            }
+          ],
+          "switches": [
+            {
+              "at": "feast-4",
+              "leaves": "cersei",
+              "enters": "brienne",
+              "pause": null
+            },
+            {
+              "at": "feast-5",
+              "leaves": "brienne",
+              "enters": "samwell",
+              "pause": null
+            },
+            {
+              "at": "feast-6",
+              "leaves": "samwell",
+              "enters": "arya",
+              "pause": null
+            },
+            {
+              "at": "feast-7",
+              "leaves": "arya",
+              "enters": "cersei",
+              "pause": 3
+            },
+            {
+              "at": "feast-8",
+              "leaves": "cersei",
+              "enters": "jaime",
+              "pause": null
+            },
+            {
+              "at": "feast-9",
+              "leaves": "jaime",
+              "enters": "brienne",
+              "pause": 4
+            },
+            {
+              "at": "feast-10",
+              "leaves": "brienne",
+              "enters": "sansa",
+              "pause": null
+            }
+          ]
+        },
+        {
+          "id": "dance",
+          "source": "wiki",
+          "scope": "A Dance with Dragons",
+          "unit": "chapter",
+          "beats": [
+            {
+              "id": "dance-1",
+              "ordinal": 1,
+              "focus": "tyrion",
+              "locator": "A Dance with Dragons, chapter 1, Tyrion I",
+              "cue": "open",
+              "reading": "Guide heading assigned to Tyrion I.",
+              "knot": null
+            },
+            {
+              "id": "dance-2",
+              "ordinal": 2,
+              "focus": "daenerys",
+              "locator": "A Dance with Dragons, chapter 2, Daenerys I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Daenerys I.",
+              "knot": null
+            },
+            {
+              "id": "dance-3",
+              "ordinal": 3,
+              "focus": "jon",
+              "locator": "A Dance with Dragons, chapter 3, Jon I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Jon I.",
+              "knot": null
+            },
+            {
+              "id": "dance-4",
+              "ordinal": 4,
+              "focus": "bran",
+              "locator": "A Dance with Dragons, chapter 4, Bran I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Bran I.",
+              "knot": null
+            },
+            {
+              "id": "dance-5",
+              "ordinal": 5,
+              "focus": "tyrion",
+              "locator": "A Dance with Dragons, chapter 5, Tyrion II",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Tyrion II.",
+              "knot": null
+            },
+            {
+              "id": "dance-6",
+              "ordinal": 6,
+              "focus": "merchant",
+              "locator": "A Dance with Dragons, chapter 6, The Merchant’s Man",
+              "cue": "cut",
+              "reading": "Guide heading assigned to The Merchant’s Man.",
+              "knot": null
+            },
+            {
+              "id": "dance-7",
+              "ordinal": 7,
+              "focus": "jon",
+              "locator": "A Dance with Dragons, chapter 7, Jon II",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Jon II.",
+              "knot": null
+            },
+            {
+              "id": "dance-8",
+              "ordinal": 8,
+              "focus": "tyrion",
+              "locator": "A Dance with Dragons, chapter 8, Tyrion III",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Tyrion III.",
+              "knot": null
+            },
+            {
+              "id": "dance-9",
+              "ordinal": 9,
+              "focus": "davos",
+              "locator": "A Dance with Dragons, chapter 9, Davos I",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Davos I.",
+              "knot": null
+            },
+            {
+              "id": "dance-10",
+              "ordinal": 10,
+              "focus": "jon",
+              "locator": "A Dance with Dragons, chapter 10, Jon III",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Jon III.",
+              "knot": null
+            },
+            {
+              "id": "dance-11",
+              "ordinal": 11,
+              "focus": "daenerys",
+              "locator": "A Dance with Dragons, chapter 11, Daenerys II",
+              "cue": "cut",
+              "reading": "Guide heading assigned to Daenerys II.",
+              "knot": null
+            }
+          ],
+          "counts": [
+            {
+              "thread": "bran",
+              "count": 1
+            },
+            {
+              "thread": "daenerys",
+              "count": 2
+            },
+            {
+              "thread": "davos",
+              "count": 1
+            },
+            {
+              "thread": "jon",
+              "count": 3
+            },
+            {
+              "thread": "merchant",
+              "count": 1
+            },
+            {
+              "thread": "tyrion",
+              "count": 3
+            }
+          ],
+          "switches": [
+            {
+              "at": "dance-2",
+              "leaves": "tyrion",
+              "enters": "daenerys",
+              "pause": null
+            },
+            {
+              "at": "dance-3",
+              "leaves": "daenerys",
+              "enters": "jon",
+              "pause": null
+            },
+            {
+              "at": "dance-4",
+              "leaves": "jon",
+              "enters": "bran",
+              "pause": null
+            },
+            {
+              "at": "dance-5",
+              "leaves": "bran",
+              "enters": "tyrion",
+              "pause": 3
+            },
+            {
+              "at": "dance-6",
+              "leaves": "tyrion",
+              "enters": "merchant",
+              "pause": null
+            },
+            {
+              "at": "dance-7",
+              "leaves": "merchant",
+              "enters": "jon",
+              "pause": 3
+            },
+            {
+              "at": "dance-8",
+              "leaves": "jon",
+              "enters": "tyrion",
+              "pause": 2
+            },
+            {
+              "at": "dance-9",
+              "leaves": "tyrion",
+              "enters": "davos",
+              "pause": null
+            },
+            {
+              "at": "dance-10",
+              "leaves": "davos",
+              "enters": "jon",
+              "pause": 2
+            },
+            {
+              "at": "dance-11",
+              "leaves": "jon",
+              "enters": "daenerys",
+              "pause": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anna",
+      "work": "Anna Karenina",
+      "classification": "inferred",
+      "threads": [
+        {
+          "id": "levin",
+          "label": "Levin’s marriage question"
+        },
+        {
+          "id": "kitty",
+          "label": "Kitty’s expectations"
+        },
+        {
+          "id": "vronsky",
+          "label": "Vronsky’s attachments"
+        },
+        {
+          "id": "family",
+          "label": "Oblonsky household"
+        }
+      ],
+      "sources": [
+        {
+          "id": "pg1399",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/1399/pg1399.txt",
+          "edition": "Constance Garnett",
+          "sha256": "a3e29e08c15c63bb22069f4256316c2ebebd422ecb5c33462ddc00ae00b27571",
+          "limit": "One-based plain-text lines including header, inclusive. Selected evidence within units. No original-language collation."
+        }
+      ],
+      "windows": [
+        {
+          "id": "moscow",
+          "source": "pg1399",
+          "scope": "Part I",
+          "unit": "chapter",
+          "beats": [
+            {
+              "id": "moscow-13",
+              "ordinal": 13,
+              "focus": "levin",
+              "locator": "Part I, chapter 13, lines 2472–2490",
+              "cue": "open",
+              "reading": "Levin proposes and Kitty refuses.",
+              "knot": {
+                "kind": "encounter",
+                "withThreads": [
+                  "kitty"
+                ]
+              }
+            },
+            {
+              "id": "moscow-14",
+              "ordinal": 14,
+              "focus": "kitty",
+              "locator": "Part I, chapter 14, lines 2494–2500",
+              "cue": "cut",
+              "reading": "The princess finds the two together.",
+              "knot": null
+            },
+            {
+              "id": "moscow-15",
+              "ordinal": 15,
+              "focus": "kitty",
+              "locator": "Part I, chapter 15, lines 2794–2801",
+              "cue": "hold",
+              "reading": "Kitty tells her mother of the conversation.",
+              "knot": null
+            },
+            {
+              "id": "moscow-16",
+              "ordinal": 16,
+              "focus": "vronsky",
+              "locator": "Part I, chapter 16, lines 2896–2904",
+              "cue": "cut",
+              "reading": "Vronsky’s family history takes the foreground.",
+              "knot": null
+            },
+            {
+              "id": "moscow-17",
+              "ordinal": 17,
+              "focus": "vronsky",
+              "locator": "Part I, chapter 17, lines 2971–2984",
+              "cue": "hold",
+              "reading": "He meets Oblonsky waiting for his sister.",
+              "knot": {
+                "kind": "encounter",
+                "withThreads": [
+                  "family"
+                ]
+              }
+            },
+            {
+              "id": "moscow-18",
+              "ordinal": 18,
+              "focus": "vronsky",
+              "locator": "Part I, chapter 18, lines 3123–3147",
+              "cue": "hold",
+              "reading": "He looks again at the passenger leaving the carriage.",
+              "knot": null
+            },
+            {
+              "id": "moscow-19",
+              "ordinal": 19,
+              "focus": "family",
+              "locator": "Part I, chapter 19, lines 3470–3500",
+              "cue": "cut",
+              "reading": "Anna listens to Dolly.",
+              "knot": null
+            },
+            {
+              "id": "moscow-20",
+              "ordinal": 20,
+              "focus": "family",
+              "locator": "Part I, chapter 20, lines 3646–3664",
+              "cue": "hold",
+              "reading": "The household dines together.",
+              "knot": null
+            },
+            {
+              "id": "moscow-21",
+              "ordinal": 21,
+              "focus": "family",
+              "locator": "Part I, chapter 21, lines 3807–3834",
+              "cue": "hold",
+              "reading": "Kitty and Anna interpret Oblonsky’s tone.",
+              "knot": null
+            },
+            {
+              "id": "moscow-22",
+              "ordinal": 22,
+              "focus": "kitty",
+              "locator": "Part I, chapter 22, lines 4080–4096",
+              "cue": "cut",
+              "reading": "Kitty watches Anna and Vronsky at the ball.",
+              "knot": null
+            },
+            {
+              "id": "moscow-23",
+              "ordinal": 23,
+              "focus": "kitty",
+              "locator": "Part I, chapter 23, lines 4110–4128",
+              "cue": "hold",
+              "reading": "A quadrille puts Kitty opposite Anna and Vronsky.",
+              "knot": {
+                "kind": "encounter",
+                "withThreads": [
+                  "vronsky"
+                ]
+              }
+            },
+            {
+              "id": "moscow-24",
+              "ordinal": 24,
+              "focus": "levin",
+              "locator": "Part I, chapter 24, lines 4271–4278",
+              "cue": "cut",
+              "reading": "The account steps back to Levin leaving the house.",
+              "knot": null
+            }
+          ],
+          "counts": [
+            {
+              "thread": "family",
+              "count": 3
+            },
+            {
+              "thread": "kitty",
+              "count": 4
+            },
+            {
+              "thread": "levin",
+              "count": 2
+            },
+            {
+              "thread": "vronsky",
+              "count": 3
+            }
+          ],
+          "switches": [
+            {
+              "at": "moscow-14",
+              "leaves": "levin",
+              "enters": "kitty",
+              "pause": null
+            },
+            {
+              "at": "moscow-16",
+              "leaves": "kitty",
+              "enters": "vronsky",
+              "pause": null
+            },
+            {
+              "at": "moscow-19",
+              "leaves": "vronsky",
+              "enters": "family",
+              "pause": null
+            },
+            {
+              "at": "moscow-22",
+              "leaves": "family",
+              "enters": "kitty",
+              "pause": 6
+            },
+            {
+              "at": "moscow-24",
+              "leaves": "kitty",
+              "enters": "levin",
+              "pause": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "citations": [
+    "https://www.gutenberg.org/cache/epub/615/pg615.txt",
+    "https://awoiaf.westeros.org/index.php/Chapters",
+    "https://www.gutenberg.org/cache/epub/1399/pg1399.txt"
+  ],
+  "inks": [
+    "#193451",
+    "#874115",
+    "#222222"
+  ],
+  "layout": {
+    "unit": "One primary focus per complete reading unit, sampled at its cited passage. A rejoined thread does not own an extra unit.",
+    "coordinates": "48 px columns, 40 px fixed rows, 176 px gutter. Centres at (200 + 48 i, 32 + 40 j), zero-based in each window. Thread order follows the declaration. Reset at every window.",
+    "rules": [
+      "Start with open. Within a run use hold. On change use cut or an explicit rhetorical cue meanwhile or return. A cue need not imply a measurable pause.",
+      "Count ownership once per unit. Thread share = count / window length, including zero for omitted threads. Serialize only positive counts sorted by thread ID.",
+      "Record each change at the incoming unit. Pause = number of intervening units since previous focus in this window, null at first appearance. Never infer elapsed story time or a gap across windows.",
+      "Knots connect the owner to distinct other declared threads. Record encounter only for a shared scene, comparison for narratorial juxtaposition. Incidental mentions and ribbon crossings create neither."
+    ]
+  },
+  "interaction": {
+    "selection": "Key by dataset, window and beat. Left/right step in source order. Up/down step between occurrences of selected focus. Home/End stay in window. Enter opens source and locator. Escape restores prior selection.",
+    "projection": "Switch reading, isolated focus and share table. Filtering keeps original ordinals and denominator. Side-by-side windows scroll independently. Share ties retain declared order. Never synthesize a combined Feast/Dance order.",
+    "counterexample": "Selecting only Levin leaves a ten-chapter gap between 13 and 24. The gap survives zoom, filtering and a switch to the table."
+  },
+  "drawing": {
+    "svg": "Clip geometry per window. Connect consecutive owners by cubic paths with controls on the mid-column at outgoing and incoming y. Use a hollow arc above the row for a measured pause. Label by intervening count. A filled diamond marks encounter, two separated rings comparison. Give each beat a title and focusable HTML control.",
+    "canvas2d": "Reuse centre coordinates and cubic controls. Scale backing store by devicePixelRatio, clip to visible columns plus one neighbour per side. Hit-test nearest column within 20 CSS px and active row. Keep an accessible DOM table in both renderers.",
+    "accessible": "WCAG 2.2 AA target. Paper #ffffff. Use named thread labels and distinct line patterns alongside ink. Provide 32 px targets, 3 px dark focus outline with white halo, reduced-motion instant transitions, live selection status and a static labelled table for monochrome export."
+  },
+  "selfCheck": "from pathlib import Path\nfrom jsonschema import Draft202012Validator\nfrom collections import Counter\nfrom copy import deepcopy\nimport json\nd=json.loads(Path('research/diagrams-v4/interlace.json').read_text())\nDraft202012Validator.check_schema(d['schema'])\nschema=Draft202012Validator(d['schema'])\ndef ids(rows):\n v={r['id'] for r in rows};assert len(v)==len(rows);return v\ndef validate(v):\n for src in v['sources']:\n  if src['url']=='https://awoiaf.westeros.org/index.php/Chapters':assert src['type']=='secondary'\n ts=ids(v['threads']);ss=ids(v['sources']);ids(v['windows'])\n ids([x for w in v['windows'] for x in w['beats']])\n for w in v['windows']:\n  b=w['beats'];assert w['source'] in ss\n  assert [x['ordinal']for x in b]==list(range(b[0]['ordinal'],b[0]['ordinal']+len(b)))\n  c=Counter(x['focus'] for x in b);assert c.keys()<=ts\n  assert w['counts']==[dict(thread=k,count=c[k])for k in sorted(c)]\n  changes=[]\n  for i,x in enumerate(b):\n   f=x['focus'];k=x['knot']\n   if k:assert set(k['withThreads'])<=ts-{f}\n   if i==0:assert x['cue']=='open'\n   elif f==b[i-1]['focus']:assert x['cue']=='hold'\n   else:\n    assert x['cue'] in ('cut','return','meanwhile')\n    gap=next((j for j,r in enumerate(reversed(b[:i])) if r['focus']==f),None)\n    changes.append(dict(at=x['id'],leaves=b[i-1]['focus'],enters=f,pause=gap))\n  assert w['switches']==changes\nv=d['datasets'];assert len(ids(v))==3\nfor x in v:schema.validate(x);validate(x)\nassert v[2]['windows'][0]['switches'][-1]['pause']==10\nassert v[1]['windows'][1]['switches'][-1]['pause']==8\nassert v[0]['windows'][1]['beats'][5]['knot']['kind']=='comparison'\nfor ink in d['inks']:\n rgb=[int(ink[i:i+2],16)/255 for i in (1,3,5)]\n lum=sum(w*(t/12.92 if t<=.04045 else ((t+.055)/1.055)**2.4)for w,t in zip((.2126,.7152,.0722),rgb))\n assert 1.05/(lum+.05)>=4.5\nbad=[(0,0,'beats',0,'ordinal',-1),(1,1,'switches',3,'pause',0),(2,0,'beats',0,'cue','guess'),(0,1,'beats',5,'knot','withThreads',['rogero']),(1,0,'counts',0,'count',99),(2,0,'switches',-1,'pause',11),(0,1,'beats',0,'ordinal',12),(1,0,'source','missing'),(2,0,'beats',1,'cue','hold'),(0,0,'switches',0,'pause',1)]\nfor i,(n,w,*keys,k,z)in enumerate(bad):\n x=deepcopy(v[n]);q=x['windows'][w]\n for h in keys:q=q[h]\n q[k]=z\n if i<3:assert not schema.is_valid(x);continue\n schema.validate(x)\n try:validate(x)\n except AssertionError:continue\n raise RuntimeError(i)\nx=deepcopy(v[1]);x['sources'][0]['type']='primary';schema.validate(x)\ntry:validate(x)\nexcept AssertionError:pass\nelse:raise RuntimeError('guide promoted')\nprint('Interlace: 3 schema and semantic controls, 3 schema and 8 semantic rejections')\n"
+}

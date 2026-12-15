@@ -1,0 +1,1538 @@
+{
+  "grammar": "census",
+  "number": 23,
+  "id": "census",
+  "title": "Census | Who still holds the office?",
+  "summary": "Replay sixty manifest entries, six Pequod roles and five Catalogue leaders. Compare the disappearance of an incumbent with the appointment of a successor. Hold the number of people fixed when switching to offices.",
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "targets": [
+    "obra-dinn",
+    "moby-dick",
+    "iliad"
+  ],
+  "confidence": "Direct English editions for the two printed works. The game roster and outcomes are guide-mediated. State cutoffs, selected cohorts and the grouping of offices are editorial.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://spincyc.github.io/mythograph/schema/census-v1.json",
+    "type": "object",
+    "properties": {
+      "grammar": {
+        "const": "census"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "scope": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit": {
+        "const": "people"
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "exclusive": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "type": {
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^https://"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "url",
+            "locator",
+            "claim"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "roster": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "group",
+            "role",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "person": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "state": {
+              "enum": [
+                "active",
+                "absent",
+                "lost",
+                "dead",
+                "survived"
+              ]
+            },
+            "role": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "at",
+            "person",
+            "state",
+            "role",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "final": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "absent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dead": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "survived": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "active",
+          "absent",
+          "lost",
+          "dead",
+          "survived"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "grammar",
+      "id",
+      "scope",
+      "unit",
+      "steps",
+      "exclusive",
+      "citations",
+      "roster",
+      "changes",
+      "final"
+    ],
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "grammar": "census",
+      "id": "obra-dinn",
+      "scope": "Full book manifest. Chapter of recorded fate in book order, irrespective of memory discovery. Lost at our cutoff means a disappearance entry without an associated manifest death scene or confirmed survival. It is a category of documentation.",
+      "unit": "people",
+      "steps": [
+        "manifest",
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi",
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "exclusive": [
+        "Captain",
+        "First Mate",
+        "Second Mate",
+        "Third Mate",
+        "Fourth Mate"
+      ],
+      "citations": [
+        {
+          "id": "book",
+          "type": "secondary",
+          "url": "https://gametoolforge.com/obra-dinn/crew-manifest",
+          "locator": "Crew manifest, entries #01–60, by numeric suffix of person ID",
+          "claim": "52 crew and 8 passengers. Preserve printed manifest numbers."
+        },
+        {
+          "id": "memories",
+          "type": "secondary",
+          "url": "https://gametoolforge.com/obra-dinn/memories",
+          "locator": "Memory list by chapter and part, cross-referenced to earlier dossier events[].people",
+          "claim": "44 memories contain 47 manifest death records. Outside-manifest scenes add no people."
+        },
+        {
+          "id": "fates",
+          "type": "secondary",
+          "url": "https://gametoolforge.com/obra-dinn/all-fates",
+          "locator": "All fates #01–60 by numeric suffix. Compare IX departures and VII and IV disappearance entries",
+          "claim": "Four survivors and nine other disappearance records separated by evidence mode."
+        },
+        {
+          "id": "prior",
+          "type": "inferred",
+          "url": "https://github.com/spincyc/mythograph/blob/53a10de042876893150921b32f1e91ccaf1586dd/research/expansion-v2/obra-dinn.json",
+          "locator": "cast, events, disappearances",
+          "claim": "Projection keys use the earlier guide transcription. Lost records stay separate from memory deaths even if a guide resolves a fate."
+        }
+      ],
+      "roster": [
+        {
+          "id": "p01",
+          "label": "Robert Witterel",
+          "group": "crew",
+          "role": "Captain",
+          "source": "book"
+        },
+        {
+          "id": "p02",
+          "label": "William Hoscut",
+          "group": "crew",
+          "role": "First Mate",
+          "source": "book"
+        },
+        {
+          "id": "p03",
+          "label": "Edward Nichols",
+          "group": "crew",
+          "role": "Second Mate",
+          "source": "book"
+        },
+        {
+          "id": "p04",
+          "label": "Martin Perrott",
+          "group": "crew",
+          "role": "Third Mate",
+          "source": "book"
+        },
+        {
+          "id": "p05",
+          "label": "John Davies",
+          "group": "crew",
+          "role": "Fourth Mate",
+          "source": "book"
+        },
+        {
+          "id": "p06",
+          "label": "Alfred Klestil",
+          "group": "crew",
+          "role": "Bosun",
+          "source": "book"
+        },
+        {
+          "id": "p07",
+          "label": "Charles Miner",
+          "group": "crew",
+          "role": "Bosun's Mate",
+          "source": "book"
+        },
+        {
+          "id": "p08",
+          "label": "Henry Evans",
+          "group": "crew",
+          "role": "Surgeon",
+          "source": "book"
+        },
+        {
+          "id": "p09",
+          "label": "James Wallace",
+          "group": "crew",
+          "role": "Surgeon's Mate",
+          "source": "book"
+        },
+        {
+          "id": "p10",
+          "label": "Winston Smith",
+          "group": "crew",
+          "role": "Carpenter",
+          "source": "book"
+        },
+        {
+          "id": "p11",
+          "label": "Marcus Gibbs",
+          "group": "crew",
+          "role": "Carpenter Mate",
+          "source": "book"
+        },
+        {
+          "id": "p12",
+          "label": "Thomas Sefton",
+          "group": "crew",
+          "role": "Cook",
+          "source": "book"
+        },
+        {
+          "id": "p13",
+          "label": "Emil O’Farrell",
+          "group": "crew",
+          "role": "Butcher",
+          "source": "book"
+        },
+        {
+          "id": "p14",
+          "label": "Christian Wolff",
+          "group": "crew",
+          "role": "Gunner",
+          "source": "book"
+        },
+        {
+          "id": "p15",
+          "label": "Olus Wiater",
+          "group": "crew",
+          "role": "Gunner's Mate",
+          "source": "book"
+        },
+        {
+          "id": "p16",
+          "label": "Duncan McKay",
+          "group": "crew",
+          "role": "Purser",
+          "source": "book"
+        },
+        {
+          "id": "p17",
+          "label": "Finley Dalton",
+          "group": "crew",
+          "role": "Helmsman",
+          "source": "book"
+        },
+        {
+          "id": "p18",
+          "label": "Edward Spratt",
+          "group": "crew",
+          "role": "Artist",
+          "source": "book"
+        },
+        {
+          "id": "p19",
+          "label": "Abigail Hoscut Witterel",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p20",
+          "label": "Nunzio Pasqua",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p21",
+          "label": "Emily Jackson",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p22",
+          "label": "Miss Jane Bird",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p23",
+          "label": "Bun-Lan Lim",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p24",
+          "label": "It-Beng Sia",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p25",
+          "label": "Chioh Tan",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p26",
+          "label": "Hok-Seng Lau",
+          "group": "passengers",
+          "role": "Passenger",
+          "source": "book"
+        },
+        {
+          "id": "p27",
+          "label": "Zungi Sathi",
+          "group": "crew",
+          "role": "Ship's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p28",
+          "label": "Fillip Dahl",
+          "group": "crew",
+          "role": "Captain's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p29",
+          "label": "Paul Moss",
+          "group": "crew",
+          "role": "1st Mate's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p30",
+          "label": "Samuel Galligan",
+          "group": "crew",
+          "role": "2nd Mate's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p31",
+          "label": "Roderick Andersen",
+          "group": "crew",
+          "role": "3rd Mate's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p32",
+          "label": "Davey James",
+          "group": "crew",
+          "role": "4th Mate's Steward",
+          "source": "book"
+        },
+        {
+          "id": "p33",
+          "label": "Peter Milroy",
+          "group": "crew",
+          "role": "Midshipman",
+          "source": "book"
+        },
+        {
+          "id": "p34",
+          "label": "Thomas Lanke",
+          "group": "crew",
+          "role": "Midshipman",
+          "source": "book"
+        },
+        {
+          "id": "p35",
+          "label": "Charles Hershtik",
+          "group": "crew",
+          "role": "Midshipman",
+          "source": "book"
+        },
+        {
+          "id": "p36",
+          "label": "Omid Gul",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p37",
+          "label": "Timothy Butement",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p38",
+          "label": "Huang Li",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p39",
+          "label": "Jie Zhang",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p40",
+          "label": "Li Hong",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p41",
+          "label": "Wei Lee",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p42",
+          "label": "Nicholas Botterill",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p43",
+          "label": "Maba",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p44",
+          "label": "Lewis Walker",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p45",
+          "label": "Leonid Volkov",
+          "group": "crew",
+          "role": "Topman",
+          "source": "book"
+        },
+        {
+          "id": "p46",
+          "label": "Alarcus Nikishin",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p47",
+          "label": "Aleksei Toporov",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p48",
+          "label": "Nathan Peters",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p49",
+          "label": "Lars Linde",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p50",
+          "label": "John Naples",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p51",
+          "label": "Renfred Rajub",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p52",
+          "label": "Abraham Akbar",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p53",
+          "label": "William Wasim",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p54",
+          "label": "Soloman Syed",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p55",
+          "label": "Hamadou Diom",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p56",
+          "label": "Henry Brennan",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p57",
+          "label": "Alexander Booth",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p58",
+          "label": "Patrick O’Hagan",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p59",
+          "label": "George Shirley",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        },
+        {
+          "id": "p60",
+          "label": "Samuel Peters",
+          "group": "crew",
+          "role": "Seaman",
+          "source": "book"
+        }
+      ],
+      "changes": [
+        {
+          "at": "i",
+          "person": "p60",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ii",
+          "person": "p51",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ii",
+          "person": "p54",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iii",
+          "person": "p20",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iii",
+          "person": "p26",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iii",
+          "person": "p37",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p03",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p23",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p24",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p30",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p40",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "iv",
+          "person": "p46",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "iv",
+          "person": "p47",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "iv",
+          "person": "p58",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "v",
+          "person": "p12",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "v",
+          "person": "p25",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "v",
+          "person": "p50",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "v",
+          "person": "p53",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "v",
+          "person": "p55",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p09",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p10",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p11",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p13",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p27",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p35",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p38",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p39",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vi",
+          "person": "p42",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p07",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p14",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p16",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p17",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p18",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p19",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p31",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p33",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p36",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p41",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p43",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p48",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p49",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p52",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "vii",
+          "person": "p57",
+          "state": "lost",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "vii",
+          "person": "p59",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "viii",
+          "person": "p04",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "viii",
+          "person": "p28",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p05",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p06",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p08",
+          "state": "survived",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "ix",
+          "person": "p15",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p21",
+          "state": "survived",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "ix",
+          "person": "p22",
+          "state": "survived",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "ix",
+          "person": "p29",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p32",
+          "state": "survived",
+          "role": null,
+          "source": "fates"
+        },
+        {
+          "at": "ix",
+          "person": "p34",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "ix",
+          "person": "p45",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "x",
+          "person": "p01",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "x",
+          "person": "p02",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "x",
+          "person": "p44",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        },
+        {
+          "at": "x",
+          "person": "p56",
+          "state": "dead",
+          "role": null,
+          "source": "memories"
+        }
+      ],
+      "final": {
+        "active": 0,
+        "absent": 0,
+        "lost": 9,
+        "dead": 47,
+        "survived": 4
+      }
+    },
+    {
+      "grammar": "census",
+      "id": "pequod",
+      "scope": "Six roles reconstructed at the start of the final chase. The unnamed prior bowsman is a separate participant. Death of the other two mates in this sample and of the prior bowsman is inferred at the epilogue from the single survivor.",
+      "unit": "people",
+      "steps": [
+        "chase",
+        "muster",
+        "reassign",
+        "sight",
+        "wreck",
+        "rescue"
+      ],
+      "exclusive": [
+        "Ahab bow",
+        "Parsee post",
+        "Second mate",
+        "Third mate"
+      ],
+      "citations": [
+        {
+          "id": "officers",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "27, 5099, 5144 and 5204",
+          "claim": "Stubb second, Flask third, Tashtego attached to Stubb."
+        },
+        {
+          "id": "variance",
+          "type": "disputed",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "48, 8983–8986 against 27, 5099 and 5144",
+          "claim": "One passage calls Stubb third mate. No appointment can be established from that discrepancy."
+        },
+        {
+          "id": "roster",
+          "type": "inferred",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "Epilogue, 21954–21961, read back against 134, 21413–21428",
+          "claim": "The Parsee, Ahab’s former bowsman and the narrator are distinct. Reconstruct the pre-transfer roles from the retrospective account."
+        },
+        {
+          "id": "missing",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "134, 21413–21428",
+          "claim": "The Parsee fails to answer the muster."
+        },
+        {
+          "id": "exchange",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "Epilogue, 21957–21961",
+          "claim": "The former bowsman takes the vacant post. The narrator takes the bow."
+        },
+        {
+          "id": "body",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "135, 21713–21720",
+          "claim": "The body of the Parsee is seen. Use that as the confirmation point."
+        },
+        {
+          "id": "mast",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "135, 21927–21943",
+          "claim": "Tashtego goes down with the ship."
+        },
+        {
+          "id": "only",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "Epilogue, 21954–21961 and 21969–21976",
+          "claim": "One survives. The narrator describes the rescue by the Rachel."
+        },
+        {
+          "id": "others",
+          "type": "inferred",
+          "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+          "locator": "135, 21916–21925 and Epilogue, 21954–21961",
+          "claim": "Remaining participants in the sample are assigned to the lost crew by exclusion, with death inferred."
+        }
+      ],
+      "roster": [
+        {
+          "id": "stubb",
+          "label": "Stubb",
+          "group": "mates",
+          "role": "Second mate",
+          "source": "officers"
+        },
+        {
+          "id": "flask",
+          "label": "Flask",
+          "group": "mates",
+          "role": "Third mate",
+          "source": "officers"
+        },
+        {
+          "id": "tashtego",
+          "label": "Tashtego",
+          "group": "boat crew",
+          "role": "Stubb’s squire",
+          "source": "officers"
+        },
+        {
+          "id": "parsee",
+          "label": "Parsee",
+          "group": "boat crew",
+          "role": "Parsee post",
+          "source": "roster"
+        },
+        {
+          "id": "prior",
+          "label": "Former bowsman",
+          "group": "boat crew",
+          "role": "Ahab bow",
+          "source": "roster"
+        },
+        {
+          "id": "narrator",
+          "label": "Ishmael",
+          "group": "boat crew",
+          "role": "Crew",
+          "source": "roster"
+        }
+      ],
+      "changes": [
+        {
+          "at": "muster",
+          "person": "parsee",
+          "state": "lost",
+          "role": null,
+          "source": "missing"
+        },
+        {
+          "at": "reassign",
+          "person": "prior",
+          "state": "active",
+          "role": "Parsee post",
+          "source": "exchange"
+        },
+        {
+          "at": "reassign",
+          "person": "narrator",
+          "state": "active",
+          "role": "Ahab bow",
+          "source": "exchange"
+        },
+        {
+          "at": "sight",
+          "person": "parsee",
+          "state": "dead",
+          "role": null,
+          "source": "body"
+        },
+        {
+          "at": "wreck",
+          "person": "tashtego",
+          "state": "dead",
+          "role": null,
+          "source": "mast"
+        },
+        {
+          "at": "rescue",
+          "person": "prior",
+          "state": "dead",
+          "role": null,
+          "source": "others"
+        },
+        {
+          "at": "rescue",
+          "person": "stubb",
+          "state": "dead",
+          "role": null,
+          "source": "others"
+        },
+        {
+          "at": "rescue",
+          "person": "flask",
+          "state": "dead",
+          "role": null,
+          "source": "others"
+        },
+        {
+          "at": "rescue",
+          "person": "narrator",
+          "state": "survived",
+          "role": null,
+          "source": "only"
+        }
+      ],
+      "final": {
+        "active": 0,
+        "absent": 0,
+        "lost": 0,
+        "dead": 5,
+        "survived": 1
+      }
+    },
+    {
+      "grammar": "census",
+      "id": "catalogue",
+      "scope": "Butler, Book II. Selected named leaders in three contingents. Former offices and current muster are relative columns local to each contingent. Candidates in the first column are included in the sample without an earlier command claim.",
+      "unit": "people",
+      "steps": [
+        "former",
+        "muster"
+      ],
+      "exclusive": [
+        "Phylace command",
+        "Pherae command",
+        "Methone command"
+      ],
+      "citations": [
+        {
+          "id": "phylace",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+          "locator": "II, 1262–1276",
+          "claim": "After Protesilaus dies, his brother Podarces marshals the contingent. Forty ships."
+        },
+        {
+          "id": "pherae",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+          "locator": "II, 1278–1281",
+          "claim": "Eumelus leads eleven ships."
+        },
+        {
+          "id": "methone",
+          "type": "primary",
+          "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+          "locator": "II, 1283–1291",
+          "claim": "Philoctetes remains ill on Lemnos. Medon commands the contingent of seven ships."
+        },
+        {
+          "id": "pool",
+          "type": "inferred",
+          "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+          "locator": "II, 1262–1291",
+          "claim": "Pool means included in the comparison without assigning an earlier office or independently dating service."
+        }
+      ],
+      "roster": [
+        {
+          "id": "protesilaus",
+          "label": "Protesilaus",
+          "group": "Phylace",
+          "role": "Phylace command",
+          "source": "phylace"
+        },
+        {
+          "id": "podarces",
+          "label": "Podarces",
+          "group": "Phylace",
+          "role": "Pool",
+          "source": "pool"
+        },
+        {
+          "id": "eumelus",
+          "label": "Eumelus",
+          "group": "Pherae",
+          "role": "Pool",
+          "source": "pool"
+        },
+        {
+          "id": "philoctetes",
+          "label": "Philoctetes",
+          "group": "Methone",
+          "role": "Methone command",
+          "source": "methone"
+        },
+        {
+          "id": "medon",
+          "label": "Medon",
+          "group": "Methone",
+          "role": "Pool",
+          "source": "pool"
+        }
+      ],
+      "changes": [
+        {
+          "at": "muster",
+          "person": "protesilaus",
+          "state": "dead",
+          "role": null,
+          "source": "phylace"
+        },
+        {
+          "at": "muster",
+          "person": "podarces",
+          "state": "active",
+          "role": "Phylace command",
+          "source": "phylace"
+        },
+        {
+          "at": "muster",
+          "person": "eumelus",
+          "state": "active",
+          "role": "Pherae command",
+          "source": "pherae"
+        },
+        {
+          "at": "muster",
+          "person": "philoctetes",
+          "state": "absent",
+          "role": null,
+          "source": "methone"
+        },
+        {
+          "at": "muster",
+          "person": "medon",
+          "state": "active",
+          "role": "Methone command",
+          "source": "methone"
+        }
+      ],
+      "final": {
+        "active": 3,
+        "absent": 1,
+        "lost": 0,
+        "dead": 1,
+        "survived": 0
+      }
+    }
+  ],
+  "editions": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "sha256": "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      "lines": "Raw UTF-8 lines from one with header included."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+      "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+      "lines": "Raw UTF-8 lines from one with header included."
+    }
+  ],
+  "inks": [
+    "#193451",
+    "#874115",
+    "#222222"
+  ],
+  "layout": {
+    "type": "inferred",
+    "row": 32,
+    "step": 56,
+    "head": 96,
+    "gutter": 240,
+    "hitMin": 24,
+    "sort": [
+      "group",
+      "initial role",
+      "person ID"
+    ],
+    "projections": [
+      "roster",
+      "office",
+      "totals"
+    ],
+    "identity": [
+      "dataset",
+      "person",
+      "step"
+    ],
+    "cache": [
+      "dataset",
+      "step",
+      "filters",
+      "projection",
+      "fontEpoch",
+      "witness"
+    ]
+  },
+  "selfCheck": "import json,copy\nfrom pathlib import Path\nfrom collections import Counter\nfrom jsonschema import Draft202012Validator, ValidationError\nd=json.loads(Path('research/diagrams-v4/census.json').read_text())\nDraft202012Validator.check_schema(d['schema'])\nvalidator=Draft202012Validator(d['schema'])\ndef replay(x):\n validator.validate(x)\n ids=lambda rows:{row['id'] for row in rows}\n people=ids(x['roster']);sources=ids(x['citations']);steps=x['steps']\n assert len(people)==len(x['roster']) and len(sources)==len(x['citations'])\n state={r['id']:('active',r['role']) for r in x['roster']}\n assert all(r['source'] in sources for r in x['roster'])\n changes={}\n for c in x['changes']:\n  k=c['at'],c['person']\n  assert k not in changes and k[0] in steps[1:] and k[1] in people and c['source'] in sources\n  assert (c['role'] is not None)==(c['state']=='active')\n  changes[k]=c\n columns=[]\n for at in steps:\n  for p in sorted(people):\n   if (at,p) not in changes:continue\n   c=changes[at,p]\n   assert state[p][0] not in ('dead','survived')\n   state[p]=c['state'],c['role']\n  roles=[r for _,r in state.values() if r in x['exclusive']]\n  assert len(roles)==len(set(roles))\n  n=Counter(s for s,r in state.values())\n  assert sum(n.values())==len(people)\n  columns.append((n,dict(state)))\n assert columns[-1][0]==Counter(x['final'])\n return columns\ndef check(xs):\n assert [e['id'] for e in xs]==['obra-dinn','pequod','catalogue']\n a,b,c=map(replay,xs)\n assert Counter(r['group'] for r in xs[0]['roster'])=={'crew':52,'passengers':8}\n assert {p for p,(s,_) in a[-1][1].items() if s=='survived'}=={'p08','p21','p22','p32'}\n assert a[-1][0]=={'dead':47,'lost':9,'survived':4}\n assert b[1][1]['parsee']==('lost',None)\n assert b[2][1]['prior'][1]=='Parsee post' and b[2][1]['narrator'][1]=='Ahab bow'\n assert b[3][1]['parsee']==('dead',None)\n assert b[-1][1]['narrator']==('survived',None)\n assert c[-1][1]['philoctetes']==('absent',None)\n assert c[-1][1]['podarces'][1]=='Phylace command' and c[-1][1]['medon'][1]=='Methone command'\nxs=d['datasets']\ncheck(xs)\nbad=[\n (0,ValidationError,lambda z:z.update(unit='ships')),\n (1,ValidationError,lambda z:z['roster'][0].update(rank=3)),\n (2,ValidationError,lambda z:z['steps'].append('muster')),\n (0,AssertionError,lambda z:z['roster'][1].update(id='p01')),\n (0,AssertionError,lambda z:z['changes'][0].update(source='nowhere')),\n (1,AssertionError,lambda z:z['changes'][1].update(role='Third mate')),\n (1,AssertionError,lambda z:z['changes'].append(dict(z['changes'][1],at='wreck',person='parsee'))),\n (1,AssertionError,lambda z:z['changes'][0].update(state='dead')),\n (2,AssertionError,lambda z:z['changes'][3].update(state='dead')),\n (2,AssertionError,lambda z:z['changes'].append(z['changes'][0])),\n (2,AssertionError,lambda z:z['final'].update(active=58))]\nfor i,err,mutate in bad:\n y=copy.deepcopy(xs);mutate(y[i])\n try:check(y)\n except err:pass\n else:raise AssertionError('mutation survived')\nprint('census: 3 schema and replay controls, 3 structural and 8 semantic mutations rejected')\n",
+  "interaction": {
+    "type": "inferred",
+    "initial": "Roster at first step. Preserve selection by stable ID.",
+    "actions": {
+      "arrows": "Move by one person or step",
+      "Enter": "Open role history and citation",
+      "Escape": "Return focus to triggering cell",
+      "projection": "Transpose rows to unique offices or sum mutually exclusive states. Compute before filtering."
+    },
+    "fragment": "#census/<dataset>/<step>/<person>/<projection>",
+    "events": "Commit all changes in one step together. Terminal states dead and survived accept no further changes. Missing may return."
+  },
+  "drawing": {
+    "type": "inferred",
+    "svg": "Translated groups per row. Filled circle active, ring absent, question mark lost, cross dead, tick survived. Label office changes with a chevron. Suppress repeated terminal symbols after first occurrence.",
+    "canvas": "Above 2000 cells draw visible rows with two overscan rows at device scale. Retain SVG focus and HTML table.",
+    "wcag": "AA minimum 4.5:1 text and 3:1 graphics. Use the monochrome Ink fallback on white and preserve labels and shapes. No motion required."
+  }
+}

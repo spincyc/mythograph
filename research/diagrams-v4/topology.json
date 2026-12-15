@@ -1,0 +1,984 @@
+{
+  "id": "topology",
+  "title": "25 · Topology | Can the same route be walked twice?",
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "targets": [
+    "engine/spec.js",
+    "engine/validation.js",
+    "atlas/",
+    "tests/",
+    "piranesi",
+    "name-of-the-rose",
+    "house-of-leaves"
+  ],
+  "summary": "Search a directed graph of locations and local conditions. Keep a rising tide separate from a walker, change a mirror without clearing a second entrance and test a shifting passage in a hypothetical replay.",
+  "confidence": "Direct opening preview of Piranesi and three leaves of an English Eco PDF. Secondary guides only for House of Leaves. All rule encodings are inferred. A path certifies only the specified model.",
+  "number": 25,
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "grammar": {
+        "const": "topology"
+      },
+      "sites": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "modes": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "uniqueItems": true
+      },
+      "claims": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "basis": {
+              "enum": [
+                "primary",
+                "secondary",
+                "inferred",
+                "disputed"
+              ]
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "reading": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "basis",
+            "locator",
+            "url",
+            "reading"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "origin": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "mode": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "after": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "kind": {
+              "enum": [
+                "walk",
+                "portal",
+                "lock",
+                "drop",
+                "current",
+                "shift",
+                "wait"
+              ]
+            },
+            "status": {
+              "enum": [
+                "open",
+                "shut",
+                "unknown"
+              ]
+            },
+            "agent": {
+              "enum": [
+                "person",
+                "water"
+              ]
+            },
+            "claim": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "id",
+            "origin",
+            "target",
+            "mode",
+            "after",
+            "kind",
+            "status",
+            "agent",
+            "claim"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "probes": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "origin": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "mode": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "agent": {
+              "enum": [
+                "person",
+                "water"
+              ]
+            },
+            "goal": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "answer": {
+              "enum": [
+                "reachable",
+                "unsupported"
+              ]
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "origin",
+            "mode",
+            "agent",
+            "goal",
+            "answer",
+            "path"
+          ]
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "grammar",
+      "sites",
+      "modes",
+      "claims",
+      "rules",
+      "probes"
+    ]
+  },
+  "datasets": [
+    {
+      "id": "joined-tides",
+      "title": "Piranesi · A foothold and the water",
+      "grammar": "topology",
+      "sites": [
+        {
+          "id": "floor",
+          "label": "Ninth Vestibule pavement"
+        },
+        {
+          "id": "niche",
+          "label": "Woman with a Beehive"
+        },
+        {
+          "id": "east",
+          "label": "Easternmost stair"
+        },
+        {
+          "id": "west",
+          "label": "Westernmost stair"
+        },
+        {
+          "id": "middle",
+          "label": "Middle stair"
+        },
+        {
+          "id": "beyond",
+          "label": "Surrounding halls"
+        },
+        {
+          "id": "lost",
+          "label": "Unknown halls"
+        }
+      ],
+      "modes": [
+        "before",
+        "first",
+        "second",
+        "third",
+        "ebb"
+      ],
+      "claims": [
+        {
+          "id": "climb",
+          "basis": "primary",
+          "locator": "Part 1, opening entry, third paragraph",
+          "url": "https://bingebooks.com/book/piranesi",
+          "reading": "Piranesi climbs the west wall and waits in the niche."
+        },
+        {
+          "id": "tides",
+          "basis": "primary",
+          "locator": "Part 1, opening entry, paragraphs 4–8",
+          "url": "https://bingebooks.com/book/piranesi",
+          "reading": "Eastern, western and middle stair flows arrive successively. Joined water reaches him, then sweeps onward."
+        },
+        {
+          "id": "fear",
+          "basis": "primary",
+          "locator": "Part 1, opening entry, paragraph 7",
+          "url": "https://bingebooks.com/book/piranesi",
+          "reading": "He imagines being carried away and holds on."
+        },
+        {
+          "id": "sequence",
+          "basis": "inferred",
+          "locator": "Part 1, opening entry, paragraphs 3–8",
+          "url": "https://bingebooks.com/book/piranesi",
+          "reading": "Represent waiting as phase changes and water as separate parcels. Withhold the climb during peak flow. No measured threshold or permanent closure."
+        }
+      ],
+      "rules": [
+        {
+          "id": "climb",
+          "origin": "floor",
+          "target": "niche",
+          "mode": "before",
+          "after": "before",
+          "kind": "walk",
+          "status": "open",
+          "agent": "person",
+          "claim": "climb"
+        },
+        {
+          "id": "wait-one",
+          "origin": "niche",
+          "target": "niche",
+          "mode": "before",
+          "after": "first",
+          "kind": "wait",
+          "status": "open",
+          "agent": "person",
+          "claim": "sequence"
+        },
+        {
+          "id": "wait-two",
+          "origin": "niche",
+          "target": "niche",
+          "mode": "first",
+          "after": "second",
+          "kind": "wait",
+          "status": "open",
+          "agent": "person",
+          "claim": "sequence"
+        },
+        {
+          "id": "wait-three",
+          "origin": "niche",
+          "target": "niche",
+          "mode": "second",
+          "after": "third",
+          "kind": "wait",
+          "status": "open",
+          "agent": "person",
+          "claim": "sequence"
+        },
+        {
+          "id": "remain",
+          "origin": "niche",
+          "target": "niche",
+          "mode": "third",
+          "after": "ebb",
+          "kind": "wait",
+          "status": "open",
+          "agent": "person",
+          "claim": "sequence"
+        },
+        {
+          "id": "east-up",
+          "origin": "east",
+          "target": "floor",
+          "mode": "first",
+          "after": "first",
+          "kind": "current",
+          "status": "open",
+          "agent": "water",
+          "claim": "tides"
+        },
+        {
+          "id": "west-up",
+          "origin": "west",
+          "target": "floor",
+          "mode": "second",
+          "after": "second",
+          "kind": "current",
+          "status": "open",
+          "agent": "water",
+          "claim": "tides"
+        },
+        {
+          "id": "mid-up",
+          "origin": "middle",
+          "target": "floor",
+          "mode": "third",
+          "after": "third",
+          "kind": "current",
+          "status": "open",
+          "agent": "water",
+          "claim": "tides"
+        },
+        {
+          "id": "crest",
+          "origin": "floor",
+          "target": "niche",
+          "mode": "third",
+          "after": "third",
+          "kind": "current",
+          "status": "open",
+          "agent": "water",
+          "claim": "tides"
+        },
+        {
+          "id": "out",
+          "origin": "niche",
+          "target": "beyond",
+          "mode": "third",
+          "after": "ebb",
+          "kind": "current",
+          "status": "open",
+          "agent": "water",
+          "claim": "tides"
+        },
+        {
+          "id": "sweep",
+          "origin": "niche",
+          "target": "lost",
+          "mode": "third",
+          "after": "third",
+          "kind": "drop",
+          "status": "unknown",
+          "agent": "person",
+          "claim": "fear"
+        },
+        {
+          "id": "ascent",
+          "origin": "floor",
+          "target": "niche",
+          "mode": "third",
+          "after": "third",
+          "kind": "walk",
+          "status": "unknown",
+          "agent": "person",
+          "claim": "sequence"
+        }
+      ],
+      "probes": [
+        {
+          "id": "approach",
+          "origin": "floor",
+          "mode": "before",
+          "agent": "person",
+          "goal": "niche",
+          "answer": "reachable",
+          "path": [
+            "climb"
+          ]
+        },
+        {
+          "id": "flow",
+          "origin": "middle",
+          "mode": "third",
+          "agent": "water",
+          "goal": "beyond",
+          "answer": "reachable",
+          "path": [
+            "mid-up",
+            "crest",
+            "out"
+          ]
+        },
+        {
+          "id": "first-contact",
+          "origin": "east",
+          "mode": "first",
+          "agent": "water",
+          "goal": "niche",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "no-fall",
+          "origin": "floor",
+          "mode": "before",
+          "agent": "person",
+          "goal": "lost",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "peak",
+          "origin": "floor",
+          "mode": "third",
+          "agent": "person",
+          "goal": "niche",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "no-transfer",
+          "origin": "middle",
+          "mode": "third",
+          "agent": "person",
+          "goal": "niche",
+          "answer": "unsupported",
+          "path": []
+        }
+      ]
+    },
+    {
+      "id": "blind-centre",
+      "title": "The Name of the Rose · Which threshold changed?",
+      "grammar": "topology",
+      "sites": [
+        {
+          "id": "mirror",
+          "label": "Mirror room"
+        },
+        {
+          "id": "finis",
+          "label": "South central room"
+        },
+        {
+          "id": "stair",
+          "label": "Secret stair"
+        },
+        {
+          "id": "east",
+          "label": "East approach"
+        },
+        {
+          "id": "acaia",
+          "label": "ACAIA cluster"
+        },
+        {
+          "id": "north",
+          "label": "North tower"
+        }
+      ],
+      "modes": [
+        "closed",
+        "first-click",
+        "swung"
+      ],
+      "claims": [
+        {
+          "id": "turn",
+          "basis": "primary",
+          "locator": "English PDF leaf 239, final paragraphs of Sixth Day",
+          "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=239",
+          "reading": "William presses q and r and pulls the mirror outwards. The two enter in succession."
+        },
+        {
+          "id": "stair",
+          "basis": "primary",
+          "locator": "English PDF leaf 240, Seventh Day, first Night, Jorge’s account",
+          "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=240",
+          "reading": "Jorge reports closing a different passage at both ends. Treat this as testimony."
+        },
+        {
+          "id": "wall",
+          "basis": "primary",
+          "locator": "English PDF leaf 168, Fourth Day library survey, ACAIA paragraph",
+          "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=168",
+          "reading": "The east approach ends here. The north tower requires a detour."
+        },
+        {
+          "id": "states",
+          "basis": "inferred",
+          "locator": "English PDF leaves 239–240",
+          "url": "https://thephilosopher.net/eco/wp-content/uploads/sites/100/2024/11/Name-Of-The-Rose-Umberto-Eco.pdf#page=239",
+          "reading": "Replay only the attested action order. Project the reported stair closure across all three steps. A reversed action sequence remains untested."
+        }
+      ],
+      "rules": [
+        {
+          "id": "press-q",
+          "origin": "mirror",
+          "target": "mirror",
+          "mode": "closed",
+          "after": "first-click",
+          "kind": "lock",
+          "status": "open",
+          "agent": "person",
+          "claim": "turn"
+        },
+        {
+          "id": "press-r-pull",
+          "origin": "mirror",
+          "target": "mirror",
+          "mode": "first-click",
+          "after": "swung",
+          "kind": "lock",
+          "status": "open",
+          "agent": "person",
+          "claim": "turn"
+        },
+        {
+          "id": "through",
+          "origin": "mirror",
+          "target": "finis",
+          "mode": "swung",
+          "after": "swung",
+          "kind": "portal",
+          "status": "open",
+          "agent": "person",
+          "claim": "turn"
+        },
+        {
+          "id": "early",
+          "origin": "mirror",
+          "target": "finis",
+          "mode": "first-click",
+          "after": "first-click",
+          "kind": "portal",
+          "status": "shut",
+          "agent": "person",
+          "claim": "turn"
+        },
+        {
+          "id": "east-in",
+          "origin": "east",
+          "target": "acaia",
+          "mode": "closed",
+          "after": "closed",
+          "kind": "walk",
+          "status": "open",
+          "agent": "person",
+          "claim": "wall"
+        },
+        {
+          "id": "direct",
+          "origin": "acaia",
+          "target": "north",
+          "mode": "closed",
+          "after": "closed",
+          "kind": "walk",
+          "status": "shut",
+          "agent": "person",
+          "claim": "wall"
+        },
+        {
+          "id": "prior",
+          "origin": "stair",
+          "target": "finis",
+          "mode": "closed",
+          "after": "closed",
+          "kind": "portal",
+          "status": "shut",
+          "agent": "person",
+          "claim": "states"
+        },
+        {
+          "id": "during",
+          "origin": "stair",
+          "target": "finis",
+          "mode": "first-click",
+          "after": "first-click",
+          "kind": "portal",
+          "status": "shut",
+          "agent": "person",
+          "claim": "states"
+        },
+        {
+          "id": "sealed",
+          "origin": "stair",
+          "target": "finis",
+          "mode": "swung",
+          "after": "swung",
+          "kind": "portal",
+          "status": "shut",
+          "agent": "person",
+          "claim": "stair"
+        }
+      ],
+      "probes": [
+        {
+          "id": "letters",
+          "origin": "mirror",
+          "mode": "closed",
+          "agent": "person",
+          "goal": "finis",
+          "answer": "reachable",
+          "path": [
+            "press-q",
+            "press-r-pull",
+            "through"
+          ]
+        },
+        {
+          "id": "second",
+          "origin": "mirror",
+          "mode": "first-click",
+          "agent": "person",
+          "goal": "finis",
+          "answer": "reachable",
+          "path": [
+            "press-r-pull",
+            "through"
+          ]
+        },
+        {
+          "id": "independent",
+          "origin": "stair",
+          "mode": "swung",
+          "agent": "person",
+          "goal": "finis",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "blank",
+          "origin": "east",
+          "mode": "closed",
+          "agent": "person",
+          "goal": "north",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "no-reverse",
+          "origin": "finis",
+          "mode": "swung",
+          "agent": "person",
+          "goal": "mirror",
+          "answer": "unsupported",
+          "path": []
+        }
+      ]
+    },
+    {
+      "id": "two-openings",
+      "title": "House of Leaves · Which door appeared?",
+      "grammar": "topology",
+      "sites": [
+        {
+          "id": "master",
+          "label": "Main bedroom"
+        },
+        {
+          "id": "closet",
+          "label": "Closet"
+        },
+        {
+          "id": "child",
+          "label": "Children’s room"
+        },
+        {
+          "id": "house",
+          "label": "Interior threshold"
+        },
+        {
+          "id": "hall",
+          "label": "Dark hallway"
+        },
+        {
+          "id": "deep",
+          "label": "Further interior"
+        },
+        {
+          "id": "return",
+          "label": "Possible return"
+        }
+      ],
+      "modes": [
+        "photo",
+        "june",
+        "july",
+        "changed"
+      ],
+      "claims": [
+        {
+          "id": "closet",
+          "basis": "secondary",
+          "locator": "Chapter 4 summary, opening paragraph, reported p. 24",
+          "url": "https://www.supersummary.com/house-of-leaves/chapters-4-8/",
+          "reading": "After the family returns in June, a closet links two bedrooms. The guide describes earlier photographs lacking that opening."
+        },
+        {
+          "id": "hall",
+          "basis": "secondary",
+          "locator": "Chapter 5 summary, July observation, reported p. 57",
+          "url": "https://www.supersummary.com/house-of-leaves/chapters-4-8/",
+          "reading": "The children play in a later hallway."
+        },
+        {
+          "id": "shifting",
+          "basis": "secondary",
+          "locator": "Publisher reading guide, introduction, opening house description",
+          "url": "https://www.penguinrandomhouse.com/books/36526/house-of-leaves-by-mark-z-danielewski/9780375420528/readers-guide/",
+          "reading": "The hallway develops into an unstable interior."
+        },
+        {
+          "id": "swap",
+          "basis": "inferred",
+          "locator": "Hypothetical stress case from the guide’s shifting interior",
+          "url": "https://www.penguinrandomhouse.com/books/36526/house-of-leaves-by-mark-z-danielewski/9780375420528/readers-guide/",
+          "reading": "At a threshold, an alternative connection replaces the earlier one. Its endpoint and the one-way descent are test assumptions. No scene is assigned to them."
+        }
+      ],
+      "rules": [
+        {
+          "id": "absent",
+          "origin": "master",
+          "target": "closet",
+          "mode": "photo",
+          "after": "photo",
+          "kind": "portal",
+          "status": "shut",
+          "agent": "person",
+          "claim": "closet"
+        },
+        {
+          "id": "new",
+          "origin": "master",
+          "target": "closet",
+          "mode": "june",
+          "after": "june",
+          "kind": "portal",
+          "status": "open",
+          "agent": "person",
+          "claim": "closet"
+        },
+        {
+          "id": "other",
+          "origin": "closet",
+          "target": "child",
+          "mode": "june",
+          "after": "june",
+          "kind": "walk",
+          "status": "open",
+          "agent": "person",
+          "claim": "closet"
+        },
+        {
+          "id": "in",
+          "origin": "house",
+          "target": "hall",
+          "mode": "july",
+          "after": "july",
+          "kind": "walk",
+          "status": "open",
+          "agent": "person",
+          "claim": "hall"
+        },
+        {
+          "id": "shift",
+          "origin": "hall",
+          "target": "hall",
+          "mode": "july",
+          "after": "changed",
+          "kind": "shift",
+          "status": "open",
+          "agent": "person",
+          "claim": "swap"
+        },
+        {
+          "id": "descent",
+          "origin": "hall",
+          "target": "deep",
+          "mode": "changed",
+          "after": "changed",
+          "kind": "drop",
+          "status": "open",
+          "agent": "person",
+          "claim": "swap"
+        },
+        {
+          "id": "old",
+          "origin": "hall",
+          "target": "return",
+          "mode": "july",
+          "after": "july",
+          "kind": "walk",
+          "status": "open",
+          "agent": "person",
+          "claim": "swap"
+        },
+        {
+          "id": "gone",
+          "origin": "hall",
+          "target": "return",
+          "mode": "changed",
+          "after": "changed",
+          "kind": "walk",
+          "status": "shut",
+          "agent": "person",
+          "claim": "swap"
+        }
+      ],
+      "probes": [
+        {
+          "id": "old-photo",
+          "origin": "master",
+          "mode": "photo",
+          "agent": "person",
+          "goal": "child",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "between",
+          "origin": "master",
+          "mode": "june",
+          "agent": "person",
+          "goal": "child",
+          "answer": "reachable",
+          "path": [
+            "new",
+            "other"
+          ]
+        },
+        {
+          "id": "separate",
+          "origin": "master",
+          "mode": "june",
+          "agent": "person",
+          "goal": "hall",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "change",
+          "origin": "house",
+          "mode": "july",
+          "agent": "person",
+          "goal": "deep",
+          "answer": "reachable",
+          "path": [
+            "in",
+            "shift",
+            "descent"
+          ]
+        },
+        {
+          "id": "old-way",
+          "origin": "hall",
+          "mode": "july",
+          "agent": "person",
+          "goal": "return",
+          "answer": "reachable",
+          "path": [
+            "old"
+          ]
+        },
+        {
+          "id": "stranded",
+          "origin": "hall",
+          "mode": "changed",
+          "agent": "person",
+          "goal": "return",
+          "answer": "unsupported",
+          "path": []
+        },
+        {
+          "id": "no-up",
+          "origin": "deep",
+          "mode": "changed",
+          "agent": "person",
+          "goal": "hall",
+          "answer": "unsupported",
+          "path": []
+        }
+      ]
+    }
+  ],
+  "spec": {
+    "layout": "Collapse strongly connected components of open person arcs across all modes. Rank the condensed graph by longest predecessor path, breaking ties by state ID. Use frozen union positions across toggles.",
+    "projection": "Trace (agent, site, mode) through open authored arcs. Switching the witness invalidates the trace at its first unsupported step. Never union agents or stages.",
+    "svg": "One group per state and one keyed path per arc. Labels follow a separate collision pass.",
+    "canvas": "Use the same display list and independent HTML reachability table. Retain state IDs on pick records.",
+    "ink": "Open arrow, shut crossbar, unknown dots. Double wave lines for currents. Preserve text labels in print.",
+    "wcag": "WCAG 2.2 AA targets. Keyboard traversal, focus recovery and live outcome. Test 4.5:1 normal text, 3:1 meaningful graphics."
+  },
+  "editionLimits": [
+    "Piranesi preview opening paragraphs counted from the first prose sentence. No full text comparison.",
+    "Eco English PDF SHA-256 0f68cd7f6bb904d1ee8b6573b324f14a95d9df8c7add3e00e980377bc315eaf7. PDF leaves only, no Italian collation.",
+    "Guide-reported House of Leaves pagination unverified. The synthetic descent belongs only to the challenge fixture."
+  ],
+  "selfCheck": "from pathlib import Path\nimport json,copy,collections\nfrom jsonschema import Draft202012Validator as V\nd=json.loads(Path('research/diagrams-v4/topology.json').read_text())\nV.check_schema(d['schema'])\nvalidator=V(d['schema'])\ndef verify(t):\n assert validator.is_valid(t), 'schema'\n def ids(table):\n  keys={x['id'] for x in t[table]}\n  assert len(keys)==len(t[table]), 'duplicate'\n  return keys\n sites=ids('sites'); claims=ids('claims'); ids('rules'); ids('probes')\n g=collections.defaultdict(list)\n for r in t['rules']:\n  assert {r['origin'],r['target']}<=sites and r['claim'] in claims, 'reference'\n  assert {r['mode'],r['after']}<=set(t['modes']), 'mode'\n  assert (r['kind']=='current')==(r['agent']=='water'), 'domain'\n  assert (r['origin']==r['target'])==(r['kind'] in ['wait','shift','lock']), 'shape'\n  assert (r['mode'],r['origin'])!=(r['after'],r['target']), 'identity'\n  if r['status']=='open':g[r['agent'],r['origin'],r['mode']].append((r['id'],r['target'],r['after']))\n for p in t['probes']:\n  assert {p['origin'],p['goal']}<=sites and p['mode'] in t['modes'], 'probe'\n  start=(p['origin'],p['mode']);seen={start};q=collections.deque([(start,[])])\n  answer='unsupported';path=[]\n  while q:\n   (site,mode),trace=q.popleft()\n   if site==p['goal']:answer='reachable';path=trace;break\n   for k,z,a in sorted(g[p['agent'],site,mode]):\n    if (z,a) not in seen:seen.add((z,a));q.append(((z,a),trace+[k]))\n  assert (answer,path)==(p['answer'],p['path']), 'path'\nsets=d['datasets']\nassert [t['id'] for t in sets]==['joined-tides','blind-centre','two-openings']\nfor t in sets:verify(t)\nbad=[(0,0,'metres',15,'schema'),(0,10,'status','open','path'),(0,7,'agent','person','domain'),(1,0,'after','swung','path'),(1,8,'status','open','path'),(1,5,'target','tower','reference'),(2,4,'after','june','path'),(2,7,'status','open','path'),(2,1,'id','absent','duplicate'),(2,2,'status','maybe','schema')]\nfor n,j,k,v,why in bad:\n t=copy.deepcopy(sets[n]);t['rules'][j][k]=v\n try:verify(t)\n except AssertionError as e:assert str(e)==why,(k,v,e)\n else:raise AssertionError(('mutation survived',n,j,k,v))\nprint('topology: 3 schema instances, 18 probes passed, 10 mutations rejected')\n"
+}

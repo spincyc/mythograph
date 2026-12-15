@@ -1,0 +1,793 @@
+{
+  "id": "lexicon",
+  "grammar": "lexicon",
+  "number": 24,
+  "title": "Lexicon | How much of a mountain is translation?",
+  "summary": "Compare seven witnesses across fourteen local alignments. Count a changed quantity once, keep an omitted epithet separate and follow a metaphor through two English readings.",
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "targets": [
+    "iliad-lexicon",
+    "divine-comedy-lexicon",
+    "aeneid-lexicon"
+  ],
+  "confidence": "Printed forms and local contexts checked in seven files. Alignments, interpretation and negative findings apply only to the specified windows. No inference of translator intent, manuscript priority or direct descent.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "grammar": {
+        "enum": [
+          "lexicon"
+        ]
+      },
+      "target": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "witnesses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "language": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$"
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "lineCount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rights": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "language",
+            "edition",
+            "url",
+            "sha256",
+            "lineCount",
+            "rights"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "locus": {
+              "type": "string",
+              "minLength": 1
+            },
+            "feature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "readings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "witness": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "form": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "evidence": {
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "inferred"
+                    ]
+                  },
+                  "relation": {
+                    "enum": [
+                      "base",
+                      "parallel",
+                      "shift",
+                      "addition",
+                      "omission",
+                      "conflict",
+                      "unavailable"
+                    ]
+                  }
+                },
+                "required": [
+                  "witness",
+                  "lines",
+                  "form",
+                  "value",
+                  "evidence",
+                  "relation"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessment": {
+              "enum": [
+                "disputed",
+                "inferred"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "locus",
+            "feature",
+            "readings",
+            "interpretation",
+            "assessment"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "variantCount": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "id",
+      "grammar",
+      "target",
+      "witnesses",
+      "rows",
+      "variantCount"
+    ],
+    "additionalProperties": false
+  },
+  "limit": "All line ranges include the raw file header, start at one and include both endpoints. TEI physical lines accompany canonical verse references. Local omission means no separate corresponding form in the inspected window. Parallel witnesses need not share a copy text.",
+  "attribution": "Perseus Digital Library, Tufts University, https://www.perseus.tufts.edu/ · Homer, Homeri Opera, D. B. Monro and T. W. Allen, Editio Tertia. Perseus TEI lines 25–44. Greek extracts retain https://creativecommons.org/licenses/by-sa/4.0/ . Gutenberg files are public domain in the US.",
+  "datasets": [
+    {
+      "id": "lexicon-iliad",
+      "target": "iliad-lexicon",
+      "grammar": "lexicon",
+      "witnesses": [
+        {
+          "id": "perseus",
+          "language": "grc",
+          "edition": "Homer, Iliad, Monro and Allen, Perseus TEI grc2",
+          "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+          "sha256": "16c9c6cf77748fc6a1cf7fa97fce788d1c71a61642271de02aaca7dadaa8f2bd",
+          "lineCount": 18669,
+          "rights": "Perseus Digital Library, CC BY-SA 4.0"
+        },
+        {
+          "id": "butler",
+          "language": "en",
+          "edition": "Samuel Butler, The Iliad, PG 2199",
+          "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt",
+          "sha256": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+          "lineCount": 14948,
+          "rights": "US public domain"
+        }
+      ],
+      "rows": [
+        {
+          "id": "anger",
+          "locus": "I.1",
+          "feature": "Invocation",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                123,
+                123
+              ],
+              "form": "μῆνιν",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                84,
+                84
+              ],
+              "form": "anger",
+              "value": null,
+              "evidence": "primary",
+              "relation": "parallel"
+            }
+          ],
+          "interpretation": "The object of the invocation remains identifiable despite changed word order.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "doom",
+          "locus": "I.2",
+          "feature": "Modifier of wrath",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                124,
+                124
+              ],
+              "form": "οὐλομένην",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                84,
+                85
+              ],
+              "form": null,
+              "value": null,
+              "evidence": "inferred",
+              "relation": "omission"
+            }
+          ],
+          "interpretation": "The destructive effect is narrated. There is no separate matching adjective modifying anger here.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "birds",
+          "locus": "I.5",
+          "feature": "Scavengers",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                127,
+                127
+              ],
+              "form": "οἰωνοῖσί τε πᾶσι",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                87,
+                87
+              ],
+              "form": "vultures",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "Butler specifies vultures where the Greek names birds more generally.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "boeotia",
+          "locus": "II.509–510",
+          "feature": "Boeotian vessels",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                1449,
+                1450
+              ],
+              "form": "πεντήκοντα",
+              "value": 50,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                1090,
+                1091
+              ],
+              "form": "fifty ships",
+              "value": 50,
+              "evidence": "primary",
+              "relation": "parallel"
+            }
+          ],
+          "interpretation": "Both readings give fifty ships. Keep 120 men per ship outside this unit.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "abantes",
+          "locus": "II.545",
+          "feature": "Abantes vessels",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                1490,
+                1490
+              ],
+              "form": "τεσσαράκοντα",
+              "value": 40,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                1124,
+                1124
+              ],
+              "form": "fifty ships",
+              "value": 50,
+              "evidence": "primary",
+              "relation": "conflict"
+            }
+          ],
+          "interpretation": "The same contingent has incompatible strengths. Neither witness determines how the disagreement arose.",
+          "assessment": "disputed"
+        },
+        {
+          "id": "black",
+          "locus": "II.545",
+          "feature": "Description of ships",
+          "readings": [
+            {
+              "witness": "perseus",
+              "lines": [
+                1490,
+                1490
+              ],
+              "form": "μέλαιναι",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "butler",
+              "lines": [
+                1123,
+                1124
+              ],
+              "form": null,
+              "value": null,
+              "evidence": "inferred",
+              "relation": "omission"
+            }
+          ],
+          "interpretation": "No separate colour term accompanies the English count in this sentence.",
+          "assessment": "inferred"
+        }
+      ],
+      "variantCount": 4
+    },
+    {
+      "id": "lexicon-divine-comedy",
+      "target": "divine-comedy-lexicon",
+      "grammar": "lexicon",
+      "witnesses": [
+        {
+          "id": "italian",
+          "language": "it",
+          "edition": "Dante, La Divina Commedia, PG 1012",
+          "url": "https://www.gutenberg.org/cache/epub/1012/pg1012.txt",
+          "sha256": "568035b4af7bda4f69f8ed5dea160f59bcf5b9371c7f2a62a97f94b826c0c1c6",
+          "lineCount": 20004,
+          "rights": "US public domain"
+        },
+        {
+          "id": "longfellow",
+          "language": "en",
+          "edition": "H. W. Longfellow, Hell, PG 1001",
+          "url": "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+          "sha256": "10fad2f10aaffec3bfe3fd63266544f7fd5bba576cd5c63afe68e8212849754d",
+          "lineCount": 6949,
+          "rights": "US public domain"
+        },
+        {
+          "id": "cary",
+          "language": "en",
+          "edition": "H. F. Cary, The Divine Comedy, PG 8800",
+          "url": "https://www.gutenberg.org/cache/epub/8800/pg8800.txt",
+          "sha256": "3a7dd97b5fec82456c58237b33383a593480c2bfe088aeaaa4a519de2a10d39c",
+          "lineCount": 16000,
+          "rights": "US public domain"
+        }
+      ],
+      "rows": [
+        {
+          "id": "life",
+          "locus": "Inferno I.1",
+          "feature": "Human lifespan",
+          "readings": [
+            {
+              "witness": "italian",
+              "lines": [
+                45,
+                45
+              ],
+              "form": "nostra vita",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "longfellow",
+              "lines": [
+                83,
+                83
+              ],
+              "form": "our life",
+              "value": null,
+              "evidence": "primary",
+              "relation": "parallel"
+            },
+            {
+              "witness": "cary",
+              "lines": [
+                173,
+                173
+              ],
+              "form": "our mortal life",
+              "value": null,
+              "evidence": "primary",
+              "relation": "addition"
+            }
+          ],
+          "interpretation": "Cary supplies an explicit adjective of mortality.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "wood",
+          "locus": "Inferno I.2",
+          "feature": "Darkness",
+          "readings": [
+            {
+              "witness": "italian",
+              "lines": [
+                46,
+                46
+              ],
+              "form": "selva oscura",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "longfellow",
+              "lines": [
+                84,
+                84
+              ],
+              "form": "forest dark",
+              "value": null,
+              "evidence": "primary",
+              "relation": "parallel"
+            },
+            {
+              "witness": "cary",
+              "lines": [
+                174,
+                174
+              ],
+              "form": "gloomy wood",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "Cary allows an emotional shade alongside the visual one.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "hill",
+          "locus": "Inferno I.13",
+          "feature": "Scale of the ascent",
+          "readings": [
+            {
+              "witness": "italian",
+              "lines": [
+                61,
+                61
+              ],
+              "form": "colle",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "longfellow",
+              "lines": [
+                99,
+                99
+              ],
+              "form": "mountain’s",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            },
+            {
+              "witness": "cary",
+              "lines": [
+                185,
+                185
+              ],
+              "form": "mountain’s",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "Both translators choose mountain for colle. This is a scale reading and gives no elevation.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "heart",
+          "locus": "Inferno I.20",
+          "feature": "Internal landscape",
+          "readings": [
+            {
+              "witness": "italian",
+              "lines": [
+                70,
+                70
+              ],
+              "form": "lago del cor",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "longfellow",
+              "lines": [
+                108,
+                108
+              ],
+              "form": "heart’s lake",
+              "value": null,
+              "evidence": "primary",
+              "relation": "parallel"
+            },
+            {
+              "witness": "cary",
+              "lines": [
+                192,
+                192
+              ],
+              "form": "heart’s recesses",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "The lake image survives explicitly in Longfellow. Cary moves it into recesses.",
+          "assessment": "inferred"
+        }
+      ],
+      "variantCount": 5
+    },
+    {
+      "id": "lexicon-aeneid",
+      "target": "aeneid-lexicon",
+      "grammar": "lexicon",
+      "witnesses": [
+        {
+          "id": "latin",
+          "language": "la",
+          "edition": "Virgil, Aeneidos, PG 227",
+          "url": "https://www.gutenberg.org/cache/epub/227/pg227.txt",
+          "sha256": "2620ba82c00964d1a1f0458c8cf171946f158a06de0d0e764594170602c4c7b8",
+          "lineCount": 10772,
+          "rights": "US public domain"
+        },
+        {
+          "id": "dryden",
+          "language": "en",
+          "edition": "John Dryden, The Aeneid, PG 228",
+          "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt",
+          "sha256": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504",
+          "lineCount": 14872,
+          "rights": "US public domain"
+        }
+      ],
+      "rows": [
+        {
+          "id": "opening",
+          "locus": "I.1",
+          "feature": "Paired subjects",
+          "readings": [
+            {
+              "witness": "latin",
+              "lines": [
+                47,
+                47
+              ],
+              "form": "ARMA virumque",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "dryden",
+              "lines": [
+                92,
+                92
+              ],
+              "form": "Arms, and the man",
+              "value": null,
+              "evidence": "primary",
+              "relation": "parallel"
+            }
+          ],
+          "interpretation": "Both announce arms and a man.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "shore",
+          "locus": "I.2–3",
+          "feature": "Named destination",
+          "readings": [
+            {
+              "witness": "latin",
+              "lines": [
+                48,
+                49
+              ],
+              "form": "Laviniaque",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "dryden",
+              "lines": [
+                92,
+                101
+              ],
+              "form": null,
+              "value": null,
+              "evidence": "inferred",
+              "relation": "omission"
+            }
+          ],
+          "interpretation": "The English opening gives a Latian realm without the explicit Lavinian shore name in these lines.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "walls",
+          "locus": "I.7",
+          "feature": "Roman image",
+          "readings": [
+            {
+              "witness": "latin",
+              "lines": [
+                53,
+                53
+              ],
+              "form": "moenia",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "dryden",
+              "lines": [
+                101,
+                101
+              ],
+              "form": "glories",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "A physical boundary becomes a long succession of glories.",
+          "assessment": "inferred"
+        },
+        {
+          "id": "virtue",
+          "locus": "I.10",
+          "feature": "Characterization",
+          "readings": [
+            {
+              "witness": "latin",
+              "lines": [
+                57,
+                57
+              ],
+              "form": "pietate",
+              "value": null,
+              "evidence": "primary",
+              "relation": "base"
+            },
+            {
+              "witness": "dryden",
+              "lines": [
+                105,
+                105
+              ],
+              "form": "brave, so just",
+              "value": null,
+              "evidence": "primary",
+              "relation": "shift"
+            }
+          ],
+          "interpretation": "One noun is interpreted through two qualities in the English question.",
+          "assessment": "inferred"
+        }
+      ],
+      "variantCount": 3
+    }
+  ],
+  "layout": {
+    "projections": [
+      "parallel",
+      "variants",
+      "apparatus"
+    ],
+    "width": 1440,
+    "gutter": 200,
+    "columnMinimum": 264,
+    "rowMinimum": 64,
+    "lineHeight": 26,
+    "order": "Stored row order, then witness order. A display pivot leaves the editorial base fixed.",
+    "keys": "Dataset, row, witness. Never join by spelling, number or line alone."
+  },
+  "inks": {
+    "paper": "#ffffff",
+    "text": "#222222",
+    "base": "#193451",
+    "variant": "#874115",
+    "focus": "#193451"
+  },
+  "selfCheck": "from pathlib import Path\nimport copy, hashlib, json, os\nfrom jsonschema import Draft202012Validator\nd=json.loads(Path('research/diagrams-v4/lexicon.json').read_text())\nschema=d['schema']\nDraft202012Validator.check_schema(schema)\nvalidator=Draft202012Validator(schema)\ndef verify(x):\n    assert not list(validator.iter_errors(x))\n    w={k['id']:k for k in x['witnesses']}\n    assert len(w)==len(x['witnesses'])\n    assert len({r['id'] for r in x['rows']})==len(x['rows'])\n    total=0\n    for row in x['rows']:\n        z=row['readings']\n        assert [c['witness'] for c in z]==list(w)\n        conflict=False\n        for i,c in enumerate(z):\n            l,h=c['lines']\n            src=w[c['witness']]\n            assert l<=h<=src['lineCount']\n            r=c['relation']\n            assert (i==0)==(r=='base')\n            assert (c['form'] is None)==(r in ('omission','unavailable'))\n            if r in ('omission','unavailable'):\n                assert c['value'] is None and c['evidence']=='inferred'\n            if c['value'] is not None:\n                assert z[0]['value'] is not None and (c['value']!=z[0]['value'])==(r=='conflict')\n            if r=='conflict': conflict=True\n            total+=r not in ('base','parallel','unavailable')\n            if os.getenv('LEXICON_SOURCES'):\n                raw=(Path(os.environ['LEXICON_SOURCES'])/src['id']).read_bytes()\n                assert hashlib.sha256(raw).hexdigest()==src['sha256']\n                if c['form']:\n                    assert c['form'] in ' '.join(t.strip() for t in raw.decode().splitlines()[l-1:h])\n        assert conflict==(row['assessment']=='disputed')\n    assert total==x['variantCount']\n    return total\na,b,c=d['datasets']\nassert [verify(x) for x in (a,b,c)]==[4,5,3]\nassert [t['value'] for t in a['rows'][4]['readings']]==[40,50]\ntests=[(a,['rows',0,'readings',0,'lines'],[0,123]),(a,['rows',0,'readings',0,'relation'],'translated'),(a,['rows',4,'readings',1,'value'],40),(a,['rows',4,'assessment'],'inferred'),(a,['rows',1,'readings',1,'form'],'anger'),(b,['rows',2,'readings',2,'witness'],'longfellow'),(b,['variantCount'],4),(c,['rows',1,'readings',1,'evidence'],'primary'),(c,['rows',3,'readings',1,'lines'],[105,102])]\nfor doc,path,value in tests:\n    bad=copy.deepcopy(doc)\n    m=bad\n    for key in path[:-1]:m=m[key]\n    m[path[-1]]=value\n    try: verify(bad)\n    except AssertionError: continue\n    raise AssertionError(path)\nprint('lexicon: 3 validated datasets, 9 rejected mutations')\n"
+}

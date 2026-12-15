@@ -1,0 +1,1151 @@
+{
+  "id": "recursion",
+  "number": 21,
+  "grammar": "recursion",
+  "title": "Recursion | Where does the listener return?",
+  "summary": "Save five nested levels across dawn, distinguish two audiences for the creature and keep a childhood diary separate from a nightmare. Compare changes of teller with crossings of the boundary between worlds.",
+  "confidence": "The selected episodes were checked in three English texts. Levels, threshold tests and projections are editorial. None of the passages compels a literal metaleptic crossing.",
+  "targets": [
+    "thousand-nights",
+    "frankenstein",
+    "wuthering-heights"
+  ],
+  "baseline": "53a10de042876893150921b32f1e91ccaf1586dd",
+  "citations": [
+    {
+      "id": "levels",
+      "type": "secondary",
+      "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/32.html",
+      "label": "The living handbook of narratology, Narrative Levels, revised 23 April 2014, discussion of Genette, framing and embedding."
+    },
+    {
+      "id": "metalepsis",
+      "type": "secondary",
+      "url": "https://www-archiv.fdm.uni-hamburg.de/lhn/node/51/revisions/357/view.html",
+      "label": "John Pier, Metalepsis, §1 Definition, revised 12 May 2014."
+    }
+  ],
+  "policy": {
+    "primary": "Each event observation paraphrases the cited lines, one-based inclusive UTF-8 HTML source including markup. The operation and parent relation are inferred annotations.",
+    "secondary": "Handbook accounts motivate the distinctions. No direct collation against Genette’s French text.",
+    "inferred": "Depth zero holds the primary narration. Its act of telling is extradiegetic relative to the first narrated world. A character narrating inside it produces a metadiegetic account one level down. Each further embedding repeats the relation. Optional represented worlds include dreams and projections.",
+    "disputed": "Record competing readings as separate crossing annotations with their own grounds. A proposed crossing cannot rewrite the parent relation."
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "id",
+      "grammar",
+      "target",
+      "edition",
+      "frames",
+      "events",
+      "crossings",
+      "openAtCut",
+      "counterexample"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "grammar": {
+        "const": "recursion"
+      },
+      "target": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "edition": {
+        "type": "object",
+        "required": [
+          "url",
+          "label",
+          "sha256",
+          "access"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^ /]+/[^ ]+$",
+            "format": "uri"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "access": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "frames": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "parent",
+            "teller",
+            "listener",
+            "medium",
+            "delivery",
+            "basis"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "teller": {
+              "type": "string",
+              "minLength": 1
+            },
+            "listener": {
+              "type": "string",
+              "minLength": 1
+            },
+            "medium": {
+              "enum": [
+                "voice",
+                "letter",
+                "notes",
+                "diary",
+                "dream",
+                "projection"
+              ]
+            },
+            "delivery": {
+              "enum": [
+                "rendered",
+                "summary",
+                "condensed",
+                "imagined"
+              ]
+            },
+            "basis": {
+              "const": "inferred"
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "op",
+            "frame",
+            "locator",
+            "url",
+            "lines",
+            "observation",
+            "basis"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "op": {
+              "enum": [
+                "open",
+                "close",
+                "suspend",
+                "resume",
+                "observe"
+              ]
+            },
+            "frame": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^ /]+/[^ ]+$",
+              "format": "uri"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "const": "primary"
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "crossings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "event",
+            "origin",
+            "destination",
+            "status",
+            "basis",
+            "reason"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "event": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "origin": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "status": {
+              "enum": [
+                "rejected",
+                "candidate",
+                "asserted"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "inferred",
+                "disputed"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 0
+      },
+      "openAtCut": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "minItems": 1
+      },
+      "counterexample": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "datasets": [
+    {
+      "id": "recursion-thousand-nights",
+      "grammar": "recursion",
+      "target": "thousand-nights",
+      "edition": {
+        "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html",
+        "label": "Burton, The Book of the Thousand Nights and a Night, volume I, Gutenberg 51252",
+        "sha256": "441797f0136e30190fd2a0a0bd5d7f812d6037f177ae6e9a89d4dc2ca91fb90b",
+        "access": "Selected passages in English. Other dawns and intervening tales are omitted. No Arabic collation."
+      },
+      "frames": [
+        {
+          "id": "court",
+          "parent": null,
+          "teller": "Outer narrator",
+          "listener": "Reader",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "hunch",
+          "parent": "court",
+          "teller": "Shahrazad",
+          "listener": "King and Dunyazad",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "tailor",
+          "parent": "hunch",
+          "teller": "Tailor",
+          "listener": "King of China",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "barber",
+          "parent": "tailor",
+          "teller": "Barber",
+          "listener": "Wedding company",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "fifth",
+          "parent": "barber",
+          "teller": "Barber",
+          "listener": "Caliph",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "wedding",
+          "parent": "fifth",
+          "teller": "Fifth brother",
+          "listener": "Himself",
+          "medium": "projection",
+          "delivery": "imagined",
+          "basis": "inferred"
+        }
+      ],
+      "events": [
+        {
+          "id": "request",
+          "op": "open",
+          "frame": "court",
+          "locator": "Burton I, p. 24",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_24",
+          "lines": [
+            2481,
+            2489
+          ],
+          "observation": "Dunyazad asks for a story and the king consents.",
+          "basis": "primary"
+        },
+        {
+          "id": "china",
+          "op": "open",
+          "frame": "hunch",
+          "locator": "Burton I, p. 255",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_255",
+          "lines": [
+            14537,
+            14546
+          ],
+          "observation": "Shahrazad introduces a tailor in China.",
+          "basis": "primary"
+        },
+        {
+          "id": "feast",
+          "op": "open",
+          "frame": "tailor",
+          "locator": "Burton I, p. 300",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_300",
+          "lines": [
+            16144,
+            16156
+          ],
+          "observation": "The tailor tells the king about the previous day’s gathering.",
+          "basis": "primary"
+        },
+        {
+          "id": "reply",
+          "op": "open",
+          "frame": "barber",
+          "locator": "Burton I, p. 317",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_317",
+          "lines": [
+            16767,
+            16782
+          ],
+          "observation": "The barber answers the accusation by recounting his time in Baghdad.",
+          "basis": "primary"
+        },
+        {
+          "id": "glass",
+          "op": "open",
+          "frame": "fifth",
+          "locator": "Burton I, p. 335",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_335",
+          "lines": [
+            17425,
+            17438
+          ],
+          "observation": "Addressing the Caliph, the barber introduces his brother’s investment.",
+          "basis": "primary"
+        },
+        {
+          "id": "future",
+          "op": "open",
+          "frame": "wedding",
+          "locator": "Burton I, p. 335",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_335",
+          "lines": [
+            17439,
+            17448
+          ],
+          "observation": "The brother imagines repeated profits.",
+          "basis": "primary"
+        },
+        {
+          "id": "dawn",
+          "op": "suspend",
+          "frame": "court",
+          "locator": "Burton I, p. 337",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_337",
+          "lines": [
+            17501,
+            17503
+          ],
+          "observation": "During the wedding fantasy Shahrazad stops at daybreak.",
+          "basis": "primary"
+        },
+        {
+          "id": "night",
+          "op": "resume",
+          "frame": "wedding",
+          "locator": "Burton I, p. 337",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_337",
+          "lines": [
+            17507,
+            17514
+          ],
+          "observation": "Night 33 returns to the imagined wedding procession.",
+          "basis": "primary"
+        },
+        {
+          "id": "gesture",
+          "op": "close",
+          "frame": "wedding",
+          "locator": "Burton I, p. 338",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_338",
+          "lines": [
+            17538,
+            17543
+          ],
+          "observation": "A gesture from the fantasy knocks over the merchandise.",
+          "basis": "primary"
+        },
+        {
+          "id": "next",
+          "op": "close",
+          "frame": "fifth",
+          "locator": "Burton I, p. 343",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_343",
+          "lines": [
+            17713,
+            17722
+          ],
+          "observation": "The brother receives support. The Caliph hears about a sixth brother next.",
+          "basis": "primary"
+        },
+        {
+          "id": "company",
+          "op": "close",
+          "frame": "barber",
+          "locator": "Burton I, p. 348",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_348",
+          "lines": [
+            17883,
+            17896
+          ],
+          "observation": "The barber addresses the assembly. The tailor resumes.",
+          "basis": "primary"
+        },
+        {
+          "id": "pleasure",
+          "op": "close",
+          "frame": "tailor",
+          "locator": "Burton I, p. 349",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_349",
+          "lines": [
+            17927,
+            17933
+          ],
+          "observation": "The King of China reacts and orders the barber brought.",
+          "basis": "primary"
+        },
+        {
+          "id": "next-dawn",
+          "op": "suspend",
+          "frame": "court",
+          "locator": "Burton I, p. 349",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_349",
+          "lines": [
+            17936,
+            17938
+          ],
+          "observation": "Shahrazad stops again.",
+          "basis": "primary"
+        },
+        {
+          "id": "next-night",
+          "op": "resume",
+          "frame": "hunch",
+          "locator": "Burton I, p. 349",
+          "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_349",
+          "lines": [
+            17942,
+            17947
+          ],
+          "observation": "Night 34 reopens on the King of China.",
+          "basis": "primary"
+        }
+      ],
+      "crossings": [
+        {
+          "id": "kick",
+          "event": "gesture",
+          "origin": "wedding",
+          "destination": "fifth",
+          "status": "candidate",
+          "basis": "inferred",
+          "reason": "The physical gesture accompanies an imagined one. An embodied performance suffices to explain the glass. No imagined bride enters the selling scene."
+        }
+      ],
+      "openAtCut": [
+        "court",
+        "hunch"
+      ],
+      "counterexample": "Popping the stack at dawn makes the fifth brother tell his imagined wedding directly to the king."
+    },
+    {
+      "id": "recursion-frankenstein",
+      "grammar": "recursion",
+      "target": "frankenstein",
+      "edition": {
+        "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm",
+        "label": "Mary Shelley, Frankenstein, Gutenberg 84",
+        "sha256": "b24ea3bb328841327c0c703af13321e619f4af44c3051911b1fac2ae355e6ae8",
+        "access": "Revised English narrative only. Reported copies do not prove which physical sheets Walton saw. The dates keep their incomplete century."
+      },
+      "frames": [
+        {
+          "id": "walton",
+          "parent": null,
+          "teller": "Robert Walton",
+          "listener": "Margaret",
+          "medium": "letter",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "victor",
+          "parent": "walton",
+          "teller": "Victor",
+          "listener": "Walton",
+          "medium": "notes",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "hut",
+          "parent": "victor",
+          "teller": "Creature",
+          "listener": "Victor",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "safie",
+          "parent": "hut",
+          "teller": "Safie",
+          "listener": "Felix",
+          "medium": "letter",
+          "delivery": "summary",
+          "basis": "inferred"
+        },
+        {
+          "id": "journal",
+          "parent": "hut",
+          "teller": "Victor",
+          "listener": "Private record read by the creature",
+          "medium": "diary",
+          "delivery": "summary",
+          "basis": "inferred"
+        },
+        {
+          "id": "ship",
+          "parent": "walton",
+          "teller": "Creature",
+          "listener": "Walton",
+          "medium": "voice",
+          "delivery": "rendered",
+          "basis": "inferred"
+        }
+      ],
+      "events": [
+        {
+          "id": "record",
+          "op": "open",
+          "frame": "walton",
+          "locator": "Letter IV",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#letter4",
+          "lines": [
+            914,
+            922
+          ],
+          "observation": "Walton plans a nightly record with notes when busy.",
+          "basis": "primary"
+        },
+        {
+          "id": "geneva",
+          "op": "open",
+          "frame": "victor",
+          "locator": "Chapter 1",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap01",
+          "lines": [
+            932,
+            942
+          ],
+          "observation": "The first-person history begins with the Genevese family.",
+          "basis": "primary"
+        },
+        {
+          "id": "ice",
+          "op": "observe",
+          "frame": "victor",
+          "locator": "Chapter 10",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap10",
+          "lines": [
+            3641,
+            3647
+          ],
+          "observation": "Victor follows his companion into the hut and agrees to listen.",
+          "basis": "primary"
+        },
+        {
+          "id": "memory",
+          "op": "open",
+          "frame": "hut",
+          "locator": "Chapter 11",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap11",
+          "lines": [
+            3654,
+            3667
+          ],
+          "observation": "The creature recalls the confusion of early sensations.",
+          "basis": "primary"
+        },
+        {
+          "id": "copies",
+          "op": "observe",
+          "frame": "hut",
+          "locator": "Chapter 14",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap14",
+          "lines": [
+            4445,
+            4459
+          ],
+          "observation": "The creature says he made copies and can repeat only the substance now.",
+          "basis": "primary"
+        },
+        {
+          "id": "mother",
+          "op": "open",
+          "frame": "safie",
+          "locator": "Chapter 14",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap14",
+          "lines": [
+            4463,
+            4469
+          ],
+          "observation": "Safie’s account of her mother passes through the creature.",
+          "basis": "primary"
+        },
+        {
+          "id": "return",
+          "op": "close",
+          "frame": "safie",
+          "locator": "Chapter 14",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap14",
+          "lines": [
+            4473,
+            4479
+          ],
+          "observation": "After Safie’s hopes, the narration moves back to the escape.",
+          "basis": "primary"
+        },
+        {
+          "id": "papers",
+          "op": "open",
+          "frame": "journal",
+          "locator": "Chapter 15",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap15",
+          "lines": [
+            4697,
+            4707
+          ],
+          "observation": "The creature identifies Victor’s journal and summarizes its contents.",
+          "basis": "primary"
+        },
+        {
+          "id": "reaction",
+          "op": "close",
+          "frame": "journal",
+          "locator": "Chapter 15",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap15",
+          "lines": [
+            4708,
+            4711
+          ],
+          "observation": "The reader describes his own reaction to those pages.",
+          "basis": "primary"
+        },
+        {
+          "id": "answer",
+          "op": "close",
+          "frame": "hut",
+          "locator": "Chapter 17",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap17",
+          "lines": [
+            5321,
+            5323
+          ],
+          "observation": "Victor takes the narrative floor as the other speaker awaits a reply.",
+          "basis": "primary"
+        },
+        {
+          "id": "august",
+          "op": "close",
+          "frame": "victor",
+          "locator": "Chapter 24",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+          "lines": [
+            7919,
+            7936
+          ],
+          "observation": "Walton addresses Margaret again under August 26.",
+          "basis": "primary"
+        },
+        {
+          "id": "evidence",
+          "op": "observe",
+          "frame": "walton",
+          "locator": "Chapter 24",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+          "lines": [
+            7940,
+            7945
+          ],
+          "observation": "Walton reports being shown letters and weighs their force.",
+          "basis": "primary"
+        },
+        {
+          "id": "revision",
+          "op": "observe",
+          "frame": "walton",
+          "locator": "Chapter 24",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+          "lines": [
+            7957,
+            7961
+          ],
+          "observation": "Victor has corrected and expanded Walton’s notes, especially the conversations.",
+          "basis": "primary"
+        },
+        {
+          "id": "last",
+          "op": "open",
+          "frame": "ship",
+          "locator": "Chapter 24",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+          "lines": [
+            8394,
+            8406
+          ],
+          "observation": "The creature tells Walton of former hopes and present despair.",
+          "basis": "primary"
+        },
+        {
+          "id": "raft",
+          "op": "close",
+          "frame": "ship",
+          "locator": "Chapter 24",
+          "url": "https://www.gutenberg.org/files/84/84-h/84-h.htm#chap24",
+          "lines": [
+            8478,
+            8489
+          ],
+          "observation": "The creature predicts his death. Walton sees him disappear on the ice.",
+          "basis": "primary"
+        }
+      ],
+      "crossings": [
+        {
+          "id": "notes",
+          "event": "revision",
+          "origin": "victor",
+          "destination": "walton",
+          "status": "rejected",
+          "basis": "inferred",
+          "reason": "An informant reviewing his interviewer’s notes is an ordinary exchange within Walton’s world. The levels of telling differ, yet no character escapes fiction."
+        }
+      ],
+      "openAtCut": [
+        "walton"
+      ],
+      "counterexample": "Reopening the hut speech on the ship restores Victor as listener after his death."
+    },
+    {
+      "id": "recursion-wuthering-heights",
+      "grammar": "recursion",
+      "target": "wuthering-heights",
+      "edition": {
+        "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+        "label": "Emily Brontë, Wuthering Heights, Gutenberg 768",
+        "sha256": "b310bac6989d227fb3fcbefa58bd1948a0ac16bf51612e051b0f839f580e9885",
+        "access": "Chapters III, IV and XIII–XV. The HTML uses bare h2 headings, so line spans identify the passages. The dream does not establish a ghost or an identity."
+      },
+      "frames": [
+        {
+          "id": "lockwood",
+          "parent": null,
+          "teller": "Lockwood",
+          "listener": "Reader",
+          "medium": "notes",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "child",
+          "parent": "lockwood",
+          "teller": "Catherine Earnshaw",
+          "listener": "Private record read by Lockwood",
+          "medium": "diary",
+          "delivery": "rendered",
+          "basis": "inferred"
+        },
+        {
+          "id": "window",
+          "parent": "lockwood",
+          "teller": "Lockwood",
+          "listener": "Self",
+          "medium": "dream",
+          "delivery": "imagined",
+          "basis": "inferred"
+        },
+        {
+          "id": "nelly",
+          "parent": "lockwood",
+          "teller": "Nelly Dean",
+          "listener": "Lockwood",
+          "medium": "voice",
+          "delivery": "condensed",
+          "basis": "inferred"
+        },
+        {
+          "id": "letter",
+          "parent": "nelly",
+          "teller": "Isabella",
+          "listener": "Ellen Dean",
+          "medium": "letter",
+          "delivery": "rendered",
+          "basis": "inferred"
+        }
+      ],
+      "events": [
+        {
+          "id": "names",
+          "op": "open",
+          "frame": "lockwood",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            938,
+            958
+          ],
+          "observation": "Lockwood reads variant surnames and finds a signed book.",
+          "basis": "primary"
+        },
+        {
+          "id": "sunday",
+          "op": "open",
+          "frame": "child",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            968,
+            990
+          ],
+          "observation": "A childhood entry describes Sunday with Hindley and Heathcliff.",
+          "basis": "primary"
+        },
+        {
+          "id": "aside",
+          "op": "suspend",
+          "frame": "lockwood",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1055,
+            1056
+          ],
+          "observation": "Lockwood interposes a supposition about Catherine.",
+          "basis": "primary"
+        },
+        {
+          "id": "cry",
+          "op": "resume",
+          "frame": "child",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1060,
+            1067
+          ],
+          "observation": "The next lines record distress about Hindley.",
+          "basis": "primary"
+        },
+        {
+          "id": "title",
+          "op": "close",
+          "frame": "child",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1075,
+            1081
+          ],
+          "observation": "Attention moves from handwriting to a printed title.",
+          "basis": "primary"
+        },
+        {
+          "id": "sleep",
+          "op": "open",
+          "frame": "window",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1161,
+            1174
+          ],
+          "observation": "A further dream places Lockwood at the window.",
+          "basis": "primary"
+        },
+        {
+          "id": "voice",
+          "op": "observe",
+          "frame": "window",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1191,
+            1199
+          ],
+          "observation": "The voice uses Linton. Lockwood recalls reading Earnshaw more often.",
+          "basis": "primary"
+        },
+        {
+          "id": "yell",
+          "op": "close",
+          "frame": "window",
+          "locator": "Chapter III",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1238,
+            1247
+          ],
+          "observation": "Lockwood discovers that his cry was audible outside the dream.",
+          "basis": "primary"
+        },
+        {
+          "id": "harvest",
+          "op": "open",
+          "frame": "nelly",
+          "locator": "Chapter IV",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            1710,
+            1721
+          ],
+          "observation": "The housekeeper remembers childhood at the Heights.",
+          "basis": "primary"
+        },
+        {
+          "id": "note",
+          "op": "observe",
+          "frame": "nelly",
+          "locator": "Chapter XIII",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            6409,
+            6417
+          ],
+          "observation": "Isabella first writes to her brother. A fortnight later the housekeeper receives a longer letter.",
+          "basis": "primary"
+        },
+        {
+          "id": "ellen",
+          "op": "open",
+          "frame": "letter",
+          "locator": "Chapter XIII",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            6425,
+            6445
+          ],
+          "observation": "The salutation addresses Ellen and a later sentence restricts the audience.",
+          "basis": "primary"
+        },
+        {
+          "id": "signed",
+          "op": "close",
+          "frame": "letter",
+          "locator": "Chapter XIII–XIV",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            6901,
+            6917
+          ],
+          "observation": "Isabella signs off and the housekeeper reports her own next action.",
+          "basis": "primary"
+        },
+        {
+          "id": "doctor",
+          "op": "suspend",
+          "frame": "lockwood",
+          "locator": "Chapter XIV",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            7275,
+            7289
+          ],
+          "observation": "Mrs Dean goes to the doctor and Lockwood reflects.",
+          "basis": "primary"
+        },
+        {
+          "id": "compress",
+          "op": "observe",
+          "frame": "lockwood",
+          "locator": "Chapter XV",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            7300,
+            7304
+          ],
+          "observation": "Lockwood reports several sittings and admits condensation.",
+          "basis": "primary"
+        },
+        {
+          "id": "evening",
+          "op": "resume",
+          "frame": "nelly",
+          "locator": "Chapter XV",
+          "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm",
+          "lines": [
+            7312,
+            7315
+          ],
+          "observation": "The housekeeper’s account resumes with the evening of her visit.",
+          "basis": "primary"
+        }
+      ],
+      "crossings": [
+        {
+          "id": "sound",
+          "event": "yell",
+          "origin": "window",
+          "destination": "lockwood",
+          "status": "candidate",
+          "basis": "inferred",
+          "reason": "An audible cry bridges a dream and waking. Nothing requires a visitor from another narrative world."
+        }
+      ],
+      "openAtCut": [
+        "lockwood",
+        "nelly"
+      ],
+      "counterexample": "The short note to Edgar and the longer letter to Ellen cannot share one addressee."
+    }
+  ],
+  "layout": {
+    "viewBox": [
+      0,
+      0,
+      1400,
+      960
+    ],
+    "margin": 100,
+    "pitch": 80,
+    "depthStep": 82,
+    "rowOrigin": 190,
+    "window": [
+      15,
+      8
+    ],
+    "order": "Selected events in source order. Width counts operations only. Keep open ends at a sample cut.",
+    "layers": [
+      "ancestry rails",
+      "floor",
+      "media symbols",
+      "interruption brackets",
+      "crossings",
+      "focus",
+      "text"
+    ]
+  },
+  "inks": {
+    "paper": "#FFFFFF",
+    "text": "#222222",
+    "floor": "#193451",
+    "interruption": "#874115",
+    "minText": 4.5,
+    "minGraphic": 3
+  },
+  "interaction": {
+    "state": [
+      "dataset",
+      "event",
+      "projection",
+      "depthCap",
+      "overlays"
+    ],
+    "projections": [
+      "stack",
+      "tellers",
+      "narration-only"
+    ],
+    "selection": "Keep the event ID stable across filtering. Reveal collapsed ancestors on request. Crossings never modify parentage.",
+    "export": "Print every window with a repeated ancestor path, continuation ticks and evidence table."
+  },
+  "selfCheck": "from pathlib import Path\nimport copy,json\nfrom jsonschema import Draft202012Validator\ndoc=json.loads(Path('research/diagrams-v4/recursion.json').read_text())\nDraft202012Validator.check_schema(doc['schema'])\nv=Draft202012Validator(doc['schema'])\ndef replay(d):\n frames={x['id']:x for x in d['frames']}\n assert len(frames)==len(d['frames'])\n stack=[]; seen=set(); hold=None; trace={}; last=0; maximum=0\n for e in d['events']:\n  k,op,f=e['id'],e['op'],e['frame']\n  assert k not in trace and f in frames\n  lo,hi=e['lines']; assert last<=lo<=hi and e['url'].split('#')[0]==d['edition']['url']\n  last=lo\n  before=stack.copy()\n  if op=='open':\n   assert hold is None and f not in seen\n   assert frames[f]['parent']==(stack[-1] if stack else None)\n   stack.append(f); seen.add(f)\n  elif op=='close':\n   assert hold is None and len(stack)>1 and stack[-1]==f\n   stack.pop()\n  elif op=='suspend':\n   assert hold is None and f in stack[:-1]\n   i=stack.index(f)+1; hold=stack[i:]; stack=stack[:i]\n  elif op=='resume':\n   assert hold and hold[-1]==f\n   stack.extend(hold);hold=None\n  else:\n   assert op=='observe' and stack and stack[-1]==f\n  trace[k]=(before,stack.copy())\n  maximum=max(maximum,len(stack)-1)\n assert hold is None and stack==d['openAtCut'] and seen==set(frames)\n assert len({x['id'] for x in d['crossings']})==len(d['crossings'])\n for c in d['crossings']:\n  assert c['event'] in trace\n  a,b=c['origin'],c['destination']\n  assert a in frames and b in frames and a!=b\n  def lineage(x):\n   while frames[x]['parent'] is not None:\n    x=frames[x]['parent'];yield x\n  assert a in lineage(b) or b in lineage(a)\n  assert set(trace[c['event']][0]+trace[c['event']][1])&{a,b}\n return maximum,trace,frames\ndef verify(d):\n depth,T,F=replay(d)\n if d['target']=='thousand-nights':\n  assert depth==5 and T['dawn'][1]==['court'] and T['night'][1]==T['dawn'][0]\n  assert F['wedding']['medium']=='projection' and T['next-night'][1]==['court','hunch']\n elif d['target']=='frankenstein':\n  assert depth==3 and F['safie']['delivery']=='summary' and F['ship']['listener']=='Walton'\n  assert T['last'][1]==['walton','ship'] and F['hut']['listener']=='Victor'\n  assert d['crossings'][0]['status']=='rejected'\n else:\n  assert depth==2 and F['letter']['listener']=='Ellen Dean'\n  assert F['nelly']['delivery']=='condensed' and T['compress'][1]==['lockwood']\n  assert F['window']['medium']=='dream' and T['doctor'][0]==T['evening'][1]\n return depth\nsets=doc['datasets']\nassert [x['target'] for x in sets]==doc['targets']\nassert all(v.is_valid(d) for d in sets)\nassert [verify(d) for d in sets]==[5,3,2]\nfor d in sets:\n for path,value in [(('events',0,'op'),'jump'),(('events',0,'basis'),'secondary'),(('frames',0,'medium'),'ghost')]:\n  x=copy.deepcopy(d);x[path[0]][path[1]][path[2]]=value\n  assert not v.is_valid(x)\n for path,value in [(('frames',0,'parent'),'cycle'),(('events',1,'id'),d['events'][0]['id']),(('events',0,'lines'),[99,2]),(('crossings',0,'origin'),d['crossings'][0]['destination'])]:\n  x=copy.deepcopy(d);x[path[0]][path[1]][path[2]]=value\n  assert v.is_valid(x)\n  try:verify(x)\n  except AssertionError:continue\n  raise AssertionError(path)\nfor i,p,k,f,val in [(0,'events',7,'frame','fifth'),(0,'events',9,'frame','tailor'),(1,'frames',3,'delivery','rendered'),(1,'frames',5,'listener','Victor'),(2,'frames',4,'listener','Edgar'),(2,'frames',2,'medium','voice')]:\n d=copy.deepcopy(sets[i]);d[p][k][f]=val\n assert v.is_valid(d)\n try:verify(d)\n except AssertionError:continue\n raise AssertionError((i,p,k,f))\ndef lum(s):\n rgb=[int(s[i:i+2],16)/255 for i in (1,3,5)]\n return sum(w*(v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4) for w,v in zip([.2126,.7152,.0722],rgb))\ninks=doc['inks']\nassert all((lum(inks['paper'])+.05)/(lum(inks[k])+.05)>=4.5 for k in ('text','floor','interruption'))\nprint('recursion: 3 schema and replay positives, 9 schema and 18 semantic mutations rejected')\n"
+}

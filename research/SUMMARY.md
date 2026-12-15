@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 307 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 313 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -18,6 +18,19 @@ The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a2713
 
 The [starting revision](https://github.com/spincyc/mythograph/tree/dcb46f12ad942e4956854f6e875b8c890b36ed22) contains 297 pairs. For each new file, inspect the Python in `selfCheck` and run it from the repository root with assertions enabled. The controls include intentionally broken copies. Counts in earlier sections remain historical.
 
+Wave 30 validates each dataset with Python 3 and `jsonschema` 4. Run the following from an environment with that dependency installed after reviewing the embedded programs. No network access is needed for the default controls.
+
+```sh
+python3 - <<'PYTHON'
+import json, subprocess, sys
+from pathlib import Path
+for row in json.loads(Path('research/INDEX.json').read_text())['dossiers']:
+    if row['wave'] >= 29:
+        check = json.loads(Path(row['path']).read_text())['selfCheck']
+        subprocess.run([sys.executable, '-c', check], check=True)
+PYTHON
+```
+
 ### Wave 29 · Read campaigns, seasons and paired Lives
 
 Five starters link 269 passage anchors to 75 Pleiades controls and fifteen proposed plates. Preserve missing section markers, distinguish captured ships from prisoners, and leave the gap after Caesar open in Plutarch. The witnesses are English translations.
@@ -29,6 +42,12 @@ Five starters link 269 passage anchors to 75 Pleiades controls and fifteen propo
 The five reading indices contain 282 evidence rows. Compare the two Jaffa mileages, the limits of Lee’s abridgment, the 503 chapter headings in Malory and the rival endings of the rescue in Spenser. Use 63 geographic controls and two ordinal house fixtures.
 
 [marco-polo](expansion-v5/marco-polo.md) · [mandeville](expansion-v5/mandeville.md) · [ibn-battuta](expansion-v5/ibn-battuta.md) · [malory](expansion-v5/malory.md) · [faerie-queene](expansion-v5/faerie-queene.md) · [Baseline 20e1cdb](https://github.com/spincyc/mythograph/tree/20e1cdb8ef23b12fdfd344f92e90358106a546ba)
+
+### Wave 30 · Compare six grammars for narrative evidence
+
+Grammars 21–26 supply eighteen Draft 2020-12 datasets. Replay nested voices, thread switches, officeholders, aligned readings, conditional paths and changes of audience. The six programs reject 75 structural and semantic mutations. Some modern examples depend on previews or guides.
+
+[recursion](diagrams-v4/recursion.md) · [interlace](diagrams-v4/interlace.md) · [census](diagrams-v4/census.md) · [lexicon](diagrams-v4/lexicon.md) · [topology](diagrams-v4/topology.md) · [rhetoric](diagrams-v4/rhetoric.md) · [Baseline 53a10de](https://github.com/spincyc/mythograph/tree/53a10de042876893150921b32f1e91ccaf1586dd)
 
 ## Waves 22–28
 
