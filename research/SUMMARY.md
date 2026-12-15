@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 263 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 268 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
 
 Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -83,6 +83,12 @@ Replay 374 passages across Dead Souls, Germinal, The Golden Ass, Middlemarch and
 The five dossiers carry 379 passage records. Xenophon’s rolls have changing scopes. Crusoe’s post, journal and ship dates disagree. The Lusiads and Táin separate voyage or catalogue order from the action. Six biblical parallels in Jane Eyre resolve to the expected verses in the local reader. Each dossier includes a tested Wave 17 dataset.
 
 [anabasis](expansion-v4/anabasis.md) · [robinson-crusoe](expansion-v4/robinson-crusoe.md) · [lusiads](expansion-v4/lusiads.md) · [tain](expansion-v4/tain.md) · [jane-eyre](expansion-v4/jane-eyre.md) · [Baseline c14b71e](https://github.com/spincyc/mythograph/tree/c14b71e1c71d30418534795daca13b6ee6ff6dd8)
+
+### Wave 25 · Household secrets and the pauses in a story
+
+The twenty named starter dossiers now cover 22 Gutenberg editions. Compare the two ladder visits in Stendhal, the cab ride in Rouen, the rival routes east and Antigone’s two paths to Oedipus. Gatsby and Tristram Shandy have independent indexes and six plates. Their joint comparison checks eleven passages, six original illustration files from the Gutenberg edition and eight labels on the volume V curve.
+
+[red-and-black](expansion-v4/red-and-black.md) · [madame-bovary](expansion-v4/madame-bovary.md) · [nibelungenlied](expansion-v4/nibelungenlied.md) · [theban-plays](expansion-v4/theban-plays.md) · [gatsby-shandy](expansion-v4/gatsby-shandy.md) · [Baseline 35570be](https://github.com/spincyc/mythograph/tree/35570bec64b033fe90159d52b60fbbfb31ac8714)
 
 ## Waves 15–21
 

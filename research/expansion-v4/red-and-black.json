@@ -1,0 +1,3860 @@
+{
+  "id": "red-and-black",
+  "title": "The Red and the Black | Who wrote the letter?",
+  "summary": "Track Julien across three households, two ladder visits and a trial. Separate the sender, hand and source of a letter, then compare what the jury hears with what the reader already knows.",
+  "confidence": "Primary readings in Horace B. Samuel’s 1916 English translation, PG 44747. Modern town centres checked against GeoNames. No French text, historical court record, timetable or building plan collated. The postscript expressly identifies Verrières as invented.",
+  "targets": [
+    "red-and-black",
+    "red-and-black-timeline",
+    "red-and-black-genealogy",
+    "red-and-black-blocking",
+    "red-and-black-letters",
+    "red-and-black-outcomes"
+  ],
+  "baseline": "35570bec64b033fe90159d52b60fbbfb31ac8714",
+  "rank": {
+    "source": "research/expansion-v3/ranking.md",
+    "position": 22,
+    "score": 39
+  },
+  "edition": {
+    "id": "pg44747",
+    "author": "Stendhal",
+    "title": "The Red and the Black. A Chronicle of 1830",
+    "imprint": "Horace B. Samuel, London and New York, 1916, lines 32–51.",
+    "evidence": "primary",
+    "url": "https://www.gutenberg.org/cache/epub/44747/pg44747.txt",
+    "sha256": "8340b1d412be834fe71ed41f932ce354286c3577750f83694981c9f6ffa2af85",
+    "bytes": 1124516,
+    "lines": 21747,
+    "rule": "Raw bytes for file digest. One-based closed physical line ranges from UTF-8 splitlines, including the header. Hash passages joined with LF and no terminal newline. Units contain local notes. Trim separator blanks. The Samuel introduction, end marker, postscript and contents are outside the story."
+  },
+  "geography": {
+    "evidence": "secondary",
+    "credit": "GeoNames CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://download.geonames.org/export/dump/cities1000.zip",
+    "member": "cities1000.txt",
+    "memberSHA256": "e2c1c027a38a429251efe9a183345fe560856700daa72389071d9a95345987e8",
+    "scope": "Modern town centres in decimal degrees. Textual roles are inferred. Town-level orientation only. Neither a road name nor a report of a city puts Julien there. No measured boundary or building precision."
+  },
+  "readingIndex": [
+    {
+      "id": "red-and-black-01",
+      "chapter": 1,
+      "heading": "CHAPTER I",
+      "title": "A SMALL TOWN",
+      "contentsLine": 21319,
+      "contentsTitle": "A SMALL TOWN",
+      "lines": [
+        377,
+        510
+      ],
+      "anchors": [
+        "town",
+        "factory"
+      ]
+    },
+    {
+      "id": "red-and-black-02",
+      "chapter": 2,
+      "heading": "CHAPTER II",
+      "title": "A MAYOR",
+      "contentsLine": 21320,
+      "contentsTitle": "A MAYOR",
+      "lines": [
+        515,
+        639
+      ],
+      "anchors": [
+        "trees"
+      ]
+    },
+    {
+      "id": "red-and-black-03",
+      "chapter": 3,
+      "heading": "CHAPTER III",
+      "title": "THE POOR FUND",
+      "contentsLine": 21321,
+      "contentsTitle": "THE POOR FUND",
+      "lines": [
+        644,
+        852
+      ],
+      "anchors": [
+        "inspection"
+      ]
+    },
+    {
+      "id": "red-and-black-04",
+      "chapter": 4,
+      "heading": "CHAPTER IV",
+      "title": "A FATHER AND A SON",
+      "contentsLine": 21322,
+      "contentsTitle": "A FATHER AND A SON",
+      "lines": [
+        857,
+        1015
+      ],
+      "anchors": [
+        "saw",
+        "loss"
+      ]
+    },
+    {
+      "id": "red-and-black-05",
+      "chapter": 5,
+      "heading": "CHAPTER V",
+      "title": "A NEGOTIATION",
+      "contentsLine": 21323,
+      "contentsTitle": "A NEGOTIATION",
+      "lines": [
+        1020,
+        1335
+      ],
+      "anchors": [
+        "offer",
+        "terms"
+      ]
+    },
+    {
+      "id": "red-and-black-06",
+      "chapter": 6,
+      "heading": "CHAPTER VI",
+      "title": "ENNUI",
+      "contentsLine": 21324,
+      "contentsTitle": "ENNUI",
+      "lines": [
+        1340,
+        1661
+      ],
+      "anchors": [
+        "cash",
+        "memory"
+      ]
+    },
+    {
+      "id": "red-and-black-07",
+      "chapter": 7,
+      "heading": "CHAPTER VII",
+      "title": "THE ELECTIVE AFFINITIES",
+      "contentsLine": 21325,
+      "contentsTitle": "THE ELECTIVE AFFINITIES",
+      "lines": [
+        1666,
+        2103
+      ],
+      "anchors": [
+        "patience"
+      ]
+    },
+    {
+      "id": "red-and-black-08",
+      "chapter": 8,
+      "heading": "CHAPTER VIII",
+      "title": "LITTLE EPISODES",
+      "contentsLine": 21326,
+      "contentsTitle": "LITTLE EPISODES",
+      "lines": [
+        2108,
+        2423
+      ],
+      "anchors": [
+        "elisa",
+        "touch"
+      ]
+    },
+    {
+      "id": "red-and-black-09",
+      "chapter": 9,
+      "heading": "CHAPTER IX",
+      "title": "AN EVENING IN THE COUNTRY",
+      "contentsLine": 21327,
+      "contentsTitle": "AN EVENING IN THE COUNTRY",
+      "lines": [
+        2428,
+        2771
+      ],
+      "anchors": [
+        "ten",
+        "box"
+      ]
+    },
+    {
+      "id": "red-and-black-10",
+      "chapter": 10,
+      "heading": "CHAPTER X",
+      "title": "A GREAT HEART AND A SMALL FORTUNE",
+      "contentsLine": 21328,
+      "contentsTitle": "A GREAT HEART AND A SMALL FORTUNE",
+      "lines": [
+        2776,
+        2911
+      ],
+      "anchors": [
+        "forest"
+      ]
+    },
+    {
+      "id": "red-and-black-11",
+      "chapter": 11,
+      "heading": "CHAPTER XI",
+      "title": "AN EVENING",
+      "contentsLine": 21329,
+      "contentsTitle": "AN EVENING",
+      "lines": [
+        2916,
+        3100
+      ],
+      "anchors": [
+        "hand"
+      ]
+    },
+    {
+      "id": "red-and-black-12",
+      "chapter": 12,
+      "heading": "CHAPTER XII",
+      "title": "A JOURNEY",
+      "contentsLine": 21330,
+      "contentsTitle": "A JOURNEY",
+      "lines": [
+        3105,
+        3353
+      ],
+      "anchors": [
+        "grotto",
+        "partnership"
+      ]
+    },
+    {
+      "id": "red-and-black-13",
+      "chapter": 13,
+      "heading": "CHAPTER XIII",
+      "title": "THE OPEN WORK STOCKINGS",
+      "contentsLine": 21331,
+      "contentsTitle": "THE OPEN WORK STOCKINGS",
+      "lines": [
+        3358,
+        3561
+      ],
+      "anchors": [
+        "dress"
+      ]
+    },
+    {
+      "id": "red-and-black-14",
+      "chapter": 14,
+      "heading": "CHAPTER XIV",
+      "title": "THE ENGLISH SCISSORS",
+      "contentsLine": 21332,
+      "contentsTitle": "THE ENGLISH SCISSORS",
+      "lines": [
+        3566,
+        3696
+      ],
+      "anchors": [
+        "scissors"
+      ]
+    },
+    {
+      "id": "red-and-black-15",
+      "chapter": 15,
+      "heading": "CHAPTER XV",
+      "title": "THE COCK'S SONG",
+      "contentsLine": 21333,
+      "contentsTitle": "THE COCK'S SONG",
+      "lines": [
+        3701,
+        3846
+      ],
+      "anchors": [
+        "two"
+      ]
+    },
+    {
+      "id": "red-and-black-16",
+      "chapter": 16,
+      "heading": "CHAPTER XVI",
+      "title": "THE DAY AFTER",
+      "contentsLine": 21334,
+      "contentsTitle": "THE DAY AFTER",
+      "lines": [
+        3851,
+        4036
+      ],
+      "anchors": [
+        "aftermath"
+      ]
+    },
+    {
+      "id": "red-and-black-17",
+      "chapter": 17,
+      "heading": "CHAPTER XVII",
+      "title": "THE FIRST DEPUTY",
+      "contentsLine": 21335,
+      "contentsTitle": "THE FIRST DEPUTY",
+      "lines": [
+        4041,
+        4222
+      ],
+      "anchors": [
+        "frontage"
+      ]
+    },
+    {
+      "id": "red-and-black-18",
+      "chapter": 18,
+      "heading": "CHAPTER XVIII",
+      "title": "A KING AT VERRIÈRES",
+      "contentsLine": 21336,
+      "contentsTitle": "A KING AT VERRIÈRES",
+      "lines": [
+        4227,
+        4743
+      ],
+      "anchors": [
+        "rider",
+        "cross"
+      ]
+    },
+    {
+      "id": "red-and-black-19",
+      "chapter": 19,
+      "heading": "CHAPTER XIX",
+      "title": "THINKING PRODUCES SUFFERING",
+      "contentsLine": 21337,
+      "contentsTitle": "THINKING PRODUCES SUFFERING",
+      "lines": [
+        4748,
+        5079
+      ],
+      "anchors": [
+        "fever",
+        "recovery"
+      ]
+    },
+    {
+      "id": "red-and-black-20",
+      "chapter": 20,
+      "heading": "CHAPTER XX",
+      "title": "ANONYMOUS LETTERS",
+      "contentsLine": 21338,
+      "contentsTitle": "ANONYMOUS LETTERS",
+      "lines": [
+        5084,
+        5269
+      ],
+      "anchors": [
+        "attribution"
+      ]
+    },
+    {
+      "id": "red-and-black-21",
+      "chapter": 21,
+      "heading": "CHAPTER XXI",
+      "title": "DIALOGUE WITH A MASTER",
+      "contentsLine": 21339,
+      "contentsTitle": "DIALOGUE WITH A MASTER",
+      "lines": [
+        5274,
+        5825
+      ],
+      "anchors": [
+        "paste"
+      ]
+    },
+    {
+      "id": "red-and-black-22",
+      "chapter": 22,
+      "heading": "CHAPTER XXII",
+      "title": "MANNERS OF PROCEDURE IN 1830",
+      "contentsLine": 21340,
+      "contentsTitle": "MANNERS OF PROCEDURE IN 1830",
+      "lines": [
+        5831,
+        6314
+      ],
+      "anchors": [
+        "rivalry"
+      ]
+    },
+    {
+      "id": "red-and-black-23",
+      "chapter": 23,
+      "heading": "CHAPTER XXIII",
+      "title": "SORROWS OF AN OFFICIAL",
+      "contentsLine": 21341,
+      "contentsTitle": "SORROWS OF AN OFFICIAL",
+      "lines": [
+        6319,
+        6862
+      ],
+      "anchors": [
+        "options"
+      ]
+    },
+    {
+      "id": "red-and-black-24",
+      "chapter": 24,
+      "heading": "CHAPTER XXIV",
+      "title": "A CAPITAL",
+      "contentsLine": 21342,
+      "contentsTitle": "A CAPITAL",
+      "lines": [
+        6866,
+        7152
+      ],
+      "anchors": [
+        "citadel"
+      ]
+    },
+    {
+      "id": "red-and-black-25",
+      "chapter": 25,
+      "heading": "CHAPTER XXV",
+      "title": "THE SEMINARY",
+      "contentsLine": 21343,
+      "contentsTitle": "THE SEMINARY",
+      "lines": [
+        7157,
+        7469
+      ],
+      "anchors": [
+        "cell"
+      ]
+    },
+    {
+      "id": "red-and-black-26",
+      "chapter": 26,
+      "heading": "CHAPTER XXVI",
+      "title": "THE WORLD, OR WHAT THE RICH LACK",
+      "contentsLine": 21344,
+      "contentsTitle": "THE WORLD, OR WHAT THE RICH LACK",
+      "lines": [
+        7474,
+        7888
+      ],
+      "anchors": [
+        "errors"
+      ]
+    },
+    {
+      "id": "red-and-black-27",
+      "chapter": 27,
+      "heading": "CHAPTER XXVII",
+      "title": "FIRST EXPERIENCE OF LIFE",
+      "contentsLine": 21345,
+      "contentsTitle": "FIRST EXPERIENCE OF LIFE",
+      "lines": [
+        7893,
+        8037
+      ],
+      "anchors": [
+        "alternatives"
+      ]
+    },
+    {
+      "id": "red-and-black-28",
+      "chapter": 28,
+      "heading": "CHAPTER XXVIII",
+      "title": "A PROCESSION",
+      "contentsLine": 21346,
+      "contentsTitle": "A PROCESSION",
+      "lines": [
+        8042,
+        8314
+      ],
+      "anchors": [
+        "procession"
+      ]
+    },
+    {
+      "id": "red-and-black-29",
+      "chapter": 29,
+      "heading": "CHAPTER XXIX",
+      "title": "THE FIRST PROMOTION",
+      "contentsLine": 21347,
+      "contentsTitle": "THE FIRST PROMOTION",
+      "lines": [
+        8320,
+        8927
+      ],
+      "anchors": [
+        "promotion"
+      ]
+    },
+    {
+      "id": "red-and-black-30",
+      "chapter": 30,
+      "heading": "CHAPTER XXX",
+      "title": "AN AMBITIOUS MAN",
+      "contentsLine": 21348,
+      "contentsTitle": "AN AMBITIOUS MAN",
+      "lines": [
+        8932,
+        9647
+      ],
+      "anchors": [
+        "wood",
+        "first-climb",
+        "road"
+      ]
+    },
+    {
+      "id": "red-and-black-31",
+      "chapter": 31,
+      "heading": "CHAPTER XXXI",
+      "title": "THE PLEASURES OF THE COUNTRY",
+      "contentsLine": 21349,
+      "contentsTitle": "THE PLEASURES OF THE COUNTRY",
+      "lines": [
+        9652,
+        10080
+      ],
+      "anchors": [
+        "arrival",
+        "hotel"
+      ]
+    },
+    {
+      "id": "red-and-black-32",
+      "chapter": 32,
+      "heading": "CHAPTER XXXII",
+      "title": "ENTRY INTO SOCIETY",
+      "contentsLine": 21350,
+      "contentsTitle": "ENTRY INTO SOCIETY",
+      "lines": [
+        10085,
+        10399
+      ],
+      "anchors": [
+        "spelling",
+        "secretary"
+      ]
+    },
+    {
+      "id": "red-and-black-33",
+      "chapter": 33,
+      "heading": "CHAPTER XXXIII",
+      "title": "THE FIRST STEPS",
+      "contentsLine": 21351,
+      "contentsTitle": "THE FIRST STEPS",
+      "lines": [
+        10404,
+        10552
+      ],
+      "anchors": [
+        "ride"
+      ]
+    },
+    {
+      "id": "red-and-black-34",
+      "chapter": 34,
+      "heading": "CHAPTER XXXIV",
+      "title": "THE HÔTEL DE LA MOLE",
+      "contentsLine": 21352,
+      "contentsTitle": "THE HÔTEL DE LA MOLE",
+      "lines": [
+        10557,
+        11062
+      ],
+      "anchors": [
+        "inn"
+      ]
+    },
+    {
+      "id": "red-and-black-35",
+      "chapter": 35,
+      "heading": "CHAPTER XXXV",
+      "title": "SENSIBILITY AND A GREAT PIOUS LADY",
+      "contentsLine": 21353,
+      "contentsTitle": "SENSIBILITY AND A GREAT PIOUS LADY",
+      "lines": [
+        11067,
+        11171
+      ],
+      "anchors": [
+        "suitor"
+      ]
+    },
+    {
+      "id": "red-and-black-36",
+      "chapter": 36,
+      "heading": "CHAPTER XXXVI",
+      "title": "PRONUNCIATION",
+      "contentsLine": 21354,
+      "contentsTitle": "PRONUNCIATION",
+      "lines": [
+        11176,
+        11459
+      ],
+      "anchors": [
+        "duel"
+      ]
+    },
+    {
+      "id": "red-and-black-37",
+      "chapter": 37,
+      "heading": "CHAPTER XXXVII",
+      "title": "AN ATTACK OF GOUT",
+      "contentsLine": 21355,
+      "contentsTitle": "AN ATTACK OF GOUT",
+      "lines": [
+        11464,
+        11793
+      ],
+      "anchors": [
+        "london"
+      ]
+    },
+    {
+      "id": "red-and-black-38",
+      "chapter": 38,
+      "heading": "CHAPTER XXXVIII",
+      "title": "WHAT IS THE DECORATION WHICH CONFERS DISTINCTION?",
+      "contentsLine": 21356,
+      "contentsTitle": "WHAT IS THE DECORATION WHICH CONFERS DISTINCTION?",
+      "lines": [
+        11798,
+        12213
+      ],
+      "anchors": [
+        "salon"
+      ]
+    },
+    {
+      "id": "red-and-black-39",
+      "chapter": 39,
+      "heading": "CHAPTER XXXIX",
+      "title": "THE BALL",
+      "contentsLine": 21357,
+      "contentsTitle": "HE BALL",
+      "lines": [
+        12218,
+        12591
+      ],
+      "anchors": [
+        "altamira"
+      ]
+    },
+    {
+      "id": "red-and-black-40",
+      "chapter": 40,
+      "heading": "CHAPTER XL",
+      "title": "QUEEN MARGUERITE",
+      "contentsLine": 21358,
+      "contentsTitle": "QUEEN MARGUERITE",
+      "lines": [
+        12596,
+        12917
+      ],
+      "anchors": [
+        "model"
+      ]
+    },
+    {
+      "id": "red-and-black-41",
+      "chapter": 41,
+      "heading": "CHAPTER XLI",
+      "title": "A YOUNG GIRL'S DOMINION",
+      "contentsLine": 21359,
+      "contentsTitle": "A YOUNG GIRL'S DOMINION",
+      "lines": [
+        12922,
+        13079
+      ],
+      "anchors": [
+        "love"
+      ]
+    },
+    {
+      "id": "red-and-black-42",
+      "chapter": 42,
+      "heading": "CHAPTER XLII",
+      "title": "IS HE A DANTON?",
+      "contentsLine": 21360,
+      "contentsTitle": "IS HE A DANTON?",
+      "lines": [
+        13084,
+        13323
+      ],
+      "anchors": [
+        "danton"
+      ]
+    },
+    {
+      "id": "red-and-black-43",
+      "chapter": 43,
+      "heading": "CHAPTER XLIII",
+      "title": "A PLOT",
+      "contentsLine": 21361,
+      "contentsTitle": "A PLOT",
+      "lines": [
+        13328,
+        13695
+      ],
+      "anchors": [
+        "promise"
+      ]
+    },
+    {
+      "id": "red-and-black-44",
+      "chapter": 44,
+      "heading": "CHAPTER XLIV",
+      "title": "A YOUNG GIRL'S THOUGHTS",
+      "contentsLine": 21362,
+      "contentsTitle": "A YOUNG GIRL'S THOUGHTS",
+      "lines": [
+        13700,
+        13936
+      ],
+      "anchors": [
+        "first",
+        "appointment"
+      ]
+    },
+    {
+      "id": "red-and-black-45",
+      "chapter": 45,
+      "heading": "CHAPTER XLV",
+      "title": "IS IT A PLOT?",
+      "contentsLine": 21363,
+      "contentsTitle": "IS IT A PLOT?",
+      "lines": [
+        13941,
+        14136
+      ],
+      "anchors": [
+        "trap",
+        "instructions"
+      ]
+    },
+    {
+      "id": "red-and-black-46",
+      "chapter": 46,
+      "heading": "CHAPTER XLVI",
+      "title": "ONE O'CLOCK IN THE MORNING",
+      "contentsLine": 21364,
+      "contentsTitle": "ONE O'CLOCK IN THE MORNING",
+      "lines": [
+        14141,
+        14414
+      ],
+      "anchors": [
+        "garden",
+        "climb",
+        "lower",
+        "grasp",
+        "suite"
+      ]
+    },
+    {
+      "id": "red-and-black-47",
+      "chapter": 47,
+      "heading": "CHAPTER XLVII",
+      "title": "AN OLD SWORD",
+      "contentsLine": 21365,
+      "contentsTitle": "AN OLD SWORD",
+      "lines": [
+        14419,
+        14619
+      ],
+      "anchors": [
+        "sword"
+      ]
+    },
+    {
+      "id": "red-and-black-48",
+      "chapter": 48,
+      "heading": "CHAPTER XLVIII",
+      "title": "CRUEL MOMENTS",
+      "contentsLine": 21366,
+      "contentsTitle": "CRUEL MOMENTS",
+      "lines": [
+        14624,
+        14842
+      ],
+      "anchors": [
+        "caylus"
+      ]
+    },
+    {
+      "id": "red-and-black-49",
+      "chapter": 49,
+      "heading": "CHAPTER XLIX",
+      "title": "THE OPERA BOUFFE",
+      "contentsLine": 21367,
+      "contentsTitle": "THE OPERA BOUFFE",
+      "lines": [
+        14847,
+        15218
+      ],
+      "anchors": [
+        "opera"
+      ]
+    },
+    {
+      "id": "red-and-black-50",
+      "chapter": 50,
+      "heading": "CHAPTER L",
+      "title": "THE JAPANESE VASE",
+      "contentsLine": 21368,
+      "contentsTitle": "THE JAPANESE VASE",
+      "lines": [
+        15223,
+        15472
+      ],
+      "anchors": [
+        "vase"
+      ]
+    },
+    {
+      "id": "red-and-black-51",
+      "chapter": 51,
+      "heading": "CHAPTER LI",
+      "title": "THE SECRET NOTE",
+      "contentsLine": 21369,
+      "contentsTitle": "THE SECRET NOTE",
+      "lines": [
+        15477,
+        15689
+      ],
+      "anchors": [
+        "test"
+      ]
+    },
+    {
+      "id": "red-and-black-52",
+      "chapter": 52,
+      "heading": "CHAPTER LII",
+      "title": "THE DISCUSSION",
+      "contentsLine": 21370,
+      "contentsTitle": "THE DISCUSSION",
+      "lines": [
+        15694,
+        16016
+      ],
+      "anchors": [
+        "duke"
+      ]
+    },
+    {
+      "id": "red-and-black-53",
+      "chapter": 53,
+      "heading": "CHAPTER LIII",
+      "title": "THE CLERGY, THE FORESTS, LIBERTY",
+      "contentsLine": 21371,
+      "contentsTitle": "THE CLERGY, THE FORESTS, LIBERTY",
+      "lines": [
+        16021,
+        16370
+      ],
+      "anchors": [
+        "recital"
+      ]
+    },
+    {
+      "id": "red-and-black-54",
+      "chapter": 54,
+      "heading": "CHAPTER LIV",
+      "title": "STRASBOURG",
+      "contentsLine": 21372,
+      "contentsTitle": "STRASBOURG",
+      "lines": [
+        16375,
+        16639
+      ],
+      "anchors": [
+        "kehl"
+      ]
+    },
+    {
+      "id": "red-and-black-55",
+      "chapter": 55,
+      "heading": "CHAPTER LV",
+      "title": "THE MINISTRY OF VIRTUE",
+      "contentsLine": 21373,
+      "contentsTitle": "THE MINISTRY OF VIRTUE",
+      "lines": [
+        16644,
+        16920
+      ],
+      "anchors": [
+        "manual"
+      ]
+    },
+    {
+      "id": "red-and-black-56",
+      "chapter": 56,
+      "heading": "CHAPTER LVI",
+      "title": "MORAL LOVE",
+      "contentsLine": 21374,
+      "contentsTitle": "MORAL LOVE",
+      "lines": [
+        16925,
+        17063
+      ],
+      "anchors": [
+        "copy"
+      ]
+    },
+    {
+      "id": "red-and-black-57",
+      "chapter": 57,
+      "heading": "CHAPTER LVII",
+      "title": "THE FINEST PLACES IN THE CHURCH",
+      "contentsLine": 21375,
+      "contentsTitle": "THE FINEST PLACES IN THE CHURCH",
+      "lines": [
+        17068,
+        17204
+      ],
+      "anchors": [
+        "preferment"
+      ]
+    },
+    {
+      "id": "red-and-black-58",
+      "chapter": 58,
+      "heading": "CHAPTER LVIII",
+      "title": "MANON LESCAUT",
+      "contentsLine": 21376,
+      "contentsTitle": "MANON LESCAUT",
+      "lines": [
+        17209,
+        17371
+      ],
+      "anchors": [
+        "novel"
+      ]
+    },
+    {
+      "id": "red-and-black-59",
+      "chapter": 59,
+      "heading": "CHAPTER LIX",
+      "title": "ENNUI",
+      "contentsLine": 21377,
+      "contentsTitle": "ENNUI",
+      "lines": [
+        17376,
+        17509
+      ],
+      "anchors": [
+        "mismatch"
+      ]
+    },
+    {
+      "id": "red-and-black-60",
+      "chapter": 60,
+      "heading": "CHAPTER LX",
+      "title": "A BOX AT THE BOUFFES",
+      "contentsLine": 21378,
+      "contentsTitle": "A BOX AT THE BOUFFES",
+      "lines": [
+        17514,
+        17697
+      ],
+      "anchors": [
+        "bouffes"
+      ]
+    },
+    {
+      "id": "red-and-black-61",
+      "chapter": 61,
+      "heading": "CHAPTER LXI",
+      "title": "FRIGHTEN HER",
+      "contentsLine": 21379,
+      "contentsTitle": "FRIGHTEN HER",
+      "lines": [
+        17702,
+        17908
+      ],
+      "anchors": [
+        "persistence"
+      ]
+    },
+    {
+      "id": "red-and-black-62",
+      "chapter": 62,
+      "heading": "CHAPTER LXII",
+      "title": "THE TIGER",
+      "contentsLine": 21380,
+      "contentsTitle": "THE TIGER",
+      "lines": [
+        17913,
+        18139
+      ],
+      "anchors": [
+        "child"
+      ]
+    },
+    {
+      "id": "red-and-black-63",
+      "chapter": 63,
+      "heading": "CHAPTER LXIII",
+      "title": "THE HELL OF WEAKNESS",
+      "contentsLine": 21381,
+      "contentsTitle": "THE HELL OF WEAKNESS",
+      "lines": [
+        18144,
+        18371
+      ],
+      "anchors": [
+        "grant"
+      ]
+    },
+    {
+      "id": "red-and-black-64",
+      "chapter": 64,
+      "heading": "CHAPTER LXIV",
+      "title": "A MAN OF INTELLECT",
+      "contentsLine": 21382,
+      "contentsTitle": "A MAN OF INTELLECT",
+      "lines": [
+        18376,
+        18634
+      ],
+      "anchors": [
+        "division",
+        "wedding"
+      ]
+    },
+    {
+      "id": "red-and-black-65",
+      "chapter": 65,
+      "heading": "CHAPTER LXV",
+      "title": "A STORM",
+      "contentsLine": 21383,
+      "contentsTitle": "A STORM",
+      "lines": [
+        18639,
+        18856
+      ],
+      "anchors": [
+        "alias",
+        "review",
+        "letter",
+        "sunday",
+        "church"
+      ]
+    },
+    {
+      "id": "red-and-black-66",
+      "chapter": 66,
+      "heading": "CHAPTER LXVI",
+      "title": "SAD DETAILS",
+      "contentsLine": 21384,
+      "contentsTitle": "SAD DETAILS",
+      "lines": [
+        18861,
+        19164
+      ],
+      "anchors": [
+        "survival",
+        "confessor",
+        "news",
+        "turret"
+      ]
+    },
+    {
+      "id": "red-and-black-67",
+      "chapter": 67,
+      "heading": "CHAPTER LXVII",
+      "title": "A TURRET",
+      "contentsLine": 21385,
+      "contentsTitle": "A TURRET",
+      "lines": [
+        19169,
+        19347
+      ],
+      "anchors": [
+        "savings"
+      ]
+    },
+    {
+      "id": "red-and-black-68",
+      "chapter": 68,
+      "heading": "CHAPTER LXVIII",
+      "title": "A POWERFUL MAN",
+      "contentsLine": 21386,
+      "contentsTitle": "A POWERFUL MAN",
+      "lines": [
+        19352,
+        19597
+      ],
+      "anchors": [
+        "michelet"
+      ]
+    },
+    {
+      "id": "red-and-black-69",
+      "chapter": 69,
+      "heading": "CHAPTER LXIX",
+      "title": "THE INTRIGUE",
+      "contentsLine": 21387,
+      "contentsTitle": "THE INTRIGUE",
+      "lines": [
+        19602,
+        19787
+      ],
+      "anchors": [
+        "nurse"
+      ]
+    },
+    {
+      "id": "red-and-black-70",
+      "chapter": 70,
+      "heading": "CHAPTER LXX",
+      "title": "TRANQUILITY",
+      "contentsLine": 21388,
+      "contentsTitle": "TRANQUILITY",
+      "lines": [
+        19792,
+        19951
+      ],
+      "anchors": [
+        "pleas"
+      ]
+    },
+    {
+      "id": "red-and-black-71",
+      "chapter": 71,
+      "heading": "CHAPTER LXXI",
+      "title": "THE TRIAL",
+      "contentsLine": 21389,
+      "contentsTitle": "THE TRIAL",
+      "lines": [
+        19956,
+        20236
+      ],
+      "anchors": [
+        "influence",
+        "defence",
+        "retire",
+        "sentence"
+      ]
+    },
+    {
+      "id": "red-and-black-72",
+      "chapter": 72,
+      "heading": "CHAPTER LXXII[1]",
+      "title": null,
+      "contentsLine": 21390,
+      "contentsTitle": null,
+      "lines": [
+        20241,
+        20470
+      ],
+      "anchors": [
+        "transfer",
+        "refusal",
+        "deadline"
+      ]
+    },
+    {
+      "id": "red-and-black-73",
+      "chapter": 73,
+      "heading": "CHAPTER LXXIII",
+      "title": null,
+      "contentsLine": 21391,
+      "contentsTitle": null,
+      "lines": [
+        20475,
+        20700
+      ],
+      "anchors": [
+        "visitor",
+        "promise-appeal",
+        "oath",
+        "recall"
+      ]
+    },
+    {
+      "id": "red-and-black-74",
+      "chapter": 74,
+      "heading": "CHAPTER LXXIV",
+      "title": null,
+      "contentsLine": 21392,
+      "contentsTitle": null,
+      "lines": [
+        20705,
+        21015
+      ],
+      "anchors": [
+        "father"
+      ]
+    },
+    {
+      "id": "red-and-black-75",
+      "chapter": 75,
+      "heading": "CHAPTER LXXV",
+      "title": null,
+      "contentsLine": 21393,
+      "contentsTitle": null,
+      "lines": [
+        21020,
+        21299
+      ],
+      "anchors": [
+        "end",
+        "wish",
+        "echo",
+        "burial",
+        "coda"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "town",
+      "chapter": 1,
+      "lines": [
+        386,
+        398
+      ],
+      "passageSHA256": "1ccc0758f61e4730eab697948804768af966a1ddb4bd9523f22b1d2df5f787f5",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "The town lies by the Doubs. A Jura spur shelters it to the north and a torrent crosses it."
+    },
+    {
+      "id": "factory",
+      "chapter": 1,
+      "lines": [
+        448,
+        452
+      ],
+      "passageSHA256": "a598bf3e4344320ef5dda5e27adde6cd29c6d7d7c47441a9179874099c19ba21",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "The mayor’s nail factory finances his stone residence."
+    },
+    {
+      "id": "trees",
+      "chapter": 2,
+      "lines": [
+        570,
+        575
+      ],
+      "passageSHA256": "29c204fb6b69b335a1727051c750385d89d6ac62036030e229090fd48d38ecd1",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "Municipal pruning occurs twice yearly. The narrator qualifies a partisan explanation."
+    },
+    {
+      "id": "inspection",
+      "chapter": 3,
+      "lines": [
+        698,
+        705
+      ],
+      "passageSHA256": "1a9e55c88e277e6e14074a09f4c268e4afbdec832ae2c541ee8c5720dad36e9f",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The curé asserts the right to enter the prison with Appert. The keeper fears losing his post."
+    },
+    {
+      "id": "saw",
+      "chapter": 4,
+      "lines": [
+        925,
+        943
+      ],
+      "passageSHA256": "eba55efcf8ce3771f305d43c6160c340f9819e0710d260047674ad8c8b5bc4e2",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Father Sorel calls the sons at the mill. Julien’s absorption in a book keeps him from hearing."
+    },
+    {
+      "id": "loss",
+      "chapter": 4,
+      "lines": [
+        971,
+        974
+      ],
+      "passageSHA256": "7827812e14958bc47e7d7923e094d5f1b8a61b741ed479bf6cd64ce1f42369a4",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The lost volume in the stream is the Memorial of St Helena."
+    },
+    {
+      "id": "offer",
+      "chapter": 5,
+      "lines": [
+        1045,
+        1052
+      ],
+      "passageSHA256": "0650e75881faf6995a822c316bda58074e1787c64b917e6aa2ab3d54602245bb",
+      "evidence": "primary",
+      "mode": "offer",
+      "scene": "Board, clothing and three hundred francs are quoted for the tutor’s position."
+    },
+    {
+      "id": "terms",
+      "chapter": 5,
+      "lines": [
+        1151,
+        1175
+      ],
+      "passageSHA256": "484256013bc4e56c62cd244458a10831b2f89ec9b24be8a831d2efea3d2c1d79",
+      "evidence": "primary",
+      "mode": "agreement",
+      "scene": "The salary is fixed at four hundred. The first month is negotiated to thirty-six and the mayor refuses payment to the father."
+    },
+    {
+      "id": "cash",
+      "chapter": 6,
+      "lines": [
+        1532,
+        1538
+      ],
+      "passageSHA256": "74c2f1469aba6aa02537c01b3eb6d8b32a4eeb9031505a292f0abc225d4d9704",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The mayor offers Julien the first thirty-six francs and insists that none go to his father."
+    },
+    {
+      "id": "memory",
+      "chapter": 6,
+      "lines": [
+        1603,
+        1623
+      ],
+      "passageSHA256": "9eef5b389e8c5068a1c01ade2bf8bbf87b4e3d1da8815333b935820c746e0313",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Adolphe tests the new tutor on the New Testament. Repeated recitations attract the servants."
+    },
+    {
+      "id": "patience",
+      "chapter": 7,
+      "lines": [
+        1674,
+        1681
+      ],
+      "passageSHA256": "5783235416c34e8a1dccbc86e4f0bed14031f77d908181972f3ab8f524bd748f",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "The children admire a patient tutor who privately feels little affection for them."
+    },
+    {
+      "id": "elisa",
+      "chapter": 8,
+      "lines": [
+        2119,
+        2126
+      ],
+      "passageSHA256": "5cd2cbcae7e952c256a74abd3b4915be3dfa90292e13b003eb1689df7cf48682",
+      "evidence": "primary",
+      "mode": "proposal",
+      "scene": "Elisa proposes marriage through the curé and Julien refuses."
+    },
+    {
+      "id": "touch",
+      "chapter": 8,
+      "lines": [
+        2418,
+        2423
+      ],
+      "passageSHA256": "888489f5b3e788cd56ecb13ad41b978664add7ed4917cdb3b66e01d6bee843a8",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "After a hand is withdrawn Julien makes keeping it a matter of duty."
+    },
+    {
+      "id": "ten",
+      "chapter": 9,
+      "lines": [
+        2484,
+        2496
+      ],
+      "passageSHA256": "8f09d00a13a90af1bc2e4023dfbcab4b16ae68f98478db8295f2c728e2fa8c3f",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "At the last stroke of ten Julien takes Madame de Rênal’s hand, loses it and takes it again."
+    },
+    {
+      "id": "box",
+      "chapter": 9,
+      "lines": [
+        2723,
+        2746
+      ],
+      "passageSHA256": "cd469821056b975a1a5f0d927a25f24a45d17f1844aba415f567c6013d342504",
+      "evidence": "primary",
+      "mode": "misreading",
+      "scene": "She imagines another woman’s portrait. Julien burns the box and thinks of Napoleon’s portrait and his compromising annotations."
+    },
+    {
+      "id": "forest",
+      "chapter": 10,
+      "lines": [
+        2857,
+        2861
+      ],
+      "passageSHA256": "f58728b91e40faa8de057ed4f13cd404e25000511e613ed012b207ba902bfea1",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "Julien chooses the forest linking Vergy and Verrières to postpone seeing Chélan."
+    },
+    {
+      "id": "hand",
+      "chapter": 11,
+      "lines": [
+        2977,
+        2983
+      ],
+      "passageSHA256": "292fe1b5f4df35a428f3a5571895221b8b1bb1595a6cbad30e953e27cb50fb94",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "While the mayor rails against his enemies, the two lovers communicate through a hand."
+    },
+    {
+      "id": "grotto",
+      "chapter": 12,
+      "lines": [
+        3227,
+        3238
+      ],
+      "passageSHA256": "7a14fb56c02aa2ad034ba34f843864f17fea6b44b27b23cf114dc9c1fd420dd4",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "On the way to Fouqué, Julien finds a hidden mountain retreat and writes on a stone."
+    },
+    {
+      "id": "partnership",
+      "chapter": 12,
+      "lines": [
+        3279,
+        3286
+      ],
+      "passageSHA256": "54424e50d1070904481a551a4da47ce029ec0da67a46ec907373ab0e2b7d5275",
+      "evidence": "primary",
+      "mode": "offer",
+      "scene": "Fouqué proposes that Julien stay and help at auctions and with the accounts."
+    },
+    {
+      "id": "dress",
+      "chapter": 13,
+      "lines": [
+        3406,
+        3412
+      ],
+      "passageSHA256": "0da94f9e4d8eb468f0307a680049b4534699e3371ffff1dc35874f9c73d85343",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Madame de Rênal acquires open-work stockings and shoes brought from Paris."
+    },
+    {
+      "id": "scissors",
+      "chapter": 14,
+      "lines": [
+        3649,
+        3656
+      ],
+      "passageSHA256": "5922cd4abb8dd640fed7d617a99749ddbd17da7e1248779da0f7727a94406c96",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The dropped scissors offer a public explanation for Julien’s movement."
+    },
+    {
+      "id": "two",
+      "chapter": 15,
+      "lines": [
+        3762,
+        3776
+      ],
+      "passageSHA256": "f75aaabc05ae5d493dbf1bb9a12a00191ae109c04ce0ffd339787595e233829b",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Two o’clock recalls his announced visit. Julien makes himself rise to go."
+    },
+    {
+      "id": "aftermath",
+      "chapter": 16,
+      "lines": [
+        3861,
+        3865
+      ],
+      "passageSHA256": "96a5855d0f3a5f01750880619a68f7c73cc004f77a07974f373164f09d0f72e2",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "The narrator contrasts her absorption in Julien with her inability to judge his performance."
+    },
+    {
+      "id": "frontage",
+      "chapter": 17,
+      "lines": [
+        4153,
+        4162
+      ],
+      "passageSHA256": "ff4d88a92612ea4c0bdc28279267942502f5f4e115f46b9fed288a5e9941f7eb",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "Three threatened house fronts give Moirod a stake in the appointment of a deputy."
+    },
+    {
+      "id": "rider",
+      "chapter": 18,
+      "lines": [
+        4394,
+        4401
+      ],
+      "passageSHA256": "e1b4d812449655f06e5c957561b1dbc58775872d059931721b9318363f97b5f4",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "A horse leaves the line. Staying mounted lets Julien imagine himself a Napoleonic officer."
+    },
+    {
+      "id": "cross",
+      "chapter": 18,
+      "lines": [
+        4507,
+        4512
+      ],
+      "passageSHA256": "7c7fb1045b1552a03ca3870d51a2209a3219db1b1398b64d935671901ab82897",
+      "evidence": "primary",
+      "mode": "recognition",
+      "scene": "A pectoral cross lets Julien identify the bishop of Agde."
+    },
+    {
+      "id": "fever",
+      "chapter": 19,
+      "lines": [
+        4802,
+        4809
+      ],
+      "passageSHA256": "59d608fbc05dbeb9c0f182bc548196b779d65666d02527cb48eb4d6039ca78fd",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Stanislas falls ill after the return to Vergy. His mother experiences remorse."
+    },
+    {
+      "id": "recovery",
+      "chapter": 19,
+      "lines": [
+        4971,
+        4974
+      ],
+      "passageSHA256": "a786f33f9c3dfcb8e29c07f6ee288c544be3af4b98bc1e2b28a552cd241a66ac",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Stanislas is out of danger."
+    },
+    {
+      "id": "attribution",
+      "chapter": 20,
+      "lines": [
+        5175,
+        5183
+      ],
+      "passageSHA256": "765d1382e7a4f843938e8796ac6370eeacf43a279c93bef5386c4e6a18cc66fb",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "Madame de Rênal wants her husband to attribute the anonymous letter to Valenod. Her confidence is a character claim."
+    },
+    {
+      "id": "paste",
+      "chapter": 21,
+      "lines": [
+        5283,
+        5293
+      ],
+      "passageSHA256": "211e93862390742eb8f62807caa361138fd05f8b47f0adf25e7dddb8ebb3b543",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Julien assembles the words. Madame de Rênal receives the result and asks about the adhesive."
+    },
+    {
+      "id": "rivalry",
+      "chapter": 22,
+      "lines": [
+        6110,
+        6119
+      ],
+      "passageSHA256": "c898d090e8abfdeb1de1b955a43f6bd8a9c21b412ba08f5fbbde93944024f872",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The narrator contrasts the mayor’s standing with Valenod’s rise from poverty."
+    },
+    {
+      "id": "options",
+      "chapter": 23,
+      "lines": [
+        6732,
+        6739
+      ],
+      "passageSHA256": "79bec12e02172588504fcf8c5c4dea9112ba22ff955441fe4ed0d12c7acec3c8",
+      "evidence": "primary",
+      "mode": "proposal",
+      "scene": "Employment by Valenod competes with seminaries in Besançon or Dijon. The mayor’s prestige is at stake."
+    },
+    {
+      "id": "citadel",
+      "chapter": 24,
+      "lines": [
+        6876,
+        6882
+      ],
+      "passageSHA256": "a8e7ee47605ab11617982f0116ac63227bf89bb311e2de6d9c41ac7d87882d7a",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Julien sees the citadel of Besançon and imagines arriving as an officer."
+    },
+    {
+      "id": "cell",
+      "chapter": 25,
+      "lines": [
+        7448,
+        7454
+      ],
+      "passageSHA256": "2ff5b2f867660b60959eef9ced80a3d4bc574cad0c45f1339d8678be820af466",
+      "evidence": "primary",
+      "mode": "order",
+      "scene": "Pirard assigns Julien cell 103 and the unusual privilege of solitude."
+    },
+    {
+      "id": "errors",
+      "chapter": 26,
+      "lines": [
+        7654,
+        7659
+      ],
+      "passageSHA256": "77e7094804433ba6cfd151247c9d75126b8650ce5a50b0c97649de81191ffae3",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "A fellow seminarist’s information prompts Julien to reassess his behaviour as a string of mistakes."
+    },
+    {
+      "id": "alternatives",
+      "chapter": 27,
+      "lines": [
+        7923,
+        7934
+      ],
+      "passageSHA256": "e6c4751515992905e2cb0d0ef0e92e85ed6feb8cec9d27996fe5e6b63cd656c6",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "Army service and teaching Latin appear possible but incompatible with Julien’s ambition."
+    },
+    {
+      "id": "procession",
+      "chapter": 28,
+      "lines": [
+        8268,
+        8277
+      ],
+      "passageSHA256": "26f92222d161671702ccbc1939bd10a83907858c004a93902049bb275feb3620",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Julien recognizes Madame de Rênal’s hair and helps support her as she faints."
+    },
+    {
+      "id": "promotion",
+      "chapter": 29,
+      "lines": [
+        8344,
+        8348
+      ],
+      "passageSHA256": "c5851d110d7ee8df703c0110e3b84a4d50bf1c2bfdc92fa9d281695eda64adbe",
+      "evidence": "primary",
+      "mode": "order",
+      "scene": "The director offers a teaching role in both Testaments despite the address found in Julien’s trunk."
+    },
+    {
+      "id": "wood",
+      "chapter": 30,
+      "lines": [
+        9094,
+        9099
+      ],
+      "passageSHA256": "84b93ba92618c53ea90763fbc3a2a56612a9af25f18f70914a0635526474cd45",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "A peasant sells a ladder and helps take it toward the wood above the promenade."
+    },
+    {
+      "id": "first-climb",
+      "chapter": 30,
+      "lines": [
+        9105,
+        9110
+      ],
+      "passageSHA256": "28b72b8eefa6a131649925dcd42c892f4031cbd38d5d43b059048e922f4c1206",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "Toward one in the morning Julien enters Verrières with the ladder. The stream below the gardens provides an approach."
+    },
+    {
+      "id": "road",
+      "chapter": 30,
+      "lines": [
+        9645,
+        9647
+      ],
+      "passageSHA256": "7e58b29eab5e0cf9617928deefdb098781e1a5ff5d26fb2345af62ec774bb2aa",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "The Geneva road marks departure from Verrières. It supplies no arrival in Geneva."
+    },
+    {
+      "id": "arrival",
+      "chapter": 31,
+      "lines": [
+        9834,
+        9840
+      ],
+      "passageSHA256": "90ff6ab440131c96f4d0e1deb1a0da81d7d059952271f2f78888b084841ca0fa",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "The first view of Paris underwhelms Julien."
+    },
+    {
+      "id": "hotel",
+      "chapter": 31,
+      "lines": [
+        10057,
+        10064
+      ],
+      "passageSHA256": "e5d7f6e72275a21570c82dcc4cfaf34ded8de2de83501f4ac59b39f8778a8f85",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "The imposing entrance identifies the Hôtel de la Mole."
+    },
+    {
+      "id": "spelling",
+      "chapter": 32,
+      "lines": [
+        10248,
+        10254
+      ],
+      "passageSHA256": "5e623fb6cf987f99e86f80c9405692965dc348d66aaf5e039e31473e956410cd",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The marquis corrects Julien’s spelling and directs him to a dictionary."
+    },
+    {
+      "id": "secretary",
+      "chapter": 32,
+      "lines": [
+        10325,
+        10333
+      ],
+      "passageSHA256": "0841ce4a4f3ade5f7025ab025b659e6f249da3e27c5b8025649998e41d0546f6",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "At table the marquis speaks to Norbert and identifies Julien as his secretary."
+    },
+    {
+      "id": "ride",
+      "chapter": 33,
+      "lines": [
+        10429,
+        10434
+      ],
+      "passageSHA256": "77cb93b3e094369817845005abac8f19e7a6997cd84289705bb0dde7510f8cc4",
+      "evidence": "primary",
+      "mode": "offer",
+      "scene": "Norbert encounters Julien in the library and offers him a ride."
+    },
+    {
+      "id": "inn",
+      "chapter": 34,
+      "lines": [
+        10692,
+        10702
+      ],
+      "passageSHA256": "2a26790c631a2dfc778da2b7ec192eeec8bce8a394ad2f36b74197436243423a",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Julien proposes eating cheaply outside the house. His interlocutor values admission to the family table."
+    },
+    {
+      "id": "suitor",
+      "chapter": 35,
+      "lines": [
+        11160,
+        11171
+      ],
+      "passageSHA256": "0ace8ff6b5c4f0007a423ee69c5cd5fd12efee19751b50af7c12c4b8215045fe",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "The marquise imagines the Baron de la Joumate as her daughter’s husband."
+    },
+    {
+      "id": "duel",
+      "chapter": 36,
+      "lines": [
+        11387,
+        11395
+      ],
+      "passageSHA256": "1bbcb3c1d3e17f3f53496c7d4835ea457fb093544c6cdd5a75b495ec2d2f47d2",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "Julien reflects on how little the duel resembles his expectations."
+    },
+    {
+      "id": "london",
+      "chapter": 37,
+      "lines": [
+        11632,
+        11650
+      ],
+      "passageSHA256": "93a63a87d89a8e68db20274c01fcf51c42a1b90668016c2c1d5bd6b8ceb2ef68",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "The proposed London stay becomes actual experience and an acquaintance with Russian nobles."
+    },
+    {
+      "id": "salon",
+      "chapter": 38,
+      "lines": [
+        11930,
+        11939
+      ],
+      "passageSHA256": "3c793bf7797091a553fcf36c20d6937d4bcc7b4622cf1d569aecb3922e9164b0",
+      "evidence": "primary",
+      "mode": "setting",
+      "scene": "A crush stops Julien at the second salon, decorated to evoke the Alhambra."
+    },
+    {
+      "id": "altamira",
+      "chapter": 39,
+      "lines": [
+        12253,
+        12257
+      ],
+      "passageSHA256": "122b946453882fe81a34f24ce749095fc46ed5057ede82fe435a9d5ab61d2e2a",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Mathilde watches Julien talking to Altamira, a man under sentence of death."
+    },
+    {
+      "id": "model",
+      "chapter": 40,
+      "lines": [
+        12687,
+        12715
+      ],
+      "passageSHA256": "3b6fa42279340a8d4771f75df960fc0e8fd949a50f842e97b88dbb544611f0a5",
+      "evidence": "primary",
+      "mode": "reported-history",
+      "scene": "The academician recounts the execution of Boniface in 1574 and Marguerite’s retrieval and burial of her lover’s head."
+    },
+    {
+      "id": "love",
+      "chapter": 41,
+      "lines": [
+        13028,
+        13034
+      ],
+      "passageSHA256": "c49b97236df9f6ace6f844118a213f4fdc1aa87ad5ba2d4688b5b93f72feaf4d",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "Mathilde names her feeling love and compares Julien to her suitors."
+    },
+    {
+      "id": "danton",
+      "chapter": 42,
+      "lines": [
+        13161,
+        13166
+      ],
+      "passageSHA256": "457c51ff8d874f2069343d4f597b46c239ea1bf0ce70e08ee9f402a96405dd03",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "Mathilde imagines Julien as a Danton in another revolution."
+    },
+    {
+      "id": "promise",
+      "chapter": 43,
+      "lines": [
+        13495,
+        13499
+      ],
+      "passageSHA256": "4ff4ff0b3b1b62332ce7df7e925d81f9cb96c4f2c229fbd59eac219dd3f3c203",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Mathilde announces an evening letter. Its promise immediately affects Julien."
+    },
+    {
+      "id": "first",
+      "chapter": 44,
+      "lines": [
+        13790,
+        13794
+      ],
+      "passageSHA256": "d448163facd64f4eeab3e6135f1f4677f610c612736ac466fc8fd74c5e748887",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "Writing first, where earlier letters were answers, assumes particular significance to Mathilde."
+    },
+    {
+      "id": "appointment",
+      "chapter": 44,
+      "lines": [
+        13933,
+        13936
+      ],
+      "passageSHA256": "7c989c5e54a05c945922779df44e8db53a44c83560346b7b7aab0049263861e3",
+      "evidence": "primary",
+      "mode": "instruction",
+      "scene": "The written invitation specifies the garden at one and the gardener’s ladder."
+    },
+    {
+      "id": "trap",
+      "chapter": 45,
+      "lines": [
+        13964,
+        13971
+      ],
+      "passageSHA256": "36a3696f2d10829639fa31a2c3709e6e098bf6dfef1ca9b2f6f5fb72b6834498",
+      "evidence": "primary",
+      "mode": "suspicion",
+      "scene": "Julien imagines a trap and estimates a twenty-five-foot climb in moonlight."
+    },
+    {
+      "id": "instructions",
+      "chapter": 45,
+      "lines": [
+        14069,
+        14076
+      ],
+      "passageSHA256": "49404775d3d029ffe33f632b0b5c86ae5d695034a0c19a09207fd5e4e5b9846e",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "Julien arranges for possible newspaper exposure if something happens to him."
+    },
+    {
+      "id": "garden",
+      "chapter": 46,
+      "lines": [
+        14162,
+        14181
+      ],
+      "passageSHA256": "881c902b4f0793ecee8e38aa19b44a08011c7a0456b53bf3c5cae0b0f26a6e39",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Julien imagines observers. Moonlight reaches the façade by half past twelve. A light remains in Norbert’s windows at one."
+    },
+    {
+      "id": "climb",
+      "chapter": 46,
+      "lines": [
+        14182,
+        14192
+      ],
+      "passageSHA256": "f6850bd266336da7b94a8cf896831c538645961bd817561eb66c2ed0c1ab810a",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "At five past one Julien places the ladder. Mathilde admits she has followed his movements for the last hour."
+    },
+    {
+      "id": "lower",
+      "chapter": 46,
+      "lines": [
+        14233,
+        14237
+      ],
+      "passageSHA256": "7e3bbbfe8b96c307bbfe605492c3d34c912632d55f27258191e7727b6a4ee09a",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Julien lowers the ladder by a cord. Silence leaves his suspicion of hidden people unresolved."
+    },
+    {
+      "id": "grasp",
+      "chapter": 46,
+      "lines": [
+        14256,
+        14262
+      ],
+      "passageSHA256": "c42fe4c6e3f6d188ea24719b896eacc6d3dfb5d926f24000656a0ff6db2f6456",
+      "evidence": "primary",
+      "mode": "misreading",
+      "scene": "Mathilde grasps Julien after a possible window sound. He initially mistakes the contact for an enemy."
+    },
+    {
+      "id": "suite",
+      "chapter": 46,
+      "lines": [
+        14330,
+        14339
+      ],
+      "passageSHA256": "0ce80a3e9cfb4a94d89579f20610bc7e3fe084eb9848c9606e6e90d24b1528ec",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "They consider using the library. The indoor approach to the daughter’s room passes through her mother’s room."
+    },
+    {
+      "id": "sword",
+      "chapter": 47,
+      "lines": [
+        14560,
+        14580
+      ],
+      "passageSHA256": "f1b17e0aabd9d5a758427d32fdc1b96341404b55a5a4b4b5f464f78696424091",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Remembering his benefactor, Julien recoils from the thought of killing his daughter and replaces the sword."
+    },
+    {
+      "id": "caylus",
+      "chapter": 48,
+      "lines": [
+        14686,
+        14696
+      ],
+      "passageSHA256": "874ce927a0073f7dc7f8634d0ef565a4963c860d198e6125249b2cafffd47fec",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The name of Caylus provokes Julien’s jealousy."
+    },
+    {
+      "id": "opera",
+      "chapter": 49,
+      "lines": [
+        14918,
+        14931
+      ],
+      "passageSHA256": "8b1d4d18e6a8f0cdcdf26ce2be075cec3ab5b2e061722887e1a3be358b9b1929",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "A Cimarosa aria interrupts Mathilde’s thoughts at the opera."
+    },
+    {
+      "id": "vase",
+      "chapter": 50,
+      "lines": [
+        15425,
+        15436
+      ],
+      "passageSHA256": "b9c3c8812677ee358a6a218db698618f05785513c3f174a4118dbd2d1ea4566b",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The blue porcelain vase breaks. The reactions differ over the worth of the object."
+    },
+    {
+      "id": "test",
+      "chapter": 51,
+      "lines": [
+        15491,
+        15506
+      ],
+      "passageSHA256": "1ee9183819c4c767347e55788e43402a892f8b32cf7f67e0a90046285514847c",
+      "evidence": "primary",
+      "mode": "proposal",
+      "scene": "The marquis tests the possibility of transmitting four pages from memory. Julien offers a newspaper recital."
+    },
+    {
+      "id": "duke",
+      "chapter": 52,
+      "lines": [
+        15710,
+        15718
+      ],
+      "passageSHA256": "e04135cfb91c5c3c0998db396916fa067a222dfdde196cba411a7e7cf0383c60",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "The duke’s arrival prompts Julien to lower his eyes for fear of indiscretion."
+    },
+    {
+      "id": "recital",
+      "chapter": 53,
+      "lines": [
+        16344,
+        16352
+      ],
+      "passageSHA256": "d21d24933b277b13c4d7bbff13703dd2ff1d8520c47753b83574ef86a53ee2f9",
+      "evidence": "primary",
+      "mode": "order",
+      "scene": "At an inn Julien repeats his four pages. He receives instructions for Strasbourg and a return on the twenty-second."
+    },
+    {
+      "id": "kehl",
+      "chapter": 54,
+      "lines": [
+        16429,
+        16435
+      ],
+      "passageSHA256": "f355627cd4d29f94bf0ae99ba59ac8b6d62653cd28870f84ad062c303e0c603e",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Korasoff, the London acquaintance, speaks about Kehl after only an hour there."
+    },
+    {
+      "id": "manual",
+      "chapter": 55,
+      "lines": [
+        16839,
+        16846
+      ],
+      "passageSHA256": "fe230aae12cfd20e260a044cbe2666923358b33d33416997ff023d94a1ffb14b",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "The first of the prince’s fifty-three letters supplies a model for admiring Madame de Fervaques."
+    },
+    {
+      "id": "copy",
+      "chapter": 56,
+      "lines": [
+        16991,
+        16999
+      ],
+      "passageSHA256": "16c78ed6ef8fa9807a3d46e16ce302a96f80f96102563b22e4d7fb3b7215c27b",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The first model prescribes an eight-day delay. Already late, Julien begins copying."
+    },
+    {
+      "id": "preferment",
+      "chapter": 57,
+      "lines": [
+        17194,
+        17200
+      ],
+      "passageSHA256": "7bde6de60b5760bb75a7b1c515eecad66d76287462bea8ed65515e4f31e95b1a",
+      "evidence": "primary",
+      "mode": "conditional",
+      "scene": "A rival imagines that the maréchale could obtain a church position for Julien."
+    },
+    {
+      "id": "novel",
+      "chapter": 58,
+      "lines": [
+        17236,
+        17242
+      ],
+      "passageSHA256": "8a1257c1588bba8408ed9c33c59602d98603b8c1e51545d1b160974dc1c981e8",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The maréchale discusses Manon Lescaut as a dangerous work."
+    },
+    {
+      "id": "mismatch",
+      "chapter": 59,
+      "lines": [
+        17442,
+        17446
+      ],
+      "passageSHA256": "339a7a2f2f36e8620a375b6a246445382265ae94ee8e5e4e2eadf3ec0f2a27f6",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The copied replies answer little of what Madame de Fervaques actually writes."
+    },
+    {
+      "id": "bouffes",
+      "chapter": 60,
+      "lines": [
+        17686,
+        17694
+      ],
+      "passageSHA256": "52581deacb30f4402aa842f9afb97e1f2bdede2169d74a231659b4f7c53fe186",
+      "evidence": "primary",
+      "mode": "perception",
+      "scene": "Julien sees Mathilde in tears from the box and considers her unexpected attendance."
+    },
+    {
+      "id": "persistence",
+      "chapter": 61,
+      "lines": [
+        17907,
+        17908
+      ],
+      "passageSHA256": "af5aa17ebd9515edbde147c987cd5ec5f16e995f57ca431f217100f8eefc1614",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Mathilde remains troubled by his continued copying and dispatch of the letters."
+    },
+    {
+      "id": "child",
+      "chapter": 62,
+      "lines": [
+        18101,
+        18110
+      ],
+      "passageSHA256": "e6423856b2a23b01f4b605917c27e28fbf59c7e51ef94aaa47324f024f3f7ebc",
+      "evidence": "primary",
+      "mode": "letter",
+      "scene": "Mathilde identifies Julien as father of her child. The document does not record a birth."
+    },
+    {
+      "id": "grant",
+      "chapter": 63,
+      "lines": [
+        18328,
+        18331
+      ],
+      "passageSHA256": "13b241f0f40085fe093eec6c41ba38b9603bffcceb38f112c0a56d39681e551f",
+      "evidence": "primary",
+      "mode": "offer",
+      "scene": "The marquis announces an annual gift of ten thousand francs."
+    },
+    {
+      "id": "division",
+      "chapter": 64,
+      "lines": [
+        18419,
+        18424
+      ],
+      "passageSHA256": "9767600db5f47d17ae24b90d326add97e04fef077c66bd180a0126d91b91ad26",
+      "evidence": "primary",
+      "mode": "instruction",
+      "scene": "He directs two deeds over estates yielding 20,600 francs, allocating 10,600 to his daughter and 10,000 to Julien."
+    },
+    {
+      "id": "wedding",
+      "chapter": 64,
+      "lines": [
+        18469,
+        18474
+      ],
+      "passageSHA256": "8b7c1581666c353b02c6a48c20d211201a6c1db812b942fdb510dd91184eb5f9",
+      "evidence": "primary",
+      "mode": "proposal",
+      "scene": "Mathilde asks her father to attend a projected ceremony on Thursday."
+    },
+    {
+      "id": "alias",
+      "chapter": 65,
+      "lines": [
+        18668,
+        18679
+      ],
+      "passageSHA256": "b71c90f3a447a35f2ffa50b93cd3c6707d7115674d2eee7a949443ea8549396d",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The marquis offers twenty thousand francs for expenditure within a year and proposes a new paternal account for Julien de la Vernaye."
+    },
+    {
+      "id": "review",
+      "chapter": 65,
+      "lines": [
+        18700,
+        18708
+      ],
+      "passageSHA256": "9bf6a009af3290a84745b3efbe7195080d8fca0f50ebbeab7b503783ef3777d0",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "At Strasbourg the Fifteenth Hussars receive La Vernaye as lieutenant. His earlier rank existed on paper."
+    },
+    {
+      "id": "letter",
+      "chapter": 65,
+      "lines": [
+        18778,
+        18818
+      ],
+      "passageSHA256": "73413413a820e4e9bbc656e0117ddf270b8c2a1c18ea5b247a60e8ec542bd669",
+      "evidence": "primary",
+      "mode": "letter",
+      "scene": "Julien reads a denunciation in Madame de Rênal’s hand accusing him of exploiting influential women."
+    },
+    {
+      "id": "sunday",
+      "chapter": 65,
+      "lines": [
+        18829,
+        18835
+      ],
+      "passageSHA256": "78c84e9b66e10ca15cc0461da5489f70fefffab59f0e2da115b530acb7efef84",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "Unable to write legibly to Mathilde, Julien reaches Verrières on Sunday morning."
+    },
+    {
+      "id": "church",
+      "chapter": 65,
+      "lines": [
+        18844,
+        18856
+      ],
+      "passageSHA256": "8e05f00b861f54cce9c77543d43c2096d8f10887e92d7a4742fa8dc007bba774",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Madame de Rênal’s features become less distinct at the elevation. The first shot misses her and she falls at the second."
+    },
+    {
+      "id": "survival",
+      "chapter": 66,
+      "lines": [
+        18893,
+        18901
+      ],
+      "passageSHA256": "2b4cb99f932a574f46e357ee40f3302701e4a514f90cc50b4eef6f116d152354",
+      "evidence": "primary",
+      "mode": "narration",
+      "scene": "The narrator confirms that her wound is not mortal."
+    },
+    {
+      "id": "confessor",
+      "chapter": 66,
+      "lines": [
+        18904,
+        18910
+      ],
+      "passageSHA256": "ff86131e9492d726e1ac641764787546d08b5772e073d0e7d54a54652abb5782",
+      "evidence": "primary",
+      "mode": "narration",
+      "scene": "The narrator places the denunciation under the instructions of her current confessor."
+    },
+    {
+      "id": "news",
+      "chapter": 66,
+      "lines": [
+        19040,
+        19061
+      ],
+      "passageSHA256": "c87e229aca35fffa9a046795e3fac4081fff4cf67d76cae3dc3d51af81417ab8",
+      "evidence": "primary",
+      "mode": "recognition",
+      "scene": "Julien learns that she survives and reacts with relief."
+    },
+    {
+      "id": "turret",
+      "chapter": 66,
+      "lines": [
+        19111,
+        19118
+      ],
+      "passageSHA256": "f2fb898cdf2c3b5ad6a6ea35d141a2f6a0f323fda80f1968b0ce65f4b8445e06",
+      "evidence": "primary",
+      "mode": "route",
+      "scene": "After a midnight departure he reaches the Besançon prison in the morning and is put in a Gothic turret."
+    },
+    {
+      "id": "savings",
+      "chapter": 67,
+      "lines": [
+        19261,
+        19271
+      ],
+      "passageSHA256": "2a0139ed0b7ccf7234e468563298e7ce472ffb501da622f2ef6f0d4372a22db1",
+      "evidence": "primary",
+      "mode": "offer",
+      "scene": "Fouqué explains what he could realize from selling his possessions for Julien’s sake."
+    },
+    {
+      "id": "michelet",
+      "chapter": 68,
+      "lines": [
+        19435,
+        19444
+      ],
+      "passageSHA256": "434c9eb3bbcefa617bb1d4c094171ceda17f2fb60f35946cf02bca69e1c37fd1",
+      "evidence": "primary",
+      "mode": "report",
+      "scene": "Mathilde approaches Frilair under the name Madame Michelet. A dressmaker story circulates."
+    },
+    {
+      "id": "nurse",
+      "chapter": 69,
+      "lines": [
+        19735,
+        19740
+      ],
+      "passageSHA256": "677b0cdae8bb9df15fafa07bd8cb1e4115fba3223277e09f41d1195d81438009",
+      "evidence": "primary",
+      "mode": "plan",
+      "scene": "Julien asks Mathilde to arrange nursing at Verrières under Madame de Rênal’s supervision."
+    },
+    {
+      "id": "pleas",
+      "chapter": 70,
+      "lines": [
+        19911,
+        19925
+      ],
+      "passageSHA256": "c11c3d02e1c28633d224d005d4e38fa051fa9bb468e01df1ab5e7f5fdd22622c",
+      "evidence": "primary",
+      "mode": "letter",
+      "scene": "Madame de Rênal writes personally to thirty-six jurymen and argues for Julien."
+    },
+    {
+      "id": "influence",
+      "chapter": 71,
+      "lines": [
+        19991,
+        20003
+      ],
+      "passageSHA256": "e2d28e94e7541dcac3331e6dab6e1f6c4d20e42673546b1066049eb7d176d4d2",
+      "evidence": "primary",
+      "mode": "claim",
+      "scene": "Frilair counts six friends among the twelve to decide the case and describes Valenod’s influence."
+    },
+    {
+      "id": "defence",
+      "chapter": 71,
+      "lines": [
+        20156,
+        20180
+      ],
+      "passageSHA256": "93a9889ffa88799c79dec9d1dd5f813882dfdc77c99ad8e1f6374b0bec888006",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Julien admits premeditation while challenging the class composition of the jury."
+    },
+    {
+      "id": "retire",
+      "chapter": 71,
+      "lines": [
+        20188,
+        20195
+      ],
+      "passageSHA256": "552551a82f8068e3259366ba9f571e39af0a3521fc805a3aa1b5d14a375ad778",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The jury retires at one."
+    },
+    {
+      "id": "sentence",
+      "chapter": 71,
+      "lines": [
+        20202,
+        20210
+      ],
+      "passageSHA256": "8a0f22a67c518e72ac6e2f64a5901ba7394c492d3e8091a76a33662828ce050b",
+      "evidence": "primary",
+      "mode": "verdict",
+      "scene": "At two the jurors return. Valenod announces a unanimous verdict worded as premeditated murder. Julien checks the time at a quarter past two."
+    },
+    {
+      "id": "transfer",
+      "chapter": 72,
+      "lines": [
+        20244,
+        20258
+      ],
+      "passageSHA256": "c0f47025cae56dae818b3b89c97f318b2da3d10b634d09df7b7b519cd4606930",
+      "evidence": "primary",
+      "mode": "recognition",
+      "scene": "The coarse bedding helps Julien recognize the condemned cell rather than his former turret."
+    },
+    {
+      "id": "refusal",
+      "chapter": 72,
+      "lines": [
+        20386,
+        20393
+      ],
+      "passageSHA256": "62f2f82b6d33711cd7e07511b23841cbd2d9351e4e723c0206c738c22f71a264",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Julien refuses to appeal when Mathilde presents the advocate."
+    },
+    {
+      "id": "deadline",
+      "chapter": 72,
+      "lines": [
+        20454,
+        20461
+      ],
+      "passageSHA256": "1bbf0c248505f6350d107e9ef6ce3bbb102f979baee46b7102754e071784211b",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "The advocate says three full days are available and Julien agrees to think."
+    },
+    {
+      "id": "visitor",
+      "chapter": 73,
+      "lines": [
+        20478,
+        20486
+      ],
+      "passageSHA256": "bd0221d61bb8bf7057f82b43b9ef6045fd220e16336b0edc4242b1348479cdf6",
+      "evidence": "primary",
+      "mode": "misreading",
+      "scene": "An hour later Julien assumes the visitor is Mathilde. Opening his eyes he recognizes Madame de Rênal."
+    },
+    {
+      "id": "promise-appeal",
+      "chapter": 73,
+      "lines": [
+        20492,
+        20508
+      ],
+      "passageSHA256": "1a7276206f32ac4fbaad5d8858c3d9464fe9a2e4beeecf990b6b9ee8bdfc569d",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "Madame de Rênal asks Julien to appeal and he says he will sign."
+    },
+    {
+      "id": "oath",
+      "chapter": 73,
+      "lines": [
+        20593,
+        20600
+      ],
+      "passageSHA256": "62a5e8463f13aaff491a1d1ed0d95bfb0c22ecbb8c928b8601dee76e1c68c568",
+      "evidence": "primary",
+      "mode": "speech",
+      "scene": "She promises to live and requests his signed notice of appeal. No filing receipt appears here."
+    },
+    {
+      "id": "recall",
+      "chapter": 73,
+      "lines": [
+        20615,
+        20618
+      ],
+      "passageSHA256": "b0cee22ceb601dfa21f14756752afb908c231fc7491ab5d1e5c48353529c0b27",
+      "evidence": "primary",
+      "mode": "order",
+      "scene": "After three days her husband sends the carriage with orders to return to Verrières."
+    },
+    {
+      "id": "father",
+      "chapter": 74,
+      "lines": [
+        20887,
+        20893
+      ],
+      "passageSHA256": "8ac412119183594544ce254f6714bf848acbfbc92f2c3b30049203579a0bf716",
+      "evidence": "primary",
+      "mode": "reflection",
+      "scene": "Julien judges his father’s avarice against the conduct of apparently respectable men."
+    },
+    {
+      "id": "end",
+      "chapter": 75,
+      "lines": [
+        21214,
+        21224
+      ],
+      "passageSHA256": "27649b8a41f14bb115170af4a118749ca391296907a40f00a1c2028235b3c652",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "The woods of Vergy return to Julien’s mind just before his execution."
+    },
+    {
+      "id": "wish",
+      "chapter": 75,
+      "lines": [
+        21239,
+        21252
+      ],
+      "passageSHA256": "875203ed6867491268259562a8c1dfb68596431b39d8ade0b70745de8a3bccc8",
+      "evidence": "primary",
+      "mode": "retrospect",
+      "scene": "The narrator recalls Julien’s request that Fouqué obtain his remains and arrange burial in the mountain grotto."
+    },
+    {
+      "id": "echo",
+      "chapter": 75,
+      "lines": [
+        21254,
+        21277
+      ],
+      "passageSHA256": "2f582339628866dea7007ab6d62c42b9b9a3fc1297a52b67316c68435eb54f0a",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Mathilde returns unexpectedly, handles Julien’s head and carries it privately in the carriage. The narrator invokes Marguerite’s precedent."
+    },
+    {
+      "id": "burial",
+      "chapter": 75,
+      "lines": [
+        21279,
+        21295
+      ],
+      "passageSHA256": "5a25408f132369573b587954b9406ac4874f68441b01c5c7a40c54d6114b5f40",
+      "evidence": "primary",
+      "mode": "action",
+      "scene": "Twenty priests conduct a midnight service in the Jura grotto. Mathilde insists on burying the head herself."
+    },
+    {
+      "id": "coda",
+      "chapter": 75,
+      "lines": [
+        21297,
+        21299
+      ],
+      "passageSHA256": "b78eb8aeb106a8b13ff7556a73c71f96d0737cf70f02d35445a1e5804d3c0b08",
+      "evidence": "primary",
+      "mode": "narration",
+      "scene": "Madame de Rênal dies embracing her children three days after Julien. The narrator explicitly excludes suicide."
+    }
+  ],
+  "gazetteer": [
+    {
+      "id": "besancon",
+      "name": "Besançon",
+      "form": "Besançon",
+      "country": "FR",
+      "geoNames": 3033123,
+      "url": "https://www.geonames.org/3033123/",
+      "lat": 47.24878,
+      "lon": 6.01815,
+      "feature": "PPLA2",
+      "role": "arrival",
+      "pgLine": 6877
+    },
+    {
+      "id": "dijon",
+      "name": "Dijon",
+      "form": "Dijon",
+      "country": "FR",
+      "geoNames": 3021372,
+      "url": "https://www.geonames.org/3021372/",
+      "lat": 47.31344,
+      "lon": 5.01391,
+      "feature": "PPLA",
+      "role": "option",
+      "pgLine": 6736
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "form": "Geneva",
+      "country": "CH",
+      "geoNames": 2660646,
+      "url": "https://www.geonames.org/2660646/",
+      "lat": 46.20222,
+      "lon": 6.14569,
+      "feature": "PPLA",
+      "role": "road",
+      "pgLine": 9645
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "form": "Paris",
+      "country": "FR",
+      "geoNames": 2988507,
+      "url": "https://www.geonames.org/2988507/",
+      "lat": 48.85341,
+      "lon": 2.3488,
+      "feature": "PPLC",
+      "role": "arrival",
+      "pgLine": 9834
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "form": "London",
+      "country": "GB",
+      "geoNames": 2643743,
+      "url": "https://www.geonames.org/2643743/",
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "feature": "PPLC",
+      "role": "arrival",
+      "pgLine": 11647
+    },
+    {
+      "id": "metz",
+      "name": "Metz",
+      "form": "Metz",
+      "country": "FR",
+      "geoNames": 2994160,
+      "url": "https://www.geonames.org/2994160/",
+      "lat": 49.11911,
+      "lon": 6.17269,
+      "feature": "PPLA2",
+      "role": "beyond",
+      "pgLine": 16231
+    },
+    {
+      "id": "strasbourg",
+      "name": "Strasbourg",
+      "form": "Strasbourg",
+      "country": "FR",
+      "geoNames": 2973783,
+      "url": "https://www.geonames.org/2973783/",
+      "lat": 48.58392,
+      "lon": 7.74553,
+      "feature": "PPLA",
+      "role": "posting",
+      "pgLine": 18702
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "form": "Marseilles",
+      "country": "FR",
+      "geoNames": 2995469,
+      "url": "https://www.geonames.org/2995469/",
+      "lat": 43.29695,
+      "lon": 5.38107,
+      "feature": "PPLA",
+      "role": "contingency",
+      "pgLine": 14073
+    },
+    {
+      "id": "bordeaux",
+      "name": "Bordeaux",
+      "form": "Bordeaux",
+      "country": "FR",
+      "geoNames": 3031582,
+      "url": "https://www.geonames.org/3031582/",
+      "lat": 44.84124,
+      "lon": -0.58046,
+      "feature": "PPLA",
+      "role": "contingency",
+      "pgLine": 14073
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "form": "Lyons",
+      "country": "FR",
+      "geoNames": 2996944,
+      "url": "https://www.geonames.org/2996944/",
+      "lat": 45.74906,
+      "lon": 4.84789,
+      "feature": "PPLA",
+      "role": "contingency",
+      "pgLine": 14073
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels",
+      "form": "Brussels",
+      "country": "BE",
+      "geoNames": 2800866,
+      "url": "https://www.geonames.org/2800866/",
+      "lat": 50.85045,
+      "lon": 4.34878,
+      "feature": "PPLC",
+      "role": "contingency",
+      "pgLine": 14073
+    },
+    {
+      "id": "colmar",
+      "name": "Colmar",
+      "form": "Colmar",
+      "country": "FR",
+      "geoNames": 3024297,
+      "url": "https://www.geonames.org/3024297/",
+      "lat": 48.08078,
+      "lon": 7.35584,
+      "feature": "PPLA2",
+      "role": "analogy",
+      "pgLine": 13655
+    },
+    {
+      "id": "turin",
+      "name": "Turin",
+      "form": "Turin",
+      "country": "IT",
+      "geoNames": 3165524,
+      "url": "https://www.geonames.org/3165524/",
+      "lat": 45.07049,
+      "lon": 7.68682,
+      "feature": "PPLA",
+      "role": "discussion",
+      "pgLine": 12584
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "form": "Rome",
+      "country": "IT",
+      "geoNames": 3169070,
+      "url": "https://www.geonames.org/3169070/",
+      "lat": 41.89193,
+      "lon": 12.51133,
+      "feature": "PPLC",
+      "role": "comparison",
+      "pgLine": 4640
+    },
+    {
+      "id": "naples",
+      "name": "Naples",
+      "form": "Naples",
+      "country": "IT",
+      "geoNames": 3172394,
+      "url": "https://www.geonames.org/3172394/",
+      "lat": 40.85216,
+      "lon": 14.26811,
+      "feature": "PPLA",
+      "role": "embassy",
+      "pgLine": 6483
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "form": "Toulouse",
+      "country": "FR",
+      "geoNames": 2972315,
+      "url": "https://www.geonames.org/2972315/",
+      "lat": 43.60426,
+      "lon": 1.44367,
+      "feature": "PPLA",
+      "role": "post",
+      "pgLine": 14530
+    }
+  ],
+  "cast": [
+    {
+      "id": "julien",
+      "name": "Julien Sorel"
+    },
+    {
+      "id": "father",
+      "name": "Father Sorel"
+    },
+    {
+      "id": "brothers",
+      "name": "Elder brothers"
+    },
+    {
+      "id": "mayor",
+      "name": "M. de Rênal"
+    },
+    {
+      "id": "louise",
+      "name": "Madame de Rênal"
+    },
+    {
+      "id": "adolphe",
+      "name": "Adolphe"
+    },
+    {
+      "id": "middle",
+      "name": "Second son"
+    },
+    {
+      "id": "stanislas",
+      "name": "Stanislas-Xavier"
+    },
+    {
+      "id": "elisa",
+      "name": "Elisa"
+    },
+    {
+      "id": "derville",
+      "name": "Madame Derville"
+    },
+    {
+      "id": "chelan",
+      "name": "Abbé Chélan"
+    },
+    {
+      "id": "valenod",
+      "name": "Baron de Valenod"
+    },
+    {
+      "id": "fouque",
+      "name": "Fouqué"
+    },
+    {
+      "id": "pirard",
+      "name": "Abbé Pirard"
+    },
+    {
+      "id": "marquis",
+      "name": "Marquis de la Mole"
+    },
+    {
+      "id": "marquise",
+      "name": "Marquise de la Mole"
+    },
+    {
+      "id": "norbert",
+      "name": "Count Norbert"
+    },
+    {
+      "id": "mathilde",
+      "name": "Mathilde Marguerite"
+    },
+    {
+      "id": "child",
+      "name": "Expected child"
+    },
+    {
+      "id": "frilair",
+      "name": "Abbé de Frilair"
+    },
+    {
+      "id": "altamira",
+      "name": "Count Altamira"
+    },
+    {
+      "id": "korasoff",
+      "name": "Prince Korasoff"
+    },
+    {
+      "id": "fervaques",
+      "name": "Madame de Fervaques"
+    },
+    {
+      "id": "confessor",
+      "name": "Current confessor of Madame de Rênal"
+    },
+    {
+      "id": "advocate",
+      "name": "Julien’s advocate"
+    },
+    {
+      "id": "boniface",
+      "name": "Boniface de la Mole"
+    },
+    {
+      "id": "marguerite",
+      "name": "Queen Marguerite of Navarre"
+    },
+    {
+      "id": "croisenois",
+      "name": "M. de Croisenois"
+    },
+    {
+      "id": "jury",
+      "name": "Trial jury"
+    }
+  ],
+  "edges": [
+    {
+      "id": "father-father-julien",
+      "left": "father",
+      "right": "julien",
+      "relation": "father",
+      "lines": [
+        925,
+        950
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "father-father-brothers",
+      "left": "father",
+      "right": "brothers",
+      "relation": "father",
+      "lines": [
+        925,
+        938
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mayor-spouse-louise",
+      "left": "mayor",
+      "right": "louise",
+      "relation": "spouse",
+      "lines": [
+        605,
+        612
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mayor-hires-julien",
+      "left": "mayor",
+      "right": "julien",
+      "relation": "hires",
+      "lines": [
+        1154,
+        1174
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "louise-employs-elisa",
+      "left": "louise",
+      "right": "elisa",
+      "relation": "employs",
+      "lines": [
+        2119,
+        2126
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "elisa-proposes-julien",
+      "left": "elisa",
+      "right": "julien",
+      "relation": "proposes",
+      "lines": [
+        2119,
+        2126
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "chelan-mediates-elisa",
+      "left": "chelan",
+      "right": "elisa",
+      "relation": "mediates",
+      "lines": [
+        2119,
+        2126
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "julien-lover-louise",
+      "left": "julien",
+      "right": "louise",
+      "relation": "lover",
+      "lines": [
+        3934,
+        3942
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "derville-assists-louise",
+      "left": "derville",
+      "right": "louise",
+      "relation": "assists",
+      "lines": [
+        8268,
+        8277
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "fouque-friend-julien",
+      "left": "fouque",
+      "right": "julien",
+      "relation": "friend",
+      "lines": [
+        3227,
+        3231
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "pirard-assigns-cell-julien",
+      "left": "pirard",
+      "right": "julien",
+      "relation": "assigns-cell",
+      "lines": [
+        7448,
+        7454
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "marquis-father-norbert",
+      "left": "marquis",
+      "right": "norbert",
+      "relation": "father",
+      "lines": [
+        10325,
+        10330
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "marquis-father-mathilde",
+      "left": "marquis",
+      "right": "mathilde",
+      "relation": "father",
+      "lines": [
+        18183,
+        18190
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "marquise-mother-mathilde",
+      "left": "marquise",
+      "right": "mathilde",
+      "relation": "mother",
+      "lines": [
+        14330,
+        14339
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "marquis-employs-julien",
+      "left": "marquis",
+      "right": "julien",
+      "relation": "employs",
+      "lines": [
+        10325,
+        10333
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "norbert-invites-julien",
+      "left": "norbert",
+      "right": "julien",
+      "relation": "invites",
+      "lines": [
+        10429,
+        10434
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "julien-acknowledged-father-child",
+      "left": "julien",
+      "right": "child",
+      "relation": "acknowledged-father",
+      "lines": [
+        18101,
+        18110
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mathilde-expects-child",
+      "left": "mathilde",
+      "right": "child",
+      "relation": "expects",
+      "lines": [
+        18101,
+        18110
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "julien-lover-mathilde",
+      "left": "julien",
+      "right": "mathilde",
+      "relation": "lover",
+      "lines": [
+        19735,
+        19740
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mathilde-enlists-frilair",
+      "left": "mathilde",
+      "right": "frilair",
+      "relation": "enlists",
+      "lines": [
+        19435,
+        19444
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "frilair-claims-influence-valenod",
+      "left": "frilair",
+      "right": "valenod",
+      "relation": "claims-influence",
+      "lines": [
+        19991,
+        20003
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "valenod-speaks-for-jury",
+      "left": "valenod",
+      "right": "jury",
+      "relation": "speaks-for",
+      "lines": [
+        20202,
+        20210
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "advocate-advises-julien",
+      "left": "advocate",
+      "right": "julien",
+      "relation": "advises",
+      "lines": [
+        20454,
+        20461
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "confessor-directs-louise",
+      "left": "confessor",
+      "right": "louise",
+      "relation": "directs",
+      "lines": [
+        18904,
+        18910
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "julien-corresponds-fervaques",
+      "left": "julien",
+      "right": "fervaques",
+      "relation": "corresponds",
+      "lines": [
+        17442,
+        17446
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "korasoff-supplies-models-julien",
+      "left": "korasoff",
+      "right": "julien",
+      "relation": "supplies-models",
+      "lines": [
+        16991,
+        16999
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "marguerite-lover-boniface",
+      "left": "marguerite",
+      "right": "boniface",
+      "relation": "lover",
+      "lines": [
+        12687,
+        12711
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mathilde-considers-croisenois",
+      "left": "mathilde",
+      "right": "croisenois",
+      "relation": "considers",
+      "lines": [
+        13028,
+        13034
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "julien-talks-to-altamira",
+      "left": "julien",
+      "right": "altamira",
+      "relation": "talks-to",
+      "lines": [
+        12248,
+        12256
+      ],
+      "evidence": "primary"
+    },
+    {
+      "id": "mayor-parent-adolphe",
+      "left": "mayor",
+      "right": "adolphe",
+      "relation": "parent",
+      "lines": [
+        1608,
+        1617
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    },
+    {
+      "id": "louise-parent-adolphe",
+      "left": "louise",
+      "right": "adolphe",
+      "relation": "parent",
+      "lines": [
+        1608,
+        1617
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    },
+    {
+      "id": "mayor-parent-middle",
+      "left": "mayor",
+      "right": "middle",
+      "relation": "parent",
+      "lines": [
+        745,
+        753
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    },
+    {
+      "id": "louise-parent-middle",
+      "left": "louise",
+      "right": "middle",
+      "relation": "parent",
+      "lines": [
+        745,
+        753
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    },
+    {
+      "id": "mayor-parent-stanislas",
+      "left": "mayor",
+      "right": "stanislas",
+      "relation": "parent",
+      "lines": [
+        4802,
+        4809
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    },
+    {
+      "id": "louise-parent-stanislas",
+      "left": "louise",
+      "right": "stanislas",
+      "relation": "parent",
+      "lines": [
+        4802,
+        4809
+      ],
+      "evidence": "primary",
+      "contextLines": [
+        1116,
+        1122
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "red-and-black-blocking",
+      "grammar": "blocking",
+      "schema": "research/diagrams-v3/blocking.json#/schema",
+      "dataset": {
+        "id": "red-and-black-blocking",
+        "title": "Who is at the window?",
+        "sources": [
+          {
+            "id": "pg",
+            "type": "primary",
+            "url": "https://www.gutenberg.org/cache/epub/44747/pg44747.txt",
+            "label": "PG 44747, chapters XLVI and LXXIII"
+          }
+        ],
+        "actors": [
+          {
+            "id": "julien",
+            "label": "Julien Sorel"
+          },
+          {
+            "id": "mathilde",
+            "label": "Mathilde Marguerite"
+          },
+          {
+            "id": "louise",
+            "label": "Madame de Rênal"
+          }
+        ],
+        "zones": [
+          {
+            "id": "room",
+            "label": "Room"
+          },
+          {
+            "id": "ladder",
+            "label": "Ladder"
+          },
+          {
+            "id": "cell",
+            "label": "Cell"
+          }
+        ],
+        "frames": [
+          {
+            "id": "window",
+            "label": "Paris"
+          },
+          {
+            "id": "prison",
+            "label": "Besançon"
+          }
+        ],
+        "beats": [
+          {
+            "id": "watch",
+            "frame": "window",
+            "source": "pg",
+            "locator": "PG 44747 lines 14182–14190",
+            "caption": "Mathilde says she watched his movements during the preceding hour.",
+            "basis": "primary",
+            "action": "start",
+            "focus": "julien",
+            "slots": [
+              {
+                "actor": "julien",
+                "zone": "ladder",
+                "state": "open",
+                "basis": "inferred"
+              },
+              {
+                "actor": "mathilde",
+                "zone": "room",
+                "state": "open",
+                "basis": "inferred"
+              }
+            ],
+            "access": [
+              {
+                "observer": "mathilde",
+                "target": "julien",
+                "channel": "see",
+                "value": "yes",
+                "basis": "inferred"
+              }
+            ]
+          },
+          {
+            "id": "inside",
+            "frame": "window",
+            "source": "pg",
+            "locator": "PG 44747 lines 14233–14237",
+            "caption": "Julien lowers the ladder. The possibility of another observer preoccupies him.",
+            "basis": "primary",
+            "action": "move",
+            "focus": "julien",
+            "slots": [
+              {
+                "actor": "julien",
+                "zone": "room",
+                "state": "open",
+                "basis": "inferred"
+              },
+              {
+                "actor": "mathilde",
+                "zone": "room",
+                "state": "open",
+                "basis": "inferred"
+              }
+            ],
+            "access": []
+          },
+          {
+            "id": "contact",
+            "frame": "window",
+            "source": "pg",
+            "locator": "PG 44747 lines 14256–14260",
+            "caption": "Mathilde takes his arm. His initial interpretation is wrong.",
+            "basis": "primary",
+            "action": "observe",
+            "focus": "julien",
+            "slots": [
+              {
+                "actor": "julien",
+                "zone": "room",
+                "state": "open",
+                "basis": "inferred"
+              },
+              {
+                "actor": "mathilde",
+                "zone": "room",
+                "state": "open",
+                "basis": "inferred"
+              }
+            ],
+            "access": [
+              {
+                "observer": "julien",
+                "target": "mathilde",
+                "channel": "identify",
+                "value": "no",
+                "basis": "inferred"
+              }
+            ]
+          },
+          {
+            "id": "asleep",
+            "frame": "prison",
+            "source": "pg",
+            "locator": "PG 44747 lines 20478–20483",
+            "caption": "Before opening his eyes Julien imagines that Mathilde has returned.",
+            "basis": "primary",
+            "action": "cut",
+            "focus": "julien",
+            "slots": [
+              {
+                "actor": "julien",
+                "zone": "cell",
+                "state": "open",
+                "basis": "inferred"
+              },
+              {
+                "actor": "louise",
+                "zone": "cell",
+                "state": "open",
+                "basis": "inferred"
+              }
+            ],
+            "access": [
+              {
+                "observer": "julien",
+                "target": "louise",
+                "channel": "see",
+                "value": "no",
+                "basis": "inferred"
+              },
+              {
+                "observer": "julien",
+                "target": "louise",
+                "channel": "identify",
+                "value": "no",
+                "basis": "inferred"
+              }
+            ]
+          },
+          {
+            "id": "awake",
+            "frame": "prison",
+            "source": "pg",
+            "locator": "PG 44747 lines 20483–20486",
+            "caption": "Julien opens his eyes and recognizes the actual visitor.",
+            "basis": "primary",
+            "action": "observe",
+            "focus": "julien",
+            "slots": [
+              {
+                "actor": "julien",
+                "zone": "cell",
+                "state": "open",
+                "basis": "inferred"
+              },
+              {
+                "actor": "louise",
+                "zone": "cell",
+                "state": "open",
+                "basis": "inferred"
+              }
+            ],
+            "access": [
+              {
+                "observer": "julien",
+                "target": "louise",
+                "channel": "see",
+                "value": "yes",
+                "basis": "inferred"
+              },
+              {
+                "observer": "julien",
+                "target": "louise",
+                "channel": "identify",
+                "value": "yes",
+                "basis": "inferred"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "inferred",
+      "anchors": [
+        "appointment",
+        "garden",
+        "climb",
+        "lower",
+        "grasp",
+        "visitor"
+      ],
+      "rule": "Compare the instant of touch with the instant before Julien opens his eyes. Never create occupants from a lit window, a possible sound or Julien’s suspicion.",
+      "clock": [
+        {
+          "event": "moonrise",
+          "minutes": 1380,
+          "precision": "approximate"
+        },
+        {
+          "event": "facade",
+          "minutes": 1470,
+          "precision": "by"
+        },
+        {
+          "event": "appointment",
+          "minutes": 1500,
+          "precision": "scheduled"
+        },
+        {
+          "event": "placement",
+          "minutes": 1505,
+          "precision": "narrated"
+        }
+      ],
+      "clockUnit": "Minutes from the preceding midnight. Roll the date at 1440. Keep Verrières in XXX on another night."
+    },
+    {
+      "id": "red-and-black-letters",
+      "grammar": "correspondence",
+      "evidence": "inferred",
+      "columns": [
+        "prompt",
+        "execution",
+        "recipient",
+        "effect"
+      ],
+      "rows": [
+        {
+          "id": "paste",
+          "cells": [
+            "Madame de Rênal’s plan",
+            "Julien assembles words",
+            "Madame de Rênal",
+            "Intended attribution to Valenod"
+          ],
+          "anchors": [
+            "attribution",
+            "paste"
+          ]
+        },
+        {
+          "id": "models",
+          "cells": [
+            "Korasoff’s 53 models",
+            "Julien copies",
+            "Madame de Fervaques",
+            "Replies do not match"
+          ],
+          "anchors": [
+            "manual",
+            "copy",
+            "mismatch",
+            "persistence"
+          ]
+        },
+        {
+          "id": "denunciation",
+          "cells": [
+            "Confessor’s instruction",
+            "Madame de Rênal writes",
+            "Marquis, then Julien reads",
+            "Break in the engagement negotiations"
+          ],
+          "anchors": [
+            "letter",
+            "confessor",
+            "sunday"
+          ]
+        },
+        {
+          "id": "plea",
+          "cells": [
+            "Wounded woman intervenes",
+            "She writes individually",
+            "36 addressed jurymen",
+            "Different pool from 12 deciding"
+          ],
+          "anchors": [
+            "pleas",
+            "influence",
+            "sentence"
+          ]
+        }
+      ],
+      "rule": "Pin the hand first. Reveal the initiating voice only when disclosed. Draw four 180 px columns and one 84 px row per chain. Link the prospective newspaper distribution as a dotted conditional branch from instructions. No sending event is attested there."
+    },
+    {
+      "id": "red-and-black-outcomes",
+      "grammar": "testimony",
+      "evidence": "inferred",
+      "lanes": [
+        {
+          "id": "event",
+          "anchors": [
+            "church",
+            "survival"
+          ]
+        },
+        {
+          "id": "knowledge",
+          "anchors": [
+            "news",
+            "pleas"
+          ]
+        },
+        {
+          "id": "in-court",
+          "anchors": [
+            "influence",
+            "defence",
+            "retire",
+            "sentence"
+          ]
+        },
+        {
+          "id": "appeal",
+          "anchors": [
+            "refusal",
+            "deadline",
+            "promise-appeal",
+            "oath"
+          ]
+        },
+        {
+          "id": "ending",
+          "anchors": [
+            "end",
+            "echo",
+            "burial",
+            "coda"
+          ]
+        }
+      ],
+      "addressed": 36,
+      "deciding": 12,
+      "claimedFriends": 6,
+      "verdict": "murder with premeditation",
+      "filed": null,
+      "deathLagDays": 3,
+      "rule": "Order by raw line, one 54 px column per selected event, stable 72 px lane height. Animate neither a filing nor an acquittal. The verdict wording and the survivor’s later death have separate marks. Compare the reported burial of 1574 with Mathilde’s action by a dotted link."
+    }
+  ],
+  "locationLimits": [
+    {
+      "id": "verrieres",
+      "lines": [
+        21306,
+        21312
+      ],
+      "coordinates": null,
+      "rule": "Postscript declares invention. Use only the local river and slope relations in 386–398."
+    },
+    {
+      "id": "vergy",
+      "lines": [
+        2857,
+        2861
+      ],
+      "coordinates": null,
+      "rule": "Forest connection. No commune-level match asserted."
+    },
+    {
+      "id": "grotto",
+      "lines": [
+        21239,
+        21252
+      ],
+      "coordinates": null,
+      "rule": "The speaker names a mountain overlooking Verrières. Echo XII without projecting an actual tomb."
+    },
+    {
+      "id": "besancon-assizes",
+      "lines": [
+        21306,
+        21312
+      ],
+      "coordinates": null,
+      "rule": "The author assigns a jury, bishop and court to Besançon while disavowing a visit. No street address."
+    },
+    {
+      "id": "inn",
+      "lines": [
+        16344,
+        16352
+      ],
+      "coordinates": null,
+      "rule": "The messenger receives Strasbourg instructions here. Retain a separate unidentified inn."
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "contents",
+      "evidence": "primary",
+      "lines": [
+        21319,
+        21393
+      ],
+      "rule": "Body title takes precedence over the table’s HE BALL in XXXIX."
+    },
+    {
+      "id": "untitled",
+      "evidence": "primary",
+      "lines": [
+        20467,
+        20468
+      ],
+      "rule": "Samuel reports absent headings in the original from LXXII on. English chapter numerals continue. Preserve null titles and the marker on LXXII."
+    },
+    {
+      "id": "postscript",
+      "evidence": "primary",
+      "lines": [
+        21306,
+        21312
+      ],
+      "rule": "Separate from the final narrative action. Controls invented geography."
+    }
+  ],
+  "aliases": [
+    {
+      "id": "julien",
+      "form": "Julien Sorel de la Vernaye",
+      "lines": [
+        18573,
+        18576
+      ],
+      "rule": "Social renaming, preserve the Sorel household."
+    },
+    {
+      "id": "mathilde",
+      "form": "Madame Michelet",
+      "lines": [
+        19435,
+        19443
+      ],
+      "rule": "Assumed name for the Besançon intervention. Dressmaker status is gossip."
+    }
+  ],
+  "households": [
+    {
+      "id": "sorel",
+      "people": [
+        "father",
+        "brothers",
+        "julien"
+      ],
+      "basis": "inferred",
+      "role": "Birth household at the mill."
+    },
+    {
+      "id": "renal",
+      "people": [
+        "mayor",
+        "louise",
+        "adolphe",
+        "middle",
+        "stanislas",
+        "elisa",
+        "julien"
+      ],
+      "basis": "inferred",
+      "role": "Staff and kin. Tutor is an employee."
+    },
+    {
+      "id": "mole",
+      "people": [
+        "marquis",
+        "marquise",
+        "mathilde",
+        "norbert",
+        "julien"
+      ],
+      "basis": "inferred",
+      "role": "Secretary is an employee. Keep the proposed wedding and prospective child off the completed marriage layer."
+    }
+  ],
+  "variants": [
+    {
+      "id": "premeditation",
+      "evidence": "disputed",
+      "witnesses": [
+        {
+          "anchor": "pleas",
+          "additionalLines": [
+            19924,
+            19945
+          ],
+          "reading": "Madame de Rênal presents the attack as a moment of madness."
+        },
+        {
+          "anchor": "defence",
+          "reading": "Julien explicitly admits premeditation."
+        }
+      ],
+      "rule": "Preserve both claims and the verdict in independent fields. No retrospective diagnosis."
+    }
+  ],
+  "selfCheck": "import copy,os,json,hashlib\nfrom pathlib import Path as P\ndigest=lambda x:hashlib.sha256(x).hexdigest()\ndef verify(d,replay=False):\n    ri=d[\"readingIndex\"]\n    assert len(ri)==75 and [r[\"chapter\"] for r in ri]==list(range(1,76)) and ri[0][\"lines\"][0]==377 and ri[-1][\"lines\"]==[21020,21299],\"index\"\n    assert ri[38][\"title\"]==\"THE BALL\" and ri[38][\"contentsTitle\"]==\"HE BALL\",\"toc\"\n    assert ri[71][\"heading\"]==\"CHAPTER LXXII[1]\" and not any(r[\"title\"] for r in ri[71:]),\"titles\"\n    ev={e[\"id\"]:e for e in d[\"chronology\"]}\n    assert len(ev)==len(d[\"chronology\"])==114\n    for r in ri:\n        a,b=r[\"lines\"]\n        assert r[\"anchors\"] and r[\"anchors\"]==[k for k,x in ev.items() if x[\"chapter\"]==r[\"chapter\"]]\n        for k in r[\"anchors\"]:\n            x,y=ev[k][\"lines\"]\n            assert a<=x<=y<=b and ev[k][\"evidence\"]==\"primary\",\"span\"\n    g={x[\"id\"]:x for x in d[\"gazetteer\"]}\n    assert len(g)==len(set(x[\"geoNames\"] for x in g.values()))==16 and all(x[\"coordinates\"] is None for x in d[\"locationLimits\"]),\"map\"\n    ids={x[\"id\"] for x in d[\"cast\"]}\n    assert len(ids)==29 and len(d[\"edges\"])==35 and all({e[\"left\"],e[\"right\"]}<=ids and e[\"left\"]!=e[\"right\"] for e in d[\"edges\"])\n    assert {e[\"right\"] for e in d[\"edges\"] if e[\"left\"]==\"mayor\" and e[\"relation\"]==\"parent\"}=={\"middle\",\"adolphe\",\"stanislas\"},\"kin\"\n    b,c,v=d[\"plates\"]\n    assert [x[\"minutes\"] for x in b[\"clock\"]]==[1380,1470,1500,1505],\"clock\"\n    beats=b[\"dataset\"][\"beats\"]\n    assert [x[\"action\"] for x in beats]==[\"start\",\"move\",\"observe\",\"cut\",\"observe\"] and [x[\"access\"][-1][\"value\"] for x in beats[-2:]]==[\"no\",\"yes\"] and all({s[\"actor\"] for s in x[\"slots\"]}=={\"julien\",\"louise\"} for x in beats[-2:]),\"visitor\"\n    assert c[\"rows\"][2][\"anchors\"]==[\"letter\",\"confessor\",\"sunday\"] and ev[\"confessor\"][\"lines\"][0]>ev[\"sunday\"][\"lines\"][0],\"source\"\n    assert (v[\"addressed\"],v[\"deciding\"],v[\"claimedFriends\"])==(36,12,6),\"jury\"\n    assert v[\"filed\"] is None and v[\"deathLagDays\"]==3 and ev[\"sentence\"][\"mode\"]==\"verdict\" and ev[\"survival\"][\"mode\"]==\"narration\",\"outcome\"\n    if replay:\n        folder=P(os.environ[\"MYTHOGRAPH_PG_DIR\"])\n        raw=(folder/\"44747.txt\").read_bytes()\n        assert digest(raw)==d[\"edition\"][\"sha256\"],\"edition hash\"\n        lines=[\"\"]+raw.decode().splitlines()\n        assert [(i,s) for i,s in enumerate(lines) if s.startswith(\"CHAPTER \") and i<21302]==[(r[\"lines\"][0],r[\"heading\"]) for r in ri]\n        for r in ri:\n            assert (lines[r[\"lines\"][0]+2] or None)==r[\"title\"]\n            assert (lines[r[\"contentsLine\"]].strip().split(maxsplit=2)+[None])[2]==r[\"contentsTitle\"]\n        for x in ev.values():\n            a,b=x[\"lines\"]\n            assert digest(chr(10).join(lines[a:b+1]).encode())==x[\"passageSHA256\"],\"passage\"\n        for x in g.values(): assert x[\"form\"] in lines[x[\"pgLine\"]]\n        db=folder/\"cities1000.txt\"\n        if db.exists():\n            assert digest(db.read_bytes())==d[\"geography\"][\"memberSHA256\"]\n            wanted={str(x[\"geoNames\"]):x for x in g.values()}\n            with db.open(encoding=\"utf8\") as file:\n                for row in file:\n                    k=row.split(chr(9),1)[0]\n                    if k not in wanted: continue\n                    x=wanted.pop(k)\n                    f=row.split(chr(9))\n                    assert (f[1],float(f[4]),float(f[5]),f[7],f[8])==(x[\"name\"],x[\"lat\"],x[\"lon\"],x[\"feature\"],x[\"country\"])\n            assert not wanted\n    assert digest(json.dumps({k:v for k,v in d.items() if k!=\"selfCheck\"},sort_keys=True).encode())==\"4192a50004fce8768b1685381000d04808ccd52de1c5530662e25f5bdc8578c7\",\"snapshot\"\nd=json.loads(P(\"research/expansion-v4/red-and-black.json\").read_text())\nverify(d,bool(os.getenv(\"MYTHOGRAPH_PG_DIR\")))\ncases=[(\"index\",lambda d:d[\"readingIndex\"].pop()),(\"toc\",lambda d:d[\"readingIndex\"][38].update(contentsTitle=\"THE BALL\")),(\"titles\",lambda d:d[\"readingIndex\"][71].update(title=\"Appeal\")),(\"span\",lambda d:d[\"chronology\"][0].update(lines=[1,2])),(\"map\",lambda d:d[\"locationLimits\"][0].update(coordinates=[50,3])),(\"kin\",lambda d:next(x for x in d[\"edges\"] if x[\"id\"]==\"mayor-parent-middle\").update(right=\"julien\")),(\"clock\",lambda d:d[\"plates\"][0][\"clock\"][-1].update(minutes=1500)),(\"visitor\",lambda d:d[\"plates\"][0][\"dataset\"][\"beats\"][-2][\"slots\"][1].update(actor=\"mathilde\")),(\"source\",lambda d:d[\"plates\"][1][\"rows\"][2][\"anchors\"].pop()),(\"jury\",lambda d:d[\"plates\"][2].update(deciding=36)),(\"outcome\",lambda d:d[\"plates\"][2].update(filed=True))]\nfor reason,mutate in cases:\n    bad=copy.deepcopy(d)\n    mutate(bad)\n    try: verify(bad)\n    except AssertionError as err: assert str(err)==reason,(reason,err)\n    else: raise AssertionError(reason)\nprint(\"red-and-black\",len(cases),\"mutations rejected\")\n"
+}
