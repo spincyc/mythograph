@@ -7519,6 +7519,41 @@
       ],
       "confidence": "Complete reading of the public-domain story in the Society’s English web text. Two periodical page images checked at the heading, paragraph 14 and the friend’s name in the penultimate sentence. No manuscript inspection or complete print collation. Modern site content and image files are linked only.",
       "summary": "A second telegram convinces Richards, a closed door worries Josephine, and a latchkey overturns the reported death. Compare the years Louise imagines with the few movements anyone else can see."
+    },
+    {
+      "path": "research/verification-v4/corpus-integrity-audit.json",
+      "brief": "research/verification-v4/corpus-integrity-audit.md",
+      "track": "verification-v4",
+      "wave": 35,
+      "status": "review-ready",
+      "baseline": "ad3ad71b9a3c3805f09a7f0841687c77f789564d",
+      "title": "Corpus integrity audit · Waves 1–34",
+      "targets": [
+        "research/INDEX.json",
+        "tests/canon-oracles.test.js",
+        "tools/data.js"
+      ],
+      "confidence": "Verified locally on the complete Git checkout at the recorded SHA. Includes direct replay of Waves 29–34, with source downloads disabled by default. No fresh review of all older quotations or execution of older sidecars.",
+      "summary": "Reconcile 362 pairs with 82 batches and the Git tree, resolve recorded local revisions and count the mutation rejections in all 65 new checks. Recheck the full current index, including the audit itself."
+    },
+    {
+      "path": "research/verification-v4/master-integration-index.json",
+      "brief": "research/verification-v4/master-integration-index.md",
+      "track": "verification-v4",
+      "wave": 35,
+      "status": "review-ready",
+      "baseline": "ad3ad71b9a3c3805f09a7f0841687c77f789564d",
+      "title": "Engineering handoff for 362 research dossiers",
+      "targets": [
+        "data/collection.json",
+        "tools/build.js",
+        "engine/geography.js",
+        "atlas/reader/compare.js",
+        "tests/canon-oracles.test.js",
+        "studies/index.html"
+      ],
+      "confidence": "High for checked-in identities, compact JSON deltas and reproducible baseline counts. Proposed destinations, sequencing and byte reserves require engineering review and measurements after integration.",
+      "summary": "Assign all 362 pairs to five engineering stages and 17 lanes, preserve 297 reviewed priorities, budget the first release and schedule shared catalogue changes after independent tests."
     }
   ],
   "batches": [
@@ -8787,6 +8822,16 @@
         "research/expansion-v6/signal-man.json",
         "research/expansion-v6/open-window.json",
         "research/expansion-v6/story-of-an-hour.json"
+      ]
+    },
+    {
+      "wave": 35,
+      "baseline": "ad3ad71b9a3c3805f09a7f0841687c77f789564d",
+      "title": "Audit and engineering handoff",
+      "findings": "The 362 pairs through Wave 34 match all 82 indexed batches. All 65 new programs completed with 585 observed mutation rejections. The audit and matrix rejected 16 and 12 deliberately broken inputs respectively. The matrix assigns every earlier pair to a target module and a test gate across 17 lanes. The current full site with examples measured 123,203,197 bytes against the 167,772,160-byte limit.",
+      "paths": [
+        "research/verification-v4/corpus-integrity-audit.json",
+        "research/verification-v4/master-integration-index.json"
       ]
     }
   ]

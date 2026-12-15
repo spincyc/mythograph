@@ -1,0 +1,729 @@
+{
+  "id": "corpus-integrity-audit",
+  "title": "Corpus integrity audit · Waves 1–34",
+  "baseline": "ad3ad71b9a3c3805f09a7f0841687c77f789564d",
+  "summary": "Reconcile 362 pairs with 82 batches and the Git tree, resolve recorded local revisions and count the mutation rejections in all 65 new checks. Recheck the full current index, including the audit itself.",
+  "targets": [
+    "research/INDEX.json",
+    "tests/canon-oracles.test.js",
+    "tools/data.js"
+  ],
+  "confidence": "Verified locally on the complete Git checkout at the recorded SHA. Includes direct replay of Waves 29–34, with source downloads disabled by default. No fresh review of all older quotations or execution of older sidecars.",
+  "baselineUrl": "https://github.com/spincyc/mythograph/tree/ad3ad71b9a3c3805f09a7f0841687c77f789564d/research",
+  "evidence": [
+    {
+      "evidence": "primary",
+      "path": "research/INDEX.json",
+      "pointer": "/dossiers",
+      "counts": {
+        "pairs": 362,
+        "batches": 82,
+        "explicitIds": 212,
+        "derivedIds": 150,
+        "strictJSON": 363,
+        "missing": 0,
+        "duplicates": 0,
+        "orphans": 0,
+        "positivePrograms": 65,
+        "mutations": 585
+      }
+    },
+    {
+      "evidence": "inferred",
+      "rule": "Use the relative path stem as a fallback dossier ID where a legacy file supplies no top-level id. Local entity keys have dataset scope."
+    }
+  ],
+  "commits": [
+    "0631e9d9f5d239444a4dec9884223ea6aa268bc1",
+    "0c072fc5f17d77ea0df2f41479109a8dea889fd2",
+    "0e0270e139ed1ba5d1565f19de6b436400ab8957",
+    "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+    "1247369594aedb99470e7b139884504fce8518b2",
+    "20e1cdb8ef23b12fdfd344f92e90358106a546ba",
+    "231b1efc6df4ba946885b3853372a84315ce9015",
+    "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+    "2ad535e1e4ef7f0a18b75edfaa2c6a968fc5c432",
+    "2b37264714503e9594810ba2f6384fc356373f25",
+    "2d3a72685b3542cd3685d5c6c31c6056dad907a5",
+    "31700a470f2e0572ff97484643df1b0cea534510",
+    "3310385c74207afa2e04332fb30eedcb9d919f36",
+    "35570bec64b033fe90159d52b60fbbfb31ac8714",
+    "3ae7ff0f1cd41e3d51b64a08699d0837a17f295d",
+    "470c4655218c9e1405b0cdec11593f8bb841244e",
+    "4e6c52f664ba45a07d3506acce02d7728c08751f",
+    "53a10de042876893150921b32f1e91ccaf1586dd",
+    "542e91773fdba05ab39e1af51f006202962aa65e",
+    "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+    "5eb36892b32dcb9fcbc528596340e5e5c53eaa37",
+    "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+    "67f58d6ee95ba08b1ce0e0495e54bd465a8e7a0b",
+    "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+    "71bf23bf4354b778b6116a1f42ab0ef4beb41989",
+    "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+    "7b9839198fcd817a689c44932e546b735bba0bc4",
+    "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+    "7f1b0aeff3f696ead53fc133ec9f127291eb0e50",
+    "80eadf80f4adced698f8548948072c047146b58e",
+    "845e0c2250b3dc1181ff37943705db8fc5fad8f4",
+    "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+    "8dbec5821960d37c76f04686fd4a39712bbb1f45",
+    "8e5e1ccf4c69729922f7f3328c3ff97ae81150cf",
+    "a27137ebc4820d3baa693905627d3e682ca89366",
+    "a378e53ee7a74dcec3aadada62d3a4bfdbf513d6",
+    "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+    "b8f27999285bb0d01b113e7682a4e16c52fc9e47",
+    "ba105d67466b6f605f2ff619cf3a0bdef863b3f1",
+    "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+    "c0bb7790c11306ba3d088615159a13e169831ac7",
+    "c14b71e1c71d30418534795daca13b6ee6ff6dd8",
+    "c417d682871f80bcabcd76f111fdd62ce3bfe8cf",
+    "c4562dced876b97cfa2183e0d76da9deca4d531b",
+    "c52f2f3df095b3fd8e1e9d47458529a3edb9fd81",
+    "dcb46f12ad942e4956854f6e875b8c890b36ed22",
+    "ee3ed1c9a8bf80781852b98563fe1c8b6e37c6d3",
+    "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+    "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+    "ff05dbd5ef55088d06c138795c50bd5bcf26203d"
+  ],
+  "abbreviations": [
+    "0631e9d",
+    "0c072fc",
+    "0e0270e",
+    "0f53f66",
+    "1247369",
+    "20e1cdb",
+    "231b1ef",
+    "24e3dd9",
+    "2ad535e",
+    "2d3a726",
+    "31700a4",
+    "3310385",
+    "35570be",
+    "3ae7ff0",
+    "470c465",
+    "4e6c52f",
+    "53a10de",
+    "542e917",
+    "5d556a7",
+    "5eb3689",
+    "5f7f5b4",
+    "67f58d6",
+    "6c2adfc",
+    "71bf23b",
+    "7ad61ff",
+    "7b98391",
+    "7edf9e2",
+    "7f1b0ae",
+    "80eadf8",
+    "845e0c2",
+    "86cf59d",
+    "8dbec58",
+    "8e5e1cc",
+    "a27137e",
+    "a378e53",
+    "ab46525",
+    "b8f2799",
+    "ba105d6",
+    "be134d7",
+    "c0bb779",
+    "c14b71e",
+    "c417d68",
+    "c4562dc",
+    "c52f2f3",
+    "cf9795b",
+    "dcb46f1",
+    "ee3ed1c",
+    "f210c38",
+    "fa36846",
+    "ff05dbd"
+  ],
+  "externalPin": {
+    "sha": "daa9bbe6fd77ade271b9fd90838dddd1edb6ea55",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/commit/daa9bbe6fd77ade271b9fd90838dddd1edb6ea55",
+    "evidence": "primary",
+    "use": "Perseus source URLs in scenes-v2/homer. Verified against the upstream GitHub commit separately."
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "array",
+    "minItems": 65,
+    "maxItems": 65,
+    "uniqueItems": true,
+    "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "wave",
+        "sha256",
+        "hits"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^research/[-a-z0-9/]+\\.json$"
+        },
+        "wave": {
+          "type": "integer",
+          "minimum": 29,
+          "maximum": 34
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hits": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^(assert@)?[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "path": "research/expansion-v5/herodotus.json",
+      "wave": 29,
+      "sha256": "d7fd982648cffa3f59557f4f147b8041bcb14b6021c6e5c47010624d4a481ab1",
+      "hits": {
+        "56": 8
+      }
+    },
+    {
+      "path": "research/expansion-v5/thucydides.json",
+      "wave": 29,
+      "sha256": "86becc4fbe49d98d6eb218a469828ddb6a0942effaa6de4691e20c6c5b051130",
+      "hits": {
+        "83": 10
+      }
+    },
+    {
+      "path": "research/expansion-v5/gallic-war.json",
+      "wave": 29,
+      "sha256": "037eeb091ca7bb16b09e3416c1c62e507e261d1247c8db7a0d5618eff17a4056",
+      "hits": {
+        "51": 14
+      }
+    },
+    {
+      "path": "research/expansion-v5/tacitus.json",
+      "wave": 29,
+      "sha256": "a84408e3cd9fbf83babd07739b254bb178b1edcb11fcbea21e5c661dd94952ec",
+      "hits": {
+        "42": 11
+      }
+    },
+    {
+      "path": "research/expansion-v5/parallel-lives.json",
+      "wave": 29,
+      "sha256": "e90d70396881c5a4b5ec604c6c5a2451a59eb1d9e0a3c6cb579c61cce504af04",
+      "hits": {
+        "34": 4
+      }
+    },
+    {
+      "path": "research/expansion-v5/marco-polo.json",
+      "wave": 29,
+      "sha256": "06f5b9402a19bcf4c885476d7d18f51504ca1689f424119263135c384b14b80d",
+      "hits": {
+        "44": 8
+      }
+    },
+    {
+      "path": "research/expansion-v5/mandeville.json",
+      "wave": 29,
+      "sha256": "45e8958c0005b0434e58f9149f17661340b714a055559165b18fc315678b7e03",
+      "hits": {
+        "32": 5
+      }
+    },
+    {
+      "path": "research/expansion-v5/ibn-battuta.json",
+      "wave": 29,
+      "sha256": "ef41ec16ad332b5a1f9de9371af0497e70d4235ce0e2863cf254b37b9f9b6646",
+      "hits": {
+        "32": 8
+      }
+    },
+    {
+      "path": "research/expansion-v5/malory.json",
+      "wave": 29,
+      "sha256": "8c159a01728a90ee94a6224c6202977b36c3b843b37c7baa8e6692a04c706202",
+      "hits": {
+        "67": 10
+      }
+    },
+    {
+      "path": "research/expansion-v5/faerie-queene.json",
+      "wave": 29,
+      "sha256": "2924b8b604c529096da8bbfa64bdf966161a4476a301897dd4f13f37522ca9f2",
+      "hits": {
+        "53": 12
+      }
+    },
+    {
+      "path": "research/diagrams-v4/recursion.json",
+      "wave": 30,
+      "sha256": "3cac41084f3276d7f14c6c6b8958118e3fefe1b6a3ba5aaa6dda6360f1ab7572",
+      "hits": {
+        "72": 12,
+        "78": 6,
+        "assert@67": 9
+      }
+    },
+    {
+      "path": "research/diagrams-v4/interlace.json",
+      "wave": 30,
+      "sha256": "424febeb00b63df68ac01d6d22153a56ecb2860eea2bfa060a21cd0d13b48d38",
+      "hits": {
+        "49": 7,
+        "53": 1,
+        "assert@46": 3
+      }
+    },
+    {
+      "path": "research/diagrams-v4/census.json",
+      "wave": 30,
+      "sha256": "d4d90c131e076ae42e0d772663c1eea0cb81d5ad7cc01525ed0d428f752666f8",
+      "hits": {
+        "64": 11
+      }
+    },
+    {
+      "path": "research/diagrams-v4/lexicon.json",
+      "wave": 30,
+      "sha256": "6f0c37aad391fedaa1aa64b16f38c2243b772794160b2ee2e24fb8e3dc742a18",
+      "hits": {
+        "49": 9
+      }
+    },
+    {
+      "path": "research/diagrams-v4/topology.json",
+      "wave": 30,
+      "sha256": "5ae9f92c888f1cd829901c7dac937c973165965454d3297fec62251cffc868be",
+      "hits": {
+        "39": 10
+      }
+    },
+    {
+      "path": "research/diagrams-v4/rhetoric.json",
+      "wave": 30,
+      "sha256": "22e32152130ced0c9d728027e0fb41fb32a37cfe7ccf3d0daff98c7559029b81",
+      "hits": {
+        "39": 7
+      }
+    },
+    {
+      "path": "research/expansion-v6/othello.json",
+      "wave": 31,
+      "sha256": "3151d3144ef0b8fe594193a7f4f5139faef574737aaacd359e18e3e4d2c4c972",
+      "hits": {
+        "37": 11
+      }
+    },
+    {
+      "path": "research/expansion-v6/merchant-of-venice.json",
+      "wave": 31,
+      "sha256": "53790471d7c088c5afbc8639e9fca799da81c2883863a0489ceadc7864ba380a",
+      "hits": {
+        "64": 9
+      }
+    },
+    {
+      "path": "research/expansion-v6/dolls-house.json",
+      "wave": 31,
+      "sha256": "a06b896b5600927bd2122b2353cad235a2b954ea66ac99806e6c1e7c3a9dc235",
+      "hits": {
+        "54": 7
+      }
+    },
+    {
+      "path": "research/expansion-v6/euripides.json",
+      "wave": 31,
+      "sha256": "d5c3084f676831f30726b7902d587d7898232ee36ecb587a8ed4d32714019348",
+      "hits": {
+        "29": 7
+      }
+    },
+    {
+      "path": "research/expansion-v6/liaisons.json",
+      "wave": 31,
+      "sha256": "d206a0e93d50be613414313c257ae1205c64103470635fdfefe150e77bd93cf3",
+      "hits": {
+        "27": 8
+      }
+    },
+    {
+      "path": "research/expansion-v6/udolpho.json",
+      "wave": 31,
+      "sha256": "fbb0e88d810620fcd7e3f4c87fbd14f9e8a1c34a2763bdc5731fc0fdf390f6ea",
+      "hits": {
+        "65": 8
+      }
+    },
+    {
+      "path": "research/expansion-v6/carmilla-screw.json",
+      "wave": 31,
+      "sha256": "f2d2c71b8162f06d8b8dc32bcf08cd28144ce746fdb622a9da4f360306077e89",
+      "hits": {
+        "42": 7
+      }
+    },
+    {
+      "path": "research/expansion-v6/poe.json",
+      "wave": 31,
+      "sha256": "c87e35243cd15576c4ab811855185ff3c50b4b7cc6ded8853205b013f58faea6",
+      "hits": {
+        "30": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/roland.json",
+      "wave": 31,
+      "sha256": "3dc50e4ca51fd8d06edd0b9a38f32e3fcb0e8deb65736728fe5ebac5b5c7043d",
+      "hits": {
+        "34": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/mabinogion.json",
+      "wave": 31,
+      "sha256": "7878e7941af72dbcd8038f51dcd282b1ff31195a6ba46551a3798eb60067e651",
+      "hits": {
+        "32": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/laxdaela.json",
+      "wave": 31,
+      "sha256": "9454eec09f8ea6f9d5b62db5ad394422ff8198dde6eea5276fc47e687cfbc8b7",
+      "hits": {
+        "39": 13
+      }
+    },
+    {
+      "path": "research/expansion-v6/pan-tadeusz.json",
+      "wave": 31,
+      "sha256": "d2413c4fa39125151bf7719dad49422810f3bde294bf5d4566b108d2887cd87e",
+      "hits": {
+        "44": 8
+      }
+    },
+    {
+      "path": "research/expansion-v6/spoon-river.json",
+      "wave": 31,
+      "sha256": "5345a811ca7c1beafd5eee3d57300b5cf8ab1401b450cd89afc0aee67a5e1e64",
+      "hits": {
+        "30": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/winesburg.json",
+      "wave": 31,
+      "sha256": "e7a016b185393b36dc970267a178f8cd04da92984fe91dcccf110e94c37f3222",
+      "hits": {
+        "47": 8
+      }
+    },
+    {
+      "path": "research/expansion-v6/home-world.json",
+      "wave": 31,
+      "sha256": "fd96730008fe8b99b2c94df4dab0480eaf4cd0edc663f7043470891fb5d00503",
+      "hits": {
+        "34": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/plague-census.json",
+      "wave": 31,
+      "sha256": "f395c4b99aeb1e83959836abbc459d826454fe77336de67d3f779977c89b5afb",
+      "hits": {
+        "65": 13
+      }
+    },
+    {
+      "path": "research/ux-v3/text-reader-protocol.json",
+      "wave": 32,
+      "sha256": "28c6228cb3bb3604262610329dec464d79ad2332c86cf3785cc561bab1587b48",
+      "hits": {
+        "52": 2,
+        "55": 7
+      }
+    },
+    {
+      "path": "research/ux-v3/dispute-inspector-ux.json",
+      "wave": 32,
+      "sha256": "7ae01f15456d3aaa3260fc00c61cd4fa29ad06e1a9f69824f1c6343048696640",
+      "hits": {
+        "59": 11
+      }
+    },
+    {
+      "path": "research/ux-v3/authoring-workbench.json",
+      "wave": 32,
+      "sha256": "7ce02e30df4fde0e9209b78b976c6da81042132e2cef961ff67c95db52cadd6a",
+      "hits": {
+        "78": 6,
+        "82": 1,
+        "assert@74": 1
+      }
+    },
+    {
+      "path": "research/studies-v3/intercepted-mail.json",
+      "wave": 33,
+      "sha256": "d4107967636326c84d98d2e8239b5e9c8d413e5d6429cf80054ae1c5a0b9cbaa",
+      "hits": {
+        "41": 12
+      }
+    },
+    {
+      "path": "research/studies-v3/sieges.json",
+      "wave": 33,
+      "sha256": "b0a19319d0575190ed3649df95668092bdd4bd415921298cf8278e11f8265198",
+      "hits": {
+        "29": 6
+      }
+    },
+    {
+      "path": "research/studies-v3/ghost-ships.json",
+      "wave": 33,
+      "sha256": "701c7101324a508625b6cd4a70553244d05559dcfa5d8c1291880848fc417ab8",
+      "hits": {
+        "41": 2,
+        "44": 5
+      }
+    },
+    {
+      "path": "research/studies-v3/ordeals.json",
+      "wave": 33,
+      "sha256": "f131fa54ff64faab9a2e34c61e3ce58b40ceb3acc4d2ee86b2c535482a297aab",
+      "hits": {
+        "18": 5
+      }
+    },
+    {
+      "path": "research/studies-v3/underground.json",
+      "wave": 33,
+      "sha256": "1398b085b865e3d5140803bc656da2964b1b4b0ee7ed4239112f5495807894ea",
+      "hits": {
+        "34": 8
+      }
+    },
+    {
+      "path": "research/studies-v3/translators.json",
+      "wave": 33,
+      "sha256": "fb3bd7c62bd02d0a1d869070bd07e35d88cc2e68cdbbe00f4454f99dfa4422fd",
+      "hits": {
+        "47": 2,
+        "50": 5
+      }
+    },
+    {
+      "path": "research/studies-v3/digression.json",
+      "wave": 33,
+      "sha256": "d4a493667a454f11ec1d4d3f2b6987a7aab3c3b0bbfff70692d51bc7a0cb902a",
+      "hits": {
+        "54": 11
+      }
+    },
+    {
+      "path": "research/studies-v3/pilgrimage.json",
+      "wave": 33,
+      "sha256": "f1d3ac6ddf1b168d31044bdcfffc85404fe270af5cb44a04a02c42f8f94d4ec2",
+      "hits": {
+        "31": 6
+      }
+    },
+    {
+      "path": "research/studies-v3/counting-the-dead.json",
+      "wave": 33,
+      "sha256": "909994a36c64eb0bc7b90a39d683645d06d054863dd90ffc5002d24b42c7c5f1",
+      "hits": {
+        "24": 6
+      }
+    },
+    {
+      "path": "research/studies-v3/floorplan.json",
+      "wave": 33,
+      "sha256": "70beb3ff44f8bb6e814732f8b16fb411a8577011ff54bd0f495f27508ac0a308",
+      "hits": {
+        "35": 9
+      }
+    },
+    {
+      "path": "research/unification-v4/thresholds.json",
+      "wave": 34,
+      "sha256": "43e8129a44714b682ada2f26b24f47b9bdda8eaaa0e412981724f3605361bc23",
+      "hits": {
+        "36": 6
+      }
+    },
+    {
+      "path": "research/unification-v4/islands.json",
+      "wave": 34,
+      "sha256": "9a98731632b29a950f93f990c2b5193acebefb1e0418dce37d066367203cdea6",
+      "hits": {
+        "60": 12
+      }
+    },
+    {
+      "path": "research/unification-v4/subterranean.json",
+      "wave": 34,
+      "sha256": "6052b51aebdbf271b8105eca13d52d70eaadb51e0862bb07b11abdeb39f76cae",
+      "hits": {
+        "51": 8
+      }
+    },
+    {
+      "path": "research/unification-v4/frontiers.json",
+      "wave": 34,
+      "sha256": "d951f212a244334fda2a430c44187efbf577996784ac19f82417e712509adfcc",
+      "hits": {
+        "58": 7,
+        "63": 1
+      }
+    },
+    {
+      "path": "research/unification-v4/palaces.json",
+      "wave": 34,
+      "sha256": "8486162d7900d2803199daf561c2a24ac77377b85dadf9a29e294d9dfaaa1242",
+      "hits": {
+        "65": 2,
+        "68": 6
+      }
+    },
+    {
+      "path": "research/unification-v4/oaths.json",
+      "wave": 34,
+      "sha256": "4487e6e0edd6b5987353708aa86a28bbe968fd8288e3db003147e174118074f8",
+      "hits": {
+        "40": 7
+      }
+    },
+    {
+      "path": "research/unification-v4/ciphers.json",
+      "wave": 34,
+      "sha256": "42b60d58c86487966cb991338f218e4ffb331b33a369273df2faf7b34c65443f",
+      "hits": {
+        "60": 12
+      }
+    },
+    {
+      "path": "research/unification-v4/lost-books.json",
+      "wave": 34,
+      "sha256": "f4de6032ecb3fda2ffdbe4fe5eae1d4f69680366cb01e32a2b0c1ae4997d2332",
+      "hits": {
+        "53": 8
+      }
+    },
+    {
+      "path": "research/unification-v4/mirrors.json",
+      "wave": 34,
+      "sha256": "f63d58cd65f980488151ab71a56026ea6a6e56a5209d199476ed3251e93ed1e2",
+      "hits": {
+        "55": 7
+      }
+    },
+    {
+      "path": "research/unification-v4/signals.json",
+      "wave": 34,
+      "sha256": "45a205167198300315fdd3ac70783fefb8082a233e6656b08ffc1c0c0252ad17",
+      "hits": {
+        "69": 2,
+        "72": 6
+      }
+    },
+    {
+      "path": "research/unification-v4/retreats.json",
+      "wave": 34,
+      "sha256": "e1f2d6e16e4b6baf346efdb768b86464e698c8874d8a4fa9bc3acdfe49b29a29",
+      "hits": {
+        "48": 7
+      }
+    },
+    {
+      "path": "research/unification-v4/inheritances.json",
+      "wave": 34,
+      "sha256": "3764340077d6d5f58c3c042cbf598724b977f6f22c4ef1fd297e10c9bb3152e3",
+      "hits": {
+        "62": 14
+      }
+    },
+    {
+      "path": "research/unification-v4/migrations.json",
+      "wave": 34,
+      "sha256": "1e61349fe7dbc527336b73908d9d526a49d1133cef7a155ef2ea42fbc15f699e",
+      "hits": {
+        "50": 9
+      }
+    },
+    {
+      "path": "research/unification-v4/scarcity.json",
+      "wave": 34,
+      "sha256": "1f436e6d96e76366398ca5365cd6d46fd80e5b0477fac89947610430a77588f9",
+      "hits": {
+        "66": 8
+      }
+    },
+    {
+      "path": "research/unification-v4/last-stands.json",
+      "wave": 34,
+      "sha256": "835710b5af9331f555e2b925bfc41bac2fd2c27a795fa91898d2f9968061b457",
+      "hits": {
+        "70": 2,
+        "73": 6
+      }
+    },
+    {
+      "path": "research/expansion-v6/owl-creek.json",
+      "wave": 34,
+      "sha256": "c8dc255468da5ba48d0749b1a571585aeea1adb600964ffc721d870bb0377322",
+      "hits": {
+        "54": 10,
+        "86": 3
+      }
+    },
+    {
+      "path": "research/expansion-v6/chickamauga.json",
+      "wave": 34,
+      "sha256": "695cef1753762f3632a7924e106fd60f33c0e8a843cb936f491ac49a732d21c5",
+      "hits": {
+        "54": 15
+      }
+    },
+    {
+      "path": "research/expansion-v6/signal-man.json",
+      "wave": 34,
+      "sha256": "4e1e8202e8dc917b2307fd2d882827dede2ee9e95068bbd5b48bbc66e2e9ac22",
+      "hits": {
+        "64": 8
+      }
+    },
+    {
+      "path": "research/expansion-v6/open-window.json",
+      "wave": 34,
+      "sha256": "3d8bc2375f9af5223b99f97a5ab0d94e07ce5e441f1b8def7c962f2641070649",
+      "hits": {
+        "62": 10
+      }
+    },
+    {
+      "path": "research/expansion-v6/story-of-an-hour.json",
+      "wave": 34,
+      "sha256": "efc0cbb6686142e773f55e96b0c2788b5a36b1777b5e47d8717dd6aacef45313",
+      "hits": {
+        "48": 2,
+        "51": 8
+      }
+    }
+  ],
+  "ledgerSha256": "4fe8f0e412579e0fdab6d8f98e3142e8f13a211c9546b708e2fd46ab48aaaee9",
+  "child": "import ast, collections, hashlib, json, sys\nfrom pathlib import Path\nimport jsonschema\nif not __debug__: raise RuntimeError('Enable Python assertions')\npath, digest = sys.argv[1:]\ncode = json.loads(Path(path).read_bytes())['selfCheck']\nassert hashlib.sha256(code.encode()).hexdigest() == digest\nhandlers = {n.body[0].lineno for n in ast.walk(ast.parse(code)) if isinstance(n,ast.ExceptHandler)}\nhits = collections.Counter()\ndef trace(frame, event, arg):\n    if frame.f_code.co_filename != path: return None\n    if event != 'line': return trace\n    line = frame.f_lineno\n    if line in handlers:\n        hits[str(line)] += 1\n    if ((path.endswith('/recursion.json') and line == 67) or\n        (path.endswith('/interlace.json') and line == 46 and frame.f_locals['i'] < 3) or\n        (path.endswith('/authoring-workbench.json') and line == 74)):\n        hits['assert@' + str(line)] += 1\n    return trace\nsys.settrace(trace)\nexec(compile(code,path,'exec'),{'__name__':'__main__'})\nsys.settrace(None)\nprint(json.dumps(hits,sort_keys=True))\n",
+  "selfCheck": "import ast, collections, copy, hashlib, json, os, re, subprocess, sys\nfrom pathlib import Path\nfrom concurrent.futures import ThreadPoolExecutor\nfrom jsonschema import Draft202012Validator as Schema, ValidationError\nif not __debug__: raise RuntimeError('Assertions must be enabled')\nroot = Path('research')\ndef strict(raw):\n    def unique(pairs):\n        d = dict(pairs)\n        if len(pairs) != len(d): raise ValueError('duplicate key')\n        return d\n    def reject(s): raise ValueError(s)\n    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)\ndef git(*args, stdin=None):\n    return subprocess.check_output(['git',*args], input=stdin, text=True)\ndef sha(code): return hashlib.sha256(code.encode()).hexdigest()\ndef ensure(ok, reason):\n    if not ok: raise AssertionError(reason)\ndef check(idx, docs, disk):\n    rows = idx['dossiers']\n    paths = [r['path'] for r in rows]\n    briefs = [r['brief'] for r in rows]\n    ensure(len(paths)==len(set(paths)) and len(briefs)==len(set(briefs)), 'repeat')\n    ensure(set(paths+briefs) <= disk, 'missing')\n    ensure(set(paths+briefs) | {'research/INDEX.json','research/SUMMARY.md'} == disk, 'orphan')\n    ids = []\n    for row in rows:\n        p = row['path']\n        ensure(p.startswith('research/') and p.endswith('.json') and p[:-5]+'.md' == row['brief'], 'pair')\n        ensure(row['track']==p[9:].rsplit('/',1)[0], 'track')\n        identifier = docs[p].get('id',p[9:-5])\n        ensure(isinstance(identifier,str) and identifier.strip()==identifier and identifier, 'empty ID')\n        ids.append(identifier)\n    ensure(len(ids)==len(set(ids)), 'id')\n    ensure([(r['path'],r['wave']) for r in rows] ==\n           [(p,b['wave']) for b in idx['batches'] for p in b['paths']], 'batch')\n    return ids\ndef refs(text):\n    raw = text.encode().lower()\n    full = {t.decode() for t in re.findall(rb'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])',raw)}\n    short = {t.decode() for t in re.findall(rb'(?:baseline[\\\\\\s\"\\x60:=]+|(?:tree|blob|commit)/|head[\\\\\\s\"\\x60:=]+|\"revision\"[\\\\\\s\"\\x60:=]+)([0-9a-f]{7,39})(?![0-9a-f])',raw)}\n    return full,short\ndef resolve(tokens):\n    keys = sorted(tokens)\n    out = git('cat-file','--batch-check=%(objectname) %(objecttype)',stdin=''.join(s+'\\n' for s in keys))\n    rows = out.splitlines()\n    ensure(len(keys)==len(rows),'git count')\n    mapping = {}\n    for key,r in zip(keys,rows):\n        oid, kind = r.split()\n        ensure(kind=='commit' and oid.startswith(key), 'missing commit')\n        mapping[key] = oid\n    return mapping\nfiles = {p.as_posix():p.read_text('utf-8') for p in root.rglob('*') if p.suffix in ('.md','.json') and p.is_file()}\nassert all(s.strip() for s in files.values())\ndocs = {p:strict(s) for p,s in files.items() if p.endswith('.json')}\nindex = docs['research/INDEX.json']\naudit = docs['research/verification-v4/corpus-integrity-audit.json']\nbase = audit['baseline']\nassert base=='ad3ad71b9a3c3805f09a7f0841687c77f789564d'\nprior = strict(git('show',base+':research/INDEX.json'))\nassert [r for r in index['dossiers'] if r['wave']<=34]==prior['dossiers']\nassert [b for b in index['batches'] if b['wave']<=34]==prior['batches']\nids = check(index,docs,set(files))\npinned = set(git('ls-tree','-r','--name-only',base,'--','research').splitlines())\noldids = check(prior,docs,pinned)\nassert len(oldids)==362 and len(prior['batches'])==82 and len(pinned)==726\nassert not (set(git('diff','--name-only',base,'--','research').splitlines()) &\n            (pinned-{'research/INDEX.json','research/SUMMARY.md'}))\nassert sum('id' in docs[r['path']] for r in prior['dossiers'])==212\nassert len(set(ids))==len(index['dossiers'])\nsnapshot = '\\n'.join(files[p] if p not in ('research/INDEX.json','research/SUMMARY.md') else git('show',base+':'+p) for p in sorted(pinned))\nhistorical,abbr = refs(snapshot)\nlatest = (set(files)-pinned) | {'research/INDEX.json','research/SUMMARY.md'}\nextra,labels = refs('\\n'.join(files[p] for p in latest))\nfull,short = historical|extra,abbr|labels\next = audit['externalPin']\nassert ext['sha'] == 'daa9bbe6fd77ade271b9fd90838dddd1edb6ea55'\nfor p,s in files.items():\n    if ext['sha'] in s and p!='research/verification-v4/corpus-integrity-audit.json':\n        assert 'PerseusDL/canonical-greekLit' in s\nmapping = resolve((full-{ext['sha']}) | short)\nfor item in [index,*index['batches'],*index['dossiers']]:\n    if 'baseline' in item: ensure(item['baseline'] in mapping, 'baseline field')\ndef walk(obj):\n    if isinstance(obj,list):\n        for child in obj: walk(child)\n    if isinstance(obj,dict):\n        for key,val in obj.items():\n            if key in ('baseline','baselineRevision','revision','snapshot','startingHead') and isinstance(val,str):\n                if key==\"revision\" and val.startswith(\"https://en.wikisource.org/w/index.php?oldid=\"): continue\n                for token in re.findall(r'\\b[0-9a-f]{7,40}\\b',val):\n                    ensure(token in mapping, 'baseline field')\n            if type(val) in (dict,list): walk(val)\nwalk(docs)\nassert sorted(historical-{ext['sha']}) == audit['commits']\nassert sorted(abbr)==audit['abbreviations']\nassert len(mapping)>=len(historical)+len(abbr)-1\nSchema.check_schema(audit['schema'])\nvalidator = Schema(audit['schema'])\nledger = audit['runs']\nvalidator.validate(ledger)\nassert sha(json.dumps(ledger,sort_keys=True,separators=(',',':')))==audit['ledgerSha256']\nexpected = [(r['path'],r['wave']) for r in prior['dossiers'] if 29<=r['wave']<=34]\nassert [(r['path'],r['wave']) for r in ledger]==expected\nassert len(ledger)==65 and len({r['path'] for r in ledger})==65\nassert sum(sum(r['hits'].values()) for r in ledger)==585\nassert sha(audit['child'])=='cca400d8e5db69a043a233e48f39025b4e7dfdb2a8e6119cfe77bd63a35459d8'\ndef reject(name, f):\n    try: f()\n    except (ValueError,ValidationError): return\n    except AssertionError as e:\n        assert str(e)==name,(name,e)\n        return\n    raise AssertionError('Mutation survived '+name)\nfor bad in ('{\"key\":1,\"key\":2}', '{\"x\":NaN}', '{\"unclosed\":'):\n    reject('parse',lambda:strict(bad))\np = prior['dossiers'][0]['path']\nfor reason,fileset in [('orphan',pinned|{'research/orphan.json'}),('orphan',pinned|{'research/orphan.md'}),('missing',pinned-{p}),('missing',pinned-{prior['dossiers'][0]['brief']})]:\n    reject(reason, lambda: check(prior,docs,fileset))\nfor reason in ('repeat','pair','batch','track'):\n    trial = copy.deepcopy(prior)\n    a,b = trial['dossiers'][:2]\n    if reason=='repeat': a['path']=b['path']\n    if reason=='pair': a['brief'],b['brief']=b['brief'],a['brief']\n    if reason=='batch': trial['batches'][0]['wave']=-1\n    if reason=='track': a['track']='unknown'\n    reject(reason,lambda:check(trial,docs,pinned))\nbad = dict(docs)\nbad[p] = dict(docs[p],id=oldids[1])\nreject('id',lambda:check(prior,bad,pinned))\nreject('missing commit',lambda:resolve({'0'*40}))\nreject('schema',lambda:validator.validate(ledger[:-1]))\nreject('schema',lambda:validator.validate([dict(ledger[0],hits={}),*ledger[1:]]))\ndef replay(row):\n    path = row['path']\n    ensure(sha(docs[path]['selfCheck'])==row['sha256'],'digest')\n    result = subprocess.run([sys.executable,'-c',audit['child'],path,row['sha256']],capture_output=True,text=True,timeout=100)\n    ensure(result.returncode==0,path+' '+result.stderr[-600:])\n    hits = strict(result.stdout.splitlines()[-1])\n    ensure(hits==row['hits'] and sum(hits.values())>0,path+' rejection trace')\n    return sum(hits.values())\nreject('digest',lambda:replay(dict(ledger[0],sha256='0'*64)))\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    total = sum(pool.map(replay,ledger))\nprint('Audit passed',len(ids),'pairs',len(docs),'JSON files',len(set(mapping.values())),'local commits',len(ledger),'programs',total,'mutation rejections and 16 audit rejections')\n"
+}

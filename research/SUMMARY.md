@@ -1,6 +1,8 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 362 briefs with structured evidence. Waves 22–28 add 81 pairs to the previous 216. The atlas snapshot contains 228 sheets in 58 collections. The designs, proposed links and patch specifications are research for engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 364 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+
+Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
 Explore the [catalogue of 144 collections](unification-v3/corpus-taxonomy.md) or start with the [master runner and ranked engineering table](verification-v3/master-runner.md). The [earlier runner](verification-v2/runner.md) covers Waves 15–21. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
 
@@ -18,18 +20,7 @@ The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a2713
 
 The [starting revision](https://github.com/spincyc/mythograph/tree/dcb46f12ad942e4956854f6e875b8c890b36ed22) contains 297 pairs. For each new file, inspect the Python in `selfCheck` and run it from the repository root with assertions enabled. The controls include intentionally broken copies. Counts in earlier sections remain historical.
 
-Wave 30 validates each dataset with Python 3 and `jsonschema` 4. Run the following from an environment with that dependency installed after reviewing the embedded programs. No network access is needed for the default controls.
-
-```sh
-python3 - <<'PYTHON'
-import json, subprocess, sys
-from pathlib import Path
-for row in json.loads(Path('research/INDEX.json').read_text())['dossiers']:
-    if row['wave'] >= 29:
-        check = json.loads(Path(row['path']).read_text())['selfCheck']
-        subprocess.run([sys.executable, '-c', check], check=True)
-PYTHON
-```
+The [audit replay instructions](verification-v4/corpus-integrity-audit.md#reproduce-in-a-trusted-checkout) cover all 65 additions and both handoffs. The default run needs full Git history, Python with Draft 2020-12 support in `jsonschema`, and Node.js. It uses local files. Individual briefs describe optional edition replays.
 
 ### Wave 29 · Read campaigns, seasons and paired Lives
 
@@ -120,6 +111,12 @@ The final five lenses add 31 timeline observations, 36 verses and 19 starter lin
 Five complete short stories add 47 reading units, 131 anchors and 15 plate proposals. [Read the endings together](expansion-v6/owl-creek.md#read-the-ending-twice) and compare the watch and homecoming in two editions of Bierce. The Chopin scans preserve both a consequential pronoun variant and two spellings of the friend’s name. Unknown locations stay schematic.
 
 [owl-creek](expansion-v6/owl-creek.md) · [chickamauga](expansion-v6/chickamauga.md) · [signal-man](expansion-v6/signal-man.md) · [open-window](expansion-v6/open-window.md) · [story-of-an-hour](expansion-v6/story-of-an-hour.md) · [Baseline c417d68](https://github.com/spincyc/mythograph/tree/c417d682871f80bcabcd76f111fdd62ce3bfe8cf)
+
+### Wave 35 · Audit and engineering handoff
+
+The 362 pairs through Wave 34 match all 82 indexed batches. All 65 new programs completed with 585 observed mutation rejections. The audit and matrix rejected 16 and 12 deliberately broken inputs respectively. The matrix assigns every earlier pair to a target module and a test gate across 17 lanes. The current full site with examples measured 123,203,197 bytes against the 167,772,160-byte limit.
+
+[corpus-integrity-audit](verification-v4/corpus-integrity-audit.md) · [master-integration-index](verification-v4/master-integration-index.md) · [Baseline ad3ad71](https://github.com/spincyc/mythograph/tree/ad3ad71b9a3c3805f09a7f0841687c77f789564d)
 
 ## Waves 22–28
 
