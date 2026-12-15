@@ -1,0 +1,748 @@
+{
+  "title": "A smaller first request for the atlas shelf",
+  "summary": "Lazy notes and region names bring the deployed 228-sheet manifest to 96,897 bytes. The same codec measures 131,867 bytes at 500 sheets and 126 shelves.",
+  "confidence": "Direct deployed and local vector measurements. Larger libraries are deterministic scenarios. The initial-load limit applies to metadata before optional filters, excluding other PWA resources.",
+  "targets": [
+    "data/manifest.json",
+    "atlas/reader/catalogue.js",
+    "atlas/reader/state.js",
+    "tools/build.js"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "label": "Deployed manifest · raw UTF-8 SHA-256 c4a520136642c1cb265f20c384af725a6244a7d6f9d210ef01e4e0030e8ccf3e",
+      "url": "https://spincyc.github.io/mythograph/data/manifest.json"
+    },
+    {
+      "type": "primary",
+      "label": "tools/build.js · L1830-L1968",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/tools/build.js#L1830-L1968"
+    },
+    {
+      "type": "primary",
+      "label": "atlas/reader/main.js · L377-L425",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/atlas/reader/main.js#L377-L425"
+    },
+    {
+      "type": "primary",
+      "label": "atlas/reader/state.js · L706-L759",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/atlas/reader/state.js#L706-L759"
+    },
+    {
+      "type": "primary",
+      "label": "atlas/reader/catalogue.js · L541-L623",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/atlas/reader/catalogue.js#L541-L623"
+    },
+    {
+      "type": "primary",
+      "label": ".github/workflows/pages.yml · L65-L78",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/.github/workflows/pages.yml#L65-L78"
+    }
+  ],
+  "deployed": {
+    "detail": {
+      "top": {
+        "title": {
+          "n": 1,
+          "values": 12,
+          "keySyntax": 8,
+          "total": 20
+        },
+        "subtitle": {
+          "n": 1,
+          "values": 29,
+          "keySyntax": 11,
+          "total": 40
+        },
+        "sizes": {
+          "n": 1,
+          "values": 11,
+          "keySyntax": 8,
+          "total": 19
+        },
+        "styles": {
+          "n": 1,
+          "values": 16467,
+          "keySyntax": 9,
+          "total": 16476
+        },
+        "layout": {
+          "n": 1,
+          "values": 158,
+          "keySyntax": 9,
+          "total": 167
+        },
+        "journeys": {
+          "n": 1,
+          "values": 142,
+          "keySyntax": 11,
+          "total": 153
+        },
+        "citations": {
+          "n": 1,
+          "values": 20615,
+          "keySyntax": 12,
+          "total": 20627
+        },
+        "travels": {
+          "n": 1,
+          "values": 18006,
+          "keySyntax": 10,
+          "total": 18016
+        },
+        "bible": {
+          "n": 1,
+          "values": 6676,
+          "keySyntax": 8,
+          "total": 6684
+        },
+        "studies": {
+          "n": 1,
+          "values": 756,
+          "keySyntax": 10,
+          "total": 766
+        },
+        "comparisons": {
+          "n": 1,
+          "values": 4,
+          "keySyntax": 14,
+          "total": 18
+        },
+        "shelfCounts": {
+          "n": 1,
+          "values": 1749,
+          "keySyntax": 14,
+          "total": 1763
+        },
+        "stats": {
+          "n": 1,
+          "values": 41,
+          "keySyntax": 8,
+          "total": 49
+        },
+        "_searchUrl": {
+          "n": 1,
+          "values": 18,
+          "keySyntax": 13,
+          "total": 31
+        },
+        "_comparisonsUrl": {
+          "n": 1,
+          "values": 23,
+          "keySyntax": 18,
+          "total": 41
+        },
+        "_pwa": {
+          "n": 1,
+          "values": 4,
+          "keySyntax": 7,
+          "total": 11
+        }
+      },
+      "fields": {
+        "id": {
+          "n": 228,
+          "values": 4140,
+          "keySyntax": 1140,
+          "total": 5280
+        },
+        "name": {
+          "n": 228,
+          "values": 8417,
+          "keySyntax": 1596,
+          "total": 10013
+        },
+        "title": {
+          "n": 228,
+          "values": 3802,
+          "keySyntax": 1824,
+          "total": 5626
+        },
+        "author": {
+          "n": 228,
+          "values": 3660,
+          "keySyntax": 2052,
+          "total": 5712
+        },
+        "category": {
+          "n": 228,
+          "values": 3509,
+          "keySyntax": 2508,
+          "total": 6017
+        },
+        "preview": {
+          "n": 228,
+          "values": 3603,
+          "keySyntax": 2280,
+          "total": 5883
+        },
+        "chart": {
+          "n": 228,
+          "values": 1980,
+          "keySyntax": 1824,
+          "total": 3804
+        },
+        "archetype": {
+          "n": 123,
+          "values": 1168,
+          "keySyntax": 1476,
+          "total": 2644
+        },
+        "preferDark": {
+          "n": 19,
+          "values": 76,
+          "keySyntax": 247,
+          "total": 323
+        },
+        "survey": {
+          "n": 228,
+          "values": 1130,
+          "keySyntax": 2052,
+          "total": 3182
+        },
+        "orbital": {
+          "n": 5,
+          "values": 20,
+          "keySyntax": 50,
+          "total": 70
+        },
+        "hasLevels": {
+          "n": 228,
+          "values": 1134,
+          "keySyntax": 2736,
+          "total": 3870
+        },
+        "allLevels": {
+          "n": 228,
+          "values": 1140,
+          "keySyntax": 2736,
+          "total": 3876
+        },
+        "note": {
+          "n": 228,
+          "values": 108151,
+          "keySyntax": 1596,
+          "total": 109747
+        },
+        "regions": {
+          "n": 228,
+          "values": 43010,
+          "keySyntax": 2280,
+          "total": 45290
+        },
+        "_bookCount": {
+          "n": 228,
+          "values": 241,
+          "keySyntax": 2964,
+          "total": 3205
+        },
+        "_shelfBooks": {
+          "n": 58,
+          "values": 65,
+          "keySyntax": 812,
+          "total": 877
+        },
+        "_entryCount": {
+          "n": 228,
+          "values": 378,
+          "keySyntax": 3192,
+          "total": 3570
+        },
+        "_regionCount": {
+          "n": 228,
+          "values": 262,
+          "keySyntax": 3420,
+          "total": 3682
+        },
+        "_series": {
+          "n": 228,
+          "values": 4933,
+          "keySyntax": 2280,
+          "total": 7213
+        },
+        "_thumbUrl": {
+          "n": 228,
+          "values": 6648,
+          "keySyntax": 2736,
+          "total": 9384
+        },
+        "_url": {
+          "n": 228,
+          "values": 6420,
+          "keySyntax": 1596,
+          "total": 8016
+        },
+        "_reliefUrl": {
+          "n": 55,
+          "values": 1410,
+          "keySyntax": 715,
+          "total": 2125
+        },
+        "_reliefHdUrl": {
+          "n": 55,
+          "values": 1575,
+          "keySyntax": 825,
+          "total": 2400
+        }
+      },
+      "envelope": 27,
+      "bracesAndCommas": 4876
+    },
+    "scenarios": [
+      {
+        "sheets": 228,
+        "shelves": 58,
+        "filterBytes": 43239,
+        "raw": 321593,
+        "manifestHash": "c4a520136642c1cb265f20c384af725a6244a7d6f9d210ef01e4e0030e8ccf3e",
+        "compactAll": 254263,
+        "initial": 96897,
+        "lazyTotal": 156955,
+        "largest": 4344,
+        "firstWithLargest": 101241,
+        "gzip9": 29507
+      },
+      {
+        "sheets": 350,
+        "shelves": 88,
+        "filterBytes": 66287,
+        "raw": 456207,
+        "manifestHash": "ad041d3b2f4dee17c04c3691557f9a7a5c7da7a5de62f3497e095da58351bc3f",
+        "compactAll": 348341,
+        "initial": 112274,
+        "lazyTotal": 235446,
+        "largest": 4344,
+        "firstWithLargest": 116618,
+        "gzip9": 32367
+      },
+      {
+        "sheets": 500,
+        "shelves": 126,
+        "filterBytes": 95532,
+        "raw": 632461,
+        "manifestHash": "53bdac83271ba6990da192859b7fbafd738364453a6e75ae922b96f23ff98f75",
+        "compactAll": 475422,
+        "initial": 131867,
+        "lazyTotal": 342668,
+        "largest": 4362,
+        "firstWithLargest": 136229,
+        "gzip9": 35870
+      }
+    ]
+  },
+  "vector": {
+    "detail": {
+      "top": {
+        "title": {
+          "n": 1,
+          "values": 12,
+          "keySyntax": 8,
+          "total": 20
+        },
+        "subtitle": {
+          "n": 1,
+          "values": 29,
+          "keySyntax": 11,
+          "total": 40
+        },
+        "sizes": {
+          "n": 1,
+          "values": 11,
+          "keySyntax": 8,
+          "total": 19
+        },
+        "styles": {
+          "n": 1,
+          "values": 16467,
+          "keySyntax": 9,
+          "total": 16476
+        },
+        "layout": {
+          "n": 1,
+          "values": 158,
+          "keySyntax": 9,
+          "total": 167
+        },
+        "journeys": {
+          "n": 1,
+          "values": 142,
+          "keySyntax": 11,
+          "total": 153
+        },
+        "citations": {
+          "n": 1,
+          "values": 20615,
+          "keySyntax": 12,
+          "total": 20627
+        },
+        "travels": {
+          "n": 1,
+          "values": 18006,
+          "keySyntax": 10,
+          "total": 18016
+        },
+        "bible": {
+          "n": 1,
+          "values": 6676,
+          "keySyntax": 8,
+          "total": 6684
+        },
+        "studies": {
+          "n": 1,
+          "values": 756,
+          "keySyntax": 10,
+          "total": 766
+        },
+        "comparisons": {
+          "n": 1,
+          "values": 4,
+          "keySyntax": 14,
+          "total": 18
+        },
+        "shelfCounts": {
+          "n": 1,
+          "values": 1749,
+          "keySyntax": 14,
+          "total": 1763
+        },
+        "stats": {
+          "n": 1,
+          "values": 41,
+          "keySyntax": 8,
+          "total": 49
+        },
+        "_searchUrl": {
+          "n": 1,
+          "values": 18,
+          "keySyntax": 13,
+          "total": 31
+        },
+        "_comparisonsUrl": {
+          "n": 1,
+          "values": 23,
+          "keySyntax": 18,
+          "total": 41
+        },
+        "_pwa": {
+          "n": 1,
+          "values": 4,
+          "keySyntax": 7,
+          "total": 11
+        }
+      },
+      "fields": {
+        "id": {
+          "n": 228,
+          "values": 4140,
+          "keySyntax": 1140,
+          "total": 5280
+        },
+        "name": {
+          "n": 228,
+          "values": 8417,
+          "keySyntax": 1596,
+          "total": 10013
+        },
+        "title": {
+          "n": 228,
+          "values": 3802,
+          "keySyntax": 1824,
+          "total": 5626
+        },
+        "author": {
+          "n": 228,
+          "values": 3660,
+          "keySyntax": 2052,
+          "total": 5712
+        },
+        "category": {
+          "n": 228,
+          "values": 3509,
+          "keySyntax": 2508,
+          "total": 6017
+        },
+        "preview": {
+          "n": 228,
+          "values": 3603,
+          "keySyntax": 2280,
+          "total": 5883
+        },
+        "chart": {
+          "n": 228,
+          "values": 1980,
+          "keySyntax": 1824,
+          "total": 3804
+        },
+        "archetype": {
+          "n": 123,
+          "values": 1168,
+          "keySyntax": 1476,
+          "total": 2644
+        },
+        "preferDark": {
+          "n": 19,
+          "values": 76,
+          "keySyntax": 247,
+          "total": 323
+        },
+        "survey": {
+          "n": 228,
+          "values": 1130,
+          "keySyntax": 2052,
+          "total": 3182
+        },
+        "orbital": {
+          "n": 5,
+          "values": 20,
+          "keySyntax": 50,
+          "total": 70
+        },
+        "hasLevels": {
+          "n": 228,
+          "values": 1134,
+          "keySyntax": 2736,
+          "total": 3870
+        },
+        "allLevels": {
+          "n": 228,
+          "values": 1140,
+          "keySyntax": 2736,
+          "total": 3876
+        },
+        "note": {
+          "n": 228,
+          "values": 108151,
+          "keySyntax": 1596,
+          "total": 109747
+        },
+        "regions": {
+          "n": 228,
+          "values": 43010,
+          "keySyntax": 2280,
+          "total": 45290
+        },
+        "_bookCount": {
+          "n": 228,
+          "values": 241,
+          "keySyntax": 2964,
+          "total": 3205
+        },
+        "_shelfBooks": {
+          "n": 58,
+          "values": 65,
+          "keySyntax": 812,
+          "total": 877
+        },
+        "_entryCount": {
+          "n": 228,
+          "values": 378,
+          "keySyntax": 3192,
+          "total": 3570
+        },
+        "_regionCount": {
+          "n": 228,
+          "values": 262,
+          "keySyntax": 3420,
+          "total": 3682
+        },
+        "_series": {
+          "n": 228,
+          "values": 4933,
+          "keySyntax": 2280,
+          "total": 7213
+        },
+        "_thumbUrl": {
+          "n": 228,
+          "values": 6648,
+          "keySyntax": 2736,
+          "total": 9384
+        },
+        "_url": {
+          "n": 228,
+          "values": 6420,
+          "keySyntax": 1596,
+          "total": 8016
+        },
+        "_reliefUrl": {
+          "n": 0,
+          "values": 0,
+          "keySyntax": 0,
+          "total": 0
+        },
+        "_reliefHdUrl": {
+          "n": 0,
+          "values": 0,
+          "keySyntax": 0,
+          "total": 0
+        }
+      },
+      "envelope": 27,
+      "bracesAndCommas": 4766
+    },
+    "scenarios": [
+      {
+        "sheets": 228,
+        "shelves": 58,
+        "filterBytes": 43239,
+        "raw": 316958,
+        "manifestHash": "cb18c4e20fd87c3ab1df7c2da3cba578c8f2506887fbddc2559be3a7e72750c0",
+        "compactAll": 254208,
+        "initial": 96842,
+        "lazyTotal": 156955,
+        "largest": 4344,
+        "firstWithLargest": 101186,
+        "gzip9": 29491
+      },
+      {
+        "sheets": 350,
+        "shelves": 88,
+        "filterBytes": 66287,
+        "raw": 448460,
+        "manifestHash": "d32a6a8db71e194415df7aa1df72a545c424a346615409a19b3e6f8920d44328",
+        "compactAll": 348252,
+        "initial": 112185,
+        "lazyTotal": 235446,
+        "largest": 4344,
+        "firstWithLargest": 116529,
+        "gzip9": 32347
+      },
+      {
+        "sheets": 500,
+        "shelves": 126,
+        "filterBytes": 95532,
+        "raw": 621595,
+        "manifestHash": "02663d97083ff27499018f16d0516d647552346044e46bd20d9f8ae542cd1cc3",
+        "compactAll": 475298,
+        "initial": 131743,
+        "lazyTotal": 342668,
+        "largest": 4362,
+        "firstWithLargest": 136105,
+        "gzip9": 35849
+      }
+    ]
+  },
+  "reliefIds": [
+    "middle-earth",
+    "middle-earth-beleriand",
+    "wheel-of-time",
+    "asoiaf",
+    "first-law",
+    "first-law-theaters",
+    "elderlings",
+    "earthsea",
+    "banished",
+    "malazan",
+    "kharkanas",
+    "necromancers",
+    "black-company",
+    "second-apocalypse",
+    "covenant",
+    "elric",
+    "empire-of-salt",
+    "empire-of-salt-darien",
+    "green-bone",
+    "wizard-knight-mythgarthr",
+    "gormenghast-outer",
+    "bas-lag-new-crobuzon",
+    "bas-lag",
+    "little-big",
+    "aegypt",
+    "between-two-fires",
+    "coldfire",
+    "dying-earth",
+    "urth",
+    "solar-blue-green",
+    "sun-eater-emesh",
+    "sun-eater-worlds",
+    "broken-earth",
+    "dune-arrakis",
+    "hyperion",
+    "rifters",
+    "red-rising-mars",
+    "red-rising-mercury",
+    "dark-winden",
+    "iliad",
+    "odyssey",
+    "aeneid",
+    "journey-to-the-west",
+    "moby-dick",
+    "ulysses",
+    "zafon",
+    "monte-cristo",
+    "dracula",
+    "pirate-freedom",
+    "blood-meridian",
+    "border-trilogy",
+    "outer-dark",
+    "gravitys-rainbow",
+    "mason-dixon",
+    "vineland"
+  ],
+  "regionInlineTrial": [
+    {
+      "sheets": 228,
+      "shelves": 58,
+      "raw": 321593,
+      "manifestHash": "c4a520136642c1cb265f20c384af725a6244a7d6f9d210ef01e4e0030e8ccf3e",
+      "compactAll": 253235,
+      "initial": 139563,
+      "lazyTotal": 113261,
+      "largest": 3200,
+      "firstWithLargest": 142763,
+      "gzip9": 47849
+    },
+    {
+      "sheets": 350,
+      "shelves": 88,
+      "raw": 456207,
+      "manifestHash": "ad041d3b2f4dee17c04c3691557f9a7a5c7da7a5de62f3497e095da58351bc3f",
+      "compactAll": 346801,
+      "initial": 177720,
+      "lazyTotal": 168460,
+      "largest": 3200,
+      "firstWithLargest": 180920,
+      "gzip9": 62050
+    },
+    {
+      "sheets": 500,
+      "shelves": 126,
+      "raw": 632461,
+      "manifestHash": "53bdac83271ba6990da192859b7fbafd738364453a6e75ae922b96f23ff98f75",
+      "compactAll": 473260,
+      "initial": 226236,
+      "lazyTotal": 246137,
+      "largest": 3218,
+      "firstWithLargest": 229454,
+      "gzip9": 80613
+    }
+  ],
+  "slots": [
+    "id",
+    "name",
+    "titleIndex",
+    "authorIndex",
+    "categoryIndex",
+    "previewIndex",
+    "chartIndex",
+    "archetypeIndex",
+    "flags",
+    "_bookCount",
+    "_shelfBooks",
+    "_entryCount",
+    "_regionCount",
+    "seriesIndex"
+  ],
+  "bits": [
+    "survey",
+    "hasLevels",
+    "allLevels",
+    "preferDark",
+    "orbital",
+    "_reliefUrl",
+    "_reliefHdUrl"
+  ],
+  "codec": "// node codec.js path/to/data/manifest.json\nconst fs=require(\"fs\"), eq=require(\"node:assert/strict\"), crypto=require(\"crypto\"), z=require(\"zlib\")\nconst json=JSON.stringify, bytes=x=>Buffer.byteLength(json(x)), hash=x=>crypto.createHash('sha256').update(json(x)).digest('hex')\nconst keys=[\"id\",\"name\",\"title\",\"author\",\"category\",\"preview\",\"chart\",\"archetype\",\"preferDark\",\"survey\",\"orbital\",\"hasLevels\",\"allLevels\",\"note\",\"regions\",\"_bookCount\",\"_shelfBooks\",\"_entryCount\",\"_regionCount\",\"_series\",\"_thumbUrl\",\"_url\",\"_reliefUrl\",\"_reliefHdUrl\"]\nfunction breakdown(m){\n const {worlds,...head}=m\n const per=(items,ks)=>Object.fromEntries(ks.map(k=>{\n  let rows=items.filter(w=>k in w)\n  const values=rows.reduce((s,w)=>s+bytes(w[k]),0)\n  const keySyntax=rows.length*(bytes(k)+1)\n  return [k,{n:rows.length,values,keySyntax,total:values+keySyntax}]\n }))\n const fields=per(worlds,keys), top=per([head],Object.keys(head))\n const sum=o=>Object.values(o).reduce((s,r)=>s+r.total,0)\n const bracesAndCommas=worlds.reduce((s,w)=>s+1+Object.keys(w).length,worlds.length+1)\n const envelope=2+Object.keys(head).length+bytes('worlds')+1\n eq.equal(sum(fields)+sum(top)+bracesAndCommas+envelope,bytes(m))\n return {top,fields,envelope,bracesAndCommas}\n}\nfunction expand(m,n){\n if(n===m.worlds.length)return m\n const x=structuredClone(m)\n for(let i=m.worlds.length;i<n;i++){\n  const w=structuredClone(m.worlds[i%m.worlds.length]), v=1+Math.floor(i/m.worlds.length)\n  const id=w.id\n  w.id+='-r'+v\n  for(const k of ['_url','_thumbUrl','_reliefUrl','_reliefHdUrl'])if(k in w)w[k]=w[k].replace(id+'.',w.id+'.')\n  const old=w.title\n  w.title+=' R'+v\n  x.shelfCounts[w.title]=m.shelfCounts[old]\n  x.worlds.push(w)\n }\n x.stats={books:x.worlds.reduce((a,w)=>a+(w._shelfBooks||0),0),sheets:n,entries:x.worlds.reduce((a,w)=>a+w._entryCount,0)}\n return x\n}\nfunction encode(m){\n const {worlds,...h}=m, t=[], lookup=new Map(), extra=[]\n function intern(x){\n  const k=json(x)\n  if(!lookup.has(k)){lookup.set(k,t.length);t.push(x)}\n  return lookup.get(k)\n }\n const r=worlds.map(w=>{\n  eq(Object.keys(w).every(k=>keys.includes(k)))\n  eq.equal(w._regionCount,w.regions.length)\n  const flags=[w.survey,w.hasLevels,w.allLevels,w.preferDark,w.orbital,!!w._reliefUrl,!!w._reliefHdUrl].reduce((a,b,i)=>a+(b?1<<i:0),0)\n  const s=intern(w.title)\n  ;(extra[s]??=[]).push([w.id,[w.note,w.regions]])\n  return [w.id,w.name,s,intern(w.author),intern(w.category),intern(w.preview),intern(w.chart),w.archetype?intern(w.archetype):-1,flags,w._bookCount,w._shelfBooks??-1,w._entryCount,w._regionCount,intern(w._series)]\n })\n const shards=Object.fromEntries(Object.keys(extra).map(k=>[k,extra[k]]))\n const digests=Object.fromEntries(Object.entries(shards).map(([k,x])=>[k,hash(x)]))\n return [{v:2,h,t,r,digests},shards]\n}\nfunction decode({v,h,t,r,digests},shards){\n eq.equal(v,2)\n for(const [k,d] of Object.entries(digests))eq.equal(hash(shards[k]),d)\n const notes=new Map(Object.values(shards).flat())\n eq.equal(notes.size,r.length)\n return {...h,worlds:r.map(([id,name,s,a,c,p,b,f,mask,count,shelf,entries,nRegions,series])=>{\n  eq.equal(mask & ~127,0)\n  eq(notes.has(id))\n  const [note,regions]=notes.get(id)\n  eq.equal(nRegions,regions.length)\n  return {id,name,title:t[s],author:t[a],category:t[c],preview:t[p],chart:t[b],\n    ...(f>=0?{archetype:t[f]}:{}),...(mask&8?{preferDark:true}:{}),\n    survey:!!(mask&1),...(mask&16?{orbital:true}:{}),hasLevels:!!(mask&2),allLevels:!!(mask&4),\n    note,regions,_bookCount:count,...(shelf>=0?{_shelfBooks:shelf}:{}),\n    _entryCount:entries,_regionCount:regions.length,_series:t[series],_thumbUrl:'thumbs/'+id+'.svg',_url:'data/'+id+'.json',\n    ...(mask&32?{_reliefUrl:'relief/'+id+'.webp'}:{}),...(mask&64?{_reliefHdUrl:'relief-hd/'+id+'.webp'}:{})}\n })}\n}\nfunction run(m){\n const [shell,shards]=encode(m), parts=Object.values(shards).map(bytes)\n const terms=m.worlds.map(w=>w.regions)\n shell.regionDigest=hash(terms)\n eq.deepStrictEqual(terms,shell.r.map(r=>shards[r[2]].find(y=>y[0]===r[0])[1][1]))\n eq.deepStrictEqual(decode(...JSON.parse(json([shell,shards]))),m)\n eq.equal(hash(decode(shell,shards)),hash(m))\n const bad=structuredClone(shards);Object.values(bad)[0][0][1]='corrupt'\n eq.throws(()=>decode(shell,bad))\n const damaged=structuredClone(shell);damaged.r[0][8]|=128\n eq.throws(()=>decode(damaged,shards))\n return {sheets:m.worlds.length,shelves:parts.length,filterBytes:bytes(terms),raw:bytes(m),manifestHash:hash(m),compactAll:bytes({shell,shards}),initial:bytes(shell),lazyTotal:parts.reduce((x,y)=>x+y,0),largest:Math.max(...parts),firstWithLargest:bytes(shell)+Math.max(...parts),gzip9:z.gzipSync(json(shell),{level:9}).length}\n}\nconst m=JSON.parse(fs.readFileSync(process.argv[2],\"utf8\"))\nconsole.log(json({detail:breakdown(m),scenarios:[228,350,500].map(n=>run(expand(m,n)))}))\n",
+  "selfCheck": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport json,subprocess\nd=json.loads(Path('research/architecture/manifest-scaling.json').read_text())\nPath('.scratch').mkdir(exist_ok=True)\nwith TemporaryDirectory(dir='.scratch') as tmp:\n    p=Path(tmp)\n    js=p/'codec.js'\n    js.write_text(d['codec'])\n    file=p/'site/data/manifest.json'\n    subprocess.run(['node','tools/build.js','--vector-only','--site',str(p/'site')],check=True)\n    for name in ['vector','deployed']:\n        if name=='deployed':\n            m=json.loads(file.read_text())\n            for w in m['worlds']:\n                if w['id'] in d['reliefIds']:\n                    w['_reliefUrl']='relief/'+w['id']+'.webp'\n                    w['_reliefHdUrl']='relief-hd/'+w['id']+'.webp'\n            file.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')))\n        result=json.loads(subprocess.check_output(['node',str(js),str(file)]))\n        assert result['detail']==d[name]['detail']\n        assert len(result['scenarios'])==3\n        for actual,expected in zip(result['scenarios'],d[name]['scenarios']):\n            assert actual['firstWithLargest']<200000 and actual['initial']<actual['raw']\n            assert all(actual[k]==v for k,v in expected.items() if k!='gzip9')\nprint('Six manifest round trips plus shard and flag mutations passed')\n",
+  "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2"
+}

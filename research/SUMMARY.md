@@ -12,6 +12,12 @@ All 144 targets resolve in the full reader. The 29 Bible aliases need separate r
 
 [new-collections-audit](audit-v2/new-collections-audit.md) · [epics-audit](audit-v2/epics-audit.md) · [novels-audit](audit-v2/novels-audit.md) · [abbey-audit](audit-v2/abbey-audit.md) · [diagrams-65-audit](audit-v2/diagrams-65-audit.md) · [comparisons-audit](audit-v2/comparisons-audit.md) · [Baseline 24e3dd9](https://github.com/spincyc/mythograph/tree/24e3dd9c56429f42f675ae4d0523153d3b307c4e)
 
+### Wave 16 · Measure shelf compaction, search ranking and rendering costs
+
+The deployed manifest costs 321,593 bytes. A lossless prototype keeps initial shelf metadata under 132,000 bytes in the 500-sheet scenario. Search timings are warm CPU observations. Compare thumbnail decoration costs and cached drawing with the full layout cost before choosing a frame budget.
+
+[manifest-scaling](architecture/manifest-scaling.md) · [search-scaling](architecture/search-scaling.md) · [render-performance](architecture/render-performance.md) · [canvas-layers](architecture/canvas-layers.md) · [Baseline 86cf59d](https://github.com/spincyc/mythograph/tree/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.

@@ -1,0 +1,401 @@
+{
+  "title": "Search across shelves, witnesses and companion readers",
+  "summary": "The 943,753-byte v3 index round-trips through a 463,976-byte front-coded delta stream. The full scorer reached 3.055 ms warm p95 and 7.968 ms on a synthetic doubled workload.",
+  "confidence": "Exact baseline bytes and lookup checks. Node timings exclude I/O and rendering. The ten extra comparison titles are fixtures.",
+  "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+  "targets": [
+    "data/search.json",
+    "atlas/reader/search.js",
+    "tools/build.js",
+    "data/comparisons.json",
+    "tools/bible.js"
+  ],
+  "citations": [
+    {
+      "type": "primary",
+      "label": "v3 encoder and alias tables",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/tools/build.js#L1529-L1613"
+    },
+    {
+      "type": "primary",
+      "label": "Live scoring, Bible and study routing",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/atlas/reader/search.js#L171-L349"
+    },
+    {
+      "type": "primary",
+      "label": "bibleIndex and travelIndex",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/tools/bible.js"
+    },
+    {
+      "type": "primary",
+      "label": "Raw search budget",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/.github/workflows/pages.yml#L69"
+    },
+    {
+      "type": "primary",
+      "label": "Fifteen live atlas names and IDs",
+      "url": "https://github.com/spincyc/mythograph/blob/86cf59de6c9df83ddc843500d7f94e1c12ecb4c2/data/comparisons.json"
+    },
+    {
+      "type": "secondary",
+      "label": "MDN · String normalization and canonical equivalence",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize"
+    }
+  ],
+  "budget": 1228800,
+  "classification": {
+    "primary": "Pinned input and observed benchmark results",
+    "inferred": "All ranking weights, proposed encodings, suffix duplicates and ten additional atlas titles"
+  },
+  "units": {
+    "fields": "[entries, UTF-8 JSON bytes], version scalar has zero entries",
+    "transport": "[bytes, gzip level 9 bytes]",
+    "timing": "[p50,p95,p99,max] milliseconds, nearest rank",
+    "samples": "query and first two [fixture-local primary key, display title] pairs. Bible keys carry their verse."
+  },
+  "observed": {
+    "node": "v26.15.0",
+    "hash": "dd3e4619d70e10f945fe3579be273959f48f35e9abe95ddd9b3a5bb6a49855ac",
+    "count": {
+      "worlds": 228,
+      "collections": 58,
+      "books": 73,
+      "studies": 8,
+      "travelers": 165,
+      "atlases": 15,
+      "future": 10,
+      "visits": 37774,
+      "items": 56664,
+      "terms": 17278,
+      "buckets": 384
+    },
+    "fields": {
+      "v": [
+        0,
+        1
+      ],
+      "t": [
+        16664,
+        334575
+      ],
+      "r": [
+        18619,
+        285798
+      ],
+      "g": [
+        9749,
+        310079
+      ],
+      "p": [
+        541,
+        12240
+      ],
+      "a": [
+        47,
+        1029
+      ]
+    },
+    "transport": {
+      "json": [
+        943753,
+        268009
+      ],
+      "varint": [
+        553903,
+        273352
+      ],
+      "prefix": [
+        508314,
+        291626
+      ],
+      "delta": [
+        509565,
+        266938
+      ],
+      "both": [
+        463976,
+        285063
+      ]
+    },
+    "shelves": {
+      "count": 58,
+      "total": [
+        853470,
+        272145
+      ],
+      "max": [
+        99527,
+        25404
+      ]
+    },
+    "samples": [
+      [
+        "a",
+        [
+          [
+            "r/563",
+            "Arwen"
+          ],
+          [
+            "r/567",
+            "Aragorn"
+          ]
+        ]
+      ],
+      [
+        "the",
+        [
+          [
+            "r/583",
+            "Théoden"
+          ],
+          [
+            "r/2198",
+            "The Dogman"
+          ]
+        ]
+      ],
+      [
+        "Feanor",
+        [
+          [
+            "r/539",
+            "Fëanor"
+          ],
+          [
+            "r/426",
+            "Fëanor"
+          ]
+        ]
+      ],
+      [
+        "Curufinwe",
+        [
+          [
+            "r/539",
+            "Fëanor"
+          ]
+        ]
+      ],
+      [
+        "ingoldo",
+        [
+          [
+            "r/541",
+            "Finarfin"
+          ],
+          [
+            "r/544",
+            "Finrod Felagund"
+          ]
+        ]
+      ],
+      [
+        "Dantes",
+        [
+          [
+            "r/16960",
+            "Dantès & Yanina · Six Identities & Haydée"
+          ],
+          [
+            "r/16970",
+            "Old Dantès"
+          ]
+        ]
+      ],
+      [
+        "Salk Elan",
+        [
+          [
+            "r/4057",
+            "Pearl"
+          ]
+        ]
+      ],
+      [
+        "dracla",
+        [
+          [
+            "r/17076",
+            "Dracula"
+          ],
+          [
+            "r/17117",
+            "Dracula"
+          ]
+        ]
+      ],
+      [
+        "John 3:16",
+        [
+          [
+            "bible/JOH/3:16",
+            null
+          ]
+        ]
+      ],
+      [
+        "4 Kings 6:24",
+        [
+          [
+            "bible/2KI/6:24",
+            null
+          ]
+        ]
+      ],
+      [
+        "psalm 118:176",
+        [
+          [
+            "bible/PSA/118:176",
+            null
+          ]
+        ]
+      ],
+      [
+        "Names in shadow",
+        [
+          [
+            "study/names",
+            "Names in shadow"
+          ]
+        ]
+      ],
+      [
+        "siege",
+        [
+          [
+            "compare/siege",
+            "Sieges and attrition"
+          ],
+          [
+            "r/5946",
+            "Siege of Capustan"
+          ]
+        ]
+      ],
+      [
+        "Shipwrecks",
+        [
+          [
+            "fixture/16",
+            "Shipwrecks & Castaways"
+          ]
+        ]
+      ],
+      [
+        "labyrinths of law",
+        [
+          [
+            "fixture/23",
+            "Labyrinths of Law & Bureaucracy"
+          ]
+        ]
+      ],
+      [
+        "Moby-Dick",
+        [
+          [
+            "r/15902",
+            "Moby-Dick"
+          ],
+          [
+            "r/15998",
+            "Moby-Dick"
+          ]
+        ]
+      ],
+      [
+        "zzzzzzzzz",
+        []
+      ],
+      [
+        "Fëanor",
+        [
+          [
+            "r/539",
+            "Fëanor"
+          ],
+          [
+            "r/426",
+            "Fëanor"
+          ]
+        ]
+      ],
+      [
+        "Ithaca",
+        [
+          [
+            "r/15302",
+            "Ithaca"
+          ],
+          [
+            "g/8543/0",
+            "Ithaca"
+          ]
+        ]
+      ],
+      [
+        "The Aeneid",
+        [
+          [
+            "r/15254",
+            "The Aeneid"
+          ],
+          [
+            "r/15314",
+            "The Aeneid"
+          ]
+        ]
+      ]
+    ],
+    "timing": {
+      "prefix": {
+        "count": 600,
+        "checksum": 3990,
+        "ms": [
+          0.109,
+          2.605,
+          6.063,
+          10.636
+        ],
+        "over15": 0
+      },
+      "substring": {
+        "count": 600,
+        "checksum": 6480,
+        "ms": [
+          1.035,
+          4.331,
+          7.475,
+          28.25
+        ],
+        "over15": 2
+      },
+      "full": {
+        "count": 600,
+        "checksum": 6570,
+        "ms": [
+          0.919,
+          3.055,
+          5.416,
+          6.005
+        ],
+        "over15": 0
+      },
+      "doubleLoad": {
+        "count": 600,
+        "checksum": 8340,
+        "ms": [
+          1.72,
+          7.968,
+          10.506,
+          14.073
+        ],
+        "over15": 0
+      }
+    }
+  },
+  "benchmarkJS": "// Run from repository root with node -e, no network, no files written.\nconst fs=require('node:fs'),crypto=require('node:crypto'),z=require('node:zlib'),assert=require('node:assert/strict');\nconst {performance}=require('node:perf_hooks');\nconst worlds=require('./tools/data').compile().worlds;\nconst raw=require('./tools/build').buildCompactSearch(worlds);\nconst live=Buffer.from(JSON.stringify(raw));\nif(process.env.SEARCH_FILE)assert.deepEqual(fs.readFileSync(process.env.SEARCH_FILE),live);\nconst {bibleIndex,travelIndex}=require('./tools/bible');\nconst b=bibleIndex(),travel=travelIndex();\nconst source=fs.readFileSync('tools/build.js','utf8');\nconst studies=JSON.parse(source.match(/const STUDY_CATALOG = (\\[[\\s\\S]*?\\]);/)[1].replace(/,\\s*\\]/g,']'));\nconst comparisons=require('./data/comparisons.json').atlases;\nconst proposed=['Shipwrecks & Castaways','Trials, Inquisitions & Confessions','Underworlds & Katabases','Letters That Arrive Too Late','Cursed & Circulating Objects','Feasts, Banquets & Poisoned Cups','Unreliable Chroniclers & Forged Archives','Labyrinths of Law & Bureaucracy','Eclipses, Storms & Omens','Exiles & Contested Homecomings'];\nconst bytes=x=>Buffer.byteLength(JSON.stringify(x));\nconst fields=['r','g','p','a'];\nfunction pack(prefix,delta){\n const out=[4,+prefix,+delta];\n const varint=n=>{assert(Number.isSafeInteger(n)&&n>=0&&n<2**31);while(n>=128){out.push((n&127)|128);n>>>=7}out.push(n)};\n let last=Buffer.alloc(0);\n const terms=raw.t.map((v,i)=>[v,i]);\n if(prefix)terms.sort(([x],[y])=>x<y?-1:x>y?1:0);\n varint(terms.length);\n for(const [word,id] of terms){\n  const text=Buffer.from(word);let k=0;\n  if(prefix){while(k<text.length&&last[k]===text[k])k++;varint(id);varint(k)}\n  varint(text.length-k);for(let j=k;j<text.length;j++)out.push(text[j]);last=text;\n }\n for(const field of fields){\n  const prev=[];varint(raw[field].length);\n  for(const row of raw[field]){\n   varint(row.length);\n   row.forEach((n,j)=>{let diff=n-(prev[j]??0);prev[j]=n;varint(delta?(diff<0?-2*diff-1:2*diff):n)});\n  }\n }\n return Buffer.from(out);\n}\nfunction unpack(buf){\n const [v,prefix,delta]=buf;assert.equal(v,4);let i=3;\n const next=()=>{let x=0;for(let shift=0;shift<=28;shift+=7){assert(i<buf.length);let n=buf[i++];x+=(n&127)*2**shift;if(n<128)return x}throw Error('overflow')};\n let last=Buffer.alloc(0);const result={v:3,t:[]};\n for(let n=next(),j=0;j<n;j++){\n  let pos=prefix?next():j,k=prefix?next():0,l=next();assert(k<=last.length&&i+l<=buf.length);\n  last=Buffer.concat([last.subarray(0,k),buf.subarray(i,i+l)]);i+=l;result.t[pos]=last.toString();\n }\n for(const field of fields){\n  const prev=[];result[field]=[];\n  for(let n=next();n--;){\n   const row=[];for(let j=0,m=next();j<m;j++){let d=next();row.push(prev[j]=delta?(prev[j]??0)+(d%2?-(d+1)/2:d/2):d)}\n   result[field].push(row);\n  }\n }\n assert.equal(i,buf.length);return result;\n}\nconst size=buf=>[buf.length,z.gzipSync(buf,{level:9}).length];\nconst transport={json:size(live)};\nfor(const [name,p,d] of [['varint',0,0],['prefix',1,0],['delta',0,1],['both',1,1]]){\n const buf=pack(p,d);transport[name]=size(buf);\n assert.deepEqual(unpack(buf),raw);assert.throws(()=>unpack(buf.subarray(0,-1)));\n}\nconst shards=new Map();\nfor(const w of worlds)shards.set(w.title,{v:3,t:[],r:[],g:[],p:[],a:[]});\nconst remaps=new Map([...shards.keys()].map(id=>[id,new Map()]));\nfor(const f of fields)for(const [wi,...row] of raw[f]){\n const title=worlds[wi].title,map=remaps.get(title),part=shards.get(title);\n part[f].push([wi,...row.map((n,j)=>{\n  if(f==='r'&&j===1)return n;\n  if(!map.has(n)){map.set(n,part.t.length);part.t.push(raw.t[n])}\n  return map.get(n)\n })]);\n}\nconst shardSizes=[...shards.values()].map(part=>size(Buffer.from(JSON.stringify(part))));\nconst shelves={count:shardSizes.length,total:[0,1].map(i=>shardSizes.reduce((s,x)=>s+x[i],0)),max:[0,1].map(i=>Math.max(...shardSizes.map(x=>x[i])))};\nfor(const f of fields)for(const [name,part] of shards){\n const expected=raw[f].filter(([wi])=>worlds[wi].title===name),order=[...remaps.get(name).keys()];\n assert.deepEqual(part[f].map(([wi,...row])=>[wi,...row.map((n,j)=>f==='r'&&j===1?n:order[n])]),expected);\n}\nconst fold=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f'’]/g,'').toLowerCase().replace(/[-.\\s]+/g,' ').trim();\nconst aliasP=new Map(raw.p.map(([w,n,...a])=>[w+'/'+n,a])),aliasR=new Map(raw.a.map(([w,b,n,...a])=>[w+'/'+b+'/'+n,a]));\nconst items=[],byTerm=new Map();\nfunction add(key,type,title,aliases=[],scope=''){\n const id=items.length;items.push({key,type,title,scope});\n for(const [i,name] of [title,...aliases].entries()){\n  const t=fold(name);if(!t)continue;\n  if(!byTerm.has(t))byTerm.set(t,[]);\n  byTerm.get(t).push([id,i===0?0:1]);\n }\n}\nconst table=i=>raw.t[i];\nraw.r.forEach(([w,n,type,book],i)=>{\n const a=type===9?aliasP.get(w+'/'+n):type===4?aliasR.get(w+'/'+book+'/'+n):[];\n add('r/'+i,type,table(n),(a||[]).map(table),worlds[w].title);\n});\nraw.g.forEach(([w,b,n,...stops],i)=>stops.forEach((s,j)=>add('g/'+i+'/'+j,6,table(s),[],worlds[w].title)));\nfor(const [code,name,title,web] of b)add('bible/'+code,'book',name,[title,code,web,...(code==='PSA'?['psalm']:[])]);\nfor(const [track,name,,,aliases] of travel)add('track/'+track,'track',name,aliases);\nfor(const [id,title,work,question] of studies)add('study/'+id,'study',title,[id,work,question],work);\nfor(const {id,title,question} of comparisons)add('compare/'+id,'atlas',title,[id,question]);\nproposed.forEach((t,i)=>add('fixture/'+(i+16),'atlas',t));\nconst terms=[...byTerm.keys()],prefixes=new Map(),lengths=new Map();\nfunction put(map,k,i){if(!map.has(k))map.set(k,[]);map.get(k).push(i)}\nterms.forEach((t,i)=>{put(prefixes,t.slice(0,2),i);put(lengths,t.length,i)});\nfunction edit(a,b){\n if(a===b)return false;\n if(a.length>b.length)[a,b]=[b,a];\n if(b.length-a.length>1)return false;\n let i=0;while(i<a.length&&a[i]===b[i])i++;\n return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1);\n}\nconst seen=new Uint16Array(2*items.length), scores=new Uint16Array(2*items.length);let seq=0;\nfunction search(query,mode='full',scope='',copies=1){\n const q=fold(query);if(!q)return [];\n const addr=q.match(/^(.+?) (\\d+)(?::(\\d+))?$/);\n if(addr&&!scope){\n  const books=b.filter(([code,name,title,web])=>[code,name,title,web,...(code==='PSA'?['psalm']:[])].map(fold).includes(addr[1]));\n  const ch=+addr[2],vs=+(addr[3]||1);\n  if(books.length)return books.filter(x=>ch>0&&vs>0&&x[4][ch-1]>=vs).map(x=>({key:'bible/'+x[0]+'/'+ch+':'+vs}));\n }\n if(++seq>=65535){seen.fill(0);seq=1}\n let count=0; const buckets=new Uint32Array(332);\n function accept(tier,t){\n  for(const [id,alias] of byTerm.get(t)){\n   const item=items[id];if(scope&&item.scope!==scope)continue;\n   const score=100*tier+(item.type===9?0:item.type===6?30:10)+alias;\n   if(seen[id]!==seq){seen[id]=seq;count++}\n   else if(scores[id]<=score)continue;\n   else buckets[scores[id]]--;\n   scores[id]=score;buckets[score]++;\n  }\n }\n const prefixOnly=mode==='prefix'&&q.length>=2;\n for(let c=0;c<copies;c++){\n  if(prefixOnly){for(const i of prefixes.get(q.slice(0,2))||[])if(terms[i].startsWith(q))accept(terms[i]===q?0:1,terms[i])}\n  else for(const t of terms){\n   if(t===q)accept(0,t);else if(t.startsWith(q))accept(1,t);else if(t.includes(q))accept(2,t);\n  }\n  if(mode==='full'&&q.length>=5&&q.length<=64&&!count)\n   for(const l of [q.length-1,q.length,q.length+1])for(const i of lengths.get(l)||[])if(edit(q,terms[i]))accept(3,terms[i]);\n }\n if(!count)return [];\n let offset=0;\n for(let k=0;k<buckets.length;k++){const n=buckets[k];buckets[k]=offset;offset+=n}\n const out=Array(Math.min(40,count));\n for(let id=0;id<items.length;id++)if(seen[id]===seq){\n  const score=scores[id],slot=buckets[score]++;\n  if(slot<40)out[slot]={...items[id],score};\n }\n return out;\n}\nconst queries=['a','the','Feanor','Curufinwe','ingoldo','Dantes','Salk Elan','dracla','John 3:16','4 Kings 6:24','psalm 118:176','Names in shadow','siege','Shipwrecks','labyrinths of law','Moby-Dick','zzzzzzzzz','Fëanor','Ithaca','The Aeneid'];\nconst samples=queries.map(q=>[q,search(q).slice(0,2).map(x=>[x.key,x.title||null])]);\nassert.equal(search('Curufinwe')[0].title,'Fëanor');assert.equal(search('Salk Elan')[0].title,'Pearl');\nassert.deepEqual(search('Feanor'),search('Fe\\u0308anor'));\nassert(search('ingoldo').filter(x=>x.type===9).length>=2);\nassert(search('dracla').some(x=>x.title==='Dracula'));\nassert.equal(search('4 Kings 6:24')[0].key,'bible/2KI/6:24');\nassert.equal(search('psalm 118:176')[0].key,'bible/PSA/118:176');\nfor(const invalid of ['psalm 118:177','Acts 27:45','John 0:1','John 1:0'])assert.deepEqual(search(invalid),[]);\nassert.deepEqual(search('Curufinwe','full','Dracula'),[]);\nfor(const [code,name] of b)assert(search(name+' 1:1').some(x=>x.key==='bible/'+code+'/1:1'));\nfor(const [id,title] of studies)assert(search(title).some(x=>x.key==='study/'+id));\nfor(const {id,title} of comparisons)assert(search(title).some(x=>x.key==='compare/'+id));\nproposed.forEach((t,i)=>assert(search(t).some(x=>x.key==='fixture/'+(16+i))));\nfunction timing(mode,copies=1){\n const times=[];let checksum=0;\n for(let r=-5;r<30;r++)for(let i=0;i<queries.length;i++){\n  const q=queries[(i+30+r)%queries.length],start=performance.now();\n  const out=search(q,mode,'',copies);const ms=performance.now()-start;\n  if(r>=0){times.push(ms);checksum+=out.length}\n }\n times.sort((a,b)=>a-b);\n return {count:times.length,checksum,ms:[.5,.95,.99,1].map(p=>+times[Math.ceil(p*times.length)-1].toFixed(3)),over15:times.filter(n=>n>=15).length};\n}\nconst count={worlds:worlds.length,collections:shards.size,books:b.length,studies:studies.length,travelers:travel.length,atlases:comparisons.length,future:proposed.length,visits:raw.g.reduce((s,row)=>s+row.length-3,0),items:items.length,terms:terms.length,buckets:prefixes.size};\nconst timingResult={prefix:timing('prefix'),substring:timing('substring'),full:timing('full')};\nconst liveItems=items.length;\nfor(const item of items.slice())items.push({...item,key:'fixture/'+item.key,title:item.title+' ∗'});\nfor(const t of terms.slice()){\n const i=terms.length,copy=t+' ∗';\n assert(!byTerm.has(copy));terms.push(copy);\n byTerm.set(copy,byTerm.get(t).map(([id,a])=>[id+liveItems,a]));\n put(prefixes,copy.slice(0,2),i);put(lengths,copy.length,i)\n}\ntimingResult.doubleLoad=timing('full');\nconsole.log(JSON.stringify({node:process.version,hash:crypto.createHash('sha256').update(live).digest('hex'),count,fields:Object.fromEntries(Object.entries(raw).map(([k,x])=>[k,[x.length||0,bytes(x)]])),transport,shelves,samples,timing:timingResult}));\n",
+  "selfCheck": "import json, subprocess\nfrom pathlib import Path\nd=json.loads(Path('research/architecture/search-scaling.json').read_text())\nr=json.loads(subprocess.check_output(['node','-e',d['benchmarkJS']],text=True))\nold=d['observed']\nfor k in ['hash','count','fields','samples']: assert r[k]==old[k], k\nfor k,v in r['transport'].items(): assert v[0]==old['transport'][k][0]\nfor k in ['total','max']: assert r['shelves'][k][0]==old['shelves'][k][0]\nfor k,v in r['timing'].items():\n assert v['count']==600 and v['checksum']==old['timing'][k]['checksum']\n print(k,'p50/p95/p99/max',v['ms'],'>=15ms',v['over15'])\nassert r['transport']['json'][0] < d['budget']\n"
+}
