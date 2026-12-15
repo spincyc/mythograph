@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A score for six voices · Ulysses · Study 05</title>
+<style>
+:root{color-scheme:dark;--sea:#0c222c;--ink:#f3ecd5;--grey:#afc7c7;--rule:#38515a;--red:#ff916b;--gold:#f5cc81;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--sea);font:16px/1.5 var(--sans)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;background:none;padding:0;border:0;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+main,header,footer{width:min(90%,1370px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:77px;border-bottom:1px solid var(--rule);font-size:14px}
+header a{text-decoration:none}
+header strong{font:normal 18px var(--serif);letter-spacing:.02em}
+header strong em{color:var(--gold)}
+.small{font:600 11px/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase}
+header .small{color:var(--grey)}
+main{display:grid;grid-template-columns:40% 58%;justify-content:space-between;grid-template-rows:auto auto 1fr;align-content:center;padding:clamp(24px,2.8vw,52px) 0 30px}
+.opening{padding-top:1.3vw}
+.opening p{font:19px/1.45 var(--serif);color:#c8d9d8;max-width:26em;margin:18px 0 0}
+h1,h2,p{margin:0}
+h1{font:normal clamp(56px,6.25vw,102px)/.96 var(--serif);letter-spacing:-.047em}
+h1 em{color:var(--red);display:block;font-weight:normal}
+#voices{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);gap:0 14px}
+#voices button{display:flex;align-items:center;gap:11px;min-height:52px;position:relative;text-align:left;font:19px var(--serif);border-bottom:1px solid var(--rule)}
+#voices b{font:normal 12px monospace;color:var(--grey)}
+#voices button[aria-pressed=true],#voices button[aria-pressed=true] b{color:var(--red);border-color:var(--red)}
+#voices button[aria-pressed=true]::after{content:"";width:6px;height:6px;border-radius:100%;background:currentColor;margin-left:auto}
+#reading{padding-top:32px}
+#reading .small{color:var(--red)}
+#reading h2{font:normal clamp(27px,2.55vw,46px)/1.12 var(--serif);letter-spacing:-.028em;margin:8px 0 12px}
+#reading p{font:17px/1.55 var(--serif);color:#d3dedd;max-width:29em}
+#reading a{display:inline-block;font-size:13px;margin-top:15px;color:var(--gold)}
+figure{grid-column:2;grid-row:1/4;margin:0;align-self:start}
+svg{display:block;width:100%;max-height:730px;aspect-ratio:1;overflow:visible}
+#disc{margin:-1.5% auto -1%}
+#disc text{fill:var(--ink);text-anchor:middle;font-family:var(--serif)}
+#disc .counter{font-size:72px;letter-spacing:-3px}
+#disc .caption{font:500 14px var(--sans);letter-spacing:1.5px;text-transform:uppercase;fill:var(--grey)}
+#disc .ring{cursor:pointer;--bar:#8aaeb3;--dot:var(--gold)}
+#disc .ring.active{--bar:var(--red);--dot:#ffe1a0}
+#disc .ring .tag{font:16px monospace;fill:var(--grey)}
+#disc .ring.active .tag{fill:var(--red);font-weight:bold}
+#disc .measure{font:13px monospace;fill:var(--grey)}
+#disc .ring .hover{opacity:0}
+#disc .ring.active .hover{opacity:.045}
+#spot{font:13px var(--sans);border-bottom:1px dotted currentColor;color:var(--grey);margin-right:21px}
+#spot[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+#spot:hover{color:white}
+@media(hover:hover){#disc .ring:hover .hover{opacity:.07}a:hover,#voices button:hover,#voices button:hover b,#filters button:hover{color:white}}
+#filters{display:flex;margin:8px auto 0;align-items:center;justify-content:center;gap:0}
+#filters button{padding:8px 16px;border-block:1px solid var(--rule);color:var(--grey);font:500 13px/22px var(--sans)}
+#filters button[aria-pressed=true]{color:var(--ink);border-color:var(--gold);background:#ffe2a009}
+#filters button.glyphs{font:700 21px/22px var(--serif);letter-spacing:.08em}
+figcaption{display:flex;justify-content:center;color:var(--grey);gap:8px 20px;flex-wrap:wrap;margin-top:15px;font-size:12px}
+figcaption span{display:inline-flex;align-items:center;gap:7px}
+figcaption i{display:inline-block}
+.stick{width:13px;height:14px;border-right:2px solid var(--red);background:linear-gradient(var(--red),var(--red)) 0 bottom/2px 6px no-repeat,linear-gradient(var(--red),var(--red)) 5px bottom/2px 10px no-repeat}
+.dot{width:7px;height:7px;background:var(--gold);border-radius:100%}
+footer{border-top:1px solid var(--rule);padding:20px 0 32px;align-items:flex-start;font:13px/1.65 var(--sans);color:var(--grey);gap:4%}
+footer div{flex:1}
+footer .small{color:var(--ink);margin:4px 0 7px}
+footer a{color:var(--ink)}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(min-width:901px) and (max-width:1100px){main{grid-template-columns:42% 56%}#voices{gap:0 7px}#voices button{font-size:16px;gap:5px}#filters button{padding-inline:10px}.opening p,#reading p{font-size:16px}#reading{padding-top:22px}#voices{margin-top:18px}}
+@media(max-width:900px){
+main,header,footer{width:min(91%,620px)}
+header{height:54px;font-size:13px}
+header strong{font-size:16px}
+header .small{font-size:10px;letter-spacing:.12em}
+main{display:flex;flex-direction:column;padding:25px 0 24px}
+.opening{padding:0}
+h1{font-size:clamp(30px,9.3vw,59px);white-space:nowrap}
+h1 em{display:inline}
+.opening p{font-size:16px;line-height:1.35;max-width:none;margin-top:11px}
+figure{width:100%;margin:10px auto 0}
+#disc{width:104%;margin:0 -2%}
+#disc .measure{font-size:19px}
+#disc .ring .tag{font-size:20px}
+#disc .caption{font-size:17px}
+#disc .name{font-size:30px}
+#filters{margin:0}
+#filters button{padding:7px clamp(8px,3vw,15px);font-size:12px}
+figcaption{font-size:11px;gap:5px 12px;margin-top:10px}
+#voices{gap:0 8px;margin-top:20px}
+#voices button{font-size:clamp(15px,4.3vw,19px);min-height:43px;gap:7px}
+#voices b{font-size:11px}
+#reading{padding-top:20px}
+#reading h2{font-size:29px}
+#reading p{font-size:17px;line-height:1.48;max-width:none}
+#reading a{margin-top:10px}
+footer{display:block;padding-top:14px}
+footer div+div{margin-top:14px}
+}
+@media(max-width:365px){header strong{font-size:14px}#voices button{gap:4px}#voices button[aria-pressed=true]::after{display:none}figcaption{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">‹ Studies</a>
+<strong>James Joyce &nbsp;·&nbsp; <em>Ulysses</em></strong>
+<span class="small">Study 05</span>
+</header>
+<main>
+<section class="opening">
+<h1>A score for <em>six voices</em></h1>
+<p>How often does Joyce let a voice pause? Read each ring clockwise from the top. Each holds the first 180 words of one episode.</p>
+</section>
+<figure aria-label="Punctuation in six openings">
+<svg id="disc" viewBox="-370 -370 740 740" role="img" aria-labelledby="discTitle discDesc">
+<title id="discTitle">A circular score of six passages from Ulysses</title>
+<desc id="discDesc"></desc>
+<g id="drawing"></g>
+</svg>
+<div id="filters" role="group" aria-label="Which words receive a gold dot">
+<button type="button" aria-pressed="true">All marks</button>
+<button type="button" class="glyphs" aria-label="Full stops, question marks and exclamation marks" aria-pressed="false">. ? !</button>
+<button type="button" class="glyphs" aria-label="Commas, colons and semicolons" aria-pressed="false">, : ;</button>
+<button type="button" aria-pressed="false">New blocks</button>
+</div>
+<figcaption><span><i class="stick"></i>Longer stroke, longer word</span><span><i class="dot"></i><span id="key">Word with punctuation</span></span></figcaption>
+</figure>
+<nav id="voices" aria-label="Select an episode"></nav>
+<article id="reading" aria-live="polite" aria-atomic="true"></article>
+<div id="summary" class="sr" aria-live="polite"></div>
+</main>
+<footer>
+<div>
+<h2 class="small">Reading the score</h2>
+<p>Choose a ring or its episode name. The gold dots mark words containing a selected sign. A word counts once even with several signs. Choose <em>New blocks</em> to mark the first word of each paragraph or heading. The center counts the selected words in the coral ring.</p>
+</div>
+<div>
+<h2 class="small">Text &amp; measure</h2>
+<p><a href="https://www.gutenberg.org/ebooks/4300" target="_blank" rel="noopener">Joyce, <em>Ulysses</em> · Project Gutenberg 4300 ↗</a>. Spaces separate words. Stroke length counts letters and digits. Only the six signs above count as punctuation here. The sample includes headings and speaker names and excludes episode numbers.</p>
+</div>
+<div>
+<h2 class="small">Six openings</h2>
+<p>These are readings of short passages. The length of a pause is yours to decide. Episode names follow the <a href="https://www.ulyssesguide.com/11-sirens" target="_blank" rel="noopener"><em>Ulysses</em> guide ↗</a>. Select an episode for its source text.</p>
+<p id="sources"></p>
+</div>
+</footer>
+<script>
+"use strict";
+// Opening samples from the HTML edition. One hexadecimal digit per word
+// gives its alphanumeric length. Marks and block starts are one-based.
+const voices = [
+  {episode:3,name:"Proteus",title:"An argument with himself",
+    text:"Stephen shuts his eyes and listens to his boots on the shore. Commands break into his thoughts. Two abrupt questions make a second voice seem to test the first.",
+    lengths:"b82372542247724a236124248383744549a48562383242642352466248328367442442331b725355238232892333447722214231444433763424355953633772a1216214145524745525433c73423b8237444252144154733447",
+    marks:"5: 11, 15. 24, 27, 30, 33. 34, 35, 36: 38. 42. 45: 47. 58. 59? 65, 66. 68. 74, 79. 84. 86? 87, 88. 101, 105. 110. 123. 129. 131, 136. 148. 149, 150: 152. 153: 162. 165. 166. 167! 178,",
+    blocks:[1,111]},
+  {episode:7,name:"Aeolus",title:"A city goes to press",
+    text:"A headline gives way to a list of tram destinations. Then the timekeeper calls them out. The commas come in crowds, and between them the page keeps starting over in the voices of the street and the newspaper.",
+    lengths:"235239a676567777399368738a4359a5983a575366678a64373842a55348871c31a545972344685a43623553523746a6386257638987255358118655279b773435a73889235b767c32763642237523756c762b73276522364954",
+    marks:"12, 13, 15, 18, 21, 22, 25, 30, 32, 33, 37, 39. 49: 52! 54, 56! 71, 76, 78. 79, 81! 98. 107, 114, 115. 116., 122, 123, 124, 125, 128, 130, 131, 135. 156. 171. 174, 177. 179.",
+    blocks:[1,8,50,53,57,79,82,87,136,140,172,180]},
+  {episode:11,name:"Sirens",title:"The ear gets there first",
+    text:"A coin rings. A clock answers. The two sounds take just four words and two full stops. Long before the pieces of the scene settle into place, the page has given us a beat to follow.",
+    lengths:"624539db95753595634741584445223d4174266254278884423a4526243144439b45443436545a614734286678445766157263545265564a76468644733381414543548632434745234434582486488a75754437354217933142",
+    marks:"6, 7. 9. 10, 15, 16. 17! 21. 25. 26. 31. 33. 41, 44. 45, 46: 47. 48! 51... 52? 58. 61, 62, 65. 67. 68. 70. 72: 76. 79. 81! 82. 86. 90. 92. 94. 95. 96. 98. 101. 104. 105. 107! 109. 110. 111. 112, 113! 114. 115. 118. 121. 122! 123! 125. 127! 133. 134. 136. 140. 141. 142. 146. 147! 149. 151. 152. 153, 154! 155. 156! 157! 158. 159. 160. 164. 172. 175: 176, 177.",
+    blocks:[1,8,10,17,22,26,32,34,45,48,53,59,68,80,87,91,95,114,116,126,134,141,143,148,152,156,158,161,165,173,178]},
+  {episode:15,name:"Circe",title:"The street takes the stage",
+    text:"A long direction in parentheses sets the scene at nighttown. Then calls and answers get their own lines. Listen for the colons. In the space of a few words, sounds in the street acquire speaking parts.",
+    lengths:"36682965929a3486335d36742564654545745a6377335844675365253647476838237a6273453451a84363542433243375636185464395954625551528159338863551743378386355358a473252155621457388148717372333",
+    marks:"6, 16, 23. 30. 36. 46. 59. 60, 63. 64. 69, 70, 75, 81. 85. 87: 88, 90, 95. 97: 101. 107, 111, 113, 118. 126. 128: 129! 130! 132: 139. 140! 142: 146? 148: 149. 150. 153. 156. 167, 168.",
+    blocks:[1,86,96,102,127,131,141,147,151]},
+  {episode:17,name:"Ithaca",title:"A question opens the floodgates",
+    text:"A nine-word question asks how Bloom and Stephen walked home. The answer takes 92 words, measuring their pace and turns with almost comic precision. A second question releases a list with nine commas in as many words.",
+    lengths:"487353769864267449548235553687386442744749522c23237626642744d247566523295b9277447436676d35236544335282433aa6595a765a5c43928235233923629f57b9b3586e835669735283433a923a88358672a75a43",
+    marks:"9? 33, 34: 35, 38, 41, 55: 56, 63, 65, 67, 68, 73. 74, 75, 88, 101. 110? 111, 112, 113, 114, 115, 116, 117, 118, 119, 137, 141, 145, 147, 150, 152, 153, 157, 160, 166, 168.",
+    blocks:[1,10,102,111,169]},
+  {episode:18,name:"Penelope",title:"Where would you breathe?",
+    text:"Molly moves from breakfast in bed to a hotel and the money Mrs Riordan never left her. All 180 words pass without any of the six punctuation marks. Try reading it aloud. Each time you choose to pause, you give the thought a slightly different shape.",
+    lengths:"372531544623233923416245344542422a22424145538247b343637427231532335421833637334854386233233a67233833343423583b333235324132353435233543442c382666324417335723542351435243163542253533",
+    marks:"",blocks:[1]}
+];
+const el = id => document.getElementById(id);
+const filters = [...el("filters").querySelectorAll("button")];
+const tests = [/[.,?!:;]/, /[.?!]/, /[,:;]/];
+const keys = ["Word with punctuation","Word with . ? !","Word with , : ;","Paragraph or heading start"];
+const label = v => String(v.episode).padStart(2,"0");
+const link = v => "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm#chap"+label(v);
+const gold = "#f5cc81";
+let selected = 2, filter = 0, locating = false;
+const passages=[[59,123],[1,56],[91,94],[86,101],[110,119],[13,77]];
+const options = voices.map((v,index)=>{
+  v.signs = new Map([...v.marks.matchAll(/(\d+)([.?!,:;]+)/g)].map(m=>[Number(m[1]),m[2]]));
+  const b = document.createElement("button");
+  b.innerHTML = "<b>"+label(v)+"</b>"+v.name;
+  b.addEventListener("click",()=>{selected=index;locating=false;draw()});
+  el("voices").append(b);
+  return b;
+});
+el("sources").innerHTML=voices.map(v=>'<a target="_blank" rel="noopener" href="'+link(v)+'">§ '+v.episode+'</a>').join(" · ");
+function hits(v){
+  if(filter===3)return new Set(v.blocks);
+  return new Set([...v.signs].filter(([,s])=>tests[filter].test(s)).map(([n])=>n));
+}
+function point(r,a){
+  const rad = a*Math.PI/180;
+  return [(r*Math.sin(rad)).toFixed(2),(-r*Math.cos(rad)).toFixed(2)];
+}
+function arc(r){
+  return "M"+point(r,10)+" A"+r+" "+r+" 0 1 1 "+point(r,350);
+}
+const angle = i => 10.8+i*338.4/179;
+function ring(v,index,set){
+  const active=index===selected;
+  const r=294-index*40;
+  const width=(r/112*1.52+.6).toFixed(1);
+  let bars="",dots="",highlight="";
+  const [start,end]=passages[index];
+  for(let n=0;n<v.lengths.length;n++){
+    const a=angle(n);
+    const bar="M"+point(r,a)+"L"+point(r+2*parseInt(v.lengths[n],16),a);
+    if(active && locating && n+1>=start && n+1<=end)highlight+=bar;
+    else bars+=bar;
+    if(set.has(n+1)){
+      const [x,y]=point(r-5,a);
+      dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(active?3.15:2.33)+'"/>';
+    }
+  }
+  return `<g class="ring ${active?"active":""}" data-ring="${index}" opacity="${locating && !active ? .32 : 1}">
+    <path d="${arc(r+12)}" class="hover" fill="none" stroke="#fff" stroke-width="39"/>
+    <path d="${arc(r-.7)}" stroke="${active?"#bd674d":"#38515a"}" fill="none"/>
+    <path d="${bars}" stroke="var(--bar)" stroke-width="${width}" fill="none" opacity="${locating && active ? .45 : 1}"/>
+    ${highlight ? `<path d="${highlight}" stroke="#fff6dd" stroke-width="${width}" fill="none"/>
+    <path d="M${point(r+32,angle(start-1)-.8)} A${r+32} ${r+32} 0 0 1 ${point(r+32,angle(end-1)+.8)}" stroke="#fff6dd" stroke-width="3" fill="none"/>` : ""}
+    <g fill="var(--dot)">${dots}</g>
+    <text class="tag" y="${-r-9}">${label(v)}</text>
+    <circle r="${r+12}" stroke="transparent" stroke-width="40" fill="none"/>
+  </g>`;
+}
+function scale(){
+  let s='<path d="'+arc(337)+'" fill="none" stroke="#526970"/>';
+  for(let n=1;n<=180;n++) {
+    const a=angle(n-1),major=n===1||n%30===0;
+    if(major||n%5===0)s+='<path stroke="#85a4a8" d="M'+point(337,a)+'L'+point(major?345:341,a)+'"/>';
+    if(major){
+      const [x,y]=point(357,a);
+      s+='<text class="measure" x="'+x+'" y="'+(+y+4)+'">'+n+'</text>';
+    }
+  }
+  return s+'<path d="M-15 -351h30l-6 -5m6 5l-6 5" stroke="'+gold+'" stroke-width="1.5" fill="none"/>';
+}
+const ticks=scale();
+function draw(){
+  const v=voices[selected], sets=voices.map(hits);
+  const n=sets[selected].size;
+  const count=(i)=>sets[i].size+" of 180";
+  const desc=voices.map((voice,i)=>voice.name+" "+count(i)).join(". ")+".";
+  el("drawing").innerHTML=ticks+voices.map((voice,i)=>ring(voice,i,sets[i])).join("")+`
+    <text y="-39" class="name" font-style="italic" font-size="26">${v.name}</text>
+    <text class="counter" y="25">${n}</text>
+    <path d="M-22 40H22" stroke="${gold}"/>
+    <text class="caption" y="61">of 180</text>`;
+  el("discDesc").textContent="From outside to inside. "+desc+" Letter count gives the length of each stroke. Gold dots indicate "+keys[filter].toLowerCase()+".";
+  el("key").textContent=keys[filter];
+  options.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+  filters.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===filter)));
+  el("summary").textContent=keys[filter]+". "+desc;
+  const [start,end]=passages[selected];
+  const content=`<div class="small">Episode ${label(v)} &nbsp;·&nbsp; ${v.name}</div><h2>${v.title}</h2><p>${v.text}</p>
+  <button id="spot" aria-pressed="false">Locate words ${start}–${end}</button>
+  <a target="_blank" rel="noopener" href="${link(v)}">Joyce, episode ${v.episode} ↗</a>`;
+  if(el("reading").dataset.index!==String(selected)){
+    el("reading").innerHTML=content;
+    el("reading").dataset.index=String(selected);
+    el("spot").onclick=()=>{locating=!locating;draw()};
+  }
+  el("spot").setAttribute("aria-pressed",String(locating));
+  el("spot").textContent=locating?"Show all six openings":"Locate words "+start+"–"+end;
+  if(locating)el("summary").textContent="Words "+start+" through "+end+" in "+v.name+" highlighted. "+[...sets[selected]].filter(i=>i>=start&&i<=end).length+" selected.";
+}
+filters.forEach((b,i)=>b.addEventListener("click",()=>{filter=i;draw()}));
+el("drawing").addEventListener("click",e=>{
+  const ring=e.target.closest("[data-ring]");
+  if(ring){selected=Number(ring.dataset.ring);locating=false;draw()}
+});
+draw();
+</script>
+</body>
+</html>

@@ -18,6 +18,8 @@ Some works benefit from separate positions for the same person. In [The Broken E
 
 ## Design studies
 
+[Explore eight working studies](visual-studies.md) of identity, causality, correspondence, water, punctuation, jade, observation and recurring words. Each has a source note and a comparison the reader can try.
+
 The last column below preserves possible visual questions for each work. A blank genealogy cell means the atlas currently uses other diagrams. See [the data specification](maps.md) for how to add a chart.
 
 | Collection | Timeline and event count | Genealogy with cards, unions and edges | Other directions |

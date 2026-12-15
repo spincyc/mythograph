@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One letter out of place · The Sorcerer’s House</title>
+<style>
+:root{--paper:#f6f1e5;--ink:#162f31;--sea:#155e61;--gold:#945311;--red:#b43621;--hair:#c6bdab;--sub:#505e59;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 var(--serif)}
+a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--red)}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.wrap{max-width:1360px;margin:auto;padding:0 clamp(20px,5.4vw,80px)}
+header,.folio,.pair,.stepper,.legend,.refs,.key,.rail{display:flex;align-items:center}
+header{height:82px;justify-content:space-between;border-bottom:1px solid var(--hair);gap:1em}
+header a{text-decoration:none}
+.rail{gap:20px}.rail a{font:500 15px var(--sans)}
+.folio,.label,.meta,.counter{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.folio{gap:18px;color:var(--sub)}.number{border-left:1px solid var(--hair);padding-left:20px}
+.work{font-size:21px}.work i{margin-left:.3em}
+main{display:grid;grid-template-columns:minmax(310px,40%) 1fr;column-gap:2%;grid-template-areas:"intro plate" "reading plate";align-content:center;min-height:min(735px,calc(100svh - 135px));padding:20px 0 24px}
+.intro{grid-area:intro;align-self:end}.reading{grid-area:reading;align-self:start;min-height:225px}
+.label,.meta{color:var(--red)}
+h1,h2,p,figure{margin:0}
+h1{font:400 clamp(49px,5.85vw,80px)/.97 var(--serif);letter-spacing:-.048em;margin:17px 0 21px}
+h1 i{color:var(--red);display:block}
+.intro p{max-width:423px;font-size:clamp(19px,1.65vw,23px);line-height:1.38}
+fieldset{border:none;padding:0;margin:28px 0 25px}
+legend{font:600 13px/1.25 var(--sans);padding:0 0 10px}
+.pair{display:inline-flex;border:1px solid var(--ink);padding:3px;border-radius:4px}
+.pair button{font:500 15px/1.25 var(--sans);padding:11px 18px;border-radius:2px}
+.pair [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.pair button[aria-pressed=false]:hover{background:#153c3f12}
+.reading{border-top:1px solid var(--hair);max-width:420px;padding-top:18px}
+.stepper{justify-content:space-between}
+.controls{display:flex;gap:8px}
+.controls button{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;font-size:22px}
+.controls button:hover{background:var(--ink);color:var(--paper)}
+h2{font-size:clamp(24px,2.2vw,30px);font-weight:400;letter-spacing:-.015em;line-height:1.3;margin:5px 0 7px}
+h2 .arr{font-family:var(--sans);font-size:.81em;color:var(--red);margin:0 .12em}
+.reading p{max-width:41ch;min-height:74px}
+.reading a,.refs,.legend{font:13px/1.45 var(--sans)}
+.reading a{color:var(--sea);display:inline-block;margin-top:10px}
+.plate{grid-area:plate;margin:0;align-self:center;min-width:0}
+svg{width:100%;max-height:690px;display:block;overflow:visible}
+.legend{justify-content:center;gap:22px;flex-wrap:wrap;margin:0 auto;color:var(--sub)}
+.key{gap:6px;white-space:nowrap}
+.key::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--sea);border:1.5px solid var(--sea)}
+.key.return::before{background:none;border-color:var(--gold)}
+.key.last::before{background:var(--red);border-color:var(--red)}
+.help{font:italic 16px var(--serif);color:var(--sub);text-align:center;margin-top:11px}
+.refs{justify-content:space-between;gap:32px;padding:17px 0;border-top:1px solid var(--hair);color:var(--sub)}
+details{border-top:1px solid var(--hair);padding:17px 0 28px}
+summary{cursor:pointer;font:600 14px var(--sans)}
+.source{max-width:75ch;margin:16px 0 0}
+#notes{display:flex;flex-wrap:wrap;gap:8px 19px;margin-top:12px;font:14px var(--sans)}
+#notes a{padding:6px 0}
+svg text{font-family:var(--serif);fill:var(--ink);user-select:none}
+svg .correspondent{font-size:30px;letter-spacing:.012em}
+svg .tag{font:600 13px var(--mono);letter-spacing:.08em}
+svg .value{font:600 17px var(--sans);fill:var(--paper)}
+svg .incoming .value{fill:var(--gold)}
+svg .badge{fill:var(--sea);stroke:var(--sea);stroke-width:1.5}
+svg .incoming .badge{fill:var(--paper);stroke:var(--gold);stroke-width:2}
+svg .numbered{cursor:pointer;outline:none}
+svg .numbered:hover .badge,svg .numbered:focus-visible .badge,svg .numbered.active:not(.last) .badge{fill:var(--ink);stroke:var(--ink)}
+svg .numbered:hover text,svg .numbered:focus-visible text,svg .numbered.active text{fill:white}
+svg .focus{fill:none;stroke:transparent;stroke-width:2.3}
+svg .numbered:focus-visible .focus{stroke:var(--ink)}
+svg .cord{stroke:var(--sea);fill:none;stroke-width:1.55}
+svg .cord.incoming{stroke:var(--gold)}
+svg .cord.emphasis{stroke:var(--ink);stroke-width:4}
+svg .tip{fill:var(--sea)}svg .tip.incoming{fill:var(--gold)}
+svg .tip.emphasis{fill:var(--ink)}
+svg .mark{fill:none;stroke:var(--red);stroke-width:4.3}
+svg .last .badge{fill:var(--red);stroke:var(--red)}
+svg .last .value{font:600 23px var(--sans)}
+svg .paper{fill:var(--paper)}
+svg .post{font:600 13px var(--mono);letter-spacing:.18em;fill:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:980px){
+ .wrap{padding:0 3.5vw}.folio .date{display:none}main{grid-template-columns:38% 60%;gap:2%;padding:30px 0}
+ .pair button{padding:11px 13px}.legend{gap:12px}.work{font-size:19px}
+}
+@media(max-width:800px){
+ .wrap{padding:0 6vw;max-width:660px}header{height:62px;gap:4px}
+ .rail{gap:10px}.number{padding-left:10px}.folio .study,.work span{display:none}.work{font-size:17px}
+ .rail a{font-size:14px}.folio{font-size:11px}
+ main{grid-template-columns:1fr;grid-template-areas:"intro" "plate" "reading";gap:0;padding:25px 0 0}
+ h1{font-size:clamp(40px,9.7vw,58px);line-height:1.05;margin:10px 0 13px}
+ h1 i{display:inline}.intro p{font-size:18px;max-width:100%;line-height:1.3}
+ .label{font-size:11px}
+ fieldset{margin:19px 0 18px}.pair{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ legend{padding-bottom:7px}.pair button{font-size:14px;padding:10px 2px}
+ .plate{margin:0 -3.2vw 17px}
+ .legend{gap:13px;font-size:12px}.key{gap:5px}.key::before{width:9px;height:9px}
+ .help{font-size:14px;margin-top:7px}.reading{max-width:none;min-height:205px;padding:13px 0 22px}
+ .reading p{min-height:0;max-width:100%}.refs{display:block;font-size:12px;padding:14px 0}.refs>*{display:block;margin:5px 0}
+ .controls button{width:40px;height:40px}.reading a{font-size:14px}
+ svg .value{font-size:20px}svg .correspondent{font-size:34px}svg .cord{stroke-width:2}
+ svg .post{font-size:16px}
+}
+</style>
+<body>
+<div class="wrap">
+<header>
+ <div class="rail"><a href="../index.html">‹ Studies</a><span class="folio number"><span><span class="study">Study </span>03</span></span></div>
+ <div class="work"><span>Gene Wolfe</span> <i>The Sorcerer’s House</i></div>
+</header>
+<main>
+ <section class="intro">
+  <div class="label">The correspondence &nbsp; / &nbsp; 44 letters</div>
+  <h1>One letter <i>out of place.</i></h1>
+  <p>Every one of the first 43 letters goes to Bax or comes from him. Then Millie gets a letter bearing the name of his twin, George.</p>
+  <fieldset>
+   <legend>Who writes letter 44?</legend>
+   <div class="pair">
+    <button aria-pressed="true" id="signed">George, as signed</button>
+    <button aria-pressed="false" id="hypothesis">Suppose it’s Bax</button>
+   </div>
+  </fieldset>
+ </section>
+ <figure class="plate" aria-labelledby="chartTitle">
+  <svg id="wheel" viewBox="0 0 720 696" role="group" aria-labelledby="chartTitle chartDesc">
+   <title id="chartTitle">The letters grouped by Bax’s five correspondents</title>
+   <desc id="chartDesc">In letters 1 to 43, Bax sends 29 letters and receives 14. Each spoke stands for one letter. The numbered ends identify its printed position. Select a number or use the arrow keys to see the sender, recipient and source.</desc>
+   <g transform="translate(360 354)">
+    <g id="arcs" aria-hidden="true"></g>
+    <g id="cords" aria-hidden="true"></g>
+    <g id="seal" aria-hidden="true">
+     <circle r="83" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.7"/>
+     <circle r="78" fill="var(--ink)"/>
+     <circle r="71" fill="none" stroke="var(--paper)" stroke-width=".85" stroke-dasharray="2 3"/>
+     <path d="M -20 -28 L0 -28 L20 -28 M-20 -28 V-52 H20 V-28 M-20 -52 L0 -37 L20 -52" stroke="var(--paper)" fill="none" stroke-width="1.65"/>
+     <text class="paper" y="16" font-size="50" text-anchor="middle">Bax</text>
+     <text id="count" class="post" y="45" text-anchor="middle">43 / 44</text>
+    </g>
+    <g id="letters"></g>
+    <g id="lastStroke" aria-hidden="true"></g>
+    <g id="last"></g>
+   </g>
+  </svg>
+  <figcaption>
+   <div class="legend"><span class="key">From Bax</span><span class="key return">To Bax</span><span class="key last">Letter 44</span></div>
+   <p class="help">Choose a number to follow its letter.</p>
+  </figcaption>
+ </figure>
+ <section class="reading" aria-label="Selected letter">
+  <div class="stepper">
+   <span id="counter" class="meta">Letter 44</span>
+   <div class="controls"><button id="prev" aria-label="Previous letter">←</button><button id="next" aria-label="Next letter">→</button></div>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+   <h2 id="address"></h2><p id="note"></p><a id="citation" target="_blank" rel="noopener"></a>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="refs">
+  <span>Gene Wolfe, <a href="https://books.google.com/books?id=QXHEG4KIiyAC" target="_blank" rel="noopener"><i>The Sorcerer’s House</i></a> · Tor, 2010</span>
+  <span>Numbers follow the printed letters. The <a href="https://duchyofcumberbatch.wordpress.com/tag/the-sorcerers-house/" target="_blank" rel="noopener">Compiler’s Note</a> sits outside the count.</span>
+ </div>
+ <details>
+  <summary>Reading the correspondence &amp; sources</summary>
+  <p class="source">The spokes gather letters by the person on the other end of the exchange. Arrows travel from writer to reader. Numbers give their order in the book, even when two letters tell parts of the same episode. In <a href="https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/" target="_blank" rel="noopener">25</a> and <a href="https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/" target="_blank" rel="noopener">26</a>, for instance, Bax splits a drive with Doris between two different readers.</p>
+  <p class="source">The brothers’ exchange is strikingly uneven. Bax sends George fourteen letters. The one letter he gets back, <a href="https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/" target="_blank" rel="noopener">37</a>, challenges him to a duel. Then the name George returns on <a href="https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/" target="_blank" rel="noopener">44</a>, attached to a promise of a better marriage.</p>
+  <p class="source">For the opening exchange see <a href="https://reactormag.com/excerpt-the-sorcerers-house-by-gene-wolfe/" target="_blank" rel="noopener">Wolfe’s published excerpt</a>. The addresses and scene notes follow the letter-by-letter readings in <i>The Duchy of Cumberbatch</i>. Its suggestion that Bax assumes George’s identity is one interpretation. The change in the pattern cannot establish who held the pen.</p>
+  <nav id="notes" aria-label="The Duchy of Cumberbatch by letter range"></nav>
+ </details>
+</footer>
+</div>
+<script>
+const entries = [
+ ['S','Fresh out of prison, Bax writes to Shell, his former cellmate. He has reached Medicine Man with little money and hopes George can help.'],
+ ['G','Bax tells his twin how Doris Griffin sent him to Martha Murrey. The house in which he has been squatting appears to belong to him.'],
+ ['S','Bax gives Shell the news of his house and its repairs. His search for work continues.'],
+ ['G','A device with three rings has fallen into Bax’s hands. George gets an account of his first experiments with it.'],
+ ['G','The ring proves hard to pawn. Bax also tells George about the fox he finds in a cage in the attic.'],
+ ['s','Shell answers from prison. He looks back on childhood and ahead to seeing Bax again.'],
+ ['G','Bax describes Winker and a dream. His account of the encounter with Ieuan jumps back and forth in time.'],
+ ['G','Mistaking Emlyn for Ieuan brings Bax into a fight. George gets the story of the reconciliation too.'],
+ ['G','Bax passes on Emlyn’s explanation of the three rings. Ieuan joins the exploration of the house.'],
+ ['S','Bax asks his former cellmate for advice about his new wealth and where to find a lawyer.'],
+ ['G','Bax recounts meeting Officer Kate Finn. She takes him home, where he finds more money in his mattress.'],
+ ['G','Bax engages Doris as his agent. Her employer has been looking for the owner of the Skotos Strip.'],
+ ['s','Shell has a lawyer to recommend and a warning about Bax’s love life.'],
+ ['G','Jim Hardaway explains how he came to act for Alexander Skotos. Bax learns the extent of the inheritance.'],
+ ['S','Bax confides in Shell about his relationships with Winker and Doris.'],
+ ['m','Millie opens a direct exchange with Bax. She warns him that George intends to confront him.'],
+ ['M','Bax describes getting keys made and finding unexpected occupants in the house.'],
+ ['M','The tramp returns. Millie hears how Bax came to hire a butler.'],
+ ['o','At Millie’s suggestion Madame Orizia offers Bax her help with the house.'],
+ ['G','Bax recounts following Winker through a window into Faerie. Madame Orizia suggests that they are dreaming.'],
+ ['S','Bax asks Shell to look into Alexander Skotos and Mary King.'],
+ ['M','Bax relates a conversation with Emlyn about Lupine. George interrupts the reading of the will.'],
+ ['G','Bax addresses George about the aftermath of George’s own departure from the office. He lists what Skotos has left him.'],
+ ['s','Shell passes on a fellow prisoner’s recollection of a meeting with Skotos.'],
+ ['O','Bax describes part of the drive back from dinner with Doris, including their encounter with Mary King.'],
+ ['M','Bax carries the same drive into a letter to Millie. Wolves surround the car.'],
+ ['S','Bax thanks Shell for his inquiries and asks for further advice.'],
+ ['G','Over dinner Jake Jacobs tells Bax and Doris about the age of Black House. Bax sends the story to George in jail.'],
+ ['o','Madame Orizia announces her coming visit to Medicine Man. The commentary calls her reader Dunn. This diagram takes that to be Bax, continuing their exchange in 19 and 25.'],
+ ['m','Millie says George is out of jail but must remain in Medicine Man until his trial.'],
+ ['M','Bax recounts returning to Black House with Doris when Cathy goes missing. Their search takes them to the basement.'],
+ ['s','Shell’s inquiries about Skotos continue. He also replies to Bax’s request for advice.'],
+ ['m','Millie writes about the women in Bax’s life and sends him a photograph of herself.'],
+ ['M','Bax revisits the funeral of Alexander Skotos and Martha Murrey’s part in the transfer of Black House.'],
+ ['S','Bax tells Shell how far he might go if George forces a confrontation.'],
+ ['G','Bax recounts a long conversation with his butler about Zwart.'],
+ ['g','George says he has visited Faerie and wants to rule it. His letter challenges Bax to a duel.'],
+ ['M','Bax describes another journey with Winker. At a shrine he receives advice about finding George.'],
+ ['s','Shell sends Bax his advice about the impending duel.'],
+ ['d','Doris says she is going away and ends her relationship with Bax.'],
+ ['G','Bax tells George about the confrontation with Lupine on the Skotos Strip and the interruption of a telephone call.'],
+ ['d','Doris apologizes for the break and explains how she helped George confine Nicholas while Bax was on the strip.'],
+ ['o','Madame Orizia offers final advice about Nicholas and encloses her bill.'],
+ ['x','The writer tells Millie that Bax has left for Faerie. Take the signature at face value and this is the only letter between two people on the rim.']
+];
+const $ = id => document.getElementById(id);
+const sources = [
+  "https://duchyofcumberbatch.wordpress.com/2015/06/19/the-sorcerers-house-letters-1-3/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-4-6/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-7-9/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-10-13/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-14-17/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-18-21/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-31-33/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/",
+  "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
+];
+const groups = [
+ ['G','George',-112, -14],
+ ['M','Millie',14,77],
+ ['S','Shell',91,168],
+ ['D','Doris',185,192],
+ ['O','Madame Orizia',209,230]
+];
+let alt = false, current = 44;
+const names = Object.fromEntries(groups.map(([key,label])=>[key,label]));
+const coords = (r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(n=>n.toFixed(2));
+const pt = (r,a)=>coords(r,a).join(' ');
+const position = (r,a)=>'translate('+pt(r,a)+')';
+const arc=(r,a,b)=>'M '+pt(r,a)+' A '+r+' '+r+' 0 0 '+(a<b?1:0)+' '+pt(r,b);
+const direction=n=>{
+ if(n===44) return [alt?'Bax':'George','Millie'];
+ const code=entries[n-1][0];
+ const name=names[code.toUpperCase()];
+ return code===code.toUpperCase()?['Bax',name]:[name,'Bax'];
+};
+const source = n=>sources.find(url=>{
+ const [,a,b]=url.match(/letters-(\d+)-(\d+)/);
+ return a<=n&&n<=b;
+});
+$('notes').innerHTML=sources.map(url=>{
+ const [,a,b]=url.match(/letters-(\d+)-(\d+)/);
+ return '<a href="'+url+'" target="_blank" rel="noopener">Letters '+a+'–'+b+' ↗</a>';
+}).join('');
+const draw = (node,markup)=>$(node).insertAdjacentHTML('beforeend',markup);
+function badge(n,angle,inward=false){
+ const last=n===44;
+ const r=last?22:13.7;
+ const addr=direction(n).join(' to ');
+ const label='Letter '+n+', '+addr;
+ return '<g class="numbered '+(last?'last':inward?'incoming':'outgoing')+'" transform="'+position(last?318:262,angle)+'" id="n'+n+'" role="button" tabindex="-1" aria-label="'+label+'" data-letter="'+n+'"><title>'+label+'</title><circle r="'+(last?29:16)+'" fill="transparent"/><circle class="focus" r="'+(r+3.3)+'"/><circle class="badge" r="'+r+'"/><text class="value" text-anchor="middle" y="'+(last?8:6)+'">'+n+'</text></g>';
+}
+for(const [key,name,start,end] of groups){
+ const subset=entries.map(([k],i)=>k.toUpperCase()===key?i+1:0).filter(Boolean);
+ const mid=(start+end)/2;
+ const flip=mid>90&&mid<270;
+ const a=flip?mid+42:mid-42,b=flip?mid-42:mid+42;
+ draw('arcs','<path d="'+arc(289,start-3.3,end+3.3)+'" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path id="curve'+key+'" d="'+arc(flip?324:304,a,b)+'" fill="none"/><text class="correspondent"><textPath href="#curve'+key+'" startOffset="50%" text-anchor="middle">'+name+'</textPath></text>');
+ for(const edge of [start-3.3,end+3.3])draw('arcs','<circle transform="'+position(289,edge)+'" r="2.5" fill="var(--ink)"/>');
+ subset.forEach((n,i)=>{
+  const angle=start+(end-start)*i/(subset.length-1);
+  const origin=angle+31;
+  const inward=entries[n-1][0]!==key;
+  const cls=inward?' incoming':' outgoing';
+  const curve='M '+pt(83,origin)+' C '+pt(139,origin+2)+' '+pt(190,angle)+' '+pt(247,angle);
+  const rot=inward?180:0;
+  const tri='M 0 -6 L 4 5 L 0 3 L -4 5 Z';
+  draw('cords','<path class="cord'+cls+'" id="c'+n+'" d="'+curve+'"/><path class="tip'+cls+'" id="t'+n+'" transform="'+position(229,angle+.29)+' rotate('+(angle-8+rot)+')" d="'+tri+'"/>');
+  draw('letters',badge(n,angle,inward));
+ });
+}
+draw('last',badge(44,0));
+function last(){
+ const left=alt?'M42 -72 C78 -136 0 -214 0 -294':'M-105 -271 Q-67 -309 -21 -316';
+ const tip=alt?'M-6 -276 L0 -291 L6 -276 Z':'';
+ $('lastStroke').innerHTML='<path d="'+left+'" class="mark" '+(alt?'stroke-dasharray="7 6"':'')+'/><path d="M21 -316 Q67 -309 101 -276" class="mark"/><path d="M105 -270 L89 -277 L99 -286 Z '+tip+'" fill="var(--red)"/><circle cx="'+(alt?42:-105)+'" cy="'+(alt?-72:-271)+'" r="5.3" fill="var(--red)"/>';
+ $('count').textContent=alt?'44 / 44':'43 / 44';
+ const desc=alt?'Letter 44, Bax to Millie if he signs as George':'Letter 44, signed George to Millie';
+ $('n44').setAttribute('aria-label',desc);
+ $('n44').querySelector('title').textContent=desc;
+}
+function highlight(n,flag){
+ if(n===44)return;
+ $('c'+n).classList.toggle('emphasis',flag);
+ $('t'+n).classList.toggle('emphasis',flag);
+}
+function openLetter(n,focus=false){
+ highlight(current,false);
+ $('n'+current).classList.remove('active');
+ $('n'+current).setAttribute('tabindex','-1');
+ $('n'+current).setAttribute('aria-pressed','false');
+ current=n;
+ const el=$('n'+n);
+ el.setAttribute('tabindex','0');
+ el.setAttribute('aria-pressed','true');
+ el.classList.add('active');
+ highlight(current,true);
+ $('address').innerHTML=direction(n).join(' <span class="arr" aria-label="to">→</span> ')+(alt&&n===44?' <i>?</i>':'');
+ $('counter').textContent='Letter '+n+(n===44?(alt?' · A hypothesis':' · As signed'):'');
+ $('note').textContent=alt&&n===44?'Could Bax be writing as George? The plan to read Victorian literature recalls Bax’s studies. Under this reading every letter passes through him. The pattern alone cannot decide the question.':entries[n-1][1];
+ $('citation').href=source(n);
+ $('citation').textContent='The Duchy of Cumberbatch · Letter '+n+' ↗';
+ if(focus)el.focus({preventScroll:true});
+}
+function move(k,focus=false){openLetter((current+43+k)%44+1,focus)}
+function setAlt(value){
+ alt=value;
+ $('signed').setAttribute('aria-pressed',String(!alt));
+ $('hypothesis').setAttribute('aria-pressed',String(alt));
+ last();openLetter(44);
+}
+for(const btn of document.querySelectorAll('.numbered')){
+ const n=Number(btn.dataset.letter);
+ btn.setAttribute('aria-pressed','false');
+ btn.addEventListener('click',()=>openLetter(n));
+ btn.addEventListener('pointerenter',()=>highlight(n,true));
+ btn.addEventListener('pointerleave',()=>highlight(n,n===current));
+ btn.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter(n);return}
+  const forward=['ArrowDown','ArrowRight'].includes(e.key);
+  if(forward||['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();move(forward?1:-1,true)}
+ });
+}
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('signed').onclick=()=>setAlt(false);
+$('hypothesis').onclick=()=>setAlt(true);
+setAlt(false);
+</script>
+</body>
+</html>

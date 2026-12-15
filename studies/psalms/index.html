@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An alphabet of prayer · Psalm 118</title>
+<style>
+:root{color-scheme:dark;--bg:#091521;--gold:#e9c280;--cream:#f8f0d9;--pale:#b9c9d4;--rule:#d9c59447;--serif:"Cormorant Garamond","Baskerville","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 26% 36%,#172e41,transparent 52%),var(--bg);color:var(--cream);font:16px/1.55 "Libertinus Sans","Gill Sans",Arial,sans-serif}
+main,header,footer{width:min(94%,1430px);margin:auto}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);color:var(--gold)}
+header a, .cap, .index, .meta, .termline, .cue{font:500 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em}
+header a{text-decoration:none;font-size:12px;color:var(--cream);padding:12px 0}
+.index{display:flex;align-items:center;gap:20px}
+.index:before{content:"";display:inline-block;width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+a{color:var(--gold);text-decoration-color:var(--rule);text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.plate{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(370px,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:3.7%;padding:28px 2.8% 34px 0;min-height:min(880px,calc(100svh - 70px))}
+.rose{grid-column:1;grid-row:1/4;align-self:center;position:relative;display:grid;place-items:center}
+#window{display:block;width:100%;max-width:815px;height:auto;overflow:visible;touch-action:manipulation;outline-offset:2px;border-radius:50%;user-select:none;-webkit-tap-highlight-color:transparent}
+#window text{font-family:var(--serif);fill:var(--gold);text-anchor:middle}
+#window .letter{cursor:pointer;font-size:16px;letter-spacing:1.3px;font-weight:600}
+#window .active .letter, #window .letter:hover{fill:white}
+#window .pane{cursor:pointer}
+#window .pane .glass{opacity:1}
+#window .pane.off .glass{opacity:.09}
+@media(hover:hover){#window .pane.off:hover .glass{opacity:.55}}
+#window .pane:hover .light,#window .pane.selected .light{stroke:#fffbea;stroke-width:2.3}
+#window .pane.selected .light{filter:drop-shadow(0 0 4px #ffe9b6)}
+#window .pane.off.selected .glass{opacity:1}
+#window .ribs{stroke:#a98c5a;stroke-width:.85;fill:none}
+#window .active .ribs{stroke:#ffda97;stroke-width:1.9}
+#window .core{font-size:47px;font-weight:600;font-style:italic}
+#window .core-sub{font-family:Arial,sans-serif;letter-spacing:2.2px;font-size:11px}
+.intro,.reading,.controls{grid-column:2}
+.intro{align-self:end}
+.cap{color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font:500 clamp(60px,5.85vw,90px)/.94 var(--serif);letter-spacing:-.036em;margin:17px 0}
+h1 em{display:block;font-weight:500;color:var(--gold)}
+.lede{font-size:clamp(17px,1.38vw,21px);line-height:1.45;max-width:40ch;color:#dadfdf}
+.reading{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0 19px;margin:22px 0}
+.meta,.scroller,.toolbar,.cue{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meta{color:var(--pale);letter-spacing:.12em}
+.meta a{font-weight:bold;color:var(--gold);white-space:nowrap;text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.scroller{gap:4px}
+.scroller button{border:1px solid var(--rule);display:grid;place-items:center;width:35px;height:35px;border-radius:100%;color:var(--gold)}
+.scroller button:hover,.scroller button:focus-visible{background:#37485a}
+button:disabled{opacity:.38;cursor:default}
+blockquote{font:italic 500 clamp(28px,2.52vw,39px)/1.09 var(--serif);margin:9px 0 6px;min-height:2.3em;display:flex;align-items:center;letter-spacing:-.012em}
+.termline{display:flex;gap:15px;flex-wrap:wrap;letter-spacing:.11em}
+.termline span,.key button{display:flex;align-items:center;gap:11px}
+.gem{display:inline-block;width:12px;height:15px;flex:none;background:var(--hue);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gem:before{content:"";display:block;height:100%;background:#fff6;clip-path:polygon(0 0,50% 0,50% 100%,0 60%)}
+.key{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:9px;row-gap:1px}
+.key button{padding:4px 6px;border-radius:3px;min-height:38px;font-size:17px;text-align:left;line-height:1.2}
+.key button:hover,.key button[aria-pressed=true]{background:#abcfe31c}
+.key button[aria-pressed=true]{box-shadow:inset 0 -1px var(--hue)}
+.key b{margin-left:auto;font:italic 500 19px var(--serif);font-variant-numeric:lining-nums;color:var(--gold)}
+.toolbar{color:var(--pale)}
+#reset{border-bottom:1px solid var(--rule);color:var(--gold);font-size:15px;line-height:1.3}
+#reset:hover{border-color:currentColor}
+#reset[aria-pressed=true]{color:var(--cream)}
+.cue{font-size:10px;color:var(--pale);letter-spacing:.11em;justify-content:center;margin:10px 0 0}
+.cue i{height:4px;width:4px;transform:rotate(45deg);background:var(--gold)}
+.guide{padding:44px 3% 47px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr 1fr;gap:5%}
+h2{font:500 32px/1.15 var(--serif);letter-spacing:-.02em;margin:12px 0}
+.guide p,footer{color:var(--pale)}
+.guide button{color:var(--gold);border-bottom:1px solid var(--rule);margin-top:8px}
+.guide button:hover{border-color:currentColor}
+footer{border-top:1px solid var(--rule);padding:24px 3% 44px;font-size:15px;display:grid;grid-template-columns:1fr 2fr;gap:4%}
+footer p{max-width:80ch}
+@media(max-width:980px){
+ .plate{padding-right:0;grid-template-columns:minmax(0,1fr) 335px;column-gap:2.5%;min-height:auto}
+ .key{column-gap:3%}.key button{font-size:16px}.lede{font-size:16px}h1{font-size:55px}
+ .cue{font-size:9px;letter-spacing:.04em}.meta{font-size:10px;letter-spacing:.06em}
+ .guide{padding:30px 0;gap:3%}
+}
+@media(max-width:760px){
+ body{background:radial-gradient(circle at 50% 390px,#182f43,transparent 400px),var(--bg)}
+ main,header,footer{width:min(91%,570px)}header{height:52px}
+ .index,.cap,header a{font-size:10px;letter-spacing:.14em}.index{gap:9px}
+ .plate{display:flex;flex-direction:column;padding:24px 0 28px}
+ .intro{text-align:center;width:100%}
+ h1{font-size:clamp(33px,9.55vw,53px);margin:9px 0 12px}h1 em{display:inline}
+ .lede{margin:auto;font-size:16px;line-height:1.38}
+ .rose{width:min(97vw,590px);margin:10px 0 0}
+ #window .letter{font-size:20px;letter-spacing:0;font-weight:600}
+ .reading{margin:19px 0 18px;padding:12px 0 16px}
+ blockquote{font-size:28px;margin:5px 0;min-height:2.2em}
+ .cue{font-size:10px;margin-top:7px}.cue .long{display:none}.termline{font-size:10px}
+ .scroller button{width:40px;height:40px}
+ .key{column-gap:4%}.key button{min-height:44px;padding:5px 3px;gap:8px}
+ .guide,footer{grid-template-columns:1fr;gap:27px}footer{padding:26px 0}
+ .guide h2{margin:7px 0}
+}
+@media(max-width:365px){.key{column-gap:2%}.key button{font-size:14px;gap:5px}.meta{gap:4px;font-size:9px}.cue{font-size:9px}}
+</style>
+</head>
+<body>
+<header><a href="../index.html">‹ Studies</a><div class="index">08 &nbsp; / &nbsp; The Psalms</div></header>
+<main>
+<article class="plate" id="plate">
+<div class="intro">
+  <div class="cap"><a href="https://ebible.org/study/content/texts/engDRA/PS118.html" target="_blank" rel="noopener">Psalm 118</a> &nbsp; · &nbsp; Douay–Rheims</div>
+  <h1>An alphabet <em>of prayer</em></h1>
+  <p class="lede">Each of the 22 spokes holds eight verses. Just seven of the 176 verses contain none of the eight words traced here.</p>
+</div>
+<div class="rose">
+  <svg id="window" viewBox="-395 -395 790 790" tabindex="0" role="slider" aria-label="Verse of Psalm 118" aria-valuemin="1" aria-valuemax="176" aria-describedby="directions"></svg>
+  <div class="cue"><span>Read outwards<span class="long"> from the centre</span></span> <i></i> Clockwise from Aleph</div>
+</div>
+<section class="reading" aria-label="Selected verse">
+  <div class="meta">
+    <a id="passage" target="_blank" rel="noopener"></a>
+    <span id="position"></span>
+    <div class="scroller">
+      <button id="prev" aria-label="Previous matching verse"><svg width="17" height="14" aria-hidden="true"><path d="M16 7H2l6-6M2 7l6 6" fill="none" stroke="currentColor"/></svg></button>
+      <button id="next" aria-label="Next matching verse"><svg width="17" height="14" aria-hidden="true"><path d="M1 7h14L9 1M15 7l-6 6" fill="none" stroke="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div aria-live="polite" aria-atomic="true"><blockquote id="line"></blockquote><div class="termline" id="terms" role="group"></div></div>
+</section>
+<section class="controls" aria-label="Trace a word">
+  <div class="toolbar"><span class="cap">Trace a word</span><button id="reset">All 176 verses</button></div>
+  <div class="key" id="key"></div>
+</section>
+</article>
+<section class="guide" aria-label="Three readings">
+ <div><div class="cap">Vau &nbsp; · &nbsp; <a target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?search=Psalm+118%3A41-43&amp;version=DRA">118:41–43</a></div>
+ <h2>Three panes, four echoes</h2><p>The speaker appeals for mercy, answers an accuser and pleads to keep speaking truth. Each verse turns on <em>word</em>. In the third, singular and plural sound together.</p><button data-go="41" data-filter="w">Follow the repetition ↗</button></div>
+ <div><div class="cap">Caph &nbsp; · &nbsp; <a target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?search=Psalm+118%3A84-87&amp;version=DRA">118:84–87</a></div>
+ <h2>A single flash</h2><p>As the speaker asks how long persecution will last, four names for instruction pass in quick succession. The third, <em>statutes</em>, appears here alone.</p><button data-go="86" data-filter="s">Find the lone pane ↗</button></div>
+ <div><div class="cap">Lamed &nbsp; · &nbsp; <a target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?search=Psalm+118%3A89-92&amp;version=DRA">118:89–92</a></div>
+ <h2>Two clear spaces</h2><p>Between a word fixed in heaven and a law held in mind, the singer turns to earth and the passing day. One of the two clear panes holds another name for order, <em>ordinance</em>.</p><button data-go="90" data-filter="-">See the seven gaps ↗</button></div>
+</section>
+</main>
+<footer>
+ <div><span class="cap">The text</span><br><a href="https://ebible.org/study/content/texts/engDRA/PS118.html" target="_blank" rel="noopener">Douay–Rheims, 1899 American Edition ↗</a><br>Psalm 118, verses 1–176 · eBible</div>
+ <div><p>Each pane marks one verse. The counts use whole English words, including plurals, with each word counted once per verse. A split pane has two different matches. A clear pane has none. These eight terms are an editorial choice. The brief excerpts may fall elsewhere in the verse.</p>
+ <p id="directions">Select a pane to read or a colour to trace. A verse link opens the full text. With the rose focused, use the arrow keys to move through matches, Page Up or Page Down to change stanzas, and Escape to clear the filter.</p></div>
+</footer>
+<script>
+"use strict";
+// One row per printed heading. Each of the eight codes records the words
+// found in that verse, in reading order. A doubled w records both forms.
+const stanzas = [
+ ["Aleph","l t - c f c j f","who walk in the law of the Lord|that seek him with their whole heart|have not walked in his ways|to be kept most diligently|that my ways may be directed|when I shall look into all thy commandments|with uprightness of heart|do not thou utterly forsake me"],
+ ["Beth","w c w f j t c fw","by observing thy words|let me not stray from thy commandments|Thy words have I hidden in my heart|teach me thy justifications|With my lips I have pronounced|as in all riches|I will meditate on thy commandments|I will not forget thy words"],
+ ["Gimel","w l c f c t f tf","and I shall keep thy words|Open thou my eyes|I am a sojourner on the earth|to long for thy justifications|Thou hast rebuked the proud|I have sought after thy testimonies|For princes sat, and spoke against me|For thy testimonies are my meditation"],
+ ["Daleth","w f f w l j t c","My soul hath cleaved to the pavement|and thou hast heard me|the way of thy justifications|My soul hath slumbered through heaviness|out of thy law have mercy on me|I have chosen the way of truth|I have stuck to thy testimonies|when thou didst enlarge my heart"],
+ ["He","lf l c t - w j p","a law the way of thy justifications|Give me understanding|Lead me into the path of thy commandments|Incline my heart into thy testimonies|Turn away my eyes|Establish thy word to thy servant|for thy judgments are delightful|I have longed after thy precepts"],
+ ["Vau","w w ww l c t c cf","thy salvation according to thy word|I have trusted in thy words|the word of truth|So shall I always keep thy law|And I walked at large|I spoke of thy testimonies before kings|thy commandments, which I loved|And I lifted up my hands"],
+ ["Zain","w w l j l f l f","Be thou mindful of thy word|thy word hath enlivened me|I declined not from thy law|thy judgments of old|the wicked that forsake thy law|in the place of my pilgrimage|In the night I have remembered thy name|because I sought after thy justifications"],
+ ["Heth","l w t c l jf c f","O Lord, my portion|I entreated thy face with all my heart|and turned my feet unto thy testimonies|I am ready, and am not troubled|I have not forgotten thy law|I rose at midnight to give praise|I am a partaker with all them|The earth, O Lord, is full of thy mercy"],
+ ["Teth","w c w f c l f l","Thou hast done well with thy servant|Teach me goodness and discipline and knowledge|Before I was humbled I offended|in thy goodness teach me thy justifications|I will seek thy commandments|Their heart is curdled like milk|that I may learn thy justifications|above thousands of gold and silver"],
+ ["Jod","c w j w l c t f","Thy hands have made me and formed me|I have greatly hoped in thy words|thy judgments are equity|let thy mercy be for my comfort|for thy law is my meditation|Let the proud be ashamed|they that know thy testimonies|Let my heart be undefiled"],
+ ["Caph","w w f j l s c t","My soul hath fainted after thy salvation|When wilt thou comfort me?|like a bottle in the frost|when wilt thou execute judgment|The wicked have told me fables|All thy statutes are truth|I have not forsaken thy commandments|Quicken thou me according to thy mercy"],
+ ["Lamed","w - - l f f t c","thy word standeth firm in heaven|thou hast founded the earth|By thy ordinance the day goeth on|Unless thy law had been my meditation|Thy justifications I will never forget|I am thine, save thou me|I have understood thy testimonies|thy commandment is exceeding broad"],
+ ["Mem","l c t c w jl w c","O how have I loved thy law|thou hast made me wiser than my enemies|more than all my teachers|I have had understanding above ancients|I have restrained my feet|thou hast set me a law|more than honey to my mouth|By thy commandments I have had understanding"],
+ ["Nun","w j w j l p t f","Thy word is a lamp to my feet|I have sworn and am determined|quicken thou me according to thy word|The free offerings of my mouth|My soul is continually in my hands|Sinners have laid a snare for me|they are a joy to my heart|I have inclined my heart"],
+ ["Samech","l w c w f j t j","and have loved thy law|Thou art my helper and my protector|I will search the commandments of my God|Uphold me according to thy word|Help me, and I shall be saved|all them that fall off from thy judgments|therefore have I loved thy testimonies|I am afraid of thy judgments"],
+ ["Ain","j - w f t l c c","I have done judgment and justice|let not the proud calumniate me|My eyes have fainted after thy salvation|Deal with thy servant according to thy mercy|give me understanding|they have dissipated thy law|above gold and the topaz|I have hated all wicked ways"],
+ ["Phe","t w c j w c f l","Thy testimonies are wonderful|The declaration of thy words giveth light|I opened my mouth and panted|Look thou upon me|Direct my steps according to thy word|Redeem me from the calumnies of men|Make thy face to shine|My eyes have sent forth springs of water"],
+ ["Sade","j t w w f l c t","thy judgment is right|Thou hast commanded justice thy testimonies|My zeal hath made me pine away|Thy word is exceedingly refined|I am very young and despised|thy law is the truth|Trouble and anguish have found me|give me understanding, and I shall live"],
+ ["Coph","f c w w - l - t","I cried with my whole heart|I cried unto thee, save me|I prevented the dawning of the day|that I might meditate on thy words|Hear thou my voice, O Lord|they are gone far off from the law|Thou art near, O Lord|thou hast founded them for ever"],
+ ["Res","l jw f j t w c wj","See my humiliation and deliver me|Judge my judgment and redeem me|Salvation is far from sinners|Many, O Lord, are thy mercies|Many are they that persecute me|I beheld the transgressors, and I pined away|Behold I have loved thy commandments|The beginning of thy words is truth"],
+ ["Sin","w w l j l c t ct","Princes have persecuted me without cause|as one that hath found great spoil|I have loved thy law|Seven times a day I have given praise|Much peace have they that love thy law|I looked to thy salvation|My soul hath kept thy testimonies|all my ways are in thy sight"],
+ ["Tau","w w f wc p l j c","Let my supplication, O Lord, come near|Let my request come in before thee|My lips shall utter a hymn|My tongue shall pronounce thy word|I have chosen thy precepts|thy law is my meditation|My soul shall live and shall praise thee|like a sheep that is lost"]
+];
+const $=id=>document.getElementById(id);
+const labels={
+ w:["Word","#32bfbd"],c:["Commandment","#e6aa45"],f:["Justification","#527fce"],l:["Law","#d94b52"],
+ t:["Testimony","#8876c4"],j:["Judgment","#e2d3a4"],p:["Precept","#8ac96f"],s:["Statute","#fb84af"],
+ "+":["Two words","linear-gradient(90deg,#32bfbd 50%,#e6aa45 50%)"],"-":["None","#42576a"]
+};
+const verses=stanzas.flatMap(([name,row,excerpts],m)=>row.split(" ").map((code,n)=>({
+ name,m,n,keys:[...new Set(code)],excerpt:excerpts.split("|")[n],id:m*8+n+1
+})));
+const rose=$("window");
+const step=360/22, angle=Math.PI/22;
+function pt(r,a=0){return [(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)].join(",")}
+const poly=(points,fill,alpha=1)=>'<polygon points="'+points.join(" ")+'" fill="'+fill+'" opacity="'+alpha+'"/>';
+const ring=(r,w=.85,colour="#997449")=>'<circle r="'+r+'" fill="none" stroke="'+colour+'" stroke-width="'+w+'"/>';
+const loops=(n,draw)=>Array.from({length:n},(_,i)=>'<g transform="rotate('+i*360/n+')">'+draw(i)+'</g>').join("");
+function pane(v){
+ const x=angle*.89, r=75+v.n*31, h=r+28, lift=10+v.n;
+ const q=[pt(r,-x),pt(h,-x),pt(h+lift+(v.n===7?11:1)),pt(h,x),pt(r,x),pt(r+lift)];
+ const mid=pt(r+lift+10);
+ const left=labels[v.keys[0]][1],right=labels[v.keys.at(-1)][1];
+ const face=v.keys[0]==="-" ? '<path d="M-3 '+mid.split(",")[1]+'h6" stroke="#ddcfb4" stroke-width="2"/>' :
+  poly(q,left)+(left===right?"":poly(q.slice(2),right))+
+  poly([q[0],q[1],mid],"#08213b",.20)+poly([q[1],q[2],mid],"#fff",.32)+
+  poly([q[2],q[3],mid],"#fff",.13)+poly([q[3],q[4],mid],"#0b1831",.31)+
+  poly([q[4],q[5],mid],"#100e29",.13)+poly([q[5],q[0],mid],"#fff",.06);
+ return '<g class="pane" data-id="'+v.id+'"><title>'+caption(v)+'</title><g class="glass">'+face+'</g>'+
+   '<polygon class="light" points="'+q.join(" ")+'" fill="transparent" stroke="'+(v.keys[0]==="-"?"#9db3bb":"#ffedbf62")+'" stroke-width=".8"/></g>';
+}
+function spoke(i){
+ const a=angle*.941, flip=i>=6&&i<=16, name=stanzas[i][0].toUpperCase();
+ const ribs='<path class="ribs" d="M'+pt(76,-a)+' L'+pt(321,-a)+' Q'+pt(339,-a)+' '+pt(355)+' Q'+pt(339,a)+' '+pt(321,a)+' L'+pt(76,a)+' Q'+pt(103)+' '+pt(76,-a)+'Z"/>';
+ const letter='<text class="letter" data-id="'+(1+i*8)+'" transform="translate(0 -371) rotate('+(flip?180:0)+')" y="5">'+name+'</text>';
+ return '<g class="spoke">'+ribs+verses.slice(i*8,i*8+8).map(pane).join("")+letter+'</g>';
+}
+const rays=loops(22,()=>'<g transform="rotate('+(step/2)+')"><path stroke="#f1c07d6e" stroke-width=".8" d="M0-78V-339"/>'+
+ poly(["0,-343","-4,-334","0,-325","4,-334"],"#d5af70")+poly(["0,-375","-2,-371","0,-367","2,-371"],"#b38853")+'</g>');
+rose.innerHTML='<defs><radialGradient id="shade"><stop stop-color="#254660"/><stop offset=".69" stop-color="#06141f"/><stop offset="1" stop-color="#0b1824"/></radialGradient></defs>'+
+ '<circle r="390" fill="url(#shade)"/>'+ring(390,1.3)+ring(386,.65)+ring(356,.7)+
+ loops(176,i=>'<path d="M0-386v'+(i%8===0?5:2)+'" stroke="#dabb7f" stroke-width="1"/>')+
+ rays+loops(22,spoke)+ring(72)+ring(69)+ring(54,.6)+
+ loops(22,()=>poly(["0,-68","-6,-60","0,-53","6,-60"],"#b4945e",.76)+poly(["0,-68","-3,-60","0,-55","3,-60"],"#13243c"))+
+ '<text class="core-sub" y="-17">VERSE</text><text class="core" y="23" id="number"></text>';
+const panes=rose.querySelectorAll(".pane"), spokes=rose.querySelectorAll(".spoke");
+let active=verses[0],filter="",matches=verses;
+function fits(v,k){return !k|| (k==="+"?v.keys.length===2:v.keys.includes(k))}
+function caption(v){return v.name+" · Verse "+v.id+" · "+v.keys.map(k=>labels[k][0]).join(" and ")}
+function gem(k){return '<i class="gem" style="--hue:'+labels[k][1]+'" aria-hidden="true"></i>'+labels[k][0]}
+for(const [k,[label,hue]] of Object.entries(labels)){
+ const b=document.createElement("button");
+ b.innerHTML=gem(k)+"<b>"+verses.filter(v=>fits(v,k)).length+"</b>";
+ b.style.setProperty("--hue",hue);b.dataset.key=k;
+ b.onclick=()=>{show(active.id,filter===k?"":k);reveal()};
+ $("key").append(b);
+}
+function show(id,k=filter){
+ filter=k;matches=verses.filter(v=>fits(v,k));
+ active=matches.find(v=>v.id>=id)||matches[0];
+ const v=active;
+ panes.forEach((p,i)=>{
+  p.classList.toggle("off",!fits(verses[i],filter));
+  p.classList.toggle("selected",i===v.id-1);
+ });
+ spokes.forEach((p,i)=>p.classList.toggle("active",v.m===i));
+ rose.setAttribute("aria-valuenow",v.id);
+ rose.setAttribute("aria-valuetext",caption(v)+" · "+v.excerpt);
+ $("number").textContent=v.id;
+ $("line").textContent="“"+v.excerpt+"”";
+ $("passage").textContent="Psalm 118:"+v.id+" ↗";
+ $("passage").href="https://www.biblegateway.com/passage/?search=Psalm+118%3A"+v.id+"&version=DRA";
+ $("position").textContent=v.name+" · "+(v.n+1)+" of 8";
+ $("terms").innerHTML=v.keys.map(key=>'<span>'+gem(key)+'</span>').join("");
+ $("terms").setAttribute("aria-label",caption(v));
+ $("reset").setAttribute("aria-pressed",!k);
+ for(const b of $("key").children)b.setAttribute("aria-pressed",b.dataset.key===filter);
+ $("prev").disabled=$("next").disabled=matches.length===1;
+}
+function move(n){show(matches[(matches.indexOf(active)+n+matches.length)%matches.length].id)}
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+function reveal(){
+ if(matchMedia("(max-width:760px)").matches && rose.getBoundingClientRect().top<0)
+  rose.scrollIntoView({block:"start"});
+}
+$("reset").onclick=()=>{show(active.id,"");reveal()};
+rose.onclick=ev=>{
+ const target=ev.target.closest("[data-id]");
+ if(!target)return;
+ const n=+target.dataset.id;
+ show(n,fits(verses[n-1],filter)?filter:"");
+};
+rose.onkeydown=e=>{
+ const actions={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),ArrowDown:()=>move(-1),ArrowUp:()=>move(1),
+  PageDown:()=>show((active.id+7)%176+1,""),PageUp:()=>show((active.id+167)%176+1,""),
+  Home:()=>show(1),End:()=>show(matches.at(-1).id)};
+ if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]()}
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")show(active.id,"")});
+for (const link of document.querySelectorAll("[data-go]"))link.onclick=()=>{
+ show(+link.dataset.go,link.dataset.filter);
+ rose.focus({preventScroll:true});
+ $("plate").scrollIntoView({block:"start"});
+};
+show(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who wrote the book? · Dark · Study 02</title>
+<style>
+:root{color-scheme:dark;--ink:#f8eed8;--gold:#ffcd79;--soft:#b4c4c5;--rule:#354448;--night:#0b1318;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 28% 48%,#1a303b 0%,#0e1a21 36%,var(--night) 70%);font:16px/1.5 Arial,sans-serif}
+.frame{width:min(91%,1420px);margin:auto}
+a,button{color:inherit}
+a{text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#73878b}
+a:hover{color:var(--gold);text-decoration-color:currentColor}
+button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--soft)}
+header{height:76px;border-bottom:1px solid var(--rule);font-size:15px}
+header a{text-decoration:none;color:var(--ink)}
+header .title{color:var(--ink);font-size:16px;letter-spacing:.45em;padding-left:.45em;position:absolute;left:50%;transform:translateX(-50%);font-weight:500}
+.label,.eyebrow{font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em}
+header .label{color:var(--gold)}
+main{display:grid;align-content:center;grid-template-columns:minmax(0,1.55fr) minmax(365px,1fr);column-gap:5%;min-height:calc(100svh - 155px);padding:2.4rem 1.2% 2.5rem 0}
+.intro,.read{grid-column:2}
+.intro{align-self:end}
+.eyebrow{color:var(--gold)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(64px,6.6vw,106px);line-height:.97;letter-spacing:-.055em;margin:.19em 0 .26em;text-wrap:balance}
+h1 i{color:var(--gold);font-weight:400}
+.intro p{font:clamp(19px,1.65vw,26px)/1.36 var(--serif);max-width:35ch}
+figure{position:relative;grid-column:1;grid-row:1/3;align-self:center}
+#knot{display:block;width:100%;overflow:visible}
+.date{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:18%;border-radius:8px;text-align:center;color:#e0e7e3}
+.date b{font:400 clamp(24px,3.25vw,49px)/1.1 var(--serif);letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.date small{display:inline-block;font-size:clamp(10px,.8vw,12px);letter-spacing:.16em;text-transform:uppercase}
+.date[aria-pressed=true],.date:hover{color:var(--gold)}
+.date[aria-pressed=true] small{border-bottom:1px solid currentColor;padding-bottom:2px}
+.date:nth-of-type(1){left:50%;top:24.8%}
+.date:nth-of-type(2){left:73.8%;top:70.2%}
+.date:nth-of-type(3){left:26.2%;top:70.2%}
+.read{align-self:start}
+.switch{display:flex;border-bottom:1px solid var(--rule);gap:26px;margin-top:1.5rem}
+.switch button{padding:10px 0 9px;font-size:15px;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{border-color:currentColor;color:var(--gold)}
+#explanation{color:#c6d3d5;margin:1rem 0 1.35rem;min-height:4.5em;max-width:46ch}
+.scene{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-top:1.1rem;border-top:1px solid var(--rule)}
+h2{font-size:clamp(24px,2.25vw,36px);line-height:1.2;letter-spacing:-.025em}
+#next{display:flex;align-items:center;gap:.6em;min-height:44px;white-space:nowrap;font-size:14px;color:var(--gold)}
+#next span{font:24px/1 Arial,sans-serif}
+#next:hover{text-decoration:underline;text-underline-offset:.25em}
+#evidence{margin-top:.4rem;min-height:4.5em;max-width:46ch}
+#source{display:inline-block;font-size:14px;color:var(--soft);margin-top:1rem}
+footer{padding:19px 0 23px;font-size:13px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.references{display:flex;align-items:center;gap:22px}
+footer .label{font-size:10px}
+footer a{white-space:nowrap}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#knot [data-segment]{transition:opacity .24s}
+@media (max-width:900px){
+ .frame{width:min(90%,650px)}
+ body{background:radial-gradient(ellipse at 50% 34%,#182d37,var(--night) 62%)}
+ header{height:58px}
+ main{display:flex;flex-direction:column;padding:1.6rem 0 2.5rem}
+ .intro,.read{width:100%}
+ h1{font-size:clamp(34px,9.4vw,60px);margin:.2em 0 .3em;line-height:1.04;white-space:nowrap}
+ .intro p{font-size:clamp(18px,4vw,22px);max-width:none}
+ figure{margin:1.3rem 0 .4rem;width:105%}
+ .date b{font-size:clamp(22px,6vw,40px)}
+ .date small{font-size:clamp(9px,2vw,11px);letter-spacing:.1em;vertical-align:top;margin-top:2px}
+ .switch{margin:0;gap:0;justify-content:space-around}
+ .switch button{width:50%;min-height:44px}
+ #explanation,#evidence{min-height:0;max-width:none;margin:.8rem 0 1rem}
+ .scene{padding-top:.65rem}
+ #source{margin-top:0}
+ footer{gap:16px}
+ .references{gap:17px;flex-wrap:wrap}
+}
+@media(max-width:410px){
+ header .title{font-size:13px}
+ main{padding-top:1.25rem}
+ .eyebrow,header .label{font-size:10px}
+ .switch button{font-size:14px}
+ h2{font-size:23px}
+ #evidence,#explanation{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#knot [data-segment]{transition:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header><a href="../index.html">‹ Studies</a><span class="title">DARK</span><span class="label">Study 02</span></header>
+<main>
+  <div class="intro">
+    <div class="eyebrow">Winden &nbsp; / &nbsp; The bootstrap paradox</div>
+    <h1>Who wrote <i>the book?</i></h1>
+    <p>H. G. Tannhaus finds his name on the cover of <i>A Journey Through Time</i> before he’s written it.</p>
+  </div>
+  <figure aria-labelledby="caption">
+    <svg id="knot" viewBox="0 0 720 655" aria-hidden="true">
+      <defs>
+        <radialGradient id="pool"><stop stop-color="#294856"/><stop offset="1" stop-color="#192d37" stop-opacity="0"/></radialGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <g transform="translate(360 359)">
+        <circle fill="url(#pool)" r="340"/>
+        <g id="plate"></g>
+        <g id="ribbon"></g>
+      </g>
+    </svg>
+    <button class="date" aria-pressed="true" aria-label="1954, the return"><b>1954</b><small>Return</small></button>
+    <button class="date" aria-pressed="false" aria-label="1986, the gift"><b>1986</b><small>Gift</small></button>
+    <button class="date" aria-pressed="false" aria-label="1987, the visit"><b>1987</b><small>Visit</small></button>
+    <figcaption class="sr" id="caption">A single strand goes from the older Claudia’s visit in 1954 to the book in 1986, to her younger self in 1987 and back to 1954. Select a year to read its scene. Crossings show no extra events. Gaps in the paper view mark two unconfirmed transfers.</figcaption>
+  </figure>
+  <section class="read" aria-label="Trace the book">
+    <div class="switch" role="group" aria-label="What to trace">
+      <button aria-pressed="true">Follow the words</button>
+      <button aria-pressed="false">Follow the paper</button>
+    </div>
+    <p aria-live="polite" id="explanation">A calendar puts 1954 first. If Tannhaus copies the text Claudia brings back, every page has a source and none has a first draft.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="scene">
+        <h2 id="scene">The return</h2>
+        <button id="next">Next scene <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="evidence"></p>
+      <a id="source" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>One reading of the book’s travels in <a href="https://www.netflix.com/title/80100172" target="_blank" rel="noopener"><i>Dark</i> on Netflix ↗</a></span>
+  <div class="references">
+    <span class="label">Scene notes</span>
+    <a href="https://fathersonholygore.com/2017/12/02/dark-season-1-episode-3-past-and-present/" target="_blank" rel="noopener">Father Son Holy Gore · S1 E3 ↗</a>
+    <a href="https://metawitches.com/2019/07/09/dark-season-2-episode-3-ghosts-recap/" target="_blank" rel="noopener">Metawitches · S2 E3 ↗</a>
+  </div>
+</footer>
+</div>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const years = [...document.querySelectorAll(".date")];
+const modes = [...document.querySelectorAll(".switch button")];
+const scenes = [
+  ["1954 · The return", "An elderly Claudia Tiedemann leaves a worn copy with the young watchmaker. For Tannhaus this is an early encounter. For Claudia it comes late in life.", "S2 E3 · Ghosts · The shop in 1954", 1],
+  ["1986 · The gift", "Helge Doppler hands Claudia a present at the power plant. When she unwraps it, the book already bears Tannhaus’s name. His authorship looks straightforward.", "S1 E3 · Past and Present · Helge’s gift", 0],
+  ["1987 · The visit", "Claudia takes the book to Tannhaus. He remembers meeting her in 1954. For the woman standing before him, that meeting still lies ahead.", "S2 E3 · Ghosts · The shop in 1987", 1]
+];
+const readings = [
+  $("#explanation").textContent,
+  "Two gaps open. We never see the 1954 volume pass to Helge or learn for certain that the copy Claudia brings back is the one he gave her."
+];
+let selected = 0, paper = false;
+const arc = Math.PI / 3;
+const round = n => Math.round(n * 10) / 10;
+const point = (t, offset = 0) => {
+  const r = 200 + 110 * Math.cos(3*t) + offset * (24 + 9 * Math.sin(6*t + .3));
+  return [round(-r * Math.sin(2*t)), round(-r * Math.cos(2*t))];
+};
+const line = (a, b, offset = 0, count = 96) =>
+  "M" + Array.from({length: count + 1}, (_, i) => point(a+(b-a)*i/count, offset)).join("L");
+
+// The two half-turns of each lobe go on opposite sides of a crossing.
+function engraving() {
+  let layer = "";
+  let seed = 37;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  for (let i=0; i<850; i++) {
+    const x = round(random()*716-358), y = round(random()*634-344);
+    layer += '<circle cx="'+x+'" cy="'+y+'" r="'+(i%37 ? .6 : 1.2)+'" opacity="'+(.08+random()*.35)+'"/>';
+  }
+  for (let i=0; i<3; i++) {
+    const angle = i*120;
+    layer += '<g transform="rotate('+angle+')" fill="none" stroke="#8da8af" opacity=".28" stroke-width=".8">';
+    for (let j=0; j<=6; j++) layer += '<path d="'+line(-.64,.64,1.35+j*.12)+'"/>';
+    layer += '<path d="M0 -344V-310M0 -250V-144M0 -73V-33" stroke-dasharray="1 5"/></g>';
+  }
+  $("#plate").innerHTML = '<g fill="#abc5ca">'+layer+'</g>';
+}
+function draw() {
+  let svg = "";
+  // Underpasses precede overpasses. In paper mode, leave the two
+  // unobserved transfers either side of 1954 open.
+  for (const i of [1,3,5,0,2,4]) {
+    const a = i*arc + (paper && (i===1 || i===5) ? .13 : 0);
+    const b = (i+1)*arc - (paper && (i===0 || i===4) ? .13 : 0);
+    const lobe = Math.floor((i+1)/2)%3;
+    const center = line(a,b);
+    const tone = paper ? ["#f3c17e","#b9e0da","#b9e0da"][lobe] : "#ffd48b";
+    const path = (d,attrs) => '<path d="'+d+'" '+attrs+'/>';
+    svg += '<g stroke="'+tone+'" fill="none">';
+    svg += path(line(a+.045,b-.045), 'stroke="#081218" opacity=".82" stroke-width="65" filter="url(#glow)"');
+    svg += path(line(a,b,-1)+'L'+line(b,a,1).slice(1)+'Z', 'fill="#101b21" stroke="none"');
+    svg += '<g data-segment="'+lobe+'">';
+    svg += path(center,'filter="url(#glow)" opacity=".35" stroke-width="13"');
+    for(let j=-10;j<=10;j++) {
+      const opacity = j===0 ? .98 : j%5===0 ? .86 : .29+Math.abs(j)*.034;
+      svg += path(line(a,b,j/10), 'stroke-width="'+(j===0?2.7:j%5===0?1.25:.86)+'" opacity="'+opacity+'"');
+    }
+    svg += path(line(a,b,-1.2),'stroke-width=".85" stroke-dasharray="1.5 5" opacity=".6"');
+    svg += path(line(a,b,1.2),'stroke-width=".85" stroke-dasharray="1.5 5" opacity=".6"');
+    svg += '</g></g>';
+  }
+  for(let i=0;i<3;i++) {
+    if (paper && i!==1) continue;
+    const tone = paper && i!==0 ? "#d5f8f4" : "#fff1c5";
+    svg += '<g transform="rotate('+i*120+') translate(0 -310)" fill="'+tone+'"><path d="M-15 0L12 -7 7 0 12 7Z" stroke="#18252a" stroke-width="2"/></g>';
+  }
+  if (paper) for(const t of [arc,arc*5]) {
+    svg += '<path transform="translate('+point(t)+')" d="M-7 -7L7 7M7 -7L-7 7" stroke="#f4ede2" stroke-width="2.5"/>';
+  }
+  $('#ribbon').innerHTML = svg;
+}
+function choose(index) {
+  selected = index;
+  const [title, text, citation, link] = scenes[index];
+  years.forEach((el, i) => el.setAttribute("aria-pressed",i===index));
+  document.querySelectorAll("[data-segment]").forEach(el => {
+    el.style.opacity = Number(el.dataset.segment)===index ? 1 : .55;
+  });
+  $("#scene").textContent = title;
+  $("#next").firstChild.textContent = "Next · "+years[(index+1)%3].querySelector("b").textContent+" ";
+  $("#evidence").textContent = text;
+  $("#source").textContent = citation+" ↗";
+  $("#source").href = document.querySelectorAll(".references a")[link].href;
+}
+years.forEach((el,i)=>el.addEventListener("click",()=>choose(i)));
+modes.forEach((el,i)=>el.addEventListener("click",()=>{
+  paper = i===1;
+  modes.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+  $("#explanation").textContent=readings[i];
+  draw();
+  choose(selected);
+}));
+$("#next").addEventListener("click",()=>choose((selected+1)%3));
+engraving();
+draw();
+choose(0);
+</script>
+</body>
+</html>

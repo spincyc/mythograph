@@ -7,7 +7,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
 const { canon, renderBible } = require("./bible");
-const bibleIndex = (data) => data.bible ? { bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {};
+const { renderStudies } = require("./studies");
+const companions = (data) => ({
+  ...(data.bible ? { bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {}),
+  ...(data.studies ? { studies: true } : {}),
+});
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
 const { otherNames } = require("../atlas/render/genealogy");
@@ -1005,7 +1009,7 @@ function deduplicateModel(data) {
     ...(defLayout.obj ? { layout: defLayout.obj } : {}),
     ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
     ...readerCitations(data),
-    ...bibleIndex(data),
+    ...companions(data),
     shelfCounts: shelfCounts(data.worlds),
     shared: { grain: data.shared.grain },
     worlds,
@@ -1166,7 +1170,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === "navigate") {
-    event.respondWith(staleWhileRevalidate(req, url.pathname.endsWith("/bible.html") ? "bible.html" : "index.html"));
+    const page = url.pathname.split("/").pop();
+    const fallback = page === "bible.html" || page === "studies.html" ? page : "index.html";
+    event.respondWith(staleWhileRevalidate(req, fallback));
     return;
   }
   const p = url.pathname;
@@ -1267,10 +1273,12 @@ function renderHTML(data, options = {}) {
   const rawScripts = loadScripts();
   const rawCss = read("reader.css");
   const compact = deduplicateModel(data);
-  const embedded = data.bible
-    ? '<script type="application/json" id="bible-data">' +
-      JSON.stringify(renderBible(undefined, data.shared.font)).replaceAll("<", "\\u003c") + "</script>"
-    : "";
+  const embed = (id, html) =>
+    '<script type="application/json" id="' + id + '-data">' +
+    JSON.stringify(html).replaceAll("<", "\\u003c") + "</script>";
+  const embedded =
+    (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
+    (data.studies ? embed("studies", renderStudies(data.shared.font)) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
     TITLE: esc(data.title),
@@ -1397,7 +1405,7 @@ function buildSite(data, dir, options = {}) {
       ...(defLayout.obj ? { layout: defLayout.obj } : {}),
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
       ...readerCitations(data),
-      ...bibleIndex(data),
+      ...companions(data),
       shelfCounts: shelfCounts(data.worlds),
       stats: { books: totalBooks, entries: totalEntries },
       _searchUrl: "data/search.json",
@@ -1470,6 +1478,7 @@ function buildSite(data, dir, options = {}) {
   fs.writeFileSync(path.join(dir, "index.html"), html);
 
   if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
+  if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
 
   // Deterministic content-hashed PWA service worker (zero timestamps).
   const shellFiles = [
@@ -1485,6 +1494,7 @@ function buildSite(data, dir, options = {}) {
   ];
   const hasher = createHash("sha256");
   if (data.bible) shellFiles.push("bible.html");
+  if (data.studies) shellFiles.push("studies.html");
   for (const rel of shellFiles) {
     hasher.update(rel + "\0");
     hasher.update(fs.readFileSync(path.join(dir, rel)));

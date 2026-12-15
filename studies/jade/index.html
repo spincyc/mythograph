@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jade in pairs · The Green Bone Saga</title>
+<style>
+:root{color-scheme:dark;--gold:#e0b87d;--pale:#eff2dc;--mint:#acedd0;--copper:#f4ab81;--dim:#abc1b4;--rule:#c4d7bb42}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 23% 42%,#144f42 0,transparent 48%),radial-gradient(ellipse at 94% 114%,#11372f,transparent 61%),#061b19;color:var(--pale);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule)}
+a:hover{color:#fff8d4;text-decoration-color:currentColor}
+button{padding:0;color:inherit;background:none;border:0;font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #fff2b3;outline-offset:4px}
+header,footer,.tag,.chapter,.credit,.caption,.tabs,dt{font-family:Arial,sans-serif}
+header,footer,.tag,.chapter,.caption{text-transform:uppercase;font-size:11px;letter-spacing:.16em}
+header,footer{display:flex;justify-content:space-between;align-items:center;max-width:1460px;margin:auto;width:90%;gap:16px}
+header{min-height:74px;border-bottom:1px solid var(--rule);color:var(--dim)}
+header a{color:var(--pale);text-decoration:none;padding:12px 0}
+header strong{font-weight:400;color:var(--gold)}
+header b{font-size:16px;font-weight:normal;letter-spacing:.06em;text-transform:none;font-family:Georgia,serif;color:var(--pale)}
+header span{display:flex;gap:18px;align-items:center}
+header span:before{width:5px;height:5px;background:var(--gold);content:"";rotate:45deg}
+main{max-width:1460px;padding:clamp(18px,4vh,60px) 4.8vw clamp(22px,4vh,60px) 2.6vw;margin:auto;min-height:calc(100svh - 147px);display:grid;grid-template-columns:56fr 41fr;column-gap:3%;grid-template-areas:"ring heading" "ring copy";align-content:center}
+.intro{grid-area:heading;align-self:end}
+.tag{color:var(--gold);font-weight:bold;display:flex;align-items:center;gap:14px}
+.tag::before{content:"";display:inline-block;width:39px;border-top:1px solid}
+h1,h2,p,dl,dd,figure{margin:0}
+h1,h2{font-weight:400}
+h1{font-size:clamp(60px,6.6vw,103px);line-height:1.03;letter-spacing:-.052em;margin:12px 0 15px}
+h1 i{color:var(--mint)}
+.intro p, .scene p{font-size:clamp(18px,1.44vw,23px);line-height:1.44;max-width:45ch;text-wrap:pretty;color:#cee1d4}
+.intro p a{color:var(--pale);text-decoration-color:#81ba99}
+.copy{grid-area:copy}
+.tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);margin:clamp(15px,2.5vh,30px) 0 clamp(23px,3.4vh,38px)}
+.tabs button{position:relative;color:var(--dim);font:inherit;font-size:15px;letter-spacing:.01em;padding:13px 3px 15px}
+.tabs button[aria-pressed=true]{color:var(--gold)}
+.tabs button[aria-pressed=true]:after{content:"";position:absolute;height:2px;inset:auto 0 -1px;background:currentColor}
+.tabs button:hover{color:white}
+.chapter{color:var(--gold)}
+h2{font-size:clamp(32px,3.1vw,50px);line-height:1.15;letter-spacing:-.026em;margin:10px 0 10px;text-wrap:balance}
+dl{margin:17px 0 12px;font-size:16px;line-height:1.35}
+dl div{display:grid;grid-template-columns:128px auto;align-items:baseline;padding:6px 0;gap:4px}
+dt{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:14px;color:var(--mint)}
+dt:before,.symbol{display:inline-block;content:"";width:8px;height:8px;background:currentColor;transform:rotate(45deg);color:var(--mint)}
+dd{color:#d0e2d6}
+dt.contra,dt.contra:before,.symbol.contra{color:var(--copper)}
+dt.contra:before,.symbol.contra{border-radius:50%}
+.credit{font-size:13px;line-height:1.6;color:var(--dim);display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:7px;margin-top:14px}
+.credit a:after,footer a:after{content:" ↗";color:var(--gold)}
+figure{grid-area:ring;min-width:0;align-self:center;justify-self:center;width:100%;max-width:73.7vh}
+.dial{position:relative;isolation:isolate}
+#disc{width:100%;display:block;overflow:visible;filter:drop-shadow(0 15px 24px #0006)}
+.caption{color:var(--dim);font-size:10px;letter-spacing:.13em;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.caption .symbol.contra{margin-left:16px}
+.z{cursor:pointer;outline:none}
+.stone{stroke:#cfba76;stroke-width:1.25;stroke-opacity:.8}
+.z:hover .stone{stroke:#ffe993;stroke-width:3}
+.z:focus-visible .stone{stroke:#fff8cf;stroke-width:5;stroke-opacity:1}
+.z .etch{color:#ffe4a7;pointer-events:none;filter:drop-shadow(0 2px 2px #00180f)}
+.z text{font-size:23px;fill:#f7f6de;letter-spacing:-.01em;text-anchor:middle;pointer-events:none}
+.z.lit .etch{color:#0b392c;filter:drop-shadow(0 1px 1px #e9ffda)}
+.z.lit text{fill:#062c22}
+.z.lit.against .etch,.z.lit.against text{color:#4b210d;fill:#4b210d}
+.z.lit .stone{stroke-width:2.2;stroke:#ffeaa9}
+.z.lit:focus-visible .stone{stroke-width:6;stroke:white}
+.z.lit:hover .stone{stroke-width:4;stroke:white}
+.tuck{pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{border-top:1px solid var(--rule);min-height:73px;color:var(--dim);text-transform:none;letter-spacing:.01em;font-size:13px;line-height:1.55}
+footer a{white-space:nowrap}
+footer em{font-family:Georgia,serif}
+@media(max-width:930px){
+main{padding:24px 5vw 32px;max-width:720px;display:block}
+figure{justify-self:normal;width:min(110%,570px);position:relative;left:50%;transform:translateX(-50%);margin:8px 0 20px}
+h1{font-size:65px}
+.intro p,.scene p{max-width:54ch}
+footer{align-items:flex-start;flex-direction:column;gap:8px;padding:18px 0}
+}
+@media(max-width:560px){
+header{min-height:52px;font-size:10px;letter-spacing:.12em;gap:10px}
+header span{gap:10px}
+header b{font-size:14px;letter-spacing:0}
+header span:before{display:none}
+.tag{font-size:10px;letter-spacing:.15em}
+main{padding-top:22px}
+h1{font-size:clamp(46px,13.4vw,62px);margin:7px 0 9px}
+.intro p,.scene p{font-size:17px;line-height:1.38}
+figure{margin-top:0;margin-bottom:6px}
+.caption{margin-top:-5px;font-size:9px}
+.tabs{margin:10px 0 21px}
+.tabs button{font-size:14px;padding:12px 3px}
+dl div{grid-template-columns:115px auto}
+h2{margin:7px 0 8px}
+.chapter{font-size:10px}
+}
+@media(max-width:365px){
+header b{font-size:13px}header{letter-spacing:.05em}
+dl div{grid-template-columns:auto}
+.tabs button{font-size:13px}
+}
+@media(forced-colors:active){.z text{fill:CanvasText}.z .stone{fill:Canvas;stroke:CanvasText}.z.lit .stone{fill:Highlight}.z.lit text{fill:HighlightText}.z:focus .stone{stroke:LinkText}}
+</style>
+</head>
+<body>
+<header><a href="../index.html">‹ Studies</a><span><strong>06</strong><b>The Green Bone Saga</b></span>Fonda Lee</header>
+<main>
+<div class="intro">
+<div class="tag">Jade City &nbsp; / &nbsp; The six disciplines</div>
+<h1>Jade <i>in pairs</i></h1>
+<p>Green Bones train in <a href="https://maryrobinettekowal.com/journal/favorite-bit-fonda-lee-talks-jade-city/" target="_blank" rel="noopener">six disciplines</a>. Four passages from <i>Jade City</i> show how two can work together or collide.</p>
+</div>
+<figure>
+<div class="dial">
+<svg id="disc" viewBox="-315 -315 630 630" role="group" aria-label="Six jade disciplines. Choose a stone to read a scene. Steel and Channeling each connect two scenes.">
+<defs>
+<radialGradient id="hole" cx=".55" cy=".45" r=".56"><stop stop-color="#10362d"/><stop offset=".86" stop-color="#071d1b"/><stop offset="1" stop-color="#030e0d"/></radialGradient>
+<linearGradient id="gold" x1=".3" x2=".64" y1=".05" y2=".93"><stop stop-color="#a47d49"/><stop offset=".24" stop-color="#ffdf93"/><stop offset=".7" stop-color="#906937"/><stop offset="1" stop-color="#e7c185"/></linearGradient>
+<radialGradient id="jade"><stop offset=".25" stop-color="#0a2e27"/><stop offset=".55" stop-color="#256854"/><stop offset=".86" stop-color="#0e463b"/><stop offset="1" stop-color="#5c9470"/></radialGradient>
+<radialGradient id="mint"><stop offset=".3" stop-color="#579f72"/><stop offset=".51" stop-color="#97e0b4"/><stop offset=".83" stop-color="#aaeabc"/><stop offset=".97" stop-color="#5baf8a"/><stop offset="1" stop-color="#d3f6b0"/></radialGradient>
+<radialGradient id="copper"><stop offset=".3" stop-color="#b7684c"/><stop offset=".5" stop-color="#f5b28c"/><stop offset=".83" stop-color="#efb286"/><stop offset="1" stop-color="#bc613d"/></radialGradient>
+</defs>
+<g id="setting" aria-hidden="true"></g>
+<g id="stones"></g>
+<g id="seal" aria-hidden="true" class="tuck"></g>
+</svg>
+</div>
+<figcaption class="caption"><span class="symbol"></span> In use <span class="symbol contra"></span> Counterforce</figcaption>
+</figure>
+<div class="copy">
+<nav class="tabs" aria-label="Read a scene">
+<button>The bricks</button><button>The bird</button><button>The leap</button><button>The fall</button>
+</nav>
+<section class="scene" aria-live="polite" aria-atomic="true" aria-labelledby="scene-title">
+<div class="chapter"></div>
+<h2 id="scene-title"></h2>
+<p class="story"></p>
+<dl></dl>
+<div class="credit"></div>
+</section>
+</div>
+</main>
+<footer>
+<span>The pairings are a reading of these passages. Page numbers follow <a href="https://strangehorizons.com/wordpress/non-fiction/reviews/jade-city-by-fonda-lee/" target="_blank" rel="noopener">Catherine Rockwood’s review</a>.</span>
+<a href="https://maryrobinettekowal.com/journal/favorite-bit-fonda-lee-talks-jade-city/" target="_blank" rel="noopener">Fonda Lee on the six disciplines</a>
+</footer>
+<script>
+const $=sel=>document.querySelector(sel);
+const sources=[
+ ['SuperSummary · Chapter 7','https://www.supersummary.com/jade-city/chapters-1-12-summary/'],
+ ['Strange Horizons · Quoted passage','https://strangehorizons.com/wordpress/non-fiction/reviews/jade-city-by-fonda-lee/']
+];
+const scenes=[
+ {title:'Anden’s test',cite:'Kaul Dushuron Academy · Chapter 7',
+  story:'Anden breaks six hot bricks with his hand. The rubble tells you only half of what he’s learned. For the other half, look at his palm. There’s no burn.',
+  a:0,b:3,acts:['Jade lends force to the blow.','Hardened skin protects his hand.']},
+ {title:'A family story',cite:'Hilo and Anden · Page 70',
+  story:'Hilo says Anden’s mother could sense a bird overhead and stop its heart in flight. Hilo means to reassure him. Anden remembers how the Itches tormented her.',
+  a:5,b:2,acts:['She senses the bird overhead.','Her power reaches the bird’s heart.']},
+ {title:'The car roof',cite:'The ambush · Page 155',
+  story:'Hilo leaps backward onto a parked car. His attacker sweeps his feet out from under him with a wave of force. The leap succeeds. The landing belongs to someone else.',
+  a:1,b:4,acts:['Jade carries Hilo through the air.','A force field knocks him off balance.']},
+ {title:'On the asphalt',cite:'The ambush · Page 156',
+  story:'As the two men hit the asphalt, Hilo Channels through his attacker’s Steel and kills him. The discipline that kept Anden’s hand safe in class has met its limit here.',
+  a:2,b:3,acts:['Hilo sends jade energy into the heart.','His attacker’s protection gives way.']}
+];
+const powers=['Strength','Lightness','Channeling','Steel','Deflection','Perception'];
+
+const glyphs=[
+ '<path d="M-29 13 H29 M-29 20 H29 M0 6 V-29 M-12 -6 L0 6 12 -6 M-17 -14 L0 2 17 -14 M-26 -14 L-16 -4 M26 -14 L16 -4 M-8 13 L-2 20 M7 13 L1 20"/>',
+ '<path d="M-31 18 Q-4 -19 25 -23 Q-9 -16 -13 4 M-28 26 Q0 -10 30 -13 M-9 20 Q10 0 27 -3 M-11 -8 Q-1 -25 12 -27"/><circle cx="-29" cy="3" r="2"/>',
+ '<path d="M-27 20 C-18 27 17 -28 27 -20 M-27 10 C-5 15 5 -15 27 -10 M-27 0 C-6 0 6 0 27 0 M-27 -10 C-5 -15 5 15 27 10 M-27 -20 C-18 -27 17 28 27 20"/><circle r="6" fill="currentColor"/>',
+ '<path d="M-26 -18 L0 -27 26 -18 Q25 12 0 28 Q-25 12 -26 -18Z M-18 -13 L0 -20 18 -13 Q17 7 0 19 Q-17 7 -18 -13Z M-9 -8 L0 -12 9 -8 Q9 3 0 10 Q-9 3 -9 -8Z"/>',
+ '<path d="M-29 16 Q-9 -23 28 -8 M-29 24 Q-5 -13 29 -1 M-26 30 Q-4 -5 29 6 M-21 -21 L-7 -10 7 -29 M-22 -12 L-14 -6"/><circle cx="-7" cy="-10" r="3" fill="currentColor"/>',
+ '<path d="M-32 0 Q0 -33 32 0 Q0 33 -32 0Z M-23 -17 Q0 -35 23 -17 M-23 17 Q0 35 23 17"/><circle r="11"/><circle r="4" fill="currentColor"/>'
+];
+const point=(a,r)=>[Math.sin(Math.PI*a/180)*r,-Math.cos(Math.PI*a/180)*r].map(n=>n.toFixed(2)).join(' ');
+const arc=(a,b,r)=>'M'+point(a,r)+'A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+point(b,r);
+const layer=(a,ri,ro,d=1)=>arc(a-30+d,a+30-d,ro)+' L'+point(a+30-d,ri)+' A'+ri+' '+ri+' 0 0 0 '+point(a-30+d,ri)+'Z';
+const circle=(r,color,w=1,more='')=>'<circle r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" '+more+'/>';
+const line=(a,r1,r2)=>'M'+point(a,r1)+' L'+point(a,r2);
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const star=(a,r,s=5)=>'<path fill="url(#gold)" d="M'+point(a,r+s*1.4)+'L'+point(a+1,r)+'L'+point(a,r-s*1.4)+'L'+point(a-1,r)+'Z"/>';
+// The stone texture is generated once. No movement or external artwork.
+const defs=$('defs');
+defs.innerHTML+='<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".015 .026" numOctaves="6" seed="12" result="turb"/><feColorMatrix in="turb" values="3 0 0 0 -1.04  3 0 0 0 -1.04  3 0 0 0 -1.04  0 0 0 0 1"/></filter><clipPath id="discClip">'+repeat(6,i=>'<path d="'+layer(i*60,115,263,.9)+'"/>')+'</clipPath>';
+for(const id of ['jade','mint','copper']){
+ const g=$('#'+id);
+ for(const [k,v] of Object.entries({gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:265}))g.setAttribute(k,v);
+}
+$('#setting').innerHTML='<circle r="273" fill="#041612"/>'+circle(291,'#94bf96',.6,'opacity=".44"')+
+  circle(281,'url(#gold)',.9)+circle(273,'url(#gold)',2.6)+circle(268,'#c59251',.7)+
+  '<path fill="none" stroke="#dcba7c" opacity=".64" d="'+repeat(180,i=>line(i*2,284,i%5?287:291))+'"/>'+
+  repeat(6,i=>star(i*60+30,287,7))+'<circle r="112" fill="url(#hole)"/>'+circle(110,'url(#gold)',2)+circle(105,'#cfa66d',.65);
+$('#stones').innerHTML=powers.map((name,i)=>{
+ const a=i*60;
+ return '<g class="z" role="button" tabindex="0" aria-controls="scene-title"><path class="stone" fill="url(#jade)" d="'+layer(a,115,263,.9)+'"/>'+
+ '<path d="'+layer(a,124,254,3)+'" fill="none" stroke="url(#gold)" stroke-width=".8" opacity=".88"/>'+
+ '<path d="'+arc(a-24,a+24,258)+'" stroke="#fff7c4" stroke-width=".65" opacity=".6" fill="none"/>'+
+ '<path d="'+arc(a-19,a+19,121)+'" stroke="#f3cd81" opacity=".5" fill="none"/>'+
+ '<g transform="translate('+point(a,188)+')" class="etch">'+
+ '<g transform="translate(0 -12)" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+glyphs[i]+'</g>'+
+ '<text y="41">'+name+'</text></g></g>';
+}).join('');
+$('#stones').insertAdjacentHTML('afterend','<g class="tuck" aria-hidden="true" clip-path="url(#discClip)" style="mix-blend-mode:overlay" opacity=".5"><rect x="-264" y="-264" width="528" height="528" filter="url(#grain)"/></g>');
+const scenesArt=[
+ repeat(6,i=>'<path d="M-39 '+(-21+i*11)+'h78v8h-78z"/>')+'<path d="M3 -21 L-6 -7 3 5 -4 14 4 21 -8 42 M-21 -30 Q-28 -36 -22 -44 Q-16 -49 -22 -55 M0 -30 Q-7 -36 -1 -44 Q5 -49 -1 -55 M21 -30 Q14 -36 20 -44 Q26 -49 20 -55" stroke="#bfecc0"/>',
+ '<path d="M-58 -24 Q-24 -26 -4 -5 Q19 -46 54 -44 Q36 -37 18 -5 L33 13 L11 8 L-3 23 L-10 7 Q-29 0 -58 -24Z M-42 -19 Q-26 -18 -10 0 M-36 -11 L-12 2 M42 -38 Q17 -27 0 0 M33 -30 L6 0"/><path d="M-31 21 Q-12 41 13 28 M-40 30 Q-9 54 22 36 M-43 41 Q-14 65 26 46" stroke="#bfecc0"/>',
+ '<path d="M-61 38 L-61 19 -41 13 -26 -3 H19 L39 13 58 19 61 38 H53 M25 38 H-23 M-51 38 H-61 M-40 13 H39 M-5 -2 V13"/><circle cx="-37" cy="37" r="11"/><circle cx="39" cy="37" r="11"/><path d="M-55 -11 Q-39 -68 7 -12" stroke="#bfecc0" stroke-dasharray="5 4"/><path d="M48 -15 L5 -15 16 -23 M5 -15 L16 -7 M53 -22 H32 M53 -8 H32" stroke="#fbb688"/>',
+ '<path d="'+repeat(4,i=>arc(44,319,29+i*10))+'" stroke="#fbb688"/><path d="M0 -63 L-7 -41 L2 -33 -8 -23 0 -16 V0 M-28 -60 L-12 -47 M28 -60 L8 -47" stroke="#bfecc0"/><circle r="9" fill="#bfecc0" stroke="none"/>'
+];
+let current=0;
+const buttons=[...document.querySelectorAll('.tabs button')],zones=[...document.querySelectorAll('.z')];
+function pickFor(i){
+ const candidates=scenes.map((scene,k)=>[scene.a,scene.b].includes(i)?k:-1).filter(x=>x>=0);
+ return candidates.find(k=>k!==current)??current;
+}
+function draw(n){
+ current=n;
+ const s=scenes[n],isCounter=n>1;
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
+ zones.forEach((z,i)=>{
+  const lit=i===s.a||i===s.b,against=isCounter&&i===s.b;
+  z.classList.toggle('lit',lit);
+  z.classList.toggle('against',against);
+  z.setAttribute('aria-pressed',lit);
+  z.setAttribute('aria-label',powers[i]+(against?' · opposing power':'')+' · '+scenes[pickFor(i)].title);
+  z.querySelector('.stone').setAttribute('fill','url(#'+(lit?(against?'copper':'mint'):'jade')+')');
+ });
+ const points=[s.a,s.b].map((i,j)=>{
+  const a=i*60,c=j&&isCounter?'#ffb183':'#a9efcb';
+  const marker=j&&isCounter?'<circle cy="-78" r="6" fill="'+c+'"/>':'<path d="M0 -86 L5 -78 0 -70 -5 -78Z" fill="'+c+'"/>';
+  return '<path d="'+arc(a-20,a+20,102)+'" stroke="'+c+'" stroke-width="3" fill="none"/><path d="'+line(a,80,112)+'" stroke="'+c+'" stroke-width="1.6"/><g transform="rotate('+a+')">'+marker+'<path d="M0 -282 L-8 -295 H8Z" fill="'+c+'"/></g>';
+ }).join('');
+ $('#seal').innerHTML=points+'<g fill="none" stroke="#edc486" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+scenesArt[n]+'</g>';
+ $('.chapter').textContent=s.cite;
+ $('h2').textContent=s.title;
+ $('.story').textContent=s.story;
+ $('dl').innerHTML=s.acts.map((x,i)=>'<div><dt class="'+(isCounter&&i?'contra':'')+'">'+(isCounter&&i?'<span class="sr">Opposing power</span>':'')+powers[i?s.b:s.a]+'</dt><dd>'+x+'</dd></div>').join('');
+ const [name,url]=sources[Number(n>0)];
+ $('.credit').innerHTML='<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>'+(n===0?'<a href="'+sources[1][1]+'" target="_blank" rel="noopener">Strange Horizons · Disciplines</a>':'');
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>draw(i)));
+zones.forEach((z,i)=>{
+ z.addEventListener('click',()=>draw(pickFor(i)));
+ z.addEventListener('keydown',e=>{
+  if(['Enter',' '].includes(e.key)){e.preventDefault();draw(pickFor(i));}
+  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+   e.preventDefault();zones[(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6].focus();
+  }
+ });
+});
+draw(0);
+</script>
+</body>
+</html>

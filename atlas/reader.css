@@ -2477,8 +2477,15 @@ a { color: var(--green); }
 }
 
 .catalog-title { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; }
-#openBible { border: 1px solid #bfaa704f; border-radius: 7px; color: var(--gold); font: 700 18px var(--display); padding: 7px 12px; }
-#openBible span { color: #e3e5d9; font: 500 12px var(--sans); padding-left: 4px; }
-#openBible:hover { background: #ffffff10; }
+.companions { display: flex; flex-wrap: wrap; gap: 6px; }
+.companions button { border: 1px solid #bfaa704f; border-radius: 7px; color: var(--gold); font: 700 18px var(--display); padding: 7px 12px; }
+.companions button span { color: #e3e5d9; font: 500 12px var(--sans); padding-left: 4px; }
+.companions button:hover { background: #ffffff10; }
 #bibleDialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
 #bibleDialog iframe { width: 100%; height: 100%; border: none; display: block; }
+@media (max-width: 610px) {
+  .companions button { font-size: 16px; padding: 6px 9px; }
+  .companions #openStudies span { display: none; }
+  .companions { flex-direction: row-reverse; justify-content: flex-end; }
+}
+@media (max-width: 410px) { .companions button span { display: none; } }

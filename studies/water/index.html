@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The weight of water · Dune · Study 04</title>
+<style>
+:root{color-scheme:dark;--ink:#f0eee2;--paper:#08191e;--blue:#93dece;--brass:#efb36e;--dim:#a6b7b8;--line:#304448;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;background:radial-gradient(ellipse at 72% 37%,#10333970,transparent 56%),linear-gradient(120deg,#0d2227,transparent 50%);font:16px/1.55 var(--sans)}
+main{max-width:1520px;width:89%;margin:auto}
+a{color:inherit;text-decoration-color:#708181;text-underline-offset:4px}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:5px}
+a:hover{color:white;text-decoration-color:var(--brass)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:26px 0 23px;border-bottom:1px solid var(--line);color:var(--dim)}
+header a{font:16px Georgia,serif;text-decoration:none;color:var(--ink)}
+.small,.folio,header span{font:normal 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.2em}
+header span{justify-self:center;color:var(--ink)}
+header span b{font-weight:400;color:var(--brass);margin-right:1.4em}
+.folio{color:var(--dim)}
+article{display:grid;grid-template-columns:40% 56%;grid-template-rows:auto auto;column-gap:4%;padding:clamp(24px,3vh,48px) 0;align-content:center;min-height:min(820px,calc(100vh - 168px))}
+.intro{align-self:end}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--brass)}
+.kicker:before{content:'';width:30px;height:1px;background:currentColor}
+h1,h2,p,figure{margin:0}
+h1{font:400 clamp(66px,6.9vw,110px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:24px 0 23px}
+h1 i{font-weight:400;color:var(--blue)}
+.intro p{max-width:27em;color:#c5d2cf;font:clamp(18px,1.55vw,23px)/1.5 Georgia,serif}
+.intro a{white-space:nowrap}
+figure{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:min(100%,76vh);min-width:min(100%,490px);position:relative}
+figure svg{display:block;width:100%;overflow:visible}
+svg text{font:16px var(--sans);text-anchor:middle;fill:currentColor;letter-spacing:2.5px}
+svg .person{font:34px Georgia,serif;letter-spacing:.3px;fill:var(--ink)}
+svg .route{cursor:pointer;color:var(--tone);opacity:.8;transition:opacity .3s}
+svg .route:hover,svg .route.active{opacity:1}
+svg .route .glow{opacity:0;transition:opacity .3s}
+svg .route.active .glow{opacity:.17}
+svg .route.active text{font-weight:bold}
+svg .hit{stroke:transparent;stroke-width:44px;fill:none}
+svg .thread{stroke:currentColor;stroke-width:2.3px;fill:none}
+svg .active .thread{stroke-width:3.6px}
+svg .active .traveller{stroke:var(--ink);stroke-width:4px;stroke-linecap:round;animation:trace 1.2s ease-out 1;fill:none;stroke-dasharray:4 var(--travel);opacity:0}
+@keyframes trace{from{stroke-dashoffset:4;opacity:0}12%,82%{opacity:1}to{stroke-dashoffset:calc(-1 * var(--travel));opacity:0}}
+.reading{align-self:start;max-width:470px}
+nav{display:flex;align-items:center;margin:34px 0 24px;gap:clamp(18px,2.5vw,38px);border-bottom:1px solid var(--line)}
+nav button{position:relative;display:flex;align-items:center;gap:10px;padding:6px 0 14px;color:var(--dim);font-size:16px}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.4}
+nav button[aria-pressed=true],nav button:hover{color:var(--tone)}
+nav button[aria-pressed=true]:after{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:currentColor;content:''}
+[data-path=pool]{--tone:var(--blue)}
+[data-path=rings]{--tone:var(--brass)}
+[data-path=tears]{--tone:#cae4fd}
+#detail{min-height:205px}
+h2{font:400 clamp(27px,2.2vw,36px)/1.2 Georgia,serif;letter-spacing:-.02em;margin-bottom:12px}
+#detail p{color:#c5d2cf;line-height:1.65;font-size:16px}
+#detail .read{color:var(--tone);font-size:13px;display:inline-block;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding:20px 0 30px;line-height:1.7}
+footer p:last-child{text-align:right}
+footer cite{color:var(--ink)}
+.alternative{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+@media(max-width:920px){
+main{width:90%}article{column-gap:1%;grid-template-columns:44% 55%}h1{font-size:60px}nav{gap:0;justify-content:space-between}nav button{font-size:15px;gap:6px}nav button svg{width:19px}svg text{font-size:19px;letter-spacing:2px}
+}
+@media(max-width:740px){
+body{background:radial-gradient(ellipse at 54% 42%,#12383e77,transparent 62%)}
+main{max-width:525px;width:89%}header{padding:18px 0;gap:8px}header span,.folio,.small{font-size:10px;letter-spacing:.13em}
+header span b{margin-right:1em}header a{font-size:15px}
+article{display:flex;flex-direction:column;padding:25px 0 12px;min-height:0}
+.intro{align-self:auto}h1{font-size:clamp(39px,10vw,55px);margin:10px 0 13px;line-height:1.05}
+h1 br{display:none}.intro p{font-size:17px;line-height:1.45}
+figure{width:min(106%,430px);min-width:0;margin:5px -3% 0}
+.reading{width:100%;max-width:none}
+nav{margin:4px 0 19px;gap:0;justify-content:space-around}nav button{padding:10px 4px 12px;gap:7px;font-size:16px}nav button svg{width:21px}
+h2{font-size:26px;margin-bottom:8px}#detail p{font-size:15px;line-height:1.6}#detail{min-height:207px}
+footer{display:block;font-size:12px}footer p:last-child{text-align:left;margin-top:10px}
+svg text{font-size:20px;letter-spacing:1.6px}
+}
+@media(max-width:370px){header span b{margin-right:.5em}h1{font-size:10vw}nav button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../index.html">‹ Studies</a><span><b>04</b> Dune</span><div class="folio">Frank Herbert</div></header>
+<article>
+<div class="intro">
+<div class="kicker small">Book II · Muad’Dib</div>
+<h1>The weight <br>of <i>water</i></h1>
+<p>At <a href="https://www.litcharts.com/lit/dune/book-2-part-12" target="_blank" rel="noopener">Jamis’s funeral</a>, the Fremen measure the water he leaves behind. Paul gives something back that no one weighs.</p>
+</div>
+<figure>
+<svg viewBox="0 0 620 620" role="img" aria-labelledby="graphic-title graphic-description">
+<title id="graphic-title">Three transfers at the funeral of Jamis</title>
+<desc id="graphic-description">Water recovered from Jamis enters a shared pool. Rings representing a claim on the water go to Paul. The mourners understand Paul’s tears as a gift to Jamis. Choose Pool, Rings or Tears to follow a transfer.</desc>
+<defs>
+<radialGradient id="sky" cy=".8" r=".86"><stop stop-color="#1b4444"/><stop offset=".58" stop-color="#0b262d"/><stop offset="1" stop-color="#04181d"/></radialGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#4fafa3"/><stop offset=".7" stop-color="#123c42"/><stop offset="1" stop-color="#081b22"/></linearGradient>
+<linearGradient id="shaft" x2="0" y2="1"><stop stop-color="#bbddef" stop-opacity=".6"/><stop offset="1" stop-color="#426776" stop-opacity=".07"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fcd9a2"/><stop offset="1" stop-color="#f5a95e"/></linearGradient>
+<clipPath id="disc"><circle cx="310" cy="310" r="280"/></clipPath>
+<clipPath id="poolclip"><path d="M0 455H620V620H0Z"/></clipPath>
+<path id="tears" d="M494 229C477 157 404 97 310 97S143 157 126 229"/>
+<path id="rings" d="M184 268H436"/>
+<path id="pool" d="M126 302C132 369 194 446 273 463"/>
+<path id="teardrop" d="M0 -42 C-5 -24 -26 -6 -26 9A26 26 0 0 0 26 9C26 -6 5 -24 0 -42Z"/>
+<g id="spark" stroke="none"><path d="M0 -7Q.5 0 5 0Q.5 0 0 7Q-.5 0 -5 0Q-.5 0 0 -7Z"/></g>
+<g id="counter" fill="none"><circle r="30" stroke="#062128" stroke-width="10"/><circle r="33" stroke="currentColor" stroke-width="1.4"/><circle r="29" stroke="currentColor" stroke-width="4"/><circle r="25" stroke="currentColor"/></g>
+</defs>
+<circle cx="310" cy="310" r="280" fill="url(#sky)"/>
+<g clip-path="url(#disc)" aria-hidden="true">
+<g id="stars"></g>
+<g fill="#ffe1b2"><use href="#spark" x="218" y="186"/><use href="#spark" x="466" y="114"/><use href="#spark" x="367" y="351"/><use href="#spark" x="120" y="153"/></g>
+<g stroke="#d7ba85" opacity=".25" fill="none">
+<circle cx="310" cy="310" r="262"/><circle cx="310" cy="310" r="256"/>
+<path d="M126 257A184 184 0 1 1 494 257"/><path d="M310 35V60M310 134V204M310 334V439" stroke-dasharray="2 6"/>
+</g>
+<circle cx="451" cy="382" r="39" fill="url(#sun)"/>
+<circle cx="451" cy="382" r="46" stroke="#edb97b" fill="none" opacity=".55"/>
+<g id="sand"></g>
+<g clip-path="url(#poolclip)">
+<rect x="0" y="455" width="620" height="165" fill="url(#water)"/>
+<g id="waves"></g>
+</g>
+<path d="M50 455H570" stroke="#b8ead8" stroke-width="1.8"/>
+</g>
+<g fill="none" stroke="#a39370" opacity=".62">
+<circle cx="310" cy="310" r="280"/><circle cx="310" cy="310" r="287" stroke-width=".6"/>
+<g id="ticks"></g></g>
+<g fill="#ffca83"><use href="#spark" x="310" y="13"/><use href="#spark" x="310" y="607"/><use href="#spark" x="13" y="310"/><use href="#spark" x="607" y="310"/></g>
+<g class="route" data-path="tears" aria-hidden="true">
+<use href="#tears" class="hit"/><use href="#tears" class="thread" style="stroke-dasharray:4 6"/>
+<g transform="translate(310 97)">
+<circle r="51" class="glow" fill="currentColor"/>
+<use href="#teardrop" fill="#0a2229"/><use href="#teardrop" stroke="currentColor" fill="url(#shaft)" stroke-width="2"/>
+<use href="#teardrop" stroke="currentColor" transform="scale(.75)" fill="none"/>
+<path d="M-13 7Q-14 21 0 21" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M116 210L126 231 140 216" stroke="currentColor" stroke-width="2" fill="#0c252c"/>
+<text x="310" y="166">TEARS</text>
+<use href="#tears" class="traveller" stroke="none" fill="none"/>
+</g>
+<g class="route" data-path="rings" aria-hidden="true">
+<use href="#rings" class="hit"/><use href="#rings" class="thread"/>
+<path d="M188 262H432M188 274H432" fill="none" stroke="currentColor" stroke-width=".75"/>
+<path d="M418 256L438 268 418 280Z" fill="currentColor"/>
+<g transform="translate(310 268)">
+<ellipse rx="86" ry="54" class="glow" fill="currentColor"/>
+<use href="#counter" x="-38"/><use href="#counter" x="38"/><use href="#counter"/>
+<path d="M-23 -28A33 33 0 0 1 -9 -14M23 28A33 33 0 0 1 9 14" stroke="#08191e" stroke-width="9" fill="none"/>
+<path d="M-23 -28A33 33 0 0 1 -9 -14M23 28A33 33 0 0 1 9 14" stroke="currentColor" stroke-width="4" fill="none"/>
+</g>
+<text x="310" y="333">WATERCOUNTERS</text>
+<use href="#rings" class="traveller" stroke="none" fill="none"/>
+</g>
+<g class="route active" data-path="pool" aria-hidden="true">
+<use href="#pool" class="hit"/><use href="#pool" stroke="#0a2428" fill="none" stroke-width="10"/>
+<use href="#pool" class="thread"/>
+<path d="M257 449L278 464 252 470Z" fill="currentColor" stroke="#0a2428" stroke-width="1.5"/>
+<use href="#pool" class="traveller" stroke="none" fill="none"/>
+<g transform="translate(310 467)" stroke="currentColor" fill="none">
+<ellipse rx="95" ry="29" stroke="none" class="glow" fill="currentColor"/>
+<ellipse rx="28" ry="5" stroke-width="2.4"/><ellipse rx="53" ry="11" stroke-width="1.4"/><ellipse rx="83" ry="18"/>
+<use href="#teardrop" transform="translate(0 -20) scale(.35)" fill="currentColor" stroke="#123b40" stroke-width="4"/>
+</g>
+<text x="310" y="524">THE POOL</text>
+<path d="M216 516H235M385 516H404" stroke="currentColor" fill="none"/>
+</g>
+<text class="person" x="124" y="278">Jamis</text><text class="person" x="496" y="278">Paul</text>
+</svg>
+<figcaption class="alternative">The curves mark the direction of a transfer. Their lengths and the number of rings carry no numerical meaning.</figcaption>
+</figure>
+<div class="reading">
+<nav aria-label="Follow a transfer">
+<button type="button" data-path="pool" aria-pressed="true" aria-controls="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="11" ry="4"/><ellipse cx="12" cy="13" rx="6" ry="2.7"/><path d="M12 3v5"/></svg>The pool</button>
+<button type="button" data-path="rings" aria-pressed="false" aria-controls="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="7"/><circle cx="16" cy="12" r="7"/></svg>The rings</button>
+<button type="button" data-path="tears" aria-pressed="false" aria-controls="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 Q10 6 6 11 A7.2 7.2 0 1 0 18 11Q14 6 12 2Z"/></svg>The tears</button>
+</nav>
+<div id="detail" aria-live="polite" aria-atomic="true" data-path="pool">
+<h2>Water held in common</h2>
+<p>The Fremen pour the water recovered from Jamis’s body into a hidden pool. Even the water Paul has won in combat goes into this shared store. Stilgar describes reserves for a greener Arrakis.</p>
+<a class="read" href="https://www.coursehero.com/lit/Dune/book-2-sections-33-34-summary/" target="_blank" rel="noopener">The water chamber · Course Hero ↗</a>
+</div>
+</div>
+</article>
+<footer>
+<p><cite>Frank Herbert, Dune</cite> · Book II, “Muad’Dib”<br>Jamis’s funeral · <a href="https://www.coursehero.com/lit/Dune/book-2-sections-33-34-summary/" target="_blank" rel="noopener">Course Hero ↗</a> · <a href="https://www.gradesaver.com/dune/study-guide/summary-book-2-muaddib-chapters-11-15" target="_blank" rel="noopener">GradeSaver ↗</a></p>
+<p>Arrows follow water, a claim and a gesture of respect.<br>The ring motif and the curves carry no numerical value.</p>
+</footer>
+</main>
+<script>
+const svg=document.querySelector("figure svg");
+let seed=1874;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const $=id=>document.getElementById(id);
+function put(id,content){$(id).insertAdjacentHTML("beforeend",content)}
+for(let i=0;i<180;i++){
+ const h=i%15===0?12:i%5===0?7:3;
+ put("ticks",'<path d="M310 21v-'+h+'" transform="rotate('+2*i+' 310 310)"/>')
+}
+for(let i=0;i<255;i++)put("stars",'<circle cx="'+random()*620+'" cy="'+random()*442+'" r="'+(random()*.9+.3)+'" fill="#dbdec3" opacity="'+(random()*.58+.07)+'"/>');
+const layers=[
+ ["M0 321 Q102 296 264 396 T620 365", "#8e704e","#fac176"],
+ ["M0 420 Q184 426 322 393 T620 365", "#96643d","#edb572"],
+ ["M0 373 Q96 332 224 402 T620 397", "#694a35","#d9a25f"],
+ ["M0 462 Q200 440 374 421 T620 394", "#4a392e","#daa264"],
+ ["M0 405 Q100 391 247 426 T620 423", "#24302b","#a88654"]
+];
+for(let j=0;j<layers.length;j++){
+ const [d,base,ink]=layers[j];
+ put("sand",'<path d="'+d+' L620 480H0Z" fill="'+base+'" stroke="'+ink+'" stroke-width="1.6"/>');
+ for(let i=1;i<35;i++)put("sand",'<path d="'+d+'" transform="translate('+(-i*2.5)+' '+(i*3.2)+')" fill="none" stroke="'+ink+'" opacity=".55" stroke-width=".8"/>')
+}
+for(let i=0;i<220;i++){
+ let x=random()*500+60,y=random()*135+455;
+ if(y>490&&y<533&&x>218&&x<388)continue;
+ put("waves",'<path d="M'+x+' '+y+'h'+(3+random()*57)+'" stroke="#a4e5da" opacity="'+(random()*.39+.04)+'" stroke-width="'+(random()*1.3+.45)+'"/>')
+}
+for(const line of svg.querySelectorAll(".traveller")){
+ line.style.setProperty("--travel",$(line.getAttribute("href").slice(1)).getTotalLength())
+}
+const cards={
+ pool:$("detail").innerHTML,
+ rings:'<h2>A claim Paul can carry</h2><p>Victory gives Paul a claim on Jamis’s water. He receives metal rings, the watercounters, for the amount recovered. When he asks Chani to keep them for him, he unwittingly makes a gesture of courtship.</p><a class="read" href="https://www.gradesaver.com/dune/study-guide/summary-book-2-muaddib-chapters-11-15" target="_blank" rel="noopener">Chani and the counters · GradeSaver ↗</a>',
+ tears:'<h2>A gift to the dead</h2><p>Paul weeps as the mourners divide Jamis’s belongings. The Fremen see his tears as a gift to the man he killed. Here the direction reverses. The one who received the right to water gives up some of his own.</p><a class="read" href="https://www.litcharts.com/lit/dune/book-2-part-12" target="_blank" rel="noopener">The funeral · LitCharts ↗</a>'
+};
+const buttons=[...document.querySelectorAll("nav button")];
+function select(id){
+ if(id===$("detail").dataset.path)return;
+ buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.path===id)));
+ svg.querySelectorAll(".route").forEach(g=>g.classList.toggle("active",g.dataset.path===id));
+ $("detail").dataset.path=id;$("detail").innerHTML=cards[id]
+}
+for(const b of [...buttons,...svg.querySelectorAll(".route")])b.addEventListener("click",()=>select(b.dataset.path));
+buttons.forEach((b,i)=>b.addEventListener("keydown",e=>{
+ const j=({ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2})[e.key];
+ if(j!==undefined){e.preventDefault();buttons[j].focus();select(buttons[j].dataset.path)}
+}));
+</script>
+</body>
+</html>

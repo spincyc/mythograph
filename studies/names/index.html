@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names in shadow · Malazan · Study 01</title>
+<style>
+:root{color-scheme:dark;--ink:#101824;--paper:#f8edd7;--muted:#bdc6c9;--gold:#edc98b;--rule:#aebed341;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font-family:var(--serif);background:radial-gradient(ellipse at 31% 52%,#21304a60,transparent 60%),linear-gradient(122deg,#121e2e,#101721 56%,#141d28);min-height:100vh}
+a{color:inherit;text-underline-offset:.24em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid #ffdf9d;outline-offset:4px}
+.wrap{width:min(1190px,90vw);margin:auto}
+header,.mast,nav,.heading,.bottom,.steps,footer{display:flex;align-items:center}
+header,.mast,footer,.bottom{justify-content:space-between}
+header{height:64px;border-bottom:1px solid var(--rule)}
+header a{font:500 15px var(--sans);text-decoration:none}
+.cap,footer,nav,.step{font:550 11px/1.45 var(--sans);letter-spacing:.17em;text-transform:uppercase}
+header .cap{color:var(--gold)}
+header .cap i{font-size:15px;font-style:normal;margin:0 10px}
+.mast{padding:25px 0 20px;gap:24px}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(54px,5.7vw,81px);letter-spacing:-.047em;line-height:1}
+h1 em{color:var(--gold);font-weight:normal}
+nav{align-self:flex-end;margin-bottom:5px;gap:24px;letter-spacing:.115em}
+nav button{font:inherit;letter-spacing:inherit;text-transform:uppercase;border-bottom:2px solid transparent;min-height:42px;color:var(--muted)}
+nav button span{font:italic 17px var(--serif);letter-spacing:0;margin-right:7px;color:#b6a179;text-transform:none}
+nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+nav button:hover,header a:hover,.sources a:hover,.step:hover{color:white}
+main{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);align-items:center;gap:clamp(25px,5vw,84px);border-top:1px solid var(--rule)}
+figure{margin:0;position:relative;align-self:center;padding:10px 0}
+#art{display:block;width:100%;max-height:650px;overflow:visible}
+.seal{outline:none;cursor:pointer;--line:.69;--aura:.04}
+.seal[aria-pressed=true],.seal:hover,.seal:focus-visible{--line:1;--aura:.15}
+.seal .etch{opacity:var(--line)}
+.seal .pool{opacity:var(--aura)}
+.seal .chosen,.seal .key{opacity:0}
+.seal[aria-pressed=true] .chosen,.seal:focus-visible .key{opacity:1}
+.seal:focus-visible .key{stroke:#fff}
+svg text{font-family:var(--serif);text-anchor:middle;fill:var(--paper)}
+svg .sub{font-style:italic;fill:currentColor}
+svg .meta{font:600 13px var(--sans);letter-spacing:2.3px;fill:currentColor}
+svg .bridge{fill:currentColor;font:italic 24px var(--serif)}
+article{padding:30px 0}
+.heading{gap:13px;color:var(--accent)}
+.heading:before{content:"";width:9px;height:9px;border:1px solid;transform:rotate(45deg)}
+h2{font-size:clamp(38px,3.6vw,57px);line-height:1.01;letter-spacing:-.03em;margin:18px 0}
+#copy{font-size:clamp(18px,1.54vw,22px);line-height:1.46;color:#e4e2dc}
+#copy em{color:var(--accent)}
+.bottom{margin:24px 0 28px;gap:12px}
+.step{display:flex;align-items:center;gap:12px;letter-spacing:.09em;min-height:43px;text-align:left;color:var(--accent)}
+.step b{font:24px var(--serif)}
+.steps{gap:5px}
+.steps i{width:14px;height:2px;background:var(--rule)}
+.steps .lit{background:var(--accent)}
+.sources{border-top:1px solid var(--rule);padding-top:15px}
+.sources h3{color:#c3beaf;margin:0 0 7px}
+.sources a{display:block;font:400 14px/1.4 var(--sans);text-decoration:none;color:#d5dee1;padding:5px 0}
+.sources span{display:block;color:#b7c3cd;font-size:12px;margin-top:2px}
+.sources a:after{content:"↗";display:inline-block;margin-left:5px;color:var(--gold)}
+.sources span{display:inline}
+.sources span:before{content:" · "}
+footer{border-top:1px solid var(--rule);padding:17px 0 19px;color:var(--muted);font-size:10px;line-height:1.6;gap:12px;letter-spacing:.11em}
+footer .hint{font:italic 17px/1.35 var(--serif);text-transform:none;letter-spacing:0;color:#e0d2bc}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:960px){
+ .wrap{width:min(94vw,810px)}.mast{gap:15px}nav{gap:15px}main{grid-template-columns:minmax(0,1.3fr) minmax(285px,1fr);gap:23px}
+ h1{font-size:50px}.sources a{font-size:13px}
+}
+@media(max-width:760px){
+ .wrap{width:min(91vw,520px)}header{height:49px}header a{font-size:14px}
+ header .cap{font-size:10px}.mast{display:block;padding:15px 0 0}
+ h1{font-size:clamp(36px,11.5vw,58px);text-align:center}
+ nav{margin:8px 0 0;justify-content:space-between;gap:8px;letter-spacing:.08em;font-size:10px}
+ nav button span{margin-right:4px;font-size:14px}
+ main{display:block}figure{padding:9px 0 8px}
+ article{padding:18px 0 24px;border-top:1px solid var(--rule)}
+ h2{font-size:35px;margin:10px 0 11px}
+ #copy{font-size:18px;line-height:1.41}
+ .bottom{margin:10px 0}.step{font-size:10px}
+ .sources a{font-size:14px;padding:8px 0}
+ footer{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:355px){nav button span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../index.html">‹ Studies</a><div class="cap">Study 01 <i aria-hidden="true">✧</i> Malazan</div></header>
+<div class="mast">
+<h1>Names in <em>shadow</em></h1>
+<nav aria-label="Identity studies">
+<button aria-pressed="true"><span>i</span> Possession</button>
+<button aria-pressed="false"><span>ii</span> Four souls</button>
+<button aria-pressed="false"><span>iii</span> Namesakes</button>
+</nav>
+</div>
+<main>
+<figure>
+<svg id="art" viewBox="0 0 640 565" role="group" aria-label="Select an engraved seal to read about its bearer" aria-describedby="description"></svg>
+<figcaption id="description" class="sr"></figcaption>
+</figure>
+<article>
+<div id="detail" aria-live="polite" aria-atomic="true">
+<div class="heading cap" id="kind"></div>
+<h2 id="name"></h2>
+<p id="copy"></p>
+</div>
+<div class="bottom"><button class="step" id="next"></button><div class="steps" aria-hidden="true"></div></div>
+<section class="sources" aria-label="Read the sources for this figure"><h3 class="cap">In the books</h3><div id="citations"></div></section>
+</article>
+</main>
+<footer><span class="hint" id="hint"></span><span>Steven Erikson &amp; Ian C. Esslemont</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const gold='#f2c17c', blue='#aebcf4', jade='#8edfc9', coral='#f1a794';
+const reactor='https://reactormag.com/', wiki='https://malazan.fandom.com/wiki/';
+const studies=[
+ {
+  hint:'One seal for each person. Select a seal to follow its names.',
+  description:'The gold seal unites Dorin Rav, Dancer, Cotillion and the Rope. The blue seal unites Wu, Kellanved, Shadowthrone and Ammanas. Both men ascend. Cotillion possesses Sorry, who later takes the name Apsalar.',
+  notes:[
+   [jade,'The host','Who is Sorry?','Cotillion possesses a fisher girl from Itko Kan. The soldiers know her as <em>Sorry</em>. When he leaves, she asks Crokus for a name and becomes <em>Apsalar</em>. Some of the memories she carries are still Dancer’s.','Sorry'],
+   [gold,'The assassin','Four names, one life','Dorin Rav becomes <em>Dancer</em>. Ascension gives him another name, <em>Cotillion</em>, and a title, the Rope. His seal stays whole. The curved arrow crosses into the life of the girl he possesses.','Dancer'],
+   [blue,'The emperor','A second ascent','The mage called Wu becomes Emperor <em>Kellanved</em>. Fiddler realizes that the emperor and Dancer both ascended. The ruler of Shadow has two names of his own, <em>Shadowthrone</em> and Ammanas.','Kellanved']
+  ],
+  sources:[
+   ['Dancer’s Lament · chapter 1','Esslemont, excerpt',reactor+'excerpts-malazan-ian-cameron-esslemont-dancers-lament-chapter-1/'],
+   ['Dancer’s Lament · Dorin and Wu','Esslemont, interview',reactor+'on-prequels-and-the-origins-of-malazan-an-interview-with-ian-cameron-esslemont/'],
+   ['Gardens of the Moon · chapter 1','Reactor reread',reactor+'the-malazan-re-read-of-the-fallen-gardens-of-the-moon-part-1/'],
+   ['Gardens of the Moon · chapter 16','Reactor reread',reactor+'the-malazan-re-read-of-the-fallen-gardens-of-the-moon-chapters-16-and-17/'],
+   ['Deadhouse Gates · chapters 4–5','Reactor reread',reactor+'malazan-re-read-of-the-fallen-deadhouse-gates-chapter-4-and-5/'],
+   ['Path to Ascendancy · Wu','Malazan Wiki, Ammanas',wiki+'Ammanas']
+  ]
+ },
+ {
+  hint:'The large seal gathers four souls. A fragment of one finds a life outside it.',
+  description:'Four intertwined rings within Silverfox stand for the child’s own soul, Tattersail, Nightchill and Bellurdan. A fragment of Bellurdan becomes the Dying God.',
+  notes:[
+   [jade,'The child','Kruppe counts four','Tattersail, Nightchill and Bellurdan account for three of the rings inside <em>Silverfox</em>. Kruppe’s fourth is easy to overlook. It belongs to the child herself.','Silverfox'],
+   [coral,'The fragment','What was left behind','In <em>Toll the Hounds</em>, Aranatha recognizes a discarded part of Bellurdan in the Dying God. That fragment has a separate existence. Bellurdan’s name still belongs inside the larger seal.','the Dying God']
+  ],
+  sources:[
+   ['Memories of Ice · chapter 20','Malazan Wiki',wiki+'Memories_of_Ice/Chapter_20'],
+   ['Memories of Ice · Kruppe’s count','Malazan Wiki',wiki+'Kruppe'],
+   ['Toll the Hounds · chapter 12','Reactor reread',reactor+'malazan-re-read-of-the-fallen-toll-the-hounds-chapter-twelve-part-two/']
+  ]
+ },
+ {
+  hint:'Two seals carry the same title. The link between the women is adoption.',
+  description:'Felisin Paran adopts Felisin Younger. Each woman bears the name Felisin and the title Sha’ik Reborn.',
+  notes:[
+   [gold,'The adoptive mother','Two Felisins','At Raraku, Felisin Paran leads the Whirlwind as <em>Sha’ik Reborn</em>. She gives an adopted daughter her own name. In House of Chains the younger Felisin carries scrolls of her mother’s poem.','Felisin Paran'],
+   [blue,'The adopted daughter','An inherited name','Felisin Younger already shares her adoptive mother’s name when Kulat calls her <em>Sha’ik Reborn</em> at Hanar Ara. Even the title now needs a second clue. Hanar Ara tells us which Felisin we are reading about.','Felisin Younger']
+  ],
+  sources:[
+   ['House of Chains · chapter 7','Reactor reread',reactor+'malazan-re-read-of-the-fallen-house-of-chains-chapter-seven/'],
+   ['House of Chains · Raraku','Malazan Wiki',wiki+'Felisin_Paran'],
+   ['The Bonehunters · chapter 21','Malazan Wiki',wiki+'The_Bonehunters/Chapter_21'],
+   ['The Bonehunters · Hanar Ara','Malazan Wiki',wiki+'Felisin_Younger']
+  ]
+ }
+];
+const art=$('art'), tabs=document.querySelectorAll('nav button');
+let page=0,selected=0;
+const point=(r,a)=>[r*Math.cos(a),r*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');
+const tau=2*Math.PI;
+function medallion(n){
+ // A family of offset radial waves makes a different engraved rim for each bearer.
+ let d='',line='',gems='';
+ for(let j=0;j<10;j++){
+  for(let i=0;i<=480;i++){
+   const a=tau*i/480;
+   const r=129+11*Math.sin(n*a+j*.26)+2*Math.cos((n*2)*a-j*.18);
+   d+=(i?'L':'M')+point(r,a);
+  }
+  d+='Z';
+ }
+ for(let i=0;i<120;i++){
+  const a=tau*i/120;
+  line+='M'+point(109,a)+'L'+point(i%5?112:116,a);
+  if(i%15===0)gems+='<path transform="rotate('+i*3+')" d="M0-143l3-5 -3-7 -3 7Z" fill="currentColor"/>';
+ }
+ return '<path d="'+d+'" stroke-width=".56" opacity=".83"/><path d="'+line+'" opacity=".78"/>'+gems;
+}
+const label=(y,t,size,cl='')=>'<text y="'+y+'" font-size="'+size+'" class="'+cl+'">'+t+'</text>';
+const circle=(r,o=1)=>'<circle r="'+r+'" opacity="'+o+'"/>';
+const star='<path d="M0-15Q2-2 13 0Q2 2 0 15Q-2 2-13 0Q-2-2 0-15" fill="currentColor"/>';
+const axis='<g stroke="currentColor" fill="none"><path d="M-80 0H-23M23 0H80M-12 0L0-12 12 0 0 12Z" opacity=".68"/><path d="M-83 0l3-3 3 3-3 3zM83 0l-3-3-3 3 3 3z" fill="currentColor"/>'+circle(6)+'</g>';
+function seal(id,x,y,scale,n,inside,desc){
+ const color=studies[page].notes[id][0];
+ return '<g class="seal" tabindex="0" role="button" aria-label="'+desc+'" data-i="'+id+'" style="color:'+color+'" transform="translate('+x+' '+y+') scale('+scale+')">'+
+ '<circle r="149" fill="transparent"/><circle r="108" fill="#101a27"/><circle class="pool" r="108" fill="currentColor"/>'+
+ '<g fill="none" stroke="currentColor" stroke-width="1"><g class="etch">'+circle(105)+circle(118,.7)+circle(144,.6)+medallion(n)+'</g><circle class="chosen" r="144" stroke-width="2.5" stroke-dasharray="86 27.1"/><circle class="key" r="152" stroke-width="3"/></g>'+
+ '<g pointer-events="none">'+inside+'</g></g>';
+}
+function link(id,d,t,col){
+ return '<g style="color:'+col+'"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)"/><path id="'+id+'" d="'+d+'" fill="none"/><text class="bridge" dy="-10"><textPath href="#'+id+'" startOffset="50%">'+t+'</textPath></text></g>';
+}
+function draw(){
+ const arrowColor=page===1?coral:gold;
+ const defs='<defs><marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5" orient="auto"><path d="M0 0L10 5 0 10 3 5Z" fill="'+arrowColor+'"/></marker></defs>';
+ let body='';
+ if(page===0){
+  body=seal(1,160,158,1,17,label(-57,'Dorin Rav',25,'sub')+label(-15,'Dancer',40)+axis+label(40,'Cotillion',38)+label(72,'The Rope',25,'sub'),'Dorin Rav, Dancer, Cotillion, the Rope')+
+   seal(2,480,158,1,16,label(-57,'Wu',26,'sub')+label(-15,'Kellanved',37)+axis+label(37,'Shadowthrone',29)+label(72,'Ammanas',25,'sub'),'Wu, Kellanved, Shadowthrone, Ammanas')+
+   seal(0,320,407,1,19,label(-60,'ITKO KAN',13,'meta')+label(-16,'Sorry',45)+axis+label(45,'Apsalar',43)+'<g transform="translate(0 73) scale(.65)">'+star+'</g>','Sorry, later Apsalar')+
+   link('into','M59 276 C 19 391 87 461 169 438','possesses',gold)+
+   '<g transform="translate(320 157)" style="color:'+gold+'">'+star+'</g>'+
+   '<g transform="translate(535 390)" style="color:'+jade+'">'+star+'<g transform="translate(44 -34)scale(.48)">'+star+'</g><g transform="translate(37 44)scale(.35)">'+star+'</g></g>';
+ }else if(page===1){
+  let rings='';
+  for (let i=0;i<4;i++){
+   const c=[jade,gold,coral,blue][i], a=i*90;
+   rings+='<g transform="rotate('+a+')" stroke="'+c+'" fill="none"><circle cy="-49" r="50" stroke-width=".9"/><circle cy="-49" r="47" stroke-width=".55"/><circle cy="-49" r="44" stroke-dasharray="1.1 2.2"/></g>';
+  }
+  body=seal(0,234,233,1.48,24,rings+'<g stroke="#121d2a" stroke-width="4" paint-order="stroke">'+
+   label(-67,'The child',16,'sub')+label(8,'Silverfox',26)+
+   '<text style="fill:'+blue+'" x="-53" y="-21" font-size="15">Tattersail</text><text style="fill:'+gold+'" x="53" y="-21" font-size="15">Nightchill</text>'+'<g style="color:'+coral+'">'+label(66,'Bellurdan',16,'sub')+'</g>'+'</g>','Silverfox, four souls')+
+   seal(1,509,432,.82,13,label(-32,'The',30,'sub')+label(7,'Dying',42)+label(53,'God',44),'The Dying God, a fragment of Bellurdan')+
+   link('cast','M234 457 Q296 552 387 475','fragment',coral);
+ }else{
+  body=seal(0,187,187,1.16,18,label(-63,'RARAKU',12,'meta')+label(-27,'Felisin',38)+label(-8,'Paran',21,'sub')+'<g transform="translate(0 12)">'+axis+'</g>'+label(45,'Sha’ik',28)+label(72,'Reborn',27),'Felisin Paran, Sha’ik Reborn in Raraku')+
+   seal(1,454,383,1.1,18,label(-63,'HANAR ARA',12,'meta')+label(-27,'Felisin',38)+label(-8,'Younger',21,'sub')+'<g transform="translate(0 12)">'+axis+'</g>'+label(45,'Sha’ik',28)+label(72,'Reborn',27),'Felisin Younger, Sha’ik Reborn in Hanar Ara')+
+   link('adopt','M370 164 Q485 96 538 235','adopts',gold);
+ }
+ art.innerHTML=defs+body;
+ $('description').textContent=studies[page].description;
+ $('hint').textContent=studies[page].hint;
+ $('citations').innerHTML=studies[page].sources.map(([title,src,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+title+'<span>'+src+'</span></a>').join('');
+ art.querySelectorAll('.seal').forEach(g=>{
+  g.onclick=()=>show(Number(g.dataset.i));
+  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};
+ });
+ show(0);
+}
+function show(i){
+ const notes=studies[page].notes;
+ selected=i;
+ const [c,kind,name,copy]=notes[i];
+ document.querySelector('article').style.setProperty('--accent',c);
+ $('kind').textContent=kind;
+ $('name').textContent=name;
+ $('copy').innerHTML=copy;
+ art.querySelectorAll('.seal').forEach(g=>g.setAttribute('aria-pressed',String(Number(g.dataset.i)===i)));
+ $('next').innerHTML='Read about '+notes[(i+1)%notes.length][4]+' <b aria-hidden="true">→</b>';
+ document.querySelector('.steps').innerHTML=notes.map((_,j)=>'<i class="'+(i===j?'lit':'')+'"></i>').join('');
+}
+tabs.forEach((t,i)=>t.onclick=()=>{page=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));draw()});
+$('next').onclick=()=>show((selected+1)%studies[page].notes.length);
+draw();
+</script>
+</body>
+</html>

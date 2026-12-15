@@ -1,5 +1,6 @@
 // Public Node entry points. compile() only reads JSON. library() also prepares
 // the reusable assets needed for the browser and print renderers.
+const path = require("node:path");
 const { compile, defaultSpec } = require("../engine/spec");
 const { sharedAssets, attachRelief } = require("../engine/assets");
 const { slug } = require("../engine/styles");
@@ -27,8 +28,7 @@ function library(options = {}) {
     reliefTier === "none"
       ? worlds.map((w) => ({ ...w, relief: null }))
       : worlds.map((w) => attachRelief(w, reliefTier !== undefined ? { ...options, reliefTier } : options));
-  const full = !options.collection && !options.ids?.length &&
-    (!options.spec || require("node:path").resolve(options.spec) === defaultSpec);
-  return { ...model, shared: sharedAssets(options), worlds: attached, ...(full ? { bible: true } : {}) };
+  const full = !options.collection && !options.ids?.length && (!options.spec || path.resolve(options.spec) === defaultSpec);
+  return { ...model, shared: sharedAssets(options), worlds: attached, ...(full ? { bible: true, studies: true } : {}) };
 }
 module.exports = { compile, library, filterCollection };

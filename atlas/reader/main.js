@@ -5,32 +5,41 @@
   const INTERACTIVE_TARGET_SELECTOR =
     'button, a, summary, input, textarea, select, [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"]';
 
-  function bindBible() {
-    if (!MR.atlasData.bible) return;
+  function bindCompanions() {
     const dialog = $("bibleDialog");
-    const inline = $("bible-data");
-    const button = $("openBible");
-    button.hidden = false;
-    // A separate document keeps the 73-book text and search index out of the
-    // main page's startup path. In a single-file build, construct it on demand.
-    MR.openBible = (code = "GEN", cv = "1:1") => {
-      if (!MR.atlasData.bible.some(([id]) => id === code) || !/^\d+:\d+$/.test(cv)) return;
-      const fragment = code + "/" + cv;
+    // Each reader loads on demand. In the single-file edition we already
+    // have its document, safely escaped in an inert JSON script.
+    function open(id, title, fragment = "") {
+      const inline = $(id + "-data");
       if (!inline) {
-        location.assign("bible.html#" + fragment);
+        location.assign(id + ".html" + (fragment ? "#" + fragment : ""));
         return;
       }
       const frame = document.createElement("iframe");
-      frame.title = "Douay-Rheims Bible";
-      frame.srcdoc = JSON.parse(inline.textContent).replace("<body>", '<body data-start="' + fragment + '">');
+      dialog.setAttribute("aria-label", title);
+      frame.title = title;
+      const html = JSON.parse(inline.textContent);
+      frame.srcdoc = fragment ? html.replace("<body>", '<body data-start="' + fragment + '">') : html;
       dialog.replaceChildren(frame);
       dialog.showModal();
       frame.focus();
-    };
-    button.onclick = () => MR.openBible();
+    }
+    if (MR.atlasData.bible) {
+      MR.openBible = (code = "GEN", cv = "1:1") => {
+        if (!MR.atlasData.bible.some(([id]) => id === code) || !/^\d+:\d+$/.test(cv)) return;
+        open("bible", "Douay-Rheims Bible", code + "/" + cv);
+      };
+      $("openBible").hidden = false;
+      $("openBible").onclick = () => MR.openBible();
+    }
+    if (MR.atlasData.studies) {
+      $("openStudies").hidden = false;
+      $("openStudies").onclick = () => open("studies", "Visual studies");
+    }
     dialog.onclose = () => dialog.replaceChildren();
     window.addEventListener("message", (e) => {
-      if (e.data === "close-bible" && e.source === dialog.firstElementChild?.contentWindow) dialog.close();
+      if (e.source !== dialog.firstElementChild?.contentWindow) return;
+      if (e.data === "close-bible" || e.data === "close-studies") dialog.close();
     });
   }
 
@@ -230,6 +239,7 @@
         const urls = MR.worlds.flatMap((w) => [w._dataUrl || w._url, w._thumbUrl, w._reliefUrl].filter(Boolean));
         if (MR.atlasData._searchUrl) urls.push(MR.atlasData._searchUrl);
         if (MR.atlasData.bible) urls.push("bible.html");
+        if (MR.atlasData.studies) urls.push("studies.html");
         sendSwMessage({ type: "CACHE_ALL", urls }, offlineBtn, "Saving…");
       };
     }
@@ -280,7 +290,7 @@
     MR.bindExplorerEvents();
     MR.bindJourneyEvents();
     MR.bindSearchEvents();
-    bindBible();
+    bindCompanions();
     MR.bindExportEvents();
     MR.bindViewportEvents();
     bindGlobalShortcuts();
