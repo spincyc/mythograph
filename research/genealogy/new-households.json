@@ -1,0 +1,1647 @@
+{
+  "title": "The Groan household and the names of Earthsea",
+  "summary": "Separate the ways a child enters a household from the ways an office, a name or a duty passes on.",
+  "targets": [
+    "gormenghast",
+    "gormenghast-outer",
+    "gormenghast-timeline",
+    "earthsea",
+    "earthsea-timeline"
+  ],
+  "confidence": "High for attributed relationships, deliberately open for the scope of dragon kinship.",
+  "scope": "Documented families and named relationships in selected passages. No claim of exhaustive series coverage.",
+  "contract": [
+    "Proposed genealogy records. Assign at coordinates during layout. All new IDs are local to one graph. Cross-sheet routeNames match individuals literally. Timeline IDs are navigation anchors, not evidence of event dates or an exact onset of kinship.",
+    "Resolve evidenceKey in the graph’s evidence table, with zero-based refs into that graph’s sources and citations. Primary denotes the named work or an attributed passage, secondary denotes commentary or an official supplement. A catalogue link identifies an edition only where explicitly marked. Inferred and disputed readings retain the locators under review.",
+    "Keep associations on a separate analytical sheet. Before rendering, move evidenceKey and generationHints to a side table. Use unions for marriages and explicit edges for descent. Generation hints are optional editorial ranks local to each connected family. House tags group displays without implying a shared ancestor or legal status."
+  ],
+  "graphs": [
+    {
+      "collection": "gormenghast",
+      "targets": [
+        "gormenghast",
+        "gormenghast-outer",
+        "gormenghast-timeline"
+      ],
+      "sources": [
+        "https://www.fadedpage.com/books/20240108/html.php",
+        "https://www.fadedpage.com/books/20241004/html.php",
+        "https://kar.kent.ac.uk/66481/1/155IHLLW_PhD_Thesis_Chapters.pdf#page=89",
+        "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Mervyn Peake, Titus Groan, Distributed Proofreaders Canada",
+          "url": "https://www.fadedpage.com/books/20240108/html.php"
+        },
+        {
+          "type": "primary",
+          "label": "Peake, Gormenghast, Distributed Proofreaders Canada",
+          "url": "https://www.fadedpage.com/books/20241004/html.php"
+        },
+        {
+          "type": "secondary",
+          "label": "Imogen Lesser Woods, Kent thesis, chapter 1, cast and spaces",
+          "url": "https://kar.kent.ac.uk/66481/1/155IHLLW_PhD_Thesis_Chapters.pdf#page=89"
+        },
+        {
+          "type": "primary",
+          "label": "Peake, Gormenghast, Penguin sample",
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8"
+        }
+      ],
+      "evidence": {
+        "G1": {
+          "evidence": "primary",
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "refs": [
+            1,
+            3
+          ],
+          "timelineEvents": [
+            "gh-lineage",
+            "gh-birth",
+            "gh-seven"
+          ]
+        },
+        "G2": {
+          "evidence": "primary",
+          "locator": "Titus Groan, Slagg recruits a nurse and Keda remembers her compulsory marriage before leaving the castle",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "gh-keda"
+          ]
+        },
+        "G3": {
+          "evidence": "primary",
+          "locator": "Gormenghast, Fuchsia retells Slagg’s story and the Mud Dwellers recall who fed Titus in the account of the Thing",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "gh-thing"
+          ]
+        },
+        "G4": {
+          "evidence": "primary",
+          "locator": "Gormenghast, Countess and Doctor count five mysteries following Steerpike’s delirium",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "gh-twins-clue"
+          ]
+        },
+        "G5": {
+          "evidence": "primary",
+          "locator": "Gormenghast, Bellgrove’s wedding during the castle’s malaise and later domestic quarrel with Irma",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "gh-irma"
+          ]
+        },
+        "G6": {
+          "evidence": "primary",
+          "locator": "Gormenghast, Barquentine reminisces over his papers, the moat killing and Steerpike’s return to duty",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "gh-master"
+          ]
+        },
+        "G7": {
+          "evidence": "primary",
+          "locator": "Titus Groan, Keda speaks to Braigon about Rantel, then the rivals duel",
+          "refs": [
+            0
+          ]
+        },
+        "G8": {
+          "evidence": "secondary",
+          "locator": "Woods, chapter 1 cast summary, corroboration for foster and birth lines",
+          "refs": [
+            2
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "groan",
+          "name": "Groan"
+        },
+        {
+          "id": "dwellers",
+          "name": "Dwellers"
+        },
+        {
+          "id": "ritual",
+          "name": "Ritual"
+        },
+        {
+          "id": "prunesquallor",
+          "name": "Prunesquallor"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "sep",
+          "name": "Earl Sepulchrave",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan",
+          "routeNames": [
+            "Earl Sepulchrave"
+          ]
+        },
+        {
+          "id": "ger",
+          "name": "Countess Gertrude",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan",
+          "routeNames": [
+            "Countess Gertrude"
+          ]
+        },
+        {
+          "id": "titus",
+          "name": "Titus Groan",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan",
+          "routeNames": [
+            "Titus Groan"
+          ],
+          "forms": [
+            {
+              "name": "Titus the Seventy-Seventh",
+              "kind": "title",
+              "context": "Gormenghast opens with the child already bearing the ordinal.",
+              "refs": [
+                1,
+                3
+              ],
+              "evidenceKey": "G1"
+            }
+          ]
+        },
+        {
+          "id": "fuchsia",
+          "name": "Fuchsia Groan",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan",
+          "routeNames": [
+            "Fuchsia Groan"
+          ]
+        },
+        {
+          "id": "cora",
+          "name": "Cora Groan",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan"
+        },
+        {
+          "id": "clarice",
+          "name": "Clarice Groan",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "groan"
+        },
+        {
+          "id": "keda",
+          "name": "Keda",
+          "refs": [
+            0
+          ],
+          "locator": "Titus Groan, Slagg recruits a nurse and Keda remembers her compulsory marriage before leaving the castle",
+          "evidenceKey": "G2",
+          "house": "dwellers",
+          "routeNames": [
+            "Keda"
+          ]
+        },
+        {
+          "id": "carver",
+          "name": "Keda’s first husband, the carver",
+          "refs": [
+            0
+          ],
+          "locator": "Titus Groan, Slagg recruits a nurse and Keda remembers her compulsory marriage before leaving the castle",
+          "evidenceKey": "G2",
+          "house": "dwellers"
+        },
+        {
+          "id": "firstborn",
+          "name": "Keda’s infant son",
+          "refs": [
+            0
+          ],
+          "locator": "Titus Groan, Slagg recruits a nurse and Keda remembers her compulsory marriage before leaving the castle",
+          "evidenceKey": "G2",
+          "house": "dwellers"
+        },
+        {
+          "id": "thing",
+          "name": "The Thing",
+          "refs": [
+            1
+          ],
+          "locator": "Gormenghast, Fuchsia retells Slagg’s story and the Mud Dwellers recall who fed Titus in the account of the Thing",
+          "evidenceKey": "G3",
+          "house": "dwellers",
+          "routeNames": [
+            "The Thing"
+          ]
+        },
+        {
+          "id": "rantel",
+          "name": "Rantel",
+          "refs": [
+            0
+          ],
+          "locator": "Titus Groan, Keda speaks to Braigon about Rantel, then the rivals duel",
+          "evidenceKey": "G7",
+          "house": "dwellers",
+          "routeNames": [
+            "Rantel"
+          ]
+        },
+        {
+          "id": "braigon",
+          "name": "Braigon",
+          "refs": [
+            0
+          ],
+          "locator": "Titus Groan, Keda speaks to Braigon about Rantel, then the rivals duel",
+          "evidenceKey": "G7",
+          "house": "dwellers",
+          "routeNames": [
+            "Braigon"
+          ]
+        },
+        {
+          "id": "sourdust",
+          "name": "Sourdust",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "ritual",
+          "routeNames": [
+            "Sourdust"
+          ]
+        },
+        {
+          "id": "barq",
+          "name": "Barquentine",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "ritual",
+          "routeNames": [
+            "Barquentine"
+          ]
+        },
+        {
+          "id": "wife",
+          "name": "Barquentine’s unnamed wife",
+          "refs": [
+            1
+          ],
+          "locator": "Gormenghast, Barquentine reminisces over his papers, the moat killing and Steerpike’s return to duty",
+          "evidenceKey": "G6"
+        },
+        {
+          "id": "steerpike",
+          "name": "Steerpike",
+          "refs": [
+            1
+          ],
+          "locator": "Gormenghast, Barquentine reminisces over his papers, the moat killing and Steerpike’s return to duty",
+          "evidenceKey": "G6",
+          "house": "ritual",
+          "routeNames": [
+            "Steerpike"
+          ]
+        },
+        {
+          "id": "doctor",
+          "name": "Dr. Prunesquallor",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "prunesquallor",
+          "routeNames": [
+            "Dr. Prunesquallor"
+          ]
+        },
+        {
+          "id": "irma",
+          "name": "Irma Prunesquallor",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "house": "prunesquallor",
+          "routeNames": [
+            "Irma Prunesquallor"
+          ]
+        },
+        {
+          "id": "bell",
+          "name": "Headmaster Bellgrove",
+          "refs": [
+            1
+          ],
+          "locator": "Gormenghast, Bellgrove’s wedding during the castle’s malaise and later domestic quarrel with Irma",
+          "evidenceKey": "G5",
+          "routeNames": [
+            "Headmaster Bellgrove"
+          ]
+        },
+        {
+          "id": "slagg",
+          "name": "Nannie Slagg",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "routeNames": [
+            "Nannie Slagg"
+          ]
+        },
+        {
+          "id": "flay",
+          "name": "Mr. Flay",
+          "refs": [
+            1,
+            3
+          ],
+          "locator": "Gormenghast, opening retrospective at seven, roll of the dead, then the living family and staff",
+          "evidenceKey": "G1",
+          "routeNames": [
+            "Mr. Flay"
+          ],
+          "forms": [
+            {
+              "name": "Long Man of the Woods",
+              "kind": "alias",
+              "context": "The second novel recalls the disappearance of the Earl through Flay.",
+              "refs": [
+                1,
+                3
+              ],
+              "evidenceKey": "G1"
+            }
+          ]
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "sep",
+            "ger"
+          ],
+          "kind": "marriage",
+          "label": "Countess names her husband",
+          "evidenceKey": "G4"
+        },
+        {
+          "partners": [
+            "carver",
+            "keda"
+          ],
+          "kind": "marriage",
+          "label": "compulsory union",
+          "evidenceKey": "G2"
+        },
+        {
+          "partners": [
+            "barq",
+            "wife"
+          ],
+          "kind": "marriage",
+          "label": "remembered marriage, subsequent fate unknown",
+          "evidenceKey": "G6"
+        },
+        {
+          "partners": [
+            "irma",
+            "bell"
+          ],
+          "kind": "marriage",
+          "label": "wedding after the party",
+          "evidenceKey": "G5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "sep",
+          "to": "titus",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "ger",
+          "to": "titus",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "sep",
+          "to": "fuchsia",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "ger",
+          "to": "fuchsia",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "cora",
+          "to": "clarice",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "identical twins",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "sep",
+          "to": "cora",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "sep",
+          "to": "clarice",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "carver",
+          "to": "firstborn",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "G2"
+        },
+        {
+          "from": "keda",
+          "to": "firstborn",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "G2"
+        },
+        {
+          "from": "keda",
+          "to": "titus",
+          "kind": "foster",
+          "layer": "structural",
+          "label": "wet nurse and foster mother",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "keda",
+          "to": "thing",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "G3"
+        },
+        {
+          "from": "titus",
+          "to": "thing",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "foster siblings only",
+          "evidenceKey": "G3"
+        },
+        {
+          "from": "sourdust",
+          "to": "barq",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "doctor",
+          "to": "irma",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "G1"
+        }
+      ],
+      "associations": [
+        {
+          "from": "keda",
+          "to": "rantel",
+          "relation": "suitor",
+          "label": "attachment described by Keda",
+          "evidenceKey": "G7"
+        },
+        {
+          "from": "keda",
+          "to": "braigon",
+          "relation": "suitor",
+          "label": "attachment described by Keda",
+          "evidenceKey": "G7"
+        },
+        {
+          "from": "sourdust",
+          "to": "barq",
+          "relation": "office",
+          "label": "ritual succession",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "barq",
+          "to": "steerpike",
+          "relation": "office",
+          "label": "ritual succession after murder",
+          "evidenceKey": "G6"
+        },
+        {
+          "from": "slagg",
+          "to": "titus",
+          "relation": "care",
+          "label": "nurse",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "slagg",
+          "to": "fuchsia",
+          "relation": "care",
+          "label": "childhood nurse",
+          "evidenceKey": "G1"
+        },
+        {
+          "from": "flay",
+          "to": "sep",
+          "relation": "service",
+          "label": "personal servant",
+          "evidenceKey": "G1"
+        }
+      ],
+      "generationHints": {
+        "sep": 0,
+        "ger": 0,
+        "titus": 1,
+        "fuchsia": 1,
+        "cora": 0,
+        "clarice": 0,
+        "keda": 0,
+        "carver": 0,
+        "firstborn": 1,
+        "thing": 1,
+        "sourdust": 0,
+        "barq": 1,
+        "wife": 1,
+        "doctor": 0,
+        "irma": 0,
+        "bell": 0
+      },
+      "limits": [
+        "G1 and G8 support separating named twins even though the itinerary has a joint Cora & Clarice Groan route. Preserve that route as a group.",
+        "The name of the Thing’s father stays open in this graph. Neither the firstborn’s paternity in G2 nor the rivals in G7 licenses a parent edge to her.",
+        "G6 attributes the supposed death of Barquentine’s wife to his assumption. Leave the endpoint unknown. The third novel’s Outer World households remain outside this extract."
+      ]
+    },
+    {
+      "collection": "earthsea",
+      "targets": [
+        "earthsea",
+        "earthsea-timeline"
+      ],
+      "sources": [
+        "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf#page=17",
+        "https://www.everand.com/book/224291741/The-Tombs-of-Atuan",
+        "https://www.simonandschuster.com/books/The-Farthest-Shore/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459939",
+        "https://www.simonandschuster.com/books/Tehanu/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459953",
+        "https://www.simonandschuster.com/books/The-Books-of-Earthsea/Ursula-K-Le-Guin/Earthsea-Cycle/9781481465588",
+        "https://theses.gla.ac.uk/5749/1/2014kamranphd.pdf#page=143",
+        "https://chukyo-u.repo.nii.ac.jp/record/16529/files/KJ00004532551.pdf#page=4",
+        "https://repository.up.ac.za/bitstream/2263/31214/1/Ismail_Shifting_2010.pdf#page=182"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Ursula K. Le Guin, A Wizard of Earthsea, Penguin sample",
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf#page=17"
+        },
+        {
+          "type": "primary",
+          "label": "Le Guin, The Tombs of Atuan, excerpt, prologue and dedication of Arha",
+          "url": "https://www.everand.com/book/224291741/The-Tombs-of-Atuan"
+        },
+        {
+          "type": "primary",
+          "label": "Le Guin, The Farthest Shore, Simon & Schuster excerpt",
+          "url": "https://www.simonandschuster.com/books/The-Farthest-Shore/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459939"
+        },
+        {
+          "type": "primary",
+          "label": "Le Guin, Tehanu, Simon & Schuster, chapter 1 and separate reading guide",
+          "url": "https://www.simonandschuster.com/books/Tehanu/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459953"
+        },
+        {
+          "type": "primary",
+          "label": "Le Guin, The Books of Earthsea, Simon & Schuster, edition record for passages cited by scene",
+          "url": "https://www.simonandschuster.com/books/The-Books-of-Earthsea/Ursula-K-Le-Guin/Earthsea-Cycle/9781481465588"
+        },
+        {
+          "type": "secondary",
+          "label": "Shezra Kamran, Glasgow thesis, Tenar’s names and foster motherhood",
+          "url": "https://theses.gla.ac.uk/5749/1/2014kamranphd.pdf#page=143"
+        },
+        {
+          "type": "secondary",
+          "label": "Chukyo University, discussion reproducing Orm Irian’s declarations to the king, PDF pp. 4–5",
+          "url": "https://chukyo-u.repo.nii.ac.jp/record/16529/files/KJ00004532551.pdf#page=4"
+        },
+        {
+          "type": "secondary",
+          "label": "University of Pretoria, Ismail, The Other Wind, Seserakh at court",
+          "url": "https://repository.up.ac.za/bitstream/2263/31214/1/Ismail_Shifting_2010.pdf#page=182"
+        }
+      ],
+      "evidence": {
+        "E1": {
+          "evidence": "primary",
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "es-fog",
+            "es-ogion-names-ged"
+          ]
+        },
+        "E2": {
+          "evidence": "primary",
+          "locator": "The Tombs of Atuan, prologue at the hut, removal of the name and Arha’s question to Manan",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "es-tenar-arha"
+          ]
+        },
+        "E3": {
+          "evidence": "primary",
+          "locator": "The Farthest Shore, opening audience in the court on Roke, Arren’s report of his father’s line",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "es-arren-roke"
+          ]
+        },
+        "E4": {
+          "evidence": "primary",
+          "locator": "Tehanu, A Bad Thing, Oak Farm and Lark’s account. Later recollection of naming Apple and Spark while Therru sleeps",
+          "refs": [
+            3,
+            4
+          ],
+          "timelineEvents": [
+            "es-therru"
+          ]
+        },
+        "E5": {
+          "evidence": "primary",
+          "locator": "Tehanu, cliff at Re Albi, Kalessin addresses Therru and entrusts the child to Ged and Tenar",
+          "refs": [
+            4,
+            5
+          ],
+          "timelineEvents": [
+            "es-tehanu-kalessin"
+          ]
+        },
+        "E6": {
+          "evidence": "primary",
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "refs": [
+            4
+          ],
+          "timelineEvents": [
+            "es-darkrose"
+          ]
+        },
+        "E7": {
+          "evidence": "primary",
+          "locator": "The Other Wind, Alder recounts his marriage and loss to Sparrowhawk at Re Albi",
+          "refs": [
+            4
+          ],
+          "timelineEvents": [
+            "es-alder-dreams"
+          ]
+        },
+        "E8": {
+          "evidence": "primary",
+          "locator": "The Other Wind, the ambassador’s scroll at Havnor and Tenar’s final account of the betrothal",
+          "refs": [
+            4,
+            7
+          ],
+          "timelineEvents": [
+            "es-embassy"
+          ]
+        },
+        "E9": {
+          "evidence": "primary",
+          "locator": "The Other Wind, The Dragon Council, Irian’s self-introduction and explanation of Ammaud’s mission",
+          "refs": [
+            4,
+            6
+          ],
+          "timelineEvents": [
+            "es-council-havnor"
+          ]
+        },
+        "E10": {
+          "evidence": "secondary",
+          "locator": "Kamran, discussion of Tenar as Goha, mother of two and foster mother of Therru",
+          "refs": [
+            5
+          ],
+          "timelineEvents": [
+            "es-therru"
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "ten-alders",
+          "name": "Ten Alders"
+        },
+        {
+          "id": "oak-farm",
+          "name": "Oak Farm"
+        },
+        {
+          "id": "dragons",
+          "name": "Dragons"
+        },
+        {
+          "id": "enlad",
+          "name": "Enlad"
+        },
+        {
+          "id": "kargad",
+          "name": "Kargad"
+        },
+        {
+          "id": "glade",
+          "name": "Glade"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ged",
+          "name": "Ged",
+          "refs": [
+            0
+          ],
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "evidenceKey": "E1",
+          "house": "ten-alders",
+          "routeNames": [
+            "Ged"
+          ],
+          "forms": [
+            {
+              "name": "Duny",
+              "kind": "name",
+              "context": "A Wizard of Earthsea, before the Passage.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "E1"
+            },
+            {
+              "name": "Sparrowhawk",
+              "kind": "alias",
+              "context": "A Wizard of Earthsea, everyday name.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "E1"
+            },
+            {
+              "name": "Ged",
+              "kind": "name",
+              "context": "A Wizard of Earthsea, spoken by Ogion at the Passage.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "E1"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "name": "Ged’s mother",
+          "refs": [
+            0
+          ],
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "evidenceKey": "E1",
+          "house": "ten-alders"
+        },
+        {
+          "id": "smith",
+          "name": "Bronzesmith of Ten Alders",
+          "refs": [
+            0
+          ],
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "evidenceKey": "E1",
+          "house": "ten-alders"
+        },
+        {
+          "id": "aunt",
+          "name": "Witch of Ten Alders",
+          "refs": [
+            0
+          ],
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "evidenceKey": "E1",
+          "house": "ten-alders"
+        },
+        {
+          "id": "ogion",
+          "name": "Ogion",
+          "refs": [
+            0
+          ],
+          "locator": "A Wizard of Earthsea, Warriors in the Mist, Duny’s childhood and the Passage at thirteen",
+          "evidenceKey": "E1",
+          "routeNames": [
+            "Ogion"
+          ]
+        },
+        {
+          "id": "tenar",
+          "name": "Tenar",
+          "refs": [
+            1
+          ],
+          "locator": "The Tombs of Atuan, prologue at the hut, removal of the name and Arha’s question to Manan",
+          "evidenceKey": "E2",
+          "house": "oak-farm",
+          "routeNames": [
+            "Tenar"
+          ],
+          "forms": [
+            {
+              "name": "Tenar",
+              "kind": "name",
+              "context": "The Tombs of Atuan, before removal from home.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "E2"
+            },
+            {
+              "name": "Arha",
+              "kind": "title",
+              "context": "The Tombs of Atuan, titular identity after dedication.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "E2"
+            },
+            {
+              "name": "Goha",
+              "kind": "name",
+              "context": "Tehanu, Gont household name given by Flint.",
+              "refs": [
+                3,
+                4
+              ],
+              "evidenceKey": "E4"
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "name": "Tenar’s father",
+          "refs": [
+            1
+          ],
+          "locator": "The Tombs of Atuan, prologue at the hut, removal of the name and Arha’s question to Manan",
+          "evidenceKey": "E2"
+        },
+        {
+          "id": "matron",
+          "name": "Tenar’s mother",
+          "refs": [
+            1
+          ],
+          "locator": "The Tombs of Atuan, prologue at the hut, removal of the name and Arha’s question to Manan",
+          "evidenceKey": "E2"
+        },
+        {
+          "id": "manan",
+          "name": "Manan",
+          "refs": [
+            1
+          ],
+          "locator": "The Tombs of Atuan, prologue at the hut, removal of the name and Arha’s question to Manan",
+          "evidenceKey": "E2",
+          "routeNames": [
+            "Manan"
+          ]
+        },
+        {
+          "id": "flint",
+          "name": "Flint",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Tehanu, A Bad Thing, Oak Farm and Lark’s account. Later recollection of naming Apple and Spark while Therru sleeps",
+          "evidenceKey": "E4",
+          "house": "oak-farm"
+        },
+        {
+          "id": "apple",
+          "name": "Apple",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Tehanu, A Bad Thing, Oak Farm and Lark’s account. Later recollection of naming Apple and Spark while Therru sleeps",
+          "evidenceKey": "E4",
+          "house": "oak-farm",
+          "routeNames": [
+            "Apple"
+          ]
+        },
+        {
+          "id": "merchant",
+          "name": "Valmouth merchant",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Tehanu, A Bad Thing, Oak Farm and Lark’s account. Later recollection of naming Apple and Spark while Therru sleeps",
+          "evidenceKey": "E4"
+        },
+        {
+          "id": "spark",
+          "name": "Spark",
+          "refs": [
+            3,
+            4
+          ],
+          "locator": "Tehanu, A Bad Thing, Oak Farm and Lark’s account. Later recollection of naming Apple and Spark while Therru sleeps",
+          "evidenceKey": "E4",
+          "house": "oak-farm",
+          "routeNames": [
+            "Spark"
+          ]
+        },
+        {
+          "id": "tehanu",
+          "name": "Tehanu",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Tehanu, cliff at Re Albi, Kalessin addresses Therru and entrusts the child to Ged and Tenar",
+          "evidenceKey": "E5",
+          "house": "oak-farm",
+          "routeNames": [
+            "Tehanu"
+          ],
+          "forms": [
+            {
+              "name": "Therru",
+              "kind": "name",
+              "context": "Tehanu, child in Tenar’s care.",
+              "refs": [
+                3,
+                4
+              ],
+              "evidenceKey": "E4"
+            },
+            {
+              "name": "Tehanu",
+              "kind": "name",
+              "context": "Tehanu, spoken by Kalessin.",
+              "refs": [
+                4,
+                5
+              ],
+              "evidenceKey": "E5"
+            }
+          ]
+        },
+        {
+          "id": "kalessin",
+          "name": "Kalessin",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Tehanu, cliff at Re Albi, Kalessin addresses Therru and entrusts the child to Ged and Tenar",
+          "evidenceKey": "E5",
+          "house": "dragons",
+          "kind": "animal"
+        },
+        {
+          "id": "irian",
+          "name": "Irian",
+          "refs": [
+            4,
+            6
+          ],
+          "locator": "The Other Wind, The Dragon Council, Irian’s self-introduction and explanation of Ammaud’s mission",
+          "evidenceKey": "E9",
+          "house": "dragons",
+          "routeNames": [
+            "Irian"
+          ],
+          "forms": [
+            {
+              "name": "Irian",
+              "kind": "name",
+              "context": "The Other Wind, retrospective account of Old Iria.",
+              "refs": [
+                4,
+                6
+              ],
+              "evidenceKey": "E9"
+            },
+            {
+              "name": "Orm Irian",
+              "kind": "name",
+              "context": "The Other Wind, introduction before the king.",
+              "refs": [
+                4,
+                6
+              ],
+              "evidenceKey": "E9"
+            }
+          ]
+        },
+        {
+          "id": "orm",
+          "name": "Orm Embar",
+          "refs": [
+            4,
+            6
+          ],
+          "locator": "The Other Wind, The Dragon Council, Irian’s self-introduction and explanation of Ammaud’s mission",
+          "evidenceKey": "E9",
+          "house": "dragons",
+          "kind": "animal",
+          "routeNames": [
+            "Orm Embar"
+          ]
+        },
+        {
+          "id": "ammaud",
+          "name": "Ammaud",
+          "refs": [
+            4,
+            6
+          ],
+          "locator": "The Other Wind, The Dragon Council, Irian’s self-introduction and explanation of Ammaud’s mission",
+          "evidenceKey": "E9",
+          "house": "dragons",
+          "kind": "animal"
+        },
+        {
+          "id": "morred",
+          "name": "Morred",
+          "refs": [
+            2
+          ],
+          "locator": "The Farthest Shore, opening audience in the court on Roke, Arren’s report of his father’s line",
+          "evidenceKey": "E3",
+          "house": "enlad"
+        },
+        {
+          "id": "prince",
+          "name": "Ruling Prince of Enlad",
+          "refs": [
+            2
+          ],
+          "locator": "The Farthest Shore, opening audience in the court on Roke, Arren’s report of his father’s line",
+          "evidenceKey": "E3",
+          "house": "enlad"
+        },
+        {
+          "id": "king",
+          "name": "Lebannen",
+          "refs": [
+            4,
+            7
+          ],
+          "locator": "The Other Wind, the ambassador’s scroll at Havnor and Tenar’s final account of the betrothal",
+          "evidenceKey": "E8",
+          "house": "enlad",
+          "routeNames": [
+            "Lebannen (Arren)"
+          ],
+          "forms": [
+            {
+              "name": "Arren",
+              "kind": "name",
+              "context": "The Farthest Shore, heir speaking before the Archmage.",
+              "refs": [
+                2
+              ],
+              "evidenceKey": "E3"
+            },
+            {
+              "name": "Lebannen",
+              "kind": "name",
+              "context": "The Other Wind, the king at Havnor.",
+              "refs": [
+                4,
+                7
+              ],
+              "evidenceKey": "E8"
+            }
+          ]
+        },
+        {
+          "id": "thol",
+          "name": "High King Thol",
+          "refs": [
+            4,
+            7
+          ],
+          "locator": "The Other Wind, the ambassador’s scroll at Havnor and Tenar’s final account of the betrothal",
+          "evidenceKey": "E8",
+          "house": "kargad",
+          "routeNames": [
+            "High King Thol"
+          ]
+        },
+        {
+          "id": "seserakh",
+          "name": "Seserakh",
+          "refs": [
+            4,
+            7
+          ],
+          "locator": "The Other Wind, the ambassador’s scroll at Havnor and Tenar’s final account of the betrothal",
+          "evidenceKey": "E8",
+          "house": "kargad",
+          "routeNames": [
+            "Seserakh"
+          ]
+        },
+        {
+          "id": "golden",
+          "name": "Golden",
+          "refs": [
+            4
+          ],
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "evidenceKey": "E6",
+          "house": "glade",
+          "routeNames": [
+            "Golden"
+          ]
+        },
+        {
+          "id": "tuly",
+          "name": "Tuly",
+          "refs": [
+            4
+          ],
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "evidenceKey": "E6",
+          "house": "glade"
+        },
+        {
+          "id": "diamond",
+          "name": "Diamond",
+          "refs": [
+            4
+          ],
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "evidenceKey": "E6",
+          "house": "glade",
+          "routeNames": [
+            "Diamond"
+          ]
+        },
+        {
+          "id": "tangle",
+          "name": "Tangle",
+          "refs": [
+            4
+          ],
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "evidenceKey": "E6",
+          "house": "glade"
+        },
+        {
+          "id": "rose",
+          "name": "Rose of Glade",
+          "refs": [
+            4
+          ],
+          "locator": "Tales from Earthsea, Darkrose and Diamond, the birth and Golden watching the game with a stone",
+          "evidenceKey": "E6",
+          "house": "glade",
+          "routeNames": [
+            "Darkrose (Rose)"
+          ]
+        },
+        {
+          "id": "blackberry",
+          "name": "Blackberry",
+          "refs": [
+            4
+          ],
+          "locator": "The Other Wind, Alder recounts his marriage and loss to Sparrowhawk at Re Albi",
+          "evidenceKey": "E7"
+        },
+        {
+          "id": "alder",
+          "name": "Alder",
+          "refs": [
+            4
+          ],
+          "locator": "The Other Wind, Alder recounts his marriage and loss to Sparrowhawk at Re Albi",
+          "evidenceKey": "E7",
+          "routeNames": [
+            "Alder"
+          ]
+        },
+        {
+          "id": "lily",
+          "name": "Lily",
+          "refs": [
+            4
+          ],
+          "locator": "The Other Wind, Alder recounts his marriage and loss to Sparrowhawk at Re Albi",
+          "evidenceKey": "E7",
+          "routeNames": [
+            "Lily"
+          ]
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "tenar",
+            "flint"
+          ],
+          "kind": "marriage",
+          "label": "already widowed at opening",
+          "evidenceKey": "E4"
+        },
+        {
+          "partners": [
+            "apple",
+            "merchant"
+          ],
+          "kind": "marriage",
+          "label": "daughter’s household at opening",
+          "evidenceKey": "E4"
+        },
+        {
+          "partners": [
+            "alder",
+            "lily"
+          ],
+          "kind": "marriage",
+          "label": "recalled after her death",
+          "evidenceKey": "E7"
+        }
+      ],
+      "edges": [
+        {
+          "from": "mother",
+          "to": "ged",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother and bestower of childhood name",
+          "evidenceKey": "E1"
+        },
+        {
+          "from": "smith",
+          "to": "ged",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "E1"
+        },
+        {
+          "from": "mother",
+          "to": "aunt",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters",
+          "evidenceKey": "E1"
+        },
+        {
+          "from": "father",
+          "to": "tenar",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "E2"
+        },
+        {
+          "from": "matron",
+          "to": "tenar",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E2"
+        },
+        {
+          "from": "tenar",
+          "to": "apple",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E4"
+        },
+        {
+          "from": "tenar",
+          "to": "spark",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E4"
+        },
+        {
+          "from": "flint",
+          "to": "apple",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "E4"
+        },
+        {
+          "from": "flint",
+          "to": "spark",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "E4"
+        },
+        {
+          "from": "tenar",
+          "to": "tehanu",
+          "kind": "foster",
+          "layer": "structural",
+          "label": "care at Oak Farm",
+          "evidenceKey": "E10"
+        },
+        {
+          "from": "kalessin",
+          "to": "tehanu",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "dragon calls her child",
+          "evidenceKey": "E5"
+        },
+        {
+          "from": "kalessin",
+          "to": "irian",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "daughter by address",
+          "evidenceKey": "E9"
+        },
+        {
+          "from": "irian",
+          "to": "tehanu",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sister by self-report",
+          "evidenceKey": "E9"
+        },
+        {
+          "from": "irian",
+          "to": "orm",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sibling by self-report",
+          "evidenceKey": "E9"
+        },
+        {
+          "from": "irian",
+          "to": "ammaud",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "brother by self-report",
+          "evidenceKey": "E9"
+        },
+        {
+          "from": "morred",
+          "to": "prince",
+          "kind": "ancestor",
+          "layer": "structural",
+          "label": "Arren claims lineage, intervening links unspecified",
+          "evidenceKey": "E3"
+        },
+        {
+          "from": "prince",
+          "to": "king",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "only son",
+          "evidenceKey": "E3"
+        },
+        {
+          "from": "thol",
+          "to": "seserakh",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "daughter offered in peace settlement",
+          "evidenceKey": "E8"
+        },
+        {
+          "from": "golden",
+          "to": "diamond",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "E6"
+        },
+        {
+          "from": "tuly",
+          "to": "diamond",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E6"
+        },
+        {
+          "from": "tangle",
+          "to": "rose",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E6"
+        },
+        {
+          "from": "blackberry",
+          "to": "alder",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "E7"
+        }
+      ],
+      "associations": [
+        {
+          "from": "aunt",
+          "to": "ged",
+          "relation": "teaching",
+          "label": "early instruction",
+          "evidenceKey": "E1"
+        },
+        {
+          "from": "ogion",
+          "to": "ged",
+          "relation": "naming",
+          "label": "confers true name",
+          "evidenceKey": "E1"
+        },
+        {
+          "from": "manan",
+          "to": "tenar",
+          "relation": "guardianship",
+          "label": "guardian at the Tombs",
+          "evidenceKey": "E2"
+        },
+        {
+          "from": "ged",
+          "to": "tehanu",
+          "relation": "care",
+          "label": "included in the dragon’s address",
+          "evidenceKey": "E5"
+        },
+        {
+          "from": "seserakh",
+          "to": "king",
+          "relation": "betrothal",
+          "label": "separate proposal, ring and anticipated public wedding",
+          "evidenceKey": "E8"
+        },
+        {
+          "from": "rose",
+          "to": "diamond",
+          "relation": "playmates",
+          "label": "childhood in Glade",
+          "evidenceKey": "E6"
+        }
+      ],
+      "generationHints": {
+        "ged": 1,
+        "mother": 0,
+        "smith": 0,
+        "aunt": 0,
+        "tenar": 1,
+        "father": 0,
+        "matron": 0,
+        "flint": 1,
+        "apple": 2,
+        "merchant": 2,
+        "spark": 2,
+        "tehanu": 2,
+        "prince": 0,
+        "king": 1,
+        "thol": 0,
+        "seserakh": 1,
+        "golden": 0,
+        "tuly": 0,
+        "diamond": 1,
+        "tangle": 0,
+        "rose": 1,
+        "blackberry": 0,
+        "alder": 1,
+        "lily": 1
+      },
+      "limits": [
+        "E1 counts six older brothers. Retain the count as a group, without individual biographies. Distinguish the anonymous aunt from Tangle, and the Rose of Glade from the separate Rose of Way itinerary.",
+        "E5 and E9 establish dragon kin terms as spoken. Keep their edges unranked. Suppress biological descent closure across all dragon kin terms. The animal icon is only a provisional renderer category.",
+        "E7 recounts Lily’s death with her unborn child. Do not generate a surviving child. E8 requires different states for a diplomatic offer and the public celebration. Other dynasties and minor families remain open."
+      ],
+      "collectives": [
+        {
+          "relation": "older brothers",
+          "of": "ged",
+          "count": 6,
+          "evidenceKey": "E1"
+        }
+      ]
+    }
+  ]
+}

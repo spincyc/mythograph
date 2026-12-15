@@ -58,3 +58,12 @@ Keep the two accounts of the Winden closure visible. Test the missing civil date
 * [Pynchon | Missing labels and contested dates](chronology/clock-pynchon.md) · [data](chronology/clock-pynchon.json) — Treat the statutory day change, Mason’s story inside it and the critical calendar of Gravity’s Rainbow as three different operations. Two corrections concern the frame year and the location of a newspaper.
 * [A day above, a year below](chronology/dual-realms.md) · [data](chronology/dual-realms.json) — The Jade Emperor supplies a counted thirteen-day test for Wukong’s rule. Donaldson supplies the rate in an interview and a different kind of evidence for Linden’s time travel. Keep the clocks’ directions explicit.
 * [Two rulers can carry more than two histories](chronology/dual-histories.md) · [data](chronology/dual-histories.json) — Wolfe gives a letter with a projected delivery and journeys with missing denominators. Crowley sets reported history beside incompatible retellings. Neither sheet can safely derive an elapsed interval by subtracting its plotted positions.
+
+### Disentangle cosmic intervals, descent and institutional succession
+
+Use the gaps between the three Halo measurements as separate scales. For new family charts, compare titles, inheritance, guardianship and cohorts to explicit statements about descent. The proposed family subsets document what their cited scenes support.
+
+* [The three clocks of Halo](chronology/dual-galaxy.md) · [data](chronology/dual-galaxy.json) — The interstellar crossing takes 52 ship hours. The final approach takes eight days. A later shuttle clock gives sixteen days. Only the last interval accompanies the loss of almost nineteen million Earth years.
+* [The Groan household and the names of Earthsea](genealogy/new-households.md) · [data](genealogy/new-households.json) — Separate the ways a child enters a household from the ways an office, a name or a duty passes on.
+* [Sun Eater inheritance across suspended lives](genealogy/new-empire.md) · [data](genealogy/new-empire.json) — Trace the Marlowes, House Kephalos, Avent succession and Mataro household with a separate record of gestation and imperial ordinal.
+* [Foundation families, namesakes and inherited offices](genealogy/new-succession.md) · [data](genealogy/new-succession.json) — Keep Seldon adoption distinct from genetic transmission, separate the two Torans and preserve the explicit long descent from Stettin to Preem.

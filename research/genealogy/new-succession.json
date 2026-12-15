@@ -1,0 +1,1018 @@
+{
+  "title": "Foundation families, namesakes and inherited offices",
+  "summary": "Keep Seldon adoption distinct from genetic transmission, separate the two Torans and preserve the explicit long descent from Stettin to Preem.",
+  "targets": [
+    "foundation",
+    "foundation-trantor",
+    "foundation-timeline"
+  ],
+  "confidence": "High for named primary relations. One inferred parent edge and several deliberately open future states.",
+  "scope": "Documented families and named relationships in selected passages. No claim of exhaustive series coverage.",
+  "contract": [
+    "Proposed genealogy records. Assign at coordinates during layout. All new IDs are local to one graph. Cross-sheet routeNames match individuals literally. Timeline IDs are navigation anchors, not evidence of event dates or an exact onset of kinship.",
+    "Resolve evidenceKey in the graph’s evidence table, with zero-based refs into that graph’s sources and citations. Primary denotes the named work or an attributed passage, secondary denotes commentary or an official supplement. A catalogue link identifies an edition only where explicitly marked. Inferred and disputed readings retain the locators under review.",
+    "Keep associations on a separate analytical sheet. Before rendering, move evidenceKey and generationHints to a side table. Use unions for marriages and explicit edges for descent. Generation hints are optional editorial ranks local to each connected family. House tags group displays without implying a shared ancestor or legal status."
+  ],
+  "graphs": [
+    {
+      "collection": "foundation",
+      "targets": [
+        "foundation",
+        "foundation-trantor",
+        "foundation-timeline"
+      ],
+      "sources": [
+        "https://www.penguinrandomhouse.com/books/5737/prelude-to-foundation-by-isaac-asimov/9780593159972/",
+        "https://www.penguinrandomhouse.com/books/5654/forward-the-foundation-by-isaac-asimov/9780593160008/",
+        "https://www.penguinrandomhouse.com/books/5657/foundation-and-empire-by-isaac-asimov/",
+        "https://prhcomics.com/book/?isbn=9780553382587",
+        "https://www.penguinrandomhouse.com/books/5756/second-foundation-by-isaac-asimov/",
+        "https://www.penguinrandomhouse.com/books/5656/foundation-and-earth-by-isaac-asimov/",
+        "https://www.penguinrandomhouse.com/series/FOU/foundation/",
+        "https://www.asimovonline.com/oldsite/Robot_Foundation_history_6.html"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Isaac Asimov, Prelude to Foundation, publisher edition record",
+          "url": "https://www.penguinrandomhouse.com/books/5737/prelude-to-foundation-by-isaac-asimov/9780593159972/"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Forward the Foundation, publisher edition record",
+          "url": "https://www.penguinrandomhouse.com/books/5654/forward-the-foundation-by-isaac-asimov/9780593160008/"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Foundation and Empire, publisher edition record",
+          "url": "https://www.penguinrandomhouse.com/books/5657/foundation-and-empire-by-isaac-asimov/"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Foundation and Empire, licensed excerpt on Siwenna",
+          "url": "https://prhcomics.com/book/?isbn=9780553382587"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Second Foundation, publisher edition record",
+          "url": "https://www.penguinrandomhouse.com/books/5756/second-foundation-by-isaac-asimov/"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Foundation and Earth, publisher edition record",
+          "url": "https://www.penguinrandomhouse.com/books/5656/foundation-and-earth-by-isaac-asimov/"
+        },
+        {
+          "type": "primary",
+          "label": "Asimov, Foundation, series catalogue for the first novel",
+          "url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+        },
+        {
+          "type": "secondary",
+          "label": "History of the Positronic Robot and Foundation Stories, serial publication and adoption in Forward",
+          "url": "https://www.asimovonline.com/oldsite/Robot_Foundation_history_6.html"
+        }
+      ],
+      "evidence": {
+        "P1": {
+          "evidence": "primary",
+          "locator": "Prelude to Foundation, closing conversation after Wye, Seldon challenges the journalist and the minister",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "dahl-wye-breakthrough"
+          ]
+        },
+        "P2": {
+          "evidence": "primary",
+          "locator": "Forward the Foundation, Eto Demerzel, Seldon thinks about Dors’s assignment. Cleon I, family dinner from Raych’s perspective",
+          "refs": [
+            1,
+            7
+          ],
+          "timelineEvents": [
+            "joranum-conspiracy"
+          ]
+        },
+        "P3": {
+          "evidence": "primary",
+          "locator": "Forward, Dors Venabili, Raych recalls resistance to his marriage after Wanda’s nightmare. Wanda Seldon, Wanda aged twelve and genome conversation",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "wanda-gift"
+          ]
+        },
+        "P4": {
+          "evidence": "primary",
+          "locator": "Forward, Wanda Seldon, opening Encyclopedia Galactica entry and the joint visit to the chief librarian",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "second-found-seeded"
+          ]
+        },
+        "P5": {
+          "evidence": "primary",
+          "locator": "Forward, Wanda Seldon, Raych’s hologram from Santanni and subsequent reports of death and disappearance",
+          "refs": [
+            1
+          ],
+          "timelineEvents": [
+            "santanni-revolt"
+          ]
+        },
+        "D1": {
+          "evidence": "primary",
+          "locator": "Foundation and Empire, The Mule, Bride and Groom, the greeting on Haven",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "magnifico-kalgan"
+          ]
+        },
+        "D2": {
+          "evidence": "primary",
+          "locator": "Second Foundation, Search by the Foundation, Arcadia, the opening reference entry, the transcriber and the interrupted visit of Pelleas Anthor",
+          "refs": [
+            4
+          ],
+          "timelineEvents": [
+            "arkady-kalgan"
+          ]
+        },
+        "D3": {
+          "evidence": "primary",
+          "locator": "Second Foundation, discussion of encephalography and Bayta’s son, then Arcadia recounting her grandparents’ and parents’ visits to Trantor",
+          "refs": [
+            4
+          ]
+        },
+        "D4": {
+          "evidence": "inferred",
+          "locator": "Compare Bride and Groom on Haven and the flight to Trantor in The Mule with Arcadia’s account of her grandparents on Trantor in Search by the Foundation",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        "D5": {
+          "evidence": "primary",
+          "locator": "Foundation and Empire, The Mule, confrontation after Bayta shoots Ebling Mis",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "bayta-kills-mis"
+          ]
+        },
+        "K1": {
+          "evidence": "primary",
+          "locator": "Foundation, The Mayors, Wienis with Leopold before the coronation and Lefkin on the televisor",
+          "refs": [
+            6
+          ],
+          "timelineEvents": [
+            "second-seldon-crisis"
+          ]
+        },
+        "K2": {
+          "evidence": "primary",
+          "locator": "Foundation and Empire, The General, Riose interviews Ducem on Siwenna and Devers asks for proof of his identity",
+          "refs": [
+            2,
+            3
+          ],
+          "timelineEvents": [
+            "riose-barr"
+          ]
+        },
+        "K3": {
+          "evidence": "primary",
+          "locator": "Foundation and Empire, The Mule, introduction to the three generations of mayors named Indbur",
+          "refs": [
+            2
+          ]
+        },
+        "K4": {
+          "evidence": "primary",
+          "locator": "Foundation and Empire, The Mule, father and son contrasted upon reaching Neotrantor, Bayta takes tea with the emperor",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "great-sack-trantor"
+          ]
+        },
+        "S1": {
+          "evidence": "primary",
+          "locator": "Foundation and Earth, Solaria, Fallom with the inert Jemby and subsequent exchange over Bander’s succession",
+          "refs": [
+            5
+          ],
+          "timelineEvents": [
+            "spacer-worlds-odyssey"
+          ]
+        },
+        "S2": {
+          "evidence": "primary",
+          "locator": "Foundation and Earth, lunar conversation about candidates for the merger",
+          "refs": [
+            5
+          ],
+          "timelineEvents": [
+            "lunar-daneel-revelation",
+            "galaxia-doubt"
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "seldon",
+          "name": "Seldon"
+        },
+        {
+          "id": "palver",
+          "name": "Palver"
+        },
+        {
+          "id": "haven",
+          "name": "Haven"
+        },
+        {
+          "id": "darell",
+          "name": "Darell"
+        },
+        {
+          "id": "anacreon",
+          "name": "Anacreon"
+        },
+        {
+          "id": "barr",
+          "name": "Barr"
+        },
+        {
+          "id": "indbur",
+          "name": "Indbur"
+        },
+        {
+          "id": "neotrantor",
+          "name": "Neotrantor"
+        },
+        {
+          "id": "solaria",
+          "name": "Solaria"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "daneel",
+          "name": "R. Daneel Olivaw",
+          "refs": [
+            0
+          ],
+          "locator": "Prelude to Foundation, closing conversation after Wye, Seldon challenges the journalist and the minister",
+          "evidenceKey": "P1",
+          "routeNames": [
+            "R. Daneel Olivaw"
+          ],
+          "kind": "ai",
+          "forms": [
+            {
+              "name": "Chetter Hummin",
+              "kind": "disguise",
+              "context": "Prelude to Foundation, journalist.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "P1"
+            },
+            {
+              "name": "Eto Demerzel",
+              "kind": "identity",
+              "context": "Prelude to Foundation, first minister.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "P1"
+            },
+            {
+              "name": "R. Daneel Olivaw",
+              "kind": "name",
+              "context": "Prelude to Foundation, confession after Wye.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "P1"
+            }
+          ]
+        },
+        {
+          "id": "hari",
+          "name": "Hari Seldon",
+          "refs": [
+            1,
+            7
+          ],
+          "locator": "Forward the Foundation, Eto Demerzel, Seldon thinks about Dors’s assignment. Cleon I, family dinner from Raych’s perspective",
+          "evidenceKey": "P2",
+          "house": "seldon",
+          "routeNames": [
+            "Hari Seldon"
+          ]
+        },
+        {
+          "id": "dors",
+          "name": "Dors Venabili",
+          "refs": [
+            1,
+            7
+          ],
+          "locator": "Forward the Foundation, Eto Demerzel, Seldon thinks about Dors’s assignment. Cleon I, family dinner from Raych’s perspective",
+          "evidenceKey": "P2",
+          "house": "seldon",
+          "routeNames": [
+            "Dors Venabili"
+          ]
+        },
+        {
+          "id": "raych",
+          "name": "Raych Seldon",
+          "refs": [
+            1,
+            7
+          ],
+          "locator": "Forward the Foundation, Eto Demerzel, Seldon thinks about Dors’s assignment. Cleon I, family dinner from Raych’s perspective",
+          "evidenceKey": "P2",
+          "house": "seldon",
+          "routeNames": [
+            "Raych Seldon"
+          ]
+        },
+        {
+          "id": "manella",
+          "name": "Manella Dubanqua",
+          "refs": [
+            1
+          ],
+          "locator": "Forward, Dors Venabili, Raych recalls resistance to his marriage after Wanda’s nightmare. Wanda Seldon, Wanda aged twelve and genome conversation",
+          "evidenceKey": "P3",
+          "house": "seldon",
+          "routeNames": [
+            "Manella Dubanqua"
+          ]
+        },
+        {
+          "id": "wanda",
+          "name": "Wanda Seldon",
+          "refs": [
+            1
+          ],
+          "locator": "Forward, Dors Venabili, Raych recalls resistance to his marriage after Wanda’s nightmare. Wanda Seldon, Wanda aged twelve and genome conversation",
+          "evidenceKey": "P3",
+          "house": "seldon",
+          "routeNames": [
+            "Wanda Seldon"
+          ]
+        },
+        {
+          "id": "bellis",
+          "name": "Bellis",
+          "refs": [
+            1
+          ],
+          "locator": "Forward, Dors Venabili, Raych recalls resistance to his marriage after Wanda’s nightmare. Wanda Seldon, Wanda aged twelve and genome conversation",
+          "evidenceKey": "P3",
+          "house": "seldon"
+        },
+        {
+          "id": "stettin",
+          "name": "Stettin Palver",
+          "refs": [
+            1
+          ],
+          "locator": "Forward, Wanda Seldon, opening Encyclopedia Galactica entry and the joint visit to the chief librarian",
+          "evidenceKey": "P4",
+          "house": "palver",
+          "routeNames": [
+            "Stettin Palver"
+          ]
+        },
+        {
+          "id": "preem",
+          "name": "Preem Palver",
+          "refs": [
+            1
+          ],
+          "locator": "Forward, Wanda Seldon, opening Encyclopedia Galactica entry and the joint visit to the chief librarian",
+          "evidenceKey": "P4",
+          "house": "palver",
+          "routeNames": [
+            "Preem Palver"
+          ]
+        },
+        {
+          "id": "fran",
+          "name": "Franssart",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, Bride and Groom, the greeting on Haven",
+          "evidenceKey": "D1",
+          "house": "haven",
+          "routeNames": [
+            "Franssart"
+          ]
+        },
+        {
+          "id": "randu",
+          "name": "Randu",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, Bride and Groom, the greeting on Haven",
+          "evidenceKey": "D1",
+          "house": "haven",
+          "routeNames": [
+            "Randu"
+          ]
+        },
+        {
+          "id": "toran",
+          "name": "Toran Darell",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, Bride and Groom, the greeting on Haven",
+          "evidenceKey": "D1",
+          "house": "darell",
+          "routeNames": [
+            "Toran Darell"
+          ]
+        },
+        {
+          "id": "bayta",
+          "name": "Bayta Darell",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, Bride and Groom, the greeting on Haven",
+          "evidenceKey": "D1",
+          "house": "darell",
+          "routeNames": [
+            "Bayta Darell"
+          ]
+        },
+        {
+          "id": "doctor",
+          "name": "Dr. Toran Darell II",
+          "refs": [
+            4
+          ],
+          "locator": "Second Foundation, Search by the Foundation, Arcadia, the opening reference entry, the transcriber and the interrupted visit of Pelleas Anthor",
+          "evidenceKey": "D2",
+          "house": "darell",
+          "routeNames": [
+            "Dr. Toran Darell II"
+          ]
+        },
+        {
+          "id": "wife",
+          "name": "Arcadia’s mother",
+          "refs": [
+            4
+          ],
+          "locator": "Second Foundation, discussion of encephalography and Bayta’s son, then Arcadia recounting her grandparents’ and parents’ visits to Trantor",
+          "evidenceKey": "D3",
+          "house": "darell"
+        },
+        {
+          "id": "arkady",
+          "name": "Arkady Darell",
+          "refs": [
+            4
+          ],
+          "locator": "Second Foundation, Search by the Foundation, Arcadia, the opening reference entry, the transcriber and the interrupted visit of Pelleas Anthor",
+          "evidenceKey": "D2",
+          "house": "darell",
+          "routeNames": [
+            "Arkady Darell"
+          ],
+          "forms": [
+            {
+              "name": "Arcadia Darell",
+              "kind": "name",
+              "context": "Second Foundation, name used by father.",
+              "refs": [
+                4
+              ],
+              "evidenceKey": "D2"
+            },
+            {
+              "name": "Arkady Darell",
+              "kind": "alias",
+              "context": "Second Foundation, self-chosen spelling and later byline.",
+              "refs": [
+                4
+              ],
+              "evidenceKey": "D2"
+            }
+          ]
+        },
+        {
+          "id": "mule",
+          "name": "The Mule",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, confrontation after Bayta shoots Ebling Mis",
+          "evidenceKey": "D5",
+          "routeNames": [
+            "The Mule"
+          ],
+          "forms": [
+            {
+              "name": "Magnifico Giganticus",
+              "kind": "disguise",
+              "context": "Foundation and Empire, the clown traveling with the Darells.",
+              "refs": [
+                2
+              ],
+              "evidenceKey": "D5"
+            },
+            {
+              "name": "The Mule",
+              "kind": "identity",
+              "context": "Foundation and Empire, disclosure after the shooting.",
+              "refs": [
+                2
+              ],
+              "evidenceKey": "D5"
+            }
+          ]
+        },
+        {
+          "id": "old",
+          "name": "Leopold’s father",
+          "refs": [
+            6
+          ],
+          "locator": "Foundation, The Mayors, Wienis with Leopold before the coronation and Lefkin on the televisor",
+          "evidenceKey": "K1",
+          "house": "anacreon"
+        },
+        {
+          "id": "wienis",
+          "name": "Wienis",
+          "refs": [
+            6
+          ],
+          "locator": "Foundation, The Mayors, Wienis with Leopold before the coronation and Lefkin on the televisor",
+          "evidenceKey": "K1",
+          "house": "anacreon"
+        },
+        {
+          "id": "leopold",
+          "name": "Leopold I",
+          "refs": [
+            6
+          ],
+          "locator": "Foundation, The Mayors, Wienis with Leopold before the coronation and Lefkin on the televisor",
+          "evidenceKey": "K1",
+          "house": "anacreon"
+        },
+        {
+          "id": "lefkin",
+          "name": "Prince Lefkin",
+          "refs": [
+            6
+          ],
+          "locator": "Foundation, The Mayors, Wienis with Leopold before the coronation and Lefkin on the televisor",
+          "evidenceKey": "K1",
+          "house": "anacreon"
+        },
+        {
+          "id": "onum",
+          "name": "Onum Barr",
+          "refs": [
+            2,
+            3
+          ],
+          "locator": "Foundation and Empire, The General, Riose interviews Ducem on Siwenna and Devers asks for proof of his identity",
+          "evidenceKey": "K2",
+          "house": "barr"
+        },
+        {
+          "id": "ducem",
+          "name": "Ducem Barr",
+          "refs": [
+            2,
+            3
+          ],
+          "locator": "Foundation and Empire, The General, Riose interviews Ducem on Siwenna and Devers asks for proof of his identity",
+          "evidenceKey": "K2",
+          "house": "barr",
+          "routeNames": [
+            "Ducem Barr"
+          ]
+        },
+        {
+          "id": "first",
+          "name": "First Mayor Indbur",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, introduction to the three generations of mayors named Indbur",
+          "evidenceKey": "K3",
+          "house": "indbur"
+        },
+        {
+          "id": "second",
+          "name": "Second Mayor Indbur",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, introduction to the three generations of mayors named Indbur",
+          "evidenceKey": "K3",
+          "house": "indbur"
+        },
+        {
+          "id": "third",
+          "name": "Third Mayor Indbur",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, introduction to the three generations of mayors named Indbur",
+          "evidenceKey": "K3",
+          "house": "indbur"
+        },
+        {
+          "id": "prior",
+          "name": "Father of Dagobert IX",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, father and son contrasted upon reaching Neotrantor, Bayta takes tea with the emperor",
+          "evidenceKey": "K4",
+          "house": "neotrantor"
+        },
+        {
+          "id": "dag",
+          "name": "Dagobert IX",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, father and son contrasted upon reaching Neotrantor, Bayta takes tea with the emperor",
+          "evidenceKey": "K4",
+          "house": "neotrantor"
+        },
+        {
+          "id": "prince",
+          "name": "Son of Dagobert IX",
+          "refs": [
+            2
+          ],
+          "locator": "Foundation and Empire, The Mule, father and son contrasted upon reaching Neotrantor, Bayta takes tea with the emperor",
+          "evidenceKey": "K4",
+          "house": "neotrantor"
+        },
+        {
+          "id": "bander",
+          "name": "Ruler Bander",
+          "refs": [
+            5
+          ],
+          "locator": "Foundation and Earth, Solaria, Fallom with the inert Jemby and subsequent exchange over Bander’s succession",
+          "evidenceKey": "S1",
+          "house": "solaria"
+        },
+        {
+          "id": "jemby",
+          "name": "Jemby",
+          "refs": [
+            5
+          ],
+          "locator": "Foundation and Earth, Solaria, Fallom with the inert Jemby and subsequent exchange over Bander’s succession",
+          "evidenceKey": "S1",
+          "house": "solaria",
+          "kind": "ai"
+        },
+        {
+          "id": "fallom",
+          "name": "Fallom",
+          "refs": [
+            5
+          ],
+          "locator": "Foundation and Earth, Solaria, Fallom with the inert Jemby and subsequent exchange over Bander’s succession",
+          "evidenceKey": "S1",
+          "house": "solaria",
+          "routeNames": [
+            "Fallom"
+          ]
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "hari",
+            "dors"
+          ],
+          "kind": "marriage",
+          "label": "spouses",
+          "evidenceKey": "P2"
+        },
+        {
+          "partners": [
+            "raych",
+            "manella"
+          ],
+          "kind": "marriage",
+          "label": "spouses",
+          "evidenceKey": "P3"
+        },
+        {
+          "partners": [
+            "toran",
+            "bayta"
+          ],
+          "kind": "marriage",
+          "label": "newlyweds",
+          "evidenceKey": "D1"
+        },
+        {
+          "partners": [
+            "doctor",
+            "wife"
+          ],
+          "kind": "marriage",
+          "label": "parents’ trip as newlyweds",
+          "evidenceKey": "D3"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hari",
+          "to": "raych",
+          "kind": "adoptive",
+          "layer": "structural",
+          "label": "father in the household",
+          "evidenceKey": "P2"
+        },
+        {
+          "from": "dors",
+          "to": "raych",
+          "kind": "adoptive",
+          "layer": "structural",
+          "label": "mother in the household",
+          "evidenceKey": "P2"
+        },
+        {
+          "from": "raych",
+          "to": "wanda",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "P3"
+        },
+        {
+          "from": "manella",
+          "to": "wanda",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "P3"
+        },
+        {
+          "from": "raych",
+          "to": "bellis",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "P3"
+        },
+        {
+          "from": "manella",
+          "to": "bellis",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "P3"
+        },
+        {
+          "from": "stettin",
+          "to": "preem",
+          "kind": "ancestor",
+          "layer": "structural",
+          "label": "intervening generations unenumerated",
+          "evidenceKey": "P4"
+        },
+        {
+          "from": "fran",
+          "to": "randu",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "half-brothers",
+          "evidenceKey": "D1"
+        },
+        {
+          "from": "fran",
+          "to": "toran",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "D1"
+        },
+        {
+          "from": "bayta",
+          "to": "doctor",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "D3"
+        },
+        {
+          "from": "toran",
+          "to": "doctor",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "paternal link reconstructed across novels",
+          "evidenceKey": "D4",
+          "certainty": "inferred"
+        },
+        {
+          "from": "doctor",
+          "to": "arkady",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "D2"
+        },
+        {
+          "from": "wife",
+          "to": "arkady",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "D3"
+        },
+        {
+          "from": "old",
+          "to": "wienis",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "brothers",
+          "evidenceKey": "K1"
+        },
+        {
+          "from": "old",
+          "to": "leopold",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K1"
+        },
+        {
+          "from": "wienis",
+          "to": "lefkin",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K1"
+        },
+        {
+          "from": "onum",
+          "to": "ducem",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K2"
+        },
+        {
+          "from": "first",
+          "to": "second",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K3"
+        },
+        {
+          "from": "second",
+          "to": "third",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K3"
+        },
+        {
+          "from": "prior",
+          "to": "dag",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K4"
+        },
+        {
+          "from": "dag",
+          "to": "prince",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "K4"
+        },
+        {
+          "from": "bander",
+          "to": "fallom",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "single parent recorded",
+          "evidenceKey": "S1"
+        },
+        {
+          "from": "jemby",
+          "to": "fallom",
+          "kind": "foster",
+          "layer": "structural",
+          "label": "robot caregiver",
+          "evidenceKey": "S1"
+        }
+      ],
+      "associations": [
+        {
+          "from": "daneel",
+          "to": "dors",
+          "relation": "assignment",
+          "label": "assigned protection of Hari",
+          "evidenceKey": "P2"
+        },
+        {
+          "from": "wanda",
+          "to": "stettin",
+          "relation": "collaboration",
+          "label": "shared research",
+          "evidenceKey": "P4"
+        },
+        {
+          "from": "first",
+          "to": "second",
+          "relation": "office",
+          "label": "first succession by birth",
+          "evidenceKey": "K3"
+        },
+        {
+          "from": "second",
+          "to": "third",
+          "relation": "office",
+          "label": "second succession by birth",
+          "evidenceKey": "K3"
+        },
+        {
+          "from": "daneel",
+          "to": "fallom",
+          "relation": "proposed-merger",
+          "label": "distinguish intention from execution",
+          "evidenceKey": "S2"
+        }
+      ],
+      "generationHints": {
+        "hari": 0,
+        "dors": 0,
+        "raych": 1,
+        "manella": 1,
+        "wanda": 2,
+        "bellis": 2,
+        "fran": 0,
+        "randu": 0,
+        "toran": 1,
+        "bayta": 1,
+        "doctor": 2,
+        "wife": 2,
+        "arkady": 3,
+        "old": 0,
+        "wienis": 0,
+        "leopold": 1,
+        "lefkin": 1,
+        "onum": 0,
+        "ducem": 1,
+        "first": 0,
+        "second": 1,
+        "third": 2,
+        "prior": 0,
+        "dag": 1,
+        "prince": 2,
+        "bander": 0,
+        "jemby": 0,
+        "fallom": 1
+      },
+      "limits": [
+        "P2 supports social parents. No genetic path should run from Wanda to Hari through Raych. P5 distinguishes the death of Raych from the disappearance of his wife and Bellis at that point in the story.",
+        "P4 connects the Palvers across a large gap. Do not supply an intermediate generation count, or propagate the same descent to Wanda by association.",
+        "D2–D4 retain two Torans. The numeral on the doctor follows atlas routing. The source scene addresses him as Dr. Toran Darell.",
+        "K4 leaves future accession conditional. S1 records one parent and a robot foster caregiver, without a manufactured second parent. S2 remains a proposal. Secondary branches outside the named episodes are unexamined."
+      ]
+    }
+  ]
+}

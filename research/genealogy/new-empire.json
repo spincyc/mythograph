@@ -1,0 +1,1044 @@
+{
+  "title": "Sun Eater inheritance across suspended lives",
+  "summary": "Trace the Marlowes, House Kephalos, Avent succession and Mataro household with a separate record of gestation and imperial ordinal.",
+  "targets": [
+    "sun-eater",
+    "sun-eater-emesh",
+    "sun-eater-worlds",
+    "sun-eater-timeline"
+  ],
+  "confidence": "High for the Marlowe roster, mixed for the official biographies, provisional for the Mataro index.",
+  "scope": "Documented families and named relationships in selected passages. No claim of exhaustive series coverage.",
+  "contract": [
+    "Proposed genealogy records. Assign at coordinates during layout. All new IDs are local to one graph. Cross-sheet routeNames match individuals literally. Timeline IDs are navigation anchors, not evidence of event dates or an exact onset of kinship.",
+    "Resolve evidenceKey in the graph’s evidence table, with zero-based refs into that graph’s sources and citations. Primary denotes the named work or an attributed passage, secondary denotes commentary or an official supplement. A catalogue link identifies an edition only where explicitly marked. Inferred and disputed readings retain the locators under review.",
+    "Keep associations on a separate analytical sheet. Before rendering, move evidenceKey and generationHints to a side table. Use unions for marriages and explicit edges for descent. Generation hints are optional editorial ranks local to each connected family. House tags group displays without implying a shared ancestor or legal status."
+  ],
+  "graphs": [
+    {
+      "collection": "sun-eater",
+      "targets": [
+        "sun-eater",
+        "sun-eater-emesh",
+        "sun-eater-worlds",
+        "sun-eater-timeline"
+      ],
+      "sources": [
+        "https://www.everand.com/book/770611117/Empire-of-Silence-The-Sun-Eater-Book-One",
+        "https://www.penguinrandomhouse.com/books/550136/empire-of-silence-by-christopher-ruocchio/",
+        "https://www.baen.com/Chapters/9781982193324/9781982193324___7.htm",
+        "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+        "https://www.highmatterbooks.com/lore/series-a/w94gto34wk",
+        "https://www.highmatterbooks.com/lore/series-a/dzoxhjotud",
+        "https://www.highmatterbooks.com/lore/series-a/cytndktjhn",
+        "https://www.highmatterbooks.com/lore/series-a/fgjebv5ixa",
+        "https://www.highmatterbooks.com/sun-eater/short-stories-info",
+        "https://www.suneater.wiki/books/sollan-empire-vBP/page/dorian-mataro",
+        "https://www.supersummary.com/empire-of-silence/chapters-34-44-summary/"
+      ],
+      "citations": [
+        {
+          "type": "primary",
+          "label": "Christopher Ruocchio, Empire of Silence, licensed excerpt, chapters 1–4",
+          "url": "https://www.everand.com/book/770611117/Empire-of-Silence-The-Sun-Eater-Book-One"
+        },
+        {
+          "type": "primary",
+          "label": "Ruocchio, Empire of Silence, publisher edition record for the Dramatis Personae",
+          "url": "https://www.penguinrandomhouse.com/books/550136/empire-of-silence-by-christopher-ruocchio/"
+        },
+        {
+          "type": "primary",
+          "label": "Ruocchio, Disquiet Gods, chapter 3, Baen sample",
+          "url": "https://www.baen.com/Chapters/9781982193324/9781982193324___7.htm"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, Hadrian Marlowe, Willing Conscript",
+          "url": "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, Selene Avent, Princess Errant",
+          "url": "https://www.highmatterbooks.com/lore/series-a/w94gto34wk"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, Alexander Avent, Serpent King",
+          "url": "https://www.highmatterbooks.com/lore/series-a/dzoxhjotud"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, William XXIII, Lord of Man",
+          "url": "https://www.highmatterbooks.com/lore/series-a/cytndktjhn"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, Orphan, Child of Columbia",
+          "url": "https://www.highmatterbooks.com/lore/series-a/fgjebv5ixa"
+        },
+        {
+          "type": "secondary",
+          "label": "Ruocchio, Highmatter Books, Mother of Monsters synopsis",
+          "url": "https://www.highmatterbooks.com/sun-eater/short-stories-info"
+        },
+        {
+          "type": "research",
+          "label": "Reader index transcription of Dorian’s family, corroborating lookup only",
+          "url": "https://www.suneater.wiki/books/sollan-empire-vBP/page/dorian-mataro"
+        },
+        {
+          "type": "secondary",
+          "label": "SuperSummary, Empire of Silence, chapters 34–44, especially 43",
+          "url": "https://www.supersummary.com/empire-of-silence/chapters-34-44-summary/"
+        }
+      ],
+      "evidence": {
+        "M1": {
+          "evidence": "primary",
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "refs": [
+            0
+          ],
+          "timelineEvents": [
+            "hadrian-born-delos",
+            "chantry-plan"
+          ]
+        },
+        "M2": {
+          "evidence": "primary",
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "refs": [
+            1
+          ]
+        },
+        "M3": {
+          "evidence": "disputed",
+          "locator": "Empire of Silence, ch. 1 and House Marlowe list use Alistair. The supplemental profile opens with Aleister",
+          "refs": [
+            0,
+            1,
+            3
+          ]
+        },
+        "M4": {
+          "evidence": "secondary",
+          "locator": "Mother of Monsters, author’s description of Crispin and his sister Sabine",
+          "refs": [
+            8
+          ]
+        },
+        "M5": {
+          "evidence": "primary",
+          "locator": "Disquiet Gods, ch. 3, Cassandra’s training, recollection of decanting and of Valka’s genome",
+          "refs": [
+            2
+          ],
+          "timelineEvents": [
+            "jadd-exile-cassandra",
+            "fire-school"
+          ]
+        },
+        "A1": {
+          "evidence": "secondary",
+          "locator": "William XXIII profile, birth and Antissa Affair, closing reign summary",
+          "refs": [
+            6
+          ],
+          "timelineEvents": [
+            "battle-gododdin-sun-eaten"
+          ]
+        },
+        "A2": {
+          "evidence": "secondary",
+          "locator": "Selene and Alexander profiles, prepared embryos, birth ordinals, gestation, succession and squire appointment",
+          "refs": [
+            4,
+            5
+          ],
+          "timelineEvents": [
+            "forum-triumph-alexander"
+          ]
+        },
+        "A3": {
+          "evidence": "disputed",
+          "locator": "Alexander profile, closing disagreement over his later hostility. Selene profile attributes much of the story to Hadrian",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        "A4": {
+          "evidence": "secondary",
+          "locator": "Selene profile, proposed marriage and plan of adoption",
+          "refs": [
+            4
+          ]
+        },
+        "T1": {
+          "evidence": "secondary",
+          "locator": "Empire of Silence, ch. 43, the count’s household. Dorian’s reader index supplies paternal details, check against Dramatis Personae",
+          "refs": [
+            9,
+            10
+          ],
+          "timelineEvents": [
+            "count-date"
+          ]
+        },
+        "T2": {
+          "evidence": "secondary",
+          "locator": "Willing Conscript, discussion of the count’s daughter",
+          "refs": [
+            3
+          ]
+        },
+        "T3": {
+          "evidence": "disputed",
+          "locator": "Willing Conscript, competing accounts of recruitment and speculation about Mataro grandchildren",
+          "refs": [
+            3
+          ]
+        },
+        "O1": {
+          "evidence": "secondary",
+          "locator": "Orphan profile, organic machine and birth account attributed to Marlowe",
+          "refs": [
+            7
+          ],
+          "timelineEvents": [
+            "brethren"
+          ]
+        }
+      },
+      "houses": [
+        {
+          "id": "marlowe",
+          "name": "Marlowe"
+        },
+        {
+          "id": "kephalos",
+          "name": "Kephalos"
+        },
+        {
+          "id": "avent",
+          "name": "Avent"
+        },
+        {
+          "id": "mataro",
+          "name": "Mataro"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "old-sabine",
+          "name": "Archon Lady Sabine",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "marlowe"
+        },
+        {
+          "id": "timon",
+          "name": "Timon Marlowe",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "marlowe"
+        },
+        {
+          "id": "fuchsia",
+          "name": "Fuchsia Bellgrove-Marlowe",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "marlowe"
+        },
+        {
+          "id": "elmira",
+          "name": "Elmira Gwendolyn Kephalos",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "alistair",
+          "name": "Alistair Marlowe",
+          "refs": [
+            0
+          ],
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "evidenceKey": "M1",
+          "house": "marlowe",
+          "routeNames": [
+            "Aleister Marlowe"
+          ],
+          "forms": [
+            {
+              "name": "Alistair Marlowe",
+              "kind": "name",
+              "context": "Empire of Silence, ch. 1 and Dramatis Personae.",
+              "refs": [
+                0
+              ],
+              "evidenceKey": "M1"
+            },
+            {
+              "name": "Aleister Marlowe",
+              "kind": "alias",
+              "context": "Highmatter profile variant, also the atlas itinerary spelling. No second archon follows from this orthography.",
+              "refs": [
+                0,
+                1,
+                3
+              ],
+              "evidenceKey": "M3",
+              "certainty": "disputed"
+            }
+          ]
+        },
+        {
+          "id": "liliana",
+          "name": "Liliana Kephalos-Marlowe",
+          "refs": [
+            0
+          ],
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "evidenceKey": "M1",
+          "house": "kephalos",
+          "routeNames": [
+            "Liliana Kephalos-Marlowe"
+          ]
+        },
+        {
+          "id": "hadrian",
+          "name": "Hadrian Marlowe",
+          "refs": [
+            0
+          ],
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "evidenceKey": "M1",
+          "house": "marlowe",
+          "routeNames": [
+            "Hadrian Marlowe"
+          ],
+          "forms": [
+            {
+              "name": "Hadrian Anaxander Marlowe",
+              "kind": "name",
+              "context": "Full name in Empire of Silence, Dramatis Personae.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "M2"
+            },
+            {
+              "name": "The Halfmortal",
+              "kind": "title",
+              "context": "Retrospective title in the roster, not a title to display at birth.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "M2"
+            },
+            {
+              "name": "The Sun-Eater",
+              "kind": "title",
+              "context": "Retrospective title in the roster.",
+              "refs": [
+                1
+              ],
+              "evidenceKey": "M2"
+            }
+          ]
+        },
+        {
+          "id": "crispin",
+          "name": "Crispin Marlowe",
+          "refs": [
+            0
+          ],
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "evidenceKey": "M1",
+          "house": "marlowe",
+          "routeNames": [
+            "Crispin Marlowe"
+          ]
+        },
+        {
+          "id": "sabine",
+          "name": "Sabine, Crispin’s sister",
+          "refs": [
+            8
+          ],
+          "locator": "Mother of Monsters, author’s description of Crispin and his sister Sabine",
+          "evidenceKey": "M4",
+          "house": "marlowe"
+        },
+        {
+          "id": "gibson",
+          "name": "Tor Gibson",
+          "refs": [
+            0
+          ],
+          "locator": "Empire of Silence, ch. 1, parents above the vat, younger brother, teaching by Tor Gibson. Ch. 4, Liliana and her mother",
+          "evidenceKey": "M1",
+          "routeNames": [
+            "Tor Gibson"
+          ]
+        },
+        {
+          "id": "valka",
+          "name": "Valka Onderra",
+          "refs": [
+            2
+          ],
+          "locator": "Disquiet Gods, ch. 3, Cassandra’s training, recollection of decanting and of Valka’s genome",
+          "evidenceKey": "M5",
+          "routeNames": [
+            "Valka Onderra"
+          ]
+        },
+        {
+          "id": "cassandra",
+          "name": "Cassandra Marlowe",
+          "refs": [
+            2
+          ],
+          "locator": "Disquiet Gods, ch. 3, Cassandra’s training, recollection of decanting and of Valka’s genome",
+          "evidenceKey": "M5",
+          "house": "marlowe",
+          "routeNames": [
+            "Cassandra Marlowe"
+          ]
+        },
+        {
+          "id": "titania",
+          "name": "Titania Augusta",
+          "refs": [
+            6
+          ],
+          "locator": "William XXIII profile, birth and Antissa Affair, closing reign summary",
+          "evidenceKey": "A1",
+          "house": "avent"
+        },
+        {
+          "id": "adam",
+          "name": "Crown Prince Adam",
+          "refs": [
+            6
+          ],
+          "locator": "William XXIII profile, birth and Antissa Affair, closing reign summary",
+          "evidenceKey": "A1",
+          "house": "avent"
+        },
+        {
+          "id": "william",
+          "name": "William XXIII",
+          "refs": [
+            6
+          ],
+          "locator": "William XXIII profile, birth and Antissa Affair, closing reign summary",
+          "evidenceKey": "A1",
+          "house": "avent",
+          "routeNames": [
+            "William XXIII"
+          ]
+        },
+        {
+          "id": "maria",
+          "name": "Maria Agrippina",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Selene and Alexander profiles, prepared embryos, birth ordinals, gestation, succession and squire appointment",
+          "evidenceKey": "A2",
+          "house": "avent"
+        },
+        {
+          "id": "selene",
+          "name": "Selene Avent",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Selene and Alexander profiles, prepared embryos, birth ordinals, gestation, succession and squire appointment",
+          "evidenceKey": "A2",
+          "house": "avent",
+          "routeNames": [
+            "Princess Selene"
+          ]
+        },
+        {
+          "id": "helios",
+          "name": "Prince Helios",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Selene and Alexander profiles, prepared embryos, birth ordinals, gestation, succession and squire appointment",
+          "evidenceKey": "A2",
+          "house": "avent"
+        },
+        {
+          "id": "alexander",
+          "name": "Alexander Avent",
+          "refs": [
+            4,
+            5
+          ],
+          "locator": "Selene and Alexander profiles, prepared embryos, birth ordinals, gestation, succession and squire appointment",
+          "evidenceKey": "A2",
+          "house": "avent",
+          "routeNames": [
+            "Prince Alexander"
+          ],
+          "forms": [
+            {
+              "name": "Prince Alexander",
+              "kind": "title",
+              "context": "Squire appointment in the supplemental biographies.",
+              "refs": [
+                4,
+                5
+              ],
+              "evidenceKey": "A2"
+            },
+            {
+              "name": "Alexander VI",
+              "kind": "title",
+              "context": "Selene’s biography identifies the future emperor.",
+              "refs": [
+                4,
+                5
+              ],
+              "evidenceKey": "A2"
+            }
+          ]
+        },
+        {
+          "id": "balian",
+          "name": "Balian Mataro",
+          "refs": [
+            9,
+            10
+          ],
+          "locator": "Empire of Silence, ch. 43, the count’s household. Dorian’s reader index supplies paternal details, check against Dramatis Personae",
+          "evidenceKey": "T1",
+          "house": "mataro",
+          "routeNames": [
+            "Balian Mataro"
+          ]
+        },
+        {
+          "id": "luthor",
+          "name": "Luthor Astin-Shin-Mataro",
+          "refs": [
+            9,
+            10
+          ],
+          "locator": "Empire of Silence, ch. 43, the count’s household. Dorian’s reader index supplies paternal details, check against Dramatis Personae",
+          "evidenceKey": "T1",
+          "house": "mataro"
+        },
+        {
+          "id": "dorian",
+          "name": "Dorian Mataro",
+          "refs": [
+            9,
+            10
+          ],
+          "locator": "Empire of Silence, ch. 43, the count’s household. Dorian’s reader index supplies paternal details, check against Dramatis Personae",
+          "evidenceKey": "T1",
+          "house": "mataro",
+          "routeNames": [
+            "Dorian Mataro"
+          ]
+        },
+        {
+          "id": "anais",
+          "name": "Anaïs Mataro",
+          "refs": [
+            3
+          ],
+          "locator": "Willing Conscript, discussion of the count’s daughter",
+          "evidenceKey": "T2",
+          "house": "mataro",
+          "routeNames": [
+            "Anaïs Mataro"
+          ]
+        },
+        {
+          "id": "brethren",
+          "name": "Brethren",
+          "refs": [
+            7
+          ],
+          "locator": "Orphan profile, organic machine and birth account attributed to Marlowe",
+          "evidenceKey": "O1",
+          "routeNames": [
+            "Brethren"
+          ],
+          "kind": "composite"
+        },
+        {
+          "id": "orphan",
+          "name": "Orphan",
+          "refs": [
+            7
+          ],
+          "locator": "Orphan profile, organic machine and birth account attributed to Marlowe",
+          "evidenceKey": "O1",
+          "routeNames": [
+            "Orphan"
+          ]
+        },
+        {
+          "id": "amalia",
+          "name": "Amalia",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "ciaran",
+          "name": "Ciaran",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "rhea",
+          "name": "Rhea",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "alienor",
+          "name": "Alienor",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "elena",
+          "name": "Elena",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        },
+        {
+          "id": "talia",
+          "name": "Talia",
+          "refs": [
+            1
+          ],
+          "locator": "Empire of Silence, Dramatis Personae, House Marlowe of Delos, house history and Alistair’s household",
+          "evidenceKey": "M2",
+          "house": "kephalos"
+        }
+      ],
+      "unions": [
+        {
+          "partners": [
+            "alistair",
+            "liliana"
+          ],
+          "kind": "marriage",
+          "label": "alliance after Linon",
+          "evidenceKey": "M2"
+        },
+        {
+          "partners": [
+            "william",
+            "maria"
+          ],
+          "kind": "marriage",
+          "label": "spouses",
+          "evidenceKey": "A2"
+        },
+        {
+          "partners": [
+            "balian",
+            "luthor"
+          ],
+          "kind": "marriage",
+          "label": "husbands",
+          "evidenceKey": "T1"
+        }
+      ],
+      "edges": [
+        {
+          "from": "old-sabine",
+          "to": "hadrian",
+          "kind": "ancestor",
+          "layer": "structural",
+          "label": "great-great-grandmother",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "timon",
+          "to": "alistair",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "fuchsia",
+          "to": "alistair",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "elmira",
+          "to": "liliana",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "youngest daughter",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "alistair",
+          "to": "hadrian",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "M1"
+        },
+        {
+          "from": "liliana",
+          "to": "hadrian",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "M1"
+        },
+        {
+          "from": "alistair",
+          "to": "crispin",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "crispin",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "crispin",
+          "to": "sabine",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings in the later story",
+          "evidenceKey": "M4"
+        },
+        {
+          "from": "hadrian",
+          "to": "cassandra",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father and caregiver",
+          "evidenceKey": "M5"
+        },
+        {
+          "from": "valka",
+          "to": "cassandra",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "genetic contribution from preserved material",
+          "evidenceKey": "M5"
+        },
+        {
+          "from": "titania",
+          "to": "william",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "47th child",
+          "evidenceKey": "A1"
+        },
+        {
+          "from": "william",
+          "to": "adam",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "Adam is the older brother",
+          "evidenceKey": "A1"
+        },
+        {
+          "from": "william",
+          "to": "maria",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "cousins, degree unspecified",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "william",
+          "to": "selene",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "99th child",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "maria",
+          "to": "selene",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "william",
+          "to": "helios",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "100th child",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "maria",
+          "to": "helios",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "william",
+          "to": "alexander",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "107th child",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "maria",
+          "to": "alexander",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "mother",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "balian",
+          "to": "dorian",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "luthor",
+          "to": "dorian",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "balian",
+          "to": "anais",
+          "kind": "parent",
+          "layer": "structural",
+          "label": "father",
+          "evidenceKey": "T2"
+        },
+        {
+          "from": "dorian",
+          "to": "anais",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "siblings",
+          "evidenceKey": "T1"
+        },
+        {
+          "from": "brethren",
+          "to": "orphan",
+          "kind": "creation",
+          "layer": "overlay",
+          "label": "birth from an organic machine as reported by Hadrian",
+          "evidenceKey": "O1"
+        },
+        {
+          "from": "liliana",
+          "to": "amalia",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "ciaran",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "rhea",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "alienor",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "elena",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        },
+        {
+          "from": "liliana",
+          "to": "talia",
+          "kind": "kin",
+          "layer": "structural",
+          "label": "sisters in the Marlowe roster",
+          "evidenceKey": "M2"
+        }
+      ],
+      "associations": [
+        {
+          "from": "gibson",
+          "to": "hadrian",
+          "relation": "teaching",
+          "label": "scholiast and pupil",
+          "evidenceKey": "M1"
+        },
+        {
+          "from": "hadrian",
+          "to": "alexander",
+          "relation": "squire",
+          "label": "knight to whom the prince is assigned",
+          "evidenceKey": "A2"
+        },
+        {
+          "from": "selene",
+          "to": "hadrian",
+          "relation": "betrothal",
+          "label": "dynastic plan",
+          "evidenceKey": "A4"
+        },
+        {
+          "from": "william",
+          "to": "hadrian",
+          "relation": "proposed-adoption",
+          "label": "plan only at this witness",
+          "evidenceKey": "A4"
+        }
+      ],
+      "generationHints": {
+        "old-sabine": 0,
+        "timon": 2,
+        "fuchsia": 2,
+        "elmira": 2,
+        "alistair": 3,
+        "liliana": 3,
+        "hadrian": 4,
+        "crispin": 4,
+        "sabine": 4,
+        "valka": 4,
+        "cassandra": 5,
+        "titania": 0,
+        "adam": 1,
+        "william": 1,
+        "maria": 1,
+        "selene": 2,
+        "helios": 2,
+        "alexander": 2,
+        "balian": 0,
+        "luthor": 0,
+        "dorian": 1,
+        "anais": 1,
+        "amalia": 3,
+        "ciaran": 3,
+        "rhea": 3,
+        "alienor": 3,
+        "elena": 3,
+        "talia": 3
+      },
+      "limits": [
+        "M1–M4 separate two Sabines and two spellings of one father. Crosswalk Aleister by household, office and son. Keep the local display names. Neither the Kephalos sisters nor the younger Sabine get extra parents by surname alone.",
+        "M5 supports descent after Valka’s death. Give Cassandra two parent edges but do not simulate gestation by Valka or generate a clone edge.",
+        "A1–A4 are authorial supplements written as in-world histories. Treat succession motives and Alexander’s hostility as attributed. Keep the adoption proposal outside the descent table.",
+        "T1 is lower-confidence secondary evidence. T3 cannot support an edge to an invented child. O1 records testimony about origins. The profile’s machine account cannot settle Orphan’s free will."
+      ],
+      "gestation": {
+        "evidenceKey": "A2",
+        "embryosPreparedTogether": 20,
+        "namedCohort": [
+          "selene",
+          "helios",
+          "alexander"
+        ],
+        "gestatedTogether": [
+          "selene",
+          "helios"
+        ],
+        "birthOrdinals": {
+          "selene": 99,
+          "helios": 100,
+          "alexander": 107
+        },
+        "attributedDescription": "fraternal triplets",
+        "rule": "Keep batch membership, joint gestation, birth ordinal and age separate."
+      },
+      "intervals": [
+        {
+          "person": "william",
+          "startISD": 15826,
+          "endISD": 17521,
+          "kind": "reign",
+          "evidenceKey": "A1",
+          "note": "More than half the interval reportedly in fugue. No exact waking age follows."
+        }
+      ]
+    }
+  ]
+}
