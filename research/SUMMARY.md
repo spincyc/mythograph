@@ -1,6 +1,18 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs each analytical brief with structured evidence. The audit baseline is [a27137e](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366). This edition contains 53 timelines, 18 genealogies and 74 geographic sheets. The eight studies and the Douay-Rheims reader have separate entry points.
+Spoilers throughout. The [index](INDEX.json) pairs 216 briefs with structured evidence. Waves 15–21 add 83 pairs. Their audits describe the 228-sheet, 58-collection build. The designs, proposed links and patch specifications are research for engineering review.
+
+Start with the [verification runner](verification-v2/runner.md) to replay the checks. For the most immediate corrections, read the [map audit](audit-v2/new-collections-audit.md), [analytical plate review](audit-v2/diagrams-65-audit.md) and [comparison register](audit-v2/comparisons-audit.md). A working destination can still point to an imprecise witness.
+
+| Area | Where to start | Limit |
+|---|---|---|
+| Build costs | [Two manifest profiles](architecture/manifest-scaling.md), [search measurements](architecture/search-scaling.md), [vector budgets](architecture/render-performance.md) and [canvas layers](architecture/canvas-layers.md) | Projected sizes and machine-specific timings need verification on target hardware. |
+| Reference designs | [Grammar and starter tests](verification-v2/reference-oracles.md) cover 18 datasets, 24 starters and work-specific counterexamples. [Selection ledger](expansion-v3/ranking.md) ranks 48 further candidates. | The selected editions determine identifiers and reading order. |
+| Collection depth | Three Wave 18 batches specify 12 lineage views and ten architectural or astronomical studies. | Existing companions are extended where a live sheet already occupies the proposed slot. |
+| Reading and comparison | Eight essays propose 30 plates. The [25-atlas rehearsal](unification-v2/chroniclers.md) separates 226 reader destinations from 44 source-file links. | Navigation checks use temporary local builds. The underlying reader and data stay unchanged. |
+| Reader controls | [Tours and bookmarks](ux-v2/tours-and-bookmarks.md) and [keyboard navigation](ux-v2/a11y-spatial.md) | Spoiler filtering starts off. User testing with assistive technology remains open. |
+
+The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a27137ebc4820d3baa693905627d3e682ca89366) applies to the first audits. Historical counts below refer to their respective editions.
 
 ## Waves 15–21
 
@@ -89,6 +101,12 @@ The 2 study designs connect 68 evidence rows to 8 interactive plates. Offline Ch
 The 6 comparative atlases pair 29 sheet links with 19 Douay-Rheims verses and 28 starter events. The sheet selections and standalone Bible references were checked in Chromium on the local web build. Starter links point to exact JSON lines at this batch’s baseline.
 
 [trials](unification-v2/trials.md) · [objects](unification-v2/objects.md) · [feasts](unification-v2/feasts.md) · [chroniclers](unification-v2/chroniclers.md) · [law](unification-v2/law.md) · [omens](unification-v2/omens.md) · [Baseline 5f7f5b4](https://github.com/spincyc/mythograph/tree/5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b)
+
+### Wave 21 · Specify tours and keyboard navigation with executable verification
+
+The runner checks 82 companion dossiers. The semantic suites target 67 sheets, 144 witnesses in 15 atlases, 18 datasets across six grammars and 24 starters. Separate browser and schema replays check the destinations and dataset shapes. The UX documents describe behavior for implementation and testing.
+
+[tours-and-bookmarks](ux-v2/tours-and-bookmarks.md) · [a11y-spatial](ux-v2/a11y-spatial.md) · [live-sheets](verification-v2/live-sheets.md) · [live-comparisons](verification-v2/live-comparisons.md) · [reference-oracles](verification-v2/reference-oracles.md) · [runner](verification-v2/runner.md) · [Baseline ab46525](https://github.com/spincyc/mythograph/tree/ab465250965b46bdc1dae3ad5aad43ef9369c71b)
 
 ## Using Waves 8–14 with the dynamic engine
 

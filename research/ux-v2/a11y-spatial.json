@@ -1,0 +1,725 @@
+{
+  "id": "a11y-spatial",
+  "title": "An accessible spatial index for the atlas",
+  "summary": "A keyboard reader can follow an edge, hear its direction and evidence, and return to the same place in the index. Twenty live examples give the content a reader needs to hear at each stop.",
+  "confidence": "Primary checks cover the pinned reader source, data fields and W3C recommendations. APG supplies informative guidance. Interaction choices and wording are inferred engineering proposals. Source checks do not certify literary claims, WCAG conformance or actual assistive technology output. Browser and device trials remain pending.",
+  "targets": [
+    "land",
+    "stars",
+    "elevation",
+    "timeline",
+    "genealogy",
+    "matrix",
+    "flow",
+    "cosmology",
+    "epistemic",
+    "faction-board",
+    "phase-space",
+    "mandala",
+    "cast-hierarchy",
+    "itinerary",
+    "ledger",
+    "testimony",
+    "forks",
+    "score",
+    "concordance",
+    "#compareDialog"
+  ],
+  "fixtures": [
+    {
+      "id": "land",
+      "sheet": "aegypt",
+      "path": "data/aegypt/places.json",
+      "order": "Panel → place kind → name. Add active journeys in selection order with every visit ordinal.",
+      "enter": "Locate place or follow chosen visit.",
+      "guard": "Never merge repeat stops or convert drawing units to miles.",
+      "template": "{labelKey}, {kind}. On the map, left of Albany. No real distance implied.",
+      "bindings": {
+        "labelKey": "/settlements/St. Paul, Minnesota",
+        "kind": "/settlements/St. Paul, Minnesota/kind"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "St. Paul, Minnesota, city. On the map, left of Albany. No real distance implied."
+    },
+    {
+      "id": "stars",
+      "sheet": "dune-imperium",
+      "path": "data/dune-imperium/places.json",
+      "order": "System group → named site → explicit links. Order lanes by source.",
+      "enter": "Locate site or inspect lane endpoints.",
+      "guard": "Proximity alone establishes no route or travel time.",
+      "template": "{labelKey}. Estimated chart position. Drawn below Kaitain.",
+      "bindings": {
+        "labelKey": "/settlements/Arrakis (Rakis)"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Arrakis (Rakis). Estimated chart position. Drawn below Kaitain."
+    },
+    {
+      "id": "elevation",
+      "sheet": "babel",
+      "path": "data/babel/ringdoms-64.json",
+      "order": "Named section → level in source order → objects.",
+      "enter": "Show level and description.",
+      "guard": "Do not derive height from y or invent access between adjacent levels.",
+      "template": "{name}. Level {level}, {canonical}. {summary}",
+      "bindings": {
+        "name": "/levels/0/name",
+        "level": "/levels/0/level",
+        "canonical": "/levels/0/canonical",
+        "summary": "/levels/0/summary"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "The Basement. Level 1, listed. Freight lifts, labyrinthine luggage bazaars, and the revolving Beer-Me-Go-Round."
+    },
+    {
+      "id": "timeline",
+      "sheet": "aegypt-timeline",
+      "path": "data/aegypt-timeline/geography.json",
+      "order": "Current track → projected sequence → links. Resolve ties by reading order and ID.",
+      "enter": "Focus event or inspect span without starting playback.",
+      "guard": "Keep local clock and position in reading order separate.",
+      "template": "{name}. Local date {date}. Reading position {reading}. {locator}.",
+      "bindings": {
+        "name": "/events/0/name",
+        "date": "/events/0/date",
+        "reading": "/events/0/readingOrder",
+        "locator": "/events/0/locator"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Bruno born in Nola. Local date 1548. Reading position 7. The Solitudes (Ægypt) · Historical context · Bruno’s early life."
+    },
+    {
+      "id": "genealogy",
+      "sheet": "aeneid-genealogy",
+      "path": "data/aeneid-genealogy/geography.json",
+      "order": "House or band → node → incoming, outgoing and union references.",
+      "enter": "Follow endpoint or inspect union partners.",
+      "guard": "Never infer parentage from a union or a routing bend.",
+      "template": "{kind} relation. {source} to {target}. {label}. {certainty}.",
+      "bindings": {
+        "kind": "/edges/0/kind",
+        "source": "/nodes/0/name",
+        "target": "/nodes/3/name",
+        "label": "/edges/0/label",
+        "certainty": "/edges/0/certainty"
+      },
+      "joins": [
+        [
+          "/edges/0/from",
+          "/nodes/0/id"
+        ],
+        [
+          "/edges/0/to",
+          "/nodes/3/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "divine relation. Jupiter to Venus. Divine father. canonical."
+    },
+    {
+      "id": "matrix",
+      "sheet": "gormenghast-matrix",
+      "path": "data/gormenghast-matrix/geography.json",
+      "order": "Group → row → cells by source column.",
+      "enter": "Inspect intersection and aligned motifs.",
+      "guard": "A blank cell differs from an asserted absence.",
+      "template": "{row}. Column {column}. {value}.",
+      "bindings": {
+        "row": "/spec/rows/0/label",
+        "column": "/spec/columns/0/title",
+        "value": "/spec/cells/phase/0/label"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "TIME & CUE. Column First June Morning. June 1 AM."
+    },
+    {
+      "id": "flow",
+      "sheet": "babel-flow",
+      "path": "data/babel-flow/geography.json",
+      "order": "Phase → stage → active strands, breaks and secondary measures.",
+      "enter": "Follow declared continuation or read break.",
+      "guard": "Ribbon width inherits the local measure. Never generalize to headcount.",
+      "template": "{place}, {date}. {series}, {value}. {unit} {metric}.",
+      "bindings": {
+        "place": "/spec/stages/0/place",
+        "date": "/spec/stages/0/date",
+        "series": "/spec/ribbon/railSubtitle",
+        "value": "/spec/ribbon/profile/0/value",
+        "metric": "/spec/stages/0/metric",
+        "unit": "/spec/metricSeries/unit"
+      },
+      "joins": [
+        [
+          "/spec/stages/0/id",
+          "/spec/ribbon/profile/0/stage"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Train Halt, Day 1 · 0h. Orientation & crew agency (0-100), 100. tier 0."
+    },
+    {
+      "id": "cosmology",
+      "sheet": "divine-comedy-cosmology",
+      "path": "data/divine-comedy-cosmology/geography.json",
+      "order": "Region → ordered spine or ring → correspondences.",
+      "enter": "Inspect conceptual step or connected tier.",
+      "guard": "Taxonomic depth supplies no physical altitude.",
+      "template": "Qualitative descent. Step {step}. {label}. {sub}. {note}",
+      "bindings": {
+        "step": "/spec/spine/steps/0/step",
+        "label": "/spec/spine/steps/0/label",
+        "sub": "/spec/spine/steps/0/sub",
+        "note": "/spec/spine/steps/0/note"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Qualitative descent. Step I. Malizia. End Is Injury. XI.22–24: Every malice hated in Heaven aims at injury (ingiuria)."
+    },
+    {
+      "id": "epistemic",
+      "sheet": "earthsea-epistemic",
+      "path": "data/earthsea-epistemic/geography.json",
+      "order": "Container or tier → entity → typed transfer.",
+      "enter": "Inspect transmission and related claims.",
+      "guard": "Transfer of a name does not assert shared knowledge.",
+      "template": "{source}. {label}, {target}. {kind}. {context}.",
+      "bindings": {
+        "source": "/spec/entities/0/label",
+        "target": "/spec/entities/1/label",
+        "label": "/spec/transfers/0/label",
+        "kind": "/spec/transfers/0/kind",
+        "context": "/spec/entities/0/sublabel"
+      },
+      "joins": [
+        [
+          "/spec/transfers/0/from",
+          "/spec/entities/0/id"
+        ],
+        [
+          "/spec/transfers/0/to",
+          "/spec/entities/1/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Mother. Gives, “Duny”. transfer. Gives child-name · pp. 7–8."
+    },
+    {
+      "id": "faction-board",
+      "sheet": "asoiaf-board",
+      "path": "data/asoiaf-board/geography.json",
+      "order": "Zone → office → typed edges and ledger references.",
+      "enter": "Inspect assignment or opposite endpoint.",
+      "guard": "Keep a reported appointment distinct from confirmed authority.",
+      "template": "{source} to {target}. {kind}. {label}.",
+      "bindings": {
+        "source": "/spec/zones/0/nodes/0/name",
+        "target": "/spec/zones/1/nodes/0/name",
+        "kind": "/spec/edges/0/kind",
+        "label": "/spec/edges/0/label"
+      },
+      "joins": [
+        [
+          "/spec/edges/0/from",
+          "/spec/zones/0/nodes/0/id"
+        ],
+        [
+          "/spec/edges/0/to",
+          "/spec/zones/1/nodes/0/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "King Joffrey to Lord Tywin Lannister. reported. Appointment invoked by Cersei."
+    },
+    {
+      "id": "phase-space",
+      "sheet": "coldfire-phase",
+      "path": "data/coldfire-phase/geography.json",
+      "order": "X band → Y band → entity and vectors. Use declared domain bounds.",
+      "enter": "Read both axes, follow named related entity.",
+      "guard": "Normalized coordinates are editorial. Leave boundary ambiguity explicit.",
+      "template": "{name}. Horizontal band {x}. Vertical band {y}. {fate}.",
+      "bindings": {
+        "name": "/spec/entities/0/name",
+        "x": "/spec/xAxis/bands/0/label",
+        "y": "/spec/yAxis/bands/0/lines/0",
+        "fate": "/spec/entities/0/fate"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Seedship Overrun (90 vs. 5 Yrs). Horizontal band Orbit & Immunity. Vertical band Unpaid / Masked. +85 YR GAP."
+    },
+    {
+      "id": "mandala",
+      "sheet": "dark-mandala",
+      "path": "data/dark-mandala/geography.json",
+      "order": "Track → source sequence → bridges and chords.",
+      "enter": "Follow explicit bridge direction.",
+      "guard": "Circular position cannot imply a return edge.",
+      "template": "{name}. {source} to {target}, {direction}. {when}.",
+      "bindings": {
+        "name": "/spec/bridges/0/name",
+        "source": "/spec/tracks/0/name",
+        "target": "/spec/tracks/1/name",
+        "direction": "/spec/bridges/0/bidirectional",
+        "when": "/spec/bridges/0/timeLabel"
+      },
+      "joins": [
+        [
+          "/spec/bridges/0/fromTrack",
+          "/spec/tracks/0/id"
+        ],
+        [
+          "/spec/bridges/0/toTrack",
+          "/spec/tracks/1/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Quantum Entanglement Loophole. Adam's World (Sic Mundus) to Eva's World (Erit Lux), both directions. Jun 27, 2020."
+    },
+    {
+      "id": "cast-hierarchy",
+      "sheet": "banished-hierarchy",
+      "path": "data/banished-hierarchy/geography.json",
+      "order": "Group → rank → cells and cross-tier vectors.",
+      "enter": "Inspect role and named exemplars.",
+      "guard": "Do not convert office rank into biological descent.",
+      "template": "Rank {rank}. {name}. {role}. {locator}.",
+      "bindings": {
+        "rank": "/spec/tiers/0/rank",
+        "name": "/spec/tiers/0/cells/0/name",
+        "role": "/spec/tiers/0/cells/0/role",
+        "locator": "/spec/tiers/0/cells/0/infix"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Rank 1. KING BRENIN †. Murdered King of Ardan (Dun Carreg). p. ix."
+    },
+    {
+      "id": "itinerary",
+      "sheet": "aeneid-itinerary",
+      "path": "data/aeneid-itinerary/geography.json",
+      "order": "Panel → traveler → ordered samples.",
+      "enter": "Inspect station or move to next observation in panel.",
+      "guard": "Sightings are distinct from dwells. Intervening movement remains unknown.",
+      "template": "{traveler}. {station}. {kind}. {clock}, {unit} {pos}. {locator}.",
+      "bindings": {
+        "traveler": "/spec/travelers/0/name",
+        "station": "/spec/stations/0/name",
+        "kind": "/spec/samples/0/kind",
+        "clock": "/spec/samples/0/clock",
+        "pos": "/spec/samples/0/position",
+        "unit": "/spec/samples/0/unit",
+        "locator": "/spec/samples/0/locator"
+      },
+      "joins": [
+        [
+          "/spec/samples/0/travelerId",
+          "/spec/travelers/0/id"
+        ],
+        [
+          "/spec/samples/0/stationId",
+          "/spec/stations/0/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Aeneas (Bks II–III Tale). Troy & Antandros. departure. Aeneas’s Tale (Bks II–III), year 0. Books II–III."
+    },
+    {
+      "id": "ledger",
+      "sheet": "dying-earth-ledger",
+      "path": "data/dying-earth-ledger/geography.json",
+      "order": "Account → entry order → conditions.",
+      "enter": "Read transaction status and counterparty.",
+      "guard": "Exclude offers from settled transfers and never add incompatible units.",
+      "template": "{asset}. {kind}. {actor} and {object}. {status}. {locator}.",
+      "bindings": {
+        "asset": "/spec/entries/0/asset",
+        "kind": "/spec/entries/0/kind",
+        "actor": "/spec/entries/0/actor",
+        "object": "/spec/entries/0/object",
+        "status": "/spec/entries/0/qualitative",
+        "locator": "/spec/entries/0/locator"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Manse Burglary Commission. offer. Fianosther and Cugel the Clever. Unpaid instigation. Eyes of the Overworld · Ch. 1 (de-azenomei-trap)."
+    },
+    {
+      "id": "testimony",
+      "sheet": "dracula-testimony",
+      "path": "data/dracula-testimony/geography.json",
+      "order": "Carrier → ordered actions → separate attributions.",
+      "enter": "Inspect claim and its provenance.",
+      "guard": "Composition, receipt and attribution are distinct acts.",
+      "template": "{actor}. {act}. {carrier}. {claim} {locator}. {evidence}.",
+      "bindings": {
+        "actor": "/spec/actions/0/actor",
+        "act": "/spec/actions/0/kind",
+        "carrier": "/spec/carriers/0/label",
+        "claim": "/spec/actions/0/claim",
+        "locator": "/spec/actions/0/locator",
+        "evidence": "/spec/actions/0/evidence"
+      },
+      "joins": [
+        [
+          "/spec/actions/0/carrier",
+          "/spec/carriers/0/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Jonathan Harker. compose. Jonathan's Shorthand Journal. Records Castle Dracula captivity and fifty earth-boxes in Pitman shorthand. Ch. 1–4 · 3 May – 30 June. primary."
+    },
+    {
+      "id": "forks",
+      "sheet": "aegypt-forks",
+      "path": "data/aegypt-forks/geography.json",
+      "order": "Stage → state → guarded transitions.",
+      "enter": "Inspect guard, then follow explicitly chosen branch.",
+      "guard": "Never auto-resolve rival states.",
+      "template": "{source} to {target}. {mode} by {witness}. Condition, {guard}.",
+      "bindings": {
+        "source": "/spec/states/0/label",
+        "target": "/spec/states/1/label",
+        "mode": "/spec/transitions/0/mode",
+        "witness": "/spec/transitions/0/witness",
+        "guard": "/spec/transitions/0/guard"
+      },
+      "joins": [
+        [
+          "/spec/transitions/0/from",
+          "/spec/states/0/id"
+        ],
+        [
+          "/spec/transitions/0/to",
+          "/spec/states/1/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "The Turn of the Age to Bruno Tried in Rome (1600). reported by Fellowes Kraft MS. Condition, Unfinished Renaissance novel enters Pierce's modern world."
+    },
+    {
+      "id": "score",
+      "sheet": "mrs-dalloway-score",
+      "path": "data/mrs-dalloway-score/geography.json",
+      "order": "Section → staff → line and cue in source order.",
+      "enter": "Inspect agent or coincident cues.",
+      "guard": "A printed line or dynamic marking establishes no audio duration.",
+      "template": "{lane}. Line {line}, {agent}. {sound}. Marking {mark}. {locator}.",
+      "bindings": {
+        "lane": "/spec/staves/0/label",
+        "line": "/spec/cues/0/line",
+        "agent": "/spec/cues/0/agent",
+        "sound": "/spec/cues/0/sound",
+        "mark": "/spec/cues/0/dynamic",
+        "locator": "/spec/cues/0/locator"
+      },
+      "joins": [
+        [
+          "/spec/cues/0/lane",
+          "/spec/staves/0/id"
+        ]
+      ],
+      "evidence": "inferred",
+      "expected": "Big Ben & Street Cues. Line 4, Big Ben. Leaden circles (~10:00). Marking f. Harcourt · pp. 4–5."
+    },
+    {
+      "id": "concordance",
+      "sheet": "moby-dick-concordance",
+      "path": "data/moby-dick-concordance/geography.json",
+      "order": "Text unit → motif → offsets.",
+      "enter": "Inspect scope and matching offsets.",
+      "guard": "Empty measured offsets mean zero. Missing offsets remain unavailable.",
+      "template": "{unit}. {term}. Matches, {count}. Tokens, {tokens}. {scope}.",
+      "bindings": {
+        "unit": "/spec/rows/0/label",
+        "term": "/spec/rows/0/positions/2/term",
+        "count": "/spec/rows/0/positions/2/offsets",
+        "tokens": "/spec/rows/0/tokens",
+        "scope": "/spec/rows/0/locator"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Ch. 36 · Quarter-Deck. doubloon. Matches, 0. Tokens, 2846. Chapter 36 · body paragraphs only."
+    },
+    {
+      "id": "#compareDialog",
+      "sheet": "siege",
+      "path": "data/comparisons.json",
+      "order": "Domain → lens → visible witnesses by original index.",
+      "enter": "Open available witness or explain unavailable destination.",
+      "guard": "Preserve the absolute entry index when filtering. Scope includes evidence.",
+      "template": "{lens}. {work}. {locator}. {facet}. {scope}. {fact}",
+      "bindings": {
+        "lens": "/atlases/0/title",
+        "work": "/atlases/0/entries/0/work",
+        "locator": "/atlases/0/entries/0/locator",
+        "facet": "/atlases/0/entries/0/facet",
+        "scope": "/atlases/0/entries/0/localCalendarOrScope",
+        "fact": "/atlases/0/entries/0/quoteOrFact"
+      },
+      "joins": [],
+      "evidence": "inferred",
+      "expected": "Sieges and attrition. Douay-Rheims Bible. 4 Kings 6:24. enclosure. Douay-Rheims 1899 · Primary witness. Benadad besieges Samaria. Follow the place from enclosure into its market."
+    }
+  ],
+  "citations": [
+    {
+      "id": "aria",
+      "label": "WAI-ARIA 1.2, treegrid and row roles",
+      "type": "primary",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#treegrid"
+    },
+    {
+      "id": "wcag",
+      "label": "WCAG 2.2, success criteria",
+      "type": "primary",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "id": "tree",
+      "label": "APG Treegrid Pattern, keyboard interaction and roles",
+      "type": "secondary",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/"
+    },
+    {
+      "id": "focus",
+      "label": "APG Developing a Keyboard Interface, roving tabindex",
+      "type": "secondary",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+    },
+    {
+      "id": "modal",
+      "label": "APG Modal Dialog Pattern, initial focus and return",
+      "type": "secondary",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    },
+    {
+      "id": "shell",
+      "label": "atlas/index.html#L176-L223",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/index.html#L176-L223"
+    },
+    {
+      "id": "compare",
+      "label": "atlas/index.html#L404-L414",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/index.html#L404-L414"
+    },
+    {
+      "id": "keys",
+      "label": "atlas/reader/main.js#L4-L160",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/main.js#L4-L160"
+    },
+    {
+      "id": "hits",
+      "label": "atlas/reader/journeys-ui.js#L931-L983",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/journeys-ui.js#L931-L983"
+    },
+    {
+      "id": "cards",
+      "label": "atlas/reader/compare.js#L179-L310",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/compare.js#L179-L310"
+    },
+    {
+      "id": "return",
+      "label": "atlas/reader/compare.js#L350-L578",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/compare.js#L350-L578"
+    },
+    {
+      "id": "geometry",
+      "label": "atlas/reader/compositor.js#L326",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/compositor.js#L326"
+    },
+    {
+      "id": "sample-1",
+      "label": "data/aegypt/places.json · land",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aegypt/places.json"
+    },
+    {
+      "id": "sample-2",
+      "label": "data/dune-imperium/places.json · stars",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/dune-imperium/places.json"
+    },
+    {
+      "id": "sample-3",
+      "label": "data/babel/ringdoms-64.json · elevation",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/babel/ringdoms-64.json"
+    },
+    {
+      "id": "sample-4",
+      "label": "data/aegypt-timeline/geography.json · timeline",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aegypt-timeline/geography.json"
+    },
+    {
+      "id": "sample-5",
+      "label": "data/aeneid-genealogy/geography.json · genealogy",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-genealogy/geography.json"
+    },
+    {
+      "id": "sample-6",
+      "label": "data/gormenghast-matrix/geography.json · matrix",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/gormenghast-matrix/geography.json"
+    },
+    {
+      "id": "sample-7",
+      "label": "data/babel-flow/geography.json · flow",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/babel-flow/geography.json"
+    },
+    {
+      "id": "sample-8",
+      "label": "data/divine-comedy-cosmology/geography.json · cosmology",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/divine-comedy-cosmology/geography.json"
+    },
+    {
+      "id": "sample-9",
+      "label": "data/earthsea-epistemic/geography.json · epistemic",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/earthsea-epistemic/geography.json"
+    },
+    {
+      "id": "sample-10",
+      "label": "data/asoiaf-board/geography.json · faction-board",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/asoiaf-board/geography.json"
+    },
+    {
+      "id": "sample-11",
+      "label": "data/coldfire-phase/geography.json · phase-space",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/coldfire-phase/geography.json"
+    },
+    {
+      "id": "sample-12",
+      "label": "data/dark-mandala/geography.json · mandala",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/dark-mandala/geography.json"
+    },
+    {
+      "id": "sample-13",
+      "label": "data/banished-hierarchy/geography.json · cast-hierarchy",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/banished-hierarchy/geography.json"
+    },
+    {
+      "id": "sample-14",
+      "label": "data/aeneid-itinerary/geography.json · itinerary",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-itinerary/geography.json"
+    },
+    {
+      "id": "sample-15",
+      "label": "data/dying-earth-ledger/geography.json · ledger",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/dying-earth-ledger/geography.json"
+    },
+    {
+      "id": "sample-16",
+      "label": "data/dracula-testimony/geography.json · testimony",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/dracula-testimony/geography.json"
+    },
+    {
+      "id": "sample-17",
+      "label": "data/aegypt-forks/geography.json · forks",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aegypt-forks/geography.json"
+    },
+    {
+      "id": "sample-18",
+      "label": "data/mrs-dalloway-score/geography.json · score",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/mrs-dalloway-score/geography.json"
+    },
+    {
+      "id": "sample-19",
+      "label": "data/moby-dick-concordance/geography.json · concordance",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/moby-dick-concordance/geography.json"
+    },
+    {
+      "id": "sample-20",
+      "label": "data/comparisons.json · #compareDialog",
+      "type": "primary",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/comparisons.json"
+    }
+  ],
+  "keyboard": {
+    "Tab / Shift+Tab": "Enter at the saved cell. Leave in either direction on the next Tab. No inner controls.",
+    "ArrowUp / ArrowDown": "Move one visible row in the same column. Clamp at ends.",
+    "ArrowLeft / ArrowRight": "Move one column. Clamp without wrapping. Use Enter on the first cell for disclosure.",
+    "Home / End": "First or last cell in this row.",
+    "Control+Home / Control+End": "First or last data row, same column.",
+    "PageUp / PageDown": "Move one viewport minus one fully visible row, minimum one row. Preserve column.",
+    "Enter": "Toggle a parent in column one. Else inspect the item, follow a relation in column two or open provenance in column three. Empty cells explain missing data.",
+    "Escape": "Return from detail to the invoking cell. In the grid itself preserve filters and leave Tab available.",
+    "Space": "No grid binding. Never start playback here."
+  },
+  "manualTests": [
+    "Tab in and back out with drawer collapsed. Arrow through a branch and assert the camera and playhead remain fixed.",
+    "Collapse with a descendant active via pointer. Focus must land on the surviving parent. Filter from the input to zero rows and keep focus there.",
+    "Follow a cyclic link twice. Count canonical rows before and after. Back restores the saved column.",
+    "Change book range during a pending render. Resolve the old promise last and confirm no stale row or announcement.",
+    "Search Compare, toggle Primary only and activate a later card. Back must restore the original raw index. Repeat with an unavailable sheet and a failing fetch.",
+    "Open a Bible witness in each build and return. Close via Escape and verify the opener. No stranded background focus.",
+    "Inspect all twenty sample strings against accessible names and descriptions. Check navigation separately with hardware keyboard and touch exploration."
+  ],
+  "component": {
+    "id": "spatialGrid",
+    "role": "treegrid",
+    "focus": "cell-only",
+    "columns": [
+      "Item",
+      "Relation or position",
+      "Source and scope"
+    ],
+    "roving": "tabindex",
+    "emptyTarget": "spatialFilter",
+    "status": "spatialStatus",
+    "evidence": "inferred"
+  },
+  "baselineCounts": {
+    "collectionsOfRows": "data/*/geography.json",
+    "counts": {
+      "timeline": 58,
+      "land": 60,
+      "genealogy": 26,
+      "elevation": 9,
+      "stars": 10,
+      "flow": 6,
+      "mandala": 4,
+      "phase-space": 6,
+      "faction-board": 8,
+      "cast-hierarchy": 4,
+      "cosmology": 6,
+      "matrix": 4,
+      "epistemic": 5,
+      "forks": 3,
+      "itinerary": 5,
+      "testimony": 5,
+      "ledger": 4,
+      "concordance": 3,
+      "score": 2
+    }
+  },
+  "selfCheck": "\nimport json,pathlib,string,copy,collections\ndef fetch(path):return json.loads(pathlib.Path(path).read_text())\ndef family(g):return g['archetype'] if g.get('chart')=='diagram' else g.get('chart','land')\ndef resolve(root,path):\n for part in path.strip('/').split('/'):\n  root=root[int(part)] if isinstance(root,list) else root[part]\n return root\ndef voice(row):\n src=fetch(row['path'])\n slots={}\n assert set(row['bindings'])=={x for _,x,_,_ in string.Formatter().parse(row['template']) if x},'bindings'\n for k,p in row['bindings'].items():\n  v=resolve(src,p)\n  if k=='count':v=len(v) if isinstance(v,list) else 'unavailable'\n  if k=='direction':v='both directions' if v is True else 'one way' if v is False else 'direction unavailable'\n  if k=='labelKey':v=p.split('/')[-1]\n  if k=='column':v=' '.join(v)\n  if k=='canonical':v='listed' if v is True else 'reconstructed' if v is False else 'unclassified'\n  assert type(v) in [int,str,float] and str(v).strip(),'value'\n  slots[k]=v\n for l,r in row['joins']:assert resolve(src,l)==resolve(src,r),'join'\n return row['template'].format(**slots)\n\ndef verify(d):\n counts=collections.Counter(family(fetch(p)) for p in pathlib.Path('data').glob('*/geography.json'))\n assert counts==d['baselineCounts']['counts'] and sum(counts.values())==228,'inventory'\n assert len(d['fixtures'])==20 and {r['id'] for r in d['fixtures']}==set(counts)|{'#compareDialog'},'coverage'\n for r in d['fixtures']:\n  if r['id']!='#compareDialog':assert family(fetch('data/'+r['sheet']+'/geography.json'))==r['id'],'family'\n  assert voice(r)==r['expected'],'speech'\n  assert r['order'] and r['enter'] and r['guard'],'policy'\n land=fetch('data/aegypt/places.json')['settlements']\n assert land['St. Paul, Minnesota']['at'][0]<land['Albany']['at'][0]\n stars=fetch('data/dune-imperium/places.json')['settlements']\n assert stars['Arrakis (Rakis)']['at'][1]>stars['Kaitain']['at'][1] and fetch('data/dune-imperium/geography.json')['allEstimated']\n phase=fetch('data/coldfire-phase/geography.json')['spec']\n for axis,key in [('x','u'),('y','v')]:\n  band=phase[axis+'Axis']['bands'][0]\n  assert band[key+'0']<=phase['entities'][0][axis]<band[key+'1']\n assert 'Matches, 0.' in d['fixtures'][18]['expected'],'zero'\ndef rove(visible,active,tabs):\n assert active in visible,'hidden'\n assert [k for k,x in tabs.items() if x==0]==[active] and set(tabs.values())<={0,-1},'roving'\ndef disclosure(parent,expanded):\n assert (type(expanded)==bool if parent else expanded is None),'leaf'\ndef restore(entries,index,focus):\n subset=[i for i,r in enumerate(entries) if r.get('evidence')=='primary']\n assert focus==(index if index in subset else 'compareQuery'),'restore'\nd=fetch('research/ux-v2/a11y-spatial.json')\nverify(d)\nrove(['a','b'],'b',{'a':-1,'b':0})\ndisclosure(True,False)\ndisclosure(False,None)\ncards=[{'evidence':s} for s in ['secondary','primary','primary']]\nrestore(cards,2,2)\nrestore(cards,0,'compareQuery')\ndef reject(reason,fn,*args):\n try:fn(*args)\n except AssertionError as e:\n  if str(e)!=reason:raise\n else:raise ValueError(reason)\nreject('hidden',rove,['a'],'b',{'a':-1,'b':0})\nreject('roving',rove,['a','b'],'b',{'a':0,'b':0})\nreject('leaf',disclosure,False,False)\nreject('restore',restore,cards,2,1)\nreject('restore',restore,cards,0,0)\nfor i,k,v,err in [(4,'joins',[['/edges/0/from','/nodes/3/id']],'join'),(18,'expected','Matches unavailable','speech'),(14,'guard','','policy')]:\n trial=copy.deepcopy(d)\n trial['fixtures'][i][k]=v\n reject(err,verify,trial)\n",
+  "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b"
+}

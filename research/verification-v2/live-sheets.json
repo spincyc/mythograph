@@ -1,0 +1,6550 @@
+{
+  "id": "live-sheets",
+  "title": "Regression oracles for the 67 added sheets",
+  "summary": "Test every added sheet against a deliberate change. Replay all 314 dynamic presets, including which events and family members survive projection. Keep editorial defects visible in a separate register.",
+  "confidence": "Primary evidence covers the checked repository versions and Node projections. Wave 15 supplies the edition locators, competing readings and text-access limits. No further copyrighted text was consulted. Mutations and acceptance rules are inferred. Recorded projections describe shipped behavior, including defects. No browser interaction, raster fidelity or external geolocation claim is tested.",
+  "targets": [
+    "aegypt-forks",
+    "aeneid",
+    "aeneid-genealogy",
+    "aeneid-itinerary",
+    "aeneid-timeline",
+    "asoiaf-board",
+    "babel-flow",
+    "banished-hierarchy",
+    "bas-lag-forks",
+    "between-two-fires-itinerary",
+    "black-company-flow",
+    "black-company-genealogy",
+    "border-trilogy-itinerary",
+    "coldfire-phase",
+    "covenant-phase",
+    "divine-comedy-cosmology",
+    "dracula",
+    "dracula-testimony",
+    "dracula-timeline",
+    "dune-board",
+    "dying-earth-ledger",
+    "earthsea-epistemic",
+    "earthsea-genealogy",
+    "elderlings-board",
+    "elric-cosmology",
+    "empire-of-salt-board",
+    "expanse-flow",
+    "foundation-genealogy",
+    "foundation-phase",
+    "gormenghast-genealogy",
+    "gormenghast-matrix",
+    "gravitys-rainbow-phase",
+    "green-bone-ledger",
+    "hyperion-epistemic",
+    "iliad",
+    "iliad-genealogy",
+    "iliad-ledger",
+    "iliad-timeline",
+    "little-big-mandala",
+    "mason-dixon-itinerary",
+    "middle-earth-mandala",
+    "moby-dick-concordance",
+    "moby-dick-hierarchy",
+    "moby-dick-ledger",
+    "monte-cristo",
+    "monte-cristo-board",
+    "monte-cristo-genealogy",
+    "monte-cristo-timeline",
+    "mrs-dalloway-score",
+    "name-of-the-rose",
+    "name-of-the-rose-testimony",
+    "name-of-the-rose-timeline",
+    "odyssey-itinerary",
+    "odyssey-matrix",
+    "outer-dark-testimony",
+    "piranesi-concordance",
+    "pirate-freedom-forks",
+    "rifters-flow",
+    "sorcerers-house-testimony",
+    "sun-eater-board",
+    "sun-eater-genealogy",
+    "suttree-concordance",
+    "ulysses-score",
+    "vineland-testimony",
+    "wheel-of-time-cosmology",
+    "wizard-knight-cosmology",
+    "zafon-epistemic"
+  ],
+  "citations": [
+    {
+      "id": "before",
+      "label": "Collection map list at 2b37264",
+      "url": "https://github.com/spincyc/mythograph/blob/2b37264714503e9594810ba2f6384fc356373f25/data/collection.json",
+      "type": "primary"
+    },
+    {
+      "id": "after",
+      "label": "Collection map list at 24e3dd9",
+      "url": "https://github.com/spincyc/mythograph/blob/24e3dd9c56429f42f675ae4d0523153d3b307c4e/data/collection.json",
+      "type": "primary"
+    },
+    {
+      "id": "diagrams-65",
+      "label": "Wave 15 · diagrams-65 audit data and review locators",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/audit-v2/diagrams-65-audit.json",
+      "type": "primary"
+    },
+    {
+      "id": "new-collections",
+      "label": "Wave 15 · new-collections audit data and review locators",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/audit-v2/new-collections-audit.json",
+      "type": "primary"
+    },
+    {
+      "id": "epics",
+      "label": "Wave 15 · epics audit data and review locators",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/audit-v2/epics-audit.json",
+      "type": "primary"
+    },
+    {
+      "id": "novels",
+      "label": "Wave 15 · novels audit data and review locators",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/audit-v2/novels-audit.json",
+      "type": "primary"
+    },
+    {
+      "id": "abbey",
+      "label": "Wave 15 · abbey audit data and review locators",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/audit-v2/abbey-audit.json",
+      "type": "primary"
+    },
+    {
+      "id": "diagram",
+      "label": "Node replay · diagram prepare",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/render/diagram.js",
+      "type": "primary"
+    },
+    {
+      "id": "timeline-layout",
+      "label": "Node replay · timeline-layout prepare",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/render/timeline-layout.js",
+      "type": "primary"
+    },
+    {
+      "id": "genealogy",
+      "label": "Node replay · genealogy prepare",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/render/genealogy.js",
+      "type": "primary"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "aegypt-forks",
+      "path": "data/aegypt-forks/geography.json",
+      "chart": "diagram",
+      "grammar": "forks",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/0",
+          "aegypt-forks"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "enacted-history-only",
+          "key": "m=canonical-only",
+          "hotspots": 32,
+          "active": true
+        },
+        {
+          "id": "counter-histories-only",
+          "key": "m=counterfactual",
+          "hotspots": 32,
+          "active": true
+        },
+        {
+          "id": "flip-fuel-pump-gate",
+          "key": "m=flip-assumption;f=ae-fuel-stop",
+          "hotspots": 32,
+          "active": true
+        },
+        {
+          "id": "trace-bruno-1600",
+          "key": "f=ae-rome-1600",
+          "hotspots": 32,
+          "active": true
+        },
+        {
+          "id": "stage-incompatible-versions",
+          "key": "s=2",
+          "hotspots": 32,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "counter-histories-only"
+          },
+          "reject": "Retain enacted-history-only but apply the view of counter-histories-only."
+        },
+        {
+          "rule": "enacted",
+          "pointer": "/spec/transitions/0/mode",
+          "value": "enacted",
+          "reject": "Give tr-kraft-ms enacted status."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/transitions/2",
+        "status": "open",
+        "locator": "Stanford Encyclopedia of Philosophy, Giordano Bruno, biography, January and February 1600",
+        "evidence": "secondary",
+        "criterion": "Historical execution can stand without authenticating either the tale of escape or its novel locator."
+      }
+    },
+    {
+      "id": "aeneid",
+      "path": "data/aeneid/places.json",
+      "chart": "land",
+      "grammar": "land",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/4",
+          "aeneid"
+        ],
+        [
+          "epics",
+          "/findings/14",
+          "ep-15"
+        ],
+        [
+          "epics",
+          "/findings/15",
+          "ep-16"
+        ],
+        [
+          "epics",
+          "/findings/16",
+          "ep-17"
+        ],
+        [
+          "epics",
+          "/findings/17",
+          "ep-18"
+        ],
+        [
+          "epics",
+          "/findings/18",
+          "ep-19"
+        ]
+      ],
+      "projections": [],
+      "mutations": [
+        {
+          "rule": "spatial-order",
+          "pointer": "/settlements/Carthage/at/0",
+          "value": 915.8,
+          "reject": "Collapse the horizontal separation of Carthage and Troy (Ilium) on the sheet."
+        }
+      ],
+      "order": [
+        "Carthage",
+        "Troy (Ilium)",
+        0
+      ]
+    },
+    {
+      "id": "aeneid-genealogy",
+      "path": "data/aeneid-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/5",
+          "aeneid-genealogy"
+        ],
+        [
+          "epics",
+          "/findings/23",
+          "ep-24"
+        ],
+        [
+          "epics",
+          "/findings/24",
+          "ep-25"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "aeneas-julian-cone",
+          "members": [
+            "aeneas",
+            "anchises",
+            "ascanius",
+            "augustus",
+            "creusa",
+            "cupid",
+            "dardanus",
+            "dido",
+            "julius-caesar",
+            "juno",
+            "jupiter",
+            "romulus",
+            "silvius",
+            "venus"
+          ],
+          "edges": 12,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "house-troy-panel",
+          "members": [
+            "aeneas",
+            "anchises",
+            "andromache",
+            "ascanius",
+            "astyanax",
+            "creusa",
+            "dardanus",
+            "hector",
+            "helenus",
+            "priam"
+          ],
+          "edges": 6,
+          "unions": 3,
+          "portals": 6,
+          "paradox": false
+        },
+        {
+          "id": "latium-roman-panel",
+          "members": [
+            "amata",
+            "augustus",
+            "faunus",
+            "julius-caesar",
+            "latinus",
+            "lavinia",
+            "marica",
+            "romulus",
+            "silvius"
+          ],
+          "edges": 3,
+          "unions": 2,
+          "portals": 3,
+          "paradox": false
+        },
+        {
+          "id": "divine-substitutions-web",
+          "members": [
+            "aeneas",
+            "amata",
+            "anchises",
+            "andromache",
+            "anna",
+            "ascanius",
+            "astyanax",
+            "augustus",
+            "belus",
+            "camilla",
+            "creusa",
+            "cupid",
+            "dardanus",
+            "daunus",
+            "dido",
+            "evander",
+            "faunus",
+            "hector",
+            "helenus",
+            "julius-caesar",
+            "juno",
+            "jupiter",
+            "juturna",
+            "latinus",
+            "lausus",
+            "lavinia",
+            "marica",
+            "metabus",
+            "mezentius",
+            "pallas",
+            "priam",
+            "pygmalion",
+            "romulus",
+            "saturn",
+            "silvius",
+            "sychaeus",
+            "turnus",
+            "venus"
+          ],
+          "edges": 5,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "prophetic-horizon-era",
+          "members": [
+            "aeneas",
+            "amata",
+            "anchises",
+            "andromache",
+            "anna",
+            "ascanius",
+            "astyanax",
+            "augustus",
+            "belus",
+            "camilla",
+            "creusa",
+            "cupid",
+            "dardanus",
+            "daunus",
+            "dido",
+            "evander",
+            "faunus",
+            "hector",
+            "helenus",
+            "julius-caesar",
+            "juno",
+            "jupiter",
+            "juturna",
+            "latinus",
+            "lausus",
+            "lavinia",
+            "marica",
+            "metabus",
+            "mezentius",
+            "pallas",
+            "priam",
+            "pygmalion",
+            "romulus",
+            "saturn",
+            "silvius",
+            "sychaeus",
+            "turnus",
+            "venus"
+          ],
+          "edges": 26,
+          "unions": 7,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "house-troy-panel"
+          },
+          "reject": "Retain aeneas-julian-cone but apply the view of house-troy-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/6/kind",
+          "value": "parent",
+          "reject": "Promote cupid → ascanius from substitution to direct parentage."
+        }
+      ],
+      "relation": [
+        "cupid",
+        "ascanius",
+        "substitution"
+      ]
+    },
+    {
+      "id": "aeneid-itinerary",
+      "path": "data/aeneid-itinerary/geography.json",
+      "chart": "diagram",
+      "grammar": "itinerary",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/1",
+          "aeneid-itinerary"
+        ],
+        [
+          "new-collections",
+          "/sheets/7",
+          "aeneid-itinerary"
+        ],
+        [
+          "epics",
+          "/findings/20",
+          "ep-21"
+        ],
+        [
+          "epics",
+          "/findings/22",
+          "ep-23"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "aeneas-banquet-tale",
+          "key": "l=aeneas-report",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "narrator-frame-italy",
+          "key": "l=narrator-frame",
+          "hotspots": 50,
+          "active": true
+        },
+        {
+          "id": "confirmed-dwells-audit",
+          "key": "m=dwells",
+          "hotspots": 50,
+          "active": true
+        },
+        {
+          "id": "verified-primary-stops",
+          "key": "m=verified-only",
+          "hotspots": 50,
+          "active": true
+        },
+        {
+          "id": "carthage-twin-join",
+          "key": "f=carthage;s=8",
+          "hotspots": 51,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "narrator-frame-italy"
+          },
+          "reject": "Retain aeneas-banquet-tale but apply the view of narrator-frame-italy."
+        },
+        {
+          "rule": "dwells",
+          "pointer": "/spec/samples/5/kind",
+          "value": "dwell",
+          "reject": "Count s6-italy-sighting as a stay."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/samples/11",
+        "status": "open",
+        "locator": "Dryden, Aeneid V, proclamation before the games and feasting after the foundation",
+        "evidence": "primary",
+        "criterion": "A date relative to an announcement is distinct from event duration."
+      }
+    },
+    {
+      "id": "aeneid-timeline",
+      "path": "data/aeneid-timeline/geography.json",
+      "chart": "timeline",
+      "grammar": "timeline",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/6",
+          "aeneid-timeline"
+        ],
+        [
+          "epics",
+          "/findings/15",
+          "ep-16"
+        ],
+        [
+          "epics",
+          "/findings/19",
+          "ep-20"
+        ],
+        [
+          "epics",
+          "/findings/20",
+          "ep-21"
+        ],
+        [
+          "epics",
+          "/findings/21",
+          "ep-22"
+        ],
+        [
+          "epics",
+          "/findings/22",
+          "ep-23"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "aen-carthage-flashback",
+          "events": [
+            "aen-storm",
+            "aen-libyan-landing",
+            "aen-jupiter-prophecy",
+            "aen-dido-tyre",
+            "aen-cupid-banquet",
+            "aen-wooden-horse",
+            "aen-hector-priam",
+            "aen-flight-creusa",
+            "aen-antandros-thrace",
+            "aen-delos-crete",
+            "aen-harpies-actium",
+            "aen-buthrotum",
+            "aen-etna-achaemenides",
+            "aen-anchises-dies",
+            "aen-tale-joins",
+            "aen-cave-union",
+            "aen-mercury-command",
+            "aen-dido-pyre"
+          ],
+          "tracks": [
+            "aen-trojans",
+            "aen-carthage-latium",
+            "aen-olympus",
+            "aen-visions"
+          ]
+        },
+        {
+          "id": "aen-sicily-katabasis",
+          "events": [
+            "aen-sicily-games",
+            "aen-ships-acesta",
+            "aen-palinurus-lost",
+            "aen-cumae-sibyl",
+            "aen-dido-shades",
+            "aen-parade-heroes",
+            "aen-ivory-gate"
+          ],
+          "tracks": [
+            "aen-trojans",
+            "aen-carthage-latium",
+            "aen-olympus",
+            "aen-visions"
+          ]
+        },
+        {
+          "id": "aen-war-in-latium",
+          "events": [
+            "aen-tiber-tables",
+            "aen-latinus-stag",
+            "aen-pallanteum",
+            "aen-shield-actium",
+            "aen-nisus-euryalus",
+            "aen-pallas-belt",
+            "aen-lausus-dies",
+            "aen-camilla-falls",
+            "aen-truce-broken",
+            "aen-juno-compact",
+            "aen-turnus-belt"
+          ],
+          "tracks": [
+            "aen-trojans",
+            "aen-carthage-latium",
+            "aen-olympus",
+            "aen-visions"
+          ]
+        },
+        {
+          "id": "aen-story-chronology",
+          "events": [
+            "aen-storm",
+            "aen-libyan-landing",
+            "aen-jupiter-prophecy",
+            "aen-dido-tyre",
+            "aen-cupid-banquet",
+            "aen-wooden-horse",
+            "aen-hector-priam",
+            "aen-flight-creusa",
+            "aen-antandros-thrace",
+            "aen-delos-crete",
+            "aen-harpies-actium",
+            "aen-buthrotum",
+            "aen-etna-achaemenides",
+            "aen-anchises-dies",
+            "aen-tale-joins",
+            "aen-cave-union",
+            "aen-mercury-command",
+            "aen-dido-pyre",
+            "aen-sicily-games",
+            "aen-ships-acesta",
+            "aen-palinurus-lost",
+            "aen-cumae-sibyl",
+            "aen-dido-shades",
+            "aen-parade-heroes",
+            "aen-ivory-gate",
+            "aen-tiber-tables",
+            "aen-latinus-stag",
+            "aen-pallanteum",
+            "aen-shield-actium",
+            "aen-nisus-euryalus",
+            "aen-pallas-belt",
+            "aen-lausus-dies",
+            "aen-camilla-falls",
+            "aen-truce-broken",
+            "aen-juno-compact",
+            "aen-turnus-belt"
+          ],
+          "tracks": [
+            "aen-trojans",
+            "aen-carthage-latium",
+            "aen-olympus",
+            "aen-visions"
+          ]
+        },
+        {
+          "id": "aen-prophetic-horizon",
+          "events": [
+            "aen-jupiter-prophecy",
+            "aen-parade-heroes",
+            "aen-shield-actium",
+            "aen-juno-compact"
+          ],
+          "tracks": [
+            "aen-visions"
+          ]
+        },
+        {
+          "id": "aen-reading-sequence",
+          "events": [
+            "aen-storm",
+            "aen-libyan-landing",
+            "aen-jupiter-prophecy",
+            "aen-dido-tyre",
+            "aen-cupid-banquet",
+            "aen-wooden-horse",
+            "aen-hector-priam",
+            "aen-flight-creusa",
+            "aen-antandros-thrace",
+            "aen-delos-crete",
+            "aen-harpies-actium",
+            "aen-buthrotum",
+            "aen-etna-achaemenides",
+            "aen-anchises-dies",
+            "aen-tale-joins",
+            "aen-cave-union",
+            "aen-mercury-command",
+            "aen-dido-pyre",
+            "aen-sicily-games",
+            "aen-ships-acesta",
+            "aen-palinurus-lost",
+            "aen-cumae-sibyl",
+            "aen-dido-shades",
+            "aen-parade-heroes",
+            "aen-ivory-gate",
+            "aen-tiber-tables",
+            "aen-latinus-stag",
+            "aen-pallanteum",
+            "aen-shield-actium",
+            "aen-nisus-euryalus",
+            "aen-pallas-belt",
+            "aen-lausus-dies",
+            "aen-camilla-falls",
+            "aen-truce-broken",
+            "aen-juno-compact",
+            "aen-turnus-belt"
+          ],
+          "tracks": [
+            "st-fall",
+            "st-voyage",
+            "st-carthage",
+            "st-italy",
+            "st-rome"
+          ]
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "aen-sicily-katabasis"
+          },
+          "reject": "Retain aen-carthage-flashback but apply the view of aen-sicily-katabasis."
+        },
+        {
+          "rule": "future",
+          "pointer": "/events/23/narrativeRole",
+          "value": "main",
+          "reject": "Make the Roman parade an accomplished main action."
+        }
+      ]
+    },
+    {
+      "id": "asoiaf-board",
+      "path": "data/asoiaf-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/2",
+          "asoiaf-board"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "rivals-council-view",
+          "key": "m=rivals-view",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "private-jaime-bargain",
+          "key": "m=private-view",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "seal-to-bargain-spine",
+          "key": "m=chain-only",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "conditional-claimants-only",
+          "key": "m=hypothesis",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "tyrion-ego-network",
+          "key": "f=tyrion;h=2",
+          "hotspots": 25,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "private-jaime-bargain"
+          },
+          "reject": "Retain rivals-council-view but apply the view of private-jaime-bargain."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/hub/note",
+        "status": "open",
+        "locator": "A Clash of Kings, Tyrion I, Varys inspecting Tywin’s letter (Bantam excerpt)",
+        "evidence": "primary",
+        "criterion": "The inspection records visible colour and apparent authenticity. Cersei still challenges the deputy’s authority."
+      }
+    },
+    {
+      "id": "babel-flow",
+      "path": "data/babel-flow/geography.json",
+      "chart": "diagram",
+      "grammar": "flow",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/3",
+          "babel-flow"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "market-separation-split",
+          "key": "m=active-only;s=5",
+          "hotspots": 32,
+          "active": true
+        },
+        {
+          "id": "marya-last-observed",
+          "key": "l=marya-beyond-sisters;s=4",
+          "hotspots": 38,
+          "active": true
+        },
+        {
+          "id": "projected-plans-only",
+          "key": "l=plan-baths-lodging",
+          "hotspots": 38,
+          "active": true
+        },
+        {
+          "id": "everymans-guide-failure",
+          "key": "l=guide-illusion",
+          "hotspots": 38,
+          "active": true
+        },
+        {
+          "id": "tower-ringdom-ascent",
+          "key": "l=art-ogier-paintings;s=7",
+          "hotspots": 38,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "marya-last-observed"
+          },
+          "reject": "Retain market-separation-split but apply the view of marya-last-observed."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/stages/5/note",
+        "status": "control",
+        "locator": "Senlin Ascends, opening Market excerpt, socks cart through the missing trunk",
+        "evidence": "primary",
+        "criterion": "The last observed position of Marya and the last sight of luggage have separate endpoints."
+      }
+    },
+    {
+      "id": "banished-hierarchy",
+      "path": "data/banished-hierarchy/geography.json",
+      "chart": "diagram",
+      "grammar": "cast-hierarchy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/4",
+          "banished-hierarchy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-official-offices",
+          "key": "m=hierarchy;s=0",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "other-ties-and-vonn",
+          "key": "m=subversion",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "edana-displaced-household",
+          "key": "l=era:fugitive-court;f=edana",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "evnis-cambren-coalition",
+          "key": "l=era:cambren-coup;f=evnis",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "domhain-brothers-split",
+          "key": "f=domhain-schism",
+          "hotspots": 37,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "other-ties-and-vonn"
+          },
+          "reject": "Retain base-official-offices but apply the view of other-ties-and-vonn."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/tiers/2/cells/1/note",
+        "status": "control",
+        "locator": "Valour, Tor 2014, Cast of Characters ix–xi, Ardan and Domhain",
+        "evidence": "primary",
+        "criterion": "Represent office separately from realm heading, sibling ties and flight."
+      }
+    },
+    {
+      "id": "bas-lag-forks",
+      "path": "data/bas-lag-forks/geography.json",
+      "chart": "diagram",
+      "grammar": "forks",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/5",
+          "bas-lag-forks"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "enacted-bas-lag",
+          "key": "m=canonical-only",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "counterfactual-branches",
+          "key": "m=counterfactual",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "flip-time-golem-gate",
+          "key": "m=flip-assumption;f=bl-council-approach",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "trace-armada-scar",
+          "key": "f=bl-armada-tow",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "stage-closing-states",
+          "key": "s=3",
+          "hotspots": 34,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "counterfactual-branches"
+          },
+          "reject": "Retain enacted-bas-lag but apply the view of counterfactual-branches."
+        },
+        {
+          "rule": "enacted",
+          "pointer": "/spec/transitions/2/mode",
+          "value": "enacted",
+          "reject": "Give tr-scar-ruin enacted status."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/transitions/2",
+        "status": "open",
+        "locator": "Fodor dissertation, Armada and Hedrigall, note 93. Secondary analysis only.",
+        "evidence": "disputed",
+        "criterion": "Following tr-armada-turn must not imply a witnessed wreck."
+      }
+    },
+    {
+      "id": "between-two-fires-itinerary",
+      "path": "data/between-two-fires-itinerary/geography.json",
+      "chart": "diagram",
+      "grammar": "itinerary",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/6",
+          "between-two-fires-itinerary"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "confirmed-road-dwells",
+          "key": "m=dwells",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "verified-stops-only",
+          "key": "m=verified-only",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "matthieu-pilgrimage",
+          "key": "l=matthieu",
+          "hotspots": 48,
+          "active": true
+        },
+        {
+          "id": "paris-statues-crisis",
+          "key": "f=btf-paris-flight;s=6",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "avignon-reckoning-panel",
+          "key": "l=avignon-return",
+          "hotspots": 47,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "verified-stops-only"
+          },
+          "reject": "Retain confirmed-road-dwells but apply the view of verified-stops-only."
+        },
+        {
+          "rule": "dwells",
+          "pointer": "/spec/samples/4/kind",
+          "value": "dwell",
+          "reject": "Count btf-castle-mirage as a stay."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/samples/0",
+        "status": "open",
+        "locator": "Buehlman, Macmillan excerpt, opening barn in rain through grave behind the house",
+        "evidence": "primary",
+        "criterion": "Overnight does not measure 24 hours of residence."
+      }
+    },
+    {
+      "id": "black-company-flow",
+      "path": "data/black-company-flow/geography.json",
+      "chart": "diagram",
+      "grammar": "flow",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/7",
+          "black-company-flow"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "barrowland-nadir",
+          "key": "m=active-only;s=3",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "dejagore-false-death",
+          "key": "l=croaker-captivity;s=5",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "annalist-custody-chain",
+          "key": "l=annalist-baton",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "fifteen-year-stasis",
+          "key": "l=captured-stasis;s=7",
+          "hotspots": 37,
+          "active": true
+        },
+        {
+          "id": "shivetya-glittering-plain",
+          "key": "l=secondary;s=9",
+          "hotspots": 37,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "dejagore-false-death"
+          },
+          "reject": "Retain barrowland-nadir but apply the view of dejagore-false-death."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/stages/8/note",
+        "status": "control",
+        "locator": "Soldiers Live, §1, An Abode of Ravens, opening correction (Everand preview)",
+        "evidence": "primary",
+        "criterion": "Keep causes of death attached to the interval, independent of the two missing volumes of Annals."
+      }
+    },
+    {
+      "id": "black-company-genealogy",
+      "path": "data/black-company-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/8",
+          "black-company-genealogy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "croaker-annalist-cone",
+          "members": [
+            "arkana",
+            "croaker",
+            "daughter",
+            "gromovol",
+            "lady",
+            "shukrat"
+          ],
+          "edges": 4,
+          "unions": 1,
+          "portals": 0,
+          "paradox": true
+        },
+        {
+          "id": "company-voroshk-panel",
+          "members": [
+            "arkana",
+            "catcher",
+            "croaker",
+            "daughter",
+            "gromovol",
+            "kina",
+            "lady",
+            "shukrat"
+          ],
+          "edges": 5,
+          "unions": 1,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "nyueng-bao-panel",
+          "members": [
+            "gota",
+            "hong",
+            "murgen",
+            "one",
+            "sahra",
+            "tobo"
+          ],
+          "edges": 3,
+          "unions": 1,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "adoption-and-marriages-political",
+          "members": [
+            "arkana",
+            "catcher",
+            "croaker",
+            "daughter",
+            "gota",
+            "gromovol",
+            "hong",
+            "kina",
+            "lady",
+            "murgen",
+            "one",
+            "sahra",
+            "shukrat",
+            "tobo"
+          ],
+          "edges": 2,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "lies-weeping-era",
+          "members": [
+            "arkana",
+            "catcher",
+            "croaker",
+            "daughter",
+            "gota",
+            "gromovol",
+            "hong",
+            "kina",
+            "lady",
+            "murgen",
+            "one",
+            "sahra",
+            "shukrat",
+            "tobo"
+          ],
+          "edges": 8,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "company-voroshk-panel"
+          },
+          "reject": "Retain croaker-annalist-cone but apply the view of company-voroshk-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/1/kind",
+          "value": "parent",
+          "reject": "Promote croaker → arkana from adoptive to direct parentage."
+        }
+      ],
+      "review": {
+        "pointer": "/edges/4",
+        "status": "open",
+        "locator": "Glen Cook, Lies Weeping, licensed preview, opening Arkana’s View (Annals handover and Gromovol) and first Shukrat’s View (address to her cousin).",
+        "evidence": "primary",
+        "criterion": "Retain two adoptive edges from croaker. Only daughter descends from the lady and croaker union. No parental link from kina. Both women appear in bc-10 routes and neither in bc-09 routes."
+      },
+      "relation": [
+        "croaker",
+        "arkana",
+        "adoptive"
+      ]
+    },
+    {
+      "id": "border-trilogy-itinerary",
+      "path": "data/border-trilogy-itinerary/geography.json",
+      "chart": "diagram",
+      "grammar": "itinerary",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/9",
+          "border-trilogy-itinerary"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "billy-three-crossings",
+          "key": "l=billy",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "john-grady-coahuila-loop",
+          "key": "l=john-grady",
+          "hotspots": 48,
+          "active": true
+        },
+        {
+          "id": "confirmed-ranch-and-prison-dwells",
+          "key": "m=dwells",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "verified-stops-excluding-gaps",
+          "key": "m=verified-only",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "cross-fours-1952-convergence",
+          "key": "l=cross-fours;s=10",
+          "hotspots": 48,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "john-grady-coahuila-loop"
+          },
+          "reject": "Retain billy-three-crossings but apply the view of john-grady-coahuila-loop."
+        },
+        {
+          "rule": "dwells",
+          "pointer": "/spec/samples/0/kind",
+          "value": "dwell",
+          "reject": "Count s01-wolf-sighting as a stay."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/samples/0",
+        "status": "open",
+        "locator": "The Crossing I, opening winter sighting, discussed in Western American Spectral Studies, p. 79",
+        "evidence": "secondary",
+        "criterion": "The pack sighting contributes neither a Mexican crossing nor a stop duration."
+      }
+    },
+    {
+      "id": "coldfire-phase",
+      "path": "data/coldfire-phase/geography.json",
+      "chart": "diagram",
+      "grammar": "phase-space",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/10",
+          "coldfire-phase"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "nightborn-overrun",
+          "key": "f=orbital-delay;s=0",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "merentha-dark-dominion",
+          "key": "l=tr;f=merentha-pact",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "casca-and-civic-sacrifice",
+          "key": "l=tl;f=casca-first",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "mount-shaitan-inversion",
+          "key": "m=vectors;f=mount-shaitan",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "exchange-law-frontier",
+          "key": "m=frontiers;f=jaxom-reshaping",
+          "hotspots": 36,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "merentha-dark-dominion"
+          },
+          "reject": "Retain nightborn-overrun but apply the view of merentha-dark-dominion."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/frontiers/0/callout/note",
+        "status": "control",
+        "locator": "Nightborn, Year 1, Leo’s orbital assessment report (Everand preview)",
+        "evidence": "primary",
+        "criterion": "Use 90 minus 5 only for the assessment interval."
+      }
+    },
+    {
+      "id": "covenant-phase",
+      "path": "data/covenant-phase/geography.json",
+      "chart": "diagram",
+      "grammar": "phase-space",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/11",
+          "covenant-phase"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "disputed-40yr-gap",
+          "key": "f=elena-40yr;s=1",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "twin-millennial-dilations",
+          "key": "l=tl;f=haven-farm-gap",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "linden-waynhim-retrograde",
+          "key": "f=waynhim-jump;s=6",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "berek-10k-caesure",
+          "key": "m=hidden-strings;f=berek-jump",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "arch-restoration-arc",
+          "key": "l=tr;f=arch-restored",
+          "hotspots": 36,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "twin-millennial-dilations"
+          },
+          "reject": "Retain disputed-40yr-gap but apply the view of twin-millennial-dilations."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entities/1/note",
+        "status": "control",
+        "locator": "The Illearth War, Holt Rinehart Winston jacket, opening paragraph and Donaldson, Gradual Interview, November 2004, answer on time ratio",
+        "evidence": "disputed",
+        "criterion": "Keep both provenance records when filtering the disputed gap."
+      }
+    },
+    {
+      "id": "divine-comedy-cosmology",
+      "path": "data/divine-comedy-cosmology/geography.json",
+      "chart": "diagram",
+      "grammar": "cosmology",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/12",
+          "divine-comedy-cosmology"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "expand-violence-three-rounds",
+          "key": "l=violence-rounds",
+          "hotspots": 61,
+          "active": true
+        },
+        {
+          "id": "fraud-two-circles",
+          "key": "f=fraud-cat",
+          "hotspots": 61,
+          "active": true
+        },
+        {
+          "id": "cocytus-betrayal-core",
+          "key": "l=core;f=treachery",
+          "hotspots": 61,
+          "active": true
+        },
+        {
+          "id": "scholarly-reason-commentary",
+          "key": "l=anomalies;f=reason-gloss",
+          "hotspots": 61,
+          "active": true
+        },
+        {
+          "id": "force-to-three-objects",
+          "key": "m=upstream;f=force-cat",
+          "hotspots": 61,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "fraud-two-circles"
+          },
+          "reject": "Retain expand-violence-three-rounds but apply the view of fraud-two-circles."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/spine/steps/4/note",
+        "status": "control",
+        "locator": "Inferno XI.16–30, 52–66, Italian text on Wikisource",
+        "evidence": "primary",
+        "criterion": "VII has three rounds. VIII and IX are sibling circles under fraud."
+      }
+    },
+    {
+      "id": "dracula",
+      "path": "data/dracula/places.json",
+      "chart": "land",
+      "grammar": "land",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/12",
+          "dracula"
+        ],
+        [
+          "novels",
+          "/findings/0",
+          "NV-01"
+        ],
+        [
+          "novels",
+          "/findings/5",
+          "NV-06"
+        ],
+        [
+          "novels",
+          "/findings/8",
+          "NV-09"
+        ],
+        [
+          "novels",
+          "/findings/11",
+          "NV-12"
+        ],
+        [
+          "novels",
+          "/findings/33",
+          "NV-34"
+        ]
+      ],
+      "projections": [],
+      "mutations": [
+        {
+          "rule": "spatial-order",
+          "pointer": "/settlements/Whitby/at/1",
+          "value": 220,
+          "reject": "Collapse the vertical separation of Whitby and London on the sheet."
+        }
+      ],
+      "order": [
+        "Whitby",
+        "London",
+        1
+      ]
+    },
+    {
+      "id": "dracula-testimony",
+      "path": "data/dracula-testimony/geography.json",
+      "chart": "diagram",
+      "grammar": "testimony",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/13",
+          "dracula-testimony"
+        ],
+        [
+          "new-collections",
+          "/sheets/14",
+          "dracula-testimony"
+        ],
+        [
+          "novels",
+          "/findings/13",
+          "NV-14"
+        ],
+        [
+          "novels",
+          "/findings/14",
+          "NV-15"
+        ],
+        [
+          "novels",
+          "/findings/15",
+          "NV-16"
+        ],
+        [
+          "novels",
+          "/findings/16",
+          "NV-17"
+        ],
+        [
+          "novels",
+          "/findings/17",
+          "NV-18"
+        ],
+        [
+          "novels",
+          "/findings/18",
+          "NV-19"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "dr-attested-access",
+          "key": "m=firsthand-only",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "dr-gaps-and-coercion",
+          "key": "m=disputed-highlight",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "dr-wax-to-typescript",
+          "key": "m=channel-trace;f=typescript",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "dr-shorthand-provenance",
+          "key": "f=shorthand",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "dr-late-galatz-wire",
+          "key": "f=lloyds-wires;s=11",
+          "hotspots": 51,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "dr-gaps-and-coercion"
+          },
+          "reject": "Retain dr-attested-access but apply the view of dr-gaps-and-coercion."
+        },
+        {
+          "rule": "access",
+          "pointer": "/spec/actions/0/kind",
+          "value": "read",
+          "reject": "Promote act-harker-compose to a reading."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/actions/11",
+        "status": "open",
+        "locator": "Stoker, XXV, telegrams of 24 and 28 October and Seward’s 25 and 28 October entries. XXVI, approach to Galatz on 30 October",
+        "evidence": "primary",
+        "criterion": "Receipt day equals dispatch day for the Galatz report. Neither proves the hour of receipt or whether the box was already ashore."
+      }
+    },
+    {
+      "id": "dracula-timeline",
+      "path": "data/dracula-timeline/geography.json",
+      "chart": "timeline",
+      "grammar": "timeline",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/13",
+          "dracula-timeline"
+        ],
+        [
+          "novels",
+          "/findings/1",
+          "NV-02"
+        ],
+        [
+          "novels",
+          "/findings/2",
+          "NV-03"
+        ],
+        [
+          "novels",
+          "/findings/3",
+          "NV-04"
+        ],
+        [
+          "novels",
+          "/findings/4",
+          "NV-05"
+        ],
+        [
+          "novels",
+          "/findings/6",
+          "NV-07"
+        ],
+        [
+          "novels",
+          "/findings/7",
+          "NV-08"
+        ],
+        [
+          "novels",
+          "/findings/9",
+          "NV-10"
+        ],
+        [
+          "novels",
+          "/findings/10",
+          "NV-11"
+        ],
+        [
+          "novels",
+          "/findings/12",
+          "NV-13"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "dr-epistolary-print-order",
+          "events": [
+            "dr-rail",
+            "dr-borgo",
+            "dr-sisters",
+            "dr-postdated",
+            "dr-fifty-boxes",
+            "dr-mina-practice",
+            "dr-proposals",
+            "dr-whitby-arrive",
+            "dr-renfield-june",
+            "dr-demeter-wreck",
+            "dr-demeter-load",
+            "dr-east-cliff",
+            "dr-carfax-order",
+            "dr-sister-agatha",
+            "dr-buda-wedding",
+            "dr-renfield-chapel",
+            "dr-van-helsing",
+            "dr-wolf-window",
+            "dr-lucy-death",
+            "dr-piccadilly-sight",
+            "dr-shorthand-read",
+            "dr-lucy-rite",
+            "dr-collate",
+            "dr-carfax-count",
+            "dr-mina-coercion",
+            "dr-piccadilly-eight",
+            "dr-czarina-sails",
+            "dr-varna-wait",
+            "dr-galatz-redirect",
+            "dr-river-road",
+            "dr-chapel-cleanse",
+            "dr-borgo-climax",
+            "dr-final-note"
+          ],
+          "tracks": [
+            "tr-transylvania",
+            "tr-maritime",
+            "tr-london",
+            "tr-archive"
+          ]
+        },
+        {
+          "id": "dr-receipt-dates",
+          "events": [
+            "dr-rail",
+            "dr-borgo",
+            "dr-mina-practice",
+            "dr-sisters",
+            "dr-postdated",
+            "dr-proposals",
+            "dr-renfield-june",
+            "dr-fifty-boxes",
+            "dr-demeter-load",
+            "dr-whitby-arrive",
+            "dr-demeter-wreck",
+            "dr-east-cliff",
+            "dr-carfax-order",
+            "dr-sister-agatha",
+            "dr-renfield-chapel",
+            "dr-buda-wedding",
+            "dr-van-helsing",
+            "dr-wolf-window",
+            "dr-lucy-death",
+            "dr-piccadilly-sight",
+            "dr-shorthand-read",
+            "dr-lucy-rite",
+            "dr-collate",
+            "dr-carfax-count",
+            "dr-mina-coercion",
+            "dr-piccadilly-eight",
+            "dr-czarina-sails",
+            "dr-varna-wait",
+            "dr-galatz-redirect",
+            "dr-river-road",
+            "dr-chapel-cleanse",
+            "dr-borgo-climax",
+            "dr-final-note"
+          ],
+          "tracks": [
+            "tr-transylvania",
+            "tr-maritime",
+            "tr-london",
+            "tr-archive"
+          ]
+        },
+        {
+          "id": "dr-london-collation",
+          "events": [
+            "dr-renfield-chapel",
+            "dr-buda-wedding",
+            "dr-van-helsing",
+            "dr-wolf-window",
+            "dr-lucy-death",
+            "dr-piccadilly-sight",
+            "dr-shorthand-read",
+            "dr-lucy-rite",
+            "dr-collate",
+            "dr-carfax-count",
+            "dr-mina-coercion",
+            "dr-piccadilly-eight"
+          ],
+          "tracks": [
+            "tr-transylvania",
+            "tr-maritime",
+            "tr-london",
+            "tr-archive"
+          ]
+        },
+        {
+          "id": "dr-cargo-shipping",
+          "events": [
+            "dr-mina-practice",
+            "dr-postdated",
+            "dr-fifty-boxes",
+            "dr-demeter-load",
+            "dr-demeter-wreck",
+            "dr-carfax-order",
+            "dr-sister-agatha",
+            "dr-buda-wedding",
+            "dr-shorthand-read",
+            "dr-collate",
+            "dr-carfax-count",
+            "dr-piccadilly-eight",
+            "dr-czarina-sails",
+            "dr-galatz-redirect",
+            "dr-final-note"
+          ],
+          "tracks": [
+            "tr-maritime",
+            "tr-archive"
+          ]
+        },
+        {
+          "id": "dr-black-sea-pursuit",
+          "events": [
+            "dr-czarina-sails",
+            "dr-varna-wait",
+            "dr-galatz-redirect",
+            "dr-river-road",
+            "dr-chapel-cleanse",
+            "dr-borgo-climax"
+          ],
+          "tracks": [
+            "tr-transylvania",
+            "tr-maritime",
+            "tr-london"
+          ]
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "dr-receipt-dates"
+          },
+          "reject": "Retain dr-epistolary-print-order but apply the view of dr-receipt-dates."
+        },
+        {
+          "rule": "clipping",
+          "pointer": "/events/8/tAlt",
+          "value": 67,
+          "reject": "Collapse the July log entry and August publication."
+        }
+      ]
+    },
+    {
+      "id": "dune-board",
+      "path": "data/dune-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/14",
+          "dune-board"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "caladan-opening-briefing",
+          "key": "m=caladan-briefing",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "census-blind-spot",
+          "key": "m=hypothesis",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "title-to-seizure-chain",
+          "key": "m=chain-only",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "leto-poisoned-fief",
+          "key": "f=atreides;h=2;k=reputation,tenure,trap",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "fremen-desert-autonomy",
+          "key": "f=fremen;h=2",
+          "hotspots": 27,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "census-blind-spot"
+          },
+          "reject": "Retain caladan-opening-briefing but apply the view of census-blind-spot."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/zones/1/nodes/2/note",
+        "status": "open",
+        "locator": "Dune, Book I, Caladan, Paul’s recollections of Hawat and Yueh (Ace excerpt)",
+        "evidence": "primary",
+        "criterion": "The census node reports absence of enumeration."
+      }
+    },
+    {
+      "id": "dying-earth-ledger",
+      "path": "data/dying-earth-ledger/geography.json",
+      "chart": "diagram",
+      "grammar": "ledger",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/15",
+          "dying-earth-ledger"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "observed-custody-transfers",
+          "key": "m=verified-transfers",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "unpaid-offers-and-claims",
+          "key": "m=claims-only",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "disputed-rackets-and-seizures",
+          "key": "m=disputed",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "iucounu-creditor-account",
+          "key": "l=iucounu",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "spatterlight-chain-to-manse",
+          "key": "f=e11-sadlark-manse;s=10",
+          "hotspots": 25,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "unpaid-offers-and-claims"
+          },
+          "reject": "Retain observed-custody-transfers but apply the view of unpaid-offers-and-claims."
+        },
+        {
+          "rule": "postings",
+          "pointer": "/spec/entries/0/kind",
+          "value": "transfer",
+          "reject": "Post e1-burglary-offer as delivered."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entries/6",
+        "status": "open",
+        "locator": "Vance, Cugel: The Skybreak Spatterlight, Macmillan opening excerpt, Flutic interview with Twango and Weamish",
+        "evidence": "primary",
+        "criterion": "An accepted employment agreement carries zero observed salary postings until payment is attested."
+      }
+    },
+    {
+      "id": "earthsea-epistemic",
+      "path": "data/earthsea-epistemic/geography.json",
+      "chart": "diagram",
+      "grammar": "epistemic",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/16",
+          "earthsea-epistemic"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-story-order",
+          "key": "m=narrator-mask",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "stated-naming-acts",
+          "key": "m=tier-1",
+          "hotspots": 19,
+          "active": true
+        },
+        {
+          "id": "continuity-and-whisper-limits",
+          "key": "m=gaps-2-3",
+          "hotspots": 22,
+          "active": true
+        },
+        {
+          "id": "sparrowhawk-persists",
+          "key": "f=claim-e4",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "retrospect-before-rite",
+          "key": "l=retrospect-frame;f=claim-e5",
+          "hotspots": 25,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "stated-naming-acts"
+          },
+          "reject": "Retain base-story-order but apply the view of stated-naming-acts."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/tiers/0/items/2/evidence",
+        "status": "open",
+        "locator": "A Wizard of Earthsea, Penguin, Warriors in the Mist, p. 22, Passage at the Ar",
+        "evidence": "primary",
+        "criterion": "One recipient crosses while nameless and receives Ged at the far bank."
+      }
+    },
+    {
+      "id": "earthsea-genealogy",
+      "path": "data/earthsea-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/17",
+          "earthsea-genealogy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "tenar-oak-farm-cone",
+          "members": [
+            "apple",
+            "father",
+            "flint",
+            "matron",
+            "merchant",
+            "spark",
+            "tehanu",
+            "tenar"
+          ],
+          "edges": 3,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "gont-atuan-panel",
+          "members": [
+            "apple",
+            "aunt",
+            "father",
+            "flint",
+            "ged",
+            "ged-brothers",
+            "manan",
+            "matron",
+            "merchant",
+            "mother",
+            "ogion",
+            "smith",
+            "spark",
+            "tehanu",
+            "tenar"
+          ],
+          "edges": 7,
+          "unions": 2,
+          "portals": 2,
+          "paradox": false
+        },
+        {
+          "id": "dragons-spoken-kin-panel",
+          "members": [
+            "ammaud",
+            "irian",
+            "kalessin",
+            "orm"
+          ],
+          "edges": 3,
+          "unions": 0,
+          "portals": 2,
+          "paradox": false
+        },
+        {
+          "id": "fosterage-and-marriages-lens",
+          "members": [
+            "alder",
+            "ammaud",
+            "apple",
+            "aunt",
+            "blackberry",
+            "diamond",
+            "father",
+            "flint",
+            "ged",
+            "ged-brothers",
+            "golden",
+            "irian",
+            "kalessin",
+            "king",
+            "lily",
+            "manan",
+            "matron",
+            "merchant",
+            "morred",
+            "mother",
+            "ogion",
+            "orm",
+            "prince",
+            "rose",
+            "seserakh",
+            "smith",
+            "spark",
+            "tangle",
+            "tehanu",
+            "tenar",
+            "thol",
+            "tuly"
+          ],
+          "edges": 1,
+          "unions": 3,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "other-wind-era",
+          "members": [
+            "alder",
+            "ammaud",
+            "apple",
+            "aunt",
+            "blackberry",
+            "diamond",
+            "father",
+            "flint",
+            "ged",
+            "ged-brothers",
+            "golden",
+            "irian",
+            "kalessin",
+            "king",
+            "lily",
+            "manan",
+            "matron",
+            "merchant",
+            "morred",
+            "mother",
+            "ogion",
+            "orm",
+            "prince",
+            "rose",
+            "seserakh",
+            "smith",
+            "spark",
+            "tangle",
+            "tehanu",
+            "tenar",
+            "thol",
+            "tuly"
+          ],
+          "edges": 19,
+          "unions": 3,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "gont-atuan-panel"
+          },
+          "reject": "Retain tenar-oak-farm-cone but apply the view of gont-atuan-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/7/kind",
+          "value": "parent",
+          "reject": "Promote kalessin → tehanu from kin to direct parentage."
+        }
+      ],
+      "review": {
+        "pointer": "/nodes/0/note",
+        "status": "open",
+        "locator": "Ursula K. Le Guin, A Wizard of Earthsea, Penguin sample ISBN 9780241618042, ch. 1, Warriors in the Mist, printed pp. 13 and 22 (PDF pp. 22 and 31).",
+        "evidence": "primary",
+        "criterion": "A single ged card has three forms. The Tenar cone retains tenar→tehanu foster and both children of the Flint union. The dragon panel has four internal nodes and two portals to tehanu. No spoken term can create a descent path."
+      },
+      "relation": [
+        "kalessin",
+        "tehanu",
+        "kin"
+      ]
+    },
+    {
+      "id": "elderlings-board",
+      "path": "data/elderlings-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/18",
+          "elderlings-board"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "fitz-ego-web",
+          "key": "f=fitz",
+          "hotspots": 28,
+          "active": true
+        },
+        {
+          "id": "hidden-succession-chain",
+          "key": "m=chain-only",
+          "hotspots": 28,
+          "active": true
+        },
+        {
+          "id": "concealed-lineages",
+          "key": "m=hypothesis",
+          "hotspots": 28,
+          "active": true
+        },
+        {
+          "id": "tawny-man-crisis",
+          "key": "l=era-tawny",
+          "hotspots": 28,
+          "active": true
+        },
+        {
+          "id": "buckkeep-crown-hub",
+          "key": "f=buckkeep-crown",
+          "hotspots": 28,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "hidden-succession-chain"
+          },
+          "reject": "Retain fitz-ego-web but apply the view of hidden-succession-chain."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/zones/1/nodes/0/note",
+        "status": "open",
+        "locator": "Royal Assassin, closing prison sequence, SuperSummary plot summary and Farseer trilogy synopsis, Royal Assassin",
+        "evidence": "secondary",
+        "criterion": "Distinguish death reported at court from the continuing viewpoint."
+      }
+    },
+    {
+      "id": "elric-cosmology",
+      "path": "data/elric-cosmology/geography.json",
+      "chart": "diagram",
+      "grammar": "cosmology",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/19",
+          "elric-cosmology"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "chaos-pact-and-runeblades",
+          "key": "m=upstream;f=stormbringer",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "tanelorn-balance-core",
+          "key": "l=core;f=cosmic-balance",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "four-who-are-one",
+          "key": "l=eternal-champions",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "horn-of-fate-apocalypse",
+          "key": "m=downstream;f=horn-of-fate",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "planar-time-anomalies",
+          "key": "l=anomalies;f=folk-forest-planes",
+          "hotspots": 62,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "tanelorn-balance-core"
+          },
+          "reject": "Retain chaos-pact-and-runeblades but apply the view of tanelorn-balance-core."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/matrix/rows/6/note",
+        "status": "control",
+        "locator": "The Folk of the Forest, §§3–4, Tanglebones on interplanar travel, Elric Saga Part 1 preview",
+        "evidence": "primary",
+        "criterion": "Keep Flavioran and Malubarr as separate observers."
+      }
+    },
+    {
+      "id": "empire-of-salt-board",
+      "path": "data/empire-of-salt-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/20",
+          "empire-of-salt-board"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "reapers-eve-conspiracy",
+          "key": "m=reapers-eve",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "shiang-feal-siege",
+          "key": "m=siege-of-darien",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "conspiracy-master-chain",
+          "key": "m=chain-only",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "tellius-exile-rumors",
+          "key": "m=hypothesis",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "elias-deeds-network",
+          "key": "f=elias;h=2",
+          "hotspots": 25,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "shiang-feal-siege"
+          },
+          "reject": "Retain reapers-eve-conspiracy but apply the view of shiang-feal-siege."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/edges/5/label",
+        "status": "open",
+        "locator": "Darien, French preview ISBN 9791028111878, ch. 2 Le nouveau, first paragraph",
+        "evidence": "primary",
+        "criterion": "Attach the conditional lower bound to reported military service only."
+      }
+    },
+    {
+      "id": "expanse-flow",
+      "path": "data/expanse-flow/geography.json",
+      "chart": "diagram",
+      "grammar": "flow",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/21",
+          "expanse-flow"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "double-spike-breach",
+          "key": "m=active-only;s=5",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "medina-revocation",
+          "key": "f=clearance-revoked;s=4",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "freehold-smuggler-track",
+          "key": "l=freehold-rogue",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "conditional-loss-branch",
+          "key": "l=counterfactual-loss",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "drummer-delayed-replay",
+          "key": "l=art-traffic-log;s=8",
+          "hotspots": 36,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "medina-revocation"
+          },
+          "reject": "Retain double-spike-breach but apply the view of medina-revocation."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/stages/8/note",
+        "status": "control",
+        "locator": "Persepolis Rising, German sample ISBN 9783453319424, Drummer, pp. 20–25, clearance reversal and replay",
+        "evidence": "primary",
+        "criterion": "Count two hazard rises for one transit through two gates. Separate data age from request-to-execution delay."
+      }
+    },
+    {
+      "id": "foundation-genealogy",
+      "path": "data/foundation-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/22",
+          "foundation-genealogy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "seldon-adoption-panel",
+          "members": [
+            "bellis",
+            "daneel",
+            "dors",
+            "hari",
+            "manella",
+            "preem",
+            "raych",
+            "stettin",
+            "wanda"
+          ],
+          "edges": 3,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "darell-haven-panel",
+          "members": [
+            "arkady",
+            "bayta",
+            "doctor",
+            "fran",
+            "mule",
+            "randu",
+            "toran",
+            "wife"
+          ],
+          "edges": 4,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "raych-seldon-cone",
+          "members": [
+            "bellis",
+            "dors",
+            "hari",
+            "manella",
+            "raych",
+            "wanda"
+          ],
+          "edges": 2,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "adoption-and-foster-political",
+          "members": [
+            "arkady",
+            "bander",
+            "bayta",
+            "bellis",
+            "dag",
+            "daneel",
+            "doctor",
+            "dors",
+            "ducem",
+            "fallom",
+            "first",
+            "fran",
+            "hari",
+            "jemby",
+            "lefkin",
+            "leopold",
+            "manella",
+            "mule",
+            "old",
+            "onum",
+            "preem",
+            "prince",
+            "prior",
+            "randu",
+            "raych",
+            "second",
+            "stettin",
+            "third",
+            "toran",
+            "wanda",
+            "wienis",
+            "wife"
+          ],
+          "edges": 3,
+          "unions": 4,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "second-foundation-era",
+          "members": [
+            "arkady",
+            "bander",
+            "bayta",
+            "bellis",
+            "dag",
+            "daneel",
+            "doctor",
+            "dors",
+            "ducem",
+            "fallom",
+            "first",
+            "fran",
+            "hari",
+            "jemby",
+            "lefkin",
+            "leopold",
+            "manella",
+            "mule",
+            "old",
+            "onum",
+            "preem",
+            "prince",
+            "prior",
+            "randu",
+            "raych",
+            "second",
+            "stettin",
+            "third",
+            "toran",
+            "wanda",
+            "wienis",
+            "wife"
+          ],
+          "edges": 17,
+          "unions": 4,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "darell-haven-panel"
+          },
+          "reject": "Retain seldon-adoption-panel but apply the view of darell-haven-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/2/kind",
+          "value": "parent",
+          "reject": "Promote stettin → preem from ancestor to direct parentage."
+        }
+      ],
+      "review": {
+        "pointer": "/edges/10",
+        "status": "open",
+        "locator": "Isaac Asimov, Foundation and Empire, Del Rey ISBN 9780553382587, The General, ch. 1, Search for Magicians, Ducem’s account of the two accidents to Riose.",
+        "evidence": "primary",
+        "criterion": "onum→ducem is parent. stettin→preem is ancestor with no enumerated lineage. The Darell panel keeps toran and doctor separate. The institutional lens has two adoptive edges, one foster edge and four marriages."
+      },
+      "relation": [
+        "stettin",
+        "preem",
+        "ancestor"
+      ]
+    },
+    {
+      "id": "foundation-phase",
+      "path": "data/foundation-phase/geography.json",
+      "chart": "diagram",
+      "grammar": "phase-space",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/23",
+          "foundation-phase"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "mule-exception",
+          "key": "f=fall;s=2",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "stacked-recovery-conflict",
+          "key": "l=br;f=conflict",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "palver-cover-restored",
+          "key": "l=tr;s=6",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "trevize-doubter-turn",
+          "key": "m=hidden-strings;f=trevize-doubt",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "seldon-regular-constraints",
+          "key": "l=tl;f=constraint",
+          "hotspots": 34,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "stacked-recovery-conflict"
+          },
+          "reject": "Retain mule-exception but apply the view of stacked-recovery-conflict."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entities/8/note",
+        "status": "open",
+        "locator": "Foundation’s Edge, Bantam excerpt, Prologue, last two paragraphs",
+        "evidence": "primary",
+        "criterion": "Keep later identification distinct from what the Prologue discloses."
+      }
+    },
+    {
+      "id": "gormenghast-genealogy",
+      "path": "data/gormenghast-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/24",
+          "gormenghast-genealogy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "titus-groan-cone",
+          "members": [
+            "carver",
+            "clarice",
+            "cora",
+            "firstborn",
+            "fuchsia",
+            "ger",
+            "keda",
+            "sep",
+            "thing",
+            "titus"
+          ],
+          "edges": 6,
+          "unions": 2,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "groan-household-panel",
+          "members": [
+            "clarice",
+            "cora",
+            "flay",
+            "fuchsia",
+            "ger",
+            "sep",
+            "slagg",
+            "titus"
+          ],
+          "edges": 3,
+          "unions": 1,
+          "portals": 2,
+          "paradox": false
+        },
+        {
+          "id": "mud-dwellers-panel",
+          "members": [
+            "braigon",
+            "carver",
+            "firstborn",
+            "keda",
+            "rantel",
+            "thing"
+          ],
+          "edges": 1,
+          "unions": 1,
+          "portals": 2,
+          "paradox": false
+        },
+        {
+          "id": "office-foster-political",
+          "members": [
+            "barq",
+            "bell",
+            "braigon",
+            "carver",
+            "clarice",
+            "cora",
+            "doctor",
+            "firstborn",
+            "flay",
+            "fuchsia",
+            "ger",
+            "irma",
+            "keda",
+            "rantel",
+            "sep",
+            "slagg",
+            "sourdust",
+            "steerpike",
+            "thing",
+            "titus",
+            "wife"
+          ],
+          "edges": 2,
+          "unions": 4,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "titus-at-seven-era",
+          "members": [
+            "barq",
+            "bell",
+            "braigon",
+            "carver",
+            "clarice",
+            "cora",
+            "doctor",
+            "firstborn",
+            "flay",
+            "fuchsia",
+            "ger",
+            "irma",
+            "keda",
+            "rantel",
+            "sep",
+            "slagg",
+            "sourdust",
+            "steerpike",
+            "thing",
+            "titus",
+            "wife"
+          ],
+          "edges": 9,
+          "unions": 4,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "groan-household-panel"
+          },
+          "reject": "Retain titus-groan-cone but apply the view of groan-household-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/4/kind",
+          "value": "parent",
+          "reject": "Promote keda → titus from foster to direct parentage."
+        }
+      ],
+      "review": {
+        "pointer": "/edges/8",
+        "status": "open",
+        "locator": "Mervyn Peake, Gormenghast, Faded Page 20241004, ch. 6 (Prunesquallor turns to Irma), ch. 41 final paragraph (Keda and the Thing), ch. 42 opening (Barquentine).",
+        "evidence": "primary",
+        "criterion": "The Titus cone preserves sep and ger as partners of the union with Titus, keda→titus foster, keda→thing parent and barq→steerpike only as substitution in the office lens. The Mud Dwellers panel links twice to Titus through distinct portals."
+      },
+      "relation": [
+        "keda",
+        "titus",
+        "foster"
+      ]
+    },
+    {
+      "id": "gormenghast-matrix",
+      "path": "data/gormenghast-matrix/geography.json",
+      "chart": "diagram",
+      "grammar": "matrix",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/25",
+          "gormenghast-matrix"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-script-without-departures",
+          "key": "k=chr01,chr03,crv01,crv02,crv03,lib01,lib02",
+          "hotspots": 77,
+          "active": true
+        },
+        {
+          "id": "countess-departures-lens",
+          "key": "l=departures",
+          "hotspots": 96,
+          "active": true
+        },
+        {
+          "id": "christening-lawn-break",
+          "key": "f=chr02;s=4",
+          "hotspots": 96,
+          "active": true
+        },
+        {
+          "id": "library-warbler-interruption",
+          "key": "l=library;f=lib03",
+          "hotspots": 40,
+          "active": true
+        },
+        {
+          "id": "disruption-density-rank",
+          "key": "m=density",
+          "hotspots": 86,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "countess-departures-lens"
+          },
+          "reject": "Retain base-script-without-departures but apply the view of countess-departures-lens."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/columns/1/note",
+        "status": "control",
+        "locator": "Titus Groan, The Hall of the Bright Carvings, annual June judgment, opening paragraphs (Eduqas extract p. 13)",
+        "evidence": "primary",
+        "criterion": "Store three as a cap and preserve the June display as a separate occasion."
+      }
+    },
+    {
+      "id": "gravitys-rainbow-phase",
+      "path": "data/gravitys-rainbow-phase/geography.json",
+      "chart": "diagram",
+      "grammar": "phase-space",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/26",
+          "gravitys-rainbow-phase"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "comparison-two-surfaces",
+          "key": "m=vectors;f=two-surfaces",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "critical-gloss-gr64",
+          "key": "l=Critical Gloss;f=scale",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "claim-validity-floor",
+          "key": "m=swordholder",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "pointsman-overreach",
+          "key": "l=tl;f=question",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "excluded-middle-domain",
+          "key": "l=br;f=middle",
+          "hotspots": 35,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "critical-gloss-gr64"
+          },
+          "reject": "Retain comparison-two-surfaces but apply the view of critical-gloss-gr64."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entities/1/note",
+        "status": "control",
+        "locator": "Gravity’s Rainbow, Beyond the Zero, Bloat at Slothrop’s desk, Penguin excerpt. Compare Engelhardt’s discussion of GR 64.",
+        "evidence": "primary",
+        "criterion": "Keep copied marks, event distribution and demands for a local prediction distinct."
+      }
+    },
+    {
+      "id": "green-bone-ledger",
+      "path": "data/green-bone-ledger/geography.json",
+      "chart": "diagram",
+      "grammar": "ledger",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/27",
+          "green-bone-ledger"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "observed-jade-custody",
+          "key": "m=verified-transfers",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "unexecuted-deals-claims",
+          "key": "m=claims-only",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "coercive-and-disputed",
+          "key": "m=disputed",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "anden-jade-arc",
+          "key": "l=anden",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "euman-to-ayt-exile",
+          "key": "f=ayt-stripped;s=7",
+          "hotspots": 21,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "unexecuted-deals-claims"
+          },
+          "reject": "Retain observed-jade-custody but apply the view of unexecuted-deals-claims."
+        },
+        {
+          "rule": "postings",
+          "pointer": "/spec/entries/6/kind",
+          "value": "transfer",
+          "reject": "Post euman-deal as delivered."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entries/2",
+        "status": "open",
+        "locator": "Jade City, final graduation scene, SuperSummary. Author’s Jade War cast list p. 1 for name.",
+        "evidence": "secondary",
+        "criterion": "Refusing an allocation does not transfer the refused jade back from Anden."
+      }
+    },
+    {
+      "id": "hyperion-epistemic",
+      "path": "data/hyperion-epistemic/geography.json",
+      "chart": "diagram",
+      "grammar": "epistemic",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/28",
+          "hyperion-epistemic"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-briefing-only",
+          "key": "m=narrator-mask",
+          "hotspots": 26,
+          "active": true
+        },
+        {
+          "id": "suspicion-boundary-rule",
+          "key": "l=z-uncertainty;f=claim-4",
+          "hotspots": 26,
+          "active": true
+        },
+        {
+          "id": "consul-strategic-bluff",
+          "key": "f=claim-8",
+          "hotspots": 26,
+          "active": true
+        },
+        {
+          "id": "ouster-scope-alternatives",
+          "key": "m=gaps-2-3;f=claim-7",
+          "hotspots": 23,
+          "active": true
+        },
+        {
+          "id": "procedural-certainty-tier1",
+          "key": "m=tier-1;l=z-selection",
+          "hotspots": 20,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "suspicion-boundary-rule"
+          },
+          "reject": "Retain base-briefing-only but apply the view of suspicion-boundary-rule."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entities/8/note",
+        "status": "control",
+        "locator": "Hyperion, Prologue, Gladstone’s fatline communication to the Consul, Bantam excerpt",
+        "evidence": "primary",
+        "criterion": "The suspicion edge ends at the pilgrim set. Individual identification remains unresolved."
+      }
+    },
+    {
+      "id": "iliad",
+      "path": "data/iliad/places.json",
+      "chart": "land",
+      "grammar": "land",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/0",
+          "iliad"
+        ],
+        [
+          "epics",
+          "/findings/0",
+          "ep-01"
+        ],
+        [
+          "epics",
+          "/findings/1",
+          "ep-02"
+        ],
+        [
+          "epics",
+          "/findings/2",
+          "ep-03"
+        ],
+        [
+          "epics",
+          "/findings/3",
+          "ep-04"
+        ],
+        [
+          "epics",
+          "/findings/4",
+          "ep-05"
+        ],
+        [
+          "epics",
+          "/findings/5",
+          "ep-06"
+        ]
+      ],
+      "projections": [],
+      "mutations": [
+        {
+          "rule": "spatial-order",
+          "pointer": "/settlements/Scaean Gate/at/0",
+          "value": 856,
+          "reject": "Collapse the horizontal separation of Scaean Gate and Troy (Ilium) on the sheet."
+        }
+      ],
+      "order": [
+        "Scaean Gate",
+        "Troy (Ilium)",
+        0
+      ]
+    },
+    {
+      "id": "iliad-genealogy",
+      "path": "data/iliad-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/1",
+          "iliad-genealogy"
+        ],
+        [
+          "epics",
+          "/findings/9",
+          "ep-10"
+        ],
+        [
+          "epics",
+          "/findings/10",
+          "ep-11"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "house-of-troy-panel",
+          "members": [
+            "aeneas",
+            "anchises",
+            "andromache",
+            "assaracus",
+            "astyanax",
+            "capys",
+            "dardanus",
+            "erichthonius",
+            "ganymede",
+            "hector",
+            "hecuba",
+            "helen",
+            "ilus",
+            "laomedon",
+            "paris",
+            "priam",
+            "tros"
+          ],
+          "edges": 11,
+          "unions": 2,
+          "portals": 3,
+          "paradox": false
+        },
+        {
+          "id": "lycian-pedigree-panel",
+          "members": [
+            "bellerophon",
+            "chryseis",
+            "chryses",
+            "glaucus-hippolochus",
+            "glaucus-sisyphus",
+            "hippolochus",
+            "laodameia",
+            "sarpedon",
+            "sisyphus"
+          ],
+          "edges": 7,
+          "unions": 0,
+          "portals": 1,
+          "paradox": false
+        },
+        {
+          "id": "tros-branching-cone",
+          "members": [
+            "aeneas",
+            "anchises",
+            "assaracus",
+            "capys",
+            "ganymede",
+            "hector",
+            "hecuba",
+            "ilus",
+            "laomedon",
+            "paris",
+            "priam",
+            "tros"
+          ],
+          "edges": 8,
+          "unions": 1,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "achilles-aeacid-cone",
+          "members": [
+            "achilles",
+            "aeacus",
+            "nereus",
+            "patroclus",
+            "peleus",
+            "thetis",
+            "zeus"
+          ],
+          "edges": 6,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "divine-parentage-web",
+          "members": [
+            "achilles",
+            "aeacus",
+            "aeneas",
+            "agamemnon",
+            "ajax-oileus",
+            "ajax-telamon",
+            "anchises",
+            "andromache",
+            "aphrodite",
+            "apollo",
+            "assaracus",
+            "astyanax",
+            "athena",
+            "atreus",
+            "bellerophon",
+            "capys",
+            "chryseis",
+            "chryses",
+            "dardanus",
+            "diomedes",
+            "dione",
+            "erichthonius",
+            "ganymede",
+            "glaucus-hippolochus",
+            "glaucus-sisyphus",
+            "hector",
+            "hecuba",
+            "helen",
+            "hephaestus",
+            "hera",
+            "hippolochus",
+            "ilus",
+            "laodameia",
+            "laomedon",
+            "leto",
+            "menelaus",
+            "menoetius",
+            "nereus",
+            "oileus",
+            "paris",
+            "patroclus",
+            "peleus",
+            "pelops",
+            "poseidon",
+            "priam",
+            "sarpedon",
+            "sisyphus",
+            "telamon",
+            "thetis",
+            "tros",
+            "tydeus",
+            "zeus"
+          ],
+          "edges": 8,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "trojan-war-cohort-era",
+          "members": [
+            "achilles",
+            "aeacus",
+            "aeneas",
+            "agamemnon",
+            "ajax-oileus",
+            "ajax-telamon",
+            "anchises",
+            "andromache",
+            "aphrodite",
+            "apollo",
+            "assaracus",
+            "astyanax",
+            "athena",
+            "atreus",
+            "bellerophon",
+            "capys",
+            "chryseis",
+            "chryses",
+            "dardanus",
+            "diomedes",
+            "dione",
+            "erichthonius",
+            "ganymede",
+            "glaucus-hippolochus",
+            "glaucus-sisyphus",
+            "hector",
+            "hecuba",
+            "helen",
+            "hephaestus",
+            "hera",
+            "hippolochus",
+            "ilus",
+            "laodameia",
+            "laomedon",
+            "leto",
+            "menelaus",
+            "menoetius",
+            "nereus",
+            "oileus",
+            "paris",
+            "patroclus",
+            "peleus",
+            "pelops",
+            "poseidon",
+            "priam",
+            "sarpedon",
+            "sisyphus",
+            "telamon",
+            "thetis",
+            "tros",
+            "tydeus",
+            "zeus"
+          ],
+          "edges": 40,
+          "unions": 3,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "lycian-pedigree-panel"
+          },
+          "reject": "Retain house-of-troy-panel but apply the view of lycian-pedigree-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/11/kind",
+          "value": "parent",
+          "reject": "Promote peleus → patroclus from foster to direct parentage."
+        }
+      ],
+      "relation": [
+        "peleus",
+        "patroclus",
+        "foster"
+      ]
+    },
+    {
+      "id": "iliad-ledger",
+      "path": "data/iliad-ledger/geography.json",
+      "chart": "diagram",
+      "grammar": "ledger",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/29",
+          "iliad-ledger"
+        ],
+        [
+          "new-collections",
+          "/sheets/3",
+          "iliad-ledger"
+        ],
+        [
+          "epics",
+          "/findings/11",
+          "ep-12"
+        ],
+        [
+          "epics",
+          "/findings/12",
+          "ep-13"
+        ],
+        [
+          "epics",
+          "/findings/13",
+          "ep-14"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "verified-custody-only",
+          "key": "m=verified-transfers",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "unaccepted-offers-audit",
+          "key": "m=claims-only",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "coercive-seizures",
+          "key": "m=disputed",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "achilles-swimlane",
+          "key": "l=achilles",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "book-ix-embassy-step",
+          "key": "s=3",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "book-xxiv-ransom-step",
+          "key": "s=7",
+          "hotspots": 21,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "unaccepted-offers-audit"
+          },
+          "reject": "Retain verified-custody-only but apply the view of unaccepted-offers-audit."
+        },
+        {
+          "rule": "postings",
+          "pointer": "/spec/entries/3/kind",
+          "value": "transfer",
+          "reject": "Post e4-embassy-offer as delivered."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entries/3",
+        "status": "open",
+        "locator": "Butler, Iliad IX, Agamemnon’s offer and embassy. XIX, gifts assembled before the oath",
+        "evidence": "primary",
+        "criterion": "Book IX contributes zero delivered talents. Book XIX contributes ten."
+      }
+    },
+    {
+      "id": "iliad-timeline",
+      "path": "data/iliad-timeline/geography.json",
+      "chart": "timeline",
+      "grammar": "timeline",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/2",
+          "iliad-timeline"
+        ],
+        [
+          "epics",
+          "/findings/6",
+          "ep-07"
+        ],
+        [
+          "epics",
+          "/findings/7",
+          "ep-08"
+        ],
+        [
+          "epics",
+          "/findings/8",
+          "ep-09"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "wall-two-endings-reading",
+          "events": [
+            "il-apollo-plague",
+            "il-sacks-thebe-lyrnessus",
+            "il-chryseis-restored",
+            "il-thetis-petitions-zeus",
+            "il-dream-muster",
+            "il-truce-broken-diomedes",
+            "il-glaucus-exchange",
+            "il-wall-built",
+            "il-doloneia-raid",
+            "il-wall-erasure",
+            "il-wall-breached",
+            "il-poseidon-hera-deceive",
+            "il-patroclus-fall",
+            "il-achilles-shield",
+            "il-aeneas-rescue",
+            "il-river-battle"
+          ],
+          "tracks": [
+            "il-olympus",
+            "il-plain"
+          ]
+        },
+        {
+          "id": "four-days-battle-zoom",
+          "events": [
+            "il-dream-muster",
+            "il-paris-menelaus-duel",
+            "il-truce-broken-diomedes",
+            "il-glaucus-exchange",
+            "il-hector-andromache",
+            "il-wall-built",
+            "il-trojan-bivouac",
+            "il-embassy-fails",
+            "il-doloneia-raid",
+            "il-wall-breached",
+            "il-poseidon-hera-deceive",
+            "il-protesilaus-ship",
+            "il-patroclus-fall",
+            "il-achilles-shield",
+            "il-reconciliation",
+            "il-aeneas-rescue",
+            "il-river-battle",
+            "il-hector-death",
+            "il-funeral-games"
+          ],
+          "tracks": [
+            "il-olympus",
+            "il-achaeans",
+            "il-plain",
+            "il-troy"
+          ]
+        },
+        {
+          "id": "two-fathers-petitions",
+          "events": [
+            "il-glaucus-pedigree",
+            "il-aeneas-pedigree",
+            "il-patroclus-childhood",
+            "il-sacks-thebe-lyrnessus",
+            "il-chryses-refused",
+            "il-apollo-plague",
+            "il-quarrel-briseis",
+            "il-chryseis-restored",
+            "il-thetis-petitions-zeus",
+            "il-dream-muster",
+            "il-paris-menelaus-duel",
+            "il-truce-broken-diomedes",
+            "il-glaucus-exchange",
+            "il-hector-andromache",
+            "il-wall-built",
+            "il-trojan-bivouac",
+            "il-embassy-fails",
+            "il-doloneia-raid",
+            "il-wall-breached",
+            "il-poseidon-hera-deceive",
+            "il-protesilaus-ship",
+            "il-patroclus-fall",
+            "il-achilles-shield",
+            "il-reconciliation",
+            "il-aeneas-rescue",
+            "il-river-battle",
+            "il-hector-death",
+            "il-funeral-games",
+            "il-hector-dragged",
+            "il-priam-ransom",
+            "il-laments-hector",
+            "il-hector-mound",
+            "il-wall-erasure"
+          ],
+          "tracks": [
+            "il-olympus",
+            "il-achaeans",
+            "il-troy"
+          ]
+        },
+        {
+          "id": "patroclus-crisis-books-13-18",
+          "events": [
+            "il-poseidon-hera-deceive",
+            "il-protesilaus-ship",
+            "il-patroclus-fall",
+            "il-achilles-shield"
+          ],
+          "tracks": [
+            "il-olympus",
+            "il-achaeans",
+            "il-plain"
+          ]
+        },
+        {
+          "id": "achilles-wrath-arc",
+          "events": [
+            "il-glaucus-pedigree",
+            "il-aeneas-pedigree",
+            "il-patroclus-childhood",
+            "il-sacks-thebe-lyrnessus",
+            "il-chryses-refused",
+            "il-apollo-plague",
+            "il-quarrel-briseis",
+            "il-chryseis-restored",
+            "il-thetis-petitions-zeus",
+            "il-dream-muster",
+            "il-paris-menelaus-duel",
+            "il-truce-broken-diomedes",
+            "il-glaucus-exchange",
+            "il-hector-andromache",
+            "il-wall-built",
+            "il-trojan-bivouac",
+            "il-embassy-fails",
+            "il-doloneia-raid",
+            "il-wall-breached",
+            "il-poseidon-hera-deceive",
+            "il-protesilaus-ship",
+            "il-patroclus-fall",
+            "il-achilles-shield",
+            "il-reconciliation",
+            "il-aeneas-rescue",
+            "il-river-battle",
+            "il-hector-death",
+            "il-funeral-games",
+            "il-hector-dragged",
+            "il-priam-ransom",
+            "il-laments-hector",
+            "il-hector-mound",
+            "il-wall-erasure"
+          ],
+          "tracks": [
+            "il-olympus",
+            "il-achaeans",
+            "il-plain",
+            "il-troy"
+          ]
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "four-days-battle-zoom"
+          },
+          "reject": "Retain wall-two-endings-reading but apply the view of four-days-battle-zoom."
+        },
+        {
+          "rule": "wall-order",
+          "pointer": "/events/32/readingOrder",
+          "value": 30,
+          "reject": "Move the flood recital after the breach."
+        }
+      ]
+    },
+    {
+      "id": "little-big-mandala",
+      "path": "data/little-big-mandala/geography.json",
+      "chart": "diagram",
+      "grammar": "mandala",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/30",
+          "little-big-mandala"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "midsummer-frame-chords",
+          "key": "m=chords",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "least-trumps-ring",
+          "key": "l=least-trumps",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "edgewood-book-one",
+          "key": "l=book-1;s=-60",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "art-of-memory-palace",
+          "key": "l=book-5;s=180",
+          "hotspots": 62,
+          "active": true
+        },
+        {
+          "id": "fairies-parliament-crossing",
+          "key": "l=book-6;s=240",
+          "hotspots": 62,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "least-trumps-ring"
+          },
+          "reject": "Retain midsummer-frame-chords but apply the view of least-trumps-ring."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/callouts/3/note",
+        "status": "control",
+        "locator": "Little, Big, anniversary samples I.1 opening walk and VI.2 candlelit reading",
+        "evidence": "primary",
+        "criterion": "Pair the thresholds as interpretation and retain distinct narrative levels."
+      }
+    },
+    {
+      "id": "mason-dixon-itinerary",
+      "path": "data/mason-dixon-itinerary/geography.json",
+      "chart": "diagram",
+      "grammar": "itinerary",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/31",
+          "mason-dixon-itinerary"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "verified-survey-stations-only",
+          "key": "m=verified-only",
+          "hotspots": 48,
+          "active": true
+        },
+        {
+          "id": "confirmed-observatory-dwells",
+          "key": "m=dwells",
+          "hotspots": 48,
+          "active": true
+        },
+        {
+          "id": "charles-mason-track",
+          "key": "l=mason",
+          "hotspots": 48,
+          "active": true
+        },
+        {
+          "id": "jeremiah-dixon-track",
+          "key": "l=dixon",
+          "hotspots": 49,
+          "active": true
+        },
+        {
+          "id": "missing-eleven-days-and-frame",
+          "key": "l=cherrycoke;s=14",
+          "hotspots": 49,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "confirmed-observatory-dwells"
+          },
+          "reject": "Retain verified-survey-stations-only but apply the view of confirmed-observatory-dwells."
+        },
+        {
+          "rule": "dwells",
+          "pointer": "/spec/samples/0/kind",
+          "value": "dwell",
+          "reject": "Count m01-eleven-days as a stay."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/samples/0",
+        "status": "control",
+        "locator": "Calendar (New Style) Act 1750, section I, day following 2 September 1752",
+        "evidence": "primary",
+        "criterion": "Keep the civil successor 14 September separate from the story of traversing the missing labels."
+      }
+    },
+    {
+      "id": "middle-earth-mandala",
+      "path": "data/middle-earth-mandala/geography.json",
+      "chart": "diagram",
+      "grammar": "mandala",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/32",
+          "middle-earth-mandala"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-count-only",
+          "key": "m=no-chords;l=count",
+          "hotspots": 66,
+          "active": true
+        },
+        {
+          "id": "dominion-claim-arrows",
+          "key": "m=chords",
+          "hotspots": 66,
+          "active": true
+        },
+        {
+          "id": "script-vs-black-speech",
+          "key": "l=inscription",
+          "hotspots": 66,
+          "active": true
+        },
+        {
+          "id": "elven-three-sector",
+          "key": "l=elven;s=-30",
+          "hotspots": 66,
+          "active": true
+        },
+        {
+          "id": "mortal-nine-sector",
+          "key": "l=men;s=210",
+          "hotspots": 66,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "dominion-claim-arrows"
+          },
+          "reject": "Retain base-count-only but apply the view of dominion-claim-arrows."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/tracks/2/note",
+        "status": "control",
+        "locator": "Tolkien Estate, The Lord of the Rings illustrations, inscription on the One Ring caption",
+        "evidence": "secondary",
+        "criterion": "Preserve separate script and language fields on the script lens."
+      }
+    },
+    {
+      "id": "moby-dick-concordance",
+      "path": "data/moby-dick-concordance/geography.json",
+      "chart": "diagram",
+      "grammar": "concordance",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/33",
+          "moby-dick-concordance"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "exact-tokens-only",
+          "key": "m=exact",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "merge-doubloon-lemma",
+          "key": "m=thematic;f=doubloon",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "density-per-1k-rank",
+          "key": "m=density-sort",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "ch99-doubloon-peak",
+          "key": "f=ch-99;s=2",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "ch36-measured-zero",
+          "key": "f=cell:doubloon:ch-36;s=0",
+          "hotspots": 48,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "merge-doubloon-lemma"
+          },
+          "reject": "Retain exact-tokens-only but apply the view of merge-doubloon-lemma."
+        },
+        {
+          "rule": "missing",
+          "pointer": "/spec/rows/1/unavailable",
+          "value": false,
+          "reject": "Turn excluded chapter 96 into a measured row."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/rows/1",
+        "status": "control",
+        "locator": "Melville, Gutenberg HTML 2701, body p between link2HCH anchors for 36, 96, 99, 133, 135. Stop at link2H_EPIL.",
+        "evidence": "primary",
+        "criterion": "Baseline denominator 13,652. For a five-chapter revision use 15,494. A measured zero for gold in 96 applies only in the revision."
+      }
+    },
+    {
+      "id": "moby-dick-hierarchy",
+      "path": "data/moby-dick-hierarchy/geography.json",
+      "chart": "diagram",
+      "grammar": "cast-hierarchy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/34",
+          "moby-dick-hierarchy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "base-rank-hierarchy",
+          "key": "m=hierarchy;l=quarterdeck",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "boats-layer-pairs",
+          "key": "m=subversion",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "starbuck-queequeg-col",
+          "key": "f=pair-first",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "flask-daggoo-col",
+          "key": "f=pair-third",
+          "hotspots": 35,
+          "active": true
+        },
+        {
+          "id": "ch48-scope-guard",
+          "key": "m=patronage;l=era:later-ruptures",
+          "hotspots": 35,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "boats-layer-pairs"
+          },
+          "reject": "Retain base-rank-hierarchy but apply the view of boats-layer-pairs."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/tiers/1/cells/1/note",
+        "status": "open",
+        "locator": "Moby-Dick, Gutenberg 2701, chs. 26–27, final sentence of 47, 48, 62, 72",
+        "evidence": "primary",
+        "criterion": "The three pairings survive the chapter filter. Later descriptions must carry separate locators."
+      }
+    },
+    {
+      "id": "moby-dick-ledger",
+      "path": "data/moby-dick-ledger/geography.json",
+      "chart": "diagram",
+      "grammar": "ledger",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/35",
+          "moby-dick-ledger"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "observed-transfers-only",
+          "key": "m=verified-transfers",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "offers-and-multipliers",
+          "key": "m=claims-only",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "doubloon-dependency-chain",
+          "key": "f=tenfold-offer",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "ahab-day1-self-claim",
+          "key": "f=ahab-self-claim;s=5",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "forecastle-lays",
+          "key": "l=ishmael-queequeg",
+          "hotspots": 21,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "offers-and-multipliers"
+          },
+          "reject": "Retain observed-transfers-only but apply the view of offers-and-multipliers."
+        },
+        {
+          "rule": "postings",
+          "pointer": "/spec/entries/0/kind",
+          "value": "transfer",
+          "reject": "Post ishmael-lay as delivered."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/entries/0",
+        "status": "open",
+        "locator": "Melville, XVI, Bildad and Peleg negotiating. XVIII, Queequeg’s mark",
+        "evidence": "primary",
+        "criterion": "The two contingent shares belong to distinct recipients."
+      }
+    },
+    {
+      "id": "monte-cristo",
+      "path": "data/monte-cristo/places.json",
+      "chart": "land",
+      "grammar": "land",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/8",
+          "monte-cristo"
+        ],
+        [
+          "novels",
+          "/findings/24",
+          "NV-25"
+        ],
+        [
+          "novels",
+          "/findings/25",
+          "NV-26"
+        ],
+        [
+          "novels",
+          "/findings/32",
+          "NV-33"
+        ]
+      ],
+      "projections": [],
+      "mutations": [
+        {
+          "rule": "spatial-order",
+          "pointer": "/settlements/Calais/at/1",
+          "value": 226.8,
+          "reject": "Collapse the vertical separation of Calais and Paris on the sheet."
+        }
+      ],
+      "order": [
+        "Calais",
+        "Paris",
+        1
+      ]
+    },
+    {
+      "id": "monte-cristo-board",
+      "path": "data/monte-cristo-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/36",
+          "monte-cristo-board"
+        ],
+        [
+          "new-collections",
+          "/sheets/11",
+          "monte-cristo-board"
+        ],
+        [
+          "novels",
+          "/findings/26",
+          "NV-27"
+        ],
+        [
+          "novels",
+          "/findings/27",
+          "NV-28"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "reckoning-spine-chain",
+          "key": "m=chain-only",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "conspiracy-1815-era",
+          "key": "m=conspiracy-1815",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "janina-morcerf-fall",
+          "key": "f=fernand;h=2",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "auteuil-cavalcanti-trap",
+          "key": "f=benedetto;h=2;k=complicity,judicial,marital",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "danglars-financial-ruin",
+          "key": "f=danglars;h=2;k=financial,marital",
+          "hotspots": 30,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "conspiracy-1815-era"
+          },
+          "reject": "Retain reckoning-spine-chain but apply the view of conspiracy-1815-era."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/zones/0/nodes/0/role",
+        "status": "open",
+        "locator": "The Count of Monte Cristo, Gutenberg 1184, ch. 4, La Réserve, and ch. 7, the examination",
+        "evidence": "primary",
+        "criterion": "Separate authorship, retrieval, failure to intervene and later suppression of evidence."
+      }
+    },
+    {
+      "id": "monte-cristo-genealogy",
+      "path": "data/monte-cristo-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/9",
+          "monte-cristo-genealogy"
+        ],
+        [
+          "novels",
+          "/findings/30",
+          "NV-31"
+        ],
+        [
+          "novels",
+          "/findings/31",
+          "NV-32"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "dantes-six-identities",
+          "members": [
+            "abbe-faria",
+            "edmond-dantes",
+            "haydee",
+            "mercedes",
+            "old-dantes"
+          ],
+          "edges": 4,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "benedetto-secret-paternity",
+          "members": [
+            "assunta",
+            "benedetto",
+            "gerard-villefort",
+            "giovanni-bertuccio",
+            "hermine-danglars",
+            "noirtier"
+          ],
+          "edges": 5,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "true-bloodlines",
+          "members": [
+            "abbe-faria",
+            "albert-morcerf",
+            "ali-pasha",
+            "assunta",
+            "baron-danglars",
+            "benedetto",
+            "edmond-dantes",
+            "edouard-villefort",
+            "emmanuel-herbault",
+            "eugenie-danglars",
+            "fernand-mondego",
+            "gerard-villefort",
+            "giovanni-bertuccio",
+            "haydee",
+            "heloise-villefort",
+            "hermine-danglars",
+            "julie-morrel",
+            "madame-morrel",
+            "major-cavalcanti",
+            "marquis-saint-meran",
+            "marquise-saint-meran",
+            "maximilien-morrel",
+            "mercedes",
+            "noirtier",
+            "old-dantes",
+            "pierre-morrel",
+            "renee-saint-meran",
+            "valentine-villefort",
+            "vasiliki"
+          ],
+          "edges": 7,
+          "unions": 8,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "noirtier-villefort-panel",
+          "members": [
+            "assunta",
+            "benedetto",
+            "edouard-villefort",
+            "gerard-villefort",
+            "giovanni-bertuccio",
+            "heloise-villefort",
+            "marquis-saint-meran",
+            "marquise-saint-meran",
+            "noirtier",
+            "renee-saint-meran",
+            "valentine-villefort"
+          ],
+          "edges": 4,
+          "unions": 3,
+          "portals": 3,
+          "paradox": false
+        },
+        {
+          "id": "paris-1838-masks",
+          "members": [
+            "abbe-faria",
+            "albert-morcerf",
+            "ali-pasha",
+            "assunta",
+            "baron-danglars",
+            "benedetto",
+            "edmond-dantes",
+            "edouard-villefort",
+            "emmanuel-herbault",
+            "eugenie-danglars",
+            "fernand-mondego",
+            "gerard-villefort",
+            "giovanni-bertuccio",
+            "haydee",
+            "heloise-villefort",
+            "hermine-danglars",
+            "julie-morrel",
+            "madame-morrel",
+            "major-cavalcanti",
+            "marquis-saint-meran",
+            "marquise-saint-meran",
+            "maximilien-morrel",
+            "mercedes",
+            "noirtier",
+            "old-dantes",
+            "pierre-morrel",
+            "renee-saint-meran",
+            "valentine-villefort",
+            "vasiliki"
+          ],
+          "edges": 11,
+          "unions": 8,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "benedetto-secret-paternity"
+          },
+          "reject": "Retain dantes-six-identities but apply the view of benedetto-secret-paternity."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/7/kind",
+          "value": "parent",
+          "reject": "Promote giovanni-bertuccio → benedetto from foster to direct parentage."
+        }
+      ],
+      "relation": [
+        "giovanni-bertuccio",
+        "benedetto",
+        "foster"
+      ]
+    },
+    {
+      "id": "monte-cristo-timeline",
+      "path": "data/monte-cristo-timeline/geography.json",
+      "chart": "timeline",
+      "grammar": "timeline",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/10",
+          "monte-cristo-timeline"
+        ],
+        [
+          "novels",
+          "/findings/19",
+          "NV-20"
+        ],
+        [
+          "novels",
+          "/findings/20",
+          "NV-21"
+        ],
+        [
+          "novels",
+          "/findings/21",
+          "NV-22"
+        ],
+        [
+          "novels",
+          "/findings/22",
+          "NV-23"
+        ],
+        [
+          "novels",
+          "/findings/23",
+          "NV-24"
+        ],
+        [
+          "novels",
+          "/findings/28",
+          "NV-29"
+        ],
+        [
+          "novels",
+          "/findings/29",
+          "NV-30"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "imprisonment-and-escape",
+          "events": [
+            "mc-pharaon-arrival",
+            "mc-betrothal-arrest",
+            "mc-detention",
+            "mc-old-dantes-nimes",
+            "mc-inspector-no34",
+            "mc-mercedes-marries",
+            "mc-faria-tunnel",
+            "mc-faria-deduction",
+            "mc-escape-tiboulen"
+          ],
+          "tracks": [
+            "mc-port",
+            "mc-prison"
+          ]
+        },
+        {
+          "id": "reading-order-disclosures",
+          "events": [
+            "mc-elba-stop",
+            "mc-pharaon-arrival",
+            "mc-denunciation",
+            "mc-betrothal-arrest",
+            "mc-detention",
+            "mc-hundred-days",
+            "mc-old-dantes-nimes",
+            "mc-inspector-no34",
+            "mc-faria-tunnel",
+            "mc-faria-deduction",
+            "mc-escape-tiboulen",
+            "mc-treasure-cave",
+            "mc-genoa-yacht",
+            "mc-spada-will",
+            "mc-pont-du-gard",
+            "mc-boville-dossier",
+            "mc-morrel-saved",
+            "mc-sinbad-grotto",
+            "mc-mercedes-marries",
+            "mc-rome-carnival",
+            "mc-rome-appointment",
+            "mc-paris-breakfast",
+            "mc-auteuil-purchase",
+            "mc-auteuil-burial",
+            "mc-cavalcanti-briefing",
+            "mc-telegraph-signal",
+            "mc-auteuil-dinner",
+            "mc-quesnel-duel",
+            "mc-janina-betrayal",
+            "mc-saint-meran-poisons",
+            "mc-caderousse-slain",
+            "mc-peers-hearing",
+            "mc-morcerf-fall",
+            "mc-contract-collapse",
+            "mc-valentine-funeral",
+            "mc-assizes-confession",
+            "mc-revisit-if",
+            "mc-danglars-catacombs",
+            "mc-october-5-departure"
+          ],
+          "tracks": [
+            "mc-port",
+            "mc-prison",
+            "mc-italy",
+            "mc-paris"
+          ]
+        },
+        {
+          "id": "paris-reckoning-1838",
+          "events": [
+            "mc-sinbad-grotto",
+            "mc-rome-carnival",
+            "mc-rome-appointment",
+            "mc-paris-breakfast",
+            "mc-auteuil-purchase",
+            "mc-cavalcanti-briefing",
+            "mc-telegraph-signal",
+            "mc-auteuil-dinner",
+            "mc-saint-meran-poisons",
+            "mc-peers-hearing",
+            "mc-morcerf-fall",
+            "mc-contract-collapse",
+            "mc-valentine-funeral",
+            "mc-assizes-confession",
+            "mc-danglars-catacombs",
+            "mc-october-5-departure"
+          ],
+          "tracks": [
+            "mc-port",
+            "mc-italy",
+            "mc-paris"
+          ]
+        },
+        {
+          "id": "disputed-dumas-dates",
+          "events": [
+            "mc-spada-will",
+            "mc-quesnel-duel",
+            "mc-elba-stop",
+            "mc-pharaon-arrival",
+            "mc-denunciation",
+            "mc-betrothal-arrest",
+            "mc-detention",
+            "mc-hundred-days",
+            "mc-old-dantes-nimes",
+            "mc-inspector-no34",
+            "mc-mercedes-marries",
+            "mc-auteuil-burial",
+            "mc-janina-betrayal",
+            "mc-faria-tunnel",
+            "mc-faria-deduction",
+            "mc-escape-tiboulen",
+            "mc-treasure-cave",
+            "mc-genoa-yacht",
+            "mc-pont-du-gard",
+            "mc-boville-dossier",
+            "mc-morrel-saved",
+            "mc-sinbad-grotto",
+            "mc-rome-carnival",
+            "mc-rome-appointment",
+            "mc-paris-breakfast",
+            "mc-auteuil-purchase",
+            "mc-cavalcanti-briefing",
+            "mc-telegraph-signal",
+            "mc-auteuil-dinner",
+            "mc-saint-meran-poisons",
+            "mc-caderousse-slain",
+            "mc-peers-hearing",
+            "mc-morcerf-fall",
+            "mc-contract-collapse",
+            "mc-valentine-funeral",
+            "mc-assizes-confession",
+            "mc-revisit-if",
+            "mc-danglars-catacombs",
+            "mc-october-5-departure"
+          ],
+          "tracks": [
+            "mc-port",
+            "mc-prison",
+            "mc-italy",
+            "mc-paris"
+          ]
+        },
+        {
+          "id": "part-iii-reckoning",
+          "events": [
+            "mc-quesnel-duel",
+            "mc-auteuil-burial",
+            "mc-janina-betrayal",
+            "mc-paris-breakfast",
+            "mc-auteuil-purchase",
+            "mc-cavalcanti-briefing",
+            "mc-telegraph-signal",
+            "mc-auteuil-dinner",
+            "mc-saint-meran-poisons",
+            "mc-caderousse-slain",
+            "mc-peers-hearing",
+            "mc-morcerf-fall",
+            "mc-contract-collapse",
+            "mc-valentine-funeral",
+            "mc-assizes-confession",
+            "mc-revisit-if",
+            "mc-danglars-catacombs",
+            "mc-october-5-departure"
+          ],
+          "tracks": [
+            "mc-port",
+            "mc-prison",
+            "mc-italy",
+            "mc-paris"
+          ]
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "reading-order-disclosures"
+          },
+          "reject": "Retain imprisonment-and-escape but apply the view of reading-order-disclosures."
+        },
+        {
+          "rule": "prison",
+          "pointer": "/events/15/t",
+          "value": 108,
+          "reject": "Place the escape on the homecoming day."
+        }
+      ]
+    },
+    {
+      "id": "mrs-dalloway-score",
+      "path": "data/mrs-dalloway-score/geography.json",
+      "chart": "diagram",
+      "grammar": "score",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/37",
+          "mrs-dalloway-score"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "external-bells-only",
+          "key": "m=cues-only",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "recollections-and-ties",
+          "key": "m=recollections",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "eleven-thirty-double-chime",
+          "key": "f=st-margaret-1130;s=5",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "clarissa-midnight-tie",
+          "key": "f=clarissa-midnight",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "spoken-voices-solo",
+          "key": "m=voices-only",
+          "hotspots": 29,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "recollections-and-ties"
+          },
+          "reject": "Retain external-bells-only but apply the view of recollections-and-ties."
+        },
+        {
+          "rule": "reprise",
+          "pointer": "/spec/cues/5/echoOf",
+          "value": "st-margaret-1130",
+          "reject": "Make st-margaret-1130 its own source."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/cues/13",
+        "status": "open",
+        "locator": "Woolf, Harcourt 1925, party, old lady at the window after the death report. Compare explicit noon on Harley Street.",
+        "evidence": "primary",
+        "criterion": "A repeated sound does not imply a clock reading."
+      }
+    },
+    {
+      "id": "name-of-the-rose",
+      "path": "data/name-of-the-rose/geography.json",
+      "chart": "elevation",
+      "grammar": "elevation",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/15",
+          "name-of-the-rose"
+        ],
+        [
+          "abbey",
+          "/findings/0",
+          "abbey-levels"
+        ],
+        [
+          "abbey",
+          "/findings/1",
+          "abbey-route"
+        ],
+        [
+          "abbey",
+          "/findings/2",
+          "abbey-entry"
+        ],
+        [
+          "abbey",
+          "/findings/3",
+          "abbey-survey"
+        ],
+        [
+          "abbey",
+          "/findings/4",
+          "abbey-fall"
+        ],
+        [
+          "abbey",
+          "/findings/5",
+          "abbey-vat"
+        ],
+        [
+          "abbey",
+          "/findings/6",
+          "abbey-cipher"
+        ],
+        [
+          "abbey",
+          "/findings/7",
+          "abbey-capture"
+        ],
+        [
+          "abbey",
+          "/findings/8",
+          "abbey-benno"
+        ],
+        [
+          "abbey",
+          "/findings/11",
+          "abbey-fire"
+        ]
+      ],
+      "projections": [],
+      "mutations": [
+        {
+          "rule": "tier-order",
+          "pointer": "/strata/1/bottom",
+          "value": 472,
+          "reject": "Extend the library across the entire scriptorium band."
+        }
+      ]
+    },
+    {
+      "id": "name-of-the-rose-testimony",
+      "path": "data/name-of-the-rose-testimony/geography.json",
+      "chart": "diagram",
+      "grammar": "testimony",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/38",
+          "name-of-the-rose-testimony"
+        ],
+        [
+          "new-collections",
+          "/sheets/17",
+          "name-of-the-rose-testimony"
+        ],
+        [
+          "abbey",
+          "/findings/5",
+          "abbey-vat"
+        ],
+        [
+          "abbey",
+          "/findings/6",
+          "abbey-cipher"
+        ],
+        [
+          "abbey",
+          "/findings/8",
+          "abbey-benno"
+        ],
+        [
+          "abbey",
+          "/findings/9",
+          "abbey-trial"
+        ],
+        [
+          "abbey",
+          "/findings/10",
+          "abbey-trumpets"
+        ],
+        [
+          "abbey",
+          "/findings/11",
+          "abbey-fire"
+        ],
+        [
+          "abbey",
+          "/findings/12",
+          "abbey-frame"
+        ],
+        [
+          "abbey",
+          "/findings/14",
+          "abbey-steps"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "suppress-coerced-testimony",
+          "key": "m=firsthand-only",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "false-patterns-and-coercion",
+          "key": "m=disputed-highlight",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "trace-poisoned-codex",
+          "key": "f=codex",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "trace-cipher-and-manuscript",
+          "key": "m=channel-trace;f=cipher",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "confrontation-finis-africae",
+          "key": "f=act-11;s=10",
+          "hotspots": 47,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "false-patterns-and-coercion"
+          },
+          "reject": "Retain suppress-coerced-testimony but apply the view of false-patterns-and-coercion."
+        },
+        {
+          "rule": "access",
+          "pointer": "/spec/actions/1/kind",
+          "value": "read",
+          "reject": "Promote act-2 to a reading."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/actions/0",
+        "status": "open",
+        "locator": "Eco, seventh day, first night exchange with Jorge, guide synopsis only",
+        "evidence": "secondary",
+        "criterion": "Disclosure and material intervention remain separate from textual authorship."
+      }
+    },
+    {
+      "id": "name-of-the-rose-timeline",
+      "path": "data/name-of-the-rose-timeline/geography.json",
+      "chart": "timeline",
+      "grammar": "timeline",
+      "auditRows": [
+        [
+          "new-collections",
+          "/sheets/16",
+          "name-of-the-rose-timeline"
+        ],
+        [
+          "abbey",
+          "/findings/3",
+          "abbey-survey"
+        ],
+        [
+          "abbey",
+          "/findings/4",
+          "abbey-fall"
+        ],
+        [
+          "abbey",
+          "/findings/5",
+          "abbey-vat"
+        ],
+        [
+          "abbey",
+          "/findings/6",
+          "abbey-cipher"
+        ],
+        [
+          "abbey",
+          "/findings/7",
+          "abbey-capture"
+        ],
+        [
+          "abbey",
+          "/findings/8",
+          "abbey-benno"
+        ],
+        [
+          "abbey",
+          "/findings/9",
+          "abbey-trial"
+        ],
+        [
+          "abbey",
+          "/findings/10",
+          "abbey-trumpets"
+        ],
+        [
+          "abbey",
+          "/findings/11",
+          "abbey-fire"
+        ],
+        [
+          "abbey",
+          "/findings/12",
+          "abbey-frame"
+        ],
+        [
+          "abbey",
+          "/findings/13",
+          "abbey-time"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "nr-days-1-3",
+          "events": [
+            "nr-d1-prime",
+            "nr-d1-terce",
+            "nr-d1-sext",
+            "nr-d1-nones",
+            "nr-d1-scrip",
+            "nr-d1-vespers",
+            "nr-d1-compline",
+            "nr-d2-matins",
+            "nr-d2-prime",
+            "nr-d2-vespers",
+            "nr-d2-compline",
+            "nr-d2-night",
+            "nr-d3-lauds",
+            "nr-d3-nones",
+            "nr-d3-compline",
+            "nr-d3-night"
+          ],
+          "tracks": [
+            "nr-inquiry",
+            "nr-codex",
+            "nr-deaths",
+            "nr-abbey"
+          ]
+        },
+        {
+          "id": "nr-days-4-5",
+          "events": [
+            "nr-d4-lauds",
+            "nr-d4-terce",
+            "nr-d4-sext",
+            "nr-d4-compline",
+            "nr-d4-night",
+            "nr-d5-prime",
+            "nr-d5-terce",
+            "nr-d5-sext",
+            "nr-d5-nones",
+            "nr-d5-compline"
+          ],
+          "tracks": [
+            "nr-codex",
+            "nr-deaths",
+            "nr-abbey"
+          ]
+        },
+        {
+          "id": "nr-climax-two-nights",
+          "events": [
+            "nr-d6-matins",
+            "nr-d6-lauds",
+            "nr-d6-prime",
+            "nr-d6-terce",
+            "nr-d6-sext",
+            "nr-d6-nones",
+            "nr-d6-compline",
+            "nr-d7-night1",
+            "nr-d7-night2",
+            "nr-last-page"
+          ],
+          "tracks": [
+            "nr-inquiry",
+            "nr-codex",
+            "nr-deaths",
+            "nr-abbey"
+          ]
+        },
+        {
+          "id": "nr-canonical-dial",
+          "events": [
+            "nr-manuscript",
+            "nr-prologue",
+            "nr-dolcino",
+            "nr-adelmo",
+            "nr-d1-prime",
+            "nr-d1-terce",
+            "nr-d1-sext",
+            "nr-d1-nones",
+            "nr-d1-scrip",
+            "nr-d1-vespers",
+            "nr-d1-compline",
+            "nr-d2-matins",
+            "nr-d2-prime",
+            "nr-d2-vespers",
+            "nr-d2-compline",
+            "nr-d2-night",
+            "nr-d3-lauds",
+            "nr-d3-nones",
+            "nr-d3-compline",
+            "nr-d3-night",
+            "nr-d4-lauds",
+            "nr-d4-terce",
+            "nr-d4-sext",
+            "nr-d4-compline",
+            "nr-d4-night",
+            "nr-d5-prime",
+            "nr-d5-terce",
+            "nr-d5-sext",
+            "nr-d5-nones",
+            "nr-d5-compline",
+            "nr-d6-matins",
+            "nr-d6-lauds",
+            "nr-d6-prime",
+            "nr-d6-terce",
+            "nr-d6-sext",
+            "nr-d6-nones",
+            "nr-d6-compline",
+            "nr-d7-night1",
+            "nr-d7-night2",
+            "nr-last-page"
+          ],
+          "tracks": [
+            "nr-inquiry",
+            "nr-codex",
+            "nr-deaths",
+            "nr-abbey"
+          ]
+        },
+        {
+          "id": "nr-codex-vs-trumpets",
+          "events": [
+            "nr-manuscript",
+            "nr-prologue",
+            "nr-dolcino",
+            "nr-adelmo",
+            "nr-d1-prime",
+            "nr-d1-terce",
+            "nr-d1-sext",
+            "nr-d1-nones",
+            "nr-d1-scrip",
+            "nr-d1-vespers",
+            "nr-d1-compline",
+            "nr-d2-matins",
+            "nr-d2-prime",
+            "nr-d2-vespers",
+            "nr-d2-compline",
+            "nr-d2-night",
+            "nr-d3-lauds",
+            "nr-d3-nones",
+            "nr-d3-compline",
+            "nr-d3-night",
+            "nr-d4-lauds",
+            "nr-d4-terce",
+            "nr-d4-sext",
+            "nr-d4-compline",
+            "nr-d4-night",
+            "nr-d5-prime",
+            "nr-d5-terce",
+            "nr-d5-sext",
+            "nr-d5-nones",
+            "nr-d5-compline",
+            "nr-d6-matins",
+            "nr-d6-lauds",
+            "nr-d6-prime",
+            "nr-d6-terce",
+            "nr-d6-sext",
+            "nr-d6-nones",
+            "nr-d6-compline",
+            "nr-d7-night1",
+            "nr-d7-night2",
+            "nr-last-page"
+          ],
+          "tracks": [
+            "nr-codex",
+            "nr-deaths"
+          ]
+        },
+        {
+          "id": "nr-reading-order",
+          "events": [
+            "nr-manuscript",
+            "nr-prologue",
+            "nr-d1-prime",
+            "nr-adelmo",
+            "nr-d1-terce",
+            "nr-d1-sext",
+            "nr-d1-nones",
+            "nr-d1-scrip",
+            "nr-d1-vespers",
+            "nr-d1-compline",
+            "nr-d2-matins",
+            "nr-d2-prime",
+            "nr-d2-vespers",
+            "nr-d2-compline",
+            "nr-d2-night",
+            "nr-d3-lauds",
+            "nr-dolcino",
+            "nr-d3-nones",
+            "nr-d3-compline",
+            "nr-d3-night",
+            "nr-d4-lauds",
+            "nr-d4-terce",
+            "nr-d4-sext",
+            "nr-d4-compline",
+            "nr-d4-night",
+            "nr-d5-prime",
+            "nr-d5-terce",
+            "nr-d5-sext",
+            "nr-d5-nones",
+            "nr-d5-compline",
+            "nr-d6-matins",
+            "nr-d6-lauds",
+            "nr-d6-prime",
+            "nr-d6-terce",
+            "nr-d6-sext",
+            "nr-d6-nones",
+            "nr-d6-compline",
+            "nr-d7-night1",
+            "nr-d7-night2",
+            "nr-last-page"
+          ],
+          "tracks": [
+            "nr-inquiry",
+            "nr-codex",
+            "nr-deaths",
+            "nr-abbey"
+          ]
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "nr-days-4-5"
+          },
+          "reject": "Retain nr-days-1-3 but apply the view of nr-days-4-5."
+        },
+        {
+          "rule": "night",
+          "pointer": "/events/38/readingOrder",
+          "value": 44,
+          "reject": "Read the second Night before the first."
+        }
+      ]
+    },
+    {
+      "id": "odyssey-itinerary",
+      "path": "data/odyssey-itinerary/geography.json",
+      "chart": "diagram",
+      "grammar": "itinerary",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/39",
+          "odyssey-itinerary"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "confirmed-dwells-only",
+          "key": "m=dwells",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "verified-landfalls",
+          "key": "m=verified-only",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "scheria-day18-sighting",
+          "key": "f=scheria-sighting;s=5",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "telemachus-embassy",
+          "key": "l=telemachus",
+          "hotspots": 47,
+          "active": true
+        },
+        {
+          "id": "ogygia-raft-clock",
+          "key": "l=raft-clock",
+          "hotspots": 46,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "verified-landfalls"
+          },
+          "reject": "Retain confirmed-dwells-only but apply the view of verified-landfalls."
+        },
+        {
+          "rule": "dwells",
+          "pointer": "/spec/samples/12/kind",
+          "value": "dwell",
+          "reject": "Count sparta-request as a stay."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/samples/12",
+        "status": "open",
+        "locator": "Butler, Odyssey IV, Menelaus after the Proteus episode. V, Phaeacian mountains. VI, appeal to Nausicaa",
+        "evidence": "primary",
+        "criterion": "Neither the declined invitation nor the offshore sighting increases confirmed dwell."
+      }
+    },
+    {
+      "id": "odyssey-matrix",
+      "path": "data/odyssey-matrix/geography.json",
+      "chart": "diagram",
+      "grammar": "matrix",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/40",
+          "odyssey-matrix"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "scar-recurrence",
+          "key": "f=scar;k=boar-scar,orchard,scar",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "living-trees-motif",
+          "key": "f=bed;k=bed,living-trees,orchard",
+          "hotspots": 34,
+          "active": true
+        },
+        {
+          "id": "penelope-counter-test",
+          "key": "l=penelope;s=7",
+          "hotspots": 38,
+          "active": true
+        },
+        {
+          "id": "four-evidence-signs",
+          "key": "f=orchard;k=bed,god,orchard,scar",
+          "hotspots": 53,
+          "active": true
+        },
+        {
+          "id": "sign-convergence-density",
+          "key": "m=density",
+          "hotspots": 107,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "living-trees-motif"
+          },
+          "reject": "Retain scar-recurrence but apply the view of living-trees-motif."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/columns/10/note",
+        "status": "open",
+        "locator": "Odyssey, Butler trans., Gutenberg 1727, XXIV, orchard answer to Laertes",
+        "evidence": "primary",
+        "criterion": "Store gifted trees and promised rows as separate quantities and statuses."
+      }
+    },
+    {
+      "id": "outer-dark-testimony",
+      "path": "data/outer-dark-testimony/geography.json",
+      "chart": "diagram",
+      "grammar": "testimony",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/41",
+          "outer-dark-testimony"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "attested-firsthand-witnesses",
+          "key": "m=firsthand-only",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "lies-rumors-and-offstage-gaps",
+          "key": "m=disputed-highlight",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "rinthy-search-provenance",
+          "key": "f=w-rinthy",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "salter-boots-and-triune-wake",
+          "key": "l=cr-salter-boots",
+          "hotspots": 51,
+          "active": true
+        },
+        {
+          "id": "second-fire-reckoning",
+          "key": "f=act-09-second-fire;s=8",
+          "hotspots": 51,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "lies-rumors-and-offstage-gaps"
+          },
+          "reject": "Retain attested-firsthand-witnesses but apply the view of lies-rumors-and-offstage-gaps."
+        },
+        {
+          "rule": "access",
+          "pointer": "/spec/actions/3/kind",
+          "value": "read",
+          "reject": "Promote act-04-tinker-rescue to a reading."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/actions/3",
+        "status": "open",
+        "locator": "Sepich, Contents of Divisions in Outer Dark, pp. 19–23 and 29–33",
+        "evidence": "secondary",
+        "criterion": "Physical custody does not verify what Rinthy knows about the tinker’s location."
+      }
+    },
+    {
+      "id": "piranesi-concordance",
+      "path": "data/piranesi-concordance/geography.json",
+      "chart": "diagram",
+      "grammar": "concordance",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/42",
+          "piranesi-concordance"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "exact-base-only",
+          "key": "m=exact",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "merged-plurals-erasure",
+          "key": "m=thematic",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "density-rank-parts",
+          "key": "m=density-sort",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "part6-flood-surge",
+          "key": "f=part-6;s=6",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "statues-across-worlds",
+          "key": "f=statue;s=7",
+          "hotspots": 79,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "merged-plurals-erasure"
+          },
+          "reject": "Retain exact-base-only but apply the view of merged-plurals-erasure."
+        },
+        {
+          "rule": "unsupported",
+          "pointer": "/spec/units/0/sha256",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000",
+          "reject": "Attach a spurious digest to an estimated denominator."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/cells/0",
+        "status": "open",
+        "locator": "Clarke, Piranesi, Part One, Ninth Vestibule. Publisher listing establishes work only. Live spec.tokenizer states estimated part lengths.",
+        "evidence": "inferred",
+        "criterion": "Missing text and estimated lengths cannot support measured zeros, concordance ports or rates per thousand."
+      }
+    },
+    {
+      "id": "pirate-freedom-forks",
+      "path": "data/pirate-freedom-forks/geography.json",
+      "chart": "diagram",
+      "grammar": "forks",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/43",
+          "pirate-freedom-forks"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "enacted-pirate-spine",
+          "key": "m=canonical-only",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "counterfactual-loop-conditions",
+          "key": "m=counterfactual",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "flip-veracruz-departure",
+          "key": "m=flip-assumption;f=st-veracruz",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "valentin-and-open-ending",
+          "key": "l=disputed",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "miami-flight-loop-gate",
+          "key": "f=st-miami;s=5",
+          "hotspots": 36,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "counterfactual-loop-conditions"
+          },
+          "reject": "Retain enacted-pirate-spine but apply the view of counterfactual-loop-conditions."
+        },
+        {
+          "rule": "enacted",
+          "pointer": "/spec/transitions/8/mode",
+          "value": "enacted",
+          "reject": "Give tr-loopback-ignacio enacted status."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/transitions/8",
+        "status": "control",
+        "locator": "Wolfe, Pirate Freedom, Macmillan chapter 1 excerpt, monastery farewell",
+        "evidence": "inferred",
+        "criterion": "tr-loopback-ignacio requires the bootstrap hypothesis. The enacted traversal terminates without the identity claim."
+      }
+    },
+    {
+      "id": "rifters-flow",
+      "path": "data/rifters-flow/geography.json",
+      "chart": "diagram",
+      "grammar": "flow",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/44",
+          "rifters-flow"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "cascadia-containment-breach",
+          "key": "m=active-only;s=3",
+          "hotspots": 29,
+          "active": true
+        },
+        {
+          "id": "five-year-clock-split",
+          "key": "l=art-five-year-clocks;s=5",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "maelstrom-digital-amplification",
+          "key": "l=maelstrom-wildlife",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "seppuku-prognosis-shift",
+          "key": "l=seppuku-burn;s=7",
+          "hotspots": 36,
+          "active": true
+        },
+        {
+          "id": "clarke-seabed-to-sudbury",
+          "key": "l=clarke-ascent",
+          "hotspots": 36,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "five-year-clock-split"
+          },
+          "reject": "Retain cascadia-containment-breach but apply the view of five-year-clock-split."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/stages/4/note",
+        "status": "control",
+        "locator": "Maelstrom, Feedbooks, p. 117, Warhorse opening, compare p. 10",
+        "evidence": "primary",
+        "criterion": "Retain the strict lower bound independently of the visit interval."
+      }
+    },
+    {
+      "id": "sorcerers-house-testimony",
+      "path": "data/sorcerers-house-testimony/geography.json",
+      "chart": "diagram",
+      "grammar": "testimony",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/45",
+          "sorcerers-house-testimony"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "attested-firsthand",
+          "key": "m=firsthand-only",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "letter44-disputes",
+          "key": "m=disputed-highlight",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "carrier-derivations",
+          "key": "m=channel-trace",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "trace-letter-44",
+          "key": "f=letter-44",
+          "hotspots": 46,
+          "active": true
+        },
+        {
+          "id": "step-martha-deed",
+          "key": "f=sh-a7;s=6",
+          "hotspots": 46,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "letter44-disputes"
+          },
+          "reject": "Retain attested-firsthand but apply the view of letter44-disputes."
+        },
+        {
+          "rule": "access",
+          "pointer": "/spec/actions/0/kind",
+          "value": "read",
+          "reject": "Promote sh-a1 to a reading."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/actions/0",
+        "status": "control",
+        "locator": "Wolfe, The Sorcerer’s House, Macmillan excerpt, Letter 1 to Shell",
+        "evidence": "primary",
+        "criterion": "Composing letter-1 cannot itself establish Shell read it."
+      }
+    },
+    {
+      "id": "sun-eater-board",
+      "path": "data/sun-eater-board/geography.json",
+      "chart": "diagram",
+      "grammar": "faction-board",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/46",
+          "sun-eater-board"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "ch1-forum-memory",
+          "key": "m=memory-view",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "ch3-retrospect-correction",
+          "key": "m=retrospect-view",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "hearsay-and-belief-audit",
+          "key": "m=hypothesis",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "reception-spine-steps",
+          "key": "m=chain-only",
+          "hotspots": 25,
+          "active": true
+        },
+        {
+          "id": "marlowe-ego-web",
+          "key": "f=hadrian;h=2",
+          "hotspots": 25,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "ch3-retrospect-correction"
+          },
+          "reject": "Retain ch1-forum-memory but apply the view of ch3-retrospect-correction."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/hub/facets/3/note",
+        "status": "control",
+        "locator": "The Fangs of Oannos, Baen, ch. 1, exchange before the shuttles descend",
+        "evidence": "primary",
+        "criterion": "Retain Hadrian as speaker and keep the tribute edge hypothetical."
+      }
+    },
+    {
+      "id": "sun-eater-genealogy",
+      "path": "data/sun-eater-genealogy/geography.json",
+      "chart": "genealogy",
+      "grammar": "genealogy",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/47",
+          "sun-eater-genealogy"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "hadrian-marlowe-cone",
+          "members": [
+            "alienor",
+            "alistair",
+            "amalia",
+            "cassandra",
+            "ciaran",
+            "crispin",
+            "elena",
+            "elmira",
+            "fuchsia",
+            "hadrian",
+            "liliana",
+            "old-sabine",
+            "rhea",
+            "talia",
+            "timon"
+          ],
+          "edges": 11,
+          "unions": 1,
+          "portals": 0,
+          "paradox": true
+        },
+        {
+          "id": "marlowe-kephalos-panel",
+          "members": [
+            "alienor",
+            "alistair",
+            "amalia",
+            "cassandra",
+            "ciaran",
+            "crispin",
+            "elena",
+            "elmira",
+            "fuchsia",
+            "gibson",
+            "hadrian",
+            "liliana",
+            "old-sabine",
+            "rhea",
+            "sabine",
+            "talia",
+            "timon",
+            "valka"
+          ],
+          "edges": 13,
+          "unions": 1,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "imperial-avent-panel",
+          "members": [
+            "adam",
+            "alexander",
+            "helios",
+            "maria",
+            "selene",
+            "titania",
+            "william"
+          ],
+          "edges": 3,
+          "unions": 1,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "brethren-orphan-ontological",
+          "members": [
+            "adam",
+            "alexander",
+            "alienor",
+            "alistair",
+            "amalia",
+            "anais",
+            "balian",
+            "brethren",
+            "cassandra",
+            "ciaran",
+            "crispin",
+            "dorian",
+            "elena",
+            "elmira",
+            "fuchsia",
+            "gibson",
+            "hadrian",
+            "helios",
+            "liliana",
+            "luthor",
+            "maria",
+            "old-sabine",
+            "orphan",
+            "rhea",
+            "sabine",
+            "selene",
+            "talia",
+            "timon",
+            "titania",
+            "valka",
+            "william"
+          ],
+          "edges": 1,
+          "unions": 0,
+          "portals": 0,
+          "paradox": false
+        },
+        {
+          "id": "jadd-and-gododdin-era",
+          "members": [
+            "adam",
+            "alexander",
+            "alienor",
+            "alistair",
+            "amalia",
+            "anais",
+            "balian",
+            "brethren",
+            "cassandra",
+            "ciaran",
+            "crispin",
+            "dorian",
+            "elena",
+            "elmira",
+            "fuchsia",
+            "gibson",
+            "hadrian",
+            "helios",
+            "liliana",
+            "luthor",
+            "maria",
+            "old-sabine",
+            "orphan",
+            "rhea",
+            "sabine",
+            "selene",
+            "talia",
+            "timon",
+            "titania",
+            "valka",
+            "william"
+          ],
+          "edges": 19,
+          "unions": 3,
+          "portals": 0,
+          "paradox": false
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "marlowe-kephalos-panel"
+          },
+          "reject": "Retain hadrian-marlowe-cone but apply the view of marlowe-kephalos-panel."
+        },
+        {
+          "rule": "typed-kin",
+          "pointer": "/edges/8/kind",
+          "value": "parent",
+          "reject": "Promote liliana → elena from kin to direct parentage."
+        }
+      ],
+      "review": {
+        "pointer": "/edges/8",
+        "status": "open",
+        "locator": "Christopher Ruocchio, Empire of Silence, ch. 1, account of Hadrian’s birth and titles. Compare Highmatter A001, Hadrian Marlowe, Willing Conscript, opening paragraph.",
+        "evidence": "disputed",
+        "criterion": "old-sabine belongs four ranks above hadrian. sabine is Crispin’s sister in the panel. The six sister links stay lateral. The ontological preset retains only brethren→orphan creation. Selene, Helios and Alexander share a single row."
+      },
+      "relation": [
+        "liliana",
+        "elena",
+        "kin"
+      ]
+    },
+    {
+      "id": "suttree-concordance",
+      "path": "data/suttree-concordance/geography.json",
+      "chart": "diagram",
+      "grammar": "concordance",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/48",
+          "suttree-concordance"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "exact-lexical-anchors",
+          "key": "m=exact",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "merged-thematic-recurrence",
+          "key": "m=thematic",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "density-rate-ranking",
+          "key": "m=density-sort",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "twin-and-dead-double",
+          "key": "l=twin;f=twin",
+          "hotspots": 82,
+          "active": true
+        },
+        {
+          "id": "typhoid-and-mcanally-finale",
+          "key": "f=u-typhoid-exit;s=7",
+          "hotspots": 82,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "merged-thematic-recurrence"
+          },
+          "reject": "Retain exact-lexical-anchors but apply the view of merged-thematic-recurrence."
+        },
+        {
+          "rule": "unsupported",
+          "pointer": "/spec/units/0/sha256",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000",
+          "reject": "Attach a spurious digest to an estimated denominator."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/cells/0",
+        "status": "open",
+        "locator": "Sepich, Content of Divisions in Suttree, opening pp. 7–29",
+        "evidence": "secondary",
+        "criterion": "A division synopsis may support thematic presence but no lexical count."
+      }
+    },
+    {
+      "id": "ulysses-score",
+      "path": "data/ulysses-score/geography.json",
+      "chart": "diagram",
+      "grammar": "score",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/49",
+          "ulysses-score"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "street-and-piano-cues",
+          "key": "m=cues-only",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "ormond-sung-arias",
+          "key": "m=voices-only",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "echoes-and-stopped-watch",
+          "key": "m=recollections",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "blind-tuner-tap-chain",
+          "key": "f=stripling-tap",
+          "hotspots": 30,
+          "active": true
+        },
+        {
+          "id": "sirens-mappari-climax",
+          "key": "f=bloom-martha-echo;s=7",
+          "hotspots": 30,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "ormond-sung-arias"
+          },
+          "reject": "Retain street-and-piano-cues but apply the view of ormond-sung-arias."
+        },
+        {
+          "rule": "reprise",
+          "pointer": "/spec/cues/5/echoOf",
+          "value": "tuning-fork",
+          "reject": "Make tuning-fork its own source."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/cues/0",
+        "status": "open",
+        "locator": "Joyce, Gutenberg 4300, episode 10 opening and episode 18, St George’s bells",
+        "evidence": "primary",
+        "criterion": "The watch alone supplies no audible bell."
+      }
+    },
+    {
+      "id": "vineland-testimony",
+      "path": "data/vineland-testimony/geography.json",
+      "chart": "diagram",
+      "grammar": "testimony",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/50",
+          "vineland-testimony"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "attested-archival-access",
+          "key": "m=firsthand-only",
+          "hotspots": 44,
+          "active": true
+        },
+        {
+          "id": "rumors-and-vond-claim",
+          "key": "m=disputed-highlight",
+          "hotspots": 44,
+          "active": true
+        },
+        {
+          "id": "film-reel-derivation",
+          "key": "m=channel-trace",
+          "hotspots": 44,
+          "active": true
+        },
+        {
+          "id": "trace-prairie-provenance",
+          "key": "f=w:prairie",
+          "hotspots": 44,
+          "active": true
+        },
+        {
+          "id": "step-rex84-recall",
+          "key": "f=vl-a9;s=8",
+          "hotspots": 44,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "rumors-and-vond-claim"
+          },
+          "reject": "Retain attested-archival-access but apply the view of rumors-and-vond-claim."
+        },
+        {
+          "rule": "access",
+          "pointer": "/spec/actions/0/kind",
+          "value": "read",
+          "reject": "Promote vl-a1 to a reading."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/actions/5",
+        "status": "open",
+        "locator": "Time and Anachronism in Pynchon’s Vineland, analysis of H14, HH6 and H6",
+        "evidence": "secondary",
+        "criterion": "Prairie’s access is to a later screening. She cannot become a firsthand witness of the filmed event."
+      }
+    },
+    {
+      "id": "wheel-of-time-cosmology",
+      "path": "data/wheel-of-time-cosmology/geography.json",
+      "chart": "diagram",
+      "grammar": "cosmology",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/51",
+          "wheel-of-time-cosmology"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "third-age-local-wind",
+          "key": "m=downstream;f=age-3",
+          "hotspots": 64,
+          "active": true
+        },
+        {
+          "id": "fading-story-to-oblivion",
+          "key": "f=oblivion-node;k=kin,scar",
+          "hotspots": 64,
+          "active": true
+        },
+        {
+          "id": "editorial-seven-spokes",
+          "key": "l=anomalies",
+          "hotspots": 64,
+          "active": true
+        },
+        {
+          "id": "seven-unweighted-ages",
+          "key": "l=seven-ages",
+          "hotspots": 64,
+          "active": true
+        },
+        {
+          "id": "age-returns-recurrence",
+          "key": "m=upstream;f=age-return",
+          "hotspots": 64,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "fading-story-to-oblivion"
+          },
+          "reject": "Retain third-age-local-wind but apply the view of fading-story-to-oblivion."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/astrolabe/nodes/4/note",
+        "status": "control",
+        "locator": "The Eye of the World, ch. 1, An Empty Road, opening paragraph, Tor excerpt",
+        "evidence": "primary",
+        "criterion": "Keep the seven-spoke editorial layer separately switchable from the chapter’s memory sequence."
+      }
+    },
+    {
+      "id": "wizard-knight-cosmology",
+      "path": "data/wizard-knight-cosmology/geography.json",
+      "chart": "diagram",
+      "grammar": "cosmology",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/52",
+          "wizard-knight-cosmology"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "seven-worlds-higher-ascent",
+          "key": "l=higher-worlds",
+          "hotspots": 63,
+          "active": true
+        },
+        {
+          "id": "lower-worlds-aelfrice-niflheim",
+          "key": "l=lower-worlds",
+          "hotspots": 63,
+          "active": true
+        },
+        {
+          "id": "skai-twenty-year-dilation",
+          "key": "m=upstream;f=skai-dilation",
+          "hotspots": 63,
+          "active": true
+        },
+        {
+          "id": "letter-to-ben-parallel",
+          "key": "l=anomalies;f=america-letter",
+          "hotspots": 63,
+          "active": true
+        },
+        {
+          "id": "mythgarthr-middle-axis",
+          "key": "l=core;f=mythgarthr-core",
+          "hotspots": 63,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "lower-worlds-aelfrice-niflheim"
+          },
+          "reject": "Retain seven-worlds-higher-ascent but apply the view of lower-worlds-aelfrice-niflheim."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/astrolabe/nodes/5/note",
+        "status": "control",
+        "locator": "The Knight, ch. 1, Dear Ben, opening two paragraphs, Macmillan excerpt",
+        "evidence": "primary",
+        "criterion": "The address and reported vision cannot supply a receipt event."
+      }
+    },
+    {
+      "id": "zafon-epistemic",
+      "path": "data/zafon-epistemic/geography.json",
+      "chart": "diagram",
+      "grammar": "epistemic",
+      "auditRows": [
+        [
+          "diagrams-65",
+          "/records/53",
+          "zafon-epistemic"
+        ]
+      ],
+      "projections": [
+        {
+          "id": "official-surface-veil",
+          "key": "m=narrator-mask",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "bibliographic-imprints-tier1",
+          "key": "m=tier-1;l=z-carax",
+          "hotspots": 21,
+          "active": true
+        },
+        {
+          "id": "isabella-revised-testimony",
+          "key": "l=z-martin;f=claim-4",
+          "hotspots": 27,
+          "active": true
+        },
+        {
+          "id": "david-martin-unreliable",
+          "key": "m=gaps-2-3;f=claim-7",
+          "hotspots": 24,
+          "active": true
+        },
+        {
+          "id": "stolen-identities-vargas",
+          "key": "l=z-regime;f=claim-3",
+          "hotspots": 27,
+          "active": true
+        }
+      ],
+      "mutations": [
+        {
+          "rule": "preset-binding",
+          "pointer": "/dynamic/presets/0",
+          "value": {
+            "useSettingsFrom": "bibliographic-imprints-tier1"
+          },
+          "reject": "Retain official-surface-veil but apply the view of bibliographic-imprints-tier1."
+        }
+      ],
+      "review": {
+        "pointer": "/spec/tiers/0/items/0/evidence",
+        "status": "control",
+        "locator": "The Prisoner of Heaven, English preview ISBN 9781780222851, epigraph and Part I ch. 1. Compare The Shadow of the Wind excerpt, Cabestany edition.",
+        "evidence": "primary",
+        "criterion": "Index imprint, reading and narrated action independently."
+      }
+    }
+  ],
+  "previous": [
+    "aegypt",
+    "aegypt-timeline",
+    "asoiaf",
+    "asoiaf-genealogy",
+    "asoiaf-timeline",
+    "babel",
+    "babel-timeline",
+    "banished",
+    "banished-timeline",
+    "bas-lag",
+    "bas-lag-new-crobuzon",
+    "bas-lag-timeline",
+    "between-two-fires",
+    "between-two-fires-timeline",
+    "black-company",
+    "black-company-timeline",
+    "blood-meridian",
+    "blood-meridian-flow",
+    "blood-meridian-timeline",
+    "border-trilogy",
+    "border-trilogy-timeline",
+    "broken-earth",
+    "broken-earth-genealogy",
+    "broken-earth-timeline",
+    "coldfire",
+    "coldfire-timeline",
+    "covenant",
+    "covenant-timeline",
+    "dark-genealogy",
+    "dark-mandala",
+    "dark-timeline",
+    "dark-winden",
+    "divine-comedy",
+    "divine-comedy-timeline",
+    "dune-arrakis",
+    "dune-genealogy",
+    "dune-imperium",
+    "dune-timeline",
+    "dying-earth",
+    "dying-earth-timeline",
+    "earthsea",
+    "earthsea-timeline",
+    "elderlings",
+    "elderlings-genealogy",
+    "elderlings-timeline",
+    "elric",
+    "elric-timeline",
+    "empire-of-salt",
+    "empire-of-salt-darien",
+    "empire-of-salt-timeline",
+    "expanse",
+    "expanse-rings",
+    "expanse-timeline",
+    "firefall",
+    "firefall-phase",
+    "firefall-timeline",
+    "first-law",
+    "first-law-board",
+    "first-law-genealogy",
+    "first-law-theaters",
+    "first-law-timeline",
+    "foundation",
+    "foundation-timeline",
+    "foundation-trantor",
+    "gormenghast",
+    "gormenghast-outer",
+    "gormenghast-timeline",
+    "gravitys-rainbow",
+    "gravitys-rainbow-timeline",
+    "green-bone",
+    "green-bone-genealogy",
+    "green-bone-janloon",
+    "green-bone-timeline",
+    "hyperion",
+    "hyperion-genealogy",
+    "hyperion-timeline",
+    "hyperion-web",
+    "inherent-vice",
+    "inherent-vice-board",
+    "inherent-vice-timeline",
+    "journey-to-the-west",
+    "journey-to-the-west-hierarchy",
+    "journey-to-the-west-timeline",
+    "kharkanas",
+    "little-big",
+    "little-big-genealogy",
+    "little-big-timeline",
+    "malazan",
+    "malazan-chain-flow",
+    "malazan-cosmology",
+    "malazan-genealogy",
+    "malazan-timeline",
+    "mason-dixon",
+    "mason-dixon-timeline",
+    "middle-earth",
+    "middle-earth-beleriand",
+    "middle-earth-genealogy",
+    "middle-earth-timeline",
+    "moby-dick",
+    "moby-dick-matrix",
+    "moby-dick-timeline",
+    "mrs-dalloway",
+    "mrs-dalloway-mandala",
+    "mrs-dalloway-timeline",
+    "necromancers",
+    "odyssey",
+    "odyssey-genealogy",
+    "odyssey-timeline",
+    "outer-dark",
+    "outer-dark-timeline",
+    "piranesi",
+    "piranesi-epistemic",
+    "piranesi-timeline",
+    "pirate-freedom",
+    "pirate-freedom-timeline",
+    "red-rising",
+    "red-rising-genealogy",
+    "red-rising-hierarchy",
+    "red-rising-mars",
+    "red-rising-mercury",
+    "red-rising-timeline",
+    "rifters",
+    "rifters-abyss",
+    "rifters-timeline",
+    "second-apocalypse",
+    "second-apocalypse-cosmology",
+    "second-apocalypse-genealogy",
+    "second-apocalypse-timeline",
+    "solar-blue-green",
+    "solar-cycle-epistemic",
+    "solar-cycle-genealogy",
+    "solar-cycle-timeline",
+    "solar-whorl",
+    "sorcerers-house",
+    "sorcerers-house-timeline",
+    "sun-eater",
+    "sun-eater-emesh",
+    "sun-eater-timeline",
+    "sun-eater-worlds",
+    "suttree",
+    "suttree-timeline",
+    "three-body-galaxy",
+    "three-body-phase",
+    "three-body-sol",
+    "three-body-timeline",
+    "ulysses",
+    "ulysses-matrix",
+    "ulysses-timeline",
+    "urth",
+    "vineland",
+    "vineland-genealogy",
+    "vineland-timeline",
+    "wheel-of-time",
+    "wheel-of-time-genealogy",
+    "wheel-of-time-timeline",
+    "wizard-knight-mythgarthr",
+    "wizard-knight-timeline",
+    "wizard-knight-worlds",
+    "zafon",
+    "zafon-genealogy",
+    "zafon-timeline"
+  ],
+  "range": [
+    "2b37264714503e9594810ba2f6384fc356373f25",
+    "24e3dd9c56429f42f675ae4d0523153d3b307c4e"
+  ],
+  "runtime": "Python 3.10+ with assertions enabled, Node on PATH, repository root. No network or git history needed.",
+  "nodeReplay": "const C=require('./data/collection.json'), dia=require('./atlas/render/diagram'), tree=require('./atlas/render/genealogy'), time=require('./atlas/render/timeline-layout')\nconst results={}\nfor(const id of JSON.parse(require('fs').readFileSync(0,'utf8'))){\n const g=require('./data/'+id+'/geography.json'), out=[]\n function render(p){\n   let o={id:p.id}\n   if(g.chart==='diagram'){\n    const G=dia.prepare(g,p),s=dia.buildScene({},g,G,{},{dynamicView:p})\n    o.key=G._dynamicKey\n    o.hotspots=new Set(G.hits.map(x=>x.id)).size\n    o.active=G.meta?.dynamicActive??null\n   } else if(g.chart==='genealogy'){\n    const G=tree.prepare(g,p)\n    o.members=G.nodes.map(x=>x.id).sort()\n    o.edges=G.edges.length\n    o.unions=G.unions.length\n    o.portals=(G.portals||[]).length\n    o.paradox=!!G.axisRuler?.hasParadoxLoops\n   } else if(g.chart==='timeline'){\n    const G=time.prepare(g,p)\n    o.events=G.events.map(x=>x.id)\n    o.tracks=G.tracks.map(x=>x.id)\n   }\n   return o\n }\n const presets=g.dynamic?.presets||[]\n for(const p of presets)out.push(render(p))\n results[id]={positive:out,negative:presets.length?render({...presets[1],id:presets[0].id,label:presets[0].label,note:presets[0].note}):null}\n}\nprocess.stdout.write(JSON.stringify(results))\n",
+  "selfCheck": "import json,copy,subprocess\nfrom pathlib import Path\ndef load(path):return json.loads(Path(path).read_text())\nd=load('research/verification-v2/live-sheets.json')\ndef resolve(x,p):\n for k in p.split('/')[1:]:\n  k=k.replace('~1','/').replace('~0','~')\n  x=x[int(k) if type(x)==list else k]\n return x\nF=d['fixtures']\nids=[x['id'] for x in F]\nold=set(d['previous'])\nlive={s.split('/')[0] for s in load('data/collection.json')['maps']}\nassert ids==sorted(live-old)==d['targets'] and len(ids)==67 and len(old)==161 and old<=live\nassert [sum(x['chart']==c for x in F) for c in ['diagram','genealogy','timeline','land','elevation']]==[49,8,5,4,1]\naudits={k:load('research/audit-v2/'+k+'-audit.json')for k in ('diagrams-65','new-collections','epics','novels','abbey')}\ninv={r['id']:r for r in audits['diagrams-65']['inventory']}\nprojections=json.loads(subprocess.check_output(['node','-e',d['nodeReplay']],input=json.dumps(ids),text=True))\ndef test(rule,x,g):\n k=x['id']\n s=g.get('spec',{})\n if rule=='spatial-order':\n  a,b,n=x['order']\n  return g['settlements'][a]['at'][n]<g['settlements'][b]['at'][n]\n if rule=='tier-order':\n  a,b=g['strata'][1:3]\n  return 'Library'in a['label'] and 'Scriptorium'in b['label'] and a['top']<a['bottom']<=b['top']<b['bottom']\n if x['chart']=='timeline':\n  t={e['id']:e for e in g['events']}\n  if rule=='wall-order':\n   a,b=t['il-wall-erasure'],t['il-wall-breached']\n   return a['t']>b['t'] and a['readingOrder']<b['readingOrder'] and a['narrativeRole']=='vision'\n  if rule=='future':return t['aen-parade-heroes']['narrativeRole']=='vision'\n  if rule=='clipping':return t['dr-demeter-load']['t']<t['dr-demeter-load']['tAlt']\n  if rule=='prison':return t['mc-pharaon-arrival']['t']<t['mc-betrothal-arrest']['t']<t['mc-escape-tiboulen']['t']\n  if rule=='night':return t['nr-d7-night1']['readingOrder']<t['nr-d7-night2']['readingOrder']<t['nr-last-page']['readingOrder']\n if rule=='typed-kin':\n  return x['relation'] in [[e['from'],e['to'],e['kind']]for e in g['edges']]\n if rule=='postings':\n  p=[e for e in s['entries'] if e['kind'] in ('transfer','forfeited','seized')]\n  if k=='iliad-ledger' and sum(e['amount'] for e in p if e.get('unit')=='talent')!=20:return False\n  return [e['id']for e in p]==inv[k]['postingIds']\n if rule=='dwells':return [e['id']for e in s['samples'] if e['kind']=='dwell']==inv[k]['dwells']\n if rule=='enacted':return [e['id']for e in s['transitions'] if e['mode']=='enacted']==inv[k]['enactedOnly']\n if rule=='reprise':\n  return all(e.get('echoOf')!=e['id']for e in s['cues']) and [[e['id'],e['echoOf']]for e in s['cues']if 'echoOf'in e]==inv[k]['echoes']\n if rule=='access':return sum(e['kind']=='read'for e in s['actions'])==inv[k]['actionKinds'].get('read',0)\n if rule=='missing':\n  rows=s['rows']\n  return [r['id'] for r in rows if r.get('unavailable')]==['ch-96'] and sum(r['tokens']for r in rows if r.get('sha256'))==13652 and next(e for e in rows[0]['positions']if e['term']=='doubloon')['offsets']==[]\n if rule=='unsupported':return not any(r.get('sha256')for r in s['units'])\n raise ValueError(rule)\nfor x in F:\n k=x['id']\n g=load(x['path'])\n assert x['auditRows'] and x['mutations']\n for ref,p,i in x['auditRows']:\n  r=resolve(audits[ref],p)\n  assert r['id']==i\n  if ref=='diagrams-65':\n   assert x['review']['status']==('open' if r['patch'] else 'control')\n   assert x['review']['criterion']==r['invariant'] and resolve(g,r['pointer'])\n  if ref=='novels':\n   item=resolve(load(r['file']),r['pointer'])\n   if 'before'in r:assert item==r['before']\n   if 'record'in r:assert item['id']==r['record']\n  if ref=='epics':\n   for loc in r['addresses']:resolve(load(loc['path']),loc['pointer'])\n  if ref=='abbey':\n   for path,ptrs in r['targets'].items():\n    for ptr in ptrs:resolve(load(path),ptr)\n p=x['projections']\n assert projections[k]['positive']==p,k\n if p:\n  assert [v['id']for v in p]==[e['id']for e in g['dynamic']['presets']]\n  assert all(v.get('hotspots',1)>0 and v.get('members',[1]) and v.get('events',[1])for v in p)\n for m in x['mutations']:\n  rule=m['rule']\n  if rule=='preset-binding':\n   assert m['pointer']=='/dynamic/presets/0' and m['value']['useSettingsFrom']==p[1]['id']\n   q=projections[k]['negative']\n   assert q==dict(p[1],id=p[0]['id']) and q!=p[0],k\n   continue\n  assert test(rule,x,g),(k,'positive',rule)\n  alt=copy.deepcopy(g)\n  a,b=m['pointer'].rsplit('/',1)\n  dst=resolve(alt,a)\n  if type(dst)==list:b=int(b)\n  if rule=='unsupported':assert b not in dst\n  else:assert dst[b]!=m['value']\n  dst[b]=m['value']\n  assert test(rule,x,alt) is False,(k,'mutation survived',rule)\nassert sum(len(x['projections'])for x in F)==314\nassert sum(len(x['mutations'])for x in F)==102\n\nfor ref,n in [('epics',25),('novels',34),('abbey',15)]:\n assert len({i for x in F for f,p,i in x['auditRows']if f==ref})==n\nassert sum(x.get('review',{}).get('status')=='open' for x in F)==32\n# Shipped discrepancies. A fix must retire the matching sentinel after review.\nassert {k for k in ids if any(p.get('paradox') for p in projections[k]['positive'])}=={'black-company-genealogy','sun-eater-genealogy'}\nassert load('data/dracula-timeline/geography.json')['events'][28]['altDate']=='Telegram received 30 Oct at Varna'\nassert load('data/name-of-the-rose-testimony/geography.json')['spec']['actions'][0]['kind']=='compose'\nassert 'anden-refusal' in inv['green-bone-ledger']['postingIds']\n",
+  "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b"
+}

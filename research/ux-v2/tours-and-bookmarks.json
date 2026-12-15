@@ -1,0 +1,981 @@
+{
+  "id": "tours-and-bookmarks",
+  "title": "Atlas Tours and optional reading progress",
+  "summary": "Two guided voyages connect eight live sheets and four Douay-Rheims verses. The same bookmark can remember a view, preserve a local reading boundary and export a citation without sending reading history to another reader.",
+  "targets": [
+    "atlas/reader/main.js",
+    "atlas/reader/state.js",
+    "atlas/reader/dynamic-ui.js",
+    "atlas/reader/compositor.js",
+    "atlas/reader/journeys-ui.js",
+    "atlas/reader/compare.js",
+    "atlas/bible/reader.js",
+    "atlas/bible/path.js"
+  ],
+  "citations": [
+    {
+      "id": "route",
+      "type": "primary",
+      "label": "Mythograph reader, bindCompanions L8–34 and syncFromHash L307–375",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/main.js"
+    },
+    {
+      "id": "state",
+      "type": "primary",
+      "label": "Mythograph reader, state L250–276 and route codec L517–677",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/state.js"
+    },
+    {
+      "id": "dynamic",
+      "type": "primary",
+      "label": "Mythograph reader, applyDynamicParams L1891–2089 and playhead controls L1037–1179",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/dynamic-ui.js"
+    },
+    {
+      "id": "camera",
+      "type": "primary",
+      "label": "Mythograph reader, targetFor, fit and zoom L926–967",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/compositor.js"
+    },
+    {
+      "id": "journey",
+      "type": "primary",
+      "label": "Mythograph reader, volume merge L405–474 and showStop L683–722",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/journeys-ui.js"
+    },
+    {
+      "id": "compare",
+      "type": "primary",
+      "label": "Mythograph reader, Bible and sheet branches L379–442",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/compare.js"
+    },
+    {
+      "id": "verse",
+      "type": "primary",
+      "label": "Verse fragment parser, resumeLocation L662–677",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/bible/reader.js"
+    },
+    {
+      "id": "path",
+      "type": "primary",
+      "label": "Verse path storage key and site reconciliation L19–64",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/bible/path.js"
+    },
+    {
+      "id": "site",
+      "type": "primary",
+      "label": "Deployment base and full-spoiler default, README L3–11",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/README.md"
+    },
+    {
+      "id": "od",
+      "type": "primary",
+      "label": "Homer, Odyssey, Samuel Butler, Gutenberg 1727 text updated 2 November 2026",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+    },
+    {
+      "id": "ae",
+      "type": "primary",
+      "label": "Virgil, Aeneid, John Dryden, Gutenberg 228 text updated 5 December 2024",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt"
+    },
+    {
+      "id": "act27",
+      "type": "primary",
+      "label": "Acts 27, Douay-Rheims 1899, engDRA",
+      "url": "https://ebible.org/engDRA/ACT27.htm"
+    },
+    {
+      "id": "act28",
+      "type": "primary",
+      "label": "Acts 28, Douay-Rheims 1899, engDRA",
+      "url": "https://ebible.org/engDRA/ACT28.htm"
+    },
+    {
+      "id": "wcag",
+      "type": "primary",
+      "label": "WCAG 2.2 §§2.5.1, 2.5.7, 2.5.8, 2.4.11 and 1.4.10",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "id": "file",
+      "type": "secondary",
+      "label": "MDN Window.localStorage, origin and file URL caveats",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+    },
+    {
+      "id": "csl",
+      "type": "primary",
+      "label": "CSL data JSON Schema, Draft 7 input array",
+      "url": "https://raw.githubusercontent.com/citation-style-language/schema/master/schemas/input/csl-data.json"
+    },
+    {
+      "id": "bib",
+      "type": "secondary",
+      "label": "Classic BibTeX @misc fields and howpublished",
+      "url": "https://www.bibtex.org/EntryTypes/Misc/"
+    },
+    {
+      "id": "local-r01",
+      "type": "primary",
+      "label": "data/odyssey-itinerary/geography.json · /dynamic/presets/2",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/odyssey-itinerary/geography.json"
+    },
+    {
+      "id": "local-r02",
+      "type": "primary",
+      "label": "data/odyssey/odyssey-02.json · /routes/0/stops/16",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/odyssey/odyssey-02.json"
+    },
+    {
+      "id": "local-r03",
+      "type": "primary",
+      "label": "data/odyssey-timeline/geography.json · /events/27",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/odyssey-timeline/geography.json"
+    },
+    {
+      "id": "local-r04",
+      "type": "primary",
+      "label": "data/odyssey-genealogy/geography.json · /nodes/55",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/odyssey-genealogy/geography.json"
+    },
+    {
+      "id": "local-r05",
+      "type": "primary",
+      "label": "data/odyssey/odyssey-03.json · /routes/0/stops/1",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/odyssey/odyssey-03.json"
+    },
+    {
+      "id": "local-r06",
+      "type": "primary",
+      "label": "data/bible/dra.txt · raw text L32606",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt#L32606"
+    },
+    {
+      "id": "local-r07",
+      "type": "primary",
+      "label": "data/bible/dra.txt · raw text L32611",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt#L32611"
+    },
+    {
+      "id": "local-r08",
+      "type": "primary",
+      "label": "data/bible/dra.txt · raw text L32612",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt#L32612"
+    },
+    {
+      "id": "local-r09",
+      "type": "primary",
+      "label": "data/aeneid/aeneid-01.json · /routes/0/stops/6",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid/aeneid-01.json"
+    },
+    {
+      "id": "local-r10",
+      "type": "primary",
+      "label": "data/bible/dra.txt · raw text L32587",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt#L32587"
+    },
+    {
+      "id": "local-r11",
+      "type": "primary",
+      "label": "data/aeneid-timeline/geography.json · /events/13",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-timeline/geography.json"
+    },
+    {
+      "id": "local-r12",
+      "type": "primary",
+      "label": "data/aeneid-itinerary/geography.json · /dynamic/presets/4",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-itinerary/geography.json"
+    },
+    {
+      "id": "local-r13",
+      "type": "primary",
+      "label": "data/aeneid-genealogy/geography.json · /nodes/12",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-genealogy/geography.json"
+    },
+    {
+      "id": "local-r14",
+      "type": "primary",
+      "label": "data/aeneid-timeline/geography.json · /events/23",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/aeneid-timeline/geography.json"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "r01",
+      "chart": "diagram",
+      "sheet": "odyssey-itinerary",
+      "route": "#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock",
+      "path": "data/odyssey-itinerary/geography.json",
+      "target": "scheria-day18-sighting",
+      "requires": {
+        "odyssey": 5
+      },
+      "locator": "Butler V L2495–2501",
+      "evidence": "primary",
+      "sources": [
+        "od",
+        "local-r01"
+      ],
+      "prompt": "Look for the mountains. The first mark shows what can be seen offshore.",
+      "focus": "preset",
+      "sample": "scheria-sighting",
+      "step": 5,
+      "lens": "sea-clock",
+      "pointer": "/dynamic/presets/2"
+    },
+    {
+      "id": "r02",
+      "chart": "land",
+      "sheet": "odyssey",
+      "route": "#odyssey",
+      "path": "data/odyssey/odyssey-02.json",
+      "target": "Scheria",
+      "requires": {
+        "odyssey": 6
+      },
+      "locator": "Butler VI L2690–2702, 2830–2836",
+      "evidence": "primary",
+      "sources": [
+        "od",
+        "local-r02"
+      ],
+      "prompt": "Find Scheria at the end of the selected route. The atlas position represents a literary localization.",
+      "focus": "sheet plus proposed visit adapter",
+      "visit": {
+        "book": "odyssey-02.json",
+        "routeName": "Odysseus",
+        "routeIndex": 0,
+        "stopIndex": 16,
+        "occurrence": 1,
+        "placeKey": "Scheria"
+      },
+      "pointer": "/routes/0/stops/16"
+    },
+    {
+      "id": "r03",
+      "chart": "timeline",
+      "sheet": "odyssey-timeline",
+      "route": "#odyssey-timeline?event=od-day32-nausicaa",
+      "path": "data/odyssey-timeline/geography.json",
+      "target": "od-day32-nausicaa",
+      "requires": {
+        "odyssey": 6
+      },
+      "locator": "Butler VI L2830–2872",
+      "evidence": "primary",
+      "sources": [
+        "od",
+        "local-r03"
+      ],
+      "prompt": "Listen for the request for help. Keep the atlas day number in the reconstruction layer.",
+      "focus": "exact",
+      "timing": "inferred",
+      "pointer": "/events/27"
+    },
+    {
+      "id": "r04",
+      "chart": "genealogy",
+      "sheet": "odyssey-genealogy",
+      "route": "#odyssey-genealogy?mode=cone&focus=nausicaa&depth=1&node=nausicaa",
+      "path": "data/odyssey-genealogy/geography.json",
+      "target": "nausicaa",
+      "requires": {
+        "odyssey": 6
+      },
+      "locator": "Butler VI L2699–2703, 2940–2959",
+      "evidence": "primary",
+      "sources": [
+        "od",
+        "local-r04"
+      ],
+      "prompt": "Follow Nausicaa’s instructions to her mother. Why is the household part of the route?",
+      "focus": "exact",
+      "pointer": "/nodes/55"
+    },
+    {
+      "id": "r05",
+      "chart": "land",
+      "sheet": "odyssey",
+      "route": "#odyssey",
+      "path": "data/odyssey/odyssey-03.json",
+      "target": "Bay of Phorcys",
+      "requires": {
+        "odyssey": 13
+      },
+      "locator": "Butler XIII L5805–5828",
+      "evidence": "primary",
+      "sources": [
+        "od",
+        "local-r05"
+      ],
+      "prompt": "Odysseus reaches Ithaca asleep. Ask who knows the harbour.",
+      "focus": "sheet plus proposed visit adapter",
+      "visit": {
+        "book": "odyssey-03.json",
+        "routeName": "Odysseus",
+        "routeIndex": 0,
+        "stopIndex": 1,
+        "occurrence": 1,
+        "placeKey": "Bay of Phorcys"
+      },
+      "pointer": "/routes/0/stops/1"
+    },
+    {
+      "id": "r06",
+      "chart": "bible",
+      "sheet": "engDRA",
+      "route": "bible.html#ACT/27:39",
+      "path": "data/bible/dra.txt",
+      "target": "27:39",
+      "requires": {
+        "engDRA.ACT": 27
+      },
+      "locator": "Douay-Rheims 1899, Acts 27:39",
+      "evidence": "primary",
+      "sources": [
+        "act27",
+        "local-r06"
+      ],
+      "prompt": "Change witnesses. In daylight the crew sees a creek before it knows the land.",
+      "focus": "exact",
+      "line": 32606,
+      "companion": [
+        "ACT",
+        "27:39",
+        ""
+      ],
+      "compareKey": "#bible/ACT/27:39"
+    },
+    {
+      "id": "r07",
+      "chart": "bible",
+      "sheet": "engDRA",
+      "route": "bible.html#ACT/27:44",
+      "path": "data/bible/dra.txt",
+      "target": "27:44",
+      "requires": {
+        "engDRA.ACT": 27
+      },
+      "locator": "Douay-Rheims 1899, Acts 27:44",
+      "evidence": "primary",
+      "sources": [
+        "act27",
+        "local-r07"
+      ],
+      "prompt": "Everyone reaches land. Has the narrative supplied a name yet?",
+      "focus": "exact",
+      "line": 32611,
+      "companion": [
+        "ACT",
+        "27:44",
+        ""
+      ],
+      "compareKey": "#bible/ACT/27:44"
+    },
+    {
+      "id": "r08",
+      "chart": "bible",
+      "sheet": "engDRA",
+      "route": "bible.html#ACT/28:1",
+      "path": "data/bible/dra.txt",
+      "target": "28:1",
+      "requires": {
+        "engDRA.ACT": 28
+      },
+      "locator": "Douay-Rheims 1899, Acts 28:1",
+      "evidence": "primary",
+      "sources": [
+        "act28",
+        "local-r08"
+      ],
+      "prompt": "The name Melita follows escape. Compare the order of safety and recognition.",
+      "focus": "exact",
+      "line": 32612,
+      "companion": [
+        "ACT",
+        "28:1",
+        ""
+      ],
+      "compareKey": "#bible/ACT/28:1"
+    },
+    {
+      "id": "r09",
+      "chart": "land",
+      "sheet": "aeneid",
+      "route": "#aeneid",
+      "path": "data/aeneid/aeneid-01.json",
+      "target": "Strophades",
+      "requires": {
+        "aeneid": 3
+      },
+      "locator": "Dryden III L2629–2643",
+      "evidence": "primary",
+      "sources": [
+        "ae",
+        "local-r09"
+      ],
+      "prompt": "The stars vanish from the pilot’s view. Locate the shore reached after the storm.",
+      "focus": "sheet plus proposed visit adapter",
+      "visit": {
+        "book": "aeneid-01.json",
+        "routeName": "Aeneas",
+        "routeIndex": 0,
+        "stopIndex": 6,
+        "occurrence": 1,
+        "placeKey": "Strophades"
+      },
+      "pointer": "/routes/0/stops/6"
+    },
+    {
+      "id": "r10",
+      "chart": "bible",
+      "sheet": "engDRA",
+      "route": "bible.html#ACT/27:20",
+      "path": "data/bible/dra.txt",
+      "target": "27:20",
+      "requires": {
+        "engDRA.ACT": 27
+      },
+      "locator": "Douay-Rheims 1899, Acts 27:20",
+      "evidence": "primary",
+      "sources": [
+        "act27",
+        "local-r10"
+      ],
+      "prompt": "Compare the loss of sun and stars in Acts. The two voyages keep independent calendars.",
+      "focus": "exact",
+      "line": 32587,
+      "companion": [
+        "ACT",
+        "27:20",
+        ""
+      ],
+      "compareKey": "#bible/ACT/27:20"
+    },
+    {
+      "id": "r11",
+      "chart": "timeline",
+      "sheet": "aeneid-timeline",
+      "route": "#aeneid-timeline?event=aen-anchises-dies",
+      "path": "data/aeneid-timeline/geography.json",
+      "target": "aen-anchises-dies",
+      "requires": {
+        "aeneid": 3
+      },
+      "locator": "Dryden III L3319–3329",
+      "evidence": "primary",
+      "sources": [
+        "ae",
+        "local-r11"
+      ],
+      "prompt": "Resume Aeneas’s account at Drepanum, where his father dies.",
+      "focus": "exact",
+      "pointer": "/events/13"
+    },
+    {
+      "id": "r12",
+      "chart": "diagram",
+      "sheet": "aeneid-itinerary",
+      "route": "#aeneid-itinerary?preset=carthage-twin-join&lens=carthage",
+      "path": "data/aeneid-itinerary/geography.json",
+      "target": "carthage-twin-join",
+      "requires": {
+        "aeneid": 3
+      },
+      "locator": "Dryden III L3330–3335, returning to Book I",
+      "evidence": "primary",
+      "sources": [
+        "ae",
+        "local-r12"
+      ],
+      "prompt": "Notice the return to Dido’s audience. The two accounts share an arrival.",
+      "focus": "preset",
+      "sample": "s9-bk1-arrival",
+      "step": 8,
+      "lens": "carthage",
+      "pointer": "/dynamic/presets/4"
+    },
+    {
+      "id": "r13",
+      "chart": "genealogy",
+      "sheet": "aeneid-genealogy",
+      "route": "#aeneid-genealogy?mode=cone&focus=anchises&depth=1&node=anchises",
+      "path": "data/aeneid-genealogy/geography.json",
+      "target": "anchises",
+      "requires": {
+        "aeneid": 6
+      },
+      "locator": "Dryden VI L6568–6579",
+      "evidence": "primary",
+      "sources": [
+        "ae",
+        "local-r13"
+      ],
+      "prompt": "Select the father who receives his son in the underworld.",
+      "focus": "exact",
+      "pointer": "/nodes/12"
+    },
+    {
+      "id": "r14",
+      "chart": "timeline",
+      "sheet": "aeneid-timeline",
+      "route": "#aeneid-timeline?event=aen-parade-heroes",
+      "path": "data/aeneid-timeline/geography.json",
+      "target": "aen-parade-heroes",
+      "requires": {
+        "aeneid": 6
+      },
+      "locator": "Dryden VI L6568–6579, 6683–6735",
+      "evidence": "primary",
+      "sources": [
+        "ae",
+        "local-r14"
+      ],
+      "prompt": "Read the descendants as a future shown to Aeneas. Which generation occupies the scene?",
+      "focus": "exact",
+      "timing": "prospective",
+      "pointer": "/events/23"
+    }
+  ],
+  "tours": [
+    {
+      "id": "t01",
+      "title": "Recognising a shore",
+      "summary": "Follow a sighting through a welcome and a sleeping landing. Compare a crew that learns its island’s name after reaching safety.",
+      "steps": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08"
+      ]
+    },
+    {
+      "id": "t02",
+      "title": "A voyage told twice",
+      "summary": "Track a lost bearing, a bereavement and the change of voice that returns the story to Carthage. Revisit the father through prophecy.",
+      "steps": [
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14"
+      ]
+    }
+  ],
+  "progress": {
+    "enabled": false,
+    "unit": "last completed reading division, inclusive",
+    "axes": {
+      "odyssey": 24,
+      "aeneid": 12,
+      "engDRA.ACT": 28
+    },
+    "unknown": "withhold when enabled",
+    "missingProgress": 0,
+    "readAhead": false,
+    "markOnNavigation": false,
+    "guardBeforeRender": true,
+    "shareProgress": false
+  },
+  "progressCases": [
+    {
+      "id": "fresh",
+      "enabled": false,
+      "completed": {},
+      "allowed": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14"
+      ]
+    },
+    {
+      "id": "first",
+      "enabled": true,
+      "completed": {},
+      "allowed": []
+    },
+    {
+      "id": "sea",
+      "enabled": true,
+      "completed": {
+        "odyssey": 5
+      },
+      "allowed": [
+        "r01"
+      ]
+    },
+    {
+      "id": "host",
+      "enabled": true,
+      "completed": {
+        "odyssey": 6
+      },
+      "allowed": [
+        "r01",
+        "r02",
+        "r03",
+        "r04"
+      ]
+    },
+    {
+      "id": "prophecy",
+      "enabled": true,
+      "completed": {
+        "aeneid": 3
+      },
+      "allowed": [
+        "r09",
+        "r11",
+        "r12"
+      ]
+    },
+    {
+      "id": "acts",
+      "enabled": true,
+      "completed": {
+        "engDRA.ACT": 27
+      },
+      "allowed": [
+        "r06",
+        "r07",
+        "r10"
+      ]
+    },
+    {
+      "id": "later",
+      "enabled": true,
+      "completed": {
+        "aeneid": 6,
+        "engDRA.ACT": 28
+      },
+      "allowed": [
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14"
+      ]
+    }
+  ],
+  "storage": {
+    "key": "mythograph.tours.1",
+    "schema": 1,
+    "writer": "one complete validated JSON value per profile, revision and sequence checked before commit",
+    "scope": "local device and origin",
+    "limitBytes": 65536,
+    "debounceMs": 250,
+    "fallback": "memory with visible unsaved label and optional local JSON download",
+    "externalVerseKey": "mythograph.dra.path.1",
+    "shareAllowlist": [
+      "sheet",
+      "event",
+      "node",
+      "mode",
+      "focus",
+      "depth",
+      "preset",
+      "lens",
+      "code",
+      "cv"
+    ]
+  },
+  "example": {
+    "version": 1,
+    "revision": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+    "profile": "default",
+    "tour": "t01",
+    "cursor": "r01",
+    "sequence": 4,
+    "policy": {
+      "enabled": false,
+      "completed": {
+        "odyssey": 5
+      }
+    },
+    "snapshots": {
+      "r01": {
+        "sheet": "odyssey-itinerary",
+        "preset": "scheria-day18-sighting",
+        "lens": "sea-clock",
+        "playhead": {
+          "kind": "stage",
+          "value": 5,
+          "id": "scheria-sighting"
+        },
+        "camera": {
+          "mode": "relative",
+          "center": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.25
+        },
+        "playing": false
+      },
+      "r03": {
+        "sheet": "odyssey-timeline",
+        "playhead": {
+          "kind": "event",
+          "id": "od-day32-nausicaa"
+        },
+        "camera": {
+          "mode": "fit"
+        },
+        "playing": false
+      },
+      "r04": {
+        "sheet": "odyssey-genealogy",
+        "mode": "cone",
+        "focusId": "nausicaa",
+        "depth": 1,
+        "camera": {
+          "mode": "fit"
+        },
+        "playing": false
+      },
+      "r05": {
+        "sheet": "odyssey",
+        "visit": {
+          "book": "odyssey-03.json",
+          "routeName": "Odysseus",
+          "routeIndex": 0,
+          "stopIndex": 1,
+          "occurrence": 1,
+          "placeKey": "Bay of Phorcys"
+        },
+        "followCam": true,
+        "camera": {
+          "mode": "follow"
+        },
+        "playing": false
+      },
+      "r06": {
+        "sheet": "engDRA",
+        "book": "ACT",
+        "cv": "27:39",
+        "mode": "Text",
+        "playing": false
+      }
+    }
+  },
+  "stateMachine": [
+    {
+      "id": "resolve",
+      "action": "Check saved policy before resolving any incoming route, search hit, resume, popstate or companion start. Resolve a step by tour ID plus fixture ID. An unavailable step remains an opaque pending ID."
+    },
+    {
+      "id": "guard",
+      "action": "Check all dependencies against inclusive completed divisions. If blocked, render the neutral interstitial alone. Resume returns to the last permitted stop. Explicit Reveal once grants only that card until leave."
+    },
+    {
+      "id": "prepare",
+      "action": "Pause route and dynamic playback. Snapshot the visible stop. Increment navToken and stage validated data. Cancel stale loads and reject mismatched revision, tour ID or policy version before paint."
+    },
+    {
+      "id": "apply",
+      "action": "Apply selected book IDs, preset and explicit lens, compute geometry, select the semantic stop, then apply camera once. Fit if geometry changed. Do not animate during restoration."
+    },
+    {
+      "id": "commit",
+      "action": "After successful presentation confirm the same token. Write local record, add at most one history entry and focus the stop heading. A failed load leaves the current view intact with Retry and Skip."
+    },
+    {
+      "id": "back",
+      "action": "Undo via a stored prior stop ID, never by reversing chronology. Browser popstate does not push. Escape closes a child overlay first. Exit restores the permitted pre-tour snapshot."
+    }
+  ],
+  "touch": {
+    "targetCssPx": 48,
+    "gapCssPx": 8,
+    "phoneMax": 599,
+    "tabletMax": 1023,
+    "gestureSlopCssPx": 8,
+    "tapZoomStep": 1.25,
+    "zoomRatioLimits": [
+      0.6,
+      44
+    ],
+    "edgeReserveCssPx": 20
+  },
+  "exports": [
+    {
+      "id": "mythograph-r01-ab46525",
+      "fixture": "r01",
+      "permalink": "https://spincyc.github.io/mythograph/#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock",
+      "bibtex": "@misc{mythograph-r01-ab46525,\n  author = {{Mythograph}},\n  title = {{Odyssey itinerary. Scheria in sight}},\n  howpublished = {\\url{https://spincyc.github.io/mythograph/#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock}},\n  note = {Witness Butler V L2495–2501. Atlas revision ab465250965b46bdc1dae3ad5aad43ef9369c71b.}\n}",
+      "csl": [
+        {
+          "type": "webpage",
+          "id": "mythograph-r01-ab46525",
+          "title": "Odyssey itinerary. Scheria in sight",
+          "author": [
+            {
+              "literal": "Mythograph"
+            }
+          ],
+          "URL": "https://spincyc.github.io/mythograph/#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock",
+          "note": "Witness Butler V L2495–2501. Atlas revision ab465250965b46bdc1dae3ad5aad43ef9369c71b."
+        }
+      ]
+    },
+    {
+      "id": "mythograph-r08-ab46525",
+      "fixture": "r08",
+      "permalink": "https://spincyc.github.io/mythograph/bible.html#ACT/28:1",
+      "bibtex": "@misc{mythograph-r08-ab46525,\n  author = {{Mythograph}},\n  title = {{Douay-Rheims 1899. Acts 28:1}},\n  howpublished = {\\url{https://spincyc.github.io/mythograph/bible.html#ACT/28:1}},\n  note = {Witness Douay-Rheims 1899, Acts 28:1. Atlas revision ab465250965b46bdc1dae3ad5aad43ef9369c71b.}\n}",
+      "csl": [
+        {
+          "type": "webpage",
+          "id": "mythograph-r08-ab46525",
+          "title": "Douay-Rheims 1899. Acts 28:1",
+          "author": [
+            {
+              "literal": "Mythograph"
+            }
+          ],
+          "URL": "https://spincyc.github.io/mythograph/bible.html#ACT/28:1",
+          "note": "Witness Douay-Rheims 1899, Acts 28:1. Atlas revision ab465250965b46bdc1dae3ad5aad43ef9369c71b."
+        }
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "at": [
+        "fixtures",
+        0,
+        "route"
+      ],
+      "set": "#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock&lens=all",
+      "reject": "route syntax"
+    },
+    {
+      "at": [
+        "fixtures",
+        0,
+        "step"
+      ],
+      "set": 6,
+      "reject": "preset step"
+    },
+    {
+      "at": [
+        "fixtures",
+        1,
+        "visit",
+        "occurrence"
+      ],
+      "set": 2,
+      "reject": "visit ordinal"
+    },
+    {
+      "at": [
+        "fixtures",
+        2,
+        "route"
+      ],
+      "set": "#odyssey-timeline?event=od-day34-35-ithaca",
+      "reject": "event dispatch"
+    },
+    {
+      "at": [
+        "fixtures",
+        3,
+        "route"
+      ],
+      "set": "#odyssey-genealogy?node=nausicaa",
+      "reject": "node dispatch"
+    },
+    {
+      "at": [
+        "fixtures",
+        5,
+        "route"
+      ],
+      "set": "#bible/ACT/27:39",
+      "reject": "verse dispatch"
+    },
+    {
+      "at": [
+        "fixtures",
+        13,
+        "requires",
+        "aeneid"
+      ],
+      "set": 3,
+      "reject": "progress gate"
+    },
+    {
+      "at": [
+        "progress",
+        "enabled"
+      ],
+      "set": true,
+      "reject": "opt in"
+    },
+    {
+      "at": [
+        "example",
+        "snapshots",
+        "r03",
+        "playing"
+      ],
+      "set": true,
+      "reject": "paused restore"
+    },
+    {
+      "at": [
+        "example",
+        "snapshots",
+        "r01",
+        "camera",
+        "zoom"
+      ],
+      "set": 500,
+      "reject": "camera"
+    },
+    {
+      "at": [
+        "example",
+        "snapshots",
+        "r01",
+        "lens"
+      ],
+      "set": "all",
+      "reject": "stage restore"
+    },
+    {
+      "at": [
+        "exports",
+        0,
+        "permalink"
+      ],
+      "set": "https://spincyc.github.io/mythograph/#odyssey-itinerary?preset=scheria-day18-sighting&lens=sea-clock&progress=12",
+      "reject": "public permalink"
+    }
+  ],
+  "selfCheck": "import json,copy,math\nfrom pathlib import Path\nfrom urllib.parse import parse_qsl\ndef read(p):return json.loads(Path(p).read_text())\nd=read('research/ux-v2/tours-and-bookmarks.json')\nverses=Path('data/bible/dra.txt').read_text().splitlines()\ndef need(ok,label):\n if not ok: raise AssertionError(label)\ndef allowed(g,on,done):\n return not on or bool(g) and all(type(n)==int and n>0 and n<=done.get(k,0) for k,n in g.items())\ndef verify(d):\n F={s['id']:s for s in d['fixtures']}\n need(len(F)==len(d['fixtures'])==14,'fixture count')\n need(set(F)=={x for t in d['tours'] for x in t['steps']},'tour coverage')\n for t in d['tours']:\n  need(len(t['steps'])==len(set(t['steps'])) and {F[k]['chart'] for k in t['steps']}=={'land','timeline','diagram','genealogy','bible'},'ordered coverage')\n for i,a in F.items():\n  s=a['sheet'];t=a['target'];w=a['chart'];r=a['route']\n  need(set(a['sources'])<={c['id'] for c in d['citations']},'sources')\n  if w=='bible':\n   need(r=='bible.html#ACT/'+t and a['companion']==['ACT',t,''] and a['compareKey']=='#bible/ACT/'+t,'verse dispatch')\n   need(verses[a['line']-1].startswith('ACT '+t+' '),'verse index')\n   continue\n  need(read('data/'+s+'/map.json')['id']==s,'sheet')\n  geo=read('data/'+s+'/geography.json')\n  need(geo['chart']==w,'chart')\n  root,_,query=r.partition('?')\n  pairs=parse_qsl(query,keep_blank_values=True,strict_parsing=True)\n  q=dict(pairs)\n  need(root=='#'+s and len(q)==len(pairs),'route syntax')\n  rec=read(a['path'])\n  for key in a['pointer'][1:].split('/'):rec=rec[int(key)] if isinstance(rec,list) else rec[key]\n  if w=='land':\n   v=a['visit'];b=read(a['path'])['routes'][v['routeIndex']]\n   need(not q and rec==v['placeKey']==t and v['book'] in read('data/'+s+'/map.json')['books'],'land route')\n   need(b['name']==v['routeName'] and b['stops'][v['stopIndex']]==t and b['stops'][:v['stopIndex']+1].count(t)==v['occurrence'],'visit ordinal')\n  else:\n   need(rec['id']==t,'source target')\n   if w=='timeline':need(q=={'event':t},'event dispatch')\n   if w=='genealogy':need(q=={'mode':'cone','focus':t,'node':t,'depth':'1'},'node dispatch')\n   if w=='diagram':\n    need(q=={'preset':t,'lens':a['lens']} and a['lens'] in [z['id'] for z in geo['dynamic']['lenses']],'lens')\n    need(rec['step']==a['step'] and geo['spec']['samples'][a['step']]['id']==a['sample'],'preset step')\n policy=d['progress']\n need(policy['enabled'] is False and policy['shareProgress'] is False and policy['markOnNavigation'] is False,'opt in')\n for trial in d['progressCases']:\n  need([k for k,v in F.items() if allowed(v['requires'],trial['enabled'],trial['completed'])]==trial['allowed'],'progress gate')\n need(not allowed(None,True,{}) and allowed(None,False,{}) and not allowed({'aeneid':3,'odyssey':6},True,{'aeneid':3}),'missing gate')\n state=d['example']\n need(state['revision']==d['baseline'] and state['cursor'] in F,'bookmark revision')\n for i,v in state['snapshots'].items():\n  need(v['sheet']==F[i]['sheet'] and v['playing'] is False,'paused restore')\n  if v.get('camera',{}).get('mode')=='relative':\n   u,y=v['camera']['center'];z=v['camera']['zoom']\n   need(all(math.isfinite(x) for x in (u,y,z)) and 0.6<=z<=44,'camera')\n  if 'lens' in v:need(v['lens']==F[i]['lens'] and v['playhead']['value']==F[i]['step'] and v['playhead']['id']==F[i]['sample'],'stage restore')\n for exp in d['exports']:\n  ref=exp['csl'][0];a=F[exp['fixture']];url='https://spincyc.github.io/mythograph/'+a['route']\n  need(exp['permalink']==ref['URL']==url and url in exp['bibtex'],'public permalink')\n  need(ref['type']=='webpage' and ref['id']==exp['id'] and ref['note'] in exp['bibtex'] and d['baseline'] in ref['note'] and a['locator'] in ref['note'],'atlas attribution')\nverify(d)\nfor m in d['mutations']:\n bad=copy.deepcopy(d)\n o=bad\n for key in m['at'][:-1]:o=o[key]\n o[m['at'][-1]]=m['set']\n try:verify(bad)\n except AssertionError as e:need(str(e)==m['reject'],'wrong rejection '+str(e))\n else:raise AssertionError('accepted '+m['reject'])\n",
+  "confidence": "Source checks cover the pinned repository, selected Butler and Dryden passages and local Douay-Rheims text. The route codec and CSL examples were tested locally. Tours, progress guards and resume adapters are inferred specifications. No production deployment, browser interaction, screen reader, device testing or BibTeX compilation is asserted. Map place keys represent atlas conventions.",
+  "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b"
+}

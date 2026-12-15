@@ -1,0 +1,3054 @@
+{
+  "id": "reference-oracles",
+  "title": "Reference data | What a valid shape can still get wrong",
+  "summary": "Replay the six experimental grammars and the 24 starter dossiers. Each fixture exercises an intended reading and a deliberately damaged alternative.",
+  "targets": [
+    "plan-section",
+    "stemma",
+    "isochrone",
+    "minard",
+    "blocking",
+    "ephemeris",
+    "argonautica",
+    "canterbury-tales",
+    "crime-and-punishment",
+    "decameron",
+    "eighty-days",
+    "gilgamesh",
+    "gulliver",
+    "heart-of-darkness",
+    "heike",
+    "kafka",
+    "king-lear",
+    "les-miserables",
+    "macbeth",
+    "moonstone",
+    "oresteia",
+    "orlando-furioso",
+    "popol-vuh",
+    "ramayana",
+    "red-chamber",
+    "shahnameh",
+    "sherlock-holmes",
+    "things-fall-apart",
+    "thousand-nights",
+    "wuthering-heights"
+  ],
+  "confidence": "Direct inspection of the six Wave 17 JSON references and the embedded Douay-Rheims transcription. These tests verify the proposed semantics of the stored examples. They inherit the evidence limits of each dossier, including guide-only and disputed claims. They do not verify the literary sources afresh or exercise live rendering. Directly inspected JSON records at this baseline. The fixtures verify what an implementation must preserve from those records. They inherit each starter’s textual scope and do not independently collate editions. Projection rules and deliberately incorrect examples are inferred.",
+  "citations": [
+    {
+      "id": "dra",
+      "type": "primary",
+      "label": "Local Douay-Rheims 1899, Matthew 3:17, Mark 1:11, Luke 3:22",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt"
+    },
+    {
+      "id": "plan-section",
+      "type": "primary",
+      "label": "Wave 17 grammar 15, plan-section, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/plan-section.json"
+    },
+    {
+      "id": "stemma",
+      "type": "primary",
+      "label": "Wave 17 grammar 16, stemma, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/stemma.json"
+    },
+    {
+      "id": "isochrone",
+      "type": "primary",
+      "label": "Wave 17 grammar 17, isochrone, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/isochrone.json"
+    },
+    {
+      "id": "minard",
+      "type": "primary",
+      "label": "Wave 17 grammar 18, minard, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/minard.json"
+    },
+    {
+      "id": "blocking",
+      "type": "primary",
+      "label": "Wave 17 grammar 19, blocking, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/blocking.json"
+    },
+    {
+      "id": "ephemeris",
+      "type": "primary",
+      "label": "Wave 17 grammar 20, ephemeris, /datasets/0 through /datasets/2 and /schema",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/ephemeris.json"
+    },
+    {
+      "id": "argonautica",
+      "type": "primary",
+      "label": "Starter data · Argonautica · The ship, the crew and the stories they tell",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/argonautica.json"
+    },
+    {
+      "id": "canterbury-tales",
+      "type": "primary",
+      "label": "Starter data · The Canterbury Tales · Who has the floor?",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/canterbury-tales.json"
+    },
+    {
+      "id": "crime-and-punishment",
+      "type": "primary",
+      "label": "Starter data · Crime and Punishment · Who heard what in Petersburg?",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/crime-and-punishment.json"
+    },
+    {
+      "id": "decameron",
+      "type": "primary",
+      "label": "Starter data · Boccaccio’s Decameron · Who speaks last?",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/decameron.json"
+    },
+    {
+      "id": "eighty-days",
+      "type": "primary",
+      "label": "Starter data · Around the World in Eighty Days · A wager with two calendars",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/eighty-days.json"
+    },
+    {
+      "id": "gilgamesh",
+      "type": "primary",
+      "label": "Starter data · Gilgamesh · The wall and the opening in the earth",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/gilgamesh.json"
+    },
+    {
+      "id": "gulliver",
+      "type": "primary",
+      "label": "Starter data · Gulliver’s Travels and the missing bearings",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/gulliver.json"
+    },
+    {
+      "id": "heart-of-darkness",
+      "type": "primary",
+      "label": "Starter data · Heart of Darkness · The tide and the testimony",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/heart-of-darkness.json"
+    },
+    {
+      "id": "heike",
+      "type": "primary",
+      "label": "Starter data · The Tale of the Heike | What returns to the capital",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/heike.json"
+    },
+    {
+      "id": "kafka",
+      "type": "primary",
+      "label": "Starter data · Kafka · The Trial and The Castle",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/kafka.json"
+    },
+    {
+      "id": "king-lear",
+      "type": "primary",
+      "label": "Starter data · King Lear · A kingdom on paper",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/king-lear.json"
+    },
+    {
+      "id": "les-miserables",
+      "type": "primary",
+      "label": "Starter data · Les Misérables · The evidence in the coat",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/les-miserables.json"
+    },
+    {
+      "id": "macbeth",
+      "type": "primary",
+      "label": "Starter data · Macbeth | A crown promised, a king acclaimed",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/macbeth.json"
+    },
+    {
+      "id": "moonstone",
+      "type": "primary",
+      "label": "Starter data · Wilkie Collins · The Moonstone",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/moonstone.json"
+    },
+    {
+      "id": "oresteia",
+      "type": "primary",
+      "label": "Starter data · Aeschylus · The Oresteia",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/oresteia.json"
+    },
+    {
+      "id": "orlando-furioso",
+      "type": "primary",
+      "label": "Starter data · Orlando Furioso and the art of interruption",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/orlando-furioso.json"
+    },
+    {
+      "id": "popol-vuh",
+      "type": "primary",
+      "label": "Starter data · Popol Vuh | Two descents and the houses of Q’umarkaj",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/popol-vuh.json"
+    },
+    {
+      "id": "ramayana",
+      "type": "primary",
+      "label": "Starter data · Vālmīki’s Rāmāyaṇa · The return seen from above",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/ramayana.json"
+    },
+    {
+      "id": "red-chamber",
+      "type": "primary",
+      "label": "Starter data · Dream of the Red Chamber | Who lives in the garden?",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/red-chamber.json"
+    },
+    {
+      "id": "shahnameh",
+      "type": "primary",
+      "label": "Starter data · Ferdowsi’s Shahnameh · The surviving line",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/shahnameh.json"
+    },
+    {
+      "id": "sherlock-holmes",
+      "type": "primary",
+      "label": "Starter data · Sherlock Holmes · Four novels and fifty-six tales",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/sherlock-holmes.json"
+    },
+    {
+      "id": "things-fall-apart",
+      "type": "primary",
+      "label": "Starter data · Things Fall Apart · The years away from Umuofia",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/things-fall-apart.json"
+    },
+    {
+      "id": "thousand-nights",
+      "type": "primary",
+      "label": "Starter data · The Thousand and One Nights · A dawn inside a story",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/thousand-nights.json"
+    },
+    {
+      "id": "wuthering-heights",
+      "type": "primary",
+      "label": "Starter data · Wuthering Heights · The two Catherines",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/wuthering-heights.json"
+    }
+  ],
+  "suites": [
+    {
+      "id": "grammar-oracles",
+      "title": "Semantic oracles for the six experimental grammars",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "summary": "Six fixtures cover 18 reference datasets. Two independent projections per dataset produce 36 positive comparisons and 36 deliberately failing mutations.",
+      "confidence": "Direct inspection of the six Wave 17 JSON references and the embedded Douay-Rheims transcription. These tests verify the proposed semantics of the stored examples. They inherit the evidence limits of each dossier, including guide-only and disputed claims. They do not verify the literary sources afresh or exercise live rendering.",
+      "targets": [
+        "plan-section",
+        "stemma",
+        "isochrone",
+        "minard",
+        "blocking",
+        "ephemeris"
+      ],
+      "citations": [
+        {
+          "id": "dra",
+          "type": "primary",
+          "label": "Local Douay-Rheims 1899, Matthew 3:17, Mark 1:11, Luke 3:22",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/data/bible/dra.txt"
+        },
+        {
+          "id": "plan-section",
+          "type": "primary",
+          "label": "Wave 17 grammar 15, plan-section, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/plan-section.json"
+        },
+        {
+          "id": "stemma",
+          "type": "primary",
+          "label": "Wave 17 grammar 16, stemma, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/stemma.json"
+        },
+        {
+          "id": "isochrone",
+          "type": "primary",
+          "label": "Wave 17 grammar 17, isochrone, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/isochrone.json"
+        },
+        {
+          "id": "minard",
+          "type": "primary",
+          "label": "Wave 17 grammar 18, minard, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/minard.json"
+        },
+        {
+          "id": "blocking",
+          "type": "primary",
+          "label": "Wave 17 grammar 19, blocking, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/blocking.json"
+        },
+        {
+          "id": "ephemeris",
+          "type": "primary",
+          "label": "Wave 17 grammar 20, ephemeris, /datasets/0 through /datasets/2 and /schema",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/diagrams-v3/ephemeris.json"
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "plan-section",
+          "number": 15,
+          "path": "research/diagrams-v3/plan-section.json",
+          "sources": [
+            "plan-section"
+          ],
+          "positive": [
+            {
+              "id": "abbey-threshold",
+              "pointer": "/datasets/0",
+              "invariant": "Compute walkability through the mirror from chapel in mapped and opened scenes. A reflection alone grants no walk to the image.",
+              "expected": {
+                "mirrorJourney": [
+                  false,
+                  true
+                ],
+                "reflectionWalk": false
+              }
+            },
+            {
+              "id": "three-tides",
+              "pointer": "/datasets/1",
+              "invariant": "Trace directed water from the northern stair to the niche at peak. A view across the court grants no crossing.",
+              "expected": {
+                "peakFlood": true,
+                "courtCrossing": false
+              }
+            },
+            {
+              "id": "deck-access",
+              "pointer": "/datasets/2",
+              "invariant": "Recompute cargo reach before and after hold access. Separate parcel-triggered recall from walking.",
+              "expected": {
+                "cargoAccess": [
+                  false,
+                  true
+                ],
+                "physicalMemory": false
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "abbey-threshold-mirrorJourney",
+              "dataset": "abbey-threshold",
+              "op": "replace",
+              "path": "/edges/7/kind",
+              "before": "door",
+              "value": "sight",
+              "expectFailure": "mirrorJourney",
+              "rejectedValue": [
+                false,
+                false
+              ]
+            },
+            {
+              "id": "abbey-threshold-reflectionWalk",
+              "dataset": "abbey-threshold",
+              "op": "replace",
+              "path": "/edges/6/kind",
+              "before": "sight",
+              "value": "pass",
+              "expectFailure": "reflectionWalk",
+              "rejectedValue": true
+            },
+            {
+              "id": "three-tides-peakFlood",
+              "dataset": "three-tides",
+              "op": "replace",
+              "path": "/edges/4/kind",
+              "before": "water",
+              "value": "pass",
+              "expectFailure": "peakFlood",
+              "rejectedValue": false
+            },
+            {
+              "id": "three-tides-courtCrossing",
+              "dataset": "three-tides",
+              "op": "replace",
+              "path": "/edges/5/kind",
+              "before": "sight",
+              "value": "pass",
+              "expectFailure": "courtCrossing",
+              "rejectedValue": true
+            },
+            {
+              "id": "deck-access-cargoAccess",
+              "dataset": "deck-access",
+              "op": "replace",
+              "path": "/edges/4/kind",
+              "before": "stairs",
+              "value": "sight",
+              "expectFailure": "cargoAccess",
+              "rejectedValue": [
+                false,
+                false
+              ]
+            },
+            {
+              "id": "deck-access-physicalMemory",
+              "dataset": "deck-access",
+              "op": "replace",
+              "path": "/edges/7/kind",
+              "before": "recall",
+              "value": "door",
+              "expectFailure": "physicalMemory",
+              "rejectedValue": true
+            }
+          ]
+        },
+        {
+          "id": "stemma",
+          "number": 16,
+          "path": "research/diagrams-v3/stemma.json",
+          "sources": [
+            "stemma",
+            "dra"
+          ],
+          "positive": [
+            {
+              "id": "frankenstein-editions",
+              "pointer": "/datasets/0",
+              "invariant": "Read from 1818 toward 1831 in locus order. Distinguish additions from unreadable text and keep the revision edge directed.",
+              "expected": {
+                "revisionSigns": [
+                  "+",
+                  "variant",
+                  "-",
+                  "=",
+                  "="
+                ],
+                "descent": [
+                  "fr18>fr31"
+                ]
+              }
+            },
+            {
+              "id": "hamlet-prints",
+              "pointer": "/datasets/1",
+              "invariant": "Recover Q1 sequence from its ordinals and compare Q2 against F1 in locus order.",
+              "expected": {
+                "q1Order": [
+                  "opening",
+                  "oppression",
+                  "burden",
+                  "quietus",
+                  "scope",
+                  "players"
+                ],
+                "q2Folio": [
+                  "=",
+                  "=",
+                  "variant",
+                  "=",
+                  "=",
+                  "+"
+                ]
+              }
+            },
+            {
+              "id": "dra-baptism",
+              "pointer": "/datasets/2",
+              "invariant": "Compare Matthew with Luke on prayer and check the voice excerpts against their own verse, in Matthew, Mark and Luke order.",
+              "expected": {
+                "prayer": "+",
+                "voiceCoverage": [
+                  true,
+                  true,
+                  true
+                ]
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "frankenstein-editions-revisionSigns",
+              "dataset": "frankenstein-editions",
+              "op": "replace",
+              "path": "/loci/0/readings/0/state",
+              "before": "absent",
+              "value": "lacuna",
+              "expectFailure": "revisionSigns",
+              "rejectedValue": [
+                "?",
+                "variant",
+                "-",
+                "=",
+                "="
+              ]
+            },
+            {
+              "id": "frankenstein-editions-descent",
+              "dataset": "frankenstein-editions",
+              "op": "replace",
+              "path": "/hypotheses/1/edges/0/child",
+              "before": "fr31",
+              "value": "fr18",
+              "expectFailure": "descent",
+              "rejectedValue": [
+                "fr18>fr18"
+              ]
+            },
+            {
+              "id": "hamlet-prints-q1Order",
+              "dataset": "hamlet-prints",
+              "op": "replace",
+              "path": "/loci/4/readings/1/ordinal",
+              "before": 3,
+              "value": 7,
+              "expectFailure": "q1Order",
+              "rejectedValue": [
+                "opening",
+                "oppression",
+                "quietus",
+                "scope",
+                "players",
+                "burden"
+              ]
+            },
+            {
+              "id": "hamlet-prints-q2Folio",
+              "dataset": "hamlet-prints",
+              "op": "replace",
+              "path": "/loci/5/readings/0/state",
+              "before": "absent",
+              "value": "unexamined",
+              "expectFailure": "q2Folio",
+              "rejectedValue": [
+                "=",
+                "=",
+                "variant",
+                "=",
+                "=",
+                "?"
+              ]
+            },
+            {
+              "id": "dra-baptism-prayer",
+              "dataset": "dra-baptism",
+              "op": "replace",
+              "path": "/loci/0/readings/0/state",
+              "before": "absent",
+              "value": "lacuna",
+              "expectFailure": "prayer",
+              "rejectedValue": "?"
+            },
+            {
+              "id": "dra-baptism-voiceCoverage",
+              "dataset": "dra-baptism",
+              "op": "replace",
+              "path": "/loci/2/readings/1/locator",
+              "before": "MAR 1:11",
+              "value": "MAR 1:10",
+              "expectFailure": "voiceCoverage",
+              "rejectedValue": [
+                true,
+                false,
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "id": "isochrone",
+          "number": 17,
+          "path": "research/diagrams-v3/isochrone.json",
+          "sources": [
+            "isochrone"
+          ],
+          "positive": [
+            {
+              "id": "dracula-dispatch",
+              "pointer": "/datasets/0",
+              "invariant": "Compute lower and upper travel bounds in hours over directed rail and wire separately. Unknown durations supply no shortcut.",
+              "expected": {
+                "galatzRail": [
+                  48,
+                  144
+                ],
+                "varnaWire": [
+                  0,
+                  24
+                ]
+              }
+            },
+            {
+              "id": "verne-east",
+              "pointer": "/datasets/1",
+              "invariant": "Keep planned elapsed hours on a separate scale from the eastward clock adjustment in minutes.",
+              "expected": {
+                "budget": [
+                  1920,
+                  1920
+                ],
+                "clockMinutes": [
+                  0,
+                  720,
+                  1440
+                ]
+              }
+            },
+            {
+              "id": "expanse-rendezvous",
+              "pointer": "/datasets/2",
+              "invariant": "Recompute coordinate travel seconds for the assumed symmetric acceleration and milliseconds for the pulse, each rounded to three decimals.",
+              "expected": {
+                "shipSeconds": 4515.236,
+                "signalMilliseconds": 166.782
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "dracula-dispatch-galatzRail",
+              "dataset": "dracula-dispatch",
+              "op": "replace",
+              "path": "/edges/2/mode",
+              "before": "rail",
+              "value": "wire",
+              "expectFailure": "galatzRail",
+              "rejectedValue": [
+                null,
+                null
+              ]
+            },
+            {
+              "id": "dracula-dispatch-varnaWire",
+              "dataset": "dracula-dispatch",
+              "op": "replace",
+              "path": "/edges/1/highHours",
+              "before": 24,
+              "value": 12,
+              "expectFailure": "varnaWire",
+              "rejectedValue": [
+                0,
+                12
+              ]
+            },
+            {
+              "id": "verne-east-budget",
+              "dataset": "verne-east",
+              "op": "replace",
+              "path": "/edges/7/highHours",
+              "before": 216,
+              "value": 240,
+              "expectFailure": "budget",
+              "rejectedValue": [
+                1920,
+                1944
+              ]
+            },
+            {
+              "id": "verne-east-clockMinutes",
+              "dataset": "verne-east",
+              "op": "replace",
+              "path": "/calendar/1/eastDegrees",
+              "before": 180,
+              "value": 90,
+              "expectFailure": "clockMinutes",
+              "rejectedValue": [
+                0,
+                360,
+                1440
+              ]
+            },
+            {
+              "id": "expanse-rendezvous-shipSeconds",
+              "dataset": "expanse-rendezvous",
+              "op": "replace",
+              "path": "/edges/1/properAcceleration",
+              "before": 9.81,
+              "value": 4.905,
+              "expectFailure": "shipSeconds",
+              "rejectedValue": 6385.509
+            },
+            {
+              "id": "expanse-rendezvous-signalMilliseconds",
+              "dataset": "expanse-rendezvous",
+              "op": "replace",
+              "path": "/edges/2/distanceKm",
+              "before": 50000,
+              "value": 25000,
+              "expectFailure": "signalMilliseconds",
+              "rejectedValue": 83.391
+            }
+          ]
+        },
+        {
+          "id": "minard",
+          "number": 18,
+          "path": "research/diagrams-v3/minard.json",
+          "sources": [
+            "minard"
+          ],
+          "positive": [
+            {
+              "id": "minard-retreat",
+              "pointer": "/datasets/0",
+              "invariant": "Check the difference between the Moscow and Vyazma stocks separately from the loss ceiling.",
+              "expected": {
+                "decline": 37000,
+                "lossBound": [
+                  "atMost",
+                  5000
+                ]
+              }
+            },
+            {
+              "id": "minard-chain",
+              "pointer": "/datasets/1",
+              "invariant": "Retain the strict upper bound and rounded estimate as alternatives. Preserve the strict lower bound on the ford loss.",
+              "expected": {
+                "hillReadings": [
+                  [
+                    "lt",
+                    400
+                  ],
+                  [
+                    "estimate",
+                    400
+                  ]
+                ],
+                "fordLoss": [
+                  "gt",
+                  20000
+                ]
+              }
+            },
+            {
+              "id": "minard-pequod",
+              "pointer": "/datasets/2",
+              "invariant": "A leak of unknown size differs from zero people missing. The swimmers who reboard and those still overboard account for all three.",
+              "expected": {
+                "leakAndMissing": [
+                  [
+                    "unknown",
+                    null
+                  ],
+                  [
+                    "count",
+                    0
+                  ]
+                ],
+                "balance": 0
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "minard-retreat-decline",
+              "dataset": "minard-retreat",
+              "op": "replace",
+              "path": "/routes/0/series/0/points/1/value/amount",
+              "before": 36000,
+              "value": 35000,
+              "expectFailure": "decline",
+              "rejectedValue": 38000
+            },
+            {
+              "id": "minard-retreat-lossBound",
+              "dataset": "minard-retreat",
+              "op": "replace",
+              "path": "/routes/0/series/1/points/0/value/kind",
+              "before": "atMost",
+              "value": "count",
+              "expectFailure": "lossBound",
+              "rejectedValue": [
+                "count",
+                5000
+              ]
+            },
+            {
+              "id": "minard-chain-hillReadings",
+              "dataset": "minard-chain",
+              "op": "replace",
+              "path": "/routes/1/series/1/points/0/value/kind",
+              "before": "estimate",
+              "value": "lt",
+              "expectFailure": "hillReadings",
+              "rejectedValue": [
+                [
+                  "lt",
+                  400
+                ],
+                [
+                  "lt",
+                  400
+                ]
+              ]
+            },
+            {
+              "id": "minard-chain-fordLoss",
+              "dataset": "minard-chain",
+              "op": "replace",
+              "path": "/routes/0/series/1/points/0/value/kind",
+              "before": "gt",
+              "value": "count",
+              "expectFailure": "fordLoss",
+              "rejectedValue": [
+                "count",
+                20000
+              ]
+            },
+            {
+              "id": "minard-pequod-leakAndMissing",
+              "dataset": "minard-pequod",
+              "op": "replace",
+              "path": "/routes/1/series/1/points/0/value",
+              "before": {
+                "kind": "count",
+                "amount": 0
+              },
+              "value": {
+                "kind": "unknown"
+              },
+              "expectFailure": "leakAndMissing",
+              "rejectedValue": [
+                [
+                  "unknown",
+                  null
+                ],
+                [
+                  "unknown",
+                  null
+                ]
+              ]
+            },
+            {
+              "id": "minard-pequod-balance",
+              "dataset": "minard-pequod",
+              "op": "replace",
+              "path": "/routes/1/series/5/points/0/value/amount",
+              "before": 2,
+              "value": 1,
+              "expectFailure": "balance",
+              "rejectedValue": 1
+            }
+          ]
+        },
+        {
+          "id": "blocking",
+          "number": 19,
+          "path": "research/diagrams-v3/blocking.json",
+          "sources": [
+            "blocking"
+          ],
+          "positive": [
+            {
+              "id": "hamlet-blocking",
+              "pointer": "/datasets/0",
+              "invariant": "Preserve hearing, sight and uncertain identification behind the screen. Compare Hamlet’s and the Queen’s access to the apparition.",
+              "expected": {
+                "behindScreen": {
+                  "hear": "yes",
+                  "see": "no",
+                  "identify": "unknown"
+                },
+                "ghostSight": [
+                  "yes",
+                  "no"
+                ]
+              }
+            },
+            {
+              "id": "tempest-blocking",
+              "pointer": "/datasets/1",
+              "invariant": "Keep Caliban’s hearing separate from recognition of Ariel and retain uncertain access to the aside.",
+              "expected": {
+                "mimicry": {
+                  "hear": "yes",
+                  "see": "no",
+                  "identify": "no"
+                },
+                "aside": "unknown"
+              }
+            },
+            {
+              "id": "rashomon-blocking",
+              "pointer": "/datasets/2",
+              "invariant": "Keep the four witness frames distinct. Seeing the bandit from cover does not establish reciprocal sight.",
+              "expected": {
+                "witnessFrames": [
+                  "bandit",
+                  "wife",
+                  "husband",
+                  "wood"
+                ],
+                "reciprocity": [
+                  "yes",
+                  "unknown"
+                ]
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "hamlet-blocking-behindScreen",
+              "dataset": "hamlet-blocking",
+              "op": "replace",
+              "path": "/beats/7/access/3/value",
+              "before": "unknown",
+              "value": "no",
+              "expectFailure": "behindScreen",
+              "rejectedValue": {
+                "hear": "yes",
+                "see": "no",
+                "identify": "no"
+              }
+            },
+            {
+              "id": "hamlet-blocking-ghostSight",
+              "dataset": "hamlet-blocking",
+              "op": "replace",
+              "path": "/beats/9/access/1/value",
+              "before": "no",
+              "value": "yes",
+              "expectFailure": "ghostSight",
+              "rejectedValue": [
+                "yes",
+                "yes"
+              ]
+            },
+            {
+              "id": "tempest-blocking-mimicry",
+              "dataset": "tempest-blocking",
+              "op": "replace",
+              "path": "/beats/1/access/2/value",
+              "before": "no",
+              "value": "yes",
+              "expectFailure": "mimicry",
+              "rejectedValue": {
+                "hear": "yes",
+                "see": "no",
+                "identify": "yes"
+              }
+            },
+            {
+              "id": "tempest-blocking-aside",
+              "dataset": "tempest-blocking",
+              "op": "replace",
+              "path": "/beats/3/access/0/value",
+              "before": "unknown",
+              "value": "no",
+              "expectFailure": "aside",
+              "rejectedValue": "no"
+            },
+            {
+              "id": "rashomon-blocking-witnessFrames",
+              "dataset": "rashomon-blocking",
+              "op": "replace",
+              "path": "/beats/7/frame",
+              "before": "wood",
+              "value": "wife",
+              "expectFailure": "witnessFrames",
+              "rejectedValue": [
+                "bandit",
+                "wife",
+                "husband",
+                "wife"
+              ]
+            },
+            {
+              "id": "rashomon-blocking-reciprocity",
+              "dataset": "rashomon-blocking",
+              "op": "replace",
+              "path": "/beats/6/access/3/value",
+              "before": "unknown",
+              "value": "no",
+              "expectFailure": "reciprocity",
+              "rejectedValue": [
+                "yes",
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ephemeris",
+          "number": 20,
+          "path": "research/diagrams-v3/ephemeris.json",
+          "sources": [
+            "ephemeris"
+          ],
+          "positive": [
+            {
+              "id": "dante-sky",
+              "pointer": "/datasets/0",
+              "invariant": "Subtract each horizon offset modulo 360. The four corrected angles agree independently at dawn and at the fire.",
+              "expected": {
+                "dawn": [
+                  90,
+                  90,
+                  90,
+                  90
+                ],
+                "fire": [
+                  270,
+                  270,
+                  270,
+                  270
+                ]
+              }
+            },
+            {
+              "id": "fellowship-moon",
+              "pointer": "/datasets/1",
+              "invariant": "Compare calendar offsets at the river. Keep the annal and model gate dates distinct on the zero-based day axis.",
+              "expected": {
+                "riverOffsets": [
+                  0,
+                  0
+                ],
+                "gateDays": [
+                  12,
+                  13
+                ]
+              }
+            },
+            {
+              "id": "twins-syzygy",
+              "pointer": "/datasets/2",
+              "invariant": "Calculate the interval between successive collinearities in seconds from the assumed periods. Preserve opposite sand flow on Ash and Ember.",
+              "expected": {
+                "alignmentInterval": 100.246,
+                "sandFlow": [
+                  "falling",
+                  "rising"
+                ]
+              }
+            }
+          ],
+          "mutations": [
+            {
+              "id": "dante-sky-dawn",
+              "dataset": "dante-sky",
+              "op": "replace",
+              "path": "/observations/2/reads/2/value/degrees",
+              "before": 0,
+              "value": 180,
+              "expectFailure": "dawn",
+              "rejectedValue": [
+                90,
+                90,
+                270,
+                90
+              ]
+            },
+            {
+              "id": "dante-sky-fire",
+              "dataset": "dante-sky",
+              "op": "replace",
+              "path": "/observations/5/reads/3/value/degrees",
+              "before": 0,
+              "value": 90,
+              "expectFailure": "fire",
+              "rejectedValue": [
+                270,
+                270,
+                270,
+                0
+              ]
+            },
+            {
+              "id": "fellowship-moon-riverOffsets",
+              "dataset": "fellowship-moon",
+              "op": "replace",
+              "path": "/observations/4/reads/1/value/day",
+              "before": 22,
+              "value": 21,
+              "expectFailure": "riverOffsets",
+              "rejectedValue": [
+                0,
+                -1
+              ]
+            },
+            {
+              "id": "fellowship-moon-gateDays",
+              "dataset": "fellowship-moon",
+              "op": "replace",
+              "path": "/observations/2/at",
+              "before": 13,
+              "value": 12,
+              "expectFailure": "gateDays",
+              "rejectedValue": [
+                12,
+                12
+              ]
+            },
+            {
+              "id": "twins-syzygy-alignmentInterval",
+              "dataset": "twins-syzygy",
+              "op": "replace",
+              "path": "/ringOrder/2/period",
+              "before": 251.2,
+              "value": 223,
+              "expectFailure": "alignmentInterval",
+              "rejectedValue": 111.5
+            },
+            {
+              "id": "twins-syzygy-sandFlow",
+              "dataset": "twins-syzygy",
+              "op": "replace",
+              "path": "/observations/1/reads/0/value/state",
+              "before": "falling",
+              "value": "rising",
+              "expectFailure": "sandFlow",
+              "rejectedValue": [
+                "rising",
+                "rising"
+              ]
+            }
+          ]
+        }
+      ],
+      "selfCheck": "import json, copy, math, heapq\nfrom pathlib import Path\ndef grammar_suite():\n    suite=json.load(open('research/verification-v2/reference-oracles.json'))['suites'][0]\n    def require(predicate,reason):\n        if not predicate: raise ValueError(reason)\n    def index(items,key='id'):\n        m={item[key]:item for item in items}\n        require(len(m)==len(items),('duplicate',key))\n        return m\n    def walk(obj,path):\n        for token in path.split('/')[1:]:\n            obj=obj[int(token) if isinstance(obj,list) else token]\n        return obj\n    def patch(row,mutation):\n        row=copy.deepcopy(row)\n        path=mutation['path']\n        require(mutation['op']=='replace' and path.startswith('/'),mutation)\n        parent,key=path.rsplit('/',1)\n        obj=walk(row,parent)\n        key=int(key) if isinstance(obj,list) else key\n        require(obj[key]==mutation['before'] and obj[key]!=mutation['value'],mutation['id'])\n        obj[key]=copy.deepcopy(mutation['value'])\n        return row\n    def project(d):\n        i=d['id']\n        if 'scenes' in d:\n            scenes=index(d['scenes'])\n            edges=index(d['edges'])\n            def reach(scene,src,target,water=False):\n                s=scenes[scene]\n                seen={src}\n                for _ in d['sites']:\n                    for k in set(s['usable'])-set(s['blocked']):\n                        a=edges[k]\n                        if a['kind'] not in (['water'] if water else ['pass','stairs','climb','door','secret']): continue\n                        if a['src'] in seen:seen.add(a['dst'])\n                        if a['reverse'] and a['dst'] in seen:seen.add(a['src'])\n                return target in seen\n            if i=='abbey-threshold':\n                return {'mirrorJourney':[reach(s,'chapel','finis') for s in ['mapped','opened']],'reflectionWalk':reach('lost','glass','image')}\n            if i=='three-tides':\n                return {'peakFlood':reach('third','north','niche',True),'courtCrossing':reach('across','observer','opposite')}\n            if i=='deck-access':\n                return {'cargoAccess':[reach(s,'top','cargo') for s in ['window-stage','hold-stage']],'physicalMemory':reach('parcel-stage','parcel','bargain')}\n        if 'loci' in d:\n            loci={l['id']:index(l['readings'],'witness') for l in d['loci']}\n            def signs(a,b):\n                result=[]\n                for rows in loci.values():\n                    x,y=rows[a],rows[b]\n                    if {x['state'],y['state']}-{'present','absent'}: value='?'\n                    elif x['state']!=y['state']: value='+' if y['state']=='present' else '-'\n                    elif x['state']=='absent': value='empty'\n                    else: value='=' if x['key']==y['key'] else 'variant'\n                    result.append(value)\n                return result\n            def order(w):\n                return sorted([k for k,r in loci.items() if r[w]['state']=='present'],key=lambda k:loci[k][w]['ordinal'])\n            if i=='frankenstein-editions':return {'revisionSigns':signs('fr18','fr31'),'descent':[e['parent']+'>'+e['child'] for e in index(d['hypotheses'])['authorial']['edges']]}\n            if i=='hamlet-prints':return {'q1Order':order('q1'),'q2Folio':signs('q2','f1')}\n            if i=='dra-baptism':\n                bible={s.split(' ',2)[0]+' '+s.split(' ',2)[1]:s.split(' ',2)[2] for s in Path('data/bible/dra.txt').read_text().splitlines() if s}\n                return {'prayer':signs('mat','luk')[0],'voiceCoverage':[r['display'] in bible[r['locator']] for r in loci['voice'].values()]}\n        if 'cutHours' in d:\n            edges=index(d['edges'])\n            def travel(modes,dst):\n                def bound(k):\n                    q=[(0,d['origin'])]\n                    visited=set()\n                    while q:\n                        t,u=heapq.heappop(q)\n                        if u in visited:continue\n                        visited.add(u)\n                        if u==dst:return t\n                        for e in edges.values():\n                            if e['origin']==u and e['mode'] in modes and e['kind']=='range':\n                                heapq.heappush(q,(t+e[k],e['destination']))\n                    return None\n                return [bound(k) for k in ['lowHours','highHours']]\n            if i=='dracula-dispatch':return {'galatzRail':travel(['rail'],'galatz'),'varnaWire':travel(['wire'],'varna')}\n            if i=='verne-east':return {'budget':travel(['rail','sea','mixed'],'return'),'clockMinutes':[c['eastDegrees']*4 for c in d['calendar']]}\n            if i=='expanse-rendezvous':\n                c=299792458\n                f=edges['transfer']\n                m=1000*f['distanceKm']\n                return {'shipSeconds':round(math.sqrt(4*m/f['properAcceleration']+(m/c)**2),3),'signalMilliseconds':round(edges['pulse']['distanceKm']*1e6/c,3)}\n        if 'routes' in d:\n            vals={(s['id'],p['stop']):p['value'] for r in d['routes'] for s in r['series'] for p in s['points']}\n            def pair(s,p):\n                v=vals[s,p]\n                return [v['kind'],v.get('amount')]\n            if i=='minard-retreat':\n                return {'decline':pair('french','moscow')[1]-pair('french','vyazma')[1],'lossBound':pair('fallen','vyazma')}\n            if i=='minard-chain':\n                return {'hillReadings':[pair(s,'hill') for s in ['strict','rounded']],'fordLoss':pair('ford-loss','vathar')}\n            if i=='minard-pequod':\n                return {'leakAndMissing':[pair('leak','pump'),pair('missing','one')],'balance':pair('swimmers','over')[1]-pair('reboard','return')[1]-pair('swimmers','return')[1]}\n        if 'beats' in d:\n            beats=index(d['beats'])\n            def access(k,o,t):\n                return {a['channel']:a['value'] for a in beats[k]['access'] if (a['observer'],a['target'])==(o,t)}\n            if i=='hamlet-blocking':\n                return {'behindScreen':access('answer','ham','pol'),'ghostSight':[access('apparition',o,'ghost')['see'] for o in ['ham','queen']]}\n            if i=='tempest-blocking':\n                return {'mimicry':access('mimic','cal','ar'),'aside':access('aside','cal','ar')['hear']}\n            if i=='rashomon-blocking':\n                return {'witnessFrames':[beats[k]['frame'] for k in ['first','second','third','fourth']],'reciprocity':[access('cover',o,t)['see'] for o,t in [('wood','bandit'),('bandit','wood')]]}\n        if 'ringOrder' in d:\n            rings=index(d['ringOrder'])\n            obs=index(d['observations'])\n            def values(k):return {r['ring']:r['value'] for r in obs[k]['reads']}\n            if i=='dante-sky':\n                def corrected(k):return [(v['degrees']-rings[j]['offset'])%360 for j,v in values(k).items() if v['kind']=='angle']\n                return {'dawn':corrected('dawn'),'fire':corrected('fire')}\n            if i=='fellowship-moon':\n                def offset(r):\n                    dt=values('river')[r]\n                    v=dt['day']-1\n                    for m in rings[r]['months']:\n                        if m['id']==dt['month']:return v-obs['river']['at']\n                        v+=m['days']\n                    raise ValueError(dt)\n                return {'riverOffsets':[offset(r) for r in ['shire','stewards']],'gateDays':[obs[m]['at'] for m in d['relations'][0]['members']]}\n            if i=='twins-syzygy':\n                s=d['relations'][0]\n                return {'alignmentInterval':round(.5/abs(1/rings[s['first']]['period']-1/rings[s['second']]['period']),3),'sandFlow':[values('column')[r]['state'] for r in ['ash','ember']]}\n        raise ValueError(('unrecognized dataset',i))\n    fixtures=index(suite['fixtures'])\n    require(set(fixtures)=={'plan-section','stemma','isochrone','minard','blocking','ephemeris'},'grammar coverage')\n    for g,f in fixtures.items():\n        require(f['path']=='research/diagrams-v3/'+g+'.json',g)\n        doc=json.loads(Path(f['path']).read_text())\n        require(doc['grammar']==g and doc['number']==f['number'],g)\n        positives=index(f['positive'])\n        rows=index(doc['datasets'])\n        require(len(rows)==3 and positives.keys()==rows.keys(),g)\n        mutations=index(f['mutations'])\n        require(len(mutations)==6 and {m['dataset'] for m in mutations.values()}==set(rows),g)\n        for k,row in rows.items():\n            p=positives[k]\n            expected=p['expected']\n            require(walk(doc,p['pointer'])['id']==k and len(expected)==2,(k,'pointer'))\n            observed=project(row)\n            require(observed==expected,(k,'positive',observed,expected))\n            tests=[m for m in mutations.values() if m['dataset']==k]\n            require(len(tests)==2 and {m['expectFailure'] for m in tests}==set(expected),(k,'coverage'))\n            for mutation in tests:\n                actual=project(patch(row,mutation))\n                diff={name for name in expected if expected[name]!=actual[name]}\n                rule=mutation['expectFailure']\n                require(actual.keys()==expected.keys() and diff=={rule} and actual[rule]==mutation['rejectedValue'],(mutation['id'],diff,actual))\n            require(project(row)==expected,(k,'mutation contaminated source'))\ngrammar_suite()\n",
+      "protocol": "Apply each replace operation in isolation relative to the original dataset pointer. Verify the before value. Require exactly the named projection to diverge, with the stated rejected value, then repeat the clean projection. A missing key, a rejected schema, a mismatched precondition or an exception is a test failure. All 36 mutations pass the relevant structural schema at this baseline."
+    },
+    {
+      "id": "starter-oracles",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "title": "Twenty-four starter checks",
+      "summary": "Project a small, named result from each expansion starter. Change one value in memory and require the diagnostic for that specific error.",
+      "confidence": "Directly inspected JSON records at this baseline. The fixtures verify what an implementation must preserve from those records. They inherit each starter’s textual scope and do not independently collate editions. Projection rules and deliberately incorrect examples are inferred.",
+      "targets": [
+        "argonautica",
+        "canterbury-tales",
+        "crime-and-punishment",
+        "decameron",
+        "eighty-days",
+        "gilgamesh",
+        "gulliver",
+        "heart-of-darkness",
+        "heike",
+        "kafka",
+        "king-lear",
+        "les-miserables",
+        "macbeth",
+        "moonstone",
+        "oresteia",
+        "orlando-furioso",
+        "popol-vuh",
+        "ramayana",
+        "red-chamber",
+        "shahnameh",
+        "sherlock-holmes",
+        "things-fall-apart",
+        "thousand-nights",
+        "wuthering-heights"
+      ],
+      "citations": [
+        {
+          "id": "argonautica",
+          "type": "primary",
+          "label": "Starter data · Argonautica · The ship, the crew and the stories they tell",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/argonautica.json"
+        },
+        {
+          "id": "canterbury-tales",
+          "type": "primary",
+          "label": "Starter data · The Canterbury Tales · Who has the floor?",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/canterbury-tales.json"
+        },
+        {
+          "id": "crime-and-punishment",
+          "type": "primary",
+          "label": "Starter data · Crime and Punishment · Who heard what in Petersburg?",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/crime-and-punishment.json"
+        },
+        {
+          "id": "decameron",
+          "type": "primary",
+          "label": "Starter data · Boccaccio’s Decameron · Who speaks last?",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/decameron.json"
+        },
+        {
+          "id": "eighty-days",
+          "type": "primary",
+          "label": "Starter data · Around the World in Eighty Days · A wager with two calendars",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/eighty-days.json"
+        },
+        {
+          "id": "gilgamesh",
+          "type": "primary",
+          "label": "Starter data · Gilgamesh · The wall and the opening in the earth",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/gilgamesh.json"
+        },
+        {
+          "id": "gulliver",
+          "type": "primary",
+          "label": "Starter data · Gulliver’s Travels and the missing bearings",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/gulliver.json"
+        },
+        {
+          "id": "heart-of-darkness",
+          "type": "primary",
+          "label": "Starter data · Heart of Darkness · The tide and the testimony",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/heart-of-darkness.json"
+        },
+        {
+          "id": "heike",
+          "type": "primary",
+          "label": "Starter data · The Tale of the Heike | What returns to the capital",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/heike.json"
+        },
+        {
+          "id": "kafka",
+          "type": "primary",
+          "label": "Starter data · Kafka · The Trial and The Castle",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/kafka.json"
+        },
+        {
+          "id": "king-lear",
+          "type": "primary",
+          "label": "Starter data · King Lear · A kingdom on paper",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/king-lear.json"
+        },
+        {
+          "id": "les-miserables",
+          "type": "primary",
+          "label": "Starter data · Les Misérables · The evidence in the coat",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/les-miserables.json"
+        },
+        {
+          "id": "macbeth",
+          "type": "primary",
+          "label": "Starter data · Macbeth | A crown promised, a king acclaimed",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/macbeth.json"
+        },
+        {
+          "id": "moonstone",
+          "type": "primary",
+          "label": "Starter data · Wilkie Collins · The Moonstone",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/moonstone.json"
+        },
+        {
+          "id": "oresteia",
+          "type": "primary",
+          "label": "Starter data · Aeschylus · The Oresteia",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/oresteia.json"
+        },
+        {
+          "id": "orlando-furioso",
+          "type": "primary",
+          "label": "Starter data · Orlando Furioso and the art of interruption",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/orlando-furioso.json"
+        },
+        {
+          "id": "popol-vuh",
+          "type": "primary",
+          "label": "Starter data · Popol Vuh | Two descents and the houses of Q’umarkaj",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/popol-vuh.json"
+        },
+        {
+          "id": "ramayana",
+          "type": "primary",
+          "label": "Starter data · Vālmīki’s Rāmāyaṇa · The return seen from above",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/ramayana.json"
+        },
+        {
+          "id": "red-chamber",
+          "type": "primary",
+          "label": "Starter data · Dream of the Red Chamber | Who lives in the garden?",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/red-chamber.json"
+        },
+        {
+          "id": "shahnameh",
+          "type": "primary",
+          "label": "Starter data · Ferdowsi’s Shahnameh · The surviving line",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/shahnameh.json"
+        },
+        {
+          "id": "sherlock-holmes",
+          "type": "primary",
+          "label": "Starter data · Sherlock Holmes · Four novels and fifty-six tales",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/sherlock-holmes.json"
+        },
+        {
+          "id": "things-fall-apart",
+          "type": "primary",
+          "label": "Starter data · Things Fall Apart · The years away from Umuofia",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/things-fall-apart.json"
+        },
+        {
+          "id": "thousand-nights",
+          "type": "primary",
+          "label": "Starter data · The Thousand and One Nights · A dawn inside a story",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/thousand-nights.json"
+        },
+        {
+          "id": "wuthering-heights",
+          "type": "primary",
+          "label": "Starter data · Wuthering Heights · The two Catherines",
+          "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/expansion-v3/wuthering-heights.json"
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "argonautica",
+          "path": "research/expansion-v3/argonautica.json",
+          "sources": [
+            "argonautica"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/45",
+              "key": "id",
+              "value": "drift",
+              "locator": "Book IV ¶70",
+              "evidence": "primary",
+              "sources": [
+                "seaton"
+              ]
+            },
+            {
+              "pointer": "/events/46",
+              "key": "id",
+              "value": "carry",
+              "locator": "Book IV ¶81",
+              "evidence": "primary",
+              "sources": [
+                "seaton"
+              ]
+            },
+            {
+              "pointer": "/events/49",
+              "key": "id",
+              "value": "exit",
+              "locator": "Book IV ¶97",
+              "evidence": "primary",
+              "sources": [
+                "seaton"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "seaton",
+              "type": "primary",
+              "label": "Apollonius Rhodius, Argonautica, R. C. Seaton translation, 1912 as credited by Project Gutenberg 830, plain text updated June 2020",
+              "url": "https://www.gutenberg.org/cache/epub/830/pg830.txt"
+            }
+          ],
+          "positive": {
+            "rule": "desert-portage",
+            "expected": [
+              "drift",
+              9,
+              "portage",
+              12,
+              "sail"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/46/mode",
+            "value": "sail"
+          },
+          "before": "portage",
+          "negative": {
+            "expectedCode": "argonautica/desert-portage",
+            "diagnostic": "The twelve days carrying Argo must remain a portage between drift and sailing.",
+            "actual": [
+              "drift",
+              9,
+              "sail",
+              12,
+              "sail"
+            ]
+          }
+        },
+        {
+          "id": "canterbury-tales",
+          "path": "research/expansion-v3/canterbury-tales.json",
+          "sources": [
+            "canterbury-tales"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/1",
+              "key": "id",
+              "value": "terms",
+              "locator": "A 790–805",
+              "evidence": "primary",
+              "sources": [
+                "text"
+              ]
+            },
+            {
+              "pointer": "/events/2",
+              "key": "id",
+              "value": "goal",
+              "locator": "A 16–27, 793–801",
+              "evidence": "primary",
+              "sources": [
+                "text"
+              ]
+            },
+            {
+              "pointer": "/events/3",
+              "key": "id",
+              "value": "lot",
+              "locator": "A 822–855",
+              "evidence": "primary",
+              "sources": [
+                "text"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "text",
+              "type": "primary",
+              "label": "Geoffrey Chaucer, Complete Works IV, ed. Walter W. Skeat, 2nd ed. Oxford 1900. Middle English text, Project Gutenberg 22120, US public domain",
+              "url": "https://www.gutenberg.org/cache/epub/22120/pg22120.txt"
+            }
+          ],
+          "positive": {
+            "rule": "proposed-pilgrimage",
+            "expected": [
+              [
+                2,
+                2
+              ],
+              "intention",
+              "water"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/2/mode",
+            "value": "arrival"
+          },
+          "before": "intention",
+          "negative": {
+            "expectedCode": "canterbury-tales/proposed-pilgrimage",
+            "diagnostic": "The agreement proposes Canterbury as a destination. The draw at the watering place does not record arrival.",
+            "actual": [
+              [
+                2,
+                2
+              ],
+              "arrival",
+              "water"
+            ]
+          }
+        },
+        {
+          "id": "crime-and-punishment",
+          "path": "research/expansion-v3/crime-and-punishment.json",
+          "sources": [
+            "crime-and-punishment"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/33",
+              "key": "id",
+              "value": "gift",
+              "locator": "V.1 ¶84",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/36",
+              "key": "id",
+              "value": "return",
+              "locator": "V.3 ¶11",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/38",
+              "key": "id",
+              "value": "witness",
+              "locator": "V.3 ¶48-53",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/plates/1/rows/1",
+              "key": "event",
+              "value": "gift",
+              "locator": "V.1 ¶84",
+              "evidence": null,
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/plates/1/rows/3",
+              "key": "event",
+              "value": "return",
+              "locator": "V.3 ¶11",
+              "evidence": null,
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/plates/1/rows/5",
+              "key": "event",
+              "value": "witness",
+              "locator": "V.3 ¶48-53",
+              "evidence": null,
+              "sources": [
+                "g"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "g",
+              "type": "primary",
+              "label": "Fyodor Dostoevsky, Crime and Punishment, Constance Garnett translation. Project Gutenberg #2554, 16 October 2026 revision, complete HTML.",
+              "url": "https://www.gutenberg.org/cache/epub/2554/pg2554-images.html"
+            }
+          ],
+          "positive": {
+            "rule": "sonia-cashflow",
+            "expected": [
+              2,
+              0,
+              "reported-placement"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/plates/1/rows/5/kind",
+            "value": "transfer"
+          },
+          "before": "reported-placement",
+          "negative": {
+            "expectedCode": "crime-and-punishment/sonia-cashflow",
+            "diagnostic": "Count the ten-rouble gift and its return. The reported placement of a hundred is excluded from voluntary transfers.",
+            "actual": [
+              3,
+              100,
+              "transfer"
+            ]
+          }
+        },
+        {
+          "id": "decameron",
+          "path": "research/expansion-v3/decameron.json",
+          "sources": [
+            "decameron"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/4",
+              "key": "id",
+              "value": "session-2",
+              "locator": "Day 2 opening assembly through tenth tale",
+              "evidence": "primary",
+              "sources": [
+                "payne"
+              ]
+            },
+            {
+              "pointer": "/events/5",
+              "key": "id",
+              "value": "pause-3",
+              "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+              "evidence": "primary",
+              "sources": [
+                "payne"
+              ]
+            },
+            {
+              "pointer": "/events/6",
+              "key": "id",
+              "value": "pause-4",
+              "locator": "II close, Neifile’s Friday and Saturday arrangements. VII close confirms and repeats.",
+              "evidence": "primary",
+              "sources": [
+                "payne"
+              ]
+            },
+            {
+              "pointer": "/events/8",
+              "key": "id",
+              "value": "session-3",
+              "locator": "Day 3 opening assembly through tenth tale",
+              "evidence": "primary",
+              "sources": [
+                "payne"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "payne",
+              "type": "primary",
+              "label": "Giovanni Boccaccio, The Decameron, John Payne translation (originally Villon Society, 1886), Project Gutenberg 23700, HTML text and anchors",
+              "url": "https://www.gutenberg.org/files/23700/23700-h/23700-h.htm"
+            }
+          ],
+          "positive": {
+            "rule": "weekend-gap",
+            "expected": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ]
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/8/frameSlot",
+            "value": 3
+          },
+          "before": 5,
+          "negative": {
+            "expectedCode": "decameron/weekend-gap",
+            "diagnostic": "Friday and Saturday occupy separate frame slots between the second and third storytelling sessions.",
+            "actual": [
+              [
+                1,
+                1,
+                -1
+              ],
+              [
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "eighty-days",
+          "path": "research/expansion-v3/eighty-days.json",
+          "sources": [
+            "eighty-days"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/52",
+              "key": "id",
+              "value": "arrival",
+              "locator": "Towle XXXIV, L7445–7456",
+              "evidence": "primary",
+              "sources": [
+                "towle"
+              ]
+            },
+            {
+              "pointer": "/events/55",
+              "key": "id",
+              "value": "finish",
+              "locator": "Towle XXXVI, L7790–7807",
+              "evidence": "primary",
+              "sources": [
+                "towle"
+              ]
+            },
+            {
+              "pointer": "/events/56",
+              "key": "id",
+              "value": "errand",
+              "locator": "Towle XXXVII, L7819–7860",
+              "evidence": "primary",
+              "sources": [
+                "towle"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "towle",
+              "type": "primary",
+              "label": "Jules Verne, Around the World in Eighty Days, trans. George M. Towle. Project Gutenberg 103, plain text updated 29 October 2024",
+              "url": "https://www.gutenberg.org/cache/epub/103/pg103.txt"
+            }
+          ],
+          "positive": {
+            "rule": "civil-day-correction",
+            "expected": [
+              86400,
+              3,
+              "retrospective"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/52/civil",
+            "value": "1872-12-21T20:50"
+          },
+          "before": "1872-12-20T20:50",
+          "negative": {
+            "expectedCode": "eighty-days/civil-day-correction",
+            "diagnostic": "The believed arrival leads the civil instant by a day. Preserve the club’s three-second window and the later explanation.",
+            "actual": [
+              0,
+              3,
+              "retrospective"
+            ]
+          }
+        },
+        {
+          "id": "gilgamesh",
+          "path": "research/expansion-v3/gilgamesh.json",
+          "sources": [
+            "gilgamesh"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/31",
+              "key": "id",
+              "value": "dove",
+              "locator": "Thompson XI · OCR 963–964",
+              "evidence": "primary",
+              "sources": [
+                "t"
+              ]
+            },
+            {
+              "pointer": "/events/32",
+              "key": "id",
+              "value": "swallow",
+              "locator": "Thompson XI · OCR 963–964",
+              "evidence": "primary",
+              "sources": [
+                "t"
+              ]
+            },
+            {
+              "pointer": "/events/33",
+              "key": "id",
+              "value": "raven",
+              "locator": "Thompson XI · OCR 963–964",
+              "evidence": "primary",
+              "sources": [
+                "t"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "t",
+              "type": "primary",
+              "label": "R. Campbell Thompson, The Epic of Gilgamish, Luzac, 1928, Acuity OCR EPUB, ch001.xhtml. Public-domain translation.",
+              "url": "https://assets.acuity.institute/library/assets/bd1181e0d516ab30068cf63ccc6cdb2f790453bb14dd47e28cfd2553dadc081a.epub"
+            }
+          ],
+          "positive": {
+            "rule": "bird-sequence",
+            "expected": [
+              "dove",
+              "swallow"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/32/returned",
+            "value": false
+          },
+          "before": true,
+          "negative": {
+            "expectedCode": "gilgamesh/bird-sequence",
+            "diagnostic": "Only the dove and swallow return in the grounding sequence. The raven stays away.",
+            "actual": [
+              "dove"
+            ]
+          }
+        },
+        {
+          "id": "gulliver",
+          "path": "research/expansion-v3/gulliver.json",
+          "sources": [
+            "gulliver"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/60",
+              "key": "id",
+              "value": "guess",
+              "locator": "Part 4, chapter 11, lines 9085–9096",
+              "evidence": "primary",
+              "sources": [
+                "swift"
+              ]
+            },
+            {
+              "pointer": "/positions/7",
+              "key": "id",
+              "value": "pos-guess",
+              "locator": "Part 4, chapter 11, lines 9085–9096",
+              "evidence": "primary",
+              "sources": [
+                "swift"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "swift",
+              "type": "primary",
+              "label": "Jonathan Swift, Gulliver’s Travels into Several Remote Nations of the World, Project Gutenberg 829, Parts I–IV",
+              "url": "https://www.gutenberg.org/cache/epub/829/pg829.txt"
+            }
+          ],
+          "positive": {
+            "rule": "abandonment-fix",
+            "expected": [
+              "conjecture",
+              null,
+              false
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/positions/7/projectable",
+            "value": true
+          },
+          "before": false,
+          "negative": {
+            "expectedCode": "gulliver/abandonment-fix",
+            "diagnostic": "A conjectural latitude without longitude cannot be displayed as an observed fix.",
+            "actual": [
+              "conjecture",
+              null,
+              true
+            ]
+          }
+        },
+        {
+          "id": "heart-of-darkness",
+          "path": "research/expansion-v3/heart-of-darkness.json",
+          "sources": [
+            "heart-of-darkness"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/41",
+              "key": "id",
+              "value": "whisper",
+              "locator": "III ¶42-43",
+              "evidence": "primary",
+              "sources": [
+                "pg"
+              ]
+            },
+            {
+              "pointer": "/events/49",
+              "key": "id",
+              "value": "replacement",
+              "locator": "III ¶83-85",
+              "evidence": "primary",
+              "sources": [
+                "pg"
+              ]
+            },
+            {
+              "pointer": "/plates/1/voices/3",
+              "key": "event",
+              "value": "whisper"
+            },
+            {
+              "pointer": "/plates/1/voices/5",
+              "key": "event",
+              "value": "replacement"
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "pg",
+              "type": "primary",
+              "label": "Joseph Conrad, Heart of Darkness, Project Gutenberg #219 HTML, revision of 10 October 2026.",
+              "url": "https://www.gutenberg.org/cache/epub/219/pg219-images.html"
+            }
+          ],
+          "positive": {
+            "rule": "intended-substitution",
+            "expected": [
+              "kurtz",
+              "reported-last-words",
+              "marlow",
+              "substitution"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/plates/1/voices/5/kind",
+            "value": "reported-last-words"
+          },
+          "before": "substitution",
+          "negative": {
+            "expectedCode": "heart-of-darkness/intended-substitution",
+            "diagnostic": "Keep Marlow’s answer to the Intended separate from his account of Kurtz’s last words.",
+            "actual": [
+              "kurtz",
+              "reported-last-words",
+              "marlow",
+              "reported-last-words"
+            ]
+          }
+        },
+        {
+          "id": "heike",
+          "path": "research/expansion-v3/heike.json",
+          "sources": [
+            "heike"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/31",
+              "key": "id",
+              "value": "report",
+              "locator": "171 内侍所都入 #g0-0019 through 20",
+              "evidence": "primary",
+              "sources": [
+                "g171"
+              ]
+            },
+            {
+              "pointer": "/events/33",
+              "key": "id",
+              "value": "received",
+              "locator": "171 内侍所都入 #g0-0045 through 47",
+              "evidence": "primary",
+              "sources": [
+                "g171"
+              ]
+            },
+            {
+              "pointer": "/register/2",
+              "key": "id",
+              "value": "court",
+              "locator": "171 内侍所都入 #g0-0019 through 20 • 171 内侍所都入 #g0-0043 through 47",
+              "evidence": "primary",
+              "sources": [
+                "g171"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "g171",
+              "type": "primary",
+              "label": "日本古典文学摘集, 平家物語, 原文 171 内侍所都入",
+              "url": "https://www.koten.net/heike/gen/171/"
+            }
+          ],
+          "positive": {
+            "rule": "regalia-custody",
+            "expected": [
+              2,
+              2,
+              1,
+              []
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/register/2/received",
+            "value": [
+              "内侍所",
+              "璽の御箱",
+              "宝剣"
+            ]
+          },
+          "before": [
+            "内侍所",
+            "璽の御箱"
+          ],
+          "negative": {
+            "expectedCode": "heike/regalia-custody",
+            "diagnostic": "The two received regalia must exclude the missing sword.",
+            "actual": [
+              2,
+              3,
+              1,
+              [
+                "宝剣"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "kafka",
+          "path": "research/expansion-v3/kafka.json",
+          "sources": [
+            "kafka"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/0",
+              "key": "id",
+              "value": "arrest",
+              "locator": "Kap. 1, S. 1–7",
+              "evidence": "primary",
+              "sources": [
+                "T1"
+              ]
+            },
+            {
+              "pointer": "/events/19",
+              "key": "id",
+              "value": "arrive",
+              "locator": "Kap. 1, S. 1",
+              "evidence": "primary",
+              "sources": [
+                "C1"
+              ]
+            },
+            {
+              "pointer": "/events/16",
+              "key": "id",
+              "value": "parable",
+              "locator": "Kap. 9, S. 375–378",
+              "evidence": "primary",
+              "sources": [
+                "T9"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "C1",
+              "type": "primary",
+              "label": "Franz Kafka, Das Schloss (1926), Kapitel 1, German Wikisource",
+              "url": "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel"
+            },
+            {
+              "id": "T1",
+              "type": "primary",
+              "label": "Franz Kafka, Der Prozess (1925), Kapitel 1, German Wikisource",
+              "url": "https://de.wikisource.org/wiki/Der_Prozess/1._Kapitel"
+            },
+            {
+              "id": "T9",
+              "type": "primary",
+              "label": "Franz Kafka, Der Prozess (1925), Kapitel 9, German Wikisource",
+              "url": "https://de.wikisource.org/wiki/Der_Prozess/9._Kapitel"
+            }
+          ],
+          "positive": {
+            "rule": "parable-identity",
+            "expected": [
+              "T",
+              "C",
+              "parable",
+              "t-country"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/16/actor",
+            "value": "t-k"
+          },
+          "before": "t-country",
+          "negative": {
+            "expectedCode": "kafka/parable-identity",
+            "diagnostic": "The petitioner in the chaplain’s story has his own identity. Neither protagonist occupies that role.",
+            "actual": [
+              "T",
+              "C",
+              "parable",
+              "t-k"
+            ]
+          }
+        },
+        {
+          "id": "king-lear",
+          "path": "research/expansion-v3/king-lear.json",
+          "sources": [
+            "king-lear"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/46",
+              "key": "id",
+              "value": "close",
+              "locator": "5.3.392–395",
+              "evidence": "primary",
+              "sources": [
+                "R"
+              ]
+            },
+            {
+              "pointer": "/variants/4",
+              "key": "id",
+              "value": "speaker",
+              "locator": "5.3.392–395",
+              "evidence": "disputed",
+              "sources": [
+                "R",
+                "Q",
+                "F"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "F",
+              "type": "primary",
+              "label": "William Shakespeare, King Lear, First Folio 1623, Internet Shakespeare Editions, Michael Best, original spelling, through line number (TLN)",
+              "url": "https://internetshakespeare.uvic.ca/doc/Lr_F1/complete/index.html"
+            },
+            {
+              "id": "Q",
+              "type": "primary",
+              "label": "William Shakespeare, King Lear, First Quarto 1608, Internet Shakespeare Editions, Michael Best, original spelling, quarto line number (QLN)",
+              "url": "https://internetshakespeare.uvic.ca/doc/Lr_Q1/complete/index.html"
+            },
+            {
+              "id": "R",
+              "type": "primary",
+              "label": "William Shakespeare, King Lear, Folger Shakespeare Library, ed. Barbara A. Mowat and Paul Werstine, full reading text",
+              "url": "https://www.folger.edu/explore/shakespeares-works/king-lear/read/"
+            }
+          ],
+          "positive": {
+            "rule": "last-speaker",
+            "expected": [
+              "speaker",
+              "Duke",
+              "Edg"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/variants/4/Q/reading",
+            "value": "Edg"
+          },
+          "before": "Duke",
+          "negative": {
+            "expectedCode": "king-lear/last-speaker",
+            "diagnostic": "Retain the distinct quarto and Folio speaker prefixes for the final speech.",
+            "actual": [
+              "speaker",
+              "Edg",
+              "Edg"
+            ]
+          }
+        },
+        {
+          "id": "les-miserables",
+          "path": "research/expansion-v3/les-miserables.json",
+          "sources": [
+            "les-miserables"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/25",
+              "key": "id",
+              "value": "receipt",
+              "locator": "IV.14.6",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/26",
+              "key": "id",
+              "value": "reply",
+              "locator": "IV.15.2",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "g",
+              "type": "primary",
+              "label": "Victor Hugo, Les Misérables, tr. Isabel F. Hapgood, Crowell 1887, Project Gutenberg 135, updated 29 Oct 2024, US public domain",
+              "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt"
+            }
+          ],
+          "positive": {
+            "rule": "reply-delivery",
+            "expected": [
+              "gavroche",
+              "jv",
+              "cosette"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/26/route/2",
+            "value": "cosette"
+          },
+          "before": "jv",
+          "negative": {
+            "expectedCode": "les-miserables/reply-delivery",
+            "diagnostic": "Gavroche delivers Marius’s reply to Valjean although it is intended for Cosette.",
+            "actual": [
+              "gavroche",
+              "cosette",
+              "cosette"
+            ]
+          }
+        },
+        {
+          "id": "macbeth",
+          "path": "research/expansion-v3/macbeth.json",
+          "sources": [
+            "macbeth"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/35",
+              "key": "id",
+              "value": "wood",
+              "locator": "4.1.103–109",
+              "evidence": "primary",
+              "sources": [
+                "F"
+              ]
+            },
+            {
+              "pointer": "/events/47",
+              "key": "id",
+              "value": "boughs",
+              "locator": "5.4.4–9",
+              "evidence": "primary",
+              "sources": [
+                "F"
+              ]
+            },
+            {
+              "pointer": "/events/49",
+              "key": "id",
+              "value": "moving",
+              "locator": "5.5.34–43",
+              "evidence": "primary",
+              "sources": [
+                "F"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "F",
+              "type": "primary",
+              "label": "William Shakespeare, Macbeth, Folger Shakespeare Library digital reading edition, ed. Barbara A. Mowat and Paul Werstine, acts 1–5",
+              "url": "https://www.folger.edu/explore/shakespeares-works/macbeth/read/"
+            }
+          ],
+          "positive": {
+            "rule": "birnam-report",
+            "expected": [
+              "forecast",
+              "order",
+              "perception"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/49/mode",
+            "value": "forecast"
+          },
+          "before": "perception",
+          "negative": {
+            "expectedCode": "macbeth/birnam-report",
+            "diagnostic": "The messenger reports an apparent movement after Malcolm’s order. A second prophecy would erase the report.",
+            "actual": [
+              "forecast",
+              "order",
+              "forecast"
+            ]
+          }
+        },
+        {
+          "id": "moonstone",
+          "path": "research/expansion-v3/moonstone.json",
+          "sources": [
+            "moonstone"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/17",
+              "key": "id",
+              "value": "experiment",
+              "locator": "chap52 · II.4 · selected journal · 1849 June 25 and continuation next morning · Rachel sets out crystal. Blake takes it and drops it.",
+              "evidence": "primary",
+              "sources": [
+                "pg155"
+              ]
+            },
+            {
+              "pointer": "/transfers/18",
+              "key": "id",
+              "value": "drop",
+              "locator": "chap52 · II.4 · selected journal · 1849 June 25 and continuation next morning · The parallel stops in the doorway.",
+              "evidence": "primary",
+              "sources": [
+                "pg155"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "pg155",
+              "type": "primary",
+              "label": "Wilkie Collins, The Moonstone, A Romance, Project Gutenberg 155, HTML updated 10 January 2026, John Hamm and David Widger",
+              "url": "https://www.gutenberg.org/cache/epub/155/pg155-images.html"
+            }
+          ],
+          "positive": {
+            "rule": "rehearsal-custody",
+            "expected": [
+              "reenactment",
+              "crystal",
+              "floor",
+              true
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/transfers/18/object",
+            "value": "gem"
+          },
+          "before": "crystal",
+          "negative": {
+            "expectedCode": "moonstone/rehearsal-custody",
+            "diagnostic": "The June experiment records a crystal falling, so it cannot move the diamond to the floor.",
+            "actual": [
+              "reenactment",
+              "gem",
+              "floor",
+              true
+            ]
+          }
+        },
+        {
+          "id": "oresteia",
+          "path": "research/expansion-v3/oresteia.json",
+          "sources": [
+            "oresteia"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/26",
+              "key": "id",
+              "value": "confession",
+              "locator": "E 582–596",
+              "evidence": "primary",
+              "sources": [
+                "E"
+              ]
+            },
+            {
+              "pointer": "/events/31",
+              "key": "id",
+              "value": "verdict",
+              "locator": "E 752",
+              "evidence": "primary",
+              "sources": [
+                "E"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "E",
+              "type": "primary",
+              "label": "Aeschylus, The Eumenides, trans. Herbert Weir Smyth, Loeb Classical Library, 1926, Theoi Classical Texts Library",
+              "url": "https://www.theoi.com/Text/AeschylusEumenides.html"
+            }
+          ],
+          "positive": {
+            "rule": "equal-casts",
+            "expected": [
+              "admission",
+              "equal",
+              "acquitted",
+              null
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/31/outcome",
+            "value": "convicted"
+          },
+          "before": "acquitted",
+          "negative": {
+            "expectedCode": "oresteia/equal-casts",
+            "diagnostic": "The admission is followed by acquittal on equal votes. No jury size is supplied.",
+            "actual": [
+              "admission",
+              "equal",
+              "convicted",
+              null
+            ]
+          }
+        },
+        {
+          "id": "orlando-furioso",
+          "path": "research/expansion-v3/orlando-furioso.json",
+          "sources": [
+            "orlando-furioso"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/35",
+              "key": "id",
+              "value": "flask",
+              "locator": "Canto 34, LXXXIII",
+              "evidence": "primary",
+              "sources": [
+                "rose"
+              ]
+            },
+            {
+              "pointer": "/events/36",
+              "key": "id",
+              "value": "own",
+              "locator": "Canto 34, LXXXVI",
+              "evidence": "primary",
+              "sources": [
+                "rose"
+              ]
+            },
+            {
+              "pointer": "/events/37",
+              "key": "id",
+              "value": "carry",
+              "locator": "Canto 34, LXXXVII",
+              "evidence": "primary",
+              "sources": [
+                "rose"
+              ]
+            },
+            {
+              "pointer": "/events/40",
+              "key": "id",
+              "value": "cure",
+              "locator": "Canto 39, LVII",
+              "evidence": "primary",
+              "sources": [
+                "rose"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "rose",
+              "type": "primary",
+              "label": "Ludovico Ariosto, Orlando Furioso, translated by William Stewart Rose, Project Gutenberg 615, verse body",
+              "url": "https://www.gutenberg.org/cache/epub/615/pg615.txt"
+            }
+          ],
+          "positive": {
+            "rule": "reason-owner",
+            "expected": [
+              "orlando",
+              "astolpho",
+              "orlando",
+              "orlando"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/37/owner",
+            "value": "astolpho"
+          },
+          "before": "orlando",
+          "negative": {
+            "expectedCode": "orlando-furioso/reason-owner",
+            "diagnostic": "Astolpho restores his own reason but carries Orlando’s for the later cure.",
+            "actual": [
+              "orlando",
+              "astolpho",
+              "astolpho",
+              "orlando"
+            ]
+          }
+        },
+        {
+          "id": "popol-vuh",
+          "path": "research/expansion-v3/popol-vuh.json",
+          "sources": [
+            "popol-vuh"
+          ],
+          "refs": [
+            {
+              "pointer": "/descents/0",
+              "key": "id",
+              "value": "elder",
+              "locator": "PDF 72 lines 2060–2063, 74–77",
+              "evidence": "primary",
+              "sources": [
+                "literal"
+              ]
+            },
+            {
+              "pointer": "/descents/1",
+              "key": "id",
+              "value": "younger",
+              "locator": "PDF 125 lines 3600–3603, 131, 135, 139–141",
+              "evidence": "primary",
+              "sources": [
+                "literal"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "literal",
+              "type": "primary",
+              "label": "Popol Vuh, Allen J. Christenson, Literal Poetic Version, Oklahoma 2004, Mesoweb 2007 electronic edition, PDF pp1–304. English and K’iche’ columns.",
+              "url": "https://www.mesoweb.org/publications/Christenson/PV-Literal.pdf"
+            }
+          ],
+          "positive": {
+            "rule": "listed-vs-entered",
+            "expected": [
+              5,
+              1,
+              6
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/descents/0/entered",
+            "value": [
+              "Q'equ'ma Ja",
+              "Xuxulim Ja",
+              "B'alami Ja",
+              "Sotz'i Ja",
+              "Chaim Ja"
+            ]
+          },
+          "before": [
+            "Q'equ'ma Ja"
+          ],
+          "negative": {
+            "expectedCode": "popol-vuh/listed-vs-entered",
+            "diagnostic": "The elder party enters one of the five named houses. Only the later sequence has six trials.",
+            "actual": [
+              5,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "id": "ramayana",
+          "path": "research/expansion-v3/ramayana.json",
+          "sources": [
+            "ramayana"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/15",
+              "key": "id",
+              "value": "ring",
+              "locator": "IV.XLIV",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/18",
+              "key": "id",
+              "value": "show",
+              "locator": "V.XXXVI",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/19",
+              "key": "id",
+              "value": "reply",
+              "locator": "V.XXXVIII",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            },
+            {
+              "pointer": "/events/20",
+              "key": "id",
+              "value": "proof",
+              "locator": "V.LXV",
+              "evidence": "primary",
+              "sources": [
+                "g"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "g",
+              "type": "primary",
+              "label": "Vālmīki, The Rámáyan, Ralph T. H. Griffith, 1870–74, English verse. Project Gutenberg 24869, public domain in US",
+              "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+            }
+          ],
+          "positive": {
+            "rule": "return-token",
+            "expected": [
+              "ring",
+              "ring",
+              "gem",
+              "gem",
+              true
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/19/transfer/0",
+            "value": "ring"
+          },
+          "before": "gem",
+          "negative": {
+            "expectedCode": "ramayana/return-token",
+            "diagnostic": "The jewel travels back via Hanumān after the ring reaches Sītā. Do not return the ring in place of the jewel.",
+            "actual": [
+              "ring",
+              "ring",
+              "ring",
+              "gem",
+              true
+            ]
+          }
+        },
+        {
+          "id": "red-chamber",
+          "path": "research/expansion-v3/red-chamber.json",
+          "sources": [
+            "red-chamber"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/33",
+              "key": "id",
+              "value": "wedding",
+              "locator": "Ch. 97 · Xueyan attends and veil is lifted",
+              "evidence": "primary",
+              "sources": [
+                "cj"
+              ]
+            },
+            {
+              "pointer": "/events/34",
+              "key": "id",
+              "value": "parting",
+              "locator": "Ch. 98 · retrospective synchronism at the deathbed",
+              "evidence": "primary",
+              "sources": [
+                "cj"
+              ]
+            },
+            {
+              "pointer": "/references/1",
+              "key": "id",
+              "value": "time",
+              "locator": "Ch. 98 · deathbed retrospect",
+              "evidence": "primary",
+              "sources": [
+                "cj"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "cj",
+              "type": "primary",
+              "label": "紅樓夢（程甲本）, 1791 Chengjia print as transcribed in traditional Chinese on Wikisource. Contents revision 6328843. Chapter URLs in reading.",
+              "url": "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89"
+            }
+          ],
+          "positive": {
+            "rule": "bridal-audibility",
+            "expected": [
+              "bridal",
+              "xiao",
+              "same wedding hour",
+              false
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/references/1/audibleAtBridalRoom",
+            "value": true
+          },
+          "before": false,
+          "negative": {
+            "expectedCode": "red-chamber/bridal-audibility",
+            "diagnostic": "The wedding and death overlap in the account. The mourning cannot be heard in the bridal room.",
+            "actual": [
+              "bridal",
+              "xiao",
+              "same wedding hour",
+              true
+            ]
+          }
+        },
+        {
+          "id": "shahnameh",
+          "path": "research/expansion-v3/shahnameh.json",
+          "sources": [
+            "shahnameh"
+          ],
+          "refs": [
+            {
+              "pointer": "/grants/0",
+              "key": "id",
+              "value": "grant-salm",
+              "locator": "fereydoon §5 · bn3–5",
+              "evidence": "primary",
+              "sources": [
+                "fereydoon-5"
+              ]
+            },
+            {
+              "pointer": "/grants/1",
+              "key": "id",
+              "value": "grant-tur",
+              "locator": "fereydoon §5 · bn6–9",
+              "evidence": "primary",
+              "sources": [
+                "fereydoon-5"
+              ]
+            },
+            {
+              "pointer": "/grants/2",
+              "key": "id",
+              "value": "grant-iraj",
+              "locator": "fereydoon §5 · bn10–12",
+              "evidence": "primary",
+              "sources": [
+                "fereydoon-5"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "fereydoon-5",
+              "type": "primary",
+              "label": "Ferdowsi · Ganjoor · fereydoon §5",
+              "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh5"
+            }
+          ],
+          "positive": {
+            "rule": "territories",
+            "expected": {
+              "salm": "rum",
+              "tur": "turan",
+              "iraj": "iran"
+            }
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/grants/1/place",
+            "value": "iran"
+          },
+          "before": "turan",
+          "negative": {
+            "expectedCode": "shahnameh/territories",
+            "diagnostic": "Tur receives Turan. Assigning Iran duplicates Iraj’s grant and removes Turan.",
+            "actual": {
+              "salm": "rum",
+              "tur": "iran",
+              "iraj": "iran"
+            }
+          }
+        },
+        {
+          "id": "sherlock-holmes",
+          "path": "research/expansion-v3/sherlock-holmes.json",
+          "sources": [
+            "sherlock-holmes"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/83",
+              "key": "id",
+              "value": "unknown",
+              "locator": "fina The Final Problem L10696–10704",
+              "evidence": "primary",
+              "sources": [
+                "pg834"
+              ]
+            },
+            {
+              "pointer": "/events/67",
+              "key": "id",
+              "value": "known",
+              "locator": "vall Part I · Chapter I L109–127",
+              "evidence": "primary",
+              "sources": [
+                "pg3289"
+              ]
+            },
+            {
+              "pointer": "/disputes/0",
+              "key": "id",
+              "value": "moriarty",
+              "locator": "fina L10696–10704 and vall I.1 L109–127",
+              "evidence": "disputed",
+              "sources": [
+                "pg834",
+                "pg3289"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "pg3289",
+              "type": "primary",
+              "label": "Arthur Conan Doyle, The Valley of Fear, Project Gutenberg 3289, plain text updated August 10, 2025",
+              "url": "https://www.gutenberg.org/cache/epub/3289/pg3289.txt"
+            },
+            {
+              "id": "pg834",
+              "type": "primary",
+              "label": "Arthur Conan Doyle, The Memoirs of Sherlock Holmes, Project Gutenberg 834, plain text updated December 2, 2023",
+              "url": "https://www.gutenberg.org/cache/epub/834/pg834.txt"
+            }
+          ],
+          "positive": {
+            "rule": "moriarty-conflict",
+            "expected": [
+              "disputed",
+              [
+                "fina",
+                "vall"
+              ]
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/disputes/0/inputs/0",
+            "value": "known"
+          },
+          "before": "unknown",
+          "negative": {
+            "expectedCode": "sherlock-holmes/moriarty-conflict",
+            "diagnostic": "Keep Watson’s denial in The Final Problem and his recognition in The Valley of Fear on separate source rows.",
+            "actual": [
+              "disputed",
+              [
+                "vall",
+                "vall"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "things-fall-apart",
+          "path": "research/expansion-v3/things-fall-apart.json",
+          "sources": [
+            "things-fall-apart"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/31",
+              "key": "id",
+              "value": "fine",
+              "locator": "Ch. 23, assessment and messenger demand",
+              "evidence": "secondary",
+              "sources": [
+                "c23",
+                "l23"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "c23",
+              "type": "secondary",
+              "label": "CliffsNotes, Part 3, chapter 23, Summary (indexed passage)",
+              "url": "https://www.cliffsnotes.com/literature/t/things-fall-apart/summary-and-analysis/part-3-chapter-23"
+            },
+            {
+              "id": "l23",
+              "type": "secondary",
+              "label": "LitCharts, chapter 23, Summary column",
+              "url": "https://www.litcharts.com/lit/things-fall-apart/chapter-23"
+            }
+          ],
+          "positive": {
+            "rule": "cowrie-diversion",
+            "expected": [
+              200,
+              250,
+              50,
+              true
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/31/demand",
+            "value": 200
+          },
+          "before": 250,
+          "negative": {
+            "expectedCode": "things-fall-apart/cowrie-diversion",
+            "diagnostic": "The single detention has an assessment of 200 and a demand of 250 bags of cowries. The difference is the intended diversion.",
+            "actual": [
+              200,
+              200,
+              0,
+              false
+            ]
+          }
+        },
+        {
+          "id": "thousand-nights",
+          "path": "research/expansion-v3/thousand-nights.json",
+          "sources": [
+            "thousand-nights"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/3",
+              "key": "id",
+              "value": "third-share",
+              "locator": "I p. 37 · The third account wins the remaining share.",
+              "evidence": "primary",
+              "sources": [
+                "i"
+              ]
+            },
+            {
+              "pointer": "/events/4",
+              "key": "id",
+              "value": "release",
+              "locator": "I p. 37 · Resumption confirms release.",
+              "evidence": "primary",
+              "sources": [
+                "i"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "i",
+              "type": "primary",
+              "label": "The Book of the Thousand Nights and a Night, Richard F. Burton, volume I, Project Gutenberg 51252, HTML updated May 21 2025",
+              "url": "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html"
+            }
+          ],
+          "positive": {
+            "rule": "trader-resumption",
+            "expected": [
+              1,
+              true,
+              "enacted",
+              "recap"
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/4/mode",
+            "value": "enacted"
+          },
+          "before": "recap",
+          "negative": {
+            "expectedCode": "thousand-nights/trader-resumption",
+            "diagnostic": "Night three resumes the trader’s story. Counting the recap as a fresh release duplicates the event.",
+            "actual": [
+              1,
+              true,
+              "enacted",
+              "enacted"
+            ]
+          }
+        },
+        {
+          "id": "wuthering-heights",
+          "path": "research/expansion-v3/wuthering-heights.json",
+          "sources": [
+            "wuthering-heights"
+          ],
+          "refs": [
+            {
+              "pointer": "/events/23",
+              "key": "id",
+              "value": "birth",
+              "locator": "XVI ¶1",
+              "evidence": "primary",
+              "sources": [
+                "G"
+              ]
+            },
+            {
+              "pointer": "/events/24",
+              "key": "id",
+              "value": "loss",
+              "locator": "XVI ¶1",
+              "evidence": "primary",
+              "sources": [
+                "G"
+              ]
+            },
+            {
+              "pointer": "/events/48",
+              "key": "id",
+              "value": "widow",
+              "locator": "XXX ¶1–16",
+              "evidence": "primary",
+              "sources": [
+                "G"
+              ]
+            }
+          ],
+          "editionReferences": [
+            {
+              "id": "G",
+              "type": "primary",
+              "label": "Emily Brontë, Wuthering Heights, Project Gutenberg ebook 768, HTML, chapters I–XXXIV",
+              "url": "https://www.gutenberg.org/files/768/768-h/768-h.htm"
+            }
+          ],
+          "positive": {
+            "rule": "catherine-generations",
+            "expected": [
+              "younger",
+              "elder",
+              "younger",
+              2
+            ]
+          },
+          "mutation": {
+            "op": "replace",
+            "path": "/events/48/subject",
+            "value": "elder"
+          },
+          "before": "younger",
+          "negative": {
+            "expectedCode": "wuthering-heights/catherine-generations",
+            "diagnostic": "The daughter born before her mother’s death is the later widow. Assigning widowhood to her mother merges two lives.",
+            "actual": [
+              "younger",
+              "elder",
+              "elder",
+              2
+            ]
+          }
+        }
+      ],
+      "contract": {
+        "source": "One research/expansion-v3 file per work. Exclude ranking.json.",
+        "positive": "Each rule computes its result from named records in the unchanged target.",
+        "negative": "Apply the single JSON Patch replace operation to a deep copy. Reject an unexpected starting value, missing reference, wrong diagnosis, surviving mutation or altered positive.",
+        "evidence": "primary for inspection of repository records only. Text evidence labels and bibliographic keys belong to the linked starter.",
+        "result": "Pass silently. Exceptions identify the work and failing check. No network or build dependencies."
+      },
+      "selfCheck": "import copy, datetime, json\nfrom pathlib import Path\n\ndef verifyStarters(suite):\n    def locate(data, path):\n        for token in path.lstrip('/').split('/'):\n            token=token.replace('~1','/').replace('~0','~')\n            data=data[int(token) if isinstance(data,list) else token]\n        return data\n    def require(condition, message):\n        if not condition:\n            raise AssertionError(message)\n    def same(a,b):\n        return json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True)\n    def projection(rule,r):\n        if rule=='desert-portage':\n            return [r[0]['mode'],r[0]['days'],r[1]['mode'],r[1]['days'],r[2]['mode']]\n        if rule=='proposed-pilgrimage':\n            return [r[0]['planned'],r[1]['mode'],r[2]['place']]\n        if rule=='sonia-cashflow':\n            x=[a for a in r[3:] if a['kind']=='transfer']\n            return [len(x),sum(a['roubles']*((a['to']=='sonia')-(a['from']=='sonia')) for a in x),r[5]['kind']]\n        if rule=='weekend-gap':\n            return [[b['frameSlot']-a['frameSlot'] for a,b in zip(r,r[1:])],[a['weekday'] for a in r]]\n        if rule=='civil-day-correction':\n            dt=datetime.datetime.fromisoformat\n            return [(dt(r[0]['believed'])-dt(r[0]['civil']))//datetime.timedelta(seconds=1),(dt(r[1]['window'][1])-dt(r[1]['window'][0]))//datetime.timedelta(seconds=1),r[2]['mode']]\n        if rule=='bird-sequence':\n            return [x['id'] for x in sorted(r,key=lambda x:x['localOrder']) if x['returned'] is True]\n        if rule=='abandonment-fix':\n            return [r[1]['kind'],r[1]['longitude'],r[1]['projectable']]\n        if rule=='intended-substitution':\n            return [a[f] for a in r[2:] for f in ('speaker','kind')]\n        if rule=='regalia-custody':\n            return [len(r[2][k]) for k in ('reported','received','lost')]+[sorted(set(r[2]['lost'])&set(r[2]['received']))]\n        if rule=='parable-identity':\n            return [r[0]['book'],r[1]['book'],r[2]['mode'],r[2]['actor']]\n        if rule=='last-speaker':\n            return [r[0]['crux'],r[1]['Q']['reading'],r[1]['F']['reading']]\n        if rule=='reply-delivery':\n            return r[1]['route'][1:]+[r[1]['intended']]\n        if rule=='birnam-report':\n            return [a['mode'] for a in sorted(r,key=lambda a:a['order'])]\n        if rule=='rehearsal-custody':\n            return [r[0]['mode'],r[1]['object'],r[1]['to'],r[0]['reading']==r[1]['reading']]\n        if rule=='equal-casts':\n            return [r[0]['mode'],r[1]['tally'],r[1]['outcome'],r[1]['count']]\n        if rule=='reason-owner':\n            return [a['owner'] for a in r]\n        if rule=='listed-vs-entered':\n            return [len(r[0]['listed']),len(r[0]['entered']),len(r[1]['entered'])]\n        if rule=='return-token':\n            transfers=[a['transfer'] for a in r]\n            return [a[0] for a in transfers]+[all(a[2]==b[1] for a,b in zip(transfers,transfers[1:]))]\n        if rule=='bridal-audibility':\n            return [r[0]['place'],r[1]['place'],r[1]['localTime'],r[2]['audibleAtBridalRoom']]\n        if rule=='territories':\n            return {a['recipient']:a['place'] for a in r}\n        if rule=='moriarty-conflict':\n            readings={a['id']:a['reading'] for a in r[:2]}\n            return [r[2]['evidence'],[readings[t] for t in r[2]['inputs']]]\n        if rule=='cowrie-diversion':\n            a,b,c=[r[0][k] for k in ('assessment','demand','intendedDiversion')]\n            return [a,b,b-a,c==b-a]\n        if rule=='trader-resumption':\n            return [r[1]['night']-r[0]['night'],r[0]['frame']==r[1]['frame'],r[0]['mode'],r[1]['mode']]\n        if rule=='catherine-generations':\n            return [a['subject'] for a in r]+[r[1]['afterHours']]\n        raise AssertionError('unknown starter rule '+rule)\n    base=Path('research/expansion-v3')\n    ids=[f['id'] for f in suite['fixtures']]\n    available={p.stem for p in base.glob('*.json') if p.stem!='ranking'}\n    require(len(ids)==len(set(ids))==24 and set(ids)==available==set(suite['targets']),'starter suite coverage')\n    for f in suite['fixtures']:\n        name=f['id']\n        require(f['path']==str(base/(name+'.json')),name+' wrong target path')\n        src=json.loads(Path(f['path']).read_text(encoding='utf-8'))\n        require(src['id']==name,name+' wrong target id')\n        refs=f['refs']\n        for a in refs:\n            row=locate(src,a['pointer'])\n            require(row[a['key']]==a['value'],name+' stale pointer '+a['pointer'])\n            if 'locator' in a:\n                require(row['locator']==a['locator'] and row.get('evidence')==a['evidence'] and set(row['sources'])==set(a['sources']),name+' locator or provenance changed')\n        cited={v['id']:v for v in src['citations']}\n        for ref in f['editionReferences']:\n            require(all(cited[ref['id']][k]==v for k,v in ref.items()),name+' edition changed')\n        rule=f['positive']['rule']\n        def evaluate(obj):\n            actual=projection(rule,[locate(obj,a['pointer']) for a in refs])\n            code='OK' if same(actual,f['positive']['expected']) else name+'/'+rule\n            return code,actual\n        code,actual=evaluate(src)\n        require(code=='OK',code+' '+f['negative']['diagnostic']+' actual='+repr(actual))\n        patch=f['mutation']\n        path=patch['path']\n        require(patch['op']=='replace' and any(path.startswith(a['pointer']+'/') for a in refs),name+' invalid mutation path')\n        require(same(locate(src,path),f['before']) and not same(patch['value'],f['before']),name+' stale or inactive mutation')\n        bad=copy.deepcopy(src)\n        parent,leaf=path.rsplit('/',1)\n        at=locate(bad,parent)\n        at[int(leaf) if isinstance(at,list) else leaf]=copy.deepcopy(patch['value'])\n        code,actual=evaluate(bad)\n        require(code!='OK' and code==f['negative']['expectedCode'] and same(actual,f['negative']['actual']),name+' unexpected mutation result '+code+' '+repr(actual))\n        require(evaluate(src)[0]=='OK',name+' source contaminated')\nwith open('research/verification-v2/reference-oracles.json',encoding='utf-8') as handle:\n    verifyStarters(json.load(handle)['suites'][1])\n"
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nimport json\nd=json.loads(Path('research/verification-v2/reference-oracles.json').read_text())\nassert len(d['suites'])==2\nfor suite,folder,n in zip(d['suites'],['diagrams-v3','expansion-v3'],[6,24]):\n    slugs={f.stem for f in Path('research',folder).glob('*.json') if f.stem!='ranking'}\n    assert len(slugs)==len(suite['fixtures'])==n\n    assert slugs==set(f['id'] for f in suite['fixtures'])\n    exec(compile(suite['selfCheck'],folder,'exec'),{'__name__':'__main__'})\n",
+  "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b"
+}

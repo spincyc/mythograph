@@ -1,0 +1,587 @@
+{
+  "id": "runner",
+  "title": "Verification runner for Waves 15–21",
+  "summary": "Run all 82 companion checks in separate Python processes. Optional replays exercise 18 datasets against six schemas and all 226 reader destinations in a local web build.",
+  "targets": [
+    "research",
+    "comparison routes",
+    "reference data"
+  ],
+  "confidence": "Passes establish consistency with the checked source edition. They do not certify every literary assertion, restore inaccessible texts, prove timing on other hardware or demonstrate assistive technology support.",
+  "citations": [
+    {
+      "id": "index",
+      "type": "primary",
+      "label": "Research inventory before the final batch",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research/INDEX.json"
+    },
+    {
+      "id": "live",
+      "type": "primary",
+      "label": "Source of the 67 new sheets",
+      "url": "https://github.com/spincyc/mythograph/compare/2b37264714503e9594810ba2f6384fc356373f25...24e3dd9c56429f42f675ae4d0523153d3b307c4e"
+    },
+    {
+      "id": "decoder",
+      "type": "primary",
+      "label": "Reader route handling in syncFromHash",
+      "url": "https://github.com/spincyc/mythograph/blob/ab465250965b46bdc1dae3ad5aad43ef9369c71b/atlas/reader/main.js#L307-L367"
+    },
+    {
+      "id": "schema",
+      "type": "primary",
+      "label": "JSON Schema Draft 2020-12 validation, section 6.5.3 on required fields",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation"
+    },
+    {
+      "id": "object-schema",
+      "type": "primary",
+      "label": "JSON Schema Draft 2020-12 core, section 10.3.2.3 on additional properties",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core"
+    },
+    {
+      "id": "fixtures",
+      "type": "inferred",
+      "label": "Fixture selection and projections are editorial tests against this research snapshot",
+      "url": "https://github.com/spincyc/mythograph/tree/ab465250965b46bdc1dae3ad5aad43ef9369c71b/research"
+    }
+  ],
+  "counts": {
+    "15": 6,
+    "16": 4,
+    "17": 6,
+    "18": 18,
+    "19": 25,
+    "20": 18,
+    "21": 5
+  },
+  "coverage": {
+    "live-sheets": 67,
+    "live-comparisons": 15,
+    "witnesses": 144,
+    "grammars": 6,
+    "datasets": 18,
+    "starters": 24,
+    "studySpecs": 8,
+    "newComparisons": 10,
+    "newComparisonAnchors": 126,
+    "browserRoutes": 226,
+    "pendingStarterReferences": 44
+  },
+  "commands": {
+    "offline": "python3 -c 'import json; exec(json.load(open(\"research/verification-v2/runner.json\"))[\"selfCheck\"])'",
+    "schemas": "python3 -c 'import json; exec(json.load(open(\"research/verification-v2/runner.json\"))[\"schemaReplay\"])'",
+    "browser": "python3 -c 'import json; exec(json.load(open(\"research/verification-v2/runner.json\"))[\"browserReplay\"])' .scratch/verification-site"
+  },
+  "requirements": {
+    "offline": [
+      "Python 3.11+ with assertions enabled",
+      "Node.js (node on PATH)",
+      "repository root and Git history including 2b37264 and 24e3dd9"
+    ],
+    "schemas": [
+      "Python 3 and jsonschema with Draft202012Validator"
+    ],
+    "browser": [
+      "Python Playwright, Chromium and an existing local full web build"
+    ]
+  },
+  "checks": [
+    {
+      "wave": 15,
+      "path": "research/audit-v2/new-collections-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "068eeae81fdbc543d7889b670fd517c831941bfb91ca723215bfa507d2aa417b"
+    },
+    {
+      "wave": 15,
+      "path": "research/audit-v2/epics-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "9eeee6f95269cc92bf119fe5ec18030d7d17e515ef48ff176e49bd9dd48aa6f7"
+    },
+    {
+      "wave": 15,
+      "path": "research/audit-v2/novels-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "9e0f3bee1e32d6a187d68ff9a2c4db2c30016560745cde8cc88fa2d30e574a93"
+    },
+    {
+      "wave": 15,
+      "path": "research/audit-v2/abbey-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "840956757603a09040378b1b3f5c13c184556d1cf2299374742a1909a11994d8"
+    },
+    {
+      "wave": 15,
+      "path": "research/audit-v2/diagrams-65-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "bdb2da1a07f213898aa0130265ac9701112f9aa72baf98be64f9fd367678fefe"
+    },
+    {
+      "wave": 15,
+      "path": "research/audit-v2/comparisons-audit.json",
+      "baseline": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
+      "programDigest": "b4da371b3aa7668574f6303e170bab43947b0ff372aeba439671ca015becd31f"
+    },
+    {
+      "wave": 16,
+      "path": "research/architecture/manifest-scaling.json",
+      "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+      "programDigest": "08f993a117625f8d9a674276b14ed2eca88449182212e96d82224b966e6262c5"
+    },
+    {
+      "wave": 16,
+      "path": "research/architecture/search-scaling.json",
+      "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+      "programDigest": "4eba0620b8b4105aa3d8b8e79d7057b2cd2090edc1d68e990b2d61f7fa65f121"
+    },
+    {
+      "wave": 16,
+      "path": "research/architecture/render-performance.json",
+      "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+      "programDigest": "27da67f1d898273586a37f396847033737edd602c1c4bc89017bc78a16ff4614"
+    },
+    {
+      "wave": 16,
+      "path": "research/architecture/canvas-layers.json",
+      "baseline": "86cf59de6c9df83ddc843500d7f94e1c12ecb4c2",
+      "programDigest": "a6a24d02bc80f3765bcfbfbcfedcc94082ed2f9055bc2f267d6b0e5de1435db1"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/plan-section.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "952b60e010d404ee63da89e88f40c1e4bbbbaa065a3edf1b055e87600542ed50"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/stemma.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "f29e7a458272dd4674d7563823c2c1772715837c5be3cdac80079ad15781cd65"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/isochrone.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "eae8a224bdcaca9099a98dcc9107788e5fbcf90e68edf02c5ec925b02acd109d"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/minard.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "1e4b7fd04089615ffd982cafe9a740bb6c3fde4273b802009995e73938d9d088"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/blocking.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "065d037cc41dd843c43173ce6e3da2b0e0fb114aa8ad627c72e7157c4cb34caa"
+    },
+    {
+      "wave": 17,
+      "path": "research/diagrams-v3/ephemeris.json",
+      "baseline": "be134d7c224d6ffb264c7a81d632bf03e9d35725",
+      "programDigest": "0b219ab381baca1aa15d851d00569f52329727fdf19d8bee8d5b6b9ff23bc26d"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/dracula-genealogy.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "b1923b6d4ca2875707ee8adb43c1d8cc13aa284c7a26d25bf66568acc1ebf75b"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/name-of-the-rose-genealogy.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "c3f828704813155b854800f5dd34ea1f4fe1825c4b9b0c0b53fde9c1605e7561"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/moby-dick-genealogy.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "dffc6149e3727529bc2f69477b4db97d0f5d12e01ab7dc4580017f5823635b77"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/expanse-genealogy.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "862cf04ece259cda9992fcdc3855fd687b4f9f527436832c4ac113341118ae3a"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/pequod-cutaway.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "a510cec1f24ac173dfec7962522630ce855522cda637706299dc12a47f29a4a3"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/dracula-cutaway.json",
+      "baseline": "7ad61ff5997bfee467fdeedbc5b7487f6b2d0b2d",
+      "programDigest": "67ad54813a6c582b4723fd606140b76645410820ed6eb1dd719d390d8b2d0045"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/green-bone-genealogy.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "ef4aa671569d4c802d68bd502d8295ea9ac4c8b84d209d1944dc4837d6f22aa9"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/three-body-genealogy.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "c387c259f002f8743364d7821100b0fbbca10dcf1da45b0fa4da6e1344fde1a8"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/zafon-genealogy.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "21f1374f0d0844467aa77a89a4e66c565fe3e66732547a673336efa04b1adeb5"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/elric-genealogy.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "7620d260c48d54815cdae3853b7c53f149eade2681e6de090e91ce804f549c83"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/castle-cutaways.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "a7c3506cfc7874517393fad997852945084ff959ef3e9a49966a3cb747058a1e"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/desert-and-cosmos.json",
+      "baseline": "f210c380ec3b48985408e57bf4a8e2b55d6fe128",
+      "programDigest": "ea1b70845665e6bfadec22955829695669ff852c2ad989f3328a23da29db3141"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/bas-lag-genealogy.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "ab9e7808a134ca04c73272d918af0d8475aa42609d0df075f27643b1271f5e7d"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/gravitys-rainbow-genealogy.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "eb931fab755a0eb3c076997c1b41852b74c7d33b44275ab7b00e3ecbd04e5336"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/mason-dixon-genealogy.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "353f56e50fb94e3fad38a8b5c2adc9360b1c45a60612cd8bfbead6193a4731a9"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/dying-earth-genealogy.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "eeb959e0e7f056e2f5e4fd981986e4a4aa3c17f233f42fbefc3b6eb05c2ef315"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/orbital-systems.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "d695f38578634108f6d2b814cfad5b89d2cdbdb7e0f1b874acadac80c0e230b8"
+    },
+    {
+      "wave": 18,
+      "path": "research/companions-v2/outer-worlds.json",
+      "baseline": "0f53f66993ef08c4e0a9971f743a8b31df4bf182",
+      "programDigest": "c6409ea49977266a2b65a2f8e8c015fea911e2b53fb79931957b5c10cee2f0a7"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/gilgamesh.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "6d5c772d6ec8d39f6d070bb90ccdf9c57e9fa93ad18af1484514553f58c00bf1"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/ramayana.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "b94e356d0228b2656f049602bf195065a52cb49e181a5f0cc75fd6c6a4a8ba68"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/shahnameh.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "ab5bd62b376648748e09657fa81d27e1808081d26c97cd2e50253344ef31e265"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/popol-vuh.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "36f5af81e289cab680f70623d6da5885dc2ba5915e011a8fbce2bfbe9c2518ce"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/oresteia.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "2db71b850322ace2849aafb1757ab7e8cd5924e241b137e186e47cc3bf3e4687"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/argonautica.json",
+      "baseline": "5d556a796de8977cc9ae2c4f5d88d938cf9afbfa",
+      "programDigest": "366bcbce5b6c70bc40bfa70e3bf9f11d6b95e77b274f8044249f79b9fce91582"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/canterbury-tales.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "615eedc464d7b10cd8ecc7e8c5e371b6f195736eb69c4aa904c0357cb1f7e2bf"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/decameron.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "2ba489da228c5ab7f02a476a8660e06228477d08870622edd1d53403c92940ce"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/orlando-furioso.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "1cfdb6b4affcc3920e9971a5c03ed27c068c3181a9bff297a1e876a61bf87ed6"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/heike.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "2ad397c6262a16f073a188ce61e62125df238d0306e3f3cdfff31efc1c06999a"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/macbeth.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "f9a364e9a6f3848c547e2153f69f7a2317f5f46ade938ae0fbcaab51d9a3d532"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/king-lear.json",
+      "baseline": "6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9",
+      "programDigest": "f5033db1b2042b38a982890489d8aebd31e5f60659c9a5400cc187f22aa2c2c2"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/gulliver.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "171c3ef00838320ba4a3a25ea84218dcd16b57779a854e93714ec98b1dd99572"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/les-miserables.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "86cd0589aca663fe355615bf8b5618cab8a2057237deaa7cc482ab4d507f68ec"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/crime-and-punishment.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "aa538365bf1d10db87bd0323059a63461794ba0cacc35d1a941a838b86df404b"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/wuthering-heights.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "c32998e6c782f158aaefa1b00dea918520549c09a821ccb702e31fae8b42ffb5"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/moonstone.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "023fe29a0f07292ad4a4d1eac699b08955c62df470b12e853ee830e59ac9438d"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/eighty-days.json",
+      "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f",
+      "programDigest": "f515e9ff3ad89715df59d3d78548abb0553611260324cca1e8160cd9ee8c0835"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/red-chamber.json",
+      "baseline": "845e0c2250b3dc1181ff37943705db8fc5fad8f4",
+      "programDigest": "fa20673a25210e07a050090ab8f388b2ec4f72febd16077f7c7a10ef667eba1e"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/thousand-nights.json",
+      "baseline": "845e0c2250b3dc1181ff37943705db8fc5fad8f4",
+      "programDigest": "f4a3768001a9629ab93a2a4f36520c164e10388dbbc6c77c2cb1738600a01316"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/sherlock-holmes.json",
+      "baseline": "845e0c2250b3dc1181ff37943705db8fc5fad8f4",
+      "programDigest": "62b8ee66c9e56a01157baaafbbb8179def5fc21a137938c89aff9ec50d59a594"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/heart-of-darkness.json",
+      "baseline": "5eb36892b32dcb9fcbc528596340e5e5c53eaa37",
+      "programDigest": "d0d4f5d77b40d6109dfa0f38a43b187b8eca28ab1b4a5019dba2462ed1e52b26"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/kafka.json",
+      "baseline": "5eb36892b32dcb9fcbc528596340e5e5c53eaa37",
+      "programDigest": "33ca871ae43aa77a3ea6cb6626bf6433938d0ad4ecadfc4637286829d0ebbc4a"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/things-fall-apart.json",
+      "baseline": "5eb36892b32dcb9fcbc528596340e5e5c53eaa37",
+      "programDigest": "2630fd210812298f900cc054310a2bbf790f5934450e3e6340e189e321e476ff"
+    },
+    {
+      "wave": 19,
+      "path": "research/expansion-v3/ranking.json",
+      "baseline": "5eb36892b32dcb9fcbc528596340e5e5c53eaa37",
+      "programDigest": "434424b0bd9f4379635af01cdfbf5d3d605f0f3dcd421315f0d0d33875daeba5"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/catalogues.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "2503bf0ae0a050d158a92c175b568753a43b53e1407518d63f74ad17c064bd5e"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/clocks.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "f81bfc40fec154b868e7458d0d365adb604dcf22537594e2770b2796916608b3"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/frames.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "fb3b700fb009fe1169f1ec2994ce0d94ede48601e0d92acba38e09a52a361e9a"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/doubles.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "15f47306b72f514637ccd83c59c6f3940a7ba3e46848ec67de90279c05fd4be9"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/impossible.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "45f08b6fbdd2f1b6018c42c6bf66fc7661b3a1d2ad958a387476b6d7ca237e02"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/scripture.json",
+      "baseline": "231b1efc6df4ba946885b3853372a84315ce9015",
+      "programDigest": "e1e5ce899c2708703e7e2d7dd430edae32b24066dbd1c5c3798f9424f6e4fdf0"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/deceptive-maps.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "ecc7ed3b5b0d34a89bd50cb653286f2ffa144bf19e3eb5199c21a1ad467c3b11"
+    },
+    {
+      "wave": 20,
+      "path": "research/studies-v2/winds.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "cfc39e8556ff506b060251a460506434c065238c5f809d19227eb6334f69d356"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/shipwrecks.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "b8f803abd9875479f7479dae3936c935bdeb23a2ba32bd9d823ae0a305d4ac18"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/underworlds.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "c4acb09e9cf5a0915b787985e4f9195dc341d3f73d91a5cb9cf3acef922bc5e9"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/late-letters.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "79e9cb5eea49f92ccc1700d13b96e5f76c465a33a310620e026b35a3873b5ef6"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/homecomings.json",
+      "baseline": "7b9839198fcd817a689c44932e546b735bba0bc4",
+      "programDigest": "188827f5d642f6f22a6653a223e9078165398bfdf2499c99129abb7fef1c6e73"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/trials.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "e45cd33e1e29d9c033e1e613c345b9f2ab17d8420158b025dd954ff3fafb86f3"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/objects.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "6faed6500f53bb014d827f10bcf897c7f88119522f39bc3f05bf06650bec652a"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/feasts.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "2418b5b586d9fdcd6c28b957ce3fdda17bfb157e8edda7aaabb12f1a6ec573f0"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/chroniclers.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "86f0ddd6ecda30dee58a17eea01a4234b6c860ecc15aa6ba2af30ba75fa57b11"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/law.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "529db89995f6364a86756a8919f0e6979e2257140c8095fd50b5c78e2d831490"
+    },
+    {
+      "wave": 20,
+      "path": "research/unification-v2/omens.json",
+      "baseline": "5f7f5b422d6cdce1082ad72dd4d48bb8d1ab722b",
+      "programDigest": "d397e21379d1ff7b739b9bb134c00a5eff13e10d49ba66cea09585cb23914f52"
+    },
+    {
+      "wave": 21,
+      "path": "research/ux-v2/tours-and-bookmarks.json",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "programDigest": "83b6ac03a20962ee5fa98f82afcb0c13fcf71afe0b38e757360651cec49c94c1"
+    },
+    {
+      "wave": 21,
+      "path": "research/ux-v2/a11y-spatial.json",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "programDigest": "aa64f31f5cac0d2c5b63fca19eccfb181dc4f6e8acad3392057c314986c7e487"
+    },
+    {
+      "wave": 21,
+      "path": "research/verification-v2/live-sheets.json",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "programDigest": "837219bee8b943a0e6ed5b707c9e328d849901d58fd4f4c0c89a2261af23ef6d"
+    },
+    {
+      "wave": 21,
+      "path": "research/verification-v2/live-comparisons.json",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "programDigest": "651ed259149421bc8dc3e8f20035ca00e411d7bfd7e1f8614090cfc79dbe1578"
+    },
+    {
+      "wave": 21,
+      "path": "research/verification-v2/reference-oracles.json",
+      "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "programDigest": "eec82d6286bf0718e2d43a080dfd927aac8c18d954973ddfab3d31b0ae3215ca"
+    }
+  ],
+  "selfCheck": "import json,sys,subprocess,hashlib\nfrom pathlib import Path\nif not __debug__:raise RuntimeError('Run Python with assertions enabled')\ndef unique(pairs):\n    obj=dict(pairs)\n    if len(pairs)!=len(obj):raise ValueError('duplicate JSON key')\n    return obj\ndef load(path):\n    return json.loads(Path(path).read_text(encoding='utf-8'),object_pairs_hook=unique,parse_constant=lambda t:(_ for _ in ()).throw(ValueError(t)))\ndef runChecks():\n    manifest=load('research/verification-v2/runner.json')\n    checks=manifest['checks']\n    targets={t['path']for t in checks}\n    assert len(targets)==len(checks)==82\n    assert {str(n):sum(t['wave']==n for t in checks)for n in range(15,22)}==manifest['counts']\n    assert all(t.startswith('research/') and '..' not in Path(t).parts and t.endswith('.json') for t in targets)\n    failed=[]\n    results=[]\n    child=\"\"\"from pathlib import Path\nimport json,sys\nf=Path(sys.argv[1])\nd=json.loads(f.read_text(encoding='utf-8'))\nexec(compile(d['selfCheck'],str(f),'exec'),{'__name__':'__main__'})\"\"\"\n    for item in checks:\n        path=item['path']\n        try:\n            d=load(path)\n            assert d['baseline']==item['baseline'], 'baseline drift'\n            assert d['baseline'] in Path(path).with_suffix('.md').read_text(encoding='utf-8'),'brief mismatch'\n            assert hashlib.sha256(d['selfCheck'].encode()).hexdigest()==item['programDigest'],'program changed'\n            task=subprocess.run([sys.executable,'-I','-B','-c',child,path],capture_output=True,encoding='utf-8',timeout=150)\n            if task.returncode:raise RuntimeError((task.stderr or task.stdout or 'nonzero exit')[-1600:])\n            results.append(path)\n        except Exception as exc:failed.append(dict(path=path,error=type(exc).__name__,detail=str(exc)))\n    print(json.dumps(dict(passed=len(results),attempted=len(checks),failures=failed),ensure_ascii=False))\n    if failed:raise AssertionError('Verification failed for '+str(len(failed))+' dossiers')\nrunChecks()\n",
+  "schemaReplay": "from pathlib import Path\nfrom copy import deepcopy\nimport json\nfrom jsonschema import Draft202012Validator\nif not __debug__:raise RuntimeError('Enable Python assertions')\ndef read(p):return json.loads(Path(p).read_text(encoding='utf-8'))\nfiles=sorted(Path('research/diagrams-v3').glob('*.json'))\nassert len(files)==6\nok=fail=0\nfor f in files:\n    d=read(f)\n    schema=d['schema']\n    Draft202012Validator.check_schema(schema)\n    v=Draft202012Validator(schema)\n    assert len(d['datasets'])==3\n    for example in d['datasets']:\n        v.validate(example)\n        ok+=1\n        for name,kind in [('id','required'),('extra','additionalProperties')]:\n            bad=deepcopy(example)\n            if name=='id':del bad['id']\n            else:bad['_spurious']=True\n            issues=list(v.iter_errors(bad))\n            assert any(x.validator==kind and not x.path for x in issues),(f,example['id'],kind,issues)\n            fail+=1\nassert (ok,fail)==(18,36)\nprint(json.dumps(dict(datasets=ok,invalidRejected=fail)))\n",
+  "browserReplay": "\"\"\"Replay all 144 published and 82 proposed live destinations in an existing local build.\"\"\"\nimport json,sys,shutil\nfrom pathlib import Path\nfrom http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer\nfrom threading import Thread\nfrom functools import partial\nfrom playwright.sync_api import sync_playwright\nif not __debug__:raise RuntimeError('Enable Python assertions')\nroot=Path(sys.argv[1]).resolve()\nassert all((root/p).is_file()for p in ('index.html','bible.html','data/manifest.json'))\nclass Quiet(SimpleHTTPRequestHandler):\n    def log_message(self,*args):pass\ndef read(p):return json.loads(Path(p).read_text(encoding='utf-8'))\ndef check(page,origin,row):\n    isBible=row['chart']=='bible'\n    target=row['deepLinkHash'].replace('#bible/','bible.html#')\n    page.goto(origin+target,wait_until='domcontentloaded')\n    if isBible:\n        page.wait_for_selector('#passage .verse.sel',state='attached')\n        page.wait_for_function('s=>document.querySelector(\"#reference\").textContent.trim()===s',arg=row['locator'])\n        return\n    page.wait_for_function('id=>window._MR?.data?.id===id',arg=row['worldId'])\n    if row['chart']=='timeline':\n        page.wait_for_function('id=>_MR.selectedDiagHit?.event?.id===id && _MR.parseHashRoute().params.event===id',arg=target.split('=')[1])\n    elif row['chart'] in ('diagram','genealogy'):\n        page.wait_for_function('id=>_MR.parseHashRoute().params.preset===id && _MR.data.geography.dynamic.presets.some(t=>t.id===id && Object.keys(t).every(k=>[\"id\",\"note\",\"label\"].includes(k)||JSON.stringify(_MR.dynamicView[k])===JSON.stringify(t[k])))',arg=target.split('=')[1])\ndef replay(origin):\n    bad=[]\n    base=read('data/comparisons.json')['atlases']\n    more=sorted((read(f) for f in Path('research/unification-v2').glob('*.json')),key=lambda d:d['ordinal'])\n    sets=[(a['id'],i,r) for a in base+more for i,r in enumerate(a['entries'])if r['chart']!='starter']\n    assert len(sets)==226\n    with sync_playwright() as p:\n        b=p.chromium.launch(executable_path=shutil.which('chromium'))\n        try:\n            c=b.new_context(service_workers='block')\n            c.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())\n            pages={k:c.new_page()for k in (True,False)}\n            for page in pages.values():page.set_default_timeout(8000)\n            for lens,i,r in sets:\n                try:check(pages[r['chart']=='bible'],origin,r)\n                except Exception as err:bad.append([lens,i,r['deepLinkHash'],str(err)[:220]])\n        finally:b.close()\n    print(json.dumps({'destinations':len(sets),'failed':bad}))\n    assert not bad\nwith ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as server:\n    worker=Thread(target=server.serve_forever,daemon=True)\n    worker.start()\n    try:replay('http://127.0.0.1:%d/'%server.server_port)\n    finally:server.shutdown()\n",
+  "baseline": "ab465250965b46bdc1dae3ad5aad43ef9369c71b"
+}
