@@ -1,0 +1,2756 @@
+{
+  "title": "Selection and position concordance · cycles, clocks and warps",
+  "targets": [
+    "wheel-of-time-timeline",
+    "covenant-timeline",
+    "elric-timeline",
+    "wizard-knight-timeline",
+    "sorcerers-house-timeline",
+    "piranesi-timeline",
+    "little-big-timeline",
+    "aegypt-timeline",
+    "solar-cycle-timeline",
+    "sun-eater-timeline",
+    "broken-earth-timeline",
+    "hyperion-timeline",
+    "three-body-timeline",
+    "dark-timeline",
+    "odyssey-timeline",
+    "divine-comedy-timeline",
+    "journey-to-the-west-timeline",
+    "ulysses-timeline",
+    "mrs-dalloway-timeline",
+    "zafon-timeline",
+    "pirate-freedom-timeline",
+    "border-trilogy-timeline",
+    "gravitys-rainbow-timeline",
+    "mason-dixon-timeline",
+    "inherent-vice-timeline"
+  ],
+  "confidence": "Exact snapshot index. Locator matches are review candidates and remain unverified as chapter sequences.",
+  "summary": "1087 event positions across 25 sheets resolve to 114 selection records. 11 events carry several non-overview selections and 2 have no book filter.",
+  "snapshot": "a27137e",
+  "evidence": "inferred",
+  "encoding": "Zero-based integers index ids and the source geography events array. Read locator, refs, certainty, segment and books there. members preserve file order. reading exists only where order is explicit. axisOrder sorts the stored t separately per axis, arrays within a sequence are ties. Do not take differences in time, equate tied scenes, sort timeless scenes chronologically or join independent axes. multiple excludes overviews. locatorCandidates are numbers following a single chapter, ch., letter or episode token. Recheck context, ranges, embedded works and edition before use.",
+  "sheets": {
+    "wheel-of-time-timeline": {
+      "source": "data/wheel-of-time-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "wot-bore",
+        "wot-strike",
+        "wot-mount",
+        "wot-tar-valon",
+        "wot-manetheren",
+        "wot-hawkwing",
+        "wot-blood-snow",
+        "wot-blue",
+        "wot-moiraine-lan",
+        "wot-winternight",
+        "wot-leave",
+        "wot-eye",
+        "wot-mirror",
+        "wot-stone",
+        "wot-renna",
+        "wot-portal-jump",
+        "wot-falme",
+        "wot-mat-healed",
+        "wot-staff",
+        "wot-tear",
+        "wot-finn",
+        "wot-rhuidean",
+        "wot-tower-coup",
+        "wot-goldeneyes",
+        "wot-battle-cairhien",
+        "wot-cairhien-docks",
+        "wot-lightning",
+        "wot-balefire",
+        "wot-heal",
+        "wot-egwene-amyrlin",
+        "wot-dumais-wells",
+        "wot-ebou-dar-bowl",
+        "wot-illian",
+        "wot-bowl-winds",
+        "wot-seanchan-altara",
+        "wot-mat-tuon-escape",
+        "wot-cleansing",
+        "wot-beacon",
+        "wot-perrin-so-habor",
+        "wot-axe",
+        "wot-twilight-siege",
+        "wot-semirhage-hand",
+        "wot-malden-tuon",
+        "wot-vows",
+        "wot-verin",
+        "wot-raid",
+        "wot-tower-reunited",
+        "wot-veins-gold",
+        "wot-wolf",
+        "wot-perrin-hammer",
+        "wot-future",
+        "wot-ghenjei",
+        "wot-caemlyn",
+        "wot-merrilor",
+        "wot-pit",
+        "wot-clock",
+        "wot-egwene-flame",
+        "wot-lan",
+        "wot-bore-sealed",
+        "wot-ride"
+      ],
+      "selections": [
+        {
+          "title": "New Spring",
+          "unit": "book",
+          "members": [6, 7, 8]
+        },
+        {
+          "title": "The Eye of the World",
+          "unit": "book",
+          "members": [1, 2, 4, 9, 10, 11],
+          "locatorCandidates": {
+            "5": [9]
+          }
+        },
+        {
+          "title": "The Great Hunt",
+          "unit": "book",
+          "members": [12, 13, 14, 15, 16]
+        },
+        {
+          "title": "The Dragon Reborn",
+          "unit": "book",
+          "members": [17, 18, 19]
+        },
+        {
+          "title": "The Shadow Rising",
+          "unit": "book",
+          "members": [0, 20, 21, 22, 23]
+        },
+        {
+          "title": "The Fires of Heaven",
+          "unit": "book",
+          "members": [24, 25, 26, 27]
+        },
+        {
+          "title": "Lord of Chaos",
+          "unit": "book",
+          "members": [28, 29, 30]
+        },
+        {
+          "title": "A Crown of Swords",
+          "unit": "book",
+          "members": [31, 32]
+        },
+        {
+          "title": "The Path of Daggers",
+          "unit": "book",
+          "members": [33, 34]
+        },
+        {
+          "title": "Winter's Heart",
+          "unit": "book",
+          "members": [35, 36]
+        },
+        {
+          "title": "Crossroads of Twilight",
+          "unit": "book",
+          "members": [37, 38, 39, 40]
+        },
+        {
+          "title": "Knife of Dreams",
+          "unit": "book",
+          "members": [41, 42, 43]
+        },
+        {
+          "title": "The Gathering Storm",
+          "unit": "book",
+          "members": [44, 45, 46, 47]
+        },
+        {
+          "title": "Towers of Midnight",
+          "unit": "book",
+          "members": [48, 49, 50, 51, 52]
+        },
+        {
+          "title": "A Memory of Light",
+          "unit": "book",
+          "members": [53, 54, 55, 56, 57, 58, 59]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          [36, 37],
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          [47, 48],
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      },
+      "unassigned": [3, 5],
+      "multiple": [],
+      "ties": 2,
+      "linksByKind": {
+        "causal": 5,
+        "foreshadow": 2,
+        "time-jump": 2,
+        "retrograde": 2,
+        "convergence": 3,
+        "world-hop": 1
+      }
+    },
+    "covenant-timeline": {
+      "source": "data/covenant-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "tc-berek-staff",
+        "tc-earthblood",
+        "tc-kevin-desecration",
+        "tc-earth-crash",
+        "tc-foul-warning",
+        "tc-lena",
+        "tc-revelstone-council",
+        "tc-staff-quest",
+        "tc-earth-call",
+        "tc-elena",
+        "tc-troy",
+        "tc-illearth-war",
+        "tc-refused",
+        "tc-earth-rescue",
+        "tc-staff-broken",
+        "tc-power-preserves",
+        "tc-wildwood",
+        "tc-dilation-1",
+        "tc-earth-abduction-2",
+        "tc-wounded-land",
+        "tc-vain",
+        "tc-banefire-discovery",
+        "tc-search",
+        "tc-sail",
+        "tc-elohim",
+        "tc-kasreyn",
+        "tc-brinn",
+        "tc-one-tree-voyage",
+        "tc-raver",
+        "tc-banefire",
+        "tc-covenant-sacrifice",
+        "tc-timewarden-ascend",
+        "tc-staff-made",
+        "tc-waynhim",
+        "tc-staff-recovered",
+        "tc-dilation-2",
+        "tc-jeremiah-abducted",
+        "tc-runes-caesures",
+        "tc-demondim",
+        "tc-revenant",
+        "tc-caesure-jump",
+        "tc-mahdoubt",
+        "tc-covenant-reborn",
+        "tc-worm-wakes",
+        "tc-lost-deep",
+        "tc-anele",
+        "tc-bones",
+        "tc-joan",
+        "tc-dark",
+        "tc-brinn-returns",
+        "tc-fane",
+        "tc-wildwood-trip",
+        "tc-longwrath-pass",
+        "tc-wildwood-return",
+        "tc-peril",
+        "tc-foul-end",
+        "tc-arch-mended",
+        "tc-epilogue"
+      ],
+      "selections": [
+        {
+          "title": "Lord Foul's Bane",
+          "unit": "book",
+          "members": [2, 3, 4, 5, 6, 7]
+        },
+        {
+          "title": "The Illearth War",
+          "unit": "book",
+          "members": [8, 9, 10, 11]
+        },
+        {
+          "title": "The Power That Preserves",
+          "unit": "book",
+          "members": [12, 13, 14, 15]
+        },
+        {
+          "title": "The Wounded Land",
+          "unit": "book",
+          "members": [17, 18, 19, 20, 21, 22]
+        },
+        {
+          "title": "The One Tree",
+          "unit": "book",
+          "members": [23, 24, 25, 26, 27]
+        },
+        {
+          "title": "White Gold Wielder",
+          "unit": "book",
+          "members": [28, 29, 30, 31, 32]
+        },
+        {
+          "title": "The Runes of the Earth",
+          "unit": "book",
+          "members": [33, 34, 35, 36, 37, 38]
+        },
+        {
+          "title": "Fatal Revenant",
+          "unit": "book",
+          "members": [0, 1, 39, 40, 41, 42]
+        },
+        {
+          "title": "Against All Things Ending",
+          "unit": "book",
+          "members": [43, 44, 45, 46, 47, 48]
+        },
+        {
+          "title": "The Last Dark",
+          "unit": "book",
+          "members": [16, 49, 50, 51, 52, 53, 54, 55, 56, 57]
+        }
+      ],
+      "axisOrder": {
+        "A": [3, 8, 13, 17, 18, 35, 36],
+        "B": [0, 1, 2, 4, 5, 6, 7, 9, 10, 11, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 37, 38, 39, 42, 44, 45, 46, 48, 49, 50, 51, 52, 54, 55, 57],
+        "timeless": [12, 31, 34, 40, 41, 43, 47, 53, 56]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 2,
+        "time-jump": 4,
+        "retrograde": 3,
+        "convergence": 1
+      }
+    },
+    "elric-timeline": {
+      "source": "data/elric-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "el-rlin-kren",
+        "el-aubec-klant",
+        "el-yyrkoon-coup",
+        "el-arioch-pact",
+        "el-pursuit",
+        "el-pulsing-cavern",
+        "el-regent",
+        "el-ship",
+        "el-four-who-are-one",
+        "el-smiorgan",
+        "el-saxif-gate",
+        "el-avan",
+        "el-jade-mans-eyes",
+        "el-arioch",
+        "el-yyrkoon-usurps",
+        "el-sack-imrryr",
+        "el-dragons",
+        "el-shaarilla",
+        "el-gods-laugh",
+        "el-singing-citadel",
+        "el-balo",
+        "el-myshella-quest",
+        "el-umbda",
+        "el-theft",
+        "el-rackhir",
+        "el-tanelorn",
+        "el-vanishing-tower",
+        "el-stealer-souls",
+        "el-nikorn",
+        "el-kings-darkness",
+        "el-org",
+        "el-karlaak",
+        "el-flame-bringers",
+        "el-rescue-tanelorn",
+        "el-gray-lords",
+        "el-dead-god-home",
+        "el-rescue",
+        "el-chaos-armada",
+        "el-ships",
+        "el-zarozinia-death",
+        "el-horn",
+        "el-dragons-wake",
+        "el-lords",
+        "el-horn-of-fate",
+        "el-end"
+      ],
+      "selections": [
+        {
+          "title": "Elric of Melniboné",
+          "unit": "book",
+          "members": [2, 3, 4, 5, 6]
+        },
+        {
+          "title": "The Sailor on the Seas of Fate",
+          "unit": "book",
+          "members": [0, 7, 8, 9, 10, 11, 12, 13]
+        },
+        {
+          "title": "The Weird of the White Wolf",
+          "unit": "book",
+          "members": [1, 14, 15, 16, 17, 18, 19, 20]
+        },
+        {
+          "title": "The Vanishing Tower",
+          "unit": "book",
+          "members": [21, 22, 23, 24, 25, 26]
+        },
+        {
+          "title": "The Bane of the Black Sword",
+          "unit": "book",
+          "members": [27, 28, 29, 30, 31, 32, 33, 34]
+        },
+        {
+          "title": "Stormbringer",
+          "unit": "book",
+          "members": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "foreshadow": 1,
+        "causal": 2,
+        "convergence": 1,
+        "time-jump": 2,
+        "world-hop": 2
+      }
+    },
+    "wizard-knight-timeline": {
+      "source": "data/wizard-knight-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "wk-minnesota",
+        "wk-disiri-gift",
+        "wk-eterne-pledge",
+        "wk-sir-ravd",
+        "wk-gylf",
+        "wk-glennidam",
+        "wk-voyage",
+        "wk-garsecg-sea",
+        "wk-western-trader",
+        "wk-sheerwall",
+        "wk-pouk",
+        "wk-mani",
+        "wk-beel",
+        "wk-well-eterne",
+        "wk-grengarm",
+        "wk-griffin-ascent",
+        "wk-toug-report",
+        "wk-skai-battles",
+        "wk-cloud-utgard",
+        "wk-utgard",
+        "wk-pass",
+        "wk-ulfa",
+        "wk-gilling",
+        "wk-idnn",
+        "wk-siege",
+        "wk-dream-visit",
+        "wk-retreat",
+        "wk-arn",
+        "wk-thortower",
+        "wk-niflheim",
+        "wk-kingsdoom",
+        "wk-burning-mtn",
+        "wk-smiler",
+        "wk-council",
+        "wk-greenflood",
+        "wk-disiri",
+        "wk-kleos-summons",
+        "wk-letter"
+      ],
+      "selections": [
+        {
+          "title": "The Knight",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "locatorCandidates": {
+            "68": [13]
+          }
+        },
+        {
+          "title": "The Wizard",
+          "unit": "book",
+          "members": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+          "locatorCandidates": {
+            "1": [16],
+            "3": [18],
+            "6": [19],
+            "10": [21],
+            "22": [25],
+            "35": [28],
+            "39": [33]
+          }
+        }
+      ],
+      "axisOrder": {
+        "A": [0, 17, 36, 37],
+        "B": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "world-hop": 4,
+        "time-jump": 1,
+        "causal": 1,
+        "foreshadow": 1
+      }
+    },
+    "sorcerers-house-timeline": {
+      "source": "data/sorcerers-house-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "sh-arrival",
+        "sh-retro-deed",
+        "sh-winker-arrives",
+        "sh-ieuan",
+        "sh-emlyn-rooms",
+        "sh-triannulus",
+        "sh-finn-inquiry",
+        "sh-mattress-cash",
+        "sh-millie-letters",
+        "sh-old-nick",
+        "sh-faerie",
+        "sh-george-suspects",
+        "sh-lakeshore",
+        "sh-shell",
+        "sh-mary",
+        "sh-wolves",
+        "sh-jacobs",
+        "sh-nicholas",
+        "sh-millie-photo",
+        "sh-martha",
+        "sh-doris-break",
+        "sh-midnight-siege",
+        "sh-cellar-trap",
+        "sh-black-returns",
+        "sh-doris-return",
+        "sh-bill",
+        "sh-final-letter"
+      ],
+      "selections": [
+        {
+          "title": "The Sorcerer's House",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+          "locatorCandidates": {
+            "1": [0],
+            "2": [1],
+            "5": [2],
+            "7": [3],
+            "8": [4],
+            "9": [5],
+            "11": [6, 7],
+            "16": [8],
+            "18": [9],
+            "20": [10],
+            "22": [11],
+            "23": [12],
+            "24": [13],
+            "25": [14],
+            "26": [15],
+            "28": [16],
+            "31": [17],
+            "33": [18],
+            "34": [19],
+            "40": [20],
+            "41": [21, 22, 23],
+            "42": [24],
+            "43": [25],
+            "44": [26]
+          }
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          [6, 7],
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          [21, 22, 23],
+          24,
+          25,
+          26
+        ]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 2,
+      "linksByKind": {
+        "foreshadow": 2,
+        "causal": 2,
+        "convergence": 1,
+        "bootstrap": 1,
+        "retrograde": 1
+      }
+    },
+    "piranesi-timeline": {
+      "source": "data/piranesi-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "pir-ancient",
+        "pir-perugia",
+        "pir-early-victims",
+        "pir-ritter",
+        "pir-j1-start",
+        "pir-battersea-trap",
+        "pir-crossing",
+        "pir-j3-weeping",
+        "pir-2013-coral",
+        "pir-2014-stars",
+        "pir-2015-dead",
+        "pir-2016-ceilings",
+        "pir-2017-western",
+        "pir-albatross",
+        "pir-three-tides",
+        "pir-part2-sixteen",
+        "pir-part3-prophet",
+        "pir-index",
+        "pir-part4-fragments",
+        "pir-chalk",
+        "pir-pebbles",
+        "pir-part5-truth",
+        "pir-warning",
+        "pir-part6-wave",
+        "pir-raphael",
+        "pir-london",
+        "pir-nov26-return",
+        "pir-epilogue-ritter",
+        "pir-city"
+      ],
+      "selections": [
+        {
+          "title": "Piranesi",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "world-hop": 3,
+        "causal": 1,
+        "retrograde": 1
+      }
+    },
+    "little-big-timeline": {
+      "source": "data/little-big-timeline/geography.json",
+      "mode": "narrative",
+      "ids": [
+        "lb-barbarossa",
+        "lb-violet-england",
+        "lb-edgewood-built",
+        "lb-underhill",
+        "lb-kingfisher",
+        "lb-doc-nora",
+        "lb-least-trumps",
+        "lb-first-sight",
+        "lb-smoky-walk",
+        "lb-library",
+        "lb-midsummer-wed",
+        "lb-cottage",
+        "lb-barnable-kids",
+        "lb-lilac-stolen",
+        "lb-stork",
+        "lb-imaginary",
+        "lb-summer-house",
+        "lb-sleep",
+        "lb-destiny",
+        "lb-old-law-farm",
+        "lb-auberon-sylvie",
+        "lb-investigation",
+        "lb-rose",
+        "lb-tour",
+        "lb-sylvie-vanishes",
+        "lb-bowery",
+        "lb-eigenblick-wakes",
+        "lb-memory-palace",
+        "lb-call",
+        "lb-auberon-home",
+        "lb-trout",
+        "lb-winter",
+        "lb-world-elsewhere",
+        "lb-lilac-returns",
+        "lb-cards-stolen",
+        "lb-alice-goes",
+        "lb-train",
+        "lb-smoky-passes",
+        "lb-parliament",
+        "lb-reunion-wed",
+        "lb-ruin"
+      ],
+      "selections": [
+        {
+          "title": "Book One: Edgewood",
+          "unit": "part",
+          "members": [1, 2, 3, 7, 8, 9, 10, 11],
+          "reading": [8, 7, 9, 1, 2, 3, 10, 11],
+          "locatorCandidates": {
+            "1": [7, 8]
+          }
+        },
+        {
+          "title": "Book Two: Brother North-Wind's Secret",
+          "unit": "part",
+          "members": [4, 5, 6, 12, 13],
+          "reading": [4, 5, 6, 12, 13]
+        },
+        {
+          "title": "Book Three: Old Law Farm",
+          "unit": "part",
+          "members": [15, 19, 20, 21, 22],
+          "reading": [19, 20, 21, 15, 22],
+          "locatorCandidates": {
+            "1": [19]
+          }
+        },
+        {
+          "title": "Book Four: The Wild Wood",
+          "unit": "part",
+          "members": [14, 16, 18, 23, 24],
+          "reading": [14, 16, 18, 23, 24],
+          "locatorCandidates": {
+            "1": [14, 16],
+            "2": [18, 23]
+          }
+        },
+        {
+          "title": "Book Five: The Art of Memory",
+          "unit": "part",
+          "members": [0, 17, 25, 26, 27, 28, 29, 30],
+          "reading": [0, 26, 27, 25, 28, 29, 30, 17],
+          "locatorCandidates": {
+            "1": [0, 25, 26, 27],
+            "3": [29],
+            "4": [17, 30]
+          }
+        },
+        {
+          "title": "Book Six: The Fairies' Parliament",
+          "unit": "part",
+          "members": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+          "reading": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+          "locatorCandidates": {
+            "1": [31, 32],
+            "2": [33],
+            "4": [36],
+            "5": [37]
+          }
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "hibernation": 2,
+        "causal": 1,
+        "retrograde": 1,
+        "foreshadow": 1
+      }
+    },
+    "aegypt-timeline": {
+      "source": "data/aegypt-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "ae-bruno-born",
+        "ae-dee-monas",
+        "ae-bruno-flight",
+        "ae-scrying-begins",
+        "ae-bruno-england",
+        "ae-continental-flight",
+        "ae-rudolf-prague",
+        "ae-trebon",
+        "ae-gold",
+        "ae-trebon-pact",
+        "ae-ball",
+        "ae-dee-return",
+        "ae-kelley-prison",
+        "ae-bruno-arrested",
+        "ae-bruno-burned",
+        "ae-donkey",
+        "ae-shakespeare",
+        "ae-pierce-kentucky",
+        "ae-college",
+        "ae-kraft-writes",
+        "ae-kraft-dies",
+        "ae-rosie-divorce",
+        "ae-pierce-bus",
+        "ae-two-roses",
+        "ae-arcady-archive",
+        "ae-writing",
+        "ae-pierce-rose-ryder",
+        "ae-seizures",
+        "ae-treatment",
+        "ae-crystal",
+        "ae-powerhouse-rise",
+        "ae-bus-ny",
+        "ae-bobby",
+        "ae-sam-deliverance",
+        "ae-diesel",
+        "ae-petrol",
+        "ae-faraway-rescue",
+        "ae-europe-pilgrimage",
+        "ae-monastery",
+        "ae-book-abandoned",
+        "ae-wedding",
+        "ae-family",
+        "ae-double-history"
+      ],
+      "selections": [
+        {
+          "title": "The Solitudes (Ægypt)",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 19, 20, 21, 22, 23, 24]
+        },
+        {
+          "title": "Love & Sleep",
+          "unit": "book",
+          "members": [4, 5, 6, 7, 8, 17, 18, 25, 26, 27]
+        },
+        {
+          "title": "Dæmonomania",
+          "unit": "book",
+          "members": [9, 10, 11, 12, 13, 14, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+        },
+        {
+          "title": "Endless Things",
+          "unit": "book",
+          "members": [15, 16, 37, 38, 39, 40, 41, 42]
+        }
+      ],
+      "axisOrder": {
+        "A": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+        "B": [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "foreshadow": 2,
+        "time-jump": 1,
+        "divergence": 2
+      }
+    },
+    "solar-cycle-timeline": {
+      "source": "data/solar-cycle-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "sc-apu-punchau",
+        "sc-tomb",
+        "sc-typhon-whorl",
+        "sc-conciliator",
+        "sc-prison",
+        "sc-necropolis",
+        "sc-valeria",
+        "sc-silkhorn-visit",
+        "sc-thecla-exile",
+        "sc-dorcas",
+        "sc-nessus-gate",
+        "sc-green-man",
+        "sc-saltus-alzabo",
+        "sc-house-absolute",
+        "sc-stone-town",
+        "sc-thrax-cyriaca",
+        "sc-alzabo",
+        "sc-little-severian",
+        "sc-typhon-awakes",
+        "sc-lake-diuturna",
+        "sc-lazaret",
+        "sc-lazaret-ash",
+        "sc-ascian-war",
+        "sc-green-return",
+        "sc-severian-autarch",
+        "sc-autarch-memoir",
+        "sc-tzadkiel-ship",
+        "sc-ship-death",
+        "sc-yesod-trial",
+        "sc-valeria-flood",
+        "sc-ushas-dawn",
+        "sc-silk-enlighten",
+        "sc-blood-villa",
+        "sc-orchid-house",
+        "sc-lake-limna",
+        "sc-tunnels-mamelta",
+        "sc-airlock-stars",
+        "sc-lemur",
+        "sc-calde-silk",
+        "sc-mint",
+        "sc-mint-airship",
+        "sc-gondola",
+        "sc-mainframe-pas",
+        "sc-silk-stays",
+        "sc-whorl-exodus",
+        "sc-horn-departs",
+        "sc-horn-pit",
+        "sc-pajarocu",
+        "sc-horn-green",
+        "sc-whorl-return",
+        "sc-rajan-gaon",
+        "sc-blanko-war",
+        "sc-dream",
+        "sc-dorp",
+        "sc-nettle",
+        "sc-cilinia",
+        "sc-hide-wedding"
+      ],
+      "selections": [
+        {
+          "title": "The Shadow of the Torturer",
+          "unit": "book",
+          "members": [5, 6, 8, 9, 10]
+        },
+        {
+          "title": "The Claw of the Conciliator",
+          "unit": "book",
+          "members": [11, 12, 13, 14]
+        },
+        {
+          "title": "The Sword of the Lictor",
+          "unit": "book",
+          "members": [15, 16, 17, 18, 19]
+        },
+        {
+          "title": "The Citadel of the Autarch",
+          "unit": "book",
+          "members": [20, 21, 22, 23, 24, 25]
+        },
+        {
+          "title": "The Urth of the New Sun",
+          "unit": "book",
+          "members": [0, 1, 3, 4, 25, 26, 27, 28, 29, 30]
+        },
+        {
+          "title": "Nightside the Long Sun",
+          "unit": "book",
+          "members": [31, 32, 33]
+        },
+        {
+          "title": "Lake of the Long Sun",
+          "unit": "book",
+          "members": [2, 34, 35, 36, 37]
+        },
+        {
+          "title": "Caldé of the Long Sun",
+          "unit": "book",
+          "members": [38, 39, 40]
+        },
+        {
+          "title": "Exodus from the Long Sun",
+          "unit": "book",
+          "members": [41, 42, 43, 44]
+        },
+        {
+          "title": "On Blue's Waters",
+          "unit": "book",
+          "members": [45, 46, 47, 50]
+        },
+        {
+          "title": "In Green's Jungles",
+          "unit": "book",
+          "members": [48, 51, 52]
+        },
+        {
+          "title": "Return to the Whorl",
+          "unit": "book",
+          "members": [7, 49, 53, 54, 55, 56]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+      },
+      "unassigned": [],
+      "multiple": [25],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 3,
+        "foreshadow": 3,
+        "time-jump": 4,
+        "time-loop": 1,
+        "convergence": 1,
+        "world-hop": 3
+      }
+    },
+    "sun-eater-timeline": {
+      "source": "data/sun-eater-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "hadrian-born-delos",
+        "chantry-plan",
+        "escape-delos-fugue",
+        "emesh-arena-cat",
+        "count-date",
+        "emesh-cielcin-departure",
+        "leave-emesh",
+        "pharaoh",
+        "arslan-painted-man",
+        "march-station-enigma",
+        "vorgossos-kharn-sagara",
+        "brethren",
+        "demiurge-resurrection",
+        "demiurge-recovery",
+        "forum-triumph-alexander",
+        "fort-din",
+        "dion-worldship-rescue",
+        "triumph",
+        "colchis-expedition",
+        "colchis-annica-city",
+        "battle-berenike",
+        "urbaine",
+        "nessus-house",
+        "eikana-padmurak-betrayal",
+        "eue-torture-massacre",
+        "red-company",
+        "ascalon",
+        "colchis-refuge-gibson",
+        "gibson-letter",
+        "oliva",
+        "ganelon-minos-raid",
+        "perfugium-valka-dies",
+        "emperor-blow",
+        "jadd-exile-cassandra",
+        "fire-school",
+        "operation-gnomon-ushara",
+        "forum-death-beyond-time",
+        "llesu",
+        "restored",
+        "latarra-alliance-merope",
+        "vorgossos-escape",
+        "vorgossos-breakout-annica",
+        "forum-petition-danu",
+        "astrophage",
+        "dragon-dead",
+        "battle-gododdin-sun-eaten",
+        "farewell",
+        "tenba-judgment-meridian",
+        "final-return",
+        "colchis-memoirs-written"
+      ],
+      "selections": [
+        {
+          "title": "Empire of Silence",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 49],
+          "locatorCandidates": {
+            "1": [0],
+            "22": [2],
+            "43": [4],
+            "78": [6]
+          }
+        },
+        {
+          "title": "Howling Dark",
+          "unit": "book",
+          "members": [7, 8, 9, 10, 11, 12, 13],
+          "locatorCandidates": {
+            "1": [7],
+            "41": [11],
+            "76": [13]
+          }
+        },
+        {
+          "title": "Demon in White",
+          "unit": "book",
+          "members": [14, 15, 16, 17, 18, 19, 20, 21],
+          "locatorCandidates": {
+            "5": [14],
+            "28": [17],
+            "84": [21]
+          }
+        },
+        {
+          "title": "Kingdoms of Death",
+          "unit": "book",
+          "members": [22, 23, 24, 25, 26, 27],
+          "locatorCandidates": {
+            "1": [22]
+          }
+        },
+        {
+          "title": "Ashes of Man",
+          "unit": "book",
+          "members": [28, 29, 30, 31, 32],
+          "locatorCandidates": {
+            "7": [29]
+          }
+        },
+        {
+          "title": "Disquiet Gods",
+          "unit": "book",
+          "members": [33, 34, 35, 36, 37, 38, 39, 40],
+          "locatorCandidates": {
+            "1": [33, 34],
+            "51": [39]
+          }
+        },
+        {
+          "title": "Shadows Upon Time",
+          "unit": "book",
+          "members": [41, 42, 43, 44, 45, 46, 47, 48, 49],
+          "locatorCandidates": {
+            "1": [41],
+            "39": [43],
+            "91": [48]
+          }
+        }
+      ],
+      "axisOrder": {
+        "A": [0, 2, 3, 4, 6, 7, 13, 18, 22, 26, 27, 29, 31, 34, 38, 46, 49],
+        "B": [1, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17, 19, 20, 21, 23, 24, 25, 28, 30, 32, 33, 35, 36, 37, 39, 40, 41, 42, 43, 44, 45, 47, 48]
+      },
+      "unassigned": [],
+      "multiple": [49],
+      "ties": 0,
+      "linksByKind": {
+        "hibernation": 4,
+        "causal": 7,
+        "foreshadow": 4,
+        "divergence": 1,
+        "convergence": 1
+      }
+    },
+    "broken-earth-timeline": {
+      "source": "data/broken-earth-timeline/geography.json",
+      "mode": "narrative",
+      "ids": [
+        "be-niess-tuners",
+        "be-briar-patch",
+        "be-shattering",
+        "be-hoa-stone-eater",
+        "be-palela-taken",
+        "be-hand-broken",
+        "be-fulcrum-binof",
+        "be-ring-test",
+        "be-allia-mission",
+        "be-node-station",
+        "be-harbor",
+        "be-garnet-obelisk",
+        "be-antimony",
+        "be-meov-family",
+        "be-meov-raid",
+        "be-schaffa-survives",
+        "be-alabaster-corepoint",
+        "be-rifting-day",
+        "be-tirimo-tragedy",
+        "be-nassun-south",
+        "be-hoa-child",
+        "be-hoa-tonkee",
+        "be-castrima-arrival",
+        "be-reunion",
+        "be-alabaster-teach",
+        "be-found-moon",
+        "be-eitz",
+        "be-tonkee-shard",
+        "be-rennanis-siege",
+        "be-antarctic-fulcrum",
+        "be-alabaster-stone",
+        "be-obelisk-gate",
+        "be-jija-silver",
+        "be-vehimal-core",
+        "be-rennanis-trek",
+        "be-journal",
+        "be-crossing",
+        "be-corepoint-duel",
+        "be-moon-restored",
+        "be-essun-reborn"
+      ],
+      "selections": [
+        {
+          "title": "The Fifth Season",
+          "unit": "book",
+          "members": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 20, 21, 22, 23],
+          "reading": [17, 18, 4, 8, 20, 5, 9, 21, 10, 11, 12, 6, 7, 22, 13, 14, 23]
+        },
+        {
+          "title": "The Obelisk Gate",
+          "unit": "book",
+          "members": [15, 16, 19, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+          "reading": [19, 15, 24, 25, 16, 26, 27, 28, 29, 30, 31, 32]
+        },
+        {
+          "title": "The Stone Sky",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 33, 34, 35, 36, 37, 38, 39],
+          "reading": [0, 33, 1, 34, 35, 2, 3, 36, 37, 38, 39]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          [17, 18],
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 1,
+      "linksByKind": {
+        "causal": 7,
+        "convergence": 5,
+        "foreshadow": 1,
+        "divergence": 1
+      }
+    },
+    "hyperion-timeline": {
+      "source": "data/hyperion-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "big-mistake",
+        "the-hegira",
+        "worldweb-founded",
+        "siri-merin-romance",
+        "poets-city-massacre",
+        "kassad-moneta",
+        "rachel-merlin-sickness",
+        "dure-bikura-cruciform",
+        "johnny-lamia-aenea",
+        "final-pilgrimage-begins",
+        "consul-confession",
+        "severn-dreams",
+        "ouster-assault-hyperion",
+        "hoyt-dies-dure-reborn",
+        "kassad-passage",
+        "silenus-tree",
+        "tombs-open-rachel",
+        "severn-rome",
+        "consul-warns-gladstone",
+        "fall-of-farcasters",
+        "moneta-infant",
+        "sol-future",
+        "aenea-birth",
+        "hoyt-pope-julius",
+        "aenea-enters-sphinx",
+        "silenus-commission",
+        "aenea-emerges-sphinx",
+        "raphael-deaths",
+        "river-tethys-flight",
+        "nemes-ambush",
+        "old-earth-found",
+        "urban-crusade",
+        "old-earth-separation",
+        "aenea-two-years",
+        "de-soya-defects-pax",
+        "tien-shan-reunion",
+        "startree-flight",
+        "cat-box",
+        "shared-moment",
+        "aenea-martyrdom-pax-falls",
+        "raul-freecasts",
+        "rachel-grown",
+        "ui-shrike-forged",
+        "kassad-future-battle"
+      ],
+      "selections": [
+        {
+          "title": "Hyperion",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        },
+        {
+          "title": "The Fall of Hyperion",
+          "unit": "book",
+          "members": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 41, 42, 43]
+        },
+        {
+          "title": "Endymion",
+          "unit": "book",
+          "members": [22, 23, 24, 25, 26, 27, 28, 29, 30]
+        },
+        {
+          "title": "The Rise of Endymion",
+          "unit": "book",
+          "members": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          [38, 39],
+          40,
+          41,
+          42,
+          43
+        ]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 1,
+      "linksByKind": {
+        "causal": 8,
+        "foreshadow": 1,
+        "retrograde": 2,
+        "time-loop": 2,
+        "time-jump": 4,
+        "world-hop": 1,
+        "convergence": 1
+      }
+    },
+    "three-body-timeline": {
+      "source": "data/three-body-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "ye-zhetai-murder",
+        "red-coast-base",
+        "red-coast-transmission",
+        "listener-1379-reply",
+        "trisolaran-fleet-sophon",
+        "evans-eto",
+        "wang-countdown",
+        "three-body-game",
+        "eto-raid",
+        "yang-dong-guzheng",
+        "cosmic-axioms",
+        "wallfacer-project",
+        "tianming-star",
+        "staircase-program",
+        "wallbreakers",
+        "luo-ji-casts-spell",
+        "great-ravine-nadir",
+        "second-enlightenment",
+        "luo-wakes",
+        "zhang-flight",
+        "doomsday-battle-droplet",
+        "zhang-beihai-darkness",
+        "spell-result",
+        "dark-forest-deterrence",
+        "bronze-age",
+        "gravity-pursuit-launched",
+        "dx3906-discovered-wade",
+        "swordholder-transfer-fails",
+        "4d-ring-gravity-broadcast",
+        "ring-tomb",
+        "australia-resettlement",
+        "australia-reprieve",
+        "galactic-humans-founded",
+        "trisolaris-photoid-strike",
+        "tianming-fairy-tales",
+        "bunker-project-halo",
+        "halo-city-standoff",
+        "foil-detected",
+        "singer-dual-vector-foil",
+        "halo-lightspeed-escape",
+        "dx3906-planet-blue",
+        "planet-gray",
+        "death-line-rupture",
+        "stone-message-door-647",
+        "returners-broadcast-exit"
+      ],
+      "selections": [
+        {
+          "title": "The Three-Body Problem",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        },
+        {
+          "title": "The Dark Forest",
+          "unit": "book",
+          "members": [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+        },
+        {
+          "title": "Death's End",
+          "unit": "book",
+          "members": [12, 13, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+        }
+      ],
+      "axisOrder": {
+        "A": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 20, 23, 26, 27, 30, 31, 34, 35, 36, 37],
+        "B": [15, 19, 21, 22, 24, 25, 28, 29, 32, 33, 38, 39, 40, 41, 42, 43, 44]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 17,
+        "hibernation": 1,
+        "foreshadow": 1,
+        "divergence": 2,
+        "convergence": 1,
+        "time-jump": 2
+      }
+    },
+    "dark-timeline": {
+      "source": "data/dark-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "dk-a1888-arrive",
+        "dk-a1888-orb",
+        "dk-a1888-watch",
+        "dk-a1904-silja",
+        "dk-a1911-hannah",
+        "dk-a1921-bartosz",
+        "dk-a1921-adam",
+        "dk-a1921-noah",
+        "dk-a1953-bodies",
+        "dk-a1953-ulrich",
+        "dk-a1953-tannhaus",
+        "dk-a1953-helge",
+        "dk-a1954-claudia",
+        "dk-a1954-hannah",
+        "dk-o1971-crash",
+        "dk-a1971-baby",
+        "dk-o1971-rescue",
+        "dk-a1986-inc",
+        "dk-b1986-inc",
+        "dk-o1986-split",
+        "dk-a1986-corridor",
+        "dk-a1986-chair",
+        "dk-a1986-mikkel",
+        "dk-a1986-device",
+        "dk-a1987-escape",
+        "dk-a1987-egon",
+        "dk-a1987-reopen",
+        "dk-a1987-katharina",
+        "dk-a2019-michael",
+        "dk-a2019-mikkel",
+        "dk-b2019-arrival",
+        "dk-a2019-mads",
+        "dk-b2019-origin",
+        "dk-b2019-shot",
+        "dk-a2019-close",
+        "dk-b2019-apoc",
+        "dk-a2020-apoc",
+        "dk-o2019-dinner",
+        "dk-a2020-fork",
+        "dk-a2023-noah",
+        "dk-a2040-claudia",
+        "dk-a2041-abduct",
+        "dk-a2041-silja",
+        "dk-a2052-jonas",
+        "dk-b2052-eva",
+        "dk-a2053-particle",
+        "dk-a2053-window",
+        "dk-a2053-fail",
+        "dk-a2053-claudia"
+      ],
+      "selections": [
+        {
+          "title": "Season 1 (Nov 2019 · 1986 · 1953)",
+          "unit": "season",
+          "members": [8, 9, 10, 11, 21, 22, 23, 28, 29, 31, 34, 43]
+        },
+        {
+          "title": "Season 2 (June 2020 · 1921 · 1954 · 1987 · 2053)",
+          "unit": "season",
+          "members": [0, 5, 6, 7, 12, 13, 24, 25, 26, 28, 29, 36, 43, 45, 46]
+        },
+        {
+          "title": "Season 3 (1888 · Eva's World · Origin World)",
+          "unit": "season",
+          "members": [0, 1, 2, 3, 4, 5, 13, 14, 15, 16, 17, 18, 19, 20, 27, 30, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 44, 46, 47, 48]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          [17, 18],
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          [29, 30],
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      "unassigned": [],
+      "multiple": [0, 5, 13, 28, 29, 36, 43, 46],
+      "ties": 2,
+      "linksByKind": {
+        "time-jump": 12,
+        "causal": 3,
+        "bootstrap": 3,
+        "world-hop": 4,
+        "divergence": 1,
+        "convergence": 1
+      }
+    },
+    "odyssey-timeline": {
+      "source": "data/odyssey-timeline/geography.json",
+      "mode": "narrative",
+      "ids": [
+        "od-boar-scar",
+        "od-telemachus-birth",
+        "od-trojan-horse",
+        "od-agamemnon-murder",
+        "od-cicones-lotus",
+        "od-lotus",
+        "od-polyphemus",
+        "od-aeolus-laestryg",
+        "od-fleet",
+        "od-circe-aeaea",
+        "od-nekyia",
+        "od-shades",
+        "od-burial",
+        "od-sirens",
+        "od-thrinacia",
+        "od-wreck",
+        "od-ogygia-exile",
+        "od-proteus",
+        "od-orestes-menelaus",
+        "od-suitors-shroud",
+        "od-day1-council",
+        "od-day2-assembly",
+        "od-day3-pylos",
+        "od-day5-6-sparta",
+        "od-ambush",
+        "od-day7-12-ogygia",
+        "od-day29-31-storm",
+        "od-day32-nausicaa",
+        "od-arete",
+        "od-day33-apologoi",
+        "od-interlude",
+        "od-day34-35-ithaca",
+        "od-hut",
+        "od-return-telemachus",
+        "od-day36-38-reunion",
+        "od-argos",
+        "od-irus",
+        "od-day39-scar",
+        "od-dream",
+        "od-prophet",
+        "od-contest",
+        "od-day40-bow",
+        "od-bed",
+        "od-shades-suitors",
+        "od-laertes",
+        "od-day41-peace"
+      ],
+      "selections": [
+        {
+          "title": "The Odyssey — Full Poem (Books I–XXIV)",
+          "unit": "overview",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
+          "reading": [20, 3, 21, 19, 22, 18, 23, 1, 2, 17, 24, 25, 26, 27, 28, 29, 4, 5, 6, 7, 8, 9, 10, 30, 11, 12, 13, 14, 15, 16, 31, 32, 33, 34, 35, 36, 0, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+        },
+        {
+          "title": "The Telemachy (Books I–IV)",
+          "unit": "part",
+          "members": [1, 2, 3, 17, 18, 19, 20, 21, 22, 23, 24],
+          "reading": [20, 3, 21, 19, 22, 18, 23, 1, 2, 17, 24]
+        },
+        {
+          "title": "The Great Wanderings & Apologoi (Books V–XII)",
+          "unit": "part",
+          "members": [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 25, 26, 27, 28, 29, 30],
+          "reading": [2, 25, 26, 27, 28, 29, 4, 5, 6, 7, 8, 9, 10, 30, 11, 12, 13, 14, 15, 16]
+        },
+        {
+          "title": "The Return & Ithaca (Books XIII–XXIV)",
+          "unit": "part",
+          "members": [0, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
+          "reading": [31, 32, 33, 34, 35, 36, 0, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+      },
+      "unassigned": [],
+      "multiple": [2],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 7,
+        "foreshadow": 2,
+        "retrograde": 5,
+        "convergence": 4
+      }
+    },
+    "divine-comedy-timeline": {
+      "source": "data/divine-comedy-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "dc-lucifer-fall",
+        "dc-crucifixion",
+        "dc-montaperti",
+        "dc-jubilee",
+        "dc-heavenly-chain",
+        "dc-dark-wood",
+        "dc-gate-limbo",
+        "dc-francesca",
+        "dc-ciacco",
+        "dc-midnight-dis",
+        "dc-gerion",
+        "dc-malebolge-7am",
+        "dc-bridge",
+        "dc-ulysses",
+        "dc-moon-underfoot",
+        "dc-ugolino",
+        "dc-cocytus-lucifer",
+        "dc-antipodal-flip",
+        "dc-burella-climb",
+        "dc-purg-dawn",
+        "dc-ante-purgatory",
+        "dc-valley",
+        "dc-lucia-gate",
+        "dc-pride",
+        "dc-sloth",
+        "dc-siren",
+        "dc-statius-quake",
+        "dc-forese",
+        "dc-wall-of-fire",
+        "dc-leah",
+        "dc-eden-beatrice",
+        "dc-waters",
+        "dc-para-lower",
+        "dc-justinian",
+        "dc-martel",
+        "dc-sun",
+        "dc-cacciaguida",
+        "dc-eagle",
+        "dc-ladder",
+        "dc-fixed-stars",
+        "dc-exams",
+        "dc-mobile",
+        "dc-bernard",
+        "dc-empyrean",
+        "dc-priorate-exile",
+        "dc-ravenna-death"
+      ],
+      "selections": [
+        {
+          "title": "Inferno",
+          "unit": "part",
+          "members": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+        },
+        {
+          "title": "Purgatorio",
+          "unit": "part",
+          "members": [3, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+        },
+        {
+          "title": "Paradiso",
+          "unit": "part",
+          "members": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 4,
+        "time-jump": 1,
+        "convergence": 1,
+        "world-hop": 1,
+        "foreshadow": 4
+      }
+    },
+    "journey-to-the-west-timeline": {
+      "source": "data/journey-to-the-west-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "jttw-stone-birth",
+        "jttw-staff-hell",
+        "stables",
+        "jttw-havoc-heaven",
+        "jttw-five-elements",
+        "jttw-500yr-wait",
+        "jttw-buddha-decree",
+        "jttw-sanzang-birth",
+        "mother",
+        "jttw-taizong-hell",
+        "vow",
+        "escorts",
+        "jttw-wukong-freed",
+        "jttw-dragon-horse",
+        "jttw-black-bear",
+        "jttw-bajie-wujing",
+        "wind",
+        "sha",
+        "tree",
+        "jttw-white-bone",
+        "jttw-yellow-robe",
+        "gourd",
+        "king",
+        "jttw-red-boy",
+        "chechi",
+        "jttw-chechi-turtle",
+        "jttw-green-ox",
+        "jttw-women-kingdom",
+        "scorpion",
+        "double",
+        "jttw-six-eared",
+        "jttw-flaming-mt",
+        "relic",
+        "jttw-false-paradise",
+        "bells",
+        "spider",
+        "jttw-lion-camel",
+        "children",
+        "jttw-late-trials",
+        "rain",
+        "lions",
+        "rabbit",
+        "kou",
+        "boat",
+        "jttw-vulture-peak",
+        "eight",
+        "jttw-81st-trial",
+        "court",
+        "jttw-apotheosis"
+      ],
+      "selections": [
+        {
+          "title": "Havoc in Heaven & Origins (Ch. 1–12)",
+          "unit": "part",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          "locatorCandidates": {
+            "3": [1],
+            "4": [2],
+            "8": [6],
+            "9": [7, 8],
+            "12": [10]
+          }
+        },
+        {
+          "title": "Departure from Chang'an & Early Tribulations (Ch. 13–49)",
+          "unit": "part",
+          "members": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+          "locatorCandidates": {
+            "13": [11],
+            "14": [12],
+            "15": [13],
+            "22": [17],
+            "27": [19]
+          }
+        },
+        {
+          "title": "The Western Kingdoms & Flaming Mountains (Ch. 50–77)",
+          "unit": "part",
+          "members": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
+          "locatorCandidates": {
+            "55": [28],
+            "58": [30]
+          }
+        },
+        {
+          "title": "Vulture Peak & Return to Chang'an (Ch. 78–100)",
+          "unit": "part",
+          "members": [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+          "locatorCandidates": {
+            "87": [39],
+            "98": [43, 44, 45],
+            "99": [46],
+            "100": [47, 48]
+          }
+        }
+      ],
+      "axisOrder": {
+        "A": [2, 3, 4, 6, 18, 39, 44, 45, 48],
+        "B": [0, 1, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 46, 47]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "causal": 4,
+        "foreshadow": 1,
+        "convergence": 2
+      }
+    },
+    "ulysses-timeline": {
+      "source": "data/ulysses-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "ul-rudolph",
+        "ul-howth",
+        "ul-rudy",
+        "ul-may",
+        "ul-ep1",
+        "ul-ep4",
+        "ul-key",
+        "ul-ep2",
+        "ul-ep5",
+        "ul-soap",
+        "ul-ep3",
+        "ul-ep6",
+        "ul-ep7",
+        "ul-ep8",
+        "ul-elijah",
+        "ul-ep9",
+        "ul-ep10-sync",
+        "ul-rocks-2",
+        "ul-rocks-3",
+        "ul-rocks-4",
+        "ul-rocks-5",
+        "ul-rocks-6",
+        "ul-rocks-7",
+        "ul-rocks-8",
+        "ul-rocks-9",
+        "ul-ep10-mid",
+        "ul-rocks-11",
+        "ul-rocks-12",
+        "ul-rocks-13",
+        "ul-rocks-14",
+        "ul-rocks-15",
+        "ul-rocks-16",
+        "ul-rocks-17",
+        "ul-rocks-18",
+        "ul-rocks-19",
+        "ul-ep11-sirens",
+        "ul-boylan-tryst",
+        "ul-ep12",
+        "ul-ep13",
+        "ul-ep14",
+        "ul-ep15",
+        "ul-carr",
+        "ul-vision",
+        "ul-ep16",
+        "ul-ep17",
+        "ul-parting",
+        "ul-bed",
+        "ul-ep18"
+      ],
+      "selections": [
+        {
+          "title": "Bloomsday — 16 June 1904 (Full Day)",
+          "unit": "overview",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+          "locatorCandidates": {
+            "1": [4, 6],
+            "2": [7],
+            "3": [10],
+            "4": [5],
+            "5": [8, 9],
+            "6": [11],
+            "7": [12],
+            "8": [13, 14],
+            "9": [15],
+            "10": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+            "11": [35, 36],
+            "12": [37],
+            "13": [38],
+            "14": [39],
+            "15": [40, 41, 42],
+            "16": [43],
+            "17": [2, 44, 45, 46],
+            "18": [47]
+          }
+        },
+        {
+          "title": "Part I · Telemachia (08:00–12:00)",
+          "unit": "part",
+          "members": [3, 4, 6, 7, 10],
+          "locatorCandidates": {
+            "1": [4, 6],
+            "2": [7],
+            "3": [10]
+          }
+        },
+        {
+          "title": "Part II · Morning & Midday (08:00–15:00)",
+          "unit": "part",
+          "members": [0, 5, 8, 9, 11, 12, 13, 14, 15],
+          "locatorCandidates": {
+            "4": [5],
+            "5": [8, 9],
+            "6": [11],
+            "7": [12],
+            "8": [13, 14],
+            "9": [15]
+          }
+        },
+        {
+          "title": "Part II · Wandering Rocks (15:00–16:00)",
+          "unit": "part",
+          "members": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+          "locatorCandidates": {
+            "10": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+          }
+        },
+        {
+          "title": "Part II · Afternoon & Nighttown (16:00–00:00)",
+          "unit": "part",
+          "members": [2, 35, 36, 37, 38, 39, 40, 41, 42],
+          "locatorCandidates": {
+            "11": [35, 36],
+            "12": [37],
+            "13": [38],
+            "14": [39],
+            "15": [40, 41, 42],
+            "17": [2]
+          }
+        },
+        {
+          "title": "Part III · Nostos (00:00–03:00)",
+          "unit": "part",
+          "members": [1, 43, 44, 45, 46, 47],
+          "locatorCandidates": {
+            "16": [43],
+            "17": [44, 45, 46],
+            "18": [47]
+          }
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          [4, 5],
+          6,
+          [7, 8],
+          9,
+          [10, 11],
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 3,
+      "linksByKind": {
+        "retrograde": 2,
+        "causal": 4,
+        "foreshadow": 2,
+        "convergence": 7
+      }
+    },
+    "mrs-dalloway-timeline": {
+      "source": "data/mrs-dalloway-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "mdal-bourton-kiss",
+        "mdal-fountain",
+        "mdal-wwi-evans",
+        "mdal-influenza",
+        "mdal-1000-flowers",
+        "mdal-1030-car",
+        "mdal-1100-plane",
+        "mdal-railings",
+        "mdal-visit-peter",
+        "mdal-1130-chimes",
+        "mdal-stranger",
+        "mdal-1145-park",
+        "mdal-quarter",
+        "mdal-1200-bradshaw",
+        "mdal-rest",
+        "mdal-1330-lunch",
+        "mdal-letter",
+        "mdal-1500-roses",
+        "mdal-1530-window",
+        "mdal-tea",
+        "mdal-1630-omnibus",
+        "mdal-1730-hat",
+        "mdal-papers",
+        "mdal-1800-suicide",
+        "mdal-six",
+        "mdal-1805-ambulance",
+        "mdal-envelope",
+        "mdal-2130-party",
+        "mdal-sally",
+        "mdal-pm",
+        "mdal-helena",
+        "mdal-2330-news",
+        "mdal-0030-epiphany",
+        "mdal-0200-sally-peter",
+        "mdal-0300-finale"
+      ],
+      "selections": [
+        {
+          "title": "A Day in June — Full Day",
+          "unit": "overview",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+        },
+        {
+          "title": "Morning Walks & The Motor Car",
+          "unit": "part",
+          "members": [0, 3, 4, 5, 6, 7, 8, 9]
+        },
+        {
+          "title": "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+          "unit": "part",
+          "members": [1, 2, 10, 11, 12, 13, 14, 15, 16, 17]
+        },
+        {
+          "title": "Afternoon, Bloomsbury & Clarissa's Party",
+          "unit": "part",
+          "members": [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "retrograde": 3,
+        "foreshadow": 2,
+        "convergence": 4,
+        "causal": 2
+      }
+    },
+    "zafon-timeline": {
+      "source": "data/zafon-timeline/geography.json",
+      "mode": "narrative",
+      "ids": [
+        "zf-births",
+        "zf-marlasca",
+        "zf-martin-voz",
+        "zf-carax-penelope",
+        "zf-penelope-death",
+        "zf-samson",
+        "zf-corelli-pact",
+        "zf-assistant",
+        "zf-puigcerda",
+        "zf-salvador",
+        "zf-nuria-paris",
+        "zf-daniel-birth",
+        "zf-carax-return",
+        "zf-1936-fire",
+        "zf-fire",
+        "zf-1938-alicia",
+        "zf-montjuic",
+        "zf-promise",
+        "zf-escape",
+        "zf-isabella-death",
+        "zf-package",
+        "zf-stolen-children",
+        "zf-1945-dawn",
+        "zf-angel-epilogue",
+        "zf-clara",
+        "zf-coubert",
+        "zf-1953-fermin",
+        "zf-bea",
+        "zf-manuscript",
+        "zf-1955-aldaya",
+        "zf-1956-julian",
+        "zf-1957-salgado",
+        "zf-father",
+        "zf-1958-wedding",
+        "zf-1959-valls",
+        "zf-clue",
+        "zf-report",
+        "zf-1960-trail",
+        "zf-sisters",
+        "zf-notebook",
+        "zf-angel",
+        "zf-address",
+        "zf-1960-elpinar",
+        "zf-sant-jordi",
+        "zf-1966-dawn",
+        "zf-apprentice",
+        "zf-1992-chronicle"
+      ],
+      "selections": [
+        {
+          "title": "The Shadow of the Wind",
+          "unit": "book",
+          "members": [0, 3, 4, 10, 12, 13, 14, 22, 24, 25, 26, 27, 28, 29, 30, 44],
+          "reading": [22, 24, 25, 26, 27, 0, 3, 28, 10, 4, 12, 13, 14, 29, 30, 44]
+        },
+        {
+          "title": "The Angel's Game",
+          "unit": "book",
+          "members": [1, 2, 5, 6, 7, 8, 9, 23],
+          "reading": [2, 5, 6, 7, 1, 8, 9, 23]
+        },
+        {
+          "title": "The Prisoner of Heaven",
+          "unit": "book",
+          "members": [11, 16, 17, 18, 19, 20, 31, 32, 33, 40],
+          "reading": [31, 16, 11, 17, 18, 19, 32, 20, 33, 40]
+        },
+        {
+          "title": "The Labyrinth of the Spirits",
+          "unit": "book",
+          "members": [15, 21, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 46],
+          "reading": [15, 34, 35, 21, 36, 37, 38, 39, 41, 42, 43, 45, 46]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          [40, 41],
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 1,
+      "linksByKind": {
+        "convergence": 9,
+        "causal": 2,
+        "retrograde": 2
+      }
+    },
+    "pirate-freedom-timeline": {
+      "source": "data/pirate-freedom-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "pf-nj-cuba",
+        "pf-monastery",
+        "pf-gate-slip",
+        "pf-santa-charita",
+        "pf-veracruz-burt",
+        "pf-spain-estrellita",
+        "pf-burt-captures",
+        "pf-prize",
+        "pf-marooned",
+        "pf-valentin-bush",
+        "pf-valentin-dead",
+        "pf-tortuga-magdalena",
+        "pf-novia-azuka",
+        "pf-guzman-galley",
+        "pf-novia-reveal",
+        "pf-portobello",
+        "pf-maracaibo",
+        "pf-cape-horn",
+        "pf-rio-hato",
+        "pf-burt-hoard",
+        "pf-veracruz-wedding",
+        "pf-ignacio-guards",
+        "pf-gulf-return",
+        "pf-seminary",
+        "pf-priest-miami",
+        "pf-ignacio-plan"
+      ],
+      "selections": [
+        {
+          "title": "Pirate Freedom",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+          "locatorCandidates": {
+            "1": [0, 1],
+            "2": [3],
+            "3": [4],
+            "4": [5],
+            "5": [6],
+            "6": [7],
+            "8": [9],
+            "9": [11],
+            "10": [12],
+            "19": [14],
+            "33": [18, 19],
+            "34": [20, 21, 24, 25]
+          }
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "time-jump": 2,
+        "causal": 4,
+        "time-loop": 2
+      }
+    },
+    "border-trilogy-timeline": {
+      "source": "data/border-trilogy-timeline/geography.json",
+      "mode": "narrative",
+      "ids": [
+        "bt-grandfather-dies",
+        "bt-rio-grande",
+        "bt-storm",
+        "bt-split",
+        "bt-purisima",
+        "bt-madero-1913",
+        "bt-jail",
+        "bt-blevins-shot",
+        "bt-saltillo-fight",
+        "bt-release",
+        "bt-price",
+        "bt-zacatecas",
+        "bt-horses",
+        "bt-thanksgiving-50",
+        "bt-abuela-1951",
+        "bt-wolf-trapped",
+        "bt-first",
+        "bt-wolf-burial",
+        "bt-church",
+        "bt-parents-slain",
+        "bt-second-cross",
+        "bt-girl",
+        "bt-babicona-shot",
+        "bt-blind-rev",
+        "bt-doctor",
+        "bt-leave",
+        "bt-army-reject",
+        "bt-search",
+        "bt-boyd-corrido",
+        "bt-third-cross",
+        "bt-plane",
+        "bt-dog",
+        "bt-trinity-1945",
+        "bt-light",
+        "bt-cross-fours",
+        "bt-first-sight",
+        "bt-white-lake",
+        "bt-offer",
+        "bt-dogs",
+        "bt-papers",
+        "bt-river",
+        "bt-magdalena-slain",
+        "bt-juarez-duel",
+        "bt-loss",
+        "bt-overpass-2002",
+        "bt-dream",
+        "bt-sister",
+        "bt-betty-2002"
+      ],
+      "selections": [
+        {
+          "title": "All the Pretty Horses",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          "reading": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        },
+        {
+          "title": "The Crossing",
+          "unit": "book",
+          "members": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+          "reading": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        },
+        {
+          "title": "Cities of the Plain",
+          "unit": "book",
+          "members": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+          "reading": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [5, 23, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "retrograde": 3,
+        "time-jump": 1,
+        "divergence": 1
+      }
+    },
+    "gravitys-rainbow-timeline": {
+      "source": "data/gravitys-rainbow-timeline/geography.json",
+      "mode": "cycle",
+      "ids": [
+        "gr-william-slothrop",
+        "gr-herero-1904",
+        "gr-jamf-1920",
+        "gr-weissmann-enzian",
+        "gr-alpdrucken",
+        "gr-leni",
+        "gr-summer-visits",
+        "gr-katje-oven",
+        "gr-banana-breakfast",
+        "gr-poisson-map",
+        "gr-st-veronicas",
+        "gr-katje-film",
+        "gr-evensong",
+        "gr-christmas",
+        "gr-boxing",
+        "gr-octopus-grigori",
+        "gr-tantivy-vanishes",
+        "gr-pudding",
+        "gr-teletype",
+        "gr-escape",
+        "gr-rocket-00000",
+        "gr-dora-visit",
+        "gr-dora-liberation",
+        "gr-zurich-veday",
+        "gr-whitsun",
+        "gr-train",
+        "gr-mittelwerk",
+        "gr-brocken-balloon",
+        "gr-rocketman",
+        "gr-potsdam-raid",
+        "gr-set",
+        "gr-anubis-bianca",
+        "gr-peenemuende",
+        "gr-engine",
+        "gr-pig",
+        "gr-marvy",
+        "gr-harmonica",
+        "gr-mexico",
+        "gr-byron",
+        "gr-hiroshima",
+        "gr-slothrop-scatters",
+        "gr-counterforce-dinner",
+        "gr-rocket-00001",
+        "gr-bridge-hex",
+        "gr-orpheus-theatre"
+      ],
+      "selections": [
+        {
+          "title": "Part I: Beyond the Zero",
+          "unit": "part",
+          "members": [2, 5, 7, 8, 9, 10, 11, 12, 13, 14]
+        },
+        {
+          "title": "Part II: Un Perm' au Casino Hermann Goering",
+          "unit": "part",
+          "members": [15, 16, 17, 18, 19, 23, 24]
+        },
+        {
+          "title": "Part III: In the Zone",
+          "unit": "part",
+          "members": [0, 1, 3, 4, 6, 21, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+        },
+        {
+          "title": "Part IV: The Counterforce",
+          "unit": "part",
+          "members": [20, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "foreshadow": 2,
+        "causal": 2,
+        "retrograde": 2,
+        "time-jump": 1
+      }
+    },
+    "mason-dixon-timeline": {
+      "source": "data/mason-dixon-timeline/geography.json",
+      "mode": "dilation",
+      "ids": [
+        "md-eleven-days",
+        "md-lost-eleven-detour",
+        "md-rebekah-dies",
+        "md-dog",
+        "md-seahorse-battle",
+        "md-sail",
+        "md-cape-vroom",
+        "md-transit-1761",
+        "md-st-helena",
+        "md-philly-1763",
+        "md-franklin",
+        "md-mount-vernon",
+        "md-paxton-boys",
+        "md-stargazers-stone",
+        "md-post-west",
+        "md-tangent",
+        "md-lancaster-gaol",
+        "md-duck",
+        "md-zhang-duck",
+        "md-winter",
+        "md-dunkard-halt",
+        "md-west",
+        "md-baltimore-slave",
+        "md-return-england",
+        "md-transit-1769",
+        "md-north",
+        "md-visit",
+        "md-mountain",
+        "md-durham-reunion",
+        "md-dixon-dies",
+        "md-grave",
+        "md-mason-dies",
+        "md-frame-opens",
+        "md-frame-debates",
+        "md-frame-sons"
+      ],
+      "selections": [
+        {
+          "title": "Part I: Latitudes and Departures",
+          "unit": "part",
+          "members": [0, 2, 3, 4, 5, 6, 7, 8, 32],
+          "locatorCandidates": {
+            "1": [32]
+          }
+        },
+        {
+          "title": "Part II: America",
+          "unit": "part",
+          "members": [1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 33],
+          "locatorCandidates": {
+            "33": [13, 14],
+            "56": [1, 19],
+            "72": [22],
+            "73": [21, 23]
+          }
+        },
+        {
+          "title": "Part III: Last Transit",
+          "unit": "part",
+          "members": [24, 25, 26, 27, 28, 29, 30, 31, 34],
+          "locatorCandidates": {
+            "75": [25, 26],
+            "76": [27],
+            "77": [28],
+            "78": [29, 30, 31, 34]
+          }
+        }
+      ],
+      "axisOrder": {
+        "A": [32, 33, 34],
+        "B": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "retrograde": 2,
+        "time-jump": 1,
+        "foreshadow": 1
+      }
+    },
+    "inherent-vice-timeline": {
+      "source": "data/inherent-vice-timeline/geography.json",
+      "mode": "clock",
+      "ids": [
+        "iv-indelicato-1969",
+        "iv-coy-overdose",
+        "iv-wolfmann-acid",
+        "iv-fang-sails",
+        "iv-shasta-visits",
+        "iv-chick-planet",
+        "iv-parker-center",
+        "iv-easter-hope",
+        "iv-dub",
+        "iv-ucla-arpanet",
+        "iv-sloane",
+        "iv-fbi",
+        "iv-jade",
+        "iv-lemuria",
+        "iv-vigilant",
+        "iv-coy-topanga",
+        "iv-cartel",
+        "iv-postcard",
+        "iv-gap",
+        "iv-ojai-chryskylodon",
+        "iv-blatnoyd-slain",
+        "iv-puck",
+        "iv-las-vegas",
+        "iv-site",
+        "iv-news",
+        "iv-playoffs",
+        "iv-file",
+        "iv-confession",
+        "iv-shasta-returns",
+        "iv-prussia-shootout",
+        "iv-fenway",
+        "iv-heroin-trade",
+        "iv-fang-boarded",
+        "iv-coy-reunited",
+        "iv-sparky",
+        "iv-game7-fog"
+      ],
+      "selections": [
+        {
+          "title": "Inherent Vice",
+          "unit": "book",
+          "members": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+          "locatorCandidates": {
+            "1": [4, 5],
+            "2": [1, 6, 7],
+            "3": [8],
+            "4": [9],
+            "5": [10],
+            "6": [11, 12],
+            "7": [3, 13],
+            "8": [14],
+            "9": [15],
+            "10": [16],
+            "11": [17, 18],
+            "12": [19, 20],
+            "13": [21],
+            "14": [2, 22, 23],
+            "15": [24],
+            "16": [25, 26],
+            "17": [27, 28],
+            "18": [0, 29],
+            "19": [30, 31],
+            "20": [32, 33],
+            "21": [34, 35]
+          }
+        }
+      ],
+      "axisOrder": {
+        "sheet": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+      },
+      "unassigned": [],
+      "multiple": [],
+      "ties": 0,
+      "linksByKind": {
+        "retrograde": 2,
+        "foreshadow": 2,
+        "causal": 2
+      }
+    }
+  }
+}

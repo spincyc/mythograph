@@ -1,0 +1,428 @@
+{
+  "title": "Nine local clocks hidden in opening scenes",
+  "targets": [
+    "wheel-of-time-timeline",
+    "elric-timeline",
+    "coldfire-timeline",
+    "dying-earth-timeline",
+    "earthsea-timeline",
+    "between-two-fires-timeline",
+    "babel-timeline",
+    "gormenghast-timeline",
+    "bas-lag-timeline"
+  ],
+  "summary": "A return journey, a deferred credential and two different dynastic counts become test cases for distinguishing elapsed time, reading position and a character’s expectation.",
+  "confidence": "Direct evidence for individual observations in the linked extracts. Editorial links to nearby atlas events.",
+  "cases": [
+    {
+      "sheet": "wheel-of-time-timeline",
+      "source": "data/wheel-of-time-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "wot-strike",
+          "locator": "The Eye of the World · prologue, Lews Therin and Ishamael",
+          "books": [
+            "The Eye of the World"
+          ]
+        },
+        {
+          "id": "wot-mount",
+          "locator": "The Eye of the World · prologue, Dragonmount",
+          "books": [
+            "The Eye of the World"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Lord of Chaos, ch. 1, Rand with the Andorans",
+        "statement": "The Andorans believe Rand is Lews Therin reborn. Their understanding puts the sealing and the end of the war at least three millennia earlier.",
+        "values": {
+          "quantity": "years before Rand’s courtyard scene",
+          "lower": 3000
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Keep the prologue in The Eye of the World and this sixth-novel recollection as separate entries to the same earlier crisis. A lower bound cannot define an epoch origin.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://us.macmillan.com/books/9780312854287/lordofchaos/",
+          "type": "primary",
+          "label": "Lord of Chaos, ch. 1, Rand with the Andorans"
+        }
+      ]
+    },
+    {
+      "sheet": "elric-timeline",
+      "source": "data/elric-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "el-yyrkoon-coup",
+          "locator": "Elric of Melniboné · Battle at sea",
+          "books": [
+            "Elric of Melniboné"
+          ]
+        },
+        {
+          "id": "el-regent",
+          "locator": "Elric of Melniboné · Yyrkoon spared",
+          "books": [
+            "Elric of Melniboné"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Elric of Melniboné, Book One, opening court on the Ruby Throne",
+        "statement": "Elric is 428th in the line from the first Sorcerer Emperor. Sadric is called the Eighty-Sixth. The danger from younger kingdoms lies a century or two ahead in Elric’s assessment.",
+        "values": {
+          "dynasticOrdinal": 428,
+          "fatherRegnal": 86,
+          "forecastCenturies": [
+            1,
+            2
+          ]
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Precede the coup with this court scene. Scope the prediction to Elric, keep the father’s regnal number on the person and the descent ordinal on the dynasty. They cannot be subtracted.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://www.everand.com/book/555615071/Elric-of-Melnibone-The-Elric-Saga-Part-1",
+          "type": "primary",
+          "label": "Elric of Melniboné, Book One, opening court on the Ruby Throne"
+        }
+      ]
+    },
+    {
+      "sheet": "coldfire-timeline",
+      "source": "data/coldfire-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "cf-seedship-awake",
+          "locator": "Nightborn: Coldfire Rising · Opening · Lise wakes",
+          "books": [
+            "Nightborn: Coldfire Rising"
+          ]
+        },
+        {
+          "id": "cf-halos",
+          "locator": "Nightborn: Coldfire Rising · Observation chamber · Halos III",
+          "books": [
+            "Nightborn: Coldfire Rising"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Nightborn, Year 1, awakening and observation chamber",
+        "statement": "Lise expects five years for the ship’s assessment. Case says Halos III was unsuitable and gives a distance of forty thousand light-years from Earth.",
+        "values": {
+          "plannedAssessmentYears": 5,
+          "reportedDistanceLightYears": 40000
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "In story time the failure precedes waking. In reading order waking precedes the disclosure. Keep the plan and the distance out of the observed-duration column.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
+          "type": "primary",
+          "label": "Nightborn, Year 1, awakening and observation chamber"
+        }
+      ]
+    },
+    {
+      "sheet": "dying-earth-timeline",
+      "source": "data/dying-earth-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "de-botched-spell",
+          "locator": "The Eyes of the Overworld · The Manse of Iucounu · the mispronunciation",
+          "books": [
+            "The Eyes of the Overworld"
+          ]
+        },
+        {
+          "id": "de-flutic-scales",
+          "locator": "Cugel's Saga · I · Flutic",
+          "books": [
+            "Cugel's Saga"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph",
+        "statement": "The new volume begins by counting a second northward removal to Shanglestone Strand across the Ocean of Sighs.",
+        "values": {
+          "arrivalOrdinal": 2
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Cross-link the end of Eyes of the Overworld to the opening retrospect, then proceed to Flutic. Do not count a third removal at the book seam.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://us.macmillan.com/books/9781466821965/cugeltheskybreakspatterlight/",
+          "type": "primary",
+          "label": "Cugel, The Skybreak Spatterlight, ch. I, first paragraph"
+        }
+      ]
+    },
+    {
+      "sheet": "earthsea-timeline",
+      "source": "data/earthsea-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "es-irian",
+          "locator": "Tales from Earthsea · Dragonfly · the Doorkeeper",
+          "books": [
+            "Tales from Earthsea"
+          ]
+        },
+        {
+          "id": "es-dragonfly",
+          "locator": "Tales from Earthsea · Dragonfly · Roke Knoll",
+          "books": [
+            "Tales from Earthsea"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Tales from Earthsea, Dragonfly, ch. 2, Birch hires Ivory",
+        "statement": "Ivory is already in service when he tells Birch that his formal recognition as wizard will come on return to Roke. His missing staff and cloak matter.",
+        "values": {
+          "viewpoint": "Ivory",
+          "claim": "future credential"
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Insert Westpool before the Doorkeeper episode. Keep a promise by Ivory apart from actual investiture. Link the later challenge on Roke to a separate witness.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://www.ursulakleguin.com/dragonfly",
+          "type": "primary",
+          "label": "Tales from Earthsea, Dragonfly, ch. 2, Birch hires Ivory"
+        }
+      ]
+    },
+    {
+      "sheet": "between-two-fires-timeline",
+      "source": "data/between-two-fires-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "btf-normandy-rescue",
+          "locator": "Chapter 1 · Parsnip",
+          "books": [
+            "Between Two Fires"
+          ]
+        },
+        {
+          "id": "btf-grave",
+          "locator": "Chapter 2 · the broken cross",
+          "books": [
+            "Between Two Fires"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Between Two Fires, opening Normandy scene, unburied dead",
+        "statement": "August is explicit for the Normandy opening. The description of the bodies precedes the soldiers’ meal.",
+        "values": {
+          "month": 8
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Join the month to the publisher’s 1348 only with two references. Do not propagate that month to every downstream leg.",
+        "basis": "observation and anchor locators",
+        "refs": [
+          0,
+          1
+        ],
+        "year": 1348,
+        "month": 8
+      },
+      "sources": [
+        {
+          "url": "https://us.macmillan.com/books/9781250439208/betweentwofires/",
+          "type": "primary",
+          "label": "Between Two Fires, opening Normandy scene, unburied dead"
+        },
+        {
+          "url": "https://www.hachette.co.uk/titles/christopher-buehlman/between-two-fires/9781399638364/",
+          "type": "secondary",
+          "label": "Hachette synopsis, year of the encounter"
+        }
+      ]
+    },
+    {
+      "sheet": "babel-timeline",
+      "source": "data/babel-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "bab-market",
+          "locator": "Senlin Ascends · The market below the Tower",
+          "books": [
+            "Senlin Ascends"
+          ]
+        },
+        {
+          "id": "bab-theft",
+          "locator": "Senlin Ascends · The bag",
+          "books": [
+            "Senlin Ascends"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Senlin Ascends, opening train corridor and traveler instructions",
+        "statement": "Senlin has Marya rehearse the advice to keep companions in view while still moving between train cars.",
+        "values": {
+          "before": "bab-market",
+          "kind": "foreshadow"
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Offer a pre-arrival reading stop linked to the later separation as foreshadowing. A precaution in the guide does not measure the time lost in the market.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://universeinwords.blogspot.com/2015/05/spotlight-senlin-ascends-by-josiah.html",
+          "type": "primary",
+          "label": "Senlin Ascends, opening train corridor and traveler instructions"
+        }
+      ]
+    },
+    {
+      "sheet": "gormenghast-timeline",
+      "source": "data/gormenghast-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "gh-birth",
+          "locator": "Titus Groan · The news reaches Flay",
+          "books": [
+            "Titus Groan"
+          ]
+        },
+        {
+          "id": "gh-seven",
+          "locator": "Gormenghast · Chapter 1",
+          "books": [
+            "Gormenghast"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "Gormenghast, One, I–II, printed p. 1",
+        "statement": "The opening names Titus’s age as seven and his dynastic position as seventy-seventh. Section II then looks back to the room of birds at his birth.",
+        "values": {
+          "ageYears": 7,
+          "dynasticOrdinal": 77
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Attach a second mention to gh-birth from volume two. Present age and house ordinal side by side. Neither dates the year of the Earling.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8",
+          "type": "primary",
+          "label": "Gormenghast, One, I–II, printed p. 1"
+        }
+      ]
+    },
+    {
+      "sheet": "bas-lag-timeline",
+      "source": "data/bas-lag-timeline/geography.json",
+      "anchors": [
+        {
+          "id": "bl-terpsichoria",
+          "locator": "The Scar · Terpsichoria · the outward voyage",
+          "books": [
+            "The Scar"
+          ]
+        },
+        {
+          "id": "bl-armada-capture",
+          "locator": "The Scar · Boarding the ship",
+          "books": [
+            "The Scar"
+          ]
+        }
+      ],
+      "observation": {
+        "evidence": "primary",
+        "locator": "The Scar, ch. 1, sailing from Qé Banssa",
+        "statement": "Bellis sees three ships in the two days after departure from Qé Banssa. The coastline rimming Salkrikaltor appears on the second evening. Her letter uses diary-like divisions.",
+        "values": {
+          "origin": "Qé Banssa departure",
+          "eveningOrdinal": 2,
+          "shipsSeen": 3
+        },
+        "refs": [
+          0
+        ]
+      },
+      "proposal": {
+        "evidence": "inferred",
+        "statement": "Add a local offset from this departure. The horizon sighting does not give the boarding date or establish an AU year. Keep the written account addressable separately.",
+        "basis": "observation and anchor locators"
+      },
+      "sources": [
+        {
+          "url": "https://www.everand.com/book/769299797/The-Scar",
+          "type": "primary",
+          "label": "The Scar, ch. 1, sailing from Qé Banssa"
+        }
+      ]
+    }
+  ]
+}

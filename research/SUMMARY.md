@@ -39,3 +39,13 @@ Use the rank lists for placement only. The form inventory locates inherited evid
 * [Whose past can an annalist recover?](chronology/order-annalists.md) · [data](chronology/order-annalists.json) — A printed year conflicts with a reconstructed order in Malazan. At Dejagore a declared death belongs to the writer’s knowledge. Both problems can be represented without changing event identity.
 * [When parallel chapters share a day or a scene](chronology/order-parallel-books.md) · [data](chronology/order-parallel-books.json) — Separate calendar agreement from shared action. Two Tolkien episodes can share a date while the Castle Black conversation has one action and two focalizers.
 * [Piranesi | Date the journal before dating the House](chronology/clock-piranesi.md) · [data](chronology/clock-piranesi.json) — Notebook 3 preserves a cancelled month and a replacement date. The first printed entry belongs within notebook 9’s range. The inventory that explains the system already belongs to notebook 10.
+
+### Cross-index 53 timelines against 284 reader selections
+
+Use the two concordances together to resolve all 2,338 events against selection files and stored axes. They retain gaps. Only the explicitly numbered plots define complete reading axes in the source. The accompanying studies add stops within and across books.
+
+* [Selection and position concordance · chronicles and braids](chronology/sequences.md) · [data](chronology/sequences.json) — 1251 event positions across 28 sheets resolve to 170 selection records. 32 events carry several non-overview selections and 3 have no book filter.
+* [Selection and position concordance · cycles, clocks and warps](chronology/returns.md) · [data](chronology/returns.json) — 1087 event positions across 25 sheets resolve to 114 selection records. 11 events carry several non-overview selections and 2 have no book filter.
+* [Nine local clocks hidden in opening scenes](chronology/scene-anchors.md) · [data](chronology/scene-anchors.json) — A return journey, a deferred credential and two different dynastic counts become test cases for distinguishing elapsed time, reading position and a character’s expectation.
+* [Names, objects and the dates inside books](chronology/order-frames.md) · [data](chronology/order-frames.json) — A later chapter can disclose an earlier identity, revisit a theft or supply a future imprint. Attach the date to the thing being dated before projecting the event.
+* [Letters, broadcasts and the dates of reports](chronology/order-late-reports.md) · [data](chronology/order-late-reports.json) — A document, broadcast or memory can date the telling more securely than the event. Record letter sequence, chapter sequence and historical candidates separately.

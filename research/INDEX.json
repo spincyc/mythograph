@@ -217,6 +217,136 @@
       ],
       "confidence": "high for notebook labels, conditional for civil equivalences",
       "summary": "Notebook 3 preserves a cancelled month and a replacement date. The first printed entry belongs within notebook 9’s range. The inventory that explains the system already belongs to notebook 10."
+    },
+    {
+      "path": "research/chronology/sequences.json",
+      "brief": "research/chronology/sequences.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Selection and position concordance · chronicles and braids",
+      "targets": [
+        "middle-earth-timeline",
+        "asoiaf-timeline",
+        "first-law-timeline",
+        "elderlings-timeline",
+        "earthsea-timeline",
+        "banished-timeline",
+        "malazan-timeline",
+        "black-company-timeline",
+        "second-apocalypse-timeline",
+        "empire-of-salt-timeline",
+        "green-bone-timeline",
+        "gormenghast-timeline",
+        "babel-timeline",
+        "bas-lag-timeline",
+        "between-two-fires-timeline",
+        "coldfire-timeline",
+        "dying-earth-timeline",
+        "dune-timeline",
+        "foundation-timeline",
+        "expanse-timeline",
+        "firefall-timeline",
+        "rifters-timeline",
+        "red-rising-timeline",
+        "moby-dick-timeline",
+        "blood-meridian-timeline",
+        "suttree-timeline",
+        "outer-dark-timeline",
+        "vineland-timeline"
+      ],
+      "confidence": "Exact snapshot index. Locator matches are review candidates and remain unverified as chapter sequences.",
+      "summary": "1251 event positions across 28 sheets resolve to 170 selection records. 32 events carry several non-overview selections and 3 have no book filter."
+    },
+    {
+      "path": "research/chronology/returns.json",
+      "brief": "research/chronology/returns.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Selection and position concordance · cycles, clocks and warps",
+      "targets": [
+        "wheel-of-time-timeline",
+        "covenant-timeline",
+        "elric-timeline",
+        "wizard-knight-timeline",
+        "sorcerers-house-timeline",
+        "piranesi-timeline",
+        "little-big-timeline",
+        "aegypt-timeline",
+        "solar-cycle-timeline",
+        "sun-eater-timeline",
+        "broken-earth-timeline",
+        "hyperion-timeline",
+        "three-body-timeline",
+        "dark-timeline",
+        "odyssey-timeline",
+        "divine-comedy-timeline",
+        "journey-to-the-west-timeline",
+        "ulysses-timeline",
+        "mrs-dalloway-timeline",
+        "zafon-timeline",
+        "pirate-freedom-timeline",
+        "border-trilogy-timeline",
+        "gravitys-rainbow-timeline",
+        "mason-dixon-timeline",
+        "inherent-vice-timeline"
+      ],
+      "confidence": "Exact snapshot index. Locator matches are review candidates and remain unverified as chapter sequences.",
+      "summary": "1087 event positions across 25 sheets resolve to 114 selection records. 11 events carry several non-overview selections and 2 have no book filter."
+    },
+    {
+      "path": "research/chronology/scene-anchors.json",
+      "brief": "research/chronology/scene-anchors.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Nine local clocks hidden in opening scenes",
+      "targets": [
+        "wheel-of-time-timeline",
+        "elric-timeline",
+        "coldfire-timeline",
+        "dying-earth-timeline",
+        "earthsea-timeline",
+        "between-two-fires-timeline",
+        "babel-timeline",
+        "gormenghast-timeline",
+        "bas-lag-timeline"
+      ],
+      "confidence": "Direct evidence for individual observations in the linked extracts. Editorial links to nearby atlas events.",
+      "summary": "A return journey, a deferred credential and two different dynastic counts become test cases for distinguishing elapsed time, reading position and a character’s expectation."
+    },
+    {
+      "path": "research/chronology/order-frames.json",
+      "brief": "research/chronology/order-frames.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Names, objects and the dates inside books",
+      "targets": [
+        "broken-earth-timeline",
+        "little-big-timeline",
+        "zafon-timeline",
+        "broken-earth-genealogy",
+        "little-big-genealogy"
+      ],
+      "confidence": "High for the sampled Crowley and Zafón passages. Jemisin chapter tags use the published contents index and scholarly analysis. Check the card removal and the exact instant of recognition separately.",
+      "summary": "A later chapter can disclose an earlier identity, revisit a theft or supply a future imprint. Attach the date to the thing being dated before projecting the event."
+    },
+    {
+      "path": "research/chronology/order-late-reports.json",
+      "brief": "research/chronology/order-late-reports.md",
+      "track": "chronology",
+      "wave": 1,
+      "status": "review-ready",
+      "title": "Letters, broadcasts and the dates of reports",
+      "targets": [
+        "sorcerers-house-timeline",
+        "inherent-vice-timeline",
+        "border-trilogy-timeline"
+      ],
+      "confidence": "High for opening excerpts and external calendar anchors. The full letter and chapter indices reproduce local assignments for testing. Most later passages remain mediated.",
+      "summary": "A document, broadcast or memory can date the telling more securely than the event. Record letter sequence, chapter sequence and historical candidates separately."
     }
   ],
   "batches": [
@@ -252,6 +382,18 @@
         "research/chronology/order-annalists.json",
         "research/chronology/order-parallel-books.json",
         "research/chronology/clock-piranesi.json"
+      ]
+    },
+    {
+      "wave": 1,
+      "title": "Cross-index 53 timelines against 284 reader selections",
+      "findings": "Use the two concordances together to resolve all 2,338 events against selection files and stored axes. They retain gaps. Only the explicitly numbered plots define complete reading axes in the source. The accompanying studies add stops within and across books.",
+      "paths": [
+        "research/chronology/sequences.json",
+        "research/chronology/returns.json",
+        "research/chronology/scene-anchors.json",
+        "research/chronology/order-frames.json",
+        "research/chronology/order-late-reports.json"
       ]
     }
   ]
