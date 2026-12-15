@@ -1,0 +1,445 @@
+{
+  "chart": "diagram",
+  "archetype": "matrix",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · RITUAL AUTHORITY & INTERRUPTION MATRIX · TITUS GROAN",
+  "subtitle": "Where Does the Script Give Way to a Person? Bright Carvings, Christening & Library Gathering",
+  "edition": "MERVYN PEAKE · TITUS GROAN (1946) · THREE CEREMONIAL OCCASIONS",
+  "note": "Synoptic ritual-authority matrix grounded in Mervyn Peake's Titus Groan (1946): compares three distinct occasions — The Hall of the Bright Carvings (annual first June morning display, max three works chosen), Titus Is Christened (torn ritual page, Countess Gertrude's lawn walk interruption before Sourdust's solar cue at the maple), and The Burning (Sepulchrave's library summons yielding the floor to Sourdust before the Countess calls Flay to admit a warbler). Preserves the empty base outcome in the library cell and refuses to infer an annual cycle where only the carvings display is expressly annual.",
+  "sources": [
+    "https://www.fadedpage.com/books/20240108/html.php",
+    "https://en.wikipedia.org/wiki/Titus_Groan",
+    "https://en.wikipedia.org/wiki/Gormenghast_(series)",
+    "https://en.wikipedia.org/wiki/Mervyn_Peake"
+  ],
+  "stops": [
+    { "name": "I · First June Morning (Carvings)", "at": [228, 194], "major": true, "note": "Outer residents display bright carvings inside the Grounds; only this occasion is expressly annual." },
+    { "name": "II · Earl's Selection (Max 3)", "at": [362, 194], "major": true, "note": "Earl Sepulchrave judges the carvings; upper bound of three works coexists with three surviving evening carvings." },
+    { "name": "III · Alternate Full Moons (Scrolls)", "at": [496, 194], "note": "Evening gong and vellum scrolls permit winning makers to walk the battlements at full moon in alternate months." },
+    { "name": "IV · Torn Page (Christening)", "at": [642, 194], "major": true, "note": "Sourdust attempts to fit a torn fragment back into the ritual book before the christening." },
+    { "name": "V · Countess Calls a Walk (Departure)", "at": [776, 194], "major": true, "note": "Countess Gertrude orders a pause on the lawn; Sourdust regards the interruption inwardly as sacrilegious." },
+    { "name": "VI · Sun at the Maple & Naming", "at": [910, 194], "major": true, "note": "Sourdust resumes ritual business after reading the sun at the maple; the party passes infant Titus and speaks his name in turn." },
+    { "name": "VII · Sepulchrave Summons (Library)", "at": [1056, 194], "major": true, "note": "Earl Sepulchrave convenes the gathering in the castle library in The Burning." },
+    { "name": "VIII · Sourdust Consulted (Floor Yielded)", "at": [1190, 194], "note": "The convenor yields the floor; Sourdust's ritual knowledge draws the company's attention." },
+    { "name": "IX · Warbler Admitted (Departure)", "at": [1324, 194], "major": true, "note": "As Sourdust prepares to begin, the Countess calls to Flay to admit a warbler; base script outcome remains empty." },
+    { "name": "Christening-to-Library Expansion", "at": [770, 848], "major": true, "note": "Seven-step zoom tracing the lawn interruption before Sourdust's solar cue through the library warbler break." }
+  ],
+  "spec": {
+    "title": "Titus Groan — Who Can Interrupt the Rite?",
+    "railWidth": 134,
+    "railTitle": "RITUAL AXIS",
+    "colophon": {
+      "left": "SOURCES: Mervyn Peake, Titus Groan (1946), DPC ebook 20240108 — Bright Carvings, Titus Is Christened & The Burning. Limit: only Carvings is expressly annual.",
+      "right": "MYTHOGRAPH · ARCHETYPE: MATRIX (RITUAL & INTERRUPTION)"
+    },
+    "legend": {
+      "title": "KEY TO AUTHORITY REGISTERS & DEPARTURES",
+      "rows": [
+        [
+          { "kind": "swatch", "color": "#8c5a18", "label": "Earl's Office" },
+          { "kind": "swatch", "color": "#24527a", "label": "Sourdust Script" },
+          { "kind": "swatch-inset", "color": "#9c3224", "label": "Departure [D]" },
+          { "kind": "blank", "label": "Empty in Base", "italic": true },
+          { "kind": "pill", "color": "#9c3224", "label": "A / B / C Echo" }
+        ],
+        [
+          { "kind": "ribbon", "color": "#8c5a18", "label": "Earl Sepulchrave" },
+          { "kind": "ribbon", "color": "#24527a", "label": "Sourdust" },
+          { "kind": "ribbon", "color": "#9c3224", "label": "Countess Gertrude" },
+          { "kind": "ribbon", "color": "#2b7a57", "label": "Castle & Script" },
+          { "kind": "text", "label": "Ribbon width = operative floor control", "italic": true, "align": "end" }
+        ]
+      ],
+      "footnote": "Lower companions: 4 recurring ritual/interruption motifs · Middle christening cell & library departure expanded into 7 ordered steps."
+    },
+    "groups": [
+      {
+        "id": "carvings",
+        "label": "OCCASION I · BRIGHT CARVINGS",
+        "subtitle": "Expressly Annual · First June Morning (Max 3 Selected)",
+        "columns": [0, 2],
+        "accent": "#8c5a18",
+        "note": "The Hall of the Bright Carvings: outer residents display carvings on the first June morning; Earl Sepulchrave selects at most three works, and evening vellum scrolls confer alternate full-moon battlement privilege."
+      },
+      {
+        "id": "christening",
+        "label": "OCCASION II · TITUS IS CHRISTENED",
+        "subtitle": "Non-Annual Rite · Lawn Interruption Before Solar Cue",
+        "columns": [3, 5],
+        "accent": "#24527a",
+        "note": "Titus Is Christened: Sourdust fits a torn fragment into his ritual book, Countess Gertrude interrupts with a walk on the lawn despite Sourdust's inward horror, and Sourdust resumes once the sun reaches the maple."
+      },
+      {
+        "id": "library",
+        "label": "OCCASION III · LIBRARY",
+        "subtitle": "Sepulchrave Summons · Warbler Break",
+        "columns": [6, 8],
+        "accent": "#9c3224",
+        "note": "The Burning: Earl Sepulchrave convenes the library gathering and yields the floor to Sourdust's ritual authority, only for the Countess to call Flay and admit a warbler — leaving the base script outcome vacant."
+      }
+    ],
+    "breaks": [
+      {
+        "afterColumn": 2,
+        "kind": "threshold",
+        "label": "Distinct Occasion (Annual Carvings vs. Singular Christening)",
+        "color": "#24527a",
+        "note": "Only the Bright Carvings display is expressly annual in Titus Groan; no annual christening cycle is implied."
+      },
+      {
+        "afterColumn": 5,
+        "kind": "threshold",
+        "label": "Distinct Occasion (Christening to Library Summons)",
+        "color": "#9c3224",
+        "note": "Moves from the christening procession to the library gathering opening The Burning."
+      }
+    ],
+    "columns": [
+      {
+        "id": "crv01", "index": 1, "roman": "I", "group": "carvings",
+        "title": ["First June", "Morning"], "sublabel": "Convening", "location": "Castle Grounds · Annual",
+        "badges": ["Carvings", "Annual Display", "Base Script"],
+        "note": "The Hall of the Bright Carvings: on the first June morning, outer residents may enter the Grounds to display their carved works for inspection."
+      },
+      {
+        "id": "crv02", "index": 2, "roman": "II", "group": "carvings",
+        "title": ["Earl's", "Selection"], "sublabel": "Authorising", "location": "Bright Carvings · Max 3",
+        "badges": ["Carvings", "Bound: <= 3", "Earl Judges"],
+        "note": "Earl Sepulchrave judges the display and selects no more than three carvings — an upper bound of three that coexists with three surviving works in the evening description."
+      },
+      {
+        "id": "crv03", "index": 3, "roman": "III", "group": "carvings",
+        "title": ["Alternate", "Full Moons"], "sublabel": "Result", "location": "Evening Gong & Vellum",
+        "badges": ["Carvings", "Vellum Scrolls", "Privilege"],
+        "note": "At the evening gong, vellum scrolls grant winning makers the privilege of walking Gormenghast's battlements at full moon in alternate months."
+      },
+      {
+        "id": "chr01", "index": 4, "roman": "IV", "group": "christening",
+        "title": ["Torn Ritual", "Page"], "sublabel": "Convening", "location": "Christening Hall",
+        "badges": ["Christening", "Base Script", "Ritual Book"],
+        "note": "Titus Is Christened: Sourdust tries to fit a torn fragment back into the ritual volume as the christening convenes."
+      },
+      {
+        "id": "chr02", "index": 5, "roman": "V", "group": "christening", "highlight": true,
+        "title": ["Countess Calls", "a Walk"], "sublabel": "Departure [D]", "location": "Castle Lawn · Pause",
+        "badges": ["Departure", "Countess Override", "Inward Objection"],
+        "note": "Stacked ahead of Sourdust's solar cue in the crowded middle cell: Countess Gertrude orders a walk on the lawn while Sourdust objects inwardly to the sacrilegious pause."
+      },
+      {
+        "id": "chr03", "index": 6, "roman": "VI", "group": "christening",
+        "title": ["Sun at Maple", "& Naming"], "sublabel": "Resumed Rite", "location": "Procession at Door",
+        "badges": ["Christening", "Solar Cue", "Name Spoken"],
+        "note": "Returning to ritual business, Sourdust reads the sun at the maple and signals the procession; the company passes infant Titus in individual styles and speaks his name in turn."
+      },
+      {
+        "id": "lib01", "index": 7, "roman": "VII", "group": "library",
+        "title": ["Sepulchrave", "Summons"], "sublabel": "Convening", "location": "Earl's Library",
+        "badges": ["The Burning", "Base Script", "Earl Convenes"],
+        "note": "The Burning: Earl Sepulchrave summons the gathering inside the castle library."
+      },
+      {
+        "id": "lib02", "index": 8, "roman": "VIII", "group": "library",
+        "title": ["Sourdust", "Consulted"], "sublabel": "Authorising", "location": "Floor Yielded",
+        "badges": ["The Burning", "Transfer", "Ritual Lore"],
+        "note": "Sepulchrave yields the floor to Sourdust; ritual knowledge draws the company's collective attention before the rite begins."
+      },
+      {
+        "id": "lib03", "index": 9, "roman": "IX", "group": "library", "highlight": true,
+        "title": ["Warbler", "Admitted"], "sublabel": "Departure [D]", "location": "Base Cell Empty",
+        "badges": ["Departure", "Countess -> Flay", "Unscripted"],
+        "note": "As Sourdust prepares to begin, Countess Gertrude calls out to Flay to admit a warbler. In the base script view this library outcome cell stays intentionally empty."
+      }
+    ],
+    "rows": [
+      { "id": "phase", "type": "phase", "label": "TIME & CUE", "sublabel": "Occasion frame", "height": 42 },
+      { "id": "header", "type": "header", "label": "CEREMONIAL BEAT", "sublabel": "Three occasions", "height": 52 },
+      { "id": "swatch", "type": "swatch", "label": "REGISTER", "sublabel": "Script vs. [D] Break", "height": 46 },
+      { "id": "emblem", "type": "emblem", "label": "INSTRUMENT", "sublabel": "Object or sign", "height": 58 },
+      { "id": "speaker", "type": "text", "label": "CONTROLLING AGENT", "sublabel": "Who holds floor", "height": 36 },
+      { "id": "script", "type": "text", "label": "SCRIPT STATUS", "sublabel": "Bound or broken", "italic": true, "height": 36 },
+      {
+        "id": "integrity",
+        "type": "pill",
+        "label": "AUTHORITY TYPE",
+        "sublabel": "Echoes across rites",
+        "height": 62,
+        "symmetryTitle": "AUTHORITY ECHOES ACROSS OCCASIONS:",
+        "symmetryLegendSpan": [2, 6],
+        "symmetries": [
+          { "id": "A", "label": "A Earl's Office (Judges / Summons)", "color": "#8c5a18", "columns": [1, 6] },
+          { "id": "B", "label": "B Sourdust's Script (Book / Sun / Floor)", "color": "#24527a", "columns": [3, 5, 7] },
+          { "id": "C", "label": "C Countess's Interruptions (Lawn / Warbler)", "color": "#9c3224", "columns": [4, 8] }
+        ]
+      }
+    ],
+    "cells": {
+      "phase": [
+        { "label": "June 1 AM", "fill": "#ebd9b0", "curveValue": 0.62, "emblem": "sun", "note": "Expressly annual: first June morning display inside the Grounds." },
+        { "label": "June 1 Day", "fill": "#f3e5c2", "curveValue": 0.84, "emblem": "sun", "note": "Daytime selection under Earl Sepulchrave's upper bound of three carvings." },
+        { "label": "Eve Gong", "fill": "#7d88a2", "curveValue": 0.25, "emblem": "moon", "note": "Evening gong and alternate full-moon battlement privilege on vellum." },
+        { "label": "Pre-Rite", "fill": "#eed8aa", "curveValue": 0.56, "emblem": "calm", "note": "Non-annual christening opens with Sourdust mending a torn ritual leaf." },
+        { "label": "Lawn Pause", "fill": "#e4b29c", "curveValue": 0.72, "emblem": "fog", "note": "Unscripted pause imposed by the Countess before the solar cue arrives." },
+        { "label": "Maple Sun", "fill": "#fbf2da", "curveValue": 0.92, "emblem": "sun", "note": "Sun reaches the maple; Sourdust signals the procession at the door." },
+        { "label": "Summons", "fill": "#dfb982", "curveValue": 0.44, "emblem": "calm", "note": "Opening of the library gathering in The Burning." },
+        { "label": "Pre-Start", "fill": "#7d88a2", "curveValue": 0.30, "emblem": "flame", "note": "Company turns to Sourdust as convenor yields the floor." },
+        { "label": "Broken", "fill": "#514a6a", "curveValue": 0.14, "emblem": "storm", "note": "Countess intervenes to admit the warbler before Sourdust can begin." }
+      ],
+      "swatch": [
+        { "kind": "solid", "swatches": ["#8c5a18"], "label": "Custom", "note": "Annual custom admitting outer Bright Carvers inside the Grounds." },
+        { "kind": "solid", "swatches": ["#8c5a18"], "label": "Earl Rule", "note": "Sepulchrave exercises hereditary aesthetic judgment (<= 3 works)." },
+        { "kind": "split", "swatches": ["#8c5a18", "#2b7a57"], "label": "Privilege", "note": "Vellum scroll formalizes the reward granted to makers." },
+        { "kind": "solid", "swatches": ["#24527a"], "label": "Script", "note": "Sourdust attempts to restore physical continuity to the torn page." },
+        { "kind": "solid", "swatches": ["#9c3224"], "label": "Departure", "secondary": true, "badge": "D", "note": "Departure [D]: Countess alters ritual conduct; Sourdust objects inwardly." },
+        { "kind": "solid", "swatches": ["#24527a"], "label": "Script", "note": "Sourdust recovers ritual authority via solar timing and naming sequence." },
+        { "kind": "solid", "swatches": ["#8c5a18"], "label": "Earl Rule", "note": "Sepulchrave exercises convening power to assemble the company." },
+        { "kind": "split", "swatches": ["#8c5a18", "#24527a"], "label": "Transfer", "note": "Earl yields the floor to Sourdust's specialist ritual office." },
+        { "kind": "none", "label": "— / [D]", "secondary": true, "badge": "D", "note": "Blank in base script view; Departure [D] records Countess calling Flay to admit the warbler." }
+      ],
+      "emblem": [
+        { "glyph": "flag", "label": "Grounds", "note": "Outer residents permitted inside castle walls on June 1." },
+        { "glyph": "eye", "label": "Selection", "variant": "Max <= 3", "note": "Earl's eye enforces the upper bound of three carvings." },
+        { "glyph": "letter", "label": "Vellum", "note": "Inscribed vellum scrolls conferring battlement rights." },
+        { "glyph": "letter", "label": ["Torn", "Fragment"], "note": "Torn page Sourdust fits back into the christening volume." },
+        { "glyph": "heart", "label": ["Lawn", "Walk"], "variant": "Override [D]", "note": "Countess's personal impulse interrupts the scripted rite." },
+        { "glyph": "trumpet", "label": ["Solar Cue", "& Name"], "note": "Sun at the maple cues the procession; Titus named in turn." },
+        { "glyph": "flag", "label": "Summons", "note": "Sepulchrave's summons brings the household into the library." },
+        { "glyph": "brain", "label": ["Ritual", "Lore"], "note": "Sourdust's specialist knowledge commands the company's focus." },
+        { "glyph": "ear", "label": "Warbler", "variant": "Empty Base", "note": "Countess calls to Flay to admit the warbler as Sourdust prepares to speak." }
+      ],
+      "speaker": [
+        { "text": ["Outer", "Carvers"], "note": "Outer residents submitting bright carvings on first June morning." },
+        { "text": ["Earl", "Sepulchrave"], "note": "Judges the carvings directly with an upper bound of three." },
+        { "text": ["Castle", "Gong"], "note": "Evening gong and vellum scroll confer full-moon privilege." },
+        { "text": "Sourdust", "note": "Master of Ritual managing the damaged christening text." },
+        { "text": ["Countess", "Gertrude"], "note": "Exercises personal override while Sourdust objects silently." },
+        { "text": ["Sourdust", "& Party"], "note": "Sourdust cues the procession; party passes Titus in individual styles." },
+        { "text": ["Earl", "Sepulchrave"], "note": "Convenes the library gathering in The Burning." },
+        { "text": "Sourdust", "note": "Consulted as convenor yields the floor to ritual expertise." },
+        { "text": ["Countess", "-> Flay"], "note": "Countess interrupts Sourdust by summoning Flay for the warbler." }
+      ],
+      "script": [
+        { "text": "Annual", "note": "Expressly annual occasion on the first June morning." },
+        { "text": "Bound <= 3", "note": "Explicit upper bound of three carvings coexists with three evening survivors." },
+        { "text": "Intact", "note": "No Countess departure interrupts the Bright Carvings sequence." },
+        { "text": "Damaged", "note": "Torn leaf requires physical reassembly before proceeding." },
+        { "text": "Suspended", "note": "Script paused by personal authority; Sourdust deems it sacrilegious." },
+        { "text": "Resumed", "note": "Solar alignment at the maple restores scripted procession." },
+        { "text": "Convened", "note": "Sepulchrave initiates the library gathering formally." },
+        { "text": "Yielded", "note": "Authority transfers cleanly from Earl to Master of Ritual." },
+        { "text": "— (Base)", "note": "Omitted in base view; Departure layer admits the warbler." }
+      ],
+      "integrity": [
+        { "text": ["Annual", "Display"], "note": "Base script convening condition for Bright Carvings." },
+        { "text": ["Earl's", "Judgment"], "tag": { "group": "A", "code": "A1" }, "note": "First anchor of Earl's executive prerogative (judging carvings)." },
+        { "text": ["Vellum", "Reward"], "note": "Observable institutional result intact in base script." },
+        { "text": ["Mended", "Script"], "tag": { "group": "B", "code": "B1" }, "note": "First anchor of Sourdust's textual ritual register." },
+        { "text": ["Personal", "Override"], "tag": { "group": "C", "code": "C1" }, "note": "First Countess departure: orders a lawn walk before solar cue." },
+        { "text": ["Solar", "Resumption"], "tag": { "group": "B", "code": "B2" }, "note": "Second Sourdust anchor: restores scripted order at the maple." },
+        { "text": ["Earl's", "Summons"], "tag": { "group": "A", "code": "A2" }, "note": "Second anchor of Earl's office (convening the library)." },
+        { "text": ["Ritual", "Consult"], "tag": { "group": "B", "code": "B3" }, "note": "Third Sourdust anchor: convenor yields the floor to lore." },
+        { "text": ["Warbler", "Break"], "tag": { "group": "C", "code": "C2" }, "note": "Second Countess departure: calls Flay as Sourdust prepares to begin." }
+      ]
+    },
+    "ribbons": {
+      "title": "AUTHORITY THREADS",
+      "tracks": [
+        {
+          "id": "earl", "label": "Earl Sepulchrave", "sublabel": "Judges & Summons", "color": "#8c5a18",
+          "weights": [1.8, 3.2, 2.2, 0.8, 0.5, 1.2, 3.2, 1.4, 0.6],
+          "note": "Holds hereditary judgment in the Bright Carvings and convening power in the Library, yet yields ritual mechanics to Sourdust."
+        },
+        {
+          "id": "sourdust", "label": "Sourdust", "sublabel": "Master of Ritual", "color": "#24527a",
+          "weights": [0.6, 0.8, 1.4, 3.0, 1.2, 3.2, 1.2, 3.2, 1.0],
+          "note": "Governs the textual and solar register of ceremony; objects inwardly when overruled by the Countess yet cannot prevent her interruptions."
+        },
+        {
+          "id": "countess", "label": "Countess Gertrude", "sublabel": "Personal Override", "color": "#9c3224",
+          "weights": [0.0, 0.0, 0.0, 0.5, 3.4, 1.5, 0.8, 0.8, 3.4],
+          "note": "Absent from Bright Carvings yet overrides ritual conduct twice — ordering the christening lawn walk and summoning Flay for the warbler."
+        },
+        {
+          "id": "castle", "label": "Castle Script", "sublabel": "Prescribed Form", "color": "#2b7a57",
+          "weights": [3.0, 3.0, 3.0, 2.6, 0.8, 2.8, 2.6, 2.8, 0.4],
+          "note": "Prescribed Gormenghast ceremony holds unbroken in Bright Carvings, bends during the christening walk, and fractures in the library."
+        }
+      ],
+      "clasps": [
+        { "col": 4, "tracks": [1, 2], "kind": "split", "label": "Lawn Override", "color": "#9c3224", "note": "Countess Gertrude interrupts Sourdust's christening script by ordering a walk on the lawn." },
+        { "col": 5, "tracks": [1, 3], "kind": "near-miss", "label": "Solar Resume", "color": "#24527a", "note": "Sun at the maple allows Sourdust to re-anchor the procession and naming." },
+        { "col": 7, "tracks": [0, 1], "kind": "near-miss", "label": "Floor Yielded", "color": "#8c5a18", "note": "Earl Sepulchrave yields the library floor to Sourdust's ritual authority." },
+        { "col": 8, "tracks": [1, 2], "kind": "split", "label": "Warbler Break", "color": "#9c3224", "note": "Countess calls to Flay just as Sourdust prepares to begin." }
+      ],
+      "envelopes": [
+        {
+          "from": 3, "to": 5, "tracks": [1, 2],
+          "label": "CHRISTENING · LAWN PAUSE PRECEDES SOLAR CUE",
+          "color": "#9c3224",
+          "note": "In Titus Is Christened, sequence links order the Countess's lawn walk strictly before Sourdust's return to ritual business at the maple."
+        }
+      ]
+    },
+    "motifs": {
+      "title": "RITUAL MOTIFS",
+      "subtitle": "Four structural mechanisms comparing prescribed script against personal interruption across all nine beats",
+      "lanes": [
+        {
+          "id": "vellum", "label": "Vellum & Ritual Text", "color": "#24527a",
+          "note": "Written authority across the three occasions: winning vellum scrolls, the torn christening page, and Sourdust's library lore.",
+          "stops": [
+            { "col": 2, "tag": "Scrolls", "note": "Evening vellum scrolls certify alternate full-moon battlement privilege." },
+            { "col": 3, "tag": "Torn page", "note": "Sourdust fits a torn fragment back into the christening book." },
+            { "col": 7, "tag": "Lore", "note": "Company looks to Sourdust's ritual knowledge in the library." }
+          ]
+        },
+        {
+          "id": "departures", "label": "Countess Departures [D]", "color": "#9c3224",
+          "note": "The exact two Departure-layer interruptions in Titus Groan where Countess Gertrude alters ceremonial conduct.",
+          "stops": [
+            { "col": 4, "tag": "Lawn walk", "note": "Countess calls a walk; Sourdust objects inwardly as sacrilegious." },
+            { "col": 8, "tag": "Warbler", "note": "Countess calls Flay to admit a warbler as Sourdust prepares to start." }
+          ]
+        },
+        {
+          "id": "bounds", "label": "Bounds & Solar Cues", "color": "#8c5a18",
+          "note": "Explicit calendar, numeric, and solar thresholds governing when rites may proceed.",
+          "stops": [
+            { "col": 0, "tag": "June 1", "note": "Only the Bright Carvings display is expressly annual." },
+            { "col": 1, "tag": "Max <= 3", "note": "Upper bound of three carvings coexists with three evening survivors." },
+            { "col": 5, "tag": "Maple sun", "note": "Sourdust signals the christening procession upon reading the sun." }
+          ]
+        },
+        {
+          "id": "floor", "label": "Floor Control & Yielding", "color": "#2b7a57",
+          "note": "Tracks who convenes, who yields the floor, and who captures attention.",
+          "stops": [
+            { "col": 1, "tag": "Earl judges", "note": "Sepulchrave retains unchallenged judgment over carvings." },
+            { "col": 6, "tag": "Earl summons", "note": "Sepulchrave convenes the library company." },
+            { "col": 7, "tag": "Yields floor", "note": "Convenor hands proceedings over to Sourdust." },
+            { "col": 8, "tag": "Intercepted", "note": "Countess diverts the floor before Sourdust begins." }
+          ]
+        }
+      ]
+    },
+    "substrip": {
+      "sourceColumn": 4,
+      "bridgeLabel": "DEPARTURE CHAIN · LAWN PAUSE TO WARBLER (7 STEPS)",
+      "label": "RITE ZOOM",
+      "sublabel": "Departure Chain",
+      "meta": "7 Ordered Steps",
+      "accentColor": "#9c3224",
+      "summaryLines": [
+        "Lawn walk precedes",
+        "maple cue; library",
+        "base stays vacant."
+      ],
+      "items": [
+        { "id": "st01", "index": 1, "meta": "Base", "title": ["Torn", "Page"], "sublabel": "Sourdust", "track": "sourdust", "bookend": true, "badge": "SCRIPT", "note": "Step 1 (Titus Is Christened): Sourdust tries to fit a torn fragment back into the ritual book." },
+        { "id": "st02", "index": 2, "meta": "Dep. I", "title": ["Lawn", "Walk"], "sublabel": "Countess", "track": "countess", "center": true, "badge": "BREAK I", "note": "Step 2 (Interruption): Countess Gertrude orders a walk on the lawn before the solar cue." },
+        { "id": "st03", "index": 3, "meta": "Inward", "title": ["Sacrilege", "Objection"], "sublabel": "Sourdust", "track": "sourdust", "note": "Step 3: Sourdust regards the interruption as sacrilegious yet objects only inwardly." },
+        { "id": "st04", "index": 4, "meta": "Resume", "title": ["Sun at", "Maple"], "sublabel": "Solar Cue", "track": "castle", "note": "Step 4 (Return to business): Sourdust reads the sun at the maple and signals the procession at the door." },
+        { "id": "st05", "index": 5, "meta": "Result", "title": ["Name", "Spoken"], "sublabel": "In Turn", "track": "castle", "note": "Step 5 (Christening outcome): The party passes infant Titus in individual styles and speaks his name." },
+        { "id": "st06", "index": 6, "meta": "Library", "title": ["Floor", "Yielded"], "sublabel": "Earl -> Rite", "track": "earl", "note": "Step 6 (The Burning): Sepulchrave summons the library gathering and yields the floor to Sourdust." },
+        { "id": "st07", "index": 7, "meta": "Dep. II", "title": ["Warbler", "Admitted"], "sublabel": "Flay Called", "track": "countess", "bookend": true, "badge": "BREAK II", "note": "Step 7 (Interruption): Countess calls Flay to admit a warbler as Sourdust prepares to start; omitted in base view." }
+      ],
+      "threads": [
+        {
+          "id": "countess-overrides",
+          "label": "Countess Overrides · Steps 2 & 7",
+          "color": "#9c3224",
+          "items": [2, 7],
+          "dashed": true,
+          "labelPos": "between-first",
+          "note": "Both narrative departures stem from Countess Gertrude altering proceedings without repealing the underlying script."
+        },
+        {
+          "id": "sourdust-recovery",
+          "label": "Sourdust Script Thread · Steps 1 · 3 · 4 · 6",
+          "color": "#24527a",
+          "items": [1, 3, 4, 6],
+          "dashed": false,
+          "labelPos": "left",
+          "note": "Sourdust repairs the torn leaf, endures the lawn pause, recovers via the maple sun, and receives the library floor."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "chronological",
+    "modes": [
+      {
+        "id": "chronological",
+        "label": "Occasion Order"
+      },
+      {
+        "id": "density",
+        "label": "Disruption Density"
+      }
+    ],
+    "scrubber": {
+      "kind": "episode",
+      "label": "Ceremonial Beat",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Ritual Beats",
+      "stops": [
+        { "value": 0, "id": "crv01", "label": "I · First June Morning", "detail": "Carvings · Annual display inside the Grounds" },
+        { "value": 1, "id": "crv02", "label": "II · Earl's Selection", "detail": "Carvings · Sepulchrave chooses at most 3 works" },
+        { "value": 2, "id": "crv03", "label": "III · Alternate Full Moons", "detail": "Carvings · Evening gong & vellum battlement privilege" },
+        { "value": 3, "id": "chr01", "label": "IV · Torn Ritual Page", "detail": "Christening · Sourdust fits fragment back into book" },
+        { "value": 4, "id": "chr02", "label": "V · Countess Calls a Walk", "detail": "Departure I · Lawn pause before solar cue" },
+        { "value": 5, "id": "chr03", "label": "VI · Sun at Maple & Naming", "detail": "Christening · Procession signaled & name spoken in turn" },
+        { "value": 6, "id": "lib01", "label": "VII · Sepulchrave Summons", "detail": "The Burning · Library gathering convened" },
+        { "value": 7, "id": "lib02", "label": "VIII · Sourdust Consulted", "detail": "The Burning · Convenor yields floor to ritual lore" },
+        { "value": 8, "id": "lib03", "label": "IX · Warbler Admitted", "detail": "Departure II · Countess calls Flay; base outcome empty" }
+      ]
+    },
+    "lenses": [
+      { "id": "carvings", "label": "I · Bright Carvings", "group": "Three Occasions" },
+      { "id": "christening", "label": "II · Christening", "group": "Three Occasions" },
+      { "id": "library", "label": "III · Library Gathering", "group": "Three Occasions" },
+      { "id": "departures", "label": "Countess Departures [D]", "group": "Ritual Motifs" },
+      { "id": "vellum", "label": "Vellum & Ritual Text", "group": "Ritual Motifs" },
+      { "id": "bounds", "label": "Bounds & Solar Cues", "group": "Ritual Motifs" },
+      { "id": "floor", "label": "Floor Control", "group": "Ritual Motifs" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "base-script-without-departures",
+        "label": "Base Script Only (No Departures)",
+        "note": "Reproduces the base view without Countess departures — preserving the seven scripted beats and leaving the library outcome vacant.",
+        "filterIds": ["crv01", "crv02", "crv03", "chr01", "chr03", "lib01", "lib02"]
+      },
+      {
+        "id": "countess-departures-lens",
+        "label": "Countess's Two Interruptions [D]",
+        "note": "Isolates the Countess Departures motif lane highlighting the christening lawn walk (V) and library warbler admission (IX).",
+        "lens": "departures"
+      },
+      {
+        "id": "christening-lawn-break",
+        "label": "V · Countess Calls a Walk",
+        "note": "Locks onto the crowded middle christening column where the lawn walk precedes Sourdust's solar cue at the maple.",
+        "step": 4,
+        "focusId": "chr02"
+      },
+      {
+        "id": "library-warbler-interruption",
+        "label": "Occasion III · Library & Warbler",
+        "note": "Isolates The Burning's library gathering where Sepulchrave yields the floor to Sourdust only for Gertrude to summon Flay.",
+        "lens": "library",
+        "focusId": "lib03"
+      },
+      {
+        "id": "disruption-density-rank",
+        "label": "Disruption & Control Density",
+        "note": "Reorders all nine ceremonial beats by combined agent presence and recurring ritual mechanism density.",
+        "mode": "density"
+      }
+    ]
+  }
+}

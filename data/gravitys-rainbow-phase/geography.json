@@ -1,0 +1,646 @@
+{
+  "chart": "diagram",
+  "archetype": "phase-space",
+  "kicker": "MYTHOGRAPH ANALYTICAL FOLIO · GRAVITY'S RAINBOW · PART I, BEYOND THE ZERO",
+  "subtitle": "Thomas Pynchon — Two Maps, Pavlovian Binary (0/1), Poisson Squares & the Excluded Middle (GR 64)",
+  "edition": "LONDON 1944 · BLOAT, POINTSMAN, MEXICO & ENGELHARDT GLOSS",
+  "preferDark": true,
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+    "https://edinburghuniversitypress.com/pub/media/ebooks/9781474416245.pdf",
+    "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow",
+    "https://gravitys-rainbow.pynchonwiki.com/"
+  ],
+  "note": "Epistemic phase-space plate grounded in Thomas Pynchon's Gravity's Rainbow (Part I, Beyond the Zero) and Nina Engelhardt's mathematical gloss on GR 64: asks what happens when a character asks a map for more than it records. Charts Bloat's literal photograph of Slothrop's star-marked office wall, Edward Pointsman's binary Pavlovian (0/1) demand for a particular local forecast, Roger Mexico's statistical Poisson grid in the excluded middle, and Mexico's refusal to collapse aggregate distribution into individual prophecy — offering zero empirical London coordinates or causal validation of Slothrop's history.",
+  "stops": [
+    { "name": "Named Stars (Slothrop's Wall)", "at": [356, 560], "major": true, "note": "Office wall display beside Slothrop's desk carrying names and coloured stars (Part I, Beyond the Zero)." },
+    { "name": "Bloat's Photograph", "at": [416, 514], "major": true, "note": "Bloat copies the wall display faithfully — archival reproduction without predictive inference." },
+    { "name": "Pointsman's Binary Model", "at": [210, 446], "major": true, "note": "Narration associates Pavlovian Edward Pointsman with mechanical on/off (0 or 1) deterministic states." },
+    { "name": "Pointsman's Forecast Request", "at": [284, 186], "major": true, "note": "Pointsman asks Roger Mexico for a particular local prediction of where the next V-2 will fall." },
+    { "name": "Mexico's Statistical Map", "at": [708, 434], "major": true, "note": "Roger Mexico's Poisson grid plotting aggregate V-2 impact distributions over London squares." },
+    { "name": "The Excluded Middle", "at": [586, 400], "major": true, "note": "Intermediate probabilities between 0 and 1 where the narrator places Roger Mexico over coffee." },
+    { "name": "Prediction Refused (GR 64)", "at": [694, 218], "major": true, "note": "Mexico declines Pointsman's requested local inference: aggregate regularity cannot forecast one singular event." },
+    { "name": "Two Inscribed Surfaces (Comparison)", "at": [526, 316], "major": true, "note": "Inferred reader comparison connecting Bloat's copied wall display and Mexico's statistical map without collapsing copying into prediction." },
+    { "name": "Engelhardt Gloss (Scale of Claim)", "at": [768, 316], "major": true, "note": "Secondary commentary (Nina Engelhardt, Edinburgh Univ. Press): distinguishes aggregate statistical law from singular event prediction." }
+  ],
+  "spec": {
+    "title": "GRAVITY'S RAINBOW: TWO MAPS & THE EXCLUDED MIDDLE",
+    "plotTitle": "I · CAUSAL MODEL (0/1 TO POISSON) × INFERENTIAL DEMAND ON THE MAP",
+    "plotTag": "INTERPRETATION & EPISTEMIC FRONTIER (NO EMPIRICAL GPS)",
+    "footerLeft": "Sources: Pynchon, Gravity's Rainbow Pt I (PRH excerpt); N. Engelhardt, Modernism, Fiction & Mathematics (EUP). Limit: models Pynchon's argument on reading, not Slothrop causality.",
+    "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY NODE FOR DOSSIER",
+    "xAxis": {
+      "label": "EPISTEMIC MODEL (BINARY 0/1 TO POISSON)",
+      "splitX": 50,
+      "bands": [
+        { "u0": 0, "u1": 26, "scale": "0 / 1", "label": "Pavlovian Binary" },
+        { "u0": 26, "u1": 50, "scale": "Copy", "label": "Office Inscription" },
+        { "u0": 50, "u1": 74, "scale": "0 < p < 1", "label": "Excluded Middle" },
+        { "u0": 74, "u1": 100, "scale": "Poisson", "label": "Aggregate Grid" }
+      ]
+    },
+    "yAxis": {
+      "label": "INFERENTIAL DEMAND (COPY TO PROPHECY)",
+      "splitY": 50,
+      "bands": [
+        { "v0": 0, "v1": 25, "lines": ["0–25%", "Literal Copy"] },
+        { "v0": 25, "v1": 50, "lines": ["25–50%", "Aggregate Fit"] },
+        { "v0": 50, "v1": 75, "lines": ["50–75%", "Suspected Link"] },
+        { "v0": 75, "v1": 100, "lines": ["75–100%", "Local Prophecy"] }
+      ]
+    },
+    "quadrants": [
+      {
+        "pos": "bl",
+        "tint": "slate",
+        "opacity": 0.055,
+        "title": "COPY & BINARY REFLEX",
+        "subtitle": "Wall record & Pavlovian 0/1 states",
+        "labelPos": [2, 8],
+        "align": "start"
+      },
+      {
+        "pos": "tl",
+        "tint": "coral",
+        "opacity": 0.065,
+        "title": "DETERMINISTIC OVERREACH",
+        "subtitle": "Demanding singular cause from maps",
+        "labelPos": [2, 95],
+        "align": "start"
+      },
+      {
+        "pos": "br",
+        "tint": "emerald",
+        "opacity": 0.065,
+        "title": "THE EXCLUDED MIDDLE",
+        "subtitle": "Mexico's probabilities & Poisson squares",
+        "labelPos": [98, 12],
+        "align": "end"
+      },
+      {
+        "pos": "tr",
+        "tint": "violet",
+        "opacity": 0.065,
+        "border": "violet",
+        "title": "REFUSED EXTRAPOLATION",
+        "subtitle": "Aggregate law cannot name one bomb",
+        "labelPos": [52.5, 95.5],
+        "align": "start"
+      }
+    ],
+    "contours": [
+      {
+        "label": "Valid Surface Record",
+        "color": "emerald",
+        "badgePos": [18, 28],
+        "points": [[4, 42], [22, 34], [48, 42], [78, 48], [98, 48]]
+      },
+      {
+        "label": "Statistical Scale Split",
+        "color": "violet",
+        "badgePos": [88, 72],
+        "points": [[56, 98], [68, 78], [84, 68], [98, 64]]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "poisson-inference-wall",
+        "color": "coral",
+        "dash": "long",
+        "label": "AGGREGATE LIMIT (GR 64)",
+        "labelPos": [38, 53],
+        "labelOffsetN": -10,
+        "points": [[4, 52], [28, 52], [50, 52], [74, 52], [99, 52]],
+        "exclusionPolygon": [[4, 52], [99, 52], [99, 100], [4, 100]],
+        "callout": {
+          "id": "excluded-middle-law",
+          "x": 2,
+          "y": 54,
+          "w": 152,
+          "h": 84,
+          "kicker": "MEXICO'S REFUSAL",
+          "title": "COPY != PROPHECY",
+          "lines": [
+            "Copying stars records past",
+            "marks; Poisson squares fit",
+            "aggregates, never one hit."
+          ],
+          "note": "Bloat reproduces a wall display; Mexico maps distributions across squares. Neither validates Pointsman's quest for deterministic individual prediction."
+        }
+      }
+    ],
+    "vectors": [
+      {
+        "from": "stars",
+        "to": "photo",
+        "color": "gold",
+        "curve": -16,
+        "label": "Copied display",
+        "labelPos": [38, 12]
+      },
+      {
+        "from": "binary",
+        "to": "middle",
+        "color": "cyan",
+        "dash": "dashed",
+        "curve": 18,
+        "label": "Narrated coffee contrast",
+        "labelPos": [38, 37]
+      },
+      {
+        "from": "binary",
+        "to": "question",
+        "color": "coral",
+        "curve": -18,
+        "label": "Seeks single cause",
+        "labelPos": [14, 62]
+      },
+      {
+        "from": "question",
+        "to": "refusal",
+        "color": "coral",
+        "curve": -20,
+        "label": "Question & refusal",
+        "labelPos": [56, 90]
+      },
+      {
+        "from": "grid",
+        "to": "refusal",
+        "color": "emerald",
+        "curve": 18,
+        "label": "Statistical limit",
+        "labelPos": [76, 48]
+      },
+      {
+        "from": "photo",
+        "to": "grid",
+        "color": "violet",
+        "dash": "dashed",
+        "curve": 24,
+        "label": "Two inscribed surfaces",
+        "labelPos": [66, 20]
+      },
+      {
+        "from": "scale",
+        "to": "refusal",
+        "color": "cyan",
+        "dash": "dashed",
+        "curve": -16,
+        "label": "Critical gloss (GR 64)",
+        "labelPos": [88, 78]
+      }
+    ],
+    "entities": [
+      {
+        "id": "stars",
+        "name": "Named Stars (Wall)",
+        "shortRole": "Slothrop's desk wall · colours",
+        "x": 30,
+        "y": 16,
+        "radius": 7.6,
+        "kind": "square",
+        "color": "gold",
+        "fate": "RECORD",
+        "fateColor": "gold",
+        "labelOffset": [-14, 16],
+        "anchor": "end",
+        "era": "Bloat · Archive",
+        "relatedIds": ["photo", "two-surfaces"],
+        "note": "The office wall map beside Slothrop's desk carries coloured paper stars and names (Part I, Beyond the Zero). No empirical coordinates or causal proof are asserted."
+      },
+      {
+        "id": "photo",
+        "name": "Bloat's Photograph",
+        "shortRole": "Faithful surface reproduction",
+        "x": 42,
+        "y": 24,
+        "radius": 7.8,
+        "kind": "sanctuary",
+        "color": "gold",
+        "fate": "COPY",
+        "fateColor": "emerald",
+        "labelOffset": [14, 12],
+        "anchor": "start",
+        "era": "Bloat · Archive",
+        "relatedIds": ["stars", "grid", "two-surfaces"],
+        "note": "Teddy Bloat photographs the wall beside Slothrop's desk — reproducing an arrangement of stars strictly as a copied display without making a predictive claim."
+      },
+      {
+        "id": "binary",
+        "name": "Binary Model (0 / 1)",
+        "shortRole": "Pointsman's Pavlovian frame",
+        "x": 14,
+        "y": 29,
+        "radius": 8.0,
+        "kind": "predator",
+        "color": "coral",
+        "fate": "0 OR 1",
+        "fateColor": "coral",
+        "labelOffset": [14, 14],
+        "anchor": "start",
+        "era": "Pointsman · Binary",
+        "relatedIds": ["question", "middle"],
+        "note": "Over coffee in Part I, the narration contrasts Edward Pointsman's Pavlovian world of strict binary on/off states against Roger Mexico's intermediate probabilities."
+      },
+      {
+        "id": "jamf-scope",
+        "name": "Jamf Conditioning Claim",
+        "shortRole": "Outside this demonstration",
+        "x": 18,
+        "y": 66,
+        "radius": 6.8,
+        "kind": "ghost",
+        "color": "slate",
+        "fate": "OUTSIDE",
+        "fateColor": "slate",
+        "labelOffset": [14, 4],
+        "anchor": "start",
+        "era": "Pointsman · Binary",
+        "relatedIds": ["binary", "question"],
+        "note": "Earlier 1920 conditioning speculation (anchor: gr-jamf-1920) lies outside this plate's scope; no causal validation of Slothrop's history is claimed."
+      },
+      {
+        "id": "question",
+        "name": "Pointsman's Request",
+        "shortRole": "Demands local V-2 forecast",
+        "x": 26,
+        "y": 86,
+        "radius": 8.0,
+        "kind": "apex",
+        "color": "coral",
+        "fate": "OVERREACH",
+        "fateColor": "coral",
+        "labelOffset": [16, -6],
+        "anchor": "start",
+        "era": "Pointsman · Binary",
+        "relatedIds": ["binary", "refusal"],
+        "note": "Pointsman presses Roger Mexico to turn his statistical surface into an inferential local prediction naming where the next rocket will strike."
+      },
+      {
+        "id": "middle",
+        "name": "Excluded Middle",
+        "shortRole": "Territory between 0 and 1",
+        "x": 62,
+        "y": 42,
+        "radius": 8.0,
+        "kind": "cluster",
+        "color": "cyan",
+        "fate": "0 < p < 1",
+        "fateColor": "cyan",
+        "labelOffset": [-14, -14],
+        "anchor": "end",
+        "era": "Mexico · Poisson",
+        "relatedIds": ["binary", "grid", "refusal"],
+        "note": "The narrator situates Roger Mexico in the excluded middle — the probabilistic territory between binary certainties where Pointsman cannot follow."
+      },
+      {
+        "id": "grid",
+        "name": "Statistical Map",
+        "shortRole": "Poisson distribution over squares",
+        "x": 80,
+        "y": 36,
+        "radius": 8.2,
+        "kind": "hive",
+        "color": "emerald",
+        "fate": "POISSON",
+        "fateColor": "emerald",
+        "labelOffset": [14, 16],
+        "anchor": "end",
+        "era": "Mexico · Poisson",
+        "relatedIds": ["photo", "middle", "refusal"],
+        "note": "Mexico's map plots aggregate rocket-impact distributions over London squares (Part I) — valid across the ensemble yet silent on any individual strike."
+      },
+      {
+        "id": "two-surfaces",
+        "name": "Two Maps Compared",
+        "shortRole": "Inferred comparison (reader)",
+        "x": 54,
+        "y": 60,
+        "radius": 7.2,
+        "kind": "ai",
+        "color": "violet",
+        "fate": "INFERRED",
+        "fateColor": "violet",
+        "labelOffset": [-14, 16],
+        "anchor": "end",
+        "era": "Comparison",
+        "relatedIds": ["photo", "grid", "refusal"],
+        "note": "Inferred comparison joining Bloat's copied wall display and Mexico's statistical map: the distinction between copying and predicting survives even when readers suspect overlap."
+      },
+      {
+        "id": "refusal",
+        "name": "Prediction Refused",
+        "shortRole": "Mexico declines local inference",
+        "x": 76,
+        "y": 82,
+        "radius": 8.4,
+        "kind": "sanctuary",
+        "color": "emerald",
+        "fate": "REFUSED",
+        "fateColor": "emerald",
+        "labelOffset": [-16, -8],
+        "anchor": "end",
+        "era": "Mexico · Poisson",
+        "relatedIds": ["question", "grid", "scale"],
+        "note": "Mexico refuses Pointsman's request for a singular forecast (Part I): probability governs aggregate frequencies, never a single square's next hit."
+      },
+      {
+        "id": "scale",
+        "name": "Scale of Claim (GR 64)",
+        "shortRole": "Engelhardt critical gloss [Sec.]",
+        "x": 91,
+        "y": 62,
+        "radius": 7.6,
+        "kind": "ai",
+        "color": "cyan",
+        "fate": "GLOSS",
+        "fateColor": "cyan",
+        "labelOffset": [-14, 18],
+        "anchor": "end",
+        "era": "Critical Gloss",
+        "relatedIds": ["refusal", "grid"],
+        "note": "Secondary commentary (Nina Engelhardt, Modernism, Fiction and Mathematics, EUP): analyzes GR 64 as a strict mathematical distinction between aggregate regularity and individual event prediction."
+      }
+    ],
+    "legend": [
+      { "swatch": "dot", "color": "gold", "label": "Archival Copy (Bloat)" },
+      { "swatch": "dot", "color": "coral", "label": "Binary Overreach (Pointsman)" },
+      { "swatch": "dot", "color": "emerald", "label": "Poisson & Refusal (Mexico)" },
+      { "swatch": "diamond", "color": "cyan", "label": "Excluded Middle / GR 64 Gloss" },
+      { "swatch": "dashed", "color": "coral", "label": "Inference Scale Wall" },
+      { "swatch": "vector", "color": "violet", "label": "Comparison / Contrast Arc" }
+    ],
+    "sidebar": {
+      "title": "II · READING RULES & SCOPE",
+      "tag": "BLOAT · MEXICO · GR 64",
+      "sections": [
+        {
+          "kind": "axioms",
+          "heading": "A · FOUR EPISTEMIC RULES IN PART I",
+          "tone": "cyan",
+          "items": [
+            {
+              "id": "gr-ax1",
+              "code": "R1",
+              "tone": "gold",
+              "title": "Copying Is Not Predicting",
+              "text": "Bloat's photograph reproduces Slothrop's star wall faithfully without making any causal or future claim.",
+              "note": "Part I: Bloat photographs the wall beside Slothrop's desk."
+            },
+            {
+              "id": "gr-ax2",
+              "code": "R2",
+              "tone": "coral",
+              "title": "Binary 0/1 Rejects Probability",
+              "text": "Pointsman demands deterministic Pavlovian cause-and-effect, refusing the territory between zero and one.",
+              "note": "Part I: Narrated contrast between Mexico and Pointsman over coffee."
+            },
+            {
+              "id": "gr-ax3",
+              "code": "R3",
+              "tone": "emerald",
+              "title": "Aggregate Law Refuses One Hit",
+              "text": "Mexico's Poisson distribution fits squares in aggregate yet explicitly declines singular local prediction.",
+              "note": "Part I: Mexico responds to Pointsman's request for a local prediction."
+            },
+            {
+              "id": "gr-ax4",
+              "code": "R4",
+              "tone": "cyan",
+              "title": "Scope Limit: Reading Argument",
+              "text": "No empirical coordinates or causal validation of Slothrop are offered; this plate models interpretation.",
+              "note": "Engelhardt gloss (GR 64) clarifies the scale of statistical vs. individual claims."
+            }
+          ]
+        },
+        {
+          "kind": "meters",
+          "heading": "B · CLAIM VALIDITY AGAINST MAP SCOPE",
+          "tone": "gold",
+          "max": 100,
+          "threshold": 50,
+          "thresholdLabel": "Valid Inferential Scope Floor (~50%)",
+          "items": [
+            {
+              "id": "mtr-bloat",
+              "name": "Bloat's Copy",
+              "status": "Literal Archive",
+              "metric": "92%",
+              "value": 92,
+              "tone": "gold",
+              "relatedIds": ["photo", "stars"],
+              "note": "Photographing an office wall faithfully records its stars and names without over-claiming causation."
+            },
+            {
+              "id": "mtr-mexico",
+              "name": "Mexico's Poisson",
+              "status": "Aggregate Law",
+              "metric": "88%",
+              "value": 88,
+              "tone": "emerald",
+              "relatedIds": ["grid", "refusal", "scale"],
+              "note": "Valid statistical account of distributions over squares precisely because Mexico refuses singular prophecy."
+            },
+            {
+              "id": "mtr-pointsman",
+              "name": "Local Forecast",
+              "status": "Refused (GR 64)",
+              "metric": "12%",
+              "value": 12,
+              "tone": "coral",
+              "relatedIds": ["question", "binary"],
+              "note": "Asking an aggregate statistical surface for a deterministic local hit violates the scale of the model."
+            }
+          ]
+        },
+        {
+          "kind": "ledger",
+          "heading": "C · WITNESS & LIMIT LEDGER",
+          "tone": "emerald",
+          "rows": [
+            {
+              "id": "gr-primary",
+              "label": "PRIMARY PART I TEXT",
+              "tone": "emerald",
+              "text": "Bloat's desk photograph · Pointsman & Mexico over coffee · Mexico's refusal of local prediction"
+            },
+            {
+              "id": "gr-gloss",
+              "label": "GLOSS & STRICT LIMIT",
+              "tone": "cyan",
+              "italic": true,
+              "text": "Engelhardt (EUP) on GR 64 · Zero empirical London GPS or causal validation of Slothrop offered"
+            }
+          ]
+        }
+      ]
+    },
+    "strip": {
+      "mode": "cascade",
+      "title": "III · FROM WALL INSCRIPTION TO MATHEMATICAL REFUSAL (PART I & GR 64)",
+      "subtitle": "HOW COPYING, BINARY CAUSATION, POISSON DISTRIBUTION & CRITICAL GLOSS SEPARATE",
+      "milestones": [
+        {
+          "id": "ms-stars",
+          "icon": "cube",
+          "tone": "gold",
+          "metric": "I · ARCHIVE",
+          "title": "Bloat Photographs Wall",
+          "subtitle": "Slothrop's Office · Pt I",
+          "transition": "Two Surfaces",
+          "transitionTone": "violet",
+          "relatedIds": ["stars", "photo"],
+          "lines": [
+            "Copies coloured stars and",
+            "names beside desk without",
+            "asserting causal law."
+          ],
+          "note": "Bloat's camera preserves the arrangement of office marks as a literal record."
+        },
+        {
+          "id": "ms-binary",
+          "icon": "plane",
+          "tone": "coral",
+          "metric": "II · BINARY",
+          "title": "Pointsman's 0 / 1",
+          "subtitle": "Pavlovian Contrast · Coffee",
+          "transition": "Demands Hit",
+          "transitionTone": "coral",
+          "relatedIds": ["binary", "question"],
+          "lines": [
+            "Seeks mechanical cause and",
+            "on/off certainty; demands a",
+            "particular local forecast."
+          ],
+          "note": "The narration sets Pointsman's binary thinking directly against Mexico's probabilistic middle."
+        },
+        {
+          "id": "ms-poisson",
+          "icon": "ring",
+          "tone": "emerald",
+          "metric": "III · POISSON",
+          "title": "Mexico's Squares",
+          "subtitle": "Excluded Middle · Pt I",
+          "transition": "Scale Wall",
+          "transitionTone": "emerald",
+          "relatedIds": ["grid", "middle"],
+          "lines": [
+            "Maps aggregate distributions",
+            "across squares in the domain",
+            "between zero and one."
+          ],
+          "note": "Mexico inhabits intermediate possibilities where aggregate regularity holds without singular fate."
+        },
+        {
+          "id": "ms-refusal",
+          "icon": "polytope",
+          "tone": "cyan",
+          "metric": "IV · REFUSAL",
+          "title": "Prediction Declined",
+          "subtitle": "Limits of the Statistic",
+          "transition": "Critical Read",
+          "transitionTone": "cyan",
+          "relatedIds": ["refusal"],
+          "lines": [
+            "Mexico refuses Pointsman's",
+            "local inference; a statistic",
+            "is not an oracle."
+          ],
+          "note": "The novel refuses to collapse statistical fit into individual deterministic forecast."
+        },
+        {
+          "id": "ms-gloss",
+          "icon": "singularity",
+          "tone": "violet",
+          "metric": "V · GR 64",
+          "title": "Engelhardt Gloss",
+          "subtitle": "Secondary Commentary",
+          "relatedIds": ["scale"],
+          "lines": [
+            "Distinguishes aggregate law",
+            "from individual event scale;",
+            "keeps scope explicit."
+          ],
+          "note": "Nina Engelhardt (Edinburgh University Press) underscores how GR 64 formalizes the scale boundary."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "With Frontier" },
+      { "id": "swordholder", "label": "Scope Validity" },
+      { "id": "vectors", "label": "Comparison Arcs" },
+      { "id": "frontiers", "label": "Scale Frontier" },
+      { "id": "raw", "label": "Pure Coordinates" }
+    ],
+    "scrubber": {
+      "kind": "epoch",
+      "label": "Reading State",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 10 Epistemic States",
+      "stops": [
+        { "value": 0, "id": "stars", "label": "Named Stars (Wall)", "detail": "Bloat · X=30, Y=16 · Coloured office wall display" },
+        { "value": 1, "id": "photo", "label": "Bloat's Photograph", "detail": "Bloat · X=42, Y=24 · Faithful copy without prediction" },
+        { "value": 2, "id": "binary", "label": "Pointsman's Binary Model", "detail": "Pointsman · X=14, Y=36 · Pavlovian 0 or 1 states" },
+        { "value": 3, "id": "jamf-scope", "label": "Jamf Conditioning Claim", "detail": "Outside scope · X=18, Y=66 · Excluded from proof" },
+        { "value": 4, "id": "question", "label": "Pointsman's Request", "detail": "Pointsman · X=26, Y=86 · Demands particular local hit" },
+        { "value": 5, "id": "middle", "label": "The Excluded Middle", "detail": "Mexico · X=62, Y=42 · Probabilities between 0 and 1" },
+        { "value": 6, "id": "grid", "label": "Mexico's Statistical Map", "detail": "Mexico · X=80, Y=36 · Aggregate Poisson distribution" },
+        { "value": 7, "id": "two-surfaces", "label": "Two Inscribed Surfaces", "detail": "Comparison · X=54, Y=60 · Copy vs. statistic link" },
+        { "value": 8, "id": "refusal", "label": "Prediction Refused", "detail": "Mexico · X=76, Y=82 · Declines singular forecast" },
+        { "value": 9, "id": "scale", "label": "Scale of Claim (GR 64)", "detail": "Critical Gloss · X=91, Y=62 · Engelhardt (EUP)" }
+      ]
+    },
+    "lenses": [
+      { "id": "bl", "label": "Copy & Binary Reflex", "group": "Epistemic Regimes" },
+      { "id": "tl", "label": "Deterministic Overreach", "group": "Epistemic Regimes" },
+      { "id": "br", "label": "The Excluded Middle", "group": "Epistemic Regimes" },
+      { "id": "tr", "label": "Refused Extrapolation", "group": "Epistemic Regimes" },
+      { "id": "Critical Gloss", "label": "Engelhardt Gloss (GR 64)", "group": "Reading Layers" },
+      { "id": "Comparison", "label": "Two Surfaces Comparison", "group": "Reading Layers" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "comparison-two-surfaces",
+        "label": "Comparison · Two Inscribed Surfaces",
+        "note": "Connects Bloat's photographed wall display and Mexico's statistical grid while preserving the boundary between copying and predicting.",
+        "mode": "vectors",
+        "focusId": "two-surfaces"
+      },
+      {
+        "id": "critical-gloss-gr64",
+        "label": "Critical Gloss · Scale of Claim (GR 64)",
+        "note": "Highlights Nina Engelhardt's secondary commentary clarifying the mathematical scope of Mexico's refusal.",
+        "lens": "Critical Gloss",
+        "focusId": "scale"
+      },
+      {
+        "id": "claim-validity-floor",
+        "label": "Scope Validity (92% / 88% vs. 12%)",
+        "note": "Compares Bloat's literal copy (92%) and Mexico's aggregate fit (88%) against Pointsman's refused local forecast (12%).",
+        "mode": "swordholder"
+      },
+      {
+        "id": "pointsman-overreach",
+        "label": "Pointsman · Binary Forecast Demand",
+        "note": "Locks crosshairs onto Pointsman's Pavlovian demand for a local prediction above the statistical scale frontier.",
+        "lens": "tl",
+        "focusId": "question"
+      },
+      {
+        "id": "excluded-middle-domain",
+        "label": "Mexico · The Excluded Middle",
+        "note": "Isolates Roger Mexico's intermediate probabilities and Poisson distribution squares between zero and one.",
+        "lens": "br",
+        "focusId": "middle"
+      }
+    ]
+  }
+}

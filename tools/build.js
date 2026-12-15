@@ -6,11 +6,21 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
-const { canon, renderBible, travelIndex } = require("./bible");
+const { bibleIndex, renderBible, travelIndex } = require("./bible");
 const { renderStudies } = require("./studies");
+const STUDY_CATALOG = [
+  ["names", "Names in shadow", "Malazan", "Which names belong to one person, and who shares a body?"],
+  ["loops", "Who wrote the book?", "Dark", "Can the words in a book travel further than the paper?"],
+  ["letters", "One letter out of place", "The Sorcerer’s House", "Whose version reaches us through the letters?"],
+  ["water", "The weight of water", "Dune", "Who inherits the water of the dead?"],
+  ["voices", "A score for six voices", "Ulysses", "Where does Joyce let a sentence pause?"],
+  ["jade", "Jade in pairs", "The Green Bone Saga", "How do two jade disciplines work together?"],
+  ["whale", "The unpainted whale", "Moby-Dick", "What can an observer really know of a whale?"],
+  ["psalms", "An alphabet of prayer", "The Psalms", "Which words recur across the 22 stanzas of Psalm 118?"],
+];
 const companions = (data) => ({
-  ...(data.bible ? { travels: travelIndex(), bible: canon.map(({ code, name, title, web }) => [code, name, title, web]) } : {}),
-  ...(data.studies ? { studies: true } : {}),
+  ...(data.bible ? { travels: travelIndex(), bible: bibleIndex() } : {}),
+  ...(data.studies ? { studies: STUDY_CATALOG.map((row) => row.slice()) } : {}),
 });
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
@@ -1039,6 +1049,77 @@ function renderThumbSVG(world) {
         body += `<line x1="${r(cx + Math.cos(ang) * mr * 0.25)}" y1="${r(cy + Math.sin(ang) * mr * 0.25)}" x2="${r(cx + Math.cos(ang) * mr)}" y2="${r(cy + Math.sin(ang) * mr)}" stroke="${esc(bdr)}" stroke-width="${sw(0.6)}" opacity=".55"/>`;
       }
       body += `<circle cx="${r(cx)}" cy="${r(cy)}" r="${r(mr * 0.18)}" fill="${esc(pan2)}" stroke="${esc(trim)}" stroke-width="${sw(1.2)}"/>`;
+    } else if (arch === "itinerary") {
+      // Marey space-time oblique transit lines & dwell bars
+      const x0 = vx + vw * 0.14, x1 = vx + vw * 0.88, y0 = vy + vh * 0.22, y1 = vy + vh * 0.84;
+      for (let i = 0; i < 6; i++) {
+        const y = y0 + (i / 5) * (y1 - y0);
+        body += `<line x1="${r(x0)}" y1="${r(y)}" x2="${r(x1)}" y2="${r(y)}" stroke="${esc(bdr)}" stroke-width="${sw(0.6)}" opacity=".5"/>`;
+      }
+      body += `<path d="M${r(x0)},${r(y0)}L${r(x0 + (x1 - x0) * 0.24)},${r(y0 + (y1 - y0) * 0.4)}H${r(x0 + (x1 - x0) * 0.42)}L${r(x0 + (x1 - x0) * 0.72)},${r(y1)}H${r(x1)}" fill="none" stroke="${esc(a1)}" stroke-width="${sw(2.0)}"/>`;
+      body += `<path d="M${r(x0)},${r(y1)}L${r(x0 + (x1 - x0) * 0.48)},${r(y0 + (y1 - y0) * 0.2)}H${r(x0 + (x1 - x0) * 0.66)}L${r(x1)},${r(y0 + (y1 - y0) * 0.6)}" fill="none" stroke="${esc(a3)}" stroke-width="${sw(1.6)}" stroke-dasharray="5 3"/>`;
+    } else if (arch === "ledger") {
+      // Account swimlanes + double-entry transfer risers
+      const x0 = vx + vw * 0.12, x1 = vx + vw * 0.72, y0 = vy + vh * 0.22, y1 = vy + vh * 0.84;
+      for (let i = 0; i < 4; i++) {
+        const y = y0 + (i / 3) * (y1 - y0);
+        body += `<line x1="${r(x0)}" y1="${r(y)}" x2="${r(x1)}" y2="${r(y)}" stroke="${esc(bdr)}" stroke-width="${sw(0.9)}" opacity=".7"/>`;
+      }
+      const cols = [a1, a2, a3, hi];
+      for (let i = 0; i < 5; i++) {
+        const x = x0 + (i + 0.5) * ((x1 - x0) / 5);
+        const ya = y0 + ((i % 3) / 3) * (y1 - y0);
+        const yb = y0 + (((i + 1) % 4) / 3) * (y1 - y0);
+        body += `<line x1="${r(x)}" y1="${r(ya)}" x2="${r(x)}" y2="${r(yb)}" stroke="${esc(cols[i % 4])}" stroke-width="${sw(1.8)}"/>`;
+        body += `<circle cx="${r(x)}" cy="${r(ya)}" r="${sw(2.8)}" fill="${esc(pan)}" stroke="${esc(cols[i % 4])}" stroke-width="${sw(1.1)}"/>`;
+        body += `<circle cx="${r(x)}" cy="${r(yb)}" r="${sw(2.8)}" fill="${esc(cols[i % 4])}"/>`;
+      }
+      body += `<rect x="${r(vx + vw * 0.75)}" y="${r(y0)}" width="${r(vw * 0.18)}" height="${r(y1 - y0)}" rx="${sw(2.5)}" fill="${esc(pan2)}" stroke="${esc(bdr)}" stroke-width="${sw(0.75)}"/>`;
+    } else if (arch === "testimony") {
+      // Layered witness & document transmission graph
+      const rows = [0.26, 0.46, 0.66, 0.82];
+      const cols = [hi, a1, a3, a2];
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        const ry = vy + vh * rows[rIdx];
+        for (let k = 0; k < 4; k++) {
+          const rx = vx + vw * (0.14 + k * 0.21);
+          body += `<rect x="${r(rx)}" y="${r(ry - vh * 0.045)}" width="${r(vw * 0.15)}" height="${r(vh * 0.09)}" rx="${sw(2.5)}" fill="${esc(pan)}" stroke="${esc(cols[rIdx])}" stroke-width="${sw(1.0)}"/>`;
+        }
+      }
+      body += `<path d="M${r(vx + vw * 0.22)},${r(vy + vh * 0.305)}L${r(vx + vw * 0.43)},${r(vy + vh * 0.415)}M${r(vx + vw * 0.43)},${r(vy + vh * 0.505)}L${r(vx + vw * 0.64)},${r(vy + vh * 0.615)}" stroke="${esc(a1)}" stroke-width="${sw(1.4)}" fill="none"/>`;
+    } else if (arch === "forks") {
+      // Branching condition-gate counterfactual tree
+      const x0 = vx + vw * 0.14, xm = vx + vw * 0.46, x1 = vx + vw * 0.82, yc = vy + vh * 0.54;
+      body += `<path d="M${r(x0)},${r(yc)}L${r(xm)},${r(yc)}L${r(x1)},${r(yc - vh * 0.22)}" fill="none" stroke="${esc(a1)}" stroke-width="${sw(2.0)}"/>`;
+      body += `<path d="M${r(xm)},${r(yc)}L${r(x1)},${r(yc + vh * 0.22)}" fill="none" stroke="${esc(a4)}" stroke-width="${sw(1.6)}" stroke-dasharray="5 3"/>`;
+      body += `<polygon points="${r(xm)},${r(yc - vh * 0.06)} ${r(xm + vw * 0.045)},${r(yc)} ${r(xm)},${r(yc + vh * 0.06)} ${r(xm - vw * 0.045)},${r(yc)}" fill="${esc(pan)}" stroke="${esc(hi)}" stroke-width="${sw(1.4)}"/>`;
+      body += `<circle cx="${r(x1)}" cy="${r(yc - vh * 0.22)}" r="${sw(4.5)}" fill="${esc(a1)}"/>`;
+      body += `<circle cx="${r(x1)}" cy="${r(yc + vh * 0.22)}" r="${sw(4.5)}" fill="${esc(pan)}" stroke="${esc(a4)}" stroke-width="${sw(1.4)}"/>`;
+    } else if (arch === "score") {
+      // Multi-stave performance & acoustic cue score
+      const x0 = vx + vw * 0.12, x1 = vx + vw * 0.90;
+      const staves = [0.28, 0.48, 0.68];
+      for (const sf of staves) {
+        const sy = vy + vh * sf;
+        for (let l = -1; l <= 1; l++) {
+          body += `<line x1="${r(x0)}" y1="${r(sy + l * vh * 0.025)}" x2="${r(x1)}" y2="${r(sy + l * vh * 0.025)}" stroke="${esc(bdr)}" stroke-width="${sw(0.65)}" opacity=".65"/>`;
+        }
+      }
+      body += `<circle cx="${r(x0 + (x1 - x0) * 0.22)}" cy="${r(vy + vh * 0.28)}" r="${sw(4)}" fill="${esc(a1)}"/>`;
+      body += `<rect x="${r(x0 + (x1 - x0) * 0.35)}" y="${r(vy + vh * 0.455)}" width="${r((x1 - x0) * 0.24)}" height="${r(vh * 0.05)}" rx="${sw(2)}" fill="${esc(a3)}" fill-opacity=".45" stroke="${esc(a3)}" stroke-width="${sw(1.0)}"/>`;
+      body += `<path d="M${r(x0 + (x1 - x0) * 0.22)},${r(vy + vh * 0.28)}Q${r(x0 + (x1 - x0) * 0.48)},${r(vy + vh * 0.78)} ${r(x0 + (x1 - x0) * 0.72)},${r(vy + vh * 0.68)}" fill="none" stroke="${esc(hi)}" stroke-width="${sw(1.3)}" stroke-dasharray="4 2"/>`;
+    } else if (arch === "concordance") {
+      // Motif & lexical concordance grid with marginal histograms
+      const gx = vx + vw * 0.14, gy = vy + vh * 0.28, gw = vw * 0.62, gh = vh * 0.54;
+      const cw = gw / 8, ch = gh / 5;
+      const cols = [a1, a3, hi, a2, a4];
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 8; col++) {
+          const op = ((row * 3 + col * 5) % 7) / 9 + 0.14;
+          body += `<rect x="${r(gx + col * cw + 1.5)}" y="${r(gy + row * ch + 1.5)}" width="${r(cw - 3)}" height="${r(ch - 3)}" rx="${sw(1.5)}" fill="${esc(cols[row])}" fill-opacity="${op.toFixed(2)}"/>`;
+        }
+        body += `<rect x="${r(gx + gw + vw * 0.025)}" y="${r(gy + row * ch + 2)}" width="${r(vw * (0.06 + ((row * 3) % 5) * 0.025))}" height="${r(ch - 4)}" rx="${sw(1.5)}" fill="${esc(cols[row])}" opacity=".7"/>`;
+      }
     } else {
       // cast-hierarchy pyramid
       const cx = vx + vw * 0.38, topY = vy + vh * 0.21, botY = vy + vh * 0.87;

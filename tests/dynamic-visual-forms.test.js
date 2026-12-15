@@ -190,8 +190,8 @@ test("timeline hit-testing resolves all 2,338 event markers and labels without d
   assert.equal(total, 2338);
 });
 
-test("all 18 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
-  assert.equal(GENEALOGY_IDS.length, 18);
+test("all 23 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
+  assert.equal(GENEALOGY_IDS.length, 23);
   const { worlds } = compile({ ids: GENEALOGY_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -229,8 +229,8 @@ test("all 18 genealogies support dynamic panel reflow, lineage cones, era rails,
   assert.ok(dissolve.nodes.some((n) => n._dissolved), "Dark dissolve-the-knot must dissolve erased knot nodes");
 });
 
-test("all 16 v3 analytical diagrams expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
-  assert.equal(DIAGRAM_IDS.length, 16);
+test("all 36 v3 analytical diagrams expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
+  assert.equal(DIAGRAM_IDS.length, 36);
   const { worlds } = compile({ ids: DIAGRAM_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 

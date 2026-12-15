@@ -1,15 +1,15 @@
-// Mythograph v3 Diagram Dispatcher: delegates to registered archetype builders (diagram-01..08)
+// Mythograph v3 Diagram Dispatcher: delegates to registered archetype builders (diagram-01..14)
 // via the shared AtlasScene declarative vector stream, with unified dynamic control & caching API.
 const AtlasDiagram = ((sceneMod, registry) => {
   const { create, drawPlateChrome, toSVG, theme } = sceneMod;
 
-  // In Node, auto-load all installed archetype modules (diagram-01-*.js .. diagram-08-*.js).
+  // In Node, auto-load all installed archetype modules (diagram-01-*.js .. diagram-14-*.js).
   if (typeof module !== "undefined" && typeof require === "function") {
     const fs = require("node:fs");
     const path = require("node:path");
     const dir = __dirname;
     for (const file of fs.readdirSync(dir).sort()) {
-      if (/^diagram-0[1-9].*\.js$/.test(file)) {
+      if (/^diagram-(?:0[1-9]|[1-9]\d).*\.js$/.test(file)) {
         require(path.join(dir, file));
       }
     }
@@ -321,6 +321,202 @@ const AtlasDiagram = ((sceneMod, registry) => {
       }
       out.entities = ents;
       out.clickAction = "isolate";
+    } else if (arch === "itinerary") {
+      const samples = Array.isArray(sp.samples) ? sp.samples : Array.isArray(sp.stops) ? sp.stops : [];
+      const travelers = Array.isArray(sp.travelers) ? sp.travelers : [];
+      const stations = Array.isArray(sp.stations) ? sp.stations : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Itinerary" },
+        { id: "verified-only", label: "Verified Stops" },
+        { id: "dwells", label: "Confirmed Dwells" },
+      ];
+      if (samples.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Itinerary Step",
+          min: 0,
+          max: samples.length - 1,
+          step: 1,
+          nullable: true,
+          stops: samples.map((s, idx) => ({
+            value: idx,
+            id: String(s.id || `s-${idx}`),
+            label: cleanLabel(s.label || s.place || `Stop ${idx + 1}`),
+            detail: cleanLabel(s.locator || s.clock || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Travelers", group: "traveler" },
+        ...travelers.map((t) => ({ id: String(t.id), label: cleanLabel(t.name || t.id), group: "traveler" })),
+        ...stations.slice(0, 8).map((st) => ({ id: String(st.id || st.name), label: cleanLabel(st.name || st.id), group: "station" })),
+      ];
+      out.entities = samples.map((s, idx) => ({ id: String(s.id || `s-${idx}`), label: cleanLabel(s.label || s.place || s.id), kind: "sample" }));
+      out.clickAction = "scrub";
+    } else if (arch === "ledger") {
+      const entries = Array.isArray(sp.entries) ? sp.entries : Array.isArray(sp.transfers) ? sp.transfers : [];
+      const accounts = Array.isArray(sp.accounts) ? sp.accounts : Array.isArray(sp.actors) ? sp.actors : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Ledger" },
+        { id: "verified-transfers", label: "Observed Transfers" },
+        { id: "claims-only", label: "Offers & Claims" },
+        { id: "disputed", label: "Disputed Items" },
+      ];
+      if (entries.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Ledger Entry",
+          min: 0,
+          max: entries.length - 1,
+          step: 1,
+          nullable: true,
+          stops: entries.map((e, idx) => ({
+            value: idx,
+            id: String(e.id || `e-${idx}`),
+            label: cleanLabel(`${e.asset || "Entry"} · ${e.kind || ""}`),
+            detail: cleanLabel(e.locator || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Accounts", group: "account" },
+        ...accounts.map((a) => ({ id: String(a.id || a.name), label: cleanLabel(a.name || a.id), group: "account" })),
+      ];
+      out.entities = entries.map((e, idx) => ({ id: String(e.id || `e-${idx}`), label: cleanLabel(e.asset || e.id), kind: "entry" }));
+      out.clickAction = "scrub";
+    } else if (arch === "testimony") {
+      const actions = Array.isArray(sp.actions) ? sp.actions : Array.isArray(sp.steps) ? sp.steps : [];
+      const carriers = Array.isArray(sp.carriers) ? sp.carriers : [];
+      const witnesses = Array.isArray(sp.witnesses) ? sp.witnesses : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Testimony" },
+        { id: "firsthand-only", label: "Attested Access" },
+        { id: "disputed-highlight", label: "Gaps & Disputes" },
+        { id: "channel-trace", label: "Carrier Copies" },
+      ];
+      if (actions.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Disclosure Step",
+          min: 0,
+          max: actions.length - 1,
+          step: 1,
+          nullable: true,
+          stops: actions.map((a, idx) => ({
+            value: idx,
+            id: String(a.id || `a-${idx}`),
+            label: cleanLabel(`${a.actor || "Witness"} · ${a.kind || ""}`),
+            detail: cleanLabel(a.locator || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Carriers & Witnesses", group: "carrier" },
+        ...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), group: "carrier" })),
+        ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), group: "witness" })),
+      ];
+      out.entities = [...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), kind: "carrier" })), ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), kind: "witness" }))];
+      out.clickAction = "trace";
+    } else if (arch === "forks") {
+      const states = Array.isArray(sp.states) ? sp.states : Array.isArray(sp.nodes) ? sp.nodes : [];
+      const stages = Array.isArray(sp.stages) ? sp.stages : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Branches" },
+        { id: "canonical-only", label: "Enacted Only" },
+        { id: "counterfactual", label: "Counterfactuals" },
+        { id: "flip-assumption", label: "Flip Assumption" },
+      ];
+      if (stages.length || states.length) {
+        const stopCount = stages.length || Math.min(8, states.length);
+        out.scrubber = {
+          kind: "stage",
+          label: "Decision Stage",
+          min: 0,
+          max: Math.max(0, stopCount - 1),
+          step: 1,
+          nullable: true,
+          stops: stages.length
+            ? stages.map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || `Stage ${idx + 1}`), detail: "" }))
+            : states.slice(0, stopCount).map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || st.id), detail: cleanLabel(st.locator || "") })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Outcomes", group: "mode" },
+        { id: "enacted", label: "Enacted", group: "mode" },
+        { id: "predicted", label: "Forecast / Predicted", group: "mode" },
+        { id: "averted", label: "Averted", group: "mode" },
+        { id: "disputed", label: "Disputed / Open", group: "mode" },
+      ];
+      out.entities = states.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), kind: "state" }));
+      out.clickAction = "trace";
+    } else if (arch === "score") {
+      const cues = Array.isArray(sp.cues) ? sp.cues : [];
+      const staves = Array.isArray(sp.staves) ? sp.staves : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Score" },
+        { id: "cues-only", label: "Stage Cues Only" },
+        { id: "voices-only", label: "Spoken Voices" },
+        { id: "recollections", label: "Reports & Echoes" },
+      ];
+      if (cues.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Cue Measure",
+          min: 0,
+          max: cues.length - 1,
+          step: 1,
+          nullable: true,
+          stops: cues.map((q, idx) => ({
+            value: idx,
+            id: String(q.id || `q-${idx}`),
+            label: cleanLabel(q.sound || q.agent || `Cue ${idx + 1}`),
+            detail: cleanLabel(q.locator || (q.line != null ? `Line ${q.line}` : "")),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Staves", group: "stave" },
+        ...staves.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), group: "stave" })),
+      ];
+      out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
+      out.clickAction = "scrub";
+    } else if (arch === "concordance") {
+      const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
+      const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Occurrences" },
+        { id: "exact", label: "Exact Tokens" },
+        { id: "thematic", label: "Merged & Thematic" },
+        { id: "density-sort", label: "Density (‰)" },
+      ];
+      if (units.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Textual Unit",
+          min: 0,
+          max: units.length - 1,
+          step: 1,
+          nullable: true,
+          stops: units.map((u, idx) => ({
+            value: idx,
+            id: String(u.id || `u-${idx}`),
+            label: cleanLabel(u.shortLabel || u.locator || u.label || `Unit ${idx + 1}`),
+            detail: u.tokens ? `${u.tokens} tokens` : "",
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Motifs", group: "motif" },
+        ...motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), group: "motif" })),
+      ];
+      out.entities = motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), kind: "motif" }));
+      out.clickAction = "isolate";
     } else if (arch === "faction-board") {
       const hub = sp.hub || null;
       const zones = Array.isArray(sp.zones) ? sp.zones : [];
@@ -567,6 +763,202 @@ const AtlasDiagram = ((sceneMod, registry) => {
         }
       }
       out.entities = ents;
+      out.clickAction = "isolate";
+    } else if (arch === "itinerary") {
+      const samples = Array.isArray(sp.samples) ? sp.samples : Array.isArray(sp.stops) ? sp.stops : [];
+      const travelers = Array.isArray(sp.travelers) ? sp.travelers : [];
+      const stations = Array.isArray(sp.stations) ? sp.stations : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Itinerary" },
+        { id: "verified-only", label: "Verified Stops" },
+        { id: "dwells", label: "Confirmed Dwells" },
+      ];
+      if (samples.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Itinerary Step",
+          min: 0,
+          max: samples.length - 1,
+          step: 1,
+          nullable: true,
+          stops: samples.map((s, idx) => ({
+            value: idx,
+            id: String(s.id || `s-${idx}`),
+            label: cleanLabel(s.label || s.place || `Stop ${idx + 1}`),
+            detail: cleanLabel(s.locator || s.clock || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Travelers", group: "traveler" },
+        ...travelers.map((t) => ({ id: String(t.id), label: cleanLabel(t.name || t.id), group: "traveler" })),
+        ...stations.slice(0, 8).map((st) => ({ id: String(st.id || st.name), label: cleanLabel(st.name || st.id), group: "station" })),
+      ];
+      out.entities = samples.map((s, idx) => ({ id: String(s.id || `s-${idx}`), label: cleanLabel(s.label || s.place || s.id), kind: "sample" }));
+      out.clickAction = "scrub";
+    } else if (arch === "ledger") {
+      const entries = Array.isArray(sp.entries) ? sp.entries : Array.isArray(sp.transfers) ? sp.transfers : [];
+      const accounts = Array.isArray(sp.accounts) ? sp.accounts : Array.isArray(sp.actors) ? sp.actors : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Ledger" },
+        { id: "verified-transfers", label: "Observed Transfers" },
+        { id: "claims-only", label: "Offers & Claims" },
+        { id: "disputed", label: "Disputed Items" },
+      ];
+      if (entries.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Ledger Entry",
+          min: 0,
+          max: entries.length - 1,
+          step: 1,
+          nullable: true,
+          stops: entries.map((e, idx) => ({
+            value: idx,
+            id: String(e.id || `e-${idx}`),
+            label: cleanLabel(`${e.asset || "Entry"} · ${e.kind || ""}`),
+            detail: cleanLabel(e.locator || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Accounts", group: "account" },
+        ...accounts.map((a) => ({ id: String(a.id || a.name), label: cleanLabel(a.name || a.id), group: "account" })),
+      ];
+      out.entities = entries.map((e, idx) => ({ id: String(e.id || `e-${idx}`), label: cleanLabel(e.asset || e.id), kind: "entry" }));
+      out.clickAction = "scrub";
+    } else if (arch === "testimony") {
+      const actions = Array.isArray(sp.actions) ? sp.actions : Array.isArray(sp.steps) ? sp.steps : [];
+      const carriers = Array.isArray(sp.carriers) ? sp.carriers : [];
+      const witnesses = Array.isArray(sp.witnesses) ? sp.witnesses : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Testimony" },
+        { id: "firsthand-only", label: "Attested Access" },
+        { id: "disputed-highlight", label: "Gaps & Disputes" },
+        { id: "channel-trace", label: "Carrier Copies" },
+      ];
+      if (actions.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Disclosure Step",
+          min: 0,
+          max: actions.length - 1,
+          step: 1,
+          nullable: true,
+          stops: actions.map((a, idx) => ({
+            value: idx,
+            id: String(a.id || `a-${idx}`),
+            label: cleanLabel(`${a.actor || "Witness"} · ${a.kind || ""}`),
+            detail: cleanLabel(a.locator || ""),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Carriers & Witnesses", group: "carrier" },
+        ...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), group: "carrier" })),
+        ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), group: "witness" })),
+      ];
+      out.entities = [...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), kind: "carrier" })), ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), kind: "witness" }))];
+      out.clickAction = "trace";
+    } else if (arch === "forks") {
+      const states = Array.isArray(sp.states) ? sp.states : Array.isArray(sp.nodes) ? sp.nodes : [];
+      const stages = Array.isArray(sp.stages) ? sp.stages : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Branches" },
+        { id: "canonical-only", label: "Enacted Only" },
+        { id: "counterfactual", label: "Counterfactuals" },
+        { id: "flip-assumption", label: "Flip Assumption" },
+      ];
+      if (stages.length || states.length) {
+        const stopCount = stages.length || Math.min(8, states.length);
+        out.scrubber = {
+          kind: "stage",
+          label: "Decision Stage",
+          min: 0,
+          max: Math.max(0, stopCount - 1),
+          step: 1,
+          nullable: true,
+          stops: stages.length
+            ? stages.map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || `Stage ${idx + 1}`), detail: "" }))
+            : states.slice(0, stopCount).map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || st.id), detail: cleanLabel(st.locator || "") })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Outcomes", group: "mode" },
+        { id: "enacted", label: "Enacted", group: "mode" },
+        { id: "predicted", label: "Forecast / Predicted", group: "mode" },
+        { id: "averted", label: "Averted", group: "mode" },
+        { id: "disputed", label: "Disputed / Open", group: "mode" },
+      ];
+      out.entities = states.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), kind: "state" }));
+      out.clickAction = "trace";
+    } else if (arch === "score") {
+      const cues = Array.isArray(sp.cues) ? sp.cues : [];
+      const staves = Array.isArray(sp.staves) ? sp.staves : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "Full Score" },
+        { id: "cues-only", label: "Stage Cues Only" },
+        { id: "voices-only", label: "Spoken Voices" },
+        { id: "recollections", label: "Reports & Echoes" },
+      ];
+      if (cues.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Cue Measure",
+          min: 0,
+          max: cues.length - 1,
+          step: 1,
+          nullable: true,
+          stops: cues.map((q, idx) => ({
+            value: idx,
+            id: String(q.id || `q-${idx}`),
+            label: cleanLabel(q.sound || q.agent || `Cue ${idx + 1}`),
+            detail: cleanLabel(q.locator || (q.line != null ? `Line ${q.line}` : "")),
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Staves", group: "stave" },
+        ...staves.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), group: "stave" })),
+      ];
+      out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
+      out.clickAction = "scrub";
+    } else if (arch === "concordance") {
+      const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
+      const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];
+      out.defaultMode = "all";
+      out.modes = [
+        { id: "all", label: "All Occurrences" },
+        { id: "exact", label: "Exact Tokens" },
+        { id: "thematic", label: "Merged & Thematic" },
+        { id: "density-sort", label: "Density (‰)" },
+      ];
+      if (units.length) {
+        out.scrubber = {
+          kind: "stage",
+          label: "Textual Unit",
+          min: 0,
+          max: units.length - 1,
+          step: 1,
+          nullable: true,
+          stops: units.map((u, idx) => ({
+            value: idx,
+            id: String(u.id || `u-${idx}`),
+            label: cleanLabel(u.shortLabel || u.locator || u.label || `Unit ${idx + 1}`),
+            detail: u.tokens ? `${u.tokens} tokens` : "",
+          })),
+        };
+      }
+      out.lenses = [
+        { id: "all", label: "All Motifs", group: "motif" },
+        ...motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), group: "motif" })),
+      ];
+      out.entities = motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), kind: "motif" }));
       out.clickAction = "isolate";
     }
 

@@ -1,0 +1,881 @@
+{
+  "chart": "diagram",
+  "archetype": "faction-board",
+  "kicker": "MYTHOGRAPH · CONTESTED DELEGATION PLATE · 299 AC",
+  "subtitle": "A Clash of Kings (Tyrion I) — Tywin's Sealed Letter, Royal Consent, Conditional Claimants & Private Leverage",
+  "edition": "GEORGE R. R. MARTIN · A CLASH OF KINGS (1998) · TYRION I · SMALL COUNCIL CHAMBER",
+  "preferDark": false,
+  "note": "Constitutional authority plate grounded in George R. R. Martin's A Clash of Kings, Tyrion I: traces Tyrion Lannister's entry into the Small Council bearing Lord Tywin's sealed letter, Varys's inspection of the crimson wax seal, Cersei's challenge invoking King Joffrey's appointing prerogative, prospective marches by Renly and Stannis raised in debate, and the closing private bargain over captive Jaime and the missing younger Stark girl without asserting any completed march or constitutional ruling.",
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780553108033",
+    "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings",
+    "https://awoiaf.westeros.org/index.php/War_of_the_Five_Kings",
+    "https://en.wikipedia.org/wiki/A_Song_of_Ice_and_Fire"
+  ],
+  "stops": [
+    {
+      "name": "Tywin's Sealed Letter",
+      "at": [700, 456],
+      "major": true,
+      "note": "Document placed between King Joffrey's appointment of Tywin and Tywin's interim delegation to Tyrion; seal passes inspection while constitutional scope stays disputed."
+    },
+    {
+      "name": "King Joffrey Baratheon",
+      "at": [145, 215],
+      "major": true,
+      "note": "Named by Queen Regent Cersei as the sole appointing authority behind the Hand of the King."
+    },
+    {
+      "name": "Queen Regent Cersei",
+      "at": [356, 215],
+      "major": true,
+      "note": "Sits in the king's chair, reads out Tywin's temporary appointment, challenges substitution without consent, and admits the younger Stark girl is missing."
+    },
+    {
+      "name": "Lord Tywin Lannister",
+      "at": [1045, 215],
+      "major": true,
+      "note": "Named Hand of the King campaigning against Robb Stark; writes under seal to the council deputizing Tyrion."
+    },
+    {
+      "name": "Tyrion Lannister",
+      "at": [1255, 215],
+      "major": true,
+      "note": "Carries Tywin's sealed letter, takes the Hand's chair, and pivots from contested law to a private bargain promising Jaime's return."
+    },
+    {
+      "name": "Ser Jaime Lannister (Captive)",
+      "at": [1045, 379],
+      "major": true,
+      "note": "Held prisoner by Robb Stark; focal point of Tyrion's private offer to win Cersei's support."
+    },
+    {
+      "name": "Lord Varys",
+      "at": [145, 551],
+      "major": true,
+      "note": "Master of Whisperers who examines Tywin's wax seal and comments on its authentic appearance."
+    },
+    {
+      "name": "Petyr Baelish (Littlefinger)",
+      "at": [356, 551],
+      "note": "Master of Coin seated at the council table witnessing the Lannister siblings' clash over delegated office."
+    },
+    {
+      "name": "Renly Baratheon (Scenario)",
+      "at": [1045, 551],
+      "major": true,
+      "note": "Enters Tyrion I strictly as a conditional scenario of a southern march raised by Cersei."
+    },
+    {
+      "name": "Stannis Baratheon (Scenario)",
+      "at": [1255, 551],
+      "major": true,
+      "note": "Raised in the same council question as a second possible approach from Dragonstone."
+    },
+    {
+      "name": "Robb Stark (Riverlands)",
+      "at": [1045, 705],
+      "note": "Northern war holding Tywin in the field and Jaime in captivity — the external pressure prompting Tywin's letter."
+    }
+  ],
+  "spec": {
+    "meta": {
+      "eyebrow": "MYTHOGRAPH · CONTESTED DELEGATION · 299 AC",
+      "title": "WHO APPOINTS THE HAND?",
+      "subtitle": "Seal Inspection, Disputed Deputy & Private Leverage",
+      "provenance": "GEORGE R. R. MARTIN · A CLASH OF KINGS · TYRION I"
+    },
+    "edgeTypes": [
+      {
+        "id": "designation",
+        "label": "Appointment / Mandate",
+        "desc": "Crown & Tywin's letter",
+        "glyph": "coin",
+        "stroke": "#b87618",
+        "arrow": "chevron",
+        "sw": 2.25,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "reported",
+        "label": "Inspection / Invocation",
+        "desc": "Varys seal & Cersei claim",
+        "glyph": "eye",
+        "stroke": "#24527a",
+        "dash": [7, 3.5],
+        "arrow": "needle",
+        "sw": 1.85,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "objection",
+        "label": "Disputed Substitution",
+        "desc": "Unresolved consent clash",
+        "glyph": "dagger",
+        "stroke": "#9e2a2b",
+        "arrow": "barbed",
+        "sw": 2.1,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "private",
+        "label": "Private Leverage",
+        "desc": "Jaime bargain & support",
+        "glyph": "weave",
+        "stroke": "#1f6a4e",
+        "dash": [8, 3, 2, 3],
+        "arrow": "diamond",
+        "sw": 2.05,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Conditional Threat",
+        "desc": "Prospective marches only",
+        "glyph": "question",
+        "stroke": "#7c5c3e",
+        "dash": [2.4, 3.4],
+        "arrow": "open",
+        "sw": 1.9,
+        "epistemic": "hypothesis"
+      }
+    ],
+    "legend": {
+      "edgeKeyTitle": "COUNCIL KEY · MANDATE, SEAL, DISPUTE, BARGAIN & SCENARIO",
+      "grammar": {
+        "title": "CONSTITUTIONAL & RECORD GRAMMAR",
+        "confirmedLabel": "CANON",
+        "confirmedDesc": "Tyrion I text",
+        "altLabel": "? SCENARIO",
+        "altDesc": "Uncompleted march",
+        "altColor": "#7c5c3e",
+        "targetLabel": "CAPTIVE",
+        "targetDesc": "Jaime hostage bargain",
+        "targetColor": "#9e2a2b",
+        "facetsText": "I-V Five tests of Tywin's letter",
+        "chainText": "1-5 Seal-to-bargain spine",
+        "chainColor": "#b87618"
+      }
+    },
+    "hub": {
+      "id": "tywins-letter",
+      "emblem": "scales",
+      "banner": "TYWIN'S LETTER · SEAL VS. SCOPE",
+      "titleLines": ["TYWIN'S", "LETTER"],
+      "sublabel": "ACTING HAND MANDATE",
+      "kindLabel": "FIVE TESTS OF AUTHORITY",
+      "center": [700, 456],
+      "medallionRadius": 55,
+      "compassRadius": 172,
+      "cycleCaption": "From Public Seal to Private Leverage: I - II - III - IV - V",
+      "cycleCaptionAt": [706, 265],
+      "note": "In Tyrion I of A Clash of Kings, Tywin Lannister's crimson-sealed letter sits between King Joffrey's appointment of Tywin and Tywin's interim delegation to Tyrion. Public inspection verifies the wax without settling whether a Hand may deputize a substitute without royal consent.",
+      "internalEdge": {
+        "from": "facet_i",
+        "to": "facet_ii",
+        "kind": "designation",
+        "step": "1",
+        "label": "Seal Passed",
+        "startAt": [580, 534],
+        "ctrlAt": [554, 489],
+        "endAt": [548, 446],
+        "pillAt": [557, 489]
+      },
+      "facets": [
+        {
+          "id": "facet_i",
+          "numeral": "I",
+          "domain": "WAX INSPECTION",
+          "name": "Authentic Lion Seal",
+          "line1": "Varys examines wax",
+          "line2": "Proves sender, not reach",
+          "accent": "#24527a",
+          "at": [608, 566],
+          "size": [138, 66],
+          "note": "Varys inspects Tywin's seal upon Tyrion's entrance and comments on its authentic appearance — establishing authorship without issuing a constitutional ruling."
+        },
+        {
+          "id": "facet_ii",
+          "numeral": "II",
+          "domain": "INTERIM CLAUSE",
+          "name": "Acting Hand Deputy",
+          "line1": "Cersei reads letter aloud",
+          "line2": "Tyrion takes Hand's chair",
+          "accent": "#b87618",
+          "at": [562, 412],
+          "size": [146, 66],
+          "note": "Cersei reads out Tywin's temporary appointment naming Tyrion to act as Hand in King's Landing while Tywin campaigns in the field."
+        },
+        {
+          "id": "facet_iii",
+          "numeral": "III",
+          "domain": "CONSENT DISPUTE",
+          "name": "Crown Prerogative",
+          "line1": "Only King names Hand?",
+          "line2": "Objection stays open",
+          "accent": "#9e2a2b",
+          "at": [700, 314],
+          "size": [146, 66],
+          "note": "Seated in the king's chair, Cersei objects that Joffrey appointed Tywin and challenges Tywin's power to substitute Tyrion without royal consent."
+        },
+        {
+          "id": "facet_iv",
+          "numeral": "IV",
+          "domain": "CONDITIONAL THREATS",
+          "name": "Claimant Approaches",
+          "line1": "Renly & Stannis raised",
+          "line2": "Possibilities in debate",
+          "accent": "#7c5c3e",
+          "at": [840, 412],
+          "size": [138, 66],
+          "note": "Cersei raises conditional scenarios of Renly marching or Stannis approaching from Dragonstone — rhetorical possibilities, not completed military movements."
+        },
+        {
+          "id": "facet_v",
+          "numeral": "V",
+          "domain": "PRIVATE LEVERAGE",
+          "name": "Jaime & Missing Arya",
+          "line1": "Sibling bargain after council",
+          "line2": "Replaces legal ruling",
+          "accent": "#1f6a4e",
+          "at": [792, 566],
+          "size": [138, 66],
+          "note": "With the constitutional dispute unresolved, Tyrion asks Cersei for private support, promises to recover captive Jaime, and uncovers her admission that Arya Stark is lost."
+        }
+      ]
+    },
+    "zones": [
+      {
+        "id": "q1",
+        "numeral": "I",
+        "title": "CROWN & REGENT",
+        "subtitle": "RED KEEP · KING'S CHAIR",
+        "accent": "#9e2a2b",
+        "tint": "#9e2a2b",
+        "box": [28, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "joffrey",
+            "name": "King Joffrey",
+            "role": "Invoked Appointing Crown",
+            "detail": "Named by Cersei as source",
+            "badge": "CROWN",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 172, 194, 86],
+            "note": "Cersei invokes King Joffrey as the sole appointing authority behind Lord Tywin's office as Hand (Tyrion I, dispute over consent)."
+          },
+          {
+            "id": "cersei",
+            "name": "Queen Regent Cersei",
+            "role": "Holds King's Chair · Objects",
+            "detail": "Reads letter; contests deputy",
+            "badge": "OBJECTION",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [260, 172, 192, 86],
+            "note": "Sits in the king's chair, reads out Tywin's temporary appointment aloud, disputes Tyrion's right to substitute without royal consent, and later admits the younger Stark girl is gone."
+          },
+          {
+            "id": "ned_precedent",
+            "name": "Ned Stark Execution",
+            "role": "Earlier Folly Discussed",
+            "detail": "Anchor: asoiaf-ned-death",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [48, 336, 194, 86],
+            "note": "The earlier execution of Lord Eddard Stark is discussed by the siblings in Tyrion I as the catastrophe that destroyed hostage leverage and enraged Lord Tywin."
+          },
+          {
+            "id": "stark_girls",
+            "name": "Sansa & Missing Arya",
+            "role": "Hostage Admission (Private)",
+            "detail": "Younger girl lost in Red Keep",
+            "badge": "ADMISSION",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [260, 336, 192, 86],
+            "note": "In the closing private exchange (Tyrion I), Cersei concedes that Arya Stark escaped — undercutting the Crown's leverage to trade for Jaime."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "numeral": "II",
+        "title": "LANNISTER DELEGATION",
+        "subtitle": "HARRENHAL TO HAND'S CHAIR",
+        "accent": "#b87618",
+        "tint": "#b87618",
+        "box": [934, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "tywin",
+            "name": "Lord Tywin Lannister",
+            "role": "Named Hand · Writes Council",
+            "detail": "Issues sealed interim deputy",
+            "badge": "NAMED HAND",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [948, 172, 194, 86],
+            "note": "Appointed Hand by the Crown yet tied down in the Riverlands war; writes to the Small Council under crimson lion seal to empower Tyrion in his absence."
+          },
+          {
+            "id": "tyrion",
+            "name": "Tyrion Lannister",
+            "role": "Bearer of Letter · Deputy",
+            "detail": "Takes Hand's chair; bargains",
+            "badge": "ACTING HAND",
+            "badgeTone": "emerald",
+            "status": "protagonist",
+            "box": [1158, 172, 194, 86],
+            "note": "Carries Tywin's letter into the council, takes the Hand's seat despite Cersei's objection, and secures working traction via a private promise to recover Jaime."
+          },
+          {
+            "id": "jaime",
+            "name": "Ser Jaime Lannister",
+            "role": "Captive of Robb Stark",
+            "detail": "Private bargain object (Tyrion I)",
+            "badge": "CAPTIVE",
+            "badgeTone": "target",
+            "status": "detainee",
+            "canonStamp": "HOSTAGE",
+            "box": [948, 336, 194, 86],
+            "note": "Held prisoner by the North; Tyrion promises to work for Jaime's return in exchange for Cersei's support, though no prisoner exchange is completed by this dialogue."
+          },
+          {
+            "id": "clansmen",
+            "name": "Hill Clans & Bronn",
+            "role": "Tyrion's Personal Escort",
+            "detail": "Independent muscle at court",
+            "badge": "ESCORT",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [1158, 336, 194, 86],
+            "note": "Tyrion's armed retinue from the Mountains of the Moon ensures his physical independence from Cersei's Lannister guards upon entering King's Landing."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "numeral": "III",
+        "title": "SMALL COUNCIL",
+        "subtitle": "SEAL INSPECTION · WITNESSES",
+        "accent": "#24527a",
+        "tint": "#24527a",
+        "box": [28, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "varys",
+            "name": "Lord Varys",
+            "role": "Master of Whisperers",
+            "detail": "Inspects seal; stays neutral",
+            "badge": "WITNESS",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [48, 508, 194, 86],
+            "note": "Examines Tywin's crimson wax seal upon Tyrion's entrance and remarks on its authentic appearance (Tyrion I) without adjudicating whether delegation binds the Crown."
+          },
+          {
+            "id": "littlefinger",
+            "name": "Petyr Baelish",
+            "role": "Master of Coin · Observer",
+            "detail": "Watches sibling deadlock",
+            "badge": "COUNCIL",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [260, 508, 192, 86],
+            "note": "Present on the Small Council as financial officer observing the shift in Lannister court balance without intervening in the constitutional dispute."
+          },
+          {
+            "id": "pycelle",
+            "name": "Grand Maester Pycelle",
+            "role": "Council Elder · Loyalist",
+            "detail": "Reads court wind quietly",
+            "badge": "COUNCIL",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [48, 662, 194, 86],
+            "note": "Senior Citadel councillor aligned with House Lannister yet unable to supply a constitutional precedent settling Cersei and Tyrion's dispute."
+          },
+          {
+            "id": "slynt",
+            "name": "Lord Janos Slynt",
+            "role": "Gold Cloaks Commander",
+            "detail": "Cersei patron; Ned's betrayer",
+            "badge": "CITY WATCH",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [260, 662, 192, 86],
+            "note": "Elevated to Harrenhal and the council after betraying Eddard Stark; represents Cersei's patronage grip over the City Watch at the start of Tyrion's tenure."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "numeral": "IV",
+        "title": "RIVAL CLAIMANTS",
+        "subtitle": "SCENARIOS IN DEBATE",
+        "accent": "#1f6a4e",
+        "tint": "#1f6a4e",
+        "box": [934, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "renly",
+            "name": "Renly Baratheon",
+            "role": "Conditional Scenario (Cersei)",
+            "detail": "Possibility of a march only",
+            "badge": "CONDITIONAL",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [948, 508, 194, 86],
+            "note": "Raised by Cersei in Tyrion I as a possible claimant marching toward King's Landing. No march or loyalty transfer is completed by this council dialogue."
+          },
+          {
+            "id": "stannis",
+            "name": "Stannis Baratheon",
+            "role": "Conditional Scenario (Cersei)",
+            "detail": "Approach from Dragonstone",
+            "badge": "CONDITIONAL",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [1158, 508, 194, 86],
+            "note": "Raised in the same council question alongside Renly as a second prospective approach from Dragonstone — strictly conditional within Tyrion I."
+          },
+          {
+            "id": "robb_stark",
+            "name": "Robb Stark",
+            "role": "King in the North · Field",
+            "detail": "Holds Jaime; pins Tywin",
+            "badge": "WAR FRONT",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [948, 662, 194, 86],
+            "note": "Captor of Jaime Lannister in the Riverlands, forcing Lord Tywin to remain in the field and dispatch a deputy to King's Landing."
+          },
+          {
+            "id": "autumn_comet",
+            "name": "White Raven & Red Comet",
+            "role": "Prologue Frame (299 AC)",
+            "detail": "Anchor: asoiaf-autumn",
+            "badge": "CONTEXT",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [1158, 662, 194, 86],
+            "note": "Autumn arrives across Westeros before Tyrion I; later battles such as Renly's death lie outside the conditional scenarios debated in this scene."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_joffrey_tywin",
+        "from": "joffrey",
+        "to": "tywin",
+        "kind": "reported",
+        "label": "Appointment invoked by Cersei",
+        "points": [[242, 190], [948, 190]],
+        "labelAt": [696, 190]
+      },
+      {
+        "id": "e_tywin_tyrion",
+        "from": "tywin",
+        "to": "tyrion",
+        "kind": "designation",
+        "step": "2",
+        "label": "Interim deputy",
+        "points": [[1094, 258], [1094, 276], [1206, 276], [1206, 258]],
+        "labelAt": [1150, 276]
+      },
+      {
+        "id": "e_varys_tywin",
+        "from": "varys",
+        "to": "facet_i",
+        "kind": "reported",
+        "label": "Seal appears authentic",
+        "points": [[242, 566], [539, 566]],
+        "labelAt": [494, 566]
+      },
+      {
+        "id": "e_tywin_letter",
+        "from": "tywin",
+        "to": "facet_ii",
+        "kind": "designation",
+        "label": "Sealed letter to council",
+        "points": [[948, 232], [530, 232], [530, 379]],
+        "labelAt": [696, 232]
+      },
+      {
+        "id": "e_cersei_tyrion_obj",
+        "from": "cersei",
+        "to": "tyrion",
+        "kind": "objection",
+        "step": "3",
+        "label": "Authority to substitute is contested (?)",
+        "points": [[356, 172], [356, 152], [1255, 152], [1255, 172]],
+        "labelAt": [700, 152],
+        "emphasis": true
+      },
+      {
+        "id": "e_cersei_facet_iii",
+        "from": "cersei",
+        "to": "facet_iii",
+        "kind": "objection",
+        "label": "Cites royal consent",
+        "points": [[452, 246], [627, 246], [627, 314]],
+        "labelAt": [536, 246]
+      },
+      {
+        "id": "e_cersei_renly",
+        "from": "cersei",
+        "to": "renly",
+        "kind": "hypothesis",
+        "step": "4",
+        "label": "Possibility of a march",
+        "points": [[452, 268], [478, 268], [478, 452], [1045, 452], [1045, 508]],
+        "labelAt": [858, 452]
+      },
+      {
+        "id": "e_cersei_stannis",
+        "from": "cersei",
+        "to": "stannis",
+        "kind": "hypothesis",
+        "label": "Dragonstone threat",
+        "points": [[452, 280], [468, 280], [468, 456], [1255, 456], [1255, 508]],
+        "labelAt": [1156, 456]
+      },
+      {
+        "id": "e_tyrion_jaime",
+        "from": "tyrion",
+        "to": "jaime",
+        "kind": "private",
+        "step": "5",
+        "label": "Promises return",
+        "points": [[1174, 258], [1174, 306], [1045, 306], [1045, 336]],
+        "labelAt": [1106, 306]
+      },
+      {
+        "id": "e_tyrion_cersei_req",
+        "from": "tyrion",
+        "to": "cersei",
+        "kind": "private",
+        "label": "Asks support in private bargain",
+        "points": [[1255, 258], [1255, 274], [916, 274], [916, 624], [356, 624], [356, 258]],
+        "labelAt": [700, 624],
+        "suppressLabel": true,
+        "glyphPin": [916, 488]
+      },
+      {
+        "id": "e_cersei_stark",
+        "from": "cersei",
+        "to": "stark_girls",
+        "kind": "private",
+        "label": "Admits Arya is lost",
+        "points": [[356, 258], [356, 336]],
+        "labelAt": [356, 298]
+      },
+      {
+        "id": "e_joffrey_ned",
+        "from": "joffrey",
+        "to": "ned_precedent",
+        "kind": "objection",
+        "label": "Earlier execution",
+        "points": [[145, 258], [145, 336]],
+        "labelAt": [145, 298]
+      },
+      {
+        "id": "e_clans_tyrion",
+        "from": "clansmen",
+        "to": "tyrion",
+        "kind": "designation",
+        "label": "Personal guard",
+        "points": [[1255, 336], [1255, 258]],
+        "labelAt": [1255, 312]
+      },
+      {
+        "id": "e_robb_jaime",
+        "from": "robb_stark",
+        "to": "jaime",
+        "kind": "objection",
+        "label": "Holds captive",
+        "points": [[948, 704], [924, 704], [924, 379], [948, 379]],
+        "labelAt": [858, 704]
+      },
+      {
+        "id": "e_slynt_cersei",
+        "from": "slynt",
+        "to": "cersei",
+        "kind": "reported",
+        "label": "Council patronage",
+        "points": [[312, 662], [312, 616], [42, 616], [42, 232], [48, 232]],
+        "labelAt": [145, 616],
+        "suppressLabel": true,
+        "glyphPin": [42, 444]
+      },
+      {
+        "id": "e_lf_varys",
+        "from": "littlefinger",
+        "to": "varys",
+        "kind": "reported",
+        "label": "Council witness",
+        "points": [[296, 594], [296, 612], [196, 612], [196, 594]],
+        "labelAt": [246, 612]
+      },
+      {
+        "id": "e_pycelle_varys",
+        "from": "pycelle",
+        "to": "varys",
+        "kind": "reported",
+        "label": "No constitutional ruling",
+        "points": [[145, 662], [145, 594]],
+        "labelAt": [145, 628]
+      },
+      {
+        "id": "e_jaime_facet_v",
+        "from": "jaime",
+        "to": "facet_v",
+        "kind": "private",
+        "label": "Private leverage",
+        "points": [[948, 412], [909, 412], [909, 566], [861, 566]],
+        "labelAt": [886, 514]
+      }
+    ],
+    "ledgers": [
+      {
+        "id": "ledger_1",
+        "numeral": "LEDGER I",
+        "title": "FROM SEAL INSPECTION TO PRIVATE BARGAIN",
+        "accent": "#b87618",
+        "glyph": "coin",
+        "flowKind": "chain",
+        "steps": [
+          { "tag": "1", "text": "Seal" },
+          { "tag": "2", "text": "Letter" },
+          { "tag": "3", "text": "Objection" },
+          { "tag": "4", "text": "Rivals" },
+          { "tag": "5", "text": "Bargain" }
+        ],
+        "lines": [
+          "Varys confirms Tywin's seal looks genuine, yet authentication of wax does not",
+          "resolve the constitutional scope of delegated power. Cersei contests substitution",
+          "until the scene shifts from public council debate to private hostage leverage."
+        ],
+        "footer": "PRIMARY TEXT · GEORGE R. R. MARTIN, A CLASH OF KINGS (TYRION I)",
+        "relatedIds": ["joffrey", "tywin", "varys", "cersei", "tyrion", "jaime"]
+      },
+      {
+        "id": "ledger_2",
+        "numeral": "LEDGER II",
+        "title": "CONDITIONAL SCENARIOS VS. COMPLETED ACTS",
+        "accent": "#7c5c3e",
+        "glyph": "question",
+        "flowKind": "compare",
+        "rumor": "SCENARIOS: Cersei raises possible marches by Renly & approach by Stannis",
+        "confirmed": "LIMIT: No march, transfer of loyalty, ruling or prisoner swap completed here",
+        "lines": [
+          "Toggling Rivals vs. Private demonstrates how conditional claimants vanish when",
+          "the siblings close the door, whereas the disputed delegation of the Hand's office",
+          "remains active across both public council and private negotiation."
+        ],
+        "footer": "EVIDENTIARY LIMIT · DISAGREEMENT PRESERVED AT ASSERTION LEVEL",
+        "relatedIds": ["renly", "stannis", "cersei", "tyrion", "facet_iii", "facet_iv"]
+      },
+      {
+        "id": "ledger_3",
+        "numeral": "LEDGER III",
+        "title": "THREE VIEWS OF ONE SEALED DOCUMENT",
+        "accent": "#1f6a4e",
+        "glyph": "weave",
+        "flowKind": "triad",
+        "nodes": ["Varys (Wax)", "Cersei (Crown)", "Tyrion (Chair)"],
+        "lines": [
+          "Placing Tywin's letter between King Joffrey's appointment and Tyrion's deputy",
+          "claim shows why neither speaker concedes: Cersei defends crown consent from the",
+          "king's chair while Tyrion turns missing Arya and captive Jaime into working power."
+        ],
+        "footer": "ANCHORS · AUTUMN PROLOGUE · NED STARK EXECUTION · LATER RENLY ARC",
+        "relatedIds": ["varys", "cersei", "tyrion", "stark_girls", "jaime", "facet_v"]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Board"
+      },
+      {
+        "id": "rivals-view",
+        "label": "Rivals View"
+      },
+      {
+        "id": "private-view",
+        "label": "Private View"
+      },
+      {
+        "id": "chain-only",
+        "label": "Dispute Spine"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Scenarios Only"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Tyrion I Sequence",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Council Beats",
+      "stops": [
+        {
+          "value": 0,
+          "id": "step-1",
+          "label": "Step 1 · Varys Inspects the Seal",
+          "detail": "Crimson wax lion seal passes public inspection at council entry"
+        },
+        {
+          "value": 1,
+          "id": "step-2",
+          "label": "Step 2 · Temporary Appointment Read",
+          "detail": "Cersei reads Tywin's interim deputy mandate aloud to the council"
+        },
+        {
+          "value": 2,
+          "id": "step-3",
+          "label": "Step 3 · Substitution Contested",
+          "detail": "Cersei invokes King Joffrey to dispute Tywin's power to deputize"
+        },
+        {
+          "value": 3,
+          "id": "step-4",
+          "label": "Step 4 · Rival Approaches Raised",
+          "detail": "Renly and Stannis enter debate strictly as conditional threats"
+        },
+        {
+          "value": 4,
+          "id": "step-5",
+          "label": "Step 5 · Private Jaime Bargain",
+          "detail": "Tyrion offers Jaime's return for support and uncovers Arya's loss"
+        }
+      ]
+    },
+    "eras": [
+      {
+        "id": "rivals-view",
+        "label": "Council · Rivals & Disputed Delegation",
+        "note": "Shows King Joffrey, Tywin, Varys, Cersei, Tyrion, plus conditional scenarios Renly and Stannis while clearing private leverage.",
+        "nodeIds": [
+          "joffrey",
+          "tywin",
+          "varys",
+          "cersei",
+          "tyrion",
+          "renly",
+          "stannis"
+        ],
+        "order": 1
+      },
+      {
+        "id": "private-view",
+        "label": "Private · Sibling Bargain Over Jaime",
+        "note": "Possible challengers disappear while the disputed delegation stays active alongside Tyrion's private bargain for Jaime and Arya's admission.",
+        "nodeIds": [
+          "joffrey",
+          "tywin",
+          "varys",
+          "cersei",
+          "tyrion",
+          "jaime",
+          "stark_girls"
+        ],
+        "order": 2
+      }
+    ],
+    "lenses": [
+      {
+        "id": "q1",
+        "label": "Crown & Regency",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q2",
+        "label": "Lannister Delegation",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q3",
+        "label": "Small Council",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q4",
+        "label": "Conditional Claimants",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "designation",
+        "label": "Appointment / Mandate",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "reported",
+        "label": "Inspection / Invocation",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "objection",
+        "label": "Disputed Substitution",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "private",
+        "label": "Private Leverage",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Conditional Threat",
+        "group": "Authority Vectors"
+      }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "rivals-council-view",
+        "label": "Rivals View · Council & Claimants",
+        "note": "Isolates the public council dispute alongside Cersei's conditional scenarios of Renly and Stannis approaching King's Landing.",
+        "mode": "rivals-view"
+      },
+      {
+        "id": "private-jaime-bargain",
+        "label": "Private View · Jaime & Arya",
+        "note": "Clears rival challengers to reveal how disputed delegation pivots into Tyrion's private promise over captive Jaime and missing Arya.",
+        "mode": "private-view"
+      },
+      {
+        "id": "seal-to-bargain-spine",
+        "label": "Dispute Spine (Steps 1–5)",
+        "note": "Walks step by step from Varys's crimson seal inspection to Cersei's consent objection and private leverage.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "conditional-claimants-only",
+        "label": "Conditional Scenarios Only",
+        "note": "Filters to the uncompleted marches raised in dialogue (Renly and Stannis), preserving the limit against treating debate as fact.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "tyrion-ego-network",
+        "label": "Tyrion Lannister · Acting Hand",
+        "note": "Maps Tyrion's 2-hop web linking Tywin's letter, Cersei's objection, Varys's authentication, and Jaime's captivity.",
+        "focusId": "tyrion",
+        "hops": 2
+      }
+    ]
+  }
+}

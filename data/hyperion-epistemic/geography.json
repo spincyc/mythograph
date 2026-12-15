@@ -1,0 +1,514 @@
+{
+  "chart": "diagram",
+  "archetype": "epistemic",
+  "preferDark": true,
+  "kicker": "MYTHOGRAPH · EPISTEMIC ARCHITECTURE · DAN SIMMONS",
+  "subtitle": "Who Knows Which Pilgrim to Suspect? — Procedural Selection, Set-Bound Suspicion, Consul Reflection & Ouster Scope (Hyperion · Prologue)",
+  "edition": "HEGEMONY OF MAN · PREDEPARTURE FATLINE BRIEFING",
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780307781888",
+    "https://en.wikipedia.org/wiki/Hyperion_(Simmons_novel)",
+    "https://en.wikipedia.org/wiki/Hyperion_Cantos",
+    "https://www.penguinrandomhouse.com/books/167468/hyperion-by-dan-simmons/"
+  ],
+  "note": "Maps the exact epistemic boundaries available in the Prologue of Dan Simmons's Hyperion (Penguin Random House excerpt, ISBN 9780307781888). Contrasts the procedural certainty of choosing seven pilgrims (Shrike Church selection confirmed by the All Thing) against the intelligence caveat that at least one Ouster agent sits inside the group — strictly attaching suspicion to the seven-pilgrim group boundary without identifying any individual pilgrim. Separates the Consul's receipt and private speculation about strategic warning from the Joint Chiefs' unresolved dispute over Ouster objectives.",
+  "stops": [
+    { "name": "Shrike Church & All Thing", "at": [178, 224], "major": true, "note": "Prologue: The Shrike Church chooses the seven pilgrims and the All Thing confirms the selection." },
+    { "name": "Seven Pilgrims (Set Boundary)", "at": [356, 304], "major": true, "note": "Prologue: Group of seven pilgrims — only the Consul, Weintraub, and Kassad are named in Gladstone's fatline message; suspicion attaches solely to this boundary." },
+    { "name": "Consulate & Home Rule Council", "at": [540, 214], "note": "Prologue: Reported signs of the Time Tombs opening three standard weeks earlier." },
+    { "name": "CEO Meina Gladstone", "at": [624, 314], "major": true, "note": "Prologue: Relays the Consulate report, requests the Consul join the pilgrimage, and appends the intelligence caveat." },
+    { "name": "The Consul (Receipt & Reflection)", "at": [274, 344], "major": true, "note": "Prologue: Recipient of Gladstone's fatline transmission; privately wonders if the disclosure itself is a warning to a spy." },
+    { "name": "Sol Weintraub & Fedmahn Kassad", "at": [432, 344], "note": "Prologue: The two other pilgrims explicitly named in Gladstone's fatline briefing; four companions remain unnamed here." },
+    { "name": "Agent Suspected (>=1 Unassigned)", "at": [224, 678], "major": true, "note": "Prologue: Intelligence estimates at least one Ouster agent within the seven; identity is unknown to Gladstone and unassigned to any individual." },
+    { "name": "Consul's Possible Warning", "at": [376, 760], "note": "Prologue: The Consul privately entertains that Gladstone's caveat may be strategic disclosure meant for an agent to hear." },
+    { "name": "Ouster Cluster & Unresolved Scope", "at": [624, 718], "major": true, "note": "Prologue: Joint Chiefs report an incoming Ouster cluster while leaving open whether the objective is Hyperion alone or the wider WorldWeb." }
+  ],
+  "spec": {
+    "title": "Hyperion · Seven Selected, One Suspected",
+    "fieldTitle": "BRIEFING BOUNDARIES & SET-SCOPED SUSPICION",
+    "fieldSubtitle": "Prologue evidence only: lower bound >=1, zero individuals accused",
+    "ledgerTitle": "PROLOGUE CONFIDENCE LEDGER",
+    "footerLeft": "Source: Dan Simmons, Hyperion, Prologue (PRH ISBN 9780307781888). Limit: title counts a lower bound on suspicion, never an established total or named agent.",
+    "footerRight": "MYTHOGRAPH · EPISTEMIC ARCHETYPE · PROLOGUE SCOPE",
+    "zones": [
+      { "id": "z-selection", "label": "I · SELECTION & GROUP SET", "sublabel": "Confirmed Procedure · 7 Pilgrims", "x": 0.008, "y": 0.010, "w": 0.562, "h": 0.520, "tint": "#246b5a" },
+      { "id": "z-relay", "label": "II · FATLINE RELAY", "sublabel": "Consulate -> Gladstone -> Consul", "x": 0.582, "y": 0.010, "w": 0.410, "h": 0.520, "tint": "#2c6d94" },
+      { "id": "z-uncertainty", "label": "III · SUSPICION & STRATEGIC SCOPE", "sublabel": "Unassigned Agent & Disputed Ouster Objectives", "x": 0.008, "y": 0.544, "w": 0.984, "h": 0.446, "tint": "#9c4832" }
+    ],
+    "containers": [
+      {
+        "id": "authority-hull",
+        "label": "INSTITUTIONAL SELECTION",
+        "sublabel": "Shrike Church + All Thing",
+        "shape": "capsule",
+        "cx": 0.168,
+        "cy": 0.166,
+        "rx": 0.144,
+        "ry": 0.104,
+        "depth": 0,
+        "tint": "#246b5a",
+        "strokeStyle": "solid",
+        "labelPos": "top",
+        "badge": "STATED",
+        "ref": 1,
+        "note": "Procedural certainty opens the briefing: the Shrike Church selects the final seven pilgrims and the All Thing formally confirms the roster.",
+        "relatedIds": ["claim-1", "claim-5", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "seven-pilgrims-hull",
+        "label": "SEVEN PILGRIMS (SET BOUNDARY)",
+        "sublabel": "Size = 7 · Suspected >=1 · Identified = 0",
+        "shape": "ellipse",
+        "cx": 0.304,
+        "cy": 0.366,
+        "rx": 0.252,
+        "ry": 0.146,
+        "depth": 0,
+        "tint": "#2c8a72",
+        "strokeStyle": "double",
+        "labelPos": "top",
+        "badge": "GROUP SCOPE",
+        "ref": 3,
+        "note": "The group boundary of the seven pilgrims bound for the treeship Yggdrasill. Gladstone names only the Consul, Weintraub, and Kassad here; the suspicion arrow terminates strictly on this outer set boundary.",
+        "relatedIds": ["claim-1", "claim-3", "claim-4", "claim-5", "claim-9"]
+      },
+      {
+        "id": "gladstone-relay-hull",
+        "label": "FATLINE BRIEFING CHANNEL",
+        "sublabel": "3-Week Report -> CEO Gladstone",
+        "shape": "octagon",
+        "cx": 0.788,
+        "cy": 0.278,
+        "rx": 0.184,
+        "ry": 0.194,
+        "depth": 0,
+        "tint": "#2c6d94",
+        "strokeStyle": "double",
+        "labelPos": "top",
+        "badge": "TRANSMISSION",
+        "ref": 2,
+        "note": "Relays the Consulate and Home Rule Council report (sent three standard weeks prior) through CEO Meina Gladstone via fatline to the Consul aboard his ship.",
+        "relatedIds": ["claim-2", "claim-4", "ent-gladstone", "ent-council"]
+      },
+      {
+        "id": "suspicion-hull",
+        "label": "INTELLIGENCE CAVEAT & REFLECTION",
+        "sublabel": "Lower Bound >=1 · Strategic Bluff?",
+        "shape": "capsule",
+        "cx": 0.278,
+        "cy": 0.786,
+        "rx": 0.252,
+        "ry": 0.172,
+        "depth": 0,
+        "tint": "#b57d18",
+        "strokeStyle": "dashed",
+        "labelPos": "top",
+        "badge": "SUSPICION LAYER",
+        "ref": 4,
+        "note": "Contains Gladstone's intelligence caveat (at least one suspected Ouster agent among the seven, identity unknown) and the Consul's private reflection on whether the warning itself is strategic.",
+        "relatedIds": ["claim-4", "claim-8", "claim-9", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "scope-hull",
+        "label": "OUSTER OBJECTIVE SCOPE",
+        "sublabel": "Joint Chiefs · Unresolved Alternatives",
+        "shape": "capsule",
+        "cx": 0.764,
+        "cy": 0.786,
+        "rx": 0.204,
+        "ry": 0.172,
+        "depth": 0,
+        "tint": "#a63829",
+        "strokeStyle": "dotted",
+        "labelPos": "top",
+        "badge": "DISPUTED SCOPE",
+        "ref": 7,
+        "note": "Joint Chiefs confirm an approaching Ouster cluster yet leave unresolved whether the assault targets Hyperion alone or extends to the wider WorldWeb.",
+        "relatedIds": ["claim-6", "claim-7", "ent-cluster", "ent-targets"]
+      }
+    ],
+    "entities": [
+      {
+        "id": "ent-church",
+        "label": "Shrike Church",
+        "sublabel": "Chooses 7 pilgrims",
+        "kind": "voice",
+        "x": 0.104,
+        "y": 0.186,
+        "tier": "I",
+        "ref": 1,
+        "size": "sm",
+        "note": "Prologue: The Shrike Church selects the seven pilgrims for the final pilgrimage before the Time Tombs open.",
+        "relatedIds": ["claim-1", "authority-hull", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-allthing",
+        "label": "All Thing",
+        "sublabel": "Confirms roster",
+        "kind": "voice",
+        "x": 0.232,
+        "y": 0.186,
+        "tier": "I",
+        "ref": 1,
+        "size": "sm",
+        "note": "Prologue: The Hegemony's planetary assembly formally confirms the Shrike Church's seven-person selection.",
+        "relatedIds": ["claim-1", "authority-hull", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-consul",
+        "label": "The Consul",
+        "sublabel": "Recipient & reflection",
+        "kind": "person",
+        "x": 0.170,
+        "y": 0.396,
+        "tier": "I",
+        "ref": 2,
+        "size": "md",
+        "labelWidth": 96,
+        "note": "Prologue: Named pilgrim and direct recipient of Gladstone's fatline message; card anchors both receipt and subsequent private reflection without assigning spy status.",
+        "relatedIds": ["claim-2", "claim-3", "claim-8", "ent-bluff"]
+      },
+      {
+        "id": "ent-weintraub",
+        "label": "Weintraub",
+        "sublabel": "Named in fatline",
+        "kind": "person",
+        "x": 0.304,
+        "y": 0.354,
+        "tier": "I",
+        "ref": 3,
+        "size": "sm",
+        "note": "Prologue: One of two fellow pilgrims explicitly named in Gladstone's fatline transmission to the Consul.",
+        "relatedIds": ["claim-3", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-kassad",
+        "label": "Kassad",
+        "sublabel": "Named in fatline",
+        "kind": "person",
+        "x": 0.436,
+        "y": 0.354,
+        "tier": "I",
+        "ref": 3,
+        "size": "sm",
+        "note": "Prologue: Second fellow pilgrim explicitly named alongside Weintraub and the Consul in the opening briefing.",
+        "relatedIds": ["claim-3", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-four-unnamed",
+        "label": "4 Unnamed Pilgrims",
+        "sublabel": "Rendezvous: Yggdrasill",
+        "kind": "composite",
+        "x": 0.370,
+        "y": 0.448,
+        "tier": "I",
+        "ref": 3,
+        "size": "sm",
+        "labelWidth": 108,
+        "note": "Prologue: The remaining four members of the confirmed seven are not yet identified in Gladstone's opening transmission.",
+        "relatedIds": ["claim-3", "claim-9", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-council",
+        "label": "Consulate & Council",
+        "sublabel": "3 weeks prior · Tombs",
+        "kind": "artifact",
+        "x": 0.788,
+        "y": 0.214,
+        "tier": "I",
+        "ref": 2,
+        "size": "sm",
+        "labelWidth": 116,
+        "note": "Prologue: Hyperion's Consulate and Home Rule Council reported signs of the Time Tombs opening three standard weeks earlier.",
+        "relatedIds": ["claim-2", "claim-6", "ent-gladstone"]
+      },
+      {
+        "id": "ent-gladstone",
+        "label": "Meina Gladstone",
+        "sublabel": "CEO · Relays & requests",
+        "kind": "voice",
+        "x": 0.788,
+        "y": 0.360,
+        "tier": "I",
+        "ref": 2,
+        "size": "md",
+        "labelWidth": 112,
+        "note": "Prologue: Hegemony CEO addressing the Consul by fatline — relays the Tomb signs, requests his participation, states the intelligence caveat, and notes Joint Chiefs uncertainty.",
+        "relatedIds": ["claim-2", "claim-4", "ent-consul", "ent-spy"]
+      },
+      {
+        "id": "ent-spy",
+        "label": "Agent Suspected (>=1)",
+        "sublabel": "Identity unknown to speaker",
+        "kind": "persona",
+        "x": 0.168,
+        "y": 0.794,
+        "tier": "II",
+        "ref": 4,
+        "size": "md",
+        "labelWidth": 118,
+        "note": "Prologue: Hegemony intelligence suggests at least one Ouster agent among the seven. Endpoint terminates strictly on the group boundary; no individual pilgrim is identified.",
+        "relatedIds": ["claim-4", "claim-5", "claim-9", "seven-pilgrims-hull"]
+      },
+      {
+        "id": "ent-bluff",
+        "label": "Possible Warning",
+        "sublabel": "Consul's private hypothesis",
+        "kind": "memory",
+        "x": 0.390,
+        "y": 0.818,
+        "tier": "III",
+        "ref": 8,
+        "size": "md",
+        "labelWidth": 114,
+        "note": "Prologue: After receiving Gladstone's transmission, the Consul privately entertains that mentioning a spy might be strategic disclosure aimed at whatever agent hears it.",
+        "relatedIds": ["claim-8", "ent-consul", "suspicion-hull"]
+      },
+      {
+        "id": "ent-cluster",
+        "label": "Ouster Approach",
+        "sublabel": "Incoming swarm cluster",
+        "kind": "artifact",
+        "x": 0.676,
+        "y": 0.796,
+        "tier": "II",
+        "ref": 6,
+        "size": "md",
+        "labelWidth": 106,
+        "note": "Prologue: An Ouster cluster is reported approaching the Hyperion system as the Time Tombs show signs of opening.",
+        "relatedIds": ["claim-6", "claim-7", "ent-targets"]
+      },
+      {
+        "id": "ent-targets",
+        "label": "Local or Wider Target?",
+        "sublabel": "Joint Chiefs split",
+        "kind": "persona",
+        "x": 0.854,
+        "y": 0.796,
+        "tier": "III",
+        "ref": 7,
+        "size": "md",
+        "labelWidth": 114,
+        "note": "Prologue: Gladstone leaves open whether the Ouster cluster's objective stops at Hyperion or threatens the wider WorldWeb.",
+        "relatedIds": ["claim-7", "scope-hull", "ent-cluster"]
+      }
+    ],
+    "transfers": [
+      { "from": "authority-hull", "to": "seven-pilgrims-hull", "kind": "merge", "strokeStyle": "solid", "curve": -0.06, "color": "#246b5a", "label": "Selects & confirms", "labelT": 0.52, "labelOffset": [26, -2] },
+      { "from": "ent-council", "to": "ent-gladstone", "kind": "transfer", "strokeStyle": "solid", "curve": 0, "color": "#2c6d94", "label": "3-wk report", "labelT": 0.48, "labelOffset": [38, 0] },
+      { "from": "ent-gladstone", "to": "ent-consul", "kind": "transfer", "strokeStyle": "solid", "via": [0.580, 0.488], "color": "#2c6d94", "label": "Fatline request", "labelT": 0.52, "labelOffset": [0, 12] },
+      { "from": "ent-gladstone", "to": "ent-spy", "kind": "riding", "strokeStyle": "dashed", "via": [0.540, 0.618], "color": "#b57d18", "label": "Intel caveat", "labelT": 0.52, "labelOffset": [22, -6] },
+      { "from": "ent-spy", "to": "seven-pilgrims-hull", "kind": "imprint", "strokeStyle": "dashed", "curve": -0.10, "color": "#b57d18", "label": "Unassigned to set", "labelT": 0.52, "labelOffset": [-48, -2] },
+      { "from": "ent-consul", "to": "ent-bluff", "kind": "blindspot", "strokeStyle": "dotted", "via": [0.060, 0.580], "color": "#a63829", "label": "Private reflection", "labelT": 0.56, "labelOffset": [54, 4] },
+      { "from": "ent-council", "to": "ent-cluster", "kind": "transfer", "strokeStyle": "dashed", "via": [0.646, 0.556], "color": "#2c6d94", "label": "Swarm sighting", "labelT": 0.50, "labelOffset": [42, 0] },
+      { "from": "ent-cluster", "to": "ent-targets", "kind": "blindspot", "strokeStyle": "dotted", "curve": 0.08, "color": "#a63829", "label": "Unresolved", "labelT": 0.50, "labelOffset": [0, -12] }
+    ],
+    "tiers": [
+      {
+        "id": "I",
+        "numeral": "I",
+        "label": "PROCEDURAL RECORD",
+        "sublabel": "Confirmed in Prologue Briefing",
+        "certainty": "stated",
+        "tint": "#246b5a",
+        "items": [
+          {
+            "id": "claim-1",
+            "ref": 1,
+            "realm": "SELECTION",
+            "title": "Shrike Church Chooses & All Thing Confirms Seven",
+            "evidence": "Prologue establishes formal institutional selection of seven pilgrims prior to the treeship rendezvous.",
+            "distortion": "Certainty: counts exact group size (7) while naming no agent.",
+            "relatedIds": ["authority-hull", "ent-church", "ent-allthing", "seven-pilgrims-hull"]
+          },
+          {
+            "id": "claim-2",
+            "ref": 2,
+            "realm": "RELAY",
+            "title": "Consulate Report & Gladstone's Fatline Message",
+            "evidence": "Hyperion Consulate & Home Rule Council reported Time Tomb signs three weeks prior; CEO Gladstone relays them to the Consul.",
+            "distortion": "Relay chain: Consul learns only through Gladstone's framing.",
+            "relatedIds": ["gladstone-relay-hull", "ent-council", "ent-gladstone", "ent-consul"]
+          },
+          {
+            "id": "claim-3",
+            "ref": 3,
+            "realm": "ROSTER",
+            "title": "Three Named Pilgrims & Four Unnamed Companions",
+            "evidence": "Gladstone's message names the Consul, Weintraub, and Kassad; four of the seven remain unnamed at this stage.",
+            "distortion": "Boundary: group set holds 7 members with 0 identified agents.",
+            "relatedIds": ["seven-pilgrims-hull", "ent-consul", "ent-weintraub", "ent-kassad", "ent-four-unnamed"]
+          }
+        ]
+      },
+      {
+        "id": "II",
+        "numeral": "II",
+        "label": "ATTRIBUTED INTELLIGENCE",
+        "sublabel": "Reported Caveats & Swarm Sighting",
+        "certainty": "implied",
+        "tint": "#b57d18",
+        "items": [
+          {
+            "id": "claim-4",
+            "ref": 4,
+            "realm": "SUSPICION",
+            "title": "At Least One Ouster Agent Suspected in Set",
+            "evidence": "Intelligence assessment relayed by Gladstone warns at least one pilgrim is an Ouster agent; identity unknown to speaker.",
+            "distortion": "Rule: edge ends on the seven-pilgrim boundary, never a person.",
+            "relatedIds": ["suspicion-hull", "ent-spy", "seven-pilgrims-hull", "ent-gladstone"]
+          },
+          {
+            "id": "claim-5",
+            "ref": 5,
+            "realm": "CONTRAST",
+            "title": "Procedural Certainty vs. Individual Blindness",
+            "evidence": "Hegemony institutions confirm exactly seven travelers yet cannot match the intelligence warning to any one name.",
+            "distortion": "Tension: group selection is public; infiltration stays opaque.",
+            "relatedIds": ["authority-hull", "seven-pilgrims-hull", "ent-spy"]
+          },
+          {
+            "id": "claim-6",
+            "ref": 6,
+            "realm": "SCOPE",
+            "title": "Incoming Ouster Cluster Approaching Hyperion",
+            "evidence": "Consulate and Hegemony sensors report an approaching Ouster swarm coinciding with Time Tomb opening signs.",
+            "distortion": "Report: presence is tracked; strategic target remains open.",
+            "relatedIds": ["scope-hull", "ent-cluster", "ent-council"]
+          }
+        ]
+      },
+      {
+        "id": "III",
+        "numeral": "III",
+        "label": "UNRESOLVED / HYPOTHESIS",
+        "sublabel": "Disputed Objectives & Private Speculation",
+        "certainty": "unreliable",
+        "tint": "#a63829",
+        "items": [
+          {
+            "id": "claim-7",
+            "ref": 7,
+            "realm": "SCOPE",
+            "title": "Joint Chiefs Split: Local or Wider Objective?",
+            "evidence": "Gladstone leaves open whether Ouster intentions stop at Hyperion or threaten the wider Hegemony WorldWeb.",
+            "distortion": "Disputed: rival military estimates remain unresolved in Prologue.",
+            "relatedIds": ["scope-hull", "ent-targets", "ent-cluster"]
+          },
+          {
+            "id": "claim-8",
+            "ref": 8,
+            "realm": "REFLECTION",
+            "title": "Consul's Hypothesis: Strategic Disclosure / Warning?",
+            "evidence": "Consul privately wonders what an actual spy would hear in Gladstone's open mention of the intelligence caveat.",
+            "distortion": "Hypothesis: second-order reading of the message itself.",
+            "relatedIds": ["ent-consul", "ent-bluff", "suspicion-hull"]
+          },
+          {
+            "id": "claim-9",
+            "ref": 9,
+            "realm": "LIMIT",
+            "title": "Lower Bound Only (>=1) — No Agent Count or Name",
+            "evidence": "Prologue establishes only a lower bound on suspicion; neither total number of agents nor any culprit follows from this text.",
+            "distortion": "Scope guard: prohibits reading later revelations back into Prologue.",
+            "relatedIds": ["ent-spy", "seven-pilgrims-hull", "ent-four-unnamed"]
+          }
+        ]
+      }
+    ],
+    "key": {
+      "boundaryTitle": "EPISTEMIC BOUNDARIES",
+      "boundaries": [
+        { "style": "solid", "label": "Procedural / Stated", "color": "#246b5a" },
+        { "style": "dashed", "label": "Set-Scoped Suspicion", "color": "#b57d18" },
+        { "style": "dotted", "label": "Disputed / Hypothesis", "color": "#a63829" }
+      ],
+      "vectorLabel": "Relay · Set Scope · Speculation",
+      "seals": [
+        { "kind": "voice", "label": "Authority", "color": "#2c6d94" },
+        { "kind": "person", "label": "Named Pilgrim", "color": "#246b5a" },
+        { "kind": "composite", "label": "Unnamed Set", "color": "#2c8a72" },
+        { "kind": "persona", "label": "Unassigned / Open", "color": "#b57d18" },
+        { "kind": "memory", "label": "Hypothesis", "color": "#a63829" }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Layers" },
+      { "id": "narrator-mask", "label": "Base Briefing" },
+      { "id": "tier-1", "label": "Procedure (I)" },
+      { "id": "gaps-2-3", "label": "Suspicion & Scope" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Briefing Layer",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Prologue Claims",
+      "stops": [
+        { "value": 0, "id": "claim-1", "label": "#1 · Shrike Church & All Thing", "detail": "Tier I · Formal selection and confirmation of seven pilgrims" },
+        { "value": 1, "id": "claim-2", "label": "#2 · Consulate to Gladstone", "detail": "Tier I · 3-week Tombs report relayed by fatline to Consul" },
+        { "value": 2, "id": "claim-3", "label": "#3 · Seven Pilgrims Set", "detail": "Tier I · Consul, Weintraub, Kassad named; four unnamed" },
+        { "value": 3, "id": "claim-4", "label": "#4 · Agent Suspected (>=1)", "detail": "Tier II · Intelligence caveat terminates strictly on set boundary" },
+        { "value": 4, "id": "claim-5", "label": "#5 · Certainty vs. Blindness", "detail": "Tier II · Group roster fixed while culprit remains unknown" },
+        { "value": 5, "id": "claim-6", "label": "#6 · Incoming Ouster Cluster", "detail": "Tier II · Swarm cluster reported approaching Hyperion" },
+        { "value": 6, "id": "claim-7", "label": "#7 · Local or Wider Objective", "detail": "Tier III · Joint Chiefs leave Ouster strategic scope open" },
+        { "value": 7, "id": "claim-8", "label": "#8 · Consul's Possible Warning", "detail": "Tier III · Private hypothesis of strategic disclosure" },
+        { "value": 8, "id": "claim-9", "label": "#9 · Lower-Bound Scope Limit", "detail": "Tier III · Prologue fixes >=1 lower bound, never total or name" }
+      ]
+    },
+    "lenses": [
+      { "id": "z-selection", "label": "I · Selection & Seven Set", "group": "Briefing Domains" },
+      { "id": "z-relay", "label": "II · Fatline Relay", "group": "Briefing Domains" },
+      { "id": "z-uncertainty", "label": "III · Suspicion & Scope", "group": "Briefing Domains" }
+    ],
+    "narratorMask": {
+      "concealedContainers": ["suspicion-hull", "scope-hull"],
+      "concealedEntities": ["ent-spy", "ent-bluff", "ent-targets"],
+      "concealedTransfers": ["blindspot", "imprint"],
+      "surfaceLabel": "Base Procedural Briefing (Without Suspicion or Scope)",
+      "maskNote": "Shows only the formal selection of seven pilgrims and Gladstone's base fatline request while veiling the unassigned agent caveat and unresolved Ouster objectives."
+    },
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "base-briefing-only",
+        "label": "Base Layer · Formal Selection & Relay",
+        "note": "Veils the suspicion and strategic-scope layers to inspect pure institutional procedure: Shrike Church, All Thing, Consulate, Gladstone, and Consul.",
+        "mode": "narrator-mask"
+      },
+      {
+        "id": "suspicion-boundary-rule",
+        "label": "Suspicion · Set Boundary Only (>=1)",
+        "note": "Isolates Claim #4 showing how intelligence suspicion attaches strictly to the seven-pilgrim boundary without naming any individual agent.",
+        "lens": "z-uncertainty",
+        "focusId": "claim-4"
+      },
+      {
+        "id": "consul-strategic-bluff",
+        "label": "Consul Reflection · Possible Warning",
+        "note": "Spotlights Claim #8: the Consul receives Gladstone's caveat and privately asks whether disclosing the rumor is itself a strategic warning.",
+        "focusId": "claim-8"
+      },
+      {
+        "id": "ouster-scope-alternatives",
+        "label": "Scope View · Local or Wider Objective",
+        "note": "Exposes Tiers II-III strategic ambiguity around the incoming Ouster cluster and the Joint Chiefs' unresolved alternatives.",
+        "mode": "gaps-2-3",
+        "focusId": "claim-7"
+      },
+      {
+        "id": "procedural-certainty-tier1",
+        "label": "Tier I · Confirmed Selection Roster",
+        "note": "Focuses the three textually confirmed pillars of the Prologue before intelligence caveats or private speculation enter.",
+        "mode": "tier-1",
+        "lens": "z-selection"
+      }
+    ]
+  }
+}

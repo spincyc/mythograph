@@ -1,0 +1,972 @@
+{
+  "chart": "diagram",
+  "archetype": "faction-board",
+  "kicker": "MYTHOGRAPH · TENURE, CENSUS & POWER PLATE · 10,191 AG",
+  "subtitle": "Two Ways to Hold Arrakis — CHOAM Quasi-Fief, Imperial Full Fief, Landsraad Prestige & the Uncounted Desert",
+  "edition": "FRANK HERBERT · DUNE (1965) · BOOK I OPENING CALADAN BRIEFING & ARRAKEEN TRANSFER",
+  "preferDark": false,
+  "note": "Analytical authority plate anchored in Frank Herbert's Dune, Book I opening Caladan chapter: Paul recalls Thufir Hawat on House Harkonnen's eighty-year CHOAM quasi-fief contract and Duke Leto's dangerous Landsraad popularity, then recalls Dr. Wellington Yueh on the Imperial Regate's incomplete census of the desert-edge Fremen. Distinguishes legal title transfer from actual control of Arrakis and keeps no command arrow attaching the Fremen to either Great House.",
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780441172719",
+    "https://www.penguinrandomhouse.com/series/AU8/dune/",
+    "https://en.wikipedia.org/wiki/Dune_(novel)",
+    "https://en.wikipedia.org/wiki/Dune_(franchise)",
+    "https://dune.fandom.com/wiki/Timeline"
+  ],
+  "stops": [
+    {
+      "name": "Arrakis (Object of Two Titles)",
+      "at": [700, 456],
+      "major": true,
+      "note": "Sole planetary source of melange and object of two distinct legal arrangements: Harkonnen's outgoing CHOAM quasi-fief and Atreides's incoming full fief."
+    },
+    {
+      "name": "CHOAM Directorate",
+      "at": [145, 215],
+      "major": true,
+      "note": "Company named in the prior melange extraction contract (Book I, Paul recalls Hawat on the CHOAM contract)."
+    },
+    {
+      "name": "House Harkonnen",
+      "at": [356, 215],
+      "major": true,
+      "note": "Baron Vladimir Harkonnen's outgoing house; Hawat describes eighty years holding Arrakis under a quasi-fief contract."
+    },
+    {
+      "name": "Padishah Emperor Shaddam IV",
+      "at": [1045, 215],
+      "major": true,
+      "note": "House Corrino sovereign who grants the stronger full fief to House Atreides as a poisoned trap fearing Duke Leto's Landsraad prestige."
+    },
+    {
+      "name": "Great Houses of the Landsraad",
+      "at": [1255, 215],
+      "major": true,
+      "note": "Audience for Duke Leto's growing popularity in Hawat's Book I warning."
+    },
+    {
+      "name": "Imperial Regate Census",
+      "at": [1011, 379],
+      "major": true,
+      "note": "Imperial enumeration recalled by Paul through Dr. Yueh: counts urban settlements while leaving deep-desert Fremen uncounted."
+    },
+    {
+      "name": "Spacing Guild",
+      "at": [1152, 379],
+      "note": "Holds the interstellar folding monopoly paid in melange; enforces orbital silence during the Harkonnen-Corrino coup."
+    },
+    {
+      "name": "Bene Gesserit Sisterhood",
+      "at": [1292, 379],
+      "note": "Reverend Mother Mohiam tests Paul with the Gom Jabbar on Caladan while the Missionaria Protectiva seeds Fremen prophecy."
+    },
+    {
+      "name": "House Atreides (Duke Leto)",
+      "at": [145, 551],
+      "major": true,
+      "note": "Incoming holder of the Imperial full fief of Arrakis; stronger legal title leaves the house exposed to kanly and shield betrayal."
+    },
+    {
+      "name": "Paul Atreides & Lady Jessica",
+      "at": [356, 551],
+      "major": true,
+      "note": "Framing consciousness of the Caladan opening chapter; survive the fall of Arrakeen into the uncounted deep desert."
+    },
+    {
+      "name": "Thufir Hawat",
+      "at": [110, 705],
+      "note": "Atreides Mentat and Master of Assassins; explains the eighty-year CHOAM quasi-fief and warns of Leto's perilous Landsraad acclaim."
+    },
+    {
+      "name": "Dr. Wellington Yueh",
+      "at": [251, 705],
+      "note": "Suk physician whose account of the Imperial Regate census enters Paul's thoughts; broken through Wanna to drop Arrakeen's shields."
+    },
+    {
+      "name": "Fremen of the Deep Desert",
+      "at": [1045, 551],
+      "major": true,
+      "note": "People at the desert edge uncounted in Yueh's census account; no imperial command arrow attaches them to either Great House."
+    },
+    {
+      "name": "Liet-Kynes (Planetologist)",
+      "at": [1255, 551],
+      "major": true,
+      "note": "Imperial Judge of the Change and hidden Fremen ecological leader mediating between Arrakeen and Sietch Tabr."
+    },
+    {
+      "name": "Naib Stilgar & Sietch Tabr",
+      "at": [1045, 705],
+      "note": "Autonomous sietch leadership outside CHOAM and Imperial Regate rolls; receives Duncan Idaho and later Paul."
+    }
+  ],
+  "spec": {
+    "meta": {
+      "eyebrow": "MYTHOGRAPH · TENURE & CENSUS · 10,191 AG",
+      "title": "DUNE · ARRAKIS",
+      "subtitle": "Two Legal Tenures & the Uncounted Desert",
+      "provenance": "FRANK HERBERT · DUNE BOOK I · CALADAN BRIEFING"
+    },
+    "edgeTypes": [
+      {
+        "id": "tenure",
+        "label": "Title / Contract",
+        "desc": "CHOAM lease & full fief",
+        "glyph": "coin",
+        "stroke": "#b87618",
+        "arrow": "chevron",
+        "sw": 2.25,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "reputation",
+        "label": "Reputation / Balance",
+        "desc": "Landsraad & Guild leverage",
+        "glyph": "star",
+        "stroke": "#24527a",
+        "dash": [7, 3.5],
+        "arrow": "needle",
+        "sw": 1.85,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "trap",
+        "label": "Kanly / Betrayal",
+        "desc": "Sardaukar & shield drop",
+        "glyph": "dagger",
+        "stroke": "#9e2a2b",
+        "arrow": "barbed",
+        "sw": 2.1,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "ecology",
+        "label": "Desert Autonomy",
+        "desc": "Sietch, Kynes & water law",
+        "glyph": "weave",
+        "stroke": "#1f6a4e",
+        "dash": [8, 3, 2, 3],
+        "arrow": "open",
+        "sw": 2.05,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Census Gap / Report",
+        "desc": "Yueh account & blind spot",
+        "glyph": "question",
+        "stroke": "#7c5c3e",
+        "dash": [2.4, 3.4],
+        "arrow": "open",
+        "sw": 1.9,
+        "epistemic": "hypothesis"
+      }
+    ],
+    "legend": {
+      "edgeKeyTitle": "AUTHORITY KEY · TITLE, PRESTIGE, TRAP & ENUMERATION",
+      "grammar": {
+        "title": "SPEAKER SCOPE & RECORD GRAMMAR",
+        "confirmedLabel": "PRIMARY",
+        "confirmedDesc": "Book I briefing",
+        "altLabel": "? GAP",
+        "altDesc": "Uncounted / reported",
+        "altColor": "#7c5c3e",
+        "targetLabel": "TRAP FIEF",
+        "targetDesc": "Full title, fatal trap",
+        "targetColor": "#9e2a2b",
+        "facetsText": "I-V Five claims over Arrakis",
+        "chainText": "1-5 Transfer-to-seizure spine",
+        "chainColor": "#b87618"
+      }
+    },
+    "hub": {
+      "id": "arrakis-fief",
+      "emblem": "scales",
+      "banner": "ARRAKIS · TWO TITLES & UNCOUNTED DESERT",
+      "titleLines": ["ARRAKIS", "DUNE"],
+      "sublabel": "OBJECT OF TWO TITLES",
+      "kindLabel": "FIVE CLAIMS TO CONTROL",
+      "center": [700, 456],
+      "medallionRadius": 55,
+      "compassRadius": 172,
+      "cycleCaption": "Title Shift vs. Actual Power: I - II - III - IV - V",
+      "cycleCaptionAt": [706, 265],
+      "note": "Arrakis stands at the center of two asymmetric legal arrangements in Book I: House Harkonnen's outgoing eighty-year CHOAM quasi-fief and House Atreides's incoming Imperial full fief. Stronger parchment title grants neither reliable census knowledge nor command over the deep desert.",
+      "internalEdge": {
+        "from": "facet_i",
+        "to": "facet_ii",
+        "kind": "tenure",
+        "step": "1",
+        "label": "Title Shift",
+        "startAt": [580, 534],
+        "ctrlAt": [554, 489],
+        "endAt": [548, 446],
+        "pillAt": [557, 489]
+      },
+      "facets": [
+        {
+          "id": "facet_i",
+          "numeral": "I",
+          "domain": "OUTGOING QUASI-FIEF",
+          "name": "CHOAM Mining Lease",
+          "line1": "80-yr Harkonnen tenure",
+          "line2": "Hawat briefing (Book I)",
+          "accent": "#9e2a2b",
+          "at": [608, 566],
+          "size": [138, 66],
+          "note": "In Book I, Paul recalls Thufir Hawat's history: House Harkonnen held Arrakis for eighty years under a CHOAM quasi-fief extraction contract rather than outright feudal possession."
+        },
+        {
+          "id": "facet_ii",
+          "numeral": "II",
+          "domain": "INCOMING FULL FIEF",
+          "name": "Imperial Fief-Complete",
+          "line1": "Stronger parchment grant",
+          "line2": "Atreides exposed to trap",
+          "accent": "#24527a",
+          "at": [562, 412],
+          "size": [146, 66],
+          "note": "Shaddam IV elevates Arrakis from a CHOAM contract into a full fief for House Atreides; the apparent promotion strips Leto of Caladan's defenses without securing the planet."
+        },
+        {
+          "id": "facet_iii",
+          "numeral": "III",
+          "domain": "IMPERIAL ENUMERATION",
+          "name": "The Imperial Regate",
+          "line1": "Stops at desert edge",
+          "line2": "Yueh's census account",
+          "accent": "#7c5c3e",
+          "at": [700, 314],
+          "size": [146, 66],
+          "note": "Paul recalls Dr. Yueh explaining that Imperial Regate enumeration cannot count the Fremen beyond the sink towns, leaving every imperial strategist blind to desert numbers."
+        },
+        {
+          "id": "facet_iv",
+          "numeral": "IV",
+          "domain": "SPICE MONOPOLY",
+          "name": "Melange Chokepoint",
+          "line1": "Guild navigation toll",
+          "line2": "Real power over Imperium",
+          "accent": "#b87618",
+          "at": [840, 412],
+          "size": [138, 66],
+          "note": "Actual control of Arrakis rests not on the Emperor's charter but on the power to harvest—or destroy—the melange cycle upon which Spacing Guild navigation depends."
+        },
+        {
+          "id": "facet_v",
+          "numeral": "V",
+          "domain": "DEEP DESERT LAW",
+          "name": "Sietch & Sandworm",
+          "line1": "Outside Great Houses",
+          "line2": "No imperial command edge",
+          "accent": "#1f6a4e",
+          "at": [792, 566],
+          "size": [138, 66],
+          "note": "In the opening briefing, no command arrow attaches the Fremen to either Harkonnen or Atreides. Sietch water discipline and planetary ecology operate outside imperial administration."
+        }
+      ]
+    },
+    "zones": [
+      {
+        "id": "q1",
+        "numeral": "I",
+        "title": "OUTGOING QUASI-FIEF",
+        "subtitle": "HARKONNEN · 80 YRS",
+        "accent": "#9e2a2b",
+        "tint": "#9e2a2b",
+        "box": [28, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "choam",
+            "name": "CHOAM Directorate",
+            "role": "Melange Extraction Company",
+            "detail": "Prior quasi-fief contract (Bk I)",
+            "badge": "CONTRACT",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 172, 194, 86],
+            "note": "Combine Honnete Ober Advancer Mercantiles: the commercial monopoly named in Hawat's Caladan briefing as issuer of the prior Arrakis extraction contract. Outgoing contract terms cannot be copied onto the incoming full fief."
+          },
+          {
+            "id": "harkonnen",
+            "name": "House Harkonnen",
+            "role": "Baron Vladimir · Outgoing",
+            "detail": "80 yrs on Arrakis; plots kanly",
+            "badge": "QUASI-FIEF",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [260, 172, 192, 86],
+            "note": "Outgoing holder of Arrakis for eighty years under the CHOAM contract (Book I, Paul recalls Hawat). Feigns sullen withdrawal while stockpiling spice and secretly coordinating Sardaukar legions with Shaddam IV."
+          },
+          {
+            "id": "rabban",
+            "name": "Glossu Rabban",
+            "role": "Outgoing Governor · Beast",
+            "detail": "Extractive quota terror",
+            "badge": "ENFORCER",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [48, 336, 194, 86],
+            "note": "Baron Harkonnen's brutal nephew installed to squeeze Arrakis dry—blindly dismissing the Fremen as negligible desert vermin while provoking sietch hostility."
+          },
+          {
+            "id": "piter",
+            "name": "Piter de Vries",
+            "role": "Twisted Mentat · Architect",
+            "detail": "Designs Yueh shield betrayal",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [260, 336, 192, 86],
+            "note": "Harkonnen Mentat who crafts the operational blueprint to break Dr. Yueh's Imperial Conditioning and annihilate Duke Leto inside Arrakeen before dying to Leto's poison tooth."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "numeral": "II",
+        "title": "CROWN & CENSUS",
+        "subtitle": "KAITAIN · LANDSRAAD",
+        "accent": "#b87618",
+        "tint": "#b87618",
+        "box": [934, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "corrino",
+            "name": "Emperor Shaddam IV",
+            "role": "House Corrino · Padishah",
+            "detail": "Fears Leto; lends Sardaukar",
+            "badge": "IMPERIUM",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [948, 172, 194, 86],
+            "note": "Padishah Emperor who fears Duke Leto's rising stature in the Landsraad and Atreides military training; uses the apparent promotion to full fief of Arrakis to isolate and destroy House Atreides."
+          },
+          {
+            "id": "landsraad",
+            "name": "Great Houses (Landsraad)",
+            "role": "Audience for Leto's Acclaim",
+            "detail": "Hawat's warning (Book I)",
+            "badge": "REPUTATION",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [1158, 172, 194, 86],
+            "note": "Assembly of Great Houses serving as audience for Duke Leto's popularity (Book I, Hawat's warning). No formal vote count is supplied in the opening briefing, yet Leto's reputation alarms the Throne."
+          },
+          {
+            "id": "census",
+            "name": "Imperial Regate",
+            "role": "Official Enumeration",
+            "detail": "Fremen uncounted (Yueh)",
+            "badge": "CENSUS",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [948, 336, 126, 86],
+            "note": "Official imperial population census entering Paul's thoughts through Dr. Yueh in Book I: treats desert-edge Fremen as a sparse remnant because imperial surveyors cannot enumerate the deep desert."
+          },
+          {
+            "id": "guild",
+            "name": "Spacing Guild",
+            "role": "Heighliner Monopoly",
+            "detail": "Bribed into orbital blind",
+            "badge": "MONOPOLY",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [1090, 336, 124, 86],
+            "note": "Controls all interstellar transit via melange-guided Navigators; collects secret Fremen spice bribes to prohibit weather satellites over the southern hemisphere."
+          },
+          {
+            "id": "bene_gesserit",
+            "name": "Bene Gesserit",
+            "role": "Mohiam · Gom Jabbar",
+            "detail": "Caladan test & prophecy",
+            "badge": "BREEDING",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [1230, 336, 124, 86],
+            "note": "Reverend Mother Gaius Helen Mohiam administers the Gom Jabbar test on Caladan while the Sisterhood's Missionaria Protectiva long ago planted protective legends across Arrakis."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "numeral": "III",
+        "title": "INCOMING FULL FIEF",
+        "subtitle": "ATREIDES · CALADAN",
+        "accent": "#24527a",
+        "tint": "#24527a",
+        "box": [28, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "atreides",
+            "name": "House Atreides · Leto",
+            "role": "Incoming Full Fief Holder",
+            "detail": "Stronger title; fatal trap",
+            "badge": "TRAP FIEF",
+            "badgeTone": "target",
+            "status": "detainee",
+            "canonStamp": "FULL FIEF",
+            "box": [48, 508, 194, 86],
+            "note": "Duke Leto's incoming house receives Arrakis in fief-complete (Book I, Paul recalls Hawat). Aware the Imperial grant is a trap, Leto hopes desert power and upright governance will outweigh Harkonnen sabotage."
+          },
+          {
+            "id": "paul_jessica",
+            "name": "Paul & Lady Jessica",
+            "role": "Briefing Frame · Survivors",
+            "detail": "Caladan study to deep desert",
+            "badge": "PROTAGONIST",
+            "badgeTone": "cobalt",
+            "status": "protagonist",
+            "box": [260, 508, 192, 86],
+            "note": "Paul's Caladan recollections anchor both Hawat's contract history and Yueh's census note in Book I; fleeing Arrakeen's collapse, Paul and Jessica cross into the uncounted desert world."
+          },
+          {
+            "id": "hawat",
+            "name": "Thufir Hawat",
+            "role": "Mentat · Assassins",
+            "detail": "CHOAM & Landsraad brief",
+            "badge": "SPEAKER",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [48, 662, 124, 86],
+            "note": "Primary speaker for the political-legal half of the opening briefing: explains Harkonnen's eighty-year CHOAM extraction history and warns that Leto's Landsraad acclaim provokes imperial envy."
+          },
+          {
+            "id": "yueh",
+            "name": "Dr. Wellington Yueh",
+            "role": "Suk Doctor · Traitor",
+            "detail": "Census note; drops shield",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [189, 662, 124, 86],
+            "note": "Primary speaker for the enumeration half of Paul's Book I thoughts (Imperial Regate census gap), even as Harkonnen captivity of Wanna compels him to lower Arrakeen's house shields."
+          },
+          {
+            "id": "idaho_halleck",
+            "name": "Idaho & Halleck",
+            "role": "Envoy & Warmaster",
+            "detail": "Sietch embassy & smugglers",
+            "badge": "OFFICERS",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [330, 662, 124, 86],
+            "note": "Duncan Idaho serves as Duke Leto's envoy living among Stilgar's Fremen, while Gurney Halleck preserves surviving Atreides troops among Arrakis smugglers after the sack."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "numeral": "IV",
+        "title": "OUTSIDE THE CENSUS",
+        "subtitle": "FREMEN · DEEP DESERT",
+        "accent": "#1f6a4e",
+        "tint": "#1f6a4e",
+        "box": [934, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "fremen",
+            "name": "Fremen of Arrakis",
+            "role": "Uncounted Desert People",
+            "detail": "Outside Regate; no House leash",
+            "badge": "UNCOUNTED",
+            "badgeTone": "emerald",
+            "status": "protagonist",
+            "box": [948, 508, 194, 86],
+            "note": "People at the desert edge in Yueh's Book I account, uncounted by the Imperial Regate. No universal Fremen allegiance or imperial command edge exists at the time of the transfer."
+          },
+          {
+            "id": "kynes",
+            "name": "Liet-Kynes",
+            "role": "Imperial Planetologist · Judge",
+            "detail": "Hidden sietch ecological plan",
+            "badge": "MEDIATOR",
+            "badgeTone": "emerald",
+            "status": "deceased",
+            "box": [1158, 508, 194, 86],
+            "note": "Serves openly as Imperial Judge of the Change overseeing the fief handover while secretly directing generations of Fremen water collection and planetary terraforming."
+          },
+          {
+            "id": "stilgar",
+            "name": "Naib Stilgar",
+            "role": "Sietch Tabr Leader",
+            "detail": "Receives Idaho; guards sietch",
+            "badge": "AUTONOMY",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [948, 662, 194, 86],
+            "note": "Refuses imperial clienthood yet respects Duke Leto's integrity through Duncan Idaho, later sheltering Paul and Jessica under strict water-bond custom."
+          },
+          {
+            "id": "chani_sayyadina",
+            "name": "Chani & Sayyadina",
+            "role": "Sietch Memory · Water of Life",
+            "detail": "Autonomous desert continuity",
+            "badge": "SIETCH LAW",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [1158, 662, 194, 86],
+            "note": "Kynes's daughter Chani and the Fremen Reverend Mothers guard sietch law, spice-agony lineage, and desert survival entirely outside CHOAM ledgers."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_choam_harkonnen",
+        "from": "choam",
+        "to": "harkonnen",
+        "kind": "tenure",
+        "step": "2",
+        "label": "Melange extraction",
+        "points": [[186, 258], [186, 276], [300, 276], [300, 258]],
+        "labelAt": [243, 276]
+      },
+      {
+        "id": "e_harkonnen_arrakis",
+        "from": "harkonnen",
+        "to": "facet_i",
+        "kind": "tenure",
+        "label": "Outgoing quasi-fief (80 yrs)",
+        "points": [[452, 232], [516, 232], [516, 548], [539, 548]],
+        "labelAt": [516, 304]
+      },
+      {
+        "id": "e_atreides_arrakis",
+        "from": "atreides",
+        "to": "facet_ii",
+        "kind": "tenure",
+        "label": "Incoming full fief",
+        "points": [[180, 508], [180, 452], [480, 452], [480, 412], [489, 412]],
+        "labelAt": [336, 452]
+      },
+      {
+        "id": "e_corrino_atreides",
+        "from": "corrino",
+        "to": "atreides",
+        "kind": "trap",
+        "step": "3",
+        "label": "Poisoned full fief grant",
+        "points": [[948, 196], [472, 196], [472, 488], [145, 488], [145, 508]],
+        "labelAt": [700, 196]
+      },
+      {
+        "id": "e_landsraad_atreides",
+        "from": "landsraad",
+        "to": "atreides",
+        "kind": "reputation",
+        "label": "Leto enjoys Landsraad popularity",
+        "points": [[1255, 172], [1255, 152], [44, 152], [44, 528], [48, 528]],
+        "labelAt": [700, 152]
+      },
+      {
+        "id": "e_corrino_harkonnen",
+        "from": "corrino",
+        "to": "harkonnen",
+        "kind": "trap",
+        "label": "Secret Sardaukar collusion",
+        "points": [[948, 232], [452, 232]],
+        "labelAt": [700, 232]
+      },
+      {
+        "id": "e_harkonnen_rabban",
+        "from": "harkonnen",
+        "to": "rabban",
+        "kind": "tenure",
+        "label": "Brutal spice quota",
+        "points": [[286, 258], [286, 304], [145, 304], [145, 336]],
+        "labelAt": [202, 304]
+      },
+      {
+        "id": "e_harkonnen_piter",
+        "from": "harkonnen",
+        "to": "piter",
+        "kind": "trap",
+        "label": "Plots kanly ambush",
+        "points": [[374, 258], [374, 336]],
+        "labelAt": [374, 304]
+      },
+      {
+        "id": "e_piter_yueh",
+        "from": "piter",
+        "to": "yueh",
+        "kind": "trap",
+        "label": "Breaks Suk loyalty",
+        "points": [[292, 422], [292, 438], [251, 438], [251, 662]],
+        "labelAt": [251, 438]
+      },
+      {
+        "id": "e_yueh_atreides",
+        "from": "yueh",
+        "to": "atreides",
+        "kind": "trap",
+        "step": "4",
+        "label": "Drops shields",
+        "points": [[206, 662], [206, 594]],
+        "labelAt": [206, 642]
+      },
+      {
+        "id": "e_hawat_paul",
+        "from": "hawat",
+        "to": "paul_jessica",
+        "kind": "reputation",
+        "label": "CHOAM & Landsraad brief",
+        "points": [[110, 662], [110, 612], [326, 612], [326, 594]],
+        "labelAt": [286, 612]
+      },
+      {
+        "id": "e_yueh_census",
+        "from": "yueh",
+        "to": "facet_iii",
+        "kind": "hypothesis",
+        "label": "Recalls Regate gap",
+        "points": [[272, 662], [272, 646], [532, 646], [532, 314], [627, 314]],
+        "labelAt": [400, 646]
+      },
+      {
+        "id": "e_census_fremen",
+        "from": "census",
+        "to": "fremen",
+        "kind": "hypothesis",
+        "label": "Uncounted (Yueh)",
+        "points": [[1011, 422], [1011, 508]],
+        "labelAt": [1011, 464]
+      },
+      {
+        "id": "e_census_facet",
+        "from": "census",
+        "to": "facet_iii",
+        "kind": "hypothesis",
+        "label": "Stops at desert edge",
+        "points": [[948, 356], [898, 356], [898, 314], [773, 314]],
+        "labelAt": [852, 314]
+      },
+      {
+        "id": "e_guild_spice",
+        "from": "guild",
+        "to": "facet_iv",
+        "kind": "reputation",
+        "label": "Spice toll",
+        "points": [[1152, 422], [1152, 444], [909, 444], [909, 412]],
+        "labelAt": [1100, 444]
+      },
+      {
+        "id": "e_bg_paul",
+        "from": "bene_gesserit",
+        "to": "paul_jessica",
+        "kind": "reputation",
+        "label": "Gom Jabbar test (Caladan)",
+        "points": [[1292, 422], [1292, 466], [460, 466], [460, 536], [452, 536]],
+        "labelAt": [696, 466],
+        "suppressLabel": true,
+        "glyphPin": [1292, 456]
+      },
+      {
+        "id": "e_kynes_fremen",
+        "from": "kynes",
+        "to": "fremen",
+        "kind": "ecology",
+        "label": "Ecological judge",
+        "points": [[1198, 594], [1198, 614], [1102, 614], [1102, 594]],
+        "labelAt": [1150, 614]
+      },
+      {
+        "id": "e_fremen_facet_v",
+        "from": "fremen",
+        "to": "facet_v",
+        "kind": "ecology",
+        "label": "Deep-desert water law",
+        "points": [[948, 566], [861, 566]],
+        "labelAt": [904, 548]
+      },
+      {
+        "id": "e_stilgar_fremen",
+        "from": "stilgar",
+        "to": "fremen",
+        "kind": "ecology",
+        "label": "Sietch Tabr council",
+        "points": [[1045, 662], [1045, 594]],
+        "labelAt": [1045, 628]
+      },
+      {
+        "id": "e_chani_kynes",
+        "from": "chani_sayyadina",
+        "to": "kynes",
+        "kind": "ecology",
+        "label": "Sayyadina lineage",
+        "points": [[1255, 662], [1255, 594]],
+        "labelAt": [1255, 628]
+      },
+      {
+        "id": "e_idaho_stilgar",
+        "from": "idaho_halleck",
+        "to": "stilgar",
+        "kind": "ecology",
+        "label": "Leto's embassy to Sietch Tabr",
+        "points": [[454, 705], [948, 705]],
+        "labelAt": [700, 705]
+      },
+      {
+        "id": "e_fremen_monopoly",
+        "from": "fremen",
+        "to": "facet_iv",
+        "kind": "ecology",
+        "step": "5",
+        "label": "Uncounted desert seizes the melange chokepoint & breaks Corrino's trap",
+        "points": [[1045, 594], [1045, 624], [840, 624], [840, 445]],
+        "labelAt": [700, 760],
+        "labelPillAt": [700, 756],
+        "emphasis": true
+      }
+    ],
+    "ledgers": [
+      {
+        "id": "ledger_1",
+        "numeral": "LEDGER I",
+        "title": "FROM QUASI-FIEF TO FULL FIEF (BOOK I BRIEFING)",
+        "accent": "#b87618",
+        "glyph": "coin",
+        "flowKind": "chain",
+        "steps": [
+          { "tag": "1", "text": "Title Shift" },
+          { "tag": "2", "text": "CHOAM 80y" },
+          { "tag": "3", "text": "Full Fief" },
+          { "tag": "4", "text": "Shields" },
+          { "tag": "5", "text": "Desert" }
+        ],
+        "lines": [
+          "Paul recalls Thufir Hawat distinguishing Harkonnen's 80-year CHOAM extraction",
+          "contract from House Atreides's incoming full fief. The stronger title acts as an",
+          "imperial snare triggered by Leto's Landsraad acclaim rather than assured dominion."
+        ],
+        "footer": "PRIMARY TEXT · FRANK HERBERT, DUNE BOOK I (CALADAN OPENING)",
+        "relatedIds": ["choam", "harkonnen", "atreides", "corrino", "landsraad", "facet_i", "facet_ii"]
+      },
+      {
+        "id": "ledger_2",
+        "numeral": "LEDGER II",
+        "title": "LEGAL CHARTER VS. IMPERIAL ENUMERATION GAP",
+        "accent": "#7c5c3e",
+        "glyph": "question",
+        "flowKind": "compare",
+        "rumor": "IMPERIAL REGATE: Fremen uncounted beyond the desert edge (Yueh's account)",
+        "confirmed": "LIMIT: No vote count, no universal Fremen allegiance & no House command arrow",
+        "lines": [
+          "Hawat's contract history and Yueh's census account answer distinct questions:",
+          "title on parchment does not confer demographic knowledge. Outgoing CHOAM terms",
+          "cannot be copied onto the incoming fief, and neither House commands the Fremen."
+        ],
+        "footer": "EVIDENTIARY LIMIT · OPENING BRIEFING SCOPE PRESERVED",
+        "relatedIds": ["census", "yueh", "fremen", "facet_iii", "facet_v"]
+      },
+      {
+        "id": "ledger_3",
+        "numeral": "LEDGER III",
+        "title": "THREE SPEAKERS & THE UNCOUNTED THIRD POLE",
+        "accent": "#1f6a4e",
+        "glyph": "weave",
+        "flowKind": "triad",
+        "nodes": ["Hawat (CHOAM)", "Yueh (Census)", "Kynes (Desert)"],
+        "lines": [
+          "Keeping each claim tied to its Book I speaker exposes the fatal blind spot of the",
+          "Imperium. While Shaddam IV and Baron Harkonnen manipulate legal tenure and shields,",
+          "uncounted Fremen sietches and Guild spice bribes govern Arrakis's true balance."
+        ],
+        "footer": "ANCHORS · GOM JABBAR (CALADAN) TO ARRAKEEN TRANSFER (10,191 AG)",
+        "relatedIds": ["hawat", "yueh", "kynes", "stilgar", "fremen", "paul_jessica"]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Board"
+      },
+      {
+        "id": "caladan-briefing",
+        "label": "Caladan Briefing"
+      },
+      {
+        "id": "chain-only",
+        "label": "Transfer Chain"
+      },
+      {
+        "id": "confirmed",
+        "label": "Legal & Canon"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Census Gap"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Arrakis Transfer Chain",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Transfer Steps",
+      "stops": [
+        {
+          "value": 0,
+          "id": "step-1",
+          "label": "Step 1 · Quasi-Fief to Full Fief",
+          "detail": "Arrakis shifts from a CHOAM extraction lease to an Imperial full fief"
+        },
+        {
+          "value": 1,
+          "id": "step-2",
+          "label": "Step 2 · CHOAM 80-Year Contract",
+          "detail": "Hawat recounts House Harkonnen's eighty years under CHOAM melange contract"
+        },
+        {
+          "value": 2,
+          "id": "step-3",
+          "label": "Step 3 · Corrino's Poisoned Grant",
+          "detail": "Shaddam IV uses Leto's Landsraad acclaim to lure Atreides onto Arrakis"
+        },
+        {
+          "value": 3,
+          "id": "step-4",
+          "label": "Step 4 · Yueh Drops the Shields",
+          "detail": "Harkonnen kanly and Sardaukar legions shatter Atreides parchment tenure"
+        },
+        {
+          "value": 4,
+          "id": "step-5",
+          "label": "Step 5 · Desert Seizes Monopoly",
+          "detail": "Uncounted Fremen force overturns imperial charters via melange control"
+        }
+      ]
+    },
+    "eras": [
+      {
+        "id": "caladan-briefing",
+        "label": "Book I · Opening Caladan Briefing",
+        "note": "Exact seven-node core of the Book I Caladan briefing: CHOAM, Harkonnen, Landsraad, Atreides, Imperial Regate, Fremen, and speakers Hawat, Yueh, and Paul.",
+        "nodeIds": [
+          "choam",
+          "harkonnen",
+          "landsraad",
+          "atreides",
+          "paul_jessica",
+          "hawat",
+          "yueh",
+          "census",
+          "fremen"
+        ],
+        "order": 1
+      },
+      {
+        "id": "arrakeen-fall",
+        "label": "Book I–II · Fall of Arrakeen & Deep Desert",
+        "note": "Operational trap and desert shift: Shaddam IV, Piter, Yueh, Atreides, Paul, Kynes, Stilgar, and Fremen.",
+        "nodeIds": [
+          "corrino",
+          "harkonnen",
+          "piter",
+          "atreides",
+          "yueh",
+          "paul_jessica",
+          "idaho_halleck",
+          "fremen",
+          "kynes",
+          "stilgar",
+          "guild"
+        ],
+        "order": 2
+      }
+    ],
+    "lenses": [
+      {
+        "id": "q1",
+        "label": "Outgoing Quasi-Fief",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q2",
+        "label": "Crown, Landsraad & Census",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q3",
+        "label": "Incoming Full Fief",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q4",
+        "label": "Outside the Census",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "tenure",
+        "label": "Title / Contract",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "reputation",
+        "label": "Reputation / Balance",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "trap",
+        "label": "Kanly / Betrayal",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "ecology",
+        "label": "Desert Autonomy",
+        "group": "Authority Vectors"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Census Gap / Report",
+        "group": "Authority Vectors"
+      }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "caladan-opening-briefing",
+        "label": "Book I · Opening Caladan Briefing",
+        "note": "Isolates the opening Caladan briefing (CHOAM, Harkonnen, Atreides, Landsraad, Regate, and Fremen) verifying no command arrow binds Fremen to either House.",
+        "mode": "caladan-briefing"
+      },
+      {
+        "id": "census-blind-spot",
+        "label": "Imperial Regate Census Gap",
+        "note": "Highlights Yueh's enumeration account showing the Fremen uncounted beyond the desert edge while legal titles change hands.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "title-to-seizure-chain",
+        "label": "Transfer Chain (Steps 1–5)",
+        "note": "Traces all five stages from Harkonnen's CHOAM lease and Corrino's poisoned full fief to Fremen control of melange.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "leto-poisoned-fief",
+        "label": "Duke Leto · Poisoned Full Fief",
+        "note": "Expands House Atreides's 2-hop encirclement across Landsraad prestige, Corrino's grant, and Yueh's shield betrayal.",
+        "focusId": "atreides",
+        "hops": 2,
+        "filterIds": [
+          "tenure",
+          "reputation",
+          "trap"
+        ]
+      },
+      {
+        "id": "fremen-desert-autonomy",
+        "label": "Deep Desert · Outside the Census",
+        "note": "Isolates Fremen, Liet-Kynes, Stilgar, and Chani operating autonomously outside Imperial Regate and CHOAM ledgers.",
+        "focusId": "fremen",
+        "hops": 2
+      }
+    ]
+  }
+}

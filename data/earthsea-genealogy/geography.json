@@ -1,0 +1,1408 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    256,
+    36
+  ],
+  "sources": [
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf#page=17",
+    "https://www.everand.com/book/224291741/The-Tombs-of-Atuan",
+    "https://www.simonandschuster.com/books/The-Farthest-Shore/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459939",
+    "https://www.simonandschuster.com/books/Tehanu/Ursula-K-Le-Guin/Earthsea-Cycle/9781442459953",
+    "https://www.simonandschuster.com/books/The-Books-of-Earthsea/Ursula-K-Le-Guin/Earthsea-Cycle/9781481465588",
+    "https://theses.gla.ac.uk/5749/1/2014kamranphd.pdf#page=143",
+    "https://chukyo-u.repo.nii.ac.jp/record/16529/files/KJ00004532551.pdf#page=4",
+    "https://repository.up.ac.za/bitstream/2263/31214/1/Ismail_Shifting_2010.pdf#page=182"
+  ],
+  "note": "Distinguishes childhood names, Passage names and household names across Gont, Atuan, Havnor and Glade while keeping spoken dragon kin terms unranked and free of biological descent closure.",
+  "houses": [
+    {
+      "id": "ten-alders",
+      "name": "Ten Alders & Gont",
+      "color": "#2f6b4f",
+      "note": "Ged’s childhood household, six older brothers and Ogion at the Passage."
+    },
+    {
+      "id": "oak-farm",
+      "name": "Atuan & Oak Farm",
+      "color": "#7b4b2a",
+      "note": "Tenar’s birth home, Flint’s Oak Farm household and foster care of Tehanu."
+    },
+    {
+      "id": "dragons",
+      "name": "Dragons (Spoken Kin)",
+      "color": "#8e2c2c",
+      "note": "Dragon kin terms recorded strictly as spoken address and self-report."
+    },
+    {
+      "id": "enlad",
+      "name": "House of Enlad",
+      "color": "#2b547e",
+      "note": "Morred’s claimed line descending to King Lebannen."
+    },
+    {
+      "id": "kargad",
+      "name": "Kargad Empire",
+      "color": "#8c6220",
+      "note": "High King Thol and Princess Seserakh."
+    },
+    {
+      "id": "glade",
+      "name": "Glade & Re Albi",
+      "color": "#5c4b7d",
+      "note": "Households of Diamond, Rose of Glade and Alder."
+    }
+  ],
+  "bands": [
+    {
+      "id": "gont-and-atuan",
+      "label": "Gont & Atuan · Ten Alders & Oak Farm",
+      "left": 24,
+      "right": 576,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2f6b4f"
+    },
+    {
+      "id": "dragons-spoken-kin",
+      "label": "Dragons · Spoken Kinship (Unranked)",
+      "left": 594,
+      "right": 938,
+      "top": 72,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#8e2c2c"
+    },
+    {
+      "id": "havnor-and-reaches",
+      "label": "Enlad, Kargad, Glade & Re Albi",
+      "left": 956,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2b547e"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aunt",
+      "name": "Witch of Ten Alders",
+      "at": [
+        104,
+        150
+      ],
+      "kind": "person",
+      "house": "ten-alders",
+      "epithet": "Mother’s sister · teacher",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Sister to Ged’s mother who teaches Duny early spells and removes him at his Passage ceremony. Distinct from Tangle.",
+      "refs": [
+        0
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Ten Alders"
+    },
+    {
+      "id": "mother",
+      "name": "Ged’s Mother",
+      "at": [
+        262,
+        150
+      ],
+      "kind": "person",
+      "house": "ten-alders",
+      "epithet": "Bestower of Duny",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Dies before Ged turns one, having given him the childhood name Duny.",
+      "refs": [
+        0
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Ten Alders"
+    },
+    {
+      "id": "smith",
+      "name": "Bronzesmith of Ten Alders",
+      "at": [
+        452,
+        150
+      ],
+      "kind": "person",
+      "house": "ten-alders",
+      "epithet": "Ged’s father",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Village bronzesmith on Gont, father of Ged and his six older brothers.",
+      "refs": [
+        0
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Ten Alders"
+    },
+    {
+      "id": "ogion",
+      "name": "Ogion",
+      "at": [
+        104,
+        285
+      ],
+      "kind": "person",
+      "house": "ten-alders",
+      "epithet": "Mage of Re Albi · namer",
+      "routeNames": [
+        "Ogion"
+      ],
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "major": true,
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Speaks the true name Ged at the boy’s Passage at thirteen and later shelters Tenar on Gont.",
+      "refs": [
+        0
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Gont"
+    },
+    {
+      "id": "ged",
+      "name": "Ged",
+      "at": [
+        262,
+        285
+      ],
+      "kind": "person",
+      "house": "ten-alders",
+      "epithet": "Duny · Sparrowhawk",
+      "routeNames": [
+        "Ged"
+      ],
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "major": true,
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Called Duny by his mother, named Ged by Ogion at thirteen and known everyday as Sparrowhawk. Later Archmage of Roke and companion of Tenar.",
+      "refs": [
+        0,
+        4
+      ],
+      "forms": [
+        {
+          "name": "Duny",
+          "kind": "name",
+          "context": "A Wizard of Earthsea, childhood name before the Passage.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 0
+        },
+        {
+          "name": "Sparrowhawk",
+          "kind": "alias",
+          "context": "A Wizard of Earthsea, everyday use-name.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Ged",
+          "kind": "name",
+          "context": "A Wizard of Earthsea, true name spoken by Ogion at the Passage.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 1
+        }
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Ten Alders · Roke",
+      "activeForms": {
+        "0": "Duny",
+        "1": "Ged",
+        "2": "Sparrowhawk",
+        "3": "Ged"
+      }
+    },
+    {
+      "id": "ged-brothers",
+      "name": "Six Older Brothers",
+      "at": [
+        452,
+        285
+      ],
+      "kind": "lineage",
+      "house": "ten-alders",
+      "epithet": "Counted sibling group",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "A Wizard of Earthsea · Warriors in the Mist",
+      "note": "Retained as a counted group of six older brothers without individual biographies, following E1.",
+      "refs": [
+        0
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "faction": "Ten Alders"
+    },
+    {
+      "id": "father",
+      "name": "Tenar’s Father",
+      "at": [
+        188,
+        430
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Atuan household",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "The Tombs of Atuan · Prologue at the hut",
+      "note": "Kargish father whose six-year-old daughter Tenar is taken to the Tombs of Atuan.",
+      "refs": [
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Atuan"
+    },
+    {
+      "id": "matron",
+      "name": "Tenar’s Mother",
+      "at": [
+        344,
+        430
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Atuan household",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "The Tombs of Atuan · Prologue at the hut",
+      "note": "Mourns the removal of Tenar’s name when the priestesses claim her daughter as Arha.",
+      "refs": [
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Atuan"
+    },
+    {
+      "id": "manan",
+      "name": "Manan",
+      "at": [
+        494,
+        430
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Guardian at the Tombs",
+      "routeNames": [
+        "Manan"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "The Tombs of Atuan · Arha’s question to Manan",
+      "note": "Eunuch attendant and guardian who watches over young Arha at the Place of the Tombs.",
+      "refs": [
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Atuan"
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "at": [
+        132,
+        565
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Oak Farm husband",
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "Tehanu · A Bad Thing, Oak Farm",
+      "note": "Gontish farmer who marries Tenar, calls her Goha and fathers Apple and Spark; already dead when Tehanu opens.",
+      "refs": [
+        3,
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Oak Farm"
+    },
+    {
+      "id": "tenar",
+      "name": "Tenar",
+      "at": [
+        322,
+        565
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Arha · Goha of Oak Farm",
+      "routeNames": [
+        "Tenar"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "major": true,
+      "locator": "The Tombs of Atuan · Prologue · Tehanu · Oak Farm",
+      "note": "Born Tenar on Atuan, dedicated as Arha the Eaten One, renamed Goha by Flint on Gont, mother of Apple and Spark and foster mother of Therru.",
+      "refs": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "forms": [
+        {
+          "name": "Tenar",
+          "kind": "name",
+          "context": "The Tombs of Atuan, birth name before dedication.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 0
+        },
+        {
+          "name": "Arha",
+          "kind": "title",
+          "context": "The Tombs of Atuan, titular identity at the Place of the Tombs.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Goha",
+          "kind": "name",
+          "context": "Tehanu, Gontish household name given by Flint.",
+          "refs": [
+            3,
+            4
+          ],
+          "eraOrder": 2
+        }
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Atuan · Oak Farm",
+      "activeForms": {
+        "0": "Tenar",
+        "1": "Arha",
+        "2": "Goha",
+        "3": "Tenar"
+      }
+    },
+    {
+      "id": "merchant",
+      "name": "Valmouth Merchant",
+      "at": [
+        92,
+        712
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Apple’s husband",
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "Tehanu · A Bad Thing, Oak Farm",
+      "note": "Merchant of Valmouth married to Tenar’s daughter Apple before the events of Tehanu.",
+      "refs": [
+        3,
+        4
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Oak Farm"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "at": [
+        228,
+        712
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Tenar & Flint’s daughter",
+      "routeNames": [
+        "Apple"
+      ],
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "Tehanu · Recollection of naming Apple and Spark",
+      "note": "Daughter of Tenar and Flint, married into a Valmouth merchant household.",
+      "refs": [
+        3,
+        4
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Oak Farm"
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "at": [
+        358,
+        712
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Tenar & Flint’s son",
+      "routeNames": [
+        "Spark"
+      ],
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "Tehanu · Recollection of naming Apple and Spark",
+      "note": "Son of Tenar and Flint who goes to sea and returns to claim Oak Farm.",
+      "refs": [
+        3,
+        4
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Oak Farm"
+    },
+    {
+      "id": "tehanu",
+      "name": "Tehanu",
+      "at": [
+        496,
+        712
+      ],
+      "kind": "person",
+      "house": "oak-farm",
+      "epithet": "Therru · foster daughter",
+      "routeNames": [
+        "Tehanu"
+      ],
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "major": true,
+      "locator": "Tehanu · Cliff at Re Albi",
+      "note": "Burned child taken in by Tenar at Oak Farm as Therru; named Tehanu and addressed as child by Kalessin.",
+      "refs": [
+        3,
+        4,
+        5
+      ],
+      "forms": [
+        {
+          "name": "Therru",
+          "kind": "name",
+          "context": "Tehanu, child in Tenar’s care at Oak Farm.",
+          "refs": [
+            3,
+            4
+          ],
+          "eraOrder": 2
+        },
+        {
+          "name": "Tehanu",
+          "kind": "name",
+          "context": "Tehanu, true name spoken by Kalessin on the cliff.",
+          "refs": [
+            4,
+            5
+          ],
+          "eraOrder": 3
+        }
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Oak Farm · Dragons",
+      "activeForms": {
+        "2": "Therru",
+        "3": "Tehanu"
+      }
+    },
+    {
+      "id": "kalessin",
+      "name": "Kalessin",
+      "at": [
+        776,
+        200
+      ],
+      "kind": "animal",
+      "house": "dragons",
+      "epithet": "The Eldest · spoken kin",
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "major": true,
+      "locator": "Tehanu · Cliff at Re Albi",
+      "note": "Ancient dragon who addresses Therru as child, speaks her true name Tehanu and entrusts her to Ged and Tenar.",
+      "refs": [
+        4,
+        5
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Dragons"
+    },
+    {
+      "id": "irian",
+      "name": "Irian",
+      "at": [
+        776,
+        435
+      ],
+      "kind": "person",
+      "house": "dragons",
+      "epithet": "Orm Irian · Dragon Council",
+      "routeNames": [
+        "Irian"
+      ],
+      "era": "The Other Wind · Havnor Council",
+      "status": "canonical",
+      "major": true,
+      "locator": "The Other Wind · The Dragon Council",
+      "note": "Introduces herself before King Lebannen as Orm Irian, naming Kalessin, Tehanu, Orm Embar and Ammaud in spoken dragon kin terms.",
+      "refs": [
+        4,
+        6
+      ],
+      "forms": [
+        {
+          "name": "Irian",
+          "kind": "name",
+          "context": "The Other Wind, retrospective account of Old Iria.",
+          "refs": [
+            4,
+            6
+          ],
+          "eraOrder": 3
+        },
+        {
+          "name": "Orm Irian",
+          "kind": "name",
+          "context": "The Other Wind, formal self-introduction before the king.",
+          "refs": [
+            4,
+            6
+          ],
+          "eraOrder": 3
+        }
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Dragons",
+      "activeForms": {
+        "3": "Orm Irian"
+      }
+    },
+    {
+      "id": "orm",
+      "name": "Orm Embar",
+      "at": [
+        704,
+        610
+      ],
+      "kind": "animal",
+      "house": "dragons",
+      "epithet": "Dragon of Selidor",
+      "routeNames": [
+        "Orm Embar"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "The Other Wind · The Dragon Council",
+      "note": "Named by Irian as sibling in spoken dragon kinship during the council at Havnor.",
+      "refs": [
+        4,
+        6
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Dragons"
+    },
+    {
+      "id": "ammaud",
+      "name": "Ammaud",
+      "at": [
+        866,
+        610
+      ],
+      "kind": "animal",
+      "house": "dragons",
+      "epithet": "Dragon emissary",
+      "era": "The Other Wind · Havnor Council",
+      "status": "canonical",
+      "locator": "The Other Wind · The Dragon Council",
+      "note": "Named by Irian as brother in explaining Ammaud’s mission before the court at Havnor.",
+      "refs": [
+        4,
+        6
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Dragons"
+    },
+    {
+      "id": "morred",
+      "name": "Morred",
+      "at": [
+        1062,
+        150
+      ],
+      "kind": "person",
+      "house": "enlad",
+      "epithet": "Ancient hero-king",
+      "era": "Childhood & Passage",
+      "status": "canonical",
+      "locator": "The Farthest Shore · Opening audience on Roke",
+      "note": "Distant ancestor claimed by Arren for the ruling princes of Enlad; intervening links are unenumerated.",
+      "refs": [
+        2
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "House of Enlad"
+    },
+    {
+      "id": "prince",
+      "name": "Ruling Prince of Enlad",
+      "at": [
+        1062,
+        274
+      ],
+      "kind": "person",
+      "house": "enlad",
+      "epithet": "Arren’s father",
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "The Farthest Shore · Opening audience on Roke",
+      "note": "Father of Arren who sends his only son to warn the Archmage on Roke.",
+      "refs": [
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House of Enlad"
+    },
+    {
+      "id": "king",
+      "name": "Lebannen",
+      "at": [
+        1062,
+        398
+      ],
+      "kind": "person",
+      "house": "enlad",
+      "epithet": "Arren · King at Havnor",
+      "routeNames": [
+        "Lebannen (Arren)"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "major": true,
+      "locator": "The Farthest Shore · Audience on Roke · The Other Wind · Havnor",
+      "note": "Arrives at Roke as Arren, only son of the Prince of Enlad; reigns at Havnor as King Lebannen and receives Seserakh’s peace embassy.",
+      "refs": [
+        2,
+        4,
+        7
+      ],
+      "forms": [
+        {
+          "name": "Arren",
+          "kind": "name",
+          "context": "The Farthest Shore, young heir speaking before the Archmage.",
+          "refs": [
+            2
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Lebannen",
+          "kind": "name",
+          "context": "The Other Wind, king seated in Havnor.",
+          "refs": [
+            4,
+            7
+          ],
+          "eraOrder": 3
+        }
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "House of Enlad",
+      "activeForms": {
+        "1": "Arren",
+        "2": "Lebannen",
+        "3": "Lebannen"
+      }
+    },
+    {
+      "id": "thol",
+      "name": "High King Thol",
+      "at": [
+        1274,
+        274
+      ],
+      "kind": "person",
+      "house": "kargad",
+      "epithet": "Ruler of the Kargad",
+      "routeNames": [
+        "High King Thol"
+      ],
+      "era": "The Other Wind · Havnor Council",
+      "status": "canonical",
+      "locator": "The Other Wind · Ambassador’s scroll at Havnor",
+      "note": "Sends his daughter Seserakh to Havnor in a diplomatic peace settlement with King Lebannen.",
+      "refs": [
+        4,
+        7
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Kargad Empire"
+    },
+    {
+      "id": "seserakh",
+      "name": "Seserakh",
+      "at": [
+        1274,
+        398
+      ],
+      "kind": "person",
+      "house": "kargad",
+      "epithet": "Kargish princess · betrothed",
+      "routeNames": [
+        "Seserakh"
+      ],
+      "era": "The Other Wind · Havnor Council",
+      "status": "canonical",
+      "major": true,
+      "locator": "The Other Wind · Ambassador’s scroll and Tenar’s final account",
+      "note": "Daughter of High King Thol; her diplomatic offer, ring and anticipated betrothal to Lebannen stay distinct from a completed marriage.",
+      "refs": [
+        4,
+        7
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "faction": "Kargad Empire"
+    },
+    {
+      "id": "golden",
+      "name": "Golden",
+      "at": [
+        1032,
+        520
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Merchant of Glade",
+      "routeNames": [
+        "Golden"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "Tales from Earthsea · Darkrose and Diamond",
+      "note": "Wealthy merchant of Glade and father of Diamond.",
+      "refs": [
+        4
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Glade"
+    },
+    {
+      "id": "tuly",
+      "name": "Tuly",
+      "at": [
+        1156,
+        520
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Diamond’s mother",
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "Tales from Earthsea · Darkrose and Diamond",
+      "note": "Mother of Diamond in Glade.",
+      "refs": [
+        4
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Glade"
+    },
+    {
+      "id": "tangle",
+      "name": "Tangle",
+      "at": [
+        1302,
+        520
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Witch of Glade",
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "Tales from Earthsea · Darkrose and Diamond",
+      "note": "Village witch of Glade and mother of Rose of Glade. Distinct from Ged’s unnamed aunt on Gont.",
+      "refs": [
+        4
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Glade"
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "at": [
+        1094,
+        636
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Golden & Tuly’s son",
+      "routeNames": [
+        "Diamond"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "Tales from Earthsea · Darkrose and Diamond",
+      "note": "Son of Golden and Tuly, childhood playmate of Rose of Glade.",
+      "refs": [
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Glade"
+    },
+    {
+      "id": "rose",
+      "name": "Rose of Glade",
+      "at": [
+        1302,
+        636
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Darkrose · Tangle’s daughter",
+      "routeNames": [
+        "Darkrose (Rose)"
+      ],
+      "era": "Atuan & Farthest Shore",
+      "status": "canonical",
+      "locator": "Tales from Earthsea · Darkrose and Diamond",
+      "note": "Daughter of Tangle in Glade; kept distinct from the separate Rose (Witch of Way) itinerary.",
+      "refs": [
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Glade"
+    },
+    {
+      "id": "blackberry",
+      "name": "Blackberry",
+      "at": [
+        1052,
+        748
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Alder’s mother",
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "The Other Wind · Alder’s account at Re Albi",
+      "note": "Mother of the mender Alder.",
+      "refs": [
+        4
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "faction": "Re Albi"
+    },
+    {
+      "id": "alder",
+      "name": "Alder",
+      "at": [
+        1052,
+        868
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Mender of Taon",
+      "routeNames": [
+        "Alder"
+      ],
+      "era": "The Other Wind · Havnor Council",
+      "status": "canonical",
+      "major": true,
+      "locator": "The Other Wind · Alder recounts his marriage to Sparrowhawk",
+      "note": "Village sorcerer haunted by dreams of his dead wife Lily across the dry-land wall.",
+      "refs": [
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Re Albi"
+    },
+    {
+      "id": "lily",
+      "name": "Lily",
+      "at": [
+        1282,
+        868
+      ],
+      "kind": "person",
+      "house": "glade",
+      "epithet": "Died with unborn child",
+      "routeNames": [
+        "Lily"
+      ],
+      "era": "Tehanu · Oak Farm & Re Albi",
+      "status": "canonical",
+      "locator": "The Other Wind · Alder recounts his marriage and loss",
+      "note": "Alder’s late wife who died with her unborn child; no surviving child node is created (E7).",
+      "refs": [
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Re Albi"
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "flint",
+        "tenar"
+      ],
+      "at": [
+        227,
+        565
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Already widowed at opening",
+      "children": [
+        "apple",
+        "spark"
+      ],
+      "busY": 642
+    },
+    {
+      "partners": [
+        "merchant",
+        "apple"
+      ],
+      "at": [
+        160,
+        712
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Daughter’s household"
+    },
+    {
+      "partners": [
+        "alder",
+        "lily"
+      ],
+      "at": [
+        1166,
+        868
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Recalled after her death"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mother",
+      "to": "aunt",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters"
+    },
+    {
+      "from": "mother",
+      "to": "ged",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother and namer of Duny"
+    },
+    {
+      "from": "smith",
+      "to": "ged",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father",
+      "via": [
+        [
+          452,
+          214
+        ],
+        [
+          296,
+          214
+        ]
+      ]
+    },
+    {
+      "from": "ged",
+      "to": "ged-brothers",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "six older brothers"
+    },
+    {
+      "from": "father",
+      "to": "tenar",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father",
+      "via": [
+        [
+          188,
+          496
+        ],
+        [
+          306,
+          496
+        ]
+      ]
+    },
+    {
+      "from": "matron",
+      "to": "tenar",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother"
+    },
+    {
+      "from": "tenar",
+      "to": "tehanu",
+      "kind": "foster",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "foster mother at Oak Farm",
+      "via": [
+        [
+          342,
+          614
+        ],
+        [
+          496,
+          614
+        ]
+      ]
+    },
+    {
+      "from": "kalessin",
+      "to": "tehanu",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "dragon calls her child",
+      "via": [
+        [
+          612,
+          200
+        ],
+        [
+          612,
+          712
+        ]
+      ]
+    },
+    {
+      "from": "kalessin",
+      "to": "irian",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "daughter by address"
+    },
+    {
+      "from": "irian",
+      "to": "tehanu",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sister by self-report",
+      "via": [
+        [
+          626,
+          435
+        ],
+        [
+          626,
+          696
+        ]
+      ]
+    },
+    {
+      "from": "irian",
+      "to": "orm",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sibling by self-report"
+    },
+    {
+      "from": "irian",
+      "to": "ammaud",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "brother by self-report"
+    },
+    {
+      "from": "morred",
+      "to": "prince",
+      "kind": "ancestor",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "links unspecified"
+    },
+    {
+      "from": "prince",
+      "to": "king",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "only son"
+    },
+    {
+      "from": "thol",
+      "to": "seserakh",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "daughter offered in peace"
+    },
+    {
+      "from": "golden",
+      "to": "diamond",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father",
+      "via": [
+        [
+          1032,
+          578
+        ],
+        [
+          1078,
+          578
+        ]
+      ]
+    },
+    {
+      "from": "tuly",
+      "to": "diamond",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother",
+      "via": [
+        [
+          1156,
+          578
+        ],
+        [
+          1110,
+          578
+        ]
+      ]
+    },
+    {
+      "from": "tangle",
+      "to": "rose",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother"
+    },
+    {
+      "from": "blackberry",
+      "to": "alder",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        42,
+        782
+      ],
+      "width": 516,
+      "title": "Passage Naming & Care",
+      "text": "Ged’s aunt gives early instruction and Ogion speaks his true name at thirteen. Manan guards Arha at the Tombs; Kalessin entrusts Tehanu to Ged and Tenar at Re Albi.",
+      "kind": "note"
+    },
+    {
+      "at": [
+        610,
+        745
+      ],
+      "width": 312,
+      "title": "Spoken Dragon Kin Terms",
+      "text": "E5 and E9 record dragon kin words strictly as spoken address and self-report. All dragon ties stay unranked kin edges without biological descent closure.",
+      "kind": "warning"
+    },
+    {
+      "at": [
+        1156,
+        695
+      ],
+      "width": 204,
+      "title": "Betrothal & Loss",
+      "text": "Seserakh’s peace betrothal to Lebannen stays distinct from marriage. Lily died with her unborn child.",
+      "kind": "note"
+    }
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "childhood-and-passage",
+        "label": "Childhood & Passage",
+        "shortLabel": "Passage",
+        "order": 0,
+        "note": "Duny on Gont with six older brothers, Tenar at the hut on Atuan and the ancient line of Morred."
+      },
+      {
+        "id": "atuan-and-farthest-shore",
+        "label": "Atuan & Farthest Shore",
+        "shortLabel": "Atuan · Shore",
+        "order": 1,
+        "note": "Ged as Sparrowhawk, Tenar dedicated as Arha under Manan, Arren’s voyage and Diamond’s youth in Glade."
+      },
+      {
+        "id": "tehanu-oak-farm",
+        "label": "Tehanu · Oak Farm & Re Albi",
+        "shortLabel": "Tehanu",
+        "order": 2,
+        "note": "Tenar as Goha at Oak Farm with Flint, Apple and Spark; fostering Therru until Kalessin’s cliff naming."
+      },
+      {
+        "id": "the-other-wind",
+        "label": "The Other Wind · Havnor Council",
+        "shortLabel": "Other Wind",
+        "order": 3,
+        "note": "King Lebannen, Seserakh’s embassy, Orm Irian’s Dragon Council testimony and Alder’s grief for Lily."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political"
+    ],
+    "presets": [
+      {
+        "id": "tenar-oak-farm-cone",
+        "label": "Tenar · Atuan & Oak Farm",
+        "note": "Spotlights Tenar’s birth parents, marriage to Flint, children Apple and Spark and fosterage of Tehanu.",
+        "mode": "cone",
+        "focusId": "tenar",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "gont-atuan-panel",
+        "label": "Gont & Atuan Households",
+        "note": "Expands Ten Alders and Oak Farm with reversible Passage and household names.",
+        "mode": "panel",
+        "panelId": "gont-and-atuan",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "dragons-spoken-kin-panel",
+        "label": "Dragons · Spoken Kinship",
+        "note": "Isolates Kalessin, Irian, Orm Embar and Ammaud with unranked spoken kin testimony.",
+        "mode": "panel",
+        "panelId": "dragons-spoken-kin",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "fosterage-and-marriages-lens",
+        "label": "Fosterage & Household Unions",
+        "note": "Filters to Tenar’s fosterage of Tehanu and the attested Gontish and Re Albi marriages.",
+        "mode": "atlas",
+        "edgeLens": "political",
+        "showForms": true
+      },
+      {
+        "id": "other-wind-era",
+        "label": "The Other Wind · Havnor Era",
+        "note": "Scrubs to the Dragon Council as Arren rules as Lebannen, Therru stands as Tehanu and Irian speaks as Orm Irian.",
+        "mode": "era",
+        "eraIndex": 3,
+        "eraMode": "cumulative",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
+}

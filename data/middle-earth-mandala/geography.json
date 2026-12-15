@@ -1,0 +1,530 @@
+{
+  "chart": "diagram",
+  "archetype": "mandala",
+  "kicker": "MYTHOGRAPH · RADIAL COUNT & DOMINION MANDALA · FELLOWSHIP I.2",
+  "subtitle": "What the Ring-Verse Counts — Three, Seven & Nine Sectors, Collective Dominion Claim & Script vs. Speech",
+  "edition": "J. R. R. TOLKIEN · THE FELLOWSHIP OF THE RING · BOOK I, CH. 2 · THE SHADOW OF THE PAST",
+  "preferDark": true,
+  "sources": [
+    "https://www.tolkienestate.com/audio-visual/audio/",
+    "https://tolkiengateway.net/wiki/Ring-inscription",
+    "https://www.tolkienestate.com/painting/the-lord-of-the-rings/",
+    "https://tolkiengateway.net/wiki/One_Ring"
+  ],
+  "note": "Radial analytical mandala grounded in J. R. R. Tolkien, The Fellowship of the Ring I.2 (The Shadow of the Past): asks how a count becomes a claim to authority. Starting at noon (12:00) clockwise, divides the outer wheel into three equal 120-degree sectors carrying 3, 7, and 9 ring marks around the singular central hub of the One Ring. Separates lines 1–3 (allocation count) from lines 4–7 (dominion invocation) and isolates the Tolkien Estate caption distinguishing Elvish Tengwar script from the Black Speech language — without inferring any chain of custody, bearer submission, or historical forging order from recitation.",
+  "stops": [
+    {
+      "name": "One · The Dark Lord (Central Hub)",
+      "at": [452, 504],
+      "major": true,
+      "note": "Singular Ring at the center of the verse's dominion claim: 'One for the Dark Lord on his dark throne' (Fellowship I.2, lines 4–7)."
+    },
+    {
+      "name": "Three · Elven-kings (Sector I)",
+      "at": [650, 390],
+      "major": true,
+      "note": "First 120-degree sector clockwise from noon: Three Rings for the Elven-kings under the sky (Ring-verse, line 1)."
+    },
+    {
+      "name": "Seven · Dwarf-lords (Sector II)",
+      "at": [452, 740],
+      "major": true,
+      "note": "Second 120-degree sector: Seven for the Dwarf-lords in their halls of stone (Ring-verse, line 2)."
+    },
+    {
+      "name": "Nine · Mortal Men (Sector III)",
+      "at": [254, 390],
+      "major": true,
+      "note": "Third 120-degree sector: Nine for Mortal Men doomed to die (Ring-verse, line 3)."
+    },
+    {
+      "name": "Dominion Claim · Rule, Find, Bring, Bind",
+      "at": [452, 344],
+      "major": true,
+      "note": "Collective invocation radiating from the One toward all three groups — states intended dominion rather than proof that every bearer submitted."
+    },
+    {
+      "name": "Script & Black Speech (Estate Caption)",
+      "at": [780, 720],
+      "major": true,
+      "note": "Tolkien Estate illustration caption distinguishing the Elvish Tengwar script revealed by fire from the Black Speech of Mordor it records."
+    },
+    {
+      "name": "Evidentiary Limit (No Forging Order)",
+      "at": [132, 720],
+      "note": "Order of recitation (3, 7, 9, 1) does not establish historical forging order or a chain of custody for individual rings."
+    }
+  ],
+  "spec": {
+    "title": "THE RING-VERSE · COUNT & CLAIM",
+    "footerLeft": "Sources: Tolkien, Fellowship I.2 (Estate audio); Tolkien Gateway Ring-inscription; Tolkien Estate painting caption. Limit: intended dominion supplies no custody chain or forging order.",
+    "footerRight": "ONE RING TO RULE THEM ALL · THREE · SEVEN · NINE",
+    "layout": {
+      "cx": 452,
+      "cy": 504,
+      "outerRadius": 266,
+      "coreRadius": 106,
+      "sidebarX": 910,
+      "sidebarW": 462,
+      "epigraph": "“Three · Seven · Nine · One” — How a group count becomes a claim to dominion."
+    },
+    "dial": {
+      "closed": true,
+      "startDeg": -90,
+      "minorTicks": {
+        "stepDeg": 10,
+        "halfDeg": 60,
+        "majorDeg": 120
+      },
+      "phases": [
+        {
+          "id": "elven",
+          "label": "I · THREE FOR ELVEN-KINGS",
+          "startDeg": -90,
+          "endDeg": 30,
+          "color": "#3d8fad",
+          "textColor": "#d2edf7",
+          "note": "First sector clockwise from noon (-90 to 30 deg): carries exactly three allocation marks for the Elven-kings under the sky (Ring-verse, line 1)."
+        },
+        {
+          "id": "dwarf",
+          "label": "II · SEVEN FOR DWARF-LORDS",
+          "startDeg": 30,
+          "endDeg": 150,
+          "color": "#b87928",
+          "textColor": "#f3c766",
+          "note": "Second sector (30 to 150 deg): carries exactly seven allocation marks for the Dwarf-lords in their halls of stone (Ring-verse, line 2)."
+        },
+        {
+          "id": "men",
+          "label": "III · NINE FOR MORTAL MEN",
+          "startDeg": 150,
+          "endDeg": 270,
+          "color": "#9c3543",
+          "textColor": "#f5d6c6",
+          "note": "Third sector (150 to 270 deg): carries exactly nine allocation marks for Mortal Men doomed to die (Ring-verse, line 3)."
+        }
+      ],
+      "ticks": [
+        { "id": "tk-noon", "deg": -90, "label": "I · 3", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#5ac8dc", "hitTitle": "12:00 Noon · Elven Sector Start", "note": "Starting meridian at noon clockwise: Three Rings for the Elven-kings under the sky." },
+        { "id": "tk-elven-mid", "deg": -30, "label": "THREE", "major": false, "chime": "secondary", "color": "#5ac8dc", "hitTitle": "Elven-kings (3 Rings)", "note": "Center of the first 120-degree sector containing 3 ring marks." },
+        { "id": "tk-dwarf-start", "deg": 30, "label": "II · 7", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#e4bf74", "hitTitle": "4:00 · Dwarf Sector Start", "note": "Second sector meridian: Seven for the Dwarf-lords in their halls of stone." },
+        { "id": "tk-dwarf-mid", "deg": 90, "label": "SEVEN", "major": false, "chime": "secondary", "color": "#e4bf74", "hitTitle": "Dwarf-lords (7 Rings)", "note": "Center of the second 120-degree sector containing 7 ring marks." },
+        { "id": "tk-men-start", "deg": 150, "label": "III · 9", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#e56a62", "hitTitle": "8:00 · Mortal Men Sector Start", "note": "Third sector meridian: Nine for Mortal Men doomed to die." },
+        { "id": "tk-men-mid", "deg": 210, "label": "NINE", "major": false, "chime": "secondary", "color": "#e56a62", "hitTitle": "Mortal Men (9 Rings)", "note": "Center of the third 120-degree sector containing 9 ring marks." }
+      ]
+    },
+    "tracks": [
+      {
+        "id": "count",
+        "name": "Verse Allocation Count (Lines 1–3)",
+        "shortLabel": "Allocation Count (3 · 7 · 9)",
+        "role": "Base layer · 19 group marks",
+        "color": "#e4bf74",
+        "tintLane": true,
+        "note": "Outer allocation ring recording strictly what lines 1–3 count by recipient group: 3 Elven, 7 Dwarf, and 9 Mortal Men.",
+        "segments": [
+          { "id": "c-elven", "startDeg": -90, "endDeg": 30, "label": "THREE · UNDER THE SKY", "note": "Three Rings for the Elven-kings under the sky (3 marks plotted)." },
+          { "id": "c-dwarf", "startDeg": 30, "endDeg": 150, "label": "SEVEN · HALLS OF STONE", "note": "Seven for the Dwarf-lords in their halls of stone (7 marks plotted)." },
+          { "id": "c-men", "startDeg": 150, "endDeg": 270, "label": "NINE · DOOMED TO DIE", "note": "Nine for Mortal Men doomed to die (9 marks plotted)." }
+        ]
+      },
+      {
+        "id": "claim",
+        "name": "Dominion Claim of the One (Lines 4–7)",
+        "shortLabel": "Dominion Claim (Rule · Bind)",
+        "role": "Collective invocation layer",
+        "color": "#e56a62",
+        "tintLane": true,
+        "note": "Second ring encoding the collective claim spoken by the One Ring: intended mastery over all three groups without proving individual submission.",
+        "segments": [
+          { "id": "cl-elven", "startDeg": -90, "endDeg": 30, "label": "CLAIM OVER THE THREE", "note": "Verse asserts collective dominion over the Three (intended claim, not historical proof of Elves' submission)." },
+          { "id": "cl-dwarf", "startDeg": 30, "endDeg": 150, "label": "CLAIM OVER THE SEVEN", "note": "Verse asserts dominion over the Seven Dwarf-lords in the Land of Mordor where the Shadows lie." },
+          { "id": "cl-men", "startDeg": 150, "endDeg": 270, "label": "CLAIM OVER THE NINE", "note": "Verse asserts dominion to bring and bind Mortal Men in the darkness." }
+        ]
+      },
+      {
+        "id": "inscription",
+        "name": "Script vs. Language (Estate Note)",
+        "shortLabel": "Script & Speech (Tengwar)",
+        "role": "Secondary paleographic lens",
+        "color": "#9b6bc9",
+        "tintLane": true,
+        "note": "Secondary Tolkien Estate illustration caption separating the Elvish Tengwar script revealed by fire from the Black Speech of Mordor it writes.",
+        "segments": [
+          { "id": "in-elven", "startDeg": -90, "endDeg": 30, "label": "ELVISH TENGWAR LETTERS", "note": "Letter-forms revealed in fire are Elvish script (Tengwar), distinct from the tongue they spell." },
+          { "id": "in-dwarf", "startDeg": 30, "endDeg": 150, "label": "FIERY BAND INSCRIPTION", "note": "Only lines 6–7 ('One Ring to rule them all...') appear on the gold band itself when heated." },
+          { "id": "in-men", "startDeg": 150, "endDeg": 270, "label": "BLACK SPEECH OF MORDOR", "note": "The language recorded inside the Elvish lettering is Sauron's Black Speech." }
+        ]
+      },
+      {
+        "id": "limits",
+        "name": "Evidentiary Limits of the Verse",
+        "shortLabel": "Evidentiary Scope Limits",
+        "role": "No custody or forging order",
+        "color": "#3e9168",
+        "tintLane": true,
+        "note": "Inner analytical guardrails: poetic enumeration supplies no historical forging sequence, no custody chain, and no proof of universal submission.",
+        "segments": [
+          { "id": "lm-elven", "startDeg": -90, "endDeg": 30, "label": "NO FORGING SEQUENCE", "dashed": true, "note": "Recitation order (3, 7, 9) does not imply historical forging order in Eregion." },
+          { "id": "lm-dwarf", "startDeg": 30, "endDeg": 150, "label": "NO CUSTODY CHAIN", "dashed": true, "note": "Group totals name no sequence of individual bearers or transfers." },
+          { "id": "lm-men", "startDeg": 150, "endDeg": 270, "label": "INTENDED, NOT PROVED", "dashed": true, "note": "A verse declaring intended dominion does not by itself prove every bearer submitted." }
+        ]
+      }
+    ],
+    "nodes": [
+      { "id": "e-ring-1", "track": "count", "deg": -60, "kind": "major", "label": "Elven Ring 1 of 3", "note": "Allocation mark 1 of 3 inside the Elven-kings sector (Ring-verse, line 1)." },
+      { "id": "e-ring-2", "track": "count", "deg": -30, "kind": "major", "label": "Elven Ring 2 of 3", "note": "Allocation mark 2 of 3 inside the Elven-kings sector (Ring-verse, line 1)." },
+      { "id": "e-ring-3", "track": "count", "deg": 0, "kind": "major", "label": "Elven Ring 3 of 3", "note": "Allocation mark 3 of 3 inside the Elven-kings sector (Ring-verse, line 1)." },
+
+      { "id": "d-ring-1", "track": "count", "deg": 45, "kind": "major", "label": "Dwarf Ring 1 of 7", "note": "Allocation mark 1 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-2", "track": "count", "deg": 60, "kind": "major", "label": "Dwarf Ring 2 of 7", "note": "Allocation mark 2 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-3", "track": "count", "deg": 75, "kind": "major", "label": "Dwarf Ring 3 of 7", "note": "Allocation mark 3 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-4", "track": "count", "deg": 90, "kind": "major", "label": "Dwarf Ring 4 of 7", "note": "Allocation mark 4 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-5", "track": "count", "deg": 105, "kind": "major", "label": "Dwarf Ring 5 of 7", "note": "Allocation mark 5 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-6", "track": "count", "deg": 120, "kind": "major", "label": "Dwarf Ring 6 of 7", "note": "Allocation mark 6 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+      { "id": "d-ring-7", "track": "count", "deg": 135, "kind": "major", "label": "Dwarf Ring 7 of 7", "note": "Allocation mark 7 of 7 inside the Dwarf-lords sector (Ring-verse, line 2)." },
+
+      { "id": "m-ring-1", "track": "count", "deg": 162, "kind": "major", "label": "Mortal Ring 1 of 9", "note": "Allocation mark 1 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-2", "track": "count", "deg": 174, "kind": "major", "label": "Mortal Ring 2 of 9", "note": "Allocation mark 2 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-3", "track": "count", "deg": 186, "kind": "major", "label": "Mortal Ring 3 of 9", "note": "Allocation mark 3 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-4", "track": "count", "deg": 198, "kind": "major", "label": "Mortal Ring 4 of 9", "note": "Allocation mark 4 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-5", "track": "count", "deg": 210, "kind": "major", "label": "Mortal Ring 5 of 9", "note": "Allocation mark 5 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-6", "track": "count", "deg": 222, "kind": "major", "label": "Mortal Ring 6 of 9", "note": "Allocation mark 6 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-7", "track": "count", "deg": 234, "kind": "major", "label": "Mortal Ring 7 of 9", "note": "Allocation mark 7 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-8", "track": "count", "deg": 246, "kind": "major", "label": "Mortal Ring 8 of 9", "note": "Allocation mark 8 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+      { "id": "m-ring-9", "track": "count", "deg": 258, "kind": "major", "label": "Mortal Ring 9 of 9", "note": "Allocation mark 9 of 9 inside the Mortal Men sector (Ring-verse, line 3)." },
+
+      { "id": "n-script", "track": "inscription", "deg": -30, "kind": "paradox", "label": "Script vs. Speech", "note": "Estate illustration caption: fiery Tengwar script is distinct from the Black Speech language it encodes." },
+      { "id": "n-claim-e", "track": "claim", "deg": -30, "kind": "split", "ringColor": "#e56a62", "label": "Dominion Claim · Three", "note": "Collective claim aimed at the Elven-kings sector." },
+      { "id": "n-claim-d", "track": "claim", "deg": 90, "kind": "split", "ringColor": "#e56a62", "label": "Dominion Claim · Seven", "note": "Collective claim aimed at the Dwarf-lords sector." },
+      { "id": "n-claim-m", "track": "claim", "deg": 210, "kind": "split", "ringColor": "#e56a62", "label": "Dominion Claim · Nine", "note": "Collective claim aimed at the Mortal Men sector." }
+    ],
+    "bridges": [
+      {
+        "num": "S",
+        "id": "br-script",
+        "fromDeg": -30,
+        "toDeg": -30,
+        "fromTrack": "inscription",
+        "toTrack": "claim",
+        "bidirectional": false,
+        "color": "#c09cff",
+        "badgeRadius": 172,
+        "badgeAngleOffset": 10,
+        "timeLabel": "Fire Script",
+        "name": "Tengwar Script -> Black Speech",
+        "handoff": "Estate Caption Lens · Two Layers of Inscription",
+        "detail": "The fire-revealed lines on the One Ring pair Elvish Tengwar script with the Black Speech of Mordor."
+      }
+    ],
+    "center": {
+      "motif": "triquetra",
+      "motifColor": "#e4bf74",
+      "radius": 45,
+      "color": "#e56a62",
+      "kicker": "ONE",
+      "title": "ONE RING",
+      "subtitle": "Dark Lord · Mordor",
+      "items": ["Rule", "Bind"],
+      "badges": ["Singular Hub", "Lines 4–7"],
+      "note": "Singular Ring at the center of the verse: carries the collective dominion claim over the Three, Seven, and Nine without implying a sequence of individual owners."
+    },
+    "chords": [
+      {
+        "id": "ch-claim-three",
+        "viaCore": true,
+        "from": { "track": "center", "deg": -30 },
+        "to": { "track": "claim", "deg": -30 },
+        "color": "#5ac8dc",
+        "width": 2.1,
+        "arrow": "end",
+        "ctrlOffset": [48, -56],
+        "labelAt": [54, -42],
+        "label": "Claim -> Three",
+        "title": "One -> Three (Verse Asserts Dominion)",
+        "note": "Lines 4–7 direct the One Ring's claim of dominion outward toward the Three Rings for the Elven-kings."
+      },
+      {
+        "id": "ch-claim-seven",
+        "viaCore": true,
+        "from": { "track": "center", "deg": 90 },
+        "to": { "track": "claim", "deg": 90 },
+        "color": "#e4bf74",
+        "width": 2.1,
+        "arrow": "end",
+        "ctrlOffset": [18, 72],
+        "labelAt": [0, 74],
+        "label": "Claim -> Seven",
+        "title": "One -> Seven (Verse Asserts Dominion)",
+        "note": "Lines 4–7 direct the One Ring's claim of dominion outward toward the Seven Rings for the Dwarf-lords."
+      },
+      {
+        "id": "ch-claim-nine",
+        "viaCore": true,
+        "from": { "track": "center", "deg": 210 },
+        "to": { "track": "claim", "deg": 210 },
+        "color": "#e56a62",
+        "width": 2.1,
+        "arrow": "end",
+        "ctrlOffset": [-54, -44],
+        "labelAt": [-56, -42],
+        "label": "Claim -> Nine",
+        "title": "One -> Nine (Verse Asserts Dominion)",
+        "note": "Lines 4–7 direct the One Ring's claim of dominion outward toward the Nine Rings for Mortal Men."
+      },
+      {
+        "id": "ch-script-hub",
+        "viaCore": true,
+        "from": { "track": "inscription", "deg": 15 },
+        "to": { "track": "center", "deg": 15 },
+        "color": "#c09cff",
+        "width": 1.85,
+        "dashed": true,
+        "arrow": "end",
+        "ctrlOffset": [62, 24],
+        "labelAt": [58, 36],
+        "label": "Fire Script",
+        "title": "Inscription on the Central Object (Secondary)",
+        "note": "Tolkien Estate caption: the fiery inscription on the One Ring distinguishes Elvish Tengwar lettering from the Black Speech."
+      }
+    ],
+    "callouts": [
+      {
+        "id": "co-three",
+        "deg": -30,
+        "side": "epoch-card",
+        "x": 798,
+        "y": 266,
+        "cardW": 198,
+        "time": "3",
+        "title": "Elven-kings (3 Marks)",
+        "sub": "Under the sky · Line 1 · 120-deg sector I",
+        "color": "#5ac8dc",
+        "note": "First group named by the Ring-verse (Fellowship I.2): carries three allocation marks inside the first 120-degree sector clockwise from noon."
+      },
+      {
+        "id": "co-seven",
+        "deg": 90,
+        "side": "epoch-card",
+        "x": 452,
+        "y": 846,
+        "cardW": 268,
+        "time": "7",
+        "title": "Dwarf-lords (7 Marks)",
+        "sub": "In their halls of stone · Line 2 · 120-deg sector II",
+        "color": "#e4bf74",
+        "note": "Second group named by the Ring-verse: carries seven allocation marks inside the bottom 120-degree sector."
+      },
+      {
+        "id": "co-nine",
+        "deg": 210,
+        "side": "epoch-card",
+        "x": 124,
+        "y": 266,
+        "cardW": 196,
+        "time": "9",
+        "title": "Mortal Men (9 Marks)",
+        "sub": "Doomed to die · Line 3 · 120-deg sector III",
+        "color": "#e56a62",
+        "note": "Third group named by the Ring-verse: carries nine allocation marks inside the upper-left 120-degree sector."
+      },
+      {
+        "id": "co-script",
+        "deg": 30,
+        "side": "epoch-card",
+        "x": 798,
+        "y": 742,
+        "cardW": 198,
+        "time": "TXT",
+        "title": "Script vs. Language",
+        "sub": "Tengwar letters · Black Speech (Estate note)",
+        "color": "#c09cff",
+        "note": "Secondary lens from the Tolkien Estate illustration caption separating Elvish lettering from the Black Speech of Mordor."
+      },
+      {
+        "id": "co-limit",
+        "deg": 150,
+        "side": "epoch-card",
+        "x": 124,
+        "y": 742,
+        "cardW": 196,
+        "time": "LIM",
+        "title": "Claim != Submission",
+        "sub": "No custody chain · No forging sequence",
+        "color": "#7fd19e",
+        "note": "A verse stating intended dominion supplies neither a chain of custody nor historical forging order from recitation."
+      },
+      {
+        "id": "co-noon",
+        "deg": -90,
+        "side": "epoch-card",
+        "x": 452,
+        "y": 148,
+        "cardW": 258,
+        "time": "I.2",
+        "title": "The Shadow of the Past",
+        "sub": "Noon start · 3 equal sectors · 19 group marks + 1 hub",
+        "color": "#e4bf74",
+        "note": "Fellowship of the Ring, Book I, ch. 2: Gandalf recites the Ring-verse and tests Frodo's ring in Bag End's hearth fire."
+      }
+    ],
+    "panels": [
+      {
+        "type": "numbered-list",
+        "title": "I · WHAT THE RING-VERSE COUNTS (I.2)",
+        "tag": "ALLOCATION LINES 1–4",
+        "accent": "#b87928",
+        "badgeColor": "#e4bf74",
+        "heightWeight": 2.95,
+        "items": [
+          {
+            "num": 3,
+            "name": "Three · Elven-kings Under the Sky",
+            "meta": "Line 1 · Sector I",
+            "detail": "First group named by the verse; three discrete marks plotted clockwise from 12:00."
+          },
+          {
+            "num": 7,
+            "name": "Seven · Dwarf-lords in Halls of Stone",
+            "meta": "Line 2 · Sector II",
+            "detail": "Second group named by the verse; seven marks plotted across the lower 120-deg sector."
+          },
+          {
+            "num": 9,
+            "name": "Nine · Mortal Men Doomed to Die",
+            "meta": "Line 3 · Sector III",
+            "detail": "Third group named by the verse; nine marks plotted across the upper-left sector."
+          },
+          {
+            "num": 1,
+            "name": "One · Dark Lord on His Dark Throne",
+            "meta": "Line 4 · Center Hub",
+            "detail": "Singular center shifting the poem from group enumeration to collective claim."
+          }
+        ]
+      },
+      {
+        "type": "split-card",
+        "title": "II · SCRIPT VS. LANGUAGE (SECONDARY LENS)",
+        "tag": "ESTATE CAPTION",
+        "accent": "#6a3d8a",
+        "heightWeight": 2.25,
+        "trigger": "Estate caption separates fiery script from tongue:",
+        "branches": [
+          {
+            "title": "Elvish Script (Tengwar)",
+            "badge": "Lettering",
+            "color": "#5ac8dc",
+            "detail": "Graceful Elvish Tengwar characters revealed on the gold band only when heated in fire."
+          },
+          {
+            "title": "Black Speech of Mordor",
+            "badge": "Language",
+            "color": "#e56a62",
+            "dashed": true,
+            "detail": "Sauron's tongue recorded by those Elvish letters: Ash nazg durbatuluk (lines 6–7)."
+          }
+        ],
+        "footnote": "Limit: Claim proves neither submission nor forging order."
+      },
+      {
+        "type": "stage-chain",
+        "title": "III · COLLECTIVE INVOCATION (LINES 6–7)",
+        "tag": "CLAIM LAYER",
+        "accent": "#9c3543",
+        "heightWeight": 2.1,
+        "stages": [
+          { "num": 1, "title": "To Rule Them All", "color": "#e4bf74", "detail": "Sovereign claim addressed collectively across all three groups." },
+          { "num": 2, "title": "To Find Them", "color": "#5ac8dc", "detail": "Asserts detection over every ring counted in lines 1–3." },
+          { "num": 3, "title": "To Bring Them All", "color": "#e56a62", "detail": "Draws peripheral group counts inward toward Mordor." },
+          { "num": 4, "title": "In Darkness Bind", "color": "#c09cff", "detail": "Intended finality of Sauron's claim — distinct from proven custody." }
+        ]
+      }
+    ],
+    "legend": {
+      "title": "IV · COUNT, CLAIM & INSCRIPTION KEY",
+      "tag": "OUTER TO INNER",
+      "heightWeight": 2.2,
+      "tracksHeading": "Four Concentric Analytical Rings",
+      "encodingsHeading": "Sectors, Marks & Dominion Claims",
+      "encodings": [
+        { "glyph": "epoch", "color": "#e4bf74", "label": "120-Deg Sector Meridian", "sub": "Noon start: Elven (3), Dwarf (7), Mortal (9)" },
+        { "glyph": "chord", "color": "#e56a62", "secondaryColor": "#5ac8dc", "label": "Dominion Claim Chord", "sub": "One -> Three / Seven / Nine (claim layer)" },
+        { "glyph": "paradox", "color": "#c09cff", "label": "Script vs. Speech Lens", "sub": "Secondary Estate caption (Tengwar / Black Speech)" },
+        { "glyph": "triquetra", "color": "#e4bf74", "secondaryColor": "#e56a62", "label": "One Ring Hub (Mordor)", "sub": "Singular center without owner sequence" }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Ring-Verse" },
+      { "id": "chords", "label": "Claim View" },
+      { "id": "no-chords", "label": "Count Only" }
+    ],
+    "scrubber": {
+      "kind": "meridian",
+      "label": "Sector Meridian",
+      "min": -90,
+      "max": 270,
+      "step": 5,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All Three Sectors (3 · 7 · 9)",
+      "stops": [
+        { "value": -90, "deg": -90, "id": "tk-noon", "label": "12:00 · Sector I Start", "detail": "Begins Ring-verse count clockwise with the Three for Elven-kings" },
+        { "value": -30, "deg": -30, "id": "tk-elven-mid", "label": "Three · Elven-kings", "detail": "3 ring marks under the sky + Estate Script/Speech note" },
+        { "value": 30, "deg": 30, "id": "tk-dwarf-start", "label": "4:00 · Sector II Start", "detail": "Transition from Elven-kings to Dwarf-lords" },
+        { "value": 90, "deg": 90, "id": "tk-dwarf-mid", "label": "Seven · Dwarf-lords", "detail": "7 ring marks in their halls of stone" },
+        { "value": 150, "deg": 150, "id": "tk-men-start", "label": "8:00 · Sector III Start", "detail": "Transition from Dwarf-lords to Mortal Men" },
+        { "value": 210, "deg": 210, "id": "tk-men-mid", "label": "Nine · Mortal Men", "detail": "9 ring marks for Mortal Men doomed to die" }
+      ]
+    },
+    "lenses": [
+      { "id": "elven", "label": "Three · Elven-kings", "group": "Three Verse Sectors" },
+      { "id": "dwarf", "label": "Seven · Dwarf-lords", "group": "Three Verse Sectors" },
+      { "id": "men", "label": "Nine · Mortal Men", "group": "Three Verse Sectors" },
+      { "id": "count", "label": "Allocation Count (Lines 1–3)", "group": "Four Analytical Rings" },
+      { "id": "claim", "label": "Dominion Claim (Lines 4–7)", "group": "Four Analytical Rings" },
+      { "id": "inscription", "label": "Script vs. Speech [Sec.]", "group": "Four Analytical Rings" },
+      { "id": "limits", "label": "Evidentiary Limits", "group": "Four Analytical Rings" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "base-count-only",
+        "label": "Base View · Count Without Claim",
+        "note": "Hides dominion arrows to display strictly the base enumeration of Three, Seven, and Nine around the central One.",
+        "mode": "no-chords",
+        "lens": "count"
+      },
+      {
+        "id": "dominion-claim-arrows",
+        "label": "Claim View · Three Dominion Chords",
+        "note": "Switches from count to claim — illuminating the three dominion arrows radiating from the One to Elven-kings, Dwarf-lords, and Mortal Men.",
+        "mode": "chords"
+      },
+      {
+        "id": "script-vs-black-speech",
+        "label": "Inscription Lens · Script vs. Speech",
+        "note": "Isolates the secondary Tolkien Estate lens separating Elvish Tengwar lettering from the Black Speech language.",
+        "lens": "inscription"
+      },
+      {
+        "id": "elven-three-sector",
+        "label": "Sector I · Three for Elven-kings",
+        "note": "Locks the dial spotlight onto the 120-degree Elven sector carrying three ring marks.",
+        "step": -30,
+        "lens": "elven"
+      },
+      {
+        "id": "mortal-nine-sector",
+        "label": "Sector III · Nine for Mortal Men",
+        "note": "Locks the dial spotlight onto the 120-degree Mortal Men sector carrying nine ring marks.",
+        "step": 210,
+        "lens": "men"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1314 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    256,
+    36
+  ],
+  "sources": [
+    "https://www.penguinrandomhouse.com/books/5737/prelude-to-foundation-by-isaac-asimov/9780593159972/",
+    "https://www.penguinrandomhouse.com/books/5654/forward-the-foundation-by-isaac-asimov/9780593160008/",
+    "https://www.penguinrandomhouse.com/books/5657/foundation-and-empire-by-isaac-asimov/",
+    "https://prhcomics.com/book/?isbn=9780553382587",
+    "https://www.penguinrandomhouse.com/books/5756/second-foundation-by-isaac-asimov/",
+    "https://www.penguinrandomhouse.com/books/5656/foundation-and-earth-by-isaac-asimov/",
+    "https://www.penguinrandomhouse.com/series/FOU/foundation/",
+    "https://www.asimovonline.com/oldsite/Robot_Foundation_history_6.html"
+  ],
+  "note": "Distinguishes Seldon household adoption from biological descent, separates the two Torans with inferred paternal cross-novel linkage, preserves the unenumerated Palver gap and separates hereditary offices from conditional expectations.",
+  "houses": [
+    {
+      "id": "seldon",
+      "name": "Seldon & Daneel",
+      "color": "#2f5a7a",
+      "note": "Hari Seldon, Dors Venabili, adopted son Raych and his daughters."
+    },
+    {
+      "id": "palver",
+      "name": "Palver Line",
+      "color": "#5c4378",
+      "note": "Long unenumerated descent from Stettin Palver to First Speaker Preem Palver."
+    },
+    {
+      "id": "darell",
+      "name": "Haven & Darell",
+      "color": "#2e6b52",
+      "note": "Franssart, Randu, Toran, Bayta, Dr. Toran Darell II and Arkady."
+    },
+    {
+      "id": "anacreon",
+      "name": "Anacreon & Siwenna",
+      "color": "#7d4a26",
+      "note": "Royal house of Anacreon and the patrician Barr line of Siwenna."
+    },
+    {
+      "id": "indbur",
+      "name": "Indbur & Neotrantor",
+      "color": "#7c2d34",
+      "note": "Three hereditary Mayors Indbur and the Neotrantor remnant of Dagobert IX."
+    },
+    {
+      "id": "solaria",
+      "name": "Solaria",
+      "color": "#6b6432",
+      "note": "Ruler Bander, robot caregiver Jemby and Fallom."
+    }
+  ],
+  "bands": [
+    {
+      "id": "seldon-palver",
+      "label": "Trantor · Seldon Adoption & Palver Line",
+      "left": 24,
+      "right": 472,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2f5a7a"
+    },
+    {
+      "id": "darell-haven",
+      "label": "First Foundation · Haven, Darell & The Mule",
+      "left": 490,
+      "right": 904,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2e6b52"
+    },
+    {
+      "id": "kingdoms-offices-solaria",
+      "label": "Kingdoms, Hereditary Offices & Solaria",
+      "left": 922,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "era",
+      "tint": "#7c2d34"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "daneel",
+      "name": "R. Daneel Olivaw",
+      "at": [
+        110,
+        158
+      ],
+      "kind": "ai",
+      "house": "seldon",
+      "epithet": "Hummin · Eto Demerzel",
+      "routeNames": [
+        "R. Daneel Olivaw"
+      ],
+      "era": "Prelude · Trantor & Psychohistory",
+      "status": "canonical",
+      "major": true,
+      "locator": "Prelude to Foundation · Closing conversation after Wye",
+      "note": "Positronic robot operating as both journalist Chetter Hummin and First Minister Eto Demerzel, assigning Dors to protect Hari and later proposing a lunar merger with Fallom.",
+      "refs": [
+        0,
+        1,
+        5
+      ],
+      "forms": [
+        {
+          "name": "Chetter Hummin",
+          "kind": "disguise",
+          "context": "Prelude to Foundation, journalist guiding Seldon.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 0
+        },
+        {
+          "name": "Eto Demerzel",
+          "kind": "identity",
+          "context": "Prelude to Foundation, Imperial First Minister.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 0
+        },
+        {
+          "name": "R. Daneel Olivaw",
+          "kind": "name",
+          "context": "Prelude to Foundation, confession after Wye.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 0
+        }
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        4
+      ],
+      "faction": "Zeroth Law",
+      "activeForms": {
+        "0": "Chetter Hummin",
+        "1": "Eto Demerzel",
+        "4": "R. Daneel Olivaw"
+      }
+    },
+    {
+      "id": "hari",
+      "name": "Hari Seldon",
+      "at": [
+        254,
+        158
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "Psychohistorian",
+      "routeNames": [
+        "Hari Seldon"
+      ],
+      "era": "Prelude · Trantor & Psychohistory",
+      "status": "canonical",
+      "major": true,
+      "locator": "Forward the Foundation · Eto Demerzel and Cleon I",
+      "note": "Husband of Dors Venabili and adoptive father of Raych Seldon; no genetic path links Hari to Wanda through Raych.",
+      "refs": [
+        1,
+        7
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Seldon Project"
+    },
+    {
+      "id": "dors",
+      "name": "Dors Venabili",
+      "at": [
+        396,
+        158
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "Historian & guardian",
+      "routeNames": [
+        "Dors Venabili"
+      ],
+      "era": "Prelude · Trantor & Psychohistory",
+      "status": "canonical",
+      "major": true,
+      "locator": "Forward the Foundation · Eto Demerzel and Cleon I",
+      "note": "Assigned by Daneel to protect Hari, marries Hari and raises Raych as her adoptive son.",
+      "refs": [
+        1,
+        7
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Seldon Project"
+    },
+    {
+      "id": "raych",
+      "name": "Raych Seldon",
+      "at": [
+        222,
+        326
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "Adopted son · died Santanni",
+      "routeNames": [
+        "Raych Seldon"
+      ],
+      "era": "Prelude · Trantor & Psychohistory",
+      "status": "canonical",
+      "major": true,
+      "locator": "Forward the Foundation · Cleon I and Santanni hologram",
+      "note": "Adopted son of Hari and Dors; marries Manella Dubanqua and dies defending Santanni after evacuating his family.",
+      "refs": [
+        1,
+        7
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Seldon Project"
+    },
+    {
+      "id": "manella",
+      "name": "Manella Dubanqua",
+      "at": [
+        394,
+        326
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "Missing after Santanni",
+      "routeNames": [
+        "Manella Dubanqua"
+      ],
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Forward the Foundation · Dors Venabili and Wanda Seldon",
+      "note": "Wife of Raych and mother of Wanda and Bellis; reported missing with Bellis after the Santanni uprising (P5).",
+      "refs": [
+        1
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Seldon Project"
+    },
+    {
+      "id": "stettin",
+      "name": "Stettin Palver",
+      "at": [
+        106,
+        512
+      ],
+      "kind": "person",
+      "house": "palver",
+      "epithet": "Mentalic researcher",
+      "routeNames": [
+        "Stettin Palver"
+      ],
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Forward the Foundation · Wanda Seldon epigraph and library",
+      "note": "Collaborates with Wanda at the Imperial Library and stands as ancestor of Preem Palver across unenumerated generations.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Second Foundation"
+    },
+    {
+      "id": "wanda",
+      "name": "Wanda Seldon",
+      "at": [
+        248,
+        512
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "2nd Foundation co-founder",
+      "routeNames": [
+        "Wanda Seldon"
+      ],
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "major": true,
+      "locator": "Forward the Foundation · Wanda Seldon",
+      "note": "Elder daughter of Raych and Manella who escapes Santanni to Trantor and helps seed the Second Foundation.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Second Foundation"
+    },
+    {
+      "id": "bellis",
+      "name": "Bellis",
+      "at": [
+        394,
+        512
+      ],
+      "kind": "person",
+      "house": "seldon",
+      "epithet": "Missing after Santanni",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Forward the Foundation · Wanda Seldon, Santanni reports",
+      "note": "Younger daughter of Raych and Manella, separated and missing with her mother after the Santanni revolt.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "faction": "Seldon Project"
+    },
+    {
+      "id": "preem",
+      "name": "Preem Palver",
+      "at": [
+        106,
+        704
+      ],
+      "kind": "person",
+      "house": "palver",
+      "epithet": "First Speaker · later era",
+      "routeNames": [
+        "Preem Palver"
+      ],
+      "era": "Second Foundation · Arkady & Palver",
+      "status": "canonical",
+      "major": true,
+      "locator": "Forward the Foundation · Opening Encyclopedia Galactica entry",
+      "note": "Remote descendant of Stettin Palver who shelters Arkady Darell and serves as First Speaker of the Second Foundation.",
+      "refs": [
+        1,
+        4
+      ],
+      "generation": 5,
+      "eraOrder": 3,
+      "faction": "Second Foundation"
+    },
+    {
+      "id": "fran",
+      "name": "Franssart",
+      "at": [
+        596,
+        158
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Havenite trader",
+      "routeNames": [
+        "Franssart"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, Bride and Groom",
+      "note": "Father of Toran Darell and half-brother of Randu on Haven.",
+      "refs": [
+        2
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "faction": "Independent Traders"
+    },
+    {
+      "id": "randu",
+      "name": "Randu",
+      "at": [
+        786,
+        158
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Franssart’s half-brother",
+      "routeNames": [
+        "Randu"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, Bride and Groom",
+      "note": "Half-brother of Franssart who welcomes Toran and Bayta on Haven.",
+      "refs": [
+        2
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "faction": "Independent Traders"
+    },
+    {
+      "id": "toran",
+      "name": "Toran Darell",
+      "at": [
+        596,
+        326
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Trader of Haven",
+      "routeNames": [
+        "Toran Darell"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "major": true,
+      "locator": "Foundation and Empire · The Mule, Bride and Groom",
+      "note": "Son of Franssart and husband of Bayta Darell. Separate from his namesake son Dr. Toran Darell II.",
+      "refs": [
+        2,
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "First Foundation"
+    },
+    {
+      "id": "bayta",
+      "name": "Bayta Darell",
+      "at": [
+        786,
+        326
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Stopped Ebling Mis",
+      "routeNames": [
+        "Bayta Darell"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "major": true,
+      "locator": "Foundation and Empire · The Mule · Second Foundation · Encephalography",
+      "note": "Wife of Toran Darell and directly attested mother of Dr. Toran Darell II; shoots Ebling Mis on Trantor to foil the Mule.",
+      "refs": [
+        2,
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "First Foundation"
+    },
+    {
+      "id": "doctor",
+      "name": "Dr. Toran Darell II",
+      "at": [
+        604,
+        512
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Encephalographer · Bayta’s son",
+      "routeNames": [
+        "Dr. Toran Darell II"
+      ],
+      "era": "Second Foundation · Arkady & Palver",
+      "status": "canonical",
+      "major": true,
+      "locator": "Second Foundation · Search by the Foundation, Arcadia",
+      "note": "Addressed in the scene as Dr. Toran Darell (numeral follows atlas routing). Bayta’s maternity is direct (D3); Toran’s paternity is reconstructed across novels (D4).",
+      "refs": [
+        4,
+        2
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "faction": "First Foundation"
+    },
+    {
+      "id": "wife",
+      "name": "Arcadia’s Mother",
+      "at": [
+        806,
+        512
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Visited Trantor as newlywed",
+      "era": "Second Foundation · Arkady & Palver",
+      "status": "canonical",
+      "locator": "Second Foundation · Arcadia recounts her parents’ visit to Trantor",
+      "note": "Late wife of Dr. Toran Darell II and mother of Arkady Darell.",
+      "refs": [
+        4
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "faction": "First Foundation"
+    },
+    {
+      "id": "mule",
+      "name": "The Mule",
+      "at": [
+        566,
+        682
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Magnifico · mutant conqueror",
+      "routeNames": [
+        "The Mule"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "major": true,
+      "locator": "Foundation and Empire · The Mule, confrontation after Ebling Mis",
+      "note": "Travels with Bayta and Toran disguised as the clown Magnifico Giganticus before disclosing his identity on Trantor.",
+      "refs": [
+        2
+      ],
+      "forms": [
+        {
+          "name": "Magnifico Giganticus",
+          "kind": "disguise",
+          "context": "Foundation and Empire, fugitive clown traveling with the Darells.",
+          "refs": [
+            2
+          ],
+          "eraOrder": 2
+        },
+        {
+          "name": "The Mule",
+          "kind": "identity",
+          "context": "Foundation and Empire, disclosure after Bayta shoots Ebling Mis.",
+          "refs": [
+            2
+          ],
+          "eraOrder": 2
+        }
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Union of Worlds",
+      "activeForms": {
+        "2": "Magnifico Giganticus",
+        "3": "The Mule"
+      }
+    },
+    {
+      "id": "arkady",
+      "name": "Arkady Darell",
+      "at": [
+        722,
+        682
+      ],
+      "kind": "person",
+      "house": "darell",
+      "epithet": "Arcadia · chronicler",
+      "routeNames": [
+        "Arkady Darell"
+      ],
+      "era": "Second Foundation · Arkady & Palver",
+      "status": "canonical",
+      "major": true,
+      "locator": "Second Foundation · Search by the Foundation, Arcadia",
+      "note": "Daughter of Dr. Toran Darell II; named Arcadia by her father and adopts the spelling Arkady for her byline.",
+      "refs": [
+        4
+      ],
+      "forms": [
+        {
+          "name": "Arcadia Darell",
+          "kind": "name",
+          "context": "Second Foundation, name used by her father.",
+          "refs": [
+            4
+          ],
+          "eraOrder": 3
+        },
+        {
+          "name": "Arkady Darell",
+          "kind": "alias",
+          "context": "Second Foundation, self-chosen spelling and later byline.",
+          "refs": [
+            4
+          ],
+          "eraOrder": 3
+        }
+      ],
+      "generation": 3,
+      "eraOrder": 3,
+      "faction": "First Foundation",
+      "activeForms": {
+        "3": "Arkady Darell"
+      }
+    },
+    {
+      "id": "old",
+      "name": "Leopold’s Father",
+      "at": [
+        992,
+        150
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "Late King of Anacreon",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Foundation · The Mayors, before Leopold’s coronation",
+      "note": "Brother of Prince Regent Wienis and father of young King Leopold I.",
+      "refs": [
+        6
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Kingdom of Anacreon"
+    },
+    {
+      "id": "wienis",
+      "name": "Wienis",
+      "at": [
+        1132,
+        150
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "Prince Regent",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Foundation · The Mayors, Wienis with Leopold and Lefkin",
+      "note": "Regent of Anacreon and father of Prince Lefkin during the Second Seldon Crisis.",
+      "refs": [
+        6
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Kingdom of Anacreon"
+    },
+    {
+      "id": "leopold",
+      "name": "Leopold I",
+      "at": [
+        992,
+        276
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "King of Anacreon",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Foundation · The Mayors, before the coronation",
+      "note": "Son of the late king who comes of age as Wienis moves against Terminus.",
+      "refs": [
+        6
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Kingdom of Anacreon"
+    },
+    {
+      "id": "lefkin",
+      "name": "Prince Lefkin",
+      "at": [
+        1132,
+        276
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "Wienis’s son",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Foundation · The Mayors, Lefkin on the televisor",
+      "note": "Son of Wienis commanding the repaired Imperial battlecruiser during the Anacreonian crisis.",
+      "refs": [
+        6
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Kingdom of Anacreon"
+    },
+    {
+      "id": "onum",
+      "name": "Onum Barr",
+      "at": [
+        1292,
+        150
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "Siwennan patrician",
+      "era": "Forward & Early Crises",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The General, Siwenna interview",
+      "note": "Aged patrician on Siwenna whose family history grounds Ducem’s proof of identity.",
+      "refs": [
+        2,
+        3
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "Siwenna"
+    },
+    {
+      "id": "ducem",
+      "name": "Ducem Barr",
+      "at": [
+        1292,
+        276
+      ],
+      "kind": "person",
+      "house": "anacreon",
+      "epithet": "Siwennan scholar",
+      "routeNames": [
+        "Ducem Barr"
+      ],
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "major": true,
+      "locator": "Foundation and Empire · The General, Riose interviews Ducem",
+      "note": "Son of Onum Barr on Siwenna interviewed by Bel Riose and Lathan Devers.",
+      "refs": [
+        2,
+        3
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Siwenna"
+    },
+    {
+      "id": "first",
+      "name": "First Mayor Indbur",
+      "at": [
+        998,
+        430
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Usurped mayoralty",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, three generations of Indbur",
+      "note": "First of three generations bearing the hereditary name and office of Mayor Indbur on Terminus.",
+      "refs": [
+        2
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "faction": "Terminus Mayoralty"
+    },
+    {
+      "id": "second",
+      "name": "Second Mayor Indbur",
+      "at": [
+        998,
+        558
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Hereditary Mayor II",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, three generations of Indbur",
+      "note": "Son of the first Indbur and first Mayor of Terminus to inherit the office by birth.",
+      "refs": [
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Terminus Mayoralty"
+    },
+    {
+      "id": "third",
+      "name": "Third Mayor Indbur",
+      "at": [
+        998,
+        686
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Hereditary Mayor III",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, three generations of Indbur",
+      "note": "Grandson of the first Indbur who rules Terminus when the Mule conquers the First Foundation.",
+      "refs": [
+        2
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Terminus Mayoralty"
+    },
+    {
+      "id": "prior",
+      "name": "Father of Dagobert IX",
+      "at": [
+        1154,
+        430
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Prior Emperor",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, Neotrantor court",
+      "note": "Predecessor of Dagobert IX recalled upon Bayta’s visit to Neotrantor.",
+      "refs": [
+        2
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "faction": "Neotrantor"
+    },
+    {
+      "id": "dag",
+      "name": "Dagobert IX",
+      "at": [
+        1154,
+        558
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Emperor on Neotrantor",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, Bayta takes tea with the emperor",
+      "note": "Fading Galactic Emperor on Neotrantor after the Great Sack of Trantor.",
+      "refs": [
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Neotrantor"
+    },
+    {
+      "id": "prince",
+      "name": "Son of Dagobert IX",
+      "at": [
+        1154,
+        686
+      ],
+      "kind": "person",
+      "house": "indbur",
+      "epithet": "Heir · unnumbered",
+      "era": "The General & The Mule",
+      "status": "canonical",
+      "locator": "Foundation and Empire · The Mule, father and son on Neotrantor",
+      "note": "Kept without a confirmed regnal title to distinguish reported succession from expectation (K4).",
+      "refs": [
+        2
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "faction": "Neotrantor"
+    },
+    {
+      "id": "bander",
+      "name": "Ruler Bander",
+      "at": [
+        1298,
+        430
+      ],
+      "kind": "person",
+      "house": "solaria",
+      "epithet": "Single Solarian parent",
+      "era": "Foundation and Earth · Solaria & Moon",
+      "status": "canonical",
+      "locator": "Foundation and Earth · Solaria, exchange over Bander’s succession",
+      "note": "Hermaphroditic Solarian estate-holder and sole recorded biological parent of Fallom (S1).",
+      "refs": [
+        5
+      ],
+      "generation": 0,
+      "eraOrder": 4,
+      "faction": "Solaria"
+    },
+    {
+      "id": "jemby",
+      "name": "Jemby",
+      "at": [
+        1298,
+        558
+      ],
+      "kind": "ai",
+      "house": "solaria",
+      "epithet": "Robot caregiver",
+      "era": "Foundation and Earth · Solaria & Moon",
+      "status": "canonical",
+      "locator": "Foundation and Earth · Solaria, Fallom with the inert Jemby",
+      "note": "Solarian robot who raises Fallom as foster caregiver without a manufactured second parent.",
+      "refs": [
+        5
+      ],
+      "generation": 0,
+      "eraOrder": 4,
+      "faction": "Solaria"
+    },
+    {
+      "id": "fallom",
+      "name": "Fallom",
+      "at": [
+        1298,
+        686
+      ],
+      "kind": "person",
+      "house": "solaria",
+      "epithet": "Solarian heir · Moon",
+      "routeNames": [
+        "Fallom"
+      ],
+      "era": "Foundation and Earth · Solaria & Moon",
+      "status": "canonical",
+      "major": true,
+      "locator": "Foundation and Earth · Solaria and lunar conversation",
+      "note": "Child of Ruler Bander cared for by Jemby; proposed candidate for Daneel’s lunar brain merger (S2 remains a proposal).",
+      "refs": [
+        5
+      ],
+      "generation": 1,
+      "eraOrder": 4,
+      "faction": "Solaria"
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "hari",
+        "dors"
+      ],
+      "at": [
+        325,
+        158
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Spouses"
+    },
+    {
+      "partners": [
+        "raych",
+        "manella"
+      ],
+      "at": [
+        308,
+        326
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Spouses",
+      "children": [
+        "wanda",
+        "bellis"
+      ],
+      "busY": 422
+    },
+    {
+      "partners": [
+        "toran",
+        "bayta"
+      ],
+      "at": [
+        691,
+        326
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Newlyweds"
+    },
+    {
+      "partners": [
+        "doctor",
+        "wife"
+      ],
+      "at": [
+        705,
+        512
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Parents’ trip as newlyweds",
+      "children": [
+        "arkady"
+      ],
+      "busY": 598
+    }
+  ],
+  "edges": [
+    {
+      "from": "hari",
+      "to": "raych",
+      "kind": "adoptive",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "adoptive father",
+      "via": [
+        [
+          254,
+          240
+        ],
+        [
+          210,
+          240
+        ]
+      ]
+    },
+    {
+      "from": "dors",
+      "to": "raych",
+      "kind": "adoptive",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "adoptive mother",
+      "via": [
+        [
+          396,
+          254
+        ],
+        [
+          234,
+          254
+        ]
+      ]
+    },
+    {
+      "from": "stettin",
+      "to": "preem",
+      "kind": "ancestor",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "intervening generations unenumerated"
+    },
+    {
+      "from": "fran",
+      "to": "randu",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "half-brothers"
+    },
+    {
+      "from": "fran",
+      "to": "toran",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "bayta",
+      "to": "doctor",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother",
+      "via": [
+        [
+          786,
+          420
+        ],
+        [
+          626,
+          420
+        ]
+      ]
+    },
+    {
+      "from": "toran",
+      "to": "doctor",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "inferred",
+      "label": "paternal link reconstructed across novels",
+      "via": [
+        [
+          596,
+          412
+        ],
+        [
+          586,
+          412
+        ]
+      ]
+    },
+    {
+      "from": "old",
+      "to": "wienis",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "brothers"
+    },
+    {
+      "from": "old",
+      "to": "leopold",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "wienis",
+      "to": "lefkin",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "onum",
+      "to": "ducem",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "first",
+      "to": "second",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father and office"
+    },
+    {
+      "from": "second",
+      "to": "third",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father and office"
+    },
+    {
+      "from": "prior",
+      "to": "dag",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "dag",
+      "to": "prince",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "bander",
+      "to": "fallom",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "single parent recorded",
+      "via": [
+        [
+          1366,
+          430
+        ],
+        [
+          1366,
+          686
+        ]
+      ]
+    },
+    {
+      "from": "jemby",
+      "to": "fallom",
+      "kind": "foster",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "robot caregiver"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        188,
+        636
+      ],
+      "width": 266,
+      "title": "Social Adoption & Palver Gap",
+      "text": "Hari and Dors adopt Raych; no genetic path runs from Wanda to Hari. Wanda and Stettin collaborate at the library, while Stettin’s epigraph links him to Preem across unenumerated generations (P2, P4).",
+      "kind": "note"
+    },
+    {
+      "at": [
+        508,
+        754
+      ],
+      "width": 378,
+      "title": "Two Torans & Inferred Paternity",
+      "text": "Bayta’s husband Toran and Arkady’s father Dr. Toran Darell II stay separate cards. Bayta’s maternity is primary (D3); Toran’s paternity is marked inferred across novels (D4).",
+      "kind": "warning"
+    },
+    {
+      "at": [
+        938,
+        754
+      ],
+      "width": 422,
+      "title": "Hereditary Offices & Solaria",
+      "text": "Three Indburs pass the mayoralty by birth (K3). Dagobert IX’s son holds no confirmed regnal numeral (K4). Fallom has one Solarian parent and a robot foster caregiver; Daneel’s lunar merger stays a proposal (S1–S2).",
+      "kind": "note"
+    }
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "prelude-trantor",
+        "label": "Prelude · Trantor & Psychohistory",
+        "shortLabel": "Prelude",
+        "order": 0,
+        "note": "R. Daneel Olivaw as Chetter Hummin and Eto Demerzel, Hari Seldon, Dors Venabili and young Raych."
+      },
+      {
+        "id": "forward-and-early-crises",
+        "label": "Forward & Early Crises",
+        "shortLabel": "Early Crises",
+        "order": 1,
+        "note": "Raych and Manella’s daughters, Wanda and Stettin Palver, Anacreon’s Wienis crisis and Onum Barr."
+      },
+      {
+        "id": "general-and-mule",
+        "label": "The General & The Mule",
+        "shortLabel": "The Mule",
+        "order": 2,
+        "note": "Ducem Barr, the three Mayors Indbur, Dagobert IX, Haven’s Franssart, Toran, Bayta and the Mule."
+      },
+      {
+        "id": "second-foundation",
+        "label": "Second Foundation · Arkady & Palver",
+        "shortLabel": "2nd Found.",
+        "order": 3,
+        "note": "Dr. Toran Darell II, Arkady Darell and First Speaker Preem Palver."
+      },
+      {
+        "id": "foundation-and-earth",
+        "label": "Foundation and Earth · Solaria & Moon",
+        "shortLabel": "Earth · Moon",
+        "order": 4,
+        "note": "Ruler Bander, Jemby and Fallom on Solaria, and Daneel’s revelation beneath Earth’s Moon."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political"
+    ],
+    "presets": [
+      {
+        "id": "seldon-adoption-panel",
+        "label": "Seldon Adoption & Palver Line",
+        "note": "Separates Hari and Dors’s adoption of Raych from biological descent and preserves the Palver generation gap.",
+        "mode": "panel",
+        "panelId": "seldon-palver",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "darell-haven-panel",
+        "label": "House Darell, Haven & The Mule",
+        "note": "Separates the two Torans, distinguishes canonical maternity from inferred paternity and shows Magnifico’s disguise.",
+        "mode": "panel",
+        "panelId": "darell-haven",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "raych-seldon-cone",
+        "label": "Raych Seldon’s Two Households",
+        "note": "Centers on Raych’s adoption by Hari and Dors and his biological family with Manella, Wanda and Bellis.",
+        "mode": "cone",
+        "focusId": "raych",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "adoption-and-foster-political",
+        "label": "Adoption, Fosterage & Marriages",
+        "note": "Filters to Raych’s adoption, Jemby’s robot foster care of Fallom and the four canonical marriages.",
+        "mode": "atlas",
+        "edgeLens": "political",
+        "showForms": true
+      },
+      {
+        "id": "second-foundation-era",
+        "label": "Second Foundation · Arkady & Palver",
+        "note": "Scrubs to the Second Foundation era showing Dr. Toran Darell II, Arkady’s chosen byline and Preem Palver.",
+        "mode": "era",
+        "eraIndex": 3,
+        "eraMode": "cumulative",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
+}

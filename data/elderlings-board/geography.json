@@ -1,0 +1,820 @@
+{
+  "chart": "diagram",
+  "archetype": "faction-board",
+  "kicker": "MYTHOGRAPH · ARCHIVAL FACTION & SUCCESSION BOARD",
+  "subtitle": "Skill, Wit & Six Duchies Succession — The Farseer Crown, Catalyst–Prophet Axis & Clerres Reckoning",
+  "edition": "ROBIN HOBB (1995–2017) · FARSEER · TAWNY MAN · FITZ AND THE FOOL",
+  "preferDark": false,
+  "note": "Maps institutional power, magical inheritance, and concealed bloodlines across Robin Hobb's Realm of the Elderlings. Centers on five interlocking facets of Buckkeep sovereignty (The Skill, The Wit, Farseer Succession, Chade's Assassin Network, and White Prophet / Elderling Dragon Lore) while tracing the five-step concealed succession chain from Verity and Fitz's Skill body-exchange to King Dutiful's Outislander marriage, contrasting confirmed canon against court fictions and disputed prophecies.",
+  "sources": [
+    "https://www.robinhobb.com/",
+    "https://en.wikipedia.org/wiki/Farseer_trilogy",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Apprentice",
+    "https://en.wikipedia.org/wiki/Fool%27s_Fate",
+    "https://en.wikipedia.org/wiki/Assassin%27s_Fate",
+    "https://www.penguinrandomhouse.com/series/FTF/fitz-and-the-fool/"
+  ],
+  "stops": [
+    { "name": "Buckkeep Crown & Magic Core", "at": [700, 456], "major": true, "note": "Five interlocking pillars of Six Duchies rule: Skill coterie, Wit Old Blood, Farseer throne, Chade's shadow office, and White Prophet lore." },
+    { "name": "King Shrewd Farseer", "at": [144, 215], "note": "Brings Chivalry's bastard Fitz to Buckkeep and binds him as Royal Assassin before Regal's coterie drains his life." },
+    { "name": "King Verity Farseer", "at": [356, 215], "major": true, "note": "Journeys north to wake the Elderlings, Skill-exchanges bodies with Fitz to sire Dutiful with Kettricken, and carves himself into a Stone Dragon." },
+    { "name": "Chade Fallstar", "at": [144, 381], "major": true, "note": "King Bounty's bastard spymaster and mentor who trains Fitz and steers Farseer succession from Buckkeep's secret passages." },
+    { "name": "Queen Kettricken", "at": [356, 381], "major": true, "note": "Mountain Sacrifice who holds the Six Duchies through Regal's usurpation and rules until Dutiful comes of age." },
+    { "name": "Prince Regal Farseer", "at": [1047, 215], "major": true, "note": "Shrewd's younger son who usurps Buckkeep during Verity's absence until Fitz Skill-imprints his loyalty to Kettricken." },
+    { "name": "The Four & Clerres", "at": [1258, 216], "major": true, "note": "Corrupt White Prophet institution buying and selling futures; abducts Bee Farseer and tortures the Fool before falling to dragons and vengeance." },
+    { "name": "Piebald Witted Faction", "at": [1010, 379], "note": "Laudwine's militant Old Blood separatists who draw young Prince Dutiful into a succession trap." },
+    { "name": "Red Ship Raiders", "at": [1151, 379], "note": "Outislander raiders whose Forging terror cripples the coastal Six Duchies until Verity's Stone Dragons strike." },
+    { "name": "FitzChivalry Farseer", "at": [147, 551], "major": true, "note": "Chivalry's royal bastard and the Fool's Catalyst; bridges royal Skill and outlawed Wit while fathering Nettle, Dutiful, and Bee." },
+    { "name": "Nighteyes", "at": [358, 551], "major": true, "note": "Fitz's Wit-brother wolf; dies in Fool's Errand yet remains a presence to Fitz, Bee, and the carved Wolf of the West." },
+    { "name": "Burrich & Molly", "at": [189, 705], "note": "Heart of the Pack and Lady Molly of Withywoods — shelter Nettle and Swift and anchor Fitz's mortal devotion." },
+    { "name": "Skillmistress Nettle", "at": [392, 705], "note": "Fitz and Molly's first daughter raised by Burrich; leads the rebuilt Buckkeep Skill coterie." },
+    { "name": "King Dutiful Farseer", "at": [1047, 551], "major": true, "note": "Raised as Kettricken and Verity's heir while sharing Fitz's blood and Wit; seals Outislander peace by wedding Narcheska Elliania." },
+    { "name": "The Fool / Lord Golden", "at": [1258, 551], "major": true, "note": "White Prophet wearing masks of King's Jester, Amber, and Lord Golden; guides Fitz and joins the Wolf of the West." },
+    { "name": "Bee Farseer", "at": [1151, 705], "major": true, "note": "Fitz and Molly's prophetic daughter ('Unexpected Son'); survives Clerres captivity and ends the Servants' tyranny." }
+  ],
+  "spec": {
+    "meta": {
+      "eyebrow": "MYTHOGRAPH · ARCHIVAL FACTION & SUCCESSION BOARD",
+      "title": "THE REALM OF THE ELDERLINGS",
+      "subtitle": "Skill, Wit & Six Duchies Succession — Buckkeep Crown, Catalyst–Prophet Axis & Clerres Reckoning",
+      "provenance": "ROBIN HOBB (1995–2017) · BUCKKEEP · WITHYWOODS · ASLEVJAL · CLERRES"
+    },
+    "edgeTypes": [
+      {
+        "id": "succession",
+        "label": "Crown & Blood Succession",
+        "desc": "5-step Farseer throne chain",
+        "glyph": "coin",
+        "stroke": "#b87618",
+        "arrow": "chevron",
+        "sw": 2.25,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "magic",
+        "label": "Skill, Wit & Prophecy",
+        "desc": "Coterie, Old Blood, Catalyst",
+        "glyph": "eye",
+        "stroke": "#24527a",
+        "dash": [7, 3.5],
+        "arrow": "needle",
+        "sw": 1.85,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "violence",
+        "label": "Usurpation / Raid / Coup",
+        "desc": "Regal, Red Ships, Clerres",
+        "glyph": "square",
+        "stroke": "#9e2a2b",
+        "arrow": "barbed",
+        "sw": 2.1,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Court Fiction / Disputed",
+        "desc": "Concealed paternity & prophecy",
+        "glyph": "question",
+        "stroke": "#7c5c3e",
+        "dash": [2.4, 3.4],
+        "arrow": "open",
+        "sw": 1.8,
+        "epistemic": "hypothesis"
+      }
+    ],
+    "legend": {
+      "edgeKeyTitle": "SUCCESSION & MAGIC KEY · TYPED VECTORS",
+      "grammar": {
+        "title": "STATUS & INSTITUTIONAL GRAMMAR",
+        "confirmedLabel": "CANONICAL",
+        "confirmedDesc": "Verified tie",
+        "altLabel": "? FICTION",
+        "altDesc": "Concealed / disputed",
+        "altColor": "#7c5c3e",
+        "targetLabel": "HEIR / TARGET",
+        "targetDesc": "Contested pawn (Dutiful)",
+        "targetColor": "#9e2a2b",
+        "facetsText": "I-V Five pillars of Buckkeep rule",
+        "chainText": "1-5 Hidden Farseer succession chain",
+        "chainColor": "#b87618"
+      }
+    },
+    "hub": {
+      "id": "buckkeep-crown",
+      "emblem": "crown",
+      "banner": "SOVEREIGNTY CORE · FIVE INTERLOCKING PILLARS OF SIX DUCHIES RULE",
+      "titleLines": ["BUCKKEEP", "CROWN"],
+      "sublabel": "FIVE PILLARS",
+      "kindLabel": "SOVEREIGN CORE",
+      "center": [700, 456],
+      "medallionRadius": 55,
+      "compassRadius": 172,
+      "cycleCaption": "Interlocking Balance: Skill · Wit · Throne · Shadow · Prophecy",
+      "cycleCaptionAt": [696, 265],
+      "note": "Six Duchies stability rests not on primogeniture alone but on five tense institutional forces: royal Skill telepathy, outlawed Old Blood Wit, public Farseer legitimacy, Chade's hidden assassin network, and the White Prophet's intervention with awakened dragons.",
+      "internalEdge": {
+        "from": "facet_i",
+        "to": "facet_iii",
+        "kind": "succession",
+        "step": "1",
+        "label": "Body-swap",
+        "startAt": [580, 534],
+        "ctrlAt": [554, 464],
+        "endAt": [636, 344],
+        "pillAt": [572, 468]
+      },
+      "facets": [
+        {
+          "id": "facet_i",
+          "numeral": "I",
+          "domain": "ROYAL TELEPATHY",
+          "name": "The Skill Coterie",
+          "line1": "Farseer bloodline mind-link",
+          "line2": "Silver & Stone Dragons",
+          "accent": "#24527a",
+          "at": [608, 566],
+          "size": [138, 66],
+          "note": "Hereditary royal mind-magic of the Farseers, used both for military defense and for the body-exchange between Verity and Fitz that sires Dutiful."
+        },
+        {
+          "id": "facet_ii",
+          "numeral": "II",
+          "domain": "OLD BLOOD MAGIC",
+          "name": "The Wit (Pack Bond)",
+          "line1": "Outlawed beast-sense",
+          "line2": "Burrich · Fitz · Dutiful",
+          "accent": "#1f5a4a",
+          "at": [560, 412],
+          "size": [138, 66],
+          "note": "Persecuted Old Blood empathy binding human and beast; secretly carried inside the royal line through Fitz and Prince Dutiful until legally recognized."
+        },
+        {
+          "id": "facet_iii",
+          "numeral": "III",
+          "domain": "LEGITIMATE THRONE",
+          "name": "Farseer Succession",
+          "line1": "Shrewd -> Verity -> Dutiful",
+          "line2": "Kettricken Regency",
+          "accent": "#b87618",
+          "at": [700, 314],
+          "size": [146, 66],
+          "note": "Public dynasty of the Six Duchies after Chivalry's abdication — preserved only through covert bloodlines, Skill-imprinting, and Outislander alliance."
+        },
+        {
+          "id": "facet_iv",
+          "numeral": "IV",
+          "domain": "SHADOW STATECRAFT",
+          "name": "Chade's Secret Office",
+          "line1": "Buckkeep hidden towers",
+          "line2": "Poisons, spies & wards",
+          "accent": "#9e2a2b",
+          "at": [840, 412],
+          "size": [138, 66],
+          "note": "King's Assassin apparatus run by Bounty's bastard Chade Fallstar, training Fitz and managing illegitimate kin like Lant and Shine."
+        },
+        {
+          "id": "facet_v",
+          "numeral": "V",
+          "domain": "PROPHECY & DRAGONS",
+          "name": "Prophet & Elderlings",
+          "line1": "Catalyst · White Prophet",
+          "line2": "Memory-stone & Dragons",
+          "accent": "#6b3a54",
+          "at": [792, 566],
+          "size": [138, 66],
+          "note": "Cosmic hinge contested between the Fool's dragon restoration and Clerres's Four Servants, culminating in Verity-as-Dragon and the Wolf of the West."
+        }
+      ]
+    },
+    "zones": [
+      {
+        "id": "q1",
+        "numeral": "I",
+        "title": "BUCKKEEP CROWN & COURT",
+        "subtitle": "FARSEER SOVEREIGNS · SHADOW COUNCIL",
+        "accent": "#24527a",
+        "tint": "#24527a",
+        "box": [28, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "shrewd",
+            "name": "King Shrewd Farseer",
+            "role": "Monarch of Six Duchies",
+            "detail": "Recruits Fitz; drained by Regal",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [48, 174, 192, 82],
+            "note": "Father of Chivalry, Verity, and Regal; keeps Fitz alive as his secret King's Man until Regal's Skill coterie hollows him out."
+          },
+          {
+            "id": "verity",
+            "name": "King Verity Farseer",
+            "role": "King-in-Waiting · Stone Dragon",
+            "detail": "Skill-swaps Fitz; wakes Quarry",
+            "badge": "DRAGON",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [260, 174, 192, 82],
+            "note": "Succeeds Chivalry as heir; quests to the stone quarry with Kettle, trades bodies with Fitz to sire Dutiful with Kettricken, and pours himself into a Stone Dragon."
+          },
+          {
+            "id": "chade",
+            "name": "Chade Fallstar",
+            "role": "Royal Assassin & Spymaster",
+            "detail": "Bounty's bastard; trains Fitz",
+            "badge": "SHADOW",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 340, 192, 82],
+            "note": "Shrewd's elder illegitimate half-brother who trains Fitz in poison and statecraft, fathers Lant and Shine, and engineers royal survival across three reigns."
+          },
+          {
+            "id": "kettricken",
+            "name": "Queen Kettricken",
+            "role": "Mountain Sacrifice & Regent",
+            "detail": "Mother of Dutiful; holds realm",
+            "badge": "CROWN",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [260, 340, 192, 82],
+            "note": "Princess of the Mountain Kingdom who embodies rule as Sacrifice; bears Dutiful through Verity and Fitz's Skill exchange and safeguards the throne."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "numeral": "II",
+        "title": "USURPERS, PIEBALDS & CLERRES",
+        "subtitle": "COUP · FORGING · CORRUPT PROPHECY",
+        "accent": "#9e2a2b",
+        "tint": "#9e2a2b",
+        "box": [934, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "regal",
+            "name": "Prince Regal Farseer",
+            "role": "Usurper King (Inland Duchies)",
+            "detail": "Jhaampe plot; Skill-bound by Fitz",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [948, 172, 198, 86],
+            "note": "Shrewd's younger son by Desire who usurps Buckkeep, murders Verity's allies, and executes Fitz in prison before Fitz Skill-imprints his devotion to Kettricken."
+          },
+          {
+            "id": "clerres",
+            "name": "The Four & Clerres",
+            "role": "Corrupt White-Prophet Seat",
+            "detail": "Abducts Bee; tortures Fool",
+            "badge": "RIVAL",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [1164, 174, 188, 84],
+            "note": "Ancient guild of Servants who monetize White Prophet dreams and hunt Bee Farseer as the Unexpected Son until destroyed by dragons and Fitz."
+          },
+          {
+            "id": "piebalds",
+            "name": "Piebald Witted",
+            "role": "Militant Old Blood",
+            "detail": "Trap Prince Dutiful",
+            "badge": "FACTION",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [948, 336, 124, 86],
+            "note": "Extremist Wit faction under Laudwine seeking to seize the Six Duchies crown by exploiting Prince Dutiful's secret Wit bond."
+          },
+          {
+            "id": "redships",
+            "name": "Red Ship Raiders",
+            "role": "Outislander Fleet",
+            "detail": "Forging coastal raids",
+            "badge": "THREAT",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [1089, 336, 124, 86],
+            "note": "Kebal Rawbread's Forging fleet terrorizing coastal duchies until Verity's Stone Dragon and Elderling coterie break them."
+          },
+          {
+            "id": "galen",
+            "name": "Skillmaster Galen",
+            "role": "Regal's Coterie",
+            "detail": "Sabotages Fitz's Skill",
+            "badge": "DECEASED",
+            "badgeTone": "sepia",
+            "status": "deceased",
+            "box": [1230, 336, 124, 86],
+            "note": "Bitter Skillmaster loyal to Regal who imprints blocks in Fitz's mind and corrupts the royal coterie."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "numeral": "III",
+        "title": "CATALYST, PACK & WITHYWOODS",
+        "subtitle": "BASTARD LINE · WIT & SKILL BRIDGE",
+        "accent": "#1f5a4a",
+        "tint": "#1f5a4a",
+        "box": [28, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "fitz",
+            "name": "FitzChivalry Farseer",
+            "role": "The Catalyst · King's Man",
+            "detail": "Bears Skill & Wit · Tom Badgerlock",
+            "badge": "PROTAGONIST",
+            "badgeTone": "pine",
+            "status": "protagonist",
+            "box": [48, 508, 198, 86],
+            "note": "Chivalry's illegitimate son raised by Burrich and Chade; survives death in Regal's dungeon via Nighteyes, conceives Dutiful for Verity, and carves the Wolf of the West."
+          },
+          {
+            "id": "nighteyes",
+            "name": "Nighteyes",
+            "role": "Wit-Brother Wolf · Pack",
+            "detail": "Saves Fitz; Wolf Father to Bee",
+            "badge": "OLD BLOOD",
+            "badgeTone": "pine",
+            "status": "active",
+            "box": [264, 508, 188, 86],
+            "note": "Rescued wolf cub whose deep Wit bond holds Fitz's soul when Regal kills his body; endures after death in Fool's Errand inside Fitz, Bee, and the Wolf of the West."
+          },
+          {
+            "id": "burrich",
+            "name": "Burrich",
+            "role": "Heart of the Pack",
+            "detail": "Raises Fitz & Nettle",
+            "badge": "WIT",
+            "badgeTone": "pine",
+            "status": "deceased",
+            "box": [48, 662, 124, 86],
+            "note": "Chivalry's stablemaster carrying suppressed Old Blood; digs Fitz from his grave and later marries Molly, raising Nettle and fathering Swift."
+          },
+          {
+            "id": "molly",
+            "name": "Lady Molly",
+            "role": "Withywoods Matriarch",
+            "detail": "Mother of Nettle & Bee",
+            "badge": "KIN",
+            "badgeTone": "amber",
+            "status": "deceased",
+            "box": [189, 662, 124, 86],
+            "note": "Chandler's daughter who bears Nettle, marries Burrich during Fitz's presumed death, and later weds Fitz at Withywoods to bear Bee."
+          },
+          {
+            "id": "nettle",
+            "name": "Skillmistress Nettle",
+            "role": "Buckkeep Coterie",
+            "detail": "Fitz & Molly's eldest",
+            "badge": "SKILL",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [330, 662, 124, 86],
+            "note": "Raised believing Burrich was her father; gifted royal Skill-dreamer who rebuilds Buckkeep's Skill coterie alongside Dutiful and Chade."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "numeral": "IV",
+        "title": "SUCCESSION, PROPHETS & DRAGONS",
+        "subtitle": "NEW REIGN · OUTISLANDS · ELDERLINGS",
+        "accent": "#6b3a54",
+        "tint": "#6b3a54",
+        "box": [934, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "dutiful",
+            "name": "King Dutiful Farseer",
+            "role": "Heir & King of Six Duchies",
+            "detail": "Verity's throne · Fitz's blood & Wit",
+            "badge": "HEIR / TARGET",
+            "badgeTone": "target",
+            "status": "detainee",
+            "canonStamp": "SECRET FITZ BLOOD",
+            "box": [948, 508, 198, 86],
+            "note": "Publicly Verity and Kettricken's son, biologically conceived via Fitz's body during the Skill-exchange; rescued from Piebalds by Fitz and wed to Narcheska Elliania."
+          },
+          {
+            "id": "fool",
+            "name": "The Fool / Lord Golden",
+            "role": "White Prophet · Amber",
+            "detail": "Guides Catalyst; Wolf of West",
+            "badge": "PROPHET",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [1164, 508, 188, 86],
+            "note": "King Shrewd's jester, carver Amber in Bingtown, and Lord Golden in Buckkeep; restores dragons with Fitz and joins Fitz and Nighteyes inside the Wolf of the West."
+          },
+          {
+            "id": "elliania",
+            "name": "Narcheska Elliania",
+            "role": "Narwhal Clan Bride",
+            "detail": "Icefyre quest pact",
+            "badge": "OUTISLANDS",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [948, 662, 124, 86],
+            "note": "Outislander Narcheska coerced by the Pale Woman to demand Icefyre's head; instead allies with Dutiful to unite Six Duchies and Outislands."
+          },
+          {
+            "id": "bee",
+            "name": "Bee Farseer",
+            "role": "Unexpected Son",
+            "detail": "Dreamer · falls Clerres",
+            "badge": "PROPHET",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [1089, 662, 124, 86],
+            "note": "Fitz and Molly's delayed child with White dreams and Wolf Father presence; kidnapped to Clerres before dismantling the Servants."
+          },
+          {
+            "id": "tintaglia",
+            "name": "Tintaglia & Icefyre",
+            "role": "Awakened Dragons",
+            "detail": "Rain Wilds & Aslevjal",
+            "badge": "ELDERLING",
+            "badgeTone": "pine",
+            "status": "active",
+            "box": [1230, 662, 124, 86],
+            "note": "Last mating pair of living dragons whose survival at Aslevjal fulfills the White Prophet's mission and later aids the assault on Clerres."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_verity_kettricken_step2",
+        "from": "verity",
+        "to": "kettricken",
+        "kind": "succession",
+        "epistemic": "confirmed",
+        "step": "2",
+        "label": "Conceives Dutiful via Skill-swap",
+        "points": [[356, 256], [356, 340]],
+        "labelAt": [356, 298]
+      },
+      {
+        "id": "e_shrewd_chade",
+        "from": "shrewd",
+        "to": "chade",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Royal Assassin compact",
+        "points": [[144, 256], [144, 340]],
+        "labelAt": [144, 298]
+      },
+      {
+        "id": "e_regal_shrewd",
+        "from": "regal",
+        "to": "shrewd",
+        "kind": "violence",
+        "epistemic": "confirmed",
+        "label": "Drains Shrewd & usurps Buckkeep",
+        "points": [[948, 198], [240, 198]],
+        "labelAt": [700, 198]
+      },
+      {
+        "id": "e_verity_redships",
+        "from": "verity",
+        "to": "redships",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Stone Dragon breaks Red Ships",
+        "points": [[452, 232], [1151, 232], [1151, 336]],
+        "labelAt": [820, 232]
+      },
+      {
+        "id": "e_galen_regal",
+        "from": "galen",
+        "to": "regal",
+        "kind": "violence",
+        "epistemic": "confirmed",
+        "label": "Coterie loyalty",
+        "points": [[1292, 336], [1292, 288], [1076, 288], [1076, 258]],
+        "labelAt": [1202, 288]
+      },
+      {
+        "id": "e_fitz_regal_step3",
+        "from": "fitz",
+        "to": "regal",
+        "kind": "succession",
+        "epistemic": "confirmed",
+        "step": "3",
+        "label": "Skill-binds Regal to Kettricken",
+        "points": [[48, 536], [35, 536], [35, 152], [1047, 152], [1047, 172]],
+        "labelAt": [540, 152]
+      },
+      {
+        "id": "e_chade_fitz",
+        "from": "chade",
+        "to": "fitz",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Assassin mentor",
+        "points": [[110, 422], [110, 508]],
+        "labelAt": [110, 462]
+      },
+      {
+        "id": "e_fitz_nighteyes",
+        "from": "fitz",
+        "to": "nighteyes",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Wit-bond pack",
+        "points": [[246, 551], [264, 551]],
+        "labelAt": [255, 532]
+      },
+      {
+        "id": "e_fitz_facet1",
+        "from": "fitz",
+        "to": "facet_i",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Royal Skill",
+        "points": [[452, 574], [539, 574]],
+        "labelAt": [495, 556]
+      },
+      {
+        "id": "e_nighteyes_facet2",
+        "from": "nighteyes",
+        "to": "facet_ii",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Old Blood",
+        "points": [[358, 508], [358, 452], [491, 452], [491, 412]],
+        "labelAt": [432, 452]
+      },
+      {
+        "id": "e_burrich_fitz",
+        "from": "burrich",
+        "to": "fitz",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Raises from grave",
+        "points": [[110, 662], [110, 594]],
+        "labelAt": [110, 628]
+      },
+      {
+        "id": "e_molly_nettle",
+        "from": "molly",
+        "to": "nettle",
+        "kind": "hypothesis",
+        "epistemic": "hypothesis",
+        "label": "Raised as Burrich's",
+        "points": [[313, 705], [330, 705]],
+        "labelAt": [321, 686]
+      },
+      {
+        "id": "e_nettle_facet1",
+        "from": "nettle",
+        "to": "facet_i",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Rebuilds Skill Coterie",
+        "points": [[454, 704], [608, 704], [608, 599]],
+        "labelAt": [540, 704]
+      },
+      {
+        "id": "e_piebalds_dutiful",
+        "from": "piebalds",
+        "to": "dutiful",
+        "kind": "violence",
+        "epistemic": "confirmed",
+        "label": "Wit-bond ambush",
+        "points": [[1010, 422], [1010, 508]],
+        "labelAt": [1010, 464]
+      },
+      {
+        "id": "e_fitz_dutiful_step4",
+        "from": "fitz",
+        "to": "dutiful",
+        "kind": "succession",
+        "epistemic": "confirmed",
+        "step": "4",
+        "label": "Rescues Witted Prince Dutiful from Piebalds & guards hidden lineage",
+        "points": [[48, 576], [35, 576], [35, 762], [1047, 762], [1047, 594]],
+        "labelAt": [640, 762],
+        "emphasis": true
+      },
+      {
+        "id": "e_dutiful_fiction",
+        "from": "kettricken",
+        "to": "dutiful",
+        "kind": "hypothesis",
+        "epistemic": "hypothesis",
+        "label": "Public fiction: Verity's sole blood",
+        "points": [[452, 381], [476, 381], [476, 294], [916, 294], [916, 534], [948, 534]],
+        "labelAt": [916, 330],
+        "labelPillAt": [858, 330]
+      },
+      {
+        "id": "e_dutiful_elliania_step5",
+        "from": "dutiful",
+        "to": "elliania",
+        "kind": "succession",
+        "epistemic": "confirmed",
+        "step": "5",
+        "label": "Seals Outislander peace",
+        "points": [[1010, 594], [1010, 662]],
+        "labelAt": [1010, 628]
+      },
+      {
+        "id": "e_fool_facet5",
+        "from": "fool",
+        "to": "facet_v",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "White Prophet",
+        "points": [[1164, 566], [861, 566]],
+        "labelAt": [906, 548]
+      },
+      {
+        "id": "e_clerres_bee",
+        "from": "clerres",
+        "to": "bee",
+        "kind": "violence",
+        "epistemic": "confirmed",
+        "label": "Abducts Bee to Clerres",
+        "points": [[1352, 216], [1366, 216], [1366, 705], [1213, 705]],
+        "labelAt": [1366, 464],
+        "labelPillAt": [1300, 464]
+      },
+      {
+        "id": "e_fool_bee_hyp",
+        "from": "fool",
+        "to": "bee",
+        "kind": "hypothesis",
+        "epistemic": "hypothesis",
+        "label": "Prophetic kinship claim",
+        "points": [[1232, 594], [1232, 624], [1151, 624], [1151, 662]],
+        "labelAt": [1192, 624]
+      },
+      {
+        "id": "e_tintaglia_facet5",
+        "from": "tintaglia",
+        "to": "facet_v",
+        "kind": "magic",
+        "epistemic": "confirmed",
+        "label": "Dragons freed at Aslevjal",
+        "points": [[1292, 662], [1292, 640], [792, 640], [792, 599]],
+        "labelAt": [864, 640]
+      }
+    ],
+    "ledgers": [
+      {
+        "id": "ledger_1",
+        "numeral": "LEDGER I",
+        "title": "THE HIDDEN FARSEER SUCCESSION CHAIN (5 STEPS)",
+        "accent": "#b87618",
+        "glyph": "coin",
+        "flowKind": "chain",
+        "steps": [
+          { "tag": "1", "text": "Skill-Swap" },
+          { "tag": "2", "text": "Kettricken" },
+          { "tag": "3", "text": "Regal Bound" },
+          { "tag": "4", "text": "Piebald Rescue" },
+          { "tag": "5", "text": "Elliania Pact" }
+        ],
+        "lines": [
+          "After Chivalry abdicates and Verity gives himself to the Stone Dragon, the Six Duchies",
+          "crown endures only through Fitz's concealed bloodline: siring Dutiful via Skill-exchange,",
+          "binding Regal's loyalty, rescuing Witted Dutiful, and securing Outislander peace."
+        ],
+        "footer": "CONFIRMED CHAIN · ASSASSIN'S QUEST TO FOOL'S FATE",
+        "relatedIds": ["facet_i", "facet_iii", "verity", "kettricken", "regal", "fitz", "dutiful", "elliania"]
+      },
+      {
+        "id": "ledger_2",
+        "numeral": "LEDGER II",
+        "title": "ROYAL SKILL VS. OUTLAWED WIT & COURT FICTIONS",
+        "accent": "#24527a",
+        "glyph": "eye",
+        "flowKind": "compare",
+        "rumor": "PUBLIC FICTION: Dutiful is Verity's sole blood; Nettle is Burrich's child",
+        "confirmed": "CANON: Fitz links both Skill & Wit into the Buckkeep line until Old Blood is legalized",
+        "lines": [
+          "Buckkeep publicly honors royal Skill while hanging Witted subjects as Piebalds —",
+          "yet both Fitz and King Dutiful carry the double-gift that saves the realm from",
+          "Red Ships, usurpers, and internal rebellion alike."
+        ],
+        "footer": "DUAL-MAGIC RECONCILIATION · SIX DUCHIES COURT",
+        "relatedIds": ["fitz", "nighteyes", "dutiful", "nettle", "burrich", "piebalds", "facet_i", "facet_ii"]
+      },
+      {
+        "id": "ledger_3",
+        "numeral": "LEDGER III",
+        "title": "WHITE PROPHET, DRAGONS & THE WOLF OF THE WEST",
+        "accent": "#6b3a54",
+        "glyph": "star",
+        "flowKind": "triad",
+        "nodes": ["Fool / Catalyst", "Tintaglia & Icefyre", "Bee & Clerres Fall"],
+        "lines": [
+          "Across sixteen novels, the Fool's dragon-restoration mission intersects the Farseer",
+          "throne through Fitz and Bee. After Clerres falls, Fitz, Nighteyes, and the Fool",
+          "merge permanently in Elderling memory-stone as the Wolf of the West."
+        ],
+        "footer": "SERIES RESOLUTION · ASSASSIN'S FATE",
+        "relatedIds": ["fool", "bee", "clerres", "tintaglia", "fitz", "nighteyes", "facet_v"]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Board" },
+      { "id": "chain-only", "label": "Succession Chain" },
+      { "id": "confirmed", "label": "Confirmed Canon" },
+      { "id": "hypothesis", "label": "Court Fictions" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Succession Chain Step",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Succession Steps",
+      "stops": [
+        { "value": 0, "id": "step-1", "label": "Step 1 · Skill Body-Swap", "detail": "Verity and Fitz exchange bodies through the Skill at the stone quarry" },
+        { "value": 1, "id": "step-2", "label": "Step 2 · Kettricken Conceives Heir", "detail": "Dutiful conceived through Verity's mind in Fitz's body" },
+        { "value": 2, "id": "step-3", "label": "Step 3 · Regal Skill-Bound", "detail": "Fitz imprints loyalty to Kettricken upon Usurper Regal" },
+        { "value": 3, "id": "step-4", "label": "Step 4 · Dutiful Rescued from Piebalds", "detail": "Fitz rescues the Witted heir from Laudwine's trap" },
+        { "value": 4, "id": "step-5", "label": "Step 5 · Outislander Pact Sealed", "detail": "Dutiful weds Narcheska Elliania after freeing Icefyre at Aslevjal" }
+      ]
+    },
+    "eras": [
+      {
+        "id": "era-farseer",
+        "label": "Farseer Trilogy (Red Ship War)",
+        "note": "Shrewd, Verity, Chade, Regal, Galen, Red Ships, Fitz, Nighteyes, Burrich, and Molly.",
+        "nodeIds": ["shrewd", "verity", "chade", "kettricken", "regal", "redships", "galen", "fitz", "nighteyes", "burrich", "molly", "fool"],
+        "order": 1
+      },
+      {
+        "id": "era-tawny",
+        "label": "Tawny Man Trilogy (Dutiful & Aslevjal)",
+        "note": "Kettricken, Chade, Fitz, Nighteyes, Nettle, Dutiful, Piebalds, Elliania, Fool, and Icefyre/Tintaglia.",
+        "nodeIds": ["chade", "kettricken", "piebalds", "fitz", "nighteyes", "nettle", "dutiful", "fool", "elliania", "tintaglia"],
+        "order": 2
+      },
+      {
+        "id": "era-fitzfool",
+        "label": "Fitz & the Fool (Bee & Clerres)",
+        "note": "Fitz, Nighteyes, Molly, Nettle, Dutiful, Fool, Bee, Clerres Servants, and awakened dragons.",
+        "nodeIds": ["fitz", "nighteyes", "molly", "nettle", "dutiful", "fool", "bee", "clerres", "tintaglia"],
+        "order": 3
+      }
+    ],
+    "lenses": [
+      { "id": "q1", "label": "Buckkeep Crown & Court", "group": "Four Quadrants" },
+      { "id": "q2", "label": "Usurpers, Piebalds & Clerres", "group": "Four Quadrants" },
+      { "id": "q3", "label": "Catalyst, Pack & Withywoods", "group": "Four Quadrants" },
+      { "id": "q4", "label": "Succession, Prophets & Dragons", "group": "Four Quadrants" },
+      { "id": "era-farseer", "label": "Farseer Trilogy", "group": "Trilogy Eras" },
+      { "id": "era-tawny", "label": "Tawny Man Trilogy", "group": "Trilogy Eras" },
+      { "id": "era-fitzfool", "label": "Fitz & the Fool", "group": "Trilogy Eras" },
+      { "id": "succession", "label": "Crown & Blood Succession", "group": "Vector Types" },
+      { "id": "magic", "label": "Skill, Wit & Prophecy", "group": "Vector Types" },
+      { "id": "violence", "label": "Usurpation & Coup", "group": "Vector Types" },
+      { "id": "hypothesis", "label": "Court Fictions", "group": "Vector Types" }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "fitz-ego-web",
+        "label": "FitzChivalry · Direct Magic & Leverage Web",
+        "note": "Isolates Fitz's 1-hop ties bridging Buckkeep's Skill coterie, Nighteyes's Old Blood pack, Burrich, Regal, and King Dutiful.",
+        "focusId": "fitz",
+        "hops": 1
+      },
+      {
+        "id": "hidden-succession-chain",
+        "label": "Ledger I · 5-Step Farseer Succession Chain",
+        "note": "Strips the board to the numbered five-step survival chain from Verity's Skill body-swap to Dutiful's Outislander marriage.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "concealed-lineages",
+        "label": "Court Fictions & Disputed Kinship",
+        "note": "Isolates concealed bloodlines and contested prophetic claims: Dutiful's public paternity, Nettle's upbringing, and Bee's White Prophet bond.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "tawny-man-crisis",
+        "label": "Tawny Man · Piebalds, Dutiful & Icefyre",
+        "note": "Focuses the middle trilogy's succession crisis uniting Fitz, Kettricken, Prince Dutiful, Piebald rebels, Elliania, and awakened dragons.",
+        "lens": "era-tawny"
+      },
+      {
+        "id": "buckkeep-crown-hub",
+        "label": "Buckkeep Crown · Five Institutional Pillars",
+        "note": "Spotlights the central sovereign medallion and all five facets — Skill, Wit, Throne, Shadow Office, and White Prophet.",
+        "focusId": "buckkeep-crown",
+        "hops": 1
+      }
+    ]
+  }
+}

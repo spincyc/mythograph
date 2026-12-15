@@ -1,0 +1,538 @@
+{
+  "chart": "diagram",
+  "archetype": "epistemic",
+  "preferDark": false,
+  "kicker": "MYTHOGRAPH · EPISTEMIC ARCHITECTURE · CARLOS RUIZ ZAFÓN",
+  "subtitle": "Nested Barcelona Testimonies — Bibliographic Imprints (1936 & 1992), Revised Paternity, Regime Forgeries & David Martín's Unreliable Epilogue",
+  "edition": "BARCELONA QUARTET (1917–1992) · FOUR NESTED FRAMES",
+  "sources": [
+    "https://www.penguinrandomhouse.com/articles/the-shadow-of-the-wind-excerpt/",
+    "https://www.bookbrowse.com/reviews/index.cfm/book_number/2289/the-angels-game",
+    "https://media.public.gr/Books-PDF/9781780222851-0944290.pdf",
+    "https://www.carlosruizzafon.com/descargas_web/primer_capitol/Fragmento-EL_LABERINTO_DE_LOS_ESPIRITUS.pdf",
+    "https://en.wikipedia.org/wiki/The_Cemetery_of_Forgotten_Books"
+  ],
+  "note": "Maps nested narrative frames, competing witness testimonies, state document forgeries, and bibliographic imprints across Carlos Ruiz Zafón's Cemetery of Forgotten Books quartet (The Shadow of the Wind, The Angel's Game, The Prisoner of Heaven, The Labyrinth of the Spirits). Grounded in order-frames.json and zafon-timeline: strictly separates bibliographic imprint dates (the 1936 copy Daniel adopts; the Paris 1992 attributions framing Volumes III and IV) from lived scene dates (December 1957, 1960), preserves Isabella's 1960 notebook revision beside Fermín's 1957 protection, and flags David Martín's 1945 shore epilogue as unreliable.",
+  "stops": [
+    { "name": "Cemetery Frame · Paris 1992 Imprints", "at": [224, 210], "major": true, "note": "Julián Sempere apprenticed to Julián Carax frames the quartet; Paris 1992 attributions in Prisoner of Heaven & Laberinto p. 28 date books, not 1957 scenes." },
+    { "name": "Daniel Sempere (1945 Dawn & 1936 Copy)", "at": [132, 310], "major": true, "note": "Summer 1945: adopts Julián Carax's 1936-imprint copy of The Shadow of the Wind; later questions Fermín in Dec 1957 and reads Isabella's notebook in 1960." },
+    { "name": "Nuria Monfort's Manuscript (1954-55)", "at": [332, 310], "major": true, "note": "Posthumous manuscript relaying Miquel Moliner's 1936 passport substitution and Julián Carax's transformation into scarred book-burner Laín Coubert." },
+    { "name": "David Martín (1917 & Corelli Pact)", "at": [618, 224], "major": true, "note": "Dec 1917 start at La Voz; writes under pen name Ignatius B. Samson; imprisoned at Montjuïc (1939-40) where he devises Fermín's Dumas escape." },
+    { "name": "David's 1945 Shore Epilogue (Contested)", "at": [712, 356], "major": true, "note": "The Angel's Game 1945 epilogue: David claims he has not aged and Andreas Corelli brings him Cristina as a child — contested against later witnesses." },
+    { "name": "Isabella's 1960 Notebook & Death Accounts", "at": [518, 430], "major": true, "note": "Recovered 1960 notebook identifies David Martín as Daniel's biological father; her ~1940 death is disputed between official cholera and Valls's tea." },
+    { "name": "Fermín Romero de Torres (Montjuïc & 1957)", "at": [224, 464], "note": "Escapes Montjuïc in a corpse sack (~1940); tells Daniel in Dec 1957 that bookseller Sempere is his father; wedding guest sighting of Martín remains open." },
+    { "name": "Vargas's Paired Certificates & Mataix Sisters", "at": [264, 738], "major": true, "note": "1959-60: Vargas pairs fake death certificates to birth registrations, exposing Ariadna Mataix (Victoria Ubach) and Sonia Mataix (Mercedes Valls)." },
+    { "name": "Mauricio Valls · False Official Death", "at": [618, 738], "major": true, "note": "Press reports a fatal accident in 1959 while Valls is secretly held captive; Daniel spares him in 1960 before he is later found dead on the metro." }
+  ],
+  "spec": {
+    "title": "The Cemetery of Forgotten Books · Nested Testimonies",
+    "fieldTitle": "NESTED FRAMES, COMPETING WITNESSES & BIBLIOGRAPHIC OBJECTS",
+    "fieldSubtitle": "Imprints (1936 · 1992) kept distinct from lived scene dates",
+    "ledgerTitle": "BARCELONA TESTIMONY CONFIDENCE LEDGER",
+    "footerLeft": "Sources: Zafón quartet excerpts (Shadow, Angel Dec 1917, Prisoner 1992 epigraph/Dec 1957, Laberinto p. 28 Paris 1992). Imprint dates never move 1957 scenes.",
+    "footerRight": "MYTHOGRAPH · EPISTEMIC ARCHETYPE · BARCELONA QUARTET",
+    "zones": [
+      { "id": "z-carax", "label": "I · CARAX & QUARTET FRAME", "sublabel": "1936 Copy · Nuria's MS · 1992 Imprints", "x": 0.008, "y": 0.010, "w": 0.486, "h": 0.532, "tint": "#286482" },
+      { "id": "z-martin", "label": "II · DAVID MARTÍN & ISABELLA", "sublabel": "1917 Start · 1945 Epilogue · 1960 Notebook", "x": 0.506, "y": 0.010, "w": 0.486, "h": 0.532, "tint": "#8e5f14" },
+      { "id": "z-regime", "label": "III · FRANCOIST ARCHIVE & STOLEN IDENTITIES", "sublabel": "Valls's False Death · Paired Certificates · Mataix Sisters", "x": 0.008, "y": 0.556, "w": 0.984, "h": 0.434, "tint": "#8c2b40" }
+    ],
+    "containers": [
+      {
+        "id": "quartet-frame-hull",
+        "label": "PARIS 1992 BIBLIOGRAPHIC FRAME",
+        "sublabel": "Julián Sempere & Carax · Imprint Object",
+        "shape": "capsule",
+        "cx": 0.252,
+        "cy": 0.256,
+        "rx": 0.228,
+        "ry": 0.208,
+        "depth": 0,
+        "tint": "#286482",
+        "strokeStyle": "double",
+        "labelPos": "top",
+        "badge": "1992 IMPRINT",
+        "ref": 1,
+        "note": "Both Prisoner of Heaven's epigraph and El Laberinto p. 28 carry a Paris 1992 bibliographic attribution naming Julián Carax / Volume IV — an enclosing book object created by Daniel's son Julián Sempere, NOT a relocation of 1957 scenes to 1992.",
+        "relatedIds": ["claim-1", "claim-9", "nuria-ms-hull"]
+      },
+      {
+        "id": "nuria-ms-hull",
+        "label": "NURIA'S MANUSCRIPT",
+        "sublabel": "1954–55 · Carax & Miquel",
+        "shape": "ellipse",
+        "cx": 0.354,
+        "cy": 0.296,
+        "rx": 0.112,
+        "ry": 0.106,
+        "depth": 1,
+        "tint": "#1f5a7a",
+        "strokeStyle": "solid",
+        "labelPos": "top",
+        "badge": "EMBEDDED MS",
+        "ref": 2,
+        "note": "Delivered to Daniel after Nuria Monfort's murder; embeds Miquel Moliner's eyewitness account of dying under Carax's passport in 1936 so Carax survives as Laín Coubert.",
+        "relatedIds": ["claim-2", "ent-miquel", "ent-carax"]
+      },
+      {
+        "id": "martin-account-hull",
+        "label": "DAVID MARTÍN'S TESTIMONY",
+        "sublabel": "Dec 1917 La Voz · Montjuïc 1939–40",
+        "shape": "octagon",
+        "cx": 0.750,
+        "cy": 0.252,
+        "rx": 0.220,
+        "ry": 0.194,
+        "depth": 0,
+        "tint": "#8e5f14",
+        "strokeStyle": "double",
+        "labelPos": "top",
+        "badge": "1ST-PERSON",
+        "ref": 7,
+        "note": "David Martín dates his first publication precisely to December 1917 at age seventeen, writes as Ignatius B. Samson, and bargains with Fermín inside Montjuïc Castle.",
+        "relatedIds": ["claim-4", "claim-7", "claim-8"]
+      },
+      {
+        "id": "david-epilogue-hull",
+        "label": "1945 SHORE EPILOGUE?",
+        "sublabel": "Unaged David · Corelli & Cristina",
+        "shape": "ellipse",
+        "cx": 0.850,
+        "cy": 0.308,
+        "rx": 0.106,
+        "ry": 0.088,
+        "depth": 1,
+        "tint": "#8c2b40",
+        "strokeStyle": "dotted",
+        "labelPos": "top",
+        "badge": "CONTESTED",
+        "ref": 7,
+        "note": "The Angel's Game closing 1945 heading: David claims he has not aged and Andreas Corelli brings him Cristina as a child — deeply contested against later witness reports of Montjuïc and New Year's Eve 1941.",
+        "relatedIds": ["claim-7", "claim-8", "ent-corelli"]
+      },
+      {
+        "id": "regime-forgery-hull",
+        "label": "STATE FORGERIES & IMPOSED NAMES",
+        "sublabel": "Paired Certificates · False Official Death",
+        "shape": "capsule",
+        "cx": 0.336,
+        "cy": 0.786,
+        "rx": 0.296,
+        "ry": 0.172,
+        "depth": 0,
+        "tint": "#8c2b40",
+        "strokeStyle": "dashed",
+        "labelPos": "top",
+        "badge": "PAPER TRAIL",
+        "ref": 3,
+        "note": "Policeman Juan Manuel Vargas and investigator Alicia Gris cross-check paired death and birth registrations on matching dates, exposing Francoist stolen-child erasures and Mauricio Valls's faked 1959 death notice.",
+        "relatedIds": ["claim-3", "claim-6", "ent-vargas", "ent-sisters"]
+      },
+      {
+        "id": "valls-cover-hull",
+        "label": "OFFICIAL PRESS & CAUSE",
+        "sublabel": "Cholera Claim · Valls Accident",
+        "shape": "capsule",
+        "cx": 0.816,
+        "cy": 0.786,
+        "rx": 0.156,
+        "ry": 0.172,
+        "depth": 0,
+        "tint": "#6a3a7a",
+        "strokeStyle": "dotted",
+        "labelPos": "top",
+        "badge": "COVER STORY",
+        "ref": 6,
+        "note": "Official state notices contradict eyewitness reality: Isabella's death is logged as cholera (challenged by Fermín's tea account) and Valls is declared dead in an accident while held alive in captivity.",
+        "relatedIds": ["claim-5", "claim-6", "ent-valls"]
+      }
+    ],
+    "entities": [
+      {
+        "id": "ent-daniel",
+        "label": "Daniel Sempere",
+        "sublabel": "1945 dawn · Dec 1957",
+        "kind": "person",
+        "x": 0.146,
+        "y": 0.246,
+        "tier": "I",
+        "ref": 1,
+        "size": "md",
+        "labelWidth": 100,
+        "note": "Adopts the 1936-imprint Shadow of the Wind in Summer 1945; questions Fermín in Dec 1957 and reads Isabella's recovered 1960 notebook.",
+        "relatedIds": ["claim-1", "claim-4", "ent-imprints"]
+      },
+      {
+        "id": "ent-imprints",
+        "label": "1936 & 1992 Books",
+        "sublabel": "Bibliographic objects",
+        "kind": "artifact",
+        "x": 0.146,
+        "y": 0.366,
+        "tier": "I",
+        "ref": 9,
+        "size": "sm",
+        "labelWidth": 104,
+        "note": "Order-frames rule: both the 1936 imprint in Shadow and the Paris 1992 imprints in Prisoner/Laberinto are dated physical books, never lived 1992 plot scenes.",
+        "relatedIds": ["claim-1", "claim-9", "quartet-frame-hull"]
+      },
+      {
+        "id": "ent-carax",
+        "label": "Julián Carax",
+        "sublabel": "Laín Coubert · Mentor",
+        "kind": "persona",
+        "x": 0.354,
+        "y": 0.258,
+        "tier": "I",
+        "ref": 2,
+        "size": "sm",
+        "note": "Presumed dead in 1936; burns his own books under his fictional villain's name Laín Coubert until surviving to mentor young Julián Sempere after 1966.",
+        "relatedIds": ["claim-2", "nuria-ms-hull", "ent-miquel"]
+      },
+      {
+        "id": "ent-miquel",
+        "label": "Miquel Moliner",
+        "sublabel": "1936 passport swap",
+        "kind": "dead",
+        "x": 0.354,
+        "y": 0.354,
+        "tier": "I",
+        "ref": 2,
+        "size": "sm",
+        "note": "Dies in 1936 carrying Carax's passport; his false official identification conceals Carax's survival until Nuria's manuscript unlocks it.",
+        "relatedIds": ["claim-2", "nuria-ms-hull", "ent-carax"]
+      },
+      {
+        "id": "ent-fermin",
+        "label": "Fermín Romero",
+        "sublabel": "Montjuïc · 1957 loyalist",
+        "kind": "person",
+        "x": 0.252,
+        "y": 0.494,
+        "tier": "II",
+        "ref": 4,
+        "size": "md",
+        "labelWidth": 106,
+        "note": "Escapes Montjuïc in a corpse sack (~1940), tells Daniel in Dec 1957 that bookseller Sempere is his father, and recounts Isabella's tea confrontation with Valls.",
+        "relatedIds": ["claim-4", "claim-5", "claim-8"]
+      },
+      {
+        "id": "ent-martin",
+        "label": "David Martín",
+        "sublabel": "Dec 1917 · Ignatius Samson",
+        "kind": "person",
+        "x": 0.630,
+        "y": 0.246,
+        "tier": "I",
+        "ref": 4,
+        "size": "md",
+        "labelWidth": 102,
+        "note": "Writer of City of the Damned and Lux Aeterna; leaves a New Year's Eve 1941 parcel for Daniel via Isaac; glimpsed uncertainly at Fermín's 1958 wedding.",
+        "relatedIds": ["claim-4", "claim-7", "claim-8", "ent-isabella-nb"]
+      },
+      {
+        "id": "ent-corelli",
+        "label": "Corelli & Cristina?",
+        "sublabel": "1945 shore claim",
+        "kind": "memory",
+        "x": 0.850,
+        "y": 0.326,
+        "tier": "III",
+        "ref": 7,
+        "size": "sm",
+        "labelWidth": 102,
+        "note": "Supernatural patron Andreas Corelli and David's unaged 1945 shore reunion with child Cristina remain structurally ambiguous and unreliable.",
+        "relatedIds": ["claim-7", "david-epilogue-hull"]
+      },
+      {
+        "id": "ent-isabella-nb",
+        "label": "Isabella's Notebook",
+        "sublabel": "1960 · Revises 1957",
+        "kind": "artifact",
+        "x": 0.630,
+        "y": 0.486,
+        "tier": "II",
+        "ref": 4,
+        "size": "md",
+        "labelWidth": 112,
+        "note": "Recovered in 1960: Isabella Gispert identifies David Martín as Daniel's biological father, revising Fermín's 1957 account without erasing Juan Sempere's love.",
+        "relatedIds": ["claim-4", "claim-5", "ent-daniel", "ent-martin"]
+      },
+      {
+        "id": "ent-wedding-glimpse",
+        "label": "1958 Wedding Shadow?",
+        "sublabel": "Second glance open",
+        "kind": "memory",
+        "x": 0.856,
+        "y": 0.486,
+        "tier": "III",
+        "ref": 8,
+        "size": "sm",
+        "labelWidth": 108,
+        "note": "At Fermín and Bernarda's post-Christmas 1957/1958 wedding, Daniel thinks he spots David Martín among the guests, yet a second glance leaves the question open.",
+        "relatedIds": ["claim-8", "ent-martin", "ent-fermin"]
+      },
+      {
+        "id": "ent-vargas",
+        "label": "Alicia & Vargas",
+        "sublabel": "1959-60 paired records",
+        "kind": "person",
+        "x": 0.168,
+        "y": 0.794,
+        "tier": "I",
+        "ref": 3,
+        "size": "md",
+        "labelWidth": 102,
+        "note": "Investigator Alicia Gris (rescued by Fermín in the March 1938 air raid) and policeman Juan Manuel Vargas link matching death and birth dates before Vargas is murdered.",
+        "relatedIds": ["claim-3", "claim-6", "ent-sisters"]
+      },
+      {
+        "id": "ent-sisters",
+        "label": "Mataix Sisters",
+        "sublabel": "Ariadna/Victoria · Sonia/Mercedes",
+        "kind": "composite",
+        "x": 0.456,
+        "y": 0.794,
+        "tier": "I",
+        "ref": 3,
+        "size": "md",
+        "labelWidth": 124,
+        "note": "Víctor Mataix's stolen daughters: Ariadna renamed Victoria Ubach and Sonia raised as Mercedes Valls, uncovered via Mataix's book and Vargas's paired certificates.",
+        "relatedIds": ["claim-3", "regime-forgery-hull", "ent-valls"]
+      },
+      {
+        "id": "ent-valls",
+        "label": "Mauricio Valls",
+        "sublabel": "False death vs. captive",
+        "kind": "voice",
+        "x": 0.816,
+        "y": 0.794,
+        "tier": "II",
+        "ref": 6,
+        "size": "md",
+        "labelWidth": 106,
+        "note": "Montjuïc governor turned Francoist minister; declared dead by official press in 1959 while secretly captive, spared by Daniel in 1960, and later found dead on the metro.",
+        "relatedIds": ["claim-5", "claim-6", "valls-cover-hull"]
+      }
+    ],
+    "transfers": [
+      { "from": "ent-imprints", "to": "ent-daniel", "kind": "transfer", "strokeStyle": "solid", "curve": -0.06, "color": "#286482", "label": "1936 copy", "labelT": 0.50, "labelOffset": [-32, 0] },
+      { "from": "nuria-ms-hull", "to": "ent-daniel", "kind": "transfer", "strokeStyle": "solid", "curve": -0.08, "color": "#1f5a7a", "label": "1954-55 MS", "labelT": 0.50, "labelOffset": [0, -14] },
+      { "from": "ent-fermin", "to": "ent-daniel", "kind": "transfer", "strokeStyle": "dashed", "curve": -0.10, "color": "#8e5f14", "label": "1957 Sempere", "labelT": 0.50, "labelOffset": [-34, 6] },
+      { "from": "ent-isabella-nb", "to": "ent-daniel", "kind": "imprint", "strokeStyle": "dashed", "via": [0.436, 0.508], "color": "#8e5f14", "label": "1960 revision", "labelT": 0.50, "labelOffset": [0, -12] },
+      { "from": "ent-martin", "to": "ent-isabella-nb", "kind": "transfer", "strokeStyle": "solid", "curve": 0, "color": "#8e5f14", "label": "Paternity", "labelT": 0.50, "labelOffset": [32, 0] },
+      { "from": "ent-martin", "to": "david-epilogue-hull", "kind": "blindspot", "strokeStyle": "dotted", "curve": -0.08, "color": "#8c2b40", "label": "1945 version?", "labelT": 0.50, "labelOffset": [0, -14] },
+      { "from": "ent-martin", "to": "ent-wedding-glimpse", "kind": "blindspot", "strokeStyle": "dotted", "curve": 0.08, "color": "#8c2b40", "label": "Open glimpse", "labelT": 0.55, "labelOffset": [38, 0] },
+      { "from": "ent-vargas", "to": "ent-sisters", "kind": "merge", "strokeStyle": "solid", "curve": 0, "color": "#245b43", "label": "Paired certs", "labelT": 0.50, "labelOffset": [0, -12] },
+      { "from": "ent-valls", "to": "ent-sisters", "kind": "erasure", "strokeStyle": "dashed", "curve": 0.08, "color": "#8c2b40", "label": "Imposed names", "labelT": 0.50, "labelOffset": [0, 14] },
+      { "from": "ent-valls", "to": "ent-isabella-nb", "kind": "erasure", "strokeStyle": "dashed", "via": [0.730, 0.620], "color": "#6a3a7a", "label": "Tea vs. cholera", "labelT": 0.52, "labelOffset": [46, 0] }
+    ],
+    "tiers": [
+      {
+        "id": "I",
+        "numeral": "I",
+        "label": "DOCUMENTED FRAMES",
+        "sublabel": "Verified Texts, Imprints & Certificates",
+        "certainty": "stated",
+        "tint": "#245b43",
+        "items": [
+          {
+            "id": "claim-1",
+            "ref": 1,
+            "realm": "BIBLIOGRAPHIC",
+            "title": "1936 Copy & Paris 1992 Quartet Imprints",
+            "evidence": "Prisoner of Heaven epigraph and Laberinto p. 28 carry Paris 1992 attributions beside Dec 1957 action; Daniel inspects a 1936 imprint in Shadow.",
+            "distortion": "Rule: attach 1992 strictly to the book object, never the 1957 scene.",
+            "relatedIds": ["quartet-frame-hull", "ent-daniel", "ent-imprints"]
+          },
+          {
+            "id": "claim-2",
+            "ref": 2,
+            "realm": "CARAX MS",
+            "title": "Nuria's Manuscript & Miquel's 1936 Passport Swap",
+            "evidence": "After Nuria's murder (1954-55), her manuscript unlocks Miquel Moliner's 1936 death under Carax's papers and Carax's Laín Coubert disguise.",
+            "distortion": "Mask: false death record conceals surviving novelist for decades.",
+            "relatedIds": ["nuria-ms-hull", "ent-carax", "ent-miquel"]
+          },
+          {
+            "id": "claim-3",
+            "ref": 3,
+            "realm": "ARCHIVES",
+            "title": "Vargas's Paired Certificates & Mataix Sisters",
+            "evidence": "Matching death and birth registration dates expose Ariadna Mataix renamed Victoria Ubach and Sonia Mataix raised as Mercedes Valls.",
+            "distortion": "Erasure: state paperwork overwrote two sisters' civil identities.",
+            "relatedIds": ["regime-forgery-hull", "ent-vargas", "ent-sisters"]
+          }
+        ]
+      },
+      {
+        "id": "II",
+        "numeral": "II",
+        "label": "COMPETING TESTIMONIES",
+        "sublabel": "Revised Paternity & Disputed Causes",
+        "certainty": "implied",
+        "tint": "#9c6012",
+        "items": [
+          {
+            "id": "claim-4",
+            "ref": 4,
+            "realm": "SEMPERE",
+            "title": "Isabella's 1960 Notebook vs. Fermín's 1957 Answer",
+            "evidence": "In Dec 1957 Fermín insists Juan Sempere is Daniel's father; Isabella's recovered 1960 notebook names David Martín as biological father.",
+            "distortion": "Revision: 1960 testimony revises 1957 without erasing parental devotion.",
+            "relatedIds": ["ent-isabella-nb", "ent-fermin", "ent-daniel", "ent-martin"]
+          },
+          {
+            "id": "claim-5",
+            "ref": 5,
+            "realm": "ISABELLA",
+            "title": "Two Accounts of Isabella's Death (~1940)",
+            "evidence": "Official medical cause records cholera; Fermín's account connects her sudden death to tea drunk while confronting Valls.",
+            "distortion": "Conflict: official cause versus eyewitness testimony remain paired.",
+            "relatedIds": ["ent-isabella-nb", "ent-fermin", "ent-valls", "valls-cover-hull"]
+          },
+          {
+            "id": "claim-6",
+            "ref": 6,
+            "realm": "REGIME",
+            "title": "Valls's False 1959 Death Report vs. Captivity",
+            "evidence": "Official press reports a fatal accident in 1959 while Valls remains alive in captivity until Daniel spares him and he dies later on the metro.",
+            "distortion": "Cover-up: state obituary tries to halt Alicia and Vargas's inquiry.",
+            "relatedIds": ["valls-cover-hull", "ent-valls", "ent-vargas"]
+          }
+        ]
+      },
+      {
+        "id": "III",
+        "numeral": "III",
+        "label": "UNRELIABLE / OPEN",
+        "sublabel": "Supernatural Seams & Bibliographic Limits",
+        "certainty": "unreliable",
+        "tint": "#8c2b40",
+        "items": [
+          {
+            "id": "claim-7",
+            "ref": 7,
+            "realm": "MARTÍN",
+            "title": "David Martín's 1945 Shore Epilogue (Unaged?)",
+            "evidence": "The Angel's Game 1945 heading shows an unaged David receiving child Cristina from Corelli — clashing with Montjuïc and Isaac's 1941 parcel.",
+            "distortion": "Unreliable: fevered or supernatural vision kept distinct from archive.",
+            "relatedIds": ["david-epilogue-hull", "ent-corelli", "ent-martin"]
+          },
+          {
+            "id": "claim-8",
+            "ref": 8,
+            "realm": "WEDDING",
+            "title": "Daniel's Fleeting Wedding Sighting (1958)",
+            "evidence": "At Fermín's wedding Daniel thinks he glimpses David Martín among the guests, but a second glance leaves the question unresolved.",
+            "distortion": "Open: textual ambiguity refuses definitive confirmation.",
+            "relatedIds": ["ent-wedding-glimpse", "ent-martin", "ent-fermin"]
+          },
+          {
+            "id": "claim-9",
+            "ref": 9,
+            "realm": "LIMIT",
+            "title": "1992 Attribution Proves No Scene Date or Real Author",
+            "evidence": "Paris 1992 imprints appear early (Prisoner epigraph, Laberinto p. 28) as bibliographic frames — creating no extra 1992 scene.",
+            "distortion": "Scope guard: separate imprint dates from narrated chronology.",
+            "relatedIds": ["ent-imprints", "quartet-frame-hull"]
+          }
+        ]
+      }
+    ],
+    "key": {
+      "boundaryTitle": "TESTIMONY BOUNDARIES",
+      "boundaries": [
+        { "style": "solid", "label": "Documented / Verified", "color": "#245b43" },
+        { "style": "dashed", "label": "Revised / State Forgery", "color": "#9c6012" },
+        { "style": "dotted", "label": "Unreliable / Open Seam", "color": "#8c2b40" }
+      ],
+      "vectorLabel": "Manuscript · Revision · Erasure",
+      "seals": [
+        { "kind": "person", "label": "Witness", "color": "#286482" },
+        { "kind": "artifact", "label": "Book / Record", "color": "#245b43" },
+        { "kind": "persona", "label": "Disguise / Alias", "color": "#8e5f14" },
+        { "kind": "composite", "label": "Renamed Kin", "color": "#8c2b40" },
+        { "kind": "memory", "label": "Contested Vision", "color": "#6a3a7a" }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "All Testimonies" },
+      { "id": "narrator-mask", "label": "Official Surface" },
+      { "id": "tier-1", "label": "Documented (I)" },
+      { "id": "gaps-2-3", "label": "Revisions & Seams" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Testimony Accretion",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Testimony Claims",
+      "stops": [
+        { "value": 0, "id": "claim-1", "label": "#1 · 1936 & Paris 1992 Imprints", "detail": "Tier I · Bibliographic objects separated from lived 1957 scenes" },
+        { "value": 1, "id": "claim-2", "label": "#2 · Nuria's MS & Miquel Swap", "detail": "Tier I · 1936 passport substitution unlocks Laín Coubert" },
+        { "value": 2, "id": "claim-3", "label": "#3 · Vargas's Paired Certificates", "detail": "Tier I · Exposes Mataix sisters' imposed civil identities" },
+        { "value": 3, "id": "claim-4", "label": "#4 · Isabella's 1960 Notebook", "detail": "Tier II · Revises Fermín's 1957 paternity answer without erasure" },
+        { "value": 4, "id": "claim-5", "label": "#5 · Two Accounts of Isabella's Death", "detail": "Tier II · Official cholera vs. Fermín's poisoned tea account" },
+        { "value": 5, "id": "claim-6", "label": "#6 · Valls's False 1959 Obituary", "detail": "Tier II · Official fatal accident vs. secret captivity & metro death" },
+        { "value": 6, "id": "claim-7", "label": "#7 · David's 1945 Shore Epilogue", "detail": "Tier III · Unaged David, Corelli & child Cristina contested" },
+        { "value": 7, "id": "claim-8", "label": "#8 · 1958 Wedding Shadow", "detail": "Tier III · Daniel's uncertain sighting of David Martín left open" },
+        { "value": 8, "id": "claim-9", "label": "#9 · Imprint Date Scope Limit", "detail": "Tier III · 1992 Paris imprint never moves 1957 scenes to 1992" }
+      ]
+    },
+    "lenses": [
+      { "id": "z-carax", "label": "I · Carax & Quartet Frame", "group": "Barcelona Archives" },
+      { "id": "z-martin", "label": "II · David Martín & Isabella", "group": "Barcelona Archives" },
+      { "id": "z-regime", "label": "III · Regime Forgeries & Sisters", "group": "Barcelona Archives" }
+    ],
+    "narratorMask": {
+      "concealedContainers": ["regime-forgery-hull", "david-epilogue-hull"],
+      "concealedEntities": ["ent-isabella-nb", "ent-miquel", "ent-sisters", "ent-corelli"],
+      "concealedTransfers": ["erasure", "blindspot"],
+      "surfaceLabel": "Official Press Records & 1957 Bookshop Surface",
+      "maskNote": "Shows official Francoist records (cholera, Valls's accident, Carax's 1936 death) and Fermín's protective 1957 story while veiling paired certificates, Isabella's notebook, and David's contested epilogue."
+    },
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "official-surface-veil",
+        "label": "Official Surface (Veils Forgeries & Notebook)",
+        "note": "Applies the state and bookshop veil: Carax appears dead in 1936, Isabella died of cholera, and Valls died in an accident.",
+        "mode": "narrator-mask"
+      },
+      {
+        "id": "bibliographic-imprints-tier1",
+        "label": "Tier I · Imprints, Nuria's MS & Certificates",
+        "note": "Focuses the three concrete documentary anchors: 1936/1992 book imprints, Nuria's manuscript, and Vargas's paired civil certificates.",
+        "mode": "tier-1",
+        "lens": "z-carax"
+      },
+      {
+        "id": "isabella-revised-testimony",
+        "label": "Claim #4 · Isabella's 1960 Notebook Revision",
+        "note": "Compares Isabella's recovered 1960 notebook naming David Martín directly beside Fermín's 1957 insistence on Juan Sempere.",
+        "lens": "z-martin",
+        "focusId": "claim-4"
+      },
+      {
+        "id": "david-martin-unreliable",
+        "label": "Tiers II–III · David's 1945 Epilogue & Open Seams",
+        "note": "Exposes the contested supernatural seam of David's unaged 1945 shore reunion alongside competing causes of Isabella's death.",
+        "mode": "gaps-2-3",
+        "focusId": "claim-7"
+      },
+      {
+        "id": "stolen-identities-vargas",
+        "label": "Regime Archive · Mataix Sisters & False Death",
+        "note": "Isolates Alicia Gris and Vargas's paired-certificate trail unmasking Ariadna/Victoria, Sonia/Mercedes, and Valls's faked obituary.",
+        "lens": "z-regime",
+        "focusId": "claim-3"
+      }
+    ]
+  }
+}

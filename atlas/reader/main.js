@@ -34,8 +34,13 @@
       $("openBible").onclick = () => MR.openBible("GEN", "11:31", "abraham");
     }
     if (MR.atlasData.studies) {
+      MR.openStudies = (slug = "") => {
+        const clean = slug == null ? "" : String(slug).trim();
+        if (clean && !/^[a-z0-9-]+$/.test(clean)) return;
+        open("studies", "Visual studies", clean);
+      };
       $("openStudies").hidden = false;
-      $("openStudies").onclick = () => open("studies", "Visual studies");
+      $("openStudies").onclick = () => MR.openStudies("");
     }
     dialog.onclose = () => dialog.replaceChildren();
     window.addEventListener("message", (e) => {
@@ -55,6 +60,18 @@
         return MR.closePopovers(true);
       }
       if (document.querySelector("dialog[open]")) return;
+      if (
+        e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        e.key === "ArrowLeft" &&
+        !MR.dom.main.hidden &&
+        MR.navReturnStack?.length
+      ) {
+        e.preventDefault();
+        MR.navigateBack?.();
+        return;
+      }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const target = e.target;
@@ -283,7 +300,8 @@
   }
 
   async function syncFromHash() {
-    const id = MR.parseHashWorldId();
+    const route = MR.parseHashRoute();
+    const id = route.worldId;
     if (!id) {
       if ($("library").hidden) {
         MR._syncingHash = true;
@@ -297,9 +315,24 @@
     }
     const target = MR.worldsById.get(id);
     if (!target) return;
-    if (!MR.dom.main.hidden && MR.data?.id === target.id) return;
+    if (!MR.dom.main.hidden && MR.data?.id === target.id) {
+      if (MR.isDynamicChart(MR.data)) {
+        MR._syncingHash = true;
+        try {
+          if (route.hasParams) {
+            MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
+          } else if (MR.dynamicViewKey?.()) {
+            MR.resetDynamicView?.({ refit: true, fromHash: true });
+          }
+        } finally {
+          MR._syncingHash = false;
+        }
+      }
+      return;
+    }
     MR._syncingHash = true;
     try {
+      let opened = true;
       if (
         !MR.dom.main.hidden &&
         MR.data?.title === target.title &&
@@ -311,7 +344,10 @@
         const curBookTitles = MR.selectedBooks.map((b) => b.title);
         MR.selectMap(target, MR.activeSeries, curBookTitles);
       } else {
-        await MR.openShelf(target);
+        opened = await MR.openShelf(target);
+      }
+      if (opened && MR.data?.id === target.id && route.hasParams && MR.isDynamicChart(MR.data)) {
+        MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
       }
     } finally {
       MR._syncingHash = false;
@@ -367,7 +403,7 @@
 
     window.addEventListener("hashchange", syncFromHash);
     window.addEventListener("popstate", syncFromHash);
-    if (MR.parseHashWorldId()) {
+    if (MR.parseHashRoute().worldId) {
       await syncFromHash();
     }
   }

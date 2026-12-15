@@ -283,6 +283,11 @@
       <svg aria-hidden="true"><use href="#panel"/></svg><span>Explorer</span>
     </button>
 
+    <button id="navBackPill" class="nav-back-pill" type="button" hidden title="Return to previous sheet (Alt+Left)" aria-label="Return to previous sheet">
+      <span class="nav-back-arrow" aria-hidden="true">←</span>
+      <span id="navBackLabel"></span>
+    </button>
+
     <div id="tooltip" hidden role="tooltip"></div>
 
     <div id="callout" hidden>
@@ -327,6 +332,7 @@
       </div>
       <div class="dyn-right">
         <div id="dynScope" class="dyn-scope" role="group" aria-label="Scope"></div>
+        <button id="dynLink" class="dyn-link" type="button" title="Copy deep link to this view" aria-label="Copy deep link to this view">Link</button>
         <button id="dynReset" class="dyn-reset" type="button" hidden title="Reset dynamic view (Esc)">Reset</button>
       </div>
     </div>
@@ -359,7 +365,7 @@
 <dialog id="info">
   <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
   <h3>Atlas notes</h3>
-  <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops.</p>
+  <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops, <kbd>Alt</kbd>+<kbd>←</kbd> returns to prior sheet.</p>
   <div id="journeyNotes">
     <h4>Reading &amp; comparing journeys</h4>
     <p>Choose one title or combine routes in the order listed. Compare up to eight at once. Parallel lanes separate shared roads and return trips. Arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>

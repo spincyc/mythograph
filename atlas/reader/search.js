@@ -229,12 +229,21 @@
 
     if (q && !scopeTitle && MR.atlasData.bible) {
       const bible = [];
+      const bookNames = new Map();
       const match = q.match(/^(.+?)\s+(\d+)(?::(\d+))?$/);
-      for (const [code, name, title, web] of MR.atlasData.bible) {
+      const ch = match ? Number(match[2]) : 1;
+      const vs = match ? Number(match[3] || "1") : 1;
+      const validNumbers = Number.isSafeInteger(ch) && Number.isSafeInteger(vs) && ch >= 1 && vs >= 1;
+      for (const [code, name, title, web, chapters] of MR.atlasData.bible) {
+        bookNames.set(code, name);
         const keys = [name, title, code, web].map(fold);
         if (code === "PSA") keys.push("psalm");
         if (match ? !keys.includes(match[1]) : !keys.some((s) => s.startsWith(q))) continue;
-        const cv = match ? match[2] + ":" + (match[3] || "1") : "1:1";
+        if (match) {
+          if (!validNumbers) continue;
+          if (Array.isArray(chapters) && (ch > chapters.length || vs > chapters[ch - 1])) continue;
+        }
+        const cv = match ? `${ch}:${vs}` : "1:1";
         const label = name + (name === title ? "" : " (" + title + ")") + (match ? " " + cv : "");
         bible.push({ code, cv, label, item: { name: "Douay-Rheims · 1899" }, type: "Bible" });
       }
@@ -243,15 +252,97 @@
       }
       const travelers = [];
       if (!match && q.length > 1) {
-        for (const [track, name, title, ref, aliases] of MR.atlasData.travels || []) {
-          if (![name, ...aliases].some((n) => fold(n).startsWith(q))) continue;
+        const ranked = [];
+        const list = MR.atlasData.travels || [];
+        for (let order = 0; order < list.length; order++) {
+          const [track, name, title, ref, aliases = []] = list[order];
+          const fn = fold(name);
+          let tier = 9;
+          let matchedName;
+          if (fn === q) {
+            tier = 0;
+          } else {
+            const exactAlias = aliases.find((a) => fold(a) === q);
+            if (exactAlias) {
+              tier = 1;
+              if (!fn.startsWith(q)) matchedName = "via " + exactAlias;
+            } else if (fn.startsWith(q)) {
+              tier = 2;
+            } else {
+              const prefixAlias = aliases.find((a) => fold(a).startsWith(q));
+              if (prefixAlias) {
+                tier = 3;
+                matchedName = "via " + prefixAlias;
+              }
+            }
+          }
+          if (tier === 9) continue;
           const [code, cv] = ref.split(" ");
-          travelers.push({ code, cv, track, label: name + " · " + title, item: { name: "Douay-Rheims · Journey" }, type: "Bible" });
+          const bookName = bookNames.get(code);
+          const firstRef = bookName ? bookName + " " + cv : ref;
+          const hit = {
+            code,
+            cv,
+            track,
+            label: name + " · " + title,
+            item: { name: firstRef + " · Douay-Rheims · Journey" },
+            type: "Bible",
+          };
+          if (matchedName) hit.matchedName = matchedName;
+          ranked.push({ tier, order, hit });
         }
+        ranked.sort((a, b) => a.tier - b.tier || a.order - b.order);
+        for (const r of ranked) travelers.push(r.hit);
       }
       if (travelers.length) MR.searchMatches.unshift(...travelers);
       if (match || q === "bible") MR.searchMatches.unshift(...bible);
       else MR.searchMatches.push(...bible);
+    }
+
+    if (q && Array.isArray(MR.atlasData.studies)) {
+      const scopeFold = scopeTitle ? fold(scopeTitle) : "";
+      const topStudies = [];
+      const relatedStudies = [];
+      const rankedStudies = [];
+      for (let order = 0; order < MR.atlasData.studies.length; order++) {
+        const [studyId, title, work, question] = MR.atlasData.studies[order];
+        const fw = fold(work);
+        if (scopeFold && fw !== scopeFold) continue;
+        const ft = fold(title);
+        const fi = fold(studyId);
+        const fq = fold(question);
+        let tier = 9;
+        if (ft === q || fi === q) tier = 0;
+        else if (ft.startsWith(q) || fw === q) tier = 1;
+        else if (q.length > 1 && (ft.includes(q) || fw.startsWith(q) || fi.startsWith(q))) tier = 2;
+        else if (q.length > 1 && (fw.includes(q) || fq.includes(q))) tier = 3;
+        else if (q.length === 1 && fw.startsWith(q)) tier = 2;
+        if (tier === 9) continue;
+        rankedStudies.push({
+          tier,
+          order,
+          promote: ft === q || ft.startsWith(q) || fi === q,
+          hit: { type: "Study", studyId, label: title, item: { name: work } },
+        });
+      }
+      rankedStudies.sort((a, b) => a.tier - b.tier || a.order - b.order);
+      for (const s of rankedStudies) {
+        if (s.promote) topStudies.push(s.hit);
+        else relatedStudies.push(s.hit);
+      }
+      if (!scopeTitle && q.length >= 3 && ["visual studies", "studies"].some((s) => s.startsWith(q))) {
+        topStudies.unshift({
+          type: "Study",
+          studyId: "",
+          label: "Visual studies",
+          item: { name: `${MR.atlasData.studies.length} essays` },
+        });
+      }
+      if (topStudies.length) MR.searchMatches.unshift(...topStudies);
+      if (relatedStudies.length) {
+        const insertAt = Math.min(MR.searchMatches.length, 6);
+        MR.searchMatches.splice(insertAt, 0, ...relatedStudies);
+      }
     }
     $("matches").classList.remove("is-searching");
     listMatches(0);
@@ -371,6 +462,11 @@
       $("finder").close();
 
       if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv, hit.track);
+      if (hit.type === "Study") {
+        if (MR.openStudies) return MR.openStudies(hit.studyId);
+        window.location.href = hit.studyId ? "studies.html#" + hit.studyId : "studies.html";
+        return;
+      }
       const myNav = ++MR.navToken;
       let loaded;
       try {

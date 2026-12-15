@@ -1,6 +1,6 @@
 // Unified Dynamic Visual-Forms controller: #dynamicPanel, #dynamicBar, Tier-1/Tier-2 updates, 60fps playback & callout actions.
 ((MR) => {
-  const { esc, world, $, clamp } = MR;
+  const { esc, world, $, clamp, fold } = MR;
 
   const PROJECTION_LABELS = {
     default: "Default",
@@ -1116,6 +1116,9 @@
     if (ch === "diagram" && keyChanged && !opts.skipIndexRefresh) {
       MR.renderDiagramIndex?.();
     }
+    if (!opts.skipUrlSync) {
+      syncDynamicUrlHash();
+    }
   }
 
   function stepDynamic(dir = 1) {
@@ -1332,7 +1335,7 @@
     }
   }
 
-  function resetDynamicView({ refit = true } = {}) {
+  function resetDynamicView({ refit = true, fromHash = false } = {}) {
     if (!MR.isDynamicChart()) return;
     stopDynamicPlay();
     const ch = MR.data.geography.chart;
@@ -1356,6 +1359,7 @@
       (MR.render || MR.schedule)?.(true);
     }
     if (ch === "diagram") MR.renderDiagramIndex?.();
+    if (!fromHash) syncDynamicUrlHash();
   }
 
   function focusTimelinePlayheadOn(event) {
@@ -1641,7 +1645,9 @@
     if ($("dynPlay")) $("dynPlay").onclick = toggleDynamicPlay;
     if ($("dynPrev")) $("dynPrev").onclick = () => stepDynamic(-1);
     if ($("dynNext")) $("dynNext").onclick = () => stepDynamic(1);
+    if ($("dynLink")) $("dynLink").onclick = copyDynamicLink;
     if ($("dynReset")) $("dynReset").onclick = () => resetDynamicView({ refit: true });
+    if ($("navBackPill")) $("navBackPill").onclick = () => navigateBack();
 
     const range = $("dynScrub");
     if (range) {
@@ -1795,6 +1801,944 @@
     }
   }
 
+  // ─────────────────────────── BOOKMARKABLE URL DEEP-LINKING ───────────────────────────
+  function escRe(s) {
+    return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function hasWordPhrase(foldedText, foldedPhrase) {
+    if (!foldedText || !foldedPhrase || foldedPhrase.length < 3) return false;
+    try {
+      return new RegExp("(^|[^\\p{L}\\p{N}])" + escRe(foldedPhrase) + "([^\\p{L}\\p{N}]|$)", "u").test(foldedText);
+    } catch {
+      return new RegExp("(^|[^a-z0-9])" + escRe(foldedPhrase) + "([^a-z0-9]|$)", "i").test(foldedText);
+    }
+  }
+
+  function parseBoolParam(v) {
+    if (v === undefined || v === null || v === "") return undefined;
+    const s = String(v).trim().toLowerCase();
+    if (s === "1" || s === "true" || s === "yes") return true;
+    if (s === "0" || s === "false" || s === "no") return false;
+    return undefined;
+  }
+
+  function resolveOptionByIdOrWord(list, raw, getId, getLabel) {
+    if (!Array.isArray(list) || !list.length || !raw) return null;
+    const str = String(raw).trim();
+    if (!str) return null;
+    const q = fold(str);
+    const exactId = list.find((it) => String(getId(it)) === str);
+    if (exactId) return getId(exactId);
+    const exactFold = list.find((it) => fold(getId(it)) === q || fold(getLabel(it)) === q);
+    if (exactFold) return getId(exactFold);
+    const wordHits = list.filter((it) => hasWordPhrase(fold(getLabel(it)), q));
+    if (wordHits.length === 1) return getId(wordHits[0]);
+    return null;
+  }
+
+  function syncDynamicUrlHash() {
+    if (!MR.data || MR.dom.main?.hidden || MR._syncingHash) return;
+    const params = MR.isDynamicChart(MR.data) ? MR.serializeDynamicParams(MR.dynamicView, MR.data) : null;
+    MR.updateUrlHash(MR.data.id, { replace: true, params });
+  }
+
+  let copyLinkTimer = 0;
+  function copyDynamicLink() {
+    if (!MR.data) return;
+    syncDynamicUrlHash();
+    const params = MR.isDynamicChart(MR.data) ? MR.serializeDynamicParams(MR.dynamicView, MR.data) : null;
+    const hash = MR.formatHashRoute(MR.data.id, params);
+    const base = typeof location !== "undefined" ? location.href.split("#")[0] : "";
+    const fullUrl = base + hash;
+
+    const showCopied = () => {
+      const btn = $("dynLink");
+      if (!btn) return;
+      if (copyLinkTimer) clearTimeout(copyLinkTimer);
+      btn.textContent = "Copied";
+      btn.classList.add("is-copied");
+      copyLinkTimer = setTimeout(() => {
+        copyLinkTimer = 0;
+        btn.textContent = "Link";
+        btn.classList.remove("is-copied");
+      }, 1600);
+    };
+
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = fullUrl;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopied();
+      } catch {
+        MR.showToast("Link ready in address bar.", 2400);
+      }
+    };
+
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(fullUrl).then(showCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
+  function applyDynamicParams(params, opts = {}) {
+    if (!params || typeof params !== "object" || !MR.isDynamicChart()) return false;
+    const keys = Object.keys(params);
+    if (!keys.length) return false;
+    stopDynamicPlay();
+    const ch = MR.data.geography.chart;
+    const ctrl = MR.dynamicControls || describeDynamicControls(MR.data);
+    const base = defaultDynamicViewFor(MR.data);
+    let presetBooks = null;
+
+    // 1. Apply preset base first if specified (allowing explicit query params to override it!)
+    if (params.preset && ctrl?.presets?.length) {
+      const q = fold(params.preset);
+      const preset = ctrl.presets.find((p) => p.id === params.preset || fold(p.id) === q || fold(p.label) === q);
+      if (preset) {
+        if (ch === "timeline") {
+          if (Array.isArray(preset.books) && preset.books.length) presetBooks = [...preset.books];
+          if (preset.projection) base.projection = preset.projection;
+          if (preset.fitAxes !== undefined) base.fitAxes = Boolean(preset.fitAxes);
+          if (Array.isArray(preset.domain) && preset.domain.length === 2) base.domain = [...preset.domain];
+          if (preset.actor) base.actor = preset.actor;
+          if (Array.isArray(preset.trackIds)) base.trackIds = [...preset.trackIds];
+          if (preset.phaseId) base.phaseId = preset.phaseId;
+          if (preset.loopId) base.loopId = preset.loopId;
+          if (preset.linkFilter) base.linkFilter = preset.linkFilter;
+          if (preset.variantDate !== undefined) base.variantDate = Boolean(preset.variantDate);
+          if (preset.traceEventId) base.traceEventId = preset.traceEventId;
+        } else if (ch === "genealogy") {
+          if (preset.mode) base.mode = preset.mode;
+          else if (preset.panelId) base.mode = "panel";
+          else if (preset.focusId) base.mode = "cone";
+          else if (preset.eraIndex != null) base.mode = "era";
+          if (preset.panelId) base.panelId = preset.panelId;
+          if (preset.focusId) base.focusId = preset.focusId;
+          if (preset.direction) base.direction = preset.direction;
+          if (preset.depth != null) base.depth = clamp(+preset.depth || 2, 1, 4);
+          if (preset.edgeLens) base.edgeLens = preset.edgeLens;
+          if (preset.eraIndex != null) base.eraIndex = +preset.eraIndex;
+          if (preset.eraMode) base.eraMode = preset.eraMode;
+          if (preset.showForms !== undefined) base.showForms = Boolean(preset.showForms);
+          if (preset.dissolveErased !== undefined) base.dissolveErased = Boolean(preset.dissolveErased);
+        } else if (ch === "diagram") {
+          if (preset.mode) base.mode = preset.mode;
+          if (preset.step != null) base.step = preset.step;
+          if (preset.lens) base.lens = preset.lens;
+          if (preset.focusId) base.focusId = preset.focusId;
+          if (preset.hops != null) base.hops = preset.hops === 2 ? 2 : 1;
+          if (Array.isArray(preset.filterIds)) base.filterIds = [...preset.filterIds];
+        }
+      }
+    }
+
+    // 2. Layer explicit query parameters on top
+    if (ch === "timeline") {
+      const rawProj = params.proj ?? params.projection;
+      if (rawProj) {
+        const defProj = ctrl?.defaultProjection || "default";
+        base.projection = rawProj === defProj ? "default" : String(rawProj);
+      }
+      const rawBooks = params.books
+        ? String(params.books)
+            .split("|")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : presetBooks;
+      if (rawBooks?.length) {
+        const allMatched = (MR.data.books || []).filter((b) => rawBooks.includes(b.title));
+        if (allMatched.length) {
+          const targetSeries = allMatched[0].series;
+          if (targetSeries && targetSeries !== MR.activeSeries && typeof MR.selectSeries === "function") {
+            MR.selectSeries(targetSeries, rawBooks);
+          } else {
+            const inCycle = (MR.cycles || []).filter((b) => rawBooks.includes(b.title));
+            MR.setBooks?.(inCycle.length ? inCycle : allMatched, { fromPreset: true });
+          }
+          base.activeBooks = allMatched.filter((b) => b.unit !== "overview").map((b) => b.title);
+        } else {
+          base.activeBooks = [...rawBooks];
+        }
+      }
+      const rawDomain = params.domain;
+      if (rawDomain) {
+        const parts = String(rawDomain)
+          .split(/,|\.\./)
+          .map(Number);
+        if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && parts[1] > parts[0]) {
+          base.domain = [parts[0], parts[1]];
+        }
+      }
+      if (params.actor) {
+        const resolved = resolveOptionByIdOrWord(ctrl?.actors || [], params.actor, (a) => a.id, (a) => a.label);
+        base.actor = resolved || String(params.actor);
+      }
+      const rawPhase = params.phase ?? params.phaseId;
+      if (rawPhase) {
+        const resolved = resolveOptionByIdOrWord(ctrl?.phases || [], rawPhase, (p) => p.id, (p) => p.label);
+        base.phaseId = resolved || String(rawPhase);
+      }
+      const rawLoop = params.loop ?? params.loopId;
+      if (rawLoop) {
+        const resolved = resolveOptionByIdOrWord(ctrl?.loops || [], rawLoop, (l) => l.id, (l) => l.label);
+        base.loopId = resolved || String(rawLoop);
+      }
+      const rawLinks = params.links ?? params.linkFilter;
+      if (rawLinks && ["all", "causal", "temporal", "none"].includes(rawLinks)) {
+        base.linkFilter = rawLinks;
+      }
+      const rawAlt = parseBoolParam(params.alt ?? params.variantDate);
+      if (rawAlt !== undefined) base.variantDate = rawAlt;
+      const rawTrace = params.trace ?? params.traceEventId;
+      if (rawTrace) base.traceEventId = String(rawTrace);
+      const rawTracks = params.tracks ?? params.trackIds;
+      if (rawTracks) {
+        const arr = String(rawTracks)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (arr.length) base.trackIds = arr;
+      }
+      const rawFit = parseBoolParam(params.fit ?? params.fitAxes);
+      if (rawFit !== undefined) base.fitAxes = rawFit;
+    } else if (ch === "genealogy") {
+      const validModes = new Set(["atlas", "panel", "cone", "era"]);
+      if (params.mode && validModes.has(params.mode)) base.mode = params.mode;
+      const rawPanel = params.panel ?? params.panelId;
+      if (rawPanel) {
+        const resolved = resolveOptionByIdOrWord(ctrl?.panels || [], rawPanel, (p) => p.id, (p) => p.label);
+        if (resolved) {
+          base.panelId = resolved;
+          if (!params.mode) base.mode = "panel";
+        }
+      }
+      const rawFocus = params.focus ?? params.focusId;
+      if (rawFocus) {
+        const nodes = MR.data.geography.nodes || [];
+        const resolved = resolveOptionByIdOrWord(nodes, rawFocus, (n) => n.id, (n) => n.name);
+        if (resolved) {
+          base.focusId = resolved;
+          if (!params.mode) base.mode = "cone";
+        }
+      }
+      const rawDir = params.dir ?? params.direction;
+      if (rawDir && ["both", "ancestors", "descendants"].includes(rawDir)) base.direction = rawDir;
+      if (params.depth !== undefined) {
+        const d = Number(params.depth);
+        if (Number.isFinite(d)) base.depth = clamp(Math.round(d), 1, 4);
+      }
+      const rawLens = params.lens ?? params.edgeLens;
+      if (rawLens && ["all", "blood", "political", "ontological"].includes(rawLens)) base.edgeLens = rawLens;
+      const rawEra = params.era ?? params.eraIndex;
+      if (rawEra !== undefined && ctrl?.eras?.length) {
+        const n = Number(rawEra);
+        if (rawEra !== "" && Number.isFinite(n) && /^\d+$/.test(String(rawEra).trim())) {
+          base.eraIndex = clamp(Math.round(n), 0, ctrl.eras.length - 1);
+          if (!params.mode) base.mode = "era";
+        } else {
+          const idx = ctrl.eras.findIndex((e) => e.id === rawEra || fold(e.id) === fold(rawEra) || fold(e.label) === fold(rawEra));
+          if (idx >= 0) {
+            base.eraIndex = idx;
+            if (!params.mode) base.mode = "era";
+          }
+        }
+      }
+      const rawEraMode = params.eramode ?? params.eraMode;
+      if (rawEraMode && ["cohort", "cumulative"].includes(rawEraMode)) base.eraMode = rawEraMode;
+      const rawForms = parseBoolParam(params.forms ?? params.showForms);
+      if (rawForms !== undefined) base.showForms = rawForms;
+      const rawDissolve = parseBoolParam(params.dissolve ?? params.dissolveErased);
+      if (rawDissolve !== undefined) base.dissolveErased = rawDissolve;
+    } else if (ch === "diagram") {
+      if (params.mode) {
+        const defMode = ctrl?.defaultMode || "all";
+        base.mode = params.mode === "all" || params.mode === "default" || params.mode === defMode ? null : String(params.mode);
+      }
+      if (params.step !== undefined && params.step !== "") {
+        const n = Number(params.step);
+        if (Number.isFinite(n)) {
+          const sc = ctrl?.scrubber;
+          const min = sc?.min ?? 0;
+          const max = sc?.max ?? Math.max(0, (sc?.stops?.length || 1) - 1);
+          base.step = sc ? clamp(Math.round(n), min, max) : Math.round(n);
+        }
+      }
+      if (params.lens) {
+        const resolved = resolveOptionByIdOrWord(ctrl?.lenses || [], params.lens, (l) => l.id, (l) => l.label);
+        base.lens = resolved || (params.lens === "all" ? null : String(params.lens));
+      }
+      const rawFocus = params.focus ?? params.focusId;
+      if (rawFocus) base.focusId = String(rawFocus);
+      if (params.hops !== undefined) {
+        const h = Number(params.hops);
+        if (Number.isFinite(h)) base.hops = h === 2 ? 2 : 1;
+      }
+      const rawFilters = params.filters ?? params.filterIds;
+      if (rawFilters) {
+        const arr = String(rawFilters)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (arr.length) base.filterIds = arr;
+      }
+    }
+
+    updateDynamicView(base, {
+      tier: 1,
+      refit: opts.refit !== false,
+      force: true,
+      skipUrlSync: Boolean(opts.fromHash),
+    });
+    return true;
+  }
+
+  // ─────────────────────────── REVERSIBLE CROSS-SHEET NAVIGATION ───────────────────────────
+  function cloneDynamicView(dv) {
+    if (!dv || typeof dv !== "object") return null;
+    const out = { ...dv };
+    if (Array.isArray(dv.activeBooks)) out.activeBooks = [...dv.activeBooks];
+    if (Array.isArray(dv.domain)) out.domain = [...dv.domain];
+    if (Array.isArray(dv.trackIds)) out.trackIds = [...dv.trackIds];
+    if (Array.isArray(dv.filterIds)) out.filterIds = [...dv.filterIds];
+    if (dv.playhead && typeof dv.playhead === "object") out.playhead = { ...dv.playhead };
+    return out;
+  }
+
+  function captureCurrentViewBox() {
+    const leftInset = MR.drawerInsetLeft ? MR.drawerInsetLeft() : 0;
+    const s = Math.max(1e-4, MR.scale || 1);
+    const vw = Math.max(1, MR.viewW || 1400);
+    const vh = Math.max(1, MR.viewH || 960);
+    const x0 = clamp((leftInset - (MR.x || 0)) / s, 0, world[2]);
+    const y0 = clamp((0 - (MR.y || 0)) / s, 0, world[3]);
+    const x1 = clamp((vw - (MR.x || 0)) / s, 0, world[2]);
+    const y1 = clamp((vh - (MR.y || 0)) / s, 0, world[3]);
+    return [x0, y0, Math.max(10, x1 - x0), Math.max(10, y1 - y0)];
+  }
+
+  function captureNavSnapshot() {
+    if (!MR.data) return null;
+    const w = MR.data;
+    const leftInset = MR.drawerInsetLeft ? MR.drawerInsetLeft() : 0;
+    return {
+      worldId: w.id,
+      worldName: w.name || w.title || w.id,
+      title: w.title || "",
+      chart: w.geography?.chart || "land",
+      series: MR.activeSeries || "",
+      selectedBookTitles: (MR.selectedBooks || []).map((b) => b.title),
+      routeNames: (MR.routes || []).map((r) => r.name),
+      activeRoute: MR.activeRoute || 0,
+      currentStop: MR.current ?? -1,
+      activeRegion: MR.activeRegion || "",
+      dynamicView: cloneDynamicView(MR.dynamicView),
+      viewBox: captureCurrentViewBox(),
+      camera: {
+        x: MR.x || 0,
+        y: MR.y || 0,
+        scale: MR.scale || 1,
+        viewW: MR.viewW || 0,
+        viewH: MR.viewH || 0,
+        leftInset,
+      },
+      label: w.name || w.title || w.id,
+    };
+  }
+
+  function renderNavBackPill() {
+    const pill = $("navBackPill");
+    if (!pill) return;
+    const stack = MR.navReturnStack || [];
+    if (!stack.length || MR.dom.main?.hidden) {
+      pill.hidden = true;
+      return;
+    }
+    const top = stack[stack.length - 1];
+    const lbl = $("navBackLabel");
+    const text = "Back to " + (top.label || top.worldName || top.worldId);
+    if (lbl) lbl.textContent = text;
+    const depthNote = stack.length > 1 ? ` · ${stack.length} steps in trail` : "";
+    pill.title = `${text} (Alt+Left)${depthNote}`;
+    pill.setAttribute("aria-label", text);
+    pill.hidden = false;
+  }
+
+  function pushNavReturn(snap = captureNavSnapshot()) {
+    if (!snap || !snap.worldId) return;
+    if (!Array.isArray(MR.navReturnStack)) MR.navReturnStack = [];
+    const cap = MR.MAX_NAV_RETURN || 8;
+    while (MR.navReturnStack.length >= cap) MR.navReturnStack.shift();
+    MR.navReturnStack.push(snap);
+    renderNavBackPill();
+  }
+
+  function clearNavReturnStack() {
+    if (Array.isArray(MR.navReturnStack)) MR.navReturnStack.length = 0;
+    renderNavBackPill();
+  }
+
+  async function navigateCrossSheet(targetWorld, applyTargetFn = null, opts = {}) {
+    if (!targetWorld) return false;
+    const snap = opts.skipSnapshot ? null : captureNavSnapshot();
+    const myToken = ++MR.navToken;
+    try {
+      await MR.ensureWorldLoaded(targetWorld);
+    } catch (err) {
+      if (myToken === MR.navToken) {
+        console.error(err);
+        MR.showToast(
+          "Could not load " + (targetWorld.name || targetWorld.id) + ". Retaining current view.",
+          4200,
+        );
+      }
+      return false;
+    }
+    if (myToken !== MR.navToken) return false;
+
+    if (snap && snap.worldId !== targetWorld.id) {
+      pushNavReturn(snap);
+    }
+    if ($("callout")) $("callout").hidden = true;
+    MR.selectedDiagHit = null;
+
+    if (opts.previousName) MR.previousName = opts.previousName;
+    if (MR.shelfItems?.some((w) => w.id === targetWorld.id)) {
+      MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles ?? null);
+    } else {
+      const opened = await MR.openShelf(targetWorld, opts.series ?? null, { preserveReturnStack: true });
+      if (!opened) return false;
+      if (opts.previousName) MR.previousName = opts.previousName;
+      if (opts.bookTitles) MR.selectMap(targetWorld, opts.series ?? null, opts.bookTitles);
+    }
+
+    if (typeof applyTargetFn === "function") {
+      applyTargetFn(targetWorld);
+    }
+    renderNavBackPill();
+    return true;
+  }
+
+  async function navigateBack() {
+    const stack = MR.navReturnStack;
+    if (!Array.isArray(stack) || !stack.length) return false;
+    const snap = stack[stack.length - 1];
+    const target =
+      MR.worldsById?.get(snap.worldId) ||
+      (MR.shelfItems || []).find((w) => w.id === snap.worldId) ||
+      null;
+    if (!target) {
+      stack.pop();
+      renderNavBackPill();
+      return false;
+    }
+
+    const myToken = ++MR.navToken;
+    try {
+      await MR.ensureWorldLoaded(target);
+    } catch (err) {
+      if (myToken === MR.navToken) {
+        console.error(err);
+        MR.showToast("Could not restore " + (snap.label || snap.worldId) + ".", 4000);
+      }
+      return false;
+    }
+    if (myToken !== MR.navToken) return false;
+
+    stack.pop();
+    if ($("callout")) $("callout").hidden = true;
+    MR.selectedDiagHit = null;
+    MR._replaceNextHash = true;
+
+    const booksToPass = snap.selectedBookTitles?.length ? snap.selectedBookTitles : null;
+    if (MR.shelfItems?.some((w) => w.id === target.id)) {
+      MR.selectMap(target, snap.series || null, booksToPass);
+    } else {
+      const opened = await MR.openShelf(target, snap.series || null, { preserveReturnStack: true });
+      if (!opened) return false;
+      if (booksToPass && MR.cycles?.length) {
+        const matched = MR.cycles.filter((b) => booksToPass.includes(b.title));
+        if (matched.length) MR.setBooks?.(matched);
+      }
+    }
+
+    if (MR.isDynamicChart(target) && snap.dynamicView) {
+      const restored = cloneDynamicView(snap.dynamicView);
+      const savedPlayhead = restored.playhead || null;
+      restored.playhead = null;
+      updateDynamicView(restored, { tier: 1, force: true, refit: false });
+      if (savedPlayhead) {
+        updateDynamicView({ playhead: savedPlayhead }, { tier: 2 });
+      }
+    } else if (!MR.isDynamicChart(target)) {
+      if (snap.routeNames?.length && MR.mergedCatalog?.routes?.length) {
+        const restoredRoutes = snap.routeNames
+          .map((rn) => MR.mergedCatalog.routes.find((r) => r.name === rn))
+          .filter(Boolean)
+          .slice(0, MR.MAX_ROUTES)
+          .map((r) => ({ ...r }));
+        if (restoredRoutes.length) {
+          MR.routes = restoredRoutes;
+          MR.activeRoute = clamp(snap.activeRoute || 0, 0, MR.routes.length - 1);
+          MR.refresh?.();
+          if (snap.currentStop >= 0) MR.showStop?.(snap.currentStop, false);
+        }
+      }
+      if (snap.activeRegion) {
+        MR.setRegion?.(snap.activeRegion, { fitView: false, close: true });
+      }
+    }
+
+    // Restore exact camera / viewBox
+    const curLeft = MR.drawerInsetLeft ? MR.drawerInsetLeft() : 0;
+    if (
+      snap.camera &&
+      Math.abs((MR.viewW || 0) - snap.camera.viewW) <= 2 &&
+      Math.abs((MR.viewH || 0) - snap.camera.viewH) <= 2 &&
+      Math.abs(curLeft - snap.camera.leftInset) <= 2
+    ) {
+      MR.anim = null;
+      MR.x = snap.camera.x;
+      MR.y = snap.camera.y;
+      MR.scale = snap.camera.scale;
+      if (snap.viewBox) MR.focused = [...snap.viewBox];
+      MR.schedule?.(true);
+    } else if (snap.viewBox) {
+      MR.fit?.(snap.viewBox, false);
+    }
+
+    syncDynamicUrlHash();
+    renderNavBackPill();
+    return true;
+  }
+
+  // ─────────────────────────── TYPED CROSS-SHEET TARGET RESOLVERS ───────────────────────────
+  function slashParts(str) {
+    return String(str || "")
+      .split(/\s*\/\s*/)
+      .map(fold)
+      .filter((p) => p.length >= 3);
+  }
+
+  function canonicalNamesForNode(node) {
+    const out = new Set();
+    const add = (s) => {
+      const f = fold(s);
+      if (f) out.add(f);
+      for (const p of slashParts(s)) out.add(p);
+    };
+    if (!node) return out;
+    add(node.name);
+    for (const rn of node.routeNames || []) add(rn);
+    for (const fm of node.forms || []) add(fm.name);
+    const person = MR.lookupPerson?.(node.name);
+    if (person && person.node?.id === node.id) {
+      for (const accNode of person.account || []) {
+        add(accNode.name);
+        for (const rn of accNode.routeNames || []) add(rn);
+        for (const fm of accNode.forms || []) add(fm.name);
+      }
+    }
+    return out;
+  }
+
+  function timelineActorsFor(tlWorld) {
+    const g = tlWorld?.geography;
+    if (!g) return [];
+    const seen = new Set();
+    const out = [];
+    for (const a of [...(g.dynamic?.actors || []), ...(g.ribbons || [])]) {
+      const id = String(a.id || a.label || "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      out.push({ id, label: String(a.label || a.id || "") });
+    }
+    return out;
+  }
+
+  function pickEarliestEvent(events, preferredPlace = "") {
+    if (!events?.length) return null;
+    const pref = fold(preferredPlace);
+    if (pref.length >= 4) {
+      const placeHits = events.filter(
+        (e) => hasWordPhrase(fold(e.name), pref) || hasWordPhrase(fold(e.locator), pref),
+      );
+      if (placeHits.length) events = placeHits;
+    }
+    return [...events].sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity))[0] || null;
+  }
+
+  function findTimelineTargetForFigure(namesIterable, nodeId, tlWorld, preferredPlace = "") {
+    if (!tlWorld?.geography || tlWorld.geography.chart !== "timeline") return null;
+    const cands = new Set();
+    for (const n of namesIterable || []) {
+      const f = fold(n);
+      if (f) cands.add(f);
+      for (const p of slashParts(n)) cands.add(p);
+    }
+    const nid = fold(nodeId);
+    const actors = timelineActorsFor(tlWorld);
+    const events = tlWorld.geography.events || [];
+
+    // 1. Verified unambiguous actor / ribbon match
+    const matchedActors = actors.filter((a) => {
+      if (nid && fold(a.id) === nid) return true;
+      const lbl = fold(a.label);
+      if (lbl && cands.has(lbl)) return true;
+      if (!/[,&]/.test(a.label)) {
+        return slashParts(a.label).some((p) => cands.has(p));
+      }
+      return false;
+    });
+    if (matchedActors.length === 1) {
+      const act = matchedActors[0];
+      const actFold = fold(act.id);
+      const actEvs = events.filter((e) => (e.actors || []).some((ai) => fold(ai) === actFold || ai === act.id));
+      const firstEv = pickEarliestEvent(actEvs, preferredPlace);
+      return { world: tlWorld, actorId: act.id, eventId: firstEv?.id || null, label: act.label };
+    }
+
+    // 2. Fallback: verified event match via ev.actors or unambiguous canonical name in ev.name
+    const longCands = [...cands].filter((c) => c.length >= 4);
+    const matchedEvs = events.filter(
+      (e) =>
+        (nid && (e.actors || []).some((ai) => fold(ai) === nid)) ||
+        longCands.some((c) => hasWordPhrase(fold(e.name), c)),
+    );
+    if (matchedEvs.length) {
+      const firstEv = pickEarliestEvent(matchedEvs, preferredPlace);
+      if (firstEv) return { world: tlWorld, actorId: null, eventId: firstEv.id, label: firstEv.name };
+    }
+    return null;
+  }
+
+  function findTimelineTargetForPlace(placeName, tlWorld) {
+    if (!tlWorld?.geography || tlWorld.geography.chart !== "timeline") return null;
+    const q = fold(placeName);
+    if (q.length < 4) return null;
+    const events = tlWorld.geography.events || [];
+    const nameHits = events.filter((e) => hasWordPhrase(fold(e.name), q));
+    const hits = nameHits.length ? nameHits : events.filter((e) => hasWordPhrase(fold(e.locator), q));
+    const best = pickEarliestEvent(hits);
+    return best ? { world: tlWorld, actorId: null, eventId: best.id, label: best.name } : null;
+  }
+
+  function findGenealogyNodesForEvent(ev, tlWorld, genWorld) {
+    if (!ev || !genWorld?.geography || genWorld.geography.chart !== "genealogy") return [];
+    const nodes = genWorld.geography.nodes || [];
+    if (!nodes.length) return [];
+    const actors = timelineActorsFor(tlWorld);
+    const actorById = new Map(actors.map((a) => [fold(a.id), a]));
+
+    const nodeTerms = (n) => {
+      const set = new Set([fold(n.id), fold(n.name)]);
+      for (const p of slashParts(n.name)) set.add(p);
+      for (const rn of n.routeNames || []) {
+        set.add(fold(rn));
+        for (const p of slashParts(rn)) set.add(p);
+      }
+      for (const fm of n.forms || []) set.add(fold(fm.name));
+      set.delete("");
+      return set;
+    };
+    const termsByNode = new Map(nodes.map((n) => [n.id, nodeTerms(n)]));
+
+    const matched = new Map();
+    for (const ai of ev.actors || []) {
+      const fAi = fold(ai);
+      const exactNode = nodes.find((n) => fold(n.id) === fAi);
+      if (exactNode) {
+        matched.set(exactNode.id, exactNode);
+        continue;
+      }
+      const aObj = actorById.get(fAi);
+      const aLabel = aObj ? aObj.label : String(ai);
+      if (/[,&]/.test(aLabel)) continue; // skip composite multi-person actors unless exact node id matched
+      const aParts = new Set([fAi, fold(aLabel), ...slashParts(aLabel)].filter((s) => s.length >= 3));
+      const cands = nodes.filter((n) => {
+        const ts = termsByNode.get(n.id);
+        for (const p of aParts) if (ts.has(p)) return true;
+        return false;
+      });
+      if (cands.length === 1) matched.set(cands[0].id, cands[0]);
+    }
+
+    let list = [...matched.values()];
+    const evFold = fold(ev.name);
+    if (list.length > 1) {
+      const namedInTitle = list.filter((n) => {
+        const ts = [...termsByNode.get(n.id)].filter((t) => t.length >= 4);
+        return ts.some((t) => hasWordPhrase(evFold, t));
+      });
+      if (namedInTitle.length === 1) list = namedInTitle;
+    }
+
+    if (!list.length && evFold) {
+      // Unique canonical name / routeName mention in event title (rejecting any name shared by >1 node)
+      const phraseOwner = new Map();
+      for (const n of nodes) {
+        for (const raw of [n.name, ...(n.routeNames || [])]) {
+          const p = fold(raw);
+          if (p.length < 4) continue;
+          phraseOwner.set(p, phraseOwner.has(p) ? null : n);
+        }
+      }
+      const hits = new Map();
+      for (const [phrase, owner] of phraseOwner) {
+        if (owner && hasWordPhrase(evFold, phrase)) hits.set(owner.id, owner);
+      }
+      if (hits.size === 1) list = [...hits.values()];
+    }
+
+    if (list.length > 2) return [];
+    return list.map((node) => ({ world: genWorld, node }));
+  }
+
+  function findMapPlaceForEvent(ev, geoMaps) {
+    if (!ev || !geoMaps?.length) return null;
+    const evBooks = new Set(ev.books || []);
+    const hasBookOverlap = (m) => evBooks.size > 0 && (m.books || []).some((b) => evBooks.has(b.title));
+
+    // 1. Explicit ev.place field if present
+    if (ev.place) {
+      const q = fold(ev.place);
+      const exact = [];
+      for (const m of geoMaps) {
+        const allNames = [...Object.keys(m.places?.settlements || {}), ...Object.keys(m.places?.details || {})];
+        const hit = allNames.find((p) => fold(p) === q);
+        if (hit) exact.push({ world: m, placeName: hit, overlap: hasBookOverlap(m) });
+      }
+      if (exact.length === 1) return exact[0];
+      const byBook = exact.filter((x) => x.overlap);
+      if (byBook.length === 1) return byBook[0];
+    }
+
+    const scanField = (text) => {
+      const ft = fold(text);
+      if (!ft) return null;
+      const rawMatches = [];
+      for (const m of geoMaps) {
+        const settlements = Object.keys(m.places?.settlements || {});
+        for (const p of settlements) {
+          const fp = fold(p);
+          if (fp.length >= 4 && hasWordPhrase(ft, fp)) {
+            rawMatches.push({ world: m, placeName: p, fp, overlap: hasBookOverlap(m) });
+          }
+        }
+      }
+      if (!rawMatches.length) return null;
+      // Prune shorter place names subsumed by a longer matched place name (e.g. "Minas" inside "Minas Tirith")
+      const pruned = rawMatches.filter(
+        (a) => !rawMatches.some((b) => b.fp.length > a.fp.length && hasWordPhrase(b.fp, a.fp)),
+      );
+      const uniquePlaces = new Set(pruned.map((x) => x.fp));
+      if (uniquePlaces.size !== 1) return null;
+      if (pruned.length === 1) return pruned[0];
+      const byBook = pruned.filter((x) => x.overlap);
+      if (byBook.length === 1) return byBook[0];
+      return null;
+    };
+
+    return scanField(ev.name) || scanField(ev.locator);
+  }
+
+  function shortNodeLabel(name) {
+    const s = String(name || "").split(/\s*\/\s*/)[0].trim();
+    return s.length > 18 ? s.split(/\s+/)[0] : s;
+  }
+
+  function crossSheetActionsForCallout(ctx) {
+    if (!ctx || !MR.data) return [];
+    const companions = MR.companionsFor(MR.data);
+    if (!companions.length) return [];
+    const tl = companions.find((w) => w.geography?.chart === "timeline");
+    const gen = companions.find((w) => w.geography?.chart === "genealogy");
+    const geoMaps = companions.filter((w) => !MR.isDynamicChart(w));
+    const out = [];
+
+    if (ctx.kind === "gnode" && ctx.node) {
+      const n = ctx.node;
+      if (tl) {
+        const cands = canonicalNamesForNode(n);
+        const target = findTimelineTargetForFigure(cands, n.id, tl);
+        if (target) {
+          out.push(
+            `<button type="button" class="xref-btn" data-xref-action="tl-follow" data-xref-world="${esc(tl.id)}" data-xref-actor="${esc(target.actorId || "")}" data-xref-event="${esc(target.eventId || "")}" title="Follow ${esc(n.name)} on ${esc(tl.name)}">Follow on Timeline →</button>`,
+          );
+        }
+      }
+      if (geoMaps.length) {
+        const person = MR.lookupPerson?.(n.name);
+        if (person?.node?.id === n.id) {
+          const apps = MR.findAppearances?.(n.name, person) || [];
+          const first = apps.find((m) => m.mapItem && m.mapItem.id !== MR.data.id);
+          if (first) {
+            out.push(
+              `<button type="button" class="xref-btn" data-xref-action="map-route" data-xref-world="${esc(first.mapItem.id)}" data-xref-book="${first.bookIdx}" data-xref-traveler="${esc(first.name)}" title="Follow ${esc(first.name)} in ${esc(first.book.title)} on ${esc(first.mapItem.name)}">Follow on Map →</button>`,
+            );
+          }
+        }
+      }
+      return out;
+    }
+
+    if (ctx.kind === "tevent" && ctx.event) {
+      const ev = ctx.event;
+      if (gen) {
+        const matches = findGenealogyNodesForEvent(ev, MR.data, gen);
+        if (matches.length === 1) {
+          const nd = matches[0].node;
+          out.push(
+            `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(gen.id)}" data-xref-node="${esc(nd.id)}" title="Open ${esc(nd.name)} lineage cone in ${esc(gen.name)}">Lineage Cone →</button>`,
+          );
+        } else if (matches.length === 2) {
+          for (const m of matches) {
+            out.push(
+              `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(gen.id)}" data-xref-node="${esc(m.node.id)}" title="Open ${esc(m.node.name)} lineage cone in ${esc(gen.name)}">Lineage Cone · ${esc(shortNodeLabel(m.node.name))} →</button>`,
+            );
+          }
+        }
+      }
+      if (geoMaps.length) {
+        const placeHit = findMapPlaceForEvent(ev, geoMaps);
+        if (placeHit) {
+          out.push(
+            `<button type="button" class="xref-btn" data-xref-action="map-place" data-xref-world="${esc(placeHit.world.id)}" data-xref-place="${esc(placeHit.placeName)}" title="Locate ${esc(placeHit.placeName)} on ${esc(placeHit.world.name)}">Locate on Map →</button>`,
+          );
+        }
+      }
+      return out;
+    }
+
+    if (ctx.kind === "stop") {
+      const visibleRoutes = Array.isArray(ctx.visibleRoutes) ? ctx.visibleRoutes : [];
+      const activeR = MR.routes?.[MR.activeRoute];
+      let primaryRoute = null;
+      if (activeR && visibleRoutes.includes(activeR)) {
+        primaryRoute = activeR;
+      } else if (visibleRoutes.length === 1) {
+        primaryRoute = visibleRoutes[0];
+      } else if (visibleRoutes.length > 1) {
+        const accounts = new Set(visibleRoutes.map((r) => (!r.members && MR.lookupPerson?.(r.name)?.account) || r.name));
+        if (accounts.size === 1) primaryRoute = visibleRoutes[0];
+      }
+
+      const person = primaryRoute && !primaryRoute.members ? MR.lookupPerson?.(primaryRoute.name) : null;
+      if (person?.item && person.item.id !== MR.data.id && person.item.geography?.chart === "genealogy") {
+        out.push(
+          `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(person.item.id)}" data-xref-node="${esc(person.node.id)}" title="Open ${esc(person.node.name)} lineage cone in ${esc(person.item.name)}">Lineage Cone →</button>`,
+        );
+      }
+      if (tl) {
+        let tlTarget = null;
+        if (primaryRoute && !primaryRoute.members) {
+          const figNames = [primaryRoute.name, ...(person?.names || [])];
+          tlTarget = findTimelineTargetForFigure(figNames, person?.node?.id || "", tl, ctx.badge?.name || "");
+        }
+        if (!tlTarget && ctx.badge?.name) {
+          tlTarget = findTimelineTargetForPlace(ctx.badge.name, tl);
+        }
+        if (tlTarget) {
+          out.push(
+            `<button type="button" class="xref-btn" data-xref-action="tl-follow" data-xref-world="${esc(tl.id)}" data-xref-actor="${esc(tlTarget.actorId || "")}" data-xref-event="${esc(tlTarget.eventId || "")}" title="Follow on ${esc(tl.name)}">Follow on Timeline →</button>`,
+          );
+        }
+      }
+      return out;
+    }
+
+    return out;
+  }
+
+  function handleCrossSheetAction(btn) {
+    if (!btn) return false;
+    const d = btn.dataset;
+    const act = d.xrefAction;
+    if (!act) return false;
+    const targetWorld =
+      MR.worldsById?.get(d.xrefWorld) ||
+      MR.companionsFor(MR.data).find((w) => w.id === d.xrefWorld) ||
+      null;
+    if (!targetWorld) return false;
+
+    if (act === "tl-follow") {
+      const actorId = d.xrefActor || "";
+      const eventId = d.xrefEvent || "";
+      navigateCrossSheet(targetWorld, () => {
+        if (actorId) {
+          updateDynamicView({ actor: actorId, fitAxes: true }, { tier: 1, refit: true });
+          if (eventId) {
+            const geom = MR.getCurrentGeom?.();
+            const ev = geom?.eventById?.get(eventId) || (MR.data.geography.events || []).find((e) => e.id === eventId);
+            if (ev) focusTimelinePlayheadOn(ev);
+          }
+        } else if (eventId) {
+          const geom = MR.getCurrentGeom?.();
+          const ev = geom?.eventById?.get(eventId) || (MR.data.geography.events || []).find((e) => e.id === eventId);
+          if (ev) focusTimelinePlayheadOn(ev);
+          MR.focusDiagramEntry?.({ diagEvent: eventId });
+        }
+      });
+      return true;
+    }
+
+    if (act === "gen-cone") {
+      const nodeId = d.xrefNode;
+      if (!nodeId) return false;
+      navigateCrossSheet(targetWorld, () => {
+        focusGenealogyCone(nodeId);
+      });
+      return true;
+    }
+
+    if (act === "map-route") {
+      const bookIdx = Number(d.xrefBook);
+      const trav = d.xrefTraveler || "";
+      const preBook = targetWorld.books?.[bookIdx];
+      navigateCrossSheet(
+        targetWorld,
+        (loaded) => {
+          const b = loaded.books?.[bookIdx];
+          if (!preBook && b) {
+            if (trav) MR.previousName = trav;
+            MR.selectMap(loaded, b.series, b.title);
+          }
+        },
+        preBook
+          ? { series: preBook.series, bookTitles: preBook.title, previousName: trav }
+          : { previousName: trav },
+      );
+      return true;
+    }
+
+    if (act === "map-place") {
+      const placeName = d.xrefPlace || "";
+      if (!placeName) return false;
+      navigateCrossSheet(targetWorld, () => {
+        const det = MR.data.places?.details?.[placeName];
+        const setl = MR.data.places?.settlements?.[placeName];
+        const rawPt = det ? (Array.isArray(det) ? det.slice(0, 2) : det.at) : setl ? (Array.isArray(setl) ? setl.slice(0, 2) : setl.at) : null;
+        const pt = rawPt || MR.trips?.position?.(MR.data, placeName);
+        if (pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+          MR.frame = MR.clampBoxToWorldAndPanel([pt[0] - 110, pt[1] - 74, 220, 148], pt);
+          MR.fit?.(MR.frame, true);
+          MR.showToast(`Located ${placeName} on ${targetWorld.name || targetWorld.id}`, 2600);
+        }
+      });
+      return true;
+    }
+
+    return false;
+  }
+
   MR.defaultDynamicViewFor = defaultDynamicViewFor;
   MR.describeDynamicControls = describeDynamicControls;
   MR.initDynamicView = initDynamicView;
@@ -1816,5 +2760,16 @@
   MR.handleCalloutDynamicAction = handleCalloutDynamicAction;
   MR.unwindDynamicOnEsc = unwindDynamicOnEsc;
   MR.getDynamicSummary = getDynamicSummary;
+  MR.syncDynamicUrlHash = syncDynamicUrlHash;
+  MR.copyDynamicLink = copyDynamicLink;
+  MR.applyDynamicParams = applyDynamicParams;
+  MR.captureNavSnapshot = captureNavSnapshot;
+  MR.renderNavBackPill = renderNavBackPill;
+  MR.pushNavReturn = pushNavReturn;
+  MR.clearNavReturnStack = clearNavReturnStack;
+  MR.navigateCrossSheet = navigateCrossSheet;
+  MR.navigateBack = navigateBack;
+  MR.crossSheetActionsForCallout = crossSheetActionsForCallout;
+  MR.handleCrossSheetAction = handleCrossSheetAction;
   MR.bindDynamicEvents = bindDynamicEvents;
 })(_MR);

@@ -166,6 +166,21 @@ function travelFiles() {
     .flatMap((f) => json("travels/" + f));
 }
 
+let cachedChapterLengths = null;
+
+function chapterLengths() {
+  if (!cachedChapterLengths) {
+    const books = source();
+    cachedChapterLengths = Object.fromEntries(canon.map(({ code }) => [code, books[code].map((ch) => ch.length)]));
+  }
+  return cachedChapterLengths;
+}
+
+function bibleIndex() {
+  const lengths = chapterLengths();
+  return canon.map(({ code, name, title, web }) => [code, name, title, web, lengths[code].slice()]);
+}
+
 function travelIndex() {
   return travelFiles().map(({ id, name, title, stops, aliases = [] }) => [
     id,
@@ -279,6 +294,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  bibleIndex,
+  chapterLengths,
   travelIndex,
   compileTravels,
   collection,

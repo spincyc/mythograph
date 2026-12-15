@@ -1298,7 +1298,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
   // 1. All 18 kept genealogies pass zero-overlap, zero-piercing, zero-ellipsis, zero-inversion gates
   const genDirs = fs.readdirSync(dataDir).filter((d) => d.endsWith("-genealogy")).sort();
-  assert.equal(genDirs.length, 18, "exactly 18 high-value genealogies shipped after cold audit");
+  assert.equal(genDirs.length, 23, "23 high-value genealogies shipped across collections");
   for (const d of genDirs) {
     const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
     const geom = AtlasGenealogy.prepare(geo);
@@ -1436,7 +1436,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
 test("catalogue deduplicates multi-sheet volume stats and reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 161, "collection.json ships all 161 sheets across 53 collections");
+  assert.equal(collection.maps.length, 186, "collection.json ships all 186 sheets across 53 collections");
 
   const { dir } = fixture(t);
   const model = library({
@@ -1494,15 +1494,21 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
 
   const expectedArchetypes = [
     "cast-hierarchy",
+    "concordance",
     "cosmology",
     "epistemic",
     "faction-board",
     "flow",
+    "forks",
+    "itinerary",
+    "ledger",
     "mandala",
     "matrix",
     "phase-space",
+    "score",
+    "testimony",
   ];
-  assert.deepEqual(AtlasDiagramRegistry.list(), expectedArchetypes, "all 8 v3 diagram archetypes are registered");
+  assert.deepEqual(AtlasDiagramRegistry.list(), expectedArchetypes, "all 14 analytical diagram archetypes are registered");
 
   const diagramIds = [
     "ulysses-matrix",
@@ -1619,7 +1625,17 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
     });
     assert.ok(cMin.ops < cFull.ops, `${w.id} Canvas2D responds to Display Configurator layer toggles`);
   }
-  for (const arch of expectedArchetypes) {
+  const coreArchetypes = [
+    "cast-hierarchy",
+    "cosmology",
+    "epistemic",
+    "faction-board",
+    "flow",
+    "mandala",
+    "matrix",
+    "phase-space",
+  ];
+  for (const arch of coreArchetypes) {
     assert.equal(archCounts[arch], 2, `archetype ${arch} ships 2 distinct canonical plates`);
   }
 

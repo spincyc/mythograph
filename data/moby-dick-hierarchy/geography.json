@@ -1,0 +1,555 @@
+{
+  "chart": "diagram",
+  "archetype": "cast-hierarchy",
+  "kicker": "HERMAN MELVILLE · MOBY-DICK (1851) · CHAPTERS 26–27",
+  "subtitle": "Where Rank Turns Into a Working Pair — Captain Ahab Above Three Equal Headsman–Harpooneer Columns & Shipboard Order",
+  "edition": "KNIGHTS AND SQUIRES · THREE CANONICAL BOAT PAIRS",
+  "preferDark": false,
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+    "https://www.gutenberg.org/ebooks/2701",
+    "https://melville.electroniclibrary.org/",
+    "https://en.wikipedia.org/wiki/Moby-Dick"
+  ],
+  "note": "Maps the shipboard command hierarchy and boat-pairing geometry introduced in Herman Melville's Moby-Dick, Chapters 26-27 ('Knights and Squires'). Centers Captain Ahab above three equal-width working columns — First (Starbuck & Queequeg), Second (Stubb & Tashtego), and Third (Flask & Daggoo) — so horizontal scanning reads rank while vertical scanning reads working boat assignment. Preserves the strict Chapter 27 scholarly boundary: no fourth column is inferred from Fedallah's later Chapter 48 emergence, which is isolated explicitly in the comparison panel and scope rail.",
+  "stops": [
+    { "name": "Captain Ahab (Quarterdeck)", "at": [504, 198], "major": true, "note": "Ch. 27: The unseen captain in Ishmael's projected arrangement (appears physically on deck in Ch. 28)." },
+    { "name": "Starbuck (Chief Mate & 1st Headsman)", "at": [356, 312], "major": true, "note": "Ch. 26: Earnest Nantucket Quaker chief mate; selects Queequeg as his boat squire." },
+    { "name": "Stubb (Second Mate & 2nd Headsman)", "at": [504, 312], "major": true, "note": "Ch. 26: Easy-going Cape Cod fatalist second mate; paired with Tashtego." },
+    { "name": "Flask (Third Mate & 3rd Headsman)", "at": [652, 312], "major": true, "note": "Ch. 27: Pugnacious Martha's Vineyard third mate ('King-Post'); paired with Daggoo." },
+    { "name": "Queequeg (1st Harpooneer)", "at": [356, 434], "major": true, "note": "Ch. 27: South Sea prince of Kokovoko selected by Starbuck for the chief mate's whaleboat." },
+    { "name": "Tashtego (2nd Harpooneer)", "at": [504, 434], "major": true, "note": "Ch. 27: Gay Head Wampanoag harpooneer serving as Stubb's squire." },
+    { "name": "Daggoo (3rd Harpooneer)", "at": [652, 434], "major": true, "note": "Ch. 27: Towering African harpooneer paired with short-statured Flask." },
+    { "name": "Three Pulling Whaleboat Crews", "at": [504, 558], "note": "Ch. 27: Three parallel five-oar boat crews — Ishmael rows bow-oar under Starbuck and Queequeg." },
+    { "name": "Artisans, Cabin & Shipkeepers", "at": [504, 686], "note": "Carpenter, blacksmith Perth, cooper, steward Dough-Boy, cook Fleece, and watch shipkeepers." },
+    { "name": "Ch. 27 Scope vs. Ch. 48 Anomaly", "at": [1110, 224], "major": true, "note": "Separates Ch. 26-27's three equal boat pairings from later Ch. 36 and Ch. 48 ruptures (Fedallah's hidden boat)." },
+    { "name": "Working Boat-Switch Matrix", "at": [1110, 620], "major": true, "note": "Tracks how headsmen and harpooneers reverse places after the strike, turning vertical rank into mutual survival." }
+  ],
+  "spec": {
+    "title": "THE PEQUOD · THREE HEADSMEN & QUARTERDECK ORDER",
+    "subtitle": "Herman Melville's Moby-Dick (Ch. 26–27) — Horizontal Rank, Vertical Boat Pairings & Ch. 27 Scope Boundary",
+    "kicker": "NANTUCKET WHALESHIP PEQUOD · KNIGHTS AND SQUIRES",
+    "edition": "CHAPTERS 26–27 CANONICAL ROSTER · THREE EQUAL COLUMNS",
+    "pyramidTitle": "I · QUARTERDECK RANK & THREE EQUAL BOAT COLUMNS",
+    "pyramidSubtitle": "Read Horizontally for Rank · Vertically for Working Assignment",
+    "pyramidAccent": "#286482",
+    "footerLeft": "Verified vs. Herman Melville, Moby-Dick (PG 2701), Ch. 26-27. Scope limit: three pairings introduced in Ch. 27; no fourth column inferred from Ch. 48.",
+    "footerRight": "MYTHOGRAPH · CAST-HIERARCHY PLATE",
+    "scaleNote": "Parallel command architecture: putting Starbuck, Stubb, and Flask in a single chain would hide the three equal whaleboat pairs introduced in Chapter 27.",
+    "capstone": {
+      "label": "PEQUOD ARTICLES · CH. 26–27",
+      "accent": "#286482"
+    },
+    "groups": [
+      {
+        "id": "quarterdeck",
+        "fromTier": 1,
+        "toTier": 2,
+        "label": "Quarterdeck",
+        "sublabel": "Captain & Three Headsmen",
+        "accent": "#9c3224",
+        "stepOut": 0,
+        "note": "Command authority centered in Captain Ahab above three equal-width headsman offices: Chief Mate Starbuck, Second Mate Stubb, and Third Mate Flask."
+      },
+      {
+        "id": "boat-squires",
+        "fromTier": 3,
+        "toTier": 4,
+        "label": "Whaleboats",
+        "sublabel": "Harpooneers & Pulling Crews",
+        "accent": "#286482",
+        "stepOut": 16,
+        "note": "Each mate's official rank turns directly into a working boat partnership with his chosen pagan squire and five-man rowing crew."
+      },
+      {
+        "id": "shipboard",
+        "fromTier": 5,
+        "toTier": 5,
+        "label": "Deck & Hull",
+        "sublabel": "Artisans & Shipkeepers",
+        "accent": "#6b5b3e",
+        "stepOut": 12,
+        "note": "Craftsmen, cabin attendants, and shipkeepers maintaining sail and forge aboard the Pequod while the three boats lower."
+      }
+    ],
+    "tiers": [
+      {
+        "rank": 1,
+        "roman": "I",
+        "layout": "apex",
+        "heightWeight": 1.05,
+        "cells": [
+          {
+            "id": "ahab",
+            "name": "CAPTAIN AHAB",
+            "sigilKind": "crown",
+            "color": "#9c3224",
+            "domain": "TIER I · CAPTAIN",
+            "subcastes": ["Quarterdeck Master", "Projected in Ch. 27", "Appears Ch. 28"],
+            "role": "Supreme master centered above three parallel headsmen in Ishmael's Ch. 27 roster",
+            "exemplars": "Nantucket Captain · Unseen below decks during Ch. 26–27 portraits",
+            "note": "Ch. 27 ('Knights and Squires'): Ishmael projects the Pequod's three-boat command geometry beneath Captain Ahab before Ahab first steps onto the quarterdeck in Chapter 28."
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "roman": "II",
+        "layout": "columns",
+        "heightWeight": 1.15,
+        "cells": [
+          {
+            "id": "starbuck",
+            "name": "STARBUCK",
+            "infix": "1st",
+            "sigilKind": "compass",
+            "color": "#286482",
+            "role": "Chief Mate & First Headsman",
+            "exemplars": "Nantucket Quaker · Ch. 26",
+            "note": "Ch. 26: Earnest, conscientious Nantucket chief mate who hunts whales for oil and bread, not vengeance; commands First Boat."
+          },
+          {
+            "id": "stubb",
+            "name": "STUBB",
+            "infix": "2nd",
+            "sigilKind": "wave",
+            "color": "#b57d18",
+            "role": "Second Mate & Second Headsman",
+            "exemplars": "Cape Cod · Pipe & Humour · Ch. 26",
+            "note": "Ch. 26: Good-humored, fatalistic Cape Cod second mate who laughs off peril with his short black pipe; commands Second Boat."
+          },
+          {
+            "id": "flask",
+            "name": "FLASK",
+            "infix": "3rd",
+            "sigilKind": "halberd",
+            "color": "#8f4e22",
+            "role": "Third Mate & Third Headsman",
+            "exemplars": "Martha's Vineyard · 'King-Post' · Ch. 27",
+            "note": "Ch. 27: Short, stout, pugnacious third mate who treats every whale as a personal affront; commands Third Boat."
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "roman": "III",
+        "layout": "columns",
+        "heightWeight": 1.15,
+        "cells": [
+          {
+            "id": "queequeg",
+            "name": "QUEEQUEG",
+            "infix": "1st",
+            "sigilKind": "water",
+            "color": "#1e6357",
+            "role": "First Harpooneer · Starbuck's Squire",
+            "exemplars": "Prince of Kokovoko · Ch. 27",
+            "note": "Ch. 27: Starbuck's personal selection; throws the first harpoon from the bow before exchanging stations with Starbuck for the final lance."
+          },
+          {
+            "id": "tashtego",
+            "name": "TASHTEGO",
+            "infix": "2nd",
+            "sigilKind": "wood",
+            "color": "#2c754b",
+            "role": "Second Harpooneer · Stubb's Squire",
+            "exemplars": "Gay Head Wampanoag · Ch. 27",
+            "note": "Ch. 27: Stubb's counterpart from Martha's Vineyard's Gay Head; keenest eye aloft and surest iron in the second boat."
+          },
+          {
+            "id": "daggoo",
+            "name": "DAGGOO",
+            "infix": "3rd",
+            "sigilKind": "earth",
+            "color": "#6a3a7a",
+            "role": "Third Harpooneer · Flask's Squire",
+            "exemplars": "Gigantic African Squire · Ch. 27",
+            "note": "Ch. 27: Six-foot-five imperial harpooneer paired with diminutive Flask, hoisting his third mate onto his shoulders to scan the horizon."
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "roman": "IV",
+        "layout": "columns",
+        "heightWeight": 1.0,
+        "cells": [
+          {
+            "id": "boat1-crew",
+            "name": "FIRST BOAT CREW",
+            "sigilKind": "blue",
+            "color": "#3d6a82",
+            "role": "Starbuck & Queequeg's Oarsmen",
+            "exemplars": "Ishmael at Bow-Oar · 4 Pulling Hands",
+            "note": "Pulls Starbuck's boat into position and shifts stroke when headsman and harpooneer swap stern and bow after fastening."
+          },
+          {
+            "id": "boat2-crew",
+            "name": "SECOND BOAT CREW",
+            "sigilKind": "yellow",
+            "color": "#9a7632",
+            "role": "Stubb & Tashtego's Oarsmen",
+            "exemplars": "4 Pulling Hands · Later Pip's Spare Seat",
+            "note": "Stubb's brisk boat crew; later in the voyage Pip leaps overboard from this boat in Ch. 93 ('The Castaway')."
+          },
+          {
+            "id": "boat3-crew",
+            "name": "THIRD BOAT CREW",
+            "sigilKind": "orange",
+            "color": "#8c5b3e",
+            "role": "Flask & Daggoo's Oarsmen",
+            "exemplars": "4 Pulling Hands · Third Lowering",
+            "note": "Rowers serving King-Post Flask and Daggoo in the third canonical boat lowering."
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "roman": "V",
+        "layout": "columns",
+        "heightWeight": 0.95,
+        "cells": [
+          {
+            "id": "artisans",
+            "name": "ARTISANS & FORGE",
+            "sigilKind": "metal",
+            "color": "#546e82",
+            "role": "Ship's Craftsmen & Gear Maintenance",
+            "exemplars": "Carpenter · Blacksmith Perth · Cooper",
+            "note": "Skilled tradesmen forging harpoons, fashioning Ahab's spare ivory leg, and caulking casks and coffins."
+          },
+          {
+            "id": "shipkeepers",
+            "name": "CABIN & SHIPKEEPERS",
+            "sigilKind": "scroll",
+            "color": "#6b5b3e",
+            "role": "Steward, Galley & Watch Deckhands",
+            "exemplars": "Dough-Boy · Cook Fleece · Watch Crew",
+            "note": "Tend the cabin table (where mates eat in rigid silence and harpooneers dine second) and hold the ship while the three boats hunt."
+          }
+        ]
+      }
+    ],
+    "vectors": [
+      {
+        "id": "pair-first",
+        "index": "I",
+        "tag": "FIRST BOAT PAIR",
+        "title": "Starbuck <-> Queequeg",
+        "style": "fall-rise",
+        "lane": 3,
+        "color": "#286482",
+        "accent": "#1e6357",
+        "fromTier": 2,
+        "fromYFrac": 0.48,
+        "viaTier": 4,
+        "viaYFrac": 0.50,
+        "toTier": 3,
+        "toYFrac": 0.48,
+        "badgeYFrac": 0.22,
+        "route": [
+          { "label": "STARBUCK", "color": "#286482" },
+          { "label": "BOAT I", "color": "#3d6a82" },
+          { "label": "QUEEQUEG", "color": "#1e6357" }
+        ],
+        "joiner": "arrow",
+        "summary": "Chief Mate (II) selects Queequeg (III) as squire; after fastening, both swap stations inside First Boat (IV).",
+        "note": "Ch. 27: First vertical boat assignment — Nantucket Quaker conscience paired with Kokovoko royal calm, witnessed from Ishmael's bow-oar."
+      },
+      {
+        "id": "pair-second",
+        "index": "II",
+        "tag": "SECOND BOAT PAIR",
+        "title": "Stubb <-> Tashtego",
+        "style": "fall-rise",
+        "lane": 2,
+        "color": "#b57d18",
+        "accent": "#2c754b",
+        "fromTier": 2,
+        "fromYFrac": 0.56,
+        "viaTier": 4,
+        "viaYFrac": 0.62,
+        "toTier": 3,
+        "toYFrac": 0.56,
+        "badgeYFrac": 0.46,
+        "route": [
+          { "label": "STUBB", "color": "#b57d18" },
+          { "label": "BOAT II", "color": "#9a7632" },
+          { "label": "TASHTEGO", "color": "#2c754b" }
+        ],
+        "joiner": "arrow",
+        "summary": "Second Mate Stubb (II) teams with Gay Head harpooneer Tashtego (III) in Second Boat (IV).",
+        "note": "Ch. 26-27: Cape Cod jovial fatalism joined to Wampanoag woodcraft and hunting sight."
+      },
+      {
+        "id": "pair-third",
+        "index": "III",
+        "tag": "THIRD BOAT PAIR",
+        "title": "Flask <-> Daggoo",
+        "style": "fall-rise",
+        "lane": 1,
+        "color": "#8f4e22",
+        "accent": "#6a3a7a",
+        "fromTier": 2,
+        "fromYFrac": 0.66,
+        "viaTier": 4,
+        "viaYFrac": 0.76,
+        "toTier": 3,
+        "toYFrac": 0.66,
+        "badgeYFrac": 0.70,
+        "route": [
+          { "label": "FLASK", "color": "#8f4e22" },
+          { "label": "BOAT III", "color": "#8c5b3e" },
+          { "label": "DAGGOO", "color": "#6a3a7a" }
+        ],
+        "joiner": "arrow",
+        "summary": "Third Mate Flask (II) mounts giant squire Daggoo's (III) shoulders to spot whales from Third Boat (IV).",
+        "note": "Ch. 27: The sharpest visual emblem of Melville's 'Knights and Squires' — physical stature inverted against formal maritime rank."
+      },
+      {
+        "id": "ishmael-witness",
+        "index": "IV",
+        "tag": "NARRATOR VIEWPOINT",
+        "title": "Ishmael's Forecastle Audit",
+        "style": "journey",
+        "lane": 0,
+        "color": "#546e82",
+        "accent": "#9c3224",
+        "stops": [
+          { "tier": 5, "yFrac": 0.50 },
+          { "tier": 4, "yFrac": 0.34 },
+          { "tier": 3, "yFrac": 0.34 },
+          { "tier": 2, "yFrac": 0.34 },
+          { "tier": 1, "yFrac": 0.55 }
+        ],
+        "badgeYFrac": 0.88,
+        "route": [
+          { "label": "DECK", "color": "#6b5b3e" },
+          { "label": "BOAT I", "color": "#286482" },
+          { "label": "ROSTER", "color": "#9c3224" }
+        ],
+        "joiner": "arrow",
+        "summary": "Forecastle sailor (V) pulls bow-oar in Boat I (IV) and maps all three pairs beneath unseen Captain Ahab (I).",
+        "note": "Ishmael's paired chapters (26-27) intentionally present three equal columns rather than a linear ladder so boat partnership stays visible."
+      }
+    ],
+    "threatRail": {
+      "label": "CH. 48 BOUNDARY · NO 4TH COL.",
+      "title": "Later Rupture Outside Ch. 27 Scope",
+      "subtitle": "Fedallah Emerges Only in Ch. 48",
+      "color": "#9c3224",
+      "sourceTiers": [1],
+      "targetTiers": [4],
+      "connectAt": "top",
+      "note": "Scope guard from plates-authority.json: Ahab's private Parsee harpooneer Fedallah and his four stowaway Manila oarsmen appear only in Chapter 48 ('The First Lowering'). They rupture the three-column Ch. 27 roster later and must NEVER be inferred as a fourth Ch. 27 column."
+    },
+    "splitPanel": {
+      "title": "II · CH. 26–27 ROSTER VS. LATER VOYAGE RUPTURES",
+      "subtitle": "Preserving Exact Chapter Scope Without Retroactive Inference",
+      "accent": "#286482",
+      "columns": [
+        {
+          "id": "ch26-27-roster",
+          "name": "Ch. 26–27 Canonical Roster",
+          "worlds": "Knights and Squires · Three Pairs",
+          "accent": "#286482",
+          "pips": ["#9c3224", "#286482", "#b57d18", "#8f4e22"],
+          "points": [
+            { "k": "Apex", "v": "Captain Ahab projected above three equal columns (unseen until Ch. 28)." },
+            { "k": "Rank", "v": "Horizontal row of three New England mates: Starbuck, Stubb, Flask." },
+            { "k": "Squires", "v": "Vertical pairing to Queequeg, Tashtego, and Daggoo in three boats." }
+          ],
+          "status": "Strict scope of Chapters 26-27: exactly three equal columns",
+          "note": "Melville's twin chapter titles ('Knights and Squires') explicitly shift from single portraits to three comparable working pairs."
+        },
+        {
+          "id": "later-ruptures",
+          "name": "Post-Ch. 27 Disclosures",
+          "worlds": "Ch. 28 · Ch. 36 · Ch. 48",
+          "accent": "#9c3224",
+          "pips": ["#9c3224", "#6a3a7a", "#343c46"],
+          "points": [
+            { "k": "Ch. 28", "v": "Ahab finally emerges onto the quarterdeck braced on his ivory leg." },
+            { "k": "Ch. 36", "v": "Quarter-Deck gold doubloon oath binds all three mates and squires." },
+            { "k": "Ch. 48", "v": "Fedallah & hidden boat-crew emerge from the hold — outside Ch. 27." }
+          ],
+          "status": "Excluded from the three Ch. 27 columns to preserve text chronology",
+          "note": "Keeping Ch. 48 distinct lets readers see how violently Ahab's private crew violates Nantucket's ordinary three-boat compact."
+        }
+      ],
+      "synthesis": {
+        "id": "rank-to-pair",
+        "name": "Where Rank Turns Into a Working Pair",
+        "worlds": "Horizontal Rank × Vertical Boat Assignment",
+        "accent": "#1e6357",
+        "pips": ["#286482", "#b57d18", "#8f4e22", "#1e6357"],
+        "text": "A vertical chain (Ahab -> Starbuck -> Stubb -> Flask) would distort how a whaleship actually works. Once the boats lower, the three mates hold parallel command over three independent vessels, each bound vertically to one non-Western harpooneer squire who strikes first and then surrenders the bow to his mate's lance.",
+        "status": "Parallel three-column symmetry is essential to Chapters 26-27",
+        "note": "Matches plates-authority.json: 'Center Ahab above three equal-width columns. Read horizontally for rank and vertically for assignment.'"
+      }
+    },
+    "matrixPanel": {
+      "title": "III · WORKING PAIRINGS & QUARTERDECK PROTOCOLS",
+      "subtitle": "Ch. 26–27 Boat Divisions & Operational Locks",
+      "accent": "#9c3224",
+      "columns": 1,
+      "colHeaders": ["COLUMN", "KNIGHT & SQUIRE", "WORKING ASSIGNMENT & TEMPERAMENT", "ORIGIN"],
+      "banner": {
+        "title": "THREE EQUAL BOAT ASSIGNMENTS (CH. 27)",
+        "badge": "3 COLUMNS · NO 4TH INFERRED",
+        "accent": "#286482",
+        "text": "Every mate governs one boat at sea and depends for his life upon one chosen harpooneer: New England officers paired with three global 'isolato' squires.",
+        "note": "Grounded in Herman Melville, Moby-Dick, Chapters 26-27 (Project Gutenberg 2701)."
+      },
+      "rows": [
+        {
+          "id": "boat_first",
+          "color": "#286482",
+          "sigilKind": "water",
+          "label": "First",
+          "sublabel": "Chief Boat",
+          "agent": "Starbuck & Queequeg",
+          "origin": "Nantucket / Kokovoko",
+          "role": "Moral prudence paired with noble calm; Ishmael rows bow-oar and relies on Queequeg's steadiness.",
+          "status": "First Pair",
+          "statusColor": "#286482",
+          "relatedId": "starbuck",
+          "note": "Ch. 26-27: Starbuck selects Queequeg as his squire."
+        },
+        {
+          "id": "boat_second",
+          "color": "#b57d18",
+          "sigilKind": "wood",
+          "label": "Second",
+          "sublabel": "Middle Boat",
+          "agent": "Stubb & Tashtego",
+          "origin": "Cape Cod / Gay Head",
+          "role": "Humorous fatalism paired with ancestral Wampanoag spear-craft and sharpest masthead sight.",
+          "status": "Second Pair",
+          "statusColor": "#b57d18",
+          "relatedId": "stubb",
+          "note": "Ch. 26-27: Stubb's counterpart is Gay Head harpooneer Tashtego."
+        },
+        {
+          "id": "boat_third",
+          "color": "#8f4e22",
+          "sigilKind": "earth",
+          "label": "Third",
+          "sublabel": "Third Boat",
+          "agent": "Flask & Daggoo",
+          "origin": "Vineyard / Africa",
+          "role": "Fierce pugnacity hoisted upon giant composure — Flask climbs Daggoo's shoulders to sight spouts.",
+          "status": "Third Pair",
+          "statusColor": "#8f4e22",
+          "relatedId": "flask",
+          "note": "Ch. 27: Third mate Flask paired with gigantic squire Daggoo."
+        },
+        {
+          "id": "deck_watch",
+          "color": "#6b5b3e",
+          "sigilKind": "scroll",
+          "label": "Ship",
+          "sublabel": "Deck Watch",
+          "agent": "Ahab & Shipkeepers",
+          "origin": "Quarterdeck / Hull",
+          "role": "Ahab projects authority from the unseen cabin in Ch. 27 while craftsmen and watch hands keep the hull under sail.",
+          "status": "Command",
+          "statusColor": "#9c3224",
+          "relatedId": "ahab",
+          "note": "Ch. 27-28: Ahab stays unseen during Ch. 26-27 before stepping forth in Ch. 28."
+        }
+      ],
+      "locks": [
+        {
+          "id": "lock-boatswitch",
+          "title": "Mid-Chase Station Switch",
+          "badge": "BOAT LAW · CH. 27",
+          "accent": "#286482",
+          "text": "Harpooneer throws first iron from bow while mate steers stern; once fast to the whale, both trade ends so the headsman wields the killing lance."
+        },
+        {
+          "id": "lock-cabin-table",
+          "title": "Cabin Table Precedence",
+          "badge": "RANK RITUAL · CH. 34",
+          "accent": "#b57d18",
+          "text": "Ahab presides in oppressive silence over Starbuck, Stubb, and Flask; afterward the three harpooneers dine richly together as equals."
+        },
+        {
+          "id": "lock-scope-ch27",
+          "title": "Ch. 27 Three-Column Limit",
+          "badge": "TEXT SCOPE · CH. 27",
+          "accent": "#9c3224",
+          "text": "Strictly preserves the three pairings introduced in Ch. 27; Fedallah's stowaway boat belongs to Ch. 48 and is never added as a fourth column."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Roster" },
+      { "id": "hierarchy", "label": "Rank Only (Base)" },
+      { "id": "subversion", "label": "Boat Pairings" },
+      { "id": "patronage", "label": "Ch. 48 Boundary" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Roster Reveal Stage",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 4 Structural Views",
+      "stops": [
+        { "value": 0, "id": "compact", "label": "I · Quarterdeck Rank (Ch. 26–27 Base)", "detail": "Captain Ahab above Starbuck, Stubb, and Flask" },
+        { "value": 1, "id": "subversion-breaches", "label": "II · Boats Layer (Three Working Pairs)", "detail": "Reveals Queequeg, Tashtego, and Daggoo paired vertically to each mate" },
+        { "value": 2, "id": "institutional-schism", "label": "III · Mid-Chase Station Switch", "detail": "How vertical rank becomes reciprocal boat partnership" },
+        { "value": 3, "id": "armed-mandate", "label": "IV · Ch. 48 Scope Guard (No 4th Column)", "detail": "Separates Fedallah's later emergence from Ch. 27's three columns" }
+      ]
+    },
+    "lenses": [
+      { "id": "quarterdeck", "label": "Quarterdeck (Ranks I–II)", "group": "Ship Strata" },
+      { "id": "boat-squires", "label": "Harpooneers & Boats (III–IV)", "group": "Ship Strata" },
+      { "id": "shipboard", "label": "Artisans & Shipkeepers (V)", "group": "Ship Strata" },
+      { "id": "era:ch26-27-roster", "label": "Ch. 26–27 Official Roster", "group": "Scope Comparison" },
+      { "id": "era:later-ruptures", "label": "Post-Ch. 27 Disclosures", "group": "Scope Comparison" },
+      { "id": "era:synthesis", "label": "Rank Into Working Pair", "group": "Scope Comparison" }
+    ],
+    "clickAction": "isolate",
+    "presets": [
+      {
+        "id": "base-rank-hierarchy",
+        "label": "Base View · Ahab & Three Mates",
+        "note": "Isolates the official Quarterdeck hierarchy (Ahab above Starbuck, Stubb, and Flask) before toggling the boats layer.",
+        "mode": "hierarchy",
+        "lens": "quarterdeck"
+      },
+      {
+        "id": "boats-layer-pairs",
+        "label": "Boats Layer · All Three Working Pairs",
+        "note": "Reveals all three vertical Knights-and-Squires boat pairings: Starbuck-Queequeg, Stubb-Tashtego, and Flask-Daggoo.",
+        "mode": "subversion"
+      },
+      {
+        "id": "starbuck-queequeg-col",
+        "label": "First Boat · Starbuck & Queequeg",
+        "note": "Traces the First Headsman and his Kokovoko harpooneer vertically through First Boat, where Ishmael rows bow-oar.",
+        "focusId": "pair-first"
+      },
+      {
+        "id": "flask-daggoo-col",
+        "label": "Third Boat · Flask & Daggoo",
+        "note": "Focuses Third Mate 'King-Post' Flask paired with towering African harpooneer Daggoo in the third canonical column.",
+        "focusId": "pair-third"
+      },
+      {
+        "id": "ch48-scope-guard",
+        "label": "Scope Limit · Ch. 48 Outside Roster",
+        "note": "Highlights the scope guard separating Fedallah's Ch. 48 emergence from the strict three-column Ch. 27 roster.",
+        "mode": "patronage",
+        "lens": "era:later-ruptures"
+      }
+    ]
+  }
+}

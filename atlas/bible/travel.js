@@ -66,26 +66,49 @@ function createBibleJourneys({
   const mobile = () => window.innerWidth <= 800;
   const close = () => $("dialog").close();
   const here = () => verses[current()];
-  const chips = (list, at) =>
-    list
-      .map(
-        (t) =>
-          `<button class="chip" data-track="${t.id}" ${at == null ? "" : `data-ref="${at}"`}>${icon("pin")}${esc(t.name)} · ${esc(t.title)}</button>`,
-      )
-      .join("");
+  const chip = (t, at, stepIndex, extra = "") =>
+    `<button class="chip" data-track="${t.id}"${at == null ? "" : ` data-ref="${at}"`}${stepIndex == null ? "" : ` data-step="${stepIndex}"`}>${icon("pin")}${esc(t.name)} · ${esc(t.title)}${extra ? ` · ${esc(extra)}` : ""}</button>`;
+  const chips = (list, at) => list.map((t) => chip(t, at)).join("");
   const forVerse = (at) => chips([...(verseButtons.get(at) || [])], at);
+  function routeRank(r, q) {
+    const name = fold(r.name);
+    if (name === q) return { tier: 0, matchedName: null };
+    const exactAlias = r.aliases.find((a) => fold(a) === q);
+    if (exactAlias) return { tier: 1, matchedName: name.startsWith(q) ? null : exactAlias };
+    if (name.startsWith(q)) return { tier: 2, matchedName: null };
+    const prefixAlias = r.aliases.find((a) => fold(a).startsWith(q));
+    if (prefixAlias) return { tier: 3, matchedName: prefixAlias };
+    if (name.includes(q)) return { tier: 4, matchedName: null };
+    const subAlias = r.aliases.find((a) => fold(a).includes(q));
+    if (subAlias) return { tier: 5, matchedName: subAlias };
+    if (fold(r.title).includes(q)) return { tier: 6, matchedName: null };
+    return null;
+  }
   function matched(query, book) {
     const q = fold(query);
-    return [...routes.values()].filter(
-      (r) =>
-        !r.local &&
-        (!book || r.stops.some((s) => verses[s.at].book === book)) &&
-        [r.name, ...r.aliases, r.title].some((n) => fold(n).includes(q)),
-    );
+    if (!q) return [];
+    return [...routes.values()]
+      .filter((r) => !r.local && (!book || r.stops.some((s) => verses[s.at].book === book)))
+      .map((route, order) => ({ route, order, hit: routeRank(route, q) }))
+      .filter((x) => x.hit)
+      .sort((a, b) => a.hit.tier - b.hit.tier || a.order - b.order);
   }
   function forSearch(q, b) {
     const list = matched(q, b);
-    return list.length ? `<h3>Follow a traveler</h3><div class="chips">${chips(list.slice(0, 10))}</div>` : "";
+    if (!list.length) return "";
+    const markup = list
+      .slice(0, 10)
+      .map(({ route: t, hit }) => {
+        const localStep = b ? t.stops.findIndex((s) => verses[s.at].book === b) : -1;
+        const at = localStep >= 0 ? t.stops[localStep].at : null;
+        const stepIndex = localStep >= 0 ? localStep : null;
+        const extra = [hit.matchedName ? `via ${hit.matchedName}` : "", at != null ? reference(at) : ""]
+          .filter(Boolean)
+          .join(" · ");
+        return chip(t, at, stepIndex, extra);
+      })
+      .join("");
+    return `<h3>Follow a traveler</h3><div class="chips">${markup}</div>`;
   }
   function pause() {
     clearInterval(timer);
@@ -172,7 +195,8 @@ function createBibleJourneys({
     const b = verses[at].book;
     const route = sub === "mine" ? saved() : routes.get(sub);
     if (route) {
-      select(route, route.stops[+id]?.at === at ? +id : pickTime(route, at), false);
+      const idx = id !== "" && id != null ? +id : NaN;
+      select(route, route.stops[idx]?.at === at ? idx : pickTime(route, at), false);
       staged = !!route.sections?.length && scope === "stage";
       return;
     }
@@ -509,7 +533,19 @@ function createBibleJourneys({
     const d = el.dataset;
     if (d.track) {
       const t = d.track === "mine" ? saved() : routes.get(d.track);
-      if (t) select(t, t === chosen && t.stops[step].at === +d.ref ? step : pickTime(t, +d.ref));
+      if (t) {
+        const ref = d.ref != null && d.ref !== "" ? +d.ref : null;
+        const st = d.step != null && d.step !== "" ? +d.step : null;
+        const target =
+          st != null && Number.isInteger(st) && t.stops[st] && (ref == null || t.stops[st].at === ref)
+            ? st
+            : t === chosen && ref != null && t.stops[step].at === ref
+              ? step
+              : ref != null
+                ? pickTime(t, ref)
+                : 0;
+        select(t, target);
+      }
     } else if (d.step != null) {
       close();
       if (mobile()) rail = false;

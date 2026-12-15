@@ -1,0 +1,889 @@
+{
+  "chart": "diagram",
+  "archetype": "faction-board",
+  "kicker": "MYTHOGRAPH · DIPLOMATIC MINUTE & TESTIMONY PLATE · JADD EXILE",
+  "subtitle": "Reception at Jadd & Imperial Houses — Formal Protocol, Forum Memory, Tribute Hearsay & Ch. 3 Retrospect",
+  "edition": "CHRISTOPHER RUOCCHIO · THE FANGS OF OANNOS (2024) · CH. 1 & CH. 3 · SUN EATER CANON",
+  "preferDark": true,
+  "note": "Diplomatic testimony plate grounded in Christopher Ruocchio's The Fangs of Oannos (Ch. 1 & Ch. 3) within the Sun Eater saga: traces High Prince Aldia du Otranto's reception of Crown Prince Izemrasen of Oannos at Jadd, exiled Hadrian Marlowe's puzzled recollection of Forum and Cielcin general Iubalu (defeated alongside Udax and Siran), hearsay linking Oannos and the Lothrians over tribute, and Ch. 3's closing exchange over the dead prince separating Marlowe's retrospective belief from Aldia's war contingency.",
+  "sources": [
+    "https://www.baen.com/the-fangs-of-oannos",
+    "https://www.highmatterbooks.com/sun-eater/books",
+    "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+    "https://www.suneater.wiki/books/novels/page/demon-in-white-chapter-summaries",
+    "https://www.suneater.wiki/books/novels/page/disquiet-gods-chapter-summaries"
+  ],
+  "stops": [
+    {
+      "name": "Court of Jadd (Reception Floor)",
+      "at": [700, 456],
+      "major": true,
+      "note": "Diplomatic floor of Jadd where formal presentation, earlier Forum memory, hearsay rumour, and Ch. 3 retrospective correction collide."
+    },
+    {
+      "name": "Aldia du Otranto",
+      "at": [145, 215],
+      "major": true,
+      "note": "High Prince of Jadd — host, patron, and jailer in Marlowe's account (Ch. 1) who later contemplates war with Oannos (Ch. 3)."
+    },
+    {
+      "name": "Hadrian Marlowe",
+      "at": [356, 215],
+      "major": true,
+      "note": "Narrating Sollan guest in exile at Jadd; struggles to place Izemrasen's Forum memory before correcting the perceived target in Ch. 3."
+    },
+    {
+      "name": "Crown Prince Izemrasen",
+      "at": [1045, 215],
+      "major": true,
+      "note": "Crown Prince of Oannos formally presented at Jadd; recalls seeing Marlowe at Forum; slain before Ch. 3's closing exchange."
+    },
+    {
+      "name": "Principality of Oannos",
+      "at": [1255, 215],
+      "major": true,
+      "note": "Polity of Crown Prince Izemrasen implicated in Ch. 1 tribute rumours and Aldia's Ch. 3 war contemplation."
+    },
+    {
+      "name": "Perceived Target (Ch. 3)",
+      "at": [1045, 379],
+      "note": "Marlowe's late conclusion identifying himself as the prince's intended target — a primary fact about Marlowe's belief, not proof of polity motive."
+    },
+    {
+      "name": "Forum Imperial Triumph",
+      "at": [145, 551],
+      "major": true,
+      "note": "Earlier Sollan capital context recalled by Izemrasen in Ch. 1 (no exact calendar date inferred by the reception scene)."
+    },
+    {
+      "name": "Udax & Siran",
+      "at": [356, 551],
+      "note": "Companions recalled by Marlowe in Ch. 1 alongside his defeat of Cielcin general Iubalu."
+    },
+    {
+      "name": "Emperor William XXIII & Imperial Houses",
+      "at": [145, 705],
+      "note": "House Avent and the Palatine Houses of Forum from whose court Marlowe lives in Jaddian exile."
+    },
+    {
+      "name": "Iubalu (Cielcin General)",
+      "at": [1045, 551],
+      "major": true,
+      "note": "Cielcin general identified by Marlowe in the remembered triumph exchange with Izemrasen (Ch. 1)."
+    },
+    {
+      "name": "Lothrian Commonwealth",
+      "at": [1255, 551],
+      "major": true,
+      "note": "Named in Ch. 1 hearsay regarding Oannos tribute; strictly an unverified rumour rather than a diplomatic minute."
+    },
+    {
+      "name": "Jadd–Oannos War Risk",
+      "at": [1045, 705],
+      "note": "Aldia's separate Ch. 3 strategic concern over the dead prince, remaining on record alongside Marlowe's personal reassessment."
+    }
+  ],
+  "spec": {
+    "meta": {
+      "eyebrow": "MYTHOGRAPH · DIPLOMATIC MINUTE · JADD EXILE",
+      "title": "THE SUN EATER · JADD",
+      "subtitle": "Reception, Forum Memory, Rumour & Ch. 3 Retrospect",
+      "provenance": "CHRISTOPHER RUOCCHIO · THE FANGS OF OANNOS (CH. 1 & 3)"
+    },
+    "edgeTypes": [
+      {
+        "id": "visit",
+        "label": "Formal Protocol",
+        "desc": "Seated host & presentation",
+        "glyph": "coin",
+        "stroke": "#b87618",
+        "arrow": "chevron",
+        "sw": 2.25,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "reported",
+        "label": "Attributed Account",
+        "desc": "Speaker-bound observation",
+        "glyph": "eye",
+        "stroke": "#24527a",
+        "dash": [7, 3.5],
+        "arrow": "needle",
+        "sw": 1.85,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "memory",
+        "label": "Forum Memory",
+        "desc": "Recalled triumph & Iubalu",
+        "glyph": "star",
+        "stroke": "#1f6a4e",
+        "dash": [8, 3, 2, 3],
+        "arrow": "diamond",
+        "sw": 2.0,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "retrospect",
+        "label": "Ch. 3 Correction / War",
+        "desc": "Dead prince & reassessment",
+        "glyph": "dagger",
+        "stroke": "#9e2a2b",
+        "arrow": "barbed",
+        "sw": 2.1,
+        "epistemic": "confirmed"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Hearsay / Belief",
+        "desc": "Tribute rumour & target claim",
+        "glyph": "question",
+        "stroke": "#7c5c3e",
+        "dash": [2.4, 3.4],
+        "arrow": "open",
+        "sw": 1.9,
+        "epistemic": "hypothesis"
+      }
+    ],
+    "legend": {
+      "edgeKeyTitle": "TESTIMONY KEY · PROTOCOL, MEMORY, HEARSAY & RETROSPECT",
+      "grammar": {
+        "title": "SPEAKER ATTRIBUTION & RECORD GRAMMAR",
+        "confirmedLabel": "MINUTE",
+        "confirmedDesc": "Ch. 1–3 canon",
+        "altLabel": "? HEARSAY",
+        "altDesc": "Unproven motive",
+        "altColor": "#7c5c3e",
+        "targetLabel": "WAR RISK",
+        "targetDesc": "Aldia's state concern",
+        "targetColor": "#9e2a2b",
+        "facetsText": "I-V Five testimony registers",
+        "chainText": "1-5 Reception-to-audit spine",
+        "chainColor": "#b87618"
+      }
+    },
+    "hub": {
+      "id": "jadd-reception",
+      "emblem": "crown",
+      "banner": "JADD · READ OUTWARD FROM SEATED HOST",
+      "titleLines": ["COURT OF", "JADD"],
+      "sublabel": "DIPLOMATIC MINUTE AUDIT",
+      "kindLabel": "FIVE TESTIMONY REGISTERS",
+      "center": [700, 456],
+      "medallionRadius": 55,
+      "compassRadius": 172,
+      "cycleCaption": "From Arrival to Closing Correction: I - II - III - IV - V",
+      "cycleCaptionAt": [706, 265],
+      "note": "At High Prince Aldia du Otranto's reception in The Fangs of Oannos, every assertion carries a distinct speaker and evidentiary weight: formal diplomatic protocol, recalled Forum triumph, hearsay about Lothrian tribute, and Marlowe's Ch. 3 retrospective correction over Izemrasen's body.",
+      "internalEdge": {
+        "from": "facet_i",
+        "to": "facet_ii",
+        "kind": "visit",
+        "step": "1",
+        "label": "Reception",
+        "startAt": [580, 534],
+        "ctrlAt": [554, 489],
+        "endAt": [548, 446],
+        "pillAt": [557, 489]
+      },
+      "facets": [
+        {
+          "id": "facet_i",
+          "numeral": "I",
+          "domain": "SEATED HOST",
+          "name": "Watching Arrivals",
+          "line1": "Aldia & Marlowe (Ch. 1)",
+          "line2": "Host, patron & jailer",
+          "accent": "#b87618",
+          "at": [608, 566],
+          "size": [138, 66],
+          "note": "Ch. 1 opens with Aldia du Otranto and exiled guest Hadrian Marlowe watching foreign envoys arrive at the Jaddian court."
+        },
+        {
+          "id": "facet_ii",
+          "numeral": "II",
+          "domain": "FORMAL PROTOCOL",
+          "name": "Presentation Minute",
+          "line1": "Izemrasen presented",
+          "line2": "Public court record",
+          "accent": "#24527a",
+          "at": [562, 412],
+          "size": [146, 66],
+          "note": "Crown Prince Izemrasen of Oannos is formally presented to High Prince Aldia — the clearest indisputable diplomatic fact in the scene."
+        },
+        {
+          "id": "facet_iii",
+          "numeral": "III",
+          "domain": "RECALLED FORUM",
+          "name": "Triumph Exchange",
+          "line1": "Prince remembers Forum",
+          "line2": "Marlowe names Iubalu",
+          "accent": "#1f6a4e",
+          "at": [700, 314],
+          "size": [146, 66],
+          "note": "Izemrasen claims to recall seeing Marlowe at the Sollan capital Forum; Marlowe identifies Cielcin general Iubalu defeated alongside Udax and Siran, yet struggles to gauge what the prince truly knew."
+        },
+        {
+          "id": "facet_iv",
+          "numeral": "IV",
+          "domain": "HEARSAY REGISTER",
+          "name": "Lothrian Tribute",
+          "line1": "Rumour about Oannos",
+          "line2": "Unverified hearsay",
+          "accent": "#7c5c3e",
+          "at": [840, 412],
+          "size": [138, 66],
+          "note": "Ch. 1 mentions a rumour tying Oannos to tribute involving the Lothrians — strictly hearsay that cannot survive a formal diplomatic minute."
+        },
+        {
+          "id": "facet_v",
+          "numeral": "V",
+          "domain": "CH. 3 RETROSPECT",
+          "name": "Dead Prince Audit",
+          "line1": "Perceived target shift",
+          "line2": "Aldia weighs Oannos war",
+          "accent": "#9e2a2b",
+          "at": [792, 566],
+          "size": [138, 66],
+          "note": "In Ch. 3's closing exchange over the dead prince, Marlowe concludes he himself was the intended target while Aldia's separate fear of war with Oannos stays on record."
+        }
+      ]
+    },
+    "zones": [
+      {
+        "id": "q1",
+        "numeral": "I",
+        "title": "JADDIAN COURT",
+        "subtitle": "SEATED HOST · EXILE",
+        "accent": "#b87618",
+        "tint": "#b87618",
+        "box": [28, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "aldia",
+            "name": "Aldia du Otranto",
+            "role": "High Prince of Jadd · Host",
+            "detail": "Host, patron & jailer (Ch. 1)",
+            "badge": "SEATED HOST",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 172, 194, 86],
+            "note": "High Prince of Jadd presiding over the reception floor (Ch. 1). Marlowe characterizes him simultaneously as host, patron, and jailer; in Ch. 3 Aldia contemplates war with Oannos over the dead prince."
+          },
+          {
+            "id": "hadrian",
+            "name": "Hadrian Marlowe",
+            "role": "Narrating Guest in Exile",
+            "detail": "Puzzled Ch. 1; corrects Ch. 3",
+            "badge": "NARRATOR",
+            "badgeTone": "cobalt",
+            "status": "protagonist",
+            "box": [260, 172, 192, 86],
+            "note": "Exiled Sollan hero watching arrivals beside Aldia (Ch. 1). Initially unsure how to place Izemrasen's Forum memory (Ch. 3), he later redirects the perceived target onto himself — a primary fact about his belief."
+          },
+          {
+            "id": "jadd_houses",
+            "name": "Jaddian High Houses",
+            "role": "Maeskolos & Court Peers",
+            "detail": "Honor-bound diplomatic floor",
+            "badge": "COURT",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [48, 336, 194, 86],
+            "note": "Princely houses of the Jaddian realm witnessing foreign legations under strict rules of hospitality and protocol."
+          },
+          {
+            "id": "cassandra",
+            "name": "Cassandra & Exile Keep",
+            "role": "Jadd Sanctuary Household",
+            "detail": "Quiet exile frame at Jadd",
+            "badge": "EXILE FRAME",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [260, 336, 192, 86],
+            "note": "The Jadd exile household linking The Fangs of Oannos directly to the sun-eater-timeline anchor jadd-exile-cassandra."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "numeral": "II",
+        "title": "OANNOS & RETROSPECT",
+        "subtitle": "VISITOR · DEAD PRINCE",
+        "accent": "#9e2a2b",
+        "tint": "#9e2a2b",
+        "box": [934, 132, 438, 304],
+        "nodes": [
+          {
+            "id": "prince",
+            "name": "Prince Izemrasen",
+            "role": "Crown Prince of Oannos",
+            "detail": "Presented Ch. 1; dead Ch. 3",
+            "badge": "DECEASED",
+            "badgeTone": "crimson",
+            "status": "deceased",
+            "box": [948, 172, 194, 86],
+            "note": "Crown Prince of Oannos formally presented at Jadd (Ch. 1), recalling Marlowe from Forum; his death triggers Ch. 3's closing exchange between Marlowe and Aldia."
+          },
+          {
+            "id": "oannos",
+            "name": "Principality of Oannos",
+            "role": "Border Star-Polity",
+            "detail": "Tribute rumour & war risk",
+            "badge": "VISITOR REALM",
+            "badgeTone": "crimson",
+            "status": "active",
+            "box": [1158, 172, 194, 86],
+            "note": "Neighboring polity represented by Izemrasen; neither Ch. 1 hearsay nor Marlowe's late personal belief establishes the motives of Oannos as a whole polity."
+          },
+          {
+            "id": "target_belief",
+            "name": "Perceived Target Claim",
+            "role": "Marlowe's Ch. 3 Belief",
+            "detail": "Redirects target onto himself",
+            "badge": "BELIEF ONLY",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [948, 336, 194, 86],
+            "note": "In Ch. 3's closing exchange over the dead prince, Marlowe concludes he himself was the intended target. This is a primary fact about Marlowe's belief, not verified state intent."
+          },
+          {
+            "id": "envoy_suite",
+            "name": "Oannos Diplomatic Suite",
+            "role": "Presenting Retinue",
+            "detail": "Formal Jaddian credentials",
+            "badge": "PROTOCOL",
+            "badgeTone": "amber",
+            "status": "active",
+            "box": [1158, 336, 194, 86],
+            "note": "Formal legation accompanying Crown Prince Izemrasen onto Aldia's floor during Ch. 1's reception."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "numeral": "III",
+        "title": "FORUM & HOUSES",
+        "subtitle": "SOLLAN TRIUMPH MEMORY",
+        "accent": "#24527a",
+        "tint": "#24527a",
+        "box": [28, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "forum",
+            "name": "Forum Imperial Triumph",
+            "role": "Earlier Sollan Context",
+            "detail": "Recalled Ch. 1; no date inferred",
+            "badge": "MEMORY",
+            "badgeTone": "emerald",
+            "status": "active",
+            "box": [48, 508, 194, 86],
+            "note": "Izemrasen recalls seeing Marlowe at Forum (Ch. 1), anchoring the exchange to the earlier triumph without inferring a specific imperial date from the reception alone."
+          },
+          {
+            "id": "udax_siran",
+            "name": "Udax & Siran",
+            "role": "Recalled Companions",
+            "detail": "Defeated Iubalu w/ Marlowe",
+            "badge": "WITNESSES",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [260, 508, 192, 86],
+            "note": "Named by Marlowe in Ch. 1 as his companions in defeating Cielcin general Iubalu during the recalled campaign."
+          },
+          {
+            "id": "sollan_crown",
+            "name": "Imperial Houses · Forum",
+            "role": "House Avent & Palatines",
+            "detail": "Sollan Empire behind exile",
+            "badge": "IMPERIUM",
+            "badgeTone": "cobalt",
+            "status": "active",
+            "box": [48, 662, 194, 86],
+            "note": "House Avent, the Sollan Throne, and the Palatine Houses of Forum whose imperial politics frame Marlowe's fame and subsequent exile on Jadd."
+          },
+          {
+            "id": "house_marlowe",
+            "name": "House Marlowe · Chantry",
+            "role": "Estranged Lineage & Watch",
+            "detail": "Exile reputation travels abroad",
+            "badge": "REPUTATION",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [260, 662, 192, 86],
+            "note": "Marlowe's estranged Palatine origins and imperial notoriety ensure foreign princes recognize him long after his departure from Forum."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "numeral": "IV",
+        "title": "CIELCIN & RUMOUR",
+        "subtitle": "IUBALU · LOTHRIANS",
+        "accent": "#6d3b7d",
+        "tint": "#6d3b7d",
+        "box": [934, 470, 438, 304],
+        "nodes": [
+          {
+            "id": "iubalu",
+            "name": "Iubalu (Cielcin General)",
+            "role": "Identified in Memory",
+            "detail": "Defeated w/ Udax & Siran (Ch. 1)",
+            "badge": "MEMORY",
+            "badgeTone": "emerald",
+            "status": "deceased",
+            "box": [948, 508, 194, 86],
+            "note": "Cielcin general identified by Marlowe in Ch. 1 as the adversary defeated alongside Udax and Siran when Izemrasen recalls Forum."
+          },
+          {
+            "id": "lothria",
+            "name": "Lothrians",
+            "role": "Named in Tribute Rumour",
+            "detail": "Ch. 1 hearsay only",
+            "badge": "HEARSAY",
+            "badgeTone": "hypothesis",
+            "status": "hypothesis",
+            "box": [1158, 508, 194, 86],
+            "note": "The Lothrians enter Ch. 1 solely through a rumour concerning Oannos tribute while Aldia and Marlowe watch the arrivals. Strictly hearsay, not confirmed policy."
+          },
+          {
+            "id": "war_risk",
+            "name": "War with Oannos",
+            "role": "Aldia's Ch. 3 Possibility",
+            "detail": "Separate from Marlowe's claim",
+            "badge": "WAR RISK",
+            "badgeTone": "target",
+            "status": "detainee",
+            "canonStamp": "POSSIBILITY",
+            "box": [948, 662, 194, 86],
+            "note": "In Ch. 3's closing exchange, High Prince Aldia contemplates war with Oannos — a strategic possibility remaining on record independently of Marlowe's personal target correction."
+          },
+          {
+            "id": "frontier_balance",
+            "name": "Extrasolar Frontier",
+            "role": "Cielcin & Border Polities",
+            "detail": "Polity motives unestablished",
+            "badge": "SCOPE LIMIT",
+            "badgeTone": "plum",
+            "status": "active",
+            "box": [1158, 662, 194, 86],
+            "note": "The reception floor illuminates individual utterances and beliefs along Jadd's border without establishing the strategic motives of entire polities."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_aldia_hadrian",
+        "from": "aldia",
+        "to": "hadrian",
+        "kind": "reported",
+        "label": "Host, patron & jailer",
+        "points": [[192, 258], [192, 278], [296, 278], [296, 258]],
+        "labelAt": [244, 278]
+      },
+      {
+        "id": "e_prince_aldia",
+        "from": "prince",
+        "to": "aldia",
+        "kind": "visit",
+        "step": "2",
+        "label": "Presented at Jadd (Ch. 1)",
+        "points": [[948, 190], [145, 190], [145, 172]],
+        "labelAt": [696, 190]
+      },
+      {
+        "id": "e_prince_hadrian_mem",
+        "from": "prince",
+        "to": "hadrian",
+        "kind": "memory",
+        "step": "3",
+        "label": "Recalls seeing him at Forum (Ch. 1)",
+        "points": [[948, 224], [452, 224]],
+        "labelAt": [700, 224]
+      },
+      {
+        "id": "e_hadrian_iubalu",
+        "from": "hadrian",
+        "to": "iubalu",
+        "kind": "memory",
+        "label": "Recalls defeating him w/ Udax & Siran",
+        "points": [[452, 246], [472, 246], [472, 624], [976, 624], [976, 594]],
+        "labelAt": [700, 624]
+      },
+      {
+        "id": "e_prince_lothria",
+        "from": "prince",
+        "to": "lothria",
+        "kind": "hypothesis",
+        "step": "4",
+        "label": "Tribute rumour concerns Oannos",
+        "points": [[1126, 258], [1126, 294], [1255, 294], [1255, 508]],
+        "labelAt": [1255, 456]
+      },
+      {
+        "id": "e_hadrian_target",
+        "from": "hadrian",
+        "to": "target_belief",
+        "kind": "retrospect",
+        "step": "5",
+        "label": "Ch. 3 correction: Marlowe identifies himself as intended target",
+        "points": [[356, 258], [356, 286], [898, 286], [898, 378], [948, 378]],
+        "labelAt": [700, 286],
+        "emphasis": true
+      },
+      {
+        "id": "e_aldia_war",
+        "from": "aldia",
+        "to": "war_risk",
+        "kind": "retrospect",
+        "label": "Aldia contemplates war with Oannos (Ch. 3)",
+        "points": [[48, 228], [35, 228], [35, 762], [1045, 762], [1045, 748]],
+        "labelAt": [700, 762]
+      },
+      {
+        "id": "e_prince_oannos",
+        "from": "prince",
+        "to": "oannos",
+        "kind": "visit",
+        "label": "Crown heir",
+        "points": [[1094, 172], [1094, 154], [1206, 154], [1206, 172]],
+        "labelAt": [1150, 154]
+      },
+      {
+        "id": "e_envoy_prince",
+        "from": "envoy_suite",
+        "to": "prince",
+        "kind": "visit",
+        "label": "Formal presentation",
+        "points": [[1210, 336], [1210, 274], [1082, 274], [1082, 258]],
+        "labelAt": [1148, 274]
+      },
+      {
+        "id": "e_target_prince",
+        "from": "target_belief",
+        "to": "prince",
+        "kind": "hypothesis",
+        "label": "Weighs what prince knew",
+        "points": [[1045, 336], [1045, 258]],
+        "labelAt": [1045, 298]
+      },
+      {
+        "id": "e_aldia_jadd",
+        "from": "aldia",
+        "to": "jadd_houses",
+        "kind": "visit",
+        "label": "Presides over floor",
+        "points": [[145, 258], [145, 336]],
+        "labelAt": [145, 298]
+      },
+      {
+        "id": "e_hadrian_cassandra",
+        "from": "hadrian",
+        "to": "cassandra",
+        "kind": "reported",
+        "label": "Jadd exile anchor",
+        "points": [[356, 258], [356, 336]],
+        "labelAt": [356, 314]
+      },
+      {
+        "id": "e_forum_hadrian",
+        "from": "forum",
+        "to": "facet_iii",
+        "kind": "memory",
+        "label": "Earlier Forum context",
+        "points": [[145, 508], [145, 452], [488, 452], [488, 314], [627, 314]],
+        "labelAt": [336, 452]
+      },
+      {
+        "id": "e_udax_forum",
+        "from": "udax_siran",
+        "to": "forum",
+        "kind": "memory",
+        "label": "Triumph comrades",
+        "points": [[296, 594], [296, 612], [196, 612], [196, 594]],
+        "labelAt": [246, 612]
+      },
+      {
+        "id": "e_sollan_forum",
+        "from": "sollan_crown",
+        "to": "forum",
+        "kind": "visit",
+        "label": "Imperial capital",
+        "points": [[145, 662], [145, 594]],
+        "labelAt": [145, 628]
+      },
+      {
+        "id": "e_marlowe_udax",
+        "from": "house_marlowe",
+        "to": "udax_siran",
+        "kind": "reported",
+        "label": "Imperial notoriety",
+        "points": [[356, 662], [356, 594]],
+        "labelAt": [356, 628]
+      },
+      {
+        "id": "e_lothria_facet",
+        "from": "lothria",
+        "to": "facet_iv",
+        "kind": "hypothesis",
+        "label": "Hearsay register",
+        "points": [[1158, 526], [916, 526], [916, 412], [909, 412]],
+        "labelAt": [1034, 488]
+      },
+      {
+        "id": "e_war_facet",
+        "from": "war_risk",
+        "to": "facet_v",
+        "kind": "retrospect",
+        "label": "Closing exchange",
+        "points": [[948, 692], [792, 692], [792, 599]],
+        "labelAt": [864, 692]
+      },
+      {
+        "id": "e_frontier_iubalu",
+        "from": "frontier_balance",
+        "to": "iubalu",
+        "kind": "memory",
+        "label": "Border war history",
+        "points": [[1255, 662], [1255, 628], [1045, 628], [1045, 594]],
+        "labelAt": [1174, 628]
+      }
+    ],
+    "ledgers": [
+      {
+        "id": "ledger_1",
+        "numeral": "LEDGER I",
+        "title": "FROM PROTOCOL MINUTE TO CH. 3 CORRECTION",
+        "accent": "#b87618",
+        "glyph": "coin",
+        "flowKind": "chain",
+        "steps": [
+          { "tag": "1", "text": "Host" },
+          { "tag": "2", "text": "Presented" },
+          { "tag": "3", "text": "Forum" },
+          { "tag": "4", "text": "Rumour" },
+          { "tag": "5", "text": "Revised" }
+        ],
+        "lines": [
+          "Reading outward from High Prince Aldia separates formal reception facts from",
+          "remembered triumphs, diplomatic hearsay, and retrospective reinterpretation.",
+          "Izemrasen's Ch. 1 recollection remains accessible even after Ch. 3's disclosure."
+        ],
+        "footer": "PRIMARY TEXT · CHRISTOPHER RUOCCHIO, THE FANGS OF OANNOS (CH. 1 & 3)",
+        "relatedIds": ["aldia", "hadrian", "prince", "iubalu", "lothria", "target_belief"]
+      },
+      {
+        "id": "ledger_2",
+        "numeral": "LEDGER II",
+        "title": "DIPLOMATIC MINUTE VS. HEARSAY & PERSONAL BELIEF",
+        "accent": "#7c5c3e",
+        "glyph": "question",
+        "flowKind": "compare",
+        "rumor": "HEARSAY / BELIEF: Lothrian tribute remark & Marlowe's Ch. 3 target conclusion",
+        "confirmed": "LIMIT: Primary fact about belief, NOT proof of Oannos or Lothrian polity motives",
+        "lines": [
+          "The tribute remark about Oannos and the Lothrians is Ch. 1 hearsay. Marlowe's",
+          "late conclusion over the dead prince records his own retrospective belief; neither",
+          "claim establishes the state policy of an entire stellar principality."
+        ],
+        "footer": "EVIDENTIARY AUDIT · SPEAKER REMAINS ATTACHED TO EVERY CLAIM",
+        "relatedIds": ["lothria", "target_belief", "oannos", "facet_iv", "facet_v"]
+      },
+      {
+        "id": "ledger_3",
+        "numeral": "LEDGER III",
+        "title": "MEMORY VIEW VS. RETROSPECT VIEW AT JADD",
+        "accent": "#9e2a2b",
+        "glyph": "dagger",
+        "flowKind": "triad",
+        "nodes": ["Ch. 1 · Forum", "Ch. 1 · Rumour", "Ch. 3 · War Risk"],
+        "lines": [
+          "Marlowe first struggles to place how much Izemrasen knew from Forum alongside",
+          "Udax and Siran's victory over Iubalu. Ch. 3 redirects Marlowe's perceived target",
+          "while Aldia's independent strategic concern over war with Oannos stays on record."
+        ],
+        "footer": "ANCHORS · JADD EXILE (CASSANDRA) & EARLIER FORUM TRIUMPH",
+        "relatedIds": ["forum", "udax_siran", "iubalu", "war_risk", "aldia", "hadrian"]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      {
+        "id": "all",
+        "label": "Full Board"
+      },
+      {
+        "id": "memory-view",
+        "label": "Ch. 1 Memory"
+      },
+      {
+        "id": "retrospect-view",
+        "label": "Ch. 3 Retrospect"
+      },
+      {
+        "id": "chain-only",
+        "label": "Minute Spine"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Hearsay & Belief"
+      }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Diplomatic Sequence",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 5 Reception Beats",
+      "stops": [
+        {
+          "value": 0,
+          "id": "step-1",
+          "label": "Step 1 · Seated Host at Jadd",
+          "detail": "Aldia du Otranto and exiled guest Hadrian Marlowe watch arrivals"
+        },
+        {
+          "value": 1,
+          "id": "step-2",
+          "label": "Step 2 · Izemrasen Presented",
+          "detail": "Crown Prince of Oannos formally presented on the Jaddian floor"
+        },
+        {
+          "value": 2,
+          "id": "step-3",
+          "label": "Step 3 · Forum Recollection",
+          "detail": "Izemrasen recalls seeing Marlowe at Forum; Marlowe identifies Iubalu"
+        },
+        {
+          "value": 3,
+          "id": "step-4",
+          "label": "Step 4 · Lothrian Tribute Rumour",
+          "detail": "Hearsay links Oannos and the Lothrians outside formal protocol"
+        },
+        {
+          "value": 4,
+          "id": "step-5",
+          "label": "Step 5 · Ch. 3 Target Correction",
+          "detail": "Over the dead prince, Marlowe redirects target while Aldia weighs war"
+        }
+      ]
+    },
+    "eras": [
+      {
+        "id": "memory-view",
+        "label": "Ch. 1 · Reception & Forum Memory",
+        "note": "Keeps Aldia, Izemrasen, Marlowe, Forum triumph, Udax & Siran, and Cielcin general Iubalu visible before Ch. 3's correction.",
+        "nodeIds": [
+          "aldia",
+          "prince",
+          "hadrian",
+          "forum",
+          "udax_siran",
+          "iubalu"
+        ],
+        "order": 1
+      },
+      {
+        "id": "retrospect-view",
+        "label": "Ch. 3 · Dead Prince & Retrospective Audit",
+        "note": "Shifts to Ch. 3's closing exchange: Marlowe's perceived target correction and Aldia's war contingency against Oannos.",
+        "nodeIds": [
+          "aldia",
+          "prince",
+          "hadrian",
+          "oannos",
+          "target_belief",
+          "war_risk"
+        ],
+        "order": 2
+      }
+    ],
+    "lenses": [
+      {
+        "id": "q1",
+        "label": "Jaddian Court",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q2",
+        "label": "Oannos & Retrospect",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q3",
+        "label": "Forum & Imperial Houses",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "q4",
+        "label": "Frontier, Rumour & War",
+        "group": "Four Quadrants"
+      },
+      {
+        "id": "visit",
+        "label": "Formal Protocol",
+        "group": "Testimony Vectors"
+      },
+      {
+        "id": "reported",
+        "label": "Attributed Account",
+        "group": "Testimony Vectors"
+      },
+      {
+        "id": "memory",
+        "label": "Forum Memory",
+        "group": "Testimony Vectors"
+      },
+      {
+        "id": "retrospect",
+        "label": "Ch. 3 Correction / War",
+        "group": "Testimony Vectors"
+      },
+      {
+        "id": "hypothesis",
+        "label": "Hearsay / Belief",
+        "group": "Testimony Vectors"
+      }
+    ],
+    "clickAction": "ego",
+    "presets": [
+      {
+        "id": "ch1-forum-memory",
+        "label": "Ch. 1 · Reception & Forum Memory",
+        "note": "Isolates the initial reception and Forum recollection linking Aldia, Izemrasen, Marlowe, Udax, Siran, and Cielcin general Iubalu.",
+        "mode": "memory-view"
+      },
+      {
+        "id": "ch3-retrospect-correction",
+        "label": "Ch. 3 · Closing Correction & War Risk",
+        "note": "Juxtaposes Marlowe's late reassessment over the dead prince with High Prince Aldia's independent concern over war with Oannos.",
+        "mode": "retrospect-view"
+      },
+      {
+        "id": "hearsay-and-belief-audit",
+        "label": "Hearsay vs. Diplomatic Minute",
+        "note": "Highlights claims that fail formal minute verification: the Lothrian tribute rumour and Marlowe's personal target belief.",
+        "mode": "hypothesis"
+      },
+      {
+        "id": "reception-spine-steps",
+        "label": "Five-Step Reception Spine",
+        "note": "Walks step by step from the seated host through Izemrasen's presentation, Forum memory, tribute rumour, and Ch. 3 disclosure.",
+        "mode": "chain-only"
+      },
+      {
+        "id": "marlowe-ego-web",
+        "label": "Hadrian Marlowe · Exiled Witness",
+        "note": "Centers the board on Hadrian Marlowe's 2-hop testimony links across Jadd, Oannos, Forum, and Iubalu.",
+        "focusId": "hadrian",
+        "hops": 2
+      }
+    ]
+  }
+}

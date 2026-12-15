@@ -163,6 +163,7 @@
     MR.navToken++;
     MR.stopPlayback();
     MR.stopDynamicPlay?.();
+    MR.clearNavReturnStack?.();
     MR.cancelDeferredRender(true);
     closePopovers(false);
     MR.releaseActiveRelief();
@@ -306,6 +307,7 @@
     $("library").hidden = true;
     MR.dom.header.hidden = MR.dom.main.hidden = false;
     MR.updateUrlHash(item.id);
+    MR.renderNavBackPill?.();
     MR.updateViewMetrics();
 
     $("realm").textContent = MR.data.name;
@@ -505,7 +507,8 @@
     selectSeries(nextSeries, preserveBookTitles);
   }
 
-  async function openShelf(target, series = null) {
+  async function openShelf(target, series = null, opts = {}) {
+    const prevTitle = MR.data?.title;
     const myToken = ++MR.navToken;
     const list = MR.shelves.get(target.title) || [target];
     const toLoad = list.includes(target) ? list : [target, ...list];
@@ -519,6 +522,10 @@
       return false;
     }
     if (myToken !== MR.navToken) return false;
+
+    if (!opts.preserveReturnStack && prevTitle && prevTitle !== target.title) {
+      MR.clearNavReturnStack?.();
+    }
 
     MR.shelfItems = list;
     MR.indexPeople(list);

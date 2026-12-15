@@ -189,6 +189,7 @@ var _MR = (() => {
     isTouchMobile,
 
     MAX_ROUTES,
+    MAX_NAV_RETURN: 8,
     MAX_DPR,
     MAX_CANVAS_W,
     MAX_CANVAS_H,
@@ -227,7 +228,9 @@ var _MR = (() => {
 
     // Navigation & active world state
     navToken: 0,
+    navReturnStack: [],
     _syncingHash: false,
+    _replaceNextHash: false,
     data: null,
     shelfItems: [],
     activeSeries: "",
@@ -501,34 +504,176 @@ var _MR = (() => {
     return raw.split(/\s+/).length > 2 ? raw.replace(/^The\s+/i, "") : raw;
   };
 
-  MR.parseHashWorldId = function parseHashWorldId() {
-    if (typeof location === "undefined") return "";
-    const raw = String(location.hash || "").replace(/^#\/?/, "").trim();
-    if (!raw) return "";
-    try {
-      return decodeURIComponent(raw);
-    } catch {
-      return raw;
-    }
+  MR.companionsFor = function companionsFor(worldObj = MR.data) {
+    if (!worldObj) return [];
+    const list =
+      MR.shelfItems?.length && MR.shelfItems.some((s) => s && s.id === worldObj.id)
+        ? MR.shelfItems
+        : MR.shelves?.get(worldObj.title) ||
+          (MR.worlds?.length ? MR.worlds.filter((w) => w && w.title === worldObj.title) : []);
+    return list.filter((s) => s && s.id !== worldObj.id);
   };
 
-  MR.updateUrlHash = function updateUrlHash(worldId, { replace = false } = {}) {
+  MR.parseHashRoute = function parseHashRoute(hashStr = typeof location !== "undefined" ? location.hash : "") {
+    const raw = String(hashStr || "").replace(/^#\/?/, "").trim();
+    if (!raw) return { worldId: "", params: {}, hasParams: false };
+    const qIdx = raw.indexOf("?");
+    const rawId = qIdx >= 0 ? raw.slice(0, qIdx).trim() : raw;
+    const rawQuery = qIdx >= 0 ? raw.slice(qIdx + 1).trim() : "";
+    let worldId = rawId;
+    try {
+      worldId = decodeURIComponent(rawId);
+    } catch {}
+    const params = {};
+    if (rawQuery) {
+      if (typeof URLSearchParams !== "undefined") {
+        const sp = new URLSearchParams(rawQuery);
+        for (const [k, v] of sp.entries()) {
+          const key = k.trim();
+          if (key && v !== "") params[key] = v;
+        }
+      } else {
+        for (const part of rawQuery.split("&")) {
+          if (!part) continue;
+          const eq = part.indexOf("=");
+          const kRaw = eq >= 0 ? part.slice(0, eq) : part;
+          const vRaw = eq >= 0 ? part.slice(eq + 1) : "1";
+          let k = kRaw,
+            v = vRaw;
+          try {
+            k = decodeURIComponent(kRaw.replace(/\+/g, " "));
+          } catch {}
+          try {
+            v = decodeURIComponent(vRaw.replace(/\+/g, " "));
+          } catch {}
+          k = k.trim();
+          if (k && v !== "") params[k] = v;
+        }
+      }
+    }
+    return { worldId, params, hasParams: Object.keys(params).length > 0 };
+  };
+
+  MR.parseHashWorldId = function parseHashWorldId(hashStr) {
+    return MR.parseHashRoute(hashStr).worldId;
+  };
+
+  MR.formatHashRoute = function formatHashRoute(worldId, params = null) {
+    const nextId = worldId ? String(worldId).trim() : "";
+    if (!nextId) return "";
+    const base = "#" + encodeURIComponent(nextId);
+    if (!params || typeof params !== "object") return base;
+    const pairs = [];
+    for (const [k, v] of Object.entries(params)) {
+      if (v === undefined || v === null || v === "") continue;
+      pairs.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v)));
+    }
+    return pairs.length ? base + "?" + pairs.join("&") : base;
+  };
+
+  MR.serializeDynamicParams = function serializeDynamicParams(dv = MR.dynamicView, w = MR.data) {
+    if (!dv || typeof dv !== "object" || !MR.isDynamicChart(w)) return {};
+    if (!MR.dynamicViewKey(dv, w)) return {};
+    const geo = w?.geography || null;
+    const ch = geo?.chart || w?.chart || "";
+    const params = {};
+
+    if (ch === "timeline") {
+      const defProj =
+        geo?.dynamic?.defaultProjection ||
+        (w === MR.data ? MR.dynamicControls?.defaultProjection : "") ||
+        "default";
+      if (dv.projection && dv.projection !== "default" && dv.projection !== defProj) {
+        params.proj = String(dv.projection);
+      }
+      if (dv.actor) params.actor = String(dv.actor);
+      if (dv.phaseId) params.phase = String(dv.phaseId);
+      if (dv.loopId) params.loop = String(dv.loopId);
+      if (dv.linkFilter && dv.linkFilter !== "all") params.links = String(dv.linkFilter);
+      if (dv.variantDate) params.alt = "1";
+      if (dv.traceEventId) params.trace = String(dv.traceEventId);
+      if (Array.isArray(dv.activeBooks) && dv.activeBooks.length) {
+        params.books = dv.activeBooks.join("|");
+      }
+      if (Array.isArray(dv.trackIds) && dv.trackIds.length) {
+        params.tracks = dv.trackIds.join(",");
+      }
+      if (
+        Array.isArray(dv.domain) &&
+        dv.domain.length === 2 &&
+        Number.isFinite(dv.domain[0]) &&
+        Number.isFinite(dv.domain[1])
+      ) {
+        params.domain = `${Math.round(dv.domain[0] * 100) / 100},${Math.round(dv.domain[1] * 100) / 100}`;
+      }
+      const narrowed = Boolean(params.books || params.domain || params.actor || params.tracks || params.phase || params.loop);
+      if (dv.fitAxes === false) params.fit = "0";
+      else if (narrowed) params.fit = "1";
+      return params;
+    }
+
+    if (ch === "genealogy") {
+      const mode = dv.mode && dv.mode !== "atlas" ? String(dv.mode) : "";
+      if (mode) params.mode = mode;
+      if (mode === "panel" && dv.panelId) params.panel = String(dv.panelId);
+      if (mode === "cone" && dv.focusId) {
+        params.focus = String(dv.focusId);
+        if (dv.direction && dv.direction !== "both") params.dir = String(dv.direction);
+        if (dv.depth != null && dv.depth !== 2) params.depth = String(dv.depth);
+      }
+      if (mode === "era" && dv.eraIndex != null && dv.eraIndex >= 0) {
+        params.era = String(dv.eraIndex);
+        if (dv.eraMode && dv.eraMode !== "cumulative") params.eramode = String(dv.eraMode);
+      }
+      if (dv.edgeLens && dv.edgeLens !== "all") params.lens = String(dv.edgeLens);
+      if (dv.showForms) params.forms = "1";
+      if (dv.dissolveErased) params.dissolve = "1";
+      return params;
+    }
+
+    if (ch === "diagram") {
+      const defMode =
+        geo?.dynamic?.defaultMode ||
+        (w === MR.data ? MR.dynamicControls?.defaultMode : "") ||
+        "all";
+      if (dv.mode && dv.mode !== "all" && dv.mode !== "default" && dv.mode !== defMode) {
+        params.mode = String(dv.mode);
+      }
+      if (dv.step != null && dv.step !== "") params.step = String(dv.step);
+      if (dv.lens && dv.lens !== "all") params.lens = String(dv.lens);
+      if (dv.focusId) {
+        params.focus = String(dv.focusId);
+        if (dv.hops != null && dv.hops !== 1) params.hops = String(dv.hops);
+      }
+      if (Array.isArray(dv.filterIds) && dv.filterIds.length) {
+        params.filters = dv.filterIds.join(",");
+      }
+      return params;
+    }
+
+    return params;
+  };
+
+  MR.updateUrlHash = function updateUrlHash(worldId, { replace = false, params = null } = {}) {
     if (MR._syncingHash || typeof location === "undefined") return;
+    const useReplace = Boolean(replace || MR._replaceNextHash);
+    if (MR._replaceNextHash) MR._replaceNextHash = false;
     const nextId = worldId ? String(worldId) : "";
-    if (MR.parseHashWorldId() === nextId) return;
-    const targetUrl = nextId
-      ? "#" + encodeURIComponent(nextId)
-      : (location.pathname || "") + (location.search || "");
+    const nextHash = MR.formatHashRoute(nextId, params);
+    const cur = MR.parseHashRoute();
+    const curHash = MR.formatHashRoute(cur.worldId, cur.params);
+    if (curHash === nextHash) return;
+    const targetUrl = nextHash || (location.pathname || "") + (location.search || "");
     try {
       if (typeof history !== "undefined" && typeof history.pushState === "function") {
-        if (replace) history.replaceState(null, "", targetUrl || "#");
+        if (useReplace) history.replaceState(null, "", targetUrl || "#");
         else history.pushState(null, "", targetUrl || "#");
         return;
       }
     } catch {
       // Fallback for restricted origins
     }
-    location.hash = nextId ? encodeURIComponent(nextId) : "";
+    location.hash = nextHash ? nextHash.slice(1) : "";
   };
 
   MR.link = function link(source, index) {

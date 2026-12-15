@@ -460,6 +460,7 @@
       MR.plateKey = "";
       MR.sharpBox = null;
       MR.lastLabelKey = "";
+      MR.syncDynamicUrlHash?.();
     }
 
     renderBooks();
@@ -743,6 +744,8 @@
     const matchNames = new Set([name, ...(badge.absorbedAreas || [])]);
     const c = MR.data.styles[MR.style];
     const mainLen = Math.max(1, (MR.routes[MR.activeRoute]?.stops.length || 1) - 1);
+    const visibleRoutes = [];
+    const seenRoute = new Set();
     const list = MR.routes
       .flatMap((r, i) => {
         if (r.hidden) return [];
@@ -757,6 +760,10 @@
         }
         return r.stops.map((stop, j) => {
           if (j > maxStopIdx || !matchNames.has(stop)) return "";
+          if (!seenRoute.has(r)) {
+            seenRoute.add(r);
+            visibleRoutes.push(r);
+          }
           const col = r.color || trips.color(i, c);
           const extra = stop !== name ? ` (${stop})` : "";
           const bkNote = MR.mergedCatalog?.isMulti && r._stopBooks?.[j] ? ` · ${r._stopBooks[j].title}` : "";
@@ -764,9 +771,11 @@
         });
       })
       .join("");
+    const xrefBtns = MR.crossSheetActionsForCallout?.({ kind: "stop", badge, visibleRoutes }) || [];
+    const actionsHtml = xrefBtns.length ? `<div class="diag-actions">${xrefBtns.join("")}</div>` : "";
     const areaSuffix = badge.absorbedAreas?.length ? " · within " + badge.absorbedAreas.join(", ") : "";
     $("visitName").textContent = name + areaSuffix + (trips.estimated(MR.data, name) ? " · est." : "");
-    $("visits").innerHTML = list || "<p class='muted-meta'>No visible visits at current step.</p>";
+    $("visits").innerHTML = actionsHtml + (list || "<p class='muted-meta'>No visible visits at current step.</p>");
     const el = $("callout");
     el.hidden = false;
     const sx = MR.x + badge.x * MR.scale;
@@ -1011,20 +1020,23 @@
       if (n._houseObj?.name) badges.push(`<span class="diag-badge">${esc(n._houseObj.name)}</span>`);
       if (n.world) badges.push(`<span class="diag-badge">${esc(n.world)}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      const gActs = [];
       if (MR.dynamicView) {
         const inConeHere = MR.dynamicView.mode === "cone" && MR.dynamicView.focusId === n.id;
-        const gActs = [
+        gActs.push(
           inConeHere
             ? `<button type="button" data-dyn-action="exit-cone" aria-pressed="true">Exit cone (Full atlas)</button>`
             : `<button type="button" data-dyn-action="focus-cone" data-node-id="${esc(n.id)}">Focus lineage cone</button>`,
-        ];
+        );
         const bandId = n.band || n._bandObj?.id || "";
         if (bandId && !(MR.dynamicView.mode === "panel" && MR.dynamicView.panelId === bandId)) {
           const bObj = (MR.data.geography.bands || []).find((b) => b.id === bandId);
           gActs.push(`<button type="button" data-dyn-action="focus-panel" data-panel-id="${esc(bandId)}">Focus ${esc(bObj?.label || "panel")}</button>`);
         }
-        items.push(`<div class="diag-actions">${gActs.join("")}</div>`);
       }
+      const gXrefs = MR.crossSheetActionsForCallout?.({ kind: "gnode", node: n }) || [];
+      if (gXrefs.length) gActs.push(...gXrefs);
+      if (gActs.length) items.push(`<div class="diag-actions">${gActs.join("")}</div>`);
       const sub = [n.dates, n.epithet, n.era].filter(Boolean).join(" · ");
       if (sub) items.push(`<div class="diag-meta">${esc(sub)}</div>`);
       const other = (n.aliases || []).filter((a) => !n.forms?.some((f) => f.name === a));
@@ -1135,18 +1147,19 @@
       if (era && era !== ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(era)}</span>`);
       if (ev.books?.length) badges.push(`<span class="diag-badge">${esc(ev.books.join(", "))}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      const tActs = [];
       if (MR.dynamicView) {
         const traced = MR.dynamicView.traceEventId === ev.id;
-        const tActs = [
-          `<button type="button" data-dyn-action="seek-event" data-event-id="${esc(ev.id)}">Center playhead</button>`,
-        ];
+        tActs.push(`<button type="button" data-dyn-action="seek-event" data-event-id="${esc(ev.id)}">Center playhead</button>`);
         if ((MR.data.geography.links || []).length) {
           tActs.push(
             `<button type="button" data-dyn-action="trace-chain" data-event-id="${esc(ev.id)}" aria-pressed="${traced}">${traced ? "Clear causal trace" : "Trace causal chain"}</button>`,
           );
         }
-        items.push(`<div class="diag-actions">${tActs.join("")}</div>`);
       }
+      const tXrefs = MR.crossSheetActionsForCallout?.({ kind: "tevent", event: ev }) || [];
+      if (tXrefs.length) tActs.push(...tXrefs);
+      if (tActs.length) items.push(`<div class="diag-actions">${tActs.join("")}</div>`);
       const dtMeta = [ev.date, ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");
       if (dtMeta) items.push(`<div class="diag-meta">${esc(dtMeta)}</div>`);
       if (ev.note) items.push(`<p class="diag-note">${esc(ev.note)}</p>`);
@@ -1452,8 +1465,12 @@
     $("follow").onclick = (e) => {
       const person = people.get(e.target.closest("[data-person]")?.dataset.person);
       if (person) {
-        MR.selectMap(person.item);
-        focusDiagramEntry({ diagNode: person.node.id });
+        if (typeof MR.navigateCrossSheet === "function") {
+          MR.navigateCrossSheet(person.item, () => focusDiagramEntry({ diagNode: person.node.id }));
+        } else {
+          MR.selectMap(person.item);
+          focusDiagramEntry({ diagNode: person.node.id });
+        }
         return;
       }
       const btn = e.target.closest("button[data-book-idx]");
@@ -1466,6 +1483,14 @@
       const primaryName = (MR.routes[MR.activeRoute] || MR.routes[0])?.name || "";
       MR.previousName = primaryName;
       if (targetMap.id !== MR.data.id) {
+        if (typeof MR.navigateCrossSheet === "function") {
+          MR.navigateCrossSheet(
+            targetMap,
+            () => $("follow").querySelector("details")?.setAttribute("open", ""),
+            { series: targetBook.series, bookTitles: targetBook.title, previousName: primaryName },
+          );
+          return;
+        }
         MR.selectMap(targetMap, targetBook.series, targetBook.title);
       } else if (!MR.cycles.includes(targetBook)) {
         MR.selectSeries(targetBook.series, targetBook.title);
@@ -1551,16 +1576,31 @@
       }
     };
     $("visits").onclick = (e) => {
+      const xrefBtn = e.target.closest("[data-xref-action]");
+      if (xrefBtn && MR.handleCrossSheetAction?.(xrefBtn)) return;
       const dynBtn = e.target.closest("[data-dyn-action]");
       if (dynBtn && MR.handleCalloutDynamicAction?.(dynBtn)) return;
       const dest = e.target.closest("[data-traveler]")?.dataset;
       if (dest) {
         const target = MR.shelfItems.find((w) => w.id === dest.mapId);
-        const b = target.books[Number(dest.bookIdx)];
-        MR.previousName = dest.traveler;
-        MR.selectMap(target, b.series, b.title);
-        $("callout").hidden = true;
-        ($("drawerToggle").offsetParent ? $("drawerToggle") : $("drawerClose")).focus({ preventScroll: true });
+        const b = target?.books?.[Number(dest.bookIdx)];
+        if (target && b) {
+          if (typeof MR.navigateCrossSheet === "function") {
+            MR.navigateCrossSheet(
+              target,
+              () => {
+                $("callout").hidden = true;
+                ($("drawerToggle").offsetParent ? $("drawerToggle") : $("drawerClose")).focus({ preventScroll: true });
+              },
+              { series: b.series, bookTitles: b.title, previousName: dest.traveler },
+            );
+          } else {
+            MR.previousName = dest.traveler;
+            MR.selectMap(target, b.series, b.title);
+            $("callout").hidden = true;
+            ($("drawerToggle").offsetParent ? $("drawerToggle") : $("drawerClose")).focus({ preventScroll: true });
+          }
+        }
         return;
       }
       if (focusIndexItem(e)) return;
@@ -1626,6 +1666,8 @@
   }
 
   MR.indexPeople = indexPeople;
+  MR.lookupPerson = (name) => people.get(name) || null;
+  MR.findAppearances = appearances;
   MR.buildMergedCatalog = buildMergedCatalog;
   MR.renderBooks = renderBooks;
   MR.renderRoster = renderRoster;

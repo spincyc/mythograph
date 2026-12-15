@@ -1,0 +1,645 @@
+{
+  "chart": "diagram",
+  "archetype": "phase-space",
+  "kicker": "MYTHOGRAPH ANALYTICAL FOLIO · PSYCHOHISTORY & SECRECY STATE SPACE",
+  "subtitle": "Isaac Asimov (Foundation · Foundation and Empire · Second Foundation · Foundation's Edge Prologue) — Can the Plan Recover While Secrecy Deteriorates?",
+  "edition": "1 F.E. – 498 F.E. · RETROSPECTIVE PROLOGUE VERIFIED",
+  "preferDark": true,
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780553293388",
+    "https://en.wikipedia.org/wiki/Foundation_series",
+    "https://en.wikipedia.org/wiki/Foundation_(Asimov_novel)",
+    "https://en.wikipedia.org/wiki/Foundation_and_Empire",
+    "https://en.wikipedia.org/wiki/Second_Foundation",
+    "https://en.wikipedia.org/wiki/Foundation%27s_Edge"
+  ],
+  "note": "Categorical phase-space plate grounded in Isaac Asimov's Foundation's Edge Prologue (Bantam excerpt) and the Seldon Crisis sequence (1 F.E. to 498 F.E.). Plots Public Knowledge of the Second Foundation horizontally against Apparent Health of the Seldon Plan vertically, keeping the Mule rescue and resisted oversight distinct inside the exposed-recovery regime. These coordinates encode categorical historical states from a retrospective retelling rather than numeric probabilities; the Prologue's final paragraph explicitly introduces a doubter questioning restored appearances.",
+  "stops": [
+    { "name": "Two Foundations Seeded", "at": [174, 210], "major": true, "note": "12,067 G.E. / 1 F.E.: Hari Seldon establishes Terminus and hides the mentalic Second Foundation at Star's End." },
+    { "name": "One Line of Action (Crises I-IV)", "at": [248, 240], "major": true, "note": "50-195 F.E.: Recurring crises (Hardin, Wienis, Mallow, Riose) narrow available action along Seldon's predicted channel." },
+    { "name": "Fall to the Mule", "at": [264, 578], "major": true, "note": "c. 300-310 F.E.: An exceptional mutant redirects opponents' loyalties, breaking large-population psychohistory while the Second stays obscure." },
+    { "name": "Search for Help", "at": [454, 544], "major": true, "note": "c. 310 F.E.: Survivors and the Mule seek the Second Foundation — exposing its existence even while its location stays hidden." },
+    { "name": "Time Bought (Bayta & Rossem)", "at": [438, 396], "major": true, "note": "310-315 F.E.: Bayta Darell kills Ebling Mis to buy time; Second Foundation intervention defeats the Mule at Rossem." },
+    { "name": "Resisted Oversight", "at": [518, 428], "major": true, "note": "c. 376 F.E.: Political conflict occupies the same exposed recovery regime as the rescue; First Foundation resents mentalic supervision." },
+    { "name": "Apparent Defeat of the Second", "at": [710, 230], "major": true, "note": "377 F.E.: First Speaker Preem Palver stages a fake purge on Terminus, restoring cover under new historical conditions." },
+    { "name": "Eighth Crisis & Official Calm", "at": [758, 272], "note": "498 F.E.: Foundation's Edge framing era — Terminus orthodoxy believes the Plan runs uninterrupted without hidden overseers." },
+    { "name": "The Doubter (Golan Trevize)", "at": [806, 452], "major": true, "note": "498 F.E.: The Prologue's closing paragraph explicitly introduces a doubter who suspects the Plan's smoothness proves the Second Foundation endures." }
+  ],
+  "spec": {
+    "title": "FOUNDATION: SELDON CRISES & THE COST OF A RESCUE",
+    "plotTitle": "I · PUBLIC KNOWLEDGE OF SECOND FOUNDATION × APPARENT PLAN HEALTH",
+    "plotTag": "CATEGORICAL TRAJECTORY (NO INTERPOLATION)",
+    "footerLeft": "Limit: Categorical states from Foundation's Edge Prologue (retrospective). No numerical crisis probability is supplied; closing paragraph introduces a doubter.",
+    "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY STATE FOR DOSSIER",
+    "xAxis": {
+      "label": "PUBLIC KNOWLEDGE OF THE SECOND FOUNDATION (CATEGORICAL REGIMES)",
+      "splitX": 50,
+      "bands": [
+        { "u0": 0, "u1": 34, "scale": "Col. I", "label": "Second Obscure" },
+        { "u0": 34, "u1": 68, "scale": "Col. II", "label": "Existence Exposed" },
+        { "u0": 68, "u1": 100, "scale": "Col. III", "label": "Cover Restored" }
+      ]
+    },
+    "yAxis": {
+      "label": "APPARENT HEALTH OF THE SELDON PLAN (CATEGORICAL)",
+      "splitY": 50,
+      "bands": [
+        { "v0": 0, "v1": 34, "lines": ["Row III", "Disrupted"] },
+        { "v0": 34, "v1": 66, "lines": ["Row II", "Recovery / Conflict"] },
+        { "v0": 66, "v1": 100, "lines": ["Row I", "Regular Progress"] }
+      ]
+    },
+    "quadrants": [
+      {
+        "pos": "tl",
+        "tint": "emerald",
+        "opacity": 0.065,
+        "title": "OBSCURE & REGULAR",
+        "subtitle": "Seldon constraints hold without exposed intervention",
+        "labelPos": [2, 95],
+        "align": "start"
+      },
+      {
+        "pos": "bl",
+        "tint": "coral",
+        "opacity": 0.065,
+        "title": "DISRUPTED (MULE EXCEPTION)",
+        "subtitle": "Individual outlier breaks large-population assumptions",
+        "labelPos": [2, 8],
+        "align": "start"
+      },
+      {
+        "pos": "br",
+        "tint": "gold",
+        "opacity": 0.06,
+        "title": "EXPOSED RECOVERY & DOUBT",
+        "subtitle": "Rescue exposes existence; oversight provokes resistance",
+        "labelPos": [98, 12],
+        "align": "end"
+      },
+      {
+        "pos": "tr",
+        "tint": "violet",
+        "opacity": 0.07,
+        "border": "violet",
+        "title": "COVER RESTORED (NEW CONDITIONS)",
+        "subtitle": "Apparent defeat of the Second restores First's confidence",
+        "labelPos": [52.5, 95.5],
+        "align": "start"
+      }
+    ],
+    "contours": [
+      {
+        "label": "Large-Population Validity",
+        "color": "emerald",
+        "badgePos": [16, 68],
+        "points": [[2, 62], [18, 69], [32, 84], [38, 99]]
+      },
+      {
+        "label": "Secrecy Re-Closed",
+        "color": "violet",
+        "badgePos": [84, 65],
+        "points": [[64, 99], [74, 78], [86, 66], [99, 60]]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "secrecy-horizon",
+        "color": "coral",
+        "dash": "long",
+        "label": "UNSUPERVISED ILLUSION THRESHOLD",
+        "labelPos": [72, 54],
+        "labelOffsetN": -10,
+        "points": [[0, 60], [30, 56], [46, 52], [66, 56], [82, 58], [100, 52]],
+        "exclusionPolygon": [[0, 60], [30, 56], [46, 52], [66, 56], [82, 58], [100, 52], [100, 0], [0, 0]],
+        "callout": {
+          "id": "secrecy-paradox",
+          "x": 2,
+          "y": 46,
+          "w": 162,
+          "h": 92,
+          "kicker": "THE RESCUE PARADOX",
+          "title": "TWO SEPARATE PROBLEMS",
+          "lines": [
+            "Ending the Mule's threat",
+            "exposes the Second's",
+            "existence, creating a",
+            "new crisis of oversight."
+          ],
+          "note": "Foundation's Edge Prologue distinguishes hidden location from hidden existence: rescuing the Plan from the Mule immediately violates the ignorance psychohistory requires."
+        }
+      }
+    ],
+    "vectors": [
+      {
+        "from": "two-foundations",
+        "to": "constraint",
+        "color": "emerald",
+        "curve": -12,
+        "label": "Crises I-IV",
+        "labelPos": [19, 89]
+      },
+      {
+        "from": "constraint",
+        "to": "fall",
+        "color": "coral",
+        "curve": -20,
+        "label": "Individual exception",
+        "labelPos": [14, 52]
+      },
+      {
+        "from": "fall",
+        "to": "search",
+        "color": "gold",
+        "curve": 18,
+        "label": "Separate searches",
+        "labelPos": [36, 15]
+      },
+      {
+        "from": "search",
+        "to": "response",
+        "color": "cyan",
+        "curve": -22,
+        "label": "Bayta buys time",
+        "labelPos": [38, 40]
+      },
+      {
+        "from": "response",
+        "to": "conflict",
+        "color": "coral",
+        "dash": "dashed",
+        "curve": -18,
+        "label": "Oversight resented",
+        "labelPos": [54, 57]
+      },
+      {
+        "from": "conflict",
+        "to": "conceal",
+        "color": "violet",
+        "curve": -20,
+        "label": "Palver restores cover",
+        "labelPos": [64, 71]
+      },
+      {
+        "from": "conceal",
+        "to": "eighth-crisis",
+        "color": "emerald",
+        "curve": -10,
+        "label": "120-yr calm",
+        "labelPos": [85, 86]
+      },
+      {
+        "from": "eighth-crisis",
+        "to": "trevize-doubt",
+        "color": "coral",
+        "dash": "dashed",
+        "curve": 18,
+        "label": "Too smooth: doubt",
+        "labelPos": [92, 60]
+      }
+    ],
+    "entities": [
+      {
+        "id": "two-foundations",
+        "name": "Two Foundations Seeded",
+        "shortRole": "Terminus & Star's End · 1 F.E.",
+        "x": 12,
+        "y": 89,
+        "radius": 7.6,
+        "kind": "sanctuary",
+        "color": "emerald",
+        "fate": "SEEDED",
+        "fateColor": "emerald",
+        "labelOffset": [14, -4],
+        "anchor": "start",
+        "era": "Founding",
+        "relatedIds": ["constraint"],
+        "note": "Hari Seldon pairs a visible physical-science First Foundation on Terminus with a concealed mentalic Second Foundation designed to safeguard the Plan in total obscurity."
+      },
+      {
+        "id": "constraint",
+        "name": "One Line of Action",
+        "shortRole": "Crises I-IV · Hardin to Riose",
+        "x": 22,
+        "y": 80,
+        "radius": 8.0,
+        "kind": "baseline",
+        "color": "emerald",
+        "fate": "REGULAR",
+        "fateColor": "emerald",
+        "labelOffset": [15, 2],
+        "anchor": "start",
+        "era": "Early Crises",
+        "relatedIds": ["two-foundations", "fall"],
+        "note": "Foundation's Edge Prologue describes early Seldon Crises as narrowing available choices to a single line of action while large populations remain unaware of mentalic oversight."
+      },
+      {
+        "id": "fall",
+        "name": "Fall to the Mule",
+        "shortRole": "5th Crisis · Mutant outlier",
+        "x": 24,
+        "y": 17,
+        "radius": 8.2,
+        "kind": "predator",
+        "color": "coral",
+        "fate": "BROKEN",
+        "fateColor": "coral",
+        "labelOffset": [-10, 26],
+        "anchor": "start",
+        "era": "Mule Break",
+        "relatedIds": ["constraint", "search"],
+        "note": "An unpredicted emotional mutant redirects opponents' loyalties, overturning Terminus and shattering the psychohistorical trajectory while the Second Foundation stays unlocated."
+      },
+      {
+        "id": "search",
+        "name": "Search for Help",
+        "shortRole": "Existence exposed · Location hidden",
+        "x": 47,
+        "y": 23,
+        "radius": 7.6,
+        "kind": "cluster",
+        "color": "gold",
+        "fate": "EXPOSED",
+        "fateColor": "gold",
+        "labelOffset": [15, 6],
+        "anchor": "start",
+        "era": "Mule Break",
+        "relatedIds": ["fall", "response"],
+        "note": "Both First Foundation survivors and the Mule search for the Second Foundation: its existence becomes public knowledge even though its home world remains unknown."
+      },
+      {
+        "id": "response",
+        "name": "Time Bought (Bayta & Rossem)",
+        "shortRole": "Rescue layer · Mule neutralized",
+        "x": 45,
+        "y": 51,
+        "radius": 7.8,
+        "kind": "ai",
+        "color": "cyan",
+        "fate": "RESCUED",
+        "fateColor": "cyan",
+        "labelOffset": [-14, -4],
+        "anchor": "end",
+        "era": "Recovery",
+        "relatedIds": ["search", "conflict"],
+        "note": "Bayta Darell kills Ebling Mis before he can name the Second Foundation's location, buying time for mentalic intervention at Rossem to stop the Mule."
+      },
+      {
+        "id": "conflict",
+        "name": "Resisted Oversight",
+        "shortRole": "Cover layer · First resents Second",
+        "x": 57,
+        "y": 44,
+        "radius": 7.8,
+        "kind": "square",
+        "color": "coral",
+        "fate": "CONFLICT",
+        "fateColor": "coral",
+        "labelOffset": [15, 6],
+        "anchor": "start",
+        "era": "Cover Crisis",
+        "relatedIds": ["response", "conceal"],
+        "note": "Stacked in the same exposed-recovery cell as the rescue: knowing it is watched, the First Foundation refuses mentalic supervision, turning secrecy itself into a second crisis."
+      },
+      {
+        "id": "conceal",
+        "name": "Apparent Defeat of the Second",
+        "shortRole": "Preem Palver's fake purge · 377 F.E.",
+        "x": 79,
+        "y": 84,
+        "radius": 8.2,
+        "kind": "sanctuary",
+        "color": "violet",
+        "fate": "COVERED",
+        "fateColor": "violet",
+        "labelOffset": [-15, -4],
+        "anchor": "end",
+        "era": "Restored Cover",
+        "relatedIds": ["conflict", "eighth-crisis"],
+        "note": "First Speaker Preem Palver sacrifices fifty mentalics on Terminus so the First Foundation believes it destroyed the Second — restoring functional cover under new historical conditions."
+      },
+      {
+        "id": "eighth-crisis",
+        "name": "Eighth Crisis Orthodoxy",
+        "shortRole": "Mayor Branno · 498 F.E.",
+        "x": 86,
+        "y": 75,
+        "radius": 7.2,
+        "kind": "baseline",
+        "color": "emerald",
+        "fate": "APPARENT",
+        "fateColor": "emerald",
+        "labelOffset": [-14, 16],
+        "anchor": "end",
+        "era": "Restored Cover",
+        "relatedIds": ["conceal", "trevize-doubt"],
+        "note": "At the opening of Foundation's Edge, the First Foundation grows stronger than ever, convinced that Seldon's Plan has returned to unassisted regularity."
+      },
+      {
+        "id": "trevize-doubt",
+        "name": "The Doubter (Golan Trevize)",
+        "shortRole": "Prologue closing · Suspicion returns",
+        "x": 92,
+        "y": 40,
+        "radius": 8.2,
+        "kind": "apex",
+        "color": "gold",
+        "fate": "DOUBTED",
+        "fateColor": "gold",
+        "labelOffset": [-16, 4],
+        "anchor": "end",
+        "era": "Cover Crisis",
+        "relatedIds": ["eighth-crisis", "conceal"],
+        "note": "Apparent victory belongs to a viewpoint: the final paragraph of Foundation's Edge Prologue explicitly introduces a doubter who infers hidden supervision from the Plan's uncanny smoothness."
+      }
+    ],
+    "legend": [
+      { "swatch": "dot", "color": "emerald", "label": "Regular / Obscure" },
+      { "swatch": "dot", "color": "coral", "label": "Mule Break / Conflict" },
+      { "swatch": "diamond", "color": "cyan", "label": "Bayta & Rescue" },
+      { "swatch": "dot", "color": "violet", "label": "Restored Cover" },
+      { "swatch": "dot", "color": "gold", "label": "Exposed / Doubter" },
+      { "swatch": "dashed", "color": "coral", "label": "Oversight Threshold" }
+    ],
+    "sidebar": {
+      "title": "II · PSYCHOHISTORY & SECRECY LOGIC",
+      "tag": "FOUNDATION'S EDGE · PROLOGUE",
+      "sections": [
+        {
+          "kind": "axioms",
+          "heading": "A · FOUR STRUCTURAL CONDITIONS OF THE PLAN",
+          "tone": "cyan",
+          "items": [
+            {
+              "id": "fn-ax-1",
+              "code": "A1",
+              "tone": "emerald",
+              "title": "Large Populations Only",
+              "text": "Psychohistory models statistical aggregates; one exceptional mutant (the Mule) breaks the curve.",
+              "note": "Prologue, large populations and the two Foundations: Seldon's math cannot anticipate a single anomalous mind altering loyalties."
+            },
+            {
+              "id": "fn-ax-2",
+              "code": "A2",
+              "tone": "gold",
+              "title": "Location vs. Existence",
+              "text": "Hiding Star's End is not enough; once Terminus knows the Second exists, free action distorts.",
+              "note": "The Prologue sharply separates a hidden location from a hidden existence as two distinct epistemic states."
+            },
+            {
+              "id": "fn-ax-3",
+              "code": "C1",
+              "tone": "coral",
+              "title": "Cost of a Rescue",
+              "text": "Intervening to stop the Mule saves the Plan but immediately creates a second crisis of resisted oversight.",
+              "note": "Ending the Mule's threat and concealing intervention are independent problems stacked in the same recovery cell."
+            },
+            {
+              "id": "fn-ax-4",
+              "code": "C2",
+              "tone": "violet",
+              "title": "Viewpoint & The Doubter",
+              "text": "Palver's fake defeat restores secrecy under changed conditions — until a lone doubter questions perfection.",
+              "note": "The Prologue's final paragraph refuses permanent closure, introducing Golan Trevize's suspicion."
+            }
+          ]
+        },
+        {
+          "kind": "meters",
+          "heading": "B · CATEGORICAL PLAN REGIMES (QUALITATIVE)",
+          "tone": "gold",
+          "max": 100,
+          "threshold": 50,
+          "thresholdLabel": "Unsupervised Illusion Boundary",
+          "items": [
+            {
+              "id": "mtr-crises",
+              "name": "Crises I-IV (Obscure)",
+              "status": "One Line of Action",
+              "metric": "REGULAR",
+              "value": 86,
+              "tone": "emerald",
+              "relatedIds": ["constraint"],
+              "note": "Qualitative category: recurring constraints steer Terminus without visible intervention."
+            },
+            {
+              "id": "mtr-mule",
+              "name": "Mule Break (5th Crisis)",
+              "status": "Curve Shattered",
+              "metric": "DISRUPTED",
+              "value": 18,
+              "tone": "coral",
+              "relatedIds": ["fall", "search"],
+              "note": "Qualitative category: the Mule conquers Terminus and exposes the rumor of a Second Foundation."
+            },
+            {
+              "id": "mtr-conflict",
+              "name": "Rescue & Conflict Cell",
+              "status": "Exposed Recovery",
+              "metric": "CONTESTED",
+              "value": 46,
+              "tone": "gold",
+              "relatedIds": ["response", "conflict"],
+              "note": "Qualitative category: both Bayta/Rossem rescue and First Foundation hostility occupy this exposed recovery state."
+            },
+            {
+              "id": "mtr-palver",
+              "name": "Palver's Cover (377 F.E.)",
+              "status": "Apparent Victory",
+              "metric": "MASKED",
+              "value": 82,
+              "tone": "violet",
+              "relatedIds": ["conceal", "trevize-doubt"],
+              "note": "Qualitative category: secrecy returns under new political conditions, yet remains vulnerable to Trevize's doubt."
+            }
+          ]
+        },
+        {
+          "kind": "ledger",
+          "heading": "C · SOURCE SCOPE & LIMIT",
+          "tone": "emerald",
+          "rows": [
+            {
+              "id": "fn-two-probs",
+              "label": "TWO PROBLEMS",
+              "tone": "cyan",
+              "text": "Base Layer: Mule Break & Bayta/Rossem Rescue · Cover Layer: Resisted Oversight & Preem Palver's Apparent Defeat"
+            },
+            {
+              "id": "fn-limit",
+              "label": "EVIDENCE LIMIT",
+              "tone": "gold",
+              "italic": true,
+              "text": "Retrospective summary in Foundation's Edge Prologue; no numeric probabilities exist and connecting lines license no pixel interpolation."
+            }
+          ]
+        }
+      ]
+    },
+    "strip": {
+      "mode": "cascade",
+      "title": "III · SEQUENCE OF OBSERVED STATES (FOUNDATION'S EDGE PROLOGUE)",
+      "subtitle": "ORDERED CATEGORICAL TRAJECTORY · PRESERVING BOTH RECORDS IN THE EXPOSED RECOVERY CELL",
+      "milestones": [
+        {
+          "id": "ms-constraint",
+          "icon": "dim3",
+          "tone": "emerald",
+          "metric": "STAGE I · OBSCURE",
+          "title": "One Line of Action",
+          "subtitle": "Crises I-IV · 50-195 F.E.",
+          "transition": "Mule Break",
+          "transitionTone": "coral",
+          "relatedIds": ["constraint"],
+          "lines": [
+            "Crises narrow action to one",
+            "path while the Second",
+            "Foundation stays unknown."
+          ],
+          "note": "First four crises confirm Seldon's statistical architecture across large galactic populations."
+        },
+        {
+          "id": "ms-fall",
+          "icon": "dim2",
+          "tone": "coral",
+          "metric": "STAGE II · BROKEN",
+          "title": "Fall to the Mule",
+          "subtitle": "5th Crisis · c. 300 F.E.",
+          "transition": "Searches",
+          "transitionTone": "gold",
+          "relatedIds": ["fall", "search"],
+          "lines": [
+            "Exceptional mutant bends",
+            "loyalties; survivors look",
+            "for a hidden Second."
+          ],
+          "note": "Both the Mule and Foundation exiles hunt for Star's End, turning obscurity into public rumor."
+        },
+        {
+          "id": "ms-rescue",
+          "icon": "dim4",
+          "tone": "cyan",
+          "metric": "STAGE III · RESCUE",
+          "title": "Time Bought (Bayta)",
+          "subtitle": "Rossem · 310-315 F.E.",
+          "transition": "Oversight",
+          "transitionTone": "coral",
+          "relatedIds": ["response"],
+          "lines": [
+            "Bayta delays the Mule;",
+            "Second Foundation steps",
+            "in to neutralize him."
+          ],
+          "note": "Rescue succeeds militarily yet proves the Second Foundation exists."
+        },
+        {
+          "id": "ms-conflict",
+          "icon": "dim2",
+          "tone": "coral",
+          "metric": "STAGE IV · CONFLICT",
+          "title": "Resisted Oversight",
+          "subtitle": "Cover Layer · c. 376 F.E.",
+          "transition": "Fake Purge",
+          "transitionTone": "violet",
+          "relatedIds": ["conflict"],
+          "lines": [
+            "First Foundation resents",
+            "supervision; secrecy is",
+            "now a second crisis."
+          ],
+          "note": "Occupies the same categorical recovery cell as the rescue; both records must remain visible."
+        },
+        {
+          "id": "ms-conceal",
+          "icon": "dim10",
+          "tone": "violet",
+          "metric": "STAGE V · MASKED",
+          "title": "Palver & The Doubter",
+          "subtitle": "377 to 498 F.E.",
+          "relatedIds": ["conceal", "trevize-doubt"],
+          "lines": [
+            "Palver stages apparent",
+            "defeat; a lone doubter",
+            "questions smooth victory."
+          ],
+          "note": "Secrecy returns under different historical conditions, but the Prologue ends with Trevize's skepticism."
+        }
+      ]
+    }
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Trajectory" },
+      { "id": "frontiers", "label": "Illusion Threshold" },
+      { "id": "vectors", "label": "Crisis Sequence" },
+      { "id": "hidden-strings", "label": "Cover & Doubt" },
+      { "id": "raw", "label": "Pure Categories" }
+    ],
+    "scrubber": {
+      "kind": "epoch",
+      "label": "Seldon Crisis State",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All 9 Historical States",
+      "stops": [
+        { "value": 0, "id": "two-foundations", "label": "Two Foundations Seeded", "detail": "1 F.E. · Obscure & Regular · Terminus & Star's End" },
+        { "value": 1, "id": "constraint", "label": "One Line of Action", "detail": "50-195 F.E. · Crises I-IV narrow available choices" },
+        { "value": 2, "id": "fall", "label": "Fall to the Mule", "detail": "c. 300 F.E. · Exceptional individual upsets trajectory" },
+        { "value": 3, "id": "search", "label": "Search for Help", "detail": "c. 310 F.E. · Existence exposed while location stays hidden" },
+        { "value": 4, "id": "response", "label": "Time Bought (Bayta & Rossem)", "detail": "310-315 F.E. · Base recovery layer · Mule stopped" },
+        { "value": 5, "id": "conflict", "label": "Resisted Oversight", "detail": "c. 376 F.E. · Cover layer · First resents Second's watch" },
+        { "value": 6, "id": "conceal", "label": "Apparent Defeat of the Second", "detail": "377 F.E. · Preem Palver restores secrecy cover" },
+        { "value": 7, "id": "eighth-crisis", "label": "Eighth Crisis Orthodoxy", "detail": "498 F.E. · First Foundation trusts restored appearance" },
+        { "value": 8, "id": "trevize-doubt", "label": "The Doubter (Golan Trevize)", "detail": "498 F.E. · Prologue's final turn reopens covert oversight" }
+      ]
+    },
+    "lenses": [
+      { "id": "tl", "label": "Obscure & Regular", "group": "Categorical Regimes" },
+      { "id": "bl", "label": "Disrupted (Mule Break)", "group": "Categorical Regimes" },
+      { "id": "br", "label": "Exposed Recovery & Doubt", "group": "Categorical Regimes" },
+      { "id": "tr", "label": "Cover Restored", "group": "Categorical Regimes" }
+    ],
+    "clickAction": "scrub",
+    "presets": [
+      {
+        "id": "mule-exception",
+        "label": "5th Crisis · Fall to the Mule",
+        "note": "Locks crosshairs on the Disrupted quadrant where one mutant outlier overturns Seldon's large-population trajectory.",
+        "step": 2,
+        "focusId": "fall"
+      },
+      {
+        "id": "stacked-recovery-conflict",
+        "label": "Exposed Cell · Rescue vs. Resisted Oversight",
+        "note": "Isolates the exposed recovery regime where Bayta's rescue and the First Foundation's resentment of mentalic supervision coexist.",
+        "lens": "br",
+        "focusId": "conflict"
+      },
+      {
+        "id": "palver-cover-restored",
+        "label": "377 F.E. · Preem Palver Restores Cover",
+        "note": "Focuses the Restored Cover quadrant where Palver stages the apparent defeat of the Second Foundation.",
+        "step": 6,
+        "lens": "tr"
+      },
+      {
+        "id": "trevize-doubter-turn",
+        "label": "498 F.E. · Cover Layer & The Doubter",
+        "note": "Highlights covert-oversight dashed arcs from Resisted Oversight through Palver's mask to Golan Trevize's closing skepticism.",
+        "mode": "hidden-strings",
+        "focusId": "trevize-doubt"
+      },
+      {
+        "id": "seldon-regular-constraints",
+        "label": "Crises I-IV · Obscure & Regular",
+        "note": "Isolates the early century of Seldon's Plan where crises force a single line of action while the Second remains unknown.",
+        "lens": "tl",
+        "focusId": "constraint"
+      }
+    ]
+  }
+}

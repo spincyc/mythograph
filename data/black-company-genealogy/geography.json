@@ -1,0 +1,756 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    256,
+    36
+  ],
+  "sources": [
+    "https://www.everand.com/book/1090984728/Soldiers-Live",
+    "https://www.everand.com/book/1090979381/Lies-Weeping-Book-One-of-A-Pitiless-Rain-a-Chronicle-of-the-Black-Company",
+    "https://us.macmillan.com/books/9781250397997/liesweeping/",
+    "https://www.blackgate.com/2018/07/03/the-book-of-lady-dreams-of-steel-by-glen-cook/",
+    "https://blackcompany.fandom.com/wiki/Ky_Sahra"
+  ],
+  "note": "Separates biological descent, Croaker’s adoption of the Voroshk Annalists and Daughter of Night’s spiritual claim to Kina while mapping four maternal Nyueng Bao generations. Suspect Water Sleeps routes for Arkana and Shukrat stay quarantined.",
+  "houses": [
+    {
+      "id": "company",
+      "name": "Black Company & Taken",
+      "color": "#5c2c2c",
+      "note": "Croaker, the Lady, Soulcatcher, Murgen, One-Eye and Daughter of Night."
+    },
+    {
+      "id": "voroshk",
+      "name": "Voroshk Annalists",
+      "color": "#325478",
+      "note": "Arkana and Shukrat Voroshk adopted by Croaker, and their cousin Gromovol."
+    },
+    {
+      "id": "nyueng-bao",
+      "name": "Nyueng Bao Line",
+      "color": "#2e6850",
+      "note": "Four-generation maternal line from Hong Tray through Ky Gota and Ky Sahra to Tobo."
+    },
+    {
+      "id": "deceiver",
+      "name": "Cult of Kina",
+      "color": "#6e3c72",
+      "note": "Kina kept strictly separate from biological parentage."
+    }
+  ],
+  "bands": [
+    {
+      "id": "company-and-voroshk",
+      "label": "Company Command · Croaker, Lady & Voroshk Annalists",
+      "left": 24,
+      "right": 718,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#5c2c2c"
+    },
+    {
+      "id": "nyueng-bao-hsien",
+      "label": "Nyueng Bao · Four-Generation Matriline & Hsien",
+      "left": 736,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#2e6850"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "catcher",
+      "name": "Soulcatcher",
+      "at": [
+        122,
+        186
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Lady’s sister · Taken",
+      "routeNames": [
+        "Soulcatcher"
+      ],
+      "era": "Books of the North & South",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Croaker names his sister-in-law · Dreams of Steel",
+      "note": "Sister of the Lady and sister-in-law to Croaker; abductor of their infant daughter.",
+      "refs": [
+        0,
+        3
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Taken"
+    },
+    {
+      "id": "lady",
+      "name": "The Lady",
+      "at": [
+        324,
+        186
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Croaker’s wife · former empress",
+      "routeNames": [
+        "The Lady"
+      ],
+      "era": "Books of the North & South",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Sleepy and Croaker discuss Booboo",
+      "note": "Sister of Soulcatcher, wife of Croaker, mother of Daughter of Night and later one of Tobo’s teachers.",
+      "refs": [
+        0,
+        3
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Black Company"
+    },
+    {
+      "id": "croaker",
+      "name": "Croaker",
+      "at": [
+        562,
+        186
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Annalist · Steadfast Guardian",
+      "routeNames": [
+        "Croaker"
+      ],
+      "era": "Books of the North & South",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Booboo discussion · Lies Weeping · Opening retrospective",
+      "note": "Company physician, Captain and Annalist; marries the Lady, fathers Daughter of Night and adopts Arkana and Shukrat Voroshk as co-Annalists.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "forms": [
+        {
+          "name": "Steadfast Guardian",
+          "kind": "title",
+          "context": "Lies Weeping, opening retrospective of the Annalists.",
+          "refs": [
+            1,
+            2
+          ],
+          "eraOrder": 3
+        }
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Black Company",
+      "activeForms": {
+        "3": "Steadfast Guardian"
+      }
+    },
+    {
+      "id": "kina",
+      "name": "Kina",
+      "at": [
+        112,
+        438
+      ],
+      "kind": "god",
+      "house": "deceiver",
+      "epithet": "Goddess · spiritual claim only",
+      "routeNames": [
+        "Kina"
+      ],
+      "era": "Glittering Stone · Taglios & Hsien",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · The child’s account of Kina",
+      "note": "Goddess of the Deceivers; Daughter of Night claims spiritual motherhood, kept strictly separate from biological parentage (B2).",
+      "refs": [
+        0
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Cult of Kina"
+    },
+    {
+      "id": "daughter",
+      "name": "Daughter of Night",
+      "at": [
+        288,
+        438
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Booboo · religious office",
+      "era": "Glittering Stone · Taglios & Hsien",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Sleepy and Croaker discuss Booboo",
+      "note": "Child of Croaker and the Lady abducted in infancy. Croaker’s unbestowed name suggestion is intentionally omitted from indexed aliases (B2).",
+      "refs": [
+        0
+      ],
+      "forms": [
+        {
+          "name": "Booboo",
+          "kind": "alias",
+          "context": "Soldiers Live, Croaker’s familiar usage.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Daughter of Night",
+          "kind": "title",
+          "context": "Soldiers Live, religious office among the Deceivers.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 2
+        }
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Black Company · Cult of Kina",
+      "activeForms": {
+        "1": "Booboo",
+        "2": "Daughter of Night"
+      }
+    },
+    {
+      "id": "arkana",
+      "name": "Arkana Voroshk",
+      "at": [
+        478,
+        438
+      ],
+      "kind": "person",
+      "house": "voroshk",
+      "epithet": "Adopted daughter & Annalist",
+      "era": "Soldiers Live · Reckoning",
+      "status": "canonical",
+      "major": true,
+      "locator": "Lies Weeping · Book of Arkana and Shukrat Voroshk",
+      "note": "From the Voroshk world; adopted by Croaker and co-successor to the Annals. Excluded from cross-sheet Water Sleeps route matching pending itinerary review (B4–B5).",
+      "refs": [
+        1,
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Black Company · Voroshk"
+    },
+    {
+      "id": "shukrat",
+      "name": "Shukrat Voroshk",
+      "at": [
+        638,
+        438
+      ],
+      "kind": "person",
+      "house": "voroshk",
+      "epithet": "Adopted daughter & Annalist",
+      "era": "Soldiers Live · Reckoning",
+      "status": "canonical",
+      "major": true,
+      "locator": "Lies Weeping · Shukrat’s View and publisher synopsis",
+      "note": "Cousin of Arkana from the Voroshk world; adopted by Croaker as co-Annalist. Excluded from cross-sheet Water Sleeps matching pending itinerary review (B4–B5).",
+      "refs": [
+        1,
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Black Company · Voroshk"
+    },
+    {
+      "id": "gromovol",
+      "name": "Gromovol",
+      "at": [
+        478,
+        588
+      ],
+      "kind": "person",
+      "house": "voroshk",
+      "epithet": "Arkana’s Voroshk cousin",
+      "era": "Retrospective · Lies Weeping",
+      "status": "canonical",
+      "locator": "Lies Weeping · Opening of the Book of Arkana and Shukrat",
+      "note": "Voroshk cousin referenced in Arkana and Shukrat’s retrospective chronicle.",
+      "refs": [
+        1,
+        2
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "faction": "Voroshk"
+    },
+    {
+      "id": "hong",
+      "name": "Hong Tray",
+      "at": [
+        956,
+        152
+      ],
+      "kind": "person",
+      "house": "nyueng-bao",
+      "epithet": "Maternal great-grandmother",
+      "era": "Books of the North & South",
+      "status": "canonical",
+      "locator": "Lies Weeping · Visit to Tobo, maternal ancestors",
+      "note": "Identified retrospectively in Lies Weeping as Ky Gota’s mother and Tobo’s maternal great-grandmother (B6).",
+      "refs": [
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Nyueng Bao"
+    },
+    {
+      "id": "gota",
+      "name": "Ky Gota",
+      "at": [
+        956,
+        314
+      ],
+      "kind": "person",
+      "house": "nyueng-bao",
+      "epithet": "Matriarch in Hsien",
+      "era": "Glittering Stone · Taglios & Hsien",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Visit to the hut and Gota’s funeral · Lies Weeping",
+      "note": "Daughter of Hong Tray, mother of Ky Sahra, grandmother of Tobo and long-standing partner of One-Eye in Hsien.",
+      "refs": [
+        0,
+        1
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Nyueng Bao · Hsien"
+    },
+    {
+      "id": "one",
+      "name": "One-Eye",
+      "at": [
+        1220,
+        314
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Company wizard · partner",
+      "routeNames": [
+        "One-Eye"
+      ],
+      "era": "Books of the North & South",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Tobo approaches Croaker about One-Eye",
+      "note": "Veteran Black Company sorcerer and partner of Ky Gota in the Hsien household.",
+      "refs": [
+        0
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Black Company · Hsien"
+    },
+    {
+      "id": "sahra",
+      "name": "Ky Sahra",
+      "at": [
+        956,
+        480
+      ],
+      "kind": "person",
+      "house": "nyueng-bao",
+      "epithet": "Tobo’s mother · Murgen’s wife",
+      "routeNames": [
+        "Sahra"
+      ],
+      "era": "Glittering Stone · Taglios & Hsien",
+      "status": "canonical",
+      "major": true,
+      "locator": "Lies Weeping · Visit to Tobo · Soldiers Live · Gota household",
+      "note": "Daughter of Ky Gota, wife of Murgen and mother of Tobo. Bleak Seasons spelling ‘Sarie’ stays an inferred candidate alias pending primary verification (B7).",
+      "refs": [
+        0,
+        1,
+        4
+      ],
+      "forms": [
+        {
+          "name": "Sarie",
+          "kind": "alias",
+          "context": "Candidate alias from Bleak Seasons; held for verification before route merger.",
+          "certainty": "inferred",
+          "refs": [
+            0,
+            1,
+            4
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Ky Sahra",
+          "kind": "name",
+          "context": "Lies Weeping names Tobo’s mother.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 1
+        }
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Nyueng Bao · Black Company",
+      "activeForms": {
+        "1": "Ky Sahra",
+        "2": "Ky Sahra",
+        "3": "Ky Sahra"
+      }
+    },
+    {
+      "id": "murgen",
+      "name": "Murgen",
+      "at": [
+        1220,
+        480
+      ],
+      "kind": "person",
+      "house": "company",
+      "epithet": "Standardbearer & Annalist",
+      "routeNames": [
+        "Murgen"
+      ],
+      "era": "Glittering Stone · Taglios & Hsien",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Tobo’s household · Lies Weeping · Visit to Tobo",
+      "note": "Black Company Annalist and standardbearer, husband of Ky Sahra and father of Tobo.",
+      "refs": [
+        0,
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "Black Company"
+    },
+    {
+      "id": "tobo",
+      "name": "Tobo",
+      "at": [
+        1088,
+        650
+      ],
+      "kind": "person",
+      "house": "nyueng-bao",
+      "epithet": "Shadowmaster · 4th generation",
+      "routeNames": [
+        "Tobo"
+      ],
+      "era": "Soldiers Live · Reckoning",
+      "status": "canonical",
+      "major": true,
+      "locator": "Soldiers Live · Tobo approaches Croaker · Lies Weeping · Visit to Tobo",
+      "note": "Son of Murgen and Ky Sahra, grandson of Ky Gota and great-grandson of Hong Tray; instructed in sorcery by the Lady.",
+      "refs": [
+        0,
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Nyueng Bao · Black Company"
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "lady",
+        "croaker"
+      ],
+      "at": [
+        443,
+        186
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Spouses",
+      "children": [
+        "daughter"
+      ],
+      "busY": 314
+    },
+    {
+      "partners": [
+        "sahra",
+        "murgen"
+      ],
+      "at": [
+        1088,
+        480
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Spouses",
+      "children": [
+        "tobo"
+      ],
+      "busY": 568
+    }
+  ],
+  "edges": [
+    {
+      "from": "lady",
+      "to": "catcher",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters"
+    },
+    {
+      "from": "croaker",
+      "to": "arkana",
+      "kind": "adoptive",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "adopted daughter",
+      "via": [
+        [
+          562,
+          342
+        ],
+        [
+          478,
+          342
+        ]
+      ]
+    },
+    {
+      "from": "croaker",
+      "to": "shukrat",
+      "kind": "adoptive",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "adopted daughter",
+      "via": [
+        [
+          562,
+          342
+        ],
+        [
+          638,
+          342
+        ]
+      ]
+    },
+    {
+      "from": "arkana",
+      "to": "shukrat",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "cousins"
+    },
+    {
+      "from": "arkana",
+      "to": "gromovol",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "cousins"
+    },
+    {
+      "from": "hong",
+      "to": "gota",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother"
+    },
+    {
+      "from": "gota",
+      "to": "sahra",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother"
+    },
+    {
+      "from": "gota",
+      "to": "one",
+      "kind": "liaison",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "partners in Hsien"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        58,
+        672
+      ],
+      "width": 590,
+      "title": "Spiritual Claims, Retrospective Annals & Route Quarantine",
+      "text": "Daughter of Night’s claim of Kina’s spiritual motherhood stays separate from parentage; Croaker’s unbestowed name suggestion is omitted (B2). Lies Weeping supplies retrospective testimony for Croaker’s adoption of Arkana and Shukrat as co-Annalists (B4–B5). Suspect Water Sleeps routes for both Voroshk women stay quarantined and excluded from cross-sheet matching.",
+      "kind": "warning"
+    },
+    {
+      "at": [
+        758,
+        728
+      ],
+      "width": 596,
+      "title": "Four-Generation Matriline & Alias Caution",
+      "text": "Soldiers Live documents the living Hsien household of Ky Gota, One-Eye, Murgen and Tobo; Lies Weeping identifies Hong Tray, Ky Gota and Ky Sahra as Tobo’s maternal ancestors (B1, B6). The Bleak Seasons form ‘Sarie’ stays an inferred candidate alias pending verification (B7).",
+      "kind": "note"
+    }
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "north-and-south",
+        "label": "Books of the North & South",
+        "shortLabel": "North · South",
+        "order": 0,
+        "note": "Croaker, the Lady, Soulcatcher, One-Eye and the ancestral Nyueng Bao generation of Hong Tray."
+      },
+      {
+        "id": "glittering-stone",
+        "label": "Glittering Stone · Taglios & Hsien",
+        "shortLabel": "Taglios · Hsien",
+        "order": 1,
+        "note": "Birth and abduction of Booboo, Kina’s cult, Ky Gota with One-Eye and Murgen’s marriage to Ky Sahra."
+      },
+      {
+        "id": "soldiers-live",
+        "label": "Soldiers Live · Reckoning",
+        "shortLabel": "Soldiers Live",
+        "order": 2,
+        "note": "Daughter of Night, Tobo’s Hsien household and the Voroshk expedition bringing Arkana and Shukrat to the Company."
+      },
+      {
+        "id": "lies-weeping-retrospective",
+        "label": "Retrospective · Lies Weeping",
+        "shortLabel": "Lies Weeping",
+        "order": 3,
+        "note": "Retrospective testimony naming Steadfast Guardian’s adoption of Arkana and Shukrat, Gromovol and Tobo’s three maternal ancestors."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political"
+    ],
+    "presets": [
+      {
+        "id": "croaker-annalist-cone",
+        "label": "Croaker · Family & Adopted Annalists",
+        "note": "Spotlights Croaker’s marriage to the Lady, Daughter of Night and adoption of Arkana and Shukrat Voroshk.",
+        "mode": "cone",
+        "focusId": "croaker",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "company-voroshk-panel",
+        "label": "Company Command & Voroshk Annalists",
+        "note": "Expands Lady, Soulcatcher, Croaker, Daughter of Night, Kina’s separation and the Voroshk cousins.",
+        "mode": "panel",
+        "panelId": "company-and-voroshk",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "nyueng-bao-panel",
+        "label": "Nyueng Bao · Four-Generation Matriline",
+        "note": "Expands Hong Tray, Ky Gota, One-Eye, Ky Sahra, Murgen and Tobo across four generations.",
+        "mode": "panel",
+        "panelId": "nyueng-bao-hsien",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "adoption-and-marriages-political",
+        "label": "Adoptions & Company Marriages",
+        "note": "Filters to Croaker’s adoption of Arkana and Shukrat alongside the marriages of Croaker/Lady and Murgen/Sahra.",
+        "mode": "atlas",
+        "edgeLens": "political",
+        "showForms": true
+      },
+      {
+        "id": "lies-weeping-era",
+        "label": "Retrospective · Lies Weeping",
+        "note": "Scrubs to the retrospective chronicle activating Croaker as Steadfast Guardian and uniting all four Nyueng Bao generations.",
+        "mode": "era",
+        "eraIndex": 3,
+        "eraMode": "cumulative",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
+}

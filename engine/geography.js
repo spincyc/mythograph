@@ -1737,6 +1737,12 @@ function geometry(spec, file, origin = file, options = {}) {
       "phase-space",
       "mandala",
       "cast-hierarchy",
+      "itinerary",
+      "ledger",
+      "testimony",
+      "forks",
+      "score",
+      "concordance",
     ];
     const arch = string(g.archetype, at + ".archetype");
     expect(diagramArchetypes.includes(arch), at + ".archetype", "invalid diagram archetype " + arch);

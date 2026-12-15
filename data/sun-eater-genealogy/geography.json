@@ -1,0 +1,1455 @@
+{
+  "chart": "genealogy",
+  "cartouche": [
+    256,
+    36
+  ],
+  "sources": [
+    "https://www.everand.com/book/770611117/Empire-of-Silence-The-Sun-Eater-Book-One",
+    "https://www.penguinrandomhouse.com/books/550136/empire-of-silence-by-christopher-ruocchio/",
+    "https://www.baen.com/Chapters/9781982193324/9781982193324___7.htm",
+    "https://www.highmatterbooks.com/lore/series-a/a001-hadrian-marlowe",
+    "https://www.highmatterbooks.com/lore/series-a/w94gto34wk",
+    "https://www.highmatterbooks.com/lore/series-a/dzoxhjotud",
+    "https://www.highmatterbooks.com/lore/series-a/cytndktjhn",
+    "https://www.highmatterbooks.com/lore/series-a/fgjebv5ixa",
+    "https://www.highmatterbooks.com/sun-eater/short-stories-info",
+    "https://www.suneater.wiki/books/sollan-empire-vBP/page/dorian-mataro",
+    "https://www.supersummary.com/empire-of-silence/chapters-34-44-summary/"
+  ],
+  "note": "Maps House Marlowe, House Kephalos, Imperial House Avent, House Mataro and Brethren/Orphan while keeping gestation groups, birth ordinals, political adoption proposals and attributed testimony strictly separate.",
+  "houses": [
+    {
+      "id": "marlowe",
+      "name": "House Marlowe",
+      "color": "#7a2a2a",
+      "note": "Palatine lords of Delos from Archon Lady Sabine to Cassandra."
+    },
+    {
+      "id": "kephalos",
+      "name": "House Kephalos",
+      "color": "#325c7a",
+      "note": "Elmira, Liliana and Liliana’s six sisters in the Marlowe roster."
+    },
+    {
+      "id": "avent",
+      "name": "House Avent",
+      "color": "#8c681c",
+      "note": "Imperial dynasty separating embryo cohort, joint gestation and birth ordinals."
+    },
+    {
+      "id": "mataro",
+      "name": "House Mataro",
+      "color": "#2e6850",
+      "note": "Count Balian’s household on Emesh."
+    },
+    {
+      "id": "extrasolar",
+      "name": "Scholiast & Machine",
+      "color": "#5c4673",
+      "note": "Tor Gibson, Valka Onderra, Brethren and Orphan."
+    }
+  ],
+  "bands": [
+    {
+      "id": "marlowe-kephalos",
+      "label": "House Marlowe & House Kephalos · Delos to Jadd",
+      "left": 24,
+      "right": 626,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#7a2a2a"
+    },
+    {
+      "id": "imperial-avent",
+      "label": "Imperial House Avent · Gestation & Ordinals",
+      "left": 644,
+      "right": 1054,
+      "top": 72,
+      "bottom": 912,
+      "kind": "house",
+      "tint": "#8c681c"
+    },
+    {
+      "id": "mataro-and-orphan",
+      "label": "House Mataro & Organic Machine",
+      "left": 1072,
+      "right": 1376,
+      "top": 72,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#2e6850"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "old-sabine",
+      "name": "Archon Lady Sabine",
+      "at": [
+        118,
+        138
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Great-great-grandmother",
+      "era": "Ancestral Houses · Delos & Forum",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Ancestor of Hadrian Marlowe four generations back in the House Marlowe roster. Distinct from Crispin’s younger sister Sabine.",
+      "refs": [
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "timon",
+      "name": "Timon Marlowe",
+      "at": [
+        152,
+        248
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Alistair’s father",
+      "era": "Ancestral Houses · Delos & Forum",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Father of Alistair Marlowe in the Delos house history.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 0,
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "fuchsia",
+      "name": "Fuchsia Bellgrove-Marlowe",
+      "at": [
+        340,
+        248
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Alistair’s mother",
+      "era": "Ancestral Houses · Delos & Forum",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Mother of Alistair Marlowe in the House Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 0,
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "elmira",
+      "name": "Elmira Gwendolyn Kephalos",
+      "at": [
+        528,
+        248
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Liliana’s mother",
+      "era": "Ancestral Houses · Delos & Forum",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Mother of Liliana, youngest daughter of House Kephalos. Sisters are linked to Liliana without assuming Elmira’s maternity for all six.",
+      "refs": [
+        1
+      ],
+      "generation": 2,
+      "eraOrder": 0,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "alistair",
+      "name": "Alistair Marlowe",
+      "at": [
+        164,
+        384
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Archon of Devil’s Rest",
+      "routeNames": [
+        "Aleister Marlowe"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Empire of Silence · Ch. 1 and Dramatis Personae",
+      "note": "Father of Hadrian and Crispin. Spelled Alistair in Empire of Silence and Aleister in the supplemental profile and itineraries.",
+      "refs": [
+        0,
+        1,
+        3
+      ],
+      "forms": [
+        {
+          "name": "Alistair Marlowe",
+          "kind": "name",
+          "context": "Empire of Silence, ch. 1 and Dramatis Personae.",
+          "refs": [
+            0,
+            1
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "Aleister Marlowe",
+          "kind": "alias",
+          "context": "Highmatter profile variant and atlas itinerary spelling; one archon.",
+          "certainty": "disputed",
+          "refs": [
+            0,
+            1,
+            3
+          ],
+          "eraOrder": 1
+        }
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Marlowe",
+      "activeForms": {
+        "1": "Alistair Marlowe"
+      }
+    },
+    {
+      "id": "liliana",
+      "name": "Liliana Kephalos-Marlowe",
+      "at": [
+        350,
+        384
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Youngest Kephalos daughter",
+      "routeNames": [
+        "Liliana Kephalos-Marlowe"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Empire of Silence · Ch. 1 and Ch. 4",
+      "note": "Daughter of Elmira Kephalos and wife of Alistair Marlowe in the dynastic alliance after Linon.",
+      "refs": [
+        0,
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "amalia",
+      "name": "Amalia",
+      "at": [
+        490,
+        344
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster; no separate parent edge added by surname alone.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "ciaran",
+      "name": "Ciaran",
+      "at": [
+        582,
+        344
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "rhea",
+      "name": "Rhea",
+      "at": [
+        490,
+        404
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "alienor",
+      "name": "Alienor",
+      "at": [
+        582,
+        404
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "at": [
+        490,
+        464
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "talia",
+      "name": "Talia",
+      "at": [
+        582,
+        464
+      ],
+      "kind": "person",
+      "house": "kephalos",
+      "epithet": "Kephalos sister",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Dramatis Personae, House Marlowe",
+      "note": "Sister of Liliana listed in the Marlowe roster.",
+      "refs": [
+        1
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "House Kephalos"
+    },
+    {
+      "id": "valka",
+      "name": "Valka Onderra",
+      "at": [
+        92,
+        578
+      ],
+      "kind": "person",
+      "house": "extrasolar",
+      "epithet": "Tavrosi genetic mother",
+      "routeNames": [
+        "Valka Onderra"
+      ],
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "major": true,
+      "locator": "Disquiet Gods · Ch. 3, recollection of Valka’s genome",
+      "note": "Provides preserved genetic material for Cassandra after her own death; no gestation or clone edge is inferred.",
+      "refs": [
+        2
+      ],
+      "generation": 4,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Red Company"
+    },
+    {
+      "id": "hadrian",
+      "name": "Hadrian Marlowe",
+      "at": [
+        232,
+        578
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Halfmortal · Sun-Eater",
+      "routeNames": [
+        "Hadrian Marlowe"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Empire of Silence · Ch. 1 · Disquiet Gods · Ch. 3",
+      "note": "Eldest son of Alistair and Liliana, pupil of Tor Gibson and father and caregiver of Cassandra on Jadd.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "forms": [
+        {
+          "name": "Hadrian Anaxander Marlowe",
+          "kind": "name",
+          "context": "Full birth name in Empire of Silence, Dramatis Personae.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 1
+        },
+        {
+          "name": "The Halfmortal",
+          "kind": "title",
+          "context": "Retrospective title after his resurrection.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 3
+        },
+        {
+          "name": "The Sun-Eater",
+          "kind": "title",
+          "context": "Retrospective title after Gododdin.",
+          "refs": [
+            1
+          ],
+          "eraOrder": 4
+        }
+      ],
+      "generation": 4,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        4
+      ],
+      "faction": "House Marlowe",
+      "activeForms": {
+        "1": "Hadrian Anaxander Marlowe",
+        "2": "Hadrian Anaxander Marlowe",
+        "3": "The Halfmortal",
+        "4": "The Sun-Eater"
+      }
+    },
+    {
+      "id": "crispin",
+      "name": "Crispin Marlowe",
+      "at": [
+        374,
+        578
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Younger brother · heir",
+      "routeNames": [
+        "Crispin Marlowe"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Empire of Silence · Ch. 1 · Mother of Monsters synopsis",
+      "note": "Hadrian’s younger brother who inherits Delos and appears alongside his sister Sabine in Mother of Monsters.",
+      "refs": [
+        0,
+        1,
+        8
+      ],
+      "generation": 4,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "sabine",
+      "name": "Sabine, Crispin’s Sister",
+      "at": [
+        534,
+        578
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Sibling in Mother of Monsters",
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "locator": "Mother of Monsters · Author’s synopsis of Crispin and Sabine",
+      "note": "Sister to Crispin in Mother of Monsters; distinct from Archon Lady Sabine and linked via kin without assuming unattested parents.",
+      "refs": [
+        8
+      ],
+      "generation": 4,
+      "eraOrder": 2,
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "cassandra",
+      "name": "Cassandra Marlowe",
+      "at": [
+        162,
+        720
+      ],
+      "kind": "person",
+      "house": "marlowe",
+      "epithet": "Decanted daughter · Jadd",
+      "routeNames": [
+        "Cassandra Marlowe"
+      ],
+      "era": "Disquiet Gods · Jadd & Orphan",
+      "status": "canonical",
+      "major": true,
+      "locator": "Disquiet Gods · Ch. 3, Cassandra’s training and decanting",
+      "note": "Decanted from Hadrian’s and Valka’s preserved genetic material and raised by Hadrian during exile on Jadd.",
+      "refs": [
+        2
+      ],
+      "generation": 5,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "House Marlowe"
+    },
+    {
+      "id": "gibson",
+      "name": "Tor Gibson",
+      "at": [
+        374,
+        720
+      ],
+      "kind": "person",
+      "house": "extrasolar",
+      "epithet": "Scholiast tutor at Delos",
+      "routeNames": [
+        "Tor Gibson"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Ch. 1, teaching at Devil’s Rest",
+      "note": "Scholiast tutor to Hadrian Marlowe on Delos; an educational tie kept separate from descent.",
+      "refs": [
+        0
+      ],
+      "generation": 3,
+      "eraOrder": 1,
+      "faction": "Scholiasts"
+    },
+    {
+      "id": "titania",
+      "name": "Titania Augusta",
+      "at": [
+        754,
+        150
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "Imperial mother",
+      "era": "Ancestral Houses · Delos & Forum",
+      "status": "canonical",
+      "locator": "Highmatter Profile · William XXIII, Lord of Man",
+      "note": "Mother of William XXIII, her forty-seventh child, in the Imperial chronicle.",
+      "refs": [
+        6
+      ],
+      "generation": 0,
+      "eraOrder": 0,
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "adam",
+      "name": "Crown Prince Adam",
+      "at": [
+        960,
+        185
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "William’s elder brother",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Highmatter Profile · William XXIII, Antissa Affair",
+      "note": "Older brother of William XXIII whose fall in the Antissa Affair opened the succession.",
+      "refs": [
+        6
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "william",
+      "name": "William XXIII",
+      "at": [
+        754,
+        326
+      ],
+      "kind": "person",
+      "house": "avent",
+      "dates": "ISD 15826–17521",
+      "epithet": "47th child · Emperor",
+      "routeNames": [
+        "William XXIII"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Highmatter Profile · William XXIII, Lord of Man",
+      "note": "Emperor of the Sollan Empire across seventeen centuries of intermittent fugue. Proposed adopting Hadrian as a political plan (A4).",
+      "refs": [
+        6,
+        4
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        4
+      ],
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "maria",
+      "name": "Maria Agrippina",
+      "at": [
+        960,
+        326
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "Cousin & empress",
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "locator": "Highmatter Profiles · Selene and Alexander Avent",
+      "note": "Cousin of unspecified degree and spouse of William XXIII; mother of the twenty-embryo cohort including Selene, Helios and Alexander.",
+      "refs": [
+        4,
+        5
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "eraSpan": [
+        1,
+        3
+      ],
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "selene",
+      "name": "Selene Avent",
+      "at": [
+        716,
+        558
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "#99 · Joint gestation",
+      "routeNames": [
+        "Princess Selene"
+      ],
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "major": true,
+      "locator": "Highmatter Profile · Selene Avent, Princess Errant",
+      "note": "Ninety-ninth Imperial child, gestated jointly with Helios (#100) from the twenty-embryo cohort. Proposed betrothal to Hadrian stays outside descent.",
+      "refs": [
+        4,
+        5
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        4
+      ],
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "helios",
+      "name": "Prince Helios",
+      "at": [
+        848,
+        558
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "#100 · Joint gestation",
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "locator": "Highmatter Profiles · Selene and Alexander Avent",
+      "note": "One-hundredth Imperial child, sharing a gestation group with his sister Selene (#99).",
+      "refs": [
+        4,
+        5
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Imperial House Avent"
+    },
+    {
+      "id": "alexander",
+      "name": "Alexander Avent",
+      "at": [
+        982,
+        558
+      ],
+      "kind": "person",
+      "house": "avent",
+      "epithet": "#107 · 20-embryo cohort",
+      "routeNames": [
+        "Prince Alexander"
+      ],
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "major": true,
+      "locator": "Highmatter Profile · Alexander Avent, Serpent King",
+      "note": "One-hundred-and-seventh child from the same twenty-embryo batch, assigned as Hadrian’s squire and later reigning as Alexander VI.",
+      "refs": [
+        4,
+        5
+      ],
+      "forms": [
+        {
+          "name": "Prince Alexander",
+          "kind": "title",
+          "context": "Squire appointment in the supplemental biographies.",
+          "refs": [
+            4,
+            5
+          ],
+          "eraOrder": 2
+        },
+        {
+          "name": "Alexander VI",
+          "kind": "title",
+          "context": "Selene’s biography identifies the future emperor.",
+          "refs": [
+            4,
+            5
+          ],
+          "eraOrder": 4
+        }
+      ],
+      "generation": 2,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        4
+      ],
+      "faction": "Imperial House Avent",
+      "activeForms": {
+        "2": "Prince Alexander",
+        "3": "Prince Alexander",
+        "4": "Alexander VI"
+      }
+    },
+    {
+      "id": "balian",
+      "name": "Balian Mataro",
+      "at": [
+        1138,
+        178
+      ],
+      "kind": "person",
+      "house": "mataro",
+      "epithet": "Count of Emesh",
+      "routeNames": [
+        "Balian Mataro"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "major": true,
+      "locator": "Empire of Silence · Ch. 43 · Willing Conscript",
+      "note": "Count of Borosevo on Emesh, husband of Luthor and father of Dorian and Anaïs.",
+      "refs": [
+        9,
+        10,
+        3
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Mataro"
+    },
+    {
+      "id": "luthor",
+      "name": "Luthor Astin-Shin-Mataro",
+      "at": [
+        1292,
+        178
+      ],
+      "kind": "person",
+      "house": "mataro",
+      "epithet": "Balian’s husband",
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Ch. 43, Mataro household",
+      "note": "Husband of Count Balian Mataro and co-father of Dorian Mataro (T1 secondary lookup).",
+      "refs": [
+        9,
+        10
+      ],
+      "generation": 0,
+      "eraOrder": 1,
+      "faction": "House Mataro"
+    },
+    {
+      "id": "dorian",
+      "name": "Dorian Mataro",
+      "at": [
+        1152,
+        344
+      ],
+      "kind": "person",
+      "house": "mataro",
+      "epithet": "Count’s son · Emesh",
+      "routeNames": [
+        "Dorian Mataro"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Empire of Silence · Ch. 43, Mataro household",
+      "note": "Son of Balian and Luthor and brother of Anaïs on Emesh.",
+      "refs": [
+        9,
+        10
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "faction": "House Mataro"
+    },
+    {
+      "id": "anais",
+      "name": "Anaïs Mataro",
+      "at": [
+        1298,
+        344
+      ],
+      "kind": "person",
+      "house": "mataro",
+      "epithet": "Count’s daughter",
+      "routeNames": [
+        "Anaïs Mataro"
+      ],
+      "era": "Empire of Silence · Delos & Emesh",
+      "status": "canonical",
+      "locator": "Highmatter Profile · Willing Conscript",
+      "note": "Daughter of Count Balian and sister of Dorian; speculation about Mataro grandchildren remains disputed (T3).",
+      "refs": [
+        3,
+        9,
+        10
+      ],
+      "generation": 1,
+      "eraOrder": 1,
+      "eraSpan": [
+        1,
+        2
+      ],
+      "faction": "House Mataro"
+    },
+    {
+      "id": "brethren",
+      "name": "Brethren",
+      "at": [
+        1224,
+        520
+      ],
+      "kind": "composite",
+      "house": "extrasolar",
+      "epithet": "Organic machine · O1",
+      "routeNames": [
+        "Brethren"
+      ],
+      "era": "Forum & Imperial Succession",
+      "status": "canonical",
+      "major": true,
+      "locator": "Highmatter Profile · Orphan, Child of Columbia",
+      "note": "Organic machine entity cited by Hadrian Marlowe in his testimony on Orphan’s origin.",
+      "refs": [
+        7
+      ],
+      "generation": 0,
+      "eraOrder": 2,
+      "eraSpan": [
+        2,
+        3
+      ],
+      "faction": "Extrasolar"
+    },
+    {
+      "id": "orphan",
+      "name": "Orphan",
+      "at": [
+        1224,
+        658
+      ],
+      "kind": "person",
+      "house": "extrasolar",
+      "epithet": "Child of Columbia",
+      "routeNames": [
+        "Orphan"
+      ],
+      "era": "Disquiet Gods · Jadd & Orphan",
+      "status": "canonical",
+      "major": true,
+      "locator": "Highmatter Profile · Orphan, Child of Columbia",
+      "note": "Origin from Brethren is recorded strictly as attributed testimony; the machine account does not settle Orphan’s free will.",
+      "refs": [
+        7
+      ],
+      "generation": 1,
+      "eraOrder": 3,
+      "eraSpan": [
+        3,
+        4
+      ],
+      "faction": "Red Company"
+    }
+  ],
+  "unions": [
+    {
+      "partners": [
+        "alistair",
+        "liliana"
+      ],
+      "at": [
+        256,
+        384
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Alliance after Linon",
+      "children": [
+        "hadrian",
+        "crispin"
+      ],
+      "busY": 486
+    },
+    {
+      "partners": [
+        "william",
+        "maria"
+      ],
+      "at": [
+        856,
+        326
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Imperial spouses",
+      "children": [
+        "selene",
+        "helios",
+        "alexander"
+      ],
+      "busY": 446
+    },
+    {
+      "partners": [
+        "balian",
+        "luthor"
+      ],
+      "at": [
+        1206,
+        178
+      ],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Husbands",
+      "children": [
+        "dorian"
+      ],
+      "busY": 256
+    }
+  ],
+  "edges": [
+    {
+      "from": "old-sabine",
+      "to": "hadrian",
+      "kind": "ancestor",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "great-great-grandmother",
+      "via": [
+        [
+          44,
+          138
+        ],
+        [
+          44,
+          512
+        ],
+        [
+          208,
+          512
+        ]
+      ]
+    },
+    {
+      "from": "timon",
+      "to": "alistair",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father"
+    },
+    {
+      "from": "fuchsia",
+      "to": "alistair",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "mother",
+      "via": [
+        [
+          340,
+          314
+        ],
+        [
+          184,
+          314
+        ]
+      ]
+    },
+    {
+      "from": "elmira",
+      "to": "liliana",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "youngest daughter",
+      "via": [
+        [
+          528,
+          304
+        ],
+        [
+          350,
+          304
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "amalia",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          438,
+          384
+        ],
+        [
+          438,
+          344
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "ciaran",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          442,
+          384
+        ],
+        [
+          442,
+          316
+        ],
+        [
+          582,
+          316
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "rhea",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          438,
+          384
+        ],
+        [
+          438,
+          404
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "alienor",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          442,
+          384
+        ],
+        [
+          442,
+          434
+        ],
+        [
+          582,
+          434
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "elena",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          438,
+          384
+        ],
+        [
+          438,
+          464
+        ]
+      ]
+    },
+    {
+      "from": "liliana",
+      "to": "talia",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "sisters",
+      "via": [
+        [
+          442,
+          384
+        ],
+        [
+          442,
+          496
+        ],
+        [
+          582,
+          496
+        ]
+      ]
+    },
+    {
+      "from": "crispin",
+      "to": "sabine",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "siblings in Mother of Monsters"
+    },
+    {
+      "from": "hadrian",
+      "to": "cassandra",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father and caregiver",
+      "via": [
+        [
+          232,
+          650
+        ],
+        [
+          182,
+          650
+        ]
+      ]
+    },
+    {
+      "from": "valka",
+      "to": "cassandra",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "preserved genetic material",
+      "via": [
+        [
+          92,
+          650
+        ],
+        [
+          142,
+          650
+        ]
+      ]
+    },
+    {
+      "from": "titania",
+      "to": "william",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "47th child"
+    },
+    {
+      "from": "william",
+      "to": "adam",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "Adam is the elder brother",
+      "via": [
+        [
+          790,
+          250
+        ],
+        [
+          960,
+          250
+        ]
+      ]
+    },
+    {
+      "from": "william",
+      "to": "maria",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "cousins, degree unspecified",
+      "via": [
+        [
+          774,
+          282
+        ],
+        [
+          940,
+          282
+        ]
+      ]
+    },
+    {
+      "from": "balian",
+      "to": "anais",
+      "kind": "parent",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "father",
+      "via": [
+        [
+          1138,
+          272
+        ],
+        [
+          1298,
+          272
+        ]
+      ]
+    },
+    {
+      "from": "dorian",
+      "to": "anais",
+      "kind": "kin",
+      "layer": "structural",
+      "certainty": "canonical",
+      "label": "siblings"
+    },
+    {
+      "from": "brethren",
+      "to": "orphan",
+      "kind": "creation",
+      "layer": "overlay",
+      "certainty": "canonical",
+      "label": "organic machine birth reported by Marlowe"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        42,
+        782
+      ],
+      "width": 566,
+      "title": "Orthography, Sibling Limits & Posthumous Descent",
+      "text": "Alistair (Empire of Silence) and Aleister (supplement) identify one archon. Cassandra’s descent uses Valka’s preserved genome without cloning. Neither the six Kephalos sisters nor Crispin’s sister Sabine receive unattested parent edges.",
+      "kind": "note"
+    },
+    {
+      "at": [
+        662,
+        654
+      ],
+      "width": 374,
+      "title": "Gestation Pair, Cohort Ordinals & Plans",
+      "text": "Selene (#99) and Helios (#100) share a joint gestation; Alexander (#107) belongs to the same twenty-embryo batch (called fraternal triplets in A2), keeping all three on one generation row. William’s proposed adoption of Hadrian and Selene’s dynastic match remain plans outside descent (A4).",
+      "kind": "warning"
+    },
+    {
+      "at": [
+        1086,
+        725
+      ],
+      "width": 274,
+      "title": "Testimony & Rumor Limits",
+      "text": "Orphan’s origin from Brethren records Marlowe’s testimony (O1). Mataro recruitment rumors and alleged grandchildren stay unverified (T3).",
+      "kind": "note"
+    }
+  ],
+  "dynamic": {
+    "eras": [
+      {
+        "id": "ancestral-houses",
+        "label": "Ancestral Houses · Delos & Forum",
+        "shortLabel": "Ancestors",
+        "order": 0,
+        "note": "Archon Lady Sabine, Timon, Fuchsia, Elmira Kephalos and Titania Augusta."
+      },
+      {
+        "id": "delos-and-emesh",
+        "label": "Empire of Silence · Delos & Emesh",
+        "shortLabel": "Delos · Emesh",
+        "order": 1,
+        "note": "Alistair and Liliana on Delos, Hadrian’s youth under Tor Gibson and Count Balian’s Mataro household on Emesh."
+      },
+      {
+        "id": "forum-and-succession",
+        "label": "Forum & Imperial Succession",
+        "shortLabel": "Forum",
+        "order": 2,
+        "note": "William XXIII and Maria Agrippina’s twenty-embryo cohort (#99 Selene, #100 Helios, #107 Alexander), Valka and Brethren."
+      },
+      {
+        "id": "jadd-and-cassandra",
+        "label": "Disquiet Gods · Jadd & Orphan",
+        "shortLabel": "Jadd",
+        "order": 3,
+        "note": "Hadrian as the Halfmortal raising Cassandra on Jadd alongside Orphan, Child of Columbia."
+      },
+      {
+        "id": "gododdin-reckoning",
+        "label": "Gododdin & Imperial Epilogue",
+        "shortLabel": "Gododdin",
+        "order": 4,
+        "note": "Hadrian’s retrospective title as the Sun-Eater and Alexander’s later reign as Alexander VI."
+      }
+    ],
+    "lenses": [
+      "all",
+      "blood",
+      "political",
+      "ontological"
+    ],
+    "presets": [
+      {
+        "id": "hadrian-marlowe-cone",
+        "label": "Hadrian Marlowe & Cassandra",
+        "note": "Traces Hadrian’s Marlowe-Kephalos ancestry through Alistair, Liliana and Sabine to Cassandra.",
+        "mode": "cone",
+        "focusId": "hadrian",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "marlowe-kephalos-panel",
+        "label": "House Marlowe & Kephalos",
+        "note": "Expands Delos ancestry, the six Kephalos sisters, Tor Gibson and Cassandra’s posthumous genetic parentage.",
+        "mode": "panel",
+        "panelId": "marlowe-kephalos",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "imperial-avent-panel",
+        "label": "Imperial House Avent · Gestation Cohort",
+        "note": "Focuses on William XXIII, Maria Agrippina and the #99/#100/#107 embryo cohort on one generation row.",
+        "mode": "panel",
+        "panelId": "imperial-avent",
+        "edgeLens": "all",
+        "showForms": true
+      },
+      {
+        "id": "brethren-orphan-ontological",
+        "label": "Organic Machine Origin (Ontological)",
+        "note": "Filters to the overlay creation tie from Brethren to Orphan reported by Marlowe.",
+        "mode": "atlas",
+        "edgeLens": "ontological",
+        "showForms": true
+      },
+      {
+        "id": "jadd-and-gododdin-era",
+        "label": "Gododdin & Imperial Epilogue",
+        "note": "Scrubs to the late empire as Hadrian bears the Sun-Eater title and Prince Alexander becomes Alexander VI.",
+        "mode": "era",
+        "eraIndex": 4,
+        "eraMode": "cumulative",
+        "edgeLens": "all",
+        "showForms": true
+      }
+    ]
+  }
+}

@@ -1756,6 +1756,58 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
 }
 .float-btn:hover { background: #fff; }
 
+/* Reversible Cross-Sheet Return Breadcrumb Pill */
+.nav-back-pill {
+  position: absolute;
+  top: 12px;
+  left: 360px;
+  z-index: 22;
+  height: 36px;
+  max-width: min(320px, calc(100vw - 384px));
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: var(--paper-glass);
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.nav-back-pill:hover {
+  background: #fff;
+  border-color: var(--green);
+  color: var(--ink-deep);
+}
+.nav-back-arrow {
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--green);
+  flex: none;
+}
+#navBackLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#drawer.collapsed ~ #navBackPill {
+  left: 126px;
+  max-width: min(360px, calc(100vw - 148px));
+}
+#stage.dark-plate #navBackPill {
+  background: rgba(15, 27, 30, 0.94);
+  color: #f3ecdc;
+  border-color: rgba(228, 191, 116, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#stage.dark-plate #navBackPill:hover {
+  background: rgba(22, 42, 46, 0.98);
+  border-color: var(--gold);
+  color: #fff;
+}
+#stage.dark-plate .nav-back-arrow { color: var(--gold); }
+
 /* ─────────────────────────── FLOATING PLAYBACK DOCK ─────────────────────────── */
 #dock {
   position: absolute;
@@ -1781,11 +1833,13 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
 #stage.stellar #dynamicBar,
 #stage.stellar .zoom,
 #stage.stellar .float-btn,
+#stage.stellar .nav-back-pill,
 #stage.elevation #drawer,
 #stage.elevation #dock,
 #stage.elevation #dynamicBar,
 #stage.elevation .zoom,
 #stage.elevation .float-btn,
+#stage.elevation .nav-back-pill,
 #stage.timeline #dynamicBar,
 #stage.genealogy #dynamicBar,
 #stage.diagram #dynamicBar {
@@ -2075,6 +2129,23 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
   background: var(--green);
   color: #fff;
 }
+.dyn-link {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(20, 47, 48, 0.08);
+  border: 1px solid rgba(20, 47, 48, 0.16);
+  color: var(--pine);
+  white-space: nowrap;
+}
+.dyn-link:hover { background: rgba(30, 91, 83, 0.14); border-color: var(--green); color: var(--ink-deep); }
+.dyn-link.is-copied {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
 .dyn-reset {
   height: 26px;
   padding: 0 8px;
@@ -2129,6 +2200,21 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
   background: rgba(228, 191, 116, 0.16);
   color: #f4d692;
   border: 1px solid rgba(228, 191, 116, 0.3);
+}
+#stage.dark-plate .dyn-link {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #e9e2d0;
+}
+#stage.dark-plate .dyn-link:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: var(--gold);
+  color: #fff;
+}
+#stage.dark-plate .dyn-link.is-copied {
+  background: var(--green);
+  border-color: var(--gold);
+  color: #fff;
 }
 #stage.dark-plate .dyn-reset {
   background: rgba(228, 191, 116, 0.16);
@@ -2604,6 +2690,16 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
   border-color: var(--green);
   color: #fff;
 }
+#visits .diag-actions button.xref-btn {
+  background: rgba(30, 91, 83, 0.1);
+  border-color: rgba(30, 91, 83, 0.34);
+  color: var(--green);
+}
+#visits .diag-actions button.xref-btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
 
 /* ─────────────────────────── DIALOGS ─────────────────────────── */
 dialog {
@@ -2895,6 +2991,18 @@ a { color: var(--green); }
     right: 8px;
   }
   .float-btn { top: 8px; left: 8px; height: 34px; }
+  .nav-back-pill {
+    top: 8px;
+    left: 8px;
+    height: 34px;
+    padding: 0 10px 0 8px;
+    font-size: 11.5px;
+    max-width: calc(100vw - 178px);
+  }
+  #drawer.collapsed ~ #navBackPill {
+    left: 112px;
+    max-width: calc(100vw - 122px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

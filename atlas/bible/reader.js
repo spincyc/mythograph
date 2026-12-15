@@ -194,13 +194,19 @@
       }
       const refs = [];
       const match = q.match(/^(.+?)\s+(\d+)(?::(\d+))?$/);
+      const ch = match ? Number(match[2]) : 0;
+      const vs = match ? Number(match[3] || "1") : 0;
+      const normalizedCv =
+        match && Number.isSafeInteger(ch) && Number.isSafeInteger(vs) && ch >= 1 && vs >= 1 ? `${ch}:${vs}` : null;
       for (const b of books) {
         if (local && b !== active().book) continue;
         const terms = [b.name, b.code, b.web, b.title].map(fold);
         if (b.code === "PSA") terms.push("psalm");
         const at =
           match && terms.includes(match[1])
-            ? b.loc[match[2] + ":" + (match[3] || "1")]
+            ? normalizedCv && Object.hasOwn(b.loc, normalizedCv)
+              ? b.loc[normalizedCv]
+              : null
             : !match && terms.some((t) => t.startsWith(q))
               ? b.start
               : null;

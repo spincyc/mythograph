@@ -1,0 +1,466 @@
+{
+  "chart": "diagram",
+  "archetype": "cosmology",
+  "preferDark": true,
+  "kicker": "MYTHOGRAPH COSMOLOGICAL ATLAS · INFERNO CANTO XI.16–66",
+  "subtitle": "Three Lower Circles & Three Rounds — Virgil's Taxonomy of Force, Simple Fraud & Special Treachery",
+  "sources": [
+    "https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XI",
+    "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+    "https://ahc.leeds.ac.uk/discover-dante/doc/inferno/page/7",
+    "https://digitaldante.columbia.edu/dante/divine-comedy/inferno/",
+    "https://en.wikipedia.org/wiki/Inferno_(Dante)"
+  ],
+  "note": "Renders Virgil's structural explanation of the three lower circles (cerchietti) in Dante Alighieri's Inferno XI.16–66 from outside in: Circle VII Violence subdivided into three rounds (gironi) by object (Neighbour, Self, Divinity/Nature), Circle VIII Simple Fraud violating natural human trust, and central disk Circle IX Treachery betraying added special faith in frozen Cocytus. Preserves the asymmetry between force's object-based rounds and fraud's trust-based circles, separating the Leeds scholarly commentary on Misuse of Reason as a distinct secondary layer.",
+  "stops": [
+    { "name": "Circle IX · Added Faith Betrayed (Treachery)", "at": [324, 444], "major": true, "note": "Innermost central disk (Inferno XI.61–66): fraud against those bound by added special trust — kin, country, guests, and lords." },
+    { "name": "Circle VIII · Natural Bond Violated (Simple Fraud)", "at": [324, 344], "major": true, "note": "Second of the lower circles (XI.52–60): fraud against those who have no special trust beyond the natural bond of love." },
+    { "name": "Circle VII · Round I (Neighbour & Goods)", "at": [424, 392], "major": true, "note": "First round of Violence (XI.28–39): force against one's neighbour and their possessions (homicides, tyrants, plunderers)." },
+    { "name": "Circle VII · Round II (Self & Goods)", "at": [324, 576], "major": true, "note": "Second round of Violence (XI.40–45): force against oneself and one's own goods (suicides and squanderers)." },
+    { "name": "Circle VII · Round III (Divinity & Nature)", "at": [224, 392], "major": true, "note": "Innermost round of Violence (XI.46–51): force against God, Nature, and Art (blasphemers, sodomites, usurers)." },
+    { "name": "Injury (Malizia / Ingiuria)", "at": [324, 214], "major": true, "note": "Root principle in Inferno XI.22–24: the end of every malice hated in Heaven is injury, achieved either by force or by fraud." },
+    { "name": "Force (Forza)", "at": [472, 294], "major": true, "note": "First means of injury (XI.24): fills the first lower circle (Circle VII) and subdivides into three rounds by target object." },
+    { "name": "Fraud (Frode)", "at": [172, 294], "major": true, "note": "Second means of injury (XI.25): peculiar to human intellect and therefore spans both deeper circles (VIII and IX)." },
+    { "name": "Misuse of Reason (Leeds Gloss)", "at": [162, 540], "major": true, "note": "Secondary scholarly commentary (Leeds Centre for Dante Studies): explains why fraud's corruption of intellect outweighs brute force." },
+    { "name": "Canto XI Audit Matrix", "at": [960, 420], "major": true, "note": "Line-by-line concordance of Inferno XI.16–66 distinguishing Virgil's primary Italian text, Longfellow translation, and secondary gloss." }
+  ],
+  "spec": {
+    "split": 0.445,
+    "meta": {
+      "plateCode": "MYTHOGRAPH COSMOLOGICAL ATLAS · INFERNO XI",
+      "title": "INFERNO XI · THREE CIRCLES & THREE ROUNDS",
+      "subtitle": "Why Do Three Rounds Occupy Only One of Three Circles? · Force by Object vs. Fraud by Trust",
+      "footerLeft": "Sources: Dante, Inferno XI.16–66 (Wikisource It. & Longfellow PG 1001); Leeds Centre for Dante Studies. Limit: covers XI.16–66 only; supplies no physical descent dimensions."
+    },
+    "metaRows": [
+      { "label": "TEXT", "value": "Dante Alighieri · Inferno XI.16–66" },
+      { "label": "ORDER", "value": "Outside-In: Circle VII (3 Rounds) -> VIII -> IX" },
+      { "label": "LIMIT", "value": "Two Qualitative Axes · No Single Numeric Scale" }
+    ],
+    "astrolabe": {
+      "panelTitle": "I. THREE LOWER CIRCLES (OUTSIDE IN · CANTO XI)",
+      "panelSubtitle": "Circle VII Violence (3 Rounds) Enclosing Circle VIII Simple Fraud & Disk IX Treachery",
+      "nodeRadiusFrac": 0.79,
+      "boundary": {
+        "rInFrac": 0.94,
+        "rOutFrac": 1.0,
+        "topLabel": "LOWER HELL WITHIN THE WALLS OF DIS  ·  CANTO XI",
+        "bottomLabel": "MALIZIA HAS INJURY AS ITS END: BY FORCE OR BY FRAUD",
+        "color": "#e06370",
+        "flecks": true,
+        "note": "Virgil pauses beside the tomb of Pope Anastasius (XI.16–66) to map the three lower circles descending beneath the rocky cliff."
+      },
+      "core": {
+        "id": "treachery",
+        "title": ["CIRCLE IX", "TREACHERY"],
+        "subtitle": "Added Faith Betrayed",
+        "rFrac": 0.172,
+        "color": "#52d4cc",
+        "style": "heart",
+        "badges": ["Innermost Disk", "XI.61–66"],
+        "note": "Circle IX (Cocytus) rendered as the innermost disk: betrayal breaks not only natural human love but an added special trust (kin, country, guests, lords).",
+        "relatedIds": ["row-treachery", "fraud-cat", "cocytus-zones"]
+      },
+      "cornerNotes": [
+        {
+          "corner": "tl",
+          "title": "OUTSIDE IN",
+          "color": "#e06370",
+          "lines": ["VII Violence -> VIII Simple", "Fraud -> IX Betrayal disk"]
+        },
+        {
+          "corner": "tr",
+          "title": "ASYMMETRY",
+          "color": "#f2c45a",
+          "icon": "diamond",
+          "lines": ["Force divides by object;", "Fraud divides by trust"]
+        },
+        {
+          "corner": "bl",
+          "title": "LEEDS GLOSS [SEC.]",
+          "color": "#d8a8ff",
+          "icon": "star",
+          "lines": ["Scholarly note on misuse", "of intellect kept separate"]
+        },
+        {
+          "corner": "br",
+          "title": "SCOPE LIMIT",
+          "color": "#9ec2dc",
+          "lines": ["XI.16–66 only; excludes", "upper circles & geometry"]
+        }
+      ],
+      "rings": [
+        {
+          "id": "simple-fraud",
+          "rInFrac": 0.222,
+          "rOutFrac": 0.352,
+          "topLabel": "CIRCLE VIII · SIMPLE FRAUD",
+          "bottomLabel": "NATURAL BOND VIOLATED · XI.52–60",
+          "color": "#f2c45a",
+          "badges": ["No Special Trust", "XI.52–60"],
+          "note": "Second of the three lower circles: fraud practiced against those who do not repose special trust, severing only the universal bond of love nature makes.",
+          "relatedIds": ["row-simple", "fraud-cat", "malebolge-node"]
+        },
+        {
+          "id": "violence-rounds",
+          "label": "Circle VII · Violence (3 Rounds)",
+          "rInFrac": 0.402,
+          "rOutFrac": 0.606,
+          "sectors": [
+            {
+              "id": "neighbor",
+              "name": "ROUND I · NEIGHBOUR",
+              "nameLines": ["ROUND I", "NEIGHBOUR"],
+              "aspect": "Person & Goods · XI.28–39",
+              "a0": -90,
+              "a1": 26,
+              "color": "#e06370",
+              "note": "First round (girone) of Circle VII (XI.28–39): force against one's neighbour or their possessions — murderers, tyrants, and plunderers.",
+              "relatedIds": ["row-r1", "force-cat"]
+            },
+            {
+              "id": "self",
+              "name": "ROUND II · SELF",
+              "nameLines": ["ROUND II", "SELF & GOODS"],
+              "aspect": "Own Person · XI.40–45",
+              "a0": 30,
+              "a1": 146,
+              "color": "#df8b5b",
+              "note": "Second round (girone) of Circle VII (XI.40–45): force against oneself and one's own substance — suicides and reckless squanderers.",
+              "relatedIds": ["row-r2", "force-cat"]
+            },
+            {
+              "id": "god",
+              "name": "ROUND III · DIVINITY",
+              "nameLines": ["ROUND III", "GOD & NATURE"],
+              "aspect": "Divinity & Art · XI.46–51",
+              "a0": 150,
+              "a1": 266,
+              "color": "#d8a8ff",
+              "note": "Innermost round (girone) of Circle VII (XI.46–51): force against God, Nature, and Art — blasphemers, sodomites, and usurers.",
+              "relatedIds": ["row-r3", "force-cat"]
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        { "id": "anc-dis", "name": "Midnight at Dis (XI.16)", "subtitle": "Virgil's Discourse", "angle": -90, "glyph": "diamond", "color": "#e4bf74", "note": "Anchor dc-midnight-dis: Virgil pauses beside the tomb of Anastasius to explain the three lower circles." },
+        { "id": "anc-phlegethon", "name": "Circle VII Descent", "subtitle": "Force: 3 Rounds", "angle": 30, "glyph": "spear", "color": "#e06370", "note": "Boundary of the violent circle subdivided into three distinct rounds by object." },
+        { "id": "anc-geryon", "name": "Geryon Transit", "subtitle": "Violence -> Fraud", "angle": 150, "glyph": "shard", "color": "#f2c45a", "note": "Anchor dc-gerion: monster of fraud carrying Dante and Virgil down out of Circle VII toward Malebolge." },
+        { "id": "anc-cocytus", "name": "Cocytus Core", "subtitle": "dc-cocytus-lucifer", "angle": 270, "glyph": "orb", "color": "#52d4cc", "note": "Anchor dc-cocytus-lucifer: innermost frozen destination of Circle IX betrayal." }
+      ],
+      "nodes": [
+        {
+          "id": "injury-root",
+          "name": "Malizia / Injury",
+          "aspect": "Root End · XI.22–24",
+          "angle": -90,
+          "kind": "human",
+          "color": "#e4bf74",
+          "note": "Virgil's starting distinction (XI.22–24): every malice hated in Heaven aims at injury (ingiuria), enacted either by force or by fraud.",
+          "relatedIds": ["row-injury"],
+          "conduits": [
+            { "from": "neighbor", "fromAngle": -84, "type": "derived" },
+            { "from": "core", "viaAngle": -92, "type": "arterial" }
+          ]
+        },
+        {
+          "id": "force-cat",
+          "name": "Force (Forza)",
+          "aspect": "Circle VII · 3 Objects",
+          "angle": -26,
+          "kind": "human",
+          "color": "#e06370",
+          "note": "First means of injury: occupies Circle VII exclusively, subdivided into three rounds according to the three kinds of person (Neighbour, Self, God).",
+          "relatedIds": ["row-r1", "row-r2", "row-r3"],
+          "conduits": [
+            { "from": "neighbor", "fromAngle": -28, "type": "derived" },
+            { "from": "self", "fromAngle": 34, "type": "derived" },
+            { "from": "god", "fromAngle": 258, "type": "derived" }
+          ]
+        },
+        {
+          "id": "upper-limit",
+          "name": "Upper Circles",
+          "aspect": "Outside XI.16–66",
+          "angle": 38,
+          "kind": "scar",
+          "color": "#9ec2dc",
+          "note": "Scope limit: this plate models the three lower circles explained in XI.16–66; earlier circles of incontinence and physical descent dimensions are excluded.",
+          "relatedIds": ["card-limit"],
+          "conduits": [{ "from": "self", "fromAngle": 46, "type": "scar" }]
+        },
+        {
+          "id": "cocytus-zones",
+          "name": "Special Trust",
+          "aspect": "Circle IX · XI.61–66",
+          "angle": 100,
+          "kind": "human",
+          "color": "#52d4cc",
+          "note": "Added bond of special faith broken in Circle IX: severs both natural love and pledged trust, placing traitors at the center.",
+          "relatedIds": ["row-treachery", "treachery"],
+          "conduits": [{ "from": "core", "viaAngle": 100, "type": "arterial" }]
+        },
+        {
+          "id": "malebolge-node",
+          "name": "Natural Bond",
+          "aspect": "Circle VIII · XI.52–60",
+          "angle": 148,
+          "kind": "human",
+          "color": "#f2c45a",
+          "note": "Simple fraud violates only the natural tie uniting all humans, filling the second lower circle (Malebolge: flatterers, hypocrites, thieves, etc.).",
+          "relatedIds": ["row-simple", "simple-fraud"],
+          "conduits": [{ "from": "core", "viaAngle": 148, "type": "kin" }]
+        },
+        {
+          "id": "reason-gloss",
+          "name": "Misuse of Reason",
+          "aspect": "Leeds Gloss [Sec.]",
+          "angle": 188,
+          "kind": "anomaly",
+          "color": "#d8a8ff",
+          "note": "Secondary scholarly commentary (Montemaggi, Treherne & Rowson, Leeds): fraud corrupts intellect, the faculty proper to humanity, explaining its deeper gravity.",
+          "relatedIds": ["row-reason", "card-leeds"],
+          "conduits": [{ "from": "god", "fromAngle": 190, "type": "blind" }]
+        },
+        {
+          "id": "fraud-cat",
+          "name": "Fraud (Frode)",
+          "aspect": "Spans VIII & IX",
+          "angle": 228,
+          "kind": "human",
+          "color": "#f2c45a",
+          "note": "Unlike Force, Fraud is not confined to one circle: it divides qualitatively by trust broken across both Circle VIII and Circle IX.",
+          "relatedIds": ["row-simple", "row-treachery", "row-injury"],
+          "conduits": [
+            { "from": "core", "viaAngle": 228, "type": "arterial" },
+            { "from": "god", "fromAngle": 232, "type": "kin" }
+          ]
+        }
+      ]
+    },
+    "spine": {
+      "title": "VIRGIL'S TAXONOMIC DESCENT · CANTO XI.16–66 (NON-NUMERIC QUALITATIVE AXES)",
+      "steps": [
+        { "step": "I", "label": "Malizia", "sub": "End Is Injury", "color": "#e4bf74", "note": "XI.22–24: Every malice hated in Heaven aims at injury (ingiuria)." },
+        { "step": "II", "label": "Two Means", "sub": "Force vs. Fraud", "color": "#e06370", "note": "XI.24–27: Injury proceeds either by force (forza) or by fraud (frode)." },
+        { "step": "III", "label": "Circle VII", "sub": "3 Rounds (Object)", "color": "#df8b5b", "note": "XI.28–51: Violence divides into 3 rounds by target: Neighbour, Self, God." },
+        { "step": "IV", "label": "Circle VIII", "sub": "Natural Bond", "color": "#f2c45a", "note": "XI.52–60: Simple fraud severs universal human love without special trust." },
+        { "step": "V", "label": "Circle IX", "sub": "Added Faith", "color": "#52d4cc", "note": "XI.61–66: Treachery betrays added special faith at the innermost disk." }
+      ],
+      "footnote": "Limit: Force (by object) & Fraud (by trust) share no single numeric scale."
+    },
+    "matrix": {
+      "panelTitle": "II. CANTO XI.16–66 · CIRCLE, ROUND & EVIDENCE CONCORDANCE",
+      "panelSubtitle": "Italian Wikisource Primary Text, Longfellow Translation & Separate Leeds Scholarly Gloss",
+      "rowHeaderTitle": "ORDER",
+      "rowHeaderSub": "Canto XI Lines",
+      "columns": [
+        { "id": "axis", "title": "CRITERION", "sub": "How Divided" },
+        { "id": "scope", "title": "INTERIOR", "sub": "Subdivision" },
+        { "id": "lines", "title": "LOCATOR", "sub": "Inferno XI" },
+        { "id": "evidence", "title": "WITNESS", "sub": "Primary / Sec." }
+      ],
+      "rows": [
+        {
+          "id": "row-injury",
+          "prefix": "Root",
+          "name": "INJURY",
+          "sub": "Force & Fraud",
+          "color": "#e4bf74",
+          "relatedIds": ["injury-root", "force-cat", "fraud-cat"],
+          "note": "Virgil introduces three lower circles and splits malice into two means of injury: force and fraud.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["Means of", "injury"], "sub": "Forza / Frode" },
+            "scope": { "state": "occupied", "label": ["3 cerchietti"], "sub": "Lower circles" },
+            "lines": { "state": "occupied", "label": ["XI.16–27"], "sub": "Opening frame" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "It. & Longfellow" }
+          }
+        },
+        {
+          "id": "row-r1",
+          "prefix": "VII · Round 1",
+          "name": "NEIGHBOUR",
+          "sub": "Person & Goods",
+          "color": "#e06370",
+          "relatedIds": ["neighbor", "force-cat"],
+          "note": "First round of Circle VII: violence against one's neighbour and their possessions.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["By object"], "sub": "Force (Forza)" },
+            "scope": { "state": "occupied", "label": ["Round 1 of 3"], "sub": "Outer girone" },
+            "lines": { "state": "occupied", "label": ["XI.28–39"], "sub": "First round" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "Base view" }
+          }
+        },
+        {
+          "id": "row-r2",
+          "prefix": "VII · Round 2",
+          "name": "SELF",
+          "sub": "Self & Goods",
+          "color": "#df8b5b",
+          "relatedIds": ["self", "force-cat"],
+          "note": "Second round of Circle VII: violence against oneself and one's own goods.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["By object"], "sub": "Force (Forza)" },
+            "scope": { "state": "occupied", "label": ["Round 2 of 3"], "sub": "Middle girone" },
+            "lines": { "state": "occupied", "label": ["XI.40–45"], "sub": "Second round" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "Base view" }
+          }
+        },
+        {
+          "id": "row-r3",
+          "prefix": "VII · Round 3",
+          "name": "DIVINITY",
+          "sub": "God & Nature",
+          "color": "#d8a8ff",
+          "relatedIds": ["god", "force-cat"],
+          "note": "Innermost round of Circle VII: violence against Divinity, Nature, and Art.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["By object"], "sub": "Force (Forza)" },
+            "scope": { "state": "occupied", "label": ["Round 3 of 3"], "sub": "Inner girone" },
+            "lines": { "state": "occupied", "label": ["XI.46–51"], "sub": "Third round" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "Base view" }
+          }
+        },
+        {
+          "id": "row-simple",
+          "prefix": "Circle VIII",
+          "name": "SIMPLE FRAUD",
+          "sub": "Natural Bond",
+          "color": "#f2c45a",
+          "relatedIds": ["simple-fraud", "fraud-cat", "malebolge-node"],
+          "note": "Second lower circle: fraud without a special bond, breaking only natural human fellowship.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["By trust"], "sub": "Natural bond" },
+            "scope": { "state": "occupied", "label": ["No special", "trust"], "sub": "2nd lower ring" },
+            "lines": { "state": "occupied", "label": ["XI.52–60"], "sub": "Simple fraud" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "Base view" }
+          }
+        },
+        {
+          "id": "row-treachery",
+          "prefix": "Circle IX",
+          "name": "TREACHERY",
+          "sub": "Added Faith",
+          "color": "#52d4cc",
+          "highlightTag": "CORE DISK",
+          "relatedIds": ["treachery", "fraud-cat", "cocytus-zones"],
+          "note": "Innermost central disk: betrayal breaking both natural love and added special trust.",
+          "cells": {
+            "axis": { "state": "occupied", "label": ["By trust"], "sub": "Special faith" },
+            "scope": { "state": "occupied", "label": ["Center disk"], "sub": "Betrayal core" },
+            "lines": { "state": "occupied", "label": ["XI.61–66"], "sub": "Betrayal" },
+            "evidence": { "state": "occupied", "label": ["Primary"], "sub": "Base view" }
+          }
+        },
+        {
+          "id": "row-reason",
+          "prefix": "Commentary",
+          "name": "REASON GLOSS",
+          "sub": "Leeds Studies",
+          "color": "#c89ce6",
+          "highlightTag": "SECONDARY",
+          "relatedIds": ["reason-gloss", "fraud-cat"],
+          "note": "Secondary scholarly rationale (Leeds Centre for Dante Studies): fraud misuses intellect, unique to human beings.",
+          "cells": {
+            "axis": { "state": "contested", "label": ["Intellect", "misused"], "sub": "Why deeper" },
+            "scope": { "state": "contested", "badge": "SECONDARY", "label": ["Gloss on", "Fraud"], "sub": "Toggled layer" },
+            "lines": { "state": "occupied", "label": ["Leeds p. 7"], "sub": "Major Themes" },
+            "evidence": { "state": "contested", "label": ["Secondary"], "sub": "Commentary" }
+          }
+        }
+      ],
+      "footerStrip": {
+        "title": "WITNESSES, ANCHORS & SCOPE BOUNDARIES · INFERNO XI",
+        "items": [
+          { "id": "card-it", "card": "ITALIAN TEXT", "occupant": "Inferno XI", "sub": "Wikisource", "highlight": true, "glyph": "compass", "note": "Primary Italian text of Inferno XI.16–66 establishing cerchietti, gironi, forza, and frode." },
+          { "id": "card-longfellow", "card": "TRANSLATION", "occupant": "Longfellow", "sub": "Gutenberg 1001", "glyph": "eye", "note": "Henry Wadsworth Longfellow translation mapping circles and rounds in English." },
+          { "id": "card-leeds", "card": "COMMENTARY", "occupant": "Leeds Studies", "sub": "Intellect & Trust", "glyph": "star", "relatedIds": ["reason-gloss", "row-reason"], "note": "Montemaggi, Treherne & Rowson (Leeds): secondary discussion of reason and betrayal." },
+          { "id": "card-geryon", "card": "ANCHOR", "occupant": "Geryon & Dis", "sub": "dc-gerion", "glyph": "shard", "note": "Navigation anchors linking Canto XI to the descent out of Violence toward Cocytus." },
+          { "id": "card-limit", "card": "SCOPE LIMIT", "occupant": "XI.16–66 Only", "sub": "No Dimensions", "glyph": "obelisk", "relatedIds": ["upper-limit"], "note": "Supplies neither a classification of upper circles nor geometric dimensions of descent." }
+        ]
+      }
+    },
+    "legend": [
+      {
+        "title": "CONCENTRIC & TAXONOMIC KEY",
+        "weight": 1.12,
+        "items": [
+          { "swatch": "line", "color": "#e06370", "label": "Force -> 3 Violence Rounds" },
+          { "swatch": "line", "color": "#52d4cc", "label": "Fraud -> Core Betrayal" },
+          { "swatch": "dotted", "color": "#f2c45a", "label": "Natural Bond (VIII)" },
+          { "swatch": "dashed", "color": "#9ec2dc", "label": "Outside XI.16–66 Scope" },
+          { "swatch": "diamond", "color": "#d8a8ff", "label": "Secondary Scholarly Gloss" }
+        ]
+      },
+      {
+        "title": "CONCORDANCE STATE KEY",
+        "weight": 1.20,
+        "items": [
+          { "swatch": "card-occupied", "color": "#e06370", "label": "Primary Inferno XI Text" },
+          { "swatch": "card-contested", "color": "#d8a8ff", "label": "Secondary Commentary" },
+          { "swatch": "text", "label": "Outside-In: VII (3 Rounds) -> VIII -> IX Disk" }
+        ]
+      },
+      {
+        "title": "ANALYTICAL QUESTION",
+        "weight": 0.72,
+        "items": [
+          { "swatch": "text", "label": "Why 3 rounds in only 1 circle?" },
+          { "swatch": "text", "label": "Force = object; Fraud = trust." }
+        ]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full Trace" },
+      { "id": "upstream", "label": "Upstream Sources" },
+      { "id": "downstream", "label": "Downstream Flow" }
+    ],
+    "lenses": [
+      { "id": "core", "label": "Circle IX · Treachery", "group": "Three Lower Circles" },
+      { "id": "simple-fraud", "label": "Circle VIII · Simple Fraud", "group": "Three Lower Circles" },
+      { "id": "violence-rounds", "label": "Circle VII · Three Rounds", "group": "Three Lower Circles" },
+      { "id": "orbitals", "label": "Categories & Limits", "group": "Three Lower Circles" },
+      { "id": "anomalies", "label": "Leeds Gloss & Scope", "group": "Three Lower Circles" }
+    ],
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "expand-violence-three-rounds",
+        "label": "Expand Violence · Three Rounds (VII)",
+        "note": "Illuminates the three subdivisions of Circle VII (Neighbour, Self, Divinity/Nature) while preserving Circle IX betrayal at the center.",
+        "lens": "violence-rounds"
+      },
+      {
+        "id": "fraud-two-circles",
+        "label": "Fraud Across Circles VIII & IX",
+        "note": "Traces Fraud across both deeper circles: violation of natural love (VIII) and betrayal of added special faith (IX).",
+        "focusId": "fraud-cat"
+      },
+      {
+        "id": "cocytus-betrayal-core",
+        "label": "Circle IX · Added Faith Betrayed",
+        "note": "Focuses the innermost betrayal disk (Inferno XI.61–66) and its upstream roots in Malizia and Fraud.",
+        "lens": "core",
+        "focusId": "treachery"
+      },
+      {
+        "id": "scholarly-reason-commentary",
+        "label": "Secondary Gloss · Misuse of Reason",
+        "note": "Toggles the Leeds scholarly commentary explaining fraud's gravity separately from Virgil's primary canto lines.",
+        "lens": "anomalies",
+        "focusId": "reason-gloss"
+      },
+      {
+        "id": "force-to-three-objects",
+        "label": "Force (Forza) -> Three Objects",
+        "note": "Traces Force across Neighbour (XI.28–39), Self (XI.40–45), and Divinity/Nature (XI.46–51).",
+        "mode": "upstream",
+        "focusId": "force-cat"
+      }
+    ]
+  }
+}
