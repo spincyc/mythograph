@@ -5,6 +5,12 @@
   const INTERACTIVE_TARGET_SELECTOR =
     'button, a, summary, input, textarea, select, [contenteditable="true"], [role="button"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"]';
 
+  function validBibleVerse(code, cv) {
+    const chapters = MR.atlasData.bible?.find(([id]) => id === code)?.[4];
+    const match = /^([1-9]\d*):([1-9]\d*)$/.exec(cv);
+    return Boolean(match && Number(match[2]) <= chapters?.[Number(match[1]) - 1]);
+  }
+
   function bindCompanions() {
     const dialog = $("bibleDialog");
     // Each reader loads on demand. In the single-file edition we already
@@ -26,9 +32,10 @@
     }
     if (MR.atlasData.bible) {
       MR.openBible = (code = "GEN", cv = "1:1", track = "") => {
-        if (!MR.atlasData.bible.some(([id]) => id === code) || !/^\d+:\d+$/.test(cv)) return;
-        if (track && !MR.atlasData.travels?.some(([id]) => id === track)) return;
+        if (!validBibleVerse(code, cv)) return false;
+        if (track && !MR.atlasData.travels?.some(([id]) => id === track)) return false;
         open("bible", "Douay-Rheims Bible", code + "/" + cv + (track ? "/Map/" + track : ""));
+        return true;
       };
       $("openBible").hidden = false;
       $("openBible").onclick = () => MR.openBible("GEN", "11:31", "abraham");
@@ -313,6 +320,19 @@
       return;
     }
     if ($("compareDialog")?.open) $("compareDialog").close();
+    if (id.startsWith("bible/")) {
+      const match = /^bible\/([A-Z0-9]{3})\/(\d+:\d+)$/.exec(id);
+      if (!match || route.hasParams) return;
+      if (typeof MR.openBible !== "function") {
+        MR.showToast?.("Douay-Rheims Bible is available in the full Mythograph build.", 3400);
+        return;
+      }
+      if (!validBibleVerse(match[1], match[2])) return;
+      // Consume the link so Back from bible.html cannot immediately reopen it.
+      history.replaceState(history.state, "", location.pathname + location.search);
+      MR.openBible(match[1], match[2]);
+      return;
+    }
     if (!id) {
       if ($("library").hidden) {
         MR._syncingHash = true;
@@ -428,6 +448,7 @@
     if (MR.parseHashRoute().worldId) {
       await syncFromHash();
     }
+    MR.restoreBibleReturn?.();
   }
 
   MR.boot = boot;

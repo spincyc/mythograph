@@ -9,6 +9,13 @@
     { id: "Reading, Witnesses & Architecture", short: "Reading", full: "Reading, Witnesses & Architecture" },
   ];
 
+  const EVIDENCE_LABELS = {
+    primary: "Primary",
+    secondary: "Secondary",
+    disputed: "Disputed",
+    inferred: "Inferred",
+  };
+
   const CHART_LABELS = {
     timeline: "Timeline",
     diagram: "Diagram",
@@ -203,10 +210,10 @@
     const activePos = list.indexOf(active);
     const qFold = fold(cmpState.query);
     const rawEntries = active.entries || [];
-    const hasNonPrimary = rawEntries.some((e) => e.evidence && e.evidence !== "primary");
+    const hasNonPrimary = rawEntries.some((e) => e.evidence !== "primary");
     const visibleEntries = rawEntries
       .map((entry, idx) => ({ entry, idx }))
-      .filter(({ entry }) => !cmpState.primaryOnly || !entry.evidence || entry.evidence === "primary");
+      .filter(({ entry }) => !cmpState.primaryOnly || entry.evidence === "primary");
     const hiddenByPrimary = rawEntries.length - visibleEntries.length;
 
     const railHtml = list
@@ -227,8 +234,8 @@
       .map(({ entry, idx }) => {
         const ch = entry.chart || "land";
         const chLabel = CHART_LABELS[ch] || ch;
-        const evClass = entry.evidence || "primary";
-        const evLabel = evClass === "secondary" ? "Secondary" : evClass === "disputed" ? "Disputed" : "Primary";
+        const evClass = Object.hasOwn(EVIDENCE_LABELS, entry.evidence) ? entry.evidence : "unknown";
+        const evLabel = EVIDENCE_LABELS[evClass] || "Unclassified";
         const isMatched = Boolean(qFold && entryMatchesQuery(entry, qFold));
         const isRecent = idx === cmpState.highlightIdx;
         const canOpen = entry.bibleRef ? Boolean(MR.openBible) : Boolean(MR.worldsById?.has(entry.worldId));
@@ -294,7 +301,7 @@
         </div>
         ${
           hiddenByPrimary > 0
-            ? `<div class="cmp-gap-note">Primary-only view active: ${hiddenByPrimary} secondary or disputed ${hiddenByPrimary === 1 ? "witness" : "witnesses"} withheld without bridging adjacent rows.</div>`
+            ? `<div class="cmp-gap-note">${hiddenByPrimary} ${hiddenByPrimary === 1 ? "witness" : "witnesses"} without primary evidence hidden.</div>`
             : ""
         }
         <div class="cmp-grid">${cardsHtml}</div>
@@ -362,10 +369,23 @@
     if (!Array.isArray(MR.navReturnStack)) MR.navReturnStack = [];
     const top = MR.navReturnStack[MR.navReturnStack.length - 1];
     if (top && top.kind === "compare" && top.atlasId === atlas.id && top.entryIdx === entryIdx) {
+      Object.assign(top, snap);
       MR.renderNavBackPill?.();
-      return;
+      return top;
     }
     MR.pushNavReturn?.(snap);
+    return snap;
+  }
+
+  // Back can resume this document from the browser cache or boot a fresh one.
+  function restoreBibleReturn() {
+    const snap = history.state?.compareReturn;
+    if (snap?.kind !== "compare") return;
+    const { compareReturn, ...rest } = history.state;
+    history.replaceState(rest, "");
+    const top = MR.navReturnStack?.at(-1);
+    if (top?.atlasId !== snap.atlasId || top.entryIdx !== snap.entryIdx) MR.pushNavReturn(snap);
+    return MR.navigateBack();
   }
 
   async function openCompareEntry(entryIdx) {
@@ -380,8 +400,20 @@
         MR.showToast?.("Douay-Rheims Bible is available in the full Mythograph build.", 3400);
         return false;
       }
+      const snap = pushCompareReturn(atlas, entryIdx);
+      const inline = $("bible-data");
+      if (!inline) history.replaceState({ ...history.state, compareReturn: snap }, "");
       if (dialog?.open) dialog.close();
-      MR.openBible(entry.bibleRef.code, entry.bibleRef.cv, entry.bibleRef.track || "");
+      if (MR.openBible(entry.bibleRef.code, entry.bibleRef.cv, entry.bibleRef.track || "") === false) {
+        if (inline) MR.navigateBack();
+        else restoreBibleReturn();
+        return false;
+      }
+      if (inline) {
+        $("bibleDialog").addEventListener("close", () => {
+          if (MR.navReturnStack.at(-1) === snap) MR.navigateBack();
+        }, { once: true });
+      }
       return true;
     }
 
@@ -515,6 +547,10 @@
       return baseNavigateBack ? baseNavigateBack() : false;
     };
 
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) restoreBibleReturn();
+    });
+
     const pill = $("navBackPill");
     if (pill) pill.onclick = () => MR.navigateBack?.();
 
@@ -585,6 +621,7 @@
     }
   }
 
+  MR.restoreBibleReturn = restoreBibleReturn;
   MR.loadComparisons = loadComparisons;
   MR.openCompare = openCompare;
   MR.bindCompareEvents = bindCompareEvents;
