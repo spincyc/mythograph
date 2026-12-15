@@ -1,0 +1,1518 @@
+{
+  "title": "What can a circle mean?",
+  "summary": "Two cosmologies and two mandalas give circles distinct jobs. They mark recurrence, moral enclosure, the claims of a verse and the offices awarded to five travellers.",
+  "targets": [
+    "wheel-of-time-timeline",
+    "divine-comedy-timeline",
+    "middle-earth-timeline",
+    "journey-to-the-west-timeline"
+  ],
+  "confidence": "high for cited passages, interpretive for layouts",
+  "version": 1,
+  "contract": {
+    "status": "Proposed analytical data, separate from live map manifests.",
+    "coordinates": "Zero-based indices into ordered, categorical columns and rows. Project the listed nodes using the specified layout. Paths and traces follow the listed order. Read radial spokes outward, rings outside in. Stack repeated cells by supplied ID order or document order. Positions and view names are editorial. A missing cell makes no assertion.",
+    "keys": "Scope node and edge IDs by plate ID. Resolve anchors.event only inside target. Anchors navigate, never supply evidence.",
+    "evidence": "Refs are dossier-local indices into sources and parallel citations. Locator identifies passages. Primary reports include beliefs as attributed. Secondary identifies external interpretation. Inferred comparisons join passages. Disputed marks unresolved alternatives.",
+    "filter": "Select nodes by visible layer. Select edges by layer only when both endpoints are visible. Retain order and empty slots. Never bridge filtered paths. Tests are exact ordered ID lists. Render the same list as a keyboard-readable table.",
+    "style": "Keep arrows directional and labels visible on focus. Draw reported or intended outcomes with an open arrow, inferred comparisons with dashes and disputed readings with a question mark. Spell out evidence in export. Stroke widths and mark areas have no quantitative meaning."
+  },
+  "sources": [
+    "https://us.macmillan.com/books/9781250862051/theeyeoftheworld/",
+    "https://reactormag.com/jordancon-interview-with-alan-romanczuk//",
+    "https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XI",
+    "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+    "https://ahc.leeds.ac.uk/discover-dante/doc/inferno/page/7",
+    "https://www.tolkienestate.com/audio-visual/audio/",
+    "https://tolkiengateway.net/wiki/Ring-inscription",
+    "https://www.tolkienestate.com/painting/the-lord-of-the-rings/",
+    "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E"
+  ],
+  "citations": [
+    {
+      "url": "https://us.macmillan.com/books/9781250862051/theeyeoftheworld/",
+      "type": "primary",
+      "label": "Robert Jordan, The Eye of the World, ch. 1, An Empty Road, Tor excerpt."
+    },
+    {
+      "url": "https://reactormag.com/jordancon-interview-with-alan-romanczuk//",
+      "type": "secondary",
+      "label": "Richard Fife, JordanCon interview with Alan Romanczuk, Reactor, 2010. Editorial commentary on the structure of the Wheel."
+    },
+    {
+      "url": "https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XI",
+      "type": "primary",
+      "label": "Dante Alighieri, Inferno XI, Italian text, Wikisource."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/1001/pg1001.txt",
+      "type": "primary",
+      "label": "Dante Alighieri, Inferno XI, Henry Wadsworth Longfellow translation, Project Gutenberg 1001."
+    },
+    {
+      "url": "https://ahc.leeds.ac.uk/discover-dante/doc/inferno/page/7",
+      "type": "secondary",
+      "label": "Vittorio Montemaggi, Matthew Treherne and Abi Rowson, Major Themes, Sin. Leeds Centre for Dante Studies and Devers Program."
+    },
+    {
+      "url": "https://www.tolkienestate.com/audio-visual/audio/",
+      "type": "primary",
+      "label": "J. R. R. Tolkien, The Fellowship of the Ring I.2, The Shadow of the Past. Tolkien Estate catalogue of the author’s reading."
+    },
+    {
+      "url": "https://tolkiengateway.net/wiki/Ring-inscription",
+      "type": "secondary",
+      "label": "Tolkien Gateway, Ring-inscription, transcription of the Ring-verse in I.2. Used for the text of the verse."
+    },
+    {
+      "url": "https://www.tolkienestate.com/painting/the-lord-of-the-rings/",
+      "type": "secondary",
+      "label": "Tolkien Estate, illustrations for The Lord of the Rings, caption for the inscription revealed by fire."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+      "type": "primary",
+      "label": "西遊記, chapter 100, Chinese Wikisource, revision 1500545. English labels are descriptive glosses."
+    }
+  ],
+  "plates": [
+    {
+      "id": "wheel-age-return",
+      "title": "The Wheel of Time · The returning Age and the fading story",
+      "archetype": "cosmology",
+      "target": "wheel-of-time-timeline",
+      "anchors": [
+        {
+          "event": "wot-mount",
+          "relation": "Prologue context before chapter 1"
+        },
+        {
+          "event": "wot-winternight",
+          "relation": "Subsequent Two Rivers action"
+        }
+      ],
+      "question": "Can a cycle repeat even when its story is lost?",
+      "layout": {
+        "projection": "cycle",
+        "ring": [
+          "wheel",
+          "return"
+        ],
+        "recurrence": "e7",
+        "stages": [
+          "memory",
+          "legend",
+          "myth"
+        ],
+        "spokes": {
+          "count": 7,
+          "when": "commentary",
+          "sourceNode": "spokes",
+          "scale": "categorical"
+        },
+        "columns": [
+          "Wheel",
+          "Age",
+          "Recollection"
+        ],
+        "rows": [
+          "Whole",
+          "Local instance",
+          "Transmission",
+          "Return"
+        ],
+        "rule": "Use one return arc for recurrence. Show the memory sequence as a separate strip that stops at forgetting."
+      },
+      "nodes": [
+        {
+          "id": "wheel",
+          "name": "Wheel",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "The opening frames time as recurring.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "age",
+          "name": "Third Age",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Qualified as a name used by some.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, opening wind and naming of the Third Age"
+        },
+        {
+          "id": "wind",
+          "name": "Wind in the Mountains of Mist",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "The narrative chooses a local start.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, opening wind and naming of the Third Age"
+        },
+        {
+          "id": "memory",
+          "name": "Memory",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "A remainder of a passing Age.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "legend",
+          "name": "Legend",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "An intermediate form of transmission.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "myth",
+          "name": "Myth",
+          "column": 2,
+          "row": 2,
+          "layer": "base",
+          "note": "Subject to eventual forgetting.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "return",
+          "name": "Age returns",
+          "column": 1,
+          "row": 3,
+          "layer": "base",
+          "note": "The originating Age recurs after the story has faded.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "spokes",
+          "name": "Seven Ages",
+          "column": 2,
+          "row": 0,
+          "layer": "commentary",
+          "note": "The interview describes seven spokes and variation between turns.",
+          "evidence": "secondary",
+          "refs": [
+            1
+          ],
+          "locator": "JordanCon, Romanczuk on the seven spokes and variations between turnings"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "wheel",
+          "to": "age",
+          "kind": "instance",
+          "label": "Named instance",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, opening wind and naming of the Third Age"
+        },
+        {
+          "id": "e2",
+          "from": "age",
+          "to": "wind",
+          "kind": "opening",
+          "label": "Local beginning",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, opening wind and naming of the Third Age"
+        },
+        {
+          "id": "e3",
+          "from": "wheel",
+          "to": "memory",
+          "kind": "residue",
+          "label": "Passing Ages leave memories",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "e4",
+          "from": "memory",
+          "to": "legend",
+          "kind": "transmission",
+          "label": "Becomes legend",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "e5",
+          "from": "legend",
+          "to": "myth",
+          "kind": "transmission",
+          "label": "Fades to myth",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "e6",
+          "from": "myth",
+          "to": "return",
+          "kind": "loss",
+          "label": "Forgotten by the return",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "e7",
+          "from": "return",
+          "to": "wheel",
+          "kind": "recurrence",
+          "label": "Age recurs",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, recurrence and the fading of memory"
+        },
+        {
+          "id": "e8",
+          "from": "spokes",
+          "to": "wheel",
+          "kind": "commentary",
+          "label": "Interprets the structure",
+          "layer": "commentary",
+          "evidence": "secondary",
+          "refs": [
+            1
+          ],
+          "locator": "JordanCon, Romanczuk on the seven spokes and variations between turnings"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "commentary"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The passage permits a local opening within cyclical time. Its chain of transmitted stories can end in oblivion even though an Age comes again.",
+        "evidence": "inferred",
+        "refs": [
+          0
+        ],
+        "locator": "Ch. 1, recurrence and the fading of memory · Ch. 1, opening wind and naming of the Third Age"
+      },
+      "limit": "The seven-spoke commentary sets a count. No equal duration, unique year zero or literal replay of individual lives is implied.",
+      "interaction": "Reveal the editorial commentary to place seven unweighted ticks around the return arc. Keep the local wind in view.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "wheel",
+            "age",
+            "wind",
+            "memory",
+            "legend",
+            "myth",
+            "return",
+            "spokes"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "wheel",
+            "age",
+            "wind",
+            "memory",
+            "legend",
+            "myth",
+            "return"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inferno-lower-orders",
+      "title": "Inferno · Three circles and three rounds",
+      "archetype": "cosmology",
+      "target": "divine-comedy-timeline",
+      "anchors": [
+        {
+          "event": "dc-midnight-dis",
+          "relation": "Virgil’s explanation in canto XI"
+        },
+        {
+          "event": "dc-gerion",
+          "relation": "Transition out of the violent circle"
+        },
+        {
+          "event": "dc-cocytus-lucifer",
+          "relation": "Central destination"
+        }
+      ],
+      "question": "Why do three rounds occupy only one of three circles?",
+      "layout": {
+        "projection": "concentric",
+        "outsideIn": [
+          "force",
+          "simple",
+          "treachery"
+        ],
+        "subdivide": {
+          "force": [
+            "neighbor",
+            "self",
+            "god"
+          ]
+        },
+        "labels": [
+          "injury",
+          "fraud",
+          "reason"
+        ],
+        "columns": [
+          "Classification",
+          "Circle",
+          "Interior division"
+        ],
+        "rows": [
+          "Scope",
+          "Violence",
+          "Without special trust",
+          "With special trust"
+        ],
+        "rule": "Render the Circle column as three nested annuli in row order from outside in, with the last as a disk. Subdivide the first annulus by its contains links. Place category labels in the margin."
+      },
+      "nodes": [
+        {
+          "id": "injury",
+          "name": "Injury",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Virgil introduces force and fraud.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Inferno XI.16–27, three circles and two means of injury"
+        },
+        {
+          "id": "force",
+          "name": "Violence",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "First of the lower three circles.",
+          "evidence": "primary",
+          "refs": [
+            2,
+            3
+          ],
+          "locator": "XI.28–39, force against neighbours · Longfellow, canto XI, circles and rounds"
+        },
+        {
+          "id": "neighbor",
+          "name": "Neighbour and possessions",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "First round.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.28–39, force against neighbours"
+        },
+        {
+          "id": "self",
+          "name": "Self and goods",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Second round.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.40–45, force against oneself"
+        },
+        {
+          "id": "god",
+          "name": "Divinity and nature",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Innermost round of violence.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.46–51, force against divinity"
+        },
+        {
+          "id": "fraud",
+          "name": "Fraud",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "A category extending through two circles.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Inferno XI.16–27, three circles and two means of injury · XI.52–60, fraud without a special bond"
+        },
+        {
+          "id": "simple",
+          "name": "Natural bond violated",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "Second of the lower circles.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.52–60, fraud without a special bond"
+        },
+        {
+          "id": "treachery",
+          "name": "Added faith betrayed",
+          "column": 1,
+          "row": 3,
+          "layer": "base",
+          "note": "Innermost circle.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.61–66, betrayal"
+        },
+        {
+          "id": "reason",
+          "name": "Misuse of reason",
+          "column": 2,
+          "row": 2,
+          "layer": "commentary",
+          "note": "Scholarly account of the gravity assigned to fraud.",
+          "evidence": "secondary",
+          "refs": [
+            4
+          ],
+          "locator": "Leeds, closing discussion of intellect and trust"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "injury",
+          "to": "force",
+          "kind": "means",
+          "label": "By force",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Inferno XI.16–27, three circles and two means of injury"
+        },
+        {
+          "id": "e2",
+          "from": "injury",
+          "to": "fraud",
+          "kind": "means",
+          "label": "By fraud",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Inferno XI.16–27, three circles and two means of injury"
+        },
+        {
+          "id": "e3",
+          "from": "force",
+          "to": "neighbor",
+          "kind": "contains",
+          "label": "Round one",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.28–39, force against neighbours"
+        },
+        {
+          "id": "e4",
+          "from": "force",
+          "to": "self",
+          "kind": "contains",
+          "label": "Round two",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.40–45, force against oneself"
+        },
+        {
+          "id": "e5",
+          "from": "force",
+          "to": "god",
+          "kind": "contains",
+          "label": "Round three",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.46–51, force against divinity"
+        },
+        {
+          "id": "e6",
+          "from": "fraud",
+          "to": "simple",
+          "kind": "distinction",
+          "label": "No special trust required",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.52–60, fraud without a special bond"
+        },
+        {
+          "id": "e7",
+          "from": "fraud",
+          "to": "treachery",
+          "kind": "distinction",
+          "label": "Special trust broken",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "XI.61–66, betrayal"
+        },
+        {
+          "id": "e8",
+          "from": "reason",
+          "to": "fraud",
+          "kind": "commentary",
+          "label": "Scholarly rationale",
+          "layer": "commentary",
+          "evidence": "secondary",
+          "refs": [
+            4
+          ],
+          "locator": "Leeds, closing discussion of intellect and trust"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "commentary"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "Virgil first distinguishes the means of injury. He then classifies violence by its object and fraud by the trust betrayed. The two distinctions should not share one numerical scale.",
+        "evidence": "inferred",
+        "refs": [
+          2
+        ],
+        "locator": "Inferno XI.16–27, three circles and two means of injury · XI.28–39, force against neighbours · XI.52–60, fraud without a special bond · XI.61–66, betrayal"
+      },
+      "limit": "The structure covers the three circles explained in XI.16–66. It supplies neither a classification of every earlier circle nor dimensions for the descent.",
+      "interaction": "Expand Violence. Three subdivisions appear inside it and the centre remains betrayal. Toggle the scholarly note separately.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "injury",
+            "force",
+            "neighbor",
+            "self",
+            "god",
+            "fraud",
+            "simple",
+            "treachery",
+            "reason"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "injury",
+            "force",
+            "neighbor",
+            "self",
+            "god",
+            "fraud",
+            "simple",
+            "treachery"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle-earth-verse",
+      "title": "Middle-earth · What the Ring-verse counts",
+      "archetype": "mandala",
+      "target": "middle-earth-timeline",
+      "anchors": [
+        {
+          "event": "me-rings-forged",
+          "relation": "Broader history of the Rings"
+        },
+        {
+          "event": "me-one-ring",
+          "relation": "The central object of the verse"
+        }
+      ],
+      "question": "How does a count become a claim to authority?",
+      "layout": {
+        "projection": "radial",
+        "hub": "one",
+        "zero": "12:00",
+        "turn": "clockwise",
+        "spokes": [
+          [
+            "three"
+          ],
+          [
+            "seven"
+          ],
+          [
+            "nine"
+          ]
+        ],
+        "ticks": {
+          "one": 1,
+          "three": 3,
+          "seven": 7,
+          "nine": 9
+        },
+        "margin": [
+          "script"
+        ],
+        "columns": [
+          "Elven-kings",
+          "Dwarf-lords",
+          "Mortal Men"
+        ],
+        "rows": [
+          "Hub",
+          "Verse groups",
+          "Marginal note"
+        ],
+        "rule": "Place one mark at the hub. Starting at noon, divide the outer ring into three equal sectors in column order. Show three, seven and nine ticks inside their respective sectors."
+      },
+      "nodes": [
+        {
+          "id": "one",
+          "name": "One · Dark Lord",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "The singular ring at the centre of the claim.",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 4–7, transcribed text"
+        },
+        {
+          "id": "three",
+          "name": "Three · Elven-kings",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "First group named by the verse.",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text"
+        },
+        {
+          "id": "seven",
+          "name": "Seven · Dwarf-lords",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Second group.",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text"
+        },
+        {
+          "id": "nine",
+          "name": "Nine · Mortal Men",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Third group.",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text"
+        },
+        {
+          "id": "script",
+          "name": "Script and speech",
+          "column": 0,
+          "row": 2,
+          "layer": "inscription",
+          "note": "The Estate distinguishes the lettering from the Black Speech it records.",
+          "evidence": "secondary",
+          "refs": [
+            7
+          ],
+          "locator": "Estate illustration caption, script and language"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "one",
+          "to": "three",
+          "kind": "claim",
+          "label": "Verse asserts dominion",
+          "layer": "claim",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text · Ring-verse, lines 4–7, transcribed text"
+        },
+        {
+          "id": "e2",
+          "from": "one",
+          "to": "seven",
+          "kind": "claim",
+          "label": "Verse asserts dominion",
+          "layer": "claim",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text · Ring-verse, lines 4–7, transcribed text"
+        },
+        {
+          "id": "e3",
+          "from": "one",
+          "to": "nine",
+          "kind": "claim",
+          "label": "Verse asserts dominion",
+          "layer": "claim",
+          "evidence": "primary",
+          "refs": [
+            5,
+            6
+          ],
+          "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text · Ring-verse, lines 4–7, transcribed text"
+        },
+        {
+          "id": "e4",
+          "from": "script",
+          "to": "one",
+          "kind": "commentary",
+          "label": "Inscription on the central object",
+          "layer": "inscription",
+          "evidence": "secondary",
+          "refs": [
+            7
+          ],
+          "locator": "Estate illustration caption, script and language"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "inscription",
+            "claim"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "inscription",
+          "show": [
+            "base",
+            "inscription"
+          ]
+        },
+        {
+          "id": "claim",
+          "show": [
+            "base",
+            "claim"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The allocation lines count by groups. The later invocation speaks collectively. A single central card can carry the latter claim without implying a sequence of individual owners.",
+        "evidence": "inferred",
+        "refs": [
+          5,
+          6
+        ],
+        "locator": "Book I, ch. 2, Ring-verse · Ring-verse, lines 1–3, transcribed text · Ring-verse, lines 4–7, transcribed text"
+      },
+      "limit": "A verse about intended dominion supplies no chain of custody or proof that every bearer submitted. No historical forging order follows from the order of recitation.",
+      "interaction": "Switch from count to claim. Only three arrows from the hub to the three groups appear, each labelled as a claim in the verse. A second lens distinguishes script from language.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "one",
+            "three",
+            "seven",
+            "nine",
+            "script"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "one",
+            "three",
+            "seven",
+            "nine"
+          ],
+          "visibleEdges": []
+        },
+        {
+          "view": "inscription",
+          "visibleNodes": [
+            "one",
+            "three",
+            "seven",
+            "nine",
+            "script"
+          ],
+          "visibleEdges": [
+            "e4"
+          ]
+        },
+        {
+          "view": "claim",
+          "visibleNodes": [
+            "one",
+            "three",
+            "seven",
+            "nine"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey-investiture",
+      "title": "Journey to the West · Five recipients, unequal offices",
+      "archetype": "mandala",
+      "target": "journey-to-the-west-timeline",
+      "anchors": [
+        {
+          "event": "jttw-apotheosis",
+          "relation": "Final audience and honours"
+        }
+      ],
+      "question": "Does one pilgrimage produce a single rank?",
+      "layout": {
+        "projection": "radial",
+        "hub": "buddha",
+        "zero": "12:00",
+        "turn": "clockwise",
+        "spokes": [
+          [
+            "monk",
+            "merit"
+          ],
+          [
+            "monkey",
+            "victory",
+            "hoop"
+          ],
+          [
+            "pig",
+            "altar"
+          ],
+          [
+            "sand",
+            "arhat"
+          ],
+          [
+            "horse",
+            "dragon",
+            "pool"
+          ]
+        ],
+        "columns": [
+          "Monk",
+          "Wukong",
+          "Wuneng",
+          "Wujing",
+          "Horse"
+        ],
+        "rows": [
+          "Speaker",
+          "Recipient",
+          "Award",
+          "Aftermath"
+        ],
+        "rule": "Use the speaker as hub. Place five equal spokes in address order clockwise from noon. Separate recipients, titles and subsequent observations by radius."
+      },
+      "nodes": [
+        {
+          "id": "buddha",
+          "name": "Tathāgata",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Presides over the returning party.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "monk",
+          "name": "Tang monk",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Brings back the scriptures.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "monkey",
+          "name": "Sun Wukong",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Commended for overcoming obstacles.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "pig",
+          "name": "Zhu Wuneng",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Commended for carrying burdens.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, Wuneng’s objection and answer"
+        },
+        {
+          "id": "sand",
+          "name": "Sha Wujing",
+          "column": 3,
+          "row": 1,
+          "layer": "base",
+          "note": "Protection and leading the horse are recognised.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "horse",
+          "name": "White horse",
+          "column": 4,
+          "row": 1,
+          "layer": "base",
+          "note": "Carries the monk west and scriptures east.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "merit",
+          "name": "旃檀功德佛",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "Buddha title for the monk.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "victory",
+          "name": "鬥戰勝佛",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "Buddha title for Wukong.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "altar",
+          "name": "淨壇使者",
+          "column": 2,
+          "row": 2,
+          "layer": "base",
+          "note": "Altar-cleaning office. The recipient objects.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, Wuneng’s objection and answer"
+        },
+        {
+          "id": "arhat",
+          "name": "金身羅漢",
+          "column": 3,
+          "row": 2,
+          "layer": "base",
+          "note": "Golden-bodied arhat.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "dragon",
+          "name": "八部天龍馬",
+          "column": 4,
+          "row": 2,
+          "layer": "base",
+          "note": "Dragon-horse title in the award speech.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "pool",
+          "name": "Dragon pool",
+          "column": 4,
+          "row": 3,
+          "layer": "after",
+          "note": "The horse emerges transformed.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, dragon pool and disappearance of the hoop"
+        },
+        {
+          "id": "hoop",
+          "name": "Headband absent",
+          "column": 1,
+          "row": 3,
+          "layer": "after",
+          "note": "Wukong checks his head.",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, dragon pool and disappearance of the hoop"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "buddha",
+          "to": "monk",
+          "kind": "address",
+          "label": "Addresses recipient",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "e2",
+          "from": "buddha",
+          "to": "monkey",
+          "kind": "address",
+          "label": "Addresses recipient",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "e3",
+          "from": "buddha",
+          "to": "pig",
+          "kind": "address",
+          "label": "Addresses recipient",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, Wuneng’s objection and answer"
+        },
+        {
+          "id": "e4",
+          "from": "buddha",
+          "to": "sand",
+          "kind": "address",
+          "label": "Addresses recipient",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "e5",
+          "from": "buddha",
+          "to": "horse",
+          "kind": "address",
+          "label": "Addresses recipient",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "e6",
+          "from": "monk",
+          "to": "merit",
+          "kind": "office",
+          "label": "Invested",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "e7",
+          "from": "monkey",
+          "to": "victory",
+          "kind": "office",
+          "label": "Invested",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong"
+        },
+        {
+          "id": "e8",
+          "from": "pig",
+          "to": "altar",
+          "kind": "office",
+          "label": "Invested",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, Wuneng’s objection and answer"
+        },
+        {
+          "id": "e9",
+          "from": "sand",
+          "to": "arhat",
+          "kind": "office",
+          "label": "Invested",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "e10",
+          "from": "horse",
+          "to": "dragon",
+          "kind": "office",
+          "label": "Invested",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, commission of Wujing and the white horse"
+        },
+        {
+          "id": "e11",
+          "from": "horse",
+          "to": "pool",
+          "kind": "sequence",
+          "label": "Subsequent change",
+          "layer": "after",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, dragon pool and disappearance of the hoop"
+        },
+        {
+          "id": "e12",
+          "from": "monkey",
+          "to": "hoop",
+          "kind": "sequence",
+          "label": "Subsequent observation",
+          "layer": "after",
+          "evidence": "primary",
+          "refs": [
+            8
+          ],
+          "locator": "Ch. 100, dragon pool and disappearance of the hoop"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "after"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The five travellers share a ceremony while their titles differ. The horse and Wukong receive distinct physical confirmations afterward, which should remain accessible separately from the awards.",
+        "evidence": "inferred",
+        "refs": [
+          8
+        ],
+        "locator": "Ch. 100, return to 靈山 and address to the monk and Wukong · Ch. 100, Wuneng’s objection and answer · Ch. 100, commission of Wujing and the white horse · Ch. 100, dragon pool and disappearance of the hoop"
+      },
+      "limit": "The plate follows the award speech. The expanded forms in the closing invocation are a second textual context. No Five Elements alignment or universal Buddhist ranking is inferred.",
+      "interaction": "Reveal the aftermath. Only two spokes extend outward. Read the horse’s title in the award speech before comparing the final invocation.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "buddha",
+            "monk",
+            "monkey",
+            "pig",
+            "sand",
+            "horse",
+            "merit",
+            "victory",
+            "altar",
+            "arhat",
+            "dragon",
+            "pool",
+            "hoop"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "buddha",
+            "monk",
+            "monkey",
+            "pig",
+            "sand",
+            "horse",
+            "merit",
+            "victory",
+            "altar",
+            "arhat",
+            "dragon"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ]
+    }
+  ]
+}

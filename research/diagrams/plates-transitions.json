@@ -1,0 +1,1323 @@
+{
+  "title": "Passages, pauses and reversals",
+  "summary": "Two flows and two categorical phase diagrams distinguish a completed transit, a plan, a counterfactual and a correction to a forecast.",
+  "targets": [
+    "expanse-timeline",
+    "babel-timeline",
+    "foundation-timeline",
+    "piranesi-timeline"
+  ],
+  "confidence": "high for cited passages, interpretive for layouts",
+  "version": 1,
+  "contract": {
+    "status": "Proposed analytical data, separate from live map manifests.",
+    "coordinates": "Zero-based indices into ordered, categorical columns and rows. Project the listed nodes using the specified layout. Paths and traces follow the listed order. Read radial spokes outward, rings outside in. Stack repeated cells by supplied ID order or document order. Positions and view names are editorial. A missing cell makes no assertion.",
+    "keys": "Scope node and edge IDs by plate ID. Resolve anchors.event only inside target. Anchors navigate, never supply evidence.",
+    "evidence": "Refs are dossier-local indices into sources and parallel citations. Locator identifies passages. Primary reports include beliefs as attributed. Secondary identifies external interpretation. Inferred comparisons join passages. Disputed marks unresolved alternatives.",
+    "filter": "Select nodes by visible layer. Select edges by layer only when both endpoints are visible. Retain order and empty slots. Never bridge filtered paths. Tests are exact ordered ID lists. Render the same list as a keyboard-readable table.",
+    "style": "Keep arrows directional and labels visible on focus. Draw reported or intended outcomes with an open arrow, inferred comparisons with dashes and disputed readings with a question mark. Spell out evidence in export. Stroke widths and mark areas have no quantitative meaning."
+  },
+  "sources": [
+    "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
+    "https://worldswithoutend.com/novel.asp?ID=27918",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780553293388",
+    "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html"
+  ],
+  "citations": [
+    {
+      "url": "https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-453-31942-4.pdf",
+      "type": "primary",
+      "label": "James S. A. Corey, Persepolis erhebt sich, Heyne, ISBN 978-3-453-31942-4. Publisher’s German sample, chapter 1, printed pp. 20–25."
+    },
+    {
+      "url": "https://worldswithoutend.com/novel.asp?ID=27918",
+      "type": "primary",
+      "label": "Josiah Bancroft, Senlin Ascends, 2013 text excerpt reproduced by Worlds Without End."
+    },
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780553293388",
+      "type": "primary",
+      "label": "Isaac Asimov, Foundation’s Edge, Prologue, Bantam excerpt, ISBN 9780553293388. The summary is retrospective."
+    },
+    {
+      "url": "https://www.shelf-awareness.com/readers/2020-09-15/the_joining_of_three_tides.html",
+      "type": "primary",
+      "label": "Susanna Clarke, Piranesi, Bloomsbury, Part One. Shelf Awareness excerpt, The Joining of Three Tides."
+    }
+  ],
+  "plates": [
+    {
+      "id": "expanse-medina",
+      "title": "The Expanse · Interrupted clearance at Medina",
+      "archetype": "flow",
+      "target": "expanse-timeline",
+      "anchors": [
+        {
+          "event": "transport-union-boom",
+          "relation": "Opening Union context, Drummer’s chapter"
+        }
+      ],
+      "question": "Which crossing happened, and which permission was revoked?",
+      "layout": {
+        "projection": "directed-flow",
+        "traces": [
+          [
+            "freehold",
+            "slow",
+            "auberon"
+          ],
+          [
+            "castila",
+            "cancel",
+            "brake"
+          ],
+          [
+            "cancel",
+            "logs",
+            "drummer"
+          ]
+        ],
+        "hypotheses": [
+          "e7"
+        ],
+        "latency": {
+          "recipient": "drummer",
+          "unit": "h",
+          "dataAge": {
+            "exclusiveMin": 4
+          },
+          "earliestExecutionAfterRequest": {
+            "min": 8,
+            "max": 8.5
+          }
+        },
+        "columns": [
+          "Approach",
+          "Decision or passage",
+          "Result"
+        ],
+        "rows": [
+          "Unannounced flight",
+          "Savage Landing",
+          "Record",
+          "Conditional"
+        ],
+        "rule": "Separate ship passage, clearances and receipt of the record. Use open terminals for the conditional lane."
+      },
+      "nodes": [
+        {
+          "id": "freehold",
+          "name": "Freehold",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Departure identified in replay.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, p. 25, replay and queue consequences"
+        },
+        {
+          "id": "slow",
+          "name": "Slow zone",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Unexpected drive signature.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "auberon",
+          "name": "Auberon gate",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "Residual signal indicates successful passage.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, p. 25, replay and queue consequences"
+        },
+        {
+          "id": "castila",
+          "name": "Castila approach",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Savage Landing reports in.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "cancel",
+          "name": "Medina traffic control",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Permission reversed during the communication.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "brake",
+          "name": "Aborted approach",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Telemetry shows deceleration.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "logs",
+          "name": "Archived traffic",
+          "column": 1,
+          "row": 2,
+          "layer": "replay",
+          "note": "Drummer receives information over four hours old.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel"
+        },
+        {
+          "id": "drummer",
+          "name": "Drummer at TSL-5",
+          "column": 2,
+          "row": 2,
+          "layer": "replay",
+          "note": "Earliest command execution given as eight to eight and a half hours after a request.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel"
+        },
+        {
+          "id": "loss",
+          "name": "Possible disappearance",
+          "column": 2,
+          "row": 3,
+          "layer": "hypothesis",
+          "note": "Drummer considers a passage that never occurred.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, p. 25, replay and queue consequences"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "freehold",
+          "to": "slow",
+          "kind": "transit",
+          "label": "Unannounced entry",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking · Ch. 1, p. 25, replay and queue consequences"
+        },
+        {
+          "id": "e2",
+          "from": "slow",
+          "to": "auberon",
+          "kind": "transit",
+          "label": "Passes the second gate",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking · Ch. 1, p. 25, replay and queue consequences"
+        },
+        {
+          "id": "e3",
+          "from": "castila",
+          "to": "cancel",
+          "kind": "request",
+          "label": "Request for passage",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "e4",
+          "from": "cancel",
+          "to": "brake",
+          "kind": "response",
+          "label": "Clearance withdrawn",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "e5",
+          "from": "cancel",
+          "to": "logs",
+          "kind": "record",
+          "label": "Local exchange preserved",
+          "layer": "replay",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel · Ch. 1, pp. 24–25, traffic recording and braking"
+        },
+        {
+          "id": "e6",
+          "from": "logs",
+          "to": "drummer",
+          "kind": "reported",
+          "label": "Time-delayed monitoring",
+          "layer": "replay",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel"
+        },
+        {
+          "id": "e7",
+          "from": "castila",
+          "to": "loss",
+          "kind": "conditional",
+          "label": "Had Savage Landing continued",
+          "layer": "hypothesis",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Ch. 1, p. 25, replay and queue consequences"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "replay",
+            "hypothesis"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "replay",
+          "show": [
+            "base",
+            "replay"
+          ]
+        },
+        {
+          "id": "hypothesis",
+          "show": [
+            "base",
+            "hypothesis"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The risk curve can rise twice for one ship. Drummer learns from an old log after local control has acted, so her playback cursor cannot double as a real-time control for the crossing.",
+        "evidence": "inferred",
+        "refs": [
+          0
+        ],
+        "locator": "Ch. 1, Drummer, pp. 20, 22–23, TSL-5 and delayed channel · Ch. 1, pp. 24–25, traffic recording and braking · Ch. 1, p. 25, replay and queue consequences"
+      },
+      "limit": "The text gives latency in this situation. No general threshold equation, ship mass, exact delay per gate or successful crossing by Savage Landing follows.",
+      "interaction": "Toggle replay to trace the exchange to Drummer. Toggle hypothesis to reveal one possible loss without adding a transit.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "freehold",
+            "slow",
+            "auberon",
+            "castila",
+            "cancel",
+            "brake",
+            "logs",
+            "drummer",
+            "loss"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "freehold",
+            "slow",
+            "auberon",
+            "castila",
+            "cancel",
+            "brake"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "replay",
+          "visibleNodes": [
+            "freehold",
+            "slow",
+            "auberon",
+            "castila",
+            "cancel",
+            "brake",
+            "logs",
+            "drummer"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "hypothesis",
+          "visibleNodes": [
+            "freehold",
+            "slow",
+            "auberon",
+            "castila",
+            "cancel",
+            "brake",
+            "loss"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "babel-market",
+      "title": "Senlin Ascends · Losing sight in the Market",
+      "archetype": "flow",
+      "target": "babel-timeline",
+      "anchors": [
+        {
+          "event": "bab-market",
+          "relation": "Market approach and separation"
+        }
+      ],
+      "question": "Where does an apparent itinerary stop being observed?",
+      "layout": {
+        "projection": "directed-flow",
+        "traces": [
+          [
+            "train",
+            "crowd",
+            "butcher",
+            "clothes",
+            "socks",
+            "vanished"
+          ],
+          [
+            "train",
+            "crowd",
+            "butcher",
+            "clothes",
+            "pass"
+          ]
+        ],
+        "hypotheses": [
+          "e7",
+          "e8"
+        ],
+        "columns": [
+          "Approach",
+          "Initial break",
+          "Regained bearing",
+          "Separation",
+          "Last observation"
+        ],
+        "rows": [
+          "Shared",
+          "Senlin",
+          "Marya",
+          "Alternatives"
+        ],
+        "rule": "Keep the last observed positions of the two people apart. Place projected destinations in a separate row."
+      },
+      "nodes": [
+        {
+          "id": "train",
+          "name": "Train halt",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Congestion forces disembarkation short of the station.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Opening train scene, conductor’s instruction and the Guide"
+        },
+        {
+          "id": "crowd",
+          "name": "Stalls",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Senlin loses orientation as the crowd offers gaps.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "butcher",
+          "name": "Butcher’s stall",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "A break in the awnings gives both sight of the Tower.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "clothes",
+          "name": "Clothing bazaar",
+          "column": 3,
+          "row": 0,
+          "layer": "base",
+          "note": "A pause for a possible purchase.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "socks",
+          "name": "Socks cart",
+          "column": 3,
+          "row": 1,
+          "layer": "base",
+          "note": "Senlin proposes to wait with the luggage.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "vanished",
+          "name": "Missing trunk",
+          "column": 4,
+          "row": 1,
+          "layer": "base",
+          "note": "Absence discovered. No transfer observed.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "End of excerpt, missing trunk"
+        },
+        {
+          "id": "pass",
+          "name": "Beyond the sisters",
+          "column": 3,
+          "row": 2,
+          "layer": "base",
+          "note": "Marya passes two women tied together.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "station",
+          "name": "Central Station",
+          "column": 1,
+          "row": 3,
+          "layer": "plans",
+          "note": "Following the tracks is considered retrospectively.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "baths",
+          "name": "The Baths",
+          "column": 4,
+          "row": 3,
+          "layer": "plans",
+          "note": "Projected lodging on the third level.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "train",
+          "to": "crowd",
+          "kind": "travel",
+          "label": "Enters Market on foot",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Opening train scene, conductor’s instruction and the Guide · Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "e2",
+          "from": "crowd",
+          "to": "butcher",
+          "kind": "travel",
+          "label": "Pauses by stall",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "e3",
+          "from": "butcher",
+          "to": "clothes",
+          "kind": "travel",
+          "label": "Heads toward Tower",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall · Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "e4",
+          "from": "clothes",
+          "to": "socks",
+          "kind": "stay",
+          "label": "Senlin waits",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "e5",
+          "from": "clothes",
+          "to": "pass",
+          "kind": "travel",
+          "label": "Marya continues",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Clothing bazaar, socks cart conversation and the older sisters"
+        },
+        {
+          "id": "e6",
+          "from": "socks",
+          "to": "vanished",
+          "kind": "discovery",
+          "label": "Senlin reaches for the handle",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "End of excerpt, missing trunk"
+        },
+        {
+          "id": "e7",
+          "from": "train",
+          "to": "station",
+          "kind": "conditional",
+          "label": "Alternative route by tracks",
+          "layer": "plans",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        },
+        {
+          "id": "e8",
+          "from": "butcher",
+          "to": "baths",
+          "kind": "expected",
+          "label": "Imagined rest later that day",
+          "layer": "plans",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Market entry, lost tracks and the butcher’s stall"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "plans"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The Guide’s advice about keeping companions in view gives a testable condition for failure. A cart, a conspicuous hat and finally the sisters’ rope make competing approaches to recognition visible.",
+        "evidence": "inferred",
+        "refs": [
+          1
+        ],
+        "locator": "Opening train scene, conductor’s instruction and the Guide · Clothing bazaar, socks cart conversation and the older sisters · End of excerpt, missing trunk"
+      },
+      "limit": "Only the opening Market passage is modeled. Losing sight of a trunk does not identify a thief or trace a route taken by the trunk.",
+      "interaction": "Reveal plans. The Baths appears as an intention, and cannot become a shortcut when replaying the witnessed path.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "train",
+            "crowd",
+            "butcher",
+            "clothes",
+            "socks",
+            "vanished",
+            "pass",
+            "station",
+            "baths"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "train",
+            "crowd",
+            "butcher",
+            "clothes",
+            "socks",
+            "vanished",
+            "pass"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundation-crisis",
+      "title": "Foundation · The cost of a rescue",
+      "archetype": "phase-space",
+      "target": "foundation-timeline",
+      "anchors": [
+        {
+          "event": "first-seldon-crisis",
+          "relation": "Example of the recurring constraint pattern"
+        },
+        {
+          "event": "fifth-crisis-mule",
+          "relation": "Break in expected development"
+        },
+        {
+          "event": "bayta-kills-mis",
+          "relation": "Delay won by Bayta"
+        },
+        {
+          "event": "rossem-mule-defeat",
+          "relation": "Second Foundation response"
+        },
+        {
+          "event": "fake-purge-restoration",
+          "relation": "Restoration of secrecy"
+        },
+        {
+          "event": "eighth-seldon-crisis",
+          "relation": "Later framing volume"
+        }
+      ],
+      "question": "Can the plan recover while secrecy deteriorates?",
+      "layout": {
+        "projection": "categorical-trajectory",
+        "path": [
+          "constraint",
+          "fall",
+          "search",
+          "response",
+          "conflict",
+          "conceal"
+        ],
+        "interpolate": false,
+        "stack": [
+          [
+            "response",
+            "conflict"
+          ]
+        ],
+        "columns": [
+          "Second Foundation obscure",
+          "Existence exposed",
+          "Cover restored"
+        ],
+        "rows": [
+          "Progress appears regular",
+          "Disrupted",
+          "Recovery attempted"
+        ],
+        "rule": "Plot public knowledge horizontally and the apparent health of the plan vertically. Stack the two records in the recovery cell in reading order."
+      },
+      "nodes": [
+        {
+          "id": "constraint",
+          "name": "One line of action",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "The prologue describes crises as narrowing available action.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, recurring crises and imperial opposition"
+        },
+        {
+          "id": "fall",
+          "name": "Fall to the Mule",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "The exceptional individual can redirect opponents’ loyalties.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "search",
+          "name": "Search for help",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Survivors look for the Second Foundation without locating it.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "response",
+          "name": "Time bought",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "Bayta delays the Mule. Intervention follows.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "conflict",
+          "name": "Resisted oversight",
+          "column": 1,
+          "row": 2,
+          "layer": "cover",
+          "note": "The First Foundation does not welcome supervision.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Preem Palver and the appearance of victory"
+        },
+        {
+          "id": "conceal",
+          "name": "Apparent defeat of the Second",
+          "column": 2,
+          "row": 0,
+          "layer": "cover",
+          "note": "Palver restores cover. The First Foundation grows stronger.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Preem Palver and the appearance of victory"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "constraint",
+          "to": "fall",
+          "kind": "exception",
+          "label": "An individual upsets the trajectory",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, recurring crises and imperial opposition · Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "e2",
+          "from": "fall",
+          "to": "search",
+          "kind": "response",
+          "label": "Separate searches begin",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "e3",
+          "from": "search",
+          "to": "response",
+          "kind": "sequence",
+          "label": "Bayta buys time",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell"
+        },
+        {
+          "id": "e4",
+          "from": "response",
+          "to": "conflict",
+          "kind": "sequence",
+          "label": "Secrecy becomes a second problem",
+          "layer": "cover",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Mule and Bayta Darell · Prologue, Preem Palver and the appearance of victory"
+        },
+        {
+          "id": "e5",
+          "from": "conflict",
+          "to": "conceal",
+          "kind": "response",
+          "label": "Palver conceals continued existence",
+          "layer": "cover",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Preem Palver and the appearance of victory"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "cover"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The prologue distinguishes a hidden location from a hidden existence. It treats ending the Mule’s threat and concealing intervention as separate problems. Secrecy returns under different historical conditions.",
+        "evidence": "inferred",
+        "refs": [
+          2
+        ],
+        "locator": "Prologue, large populations and the two Foundations · Prologue, Mule and Bayta Darell · Prologue, Preem Palver and the appearance of victory"
+      },
+      "limit": "These are categories derived from a later retelling. No numerical probability for a crisis is supplied. The apparent success belongs to a viewpoint, and the last paragraph explicitly introduces a doubter.",
+      "interaction": "Add the cover layer. The political conflict appears in a cell already occupied by the rescue. Expand the stack and preserve both records.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "constraint",
+            "fall",
+            "search",
+            "response",
+            "conflict",
+            "conceal"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "constraint",
+            "fall",
+            "search",
+            "response"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piranesi-vestibule",
+      "title": "Piranesi · The failed calculation",
+      "archetype": "phase-space",
+      "target": "piranesi-timeline",
+      "anchors": [
+        {
+          "event": "pir-three-tides",
+          "relation": "Ninth Vestibule"
+        }
+      ],
+      "question": "Which observation invalidates the forecast?",
+      "layout": {
+        "projection": "categorical-trajectory",
+        "path": [
+          "east",
+          "west",
+          "north",
+          "crest",
+          "ebb"
+        ],
+        "margin": [
+          "revision"
+        ],
+        "interpolate": false,
+        "columns": [
+          "Before admission of error",
+          "Error recognised",
+          "After the crest"
+        ],
+        "rows": [
+          "Pavement and plinths",
+          "Waists of statues",
+          "Narrator reached",
+          "Narrator submerged"
+        ],
+        "rule": "Use categorical landmarks. Render the correction as a margin note next to the two marked observations and exclude it from the trajectory."
+      },
+      "nodes": [
+        {
+          "id": "east",
+          "name": "Far Eastern tide",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Ankle depth over pavement.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, first arrival from the Far Eastern Halls"
+        },
+        {
+          "id": "west",
+          "name": "Western tide",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Water reaches waists on the first tier.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, western staircase and statue waists"
+        },
+        {
+          "id": "north",
+          "name": "Northern tide",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "The narrator is drenched and then recognises a volume error.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, middle staircase and revised calculation"
+        },
+        {
+          "id": "crest",
+          "name": "Beehive statue",
+          "column": 1,
+          "row": 3,
+          "layer": "base",
+          "note": "He clings on while covered by water.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, beehive statue and falling waters"
+        },
+        {
+          "id": "ebb",
+          "name": "Joined waters depart",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "Water barely covers the first tier’s plinths.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, beehive statue and falling waters"
+        },
+        {
+          "id": "revision",
+          "name": "Second and third volumes",
+          "column": 1,
+          "row": 1,
+          "layer": "revision",
+          "note": "The narrator identifies both volume estimates as mistaken. This is an annotation, not a water-level sample.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, middle staircase and revised calculation"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "east",
+          "to": "west",
+          "kind": "sequence",
+          "label": "Next arrival",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, first arrival from the Far Eastern Halls · Part One, western staircase and statue waists"
+        },
+        {
+          "id": "e2",
+          "from": "west",
+          "to": "north",
+          "kind": "sequence",
+          "label": "Middle staircase fills",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, western staircase and statue waists · Part One, middle staircase and revised calculation"
+        },
+        {
+          "id": "e3",
+          "from": "north",
+          "to": "crest",
+          "kind": "sequence",
+          "label": "Peak reaches the observer",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, middle staircase and revised calculation · Part One, beehive statue and falling waters"
+        },
+        {
+          "id": "e4",
+          "from": "crest",
+          "to": "ebb",
+          "kind": "sequence",
+          "label": "Rapid recession",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, beehive statue and falling waters"
+        },
+        {
+          "id": "e5",
+          "from": "revision",
+          "to": "west",
+          "kind": "corrects",
+          "label": "Retrospective error flag",
+          "layer": "revision",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, middle staircase and revised calculation"
+        },
+        {
+          "id": "e6",
+          "from": "revision",
+          "to": "north",
+          "kind": "corrects",
+          "label": "Retrospective error flag",
+          "layer": "revision",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Part One, middle staircase and revised calculation"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "revision"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The narrative switches from architectural gauges to bodily peril and back again. The turn in the observer’s confidence is locatable even though the gauges lack a common unit.",
+        "evidence": "inferred",
+        "refs": [
+          3
+        ],
+        "locator": "Part One, western staircase and statue waists · Part One, middle staircase and revised calculation · Part One, beehive statue and falling waters"
+      },
+      "limit": "The return to the first row groups unlike low-water landmarks. Neither a closed cycle nor a numerical height curve follows. No claim about the cause of survival is modeled.",
+      "interaction": "Reveal the correction and inspect the two arrivals it qualifies. Keep all five witnessed states visible.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "east",
+            "west",
+            "north",
+            "crest",
+            "ebb",
+            "revision"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "east",
+            "west",
+            "north",
+            "crest",
+            "ebb"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    }
+  ]
+}

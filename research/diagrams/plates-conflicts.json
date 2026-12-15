@@ -1,0 +1,1489 @@
+{
+  "title": "Who gets to decide what a record proves?",
+  "summary": "A contested delegation of office, a ritual sequence, two maps and a naming ceremony put the authority behind a record on the page.",
+  "targets": [
+    "asoiaf-timeline",
+    "gormenghast-timeline",
+    "gravitys-rainbow-timeline",
+    "earthsea-timeline"
+  ],
+  "confidence": "high for cited passages, interpretive for layouts",
+  "version": 1,
+  "contract": {
+    "status": "Proposed analytical data, separate from live map manifests.",
+    "coordinates": "Zero-based indices into ordered, categorical columns and rows. Project the listed nodes using the specified layout. Paths and traces follow the listed order. Read radial spokes outward, rings outside in. Stack repeated cells by supplied ID order or document order. Positions and view names are editorial. A missing cell makes no assertion.",
+    "keys": "Scope node and edge IDs by plate ID. Resolve anchors.event only inside target. Anchors navigate, never supply evidence.",
+    "evidence": "Refs are dossier-local indices into sources and parallel citations. Locator identifies passages. Primary reports include beliefs as attributed. Secondary identifies external interpretation. Inferred comparisons join passages. Disputed marks unresolved alternatives.",
+    "filter": "Select nodes by visible layer. Select edges by layer only when both endpoints are visible. Retain order and empty slots. Never bridge filtered paths. Tests are exact ordered ID lists. Render the same list as a keyboard-readable table.",
+    "style": "Keep arrows directional and labels visible on focus. Draw reported or intended outcomes with an open arrow, inferred comparisons with dashes and disputed readings with a question mark. Spell out evidence in export. Stroke widths and mark areas have no quantitative meaning."
+  },
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780553108033",
+    "https://www.fadedpage.com/books/20240108/html.php",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+    "https://edinburghuniversitypress.com/pub/media/ebooks/9781474416245.pdf",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf"
+  ],
+  "citations": [
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780553108033",
+      "type": "primary",
+      "label": "George R. R. Martin, A Clash of Kings, Tyrion I. Penguin Random House excerpt, ISBN 9780553108033."
+    },
+    {
+      "url": "https://www.fadedpage.com/books/20240108/html.php",
+      "type": "primary",
+      "label": "Mervyn Peake, Titus Groan, 1946, chapter texts in Distributed Proofreaders Canada ebook 20240108."
+    },
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9781101594650",
+      "type": "primary",
+      "label": "Thomas Pynchon, Gravity’s Rainbow, Part I, Beyond the Zero. Penguin Random House excerpt, ISBN 9781101594650."
+    },
+    {
+      "url": "https://edinburghuniversitypress.com/pub/media/ebooks/9781474416245.pdf",
+      "type": "secondary",
+      "label": "Nina Engelhardt, Modernism, Fiction and Mathematics, Edinburgh University Press, chapter on Gravity’s Rainbow, discussion of GR 64."
+    },
+    {
+      "url": "https://cdn.penguin.co.uk/dam-assets/books/9780241618042/9780241618042-sample.pdf",
+      "type": "primary",
+      "label": "Ursula K. Le Guin, A Wizard of Earthsea, Penguin sample ISBN 9780241618042, ch. 1, Warriors in the Mist, printed pp. 7–23."
+    }
+  ],
+  "plates": [
+    {
+      "id": "asoiaf-hand",
+      "title": "A Clash of Kings · Who appoints the Hand?",
+      "archetype": "faction-board",
+      "target": "asoiaf-timeline",
+      "anchors": [
+        {
+          "event": "asoiaf-autumn",
+          "relation": "Prologue before Tyrion I"
+        },
+        {
+          "event": "asoiaf-ned-death",
+          "relation": "Earlier execution discussed by the siblings"
+        },
+        {
+          "event": "asoiaf-renly",
+          "relation": "A later event beyond the council’s conditional scenarios"
+        }
+      ],
+      "question": "What does the letter establish?",
+      "layout": {
+        "projection": "board",
+        "focus": "tyrion",
+        "groupBy": "column",
+        "columns": [
+          "Crown",
+          "Lannister delegation",
+          "Council or claimants"
+        ],
+        "rows": [
+          "Claimed authority",
+          "Objection",
+          "Prospective action"
+        ],
+        "rule": "Place the letter between the two appointments. Keep the objection attached to the proposed deputy."
+      },
+      "nodes": [
+        {
+          "id": "joffrey",
+          "name": "Joffrey",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Cersei names the king as the appointing authority.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "tywin",
+          "name": "Tywin",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Named Hand, writing to council.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, entry and inspection of Tywin’s seal · Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "varys",
+          "name": "Varys",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "Examines the seal and comments on its appearance.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, entry and inspection of Tywin’s seal"
+        },
+        {
+          "id": "cersei",
+          "name": "Cersei",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Sits in the king’s chair and challenges delegation.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, Cersei reads out the temporary appointment · Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "tyrion",
+          "name": "Tyrion",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Carries the letter and takes the Hand’s chair.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, Cersei reads out the temporary appointment"
+        },
+        {
+          "id": "renly",
+          "name": "Renly",
+          "column": 2,
+          "row": 1,
+          "layer": "rivals",
+          "note": "Part of a possible scenario raised by Cersei.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "stannis",
+          "name": "Stannis",
+          "column": 2,
+          "row": 2,
+          "layer": "rivals",
+          "note": "A second scenario raised in the same question.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "jaime",
+          "name": "Jaime",
+          "column": 1,
+          "row": 2,
+          "layer": "private",
+          "note": "Tyrion offers to secure his return.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, private bargain for Jaime and admission about the younger Stark girl"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "joffrey",
+          "to": "tywin",
+          "kind": "reported",
+          "label": "Appointment invoked by Cersei",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "e2",
+          "from": "tywin",
+          "to": "tyrion",
+          "kind": "designation",
+          "label": "Interim deputy under the letter",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, Cersei reads out the temporary appointment"
+        },
+        {
+          "id": "e3",
+          "from": "varys",
+          "to": "tywin",
+          "kind": "reported",
+          "label": "Seal appears authentic",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, entry and inspection of Tywin’s seal"
+        },
+        {
+          "id": "e4",
+          "from": "cersei",
+          "to": "tyrion",
+          "kind": "objection",
+          "label": "Authority to substitute is contested",
+          "layer": "base",
+          "evidence": "disputed",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, Cersei reads out the temporary appointment · Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "e5",
+          "from": "cersei",
+          "to": "renly",
+          "kind": "conditional",
+          "label": "Possibility of a march",
+          "layer": "rivals",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "e6",
+          "from": "cersei",
+          "to": "stannis",
+          "kind": "conditional",
+          "label": "Possibility of an approach from Dragonstone",
+          "layer": "rivals",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, dispute over consent and rival approaches to the city"
+        },
+        {
+          "id": "e7",
+          "from": "tyrion",
+          "to": "jaime",
+          "kind": "expected",
+          "label": "Promises return in exchange for support",
+          "layer": "private",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, private bargain for Jaime and admission about the younger Stark girl"
+        },
+        {
+          "id": "e8",
+          "from": "tyrion",
+          "to": "cersei",
+          "kind": "request",
+          "label": "Asks for support in private",
+          "layer": "private",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Tyrion I, private bargain for Jaime and admission about the younger Stark girl"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "rivals",
+            "private"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "rivals",
+          "show": [
+            "base",
+            "rivals"
+          ]
+        },
+        {
+          "id": "private",
+          "show": [
+            "base",
+            "private"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The seal passes a public inspection, yet the siblings disagree over the reach of their father’s authority. The scene moves to private leverage without supplying a constitutional ruling.",
+        "evidence": "inferred",
+        "refs": [
+          0
+        ],
+        "locator": "Tyrion I, entry and inspection of Tywin’s seal · Tyrion I, dispute over consent and rival approaches to the city · Tyrion I, private bargain for Jaime and admission about the younger Stark girl"
+      },
+      "limit": "The claimants enter this council scene as possibilities. No march, transfer of loyalty or prisoner exchange is completed by the dialogue.",
+      "interaction": "Choose the rivals view, then private. The possible challengers disappear while the disputed delegation remains in both.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "joffrey",
+            "tywin",
+            "varys",
+            "cersei",
+            "tyrion",
+            "renly",
+            "stannis",
+            "jaime"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "joffrey",
+            "tywin",
+            "varys",
+            "cersei",
+            "tyrion"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "rivals",
+          "visibleNodes": [
+            "joffrey",
+            "tywin",
+            "varys",
+            "cersei",
+            "tyrion",
+            "renly",
+            "stannis"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "private",
+          "visibleNodes": [
+            "joffrey",
+            "tywin",
+            "varys",
+            "cersei",
+            "tyrion",
+            "jaime"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gormenghast-ritual",
+      "title": "Titus Groan · Who can interrupt the rite?",
+      "archetype": "matrix",
+      "target": "gormenghast-timeline",
+      "anchors": [
+        {
+          "event": "gh-lineage",
+          "relation": "Hereditary context"
+        },
+        {
+          "event": "gh-birth",
+          "relation": "The christening follows the birth"
+        },
+        {
+          "event": "gh-library",
+          "relation": "Library gathering"
+        }
+      ],
+      "question": "Where does the script give way to a person?",
+      "layout": {
+        "projection": "matrix",
+        "read": "row-major",
+        "stack": [
+          [
+            "lawn",
+            "sourdust"
+          ]
+        ],
+        "bounds": {
+          "earl": {
+            "objectsSelected": {
+              "max": 3
+            }
+          }
+        },
+        "columns": [
+          "Convening condition",
+          "Authorising figure",
+          "Observable result"
+        ],
+        "rows": [
+          "Carvings",
+          "Christening",
+          "Library"
+        ],
+        "rule": "Treat the three rows as distinct occasions. In the crowded middle cell order the lawn interruption before the solar cue by the sequence links."
+      },
+      "nodes": [
+        {
+          "id": "june",
+          "name": "First June morning",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Outer residents may display their work inside the Grounds.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Hall of the Bright Carvings, first June morning and selection"
+        },
+        {
+          "id": "earl",
+          "name": "Earl’s selection",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "No more than three works chosen.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Hall of the Bright Carvings, first June morning and selection"
+        },
+        {
+          "id": "scroll",
+          "name": "Alternate full moons",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "Vellum permits the winners to walk the battlements at full moon in alternate months.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Hall of the Bright Carvings, evening gong, scrolls and privilege"
+        },
+        {
+          "id": "book",
+          "name": "Torn page",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Sourdust tries to fit a fragment back into the book.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, torn page and walk on the lawn"
+        },
+        {
+          "id": "sourdust",
+          "name": "Sun at the maple",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Sourdust gives a signal after reading the sun.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, sun at the maple and procession at the door"
+        },
+        {
+          "id": "name",
+          "name": "Name spoken in turn",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "The party passes the infant in individual styles.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, sun at the maple and procession at the door"
+        },
+        {
+          "id": "summons",
+          "name": "Sepulchrave summons",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "The party meets in the library.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Burning, opening of the library gathering and warbler"
+        },
+        {
+          "id": "authority",
+          "name": "Sourdust consulted",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "Ritual knowledge draws the company’s attention.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Burning, opening of the library gathering and warbler"
+        },
+        {
+          "id": "lawn",
+          "name": "Countess calls a walk",
+          "column": 1,
+          "row": 1,
+          "layer": "departures",
+          "note": "She orders a pause. Sourdust objects inwardly.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, torn page and walk on the lawn"
+        },
+        {
+          "id": "bird",
+          "name": "Warbler admitted",
+          "column": 2,
+          "row": 2,
+          "layer": "departures",
+          "note": "The Countess calls to Flay as Sourdust prepares to begin.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Burning, opening of the library gathering and warbler"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "june",
+          "to": "earl",
+          "kind": "sequence",
+          "label": "Objects submitted",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Hall of the Bright Carvings, first June morning and selection"
+        },
+        {
+          "id": "e2",
+          "from": "earl",
+          "to": "scroll",
+          "kind": "privilege",
+          "label": "Reward to the makers",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Hall of the Bright Carvings, first June morning and selection · The Hall of the Bright Carvings, evening gong, scrolls and privilege"
+        },
+        {
+          "id": "e3",
+          "from": "book",
+          "to": "lawn",
+          "kind": "sequence",
+          "label": "Interruption",
+          "layer": "departures",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, torn page and walk on the lawn"
+        },
+        {
+          "id": "e4",
+          "from": "lawn",
+          "to": "sourdust",
+          "kind": "sequence",
+          "label": "Later return to ritual business",
+          "layer": "departures",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, torn page and walk on the lawn · Titus Is Christened, sun at the maple and procession at the door"
+        },
+        {
+          "id": "e5",
+          "from": "sourdust",
+          "to": "name",
+          "kind": "sequence",
+          "label": "Signals the procession",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Titus Is Christened, sun at the maple and procession at the door"
+        },
+        {
+          "id": "e6",
+          "from": "summons",
+          "to": "authority",
+          "kind": "transfer",
+          "label": "Convenor yields the floor",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Burning, opening of the library gathering and warbler"
+        },
+        {
+          "id": "e7",
+          "from": "authority",
+          "to": "bird",
+          "kind": "interruption",
+          "label": "Countess intervenes",
+          "layer": "departures",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "The Burning, opening of the library gathering and warbler"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "departures"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The Earl judges the carvings and summons the gathering. Sourdust directs ritual in another register. The Countess can alter the conduct of events even when Sourdust regards an interruption as sacrilegious.",
+        "evidence": "inferred",
+        "refs": [
+          1
+        ],
+        "locator": "The Hall of the Bright Carvings, first June morning and selection · Titus Is Christened, torn page and walk on the lawn · Titus Is Christened, sun at the maple and procession at the door · The Burning, opening of the library gathering and warbler"
+      },
+      "limit": "An upper bound of three in the opening account coexists with three surviving carvings in its description of the evening. Only the display is expressly annual here. No annual christening cycle is implied.",
+      "interaction": "Toggle departures. Leave the library outcome cell empty in the base view, with its omitted event available in the table.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "june",
+            "earl",
+            "scroll",
+            "book",
+            "sourdust",
+            "name",
+            "summons",
+            "authority",
+            "lawn",
+            "bird"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "june",
+            "earl",
+            "scroll",
+            "book",
+            "sourdust",
+            "name",
+            "summons",
+            "authority"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e5",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravity-models",
+      "title": "Gravity’s Rainbow · Two maps and the excluded middle",
+      "archetype": "matrix",
+      "target": "gravitys-rainbow-timeline",
+      "anchors": [
+        {
+          "event": "gr-poisson-map",
+          "relation": "The office photograph and the separate statistical discussion"
+        },
+        {
+          "event": "gr-jamf-1920",
+          "relation": "Earlier conditioning claim, outside this demonstration"
+        }
+      ],
+      "question": "What happens when a character asks a map for more than it records?",
+      "layout": {
+        "projection": "matrix",
+        "read": "row-major",
+        "overlay": "comparison",
+        "columns": [
+          "Object or model",
+          "Act of reading",
+          "Limit"
+        ],
+        "rows": [
+          "Bloat",
+          "Pointsman",
+          "Mexico",
+          "Critical gloss"
+        ],
+        "rule": "Put office marks and statistical language in separate rows. No geographic overlay is required."
+      },
+      "nodes": [
+        {
+          "id": "stars",
+          "name": "Named stars",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "The office map carries names and colours.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk"
+        },
+        {
+          "id": "photo",
+          "name": "Photograph",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Bloat copies the display.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk"
+        },
+        {
+          "id": "binary",
+          "name": "Binary model",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "The narration associates Pointsman with Pavlovian on and off states.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee"
+        },
+        {
+          "id": "question",
+          "name": "Request",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Pointsman asks for a particular forecast.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Mexico responds to Pointsman’s request for a local prediction"
+        },
+        {
+          "id": "grid",
+          "name": "Statistical map",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "Mexico discusses distributions over squares.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee · Part I, Mexico responds to Pointsman’s request for a local prediction"
+        },
+        {
+          "id": "middle",
+          "name": "Intermediate possibilities",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "The narrator places Mexico in the territory between certainties.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee"
+        },
+        {
+          "id": "refusal",
+          "name": "Prediction refused",
+          "column": 2,
+          "row": 2,
+          "layer": "base",
+          "note": "Mexico declines to make the requested inference.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Mexico responds to Pointsman’s request for a local prediction"
+        },
+        {
+          "id": "scale",
+          "name": "Scale of the claim",
+          "column": 2,
+          "row": 3,
+          "layer": "critical",
+          "note": "Engelhardt distinguishes aggregate regularity from individual prediction.",
+          "evidence": "secondary",
+          "refs": [
+            3
+          ],
+          "locator": "Engelhardt, chapter on Gravity’s Rainbow, discussion of aggregate statistics and individual events"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "stars",
+          "to": "photo",
+          "kind": "record",
+          "label": "Copied display",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk"
+        },
+        {
+          "id": "e2",
+          "from": "binary",
+          "to": "middle",
+          "kind": "comparison",
+          "label": "Narrated contrast",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, the passage contrasting Mexico and Pointsman over coffee"
+        },
+        {
+          "id": "e3",
+          "from": "question",
+          "to": "refusal",
+          "kind": "reply",
+          "label": "Question and answer",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Mexico responds to Pointsman’s request for a local prediction"
+        },
+        {
+          "id": "e4",
+          "from": "grid",
+          "to": "refusal",
+          "kind": "scope",
+          "label": "Limits of the statistic",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Mexico responds to Pointsman’s request for a local prediction"
+        },
+        {
+          "id": "e5",
+          "from": "scale",
+          "to": "refusal",
+          "kind": "commentary",
+          "label": "Reading of the distinction",
+          "layer": "critical",
+          "evidence": "secondary",
+          "refs": [
+            3
+          ],
+          "locator": "Engelhardt, chapter on Gravity’s Rainbow, discussion of aggregate statistics and individual events"
+        },
+        {
+          "id": "e6",
+          "from": "photo",
+          "to": "grid",
+          "kind": "comparison",
+          "label": "Two inscriptions available to different readers",
+          "layer": "comparison",
+          "evidence": "inferred",
+          "refs": [
+            2
+          ],
+          "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk · Part I, Mexico responds to Pointsman’s request for a local prediction"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "critical",
+            "comparison"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "critical",
+          "show": [
+            "base",
+            "critical"
+          ]
+        },
+        {
+          "id": "comparison",
+          "show": [
+            "base",
+            "comparison"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "Bloat can reproduce an arrangement of stars. Pointsman wants an inferential result from a different surface. The difference between copying and predicting survives even when the reader suspects a connection.",
+        "evidence": "inferred",
+        "refs": [
+          2
+        ],
+        "locator": "Part I, Bloat photographs the wall beside Slothrop’s desk · Part I, the passage contrasting Mexico and Pointsman over coffee · Part I, Mexico responds to Pointsman’s request for a local prediction"
+      },
+      "limit": "No empirical coordinates, statistical reconstruction or causal validation of Slothrop’s history is offered. The object of this matrix is the novel’s argument about interpretation.",
+      "interaction": "Select comparison to connect two readings of inscribed surfaces. Switch to the critical gloss to highlight the scope of Mexico’s refusal.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "stars",
+            "photo",
+            "binary",
+            "question",
+            "grid",
+            "middle",
+            "refusal",
+            "scale"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "stars",
+            "photo",
+            "binary",
+            "question",
+            "grid",
+            "middle",
+            "refusal"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "critical",
+          "visibleNodes": [
+            "stars",
+            "photo",
+            "binary",
+            "question",
+            "grid",
+            "middle",
+            "refusal",
+            "scale"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "view": "comparison",
+          "visibleNodes": [
+            "stars",
+            "photo",
+            "binary",
+            "question",
+            "grid",
+            "middle",
+            "refusal"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earthsea-passage",
+      "title": "Earthsea · A name heard at the water",
+      "archetype": "epistemic",
+      "target": "earthsea-timeline",
+      "anchors": [
+        {
+          "event": "es-fog",
+          "relation": "Before the Passage"
+        },
+        {
+          "event": "es-ogion-names-ged",
+          "relation": "At the spring of the Ar"
+        }
+      ],
+      "question": "When one name is removed, which other names still work?",
+      "layout": {
+        "projection": "claim-graph",
+        "focus": "boy",
+        "groupBy": "row",
+        "identities": [
+          {
+            "id": "boy",
+            "forms": [
+              {
+                "name": "Duny",
+                "kind": "name",
+                "context": "Childhood name removed at the Passage, ch. 1, p. 22.",
+                "refs": [
+                  4
+                ]
+              },
+              {
+                "name": "Sparrowhawk",
+                "kind": "alias",
+                "context": "Use-name from childhood onward, ch. 1, p. 13.",
+                "refs": [
+                  4
+                ]
+              },
+              {
+                "name": "Ged",
+                "kind": "name",
+                "context": "True name given by Ogion at the Passage, ch. 1, p. 22.",
+                "refs": [
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "columns": [
+          "Speaker",
+          "Name or report",
+          "Audience or effect"
+        ],
+        "rows": [
+          "Childhood",
+          "Public usage",
+          "Passage",
+          "Retrospect"
+        ],
+        "rule": "Only the recipient is a person card for the boy. The three named forms remain textual objects with different speakers."
+      },
+      "nodes": [
+        {
+          "id": "mother",
+          "name": "Mother",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Gives the childhood name.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        },
+        {
+          "id": "duny",
+          "name": "Duny",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Childhood name.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        },
+        {
+          "id": "aunt",
+          "name": "Aunt",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "As witch she removes the childhood name at the Passage.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "children",
+          "name": "Village children",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Associate him with the bird of prey.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 13, children and the bird of prey"
+        },
+        {
+          "id": "sparrowhawk",
+          "name": "Sparrowhawk",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Use-name retained into later life.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 13, children and the bird of prey"
+        },
+        {
+          "id": "ogion",
+          "name": "Ogion",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "Returns for the thirteenth birthday.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 20–21, reports of the fog and Ogion’s arrival · Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "ged",
+          "name": "Ged",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "True name whispered at the far bank.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "boy",
+          "name": "One recipient",
+          "column": 2,
+          "row": 2,
+          "layer": "base",
+          "note": "The same child crosses the water temporarily nameless.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "teller",
+          "name": "Narrator",
+          "column": 0,
+          "row": 3,
+          "layer": "retrospect",
+          "note": "Looks back from a world of songs.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        },
+        {
+          "id": "deed",
+          "name": "Deed of Ged",
+          "column": 1,
+          "row": 3,
+          "layer": "retrospect",
+          "note": "Already named at the opening.",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "mother",
+          "to": "duny",
+          "kind": "names",
+          "label": "Gives",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        },
+        {
+          "id": "e2",
+          "from": "aunt",
+          "to": "duny",
+          "kind": "withdraws",
+          "label": "Removes at the Passage",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "e3",
+          "from": "children",
+          "to": "sparrowhawk",
+          "kind": "names",
+          "label": "Bestow everyday name",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 13, children and the bird of prey"
+        },
+        {
+          "id": "e4",
+          "from": "ogion",
+          "to": "ged",
+          "kind": "names",
+          "label": "Whispers",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "e5",
+          "from": "ged",
+          "to": "boy",
+          "kind": "recipient",
+          "label": "Heard at the bank",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "e6",
+          "from": "sparrowhawk",
+          "to": "boy",
+          "kind": "continuity",
+          "label": "Use-name persists across the Passage",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, p. 13, children and the bird of prey · Ch. 1, p. 22, Passage at the source of the Ar"
+        },
+        {
+          "id": "e7",
+          "from": "teller",
+          "to": "deed",
+          "kind": "cites",
+          "label": "Invokes a later record",
+          "layer": "retrospect",
+          "evidence": "primary",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name"
+        },
+        {
+          "id": "e8",
+          "from": "deed",
+          "to": "ged",
+          "kind": "comparison",
+          "label": "Name appears earlier in reading order",
+          "layer": "retrospect",
+          "evidence": "inferred",
+          "refs": [
+            4
+          ],
+          "locator": "Ch. 1, pp. 7–8, future fame and childhood name · Ch. 1, p. 22, Passage at the source of the Ar"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "retrospect"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The narrative discloses a name before the rite that gives it. Withdrawal of Duny and survival of Sparrowhawk make one global replace-name operation inadequate.",
+        "evidence": "inferred",
+        "refs": [
+          4
+        ],
+        "locator": "Ch. 1, pp. 7–8, future fame and childhood name · Ch. 1, p. 13, children and the bird of prey · Ch. 1, p. 22, Passage at the source of the Ar"
+      },
+      "limit": "A whisper identifies a recipient. No exhaustive list of who knows Ged’s name follows. The chapter heading in this Penguin witness is Warriors in the Mist, whereas the atlas uses Warriors in the Fog for es-fog.",
+      "interaction": "Enable retrospect. The opening reference to Ged precedes the naming scene in reading order. Search for Sparrowhawk after the ceremony and retain a single result.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "mother",
+            "duny",
+            "aunt",
+            "children",
+            "sparrowhawk",
+            "ogion",
+            "ged",
+            "boy",
+            "teller",
+            "deed"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "mother",
+            "duny",
+            "aunt",
+            "children",
+            "sparrowhawk",
+            "ogion",
+            "ged",
+            "boy"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ]
+    }
+  ]
+}

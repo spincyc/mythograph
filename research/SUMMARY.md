@@ -99,3 +99,15 @@ At unit scale the geometry probe returns 781 wrong event IDs despite zero overla
 * [Follow a person, a passage or a hypothesis across sheets](ui-presentation/linked-navigation.md) · [data](ui-presentation/linked-navigation.json) — A transition needs a typed destination and a way back. Give the reader separate actions to follow a person, inspect a scene or compare a claim. Preserve the source view until the destination is loaded and unambiguous. A repeated verse on Paul’s route shows why a passage alone can be an incomplete address.
 * [Proof the ink before adding colour](ui-presentation/copperplate.md) · [data](ui-presentation/copperplate.json) — The dark Obsidian genealogy and the light Pedigree both have strong pen colours. A few smaller marks need closer inspection. The default focus colour against the reader’s paper gives 2.37 to 1 and the divine edge colour against Pedigree paper gives 2.98 to 1. Both fall short of 3 to 1 for an essential indicator on that background.
 * [Check the selected event as carefully as the printed label](ui-presentation/labels-and-export.md) · [data](ui-presentation/labels-and-export.json) — The default 53 timelines have no intersecting event label rectangles in a direct geometry test. Yet probing the centre of each of 2,338 events with the existing hit tester returns a different event 781 times. Reprojection must update the selectable area together with the visible mark. Export should consume that same settled layout.
+
+## Wave 4 · Analytical plates
+
+### Specify twenty analytical plates with cited marks and view tests
+
+The twenty proposals cover eight requested families. Start with a plate whose question is answerable by changing one assumption. A targeted event opens the reader. Each plate must still cite its own evidence.
+
+* [Who can speak for a house, realm or ship?](diagrams/plates-authority.md) · [data](diagrams/plates-authority.json) — Four plates distinguish tenure, reputation, diplomatic testimony, office and work assignment. An office can change hands while an obligation persists.
+* [Who gets to decide what a record proves?](diagrams/plates-conflicts.md) · [data](diagrams/plates-conflicts.json) — A contested delegation of office, a ritual sequence, two maps and a naming ceremony put the authority behind a record on the page.
+* [What can a circle mean?](diagrams/plates-orders.md) · [data](diagrams/plates-orders.json) — Two cosmologies and two mandalas give circles distinct jobs. They mark recurrence, moral enclosure, the claims of a verse and the offices awarded to five travellers.
+* [Passages, pauses and reversals](diagrams/plates-transitions.md) · [data](diagrams/plates-transitions.json) — Two flows and two categorical phase diagrams distinguish a completed transit, a plan, a counterfactual and a correction to a forecast.
+* [Recognition, interpretation and testimony](diagrams/plates-witnesses.md) · [data](diagrams/plates-witnesses.json) — Two evidence matrices and two graphs of reported knowledge separate a visible sign from the person who assigns it meaning.

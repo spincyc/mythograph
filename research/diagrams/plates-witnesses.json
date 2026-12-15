@@ -1,0 +1,1424 @@
+{
+  "title": "Recognition, interpretation and testimony",
+  "summary": "Two evidence matrices and two graphs of reported knowledge separate a visible sign from the person who assigns it meaning.",
+  "targets": [
+    "odyssey-timeline",
+    "mrs-dalloway-timeline",
+    "hyperion-timeline",
+    "firefall-timeline"
+  ],
+  "confidence": "high for cited passages, interpretive for layouts",
+  "version": 1,
+  "contract": {
+    "status": "Proposed analytical data, separate from live map manifests.",
+    "coordinates": "Zero-based indices into ordered, categorical columns and rows. Project the listed nodes using the specified layout. Paths and traces follow the listed order. Read radial spokes outward, rings outside in. Stack repeated cells by supplied ID order or document order. Positions and view names are editorial. A missing cell makes no assertion.",
+    "keys": "Scope node and edge IDs by plate ID. Resolve anchors.event only inside target. Anchors navigate, never supply evidence.",
+    "evidence": "Refs are dossier-local indices into sources and parallel citations. Locator identifies passages. Primary reports include beliefs as attributed. Secondary identifies external interpretation. Inferred comparisons join passages. Disputed marks unresolved alternatives.",
+    "filter": "Select nodes by visible layer. Select edges by layer only when both endpoints are visible. Retain order and empty slots. Never bridge filtered paths. Tests are exact ordered ID lists. Render the same list as a keyboard-readable table.",
+    "style": "Keep arrows directional and labels visible on focus. Draw reported or intended outcomes with an open arrow, inferred comparisons with dashes and disputed readings with a question mark. Spell out evidence in export. Stroke widths and mark areas have no quantitative meaning."
+  },
+  "sources": [
+    "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html",
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780307781888",
+    "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf"
+  ],
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm",
+      "type": "primary",
+      "label": "Homer, Odyssey, Samuel Butler translation, Project Gutenberg 1727. The translation uses Ulysses, Minerva and Euryclea."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html",
+      "type": "primary",
+      "label": "Virginia Woolf, Mrs. Dalloway, Harcourt text, Project Gutenberg 71865, printed pp. 19–20 and 29–31."
+    },
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780307781888",
+      "type": "primary",
+      "label": "Dan Simmons, Hyperion, Prologue. Penguin Random House excerpt, ISBN 9780307781888."
+    },
+    {
+      "url": "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Blindsight.pdf",
+      "type": "primary",
+      "label": "Peter Watts, Blindsight, Feedbooks edition, pp. 60–62. Digital text hosted by the Nebraska Library Commission."
+    }
+  ],
+  "plates": [
+    {
+      "id": "odyssey-tests",
+      "title": "Odyssey · Four ways to recognise a returning man",
+      "archetype": "matrix",
+      "target": "odyssey-timeline",
+      "anchors": [
+        {
+          "event": "od-day36-38-reunion",
+          "relation": "Telemachus"
+        },
+        {
+          "event": "od-day39-scar",
+          "relation": "Eurycleia"
+        },
+        {
+          "event": "od-bed",
+          "relation": "Penelope"
+        },
+        {
+          "event": "od-laertes",
+          "relation": "Laertes"
+        }
+      ],
+      "question": "Which signs are shared, and who sets the test?",
+      "layout": {
+        "projection": "matrix",
+        "read": "row-major",
+        "align": "stage",
+        "columns": [
+          "Encounter",
+          "Evidence",
+          "Response"
+        ],
+        "rows": [
+          "Telemachus",
+          "Eurycleia",
+          "Penelope",
+          "Laertes"
+        ],
+        "rule": "Keep rows in book order and move across a row by evidence stage. Cross-row marks compare signs."
+      },
+      "nodes": [
+        {
+          "id": "son",
+          "name": "Change of appearance",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Telemachus doubts this could be his father.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XVI, change of appearance after Eumaeus leaves"
+        },
+        {
+          "id": "god",
+          "name": "Divine assistance",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Odysseus explains Athena’s role in the change.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XVI, change of appearance after Eumaeus leaves"
+        },
+        {
+          "id": "embrace",
+          "name": "Shared tears",
+          "column": 2,
+          "row": 0,
+          "layer": "response",
+          "note": "Father and son weep.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XVI, change of appearance after Eumaeus leaves"
+        },
+        {
+          "id": "nurse",
+          "name": "Foot washing",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Eurycleia handles the stranger’s leg.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XIX, footbath following the hunt narrative"
+        },
+        {
+          "id": "scar",
+          "name": "Scar felt",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Recognition follows touch.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XIX, footbath following the hunt narrative"
+        },
+        {
+          "id": "spill",
+          "name": "Foot drops",
+          "column": 2,
+          "row": 1,
+          "layer": "response",
+          "note": "The basin overturns as she lets go.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XIX, footbath following the hunt narrative"
+        },
+        {
+          "id": "wife",
+          "name": "Order to move the bed",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "Penelope tells the nurse to arrange it outside.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIII, Penelope’s instruction and the olive-tree bed"
+        },
+        {
+          "id": "bed",
+          "name": "Construction explained",
+          "column": 1,
+          "row": 2,
+          "layer": "base",
+          "note": "The rooted olive becomes a bedpost in his account.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIII, Penelope’s instruction and the olive-tree bed"
+        },
+        {
+          "id": "accept",
+          "name": "Acknowledgement",
+          "column": 2,
+          "row": 2,
+          "layer": "response",
+          "note": "Penelope embraces him.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIII, Penelope’s instruction and the olive-tree bed"
+        },
+        {
+          "id": "father",
+          "name": "Request for proof",
+          "column": 0,
+          "row": 3,
+          "layer": "base",
+          "note": "Laertes wants a convincing sign.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIV, Laertes asks for a sign in the garden"
+        },
+        {
+          "id": "orchard",
+          "name": "Scar and trees",
+          "column": 1,
+          "row": 3,
+          "layer": "base",
+          "note": "The scar is shown and gifts of trees recalled.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIV, Laertes asks for a sign in the garden"
+        },
+        {
+          "id": "knees",
+          "name": "Strength gives way",
+          "column": 2,
+          "row": 3,
+          "layer": "response",
+          "note": "Laertes recognises the signs.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIV, Laertes asks for a sign in the garden"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "scar",
+          "to": "orchard",
+          "kind": "comparison",
+          "label": "Scar recurs under different conditions",
+          "layer": "motif",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Book XIX, footbath following the hunt narrative · Book XXIV, Laertes asks for a sign in the garden"
+        },
+        {
+          "id": "e2",
+          "from": "bed",
+          "to": "orchard",
+          "kind": "comparison",
+          "label": "Living trees figure in shared memories",
+          "layer": "motif",
+          "evidence": "inferred",
+          "refs": [
+            0
+          ],
+          "locator": "Book XXIII, Penelope’s instruction and the olive-tree bed · Book XXIV, Laertes asks for a sign in the garden"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "response",
+            "motif"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "response",
+          "show": [
+            "base",
+            "response"
+          ]
+        },
+        {
+          "id": "motif",
+          "show": [
+            "base",
+            "motif"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "A mark that discloses identity unexpectedly to the nurse later becomes part of an explicit answer to a father. The same sign changes function when the person requesting proof changes.",
+        "evidence": "inferred",
+        "refs": [
+          0
+        ],
+        "locator": "Book XIX, footbath following the hunt narrative · Book XXIV, Laertes asks for a sign in the garden"
+      },
+      "limit": "The rows encode overt acts. Penelope’s response in XXIII supplies no timestamp for her first private suspicion.",
+      "interaction": "Choose the scar to reveal the motif links. Its recurrence must leave both witnesses and both event IDs intact.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "son",
+            "god",
+            "embrace",
+            "nurse",
+            "scar",
+            "spill",
+            "wife",
+            "bed",
+            "accept",
+            "father",
+            "orchard",
+            "knees"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "son",
+            "god",
+            "nurse",
+            "scar",
+            "wife",
+            "bed",
+            "father",
+            "orchard"
+          ],
+          "visibleEdges": []
+        },
+        {
+          "view": "response",
+          "visibleNodes": [
+            "son",
+            "god",
+            "embrace",
+            "nurse",
+            "scar",
+            "spill",
+            "wife",
+            "bed",
+            "accept",
+            "father",
+            "orchard",
+            "knees"
+          ],
+          "visibleEdges": []
+        },
+        {
+          "view": "motif",
+          "visibleNodes": [
+            "son",
+            "god",
+            "nurse",
+            "scar",
+            "wife",
+            "bed",
+            "father",
+            "orchard"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dalloway-crowd",
+      "title": "Mrs Dalloway · The crowd reads two signs",
+      "archetype": "matrix",
+      "target": "mrs-dalloway-timeline",
+      "anchors": [
+        {
+          "event": "mdal-1030-car",
+          "relation": "Bond Street car"
+        },
+        {
+          "event": "mdal-1100-plane",
+          "relation": "Aerial writing"
+        }
+      ],
+      "question": "Does a shared stimulus make a shared public?",
+      "layout": {
+        "projection": "matrix",
+        "read": "row-major",
+        "stack": [
+          [
+            "coates",
+            "bletchley",
+            "bowley"
+          ]
+        ],
+        "columns": [
+          "Perceptible sign",
+          "Spoken gloss",
+          "Personal uptake"
+        ],
+        "rows": [
+          "Car",
+          "Aircraft at the Mall",
+          "Aircraft at the park"
+        ],
+        "rule": "Stack the Mall speakers in one cell with independent focus targets. Keep the park row distinct even when words repeat."
+      },
+      "nodes": [
+        {
+          "id": "blind",
+          "name": "Drawn blind",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "A brief glimpse ends when the blind falls.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "pp. 19–20, blind lowered and Watkiss overheard"
+        },
+        {
+          "id": "minister",
+          "name": "Watkiss",
+          "column": 1,
+          "row": 0,
+          "layer": "speech",
+          "note": "He jokingly suggests the Prime Minister.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "pp. 19–20, blind lowered and Watkiss overheard"
+        },
+        {
+          "id": "hears",
+          "name": "Septimus hears",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "The remark reaches Septimus.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "pp. 19–20, blind lowered and Watkiss overheard"
+        },
+        {
+          "id": "smoke",
+          "name": "Dissolving letters",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Smoke letters change as observers watch.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 29, Coates and Bletchley"
+        },
+        {
+          "id": "coates",
+          "name": "Mrs Coates",
+          "column": 1,
+          "row": 1,
+          "layer": "speech",
+          "note": "Offers Glaxo.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 29, Coates and Bletchley"
+        },
+        {
+          "id": "bletchley",
+          "name": "Mrs Bletchley",
+          "column": 1,
+          "row": 1,
+          "layer": "speech",
+          "note": "Offers Kreemo.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 29, Coates and Bletchley"
+        },
+        {
+          "id": "bowley",
+          "name": "Mr Bowley",
+          "column": 1,
+          "row": 1,
+          "layer": "speech",
+          "note": "Identifies toffee.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 30, Bowley and the gates"
+        },
+        {
+          "id": "park",
+          "name": "Writing seen from the park",
+          "column": 0,
+          "row": 2,
+          "layer": "base",
+          "note": "Rezia asks Septimus to look.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 31, Septimus and the nursemaid in Regent’s Park"
+        },
+        {
+          "id": "nurse",
+          "name": "Nursemaid",
+          "column": 1,
+          "row": 2,
+          "layer": "speech",
+          "note": "Offers an advertisement for toffee.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 31, Septimus and the nursemaid in Regent’s Park"
+        },
+        {
+          "id": "personal",
+          "name": "Septimus sees",
+          "column": 2,
+          "row": 2,
+          "layer": "base",
+          "note": "He takes the signal personally without decoding the words.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "p. 31, Septimus and the nursemaid in Regent’s Park"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "coates",
+          "to": "bletchley",
+          "kind": "alternatives",
+          "label": "Competing readings of the sky",
+          "layer": "speech",
+          "evidence": "disputed",
+          "refs": [
+            1
+          ],
+          "locator": "p. 29, Coates and Bletchley"
+        },
+        {
+          "id": "e2",
+          "from": "bowley",
+          "to": "nurse",
+          "kind": "comparison",
+          "label": "Toffee recurs at two vantage points",
+          "layer": "speech",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "p. 30, Bowley and the gates · p. 31, Septimus and the nursemaid in Regent’s Park"
+        },
+        {
+          "id": "e3",
+          "from": "hears",
+          "to": "personal",
+          "kind": "comparison",
+          "label": "Same focal character, different degree of involvement",
+          "layer": "focus",
+          "evidence": "inferred",
+          "refs": [
+            1
+          ],
+          "locator": "pp. 19–20, blind lowered and Watkiss overheard · p. 31, Septimus and the nursemaid in Regent’s Park"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "speech",
+            "focus"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "speech",
+          "show": [
+            "base",
+            "speech"
+          ]
+        },
+        {
+          "id": "focus",
+          "show": [
+            "base",
+            "focus"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "A car’s occupant remains unidentified despite public speculation. The next spectacle produces both competing product readings and a private sense of address. An index of who says what preserves all three effects.",
+        "evidence": "inferred",
+        "refs": [
+          1
+        ],
+        "locator": "pp. 19–20, blind lowered and Watkiss overheard · p. 29, Coates and Bletchley · p. 31, Septimus and the nursemaid in Regent’s Park"
+      },
+      "limit": "The words in the second column report characters’ utterances. No product label resolves the car’s occupant or invalidates a character’s subjective experience.",
+      "interaction": "Switch from speech to focus. Follow Septimus from hearing someone else’s gloss to treating the message as addressed to him.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "blind",
+            "minister",
+            "hears",
+            "smoke",
+            "coates",
+            "bletchley",
+            "bowley",
+            "park",
+            "nurse",
+            "personal"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "blind",
+            "hears",
+            "smoke",
+            "park",
+            "personal"
+          ],
+          "visibleEdges": []
+        },
+        {
+          "view": "speech",
+          "visibleNodes": [
+            "blind",
+            "minister",
+            "hears",
+            "smoke",
+            "coates",
+            "bletchley",
+            "bowley",
+            "park",
+            "nurse",
+            "personal"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "view": "focus",
+          "visibleNodes": [
+            "blind",
+            "hears",
+            "smoke",
+            "park",
+            "personal"
+          ],
+          "visibleEdges": [
+            "e3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyperion-briefing",
+      "title": "Hyperion · Seven selected, one suspected",
+      "archetype": "epistemic",
+      "target": "hyperion-timeline",
+      "anchors": [
+        {
+          "event": "final-pilgrimage-begins",
+          "relation": "Predeparture briefing only"
+        }
+      ],
+      "question": "Who knows which pilgrim to suspect?",
+      "layout": {
+        "projection": "claim-graph",
+        "focus": "gladstone",
+        "groupBy": "row",
+        "scope": {
+          "seven": {
+            "size": 7,
+            "minimumSuspected": 1,
+            "identified": []
+          }
+        },
+        "columns": [
+          "Origin",
+          "Relay",
+          "Subject",
+          "Reading"
+        ],
+        "rows": [
+          "Selection",
+          "Report",
+          "Hypothesis"
+        ],
+        "rule": "Give the allegation one endpoint on the group boundary. Use the Consul card for receipt and subsequent reflection."
+      },
+      "nodes": [
+        {
+          "id": "church",
+          "name": "Shrike Church",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Chooses the pilgrims.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "allthing",
+          "name": "All Thing",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Confirms the selection.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "seven",
+          "name": "Seven pilgrims",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "The Consul, Weintraub and Kassad are named in this message.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation · Prologue, Consul’s private response and two named pilgrims"
+        },
+        {
+          "id": "council",
+          "name": "Consulate and Home Rule Council",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Reported signs of opening three standard weeks earlier.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, consulate report and incoming cluster"
+        },
+        {
+          "id": "gladstone",
+          "name": "Meina Gladstone",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Addresses the Consul.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "consul",
+          "name": "Consul",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Recipient of the transmission.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "spy",
+          "name": "Agent suspected",
+          "column": 2,
+          "row": 2,
+          "layer": "suspicion",
+          "note": "Intelligence suggests at least one agent. Identity unknown to the speaker.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, treeship rendezvous and intelligence caveat"
+        },
+        {
+          "id": "bluff",
+          "name": "Possible warning",
+          "column": 3,
+          "row": 2,
+          "layer": "suspicion",
+          "note": "The Consul privately entertains strategic disclosure.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Consul’s private response and two named pilgrims"
+        },
+        {
+          "id": "cluster",
+          "name": "Ouster approach",
+          "column": 0,
+          "row": 2,
+          "layer": "scope",
+          "note": "A cluster is reported approaching.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, consulate report and incoming cluster"
+        },
+        {
+          "id": "targets",
+          "name": "Local or wider objective",
+          "column": 1,
+          "row": 2,
+          "layer": "scope",
+          "note": "Gladstone leaves open whether the objective extends beyond Hyperion.",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, joint chiefs and alternative objectives"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "church",
+          "to": "seven",
+          "kind": "selection",
+          "label": "Chooses",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "e2",
+          "from": "allthing",
+          "to": "seven",
+          "kind": "confirmation",
+          "label": "Confirms",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "e3",
+          "from": "council",
+          "to": "gladstone",
+          "kind": "reported",
+          "label": "News relayed by Gladstone",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, consulate report and incoming cluster"
+        },
+        {
+          "id": "e4",
+          "from": "gladstone",
+          "to": "consul",
+          "kind": "message",
+          "label": "Pilgrimage request",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Gladstone’s fatline message and confirmation"
+        },
+        {
+          "id": "e5",
+          "from": "gladstone",
+          "to": "spy",
+          "kind": "reported",
+          "label": "Intelligence assessment",
+          "layer": "suspicion",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, treeship rendezvous and intelligence caveat"
+        },
+        {
+          "id": "e6",
+          "from": "spy",
+          "to": "seven",
+          "kind": "scope",
+          "label": "Unassigned within this set",
+          "layer": "suspicion",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, treeship rendezvous and intelligence caveat"
+        },
+        {
+          "id": "e7",
+          "from": "consul",
+          "to": "bluff",
+          "kind": "conditional",
+          "label": "Considers what a spy might hear",
+          "layer": "suspicion",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, Consul’s private response and two named pilgrims"
+        },
+        {
+          "id": "e8",
+          "from": "cluster",
+          "to": "targets",
+          "kind": "alternatives",
+          "label": "Scope remains unresolved",
+          "layer": "scope",
+          "evidence": "disputed",
+          "refs": [
+            2
+          ],
+          "locator": "Prologue, joint chiefs and alternative objectives"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "suspicion",
+            "scope"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "suspicion",
+          "show": [
+            "base",
+            "suspicion"
+          ]
+        },
+        {
+          "id": "scope",
+          "show": [
+            "base",
+            "scope"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The procedural certainty of choosing seven contrasts with the lack of an individual identification. The recipient’s private speculation adds a new hypothesis about the message itself.",
+        "evidence": "inferred",
+        "refs": [
+          2
+        ],
+        "locator": "Prologue, Gladstone’s fatline message and confirmation · Prologue, treeship rendezvous and intelligence caveat · Prologue, Consul’s private response and two named pilgrims"
+      },
+      "limit": "This is the information available in the prologue. The title counts a lower bound on suspicion, never an established total of agents.",
+      "interaction": "Toggle suspicion. No edge should identify a particular agent. The scope view instead exposes uncertainty about objectives.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "church",
+            "allthing",
+            "seven",
+            "council",
+            "gladstone",
+            "consul",
+            "spy",
+            "bluff",
+            "cluster",
+            "targets"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "church",
+            "allthing",
+            "seven",
+            "council",
+            "gladstone",
+            "consul"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "suspicion",
+          "visibleNodes": [
+            "church",
+            "allthing",
+            "seven",
+            "council",
+            "gladstone",
+            "consul",
+            "spy",
+            "bluff"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "scope",
+          "visibleNodes": [
+            "church",
+            "allthing",
+            "seven",
+            "council",
+            "gladstone",
+            "consul",
+            "cluster",
+            "targets"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firefall-room",
+      "title": "Blindsight · Rules, meaning and the observer",
+      "archetype": "epistemic",
+      "target": "firefall-timeline",
+      "anchors": [
+        {
+          "event": "rorschach-first-contact",
+          "relation": "Earlier contact"
+        },
+        {
+          "event": "chinese-room-revelation",
+          "relation": "Debrief and recollection"
+        }
+      ],
+      "question": "Who moves from a language test to a claim about minds?",
+      "layout": {
+        "projection": "claim-graph",
+        "focus": "model",
+        "groupBy": "row",
+        "columns": [
+          "Speaker",
+          "Observation",
+          "Interpretation"
+        ],
+        "rows": [
+          "Conversation",
+          "Debrief",
+          "Memory"
+        ],
+        "rule": "Keep utterances, attributed interpretations and memory on separate tracks. Use a distinct comparison stroke for the analogy."
+      },
+      "nodes": [
+        {
+          "id": "sascha",
+          "name": "Sascha",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Tests the exchange and ends the channel.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure"
+        },
+        {
+          "id": "reply",
+          "name": "Rorschach’s replies",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "The exchange includes a remark about her father.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure"
+        },
+        {
+          "id": "verdict",
+          "name": "Sascha’s verdict",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "She denies understanding on the other side.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure"
+        },
+        {
+          "id": "susan",
+          "name": "Susan",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Responds to Bates.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "p. 61, Bates questions Susan and Szpindel names the model"
+        },
+        {
+          "id": "rules",
+          "name": "Command of rules",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Susan allows competence in patterns.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "p. 61, Bates questions Susan and Szpindel names the model"
+        },
+        {
+          "id": "model",
+          "name": "Chinese Room",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Szpindel supplies the name.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "p. 61, Bates questions Susan and Szpindel names the model"
+        },
+        {
+          "id": "siri",
+          "name": "Siri",
+          "column": 0,
+          "row": 2,
+          "layer": "memory",
+          "note": "Applies the analogy to himself.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        },
+        {
+          "id": "translation",
+          "name": "Translation",
+          "column": 1,
+          "row": 2,
+          "layer": "memory",
+          "note": "Chelsea questions his ability to translate without understanding.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        },
+        {
+          "id": "conduit",
+          "name": "Conduit",
+          "column": 2,
+          "row": 2,
+          "layer": "memory",
+          "note": "Siri’s account of his role.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "sascha",
+          "to": "reply",
+          "kind": "exchange",
+          "label": "Dialogue recorded",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure"
+        },
+        {
+          "id": "e2",
+          "from": "sascha",
+          "to": "verdict",
+          "kind": "reported",
+          "label": "Offers her assessment",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure"
+        },
+        {
+          "id": "e3",
+          "from": "susan",
+          "to": "rules",
+          "kind": "reported",
+          "label": "Grants rule use",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "p. 61, Bates questions Susan and Szpindel names the model"
+        },
+        {
+          "id": "e4",
+          "from": "rules",
+          "to": "model",
+          "kind": "comparison",
+          "label": "The exchange suggests an analogy",
+          "layer": "base",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 60–61, Sascha’s conversation and channel closure · p. 61, Bates questions Susan and Szpindel names the model"
+        },
+        {
+          "id": "e5",
+          "from": "siri",
+          "to": "translation",
+          "kind": "recollection",
+          "label": "Recalls Chelsea’s question",
+          "layer": "memory",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        },
+        {
+          "id": "e6",
+          "from": "siri",
+          "to": "conduit",
+          "kind": "reported",
+          "label": "Describes his own role",
+          "layer": "memory",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        },
+        {
+          "id": "e7",
+          "from": "model",
+          "to": "conduit",
+          "kind": "comparison",
+          "label": "An analogy turned toward the narrator",
+          "layer": "memory",
+          "evidence": "inferred",
+          "refs": [
+            3
+          ],
+          "locator": "p. 61, Bates questions Susan and Szpindel names the model · pp. 61–62, Siri recalls Chelsea and explains the analogy"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "memory"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "Susan allows intelligence while questioning comprehension. Siri’s recollection immediately makes the same distinction relevant to the person transmitting the account.",
+        "evidence": "inferred",
+        "refs": [
+          3
+        ],
+        "locator": "p. 61, Bates questions Susan and Szpindel names the model · pp. 61–62, Siri recalls Chelsea and explains the analogy"
+      },
+      "limit": "A claim by Sascha or Susan is evidence of her interpretation. The exchange alone cannot establish a universal relation between linguistic performance, consciousness and intelligence.",
+      "interaction": "Select the model and reveal memory. The narrator’s own classification should appear without merging him into Rorschach.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "sascha",
+            "reply",
+            "verdict",
+            "susan",
+            "rules",
+            "model",
+            "siri",
+            "translation",
+            "conduit"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "sascha",
+            "reply",
+            "verdict",
+            "susan",
+            "rules",
+            "model"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    }
+  ]
+}

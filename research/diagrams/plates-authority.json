@@ -1,0 +1,1249 @@
+{
+  "title": "Who can speak for a house, realm or ship?",
+  "summary": "Four plates distinguish tenure, reputation, diplomatic testimony, office and work assignment. An office can change hands while an obligation persists.",
+  "targets": [
+    "dune-timeline",
+    "sun-eater-timeline",
+    "banished-timeline",
+    "moby-dick-timeline"
+  ],
+  "confidence": "high for cited passages, interpretive for layouts",
+  "version": 1,
+  "contract": {
+    "status": "Proposed analytical data, separate from live map manifests.",
+    "coordinates": "Zero-based indices into ordered, categorical columns and rows. Project the listed nodes using the specified layout. Paths and traces follow the listed order. Read radial spokes outward, rings outside in. Stack repeated cells by supplied ID order or document order. Positions and view names are editorial. A missing cell makes no assertion.",
+    "keys": "Scope node and edge IDs by plate ID. Resolve anchors.event only inside target. Anchors navigate, never supply evidence.",
+    "evidence": "Refs are dossier-local indices into sources and parallel citations. Locator identifies passages. Primary reports include beliefs as attributed. Secondary identifies external interpretation. Inferred comparisons join passages. Disputed marks unresolved alternatives.",
+    "filter": "Select nodes by visible layer. Select edges by layer only when both endpoints are visible. Retain order and empty slots. Never bridge filtered paths. Tests are exact ordered ID lists. Render the same list as a keyboard-readable table.",
+    "style": "Keep arrows directional and labels visible on focus. Draw reported or intended outcomes with an open arrow, inferred comparisons with dashes and disputed readings with a question mark. Spell out evidence in export. Stroke widths and mark areas have no quantitative meaning."
+  },
+  "sources": [
+    "https://penguinrandomhouselibrary.com/book/?isbn=9780441172719",
+    "https://www.baen.com/the-fangs-of-oannos",
+    "https://cdn.waterstones.com/special/pdf/9780230758469.pdf",
+    "https://www.gutenberg.org/cache/epub/2701/pg2701.txt"
+  ],
+  "citations": [
+    {
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780441172719",
+      "type": "primary",
+      "label": "Frank Herbert, Dune, Book I, opening Caladan chapter. Penguin Random House excerpt, ISBN 9780441172719."
+    },
+    {
+      "url": "https://www.baen.com/the-fangs-of-oannos",
+      "type": "primary",
+      "label": "Christopher Ruocchio, The Fangs of Oannos, Baen, 2024."
+    },
+    {
+      "url": "https://cdn.waterstones.com/special/pdf/9780230758469.pdf",
+      "type": "primary",
+      "label": "John Gwynne, Valour, Tor, 2014, Cast of Characters, printed pp. ix–xi. Waterstones preview."
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+      "type": "primary",
+      "label": "Herman Melville, Moby-Dick, Project Gutenberg 2701, chapters 26–27."
+    }
+  ],
+  "plates": [
+    {
+      "id": "dune-transfer",
+      "title": "Dune · Two ways to hold Arrakis",
+      "archetype": "faction-board",
+      "target": "dune-timeline",
+      "anchors": [
+        {
+          "event": "gom-jabbar",
+          "relation": "Caladan frame"
+        },
+        {
+          "event": "atreides-arrakis",
+          "relation": "Transfer anticipated in the briefing"
+        }
+      ],
+      "question": "Does a stronger title guarantee control?",
+      "layout": {
+        "projection": "board",
+        "focus": "fief",
+        "groupBy": "row",
+        "columns": [
+          "Institution",
+          "House",
+          "Arrakis"
+        ],
+        "rows": [
+          "Outgoing",
+          "Incoming",
+          "Outside the census"
+        ],
+        "rule": "Keep the two title arrows on opposite sides of one Arrakis card. Distinguish the reputation edge with words."
+      },
+      "nodes": [
+        {
+          "id": "choam",
+          "name": "CHOAM",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Company named in the prior mining contract.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "harkonnen",
+          "name": "House Harkonnen",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Hawat describes eighty years on Arrakis.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "fief",
+          "name": "Arrakis",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "The object of two different legal arrangements.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "great",
+          "name": "Great Houses of the Landsraad",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Audience for the Duke’s popularity.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Hawat’s warning about Leto and the Landsraad"
+        },
+        {
+          "id": "atreides",
+          "name": "House Atreides",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Leto’s incoming house.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "census",
+          "name": "Imperial Regate",
+          "column": 0,
+          "row": 2,
+          "layer": "census",
+          "note": "The census enters Paul’s thoughts through Yueh.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Yueh on the census"
+        },
+        {
+          "id": "fremen",
+          "name": "Fremen",
+          "column": 2,
+          "row": 2,
+          "layer": "census",
+          "note": "People at the desert edge in this account.",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Yueh on the census"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "choam",
+          "to": "harkonnen",
+          "kind": "contract",
+          "label": "Melange extraction",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "e2",
+          "from": "harkonnen",
+          "to": "fief",
+          "kind": "tenure",
+          "label": "Outgoing quasi-fief",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "e3",
+          "from": "atreides",
+          "to": "fief",
+          "kind": "expected",
+          "label": "Incoming full fief",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Hawat on the CHOAM contract"
+        },
+        {
+          "id": "e4",
+          "from": "great",
+          "to": "atreides",
+          "kind": "reputation",
+          "label": "Leto enjoys popularity",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Hawat’s warning about Leto and the Landsraad"
+        },
+        {
+          "id": "e5",
+          "from": "census",
+          "to": "fremen",
+          "kind": "reported",
+          "label": "Uncounted in Yueh’s account",
+          "layer": "census",
+          "evidence": "primary",
+          "refs": [
+            0
+          ],
+          "locator": "Book I, Paul recalls Yueh on the census"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "census"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "Hawat’s contract history and Yueh’s account of imperial enumeration answer different questions. The apparent promotion leaves a gap between a legal claim and knowledge of the population.",
+        "evidence": "inferred",
+        "refs": [
+          0
+        ],
+        "locator": "Book I, Paul recalls Hawat on the CHOAM contract · Book I, Paul recalls Yueh on the census"
+      },
+      "limit": "An opening briefing gives no vote count or universal Fremen allegiance. The outgoing contract cannot be copied onto the incoming fief.",
+      "interaction": "Toggle the census layer and check that no command arrow attaches the Fremen to either house.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "choam",
+            "harkonnen",
+            "fief",
+            "great",
+            "atreides",
+            "census",
+            "fremen"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "choam",
+            "harkonnen",
+            "fief",
+            "great",
+            "atreides"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-eater-oannos",
+      "title": "Sun Eater · Reception at Jadd",
+      "archetype": "faction-board",
+      "target": "sun-eater-timeline",
+      "anchors": [
+        {
+          "event": "jadd-exile-cassandra",
+          "relation": "Explicit setting of the story"
+        },
+        {
+          "event": "triumph",
+          "relation": "Earlier Forum context, no date inferred"
+        }
+      ],
+      "question": "Which claims would survive a diplomatic minute?",
+      "layout": {
+        "projection": "board",
+        "focus": "hadrian",
+        "groupBy": "column",
+        "columns": [
+          "Court",
+          "Visitor",
+          "Elsewhere"
+        ],
+        "rows": [
+          "Reception",
+          "Memory",
+          "Rumour"
+        ],
+        "rule": "Read the boards from the seated host outward. Stack parallel links with different verbs and speakers."
+      },
+      "nodes": [
+        {
+          "id": "aldia",
+          "name": "Aldia du Otranto",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "High Prince of Jadd.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Aldia and Marlowe watching the arrivals"
+        },
+        {
+          "id": "prince",
+          "name": "Izemrasen",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Crown Prince of Oannos.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, formal presentation of Izemrasen"
+        },
+        {
+          "id": "hadrian",
+          "name": "Marlowe",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Narrating guest in exile.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Aldia and Marlowe watching the arrivals"
+        },
+        {
+          "id": "iubalu",
+          "name": "Iubalu",
+          "column": 2,
+          "row": 1,
+          "layer": "memory",
+          "note": "Cielcin general identified in the remembered triumph.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Izemrasen recalls Forum and Marlowe identifies Iubalu"
+        },
+        {
+          "id": "lothria",
+          "name": "Lothrians",
+          "column": 2,
+          "row": 2,
+          "layer": "rumour",
+          "note": "Named in a rumour about tribute.",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Aldia and Marlowe watching the arrivals"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "aldia",
+          "to": "hadrian",
+          "kind": "reported",
+          "label": "Host, patron and jailer in Marlowe’s account",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Aldia and Marlowe watching the arrivals"
+        },
+        {
+          "id": "e2",
+          "from": "prince",
+          "to": "aldia",
+          "kind": "visit",
+          "label": "Presented at Jadd",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, formal presentation of Izemrasen"
+        },
+        {
+          "id": "e3",
+          "from": "prince",
+          "to": "hadrian",
+          "kind": "reported",
+          "label": "Recalls seeing him at Forum",
+          "layer": "memory",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Izemrasen recalls Forum and Marlowe identifies Iubalu"
+        },
+        {
+          "id": "e4",
+          "from": "hadrian",
+          "to": "iubalu",
+          "kind": "reported",
+          "label": "Recalls defeating him with Udax and Siran",
+          "layer": "memory",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Izemrasen recalls Forum and Marlowe identifies Iubalu"
+        },
+        {
+          "id": "e5",
+          "from": "prince",
+          "to": "lothria",
+          "kind": "reported",
+          "label": "Tribute rumour concerns Oannos",
+          "layer": "rumour",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 1, Aldia and Marlowe watching the arrivals"
+        },
+        {
+          "id": "e6",
+          "from": "prince",
+          "to": "hadrian",
+          "kind": "reported",
+          "label": "Marlowe later identifies himself as the intended target",
+          "layer": "retrospect",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 3, closing exchange over the dead prince and retrospective correction"
+        },
+        {
+          "id": "e7",
+          "from": "aldia",
+          "to": "prince",
+          "kind": "possibility",
+          "label": "Aldia contemplates war with Oannos",
+          "layer": "retrospect",
+          "evidence": "primary",
+          "refs": [
+            1
+          ],
+          "locator": "Ch. 3, closing exchange over the dead prince and retrospective correction"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "memory",
+            "rumour",
+            "retrospect"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        },
+        {
+          "id": "memory",
+          "show": [
+            "base",
+            "memory"
+          ]
+        },
+        {
+          "id": "rumour",
+          "show": [
+            "base",
+            "rumour"
+          ]
+        },
+        {
+          "id": "retrospect",
+          "show": [
+            "base",
+            "retrospect"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "Marlowe initially struggles to place the prince’s knowledge. His closing correction redirects the perceived target while Aldia’s separate concern about war remains on record.",
+        "evidence": "inferred",
+        "refs": [
+          1
+        ],
+        "locator": "Ch. 3, Marlowe weighs what the prince knew · Ch. 3, closing exchange over the dead prince and retrospective correction"
+      },
+      "limit": "The tribute remark is hearsay. Marlowe’s late conclusion is a primary fact about his belief. Neither establishes the motives of a whole polity.",
+      "interaction": "Compare the memory and retrospect views. Keep the visitor’s first recollection accessible after the final disclosure.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "aldia",
+            "prince",
+            "hadrian",
+            "iubalu",
+            "lothria"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "aldia",
+            "prince",
+            "hadrian"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "view": "memory",
+          "visibleNodes": [
+            "aldia",
+            "prince",
+            "hadrian",
+            "iubalu"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "view": "rumour",
+          "visibleNodes": [
+            "aldia",
+            "prince",
+            "hadrian",
+            "lothria"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        },
+        {
+          "view": "retrospect",
+          "visibleNodes": [
+            "aldia",
+            "prince",
+            "hadrian"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e6",
+            "e7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banished-offices",
+      "title": "Valour · A displaced court",
+      "archetype": "cast-hierarchy",
+      "target": "banished-timeline",
+      "anchors": [
+        {
+          "event": "bn-dun-carreg",
+          "relation": "Aftermath in the next volume’s cast list"
+        }
+      ],
+      "question": "Does a person’s home realm predict service?",
+      "layout": {
+        "projection": "tiers",
+        "roots": [
+          "brenin",
+          "edana",
+          "rhin"
+        ],
+        "descent": "office",
+        "crossLinks": [
+          "reported",
+          "allied",
+          "custody",
+          "support",
+          "company",
+          "kin"
+        ],
+        "columns": [
+          "Ardan",
+          "Fugitives",
+          "Cambren",
+          "Domhain"
+        ],
+        "rows": [
+          "Royal position",
+          "Household office",
+          "Other ties"
+        ],
+        "rule": "Group offices by the person served. Keep each officer in the column of the cast entry where possible."
+      },
+      "nodes": [
+        {
+          "id": "brenin",
+          "name": "Brenin",
+          "column": 0,
+          "row": 0,
+          "layer": "base",
+          "note": "Murdered king.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. ix, Ardan, Brenin to Evnis"
+        },
+        {
+          "id": "edana",
+          "name": "Edana",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "Fugitive princess. The cast qualifies her queenship.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. ix, Ardan, Brenin to Evnis"
+        },
+        {
+          "id": "rhin",
+          "name": "Rhin",
+          "column": 2,
+          "row": 0,
+          "layer": "base",
+          "note": "Queen of Cambren.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Cambren, Rhin and her officers"
+        },
+        {
+          "id": "pendathran",
+          "name": "Pendathran",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Battlechief held captive.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        },
+        {
+          "id": "halion",
+          "name": "Halion",
+          "column": 3,
+          "row": 1,
+          "layer": "base",
+          "note": "Listed in Domhain.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. xi, Domhain, Conall and Halion"
+        },
+        {
+          "id": "geraint",
+          "name": "Geraint",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Battlechief.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Cambren, Rhin and her officers"
+        },
+        {
+          "id": "evnis",
+          "name": "Evnis",
+          "column": 0,
+          "row": 2,
+          "layer": "ties",
+          "note": "Counsellor, Brenin’s killer and Rhin’s ally.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. ix, Ardan, Brenin to Evnis"
+        },
+        {
+          "id": "vonn",
+          "name": "Vonn",
+          "column": 1,
+          "row": 2,
+          "layer": "ties",
+          "note": "Evnis’s son.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        },
+        {
+          "id": "conall",
+          "name": "Conall",
+          "column": 3,
+          "row": 2,
+          "layer": "ties",
+          "note": "Halion’s brother.",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. xi, Domhain, Conall and Halion"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "brenin",
+          "to": "pendathran",
+          "kind": "office",
+          "label": "Battlechief",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        },
+        {
+          "id": "e2",
+          "from": "edana",
+          "to": "halion",
+          "kind": "office",
+          "label": "First-sword",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. xi, Domhain, Conall and Halion"
+        },
+        {
+          "id": "e3",
+          "from": "rhin",
+          "to": "geraint",
+          "kind": "office",
+          "label": "Battlechief",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Cambren, Rhin and her officers"
+        },
+        {
+          "id": "e4",
+          "from": "brenin",
+          "to": "edana",
+          "kind": "reported",
+          "label": "Daughter and presumptive successor",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. ix, Ardan, Brenin to Evnis"
+        },
+        {
+          "id": "e5",
+          "from": "evnis",
+          "to": "rhin",
+          "kind": "allied",
+          "label": "In league",
+          "layer": "ties",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. ix, Ardan, Brenin to Evnis"
+        },
+        {
+          "id": "e6",
+          "from": "evnis",
+          "to": "pendathran",
+          "kind": "custody",
+          "label": "Holds captive",
+          "layer": "ties",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        },
+        {
+          "id": "e7",
+          "from": "conall",
+          "to": "evnis",
+          "kind": "support",
+          "label": "Sides with him in the sack",
+          "layer": "ties",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. xi, Domhain, Conall and Halion"
+        },
+        {
+          "id": "e8",
+          "from": "vonn",
+          "to": "edana",
+          "kind": "company",
+          "label": "Escapes with her",
+          "layer": "ties",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        },
+        {
+          "id": "e9",
+          "from": "evnis",
+          "to": "vonn",
+          "kind": "kin",
+          "label": "Father",
+          "layer": "ties",
+          "evidence": "primary",
+          "refs": [
+            2
+          ],
+          "locator": "Cast, p. x, Pendathran to Vonn"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "ties"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The cast separates a son’s escape party from his father’s alliance, and gives Edana a first-sword under another realm’s heading. Household service is a better search key here than shared origin alone.",
+        "evidence": "inferred",
+        "refs": [
+          2
+        ],
+        "locator": "Cast, p. ix, Ardan, Brenin to Evnis · Cast, p. x, Pendathran to Vonn · Cast, p. xi, Domhain, Conall and Halion"
+      },
+      "limit": "The plate captures the cast register at the start of Valour. Edana’s entry expressly leaves succession provisional. Shared flight confers no office.",
+      "interaction": "Turn on other ties and follow Vonn. Inspect how the brothers in the Domhain column diverge.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "brenin",
+            "edana",
+            "rhin",
+            "pendathran",
+            "halion",
+            "geraint",
+            "evnis",
+            "vonn",
+            "conall"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "brenin",
+            "edana",
+            "rhin",
+            "pendathran",
+            "halion",
+            "geraint"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pequod-headsmen",
+      "title": "Moby-Dick · The three headsmen",
+      "archetype": "cast-hierarchy",
+      "target": "moby-dick-timeline",
+      "anchors": [
+        {
+          "event": "md-christmas-sail",
+          "relation": "Before the paired portraits"
+        },
+        {
+          "event": "ahab",
+          "relation": "After the paired portraits"
+        },
+        {
+          "event": "md-fedallah-boat",
+          "relation": "Later scene beyond this roster"
+        }
+      ],
+      "question": "Where does rank turn into a working pair?",
+      "layout": {
+        "projection": "tiers",
+        "roots": [
+          "ahab"
+        ],
+        "descent": "office",
+        "pairedBy": "pair",
+        "columns": [
+          "First",
+          "Second",
+          "Third"
+        ],
+        "rows": [
+          "Captain",
+          "Mate and headsman",
+          "Harpooneer"
+        ],
+        "rule": "Center Ahab above three equal-width columns. Read horizontally for rank and vertically for assignment."
+      },
+      "nodes": [
+        {
+          "id": "ahab",
+          "name": "Ahab",
+          "column": 1,
+          "row": 0,
+          "layer": "base",
+          "note": "The captain in Ishmael’s projected arrangement.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Flask and the three headsmen"
+        },
+        {
+          "id": "starbuck",
+          "name": "Starbuck",
+          "column": 0,
+          "row": 1,
+          "layer": "base",
+          "note": "Chief mate.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 26, chief mate and Stubb’s appraisal"
+        },
+        {
+          "id": "stubb",
+          "name": "Stubb",
+          "column": 1,
+          "row": 1,
+          "layer": "base",
+          "note": "Second mate.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 26, chief mate and Stubb’s appraisal"
+        },
+        {
+          "id": "flask",
+          "name": "Flask",
+          "column": 2,
+          "row": 1,
+          "layer": "base",
+          "note": "Third mate.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Flask and the three headsmen"
+        },
+        {
+          "id": "queequeg",
+          "name": "Queequeg",
+          "column": 0,
+          "row": 2,
+          "layer": "boats",
+          "note": "Starbuck’s selection.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        },
+        {
+          "id": "tashtego",
+          "name": "Tashtego",
+          "column": 1,
+          "row": 2,
+          "layer": "boats",
+          "note": "Stubb’s counterpart.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        },
+        {
+          "id": "daggoo",
+          "name": "Daggoo",
+          "column": 2,
+          "row": 2,
+          "layer": "boats",
+          "note": "Paired with Flask.",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "ahab",
+          "to": "starbuck",
+          "kind": "office",
+          "label": "First mate as headsman",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Flask and the three headsmen"
+        },
+        {
+          "id": "e2",
+          "from": "ahab",
+          "to": "stubb",
+          "kind": "office",
+          "label": "Second mate as headsman",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Flask and the three headsmen"
+        },
+        {
+          "id": "e3",
+          "from": "ahab",
+          "to": "flask",
+          "kind": "office",
+          "label": "Third mate as headsman",
+          "layer": "base",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Flask and the three headsmen"
+        },
+        {
+          "id": "e4",
+          "from": "starbuck",
+          "to": "queequeg",
+          "kind": "pair",
+          "label": "Boat pairing",
+          "layer": "boats",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        },
+        {
+          "id": "e5",
+          "from": "stubb",
+          "to": "tashtego",
+          "kind": "pair",
+          "label": "Boat pairing",
+          "layer": "boats",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        },
+        {
+          "id": "e6",
+          "from": "flask",
+          "to": "daggoo",
+          "kind": "pair",
+          "label": "Boat pairing",
+          "layer": "boats",
+          "evidence": "primary",
+          "refs": [
+            3
+          ],
+          "locator": "Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+        }
+      ],
+      "views": [
+        {
+          "id": "all",
+          "show": [
+            "base",
+            "boats"
+          ]
+        },
+        {
+          "id": "base",
+          "show": [
+            "base"
+          ]
+        }
+      ],
+      "defaultView": "all",
+      "interpretation": {
+        "text": "The paired chapter heading moves from a single portrait to three comparable assignments. Putting the mates in a chain would lose the parallel structure of boat command.",
+        "evidence": "inferred",
+        "refs": [
+          3
+        ],
+        "locator": "Ch. 26, chief mate and Stubb’s appraisal · Ch. 27, Flask and the three headsmen · Ch. 27, Queequeg, Tashtego and Daggoo as squires"
+      },
+      "limit": "The scope is the three pairings introduced in chapter 27. No fourth column should be inferred from later events.",
+      "interaction": "Reveal the boats layer. Keyboard steps from each mate to one partner and back.",
+      "tests": [
+        {
+          "view": "all",
+          "visibleNodes": [
+            "ahab",
+            "starbuck",
+            "stubb",
+            "flask",
+            "queequeg",
+            "tashtego",
+            "daggoo"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "view": "base",
+          "visibleNodes": [
+            "ahab",
+            "starbuck",
+            "stubb",
+            "flask"
+          ],
+          "visibleEdges": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ]
+    }
+  ]
+}
