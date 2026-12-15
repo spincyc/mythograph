@@ -138,3 +138,11 @@ Compare a telegram that trails the cargo, a narrative embedded in a letter and t
 * [Dracula](expansion/dracula.md) · [data](expansion/dracula.json) — Read the chase twice, following what moves and then what the committee can prove. Cargo counts, a late telegram and the Harkers’ typescripts expose the difference.
 * [Frankenstein](expansion/frankenstein.md) · [data](expansion/frankenstein.json) — The pursuit ends where the narrative begins. Switching textual witnesses changes the family graph before it changes a single geographic mark.
 * [The War of the Worlds · Two brothers, one Sunday](expansion/war-worlds.md) · [data](expansion/war-worlds.json) — The opening of 1.15 ties a conversation near Halliford to the sight of refugees crossing Westminster Bridge. Returning to the narrator in 2.1 winds back from the Essex coast to Sunday night.
+
+### Map access to islands, charts and estates
+
+Keep a promised freedom, the custody of a chart and an invitation to an estate separate from physical movement. Place indices include indirect references that should stay out of travel playback.
+
+* [The Tempest · An island made of reports](expansion/tempest.md) · [data](expansion/tempest.json) — Three groups cross the same island under different illusions. Distinguish where the castaways think their shipmates are from Ariel’s account of their dispersal.
+* [Treasure Island · A chart whose value changes](expansion/treasure-island.md) · [data](expansion/treasure-island.json) — The bearings on Flint’s chart stay readable after the hoard moves. Distinguish the marked chart, an unmarked copy and the reported relocation of the treasure.
+* [Pride and Prejudice](expansion/pride-prejudice.md) · [data](expansion/pride-prejudice.json) — Separate proposals, property and mobility. The same few miles can be walked, refused, watched or discussed in a letter, with very different consequences for reputation.

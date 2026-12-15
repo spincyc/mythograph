@@ -1,0 +1,2088 @@
+{
+  "title": "Treasure Island · A chart whose value changes",
+  "targets": [
+    "treasure-island"
+  ],
+  "summary": "The bearings on Flint’s chart stay readable after the hoard moves. Distinguish the marked chart, an unmarked copy and the reported relocation of the treasure.",
+  "confidence": "high for cited scenes, interpretive for layout and synchronization",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+    "https://robert-louis-stevenson.org/works/treasure-island-1883/"
+  ],
+  "citations": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/120/pg120.txt",
+      "type": "primary",
+      "label": "Robert Louis Stevenson, Treasure Island, Project Gutenberg 120, Louis Rhead illustrated edition, text transcription"
+    },
+    {
+      "url": "https://robert-louis-stevenson.org/works/treasure-island-1883/",
+      "type": "secondary",
+      "label": "Robert Louis Stevenson website, Treasure Island, 1883"
+    }
+  ],
+  "scope": "Map all selected stages and landmarks using local relations. Jim withholds the island bearings in chapter 1. The Spanish American port in 34 is unnamed. Chapter 17 follows the contents and sequence. The plain text heading for the last trip of the jolly-boat reads XXVII after XVI, duplicating the numeral of the later chapter about pieces of eight.",
+  "editionNote": {
+    "evidence": "secondary",
+    "refs": [
+      1
+    ],
+    "note": "The Stevenson website provides an independent synopsis of the packet, ship and expedition. Follow the primary chapter headings for changes of narrator."
+  },
+  "conventions": {
+    "sourceIndices": "Zero-based into sources. Locator identifies the supporting scene. A narrower cue leads into the relevant passage and its context.",
+    "ordering": "The order field records reading sequence. The t field gives an inferred ordinal display band in story space. Equal values group interleaved or unsequenced scenes without asserting simultaneity. Spacing has no duration.",
+    "status": "primary records what the text stages or reports. Viewpoint is part of the claim. inferred combines passages. disputed preserves incompatible or inconclusive accounts. secondary is editorial context. Recommendations are proposed designs.",
+    "place": "Local id identifies a gazetteer entry. within encodes containment, not scale. Route stops use matching display names. Break between separate itineraries. Social relations stay outside the pedigree. For testimony about an unplaced past, the place can anchor the teller or the site being described.",
+    "blocks": "Optional block is a navigation aid, one-based within the indicated unit of the linked plain text after blank-line splitting. Exclude unit heading and its title, and for epic books omit the prefatory synopsis. Edition updates can shift blocks."
+  },
+  "gazetteer": [
+    {
+      "id": "cove",
+      "name": "Black Hill Cove",
+      "locator": "Chapter 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 22,
+      "note": "Jim’s home coast"
+    },
+    {
+      "id": "inn",
+      "name": "Admiral Benbow",
+      "locator": "Chapter 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 16,
+      "note": "Family inn",
+      "within": "cove"
+    },
+    {
+      "id": "hamlet",
+      "name": "Neighboring hamlet",
+      "locator": "Chapter 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Beyond the next cove"
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "locator": "Chapter 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 28,
+      "note": "Hiding place on the road"
+    },
+    {
+      "id": "hole",
+      "name": "Kitt’s Hole",
+      "locator": "Chapter 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 3,
+      "note": "Lugger reported here"
+    },
+    {
+      "id": "doctor",
+      "name": "Livesey’s house",
+      "locator": "Chapter 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "First call after the raid"
+    },
+    {
+      "id": "hall",
+      "name": "Squire’s hall",
+      "locator": "Chapter 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Packet examined"
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "locator": "Chapter 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Expedition port"
+    },
+    {
+      "id": "spyinn",
+      "name": "Spy-glass tavern",
+      "locator": "Chapter 8",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Silver’s establishment",
+      "within": "bristol"
+    },
+    {
+      "id": "ship",
+      "name": "Hispaniola",
+      "locator": "Chapter 9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Moving location"
+    },
+    {
+      "id": "barrel",
+      "name": "Apple barrel",
+      "locator": "Chapter 10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 30,
+      "note": "Listening post",
+      "within": "ship"
+    },
+    {
+      "id": "island",
+      "name": "Treasure Island",
+      "locator": "Chapter 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 41,
+      "note": "Landmarks from the packet and exploration"
+    },
+    {
+      "id": "anchor",
+      "name": "Captain Kidd’s Anchorage",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 10,
+      "note": "Southern harbor"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton Island",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Islet sheltering the anchorage"
+    },
+    {
+      "id": "fore",
+      "name": "Foremast Hill",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Northern hill",
+      "within": "island"
+    },
+    {
+      "id": "spy",
+      "name": "Spy-glass hill",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Central lookout",
+      "within": "island"
+    },
+    {
+      "id": "miz",
+      "name": "Mizzenmast Hill",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Southern hill",
+      "within": "island"
+    },
+    {
+      "id": "marsh",
+      "name": "River marsh",
+      "locator": "Chapter 14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Where the small river enters the anchorage",
+      "within": "island"
+    },
+    {
+      "id": "slope",
+      "name": "Rocky hillside",
+      "locator": "Chapter 15",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Jim meets Ben",
+      "within": "island"
+    },
+    {
+      "id": "stock",
+      "name": "Stockade",
+      "locator": "Chapter 16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 4,
+      "note": "Defended compound",
+      "within": "island"
+    },
+    {
+      "id": "log",
+      "name": "Log house",
+      "locator": "Chapter 16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Shelter inside the compound",
+      "within": "stock"
+    },
+    {
+      "id": "spring",
+      "name": "Enclosed spring",
+      "locator": "Chapter 16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 7,
+      "note": "Fresh water",
+      "within": "log"
+    },
+    {
+      "id": "spit",
+      "name": "Eastern sand spit",
+      "locator": "Chapter 22",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 15,
+      "note": "Coracle search area",
+      "within": "island"
+    },
+    {
+      "id": "white",
+      "name": "White rock",
+      "locator": "Chapter 22",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 15,
+      "note": "Marker near the hidden craft",
+      "within": "spit"
+    },
+    {
+      "id": "head",
+      "name": "Haulbowline Head",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 2,
+      "note": "Southwestern cliffs",
+      "within": "island"
+    },
+    {
+      "id": "beach",
+      "name": "Yellow sand",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 6,
+      "note": "West-coast beach",
+      "within": "island"
+    },
+    {
+      "id": "cape",
+      "name": "Cape of the Woods",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 6,
+      "note": "Wooded headland",
+      "within": "island"
+    },
+    {
+      "id": "inlet",
+      "name": "North Inlet",
+      "locator": "Chapter 26",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Northern anchorage"
+    },
+    {
+      "id": "plateau",
+      "name": "Plateau",
+      "locator": "Chapter 31",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 15,
+      "note": "Hunt crosses high ground",
+      "within": "island"
+    },
+    {
+      "id": "pine",
+      "name": "Excavation by tall pine",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 26,
+      "note": "Former cache",
+      "within": "plateau"
+    },
+    {
+      "id": "peaks",
+      "name": "Two-pointed hill",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 26,
+      "note": "Northeast angle",
+      "within": "island"
+    },
+    {
+      "id": "cave",
+      "name": "Ben Gunn’s cave",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 26,
+      "note": "Second cache",
+      "within": "peaks"
+    },
+    {
+      "id": "rum",
+      "name": "Rum Cove",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 35,
+      "note": "Landing for the cave"
+    },
+    {
+      "id": "america",
+      "name": "Spanish American port",
+      "locator": "Chapter 34",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 19,
+      "note": "Unspecified port on return"
+    },
+    {
+      "id": "frame",
+      "name": "Unplaced writing desk",
+      "locator": "Chapter 1",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "block": 1,
+      "note": "Narrative frame only. Suppress any map pin."
+    }
+  ],
+  "topology": [
+    {
+      "from": "inn",
+      "to": "hamlet",
+      "kind": "beyond next cove",
+      "locator": "Chapter 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "bridge",
+      "to": "hamlet",
+      "kind": "short of halfway from inn",
+      "locator": "Chapter 4",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "anchor",
+      "to": "skeleton",
+      "kind": "sheltered by",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "anchor",
+      "to": "island",
+      "kind": "south of",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "fore",
+      "to": "spy",
+      "kind": "north of",
+      "locator": "Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "spy",
+      "to": "miz",
+      "kind": "north of",
+      "locator": "Chapter 12 + Chapter 31",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "marsh",
+      "to": "anchor",
+      "kind": "drains toward",
+      "locator": "Chapter 14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "spit",
+      "to": "anchor",
+      "kind": "eastern boundary",
+      "locator": "Chapter 22",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "head",
+      "to": "beach",
+      "kind": "south of",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "beach",
+      "to": "cape",
+      "kind": "south of",
+      "locator": "Chapter 24",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "inlet",
+      "to": "island",
+      "kind": "north anchorage",
+      "locator": "Chapter 26",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "plateau",
+      "to": "spy",
+      "kind": "south of",
+      "locator": "Chapter 31",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "plateau",
+      "to": "miz",
+      "kind": "north of",
+      "locator": "Chapter 31",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "pine",
+      "to": "cave",
+      "kind": "relocation of hoard",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "rum",
+      "to": "cave",
+      "kind": "slope leads up to",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "inlet",
+      "to": "america",
+      "kind": "homeward passage",
+      "locator": "Chapter 34",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "timeline": {
+    "archetype": "warp",
+    "mode": "narrative",
+    "calendar": "Jim’s recollection, Livesey’s intervening account and the retrospect in chapter 33. The opening writing date remains incomplete.",
+    "events": [
+      {
+        "id": "write",
+        "name": "Jim begins the retrospective with the bearings withheld",
+        "order": 1,
+        "t": 39,
+        "place": "frame",
+        "locator": "Chapter 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "1",
+        "certainty": "canonical",
+        "viewpoint": "Jim"
+      },
+      {
+        "id": "arrival",
+        "name": "The captain arrives at the inn",
+        "order": 2,
+        "t": 4,
+        "place": "inn",
+        "locator": "Chapter 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "unit": "1",
+        "certainty": "canonical"
+      },
+      {
+        "id": "dog",
+        "name": "Black Dog confronts the captain",
+        "order": 3,
+        "t": 5,
+        "place": "inn",
+        "locator": "Chapter 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "unit": "2",
+        "certainty": "canonical"
+      },
+      {
+        "id": "spot",
+        "name": "The blind visitor delivers a summons",
+        "order": 4,
+        "t": 6,
+        "place": "inn",
+        "locator": "Chapter 3",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 36,
+        "unit": "3",
+        "certainty": "canonical"
+      },
+      {
+        "id": "packet",
+        "name": "Jim retrieves the packet",
+        "order": 5,
+        "t": 7,
+        "place": "inn",
+        "locator": "Chapter 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "unit": "4",
+        "certainty": "canonical"
+      },
+      {
+        "id": "pew",
+        "name": "Pew dies as the riders arrive",
+        "order": 6,
+        "t": 8,
+        "place": "bridge",
+        "locator": "Chapter 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 40,
+        "unit": "5",
+        "certainty": "canonical"
+      },
+      {
+        "id": "chart",
+        "name": "The packet yields a marked chart",
+        "order": 7,
+        "t": 9,
+        "place": "hall",
+        "locator": "Chapter 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 41,
+        "unit": "6",
+        "certainty": "canonical"
+      },
+      {
+        "id": "hire",
+        "name": "Trelawney recounts recruiting Silver",
+        "order": 8,
+        "t": 10,
+        "place": "bristol",
+        "locator": "Chapter 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 14,
+        "unit": "7",
+        "certainty": "canonical",
+        "viewpoint": "Letter"
+      },
+      {
+        "id": "recognize",
+        "name": "Jim recognizes a visitor at Silver’s tavern",
+        "order": 9,
+        "t": 11,
+        "place": "spyinn",
+        "locator": "Chapter 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 12,
+        "unit": "8",
+        "certainty": "canonical"
+      },
+      {
+        "id": "distrust",
+        "name": "Smollett expresses doubts about the arrangements",
+        "order": 10,
+        "t": 12,
+        "place": "ship",
+        "locator": "Chapter 9",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 15,
+        "unit": "9",
+        "certainty": "canonical"
+      },
+      {
+        "id": "barrel",
+        "name": "Jim enters the nearly empty barrel",
+        "order": 11,
+        "t": 13,
+        "place": "barrel",
+        "locator": "Chapter 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 34,
+        "unit": "10",
+        "certainty": "canonical"
+      },
+      {
+        "id": "mutiny",
+        "name": "Overheard conversation discloses the plot",
+        "order": 12,
+        "t": 13,
+        "place": "barrel",
+        "locator": "Chapter 11",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 33,
+        "unit": "11",
+        "certainty": "canonical"
+      },
+      {
+        "id": "copy",
+        "name": "Silver sees a copy stripped of marks",
+        "order": 13,
+        "t": 14,
+        "place": "ship",
+        "locator": "Chapter 12",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "unit": "12",
+        "certainty": "canonical"
+      },
+      {
+        "id": "ashore",
+        "name": "Jim joins the shore party",
+        "order": 14,
+        "t": 15,
+        "place": "anchor",
+        "locator": "Chapter 13",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 27,
+        "unit": "13",
+        "certainty": "canonical"
+      },
+      {
+        "id": "cry",
+        "name": "A distant cry precedes Tom’s death",
+        "order": 15,
+        "t": 16,
+        "place": "marsh",
+        "locator": "Chapter 14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 15,
+        "unit": "14",
+        "certainty": "canonical"
+      },
+      {
+        "id": "meeting",
+        "name": "Jim encounters the maroon",
+        "order": 16,
+        "t": 17,
+        "place": "slope",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "15",
+        "certainty": "canonical"
+      },
+      {
+        "id": "abandon",
+        "name": "Ben says he was left three years earlier",
+        "order": 17,
+        "t": 2,
+        "place": "island",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "unit": "15",
+        "certainty": "canonical",
+        "viewpoint": "Ben"
+      },
+      {
+        "id": "burial",
+        "name": "Ben describes Flint’s earlier expedition",
+        "order": 18,
+        "t": 1,
+        "place": "island",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 42,
+        "unit": "15",
+        "certainty": "canonical",
+        "viewpoint": "Ben"
+      },
+      {
+        "id": "flag",
+        "name": "Jim sees the flag above the trees",
+        "order": 19,
+        "t": 18,
+        "place": "slope",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 57,
+        "unit": "15",
+        "certainty": "canonical"
+      },
+      {
+        "id": "replay",
+        "name": "Livesey returns to the boats’ departure",
+        "order": 20,
+        "t": 15,
+        "place": "ship",
+        "locator": "Chapter 16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "unit": "16",
+        "certainty": "canonical",
+        "viewpoint": "Livesey"
+      },
+      {
+        "id": "echo",
+        "name": "Livesey hears a death cry while exploring",
+        "order": 21,
+        "t": 16,
+        "place": "stock",
+        "locator": "Chapter 16",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "unit": "16",
+        "certainty": "canonical",
+        "viewpoint": "Livesey"
+      },
+      {
+        "id": "last-trip",
+        "name": "The tide hampers the final trip",
+        "order": 22,
+        "t": 17,
+        "place": "anchor",
+        "locator": "Chapter 17",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "unit": "17",
+        "certainty": "canonical",
+        "viewpoint": "Livesey"
+      },
+      {
+        "id": "colors",
+        "name": "The defenders display their colors",
+        "order": 23,
+        "t": 18,
+        "place": "stock",
+        "locator": "Chapter 18",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 19,
+        "unit": "18",
+        "certainty": "canonical",
+        "viewpoint": "Livesey"
+      },
+      {
+        "id": "rejoin",
+        "name": "Jim rejoins the defenders",
+        "order": 24,
+        "t": 19,
+        "place": "log",
+        "locator": "Chapter 19",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 19,
+        "unit": "19",
+        "certainty": "canonical"
+      },
+      {
+        "id": "embassy",
+        "name": "Silver approaches under truce",
+        "order": 25,
+        "t": 20,
+        "place": "stock",
+        "locator": "Chapter 20",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 6,
+        "unit": "20",
+        "certainty": "canonical"
+      },
+      {
+        "id": "attack",
+        "name": "The defenders survive an attack",
+        "order": 26,
+        "t": 21,
+        "place": "stock",
+        "locator": "Chapter 21",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 41,
+        "unit": "21",
+        "certainty": "canonical"
+      },
+      {
+        "id": "craft",
+        "name": "Jim finds the small craft",
+        "order": 27,
+        "t": 22,
+        "place": "white",
+        "locator": "Chapter 22",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 27,
+        "unit": "22",
+        "certainty": "canonical"
+      },
+      {
+        "id": "drift",
+        "name": "The schooner breaks free",
+        "order": 28,
+        "t": 23,
+        "place": "anchor",
+        "locator": "Chapter 23",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "unit": "23",
+        "certainty": "canonical"
+      },
+      {
+        "id": "recover",
+        "name": "Jim sees the drifting ship again",
+        "order": 29,
+        "t": 24,
+        "place": "head",
+        "locator": "Chapter 24",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "unit": "24",
+        "certainty": "canonical"
+      },
+      {
+        "id": "pact",
+        "name": "Jim and Hands agree on a destination",
+        "order": 30,
+        "t": 25,
+        "place": "ship",
+        "locator": "Chapter 25",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 32,
+        "unit": "25",
+        "certainty": "canonical"
+      },
+      {
+        "id": "ground",
+        "name": "The ship runs aground",
+        "order": 31,
+        "t": 26,
+        "place": "inlet",
+        "locator": "Chapter 26",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 34,
+        "unit": "26",
+        "certainty": "canonical"
+      },
+      {
+        "id": "parrot",
+        "name": "The parrot reveals Jim’s arrival",
+        "order": 32,
+        "t": 27,
+        "place": "log",
+        "locator": "Chapter 27",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 29,
+        "unit": "27",
+        "certainty": "canonical"
+      },
+      {
+        "id": "bargain",
+        "name": "Silver seeks Jim’s testimony",
+        "order": 33,
+        "t": 28,
+        "place": "stock",
+        "locator": "Chapter 28",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 23,
+        "unit": "28",
+        "certainty": "canonical"
+      },
+      {
+        "id": "vote",
+        "name": "Silver produces the chart to retain authority",
+        "order": 34,
+        "t": 29,
+        "place": "stock",
+        "locator": "Chapter 29",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 28,
+        "unit": "29",
+        "certainty": "canonical"
+      },
+      {
+        "id": "word",
+        "name": "Jim’s promise constrains escape",
+        "order": 35,
+        "t": 30,
+        "place": "stock",
+        "locator": "Chapter 30",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "unit": "30",
+        "certainty": "canonical"
+      },
+      {
+        "id": "bones",
+        "name": "The search party finds a skeleton",
+        "order": 36,
+        "t": 31,
+        "place": "plateau",
+        "locator": "Chapter 31",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 22,
+        "unit": "31",
+        "certainty": "canonical"
+      },
+      {
+        "id": "empty",
+        "name": "The hunt ends at a previous excavation",
+        "order": 37,
+        "t": 32,
+        "place": "pine",
+        "locator": "Chapter 32",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 46,
+        "unit": "32",
+        "certainty": "canonical"
+      },
+      {
+        "id": "move",
+        "name": "Livesey explains Ben’s earlier transfer of the treasure",
+        "order": 38,
+        "t": 3,
+        "place": "cave",
+        "locator": "Chapter 33",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 26,
+        "unit": "33",
+        "certainty": "canonical",
+        "viewpoint": "Livesey via Jim"
+      },
+      {
+        "id": "deal",
+        "name": "Livesey explains giving away the chart after the ship disappeared",
+        "order": 39,
+        "t": 25,
+        "place": "stock",
+        "locator": "Chapter 33",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 27,
+        "unit": "33",
+        "certainty": "canonical",
+        "viewpoint": "Livesey via Jim"
+      },
+      {
+        "id": "gold",
+        "name": "Jim sees the treasure",
+        "order": 40,
+        "t": 33,
+        "place": "cave",
+        "locator": "Chapter 33",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 40,
+        "unit": "33",
+        "certainty": "canonical"
+      },
+      {
+        "id": "escape",
+        "name": "Silver slips away",
+        "order": 41,
+        "t": 34,
+        "place": "america",
+        "locator": "Chapter 34",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 21,
+        "unit": "34",
+        "certainty": "canonical"
+      },
+      {
+        "id": "return",
+        "name": "The survivors return to Bristol",
+        "order": 42,
+        "t": 35,
+        "place": "bristol",
+        "locator": "Chapter 34",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 23,
+        "unit": "34",
+        "certainty": "canonical"
+      }
+    ]
+  },
+  "genealogy": {
+    "nodes": [
+      {
+        "id": "jim",
+        "name": "Jim Hawkins",
+        "kind": "person",
+        "locator": "Chapter 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 17,
+        "note": "Principal narrator",
+        "forms": [
+          {
+            "name": "James Hawkins",
+            "kind": "name",
+            "context": "Name in the log",
+            "locator": "Chapter 18",
+            "refs": [
+              0
+            ],
+            "evidence": "primary"
+          }
+        ]
+      },
+      {
+        "id": "father",
+        "name": "Jim’s father",
+        "kind": "person",
+        "locator": "Chapter 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Innkeeper"
+      },
+      {
+        "id": "mother",
+        "name": "Jim’s mother",
+        "kind": "person",
+        "locator": "Chapter 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Recovers money owed"
+      },
+      {
+        "id": "doc",
+        "name": "David Livesey",
+        "kind": "person",
+        "locator": "Chapter 18",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 38,
+        "note": "Second narrator"
+      },
+      {
+        "id": "squire",
+        "name": "Trelawney",
+        "kind": "person",
+        "locator": "Chapter 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Expedition sponsor"
+      },
+      {
+        "id": "capt",
+        "name": "Alexander Smollett",
+        "kind": "person",
+        "locator": "Chapter 18",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 38,
+        "note": "Schooner captain"
+      },
+      {
+        "id": "silver",
+        "name": "John Silver",
+        "kind": "person",
+        "locator": "Chapter 8",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 1,
+        "note": "Ship’s cook",
+        "forms": [
+          {
+            "name": "Long John",
+            "kind": "alias",
+            "context": "Aboard the schooner",
+            "locator": "Chapter 12",
+            "refs": [
+              0
+            ],
+            "evidence": "primary"
+          },
+          {
+            "name": "Captain Silver",
+            "kind": "title",
+            "context": "Title among the mutineers",
+            "locator": "Chapter 25",
+            "refs": [
+              0
+            ],
+            "evidence": "primary"
+          }
+        ]
+      },
+      {
+        "id": "spouse",
+        "name": "Silver’s wife",
+        "kind": "person",
+        "locator": "Chapter 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Reported keeper of affairs"
+      },
+      {
+        "id": "bill",
+        "name": "Billy Bones",
+        "kind": "person",
+        "locator": "Chapter 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 38,
+        "note": "Keeper of the packet"
+      },
+      {
+        "id": "dog",
+        "name": "Black Dog",
+        "kind": "person",
+        "locator": "Chapter 2",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Former shipmate"
+      },
+      {
+        "id": "pew",
+        "name": "Pew",
+        "kind": "person",
+        "locator": "Chapter 5",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 9,
+        "note": "Blind visitor"
+      },
+      {
+        "id": "ben",
+        "name": "Ben Gunn",
+        "kind": "person",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "note": "Maroon"
+      },
+      {
+        "id": "flint",
+        "name": "Flint",
+        "kind": "person",
+        "locator": "Chapter 15",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 25,
+        "note": "Deceased captain"
+      },
+      {
+        "id": "parrot",
+        "name": "Captain Flint",
+        "kind": "animal",
+        "locator": "Chapter 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 20,
+        "note": "Silver’s bird"
+      },
+      {
+        "id": "hands",
+        "name": "Israel Hands",
+        "kind": "person",
+        "locator": "Chapter 10",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 15,
+        "note": "Seaman"
+      },
+      {
+        "id": "gray",
+        "name": "Abraham Gray",
+        "kind": "person",
+        "locator": "Chapter 18",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 4,
+        "note": "Joins the captain"
+      },
+      {
+        "id": "red",
+        "name": "Tom Redruth",
+        "kind": "person",
+        "locator": "Chapter 18",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 8,
+        "note": "Member of the shore party"
+      },
+      {
+        "id": "dance",
+        "name": "Mr Dance",
+        "kind": "person",
+        "locator": "Chapter 6",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 2,
+        "note": "Revenue officer"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "kind": "person",
+        "locator": "Chapter 14",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "block": 13,
+        "note": "Seaman opposing Silver"
+      }
+    ],
+    "edges": [
+      {
+        "from": "father",
+        "to": "jim",
+        "kind": "parent",
+        "locator": "Chapter 1",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Father",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "mother",
+        "to": "jim",
+        "kind": "parent",
+        "locator": "Chapter 4",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Mother",
+        "layer": "structural",
+        "certainty": "canonical"
+      },
+      {
+        "from": "silver",
+        "to": "spouse",
+        "kind": "marriage",
+        "locator": "Chapter 7",
+        "refs": [
+          0
+        ],
+        "evidence": "primary",
+        "label": "Reported marriage",
+        "layer": "structural",
+        "certainty": "canonical"
+      }
+    ]
+  },
+  "associations": [
+    {
+      "from": "squire",
+      "to": "silver",
+      "relation": "Recruits as cook",
+      "locator": "Chapter 7",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "squire",
+      "to": "capt",
+      "relation": "Employs captain",
+      "locator": "Chapter 9",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "capt",
+      "to": "gray",
+      "relation": "Receives his allegiance",
+      "locator": "Chapter 16",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "bill",
+      "to": "flint",
+      "relation": "Former crew member",
+      "locator": "Chapter 3",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "silver",
+      "to": "parrot",
+      "relation": "Keeps a bird named for his former captain",
+      "locator": "Chapter 10",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "dog",
+      "to": "bill",
+      "relation": "Comes looking for him",
+      "locator": "Chapter 2",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "pew",
+      "to": "bill",
+      "relation": "Delivers first black spot",
+      "locator": "Chapter 3 + Chapter 5",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred"
+    },
+    {
+      "from": "dance",
+      "to": "jim",
+      "relation": "Conducts him to the squire",
+      "locator": "Chapter 6",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "doc",
+      "to": "red",
+      "relation": "Attends during last moments",
+      "locator": "Chapter 18",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "silver",
+      "to": "tom",
+      "relation": "Turns on a loyal sailor",
+      "locator": "Chapter 14",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "hands",
+      "to": "jim",
+      "relation": "Temporary navigation pact",
+      "locator": "Chapter 25",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "ben",
+      "to": "doc",
+      "relation": "Discloses location of treasure",
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    },
+    {
+      "from": "jim",
+      "to": "silver",
+      "relation": "Conditional protection and testimony",
+      "locator": "Chapter 28",
+      "refs": [
+        0
+      ],
+      "evidence": "primary"
+    }
+  ],
+  "routes": [
+    {
+      "name": "Jim Hawkins",
+      "stops": [
+        "Admiral Benbow",
+        "Neighboring hamlet",
+        "Admiral Benbow",
+        "Bridge",
+        "Livesey’s house",
+        "Squire’s hall",
+        "Admiral Benbow",
+        "Bristol",
+        "Spy-glass tavern",
+        "Hispaniola",
+        "Captain Kidd’s Anchorage",
+        "River marsh",
+        "Rocky hillside",
+        "Stockade",
+        "White rock",
+        "Captain Kidd’s Anchorage",
+        "Haulbowline Head",
+        "Hispaniola",
+        "North Inlet",
+        "Stockade",
+        "Plateau",
+        "Excavation by tall pine",
+        "Rum Cove",
+        "Ben Gunn’s cave",
+        "North Inlet",
+        "Spanish American port",
+        "Bristol"
+      ],
+      "locator": "Chapter 4 + Chapter 5 + Chapter 6 + Chapter 7 + Chapter 8 + Chapter 13 + Chapter 14 + Chapter 15 + Chapter 19 + Chapter 22 + Chapter 24 + Chapter 25 + Chapter 26 + Chapter 27 + Chapter 31 + Chapter 32 + Chapter 33 + Chapter 34",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Composite itinerary. Coastal landmarks include offshore viewpoints."
+    },
+    {
+      "name": "Livesey",
+      "stops": [
+        "Hispaniola",
+        "Stockade",
+        "Hispaniola",
+        "Stockade"
+      ],
+      "locator": "Chapter 16 + Chapter 17 + Chapter 18",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Compressed reconnaissance and evacuation."
+    },
+    {
+      "name": "Ben Gunn’s hoard",
+      "stops": [
+        "Excavation by tall pine",
+        "Ben Gunn’s cave"
+      ],
+      "locator": "Chapter 33",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "Retrospective transfer in multiple trips."
+    }
+  ],
+  "diagrams": [
+    {
+      "archetype": "epistemic",
+      "name": "A changing chart",
+      "events": [
+        "chart",
+        "copy",
+        "vote",
+        "empty",
+        "move",
+        "deal",
+        "gold"
+      ],
+      "interaction": "Switch between Silver’s possession, Livesey’s knowledge and the reader’s information."
+    },
+    {
+      "archetype": "matrix",
+      "name": "Two narrators ashore",
+      "events": [
+        "ashore",
+        "cry",
+        "flag",
+        "replay",
+        "echo",
+        "colors",
+        "rejoin"
+      ],
+      "interaction": "Align the two potential shared observations and retain the separate vantage points."
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "cry",
+      "to": "echo",
+      "relation": "possible shared sound",
+      "locator": "Chapter 14 + Chapter 16",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "A cry carries across two simultaneous shore narratives. Livesey cannot identify the victim from sound alone."
+    },
+    {
+      "from": "flag",
+      "to": "colors",
+      "relation": "possible shared signal",
+      "locator": "Chapter 15 + Chapter 18",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Reverse the two disclosures when tracing the raising and sighting of the flag."
+    },
+    {
+      "from": "chart",
+      "to": "copy",
+      "relation": "document version",
+      "locator": "Chapter 6 + Chapter 12",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The copy omits notes and crosses retained on the original."
+    },
+    {
+      "from": "move",
+      "to": "empty",
+      "relation": "retrospective explanation",
+      "locator": "Chapter 33 + Chapter 32",
+      "refs": [
+        0
+      ],
+      "evidence": "primary",
+      "note": "The earlier relocation accounts for the failed hunt."
+    },
+    {
+      "from": "deal",
+      "to": "vote",
+      "relation": "transfer then display",
+      "locator": "Chapter 33 + Chapter 29",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "The agreement supplies a provenance for the marked chart shown to the crew."
+    },
+    {
+      "from": "write",
+      "to": "return",
+      "relation": "frame",
+      "locator": "Chapter 1 + Chapter 34",
+      "refs": [
+        0
+      ],
+      "evidence": "inferred",
+      "note": "Position Jim’s act of writing beyond the return without assigning a year."
+    }
+  ],
+  "recommendation": "Use the cry heard in 14 and 16 as a possible shared cue and the flag in 15 and 18 as a second check. Livesey’s account in 16–18 backtracks from Jim’s arrival on the island. The repeated end of the first day is one convergence, even though the two accounts follow different routes. Keep the Bristol inn and the island hill under distinct search keys.",
+  "mentionIndex": {
+    "policy": "Literal occurrences in the cited edition. Keep these place labels available to search even where they occur only in a catalogue, comparison, embedded report or proposed journey. A word hit cannot establish a visit or disambiguate homonyms. Units follow the main chronology.",
+    "refs": [
+      0
+    ],
+    "evidence": "primary",
+    "entries": [
+      {
+        "name": "Black Hill Cove",
+        "units": [
+          "3",
+          "26"
+        ]
+      },
+      {
+        "name": "Admiral Benbow",
+        "units": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "7",
+          "8",
+          "10",
+          "23"
+        ]
+      },
+      {
+        "name": "Kitt’s Hole",
+        "units": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "name": "Bristol",
+        "units": [
+          "1",
+          "6",
+          "7",
+          "11",
+          "26",
+          "28",
+          "34"
+        ]
+      },
+      {
+        "name": "Spy-glass",
+        "units": [
+          "6",
+          "7",
+          "8",
+          "11",
+          "12",
+          "13",
+          "14",
+          "22",
+          "24",
+          "27",
+          "31",
+          "32"
+        ]
+      },
+      {
+        "name": "Hispaniola",
+        "units": [
+          "9"
+        ]
+      },
+      {
+        "name": "Treasure Island",
+        "units": [
+          "1",
+          "10",
+          "13",
+          "18",
+          "22",
+          "24",
+          "25",
+          "34"
+        ]
+      },
+      {
+        "name": "Skeleton Island",
+        "units": [
+          "6",
+          "12",
+          "13",
+          "19",
+          "22",
+          "31",
+          "32"
+        ]
+      },
+      {
+        "name": "Capt. Kidd’s Anchorage",
+        "units": [
+          "12"
+        ]
+      },
+      {
+        "name": "Foremast Hill",
+        "units": [
+          "12"
+        ]
+      },
+      {
+        "name": "Mizzenmast Hill",
+        "units": [
+          "24",
+          "31",
+          "33"
+        ]
+      },
+      {
+        "name": "Haulbowline Head",
+        "units": [
+          "24"
+        ]
+      },
+      {
+        "name": "North Inlet",
+        "units": [
+          "25",
+          "26",
+          "30",
+          "33",
+          "34"
+        ]
+      },
+      {
+        "name": "Cape of the Woods",
+        "units": [
+          "24",
+          "32"
+        ]
+      },
+      {
+        "name": "Rum Cove",
+        "units": [
+          "33"
+        ]
+      },
+      {
+        "name": "Spanish America",
+        "units": [
+          "34"
+        ]
+      },
+      {
+        "name": "England",
+        "units": [
+          "1",
+          "3",
+          "6",
+          "10",
+          "11",
+          "20",
+          "22"
+        ]
+      },
+      {
+        "name": "Port of Spain",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Caraccas",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "name": "Portobello",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "name": "Corso Castle",
+        "units": [
+          "11"
+        ]
+      },
+      {
+        "name": "Savannah",
+        "units": [
+          "3",
+          "11",
+          "32"
+        ]
+      },
+      {
+        "name": "Surinam",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "name": "Malabar",
+        "units": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "Goa",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "name": "Madagascar",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "name": "Bow Street",
+        "units": [
+          "8"
+        ]
+      }
+    ]
+  }
+}
