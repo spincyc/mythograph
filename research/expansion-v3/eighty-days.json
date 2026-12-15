@@ -1,0 +1,2876 @@
+{
+  "id": "eighty-days",
+  "title": "Around the World in Eighty Days · A wager with two calendars",
+  "summary": "Compare eight estimated legs with the journeys of Fogg and Passepartout. Recover the missing day from a watch without a date, then check which travel expenses can actually be added.",
+  "targets": [
+    "eighty-days",
+    "eighty-days-itinerary",
+    "eighty-days-isochrone",
+    "eighty-days-ledger"
+  ],
+  "confidence": "The full English text was accessible. Selected French pages check Suez and the Carnatic. No full edition collation, contemporary timetable, exchange rate or modern geolocation was used. Positions and proposed display rules are inferred. Printed dates remain local to each narrative witness.",
+  "citations": [
+    {
+      "id": "towle",
+      "type": "primary",
+      "label": "Jules Verne, Around the World in Eighty Days, trans. George M. Towle. Project Gutenberg 103, plain text updated 29 October 2024",
+      "url": "https://www.gutenberg.org/cache/epub/103/pg103.txt"
+    },
+    {
+      "id": "hetzel34",
+      "type": "primary",
+      "label": "Jules Verne, Le Tour du monde en quatre-vingts jours, Hetzel 1873 via Wikisource, scan leaf 34",
+      "url": "https://fr.wikisource.org/wiki/Page%3AVerne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/34"
+    },
+    {
+      "id": "hetzel35",
+      "type": "primary",
+      "label": "Jules Verne, Le Tour du monde en quatre-vingts jours, Hetzel 1873 via Wikisource, scan leaf 35",
+      "url": "https://fr.wikisource.org/wiki/Page%3AVerne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/35"
+    },
+    {
+      "id": "hetzel22",
+      "type": "primary",
+      "label": "Jules Verne, Le Tour du monde en quatre-vingts jours, Hetzel 1873 via Wikisource, chapter XXII",
+      "url": "https://fr.wikisource.org/wiki/Le_Tour_du_monde_en_quatre-vingts_jours/Chapitre_22"
+    }
+  ],
+  "reading": [
+    {
+      "id": "ch1",
+      "chapter": "I",
+      "start": 82,
+      "end": 244,
+      "sha256": "c28006365e9758c058fdd4ade988d75da467e50274cf93687bdbbbbeed88b2d9",
+      "evidence": "primary",
+      "locator": "Towle I, L82–244",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch2",
+      "chapter": "II",
+      "start": 249,
+      "end": 360,
+      "sha256": "7b0fc6d96a0ab48f733bc8c704cfd08bb744777037199533df38dd7df1b88487",
+      "evidence": "primary",
+      "locator": "Towle II, L249–360",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch3",
+      "chapter": "III",
+      "start": 365,
+      "end": 637,
+      "sha256": "0f12465dfec0050f6d908837a63b9f1aca8b8193d14c288db5941500b74e770a",
+      "evidence": "primary",
+      "locator": "Towle III, L365–637",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch4",
+      "chapter": "IV",
+      "start": 642,
+      "end": 787,
+      "sha256": "810bfe16e4944af0c8ed56194a24005ed1b5d10b2148a74352eff406e18b960e",
+      "evidence": "primary",
+      "locator": "Towle IV, L642–787",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch5",
+      "chapter": "V",
+      "start": 792,
+      "end": 897,
+      "sha256": "6ad55a1410b5334b90c82d68d1042c4a6ad9cd5cd73e1b292c7fac007578e506",
+      "evidence": "primary",
+      "locator": "Towle V, L792–897",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch6",
+      "chapter": "VI",
+      "start": 902,
+      "end": 1069,
+      "sha256": "3c320a12783881db61da073e375739f8d2876fbf28289de7eff97000abf922be",
+      "evidence": "primary",
+      "locator": "Towle VI, L902–1069",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch7",
+      "chapter": "VII",
+      "start": 1074,
+      "end": 1197,
+      "sha256": "5ed7217abbc15aa07c5f927af978c1a0d8e6db0fb70359d92a53bd00399d8f74",
+      "evidence": "primary",
+      "locator": "Towle VII, L1074–1197",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch8",
+      "chapter": "VIII",
+      "start": 1202,
+      "end": 1381,
+      "sha256": "8db3f8fe668c2235128c276787124c3fc0845912cd3bad1aad17651f8fb8c5a5",
+      "evidence": "primary",
+      "locator": "Towle VIII, L1202–1381",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch9",
+      "chapter": "IX",
+      "start": 1386,
+      "end": 1565,
+      "sha256": "9bd6ec1a51a0a65cef381b8f882f8bb667c2927989ba6873f4e5578ca5300c20",
+      "evidence": "primary",
+      "locator": "Towle IX, L1386–1565",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch10",
+      "chapter": "X",
+      "start": 1570,
+      "end": 1741,
+      "sha256": "f2e2cd581187f661d3684ffb5ed2d4acbc8c567be6bf66fe182ff466eb7e2ccb",
+      "evidence": "primary",
+      "locator": "Towle X, L1570–1741",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch11",
+      "chapter": "XI",
+      "start": 1746,
+      "end": 2039,
+      "sha256": "5791fa6f2c995743ddabd257d10c921ec9d191e026e7f5193007421e742bee1c",
+      "evidence": "primary",
+      "locator": "Towle XI, L1746–2039",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch12",
+      "chapter": "XII",
+      "start": 2044,
+      "end": 2294,
+      "sha256": "44a32300b16648a2878caca11554e7946dbb160bfbbde0b71af21dbcaeaf989b",
+      "evidence": "primary",
+      "locator": "Towle XII, L2044–2294",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch13",
+      "chapter": "XIII",
+      "start": 2299,
+      "end": 2541,
+      "sha256": "d5540146d2f3d435c61304422d32845876d200d32a284345729fece80510b17b",
+      "evidence": "primary",
+      "locator": "Towle XIII, L2299–2541",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch14",
+      "chapter": "XIV",
+      "start": 2546,
+      "end": 2754,
+      "sha256": "e3b0fba481d180546835c82334e21f1072a0847a11e7f33c0cbb53465293ab17",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2546–2754",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch15",
+      "chapter": "XV",
+      "start": 2759,
+      "end": 3026,
+      "sha256": "fc545bc633a63544341e5a3a292c450e54c2859b55fdb8f9e1aef27f3a9d7901",
+      "evidence": "primary",
+      "locator": "Towle XV, L2759–3026",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch16",
+      "chapter": "XVI",
+      "start": 3031,
+      "end": 3206,
+      "sha256": "4261c0f421af07a69f85344f811d70366af567b0beaccf015c70256530e48753",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3031–3206",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch17",
+      "chapter": "XVII",
+      "start": 3211,
+      "end": 3408,
+      "sha256": "de22c30b42fdce300250e0b4532d3e596ad06d1aaa1efa7a6ab613e8c5b1439d",
+      "evidence": "primary",
+      "locator": "Towle XVII, L3211–3408",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch18",
+      "chapter": "XVIII",
+      "start": 3413,
+      "end": 3572,
+      "sha256": "62efc37a8565c26e5176095e7693a989a0cc4ab90a2d7d4dfe6c96cf159f6254",
+      "evidence": "primary",
+      "locator": "Towle XVIII, L3413–3572",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch19",
+      "chapter": "XIX",
+      "start": 3577,
+      "end": 3851,
+      "sha256": "bb591e76a39121f211ca2cff287a2f9c5acb2e8d0be25d53795c3fb68d2c3d15",
+      "evidence": "primary",
+      "locator": "Towle XIX, L3577–3851",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch20",
+      "chapter": "XX",
+      "start": 3856,
+      "end": 4107,
+      "sha256": "36d49692e52bf1e5b6ddc14c1f7b854ffddc9fac34acd3bdf17c732d8b704cea",
+      "evidence": "primary",
+      "locator": "Towle XX, L3856–4107",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch21",
+      "chapter": "XXI",
+      "start": 4112,
+      "end": 4405,
+      "sha256": "829e22c3fe1cc0c4343dda207328fd9aac4c23c69ec9f30f5d598a739e59aa97",
+      "evidence": "primary",
+      "locator": "Towle XXI, L4112–4405",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch22",
+      "chapter": "XXII",
+      "start": 4410,
+      "end": 4636,
+      "sha256": "3d298d5c4762216bd75779257440d6f4dbfb55918bddc70839ef1c4ba65cc65f",
+      "evidence": "primary",
+      "locator": "Towle XXII, L4410–4636",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch23",
+      "chapter": "XXIII",
+      "start": 4641,
+      "end": 4888,
+      "sha256": "3ce6b369e6448977fab9565d8360ebb5bd530ff3a1c929a4232f07b0d79bd59e",
+      "evidence": "primary",
+      "locator": "Towle XXIII, L4641–4888",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch24",
+      "chapter": "XXIV",
+      "start": 4893,
+      "end": 5110,
+      "sha256": "aa1132cccb7f4fee66d318dc5b42dce5094daec6a500ab0b40c8a65f3b489922",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4893–5110",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch25",
+      "chapter": "XXV",
+      "start": 5115,
+      "end": 5358,
+      "sha256": "a98f54a754f8f10850cf61749e83585c0a1fd44ebfd9c1629693a78b23d89a64",
+      "evidence": "primary",
+      "locator": "Towle XXV, L5115–5358",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch26",
+      "chapter": "XXVI",
+      "start": 5363,
+      "end": 5540,
+      "sha256": "8734410777a2aaf843c4fd7cec6dd0c04efbf503b710b2ee9c29cc77bcb52d0d",
+      "evidence": "primary",
+      "locator": "Towle XXVI, L5363–5540",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch27",
+      "chapter": "XXVII",
+      "start": 5545,
+      "end": 5750,
+      "sha256": "f14326139244814cffda954fae2d8bce48e9880ede04205b05a7dd63e647b6e0",
+      "evidence": "primary",
+      "locator": "Towle XXVII, L5545–5750",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch28",
+      "chapter": "XXVIII",
+      "start": 5755,
+      "end": 6072,
+      "sha256": "02b8ca8dbe4e3d0d34ee6bafb790c8a3a32699fa6f638d689347e3ed01a4deb9",
+      "evidence": "primary",
+      "locator": "Towle XXVIII, L5755–6072",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch29",
+      "chapter": "XXIX",
+      "start": 6077,
+      "end": 6360,
+      "sha256": "72163dfd82dc3adac62cf11e6f074aa0c1b3a323f7e064af46fab76c078a4e52",
+      "evidence": "primary",
+      "locator": "Towle XXIX, L6077–6360",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch30",
+      "chapter": "XXX",
+      "start": 6365,
+      "end": 6640,
+      "sha256": "5da75806ee26bc0ca6c43a177fd21a028ec7a8b2f3dbe948adfab130bb07d150",
+      "evidence": "primary",
+      "locator": "Towle XXX, L6365–6640",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch31",
+      "chapter": "XXXI",
+      "start": 6645,
+      "end": 6852,
+      "sha256": "c58d00cd81aa8053bda926ea5bd38e12e084a88aef3022249e8d07cb8b34db96",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6645–6852",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch32",
+      "chapter": "XXXII",
+      "start": 6857,
+      "end": 7022,
+      "sha256": "057c18f5a83051274ef7db787af0979b70addf39d047d7c2520e552199bd7512",
+      "evidence": "primary",
+      "locator": "Towle XXXII, L6857–7022",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch33",
+      "chapter": "XXXIII",
+      "start": 7027,
+      "end": 7333,
+      "sha256": "13639d85f44b3baec06640018f1cae8d1b0ee8306a23cad7742fa760683e41b5",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7027–7333",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch34",
+      "chapter": "XXXIV",
+      "start": 7338,
+      "end": 7456,
+      "sha256": "0cf6c0f658ef53c1b20c69bd5aeb9eb5cebbaa2cb287b34098514ba01b136d2e",
+      "evidence": "primary",
+      "locator": "Towle XXXIV, L7338–7456",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch35",
+      "chapter": "XXXV",
+      "start": 7461,
+      "end": 7667,
+      "sha256": "185073064c7193c71ea238801cf5843ce729e3367c06b65dd88759c691f128a8",
+      "evidence": "primary",
+      "locator": "Towle XXXV, L7461–7667",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch36",
+      "chapter": "XXXVI",
+      "start": 7672,
+      "end": 7807,
+      "sha256": "929abd9ab1c4e8347bfcec768dcb032428b20f7e0fe9cd7ea50da755cf2b37b8",
+      "evidence": "primary",
+      "locator": "Towle XXXVI, L7672–7807",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ch37",
+      "chapter": "XXXVII",
+      "start": 7812,
+      "end": 7958,
+      "sha256": "ff27cff7f3fc70903b4a487481ac234bed5ab007dc7c80a03f05d83a0cff59cd",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7812–7958",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "hire",
+      "reading": "ch1",
+      "order": 1,
+      "place": "home",
+      "summary": "Fogg hires Jean Passepartout.",
+      "clock": "Oct 2",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle I, L180–236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "routine",
+      "reading": "ch2",
+      "order": 2,
+      "place": "home",
+      "summary": "Passepartout studies the household routine.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle II, L302–358",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "terms",
+      "reading": "ch3",
+      "order": 3,
+      "place": "club",
+      "summary": "The partners accept the wager based on a published timetable.",
+      "clock": "Oct 2",
+      "mode": "contract",
+      "evidence": "primary",
+      "locator": "Towle III, L506–621",
+      "sources": [
+        "towle"
+      ],
+      "deadline": "1872-12-21T20:45"
+    },
+    {
+      "id": "start",
+      "reading": "ch4",
+      "order": 4,
+      "place": "london",
+      "summary": "Train departs.",
+      "clock": "Oct 2 20:45",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle IV, L763–768",
+      "sources": [
+        "towle"
+      ],
+      "printed": "1872-10-02T20:45"
+    },
+    {
+      "id": "wire",
+      "reading": "ch5",
+      "order": 5,
+      "place": "suez",
+      "summary": "Fix names the wrong suspect in a telegram.",
+      "clock": "before narrative rewind",
+      "mode": "document",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "expect",
+      "reading": "ch6",
+      "order": 6,
+      "place": "suez",
+      "summary": "Officials expect the Mongolia.",
+      "clock": "Oct 9",
+      "mode": "schedule",
+      "evidence": "primary",
+      "locator": "Towle VI, L909–927",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "paris",
+      "reading": "ch7",
+      "order": 7,
+      "place": "paris",
+      "summary": "Train change.",
+      "clock": "Oct 3 07:20–08:40",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle VII, L1167–1171",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "turin",
+      "reading": "ch7",
+      "order": 8,
+      "place": "turin",
+      "summary": "Rail stop.",
+      "clock": "Oct 4 06:35–07:20",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle VII, L1173–1175",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "brindisi",
+      "reading": "ch7",
+      "order": 9,
+      "place": "brindisi",
+      "summary": "Transfer to Mongolia.",
+      "clock": "Oct 5 16:00–17:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle VII, L1177–1179",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "log",
+      "reading": "ch7",
+      "order": 10,
+      "place": "suez",
+      "summary": "Notebook records Wednesday, adjacent narration says Friday.",
+      "clock": "Oct 9 11:00",
+      "mode": "visit",
+      "evidence": "disputed",
+      "locator": "Towle VII, L1181–1195",
+      "sources": [
+        "towle"
+      ],
+      "printed": "1872-10-09T11:00",
+      "weekdays": [
+        "Wednesday",
+        "Friday"
+      ],
+      "hours": 158.5,
+      "days": 6.5
+    },
+    {
+      "id": "gas",
+      "reading": "ch8",
+      "order": 11,
+      "place": "suez",
+      "summary": "Passepartout calculates the gas bill.",
+      "clock": "two shillings per day",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle VIII, L1332–1338",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aden",
+      "reading": "ch9",
+      "order": 12,
+      "place": "aden",
+      "summary": "Arrival gains fifteen hours.",
+      "clock": "Oct 14 evening",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle IX, L1522–1530",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bombay",
+      "reading": "ch9",
+      "order": 13,
+      "place": "bombay",
+      "summary": "Mongolia beats the 22 October schedule.",
+      "clock": "Oct 20 16:30",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle IX, L1550–1564",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "shoes",
+      "reading": "ch10",
+      "order": 14,
+      "place": "bombay",
+      "summary": "An incident at Malabar Hill costs Passepartout his shoes.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle X, L1690–1725",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "gap",
+      "reading": "ch11",
+      "order": 15,
+      "place": "kholby",
+      "summary": "The railway stops short of Allahabad.",
+      "clock": "Oct 22",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XI, L1891–1950",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "elephant",
+      "reading": "ch11",
+      "order": 16,
+      "place": "kholby",
+      "summary": "Kiouni and a guide replace the train.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XI, L1989–2026",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "plan",
+      "reading": "ch12",
+      "order": 17,
+      "place": "pillaji",
+      "summary": "The group learns where the widow will be taken.",
+      "clock": "before rescue",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle XII, L2275–2281",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "rescue",
+      "reading": "ch13",
+      "order": 18,
+      "place": "pillaji",
+      "summary": "Passepartout impersonates the dead rajah and saves Aouda.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XIII, L2344–2533",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "gift",
+      "reading": "ch14",
+      "order": 19,
+      "place": "allahabad",
+      "summary": "Passepartout buys clothes and Fogg gives Kiouni to the guide.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2590–2664",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "part",
+      "reading": "ch14",
+      "order": 20,
+      "place": "benares",
+      "summary": "Sir Francis leaves the party.",
+      "clock": "12:30",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2694–2711",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "calcutta",
+      "reading": "ch14",
+      "order": 21,
+      "place": "calcutta",
+      "summary": "The earlier gain has been spent.",
+      "clock": "Oct 25 07:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2746–2754",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bail",
+      "reading": "ch15",
+      "order": 22,
+      "place": "calcutta",
+      "summary": "The case concerns Malabar Hill. Bail allows departure.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XV, L2900–3007",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "relative",
+      "reading": "ch16",
+      "order": 23,
+      "place": "boat",
+      "summary": "Aouda hopes to join Jeejeeh.",
+      "clock": "en route",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3058–3069",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "singapore",
+      "reading": "ch17",
+      "order": 24,
+      "place": "singapore",
+      "summary": "Aouda and Fogg go ashore.",
+      "clock": "day after Oct 30, 04:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XVII, L3254–3262",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "hk",
+      "reading": "ch18",
+      "order": 25,
+      "place": "hong-kong",
+      "summary": "Land sighted at five. Passengers disembark at one.",
+      "clock": "Nov 6 13:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XVIII, L3472–3525",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "change",
+      "reading": "ch19",
+      "order": 26,
+      "place": "hong-kong",
+      "summary": "The office advances departure to that evening.",
+      "clock": "same evening",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle XIX, L3631–3643",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "miss",
+      "reading": "ch20",
+      "order": 27,
+      "place": "hong-kong",
+      "summary": "Fogg learns the Carnatic left last evening.",
+      "clock": "next morning",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XX, L3882–3898",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bargain",
+      "reading": "ch20",
+      "order": 28,
+      "place": "hong-kong",
+      "summary": "Bunsby proposes intercepting another ship.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XX, L3966–4049",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "signal",
+      "reading": "ch21",
+      "order": 29,
+      "place": "china",
+      "summary": "The Tankadere signals offshore.",
+      "clock": "before transfer",
+      "mode": "sighting",
+      "evidence": "primary",
+      "locator": "Towle XXI, L4386–4405",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "solo",
+      "reading": "ch22",
+      "order": 30,
+      "place": "hong-kong",
+      "summary": "Passepartout leaves alone aboard the Carnatic.",
+      "clock": "Nov 7 18:30",
+      "mode": "departure",
+      "evidence": "disputed",
+      "locator": "Towle XXII, L4415–4449",
+      "sources": [
+        "towle"
+      ],
+      "printed": "1872-11-07T18:30",
+      "party": [
+        "passepartout"
+      ]
+    },
+    {
+      "id": "first",
+      "reading": "ch22",
+      "order": 31,
+      "place": "yokohama",
+      "summary": "Carnatic reaches port.",
+      "clock": "Nov 13 dawn",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXII, L4519–4527",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "reunion",
+      "reading": "ch23",
+      "order": 32,
+      "place": "yokohama",
+      "summary": "The act collapses when Passepartout spots his master.",
+      "clock": "before 18:30",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXIII, L4869–4888",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "transfer",
+      "reading": "ch24",
+      "order": 33,
+      "place": "china",
+      "summary": "The steamer responds. Fogg settles with the pilot.",
+      "clock": "retrospective",
+      "mode": "transfer",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4897–4904",
+      "sources": [
+        "towle"
+      ],
+      "party": [
+        "fogg",
+        "aouda",
+        "fix"
+      ]
+    },
+    {
+      "id": "second",
+      "reading": "ch24",
+      "order": 34,
+      "place": "yokohama",
+      "summary": "Fogg learns Passepartout arrived the day before.",
+      "clock": "Nov 14 morning",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4906–4910",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "dial",
+      "reading": "ch24",
+      "order": 35,
+      "place": "meridian",
+      "summary": "London watch and ship clock agree on a twelve-hour face.",
+      "clock": "Nov 23",
+      "mode": "crossing",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4979–5018",
+      "sources": [
+        "towle"
+      ],
+      "degrees": 180,
+      "offsetMinutes": 720
+    },
+    {
+      "id": "golden",
+      "reading": "ch24",
+      "order": 36,
+      "place": "san-francisco",
+      "summary": "The narrator counts eleven days and reports no deficit.",
+      "clock": "Dec 3",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L5107–5110",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "rail",
+      "reading": "ch25",
+      "order": 37,
+      "place": "san-francisco",
+      "summary": "The train leaves.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXV, L5354–5358",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "herd",
+      "reading": "ch26",
+      "order": 38,
+      "place": "prairie",
+      "summary": "A herd blocks the line.",
+      "clock": "around noon",
+      "mode": "delay",
+      "evidence": "primary",
+      "locator": "Towle XXVI, L5491–5515",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ogden",
+      "reading": "ch27",
+      "order": 39,
+      "place": "ogden",
+      "summary": "Six-hour rail stop permits an excursion.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXVII, L5688–5695",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bridge",
+      "reading": "ch28",
+      "order": 40,
+      "place": "medicine-bow",
+      "summary": "The bridge collapses after the crossing.",
+      "clock": "after Dec 7 stop",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXVIII, L5931–6072",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "halt",
+      "reading": "ch29",
+      "order": 41,
+      "place": "fort-kearney",
+      "summary": "Train stops near the station.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXIX, L6320–6353",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "return",
+      "reading": "ch30",
+      "order": 42,
+      "place": "fort-kearney",
+      "summary": "Fogg returns with the captives and learns the train has gone.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXX, L6612–6640",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "sledge",
+      "reading": "ch31",
+      "order": 43,
+      "place": "omaha",
+      "summary": "Mudge earns a reward and the travellers find a train.",
+      "clock": "sequence only",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6806–6831",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "chicago",
+      "reading": "ch31",
+      "order": 44,
+      "place": "chicago",
+      "summary": "Rapid transfer east.",
+      "clock": "Dec 10 16:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6833–6843",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "pier",
+      "reading": "ch31",
+      "order": 45,
+      "place": "hudson",
+      "summary": "China has already sailed.",
+      "clock": "Dec 11 23:15",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6846–6852",
+      "sources": [
+        "towle"
+      ],
+      "missMinutes": 45
+    },
+    {
+      "id": "fare",
+      "reading": "ch32",
+      "order": 46,
+      "place": "new-york",
+      "summary": "Speedy accepts four passengers for Bordeaux.",
+      "clock": "Dec 12",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXII, L6891–7014",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "hulk",
+      "reading": "ch33",
+      "order": 47,
+      "place": "atlantic",
+      "summary": "The captain keeps the hull and engine.",
+      "clock": "Dec 18",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7178–7241",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "irish",
+      "reading": "ch33",
+      "order": 48,
+      "place": "queenstown",
+      "summary": "Passengers disembark for a train.",
+      "clock": "01:00",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7309–7320",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ferry",
+      "reading": "ch33",
+      "order": 49,
+      "place": "dublin",
+      "summary": "Board the steamer.",
+      "clock": "dawn",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7319–7323",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "arrest",
+      "reading": "ch33",
+      "order": 50,
+      "place": "liverpool",
+      "summary": "Fix arrests Fogg.",
+      "clock": "Dec 21 11:40",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7324–7333",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "diary",
+      "reading": "ch34",
+      "order": 51,
+      "place": "liverpool",
+      "summary": "The diary says Saturday and day eighty.",
+      "clock": "Dec 21 11:40",
+      "mode": "document",
+      "evidence": "primary",
+      "locator": "Towle XXXIV, L7397–7400",
+      "sources": [
+        "towle"
+      ],
+      "printed": "1872-12-21T11:40",
+      "civilInferred": "1872-12-20T11:40"
+    },
+    {
+      "id": "release",
+      "reading": "ch34",
+      "order": 52,
+      "place": "liverpool",
+      "summary": "Fogg is freed, misses the express and takes a special.",
+      "clock": "15:00 train",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIV, L7417–7444",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "arrival",
+      "reading": "ch34",
+      "order": 53,
+      "place": "station",
+      "summary": "The party believes it has lost by five minutes.",
+      "clock": "20:50",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXIV, L7445–7456",
+      "sources": [
+        "towle"
+      ],
+      "believed": "1872-12-21T20:50",
+      "civil": "1872-12-20T20:50",
+      "correction": "explain"
+    },
+    {
+      "id": "proposal",
+      "reading": "ch35",
+      "order": 54,
+      "place": "home",
+      "summary": "Aouda proposes. Passepartout goes to arrange the wedding.",
+      "clock": "20:05 errand",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXV, L7636–7667",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "strand",
+      "reading": "ch36",
+      "order": 55,
+      "place": "edinburgh",
+      "summary": "Strand’s arrest clears Fogg.",
+      "clock": "Dec 17",
+      "mode": "retrospective",
+      "evidence": "primary",
+      "locator": "Towle XXXVI, L7676–7682",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "finish",
+      "reading": "ch36",
+      "order": 56,
+      "place": "club",
+      "summary": "Door opens at second 57 and Fogg appears before second 60.",
+      "clock": "Dec 21 final minute",
+      "mode": "visit",
+      "evidence": "primary",
+      "locator": "Towle XXXVI, L7790–7807",
+      "sources": [
+        "towle"
+      ],
+      "window": [
+        "1872-12-21T20:44:57",
+        "1872-12-21T20:45:00"
+      ]
+    },
+    {
+      "id": "errand",
+      "reading": "ch37",
+      "order": 57,
+      "place": "home",
+      "summary": "The clergyman visit exposes the weekday error.",
+      "clock": "20:35 plus three minutes",
+      "mode": "retrospective",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7819–7860",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "explain",
+      "reading": "ch37",
+      "order": 58,
+      "place": "club",
+      "summary": "The rounded finish time accompanies the correction to Friday.",
+      "clock": "Dec 21 20:45",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7868–7901",
+      "sources": [
+        "towle"
+      ],
+      "printed": "1872-12-21T20:45",
+      "degrees": 360,
+      "offsetMinutes": 1440
+    },
+    {
+      "id": "split",
+      "reading": "ch37",
+      "order": 59,
+      "place": null,
+      "summary": "The remainder is shared. Gas comes out of Passepartout’s share.",
+      "clock": "after judgment",
+      "mode": "report",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7903–7910",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "marry",
+      "reading": "ch37",
+      "order": 60,
+      "place": null,
+      "summary": "The wedding takes place with Passepartout giving Aouda away.",
+      "clock": "48 hours later",
+      "mode": "union",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7912–7930",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "home",
+      "name": "Saville Row, London",
+      "xy": [
+        110,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle I, L180–236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "club",
+      "name": "Reform Club, London",
+      "xy": [
+        290,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle III, L506–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "xy": [
+        470,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle IV, L763–768",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "xy": [
+        650,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "xy": [
+        830,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle VII, L1167–1171",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "turin",
+      "name": "Turin",
+      "xy": [
+        1010,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle VII, L1173–1175",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "brindisi",
+      "name": "Brindisi",
+      "xy": [
+        1190,
+        100
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle VII, L1177–1179",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aden",
+      "name": "Aden",
+      "xy": [
+        1190,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle IX, L1522–1530",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bombay",
+      "name": "Bombay",
+      "xy": [
+        1010,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle IX, L1550–1564",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "kholby",
+      "name": "Kholby",
+      "xy": [
+        830,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XI, L1891–1950",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "pillaji",
+      "name": "Pillaji",
+      "xy": [
+        650,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XII, L2275–2281",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "allahabad",
+      "name": "Allahabad",
+      "xy": [
+        470,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2590–2664",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "benares",
+      "name": "Benares",
+      "xy": [
+        290,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2694–2711",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "calcutta",
+      "name": "Calcutta",
+      "xy": [
+        110,
+        275
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2746–2754",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "boat",
+      "name": "Rangoon at sea",
+      "xy": [
+        110,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3058–3069",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "xy": [
+        290,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XVII, L3254–3262",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "xy": [
+        470,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XVIII, L3472–3525",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "china",
+      "name": "Off Shanghai",
+      "xy": [
+        650,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXI, L4386–4405",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "yokohama",
+      "name": "Yokohama",
+      "xy": [
+        830,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXII, L4519–4527",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "meridian",
+      "name": "180th meridian",
+      "xy": [
+        1010,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4979–5018",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "xy": [
+        1190,
+        450
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L5107–5110",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "prairie",
+      "name": "Railway west of Utah",
+      "xy": [
+        1190,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXVI, L5491–5515",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ogden",
+      "name": "Ogden",
+      "xy": [
+        1010,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXVII, L5688–5695",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "medicine-bow",
+      "name": "Medicine Bow",
+      "xy": [
+        830,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXVIII, L5931–6072",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fort-kearney",
+      "name": "Fort Kearney",
+      "xy": [
+        650,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXIX, L6320–6353",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "omaha",
+      "name": "Omaha",
+      "xy": [
+        470,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6806–6831",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "xy": [
+        290,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6833–6843",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "hudson",
+      "name": "Hudson riverbank station",
+      "xy": [
+        110,
+        625
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6846–6852",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "xy": [
+        110,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXII, L6891–7014",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "atlantic",
+      "name": "North Atlantic",
+      "xy": [
+        290,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7178–7241",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "queenstown",
+      "name": "Queenstown",
+      "xy": [
+        470,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7309–7320",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "xy": [
+        650,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7319–7323",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "xy": [
+        830,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7324–7333",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "station",
+      "name": "London return terminus",
+      "xy": [
+        1010,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXIV, L7445–7456",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "xy": [
+        1190,
+        800
+      ],
+      "position": "inferred",
+      "evidence": "primary",
+      "locator": "Towle XXXVI, L7676–7682",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "bounds": [
+    0,
+    0,
+    1300,
+    900
+  ],
+  "cast": [
+    {
+      "id": "fogg",
+      "name": "Phileas Fogg",
+      "role": "Employer and traveller",
+      "evidence": "primary",
+      "locator": "Towle I, L180–236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "passepartout",
+      "name": "Jean Passepartout",
+      "role": "New valet with circus experience",
+      "evidence": "primary",
+      "locator": "Towle I, L198–236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "stuart",
+      "name": "Andrew Stuart",
+      "role": "Engineer",
+      "evidence": "primary",
+      "locator": "Towle III, L393–395",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "sullivan",
+      "name": "John Sullivan",
+      "role": "Banker",
+      "evidence": "primary",
+      "locator": "Towle III, L393–395",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fallentin",
+      "name": "Samuel Fallentin",
+      "role": "Banker",
+      "evidence": "primary",
+      "locator": "Towle III, L393–395",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "flanagan",
+      "name": "Thomas Flanagan",
+      "role": "Brewer",
+      "evidence": "primary",
+      "locator": "Towle III, L393–395",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ralph",
+      "name": "Gauthier Ralph",
+      "role": "Bank director",
+      "evidence": "primary",
+      "locator": "Towle III, L393–395",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fix",
+      "name": "Fix",
+      "role": "Detective",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "rowan",
+      "name": "Rowan",
+      "role": "Commissioner",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "cromarty",
+      "name": "Sir Francis Cromarty",
+      "role": "General",
+      "evidence": "primary",
+      "locator": "Towle XI, L1891–1898",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "guide",
+      "name": "Unnamed guide",
+      "role": "Accompanies the party",
+      "evidence": "primary",
+      "locator": "Towle XI, L2024–2028",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aouda",
+      "name": "Aouda",
+      "role": "Rescued traveller",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2670–2692",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "sir",
+      "name": "Sir Jametsee Jeejeebhoy",
+      "role": "Relative of Aouda",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3062–3067",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "jeejeeh",
+      "name": "Jeejeeh",
+      "role": "Hoped-for host",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3062–3067",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "obadiah",
+      "name": "Obadiah",
+      "role": "Judge",
+      "evidence": "primary",
+      "locator": "Towle XV, L2900–2912",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bunsby",
+      "name": "John Bunsby",
+      "role": "Pilot, called Busby at L4901",
+      "evidence": "primary",
+      "locator": "Towle XX, L4036–4045",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "batulcar",
+      "name": "Batulcar",
+      "role": "Showman",
+      "evidence": "primary",
+      "locator": "Towle XXIII, L4880–4884",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "mudge",
+      "name": "Mudge",
+      "role": "Sledge driver",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6813–6823",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "speedy",
+      "name": "Andrew Speedy",
+      "role": "Captain",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7217–7237",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "strand",
+      "name": "James Strand",
+      "role": "Actual bank robber",
+      "evidence": "primary",
+      "locator": "Towle XXXVI, L7676–7681",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "wilson",
+      "name": "Samuel Wilson",
+      "role": "Minister",
+      "evidence": "primary",
+      "locator": "Towle XXXV, L7654–7664",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "stuart-bets-against-fogg",
+      "kind": "bets-against",
+      "to": "fogg",
+      "from": "stuart",
+      "evidence": "primary",
+      "locator": "Towle III, L602–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "sullivan-bets-against-fogg",
+      "kind": "bets-against",
+      "to": "fogg",
+      "from": "sullivan",
+      "evidence": "primary",
+      "locator": "Towle III, L602–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fallentin-bets-against-fogg",
+      "kind": "bets-against",
+      "to": "fogg",
+      "from": "fallentin",
+      "evidence": "primary",
+      "locator": "Towle III, L602–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "flanagan-bets-against-fogg",
+      "kind": "bets-against",
+      "to": "fogg",
+      "from": "flanagan",
+      "evidence": "primary",
+      "locator": "Towle III, L602–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ralph-bets-against-fogg",
+      "kind": "bets-against",
+      "to": "fogg",
+      "from": "ralph",
+      "evidence": "primary",
+      "locator": "Towle III, L602–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-employs-passepartout",
+      "kind": "employs",
+      "to": "passepartout",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle I, L218–236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fix-wires-rowan",
+      "kind": "wires",
+      "to": "rowan",
+      "from": "fix",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fix-suspects-fogg",
+      "kind": "suspects",
+      "to": "fogg",
+      "from": "fix",
+      "evidence": "primary",
+      "locator": "Towle V, L878–886",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fix-arrests-fogg",
+      "kind": "arrests",
+      "to": "fogg",
+      "from": "fix",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7324–7333",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-hires-guide",
+      "kind": "hires",
+      "to": "guide",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XI, L2024–2028",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "passepartout-rescues-aouda",
+      "kind": "rescues",
+      "to": "aouda",
+      "from": "passepartout",
+      "evidence": "primary",
+      "locator": "Towle XIII, L2508–2532",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aouda-relative-sir",
+      "kind": "relative",
+      "to": "sir",
+      "from": "aouda",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3062–3067",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "sir-cousin-jeejeeh",
+      "kind": "cousin",
+      "to": "jeejeeh",
+      "from": "sir",
+      "evidence": "primary",
+      "locator": "Towle XVI, L3062–3067",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aouda-proposes-fogg",
+      "kind": "proposes",
+      "to": "fogg",
+      "from": "aouda",
+      "evidence": "primary",
+      "locator": "Towle XXXV, L7636–7648",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "aouda-spouse-fogg",
+      "kind": "spouse",
+      "to": "fogg",
+      "from": "aouda",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7912–7930",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-hires-bunsby",
+      "kind": "hires",
+      "to": "bunsby",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XX, L4036–4049",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-rewards-mudge",
+      "kind": "rewards",
+      "to": "mudge",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XXXI, L6813–6823",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-pays-speedy",
+      "kind": "pays",
+      "to": "speedy",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7217–7237",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-compensates-batulcar",
+      "kind": "compensates",
+      "to": "batulcar",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XXIII, L4880–4884",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fogg-seeks-wilson",
+      "kind": "seeks",
+      "to": "wilson",
+      "from": "fogg",
+      "evidence": "primary",
+      "locator": "Towle XXXV, L7654–7667",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "id": "leg1",
+      "start": "london",
+      "end": "suez",
+      "days": 7,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg2",
+      "start": "suez",
+      "end": "bombay",
+      "days": 13,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg3",
+      "start": "bombay",
+      "end": "calcutta",
+      "days": 3,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg4",
+      "start": "calcutta",
+      "end": "hong-kong",
+      "days": 13,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg5",
+      "start": "hong-kong",
+      "end": "yokohama",
+      "days": 6,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg6",
+      "start": "yokohama",
+      "end": "san-francisco",
+      "days": 22,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg7",
+      "start": "san-francisco",
+      "end": "new-york",
+      "days": 7,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "leg8",
+      "start": "new-york",
+      "end": "london",
+      "days": 9,
+      "evidence": "primary",
+      "locator": "Towle III, L512–522",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "money": [
+    {
+      "id": "stake",
+      "currency": "GBP",
+      "amount": 20000,
+      "status": "stake",
+      "description": "Club wager",
+      "evidence": "primary",
+      "locator": "Towle III, L615–621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bag",
+      "currency": "GBP",
+      "amount": 20000,
+      "status": "balance",
+      "description": "Travel cash",
+      "evidence": "primary",
+      "locator": "Towle IV, L726–731",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bid",
+      "currency": "GBP",
+      "amount": 1000,
+      "status": "offer",
+      "description": "First purchase offer",
+      "evidence": "primary",
+      "locator": "Towle XI, L2004–2008",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "kiouni",
+      "currency": "GBP",
+      "amount": 2000,
+      "status": "accepted",
+      "description": "Final elephant price, purchase confirmed at L3190",
+      "evidence": "primary",
+      "locator": "Towle XI, L2016–2020",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "clothes",
+      "currency": "GBP",
+      "amount": 75,
+      "status": "paid",
+      "description": "Clothing",
+      "evidence": "primary",
+      "locator": "Towle XIV, L2601–2605",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fine-valet",
+      "currency": "GBP",
+      "amount": 300,
+      "status": "sentence",
+      "description": "Valet",
+      "evidence": "primary",
+      "locator": "Towle XV, L2957–2960",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fine-master",
+      "currency": "GBP",
+      "amount": 150,
+      "status": "sentence",
+      "description": "Master",
+      "evidence": "primary",
+      "locator": "Towle XV, L2964–2969",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bail",
+      "currency": "GBP",
+      "amount": 2000,
+      "status": "deposit",
+      "description": "Two at 1000 each, recovery conditional",
+      "evidence": "primary",
+      "locator": "Towle XV, L2984–2993",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "bonus",
+      "currency": "GBP",
+      "amount": 200,
+      "status": "conditional",
+      "description": "Direct Yokohama offer",
+      "evidence": "primary",
+      "locator": "Towle XX, L3970–3971",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "advance",
+      "currency": "GBP",
+      "amount": 200,
+      "status": "advance",
+      "description": "On account",
+      "evidence": "primary",
+      "locator": "Towle XX, L4040–4045",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "price",
+      "currency": "GBP",
+      "amount": null,
+      "status": "paid",
+      "description": "Pilot fare, avoid counting the advance twice",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4900–4904",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "additional",
+      "currency": "GBP",
+      "amount": 550,
+      "status": "paid",
+      "description": "Additional sum to pilot in Towle",
+      "evidence": "primary",
+      "locator": "Towle XXIV, L4900–4904",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "damage",
+      "currency": "unknown",
+      "amount": null,
+      "status": "paid",
+      "description": "Damages in banknotes",
+      "evidence": "primary",
+      "locator": "Towle XXIII, L4880–4884",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "promise",
+      "currency": "USD",
+      "amount": 5000,
+      "status": "promise",
+      "description": "Rescue reward",
+      "evidence": "primary",
+      "locator": "Towle XXX, L6462–6464",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "reward",
+      "currency": "USD",
+      "amount": 5000,
+      "status": "paid",
+      "description": "Fulfilment of promise L6462",
+      "evidence": "primary",
+      "locator": "Towle XXX, L6618–6621",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "fare",
+      "currency": "USD",
+      "amount": 8000,
+      "status": "accepted",
+      "description": "Four passengers at 2000 each",
+      "evidence": "primary",
+      "locator": "Towle XXXII, L6990–7005",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "value",
+      "currency": "USD",
+      "amount": 50000,
+      "status": "valuation",
+      "description": "Captain’s assessment",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7217–7218",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "ship",
+      "currency": "USD",
+      "amount": 60000,
+      "status": "paid",
+      "description": "Captain retains hull and engine",
+      "evidence": "primary",
+      "locator": "Towle XXXIII, L7219–7236",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "cab",
+      "currency": "GBP",
+      "amount": 100,
+      "status": "promise",
+      "description": "Ride to the club",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7863–7865",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "total",
+      "currency": "GBP",
+      "amount": 19000,
+      "status": "approximate",
+      "description": "Reported expenditure below this figure",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7903–7906",
+      "sources": [
+        "towle"
+      ]
+    },
+    {
+      "id": "remainder",
+      "currency": "GBP",
+      "amount": 1000,
+      "status": "pool",
+      "description": "Before gas deduction",
+      "evidence": "primary",
+      "locator": "Towle XXXVII, L7906–7910",
+      "sources": [
+        "towle"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "suez",
+      "sources": [
+        "towle",
+        "hetzel34",
+        "hetzel35"
+      ],
+      "locator": "VII L1167–1195 and French scan leaves 34–35",
+      "evidence": "disputed",
+      "inputs": [
+        "start",
+        "log"
+      ],
+      "finding": "French entries and adjacent prose agree on Wednesday. Towle switches to Friday in prose. Both witnesses print 158.5 hours and 6.5 days."
+    },
+    {
+      "id": "sailing",
+      "sources": [
+        "towle",
+        "hetzel22"
+      ],
+      "locator": "XVIII L3472–3525, XIX L3631–3635, XX L3882–3898, XXII L4415–4419 and French XXII opening",
+      "evidence": "disputed",
+      "inputs": [
+        "hk",
+        "change",
+        "miss",
+        "solo"
+      ],
+      "finding": "The arrival and evening announcement imply Nov 6. Both versions explicitly print Nov 7 for Carnatic. Preserve both."
+    },
+    {
+      "id": "arithmetic",
+      "sources": [
+        "towle"
+      ],
+      "locator": "VII L1167–1195",
+      "evidence": "inferred",
+      "inputs": [
+        "start",
+        "log"
+      ],
+      "finding": "Naive subtraction of displayed readings gives 158.25 hours. Multiplying the printed days by 24 gives 156. No timezone correction assumed."
+    },
+    {
+      "id": "pacific",
+      "sources": [
+        "towle"
+      ],
+      "locator": "XXIV L4979–5018 and L5107–5110",
+      "evidence": "inferred",
+      "inputs": [
+        "dial",
+        "golden"
+      ],
+      "finding": "Nov 23 to Dec 3 spans ten date increments. Eleven dates are touched inclusively. Do not impose eleven elapsed days."
+    },
+    {
+      "id": "warning",
+      "sources": [
+        "towle"
+      ],
+      "locator": "XXXIV L7445–7456 and XXXVII L7819–7860",
+      "evidence": "inferred",
+      "inputs": [
+        "arrival",
+        "proposal",
+        "errand"
+      ],
+      "finding": "The 20:05 errand follows 20:50 arrival by 23 h 15 min on adjacent dates, versus the loose estimate of 25 hours. The reported 20:35 departure plus three minutes leaves seven minutes to the deadline, while the character says ten."
+    }
+  ],
+  "plates": [
+    {
+      "id": "eighty-days-itinerary",
+      "title": "One ticket, two routes",
+      "inputs": [
+        "start",
+        "paris",
+        "turin",
+        "brindisi",
+        "log",
+        "aden",
+        "bombay",
+        "gap",
+        "elephant",
+        "rescue",
+        "gift",
+        "part",
+        "calcutta",
+        "singapore",
+        "hk",
+        "change",
+        "miss",
+        "bargain",
+        "signal",
+        "solo",
+        "first",
+        "transfer",
+        "second",
+        "reunion",
+        "dial",
+        "golden",
+        "rail",
+        "herd",
+        "ogden",
+        "bridge",
+        "halt",
+        "return",
+        "sledge",
+        "chicago",
+        "pier",
+        "fare",
+        "hulk",
+        "irish",
+        "ferry",
+        "arrest",
+        "release",
+        "arrival",
+        "finish"
+      ],
+      "layout": "Draw the folded journey with schedule legs as a dashed overlay. Fork at Hong Kong and join only at the theatre. Offshore transfer gets an open circle.",
+      "interaction": "Switch between passenger tracks and highlight a schedule leg against its actual stops.",
+      "invariants": [
+        "inputs is traversal order. Preserve the solo passenger and distinguish offshore transfer from landing."
+      ],
+      "counterexamples": [
+        "Drawing rails through the gap",
+        "Landing Fogg at Shanghai"
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "towle"
+      ],
+      "locator": "Towle IV, L763–768 · Towle VII, L1167–1171 · Towle VII, L1173–1175 · Towle VII, L1177–1179 · Towle VII, L1181–1195 · Towle IX, L1522–1530 · Towle IX, L1550–1564 · Towle XI, L1891–1950 · Towle XI, L1989–2026 · Towle XIII, L2344–2533 · Towle XIV, L2590–2664 · Towle XIV, L2694–2711 · Towle XIV, L2746–2754 · Towle XVII, L3254–3262 · Towle XVIII, L3472–3525 · Towle XIX, L3631–3643 · Towle XX, L3882–3898 · Towle XX, L3966–4049 · Towle XXI, L4386–4405 · Towle XXII, L4415–4449 · Towle XXII, L4519–4527 · Towle XXIII, L4869–4888 · Towle XXIV, L4897–4904 · Towle XXIV, L4906–4910 · Towle XXIV, L4979–5018 · Towle XXIV, L5107–5110 · Towle XXV, L5354–5358 · Towle XXVI, L5491–5515 · Towle XXVII, L5688–5695 · Towle XXVIII, L5931–6072 · Towle XXIX, L6320–6353 · Towle XXX, L6612–6640 · Towle XXXI, L6806–6831 · Towle XXXI, L6833–6843 · Towle XXXI, L6846–6852 · Towle XXXII, L6891–7014 · Towle XXXIII, L7178–7241 · Towle XXXIII, L7309–7320 · Towle XXXIII, L7319–7323 · Towle XXXIII, L7324–7333 · Towle XXXIV, L7417–7444 · Towle XXXIV, L7445–7456 · Towle XXXVI, L7790–7807",
+      "schedule": [
+        "leg1",
+        "leg2",
+        "leg3",
+        "leg4",
+        "leg5",
+        "leg6",
+        "leg7",
+        "leg8"
+      ]
+    },
+    {
+      "id": "eighty-days-isochrone",
+      "title": "The watch without a date",
+      "inputs": [
+        "start",
+        "log",
+        "hk",
+        "solo",
+        "dial",
+        "golden",
+        "diary",
+        "arrival",
+        "proposal",
+        "errand",
+        "finish",
+        "explain"
+      ],
+      "layout": "Pair local and London dials with an unwrapped calendar strip. Draw equal-offset ticks every 15 degrees using four minutes per degree.",
+      "interaction": "Scrub accumulated eastward longitude from 0 to 360. Snap to 180 and 360. Reveal the correction independently of the printed label.",
+      "invariants": [
+        "Only the half and full turns have explicit textual anchors. Keep London return and club appearance separate."
+      ],
+      "counterexamples": [
+        "Inferring a day from the watch",
+        "Automatically rewriting every American date"
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "towle"
+      ],
+      "locator": "Towle IV, L763–768 · Towle VII, L1181–1195 · Towle XVIII, L3472–3525 · Towle XXII, L4415–4449 · Towle XXIV, L4979–5018 · Towle XXIV, L5107–5110 · Towle XXXIV, L7397–7400 · Towle XXXIV, L7445–7456 · Towle XXXV, L7636–7667 · Towle XXXVI, L7790–7807 · Towle XXXVII, L7819–7860 · Towle XXXVII, L7868–7901"
+    },
+    {
+      "id": "eighty-days-ledger",
+      "title": "What the trip cost",
+      "inputs": [
+        "terms",
+        "gas",
+        "elephant",
+        "gift",
+        "bail",
+        "bargain",
+        "transfer",
+        "reunion",
+        "return",
+        "fare",
+        "hulk",
+        "errand",
+        "split"
+      ],
+      "layout": "Separate currencies into columns and statuses into rows. Link promised rewards to payments. Use open boxes for unknown sums.",
+      "interaction": "Filter paid amounts by currency and inspect excluded records alongside.",
+      "invariants": [
+        "Sum only selected paid rows with known currency and value. Expose missing counts and keep the aggregate approximate."
+      ],
+      "counterexamples": [
+        "Adding fines to bail",
+        "Summing the promise and reward",
+        "Converting dollars using an invented rate"
+      ],
+      "evidence": "inferred",
+      "sources": [
+        "towle"
+      ],
+      "locator": "Towle III, L506–621 · Towle VIII, L1332–1338 · Towle XI, L1989–2026 · Towle XIV, L2590–2664 · Towle XV, L2900–3007 · Towle XX, L3966–4049 · Towle XXIII, L4869–4888 · Towle XXIV, L4897–4904 · Towle XXX, L6612–6640 · Towle XXXII, L6891–7014 · Towle XXXIII, L7178–7241 · Towle XXXVII, L7819–7860 · Towle XXXVII, L7903–7910",
+      "money": [
+        "stake",
+        "bag",
+        "bid",
+        "kiouni",
+        "clothes",
+        "fine-valet",
+        "fine-master",
+        "bail",
+        "bonus",
+        "advance",
+        "price",
+        "additional",
+        "damage",
+        "promise",
+        "reward",
+        "fare",
+        "value",
+        "ship",
+        "cab",
+        "total",
+        "remainder"
+      ]
+    }
+  ],
+  "selfCheck": "import json,copy\nfrom datetime import datetime\nfrom pathlib import Path\nd=json.loads(Path('research/expansion-v3/eighty-days.json').read_text())\ndef verify(d):\n def group(k):\n  z={r['id']:r for r in d[k]}\n  assert len(z)==len(d[k])\n  if k!='citations':\n   assert all(r['locator'] and set(r['sources'])<=set(src) and r['sources'] for r in z.values())\n  return z\n src=group('citations')\n b,e,p,c,r,t,s,m,w=map(group,['reading','events','places','cast','relations','plates','schedule','money','conflicts'])\n assert len(b)==37 and set(b)=={i['reading'] for i in e.values()}\n assert all(i['place'] is None or i['place'] in p for i in e.values())\n x,y,a,h=d['bounds']\n assert all(x<=i['xy'][0]<=a and y<=i['xy'][1]<=h and i['position']=='inferred' for i in p.values())\n assert all(i['from'] in c and i['to'] in c for i in r.values())\n assert len(t)==3 and all(set(i['inputs'])<=set(e) for i in [*t.values(),*w.values()])\n assert sum(i['days'] for i in s.values())==80 and all(i['start'] in p and i['end'] in p for i in s.values())\n assert e['solo']['party']==['passepartout'] and e['solo']['evidence']=='disputed' and e['solo']['printed']=='1872-11-07T18:30'\n assert e['log']['weekdays']==['Wednesday','Friday']\n dt=datetime.fromisoformat\n start=dt(e['start']['printed'])\n limit=dt(e['terms']['deadline'])\n assert (limit-start).total_seconds()==80*86400\n assert (dt(e['log']['printed'])-start).total_seconds()/3600==158.25 and e['log']['hours']==158.5 and e['log']['days']*24==156\n assert all(e[k]['degrees']*4==e[k]['offsetMinutes']==v for k,v in [('dial',720),('explain',1440)])\n assert (dt(e['arrival']['believed'])-limit).total_seconds()==300\n assert (limit-dt(e['arrival']['civil'])).total_seconds()==86100\n assert dt(e['finish']['window'][1])==limit==dt(e['explain']['printed'])\n assert m['price']['amount'] is None and m['bail']['status']=='deposit'\n assert {k:sum(i['amount'] for i in m.values() if i['status']=='paid' and i['currency']==k and i['amount'] is not None) for k in ('GBP','USD')}=={'GBP':625,'USD':65000}\nverify(d)\nfor key,i,f,v in [('events','solo','party',['fogg']),('events','arrival','civil','1872-12-21T20:50'),('money','promise','status','paid'),('money','price','amount',0),('schedule','leg1','days',8)]:\n bad=copy.deepcopy(d)\n next(t for t in bad[key] if t['id']==i)[f]=v\n try:verify(bad)\n except AssertionError:continue\n raise AssertionError(i)\n",
+  "calendar": "1872. Order is disclosure order. Clock labels reproduce or summarize local cues. Civil time at London return derives from XXXVII. The back-projection at Liverpool is inferred. No global time-zone arithmetic.",
+  "coordinates": "Folded grid of inferred display units, assigned on first mention. Primary citations concern the settings only.",
+  "baseline": "fa368466f5161039c6f36e1a4d91e61c720c3c8f"
+}

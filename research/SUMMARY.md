@@ -54,6 +54,12 @@ Keep pilgrimage order, story frames, recitation, changes of scene and edition va
 
 [canterbury-tales](expansion-v3/canterbury-tales.md) · [decameron](expansion-v3/decameron.md) · [orlando-furioso](expansion-v3/orlando-furioso.md) · [heike](expansion-v3/heike.md) · [macbeth](expansion-v3/macbeth.md) · [king-lear](expansion-v3/king-lear.md) · [Baseline 6c2adfc](https://github.com/spincyc/mythograph/tree/6c2adfc75adfe1fae6b1180d93d19a4cbbc438b9)
 
+### Wave 19 · From fictional voyages to detective testimony
+
+Preserve local dates and reported histories through nested voyages, testimony and family memory. The circumnavigation tests a traveller’s count against a local calendar. This batch indexes 271 reading units, 327 event anchors, 141 places, 114 cast cards, 105 relations and 18 proposed plates.
+
+[gulliver](expansion-v3/gulliver.md) · [les-miserables](expansion-v3/les-miserables.md) · [crime-and-punishment](expansion-v3/crime-and-punishment.md) · [wuthering-heights](expansion-v3/wuthering-heights.md) · [moonstone](expansion-v3/moonstone.md) · [eighty-days](expansion-v3/eighty-days.md) · [Baseline fa36846](https://github.com/spincyc/mythograph/tree/fa368466f5161039c6f36e1a4d91e61c720c3c8f)
+
 ## Using Waves 8–14 with the dynamic engine
 
 Waves 1–14 contributed **133 dossier pairs**. The 64 new pairs use the [dynamic atlas](https://github.com/spincyc/mythograph/tree/2b37264714503e9594810ba2f6384fc356373f25) as the live-data baseline. The earlier audit findings below describe their original snapshot. Confirm a finding still reproduces before changing an engine or atlas record.
