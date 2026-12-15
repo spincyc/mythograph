@@ -216,11 +216,25 @@ function checkContent(fixture, rule, g) {
     case "access":
       assert.equal(s.actions.filter(e => e.kind === "read").length, id === "name-of-the-rose-testimony" ? 7 : expected.actionKinds.read, id);
       break;
-    case "missing":
-      assert.deepEqual(ids(s.rows.filter(r => r.unavailable)), ["ch-96"], id);
-      assert.equal(s.rows.filter(r => r.sha256).reduce((sum, r) => sum + r.tokens, 0), 13652, id);
+    case "missing": {
+      // Wave 24 verified the previously excluded Try-Works chapter.
+      const { rows } = require("../research/scenes-v2/moby-dick.json").concordance;
+      assert.deepEqual(ids(s.rows), ["ch-36", "ch-96", "ch-99", "ch-133", "ch-135"]);
+      assert.deepEqual(ids(s.rows.filter(r => r.unavailable)), [], id);
+      for (const row of s.rows) {
+        const measured = byId(rows, row.id);
+        assert.equal(row.tokens, measured.tokens, row.id);
+        assert.equal(row.sha256, measured.sha256, row.id);
+        assert.deepEqual(row.positions, measured.positions.filter(p => ids(s.motifs).includes(p.term)), row.id);
+      }
+      assert.equal(s.rows.reduce((sum, r) => sum + r.tokens, 0), 15494, id);
       assert.deepEqual(s.rows[0].positions.find(p => p.term === "doubloon").offsets, [], id);
+      const preset = byId(g.dynamic.presets, "density-per-1k-rank");
+      const scene = diagram.prepare(g, preset);
+      diagram.buildScene({}, g, scene, {}, { dynamicView: preset });
+      assert.equal(scene.hitById.get("whale").subtitle, "EXACT rule · 86 total (5.55 / 1k)");
       break;
+    }
     case "unsupported":
       assert.ok(s.units.length && s.cells.length, id);
       assert.ok(s.units.every(u => u.unavailable && u.tokens === 0 && !("sha256" in u)), id);
@@ -248,9 +262,11 @@ test("Wave 21 · forty spatial, chronology, relation and analytical counterexamp
       }
       if (fixture.id === "name-of-the-rose-testimony") record = byId(changed.spec.actions, "act-2");
       if (fixture.id === "outer-dark-testimony") record = byId(changed.spec.actions, "act-04-tinker-rescue");
-      assert.notEqual(record[field], value, reject);
-      record[field] = value;
-      assert.throws(() => checkContent(fixture, rule, changed), assert.AssertionError, reject);
+      const replacement = rule === "missing" ? true : value;
+      const reason = rule === "missing" ? "Exclude verified Chapter 96" : reject;
+      assert.notEqual(record[field], replacement, reason);
+      record[field] = replacement;
+      assert.throws(() => checkContent(fixture, rule, changed), assert.AssertionError, reason);
       count++;
     }
   }
@@ -291,7 +307,11 @@ for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
   verses.set(line.slice(0, split), { line: i + 1, text: line.slice(split + 1) });
 }
 
+const assembly = { eventLocator: "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089" };
 const destinations = {
+  "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
+  "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
+  "selves/0": assembly, "selves/1": assembly, "selves/2": assembly,
   "siege/7": { state: { lens: "secondary" } },
   "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
   "flight/3": { date: "Galaxy year 409", eventLocator: "Death's End · Part VI, Our Star" },

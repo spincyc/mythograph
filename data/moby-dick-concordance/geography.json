@@ -3,9 +3,9 @@
   "archetype": "concordance",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MOTIF & LEXICAL CONCORDANCE GRID · PLATE I",
-  "subtitle": "Herman Melville (1851) · Exact SHA-256 Token Offsets (Chs. 36, 99, 133, 135) & Unavailable Ch. 96 Exclusion Audit",
+  "subtitle": "Herman Melville (1851) · Verified token offsets in Chapters 36, 96, 99, 133 and 135",
   "edition": "Herman Melville, Gutenberg HTML 2701",
-  "note": "Reversible lexical concordance computed directly from verified body-paragraph tokens of Gutenberg HTML 2701 across Chapters 36 (2,846 tokens), 99 (2,526 tokens), 133 (3,638 tokens), and 135 (4,642 tokens)—totaling 13,652 verified tokens—while explicitly marking Chapter 96 (The Try-Works) as unavailable and excluding it from the denominator. Demonstrates how Ch. 36 introduces the coin via 'gold' (5) and 'coin' (1) with a measured zero for exact 'doubloon', and how merging 'doubloon' + 'doubloons' raises Ch. 99 from 11 to 17 reversibly.",
+  "note": "The five chapters contain 15,494 tokens from the body paragraphs of Gutenberg HTML 2701. Chapter 36 introduces the reward with five uses of 'gold' and one of 'coin'. Neither 'doubloon' nor 'doubloons' occurs there or in Chapter 96. In Chapter 99 the eleven singular and six plural hits make seventeen when the two forms are counted together.",
   "sources": [
     "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0036",
     "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0096",
@@ -16,7 +16,7 @@
   ],
   "stops": [
     { "name": "Ch. 36 · Quarter-Deck (2,846 tok)", "at": [310, 188], "major": true, "note": "5 gold, 1 coin, 0 exact doubloon (measured zero), 18 white, 19 whale." },
-    { "name": "Ch. 96 · Try-Works (Unavailable)", "at": [506, 188], "note": "Untokenized in the Gutenberg HTML sample—crosshatched and excluded from the 13,652-token denominator." },
+    { "name": "Ch. 96 · Try-Works (1,842 tok)", "at": [506, 188], "note": "The two occurrences of 'whale' (552, 772) precede the one 'white' (1012). None of the four money terms occurs in this chapter." },
     { "name": "Ch. 99 · The Doubloon (2,526 tok)", "at": [702, 188], "major": true, "note": "11 exact doubloon + 6 inflected doubloons = 17 merged lemma occurrences." },
     { "name": "Ch. 133 · Chase Day 1 (3,638 tok)", "at": [898, 188], "major": true, "note": "4 doubloon, 17 white, 28 whale as Ahab claims the mounted coin." },
     { "name": "Ch. 135 · Chase Day 3 (4,642 tok)", "at": [1094, 188], "major": true, "note": "Final exact doubloon (offset 566) alongside 10 white and 33 whale." }
@@ -25,8 +25,8 @@
     "work": "Moby-Dick",
     "edition": "Herman Melville, Gutenberg HTML 2701",
     "tokenizer": "lower() + regex [a-z]+ (body <p> only)",
-    "scope": "Chs. 36, 99, 133, 135 verified (13,652 tok); Ch. 96 Try-Works marked unavailable and excluded",
-    "summary": "SHA-256 verified token-offset matrix contrasting exact counts, singular/plural lemma merging, measured zeros, and excluded units",
+    "scope": "Chapters 36, 96, 99, 133 and 135 · 15,494 verified tokens",
+    "summary": "Compare exact counts with merged forms and inspect the offsets behind each count. A zero marks a measured absence.",
     "anchors": [
       "data/moby-dick-timeline/geography.json#md-quarter-deck",
       "data/moby-dick-timeline/geography.json#coin",
@@ -35,9 +35,9 @@
     ],
     "header": {
       "title": "Moby-Dick — Doubloon, White Whale & Try-Works Motif Concordance",
-      "subtitle": "Gutenberg 2701 verified body-paragraph offsets (13,652 tokens across 4 processed chapters; Ch. 96 Try-Works excluded)",
+      "subtitle": "Gutenberg 2701 · 15,494 tokens across five verified chapters",
       "kicker": "MYTHOGRAPH · LEXICAL CONCORDANCE",
-      "footerLeft": "Solid = Exact Token · Hatched = Inflected Plural (doubloons) · Dot = Measured Zero (0) · Crosshatch = Unavailable Ch. 96",
+      "footerLeft": "Solid = Exact Token · Hatched = Inflected Plural (doubloons) · Dot = Measured Zero (0)",
       "footerRight": "Tokenizer: lower() + [a-z]+ · SHA-256 Verified"
     },
     "motifs": [
@@ -45,8 +45,8 @@
       { "id": "coin", "term": "coin", "label": "coin", "rule": "exact", "color": "#7c4d1a", "note": "Generic numismatic noun present in Ch. 36 (1) and Ch. 99 (7), then measured zero in the Chase." },
       { "id": "doubloon", "term": "doubloon", "label": "doubloon", "rule": "exact", "group": "doubloon", "color": "#9c2f24", "note": "Measured zero in Ch. 36; surges to 11 in Ch. 99 (+6 plural = 17 under merged lemma rule)." },
       { "id": "doubloons", "term": "doubloons", "label": "doubloons", "rule": "inflected", "inflectedOf": "doubloon", "group": "doubloon", "color": "#b86b11", "note": "Six clustered plural instances in Ch. 99 (offsets 1029–1053); merges reversibly into 'doubloon'." },
-      { "id": "white", "term": "white", "label": "white", "rule": "exact", "color": "#1f5a7a", "note": "Peaks in Ch. 36 (18) and Ch. 133 (17) paired directly adjacent to 'whale' tokens." },
-      { "id": "whale", "term": "whale", "label": "whale", "rule": "exact", "color": "#2b6144", "note": "Highest corpus density (6.15 / 1k): 19 in Ch. 36, 4 in Ch. 99, 28 in Ch. 133, 33 in Ch. 135." }
+      { "id": "white", "term": "white", "label": "white", "rule": "exact", "color": "#1f5a7a", "note": "Of the 49 hits, 18 occur in Chapter 36 and 17 in Chapter 133. The one 'white' in Chapter 96 stands apart from both 'whale' tokens." },
+      { "id": "whale", "term": "whale", "label": "whale", "rule": "exact", "color": "#2b6144", "note": "The most frequent of the six terms, with 86 hits in 15,494 tokens (5.55 per 1,000). The five chapter counts are 19, 2, 4, 28 and 33." }
     ],
     "rows": [
       {
@@ -71,12 +71,19 @@
         "id": "ch-96",
         "shortLabel": "Ch. 96",
         "label": "Ch. 96 · The Try-Works",
-        "locator": "Chapter 96 · unavailable in verified sample (excluded)",
+        "locator": "Chapter 96 · body paragraphs only",
         "refs": [1],
         "evidence": "primary",
-        "tokens": 0,
-        "unavailable": true,
-        "positions": []
+        "tokens": 1842,
+        "sha256": "0ee6b4bdb124d6a374ebe600be48ca4da4feb09d2d04a71fd28abb9052648e14",
+        "positions": [
+          { "term": "gold", "offsets": [] },
+          { "term": "coin", "offsets": [] },
+          { "term": "doubloon", "offsets": [] },
+          { "term": "doubloons", "offsets": [] },
+          { "term": "white", "offsets": [1012] },
+          { "term": "whale", "offsets": [552, 772] }
+        ]
       },
       {
         "id": "ch-99",
@@ -187,7 +194,7 @@
       "nullLabel": "All 5 Chapters",
       "stops": [
         { "value": 0, "id": "ch-36", "label": "Ch. 36 · Quarter-Deck", "detail": "2,846 tokens · sha256 verified" },
-        { "value": 1, "id": "ch-96", "label": "Ch. 96 · Try-Works", "detail": "Unavailable (excluded from denom.)" },
+        { "value": 1, "id": "ch-96", "label": "Ch. 96 · Try-Works", "detail": "1,842 tokens · 1 white, 2 whale" },
         { "value": 2, "id": "ch-99", "label": "Ch. 99 · The Doubloon", "detail": "2,526 tokens · 11+6 lemma peak" },
         { "value": 3, "id": "ch-133", "label": "Ch. 133 · Chase Day 1", "detail": "3,638 tokens · 28 whale hits" },
         { "value": 4, "id": "ch-135", "label": "Ch. 135 · Chase Day 3", "detail": "4,642 tokens · 33 whale hits" }
@@ -220,7 +227,7 @@
       {
         "id": "density-per-1k-rank",
         "label": "Rank Motifs by Density (/1k Tokens)",
-        "note": "Sorts all six motifs descending by corpus rate per 1,000 tokens across the 13,652-token verified denominator.",
+        "note": "Sorts all six motifs descending by corpus rate per 1,000 tokens across the 15,494-token verified denominator.",
         "mode": "density-sort"
       },
       {
@@ -233,7 +240,7 @@
       {
         "id": "ch36-measured-zero",
         "label": "Ch. 36 · Measured Zero for 'doubloon'",
-        "note": "Spotlights cell (doubloon, Ch. 36): zero exact hits inside a processed 2,846-token chapter, contrasted with unavailable Ch. 96.",
+        "note": "Chapter 36 contains 2,846 tokens and Chapter 96 contains 1,842. Both have zero exact hits for 'doubloon'.",
         "step": 0,
         "focusId": "cell:doubloon:ch-36"
       }
