@@ -497,6 +497,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             const answer = {
                 name: document.getElementById('visitName').textContent,
                 open: !document.getElementById('callout').hidden,
+                era: document.getElementById('visits').textContent.includes('Malazan Empire'),
                 forms: [...document.querySelectorAll('#visits .name-form b')].map(b=>b.textContent),
                 travelers: [...new Set([...document.querySelectorAll('#visits [data-traveler]')].map(b=>b.dataset.traveler))],
             };
@@ -507,7 +508,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             answer.back = document.getElementById('visitName').textContent;
             return answer;
         })()""")
-        assert identity["open"] and identity["name"] == identity["back"] == "Dancer / Cotillion", identity
+        assert identity["open"] and identity["era"] and identity["name"] == identity["back"] == "Dancer / Cotillion", identity
         assert sorted(identity["travelers"]) == ["Cotillion", "Dancer"] and identity["route"] == "Dancer", identity
         assert identity["forms"] == ["Dorin Rav", "Dancer", "Cotillion", "The Rope"] and identity["follow"], identity
         print("Mobile identity, routes and chronology links", identity)

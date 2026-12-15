@@ -922,7 +922,7 @@
         tip.innerHTML = `<strong>${esc(partners)}</strong><small>${esc(sub)} (click to inspect)</small>`;
       } else if (hit.kind === "tevent") {
         const ev = hit.event;
-        const meta = [ev.date, ev.altDate ? `alt: ${ev.altDate}` : "", ev._trackObj?.label || ev.era].filter(Boolean).join(" · ");
+        const meta = [ev.date, ev.altDate ? `alt: ${ev.altDate}` : "", ev._trackObj?.label || MR.eventEraLabel(ev)].filter(Boolean).join(" · ");
         tip.innerHTML = `<strong>${esc(ev.name)}</strong><small>${esc(meta || ev.kind)} (click to inspect)</small>`;
       } else if (hit.kind === "tlink") {
         const l = hit.link;

@@ -87,6 +87,7 @@ test("every published event, link and identity has a passage and source in its o
     }
     for (const item of [...(g.nodes || []), ...(g.events || []), ...(g.links || [])]) {
       const context = w.id + " / " + (item.id || item.from);
+      if (g.chart === "genealogy" && item.era) assert.doesNotMatch(item.era, /^[a-z0-9]+(?:[-_][a-z0-9]+)+$/, context);
       assert.ok(item.locator && item.refs?.length, context);
       for (const ref of item.refs) assert.ok(g.sources[ref], context);
       for (const form of item.forms || []) {

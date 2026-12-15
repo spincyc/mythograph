@@ -760,7 +760,8 @@
       return {
         entry,
         ...displayRow(`${attr}="${esc(entry.id)}"`, entry.name, meta, [
-          ...(timeline ? entry.books || [] : AtlasGenealogy.otherNames(entry)), entry.era, entry.note, entry.altDate,
+          ...(timeline ? entry.books || [] : AtlasGenealogy.otherNames(entry)),
+          timeline ? MR.eventEraLabel(entry) : entry.era, entry.note, entry.altDate,
         ]),
       };
     });
@@ -988,7 +989,8 @@
       if (ev.kind) badges.push(`<span class="diag-badge ${esc(ev.kind)}">${esc(ev.kind)}</span>`);
       if (ev.certainty && ev.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(ev.certainty)}">${esc(ev.certainty)}</span>`);
       if (ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(ev._trackObj.label)}</span>`);
-      if (ev.era) badges.push(`<span class="diag-badge">${esc(ev.era)}</span>`);
+      const era = MR.eventEraLabel(ev);
+      if (era && era !== ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(era)}</span>`);
       if (ev.books?.length) badges.push(`<span class="diag-badge">${esc(ev.books.join(", "))}</span>`);
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
       const dtMeta = [ev.date, ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");

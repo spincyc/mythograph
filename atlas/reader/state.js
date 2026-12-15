@@ -379,6 +379,18 @@ var _MR = (() => {
     }
   };
 
+  MR.eventEraLabel = function eventEraLabel(event) {
+    const g = MR.data?.geography;
+    const era = g?.eras?.find((e) => e.id === event.era);
+    if (era?.label) return era.label;
+    // A scale segment may carry only a projection key. Use the chart's
+    // printed heading where one exists, never the key itself.
+    const clock = g?.clock;
+    if (!clock) return "";
+    if (event.t < clock.t0) return clock.prologue?.label || "";
+    return clock.phases?.find((p) => event.t >= p.t0 && event.t < p.t1)?.label || "";
+  };
+
   MR.shortMapLabel = function shortMapLabel(w) {
     const raw = w.name || w.id;
     return raw.replace(/^The\s+/i, "");
