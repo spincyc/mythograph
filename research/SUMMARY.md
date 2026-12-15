@@ -18,11 +18,11 @@ The original [a27137e baseline](https://github.com/spincyc/mythograph/tree/a2713
 
 ## Waves 36–40
 
-The [engineering baseline](https://github.com/spincyc/mythograph/tree/44e8bd58c057771bb9ca1416b1f7bb99342aa932) is the Wave 35 tree. Each later batch uses that same reference. The checks run offline from the repository root. Review the Python in `selfCheck` before running it with assertions enabled.
+The [engineering baseline](https://github.com/spincyc/mythograph/tree/44e8bd58c057771bb9ca1416b1f7bb99342aa932) is the Wave 35 tree. The Wave 36 audit also covers the ten engineering commits that arrived during this work. The checks run offline from the repository root. Review the Python in `selfCheck` before running it with assertions enabled.
 
 ### Wave 36 · Audit reader destinations, scripture and engineering changes
 
-The audit covers 96 changed engineering paths, 226 comparison cards, 132 proposed tour stops and 124 new Bible stops. Seven historical offsets moved. The reader mislabels inferred evidence. Chapter 96 remains unavailable on the live concordance, and this revision has no canon linter under tools/.
+Rechecked through [ed49242](https://github.com/spincyc/mythograph/tree/ed492428a7c4a52be100d9e397063343caf0d34c). The audit covers 167 changed engineering paths, 226 comparison cards, 132 stops in 14 tour records and 124 new Bible stops. Chapter 96 now matches the independent token counts. The inferred badge and Bible links work. Six deliberately broken inputs still pass canon lint.
 
 [comparisons-25-audit](audit-v3/comparisons-25-audit.md) · [bible-travels-and-citations-audit](audit-v3/bible-travels-and-citations-audit.md)
 

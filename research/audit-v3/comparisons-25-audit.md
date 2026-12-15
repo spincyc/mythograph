@@ -1,41 +1,57 @@
-# Where 226 comparison cards and 132 proposed tour stops land
+# Where 226 comparison cards and 132 guided tour stops land
 
-[358 checks by card or step](comparisons-25-audit.json) · [Baseline 44e8bd5](https://github.com/spincyc/mythograph/tree/44e8bd58c057771bb9ca1416b1f7bb99342aa932) · [Earlier review at 24e3dd9](../audit-v2/comparisons-audit.md)
+[358 observations and executable checks](comparisons-25-audit.json) · [Starting tree 44e8bd5](https://github.com/spincyc/mythograph/tree/44e8bd58c057771bb9ca1416b1f7bb99342aa932) · [Audited through ed49242](https://github.com/spincyc/mythograph/tree/ed492428a7c4a52be100d9e397063343caf0d34c) · [Earlier review at 24e3dd9](../audit-v2/comparisons-audit.md)
 
-**All 25 live comparisons have resolvable button targets.** A pasted link has narrower coverage. The atlas router opens 167 sheet references. Its 59 Bible references require a button dispatch or a separate Bible page. The [catalogue](../../data/comparisons.json) contains 213 distinct hashes, so keep the original zero-based card index for the return trip.
+**All 358 destinations resolve in the full reader.** The [25 comparisons](../../data/comparisons.json) contain 213 distinct hashes and the [14 guided tours](../../data/tours.json) contain 118. Across both files there are 314 distinct hashes. A shared destination can have multiple witnesses, prompts and reading thresholds. Keep the original zero-based comparison index or the tour and stop IDs for return navigation.
 
-**The 14 tours remain proposals.** No `data/tours.json` exists at this revision. The [two original tours](../ux-v2/tours-and-bookmarks.md) supply 14 stops. The [twelve later tours](../tours-v2/sea.md) supply 118 more. The 132 stops use 118 distinct addresses. Two historical checks fail after events moved, even though both hashes still land on the intended events.
+All 132 stops retain the order, citations, evidence classifications and inclusive reading thresholds of the [two original guides](../ux-v2/tours-and-bookmarks.md) and the [twelve later guides](../tours-v2/). The records ship in the repository. The reader can open their links individually. The reader and build sources at this revision have no consumer for the tour file. The existing “Active tours” heading in [explorer.js](../../atlas/reader/explorer.js) concerns genealogy chains and loops.
 
-| Reader destination | Live cards | Proposed stops | What the replay establishes |
+| Destination | Cards | Stops | What the checks establish |
 |---|---:|---:|---|
-| Timeline | 135 | 34 | Each event ID resolves once. The ledger keeps each local calendar, event date, certainty and event locator beside the passage locator. |
-| Diagram | 24 | 24 | Preset state transfers, including two tour lens overrides. The afternoon clock at `calendar/9` selects scrubber value 930. |
-| Genealogy | 3 | 16 | Presets transfer. The original tours also request two named nodes in depth-one cones. |
-| Whole sheet | 5 | 19 | The map opens. Three original tour fixtures identify exact visits separately. No hash encodes those stop ordinals or a camera. |
-| Douay-Rheims | 59 | 39 | All 98 uses resolve to 92 distinct lines in the [bundled text](../../data/bible/dra.txt). The ledger supplies one-based lines, line digests and standalone addresses. |
+| Timeline | 135 | 34 | Each event ID resolves once. The ledger stores calendar, event date, certainty and target locator beside the passage locator. |
+| Diagram | 24 | 24 | Preset state transfers, including two explicit tour lenses. The afternoon clock at `calendar/9` selects scrubber value 930. |
+| Genealogy | 3 | 16 | Presets transfer. Two stops also request named nodes in depth-one cones. |
+| Whole sheet | 5 | 19 | The map opens. Three rewritten prompts guide readers to the original visits. The hash carries no stop ordinal or camera. |
+| Douay-Rheims | 59 | 39 | All 98 links select 92 distinct [text lines](../../data/bible/dra.txt). Expanding every tour citation gives 132 verse references on 122 distinct lines. |
 
 ## What changed
 
-The 144 old cards match the preceding catalogue with exactly the eleven field replacements from the earlier review applied. This includes the refugee estimate, the two different clock readings and the first tier of imprints. [Commit e968691](https://github.com/spincyc/mythograph/commit/e968691) added 82 cards. Every new card matches a unique live destination in its [Wave 20 proposal](../unification-v2/). Ten have revised labels or scopes. The revisions qualify Dracula’s year, remove Year 8 from two Aeneid headings and warn that the day before the betrothal is disputed. The other source fields carried into the live catalogue agree.
+The first 144 comparison cards match the earlier catalogue with exactly the [eleven Wave 15 corrections](../audit-v2/comparisons-audit.md) applied. These include the refugee estimate, the two different clock readings and the first tier of imprints. [Commit e968691](https://github.com/spincyc/mythograph/commit/e968691) added 82 cards. Every addition matches a unique live destination in its [Wave 20 proposal](../unification-v2/). Ten have revised labels or scopes. The revisions qualify Dracula’s year, remove Year 8 from two Aeneid headings and warn that the day before the betrothal is disputed. All other carried fields agree.
 
-Treat historical array offsets as revision-specific. Lookup by event ID first. Retain original pointers with the original Git object, then regenerate pointers and destination digests for a new build.
+Ten engineering commits followed the starting tree. The refreshed timeline targets supply more precise Homer and Dante locators for 18 cards and 12 stops. The source labels stay local. For example, `law/3` derives from the Pope reading in [Law](../unification-v2/law.json), while its Iliad event now points to Butler. Both locate the appeal at the ships. Never transplant a file line number from one translation to the other.
 
-| Historical key | Old event index | Current index | Action on import |
+The replay opens the Git objects behind all 132 tour source links at four historical revisions. Seven old offsets now point to different events. The original Days and News programs still fail against current array positions. The compiled links resolve by ID. Keep older pointers with the cited Git object and derive new pointers from event IDs.
+
+| Historical key | Old index | Current index | Interpretation |
 |---|---:|---:|---|
-| late-letters/3 and [news-09](../tours-v2/news.md) | 28 | 30 | Keep the 28 October wire separate from the train on 29 October and inquiry on 30 October. Retire the tour instruction to flag a 30 October receipt. The [corrected event](../../data/dracula-timeline/geography.json) no longer says that. |
-| trials/5 | 28 | 29 | Keep the Day V hearing at Nones. |
-| chroniclers/5 | 22 | 24 | Use the collation of the cylinders and typescript. |
-| chroniclers/6 | 32 | 34 | Preserve the final Note’s seven-year interval. |
-| law/2 | 25 | 27 | Use Piccadilly as the setting. The deference exchange precedes the inventory. |
-| [days-10](../tours-v2/days.md) | 38 | 40 | Index 38 now opens Day VI after Compline. Select the second Night on Day VII by ID. |
+| late-letters/3 and [news-09](../tours-v2/news.md) | 28 | 30 | The current tour asks about the unknown hour. It separates the 28 October wire from the train on 29 October and the inquiry on 30 October. |
+| trials/5 | 28 | 29 | Day V hearing at Nones. |
+| chroniclers/5 | 22 | 24 | Collation of cylinders and typescript. |
+| chroniclers/6 | 32 | 34 | Final Note after seven years. |
+| law/2 | 25 | 27 | Piccadilly provides the setting. The exchange precedes the inventory. |
+| [days-10](../tours-v2/days.md) | 38 | 40 | Index 38 now opens Day VI after Compline. Use the second Night on Day VII. |
 
-## Evidence and navigation risks
+## Read the six revised prompts
 
-The comparison badges count 215 primary, seven secondary and four disputed witnesses. Tours carry 111 primary, 17 secondary, two inferred and two disputed labels. These are the classifications supplied by the records. The Acts and Daniel verse checks establish text and address. The elders’ conflicting tree names in Daniel 13 remain disputed testimony. Among live primary timeline cards, 44 target events with inferred dating and four with disputed dating. A primary report of a wreck does not certify a reconstructed day. Display the date qualification independently.
+[The final revision](https://github.com/spincyc/mythograph/commit/ed492428a7c4a52be100d9e397063343caf0d34c) changed only these six prompts relative to the initial tour compilation. The ledger pins the current prompt hashes, one-based verse lines and every cited span. The original three map prompts and the Varna question account for the other four differences from research.
 
-1. The [comparison renderer](../../atlas/reader/compare.js) gives a synthetic inferred card the CSS class `inferred` and the visible label **Primary**. The primary filter hides it, while retaining a card with no evidence field. Before importing `days-04` and `days-06`, render all four labels explicitly, require exact primary membership and count inferred omissions in the gap message. The loading message still says 15.
-2. A Bible button calls `openBible` before saving the comparison return record. A pasted `#bible/ACT/27:39` returns from [world lookup](../../atlas/reader/main.js) without opening a book. Use `bible.html#ACT/27:39` for standalone links. Add edition-checked dispatch and restore the card index and filters on return. The [Bible reader](../../atlas/bible/reader.js) can fall back to a book’s start when a verse is missing. Validate the selected verse itself.
-3. [Cross-sheet navigation](../../atlas/reader/dynamic-ui.js) gained a synchronous path for loaded shelf members. Comparison clicks use their own handler. The [parity changes](../../tests/browser_parity.py) refresh sheet counts. The [25-atlas test](../../tests/dynamic-visual-forms.test.js) checks a minimum entry count and world membership. Neither check alone exercises these returns or badge labels.
+| Stop | Reading in the local edition | Boundary |
+|---|---|---|
+| sea-06 | [Jonas 1:5](../../data/bible/dra.txt#L22880), then 1:13 | Cargo goes overboard before Jonas descends. The crew tries to row back. |
+| campaigns-10 | [4 Kings 25:3](../../data/bible/dra.txt#L10223) | Bread is gone. The verse supplies no death toll. |
+| honour-10 | [Matthew 18:28](../../data/bible/dra.txt#L28470) | The servant enforces an existing debt. Forgiveness of his own debt gives no date for the other loan. |
+| archives-01 | [2 Thessalonians 2:2](../../data/bible/dra.txt#L34373) | A warning about apparent authorship leaves the actual dispatch of a letter open. |
+| loops-01 | [Genesis 27:22](../../data/bible/dra.txt#L750), read from 27:16 | The range supports how the disguise works. Naming the woman requires earlier context. |
+| loops-04 | [Genesis 37:33](../../data/bible/dra.txt#L1117) and 27:16–23 | The earlier disguise uses multiple skins. Distinguish the coat Jacob identifies from the fate he infers. |
+
+## Reader behavior and residual cases
+
+The comparison labels count 215 primary, seven secondary and four disputed witnesses. Tours carry 111 primary, 17 secondary, two inferred and two disputed labels. These are the classifications supplied by the records. The elders’ conflicting tree names in Daniel 13 remain disputed testimony. Among primary timeline cards, 44 target events with inferred dating and four with disputed dating. Display the date qualification separately.
+
+* **Fixed** · The [comparison renderer](../../atlas/reader/compare.js) displays the synthetic inferred badge as Inferred and a missing class as Unclassified. Its primary filter requires explicit primary. All 226 clicks restore the selected card in the harness. [The router](../../atlas/reader/main.js) validates Bible addresses against chapter lengths and consumes the hash before dispatch. Direct and standalone links agree on all 98 selected verses.
+* **Same sheet** · Reopen `t01/r04` or `t02/r13` while already on the target genealogy. The cone focus survives, but the same-sheet branch omits the node selection callback sent on first load. Test selection and cone state separately.
+* **Syntax** · A nonempty query on a Bible hash is refused. An empty value such as `#bible/ACT/27:39?x=` disappears in the decoder and opens the verse. The [canon linter](../../tools/lint-canon.js) also accepts three unpublished mutations in isolated fixtures, genealogy depth 9, fractional diagram step 930.5 and an unknown timeline key. The [compiled route tests](../../tests/tours.test.js) enforce stricter canonical parameters. Bring those constraints into the linter before accepting new records.
+* **Counts** · The comparison loading message still says 15. The loaded count is data-driven.
 
 ## Reproduce
 
@@ -43,7 +59,7 @@ Run from the repository root with Git history, Python 3 and Node.js.
 
 ```sh
 python3 -c 'import json; exec(json.load(open("research/audit-v3/comparisons-25-audit.json"))["selfCheck"])'
-node --test --test-name-pattern '25 cross-corpus' tests/dynamic-visual-forms.test.js
+node --test tests/tours.test.js tests/compare-navigation.test.js
 ```
 
-The audit rejects 358 broken routes, 358 unknown classifications, 135 calendar replacements, 39 shifted tour verse lines and 67 extra step parameters. The Node replay uses the actual hash synchronizer, comparison renderer and entry handler, dynamic decoder and Bible resume function. It stubs DOM, shelf loading and visual effects. Assertions reproduce the current reader defects so a fix calls for a new expectation. Browser layout, network races, proposed camera movements and independent authentication of copyrighted passages remain outside this replay.
+The audit rejects 1,221 substitutions covering 358 routes, 358 classifications, 135 calendar labels, 132 thresholds, 132 prompts, 39 Bible references and 67 extra step parameters. It separately reproduces the reader and lint edge cases above. The harness exercises the hash synchronizer, comparison renderer and entry handler, dynamic decoder and Bible resume function. DOM, loading and paint effects are stubbed. The seven engineering tests also passed, including compiled scene checks and inline, cached and fresh-page Bible returns with filters. Network races, browser layout and independent reauthentication of external copyrighted passages remain outside this replay.

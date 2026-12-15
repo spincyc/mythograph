@@ -1,24 +1,47 @@
 {
   "id": "bible-travels-and-citations-audit",
-  "title": "Eight journeys, a missing chapter and four era labels",
+  "title": "Eight journeys, five measured chapters and the limits of canon lint",
   "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
   "targets": [
     "data/bible/travels",
     "data/moby-dick-concordance",
     "atlas/render/genealogy.js",
     "tests/canon-oracles.test.js",
-    "tools/check.js"
+    "tools/check.js",
+    "tools/lint-canon.js",
+    "data/citations.json",
+    "tests/bible-v2-oracles.test.js"
   ],
-  "summary": "Check 124 stops against 104 Douay addresses, trace 2,270 source references and distinguish the four live Melville rows from a verified fifth. Four era cards expose future names or omit uncertainty.",
-  "confidence": "High for Git objects, local text, renderer probes and token positions. Three external secondary sources could not be read. No historical geolocation is certified.",
+  "summary": "Check 124 stops against 113 Douay addresses including context, trace 6,683 references, verify the five Melville rows and expose six changes accepted by canon lint. Four era cards reveal later names or omit uncertainty.",
+  "confidence": "High for Git objects, verse joins, renderer probes, token positions and fragment resolution. Three earlier secondary sources and a new Westeros request failed. URL reachability cannot establish edition-level support or historical geolocation.",
   "files": [
+    {
+      "path": "atlas/canvas/land.js",
+      "blob": "60fb4b252dc0de7a8abb06caa6c65f1d635f26fb"
+    },
+    {
+      "path": "atlas/reader.css",
+      "blob": "7e79e79853f3bf0922bae8ad2da31a4337dbac07"
+    },
+    {
+      "path": "atlas/reader/compare.js",
+      "blob": "5646602358b7bdfd4cfc729c89d0a66c0defc0b6"
+    },
     {
       "path": "atlas/reader/dynamic-ui.js",
       "blob": "08dad9ad98484a72121098a2ab19d5568e2a59bd"
     },
     {
+      "path": "atlas/reader/main.js",
+      "blob": "08eee1e00c7d7fd2f4e03508271163b3ae03540c"
+    },
+    {
       "path": "atlas/render/genealogy.js",
-      "blob": "b19e60ec3cbb802be381bf78021d1f0766a3debd"
+      "blob": "c8c7be08ceb3182dc16854e573f0a75070fe98ac"
+    },
+    {
+      "path": "atlas/render/terrain.js",
+      "blob": "4014f4cc073fe9b4c5db1293f8386a2f3bde7d4c"
     },
     {
       "path": "data/aegypt-forks/geography.json",
@@ -49,11 +72,13 @@
     },
     {
       "path": "data/aeneid-itinerary/geography.json",
-      "blob": "557a1bb6bf6ca945b1d28486f1b1399763bd8cbe",
+      "blob": "443440991a4279434420dc75a8ad96eae7a7adee",
       "refs": [
         17,
-        36
-      ]
+        61
+      ],
+      "additional": 12,
+      "indexedAdditional": 12
     },
     {
       "path": "data/aeneid-itinerary/map.json",
@@ -64,60 +89,84 @@
       ]
     },
     {
+      "path": "data/aeneid-timeline/aeneid-01.json",
+      "blob": "678ea89c64fc5532403fe4ba0e1d0c2a7e9588da",
+      "refs": [
+        4,
+        31
+      ],
+      "additional": 4,
+      "indexedAdditional": 4
+    },
+    {
       "path": "data/aeneid-timeline/aeneid-02.json",
-      "blob": "0751a76ceb749126f865568d4131de2b9c66cab3",
+      "blob": "e49f8617c8bd0df53f1fe131bb98eecc1511104e",
       "refs": [
         3,
-        9
-      ]
+        15
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
     },
     {
       "path": "data/aeneid-timeline/aeneid-03.json",
-      "blob": "64fcc65c8912881a8ae32a29056d88c9399e8832",
+      "blob": "b5b465e5deaa8438ab911ba834b3f0ac2e4470da",
       "refs": [
         4,
-        24
-      ]
+        44
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/aeneid-timeline/geography.json",
-      "blob": "ce3b8989cb8cd1d36817685d207ded550e55dc42",
+      "blob": "1c3ecfe4d3ae03a31872293bffcec3a5aa6a7ce2",
       "refs": [
         49,
-        115
-      ]
+        172
+      ],
+      "additional": 12,
+      "indexedAdditional": 12
     },
     {
       "path": "data/aeneid/aeneid-01.json",
-      "blob": "14b9d91af02140551d45d5dd31db8b6c3b6b9138",
+      "blob": "c70c95294184d510c5194538972da6db7172057e",
       "refs": [
         7,
-        25
-      ]
+        42
+      ],
+      "additional": 4,
+      "indexedAdditional": 4
     },
     {
       "path": "data/aeneid/aeneid-02.json",
-      "blob": "46b2f4b49799b223a8a2d410f8badcd675341b6d",
+      "blob": "7d73cee276647295046f3c39b0a801c829bd7847",
       "refs": [
         6,
-        16
-      ]
+        26
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
     },
     {
       "path": "data/aeneid/aeneid-03.json",
-      "blob": "16a065a47186d52d146dcb114fff148418783264",
+      "blob": "918f04125ae3e0b0c260f8cbf87e0e1fc6d8a582",
       "refs": [
         9,
-        35
-      ]
+        61
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/aeneid/geography.json",
-      "blob": "e07a61e79dbd45bf2fa5b786dbd6537c893ea031",
+      "blob": "9f33e377c8244d9abbf887165f1e704b0a75323b",
       "refs": [
         0,
         0
-      ]
+      ],
+      "additional": 12,
+      "indexedAdditional": 0
     },
     {
       "path": "data/aeneid/passages.json",
@@ -142,6 +191,26 @@
         0,
         0
       ]
+    },
+    {
+      "path": "data/asoiaf/geography.json",
+      "blob": "0ba0c75a3f4209ae0d621dbec493545e577fdd2f",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 1,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/babel/babel-01.json",
+      "blob": "f57c0997e5df4e042363c6e0bbdcf6babe8d3b32",
+      "refs": [
+        23,
+        42
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
     },
     {
       "path": "data/bas-lag-forks/geography.json",
@@ -219,12 +288,114 @@
       ]
     },
     {
+      "path": "data/broken-earth-timeline/geography.json",
+      "blob": "7c7b407086f76e80292b0acdc1cc844caca63eb9",
+      "refs": [
+        55,
+        117
+      ]
+    },
+    {
+      "path": "data/citations.json",
+      "blob": "9ab10c5c0655693f5dc6058805e8d3a739ec3896",
+      "refs": [
+        0,
+        0
+      ]
+    },
+    {
       "path": "data/comparisons.json",
       "blob": "5b34be1476522200b031ffc651d23f7800590f0c",
       "refs": [
         0,
         0
       ]
+    },
+    {
+      "path": "data/divine-comedy-cosmology/geography.json",
+      "blob": "3975be5c349c1ff2626f6645b9bf350cfedeb748",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 1,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/divine-comedy-timeline/geography.json",
+      "blob": "4122a85d02ccd3b510a97f6e078a890a2443fffe",
+      "refs": [
+        58,
+        117
+      ]
+    },
+    {
+      "path": "data/divine-comedy-timeline/vol-01-inferno.json",
+      "blob": "29f2bbbef5e4249c178251c91c2403646438fb9c",
+      "refs": [
+        5,
+        65
+      ]
+    },
+    {
+      "path": "data/divine-comedy-timeline/vol-02-purgatorio.json",
+      "blob": "0aaa1efcd6b6e005cdbdb04e25fc366517f0804b",
+      "refs": [
+        4,
+        79
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
+    },
+    {
+      "path": "data/divine-comedy-timeline/vol-03-paradiso.json",
+      "blob": "5b7345f2be2ca42aa7e604ab48d74e03fcb52edc",
+      "refs": [
+        4,
+        70
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
+    },
+    {
+      "path": "data/divine-comedy/divine-01.json",
+      "blob": "3afefe515d87d909a0c1c477c4db40f0c6ecef19",
+      "refs": [
+        32,
+        166
+      ],
+      "additional": 25,
+      "indexedAdditional": 25
+    },
+    {
+      "path": "data/divine-comedy/divine-02.json",
+      "blob": "fd2954e8f9452263543755efa111d4f71324e01a",
+      "refs": [
+        31,
+        171
+      ],
+      "additional": 31,
+      "indexedAdditional": 31
+    },
+    {
+      "path": "data/divine-comedy/divine-03.json",
+      "blob": "bb46bc92f4ed79d2e826151e2feb8db3f09fe839",
+      "refs": [
+        30,
+        173
+      ],
+      "additional": 32,
+      "indexedAdditional": 32
+    },
+    {
+      "path": "data/divine-comedy/geography.json",
+      "blob": "22cca5088914404eac9c6a3e3f8720cb4ff4be45",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 13,
+      "indexedAdditional": 0
     },
     {
       "path": "data/dracula-testimony/geography.json",
@@ -319,6 +490,14 @@
       ]
     },
     {
+      "path": "data/dune-timeline/geography.json",
+      "blob": "d11f6b886d2c43d315b0b2dc612108a60534911f",
+      "refs": [
+        76,
+        114
+      ]
+    },
+    {
       "path": "data/dying-earth-ledger/geography.json",
       "blob": "bbcc19de5501e0f580a93ddfe01c861405558ec2",
       "refs": [
@@ -343,6 +522,14 @@
       ]
     },
     {
+      "path": "data/earthsea/earthsea-01.json",
+      "blob": "82f73900036188093b0be773c3bad2931a4ec1a3",
+      "refs": [
+        21,
+        51
+      ]
+    },
+    {
       "path": "data/elderlings-board/geography.json",
       "blob": "ff406000aec1ed6edb1d9334a67b14d09dfcc05e",
       "refs": [
@@ -354,11 +541,45 @@
       ]
     },
     {
+      "path": "data/elderlings-timeline/geography.json",
+      "blob": "b8ec506366e8c32fcf780d6aa45bb61ff8a66d30",
+      "refs": [
+        69,
+        113
+      ]
+    },
+    {
+      "path": "data/elderlings/farseer-01.json",
+      "blob": "afb763fd8bfba4044c8f59b870f6b98043771ecc",
+      "refs": [
+        20,
+        60
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
+    },
+    {
       "path": "data/empire-of-salt-board/geography.json",
       "blob": "6a6cd194af4446cf4494b4ce12c22d02087a0971",
       "refs": [
         0,
         0
+      ]
+    },
+    {
+      "path": "data/expanse-timeline/geography.json",
+      "blob": "2d6d013cb31d3abc64b00dcbf99dd94ac23a59c0",
+      "refs": [
+        83,
+        113
+      ]
+    },
+    {
+      "path": "data/first-law-timeline/geography.json",
+      "blob": "b33cda18ec2b2dafb74b62fc75670ea4d5b9a9dc",
+      "refs": [
+        58,
+        121
       ]
     },
     {
@@ -398,86 +619,116 @@
     },
     {
       "path": "data/iliad-ledger/geography.json",
-      "blob": "c3cfb7bd306c7ad7e47eeb51c0e94ad028b67438",
+      "blob": "d4f8037c934947ae57c3ca66f5d2bd2636d6d211",
       "refs": [
         9,
-        20
-      ]
+        29
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/iliad-timeline/geography.json",
-      "blob": "c38932ed62d4100f43f40bdef0e31aeaa43ee430",
+      "blob": "b1eb753448900ffef7691fe1e696d66a04c52115",
       "refs": [
         41,
-        98
-      ]
+        156
+      ],
+      "additional": 24,
+      "indexedAdditional": 24
     },
     {
       "path": "data/iliad-timeline/vol-01-the-iliad-full-poem-books-i-xxiv.json",
-      "blob": "becd7b032d1ec94a88038c96d6046e7def31e5c9",
+      "blob": "5b0befcbf4bf2745b32674b891f4e006a9046462",
       "refs": [
         7,
-        18
-      ]
+        82
+      ],
+      "additional": 24,
+      "indexedAdditional": 24
     },
     {
       "path": "data/iliad-timeline/vol-02-quarrel-and-wall-books-i-xii.json",
-      "blob": "cdf2c851b61cb5a8f7fa7ca1cdd6f8b6209f6377",
+      "blob": "63bcc2bed8a4d3e28e0d5670c0937a9f6e8fec4d",
       "refs": [
         4,
-        11
-      ]
+        36
+      ],
+      "additional": 12,
+      "indexedAdditional": 12
+    },
+    {
+      "path": "data/iliad-timeline/vol-03-patroclus-and-return-books-xiii-xviii.json",
+      "blob": "d7178e4f471dae453d6ac99ab6134852d2db9003",
+      "refs": [
+        4,
+        22
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/iliad-timeline/vol-04-hector-and-ransom-books-xix-xxiv.json",
-      "blob": "a890436e13ace83111f9e4ac3ba4c09a0e1b01a1",
+      "blob": "3e644d4a4c0f9760583922eace1d80c3a102a644",
       "refs": [
         4,
-        16
-      ]
+        31
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/iliad/geography.json",
-      "blob": "3de6707c7998a073ece25a77f6ce8766a4fd2f77",
+      "blob": "6d028eb17b5c61c3c7ccb5c8af557334ad1f90c0",
       "refs": [
         0,
         0
-      ]
+      ],
+      "additional": 12,
+      "indexedAdditional": 0
     },
     {
       "path": "data/iliad/iliad-00.json",
-      "blob": "399e51fb5eee0be732c110126f5e159e5675cf67",
+      "blob": "994df034cadf931514d3a2bd5f3bc263ce13c854",
       "refs": [
         12,
-        28
-      ]
+        75
+      ],
+      "additional": 21,
+      "indexedAdditional": 21
     },
     {
       "path": "data/iliad/iliad-01.json",
-      "blob": "ecf14bcbf2f9aaa89ab1bf25d386c137ceb457e9",
+      "blob": "52fd1a5f191cc38c6b96f6ce901ca76cf7818a94",
       "refs": [
         8,
-        20
-      ]
+        35
+      ],
+      "additional": 9,
+      "indexedAdditional": 9
     },
     {
       "path": "data/iliad/iliad-02.json",
-      "blob": "4d12becb68fe6dcc6a654d089b638291701a8c49",
+      "blob": "a314ec61fb77b84ee166821dfa2be4ebe13c6158",
       "refs": [
         7,
-        15
-      ]
+        26
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/iliad/iliad-03.json",
-      "blob": "4b18cf1e58d23d7476a1b3eddfcda9a3b165d7ea",
+      "blob": "76445176229faedd816564fa94af6f583b3c556d",
       "refs": [
         6,
-        19
+        31
       ],
       "appended": [
         "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134:book=20"
-      ]
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
     },
     {
       "path": "data/iliad/passages.json",
@@ -496,12 +747,50 @@
       ]
     },
     {
-      "path": "data/moby-dick-hierarchy/geography.json",
-      "blob": "29fa1ed53c0ab6c2b96b8e0cc4eff3d814f679d2",
+      "path": "data/journey-to-the-west-hierarchy/geography.json",
+      "blob": "253fac2021d51d33414f6bf5b62e530a3bcbf636",
       "refs": [
         0,
         0
+      ],
+      "additional": 10,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/mason-dixon/geography.json",
+      "blob": "6c7388510841ed4704fb0e96fff41af9e917bf52",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 2,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/middle-earth-timeline/geography.json",
+      "blob": "be74d7ccb24787823a4e6f423be61988ee117f24",
+      "refs": [
+        79,
+        146
       ]
+    },
+    {
+      "path": "data/moby-dick-concordance/geography.json",
+      "blob": "0a3b5c6dee2001f0eb11d661ec6203dead835a2f",
+      "refs": [
+        5,
+        5
+      ]
+    },
+    {
+      "path": "data/moby-dick-hierarchy/geography.json",
+      "blob": "4c2d7155590e19020bcc65aaff3a41bf6b81490e",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 8,
+      "indexedAdditional": 0
     },
     {
       "path": "data/moby-dick-ledger/geography.json",
@@ -510,6 +799,96 @@
         8,
         9
       ]
+    },
+    {
+      "path": "data/moby-dick-matrix/geography.json",
+      "blob": "172f2415c27c43925444465438ab005753de7703",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 30,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/moby-dick-timeline/geography.json",
+      "blob": "4ef5373e94acc2a3898ca0328a4f932d126f28fb",
+      "refs": [
+        60,
+        103
+      ],
+      "additional": 4,
+      "indexedAdditional": 4
+    },
+    {
+      "path": "data/moby-dick-timeline/vol-01-loomings-the-atlantic-crossing-ch-1-50.json",
+      "blob": "672948ce318cf5e885e1a08768435df1017e26bd",
+      "refs": [
+        6,
+        71
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
+    },
+    {
+      "path": "data/moby-dick-timeline/vol-02-the-cape-indian-ocean-the-gams-ch-51-108.json",
+      "blob": "2f40528c54d379e20d27740d387683b1d22ad3e1",
+      "refs": [
+        5,
+        45
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
+    },
+    {
+      "path": "data/moby-dick-timeline/vol-03-the-pacific-typhoon-three-day-chase-ch-1.json",
+      "blob": "27f822d4caa1ba00a6cfb5d107a4701ac975c117",
+      "refs": [
+        9,
+        72
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
+    },
+    {
+      "path": "data/moby-dick/geography.json",
+      "blob": "9c71dde561acfc569b517fe8b7c83ded8849bf8f",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 16,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/moby-dick/md-01.json",
+      "blob": "1a527432de3f761fa32b121879ed9ec8f3ee2e52",
+      "refs": [
+        15,
+        129
+      ],
+      "additional": 25,
+      "indexedAdditional": 25
+    },
+    {
+      "path": "data/moby-dick/md-02.json",
+      "blob": "ab89c0a242e0a23131609a2ac411f436b1968052",
+      "refs": [
+        18,
+        119
+      ],
+      "additional": 19,
+      "indexedAdditional": 19
+    },
+    {
+      "path": "data/moby-dick/md-03.json",
+      "blob": "aa6274eb7f7b3a7d417d03a3290b967745636045",
+      "refs": [
+        16,
+        110
+      ],
+      "additional": 21,
+      "indexedAdditional": 21
     },
     {
       "path": "data/monte-cristo-board/geography.json",
@@ -585,19 +964,73 @@
     },
     {
       "path": "data/mrs-dalloway-mandala/geography.json",
-      "blob": "1b53d06a4471b0f5c89a021141770817abd5329b",
+      "blob": "5cf7b62cc46a4cb29c30a2dea899c3d5da29e531",
       "refs": [
         0,
         0
-      ]
+      ],
+      "additional": 16,
+      "indexedAdditional": 0
     },
     {
       "path": "data/mrs-dalloway-score/geography.json",
-      "blob": "5cf4bb857f53f8ea3463f7008549382f898c979e",
+      "blob": "4ce7883a7d29887a76a3a53ebf424cb6612c7754",
       "refs": [
         0,
         0
-      ]
+      ],
+      "additional": 21,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/mrs-dalloway/dalloway-00.json",
+      "blob": "cbed30b2e2f7d71ea1cdffb896e38a763c083c43",
+      "refs": [
+        16,
+        157
+      ],
+      "additional": 32,
+      "indexedAdditional": 32
+    },
+    {
+      "path": "data/mrs-dalloway/dalloway-01.json",
+      "blob": "580b8db8e022a270f7a2b4b16ada0db7d7149a7b",
+      "refs": [
+        10,
+        84
+      ],
+      "additional": 14,
+      "indexedAdditional": 14
+    },
+    {
+      "path": "data/mrs-dalloway/dalloway-02.json",
+      "blob": "c6ec0524c6a62f1b7e3e21338248a876d1a78211",
+      "refs": [
+        12,
+        106
+      ],
+      "additional": 21,
+      "indexedAdditional": 21
+    },
+    {
+      "path": "data/mrs-dalloway/dalloway-03.json",
+      "blob": "56d7b0e98f108b7f8b2dd88334342885371637a9",
+      "refs": [
+        14,
+        118
+      ],
+      "additional": 28,
+      "indexedAdditional": 28
+    },
+    {
+      "path": "data/mrs-dalloway/geography.json",
+      "blob": "edd77fe99410ce56e9f01cfb899e34e381a2bbdd",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 68,
+      "indexedAdditional": 0
     },
     {
       "path": "data/name-of-the-rose-testimony/geography.json",
@@ -697,19 +1130,81 @@
     },
     {
       "path": "data/odyssey-itinerary/geography.json",
-      "blob": "905fd806a35cd6a778e08d04ae6fbc09d506def2",
+      "blob": "d35b3a190264f9b3f52a7af6176afdbc4cb3d5d2",
       "refs": [
         15,
-        20
-      ]
+        31
+      ],
+      "additional": 7,
+      "indexedAdditional": 7
     },
     {
       "path": "data/odyssey-matrix/geography.json",
-      "blob": "c8bceda13232408191108f8c4336fd39d2e761c1",
+      "blob": "37b59d44633d4758d0f1c499b2987b5d00c003fd",
       "refs": [
         0,
         0
+      ],
+      "additional": 4,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/odyssey-timeline/geography.json",
+      "blob": "3129380333f39296b1434636afeebe4ab318ca98",
+      "refs": [
+        65,
+        91
       ]
+    },
+    {
+      "path": "data/odyssey/geography.json",
+      "blob": "c99ce4e6a6de9f3e6c27bdc816f44b5f7f06f826",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 14,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/odyssey/odyssey-00.json",
+      "blob": "c7704677eb1d9586b3c973105f3fed440020bb8a",
+      "refs": [
+        21,
+        182
+      ],
+      "additional": 13,
+      "indexedAdditional": 13
+    },
+    {
+      "path": "data/odyssey/odyssey-01.json",
+      "blob": "7fb841eae039fe0b04ca9dd7ec5cb4fa29a1bccc",
+      "refs": [
+        15,
+        86
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
+    },
+    {
+      "path": "data/odyssey/odyssey-02.json",
+      "blob": "2d062b9b41ea186417a0ee3b01908ed3d4f1b394",
+      "refs": [
+        16,
+        103
+      ],
+      "additional": 7,
+      "indexedAdditional": 7
+    },
+    {
+      "path": "data/odyssey/odyssey-03.json",
+      "blob": "95ccbbd64a1a89afdc8ba493bf58935d09e47b5a",
+      "refs": [
+        16,
+        125
+      ],
+      "additional": 9,
+      "indexedAdditional": 9
     },
     {
       "path": "data/outer-dark-testimony/geography.json",
@@ -744,12 +1239,102 @@
       ]
     },
     {
-      "path": "data/ulysses-score/geography.json",
-      "blob": "0b45523e4b5c88b560207907bdf2ce26c31bf5f9",
+      "path": "data/tours.json",
+      "blob": "8fd45248d793f4e4b62f5231bd2874f07f1b7acf",
       "refs": [
         0,
         0
       ]
+    },
+    {
+      "path": "data/ulysses-matrix/geography.json",
+      "blob": "c69904e49b76519be5b1a69c9b02750b816b5f18",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 18,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/ulysses-score/geography.json",
+      "blob": "6eed709698323270ecad9e561d6636335c4f9667",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 6,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/ulysses/bloomsday-full.json",
+      "blob": "fe133ae7c902bb542ef83d6215235cc5176701c4",
+      "refs": [
+        12,
+        102
+      ],
+      "additional": 16,
+      "indexedAdditional": 16
+    },
+    {
+      "path": "data/ulysses/geography.json",
+      "blob": "f5d1d1ef095549b9e0b5b8119c4b8d4a548cf291",
+      "refs": [
+        0,
+        0
+      ],
+      "additional": 18,
+      "indexedAdditional": 0
+    },
+    {
+      "path": "data/ulysses/part-1-telemachia.json",
+      "blob": "c4e288420beea66824c820c5851006fa2b37c253",
+      "refs": [
+        5,
+        27
+      ],
+      "additional": 3,
+      "indexedAdditional": 3
+    },
+    {
+      "path": "data/ulysses/part-2a-morning.json",
+      "blob": "047195d87b8d1e3dcea58d6a2af70166ab769603",
+      "refs": [
+        8,
+        50
+      ],
+      "additional": 6,
+      "indexedAdditional": 6
+    },
+    {
+      "path": "data/ulysses/part-2b-wandering-rocks.json",
+      "blob": "d679b92d8d34d9608b6248dfc529da5d1b2112d1",
+      "refs": [
+        21,
+        106
+      ],
+      "additional": 1,
+      "indexedAdditional": 1
+    },
+    {
+      "path": "data/ulysses/part-2c-afternoon-nighttown.json",
+      "blob": "18c544a6879915bc2026dc57aa60eabe306eea7f",
+      "refs": [
+        9,
+        55
+      ],
+      "additional": 5,
+      "indexedAdditional": 5
+    },
+    {
+      "path": "data/ulysses/part-3-nostos.json",
+      "blob": "794ac837a52007c97617a6c4779518131afe62e1",
+      "refs": [
+        4,
+        26
+      ],
+      "additional": 2,
+      "indexedAdditional": 2
     },
     {
       "path": "data/vineland-testimony/geography.json",
@@ -763,8 +1348,36 @@
       ]
     },
     {
+      "path": "data/wheel-of-time-timeline/geography.json",
+      "blob": "320e8c4c79c34f314c0e0858535ba127af4de3bb",
+      "refs": [
+        76,
+        142
+      ]
+    },
+    {
+      "path": "engine/geography.js",
+      "blob": "4251768e0b90c9e0fdcf4be165eae403becc6ea5"
+    },
+    {
+      "path": "engine/styles/10-parchment.json",
+      "blob": "e9b697379be00e321483680a2a95b79576c9886f"
+    },
+    {
+      "path": "engine/styles/20-relief.json",
+      "blob": "c5109069235940b4ea3b9ba1b9147a219e2f0ed8"
+    },
+    {
+      "path": "engine/styles/30-ink.json",
+      "blob": "165dca7811ce790b1d1c54adf8bad180c5d2ec4e"
+    },
+    {
       "path": "tests/bible-travels.test.js",
       "blob": "810dd6015e4bde13b7e8e99f7cf4883ce9ceca81"
+    },
+    {
+      "path": "tests/bible-v2-oracles.test.js",
+      "blob": "3f0707afb94682a16d992c3a1873d3e20d23ef98"
     },
     {
       "path": "tests/browser_parity.py",
@@ -772,37 +1385,83 @@
     },
     {
       "path": "tests/canon-oracles.test.js",
-      "blob": "07be48c7a4efee21d90163acd96faf25f7fcd71d"
+      "blob": "77fbecc612a4fdaf2a822860e4a7d9f5fbf9e666"
+    },
+    {
+      "path": "tests/compare-navigation.test.js",
+      "blob": "58b52ab7c152bf58d5f856bc91b1d31013c1bb47"
     },
     {
       "path": "tests/dynamic-visual-forms.test.js",
       "blob": "da09f704035d4cb0aad78561e71fd356fe1e0c72"
+    },
+    {
+      "path": "tests/lint-canon.test.js",
+      "blob": "e57bac9affa85f01bf0a0a61c0a0577d7497c3cc"
+    },
+    {
+      "path": "tests/platform.test.js",
+      "blob": "e779fa0f39aa7f610a4744091a3a0fc0fa9a43e8"
+    },
+    {
+      "path": "tests/styles.test.js",
+      "blob": "e6b53fb836025fd1328d83ede333762e22b51703"
+    },
+    {
+      "path": "tests/tours.test.js",
+      "blob": "cf60ea7f63a7958fc586205e039736fe5aeae803"
+    },
+    {
+      "path": "tools/lint-canon.js",
+      "blob": "383a6eaaa8fe2c091583ab9b95f0b5b3b122525d"
     }
   ],
   "wave24ExactTargets": {
-    "broken-earth": [],
-    "divine-comedy": [],
-    "dune": [],
+    "broken-earth": [
+      "broken-earth-timeline"
+    ],
+    "divine-comedy": [
+      "divine-comedy",
+      "divine-comedy-timeline",
+      "divine-comedy-cosmology"
+    ],
+    "dune": [
+      "dune-timeline"
+    ],
     "elderlings": [
+      "elderlings",
+      "elderlings-timeline",
       "elderlings-board"
     ],
     "empty-throne": [],
-    "expanse": [],
-    "first-law": [],
+    "expanse": [
+      "expanse-timeline"
+    ],
+    "first-law": [
+      "first-law-timeline"
+    ],
     "homer": [
       "iliad",
       "iliad-timeline",
       "iliad-ledger",
+      "odyssey",
+      "odyssey-timeline",
       "odyssey-itinerary"
     ],
     "lost": [],
     "low-town": [],
-    "middle-earth": [],
+    "middle-earth": [
+      "middle-earth-timeline"
+    ],
     "moby-dick": [
+      "moby-dick",
+      "moby-dick-timeline",
       "moby-dick-ledger"
     ],
     "twin-peaks": [],
-    "wheel-of-time": []
+    "wheel-of-time": [
+      "wheel-of-time-timeline"
+    ]
   },
   "routes": [
     {
@@ -1608,7 +2267,7 @@
     },
     {
       "id": "ch-96",
-      "liveTokens": 0,
+      "liveTokens": 1842,
       "researchTokens": 1842,
       "sha256": "0ee6b4bdb124d6a374ebe600be48ca4da4feb09d2d04a71fd28abb9052648e14",
       "white": 1,
@@ -1689,7 +2348,7 @@
     {
       "evidence": "primary",
       "target": "david-pursuit",
-      "action": "At step 15 extend the citation through 23:28 for the interruption. At step 23 add 27:3–4 for residence and the end of pursuit. Keep these as context without extra movement.",
+      "action": "Use the contextual references now tested by the oracles. The live stop addresses alone omit the interruption in 23:28 and the end of pursuit in 27:4.",
       "verses": [
         "1SA 23:26",
         "1SA 23:27",
@@ -1735,7 +2394,7 @@
     {
       "evidence": "primary",
       "target": "ch-96",
-      "action": "Revise the denominator, all six series, scope, footer, stop, scrubber, presets and regression expectation together.",
+      "action": "Verified at 1,842 tokens. Match the complete position vectors because moving white from 1012 to 1013 passes lint.",
       "verses": []
     },
     {
@@ -1749,6 +2408,47 @@
       "target": "aen-jupiter-prophecy",
       "action": "Extend Book I.257–274 through 279 for Romulus and limitless rule.",
       "url": "https://www.thelatinlibrary.com/vergil/aen1.shtml"
+    },
+    {
+      "target": "od-orestes-menelaus",
+      "evidence": "primary",
+      "action": "Add lines 1378–1382 for Orestes and the same-day return.",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+    },
+    {
+      "target": "od-day29-31-storm",
+      "evidence": "primary",
+      "action": "Include 2495–2497 for the day 18 sighting.",
+      "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+    },
+    {
+      "target": "il-hector-dragged",
+      "evidence": "primary",
+      "action": "Add 13866–13867 and 14225–14229 for the two counts.",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt"
+    },
+    {
+      "target": "il-priam-ransom",
+      "evidence": "primary",
+      "action": "Extend through 14454–14465 for the truce.",
+      "url": "https://www.gutenberg.org/cache/epub/2199/pg2199.txt"
+    },
+    {
+      "target": "aen-sicily-games",
+      "evidence": "disputed",
+      "action": "Mark chronology disputed. Compare 4494–4499 on anniversary with 1192 and 5274 on the voyage length.",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228.txt"
+    },
+    {
+      "target": "md-gam7-bachelor",
+      "evidence": "inferred",
+      "action": "Remove the westward bearing from the Ch. 115 summary. Compare the pursuit course in 119 and 123 with the faulty compass in 124.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm#link2HCH0115"
+    },
+    {
+      "target": "e5-loan",
+      "evidence": "inferred",
+      "action": "Require a present earlier predecessor when specified. Current ledgers all pass this additional constraint."
     }
   ],
   "sources": [
@@ -1815,6 +2515,7 @@
     "data/dracula-testimony/geography.json": [],
     "data/green-bone-ledger/geography.json": [],
     "data/iliad-ledger/geography.json": [],
+    "data/moby-dick-concordance/geography.json": [],
     "data/moby-dick-ledger/geography.json": [],
     "data/name-of-the-rose-testimony/geography.json": [],
     "data/odyssey-itinerary/geography.json": [],
@@ -1827,5 +2528,324 @@
     ]
   },
   "from": "24e3dd9c56429f42f675ae4d0523153d3b307c4e",
-  "selfCheck": "import copy, hashlib, json, re, subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef git(*args): return subprocess.check_output(['git',*args],text=True).strip()\ndef read(p): return json.loads(Path(p).read_text())\ndef digest(v): return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\nold='24e3dd9c56429f42f675ae4d0523153d3b307c4e'\nbase='44e8bd58c057771bb9ca1416b1f7bb99342aa932'\npin='c4562dced876b97cfa2183e0d76da9deca4d531b'\npath='research/audit-v3/bible-travels-and-citations-audit.json'\ndef descend(v):\n if isinstance(v,dict):\n  yield v\n  for q in v.values(): yield from descend(q)\n elif isinstance(v,list):\n  for q in v: yield from descend(q)\ndef count(x):\n src=x.get('sources',[]) if type(x)==dict else []\n rows=[r for r in descend(x) if 'refs' in r]\n assert all(type(i)==int and 0<=i<len(src) for r in rows for i in r['refs'])\n return [len(rows),sum(len(r['refs']) for r in rows)]\ndef scan():\n files=[]\n before, after = {}, {}\n for p in git('diff','--name-only',old,base,'--','.',':!research').splitlines():\n  r={'path':p,'blob':git('rev-parse',base+':'+p)}\n  assert git('hash-object',p)==r['blob'],p\n  if p.endswith('.json'):\n   a=before[p]=json.loads(git('show',old+':'+p))\n   b=after[p]=read(p)\n   r['refs']=count(b)\n   if isinstance(b,dict) and b.get('sources'):\n    s=a['sources']\n    assert b['sources'][:len(s)]==s\n    if len(b['sources'])>len(s):r['appended']=b['sources'][len(s):]\n  files.append(r)\n assert len(files)==96 and len(after)==90\n assert [sum(r['refs'][i] for r in files if 'refs' in r) for i in (0,1)]==[813,2270]\n assert not git('ls-tree',base,'tools/lint-canon.js')\n assert not git('diff','--name-only',old,base,'--','tools','data/moby-dick-concordance')\n scenes={}\n for p in sorted(Path('research/scenes-v2').glob('*.json')):\n  scenes[p.stem]=[i for i in read(p)['targets'] if any(f.startswith('data/'+i+'/') for f in after)]\n assert len(scenes)==14\n return files,scenes,before,after\nfiles,scenes,before,after=scan()\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert git('show',pin+':data/bible/dra.txt').splitlines()==lines\nline={' '.join(s.split()[:2]):i for i,s in enumerate(lines,1)}\nassert len(line)==len(lines)==35811\ndef routeAudit():\n out=[]\n for p,b in after.items():\n  if not p.startswith('data/bible/travels/'):continue\n  a=before[p]\n  assert b[:len(a)]==a\n  for r in b[len(a):]:\n   ss=r['stops']\n   assert len(r['stages'])==len(r['sources'])\n   for (i,v,_),u in zip(r['stages'],r['sources']):\n    assert ss[i-1][0]==v\n    assert u=='https://github.com/spincyc/mythograph/blob/'+pin+'/data/bible/dra.txt#L'+str(line[v])\n   out.append(dict(id=r['id'],routeSha256=digest(r),stages=[x[0] for x in r['stages']],witnesses=[[s[0],line[s[0]],s[1]] for s in ss],gaps=[i for i,s in enumerate(ss,1) if s[4:]==['gap']],pinned=[i for i,s in enumerate(ss,1) if s[2]!=None]))\n return out\nroutes=routeAudit()\ndef geo(w): return read('data/'+w+'/geography.json')\ndef melville(rows):\n grid=read('research/scenes-v2/moby-dick.json')['concordance']['rows']\n sample=[grid[i-1] for i in [36,96,99,133,135]]\n extra=next(r['supplement'] for r in read('research/audit-v2/diagrams-65-audit.json')['records'] if r['id']=='moby-dick-concordance')\n assert len(rows)==5\n cross=[]\n for i,(r,w) in enumerate(zip(rows,sample)):\n  assert r['id']==w['id'] and r['refs']==[i]\n  terms=w['positions'][:6]\n  if r['id']=='ch-96':\n   assert r['unavailable'] and r['tokens']==0 and r['positions']==[] and 'sha256' not in r\n   assert extra['sha256']==w['sha256'] and extra['tokens']==w['tokens']==1842\n   assert extra['offsets']=={a['term']:a['offsets'] for a in terms}\n  else:\n   assert r['sha256']==w['sha256'] and r['tokens']==w['tokens'] and r['positions']==terms and not r.get('unavailable')\n  white,whale=[t['offsets'] for t in terms[-2:]]\n  cross.append(dict(id=w['id'],liveTokens=r['tokens'],researchTokens=w['tokens'],sha256=w['sha256'],white=len(white),whale=len(whale),adjacentWhiteWhale=sum(k+1 in whale for k in white)))\n assert sum(x['liveTokens'] for x in cross)==13652 and sum(x['researchTokens'] for x in cross)==15494\n return cross\nrows=geo('moby-dick-concordance')['spec']['rows']\nprobes=\"\"\"const renderer=require('./atlas/render/genealogy')\nconst cases=[['broken-earth','houwha',0],['broken-earth','damaya',1],['sun-eater','alistair',1],['black-company','sahra',1],['foundation','arkady',3]]\nconsole.log(JSON.stringify(cases.map(([sheet,id,index])=>{\n const g=require('./data/'+sheet+'-genealogy/geography.json')\n const n=renderer.prepare(g,{mode:'era',eraIndex:index,eraMode:'progressive',showForms:false}).nodes.find(n=>n.id===id)\n const f=n.forms.find(f=>n._rect.sub.startsWith(f.name+' ·'))\n return {sheet,id,index,sub:n._rect.sub,order:f.eraOrder,certainty:f.certainty||null}\n})))\"\"\"\ncards=json.loads(subprocess.check_output(['node','-e',probes]))\ndef safe(c):\n assert c['order']<=c['index']\n assert not c['certainty'] or c['certainty'] in c['sub']\ndef byid(rows,key):\n a=[r for r in rows if r['id']==key]\n assert len(a)==1\n return a[0]\ndef controls(db):\n def g(k): return db['data/'+k+'/geography.json']\n def act(k,id):return byid(g(k+'-testimony')['spec']['actions'],id)\n for key,w in [('aeneid',154.4),('dracula',156.5),('monte-cristo',97.1)]:assert g(key)['scale']['width']==w\n assert 'width' not in g('iliad')['scale']\n prophecy=byid(g('aeneid-timeline')['events'],'aen-jupiter-prophecy')\n assert prophecy['locator']=='Book I.257–274' and 'empire without bound' in prophecy['note']\n il=db['data/iliad/iliad-03.json']\n a=next(r for r in il['routes'] if r['name']=='Aeneas')\n assert a['stops']==['Trojan Plain'] and il['sources'][a['refs'][-1]].endswith(':book=20')\n for key in ('dispatch','receive'):\n  row=act('dracula','act-carfax-'+key)\n  assert row['transmission']=='delayed' and row['evidence']=='primary'\n  assert [g('dracula-testimony')['sources'][i].split('#')[-1] for i in row['refs']]==['chap11','chap12']\n assert act('name-of-the-rose','act-benno-handoff')['recipient']=='Malachi'\n assert act('name-of-the-rose','act-9')['evidence']=='disputed'\n assert act('vineland','vl-a6')['evidence']=='secondary'\n assert byid(g('green-bone-ledger')['spec']['entries'],'anden-refusal')['evidence']=='secondary'\n for s in ['piranesi','suttree']:\n  spec=g(s+'-concordance')['spec']\n  assert all(r['unavailable'] and r['tokens']==0 and 'sha256' not in r for r in spec['units'])\n  assert all(r['unavailable'] and not any(k.lower().endswith('offsets') for k in r) for r in spec['cells'])\nfrom urllib.parse import urlsplit\ndef flagged(data):\n hosts={'en.wikipedia.org','www.supersummary.com','vineland.pynchonwiki.com'}\n return {p:[r['id'] for r in descend(x) if r.get('evidence')=='primary' and r.get('refs') and all(urlsplit(x['sources'][i]).hostname in hosts for i in r['refs'])] for p,x in data.items() if any(r.get('evidence')=='primary' and r.get('refs') for r in descend(x))}\nd=read(path)\ndef check(x):\n assert x['from']==old and x['baseline']==base\n assert x['supportingOnly']==flagged(after) and sum(map(len,x['supportingOnly'].values()))==20\n assert files==x['files'] and x['wave24ExactTargets']==scenes\n assert x['routes']==routes and len(routes)==8\n assert x['melville']==melville(rows)\n assert x['eraProbe']==cards\n assert [u for f in files for u in f.get('appended',[])]==[s['url'] for s in x['sources']]\n assert [s['evidence'] for s in x['sources']]==['secondary']*2+['primary']*2+['secondary']*2+['primary','secondary']\n assert {r['evidence'] for r in x['issues']}=={'primary','secondary','inferred','disputed'}\n assert all(' '.join(lines[line[v]-1].split()[:2])==v for r in x['issues'] for v in r.get('verses',[]))\ncheck(d)\ncontrols(after)\nsafe(cards[-1])\nn=0\ndef reject(fn,arg):\n global n\n try: fn(arg)\n except AssertionError: n+=1\n else: raise AssertionError('mutation accepted')\nfor i,r in enumerate(routes):\n x=copy.deepcopy(d)\n x['routes'][i]['witnesses'][0][1]+=1\n reject(check,x)\nfor keys,val in [(('files',0,'blob'),'bad'),(('routes',0,'gaps'),[]),(('routes',6,'pinned'),[1,2,3]),(('sources',4,'evidence'),'primary'),(('wave24ExactTargets','dune'),['dune-board'])]:\n x=copy.deepcopy(d)\n q=x\n for k in keys[:-1]:q=q[k]\n q[keys[-1]]=val\n reject(check,x)\nfor i,k,v in [(1,'tokens',1842),(1,'unavailable',False),(0,'sha256','bad'),(2,'positions',[])]:\n x=copy.deepcopy(rows)\n x[i][k]=v\n reject(melville,x)\nfor sheet,kind,id,key,val in [('dracula','actions','act-carfax-receive','refs',[10]),('name-of-the-rose','actions','act-9','evidence','primary'),('vineland','actions','vl-a6','evidence','primary'),('green-bone','entries','anden-refusal','evidence','primary')]:\n x=copy.deepcopy(after)\n suffix='-ledger' if kind=='entries' else '-testimony'\n byid(x['data/'+sheet+suffix+'/geography.json']['spec'][kind],id)[key]=val\n reject(controls,x)\nx=copy.deepcopy(after['data/iliad/iliad-03.json'])\nx['routes'][-1]['refs']=[0,2]\nreject(controls,{**after,'data/iliad/iliad-03.json':x})\nx['routes'][-1]['refs']=[0,len(x['sources'])]\nreject(count,x)\nfor c in cards[:-1]:\n x=copy.deepcopy(cards[-1])\n x.update(order=c['order'],index=c['index'],certainty=c['certainty'],sub=c['sub'])\n reject(safe,x)\nassert n==27\nprint('PASS',n)\n"
+  "selfCheck": "import copy, hashlib, json, re, subprocess\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\ndef git(*args): return subprocess.check_output(['git',*args],text=True).strip()\ndef read(p): return json.loads(Path(p).read_text())\ndef digest(v): return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()\nold='24e3dd9c56429f42f675ae4d0523153d3b307c4e'\nbase='44e8bd58c057771bb9ca1416b1f7bb99342aa932'\naudit='ed492428a7c4a52be100d9e397063343caf0d34c'\npin='c4562dced876b97cfa2183e0d76da9deca4d531b'\npath='research/audit-v3/bible-travels-and-citations-audit.json'\ndef descend(v):\n if isinstance(v,dict):\n  yield v\n  for q in v.values(): yield from descend(q)\n elif isinstance(v,list):\n  for q in v: yield from descend(q)\ndef count(x):\n src=x.get('sources',[]) if type(x)==dict else []\n rows=[r for r in descend(x) if 'refs' in r]\n assert all(type(i)==int and 0<=i<len(src) for r in rows for i in r['refs'])\n return [len(rows),sum(len(r['refs']) for r in rows)]\ndef scan():\n files=[]\n before, after, timelines = {}, {}, {}\n for p in git('diff','--name-only',old,audit,'--','.',':!research').splitlines():\n  r={'path':p,'blob':git('rev-parse',audit+':'+p)}\n  assert git('hash-object',p)==r['blob'],p\n  if p.startswith('data/') and p.endswith('.json'):\n   a=before[p]={} if p=='data/tours.json' else json.loads(git('show',old+':'+p))\n   prev={} if p=='data/tours.json' else json.loads(git('show',base+':'+p))\n   b=after[p]=read(p)\n   r['refs']=count(b)\n   if p.endswith('-timeline/geography.json') and b!=prev:\n    ee=list(zip(prev['events'],b['events']))\n    assert len(ee)==len(prev['events'])==len(b['events'])\n    keys=['refs','locator','note']\n    assert all({k for k in set(y)|set(x) if x.get(k)!=y.get(k)}<=set(keys) for x,y in ee)\n    timelines[p]=[len(ee)]+[sum(x.get(k)!=y.get(k) for x,y in ee) for k in keys]\n   if p=='data/citations.json':\n    assert b[:128]==prev and len(b)==325 and all(i['type']=='primary' for i in b[128:])\n   if isinstance(b,dict) and b.get('sources'):\n    s=a['sources']\n    t=prev['sources']\n    assert t[:len(s)]==s and b['sources'][:len(t)]==t\n    if len(t)>len(s):r['appended']=t[len(s):]\n    if len(b['sources'])>len(t):\n     r['additional']=len(b['sources'])-len(t)\n     used={i for x in descend(b) for i in x.get('refs',[])}\n     r['indexedAdditional']=sum(i in used for i in range(len(t),len(b['sources'])))\n  files.append(r)\n assert len(files)==167 and len(after)==145\n assert [sum(r['refs'][i] for r in files if 'refs' in r) for i in (0,1)]==[1923,6683]\n scenes={}\n for p in sorted(Path('research/scenes-v2').glob('*.json')):\n  scenes[p.stem]=[i for i in read(p)['targets'] if any(f.startswith('data/'+i+'/') for f in after)]\n assert len(scenes)==14\n return files,scenes,before,after,timelines\nfiles,scenes,before,after,timelines=scan()\nlines=Path('data/bible/dra.txt').read_text().splitlines()\nassert git('show',pin+':data/bible/dra.txt').splitlines()==lines\nline={' '.join(s.split()[:2]):i for i,s in enumerate(lines,1)}\nassert len(line)==len(lines)==35811\ndef routeAudit():\n out=[]\n for p,b in after.items():\n  if not p.startswith('data/bible/travels/'):continue\n  a=before[p]\n  assert b[:len(a)]==a\n  for r in b[len(a):]:\n   ss=r['stops']\n   assert len(r['stages'])==len(r['sources'])\n   for (i,v,_),u in zip(r['stages'],r['sources']):\n    assert ss[i-1][0]==v\n    assert u=='https://github.com/spincyc/mythograph/blob/'+pin+'/data/bible/dra.txt#L'+str(line[v])\n   out.append(dict(id=r['id'],routeSha256=digest(r),stages=[x[0] for x in r['stages']],witnesses=[[s[0],line[s[0]],s[1]] for s in ss],gaps=[i for i,s in enumerate(ss,1) if s[4:]==['gap']],pinned=[i for i,s in enumerate(ss,1) if s[2]!=None]))\n return out\nroutes=routeAudit()\ndef geo(w): return read('data/'+w+'/geography.json')\ndef melville(rows):\n grid=read('research/scenes-v2/moby-dick.json')['concordance']['rows']\n sample=[grid[i-1] for i in [36,96,99,133,135]]\n extra=next(r['supplement'] for r in read('research/audit-v2/diagrams-65-audit.json')['records'] if r['id']=='moby-dick-concordance')\n assert len(rows)==5\n cross=[]\n for i,(r,w) in enumerate(zip(rows,sample)):\n  assert r['id']==w['id'] and r['refs']==[i]\n  terms=w['positions'][:6]\n  if r['id']=='ch-96':\n   assert extra['sha256']==w['sha256'] and extra['tokens']==w['tokens']==1842\n   assert extra['offsets']=={a['term']:a['offsets'] for a in terms}\n  assert r['sha256']==w['sha256'] and r['tokens']==w['tokens'] and r['positions']==terms and not r.get('unavailable')\n  white,whale=[t['offsets'] for t in terms[-2:]]\n  cross.append(dict(id=w['id'],liveTokens=r['tokens'],researchTokens=w['tokens'],sha256=w['sha256'],white=len(white),whale=len(whale),adjacentWhiteWhale=sum(k+1 in whale for k in white)))\n assert sum(x['liveTokens'] for x in cross)==15494 and sum(x['researchTokens'] for x in cross)==15494\n return cross\nrows=geo('moby-dick-concordance')['spec']['rows']\nprobes=\"\"\"const renderer=require('./atlas/render/genealogy')\nconst cases=[['broken-earth','houwha',0],['broken-earth','damaya',1],['sun-eater','alistair',1],['black-company','sahra',1],['foundation','arkady',3]]\nconsole.log(JSON.stringify(cases.map(([sheet,id,index])=>{\n const g=require('./data/'+sheet+'-genealogy/geography.json')\n const n=renderer.prepare(g,{mode:'era',eraIndex:index,eraMode:'progressive',showForms:false}).nodes.find(n=>n.id===id)\n const f=n.forms.find(f=>n._rect.sub.startsWith(f.name+' ·'))\n return {sheet,id,index,sub:n._rect.sub,order:f.eraOrder,certainty:f.certainty||null}\n})))\"\"\"\ncards=json.loads(subprocess.check_output(['node','-e',probes]))\ndef safe(c):\n assert c['order']<=c['index']\n assert not c['certainty'] or c['certainty'] in c['sub']\ndef byid(rows,key):\n a=[r for r in rows if r['id']==key]\n assert len(a)==1\n return a[0]\ndef controls(db):\n def g(k): return db['data/'+k+'/geography.json']\n def act(k,id):return byid(g(k+'-testimony')['spec']['actions'],id)\n for key,w in [('aeneid',154.4),('dracula',156.5),('monte-cristo',97.1)]:assert g(key)['scale']['width']==w\n assert 'width' not in g('iliad')['scale']\n prophecy=byid(g('aeneid-timeline')['events'],'aen-jupiter-prophecy')\n assert prophecy['locator']=='Book I.257–274' and 'empire without bound' in prophecy['note']\n il=db['data/iliad/iliad-03.json']\n a=next(r for r in il['routes'] if r['name']=='Aeneas')\n assert a['stops']==['Trojan Plain'] and il['sources'][a['refs'][-1]].endswith(':book=20')\n for key in ('dispatch','receive'):\n  row=act('dracula','act-carfax-'+key)\n  assert row['transmission']=='delayed' and row['evidence']=='primary'\n  assert [g('dracula-testimony')['sources'][i].split('#')[-1] for i in row['refs']]==['chap11','chap12']\n assert act('name-of-the-rose','act-benno-handoff')['recipient']=='Malachi'\n assert act('name-of-the-rose','act-9')['evidence']=='disputed'\n assert act('vineland','vl-a6')['evidence']=='secondary'\n assert byid(g('green-bone-ledger')['spec']['entries'],'anden-refusal')['evidence']=='secondary'\n for s in ['piranesi','suttree']:\n  spec=g(s+'-concordance')['spec']\n  assert all(r['unavailable'] and r['tokens']==0 and 'sha256' not in r for r in spec['units'])\n  assert all(r['unavailable'] and not any(k.lower().endswith('offsets') for k in r) for r in spec['cells'])\nfrom urllib.parse import urlsplit\ndef flagged(data):\n hosts={'en.wikipedia.org','www.supersummary.com','vineland.pynchonwiki.com'}\n return {p:[r['id'] for r in descend(x) if r.get('evidence')=='primary' and r.get('refs') and all(urlsplit(x['sources'][i]).hostname in hosts for i in r['refs'])] for p,x in data.items() if any(r.get('evidence')=='primary' and r.get('refs') for r in descend(x))}\ndef links(entries):\n seen=set()\n for entry in entries:\n  assert entry['id'] not in seen\n  if 'predecessor' in entry:assert entry['predecessor'] in seen\n  seen.add(entry['id'])\nledgers={p.parent.name:read(p)['spec']['entries'] for p in Path('data').glob('*-ledger/geography.json')}\nassert len(ledgers)==4 and sum(map(len,ledgers.values()))==36\nfor ledger in ledgers.values():links(ledger)\nepisodes=read('research/bible-v2/bible-new-travels.json')\nsupp={}\nfor case in episodes['comparison']:\n w=byid(routes,case['id'])['witnesses']\n assert len(w)==len(case['stopEvidence'])\n for (v,_,label),s in zip(w,case['stopEvidence']):\n  assert s['refs'][0]==v\n  for address in s['refs']:\n   e=episodes['verses'][address]\n   assert e['line']==line[address] and address+' '+e['contains']==lines[e['line']-1]\n  if len(s['refs'])>1:supp[s['id']]=s['refs']\nassert len({v for s in supp.values() for v in s}|{v for r in routes for v,_,_ in r['witnesses']})==113\nurls=[u for f in files if 'additional' in f for u in after[f['path']]['sources'][-f['additional']:]]\npg={u for u in urls if urlsplit(u).hostname=='www.gutenberg.org'}\nassert sum(f.get('indexedAdditional',0) for f in files)==500\nassert len(urls)==770 and len(set(urls))==325 and len(pg)==308\nadditions={r['url'] for r in after['data/citations.json'][128:]}\nassert len(additions)==197 and additions<=pg\ndef checkLabel(c):\n u,frag=c['url'].split('#')\n doc=u.split('/')[-2].split('-')[0]\n label=c['label']\n if doc=='71865':\n  assert label=='Virginia Woolf, Mrs Dalloway, p. '+frag.removeprefix('Page_')\n elif doc in ['1001','1002','1003']:\n  section,number=frag.split('.')\n  n=int(doc)-1001\n  assert section=='Canto'+'I'*(n+1)\n  assert label=='Dante, '+['Inferno','Purgatorio','Paradiso'][n]+' '+number+' (Longfellow)'\n elif doc=='2701':\n  assert label=='Melville, Moby-Dick, '+('Epilogue' if frag=='link2H_EPIL' else 'chapter '+str(int(frag.removeprefix('link2HCH'))))\n else:\n  n=int(frag.removeprefix('chap'))\n  roman='X'*(n//10)+['','I','II','III','IV','V','VI','VII','VIII','IX'][n%10]\n  name,translator={'2199':('Homer, Iliad','Butler'),'1727':('Homer, Odyssey','Butler'),'228':('Virgil, Aeneid','Dryden')}[doc]\n  assert label==f'{name}, Book {roman} ({translator})'\nfor c in after['data/citations.json'][128:]:checkLabel(c)\nassert len({c['url'] for c in after['data/citations.json']})==325\n\nassert sum(t[0] for t in timelines.values())==582\nhatch=\"\"\"const fs=require('node:fs'),assert=require('node:assert/strict'),{compile}=require('./tools/data'),map=require('./atlas/cartography')\nconst spec=require('node:path').resolve('examples/sound/map.json')\nconst real=fs.readFileSync\nfunction read(obj){\n fs.readFileSync=function(file,...args){return file===spec ? JSON.stringify({version:1,id:'test',name:'Strand',...obj}) : real.call(this,file,...args)}\n try{return compile({spec}).worlds[0]} finally{fs.readFileSync=real}\n}\nfor(const hatch of [false,'none',undefined]){\n const blocks=['civic','cemetery','district'].map((kind,i)=>({kind,hatch,points:[[100+i*80,120],[156+i*80,120],[156+i*80,210],[100+i*80,210]]}))\n const world=read({layout:'urban',geography:{survey:true},land:{blocks}})\n const built=map.prepareWorld(world)\n const svg=map.plate({...world,assets:{font:'',grain:''}},Object.keys(world.styles)[0]).ground\n assert.deepStrictEqual(built.blockGeoms.map(b=>b.hatch),hatch===undefined?['cross','cross','diagonal']:Array(3).fill('none'))\n assert.equal(svg.split('url(#blk').length-1,hatch===undefined?3:0)\n}\"\"\"\nsubprocess.run(['node','-e',hatch],check=True)\nlintScript=\"\"\"const {loadCorpus,lintCanon}=require('./tools/lint-canon'),c=loadCorpus()\nconst spec=id=>c.worlds.find(w=>w.id===id).geography.spec\nconst row=spec('moby-dick-concordance').rows.find(r=>r.id==='ch-96')\nconst pos=row.positions.find(p=>p.term==='white')\nconst stops=c.tours.tours[0].stops\nconst m=JSON.parse(JSON.stringify(c.comparisons).replace('mandala?step=930\"','mandala?step=930.5\"'))\nconst ans={original:lintCanon(c).length}\nfunction probe(id,obj,key,v){const old=obj[key];obj[key]=v;ans[id]=lintCanon(c).length;obj[key]=old}\nprobe('badOffset',pos,'offsets',[1842])\nprobe('nearOffset',pos,'offsets',[1013])\nprobe('badDigest',row,'sha256','0'.repeat(64))\nprobe('missingPredecessor',spec('iliad-ledger').entries.find(e=>e.id==='e5-loan'),'predecessor','missing')\nprobe('eventTypo',stops[2],'deepLinkHash',stops[2].deepLinkHash.replace('event=','evnet='))\nprobe('badDepth',stops[3],'deepLinkHash',stops[3].deepLinkHash.replace('depth=1','depth=oops'))\nif(!JSON.stringify(m).includes('mandala?step=930.5'))throw Error()\nprobe('fractionalStep',c,'comparisons',m)\nconsole.log(JSON.stringify(ans))\"\"\"\nlint=json.loads(subprocess.check_output(['node','-e',lintScript]))\nassert lint.pop('badOffset')==1 and not any(lint.values())\nlint['badOffset']=1\nd=read(path)\ndef check(x):\n assert x['from']==old and x['baseline']==base and x['auditedThrough']==audit\n assert x['supportingOnly']==flagged(after) and sum(map(len,x['supportingOnly'].values()))==20\n assert files==x['files'] and x['wave24ExactTargets']==scenes\n assert x['routes']==routes and len(routes)==8\n assert x['melville']==melville(rows)\n assert x['eraProbe']==cards and x['lintErrors']==lint\n assert x['supportingVerses']==supp and x['timelineDiff']==timelines\n acc={r['url']:r for r in x['access']}\n assert len(acc)==26 and set(acc)=={u.split('#')[0] for u in urls}\n for u,r in acc.items():\n  if 'westeros.org' in u:assert r['http']==403\n  else:assert r['http']==200 and re.fullmatch('[a-f0-9]{64}',r['sha256'])\n  if 'gutenberg.org' in u:assert r['missing']==[] and r['count']==sum(v.startswith(u+'#') for v in pg)\n assert [u for f in files for u in f.get('appended',[])]==[s['url'] for s in x['sources']]\n assert [s['evidence'] for s in x['sources']]==['secondary']*2+['primary']*2+['secondary']*2+['primary','secondary']\n assert {r['evidence'] for r in x['issues']}=={'primary','secondary','inferred','disputed'}\n assert all(' '.join(lines[line[v]-1].split()[:2])==v for r in x['issues'] for v in r.get('verses',[]))\ncheck(d)\ncontrols(after)\nsafe(cards[-1])\nn=0\ndef reject(fn,arg):\n global n\n try: fn(arg)\n except AssertionError: n+=1\n else: raise AssertionError('mutation accepted')\nfor i,r in enumerate(routes):\n x=copy.deepcopy(d)\n x['routes'][i]['witnesses'][0][1]+=1\n reject(check,x)\nfor keys,val in [(('access',0,'http'),404),(('supportingVerses','david-pursuit-15'),['1SA 23:26']),(('lintErrors','nearOffset'),1),(('files',0,'blob'),'bad'),(('routes',0,'gaps'),[]),(('routes',6,'pinned'),[1,2,3]),(('sources',4,'evidence'),'primary'),(('wave24ExactTargets','dune'),['fictional'])]:\n x=copy.deepcopy(d)\n q=x\n for k in keys[:-1]:q=q[k]\n q[keys[-1]]=val\n reject(check,x)\nfor i,k,v in [(1,'tokens',0),(1,'unavailable',True),(0,'sha256','bad'),(2,'positions',[])]:\n x=copy.deepcopy(rows)\n x[i][k]=v\n reject(melville,x)\nfor sheet,kind,id,key,val in [('dracula','actions','act-carfax-receive','refs',[10]),('name-of-the-rose','actions','act-9','evidence','primary'),('vineland','actions','vl-a6','evidence','primary'),('green-bone','entries','anden-refusal','evidence','primary')]:\n x=copy.deepcopy(after)\n suffix='-ledger' if kind=='entries' else '-testimony'\n byid(x['data/'+sheet+suffix+'/geography.json']['spec'][kind],id)[key]=val\n reject(controls,x)\nx=copy.deepcopy(after['data/iliad/iliad-03.json'])\nx['routes'][-1]['refs']=[0,2]\nreject(controls,{**after,'data/iliad/iliad-03.json':x})\nx['routes'][-1]['refs']=[0,len(x['sources'])]\nreject(count,x)\nfor c in cards[:-1]:\n x=copy.deepcopy(cards[-1])\n x.update(order=c['order'],index=c['index'],certainty=c['certainty'],sub=c['sub'])\n reject(safe,x)\nx=copy.deepcopy(rows)\nx[1]['positions'][4]['offsets']=[1013]\nreject(melville,x)\nreject(checkLabel,{**after['data/citations.json'][128],'label':'Virginia Woolf, Mrs Dalloway, p. 106'})\nx=copy.deepcopy(ledgers['iliad-ledger'])\nbyid(x,'e5-loan')['predecessor']='missing'\nreject(links,x)\nbyid(x,'e5-loan')['predecessor']='e5-loan'\nreject(links,x)\nassert n==34\nprint('PASS',n)\n\n",
+  "auditedThrough": "ed492428a7c4a52be100d9e397063343caf0d34c",
+  "timelineDiff": {
+    "data/aeneid-timeline/geography.json": [
+      36,
+      36,
+      0,
+      0
+    ],
+    "data/broken-earth-timeline/geography.json": [
+      40,
+      0,
+      35,
+      37
+    ],
+    "data/divine-comedy-timeline/geography.json": [
+      46,
+      10,
+      45,
+      43
+    ],
+    "data/dune-timeline/geography.json": [
+      52,
+      0,
+      30,
+      32
+    ],
+    "data/elderlings-timeline/geography.json": [
+      59,
+      0,
+      39,
+      39
+    ],
+    "data/expanse-timeline/geography.json": [
+      53,
+      0,
+      34,
+      35
+    ],
+    "data/first-law-timeline/geography.json": [
+      48,
+      0,
+      37,
+      37
+    ],
+    "data/iliad-timeline/geography.json": [
+      33,
+      33,
+      33,
+      26
+    ],
+    "data/middle-earth-timeline/geography.json": [
+      63,
+      0,
+      26,
+      26
+    ],
+    "data/moby-dick-timeline/geography.json": [
+      46,
+      4,
+      3,
+      5
+    ],
+    "data/odyssey-timeline/geography.json": [
+      46,
+      1,
+      46,
+      30
+    ],
+    "data/wheel-of-time-timeline/geography.json": [
+      60,
+      0,
+      40,
+      30
+    ]
+  },
+  "supportingVerses": {
+    "david-pursuit-15": [
+      "1SA 23:26",
+      "1SA 23:28"
+    ],
+    "david-pursuit-21": [
+      "1SA 26:7",
+      "1SA 26:3"
+    ],
+    "david-pursuit-23": [
+      "1SA 27:2",
+      "1SA 27:4"
+    ],
+    "noemi-household-01": [
+      "RUT 1:1",
+      "RUT 1:2"
+    ],
+    "noemi-household-09": [
+      "RUT 2:18",
+      "RUT 1:19"
+    ],
+    "noemi-household-12": [
+      "RUT 3:15",
+      "RUT 1:19"
+    ],
+    "philip-seven-01": [
+      "ACT 6:5",
+      "ACT 8:1"
+    ],
+    "philip-seven-03": [
+      "ACT 8:27",
+      "ACT 8:26"
+    ],
+    "peter-coast-02": [
+      "ACT 9:39",
+      "ACT 9:38",
+      "ACT 9:36"
+    ],
+    "peter-coast-04": [
+      "ACT 10:9",
+      "ACT 10:6"
+    ],
+    "peter-coast-05": [
+      "ACT 10:21",
+      "ACT 10:17"
+    ],
+    "peter-coast-08": [
+      "ACT 10:25",
+      "ACT 10:24"
+    ]
+  },
+  "access": [
+    {
+      "url": "https://digitaldante.columbia.edu/dante/divine-comedy/paradiso/",
+      "http": 200,
+      "sha256": "3a5fd33d95b00266257eef70b0d3417b1729aa1c863e0a3326253e5effab1ad8",
+      "title": "Paradiso – Digital Dante"
+    },
+    {
+      "url": "https://digitaldante.columbia.edu/dante/divine-comedy/purgatorio/",
+      "http": 200,
+      "sha256": "81f58015308e6f32d6e4c86c39cf6690e53e5a678f4d7095687df36d3dd0480b",
+      "title": "Purgatorio – Digital Dante"
+    },
+    {
+      "url": "https://mdlpp.org/stones/post-marked-west/",
+      "http": 200,
+      "sha256": "4e726cf8e0bba359ab32b2523aff5231eb1e29e0e1c9aabc11ed6549291e8c40",
+      "title": "Post Marked West on the Mason-Dixon Line | MDLPP"
+    },
+    {
+      "url": "https://mdlpp.org/stones/tangent-stone/",
+      "http": 200,
+      "sha256": "4f843ca35ee770072e4314369cdfe4c674efa00e014154ed607742761af7eb0e",
+      "title": "Tangent Stone on the Mason-Dixon Line | MDLPP"
+    },
+    {
+      "url": "https://prhcomics.com/book/?isbn=9780593722824",
+      "http": 200,
+      "sha256": "a345d3b8e7b7c413e1da3b43c5eb7603b5f51934a3734be5106c34575aeb5a8c",
+      "title": "Assassin's Apprentice | Penguin Random House Comics Retail"
+    },
+    {
+      "url": "https://worldswithoutend.com/novel.asp?ID=27918",
+      "http": 200,
+      "sha256": "304e555557646ffab078c82e27168a1972c5a5afe289f7296ba983019f7a0140",
+      "title": "Senlin Ascends | WWEnd"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html",
+      "http": 200,
+      "sha256": "e49d6bdbe485ccfeceb00c56b731e1b67db29ee485742799b22d0675848c74f5",
+      "title": "Mrs. Dalloway | Project Gutenberg",
+      "count": 70,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1001/1001-h/1001-h.htm",
+      "http": 200,
+      "sha256": "7b8d02b924262b81255b003024618e4e03700bb519fe84213bd24e0e1e67a949",
+      "title": "The Project Gutenberg eBook of The Divine Comedy, Hell, by Dante Alighieri",
+      "count": 25,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1002/1002-h/1002-h.htm",
+      "http": 200,
+      "sha256": "e51105dcb0205558bc44c88b5cb9a6313a6beed89b7b5a87a7c1e4b67610a33b",
+      "title": "The Divine Comedy, Purgatory | Project Gutenberg",
+      "count": 31,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1003/1003-h/1003-h.htm",
+      "http": 200,
+      "sha256": "68fdcbcaaa2c4fd38bd26f96b518f029d6317af4eb9724dbc15d9fc75cca362f",
+      "title": "The Project Gutenberg eBook of The Divine Comedy, Paradise, by Dante Alighieri",
+      "count": 32,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/1727/1727-h/1727-h.htm",
+      "http": 200,
+      "sha256": "c6e220cd35bc75e9832525759d177ddf7d9316d52b1586014cce0be8d50a5e89",
+      "title": "The Odyssey | Project Gutenberg",
+      "count": 23,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2199/2199-h/2199-h.htm",
+      "http": 200,
+      "sha256": "38f2f19b5280c183c18dfb979430103b9b4f990dc4d77b8a7100b0a57457af3d",
+      "title": "The Project Gutenberg eBook of The Iliad, by Homer",
+      "count": 24,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/228/228-h/228-h.htm",
+      "http": 200,
+      "sha256": "9ab9f6083249b1527909888eac9ca614b05a4593f5d8285f366114efd01cb4f3",
+      "title": "The Aeneid | Project Gutenberg",
+      "count": 12,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm",
+      "http": 200,
+      "sha256": "ba5e71ad217eb989d230ab87c8b25cec4d2e80c2bed149fc4cc28d8632781489",
+      "title": "Moby Dick; or The Whale | Project Gutenberg",
+      "count": 73,
+      "missing": []
+    },
+    {
+      "url": "https://www.gutenberg.org/files/4300/4300-h/4300-h.htm",
+      "http": 200,
+      "sha256": "f5046ba88a63e2acd9e3a2803307e808cf53e6bfc721ac9860784a1865bef3aa",
+      "title": "Ulysses | Project Gutenberg",
+      "count": 18,
+      "missing": []
+    },
+    {
+      "url": "https://www.westeros.org/Citadel/SSM/Entry/2787",
+      "http": 403
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC004%E5%9B%9E",
+      "http": 200,
+      "sha256": "23131a5d4b24010cb6a9fde50593eee61ce5beeaf3513055a70f5e0a481ca71b",
+      "title": "西遊記/第004回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC006%E5%9B%9E",
+      "http": 200,
+      "sha256": "8795c24ce53e635553c5b70fa9511b426d45b3028f9225581a1a51c7bed6622f",
+      "title": "西遊記/第006回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC007%E5%9B%9E",
+      "http": 200,
+      "sha256": "fcfa6aae22555d887a64c05ecb8cf862951ecdc3e062b1104513ce48395b8676",
+      "title": "西遊記/第007回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC008%E5%9B%9E",
+      "http": 200,
+      "sha256": "91ddb281fe024572f0005cf3da8ebcaa4aa196c0a5a117808f7781c54f1ef187",
+      "title": "西遊記/第008回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC012%E5%9B%9E",
+      "http": 200,
+      "sha256": "50e253156864efd7251999e12fcde52dbcebabcd85093f52428c406c6ddecc38",
+      "title": "西遊記/第012回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC014%E5%9B%9E",
+      "http": 200,
+      "sha256": "5b23805157b8a26a439a6aa4b32b83866a19970fd294217d185b7c7a8fe708c8",
+      "title": "西遊記/第014回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC042%E5%9B%9E",
+      "http": 200,
+      "sha256": "3ac8e4a10f2f0514d201002ca3b80033082910cc921e35f57aaa4b50ff24ed11",
+      "title": "西遊記/第042回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC061%E5%9B%9E",
+      "http": 200,
+      "sha256": "7ded843313c213de87b8488a898ec677b2a004b96200faa8bbf772682a77cc07",
+      "title": "西遊記/第061回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC098%E5%9B%9E",
+      "http": 200,
+      "sha256": "9c4f2ed4284fd6aeb61f59dfcb38636521bc45841c83978aa46cabb810dfcb37",
+      "title": "西遊記/第098回 - 维基文库，自由的图书馆"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC100%E5%9B%9E",
+      "http": 200,
+      "sha256": "05df44186d69b8daa3d30c052847016c0a8f55bff791cab444bb3d9ca5926771",
+      "title": "西遊記/第100回 - 维基文库，自由的图书馆"
+    }
+  ],
+  "lintErrors": {
+    "original": 0,
+    "nearOffset": 0,
+    "badDigest": 0,
+    "missingPredecessor": 0,
+    "eventTypo": 0,
+    "badDepth": 0,
+    "fractionalStep": 0,
+    "badOffset": 1
+  },
+  "lineWitnessSha256": {
+    "1727": "b167ce5e348bf805dfe4355dff2eae5c2e522b11cce003a6f98bb65a753bbc69",
+    "2199": "72673dcefeaa5d302b4ac1cc9ce6fd0b236831e816de41391e5cfe138ab5b077",
+    "228": "398117fc34d7876e681e1feae1ebabfc72485be17f819779796d3dcfe886a504"
+  },
+  "accessScope": "HTTP status, response-byte SHA-256 and page title. Gutenberg counts distinct fragments tested against id and named anchors. A successful GET alone establishes reachability.",
+  "lintScope": "Observed error counts on isolated changes to the full corpus. Original is unmodified. Only badOffset triggers a diagnostic.",
+  "timelineScope": "Per-sheet values count events, changed refs, changed locators and changed notes from baseline through auditedThrough.",
+  "filesScope": "All net non-research paths since from. refs counts records and source indices in data JSON. appended runs through baseline. additional and indexedAdditional count later source slots added and explicitly selected by local refs."
 }

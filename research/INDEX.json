@@ -7562,7 +7562,7 @@
       "wave": 36,
       "status": "review-ready",
       "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
-      "title": "Where 226 comparison cards and 132 proposed tour stops land",
+      "title": "Where 226 comparison cards and 132 guided tour stops land",
       "targets": [
         "data/comparisons.json",
         "atlas/reader/compare.js",
@@ -7570,10 +7570,15 @@
         "atlas/reader/dynamic-ui.js",
         "atlas/bible/reader.js",
         "research/ux-v2/tours-and-bookmarks.json",
-        "research/tours-v2"
+        "research/tours-v2",
+        "data/tours.json",
+        "tests/tours.test.js",
+        "tests/compare-navigation.test.js",
+        "tools/lint-canon.js"
       ],
       "confidence": "High for file identities, verse lines, parameter transfer and reader branches at this revision. Browser visibility and external claims require separate review.",
-      "summary": "All eleven comparison corrections landed. Seven historical pointers shifted. Two tour checks now fail although their event hashes still resolve. The reader labels inferred evidence Primary and has no direct Bible hash handler."
+      "summary": "All 358 links resolve in the full reader. Fourteen tour records preserve 132 ordered stops. The new Bible route, comparison returns and evidence filters work. Seven historical offsets moved and three malformed query cases escape the canon linter.",
+      "auditedThrough": "ed492428a7c4a52be100d9e397063343caf0d34c"
     },
     {
       "path": "research/audit-v3/bible-travels-and-citations-audit.json",
@@ -7582,16 +7587,20 @@
       "wave": 36,
       "status": "review-ready",
       "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
-      "title": "Eight journeys, a missing chapter and four era labels",
+      "title": "Eight journeys, five measured chapters and the limits of canon lint",
       "targets": [
         "data/bible/travels",
         "data/moby-dick-concordance",
         "atlas/render/genealogy.js",
         "tests/canon-oracles.test.js",
-        "tools/check.js"
+        "tools/check.js",
+        "tools/lint-canon.js",
+        "data/citations.json",
+        "tests/bible-v2-oracles.test.js"
       ],
-      "confidence": "High for Git objects, local text, renderer probes and token positions. Three external secondary sources could not be read. No historical geolocation is certified.",
-      "summary": "Check 124 stops against 104 Douay addresses, trace 2,270 source references and distinguish the four live Melville rows from a verified fifth. Four era cards expose future names or omit uncertainty."
+      "confidence": "High for Git objects, verse joins, renderer probes, token positions and fragment resolution. Three earlier secondary sources and a new Westeros request failed. URL reachability cannot establish edition-level support or historical geolocation.",
+      "summary": "Check 124 stops against 113 Douay addresses including context, trace 6,683 references, verify the five Melville rows and expose six changes accepted by canon lint. Four era cards reveal later names or omit uncertainty.",
+      "auditedThrough": "ed492428a7c4a52be100d9e397063343caf0d34c"
     },
     {
       "path": "research/cartography-v2/proj-europe-london-paris.json",
@@ -9699,7 +9708,7 @@
       "wave": 36,
       "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
       "title": "Audit reader destinations, scripture and engineering changes",
-      "findings": "The audit covers 96 changed engineering paths, 226 comparison cards, 132 proposed tour stops and 124 new Bible stops. Seven historical offsets moved. The reader mislabels inferred evidence. Chapter 96 remains unavailable on the live concordance, and this revision has no canon linter under tools/.",
+      "findings": "Rechecked through [ed49242](https://github.com/spincyc/mythograph/tree/ed492428a7c4a52be100d9e397063343caf0d34c). The audit covers 167 changed engineering paths, 226 comparison cards, 132 stops in 14 tour records and 124 new Bible stops. Chapter 96 now matches the independent token counts. The inferred badge and Bible links work. Six deliberately broken inputs still pass canon lint.",
       "paths": [
         "research/audit-v3/comparisons-25-audit.json",
         "research/audit-v3/bible-travels-and-citations-audit.json"

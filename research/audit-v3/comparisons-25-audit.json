@@ -1,6 +1,6 @@
 {
   "id": "comparisons-25-audit",
-  "title": "Where 226 comparison cards and 132 proposed tour stops land",
+  "title": "Where 226 comparison cards and 132 guided tour stops land",
   "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
   "targets": [
     "data/comparisons.json",
@@ -9,16 +9,21 @@
     "atlas/reader/dynamic-ui.js",
     "atlas/bible/reader.js",
     "research/ux-v2/tours-and-bookmarks.json",
-    "research/tours-v2"
+    "research/tours-v2",
+    "data/tours.json",
+    "tests/tours.test.js",
+    "tests/compare-navigation.test.js",
+    "tools/lint-canon.js"
   ],
   "confidence": "High for file identities, verse lines, parameter transfer and reader branches at this revision. Browser visibility and external claims require separate review.",
-  "summary": "All eleven comparison corrections landed. Seven historical pointers shifted. Two tour checks now fail although their event hashes still resolve. The reader labels inferred evidence Primary and has no direct Bible hash handler.",
+  "summary": "All 358 links resolve in the full reader. Fourteen tour records preserve 132 ordered stops. The new Bible route, comparison returns and evidence filters work. Seven historical offsets moved and three malformed query cases escape the canon linter.",
   "evidence": {
     "primary": "Checked-in code, catalogue and bundled text are the direct witnesses for the behavior reported here.",
     "secondary": "The previous comparison and tour reviews supply historical expectations. Each row preserves the originating witness classification.",
     "inferred": "Navigation remedies and camera positions remain editorial.",
     "disputed": "Retain opposed testimony and disputed dates independently of the evidence class of a passage."
   },
+  "auditedThrough": "ed492428a7c4a52be100d9e397063343caf0d34c",
   "rows": [
     {
       "key": "siege/0",
@@ -922,7 +927,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Before Ogygia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book X",
+      "targetLocator": "Book X · Butler (PG 1727), lines 4312, 4322, 4336",
       "pointer": "/events/7"
     },
     {
@@ -1095,7 +1100,7 @@
       "calendar": "Easter 1300 · reconstructed hours",
       "localDate": "Apr 9 · Southern morning",
       "dateCertainty": "inferred",
-      "targetLocator": "Inferno XXXIV",
+      "targetLocator": "Inferno XXXIV.76–90, 94–118",
       "pointer": "/events/17"
     },
     {
@@ -1466,7 +1471,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 2",
       "dateCertainty": "inferred",
-      "targetLocator": "Book II",
+      "targetLocator": "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089",
       "pointer": "/events/21"
     },
     {
@@ -1479,7 +1484,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 2",
       "dateCertainty": "inferred",
-      "targetLocator": "Book II",
+      "targetLocator": "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089",
       "pointer": "/events/21"
     },
     {
@@ -1492,7 +1497,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 2",
       "dateCertainty": "inferred",
-      "targetLocator": "Book II",
+      "targetLocator": "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089",
       "pointer": "/events/21"
     },
     {
@@ -1886,7 +1891,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Days 29–31",
       "dateCertainty": "inferred",
-      "targetLocator": "Book V",
+      "targetLocator": "Book V · Butler (PG 1727), lines 2499, 2540, 2566, 2623",
       "pointer": "/events/26"
     },
     {
@@ -1900,7 +1905,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "After Thrinacia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XII",
+      "targetLocator": "Book XII · Butler (PG 1727), lines 5641, 5654, 5678",
       "pointer": "/events/15"
     },
     {
@@ -1966,7 +1971,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Before Ogygia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XI",
+      "targetLocator": "Book XI · Butler (PG 1727), lines 4833, 4864, 4914",
       "pointer": "/events/10"
     },
     {
@@ -1997,7 +2002,7 @@
       "calendar": "Easter 1300 · reconstructed hours",
       "localDate": "Apr 8 · Evening",
       "dateCertainty": "inferred",
-      "targetLocator": "Inferno II, III, IV",
+      "targetLocator": "Inferno II.1–3, III.1–21, 130–136, IV.1–9, 80–102",
       "pointer": "/events/6"
     },
     {
@@ -2212,7 +2217,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Day 39",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XXIII",
+      "targetLocator": "Book XXIII · Butler (PG 1727), lines 10205, 10218, 10253, 10300",
       "pointer": "/events/42"
     },
     {
@@ -2292,7 +2297,7 @@
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Days 41–49",
       "dateCertainty": null,
-      "targetLocator": "Book XXIV.718–776",
+      "targetLocator": "Book XXIV.718–776 · Butler (PG 2199), lines 14514, 14538, 14550, 14565",
       "pointer": "/events/30"
     },
     {
@@ -2516,7 +2521,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 33",
       "dateCertainty": "inferred",
-      "targetLocator": "Books VIII, IX",
+      "targetLocator": "Books VIII, IX · Butler (PG 1727), lines 3342, 3377, 3714, 3812, 3831",
       "pointer": "/events/29"
     },
     {
@@ -2596,7 +2601,7 @@
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Days 50–51",
       "dateCertainty": null,
-      "targetLocator": "Book XXIV.782–804",
+      "targetLocator": "Book XXIV.782–804 · Butler (PG 2199), lines 14572–14591",
       "pointer": "/events/31"
     },
     {
@@ -2717,7 +2722,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Day 35",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XIV",
+      "targetLocator": "Book XIV · Butler (PG 1727), lines 6167, 6263, 6362, 6393",
       "pointer": "/events/32"
     },
     {
@@ -2790,7 +2795,7 @@
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Day 1",
       "dateCertainty": null,
-      "targetLocator": "Book I.12–32",
+      "targetLocator": "Book I.12–32 · Butler (PG 2199), line 94",
       "pointer": "/events/4"
     },
     {
@@ -2816,7 +2821,7 @@
       "calendar": "Easter 1300 · reconstructed hours",
       "localDate": "Apr 11 · Morning",
       "dateCertainty": "inferred",
-      "targetLocator": "Purgatorio IX",
+      "targetLocator": "Purgatorio IX.13–21, 44–63, 112–114",
       "pointer": "/events/22"
     },
     {
@@ -2866,7 +2871,7 @@
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Day 39",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XX",
+      "targetLocator": "Book XX · Butler (PG 1727), lines 9191, 9203",
       "pointer": "/events/39"
     },
     {
@@ -2932,7 +2937,7 @@
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Day 22 · Dawn",
       "dateCertainty": null,
-      "targetLocator": "Book II.1–877",
+      "targetLocator": "Book II.1–877 · Butler (PG 2199), lines 667, 1030, 1080–1324, 1372",
       "pointer": "/events/9"
     },
     {
@@ -2955,6 +2960,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler V L2495–2501",
+      "readingThreshold": {
+        "odyssey": 5
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "0bdbeb67be5c7aad7feea5786797243d3e882504dd57d4913957c35798026b11",
       "state": {
         "step": 5,
         "focusId": "scheria-sighting",
@@ -2968,6 +2978,12 @@
       "chart": "land",
       "evidence": "primary",
       "locator": "Butler VI L2690–2702, 2830–2836",
+      "readingThreshold": {
+        "odyssey": 6
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "026dbd462cf4a191593187e64348e54a473df3c95f5927062c6bc0b0016568c8",
+      "promptUpdated": true,
       "visit": "data/odyssey/odyssey-02.json#/routes/0/stops/16"
     },
     {
@@ -2976,10 +2992,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler VI L2830–2872",
+      "readingThreshold": {
+        "odyssey": 6
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "fa24e194c7bbdc88030ef16748fce2fcd9004b67a0eaad0e35d0bd5e27dd389f",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 32",
       "dateCertainty": "inferred",
-      "targetLocator": "Book VI",
+      "targetLocator": "Book VI · Butler (PG 1727), lines 2702, 2781, 2815, 2906",
       "pointer": "/events/27"
     },
     {
@@ -2988,6 +3009,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler VI L2699–2703, 2940–2959",
+      "readingThreshold": {
+        "odyssey": 6
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "17feecbebd13d6b237ba8803479c0b4ece9789a24889d186670d45ce2f2297d8",
       "state": {
         "mode": "cone",
         "focusId": "nausicaa",
@@ -3001,34 +3027,64 @@
       "chart": "land",
       "evidence": "primary",
       "locator": "Butler XIII L5805–5828",
+      "readingThreshold": {
+        "odyssey": 13
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "062beae4c4b1be66ea6c23fed94d61771337ea462764a639dfe1485cb037095a",
+      "promptUpdated": true,
       "visit": "data/odyssey/odyssey-03.json#/routes/0/stops/1"
     },
     {
       "key": "t01/r06",
-      "route": "bible.html#ACT/27:39",
+      "route": "#bible/ACT/27:39",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, Acts 27:39",
+      "readingThreshold": {
+        "engDRA.ACT": 27
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "04bb085ec0fee74b6db0133dca88d6361d60f47212626712a31d90543d75dcd2",
+      "passageLines": [
+        32606
+      ],
       "line": 32606,
       "verseSha256": "58d88b5af6328eacf526bf3b8f7a20cada57e6038e7e4af88de199a11929b511",
       "standalone": "bible.html#ACT/27:39"
     },
     {
       "key": "t01/r07",
-      "route": "bible.html#ACT/27:44",
+      "route": "#bible/ACT/27:44",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, Acts 27:44",
+      "readingThreshold": {
+        "engDRA.ACT": 27
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "a05dc23b618ecfdefdd70f8d24a9f87fd98724e7c945a6ff8f52b0808b7acad5",
+      "passageLines": [
+        32611
+      ],
       "line": 32611,
       "verseSha256": "32a6bd4b471e0446688ae3f955473b2ed53d6dbbd496c65e8b38c17fe6a3339c",
       "standalone": "bible.html#ACT/27:44"
     },
     {
       "key": "t01/r08",
-      "route": "bible.html#ACT/28:1",
+      "route": "#bible/ACT/28:1",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, Acts 28:1",
+      "readingThreshold": {
+        "engDRA.ACT": 28
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "703c068c013893c01aabaffa1e5ba970809e486765096c5f244ea1c702c1c56e",
+      "passageLines": [
+        32612
+      ],
       "line": 32612,
       "verseSha256": "3fbacbfdba98782f07c442d83bf01189f3997be588a4046a73344dcaa8c37b2d",
       "standalone": "bible.html#ACT/28:1"
@@ -3039,14 +3095,28 @@
       "chart": "land",
       "evidence": "primary",
       "locator": "Dryden III L2629–2643",
+      "readingThreshold": {
+        "aeneid": 3
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "e12e2e88d56feefe8f7e6714aecc7bf0bb4710085459acae8d7ec75de52882b2",
+      "promptUpdated": true,
       "visit": "data/aeneid/aeneid-01.json#/routes/0/stops/6"
     },
     {
       "key": "t02/r10",
-      "route": "bible.html#ACT/27:20",
+      "route": "#bible/ACT/27:20",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, Acts 27:20",
+      "readingThreshold": {
+        "engDRA.ACT": 27
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "cb9f5941a74062ae60cac147c45a8c9a623d6c23d5af959ed506907815c581f3",
+      "passageLines": [
+        32587
+      ],
       "line": 32587,
       "verseSha256": "1c288cbd59e43300ee45f1ecffb6e5bf8fa067910a6f59b5b6ebe855fb8c821e",
       "standalone": "bible.html#ACT/27:20"
@@ -3057,6 +3127,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dryden III L3319–3329",
+      "readingThreshold": {
+        "aeneid": 3
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "1f218f88c33ebc22367e079a13b211140f3187d73fd14587b7e0088c75f02a23",
       "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
       "localDate": "Year 7 · Drepanum",
       "dateCertainty": "canonical",
@@ -3069,6 +3144,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Dryden III L3330–3335, returning to Book I",
+      "readingThreshold": {
+        "aeneid": 3
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "4c790a3f37fa2b425a3322a646862858e8d628d172c4fa011fab498d0151609e",
       "state": {
         "focusId": "carthage",
         "step": 8,
@@ -3082,6 +3162,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Dryden VI L6568–6579",
+      "readingThreshold": {
+        "aeneid": 6
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "52efd415211454124e2c2de95f6c49125d79f923820ca09e5a1fb4f5ac62153f",
       "state": {
         "mode": "cone",
         "focusId": "anchises",
@@ -3095,6 +3180,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dryden VI L6568–6579, 6683–6735",
+      "readingThreshold": {
+        "aeneid": 6
+      },
+      "sourcePin": "ab465250965b46bdc1dae3ad5aad43ef9369c71b",
+      "promptSha256": "226e8e31e2b9c02ea32576dbef13aa2cf57a58b2f27af8067f8920c342971743",
       "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
       "localDate": "Future (+1 to +1,160 yrs)",
       "dateCertainty": "canonical",
@@ -3103,10 +3193,20 @@
     },
     {
       "key": "archives/archives-01",
-      "route": "bible.html#2TH/2:2",
+      "route": "#bible/2TH/2:2",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2TH 2:2",
+      "readingThreshold": {
+        "engDRA.2TH": 2
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "c662997f037897da443d15cb23cc99e11b38113a5b4f950b7da10a4e305b0308",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        34373
+      ],
       "line": 34373,
       "verseSha256": "aa65f7b4bd21a14f2c559798555e459dda92d343b31d725fb7a41fef4ff4c679",
       "standalone": "bible.html#2TH/2:2"
@@ -3117,6 +3217,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Stoker, Dracula IV, 19 May entry, PG 345 lines 1656–1681",
+      "readingThreshold": {
+        "dracula": 4
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "f85a21c41e7db1b6fe964986b79cce9d297106e2c90bf05cb5bda1467b81dfb8",
       "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
       "localDate": "19 May",
       "dateCertainty": "disputed",
@@ -3128,7 +3233,12 @@
       "route": "#dracula",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Dracula IV, 19 and 28 May, PG 345 lines 1656–1663, 1685–1688, 1704–1716"
+      "locator": "Dracula IV, 19 and 28 May, PG 345 lines 1656–1663, 1685–1688, 1704–1716",
+      "readingThreshold": {
+        "dracula": 4
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "3629a1461c9f6015402c28415072f6b77a25eabcfa2804c09d644851d5cbd4ca"
     },
     {
       "key": "archives/archives-04",
@@ -3136,6 +3246,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Dracula IV and XIV, PG 345 lines 1704–1709, 1721–1739, 7438–7459",
+      "readingThreshold": {
+        "dracula": 14
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "c7f867103bd581c51d291b0e2e83fe0cf167ca655f73d70de117cfc26e878040",
       "state": {
         "focusId": "shorthand"
       },
@@ -3147,6 +3262,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo 55–56, PG 1184 lines 30660–30683, 30707–30723, 31000–31021",
+      "readingThreshold": {
+        "monte-cristo": 56
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "1ce742f20b932de3fff840acf991b6f1ab9fd83bd8c2a1e53b7c1663fa220cb0",
       "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
       "localDate": "June 1838",
       "dateCertainty": null,
@@ -3159,6 +3279,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "The Count of Monte Cristo 86, The Trial, PG 1184 lines 47730–47743",
+      "readingThreshold": {
+        "monte-cristo": 86
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "db5514f048d163b5cc97098a3ba2ecf7c57aa3f3df059a220ee2ce72d7465eef",
       "state": {
         "focusId": "fernand",
         "hops": 2
@@ -3171,6 +3296,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "The Count of Monte Cristo 56 and 110, PG 1184 lines 31004–31016 and 57749–57776",
+      "readingThreshold": {
+        "monte-cristo": 110
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "594a61a8c613bf6558dc0d29f16306ec92f7d55b11aad766fdc078069c2f766d",
       "state": {
         "mode": "cone",
         "focusId": "benedetto",
@@ -3187,6 +3317,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "The Count of Monte Cristo 110, The Indictment, PG 1184 lines 57765–57794",
+      "readingThreshold": {
+        "monte-cristo": 110
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "955972ef9a2d2c968618186e573c48cd535b13bb6af7cc40f947b6766ad42051",
       "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
       "localDate": "September 1838",
       "dateCertainty": null,
@@ -3195,30 +3330,54 @@
     },
     {
       "key": "archives/archives-09",
-      "route": "bible.html#2TH/3:17",
+      "route": "#bible/2TH/3:17",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2TH 3:17",
+      "readingThreshold": {
+        "engDRA.2TH": 3
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "3ad5de0d29e8d894b3ac26b54e4358570ebd4fbaa0e6b8dea4d0f41275d62d1f",
+      "passageLines": [
+        34404
+      ],
       "line": 34404,
       "verseSha256": "68ddeb5131d6cef16ba39cbafe5bd07faa35e71f36551ed9797d97303ddd67fd",
       "standalone": "bible.html#2TH/3:17"
     },
     {
       "key": "campaigns/campaigns-01",
-      "route": "bible.html#1MA/9:5",
+      "route": "#bible/1MA/9:5",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 1MA 9:5",
+      "readingThreshold": {
+        "engDRA.1MA": 9
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "499a7a623c00c9925f8f7722c60aae14634b905d68cf5b2da89c8bf87ca70b09",
+      "passageLines": [
+        26849
+      ],
       "line": 26849,
       "verseSha256": "eeb9f6bd7346cff25accc347a4a6ffc56e10d7ef9296da3a030bc9734695ff66",
       "standalone": "bible.html#1MA/9:5"
     },
     {
       "key": "campaigns/campaigns-02",
-      "route": "bible.html#1MA/9:6",
+      "route": "#bible/1MA/9:6",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 1MA 9:6",
+      "readingThreshold": {
+        "engDRA.1MA": 9
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "3c2d3816d6b07e1946d5d10bd37663d396b4f0db5dbd87aeaf9c015ad3506f79",
+      "passageLines": [
+        26850
+      ],
       "line": 26850,
       "verseSha256": "222970a762e3026f8490e87835fca418dc2a724376c44461e4efc9776f9d263e",
       "standalone": "bible.html#1MA/9:6"
@@ -3229,10 +3388,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Iliad VII, PG 2199 L4009–4024",
+      "readingThreshold": {
+        "iliad": 7
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "432ab3dcfc72d0ef99c34a6e469dda2f8e722887ee716569c899b3a944bb2139",
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Days 23–24",
       "dateCertainty": null,
-      "targetLocator": "Book VII.381–482",
+      "targetLocator": "Book VII.381–482 · Butler (PG 2199), lines 4009, 4020, 4028",
       "pointer": "/events/14"
     },
     {
@@ -3241,6 +3405,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, Iliad XXII, PG 2199 L12960–12971",
+      "readingThreshold": {
+        "iliad": 22
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "a786cc97c1b1436e79c1dd3888a1a974171176ddd027758a49495079bca2d8ac",
       "state": {
         "mode": "panel",
         "panelId": "house-of-troy",
@@ -3255,6 +3424,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, Iliad XXIV, PG 2199 L14450–14464",
+      "readingThreshold": {
+        "iliad": 24
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "02337dd1360c447c9f41a1f2af6595737af5cb0d03ccc99f5b5154146ef5aad5",
       "state": {
         "step": 8
       },
@@ -3265,7 +3439,12 @@
       "route": "#odyssey",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Butler, Odyssey IX, PG 1727 L3831–3854, 3927–3931"
+      "locator": "Butler, Odyssey IX, PG 1727 L3831–3854, 3927–3931",
+      "readingThreshold": {
+        "odyssey": 9
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "56029653f6a82771afddcf66e4e0aa0ee8ea545e2511042aa19a4270aa928ea1"
     },
     {
       "key": "campaigns/campaigns-07",
@@ -3273,10 +3452,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Odyssey X, PG 1727 L4373–4379, 4402–4416",
+      "readingThreshold": {
+        "odyssey": 10
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "30cc0e2c36dddf2c5dc5702feb4fa4c483429341e9d668e3900c8780e134f581",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Before Ogygia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book X",
+      "targetLocator": "Book X · Butler (PG 1727), lines 4373, 4394",
       "pointer": "/events/8"
     },
     {
@@ -3285,6 +3469,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, Odyssey X, PG 1727 L4410–4416, 4684–4695",
+      "readingThreshold": {
+        "odyssey": 10
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "5243d5f4833806f3a308598b6a74fa8a1fd2849744e2f33bf4eed264a52eaa69",
       "state": {
         "mode": "dwells"
       },
@@ -3292,20 +3481,39 @@
     },
     {
       "key": "campaigns/campaigns-09",
-      "route": "bible.html#2KI/25:2",
+      "route": "#bible/2KI/25:2",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2KI 25:1–2",
+      "readingThreshold": {
+        "engDRA.2KI": 25
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "995496d30ef53917bd4fb9204c5c0b44c8421ae9f3897153102440723ab9f086",
+      "passageLines": [
+        10221,
+        10222
+      ],
       "line": 10222,
       "verseSha256": "0ae2a36ea27ed3ca5876f5afc4d1d247ef0794b27c888d32570c86b378de9994",
       "standalone": "bible.html#2KI/25:2"
     },
     {
       "key": "campaigns/campaigns-10",
-      "route": "bible.html#2KI/25:3",
+      "route": "#bible/2KI/25:3",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2KI 25:3",
+      "readingThreshold": {
+        "engDRA.2KI": 25
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "7d6ed116e767783106b83e5e5051b807df2befeaad6800ba6207f83b61c26ca3",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        10223
+      ],
       "line": 10223,
       "verseSha256": "a3f36b81079e053d21fc3576ef690175688d9fc4bc7599962d4b311effb9c501",
       "standalone": "bible.html#2KI/25:3"
@@ -3316,6 +3524,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, Odyssey I, Telemachus answers the visitor about his father, PG 1727 HTML lines 902–913",
+      "readingThreshold": {
+        "odyssey": 1
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "4b26ab185cf6c40a4454ac5178c57d2213d90bd1c2428b1f8ebf9731c76e4fb5",
       "state": {
         "mode": "cone",
         "focusId": "odysseus",
@@ -3331,7 +3544,12 @@
       "route": "#ulysses",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Joyce, Ulysses 1, opening stairhead scene, PG 4300 HTML lines 375–391"
+      "locator": "Joyce, Ulysses 1, opening stairhead scene, PG 4300 HTML lines 375–391",
+      "readingThreshold": {
+        "ulysses": 1
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "a53518e94c08face319ca8429f3a260d239cc7b845d905dcb30d88d3910ba4bf"
     },
     {
       "key": "days/days-03",
@@ -3339,6 +3557,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Ulysses 10, section 1, first paragraph, PG 4300 HTML lines 15858–15863",
+      "readingThreshold": {
+        "ulysses": 10
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "f55a3e0a9c14c0537030f53e503070f2dbe1612b40bee7557827516f6749e801",
       "calendar": "Bloomsday · approximate hours",
       "localDate": "Jun 16 · 14:55",
       "dateCertainty": "canonical",
@@ -3351,6 +3574,11 @@
       "chart": "diagram",
       "evidence": "inferred",
       "locator": "Ulysses 10, sections 7 and 9, PG 4300 HTML lines 16695, 16931–16932 and 16962. The shared action is a proposed join.",
+      "readingThreshold": {
+        "ulysses": 10
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "b7664a7f068f322b3f3ee9336cf0a90d1791385ac3255e40dfdf6d8df6c2960c",
       "state": {
         "step": 9,
         "focusId": "ep10"
@@ -3363,6 +3591,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Woolf, Mrs. Dalloway, PG 71865 p. 142, HTML lines 4378–4389",
+      "readingThreshold": {
+        "mrs-dalloway": 1
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "829d374673c973e8ab9edf8e90a4091f6b3a9f4a4f36fb50c489437fd2d256cd",
       "state": {
         "step": 720
       },
@@ -3374,6 +3607,11 @@
       "chart": "timeline",
       "evidence": "inferred",
       "locator": "Mrs. Dalloway, PG 71865 pp. 192–194, HTML lines 5845–5879. The lag is explicit and the displayed hour inferred.",
+      "readingThreshold": {
+        "mrs-dalloway": 1
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "2049e1539615f5c97732d86f9abc2ede59fca81f36d5c77481b7879505b698d2",
       "calendar": "London clock · reconstructed",
       "localDate": "Jun 1923 · ~15:30",
       "dateCertainty": "inferred",
@@ -3382,10 +3620,18 @@
     },
     {
       "key": "days/days-07",
-      "route": "bible.html#PSA/118:164",
+      "route": "#bible/PSA/118:164",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, PSA 118:164",
+      "readingThreshold": {
+        "engDRA.PSA": 118
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "b2a70ce7c437c818d891c965f820f5da5a468ef27e98947fc32b6831f0ddc763",
+      "passageLines": [
+        16229
+      ],
       "line": 16229,
       "verseSha256": "6a01b407fe425305c3b4663764ae45796a39f244307409b812b1c0ef5b460842",
       "standalone": "bible.html#PSA/118:164"
@@ -3396,6 +3642,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Eco, The Name of the Rose, Second Day, Matins, choir and alarm. Local event nr-d2-matins and Wave 15 abbey audit, discovery discussion.",
+      "readingThreshold": {
+        "name-of-the-rose": 2
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "e4f0603b367e9ec50f7d74a9346c4e90caad5351e9b0c7b393868046aa268ab6",
       "calendar": "Nov 1327 · Canonical Hours",
       "localDate": "Day II · Lauds (05:00–06:00)",
       "dateCertainty": null,
@@ -3408,6 +3659,11 @@
       "chart": "diagram",
       "evidence": "secondary",
       "locator": "The Name of the Rose, Seventh Day, first Night, exchange with Jorge. Local testimony preset, act-11.",
+      "readingThreshold": {
+        "name-of-the-rose": 7
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "64e6c62b340ccee47edcc85d2b62bd4194425c0dda080a7aeeced148ad7b811e",
       "state": {
         "step": 18,
         "focusId": "act-11"
@@ -3420,6 +3676,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "The Name of the Rose, Seventh Day, second Night and Last Page. Local events nr-d7-night1, nr-d7-night2 and nr-last-page.",
+      "readingThreshold": {
+        "name-of-the-rose": 7
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "22a535e42c3afa1054368f4e7802df86a19c82d307cefca27605c8461ef238d9",
       "calendar": "Nov 1327 · Canonical Hours",
       "localDate": "Day VII · Night 2",
       "dateCertainty": null,
@@ -3430,10 +3691,21 @@
     },
     {
       "key": "deep-time/deep-time-01",
-      "route": "bible.html#ECC/1:4",
+      "route": "#bible/ECC/1:4",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Ecclesiastes 1:4–7",
+      "readingThreshold": {
+        "engDRA.ECC": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "6a081fc1c5700d46505bfa42f7f08a6d6b661046dcbd0e3cbd3eed0dcf0d648c",
+      "passageLines": [
+        17490,
+        17491,
+        17492,
+        17493
+      ],
       "line": 17490,
       "verseSha256": "97291d134189bf291b9e087f5a76f125b18952e930a5578cba5d05873147ea4f",
       "standalone": "bible.html#ECC/1:4"
@@ -3444,6 +3716,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, Iliad VI, PG 2199 L3302–3313 and L3351–3373",
+      "readingThreshold": {
+        "iliad": 6
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "24f248c99c08b5c9f0be87589d8f20b1b6190f1e9668c07bedfec9c456ad678a",
       "state": {
         "mode": "panel",
         "panelId": "lycia-chryse",
@@ -3457,14 +3734,24 @@
       "route": "#moby-dick",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Melville, Moby-Dick, ch. 105, PG 2701 L17871–17878"
+      "locator": "Melville, Moby-Dick, ch. 105, PG 2701 L17871–17878",
+      "readingThreshold": {
+        "moby-dick": 105
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "8655c995b2f5c25f398ea34e1c7e5b1283bd44c33efaa4592267015d9db857a0"
     },
     {
       "key": "deep-time/deep-time-04",
       "route": "#dying-earth",
       "chart": "map",
       "evidence": "secondary",
-      "locator": "Vance, The Dying Earth, sixth story, Guyal of Sfere, quest for the Curator. Setting and story synopsis."
+      "locator": "Vance, The Dying Earth, sixth story, Guyal of Sfere, quest for the Curator. Setting and story synopsis.",
+      "readingThreshold": {
+        "dying-earth": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "503a1de09cb645edcd63680c92450fe98f2868b090f3969150fba90216c57fd3"
     },
     {
       "key": "deep-time/deep-time-05",
@@ -3472,6 +3759,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Vance, The Eyes of the Overworld, ch. 4, The Sorcerer Pharesm, time displacement. Black Gate review of the April 1966 story.",
+      "readingThreshold": {
+        "dying-earth": 2
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "d48304011f9b8569472968c7b8314ff251902265b2ec70ee6511186d7138f7cf",
       "calendar": "Earlier aeons and the twenty-first aeon",
       "localDate": "A million years earlier",
       "dateCertainty": null,
@@ -3480,10 +3772,18 @@
     },
     {
       "key": "deep-time/deep-time-06",
-      "route": "bible.html#PSA/89:4",
+      "route": "#bible/PSA/89:4",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Psalms 89:4",
+      "readingThreshold": {
+        "engDRA.PSA": 89
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "17839e89b36f0bd9b0493aa18ee218f10e7fd8e396874c1ded6cb54e59de042b",
+      "passageLines": [
+        15546
+      ],
       "line": 15546,
       "verseSha256": "d6b66cba7e9ecf66a4b30305fb670cb44eb8473e130130de2e9c8ea66748bd6f",
       "standalone": "bible.html#PSA/89:4"
@@ -3494,6 +3794,11 @@
       "chart": "diagram",
       "evidence": "secondary",
       "locator": "Liu, Death’s End, part V chapters 4–5, Pluto and the collapse of the Solar System, SuperSummary.",
+      "readingThreshold": {
+        "three-body": 3
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "c9f020683c6583bff36b5301900766de4c22b454deccf7891790302a2c45a670",
       "state": {
         "lens": "tr"
       },
@@ -3505,6 +3810,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Liu, Death’s End, part VI chapters 1–2, Galaxy Year 409 and the return to Planet Blue, SuperSummary.",
+      "readingThreshold": {
+        "three-body": 3
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "f9b7fcf852fb739435611821700499882a3c260fc1b178cd97e4e5f152630c3e",
       "calendar": "Death's End Nine-Era Table",
       "localDate": "About 18.9 million outside years",
       "dateCertainty": null,
@@ -3513,30 +3823,57 @@
     },
     {
       "key": "deep-time/deep-time-09",
-      "route": "bible.html#PSA/101:27",
+      "route": "#bible/PSA/101:27",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Psalms 101:26–28",
+      "readingThreshold": {
+        "engDRA.PSA": 101
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "de520d92f9c77cbd56cc1366fa7dd9118bea61c63cf9bc3ebc6e8dd7b4d05113",
+      "passageLines": [
+        15712,
+        15713,
+        15714
+      ],
       "line": 15713,
       "verseSha256": "912288ea93feaa336d0e93ad06764e0e1fdd712eae7b43260b321c8e8b186c40",
       "standalone": "bible.html#PSA/101:27"
     },
     {
       "key": "deep-time/deep-time-10",
-      "route": "bible.html#REV/21:1",
+      "route": "#bible/REV/21:1",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Apocalypse 21:1–2",
+      "readingThreshold": {
+        "engDRA.REV": 21
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "4de810569253c22d0081cdfec17009b7d6399f53e74a14a3be0b026b0f188d29",
+      "passageLines": [
+        35764,
+        35765
+      ],
       "line": 35764,
       "verseSha256": "40a7e3f07534338cdb354b444d0a40789f8529ff2f30bfcde954606046b2d312",
       "standalone": "bible.html#REV/21:1"
     },
     {
       "key": "enclosure/enclosure-01",
-      "route": "bible.html#GEN/7:16",
+      "route": "#bible/GEN/7:16",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, GEN 7:16",
+      "readingThreshold": {
+        "engDRA.GEN": 7
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "c0b6bb2c40cf9e82166ccbf949d80c62cc92dc5f103102ec113d134ee92a8a85",
+      "passageLines": [
+        176
+      ],
       "line": 176,
       "verseSha256": "02904181289888ae22a53aedb2126a1c9d5a6f222e9fc5a39316f852af36d6c5",
       "standalone": "bible.html#GEN/7:16"
@@ -3547,10 +3884,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Odyssey IX, PG 1727 L3989–4000, 4156–4201",
+      "readingThreshold": {
+        "odyssey": 9
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "d1d11ebb7208f37885e6d8781f584a89d4e2cf9f5c5d07a4327ee813db66630f",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Before Ogygia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book IX",
+      "targetLocator": "Book IX · Butler (PG 1727), lines 4091, 4118, 4233",
       "pointer": "/events/6"
     },
     {
@@ -3558,7 +3900,12 @@
       "route": "#dracula",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Stoker, Dracula II, Harker, 8 May, PG 345 L1101–1119"
+      "locator": "Stoker, Dracula II, Harker, 8 May, PG 345 L1101–1119",
+      "readingThreshold": {
+        "dracula": 2
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "2b50e5e14073cbc2538ce5bfa7e8b5ba82ce5ea4405cda2f1d2edb2fe02a88e7"
     },
     {
       "key": "enclosure/enclosure-04",
@@ -3566,6 +3913,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Stoker, Dracula IV, Harker, 19 May, PG 345 L1656–1681",
+      "readingThreshold": {
+        "dracula": 4
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "38fa3c1317613d637c74424dfbf58dcb46ec31f205674a3a2fab990550c5185d",
       "state": {
         "mode": "disputed-highlight"
       },
@@ -3577,6 +3929,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, chapters 15–16, PG 1184 L6701–6747, 6989–7004",
+      "readingThreshold": {
+        "monte-cristo": 16
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "85a3458ca9c13cd6da65fb5a6bfe5e747a5c16972f08d364117f994ab87db09f",
       "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
       "localDate": "c. 1820–1828",
       "dateCertainty": null,
@@ -3588,7 +3945,12 @@
       "route": "#monte-cristo",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Dumas, The Count of Monte Cristo, chapters 20–21, PG 1184 L9312–9324, 9473–9501, 9573–9592"
+      "locator": "Dumas, The Count of Monte Cristo, chapters 20–21, PG 1184 L9312–9324, 9473–9501, 9573–9592",
+      "readingThreshold": {
+        "monte-cristo": 21
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "f2e24ab3600615ef36f653c3a051f4e9d6c2d52390cb0ed260ec70ccdb30a56e"
     },
     {
       "key": "enclosure/enclosure-07",
@@ -3596,6 +3958,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, Odyssey XXIII, PG 1727 L10127–10158",
+      "readingThreshold": {
+        "odyssey": 23
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "8e19fd08a23fb2cd5107b12ef963198624d239d5473709287457389dc0030237",
       "state": {
         "mode": "cone",
         "focusId": "odysseus",
@@ -3612,6 +3979,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, Odyssey XXIII, PG 1727 L10205–10251",
+      "readingThreshold": {
+        "odyssey": 23
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "79da167670d90a752996f096ecbf9b1d6bfc251e9bd2a2c76758f52872095a7e",
       "state": {
         "lens": "penelope",
         "step": 7
@@ -3620,30 +3992,55 @@
     },
     {
       "key": "enclosure/enclosure-09",
-      "route": "bible.html#REV/21:25",
+      "route": "#bible/REV/21:25",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, REV 21:25",
+      "readingThreshold": {
+        "engDRA.REV": 21
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "0b63d75eb6a952ff4d0e389b3f9603933630c64cdd720c918786cd109ffa3b07",
+      "passageLines": [
+        35788
+      ],
       "line": 35788,
       "verseSha256": "3cafaa6bcb10f05fcfa718583c4afe077a22f2d9f56726266d4cbe20d78f8c70",
       "standalone": "bible.html#REV/21:25"
     },
     {
       "key": "enclosure/enclosure-10",
-      "route": "bible.html#REV/21:27",
+      "route": "#bible/REV/21:27",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, REV 21:27",
+      "readingThreshold": {
+        "engDRA.REV": 21
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "80744f85a536d117812f4c12bb1f7835ca0a674848c705a63838feb171150941",
+      "passageLines": [
+        35790
+      ],
       "line": 35790,
       "verseSha256": "365aa6407fe7f7d39ca25e6fe52b5929109cf6fd1eff4f1ad28f22532d8325bb",
       "standalone": "bible.html#REV/21:27"
     },
     {
       "key": "futures/futures-01",
-      "route": "bible.html#JON/3:4",
+      "route": "#bible/JON/3:4",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Jonas 3:3–4",
+      "readingThreshold": {
+        "engDRA.JON": 3
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "66b3edea48d9cbf7ae5e62db792384ac1722905458d1b54b376342fac95bd068",
+      "passageLines": [
+        22905,
+        22906
+      ],
       "line": 22906,
       "verseSha256": "9e7bc743a74776ace3d743764875c047cd20021758e38fcaee71372e70a6c0e9",
       "standalone": "bible.html#JON/3:4"
@@ -3654,6 +4051,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, Iliad IX, PG 2199 L4921–4953",
+      "readingThreshold": {
+        "iliad": 9
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "28778445f9d33fab3a5a36e97461dde8f8dd9e38ecc71cdd528ab3b9eeb94b8a",
       "state": {
         "step": 3
       },
@@ -3665,6 +4067,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, Iliad XX, PG 2199 L11609–11615 and L11651–11658",
+      "readingThreshold": {
+        "iliad": 20
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "74559b542317e33a6104d7bb919f6ff2209b8afe51a5a7f5419962ffae7a66f3",
       "state": {
         "mode": "cone",
         "focusId": "tros",
@@ -3681,10 +4088,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Iliad XX, PG 2199 L11700–11716 and L11726–11742",
+      "readingThreshold": {
+        "iliad": 20
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "11a75bba13f91c7d623edd699569a930d2ce8c8847c6e6d8f677f4cbd438aadd",
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Day 27 · Morning",
       "dateCertainty": null,
-      "targetLocator": "Book XX.1–340",
+      "targetLocator": "Book XX.1–340 · Butler (PG 2199), lines 11473, 11699, 11726",
       "pointer": "/events/24"
     },
     {
@@ -3692,7 +4104,12 @@
       "route": "#aeneid",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Dryden, Aeneid III, PG 228 L2749 and L2817–2828"
+      "locator": "Dryden, Aeneid III, PG 228 L2749 and L2817–2828",
+      "readingThreshold": {
+        "aeneid": 3
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "0cb0e3da8a311f5f9a4a293445101796b52ba7fee6e6ddfbf5b6229327d6a3b9"
     },
     {
       "key": "futures/futures-06",
@@ -3700,6 +4117,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dryden, Aeneid VI, PG 228 L6840–6878",
+      "readingThreshold": {
+        "aeneid": 6
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "83f59dc579d9055d36bd47735897d2cc7c655441c2af36f24f82a3d774bd0418",
       "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
       "localDate": "Future (+1 to +1,160 yrs)",
       "dateCertainty": "canonical",
@@ -3712,6 +4134,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Dark S3E8, The Paradise, roadside warning and return to Tannhaus, TV Guide finale recap",
+      "readingThreshold": {
+        "dark": 26
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "80bb1954c6e66d3c3c9eb4946f571d629b72b1c0b073ad19ec6299059b855fc2",
       "calendar": "Winden · 1888–2053 · Three worlds",
       "localDate": "1971 · Revised outcome",
       "dateCertainty": null,
@@ -3724,6 +4151,11 @@
       "chart": "diagram",
       "evidence": "secondary",
       "locator": "Dark S3E8, The Paradise, dissolution and final dinner, TV Guide finale recap",
+      "readingThreshold": {
+        "dark": 26
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "35aeee102d7fc400234edcaa16baed916cfde9bd16653dd7afb0963dba71c4d6",
       "state": {
         "mode": "untie",
         "step": 210
@@ -3732,20 +4164,47 @@
     },
     {
       "key": "futures/futures-09",
-      "route": "bible.html#JON/3:10",
+      "route": "#bible/JON/3:10",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Jonas 3:5–10",
+      "readingThreshold": {
+        "engDRA.JON": 3
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "cc27afefe7512f42f9a1193888b7f491decb9997d1744473efd8215297409962",
+      "passageLines": [
+        22907,
+        22908,
+        22909,
+        22910,
+        22911,
+        22912
+      ],
       "line": 22912,
       "verseSha256": "9132b6f0f77e99253426fc0b52181d4cda697383dccaf3b000e237853daa94a7",
       "standalone": "bible.html#JON/3:10"
     },
     {
       "key": "futures/futures-10",
-      "route": "bible.html#JON/4:11",
+      "route": "#bible/JON/4:11",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Jonas 4:5–11",
+      "readingThreshold": {
+        "engDRA.JON": 4
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "8249d897bce4facbe52237018cf6fde92a5fc715657ee970ebe81a4af8f5f4f0",
+      "passageLines": [
+        22917,
+        22918,
+        22919,
+        22920,
+        22921,
+        22922,
+        22923
+      ],
       "line": 22923,
       "verseSha256": "c96aa9c0ba0df6942feb35b8d9014d5a859b7e3bf93e9de4df4043f57f60c344",
       "standalone": "bible.html#JON/4:11"
@@ -3755,7 +4214,12 @@
       "route": "#iliad",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Butler, The Iliad, PG 2199, Book I, L369–401"
+      "locator": "Butler, The Iliad, PG 2199, Book I, L369–401",
+      "readingThreshold": {
+        "iliad": 1
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "66e6b370381ff955e798374907cc6ce80acd77f7336c6bed38ef5c5ad7113f20"
     },
     {
       "key": "honour/honour-02",
@@ -3763,6 +4227,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, The Iliad, PG 2199, Book VI, L3350–3386",
+      "readingThreshold": {
+        "iliad": 6
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "9702db71b200151f608d724478de6551123247a55b8ccb87db7fcb6136a4b2ac",
       "state": {
         "mode": "panel",
         "panelId": "lycia-chryse",
@@ -3777,6 +4246,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, The Iliad, PG 2199, Books I and IX, L94–114, 4820–4835, 5162–5166",
+      "readingThreshold": {
+        "iliad": 9
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "dc0489d2d470c970ade071acbb1844da60433db85be260f679c865864e858a9f",
       "state": {
         "mode": "claims-only"
       },
@@ -3788,28 +4262,56 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, The Iliad, PG 2199, Book XIX, L11259–11268",
+      "readingThreshold": {
+        "iliad": 19
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "a35d9c9062f50ed226064240a2f7752984c80eb0ed9f0667f620e0ebc69929c5",
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Day 27 · Dawn",
       "dateCertainty": null,
-      "targetLocator": "Book XIX.40–281",
+      "targetLocator": "Book XIX.40–281 · Butler (PG 2199), lines 11107, 11259, 11270",
       "pointer": "/events/23"
     },
     {
       "key": "honour/honour-05",
-      "route": "bible.html#GEN/14:23",
+      "route": "#bible/GEN/14:23",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, GEN 14:21–24",
+      "readingThreshold": {
+        "engDRA.GEN": 14
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "d9b33d2966b9e1cdb8fed0503b3de7501fe5e362a54e2c128c45773a528648e9",
+      "passageLines": [
+        358,
+        359,
+        360,
+        361
+      ],
       "line": 360,
       "verseSha256": "081d2466b133bea1061d69dcd189c96b59cd4eed9467b8bce0319b7d17742934",
       "standalone": "bible.html#GEN/14:23"
     },
     {
       "key": "honour/honour-06",
-      "route": "bible.html#1SA/30:24",
+      "route": "#bible/1SA/30:24",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 1 Kings (1SA) 30:21–25",
+      "readingThreshold": {
+        "engDRA.1SA": 30
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "fb2609e09d1a15b2dd05003796fb0c7ffdd6b4e2dbf7264ed73e32c7c0526381",
+      "passageLines": [
+        7996,
+        7997,
+        7998,
+        7999,
+        8000
+      ],
       "line": 7999,
       "verseSha256": "ddac858ce2973a8ae02e065a4c512bd5086f06688814daa5d18bb1da037792e9",
       "standalone": "bible.html#1SA/30:24"
@@ -3820,6 +4322,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Melville, Moby-Dick, PG 2701, Ch. 36, L6718–6738",
+      "readingThreshold": {
+        "moby-dick": 36
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "90d9309eb0f595f3831002c67cac8197cda4c31a40edf749f544ce309720fe1d",
       "calendar": "Voyage sequence and chapter numbers",
       "localDate": "Ch. 36",
       "dateCertainty": null,
@@ -3832,6 +4339,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Melville, Moby-Dick, PG 2701, Ch. 133, L20840–20849, 21145–21150",
+      "readingThreshold": {
+        "moby-dick": 133
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "63e750c531fba15c0d1fc4358c85d2de6d98ec0846b87bcc9ce33541716f6706",
       "state": {
         "step": 5,
         "focusId": "ahab-self-claim"
@@ -3844,6 +4356,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, PG 1184, Ch. 30, L14128–14179",
+      "readingThreshold": {
+        "monte-cristo": 30
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "f293b0d0e4c768b5b67514bd15a2b729dbcdd65ed4b8202b9882062ad8c490c1",
       "calendar": "1498 · 1815–1838 CE (Restoration & July Monarchy)",
       "localDate": "5 September 1829",
       "dateCertainty": null,
@@ -3852,20 +4369,58 @@
     },
     {
       "key": "honour/honour-10",
-      "route": "bible.html#MAT/18:28",
+      "route": "#bible/MAT/18:28",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, MAT 18:24–34",
+      "readingThreshold": {
+        "engDRA.MAT": 18
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "8f48892854b31ca0e4a6d008f2a6c56f0581831edd34ea390f2bfc632196cd5e",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        28466,
+        28467,
+        28468,
+        28469,
+        28470,
+        28471,
+        28472,
+        28473,
+        28474,
+        28475,
+        28476
+      ],
       "line": 28470,
       "verseSha256": "b369c5113d341766188ac49267894877628430d70c8580044a9da610eb22e0cf",
       "standalone": "bible.html#MAT/18:28"
     },
     {
       "key": "loops/loops-01",
-      "route": "bible.html#GEN/27:22",
+      "route": "#bible/GEN/27:22",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Genesis 27:16–24",
+      "readingThreshold": {
+        "engDRA.GEN": 27
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "28defc2ba177b43c89fa505b3033a8e1793e7ba74c1c419d8e123acb66ff2d0b",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        752
+      ],
       "line": 750,
       "verseSha256": "c827e12b0dbd6394f78b15a22ad76a11cb2720a0241197a93c17f264d8c92d45",
       "standalone": "bible.html#GEN/27:22"
@@ -3876,10 +4431,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Odyssey XIX, PG 1727 L8696–8765",
+      "readingThreshold": {
+        "odyssey": 19
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "1c736e04551449f610214bf19f6420586543aa0f434b3b7c5dd7b2f09214a9e6",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 38",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XIX",
+      "targetLocator": "Book XIX.392–469 · Foot washing and recognition · Butler (PG 1727), lines 8700, 8761–8764",
       "pointer": "/events/37"
     },
     {
@@ -3888,6 +4448,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, Odyssey XIX and XXIV, PG 1727 L8761–8765 and L10643–10661",
+      "readingThreshold": {
+        "odyssey": 24
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "178f1f066eb775cbbaa8fef58d7851ed4e4897fe6eb8d514e05b8c13d47a51ad",
       "state": {
         "focusId": "scar",
         "filterIds": [
@@ -3900,20 +4465,51 @@
     },
     {
       "key": "loops/loops-04",
-      "route": "bible.html#GEN/37:33",
+      "route": "#bible/GEN/37:33",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Genesis 27:16–23 and 37:31–33",
+      "readingThreshold": {
+        "engDRA.GEN": 37
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "3969eb2597cdbd817dbf4b52514adc116648e095dfb43ae1a0ca354ea4d2e6b7",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        1115,
+        1116,
+        1117
+      ],
       "line": 1117,
       "verseSha256": "c74509202c3a4abaffc82c94d41390194be1172684f176b4def5fec9a7914062",
       "standalone": "bible.html#GEN/37:33"
     },
     {
       "key": "loops/loops-05",
-      "route": "bible.html#GEN/38:25",
+      "route": "#bible/GEN/38:25",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims, Genesis 38:17–18 and 38:25–26",
+      "readingThreshold": {
+        "engDRA.GEN": 38
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "1594902571a912baa71c81cba241b54f38e5055cdf5a148e4d002c58b96b46d4",
+      "passageLines": [
+        1137,
+        1138,
+        1145,
+        1146
+      ],
       "line": 1145,
       "verseSha256": "14adedb66a7d05322acfa2e1518dc5c077adc6ddb877f0a67b0819ec81d3ec70",
       "standalone": "bible.html#GEN/38:25"
@@ -3923,7 +4519,12 @@
       "route": "#monte-cristo",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Dumas, The Count of Monte Cristo, ch. 43, PG 1184 L23254–23271"
+      "locator": "Dumas, The Count of Monte Cristo, ch. 43, PG 1184 L23254–23271",
+      "readingThreshold": {
+        "monte-cristo": 43
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "e8ea14396d843e6f4b6a911df1d1ab395c00c150bb43ae2ca7d08ffe2846c082"
     },
     {
       "key": "loops/loops-07",
@@ -3931,6 +4532,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, chs. 56 and 110, PG 1184 L31000–31021 and L57749–57776",
+      "readingThreshold": {
+        "monte-cristo": 110
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "e248556f9921fc9d6ddc0f1a6a0c2ab3bfd7e9006edef88106322e943f8813f2",
       "state": {
         "mode": "cone",
         "focusId": "benedetto",
@@ -3947,6 +4553,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, ch. 110, PG 1184 L57749–57782",
+      "readingThreshold": {
+        "monte-cristo": 110
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "0e1e25dc75bfa13f20f4ced095b9a5db5f26ca41e63561051a17d761026f492a",
       "state": {
         "focusId": "benedetto",
         "hops": 2,
@@ -3964,6 +4575,11 @@
       "chart": "genealogy",
       "evidence": "secondary",
       "locator": "Dark S2E8, Endings and Beginnings, Noah’s discovery, episode 8 section of The Nerd Daily recap",
+      "readingThreshold": {
+        "dark": 18
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "9e7c67a5edd9135b915bda440dbb74f5304735557b29e2ea5e3a3fa5a3a56e01",
       "state": {
         "mode": "cone",
         "focusId": "charlotte",
@@ -3980,6 +4596,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Dark S3E7, Between the Time, removal of baby Charlotte and placement with Tannhaus, Show Snob recap",
+      "readingThreshold": {
+        "dark": 25
+      },
+      "sourcePin": "542e91773fdba05ab39e1af51f006202962aa65e",
+      "promptSha256": "824893613ef76109742742358a9208e72a24e6270a9bee4844b3ec515a8e8a87",
       "calendar": "Winden · 1888–2053 · Three worlds",
       "localDate": "2041",
       "dateCertainty": null,
@@ -3988,30 +4609,54 @@
     },
     {
       "key": "news/news-01",
-      "route": "bible.html#2SA/18:23",
+      "route": "#bible/2SA/18:23",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2SA 18:23",
+      "readingThreshold": {
+        "engDRA.2SA": 18
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "e908e2bdcd30ea0bc631781bd94a5d6584bb9c39ca3d1f2155cfa498b23e7daf",
+      "passageLines": [
+        8498
+      ],
       "line": 8498,
       "verseSha256": "d000dfea5da5f325b348ffed10cbb701524a302901336d434c2f8610ba5446e7",
       "standalone": "bible.html#2SA/18:23"
     },
     {
       "key": "news/news-02",
-      "route": "bible.html#2SA/18:29",
+      "route": "#bible/2SA/18:29",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2SA 18:29",
+      "readingThreshold": {
+        "engDRA.2SA": 18
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "3568796b4797be0022e4371fe70624c7144f823d2e5410770aa498b7723dc257",
+      "passageLines": [
+        8504
+      ],
       "line": 8504,
       "verseSha256": "ebb27113c5f409ac50680e32884efd49256bae037f03b332cd5b286334d13590",
       "standalone": "bible.html#2SA/18:29"
     },
     {
       "key": "news/news-03",
-      "route": "bible.html#2SA/18:32",
+      "route": "#bible/2SA/18:32",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, 2SA 18:32",
+      "readingThreshold": {
+        "engDRA.2SA": 18
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "28fe04c57296c4bfe8e99a82683a5030e767c56b1418c1889ab32edd087b6bd0",
+      "passageLines": [
+        8507
+      ],
       "line": 8507,
       "verseSha256": "8ae628d99635b26e94c360a610d570726aac36a61927ad7bddf3ce62092cc3bc",
       "standalone": "bible.html#2SA/18:32"
@@ -4021,7 +4666,12 @@
       "route": "#odyssey",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Butler, Odyssey XV, PG 1727 L6968–6978"
+      "locator": "Butler, Odyssey XV, PG 1727 L6968–6978",
+      "readingThreshold": {
+        "odyssey": 15
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "64a9292cbc55438842f95a0af4d61e363e034e74446e09f23570b15bd0295fdd"
     },
     {
       "key": "news/news-05",
@@ -4029,10 +4679,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, Odyssey XVI, PG 1727 L7303–7333",
+      "readingThreshold": {
+        "odyssey": 16
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "eade1a188e051027eeb132bf8cf99a56d5eccc89d852ae91d9e7ebefe69c64b8",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Year 10 · Day 37",
       "dateCertainty": "inferred",
-      "targetLocator": "Book XVI",
+      "targetLocator": "Book XVI · Butler (PG 1727), lines 7048, 7183, 7212, 7264, 7414",
       "pointer": "/events/34"
     },
     {
@@ -4041,6 +4696,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, chapter 7, PG 1184 L3307–3313, 3363–3369",
+      "readingThreshold": {
+        "monte-cristo": 7
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "efa918c7c5136c0c3b71e74f740f784980672613bda4b59bcd50fff3a76fb44a",
       "state": {
         "mode": "panel",
         "panelId": "noirtier-villefort",
@@ -4055,6 +4715,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Dumas, The Count of Monte Cristo, chapter 61, PG 1184 L33994–34033",
+      "readingThreshold": {
+        "monte-cristo": 61
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "94d97c27a377ae6fccac250c5e1cad8c385f28ac3cf6621ad55eddd3b580182d",
       "state": {
         "focusId": "danglars",
         "hops": 2,
@@ -4070,7 +4735,12 @@
       "route": "#dracula",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Stoker, Dracula XXIV, plan of campaign, PG 345 L13202–13211"
+      "locator": "Stoker, Dracula XXIV, plan of campaign, PG 345 L13202–13211",
+      "readingThreshold": {
+        "dracula": 24
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "ed43f55ad19679d3b6f17cc4e44fd99c6360ebb306b891f62332d6af90288c43"
     },
     {
       "key": "news/news-09",
@@ -4078,6 +4748,12 @@
       "chart": "timeline",
       "evidence": "disputed",
       "locator": "Stoker, Dracula XXV–XXVI, PG 345 L13771–13786, 14023–14027, 14117–14119",
+      "readingThreshold": {
+        "dracula": 26
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "f8b4e4dcc49a8f67133890210d2bd53fa630f7c23fd1a670614cbe90703eb431",
+      "promptUpdated": true,
       "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
       "localDate": "28 Oct",
       "dateCertainty": null,
@@ -4088,20 +4764,43 @@
     },
     {
       "key": "news/news-10",
-      "route": "bible.html#ACT/28:15",
+      "route": "#bible/ACT/28:15",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, ACT 28:15",
+      "readingThreshold": {
+        "engDRA.ACT": 28
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "dccf7372a0af8937fa2cca1e588afd8b879ac04a179ef3dceedc5f2c99cc23da",
+      "passageLines": [
+        32626
+      ],
       "line": 32626,
       "verseSha256": "36df689cc03ae85e978f286916e6c9d2add0aa0c77f3e29fdc9ee364916bc2f2",
       "standalone": "bible.html#ACT/28:15"
     },
     {
       "key": "sea/sea-01",
-      "route": "bible.html#EZE/27:8",
+      "route": "#bible/EZE/27:8",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, EZE 27:2–9",
+      "readingThreshold": {
+        "engDRA.EZE": 27
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "8f1810f525e96dc2d65e2446921b638a92f4bde80d13976064d185b6f80d02e6",
+      "passageLines": [
+        21291,
+        21292,
+        21293,
+        21294,
+        21295,
+        21296,
+        21297,
+        21298
+      ],
       "line": 21297,
       "verseSha256": "e5a1f186cbf8806086d030d5132a7ae689a238422afadd1856654f2ec9952287",
       "standalone": "bible.html#EZE/27:8"
@@ -4111,7 +4810,12 @@
       "route": "#aeneid",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Dryden, The Aeneid, PG 228, Book I, L576–619"
+      "locator": "Dryden, The Aeneid, PG 228, Book I, L576–619",
+      "readingThreshold": {
+        "aeneid": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "8456067cd826f46e7ad5155bead611b68fa6aba20b2f7f7786a1edd8dab02fbb"
     },
     {
       "key": "sea/sea-03",
@@ -4119,6 +4823,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Dryden, The Aeneid, PG 228, Book I, L1035–1060, 1115–1135",
+      "readingThreshold": {
+        "aeneid": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "57135715c5504cc5f46c6e3c0770106bb4111048a6e6357184bbcf9f1ff903d8",
       "state": {
         "mode": "atlas",
         "edgeLens": "ontological",
@@ -4132,6 +4841,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Butler, The Odyssey, PG 1727, Book V, L2467–2493",
+      "readingThreshold": {
+        "odyssey": 5
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "f0100631fd00c7d64891a85aa72faf36686f5cf2a7c6e9bd0a13d876917f3198",
       "state": {
         "lens": "raft-clock"
       },
@@ -4143,28 +4857,63 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, The Odyssey, PG 1727, Book X, L4308–4342",
+      "readingThreshold": {
+        "odyssey": 10
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "75f028ab0eea799a2892565edf9571def75ef5bb527ab19987f0c981de15af3a",
       "calendar": "Forty-day reconstruction with earlier voyages",
       "localDate": "Before Ogygia",
       "dateCertainty": "inferred",
-      "targetLocator": "Book X",
+      "targetLocator": "Book X · Butler (PG 1727), lines 4312, 4322, 4336",
       "pointer": "/events/7"
     },
     {
       "key": "sea/sea-06",
-      "route": "bible.html#JON/1:5",
+      "route": "#bible/JON/1:5",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, JON 1:3–7, 12–15",
+      "readingThreshold": {
+        "engDRA.JON": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "8e34d647407b93403f210cdbb5e06420e6401cf0ed9c570566405498532ea3e4",
+      "scriptureRevision": true,
+      "promptUpdated": true,
+      "passageLines": [
+        22878,
+        22879,
+        22880,
+        22881,
+        22882,
+        22887,
+        22888,
+        22889,
+        22890
+      ],
       "line": 22880,
       "verseSha256": "862e0b16ac11e2525187c76c486397b00c6214e473b7be5264c64e043df8e28e",
       "standalone": "bible.html#JON/1:5"
     },
     {
       "key": "sea/sea-07",
-      "route": "bible.html#MAR/4:38",
+      "route": "#bible/MAR/4:38",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, MAR 4:36–40",
+      "readingThreshold": {
+        "engDRA.MAR": 4
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "f090cf9a7c11dc08c4932df7b986191ad1fcea14fe7f7ddc937cd340ba913a9f",
+      "passageLines": [
+        29074,
+        29075,
+        29076,
+        29077,
+        29078
+      ],
       "line": 29076,
       "verseSha256": "5155a5e700c0eb019c3bb40594119272769249ae3749ebf95250dcb9973228ef",
       "standalone": "bible.html#MAR/4:38"
@@ -4175,6 +4924,11 @@
       "chart": "timeline",
       "evidence": "disputed",
       "locator": "Dryden, The Aeneid, PG 228, Books V and VI, L5558–5607, 6096–6128",
+      "readingThreshold": {
+        "aeneid": 6
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "7abf7c501de7971807afa48e8e626d7848a83b56afa146392a67cbf031057b4d",
       "calendar": "Books I–XII narration (X) against Troy, seven-year voyage, Italy, and prospective Rome (Y)",
       "localDate": "Year 7 · Book V",
       "dateCertainty": "canonical",
@@ -4183,20 +4937,44 @@
     },
     {
       "key": "sea/sea-09",
-      "route": "bible.html#ACT/27:31",
+      "route": "#bible/ACT/27:31",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, ACT 27:30–32, 37–38",
+      "readingThreshold": {
+        "engDRA.ACT": 27
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "dc2f97a35888b4bcf09851cbf3877a71a1eb05146fd0ca86f2c59a0f3c3e7602",
+      "passageLines": [
+        32597,
+        32598,
+        32599,
+        32604,
+        32605
+      ],
       "line": 32598,
       "verseSha256": "3f7925d2b0616dc769b1edb56a4246cdb6ea9f739407a2a9e51c4564a68d9002",
       "standalone": "bible.html#ACT/27:31"
     },
     {
       "key": "sea/sea-10",
-      "route": "bible.html#EZE/27:29",
+      "route": "#bible/EZE/27:29",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, EZE 27:25–29",
+      "readingThreshold": {
+        "engDRA.EZE": 27
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "65991c147b39cef30b1de9e7c35b77140b0fbddd787510f7f4d89571fd947523",
+      "passageLines": [
+        21314,
+        21315,
+        21316,
+        21317,
+        21318
+      ],
       "line": 21318,
       "verseSha256": "b10013d24c05b62566bde4bab9d59dc0736aacceebfb88d0efbac4a6f8d93110",
       "standalone": "bible.html#EZE/27:29"
@@ -4206,7 +4984,12 @@
       "route": "#moby-dick",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Melville, Moby-Dick 7, The Chapel, PG 2701 lines 2075–2105. Ishmael qualifies his recollection of the inscriptions."
+      "locator": "Melville, Moby-Dick 7, The Chapel, PG 2701 lines 2075–2105. Ishmael qualifies his recollection of the inscriptions.",
+      "readingThreshold": {
+        "moby-dick": 7
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "7f074610769391ee7764dbf9fa9ba1c61c1e0826f56e7499ea085aae913bfb9c"
     },
     {
       "key": "shadow/shadow-02",
@@ -4214,6 +4997,11 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Moby-Dick 128, PG 2701 lines 20288–20301 and 20312–20346",
+      "readingThreshold": {
+        "moby-dick": 128
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "969426b9b807ac9e11ada358f21f80b9affb79570f1d802d03a8f41341cee0fa",
       "calendar": "Voyage sequence and chapter numbers",
       "localDate": "Ch. 128",
       "dateCertainty": null,
@@ -4222,10 +5010,20 @@
     },
     {
       "key": "shadow/shadow-03",
-      "route": "bible.html#JER/31:15",
+      "route": "#bible/JER/31:15",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, JER 31:15–17. Compare Moby-Dick 128, PG 2701 lines 20343–20346.",
+      "readingThreshold": {
+        "engDRA.JER": 31
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "aa45f851eb9d40ff4227e133958b3b028098f039a55931360057143748113570",
+      "passageLines": [
+        19876,
+        19877,
+        19878
+      ],
       "line": 19876,
       "verseSha256": "fdda7613cac4130b35ed906df1ca0398cf12eb73e57b226cf19c11b3c48fea06",
       "standalone": "bible.html#JER/31:15"
@@ -4236,6 +5034,11 @@
       "chart": "diagram",
       "evidence": "secondary",
       "locator": "McCarthy, Outer Dark, digging scene, Sepich index pp. 29–33, local od-empty-grave and testimony witness w-rinthy",
+      "readingThreshold": {
+        "outer-dark": 1
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "9b20104b3a3119dd9bc9af0511fbb5ef2e9951d169981b87afa89cd94d03d79c",
       "state": {
         "focusId": "w-rinthy"
       },
@@ -4247,6 +5050,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "McCarthy, The Crossing IV, third journey and corridos, local bt-search and bt-boyd-corrido",
+      "readingThreshold": {
+        "border-trilogy": 2
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "9e13cb7f0963bb97c167326cc0586e1abab73e8a20b95d8cb9a58142647ad9f7",
       "calendar": "20th-Century US–Mexico Borderlands Gregorian Chronology",
       "localDate": "Reports on the third trip",
       "dateCertainty": "inferred",
@@ -4259,6 +5067,11 @@
       "chart": "genealogy",
       "evidence": "secondary",
       "locator": "Crowley, Little, Big, Book Two, Sophie’s sleeping household, local lb-lilac-stolen",
+      "readingThreshold": {
+        "little-big": 2
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "77684440e200e225cf7d703143f3143a80713ad7b6fc82faaf432e147ebafa72",
       "state": {
         "mode": "atlas",
         "edgeLens": "ontological",
@@ -4272,6 +5085,11 @@
       "chart": "timeline",
       "evidence": "secondary",
       "locator": "Little, Big, Book Six, chapter 2, A Parliament, local lb-lilac-returns",
+      "readingThreshold": {
+        "little-big": 6
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "4bc010ccddd1f97dd5453e6fb448a3f58671a20b6e85b2c8dee9f6129283ef58",
       "calendar": "Six books, family generations and the Tale",
       "localDate": "Before Midsummer",
       "dateCertainty": null,
@@ -4284,6 +5102,11 @@
       "chart": "diagram",
       "evidence": "secondary",
       "locator": "Pynchon, Vineland 10, Ditzah’s films, local vl-screening and film-reel-derivation",
+      "readingThreshold": {
+        "vineland": 10
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "7b1b384a7e293cc1c1d194ee88326b03cd64b35887826f10dd2fdbd724291120",
       "state": {
         "mode": "channel-trace"
       },
@@ -4295,6 +5118,11 @@
       "chart": "genealogy",
       "evidence": "secondary",
       "locator": "Vineland 15, Traverse–Becker reunion, local vl-anderson-reunion",
+      "readingThreshold": {
+        "vineland": 15
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "608eff4484bd66fc86ffbb3213e4e4fed189e3b4947f04092ec890e08c795b5e",
       "state": {
         "mode": "cone",
         "focusId": "frenesi-gates",
@@ -4311,6 +5139,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Moby-Dick 128 and Epilogue, PG 2701 lines 20335–20346 and 21962–21976",
+      "readingThreshold": {
+        "moby-dick": 136
+      },
+      "sourcePin": "7edf9e27f456c055e5f14b13d79aec6768dbd323",
+      "promptSha256": "b755421f9180db967c4c7959824860f511afd6b73ca41d35e1fe7a73da9049f6",
       "state": {
         "step": 7,
         "focusId": "g08",
@@ -4322,10 +5155,21 @@
     },
     {
       "key": "vertical/vertical-01",
-      "route": "bible.html#GEN/1:7",
+      "route": "#bible/GEN/1:7",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, GEN 1:6–9",
+      "readingThreshold": {
+        "engDRA.GEN": 1
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "4a159dcb3fbcaef7b22b09119b5d70c09558710ababc3a52439486ce077dea4e",
+      "passageLines": [
+        6,
+        7,
+        8,
+        9
+      ],
       "line": 7,
       "verseSha256": "956c546c59e96657e46c8a144b2239ae7fae03052be07d7ed1441610c46a0d0c",
       "standalone": "bible.html#GEN/1:7"
@@ -4336,10 +5180,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Butler, The Iliad, PG 2199, Book I, L527–542",
+      "readingThreshold": {
+        "iliad": 1
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "841a1bc1161732d2b532065070db31abce99173e6b55728f29a7f5b7a26af263",
       "calendar": "51-day Wrath of Achilles with ancestral recalls & post-war wall erasure",
       "localDate": "Day 21",
       "dateCertainty": null,
-      "targetLocator": "Book I.493–530",
+      "targetLocator": "Book I.493–530 · Butler (PG 2199), lines 523–563",
       "pointer": "/events/8"
     },
     {
@@ -4347,7 +5196,12 @@
       "route": "#iliad",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Butler, The Iliad, PG 2199, Book VIII, L4078–4097"
+      "locator": "Butler, The Iliad, PG 2199, Book VIII, L4078–4097",
+      "readingThreshold": {
+        "iliad": 8
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "c1f4121cbfc7915a9d0bf91ab3394c38a8f3c94a6f072be8168a06e93d7eace3"
     },
     {
       "key": "vertical/vertical-04",
@@ -4355,6 +5209,11 @@
       "chart": "genealogy",
       "evidence": "primary",
       "locator": "Butler, The Iliad, PG 2199, Book XV, L8425–8439",
+      "readingThreshold": {
+        "iliad": 15
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "389862a1ef8a2ac7614532b11fc99554964b270a0a8ec2e6e84865b132bc679f",
       "state": {
         "mode": "atlas",
         "edgeLens": "ontological",
@@ -4368,6 +5227,11 @@
       "chart": "diagram",
       "evidence": "primary",
       "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XI, L2142–2156, 2190–2208",
+      "readingThreshold": {
+        "divine-comedy": 11
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "a1c4dca6ad3889d4f357d45611191b52e0472a10df93b67286df5c3aa677efad",
       "state": {
         "focusId": "fraud-cat"
       },
@@ -4379,10 +5243,15 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6674–6704, 6718–6748",
+      "readingThreshold": {
+        "divine-comedy": 34
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "682bad7b36bf733814afeb23ee4258a7255747db66b3945751a491b577abeb1e",
       "calendar": "Easter 1300 · reconstructed hours",
       "localDate": "Apr 9 · Southern morning",
       "dateCertainty": "inferred",
-      "targetLocator": "Inferno XXXIV",
+      "targetLocator": "Inferno XXXIV.76–90, 94–118",
       "pointer": "/events/17"
     },
     {
@@ -4390,7 +5259,12 @@
       "route": "#divine-comedy",
       "chart": "map",
       "evidence": "primary",
-      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6750–6766 and Purgatorio I, L6795–6817"
+      "locator": "Longfellow, Divine Comedy, PG 1004, Inferno XXXIV, L6750–6766 and Purgatorio I, L6795–6817",
+      "readingThreshold": {
+        "divine-comedy": 35
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "ea70a791202c13f52823bebd69dbe1d041f4a5345d11d5a683b9c7c53d99aacf"
     },
     {
       "key": "vertical/vertical-08",
@@ -4398,23 +5272,40 @@
       "chart": "timeline",
       "evidence": "primary",
       "locator": "Longfellow, Divine Comedy, PG 1004, Paradiso XXVII, L18641–18671",
+      "readingThreshold": {
+        "divine-comedy": 94
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "0bf36a1e8589651a862d805551d9cc10a84ec0d57dc0e2cb33e847e696f3af2a",
       "calendar": "Easter 1300 · reconstructed hours",
       "localDate": "Primum Mobile",
       "dateCertainty": "inferred",
-      "targetLocator": "Paradiso XXVII",
+      "targetLocator": "Paradiso XXVII.79–87, 97–99, 106–120",
       "pointer": "/events/41"
     },
     {
       "key": "vertical/vertical-09",
-      "route": "bible.html#REV/21:10",
+      "route": "#bible/REV/21:10",
       "chart": "bible",
       "evidence": "primary",
       "locator": "Douay-Rheims 1899, REV 21:1–2, 10–11, 16",
+      "readingThreshold": {
+        "engDRA.REV": 21
+      },
+      "sourcePin": "80eadf80f4adced698f8548948072c047146b58e",
+      "promptSha256": "f2b5c43aa7d1e7c29b4175a73b684a620dc59ad9550fb95d1d0bb0d13731870d",
+      "passageLines": [
+        35764,
+        35765,
+        35773,
+        35774,
+        35779
+      ],
       "line": 35773,
       "verseSha256": "8a0c0d81ab261e83fd40719337da612bc3d3e2cec57f51054e276b2704bfaa9e",
       "standalone": "bible.html#REV/21:10"
     }
   ],
-  "readerReplay": "const fs=require('node:fs'),assert=require('node:assert/strict');\nconst src=n=>fs.readFileSync('atlas/'+n+'.js','utf8');\nconst read=p=>JSON.parse(fs.readFileSync(p,'utf8'));\nconst {rows}=read('research/audit-v3/comparisons-25-audit.json');\nconst data=read('data/comparisons.json');\nconst dialog={open:false,showModal(){this.open=true},close(){this.open=false}},body={};\nconst $=k=>({compareDialog:dialog,compareBody:body}[k]);\nlet saved=[],focus,view,bible;\nconst MR={$,esc:String,dom:{main:{hidden:true}},comparisonsData:data,navToken:0,\n  worldsById:new Map(read('data/collection.json').maps.map(p=>{const id=p.split('/')[0];return [id,{id,geography:read('data/'+id+'/geography.json')}]})),\n  clamp:(n,l,h)=>Math.min(h,Math.max(l,n)),isDynamicChart:()=>['timeline','diagram','genealogy'].includes(MR.data.geography.chart),\n  openShelf:w=>{MR.data=w;MR.dynamicControls=w.geography.dynamic||{};return true},\n  pushNavReturn:s=>saved.push(s),openBible:(...args)=>bible=args,\n  focusDiagramEntry:x=>focus=x};\nfunction part(s,a,b){let i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i);return s.slice(i,j)}\nconst a=src('reader/state'),b=src('reader/dynamic-ui');\nnew Function('MR','$','updateDynamicView',[\n  part(a,'const fold =','const prefersReducedMotion'),'MR.fold=fold;',\n  part(a,'MR.parseHashRoute =','MR.parseHashWorldId ='),\n  part(b,'function defaultDynamicViewFor','function fallbackTimelineControls'),\n  part(b,'function parseBoolParam','function cloneDynamicView'),\n  part(src('reader/main'),'async function syncFromHash','async function boot'),\n  'const clamp=MR.clamp,stopDynamicPlay=()=>{};MR.applyDynamicParams=applyDynamicParams;MR.sync=syncFromHash;'\n].join('\\n'))(MR,$,v=>view=v);\nnew Function('_MR',src('reader/compare').replace('MR.loadComparisons =','MR.entry=openCompareEntry; MR.loadComparisons ='))(MR);\nconst byCode=new Map(read('data/bible/canon.json').map(b=>[b.code,{loc:{}}]));\nfs.readFileSync('data/bible/dra.txt','utf8').trim().split('\\n').forEach((s,i)=>{const [c,v]=s.split(' ');byCode.get(c).loc[v]=i});\nconst resume=new Function('byCode','let document={body:{dataset:{}}},person,current,mode,narrow={matches:false},render=()=>{};'+\n part(src('bible/reader'),'function resumeLocation()','$(\"quickBook\").onclick')+';resumeLocation();return current;');\nasync function sync(hash){global.location={hash};await MR.sync()}\n(async()=>{\n for(const t of data.atlases){\n  await sync('#compare/'+t.id);\n  assert(body.innerHTML.includes(t.title));\n  for(const e of t.entries){\n   assert(body.innerHTML.includes(e.localCalendarOrScope));\n   assert(body.innerHTML.includes('cmp-ev-badge '+e.evidence+'\">'+e.evidence[0].toUpperCase()+e.evidence.slice(1)+'</span>'));\n  }\n  await MR.openCompare(t.id,{primaryOnly:true});\n  t.entries.forEach((e,i)=>assert.equal(body.innerHTML.includes('data-cmp-entry-card=\"'+i+'\"'),e.evidence==='primary'));\n  await MR.openCompare(t.id,{primaryOnly:false});\n  assert.equal(await MR.entry(t.entries.length),false);\n  for(let i=0;i<t.entries.length;i++){\n   const e=t.entries[i],r=rows.find(x=>x.key===t.id+'/'+i);\n   saved=[];focus=view=bible=null;\n   assert(await MR.entry(i));\n   if(e.bibleRef){\n    assert.deepEqual(saved,[]);assert.deepEqual(bible,[e.bibleRef.code,e.bibleRef.cv,'']);\n   }else{\n    assert.equal(MR.data.id,e.worldId);assert.equal(saved[0].entryIdx,i);assert.equal(saved[0].atlasId,t.id);\n    checkState(r);\n   }\n  }\n }\n function checkState(r){\n   const {params}=MR.parseHashRoute(r.route);\n   if(params.event)assert.deepEqual(focus,{diagEvent:params.event});\n   if(params.node)assert.deepEqual(focus,{diagNode:params.node});\n   for(const [k,v] of Object.entries(r.state||{}))assert.deepEqual(view[k],v,r.key+' '+k);\n }\n for(const r of rows){\n   MR.data=focus=view=bible=null;\n   if(r.standalone){\n     if(r.route.startsWith('#')){await sync(r.route);assert(!MR.data&&!bible)}\n     global.location={hash:r.standalone.slice(10)};\n     assert.equal(resume(byCode),r.line-1);\n   }else{\n     await sync(r.route);assert.equal(MR.data.id,r.route.slice(1).split('?')[0]);checkState(r);\n   }\n }\n const first=data.atlases[0];\n first.entries=[{...first.entries[0],evidence:'inferred'},{...first.entries[0],evidence:undefined}];\n await MR.openCompare(first.id);\n assert(body.innerHTML.includes('cmp-ev-badge inferred\">Primary</span>'));\n await MR.openCompare(first.id,{primaryOnly:true});\n assert(!body.innerHTML.includes('data-cmp-entry-card=\"0\"')&&body.innerHTML.includes('data-cmp-entry-card=\"1\"'));\n})().catch(e=>{console.error(e);process.exitCode=1});",
-  "selfCheck": "import json, hashlib, subprocess\nfrom pathlib import Path\nfrom functools import lru_cache\nfrom urllib.parse import parse_qsl\nif not __debug__: raise RuntimeError(\"Enable assertions\")\n@lru_cache(None)\ndef load(p): return json.loads(Path(p).read_text())\ndef sha(t): return hashlib.sha256(t.encode()).hexdigest()\ndef resolve(o,ptr):\n    for k in ptr.split('/')[1:]: o=o[int(k)] if isinstance(o,list) else o[k]\n    return o\ndef locate(items,ident,root):\n    match=[i for i,x in enumerate(items) if x['id']==ident]\n    assert len(match)==1,ident\n    return root+'/'+str(match[0]),items[match[0]]\ndef git(path):\n    return json.loads(subprocess.check_output(['git','show','24e3dd9c56429f42f675ae4d0523153d3b307c4e:'+path]))\nassert not Path('data/tours.json').exists()\ncatalog=load('data/collection.json')['maps']\ncanon={b['code']:b['name'] for b in load('data/bible/canon.json')}\ntext=Path('data/bible/dra.txt').read_bytes()\nassert hashlib.sha256(text).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\nverses={tuple(t.split(' ',2)[:2]):(i,t) for i,t in enumerate(text.decode().splitlines(),1)}\nassert len(verses)==35811\nbook=load('data/comparisons.json')\nprior=git('data/comparisons.json')['atlases']\nreview={r['id']:r for r in load('research/audit-v2/comparisons-audit.json')['witnesses']}\nux=load('research/ux-v2/tours-and-bookmarks.json')\nfixtures={s['id']:s for s in ux['fixtures']}\ntours={t['id']:[fixtures[k] for k in t['steps']] for t in ux['tours']}\nfor p in sorted(Path('research/tours-v2').glob('*.json')):\n    doc=load(str(p))\n    assert doc['order']==[s['id'] for s in doc['steps']]\n    tours[doc['id']]=doc['steps']\nassert len(tours)==14 and len(book['atlases'])==len({a['id'] for a in book['atlases']})==25\ninputs={}\nfor i,a in enumerate(book['atlases']):\n    assert a['domain'] in book['domains']\n    for j,e in enumerate(a['entries']):\n        key=a['id']+'/'+str(j)\n        if i<15:\n            assert a['id']==prior[i]['id']\n            assert prior[i]['entries'][j]|review[key].get('replaceFields',{})==e\n        inputs[key]=(e,True)\nfor name,steps in tours.items():\n    for s in steps:\n        assert s['requires'] and all(type(k)==int and k>0 for k in s['requires'].values())\n        inputs[name+'/'+s['id']]=(s,False)\nassert len(inputs)==358\ndef record(key,e,live):\n    h=e['deepLinkHash' if live else 'route']\n    ch=e['chart']\n    w=e['worldId' if live else 'sheet']\n    ev=e['evidence']\n    assert ev in {'primary','secondary','inferred','disputed'} and e['locator'].strip()\n    r={'key':key,'route':h,'chart':ch,'evidence':ev,'locator':e['locator']}\n    if live:\n        r['scope']=e['localCalendarOrScope']\n        assert r['scope'].strip()\n        if key not in review:\n            a=load('research/unification-v2/'+key.split('/')[0]+'.json')\n            matches=[s for s in a['entries'] if s.get('deepLinkHash')==h]\n            assert len(matches)==1\n            old=matches[0]\n            diff=[f for f in e if e[f]!=old[f]]\n            assert set(diff)<={'targetLabel','localCalendarOrScope'}\n            r['proposal']=old['id']\n            if diff:r['refreshed']=diff\n    if ch=='bible':\n        if live:\n            b=e['bibleRef']\n            c,v=b['code'],b['cv']\n            assert w=='engDRA' and h=='#bible/'+c+'/'+v and e['locator']==canon[c]+' '+v\n            assert r['scope']=='Douay-Rheims 1899 · '+ev.title()+' witness'\n        elif w=='engDRA':\n            c,v='ACT',e['target']\n            assert e['companion']==[c,v,''] and e['compareKey']=='#bible/ACT/'+v\n        else:\n            c,v=e['target'].split()\n            assert w=='bible' and e['display']==canon[c]+' '+v\n        ln,t=verses[c,v]\n        if live and key in review:assert review[key]['contains'] in t\n        if live and key not in review:assert ln==old['destination']['line'] and sha(json.dumps(t,ensure_ascii=False))==old['destination']['sha256']\n        r.update(line=ln,verseSha256=sha(t),standalone='bible.html#'+c+'/'+v)\n        if not live:assert e['line']==ln and h==r['standalone']\n        return r\n    assert w+'/map.json' in catalog and load('data/'+w+'/map.json')['id']==w\n    g=load('data/'+w+'/geography.json')\n    assert g.get('chart','land') in (['land','stars','elevation'] if ch=='map' else [ch])\n    head,_,query=h.partition('?')\n    items=parse_qsl(query,strict_parsing=True,keep_blank_values=True)\n    q=dict(items)\n    assert head=='#'+w and len(items)==len(q)\n    if ch=='timeline':\n        assert set(q)=={'event'}\n        ptr,t=locate(g['events'],q['event'],'/events')\n        r.update(calendar=g['calendar'],localDate=t['date'],dateCertainty=t.get('certainty'),targetLocator=t['locator'])\n        if live:\n            assert r['scope']==g['calendar']+' · '+ev.title()+' witness'\n            if key not in review:\n                if old['destination']['pointer']!=ptr:\n                    r.update(oldPointer=old['destination']['pointer'],nowAtOldPointer=resolve(g,old['destination']['pointer'])['id'])\n    elif 'preset' in q:\n        assert ch in ('genealogy','diagram')\n        ptr,t=locate(g['dynamic']['presets'],q['preset'],'/dynamic/presets')\n        r['state']={k:v for k,v in t.items() if k not in ('id','label','note')}\n        if 'lens' in e:\n            assert q=={'preset':t['id'],'lens':e['lens']}\n            assert e['lens'] in {z['id'] for z in g['dynamic']['lenses']}\n            assert t['step']==e['step'] and g['spec']['samples'][e['step']]['id']==e['sample']\n            r['state']['lens']=e['lens']\n        else:assert q=={'preset':t['id']}\n    elif 'step' in q:\n        assert key=='calendar/9' and q=={'step':'930'}\n        stops=g['dynamic']['scrubber']['stops']\n        assert len([z for z in stops if z['value']==930])==1\n        r.update(state={'step':930},pointer='/dynamic/scrubber/stops/'+str(next(i for i,z in enumerate(stops) if z['value']==930)))\n        return r\n    elif 'node' in q:\n        assert ch=='genealogy' and q=={'mode':'cone','focus':e['target'],'depth':'1','node':e['target']}\n        ptr,t=locate(g['nodes'],q['node'],'/nodes')\n        r['state']={'mode':'cone','focusId':t['id'],'depth':1}\n    else:\n        assert h==head and ch in ('land','map','elevation')\n        if live:\n            for loc in review[key]['places']:assert resolve(load('data/'+w+'/places.json'),'/'+loc)\n        elif ch=='land':\n            visit=e['visit']\n            route=load(e['path'])['routes'][visit['routeIndex']]\n            assert route['name']==visit['routeName'] and visit['book'] in load('data/'+w+'/map.json')['books']\n            assert resolve(load(e['path']),e['pointer'])==e['target']==visit['placeKey']==route['stops'][visit['stopIndex']]\n            assert route['stops'][:visit['stopIndex']+1].count(e['target'])==visit['occurrence']\n            r['visit']=e['path']+'#'+e['pointer']\n        else:assert e['target']==e['pointer']==''\n        return r\n    r['pointer']=ptr\n    if not live:\n        assert t['id']==e['target']\n        if ptr!=e['pointer']:\n            r.update(oldPointer=e['pointer'],nowAtOldPointer=resolve(g,e['pointer'])['id'])\n    return r\nrows=[record(k,*v) for k,v in inputs.items()]\nd=load('research/audit-v3/comparisons-25-audit.json')\nassert rows==d['rows']\nassert [r['key'] for r in rows if 'oldPointer' in r]==['late-letters/3','trials/5','chroniclers/5','chroniclers/6','law/2','days/days-10','news/news-09']\nassert sum('refreshed' in r for r in rows)==10\nassert sum(r.get('dateCertainty')=='inferred' and r['evidence']=='primary' for r in rows[:226])==44\nsubprocess.run(['node','-e',d['readerReplay']],check=True)\ndef test(k,e,live,expected):assert record(k,e,live)==expected\ncount=0\nfor r in rows:\n    k=r['key']\n    e,live=inputs[k]\n    edits=[{'deepLinkHash' if live else 'route':'#missing'},{'evidence':'unreviewed'}]\n    if live and 'calendar' in r:edits.append({'localCalendarOrScope':'Universal year'})\n    if not live and 'line' in r:edits.append({'line':e['line']+1})\n    if 'state' in r:edits.append({'deepLinkHash' if live else 'route':r['route']+'&step=999999'})\n    for patch in edits:\n        try:test(k,e|patch,live,r)\n        except AssertionError:count+=1\n        else:raise AssertionError((k,patch))\nassert count==957\nprint('PASS',count)\n"
+  "readerReplay": "const fs=require('node:fs'),assert=require('node:assert/strict');\nconst src=n=>fs.readFileSync('atlas/'+n+'.js','utf8');\nconst read=p=>JSON.parse(fs.readFileSync(p,'utf8'));\nconst {rows}=read('research/audit-v3/comparisons-25-audit.json');\nconst data=read('data/comparisons.json');\nconst dialog={open:false,showModal(){this.open=true},close(){this.open=false},addEventListener(){}},body={querySelector:()=>null};\nglobal.window={addEventListener(){}};\nglobal.history={state:{keep:42},replaceState(state,title,url){this.state=state;if(url)location.hash=''}};\nconst atlasData={bible:require('./tools/bible').bibleIndex()};\nconst $=k=>({compareDialog:dialog,compareBody:body}[k]);\nlet focus,view,bible;\nconst MR={$,atlasData,navReturnStack:[],esc:String,dom:{main:{hidden:true}},comparisonsData:data,navToken:0,\n  worldsById:new Map(read('data/collection.json').maps.map(p=>{const id=p.split('/')[0];return [id,{id,geography:read('data/'+id+'/geography.json')}]})),\n  clamp:(n,l,h)=>Math.min(h,Math.max(l,n)),isDynamicChart:()=>['timeline','diagram','genealogy'].includes(MR.data.geography.chart),\n  openShelf:w=>{MR.data=w;MR.dynamicControls=w.geography.dynamic||{};return true},\n  pushNavReturn:s=>MR.navReturnStack.push(s),openBible:(code,cv)=>{bible=[code,cv];return true},\n  focusDiagramEntry:x=>focus=x};\nfunction part(s,a,b){let i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i);return s.slice(i,j)}\nconst a=src('reader/state'),b=src('reader/dynamic-ui');\nnew Function('MR','$','updateDynamicView',[\n  part(a,'const fold =','const prefersReducedMotion'),'MR.fold=fold;',\n  part(a,'MR.parseHashRoute =','MR.parseHashWorldId ='),\n  part(b,'function defaultDynamicViewFor','function fallbackTimelineControls'),\n  part(b,'function parseBoolParam','function cloneDynamicView'),\n  part(src('reader/main'),'function validBibleVerse','function bindCompanions'),\n  part(src('reader/main'),'async function syncFromHash','async function boot'),\n  'const clamp=MR.clamp,stopDynamicPlay=()=>{};MR.applyDynamicParams=applyDynamicParams;MR.sync=syncFromHash;'\n].join('\\n'))(MR,$,v=>view=v);\nnew Function('_MR',src('reader/compare').replace('MR.loadComparisons =','MR.entry=openCompareEntry; MR.loadComparisons ='))(MR);\nconst byCode=new Map(read('data/bible/canon.json').map(b=>[b.code,{loc:{}}]));\nfs.readFileSync('data/bible/dra.txt','utf8').trim().split('\\n').forEach((s,i)=>{const [c,v]=s.split(' ');byCode.get(c).loc[v]=i});\nconst resume=new Function('byCode','let document={body:{dataset:{}}},person,current,mode,narrow={matches:false},render=()=>{};'+\n part(src('bible/reader'),'function resumeLocation()','$(\"quickBook\").onclick')+';resumeLocation();return current;');\nasync function sync(hash){global.location={hash,pathname:'/index.html',search:''};await MR.sync()}\n(async()=>{\n MR.bindCompareEvents();\n for(const t of data.atlases){\n  await sync('#compare/'+t.id);\n  assert(body.innerHTML.includes(t.title));\n  for(const e of t.entries){\n   assert(body.innerHTML.includes(e.localCalendarOrScope));\n   assert(body.innerHTML.includes('cmp-ev-badge '+e.evidence+'\">'+e.evidence[0].toUpperCase()+e.evidence.slice(1)+'</span>'));\n  }\n  await MR.openCompare(t.id,{primaryOnly:true});\n  t.entries.forEach((e,i)=>assert.equal(body.innerHTML.includes('data-cmp-entry-card=\"'+i+'\"'),e.evidence==='primary'));\n  await MR.openCompare(t.id,{primaryOnly:false});\n  assert.equal(await MR.entry(t.entries.length),false);\n  for(let i=0;i<t.entries.length;i++){\n   const e=t.entries[i],r=rows.find(x=>x.key===t.id+'/'+i);\n   assert.equal(MR.navReturnStack.length,0);focus=view=bible=null;\n   assert(await MR.entry(i));\n   const snap=MR.navReturnStack.at(-1);\n   assert.equal(snap.entryIdx,i);assert.equal(snap.atlasId,t.id);\n   if(e.bibleRef){\n    assert.deepEqual(bible,[e.bibleRef.code,e.bibleRef.cv]);\n    assert.equal(history.state.compareReturn,snap);\n    await MR.restoreBibleReturn();assert.deepEqual(history.state,{keep:42});\n   }else{\n    assert.equal(MR.data.id,e.worldId);checkState(r);await MR.navigateBack();\n   }\n   assert.equal(MR.navReturnStack.length,0);\n   assert(body.innerHTML.includes('is-recent\" data-cmp-entry-card=\"'+i+'\"'));\n  }\n }\n function checkState(r){\n   const {params}=MR.parseHashRoute(r.route);\n   if(params.event)assert.deepEqual(focus,{diagEvent:params.event});\n   if(params.node)assert.deepEqual(focus,{diagNode:params.node});\n   for(const [k,v] of Object.entries(r.state||{}))assert.deepEqual(view[k],v,r.key+' '+k);\n }\n for(const r of rows){\n   MR.data=focus=view=bible=null;\n   if(r.standalone){\n     await sync(r.route);assert(!MR.data);assert.deepEqual(bible,r.route.split('/').slice(1));assert.equal(location.hash,'');\n     global.location={hash:r.standalone.slice(10)};\n     assert.equal(resume(byCode),r.line-1);\n   }else{\n     await sync(r.route);assert.equal(MR.data.id,r.route.slice(1).split('?')[0]);checkState(r);\n     MR.dom.main.hidden=false;focus=view=null;await sync(r.route);\n     if(r.route.includes('&node=')){\n       assert.equal(focus,null);assert.equal(view.focusId,r.state.focusId);\n     }else checkState(r);\n     MR.dom.main.hidden=true;\n   }\n }\n const first=data.atlases[0];\n first.entries=[{...first.entries[0],evidence:'inferred'},{...first.entries[0],evidence:undefined}];\n await MR.openCompare(first.id);\n assert(body.innerHTML.includes('cmp-ev-badge inferred\">Inferred</span>'));\n await MR.openCompare(first.id,{primaryOnly:true});\n assert(!body.innerHTML.includes('data-cmp-entry-card='));\n await MR.openCompare(first.id,{primaryOnly:false});\n assert(body.innerHTML.includes('cmp-ev-badge unknown\">Unclassified</span>'));\n for(const bad of ['ACT/27:45','ACT/0:1','ACT/1:0','ACT/27:39?x=1','ACT/27:39/further','ZZZ/1:1']){\n   bible=null;await sync('#bible/'+bad);assert.equal(bible,null);\n }\n bible=null;await sync('#bible/ACT/27:39?x=');assert.deepEqual(bible,['ACT','27:39']);\n // The CLI validates fewer constraints than the compiled-reader suite.\n const {lintCanon}=require('./tools/lint-canon');\n for(const [worldId,kind,query] of [['odyssey-genealogy','genealogy','mode=cone&focus=nausicaa&depth=9&node=nausicaa'],['mrs-dalloway-mandala','diagram','step=930.5'],['odyssey-timeline','timeline','event=od-day32-nausicaa&unknown=1']]){\n    const stop={worldId,kind,deepLinkHash:'#'+worldId+'?'+query};\n    assert.deepEqual(lintCanon({worlds:[MR.worldsById.get(worldId)],chapters:{},comparisons:{atlases:[]},tours:{tours:[{id:'probe',stops:[stop]}]}}),[]);\n }\n})().catch(e=>{console.error(e);process.exitCode=1});",
+  "selfCheck": "import json, hashlib, subprocess, re\nfrom pathlib import Path\nfrom functools import lru_cache\nfrom urllib.parse import parse_qsl\nif not __debug__: raise RuntimeError(\"Enable assertions\")\n@lru_cache(None)\ndef load(p): return json.loads(Path(p).read_text())\ndef sha(t): return hashlib.sha256(t.encode()).hexdigest()\ndef resolve(o,ptr):\n    for k in ptr.split('/')[1:]: o=o[int(k)] if isinstance(o,list) else o[k]\n    return o\ndef locate(items,ident,root):\n    match=[i for i,x in enumerate(items) if x['id']==ident]\n    assert len(match)==1,ident\n    return root+'/'+str(match[0]),items[match[0]]\ndef git(path):\n    return json.loads(subprocess.check_output(['git','show','24e3dd9c56429f42f675ae4d0523153d3b307c4e:'+path]))\nprefix='ed492428a7c4a52be100d9e397063343caf0d34c'\nstart='44e8bd58c057771bb9ca1416b1f7bb99342aa932'\nassert len(subprocess.check_output(['git','rev-list',start+'..'+prefix,'--',':!research']).splitlines())==10\nfor path in ['data/comparisons.json','data/tours.json','atlas/reader/compare.js','atlas/reader/main.js']:\n    assert Path(path).read_bytes()==subprocess.check_output(['git','show',prefix+':'+path])\ncatalog=load('data/collection.json')['maps']\ncanon={b['code']:b['name'] for b in load('data/bible/canon.json')}\ntext=Path('data/bible/dra.txt').read_bytes()\nassert hashlib.sha256(text).hexdigest()=='f2d88fa8f8c5bf4939f6eba25ff406b6c196e8e3b8e9c0f029e57b2082300dc0'\nverses={tuple(t.split(' ',2)[:2]):(i,t) for i,t in enumerate(text.decode().splitlines(),1)}\nassert len(verses)==35811\nbook=load('data/comparisons.json')\nprior=git('data/comparisons.json')['atlases']\nreview={r['id']:r for r in load('research/audit-v2/comparisons-audit.json')['witnesses']}\nux=load('research/ux-v2/tours-and-bookmarks.json')\nfixtures={s['id']:s for s in ux['fixtures']}\ntours={t['id']:[fixtures[k] for k in t['steps']] for t in ux['tours']}\nfor p in sorted(Path('research/tours-v2').glob('*.json')):\n    doc=load(str(p))\n    assert doc['order']==[s['id'] for s in doc['steps']]\n    tours[doc['id']]=doc['steps']\nassert len(tours)==14 and len(book['atlases'])==len({a['id'] for a in book['atlases']})==25\ninputs={}\nfor i,a in enumerate(book['atlases']):\n    assert a['domain'] in book['domains']\n    for j,e in enumerate(a['entries']):\n        key=a['id']+'/'+str(j)\n        if i<15:\n            assert a['id']==prior[i]['id']\n            assert prior[i]['entries'][j]|review[key].get('replaceFields',{})==e\n        inputs[key]=(e,True)\nfor name,steps in tours.items():\n    for s in steps:\n        assert s['requires'] and all(type(k)==int and k>0 for k in s['requires'].values())\n        inputs[name+'/'+s['id']]=(s,False)\nassert len(inputs)==358\ncitations={x['id']:x['url'] for x in ux['citations']}\ncompiled=load('data/tours.json')\nassert compiled['version']==1 and len(compiled['tours'])==len(tours)\nassert {t['id'] for t in compiled['tours']}==set(tours)\ntourByKey={}\nfor t in compiled['tours']:\n    orig=tours[t['id']]\n    assert [s['id'] for s in t['stops']]==[s['id'] for s in orig]\n    for s in t['stops']:tourByKey[t['id']+'/'+s['id']]=s\nassert len(set(s['id'] for s in tourByKey.values()))==len(tourByKey)==132\nprompts=json.loads(subprocess.check_output(['git','show','71a08ac44ed120ef8296439b110fac12cf99c27b:data/tours.json']))\nbefore={s['id']:s for t in prompts['tours'] for s in t['stops']}\nassert [s['id'] for s in tourByKey.values() if s!=before[s['id']]]==['sea-06','campaigns-10','honour-10','archives-01','loops-01','loops-04']\n@lru_cache(None)\ndef historic(ref,path):\n    raw=subprocess.check_output(['git','show',ref+':'+path])\n    if path.endswith('.json'):return json.loads(raw)\n    assert raw==text\ndef cited(code,cv,locator,threshold):\n    header=re.fullmatch(r'Douay-Rheims(?: 1899)?, (.+?) (\\d+:.+)',locator.split('. Compare ')[0])\n    assert header and header[1] in (code,canon[code],canon[code]+' ('+code+')')\n    chapter=None\n    refs=[]\n    for part in re.split(', | and ',header[2]):\n        match=re.fullmatch(r'(?:(\\d+):)?(\\d+)(?:–(\\d+))?',part)\n        assert match\n        chapter=match[1] or chapter\n        low,high=int(match[2]),int(match[3] or match[2])\n        assert low<=high\n        refs.extend((code,chapter+':'+str(i)) for i in range(low,high+1))\n    assert (code,cv) in refs and all(ref in verses for ref in refs)\n    assert threshold=={'engDRA.'+code:max(int(r[1].split(':')[0]) for r in refs)}\n    return [verses[ref][0] for ref in refs]\ndef join(key,e,s):\n    src=s['source']\n    assert src['locator']==e['locator'] and src['evidence']==e['evidence']\n    assert s['readingThreshold']==e['requires'] and s['prompt'].strip()\n    assert s['kind']==('map' if e['chart']=='land' else e['chart'])\n    url,atlas=[citations[k] for k in e['sources']] if 'sources' in e else (e['url'],e['source'])\n    assert src['url']==url and src.get('atlasUrl',url)==atlas and url.startswith('https://')\n    m=re.fullmatch(r'https://github.com/spincyc/mythograph/blob/([a-f0-9]{40})/(data/[\\w./-]+)(?:#L(\\d+))?',atlas)\n    assert m\n    ref,path,line=m.groups()\n    snapshot=historic(ref,path)\n    r={'readingThreshold':s['readingThreshold'],'sourcePin':ref,'promptSha256':sha(s['prompt'])}\n    assert s==before[s['id']]|{'prompt':s['prompt']}\n    if before[s['id']]['prompt']!=s['prompt']:r['scriptureRevision']=True\n    if s['prompt']!=e['prompt']:r['promptUpdated']=True\n    if s['kind']=='bible':\n        b=s['bibleRef']\n        code,cv=b['code'],b['cv']\n        assert 'worldId' not in s and s['deepLinkHash']=='#bible/'+code+'/'+cv\n        assert path=='data/bible/dra.txt' and int(line)==e['line'] and e['route']=='bible.html#'+code+'/'+cv\n        r['passageLines']=cited(code,cv,src['locator'],s['readingThreshold'])\n    else:\n        assert s['worldId']==e['sheet'] and s['deepLinkHash']==e['route'] and 'bibleRef' not in s\n        assert path==e.get('path','data/'+e['sheet']+'/geography.json')\n        if e.get('pointer'):\n            target=resolve(snapshot,e['pointer'])\n            assert (target['id'] if isinstance(target,dict) else target)==e['target']\n    return r\ndef record(key,e,card,stop=None):\n    h=e['deepLinkHash' if card else 'route']\n    ch=e['chart']\n    w=e['worldId' if card else 'sheet']\n    ev=e['evidence']\n    assert ev in {'primary','secondary','inferred','disputed'} and e['locator'].strip()\n    r={'key':key,'route':h,'chart':ch,'evidence':ev,'locator':e['locator']}\n    if not card:\n        s=stop if stop is not None else tourByKey[key]\n        r.update(join(key,e,s),route=s['deepLinkHash'])\n    if card:\n        r['scope']=e['localCalendarOrScope']\n        assert r['scope'].strip()\n        if key not in review:\n            a=load('research/unification-v2/'+key.split('/')[0]+'.json')\n            matches=[s for s in a['entries'] if s.get('deepLinkHash')==h]\n            assert len(matches)==1\n            old=matches[0]\n            diff=[f for f in e if e[f]!=old[f]]\n            assert set(diff)<={'targetLabel','localCalendarOrScope'}\n            r['proposal']=old['id']\n            if diff:r['refreshed']=diff\n    if ch=='bible':\n        if card:\n            b=e['bibleRef']\n            c,v=b['code'],b['cv']\n            assert e['targetLabel'].split(' · ')[0]==e['locator']\n            assert w=='engDRA' and h=='#bible/'+c+'/'+v and e['locator']==canon[c]+' '+v\n            assert r['scope']=='Douay-Rheims 1899 · '+ev.title()+' witness'\n        elif w=='engDRA':\n            c,v='ACT',e['target']\n            assert e['companion']==[c,v,''] and e['compareKey']=='#bible/ACT/'+v\n        else:\n            c,v=e['target'].split()\n            assert w=='bible' and e['display']==canon[c]+' '+v\n        ln,t=verses[c,v]\n        if card and key in review:assert review[key]['contains'] in t\n        if card and key not in review:assert ln==old['destination']['line'] and sha(json.dumps(t,ensure_ascii=False))==old['destination']['sha256']\n        r.update(line=ln,verseSha256=sha(t),standalone='bible.html#'+c+'/'+v)\n        if not card:assert e['line']==ln and h==r['standalone']\n        return r\n    assert w+'/map.json' in catalog and load('data/'+w+'/map.json')['id']==w\n    g=load('data/'+w+'/geography.json')\n    assert g.get('chart','land') in (['land','stars','elevation'] if ch=='map' else [ch])\n    head,_,query=h.partition('?')\n    items=parse_qsl(query,strict_parsing=True,keep_blank_values=True)\n    q=dict(items)\n    assert head=='#'+w and len(items)==len(q)\n    if ch=='timeline':\n        assert set(q)=={'event'}\n        ptr,t=locate(g['events'],q['event'],'/events')\n        r.update(calendar=g['calendar'],localDate=t['date'],dateCertainty=t.get('certainty'),targetLocator=t['locator'])\n        if card:\n            assert r['scope']==g['calendar']+' · '+ev.title()+' witness'\n            if key not in review:\n                if old['destination']['pointer']!=ptr:\n                    r.update(oldPointer=old['destination']['pointer'],nowAtOldPointer=resolve(g,old['destination']['pointer'])['id'])\n    elif 'preset' in q:\n        assert ch in ('genealogy','diagram')\n        ptr,t=locate(g['dynamic']['presets'],q['preset'],'/dynamic/presets')\n        r['state']={k:v for k,v in t.items() if k not in ('id','label','note')}\n        if 'lens' in e:\n            assert q=={'preset':t['id'],'lens':e['lens']}\n            assert e['lens'] in {z['id'] for z in g['dynamic']['lenses']}\n            assert t['step']==e['step'] and g['spec']['samples'][e['step']]['id']==e['sample']\n            r['state']['lens']=e['lens']\n        else:assert q=={'preset':t['id']}\n    elif 'step' in q:\n        assert key=='calendar/9' and q=={'step':'930'}\n        stops=g['dynamic']['scrubber']['stops']\n        assert len([z for z in stops if z['value']==930])==1\n        r.update(state={'step':930},pointer='/dynamic/scrubber/stops/'+str(next(i for i,z in enumerate(stops) if z['value']==930)))\n        return r\n    elif 'node' in q:\n        assert ch=='genealogy' and q=={'mode':'cone','focus':e['target'],'depth':'1','node':e['target']}\n        ptr,t=locate(g['nodes'],q['node'],'/nodes')\n        r['state']={'mode':'cone','focusId':t['id'],'depth':1}\n    else:\n        assert h==head and ch in ('land','map','elevation')\n        if card:\n            for loc in review[key]['places']:assert resolve(load('data/'+w+'/places.json'),'/'+loc)\n        elif ch=='land':\n            visit=e['visit']\n            route=load(e['path'])['routes'][visit['routeIndex']]\n            assert route['name']==visit['routeName'] and visit['book'] in load('data/'+w+'/map.json')['books']\n            assert resolve(load(e['path']),e['pointer'])==e['target']==visit['placeKey']==route['stops'][visit['stopIndex']]\n            assert route['stops'][:visit['stopIndex']+1].count(e['target'])==visit['occurrence']\n            r['visit']=e['path']+'#'+e['pointer']\n        else:assert e['target']==e['pointer']==''\n        return r\n    r['pointer']=ptr\n    if not card:\n        assert t['id']==e['target']\n        if ptr!=e['pointer']:\n            r.update(oldPointer=e['pointer'],nowAtOldPointer=resolve(g,e['pointer'])['id'])\n    return r\nrows=[record(k,*v) for k,v in inputs.items()]\nd=load('research/audit-v3/comparisons-25-audit.json')\nassert d['baseline']==start and d['auditedThrough']==prefix\nassert rows==d['rows']\nassert len({r['route'] for r in rows})==314 and len({r['line'] for r in rows if 'line' in r})==92\nassert sum(len(r.get('passageLines',[])) for r in rows)==132\nassert len({n for r in rows for n in r.get('passageLines',[])})==122\nassert sum('promptUpdated' in r for r in rows)==10 and sum('scriptureRevision' in r for r in rows)==6\nassert [r['key'] for r in rows if 'oldPointer' in r]==['late-letters/3','trials/5','chroniclers/5','chroniclers/6','law/2','days/days-10','news/news-09']\nassert sum('refreshed' in r for r in rows)==10\nassert sum(r.get('dateCertainty')=='inferred' and r['evidence']=='primary' for r in rows[:226])==44\nsubprocess.run(['node','-e',d['readerReplay']],check=True)\ndef test(k,e,card,expected):assert record(k,e,card)==expected\ncount=0\nfor r in rows:\n    k=r['key']\n    e,card=inputs[k]\n    if not card:\n        s=tourByKey[k]\n        changes=[{'deepLinkHash':'#missing'},{'readingThreshold':{}},{'prompt':'Altered question'},{'source':s['source']|{'evidence':'unreviewed'}}]\n        if 'line' in r:changes.append({'bibleRef':s['bibleRef']|{'cv':'1:0'}})\n        if 'state' in r:changes.append({'deepLinkHash':s['deepLinkHash']+'&step=999999'})\n        for change in changes:\n            try:assert record(k,e,False,s|change)==r\n            except AssertionError:count+=1\n            else:raise AssertionError((k,change))\n        continue\n    edits=[{'deepLinkHash':'#missing'},{'evidence':'unreviewed'}]\n    if 'calendar' in r:edits.append({'localCalendarOrScope':'Universal year'})\n    if 'state' in r:edits.append({'deepLinkHash':r['route']+'&step=999999'})\n    for patch in edits:\n        try:test(k,e|patch,card,r)\n        except AssertionError:count+=1\n        else:raise AssertionError((k,patch))\nassert count==1221\nprint('PASS',count)\n"
 }
