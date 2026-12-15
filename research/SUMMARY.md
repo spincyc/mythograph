@@ -1,6 +1,6 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 408 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 413 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 
@@ -67,6 +67,12 @@ Guy Gavriel Kay supplement, part one. Seven novels contribute 205 observations. 
 Guy Gavriel Kay supplement, part two. Nine novels add 199 observations. Trace the maker’s choices and a later viewer’s interpretation of a mosaic, compare conflicting accounts in Kitai, and distinguish who went ashore from who sent the boat.
 
 [sailing-to-sarantium](kay/sailing-to-sarantium.md) · [lord-of-emperors](kay/lord-of-emperors.md) · [the-last-light-of-the-sun](kay/the-last-light-of-the-sun.md) · [under-heaven](kay/under-heaven.md) · [river-of-stars](kay/river-of-stars.md) · [children-of-earth-and-sky](kay/children-of-earth-and-sky.md) · [a-brightness-long-ago](kay/a-brightness-long-ago.md) · [all-the-seas-of-the-world](kay/all-the-seas-of-the-world.md) · [written-on-the-dark](kay/written-on-the-dark.md)
+
+### Wave 39 · Connect Kay’s novels, poetry, short fiction and public work
+
+The Kay guide connects twenty files with 549 observations. Nine comparative readings follow evidence across all sixteen novels, the poetry volume, short fiction, public writing and editorial or broadcast work. Treat the 2027 collection as forthcoming.
+
+[beyond-this-dark-house](kay/beyond-this-dark-house.md) · [short-fiction](kay/short-fiction.md) · [editorial-and-screen](kay/editorial-and-screen.md) · [essays](kay/essays.md) · [reading-paths](kay/reading-paths.md)
 
 ## Waves 29–35
 

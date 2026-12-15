@@ -1,0 +1,3067 @@
+{
+  "id": "kay/essays",
+  "title": "Guy Gavriel Kay · Writing beside history",
+  "summary": "Read the essays on invented lives against six research bibliographies, two anniversary afterwords and five tour journals. Separate a mislabelled guest essay from the Under Heaven letter and a Toronto address from its journal revision.",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "targets": [
+    "kay-essays",
+    "kay-bibliographies",
+    "kay-journals",
+    "kay-testimony"
+  ],
+  "confidence": "Textual anchors refer to the named online versions. The authorized site mixes editors, reprints, extracts and external links. The periodical and speaking record is selective. Advance catalogue entries support no claims about contents.",
+  "archive": {
+    "directory": "https://brightweavings.com/ggks-words-2/",
+    "pages": [
+      "https://brightweavings.com/category/ggks-words/essays/",
+      "https://brightweavings.com/category/ggks-words/essays/page/2/",
+      "https://brightweavings.com/category/ggks-words/essays/page/3/",
+      "https://brightweavings.com/category/ggks-words/essays/page/4/",
+      "https://brightweavings.com/category/ggks-words/essays/page/5/",
+      "https://brightweavings.com/category/ggks-words/essays/page/6/"
+    ],
+    "order": [
+      "drabbles",
+      "mostly-quiet",
+      "big-idea",
+      "birds",
+      "online-tours",
+      "tolkien-lecture",
+      "lovereading",
+      "advice",
+      "danica",
+      "origin",
+      "six",
+      "home-about",
+      "near-history",
+      "readings",
+      "toastmaster",
+      "tigana",
+      "rereading",
+      "fans",
+      "privacy",
+      "patriot",
+      "myth",
+      "mondegreens",
+      "game",
+      "awards",
+      "russians",
+      "home-away",
+      "fionavar",
+      "exile",
+      "sarantium",
+      "dunnett"
+    ],
+    "bibliographies": "https://brightweavings.com/bibliographies/",
+    "tours": "https://brightweavings.com/books/",
+    "author": "https://brightweavings.com/journal/author/ggkay/",
+    "method": "One-based nonempty p, li, h2, h3 or h4 descendants, in document order within the first .entry-content. Parse UTF-8 HTML with BeautifulSoup and lxml. Join stripped text nodes with spaces, collapse whitespace to single spaces, then join blocks with LF and hash UTF-8 without final LF. Includes editorial introductions. Category pages for the last two journals measure their first post only. Hash identifies a capture and cannot establish authorship."
+  },
+  "sources": [
+    {
+      "id": "drabbles",
+      "title": "Drabbles",
+      "url": "https://brightweavings.com/drabbles/",
+      "form": "fiction",
+      "evidence": "secondary",
+      "scope": "outside prose",
+      "date": "2014",
+      "archive": {
+        "blocks": 21,
+        "sha256": "a1672af4b39fa369ce20484be8500f2db59577b2c63e081830b47f787ecc5058",
+        "page": 1,
+        "slot": 1
+      }
+    },
+    {
+      "id": "mostly-quiet",
+      "title": "Mostly Quiet",
+      "url": "https://brightweavings.com/mostly-quiet/",
+      "form": "poetry",
+      "evidence": "secondary",
+      "scope": "outside prose",
+      "date": "2025",
+      "archive": {
+        "blocks": 2,
+        "sha256": "6b31c17e63206406291b25717dff6c36ecab310ddfb873b63562b315ca8f0677",
+        "page": 1,
+        "slot": 2
+      }
+    },
+    {
+      "id": "big-idea",
+      "title": "The Big Idea",
+      "url": "https://brightweavings.com/the-big-idea/",
+      "form": "guest essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2025",
+      "archive": {
+        "blocks": 3,
+        "sha256": "d5c2512442589bd49a79dfa0fe2ac7c8bfb06d040c4c01a4284ae75ae9aa99b4",
+        "page": 1,
+        "slot": 3
+      },
+      "external": "https://whatever.scalzi.com/2025/05/28/the-big-idea-guy-gavriel-kay-4/"
+    },
+    {
+      "id": "birds",
+      "title": "Sooner gather the birds",
+      "url": "https://brightweavings.com/sooner-gather-the-birds/",
+      "form": "poetry",
+      "evidence": "secondary",
+      "scope": "outside prose",
+      "archive": {
+        "blocks": 2,
+        "sha256": "f46f29968a9df63680b235da6361a6e94a7d48da9368134ed75d7317498ce568",
+        "page": 1,
+        "slot": 4
+      }
+    },
+    {
+      "id": "online-tours",
+      "title": "What Do We Lose—and Gain—As Book Tours Move Online?",
+      "url": "https://brightweavings.com/what-do-we-lose-and-gain-as-book-tours-move-online/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2022",
+      "archive": {
+        "blocks": 3,
+        "sha256": "dd66f7ff82370a0a835078abf9dbb354f2306b123c5bedcb60eeb1d72e2dd327",
+        "page": 1,
+        "slot": 5
+      },
+      "external": "https://lithub.com/what-do-we-lose-and-gain-as-book-tours-move-online/"
+    },
+    {
+      "id": "tolkien-lecture",
+      "title": "The J.R.R. Tolkien Lecture on Fantasy Literature",
+      "url": "https://brightweavings.com/the-j-r-r-tolkien-lecture-on-fantasy-literature/",
+      "form": "lecture",
+      "evidence": "disputed",
+      "scope": "event metadata",
+      "date": "2021-05-11",
+      "archive": {
+        "blocks": 2,
+        "sha256": "1f481d739390523bdbf75e5aa161796baa67b6de2a1f1bdd5dd01e6db8a99b9d",
+        "page": 2,
+        "slot": 1
+      },
+      "external": "https://tolkienlecture.org/2021/05/14/guy-gavriel-kay-lecture-recording/",
+      "claimedDate": "2022-05-11"
+    },
+    {
+      "id": "lovereading",
+      "title": "Guest Editor for LoveReading",
+      "url": "https://brightweavings.com/guest-editor-for-lovereading/",
+      "form": "recommendations",
+      "evidence": "secondary",
+      "scope": "notice only",
+      "date": "2021",
+      "archive": {
+        "blocks": 2,
+        "sha256": "79d5a0b9fed1f1a8ffdd57ed701bf9aa8c4603b2f504fca1a4ca37134f3c91ea",
+        "page": 2,
+        "slot": 2
+      },
+      "external": "https://www.lovereading.co.uk/lovereading-loves/guest-editor-spring-2021-guy-gavriel-kay-29.html"
+    },
+    {
+      "id": "advice",
+      "title": "Some Writing Advice: Don’t Take Others’ Advice",
+      "url": "https://brightweavings.com/some-writing-advice-dont-take-others-advice/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2019",
+      "archive": {
+        "blocks": 21,
+        "sha256": "cc576391f42d6f6837345deef721eaf3b132064fcb90cae0e2e9c2bd610879f2",
+        "page": 2,
+        "slot": 3
+      },
+      "external": "https://lithub.com/some-writing-advice-dont-take-others-advice/"
+    },
+    {
+      "id": "danica",
+      "title": "Danica and Leonora",
+      "url": "https://brightweavings.com/danica-and-leonora/",
+      "form": "craft note",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 11,
+        "sha256": "5b408babeb670cb6db572f38149c51d2b28233ac6ca779933d2e39b11fda11d6",
+        "page": 2,
+        "slot": 4
+      }
+    },
+    {
+      "id": "origin",
+      "title": "Children of Earth and Sky: An Origin Story",
+      "url": "https://brightweavings.com/children-of-earth-and-sky-an-origin-story/",
+      "form": "craft note",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 21,
+        "sha256": "2384bc6e1cab03a52c93dd175d544af2dfa6ef8bc4cdf5f99c7b47a271203011",
+        "page": 2,
+        "slot": 5
+      }
+    },
+    {
+      "id": "six",
+      "title": "6 Books I Love",
+      "url": "https://brightweavings.com/6-books-i-love/",
+      "form": "recommendations",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2016",
+      "archive": {
+        "blocks": 20,
+        "sha256": "7fab84e4a71cea95afa6d6d710c020433a1f5cac93061ae63ec231d2fe0da257",
+        "page": 3,
+        "slot": 1
+      }
+    },
+    {
+      "id": "home-about",
+      "title": "Something to Write Home About",
+      "url": "https://brightweavings.com/something-to-write-home-about/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2016",
+      "archive": {
+        "blocks": 33,
+        "sha256": "314a3274e34d1a20e3f8a9f1d363d395c29af69b592d1161011812d8a606dce4",
+        "page": 3,
+        "slot": 2
+      }
+    },
+    {
+      "id": "near-history",
+      "title": "On the Strengths of Fiction Done as Near-History",
+      "url": "https://brightweavings.com/on-the-strengths-of-fiction-done-as-near-history/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2016",
+      "archive": {
+        "blocks": 25,
+        "sha256": "fd603c805e891a338f0d928c4ed6f9c5a0abf17e9e77f75d374f5d81612ff1e0",
+        "page": 3,
+        "slot": 3
+      }
+    },
+    {
+      "id": "readings",
+      "title": "On Readings",
+      "url": "https://brightweavings.com/readings-2/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2000",
+      "archive": {
+        "blocks": 10,
+        "sha256": "ca2c7d7e5520916104c72aa8c1b7e2e24d2318cdcca4891e3cc2873b2a4215b1",
+        "page": 3,
+        "slot": 4
+      }
+    },
+    {
+      "id": "toastmaster",
+      "title": "Toastmaster address at WFC 2007",
+      "url": "https://brightweavings.com/wfc2007/",
+      "form": "address",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2007",
+      "archive": {
+        "blocks": 55,
+        "sha256": "4e3fa59f1a1061a399a75571e725a440440793db14ef3ae562c05a8d961f57f7",
+        "page": 3,
+        "slot": 5
+      }
+    },
+    {
+      "id": "tigana",
+      "title": "Tigana Afterword",
+      "url": "https://brightweavings.com/tiganaafterword/",
+      "form": "afterword",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "1999",
+      "archive": {
+        "blocks": 18,
+        "sha256": "a03dee7a77384e8d83f6ed601d12384f95b39c9d001166cd2d3b59d607d200ce",
+        "page": 4,
+        "slot": 1
+      }
+    },
+    {
+      "id": "rereading",
+      "title": "On Rereading",
+      "url": "https://brightweavings.com/rereading/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 17,
+        "sha256": "b5378887870315155e9f3f728e70de319faceb47048d3ca0b23fc4e3a9c5df5c",
+        "page": 4,
+        "slot": 2
+      }
+    },
+    {
+      "id": "fans",
+      "title": "Release the Fans!",
+      "url": "https://brightweavings.com/releasethefans/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2009-03-06",
+      "archive": {
+        "blocks": 21,
+        "sha256": "7aad46796039faeaa2249e34983bffa576f32b674bf9b49ec51650f131e3c0de",
+        "page": 4,
+        "slot": 3
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "Reflections on an Ethical Society",
+      "url": "https://brightweavings.com/privacy/",
+      "form": "address",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2000-11-04",
+      "archive": {
+        "blocks": 53,
+        "sha256": "ec3e7ee6e62415befe4c15b49fc35149a215dbb65d521d8be0849b778b0b1b60",
+        "page": 4,
+        "slot": 4
+      }
+    },
+    {
+      "id": "patriot",
+      "title": "The Problem with the Patriot\"",
+      "url": "https://brightweavings.com/patriot/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2000-08",
+      "archive": {
+        "blocks": 27,
+        "sha256": "5d843c5a027d394c95cd49d95b3f1fcc5b20c656f9c9f9312716cfa322a76ec3",
+        "page": 4,
+        "slot": 5
+      },
+      "display": "The Problem with The Patriot"
+    },
+    {
+      "id": "myth",
+      "title": "On Myth",
+      "url": "https://brightweavings.com/mythessay/",
+      "form": "essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "1999",
+      "archive": {
+        "blocks": 9,
+        "sha256": "1ba8cf3d28bcd5d0b329944825a770e330d11612c6f3cf4a45fe2af6135f0d38",
+        "page": 5,
+        "slot": 1
+      }
+    },
+    {
+      "id": "mondegreens",
+      "title": "Mondegreens",
+      "url": "https://brightweavings.com/mondegreens/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 10,
+        "sha256": "657dc6211f8d587c80bfd868191b27fae2b803bb8992bb6a97960306ccf419dd",
+        "page": 5,
+        "slot": 2
+      }
+    },
+    {
+      "id": "game",
+      "title": "Sometimes a Game is Just a Game",
+      "url": "https://brightweavings.com/justagame/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2008-05",
+      "archive": {
+        "blocks": 23,
+        "sha256": "39652de5cf11fc80db98f910c68878bb05c2966cc0235e1513ad249c2ad724e1",
+        "page": 5,
+        "slot": 3
+      }
+    },
+    {
+      "id": "awards",
+      "title": "Authors draw their knives during literary awards season",
+      "url": "https://brightweavings.com/authorsdrawtheirknives/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2009-10-16",
+      "archive": {
+        "blocks": 22,
+        "sha256": "f8675075220e45e72f0b0f0e17f0d60aaf697a894d78d0d861d3912d36522cd4",
+        "page": 5,
+        "slot": 4
+      }
+    },
+    {
+      "id": "russians",
+      "title": "The Greatest Russians of all Time",
+      "url": "https://brightweavings.com/greatestrussian/",
+      "form": "column",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2009-01",
+      "archive": {
+        "blocks": 13,
+        "sha256": "1b497ab30324d36df3562f64ba2bcd89dcdb2431a3ab6587b75eaba9f54558eb",
+        "page": 5,
+        "slot": 5
+      }
+    },
+    {
+      "id": "home-away",
+      "title": "Home and Away",
+      "url": "https://brightweavings.com/globe/",
+      "form": "address adaptation",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 25,
+        "sha256": "a3c511d962dd628cc3329c87b838a6c9fbd5097fa58783b8690fe4b9b7560c40",
+        "page": 6,
+        "slot": 1
+      }
+    },
+    {
+      "id": "fionavar",
+      "title": "The Fionavar Tapestry Afterword",
+      "url": "https://brightweavings.com/fionavarafterword/",
+      "form": "afterword",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2004",
+      "archive": {
+        "blocks": 18,
+        "sha256": "f5c94ad8e42571fab1e5083f2700f738c4ec1bd79da9ca91f458d08a300b44c6",
+        "page": 6,
+        "slot": 2
+      }
+    },
+    {
+      "id": "exile",
+      "title": "Under Heaven Author’s Letter",
+      "url": "https://brightweavings.com/exile/",
+      "form": "guest essay",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2013-04-04",
+      "archive": {
+        "blocks": 22,
+        "sha256": "f9f92f5d146b9776024bb1d3dc08311ace54dfc8c5657f3b368b456d4b79eb4a",
+        "page": 6,
+        "slot": 3
+      },
+      "display": "Exile",
+      "external": "https://whatever.scalzi.com/2013/04/04/the-big-idea-guy-gavriel-kay-2/"
+    },
+    {
+      "id": "sarantium",
+      "title": "On Writing Sailing to Sarantium",
+      "url": "https://brightweavings.com/earthlight/",
+      "form": "craft note",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 7,
+        "sha256": "0d29e92de699b988c7498160562d8877b1aa029818e0a7ff2d9a25e0c84ed877",
+        "page": 6,
+        "slot": 4
+      }
+    },
+    {
+      "id": "dunnett",
+      "title": "In Memoriam – Dorothy Dunnett",
+      "url": "https://brightweavings.com/dunnett/",
+      "form": "memorial",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2001-12",
+      "archive": {
+        "blocks": 14,
+        "sha256": "cf1e2cb08dfcf2e561525a645b44be692e8bc378c9bbdef244e1637d8819e1e1",
+        "page": 6,
+        "slot": 5
+      }
+    },
+    {
+      "id": "under-letter",
+      "title": "Under Heaven Author’s Letter",
+      "url": "https://brightweavings.com/underheavenauthorsletter/",
+      "form": "author letter",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2010",
+      "archive": {
+        "blocks": 14,
+        "sha256": "84866c92589158de551f24aedae347dbb58920f532a7ed8a1695b3b32e69c3b3"
+      }
+    },
+    {
+      "id": "site-first",
+      "title": "ORIGINAL SITE INTRODUCTION – A word from Guy Gavriel Kay",
+      "url": "https://brightweavings.com/a-word-from-guy-gavriel-kay/",
+      "form": "introduction",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 14,
+        "sha256": "8e407d68f90c8207a63eec31f31e97f8a16dca75500419b6e1c173c7512c11c3"
+      }
+    },
+    {
+      "id": "site-update",
+      "title": "Introduction – updated 2015",
+      "url": "https://brightweavings.com/introduction-updated-2015/",
+      "form": "introduction",
+      "evidence": "primary",
+      "scope": "text",
+      "date": "2015",
+      "archive": {
+        "blocks": 8,
+        "sha256": "4eea273a655ace87b05630051fda91ccdd9aa9878be353c3726f6afa8fa10b54"
+      }
+    },
+    {
+      "id": "tigana-list",
+      "title": "Bibliography for Tigana",
+      "url": "https://brightweavings.com/bibliography-for-tigana/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 10,
+        "sha256": "6a0581d8e0e21a1d8245ded3dcf52cb47f42f22fb8e051a3c7f094f8adb3868f"
+      }
+    },
+    {
+      "id": "arbonne-list",
+      "title": "Bibliography for A Song for Arbonne",
+      "url": "https://brightweavings.com/bibliography-for-a-song-for-arbonne/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 9,
+        "sha256": "54171d43398784cc86bdf70872057f278879a1195689c5510bb343c83b5c5b4e"
+      }
+    },
+    {
+      "id": "lions-list",
+      "title": "Bibliography for The Lions of Al-Rassan",
+      "url": "https://brightweavings.com/bibliography-for-the-lions-of-al-rassan/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 8,
+        "sha256": "610d5d2d1cf6b999613ba85f57e9b601bbdcefb796868f30260dcd142e14858e"
+      }
+    },
+    {
+      "id": "mosaic-list",
+      "title": "Bibliography for The Sarantine Mosaic",
+      "url": "https://brightweavings.com/bibliography-for-the-sarantine-mosaic/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 17,
+        "sha256": "eb20c672e575440bebb91e6757df8e53b8aea43986e7214b987d61e77396f8f5"
+      }
+    },
+    {
+      "id": "light-list",
+      "title": "Bibliography for The Last Light of the Sun",
+      "url": "https://brightweavings.com/bibliography-for-the-last-light-of-the-sun/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 21,
+        "sha256": "2fc89557793f24050524a13309ae928e004b366afbde5314aa0289189e48c4ce"
+      }
+    },
+    {
+      "id": "ysabel-list",
+      "title": "Bibliography for Ysabel",
+      "url": "https://brightweavings.com/bibliography-for-ysabel/",
+      "form": "bibliography",
+      "evidence": "primary",
+      "scope": "text",
+      "archive": {
+        "blocks": 13,
+        "sha256": "078581ba0357785d46e2c6ac1513476b619dc429a935a004c3abd9f8c7eeaaf6"
+      }
+    },
+    {
+      "id": "light-journal",
+      "title": "The Last Light of the Sun TOUR JOURNAL",
+      "url": "https://brightweavings.com/books/last-light-of-the-sun-tour-journal/",
+      "form": "journal",
+      "evidence": "primary",
+      "scope": "sampled journal",
+      "archive": {
+        "blocks": 317,
+        "sha256": "c8d51224692ceebb437c9973c0f1971c81693f1af41a839f8bfbaff0121c3e9c"
+      }
+    },
+    {
+      "id": "under-journal",
+      "title": "Under Heaven TOUR JOURNAL",
+      "url": "https://brightweavings.com/books/under-heaven-tour-journal/",
+      "form": "journal",
+      "evidence": "primary",
+      "scope": "sampled journal",
+      "archive": {
+        "blocks": 557,
+        "sha256": "6afa00fefaa521f3e845e55443f608c2a135039c0d8e79d1836a1cb04f26b8ae"
+      }
+    },
+    {
+      "id": "ysabel-journal",
+      "title": "Ysabel JOURNAL",
+      "url": "https://brightweavings.com/books/ysabel-journal/",
+      "form": "journal",
+      "evidence": "primary",
+      "scope": "sampled journal",
+      "archive": {
+        "blocks": 775,
+        "sha256": "8af0f8863b411ad27373e87ec62e993176429929f035a43ce2b8e742668d1b27"
+      }
+    },
+    {
+      "id": "children-journal",
+      "title": "Children of Earth and Sky | Brightweavings Journal",
+      "url": "https://brightweavings.com/journal/category/children-of-earth-and-sky/",
+      "form": "journal",
+      "evidence": "primary",
+      "scope": "sampled journal",
+      "archive": {
+        "blocks": 10,
+        "sha256": "f98f11a953fb9cedda7649b78d6c8be1dbff2a2441cb51f7bbfe8f8cb0f2e92e"
+      }
+    },
+    {
+      "id": "river-journal",
+      "title": "River of Stars | Brightweavings Journal",
+      "url": "https://brightweavings.com/journal/category/river-of-stars/",
+      "form": "journal",
+      "evidence": "primary",
+      "scope": "sampled journal",
+      "archive": {
+        "blocks": 12,
+        "sha256": "bccb08135c4c78aca9baac70b01bc7a60794a891c8a26e6c7964ab4d47a75b9c"
+      }
+    },
+    {
+      "id": "big-2010",
+      "title": "The Big Idea · Under Heaven",
+      "url": "https://whatever.scalzi.com/2010/05/10/the-big-idea-guy-gavriel-kay/",
+      "form": "guest essay",
+      "date": "2010-05-10",
+      "evidence": "primary",
+      "scope": "text"
+    },
+    {
+      "id": "big-2016",
+      "title": "The Big Idea · Children of Earth and Sky",
+      "url": "https://whatever.scalzi.com/2016/05/12/the-big-idea-guy-gavriel-kay-3/",
+      "form": "guest essay",
+      "date": "2016-05-12",
+      "evidence": "primary",
+      "scope": "text"
+    },
+    {
+      "id": "write-club",
+      "title": "The First Rule of Write Club Is…",
+      "url": "https://lithub.com/the-first-rule-of-write-club-is/",
+      "form": "essay",
+      "date": "2016-07-06",
+      "evidence": "primary",
+      "scope": "text"
+    },
+    {
+      "id": "campaign",
+      "title": "Against: Violence Against Women",
+      "url": "https://brightweavings.com/journal/2014/05/02/against-violence-against-women/",
+      "form": "campaign introduction",
+      "date": "2014-05-02",
+      "evidence": "primary",
+      "scope": "text"
+    },
+    {
+      "id": "journal-privacy",
+      "title": "The Fiction of Privacy: Fantasy and the Past",
+      "url": "https://www.jstor.org/stable/24352248",
+      "form": "journal article",
+      "date": "2009",
+      "evidence": "secondary",
+      "scope": "metadata only",
+      "issue": "https://www.jstor.org/stable/i24352238"
+    },
+    {
+      "id": "dunnett-event",
+      "title": "Dorothy Dunnett Centenary Conference and Gathering",
+      "url": "https://www.youtube.com/watch?v=F2qni8UuRAI",
+      "form": "appearance",
+      "date": "2023-04",
+      "evidence": "secondary",
+      "scope": "metadata only"
+    },
+    {
+      "id": "manitoba",
+      "title": "Home and Away · Some Thoughts on Fantasy and History",
+      "url": "https://www.youtube.com/watch?v=RIDA2bWnLDM",
+      "form": "appearance",
+      "date": "2025-11-18",
+      "evidence": "secondary",
+      "scope": "metadata only"
+    },
+    {
+      "id": "five",
+      "title": "Guy Gavriel Kay: 5 Books in My Life",
+      "url": "https://lithub.com/guy-gavriel-kay-5-books-in-my-life/",
+      "form": "questionnaire",
+      "date": "2016-05-24",
+      "evidence": "primary",
+      "scope": "prompted answer"
+    },
+    {
+      "id": "flood",
+      "title": "Guy Gavriel Kay · Guardian interview",
+      "url": "https://www.theguardian.com/books/2014/oct/29/guy-gavriel-kay-jrr-tolkien-interview-fionovar-tapesty-the-summer-tree",
+      "form": "interview",
+      "date": "2014-10-29",
+      "evidence": "secondary",
+      "scope": "metadata only"
+    },
+    {
+      "id": "sheehan",
+      "title": "River of Stars · Washington Post review",
+      "url": "https://www.washingtonpost.com/entertainment/books/river-of-stars-by-guy-gavriel-kay/2013/04/01/4eaf9692-9186-11e2-bdea-e32ad90da239_story.html",
+      "form": "review of Kay",
+      "date": "2013",
+      "evidence": "secondary",
+      "scope": "metadata only"
+    },
+    {
+      "id": "collection",
+      "title": "Home and Away: Collected Writings",
+      "url": "https://www.thriftbooks.com/w/home-and-away-collected-writings_guy-gavriel-kay/60952676/",
+      "form": "collection",
+      "date": "2027",
+      "evidence": "secondary",
+      "scope": "forthcoming",
+      "isbn13": "9781834600154"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "read-drabbles",
+      "source": "drabbles",
+      "evidence": "secondary",
+      "locator": "Archive blocks 1–2",
+      "claim": "The project supplies two stories. Index the campaign note separately."
+    },
+    {
+      "id": "read-mostly-quiet",
+      "source": "mostly-quiet",
+      "evidence": "secondary",
+      "locator": "Archive blocks 1–2",
+      "claim": "The poem’s later hosting does not date its first appearance."
+    },
+    {
+      "id": "read-big-idea",
+      "source": "big-idea",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–3",
+      "claim": "The host introduces the piece. In his signed contribution after the opening joke, Kay resists compressing Written on the Dark into one thesis and singles out Tigana as a nearer fit."
+    },
+    {
+      "id": "read-birds",
+      "source": "birds",
+      "evidence": "secondary",
+      "locator": "Archive blocks 1–2",
+      "claim": "A page image from The Advocates’ Journal belongs with poetry."
+    },
+    {
+      "id": "read-online-tours",
+      "source": "online-tours",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–3",
+      "claim": "At Literary Hub the opening catalogue of tour disasters depends on an infrastructure now less available. A missed shipment and an empty room have different causes."
+    },
+    {
+      "id": "read-tolkien-lecture",
+      "source": "tolkien-lecture",
+      "evidence": "disputed",
+      "locator": "Archive blocks 1–2",
+      "claim": "The host places the eighth lecture on 11 May 2021, broadcast from Toronto. The directory prints 2022. Keep the discrepancy."
+    },
+    {
+      "id": "read-lovereading",
+      "source": "lovereading",
+      "evidence": "secondary",
+      "locator": "Archive blocks 1–2",
+      "claim": "The directory reports five recommendations and a poem. Its external reading-list link returned 404. The titles remain unchecked."
+    },
+    {
+      "id": "read-advice",
+      "source": "advice",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 19–21",
+      "claim": "Kay rejects universal prescriptions about time and place, then ends with a typographic joke that fulfils its own rule. Literary Hub reprint."
+    },
+    {
+      "id": "read-danica",
+      "source": "danica",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 9–11",
+      "claim": "Distance from home changes what counts as plausible speed in the friendship between Danica and Leonora."
+    },
+    {
+      "id": "read-origin",
+      "source": "origin",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 11, 19–21",
+      "claim": "A suggestion about the Uskoks on the road in Croatia precedes two books set elsewhere. The conclusion shifts attention from public history to immediate concerns."
+    },
+    {
+      "id": "read-six",
+      "source": "six",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 11, 18–20",
+      "claim": "CBC framing and Kay’s responses alternate. Early exposure to Sutcliff, later Dunnett, and admiration for Hazzard belong to distinct questions about influence."
+    },
+    {
+      "id": "read-home-about",
+      "source": "home-about",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 17, 31–32",
+      "claim": "The Walrus essay contrasts working away in Crete with a later world of easy contact. Gratitude for communication coexists with affection for waiting."
+    },
+    {
+      "id": "read-near-history",
+      "source": "near-history",
+      "evidence": "primary",
+      "locator": "Archive blocks 9–15",
+      "claim": "In the Boing Boing essay, control of emphasis in Arbonne becomes a question about imposing a relationship on actual people in Lions."
+    },
+    {
+      "id": "read-readings",
+      "source": "readings",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 6, 8–10",
+      "claim": "Performance skill can obscure the quality of prose. The passage chosen from Tigana breaks Kay’s own preferences. The date is a copyright line."
+    },
+    {
+      "id": "read-toastmaster",
+      "source": "toastmaster",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 27–34",
+      "claim": "At the World Fantasy Awards banquet, a list of nominees turns into a tale with audible audience participation. The directions interrupt and regulate the fiction."
+    },
+    {
+      "id": "read-tigana",
+      "source": "tigana",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–2, 5–9, 12, 16–17",
+      "claim": "The ROC anniversary text reconstructs a cabin, altered photographs and Friel’s play, then identifies deliberate deception in the first sentence of chapter one. The closing reservation limits the certainty of the reconstruction."
+    },
+    {
+      "id": "read-rereading",
+      "source": "rereading",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 9, 15–16",
+      "claim": "Readers supply counts. The essay changes the question to the risk of confronting a former favourite and the difference between successive encounters."
+    },
+    {
+      "id": "read-fans",
+      "source": "fans",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 11, 19–20",
+      "claim": "The Globe and Mail column moves from reactions to other writers’ online activity to the marketing demands made of new authors."
+    },
+    {
+      "id": "read-privacy",
+      "source": "privacy",
+      "evidence": "primary",
+      "locator": "Archive blocks 1, 27, 31, 40, 46, 50, 53",
+      "claim": "An edited Toronto address asks what entitlement to invent the lives of real people implies. Kay notes different practices among novelists and a later journal version."
+    },
+    {
+      "id": "read-patriot",
+      "source": "patriot",
+      "evidence": "primary",
+      "locator": "Archive blocks 3–4, 12, 18, 21, 27",
+      "claim": "The treatment of Cornwallis in the film prompts an objection to dismissing historical representation as harmless entertainment. August is a signature date."
+    },
+    {
+      "id": "read-myth",
+      "source": "myth",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–5, 7–8",
+      "claim": "In a Chapters newspaper insert, variant Arthurian traditions undermine a single ranking. Endurance and reinterpretation differ from using myth to mean deception."
+    },
+    {
+      "id": "read-mondegreens",
+      "source": "mondegreens",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 8–9",
+      "claim": "The National Post piece makes a familiar failure of hearing newly available for discussion by giving it a name."
+    },
+    {
+      "id": "read-game",
+      "source": "game",
+      "evidence": "primary",
+      "locator": "Archive blocks 1, 4–7, 9, 12, 14",
+      "claim": "The Globe and Mail classroom anecdote concerns a possible suspension. No punishment occurred in the account. Institutional caution becomes the subject."
+    },
+    {
+      "id": "read-awards",
+      "source": "awards",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 12, 20–21",
+      "claim": "The Globe and Mail commentary uses the reception of Wolf Hall to challenge arguments that sort literature by fashionable category."
+    },
+    {
+      "id": "read-russians",
+      "source": "russians",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 7, 11–12",
+      "claim": "Kay reads a television poll as a problem of collective memory. The poll is reported here, with no independent voting audit."
+    },
+    {
+      "id": "read-home-away",
+      "source": "home-away",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 13, 17–20, 23–24",
+      "claim": "Kay identifies Toronto and Zagreb antecedents and editorial cuts. A defence of imaginative escape turns to limits on the novelist’s use of other lives."
+    },
+    {
+      "id": "read-fionavar",
+      "source": "fionavar",
+      "evidence": "primary",
+      "locator": "Archive blocks 1, 4–7, 10, 12, 16–17",
+      "claim": "In the HarperPerennial Canada anniversary edition, a first world prompts questions about reflection. Graves and Campbell enter the workshop. The afterword is signed in December 2003."
+    },
+    {
+      "id": "read-exile",
+      "source": "exile",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 12, 20–21",
+      "claim": "A publicist’s question elicits a retrospective across several novels and a turn toward the reader’s return from River of Stars. The archive heading conflicts with the body."
+    },
+    {
+      "id": "read-sarantium",
+      "source": "sarantium",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–5",
+      "claim": "The Earthlight note makes reviewers and readers participants in the route to Byzantium. Kay describes a transformed city and his interest in the fantastic."
+    },
+    {
+      "id": "read-dunnett",
+      "source": "dunnett",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 8, 12",
+      "claim": "The Locus appreciation remembers meeting Dunnett in 1975 and recasts a reader’s encounter as an example of generosity toward readers."
+    },
+    {
+      "id": "read-under-letter",
+      "source": "under-letter",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 8, 12–14",
+      "claim": "This advance-copy letter pairs concern about inventing motives for historical people with an argument for widening a story’s reach. Its object is Under Heaven."
+    },
+    {
+      "id": "read-site-first",
+      "source": "site-first",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 8, 12–13",
+      "claim": "The first introduction turns a joke about the absence of a site into an invitation to reader scholarship and art."
+    },
+    {
+      "id": "read-site-update",
+      "source": "site-update",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–6",
+      "claim": "The new introduction dates the site’s origins to 2000 and credits the continuing work of additional contributors."
+    },
+    {
+      "id": "read-tigana-list",
+      "source": "tigana-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 6, 9–10",
+      "claim": "Political Italy and ordinary commerce sit alongside Kundera and Friel. The latter witnesses open a route from language to memory."
+    },
+    {
+      "id": "read-arbonne-list",
+      "source": "arbonne-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1, 7–9",
+      "claim": "Living in Provence, troubadour research and hearing Esther Lamandier perform give three different routes into the setting."
+    },
+    {
+      "id": "read-lions-list",
+      "source": "lions-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 6–8",
+      "claim": "Kay distinguishes a dated account from Fletcher’s starting points. A reproduction in Siraisi supplies a different kind of evidence about women and medicine."
+    },
+    {
+      "id": "read-mosaic-list",
+      "source": "mosaic-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 15–17",
+      "claim": "The list narrows from general histories to specific mosaics and images from Ravenna. A recommendation and a claim of learning are different relations."
+    },
+    {
+      "id": "read-light-list",
+      "source": "light-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–3, 11, 19–21",
+      "claim": "Viking, Anglo-Saxon and Welsh materials require separate shelves. The Mabinogion enters as a source for legend."
+    },
+    {
+      "id": "read-ysabel-list",
+      "source": "ysabel-list",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 7, 11–12",
+      "claim": "A marked cathedral guide and Cook’s Old Provence illustrate two approaches to local detail."
+    },
+    {
+      "id": "read-light-journal",
+      "source": "light-journal",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 315–317",
+      "claim": "A March 2004 sign-off appears first. Read toward the bottom for the rationale of extending author contact to readers."
+    },
+    {
+      "id": "read-under-journal",
+      "source": "under-journal",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 555–557",
+      "claim": "July 2010 closure appears above earlier notes on proofreading and the remaining production calendar."
+    },
+    {
+      "id": "read-ysabel-journal",
+      "source": "ysabel-journal",
+      "evidence": "primary",
+      "locator": "Archive blocks 2–4, 388, 773–775",
+      "claim": "An entry about driving with Neven provides a road anecdote. The early production notes distinguish copyediting, cover design and jacket copy across markets."
+    },
+    {
+      "id": "read-children-journal",
+      "source": "children-journal",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 8–10",
+      "claim": "The first listed post, Photo Contest!, marks North American publication with a call for reader photographs and a look back at the River of Stars contest."
+    },
+    {
+      "id": "read-river-journal",
+      "source": "river-journal",
+      "evidence": "primary",
+      "locator": "Archive blocks 1–4, 7, 10–12",
+      "claim": "The first listed post, Seasonal note, describes the tension between a publication journal and progress on the next book."
+    },
+    {
+      "id": "read-big-2010",
+      "source": "big-2010",
+      "evidence": "primary",
+      "locator": "Kay’s opening after the host introduction",
+      "claim": "A poem and a translator’s note serve as separate catalysts for fiction."
+    },
+    {
+      "id": "read-big-2016",
+      "source": "big-2016",
+      "evidence": "primary",
+      "locator": "Kay’s first five paragraphs",
+      "claim": "The road story is revisited before the second catalyst, a passage of Mediterranean history. Compare the shift of emphasis in the archive account."
+    },
+    {
+      "id": "read-write-club",
+      "source": "write-club",
+      "evidence": "primary",
+      "locator": "First contrast between Doyle and Atwood",
+      "claim": "Contrary recommendations about the same reference tool unsettle the authority of writing lists. This predates the 2019 essay."
+    },
+    {
+      "id": "read-campaign",
+      "source": "campaign",
+      "evidence": "primary",
+      "locator": "First-person account of two short stories before the comments",
+      "claim": "Kay discusses the Pixel Project, the length constraint and a second story set before The Summer Tree. The platform byline alone does not establish authorship."
+    },
+    {
+      "id": "read-journal-privacy",
+      "source": "journal-privacy",
+      "evidence": "secondary",
+      "locator": "Journal of the Fantastic in the Arts 20.2, pp. 240–247. Issue TOC item 10",
+      "claim": "The archive calls this an update to the Toronto address. The preceding introduction is a separate contribution. The printed text has not been collated."
+    },
+    {
+      "id": "read-dunnett-event",
+      "source": "dunnett-event",
+      "evidence": "secondary",
+      "locator": "Society video description and upload line",
+      "claim": "The Edinburgh event is dated April 2023. The Society posted the recording in January 2024. No transcript assumed."
+    },
+    {
+      "id": "read-manitoba",
+      "source": "manitoba",
+      "evidence": "secondary",
+      "locator": "Faculty of Arts, University of Manitoba, description and filming date",
+      "claim": "The Winnipeg recording shares a title phrase with the earlier adaptation. The precise wording of a talk cannot be inferred from that phrase."
+    },
+    {
+      "id": "read-five",
+      "source": "five",
+      "evidence": "primary",
+      "locator": "Opening question and response",
+      "claim": "The Silver Man appears in a childhood borrowing memory. Preserve the prompt. This is distinct from CBC’s six selections."
+    },
+    {
+      "id": "read-flood",
+      "source": "flood",
+      "evidence": "secondary",
+      "locator": "Article byline",
+      "claim": "Alison Flood wrote the piece. Quoted answers and framing prose have different speakers."
+    },
+    {
+      "id": "read-sheehan",
+      "source": "sheehan",
+      "evidence": "secondary",
+      "locator": "Byline above the review and bibliographic box at end",
+      "claim": "Bill Sheehan wrote the review. Kay’s name in the headline and closing credit belongs to the novel."
+    },
+    {
+      "id": "read-collection",
+      "source": "collection",
+      "evidence": "secondary",
+      "locator": "Preorder release field and ISBN-13",
+      "claim": "A catalogue notice only. The item is forthcoming. No contents list, date of actual publication or identity with particular web essays is established."
+    }
+  ],
+  "journalRegister": [
+    {
+      "title": "Photo Contest!",
+      "url": "https://brightweavings.com/journal/2016/05/10/photo-contest/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Bright Weavings Makeover",
+      "url": "https://brightweavings.com/journal/2016/05/09/bright-weavings-makeover/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Tour Schedule",
+      "url": "https://brightweavings.com/journal/2016/04/07/tour-schedule/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "The snow before the storm",
+      "url": "https://brightweavings.com/journal/2016/04/04/the-snow-before-the-storm/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Putting the ‘tour’ in Tour Journal",
+      "url": "https://brightweavings.com/journal/2016/02/01/putting-the-tour-in-tour-journal-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "The George Burns entry",
+      "url": "https://brightweavings.com/journal/2016/01/04/the-george-burns-entry-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "6, 5, 4, 3 …",
+      "url": "https://brightweavings.com/journal/2015/11/13/6-5-4-3/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "It gets late early out there…",
+      "url": "https://brightweavings.com/journal/2015/10/26/it-gets-late-early-out-there/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "One Book’s Cover",
+      "url": "https://brightweavings.com/journal/2015/08/12/one-books-cover/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Not-a-slow news day",
+      "url": "https://brightweavings.com/journal/2015/07/15/not-a-slow-news-day/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "children-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Summertime",
+      "url": "https://brightweavings.com/journal/2015/06/25/summertime/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "children-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Seasonal note",
+      "url": "https://brightweavings.com/journal/2014/12/22/seasonal-note/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Party in Fionavar",
+      "url": "https://brightweavings.com/journal/2014/09/09/party-in-fionavar/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Order of Canada, the morning after",
+      "url": "https://brightweavings.com/journal/2014/07/01/order-of-canada-the-morning-after-2/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "China, and the cover for Under Heaven",
+      "url": "https://brightweavings.com/journal/2014/06/17/china-and-the-cover-for-under-heaven/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "A post about my father",
+      "url": "https://brightweavings.com/journal/2014/05/25/a-post-about-my-father/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Against: Violence Against Women",
+      "url": "https://brightweavings.com/journal/2014/05/02/against-violence-against-women/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "To Market, To Market?",
+      "url": "https://brightweavings.com/journal/2014/02/08/to-market-to-market-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Appearing near you…",
+      "url": "https://brightweavings.com/journal/2014/01/15/appearing-near-you/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Sweet words",
+      "url": "https://brightweavings.com/journal/2013/12/17/sweet-words/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Cover up",
+      "url": "https://brightweavings.com/journal/2013/12/11/cover-up-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          1
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Autumn in Bookland",
+      "url": "https://brightweavings.com/journal/2013/11/23/autumn-in-bookland-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "A letter from Armenia",
+      "url": "https://brightweavings.com/journal/2013/11/08/a-letter-from-armenia/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ],
+        [
+          "author",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Flotsam and Jetsam",
+      "url": "https://brightweavings.com/journal/2013/10/30/flotsam-and-jetsam/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "In-between",
+      "url": "https://brightweavings.com/journal/2013/09/24/in-between/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "September song",
+      "url": "https://brightweavings.com/journal/2013/09/12/september-song/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "On Not Giving Advice",
+      "url": "https://brightweavings.com/journal/2013/08/19/on-not-giving-advice/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "On the road again",
+      "url": "https://brightweavings.com/journal/2013/07/30/on-the-road-again/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "The envelope, please",
+      "url": "https://brightweavings.com/journal/2013/07/09/the-envelope-please/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Other markets",
+      "url": "https://brightweavings.com/journal/2013/07/06/other-markets/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Next Steps",
+      "url": "https://brightweavings.com/journal/2013/06/30/next-steps/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          2
+        ]
+      ]
+    },
+    {
+      "title": "You Had Me At … Some Point",
+      "url": "https://brightweavings.com/journal/2013/06/22/you-had-me-at-some-point-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "All Over the Map",
+      "url": "https://brightweavings.com/journal/2013/06/17/all-over-the-map/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "“Not Dark Yet…”",
+      "url": "https://brightweavings.com/journal/2013/06/03/not-dark-yet-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Wrong turnings",
+      "url": "https://brightweavings.com/journal/2013/05/28/wrong-turnings/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Home",
+      "url": "https://brightweavings.com/journal/2013/05/20/home/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Back west",
+      "url": "https://brightweavings.com/journal/2013/05/11/back-west/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "What Have You Done For Me Lately?",
+      "url": "https://brightweavings.com/journal/2013/05/08/what-have-you-done-for-me-lately/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Historical Fiction",
+      "url": "https://brightweavings.com/journal/2013/05/04/historical-fiction-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Historical Fiction",
+      "url": "https://brightweavings.com/journal/2013/05/04/historical-fiction/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Housekeeping",
+      "url": "https://brightweavings.com/journal/2013/05/02/housekeeping/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          3
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Cover Reveal",
+      "url": "https://brightweavings.com/journal/2013/04/24/cover-reveal/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Homeward, Bond!",
+      "url": "https://brightweavings.com/journal/2013/04/22/homeward-bond/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Fog",
+      "url": "https://brightweavings.com/journal/2013/04/19/fog-2-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Vancouver",
+      "url": "https://brightweavings.com/journal/2013/04/18/vancouver/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          3
+        ]
+      ]
+    },
+    {
+      "title": "Home… and away",
+      "url": "https://brightweavings.com/journal/2013/04/16/home-and-away-2/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Photo Op",
+      "url": "https://brightweavings.com/journal/2013/04/12/458/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "The List",
+      "url": "https://brightweavings.com/journal/2013/04/10/the-list/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Project Bookmark",
+      "url": "https://brightweavings.com/journal/2013/04/09/project-bookmark/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Afternoon before…",
+      "url": "https://brightweavings.com/journal/2013/04/07/afternoon-before/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Morning after the night before",
+      "url": "https://brightweavings.com/journal/2013/04/05/morning-after-the-night-before/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          4
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Party Central",
+      "url": "https://brightweavings.com/journal/2013/04/04/party-central/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "The day before",
+      "url": "https://brightweavings.com/journal/2013/04/03/the-day-before/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Release Day",
+      "url": "https://brightweavings.com/journal/2013/04/02/release-day/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "More on Reviews",
+      "url": "https://brightweavings.com/journal/2013/04/02/more-on-reviews/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Reviews",
+      "url": "https://brightweavings.com/journal/2013/03/30/reviews/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Wile E. Kayote",
+      "url": "https://brightweavings.com/journal/2013/03/28/wile-e-kayote/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "“Fifty Shades of Kay”: The Contest",
+      "url": "https://brightweavings.com/journal/2013/03/26/fifty-shades-of-kay-the-contest/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "“How did it go?”",
+      "url": "https://brightweavings.com/journal/2013/03/22/how-did-it-go/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Backlist promotion",
+      "url": "https://brightweavings.com/journal/2013/03/18/backlist-promotion/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Countdown",
+      "url": "https://brightweavings.com/journal/2013/03/15/countdown/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Worldwide Launch Invitation",
+      "url": "https://brightweavings.com/journal/2013/03/14/worldwide-launch-invitation/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Scribble, scribble…",
+      "url": "https://brightweavings.com/journal/2013/03/13/scribble-scribble/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "Auction Wrap",
+      "url": "https://brightweavings.com/journal/2013/03/11/auction-wrap/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Tickets for the launch event",
+      "url": "https://brightweavings.com/journal/2013/03/07/tickets-for-the-launch-event/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          4
+        ]
+      ]
+    },
+    {
+      "title": "The pace picks up",
+      "url": "https://brightweavings.com/journal/2013/03/05/the-pace-picks-up/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Sunday morning: Stoppard the press!",
+      "url": "https://brightweavings.com/journal/2013/03/03/sunday-morning-stoppard-the-press/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Love of Reading 1st book Auction",
+      "url": "https://brightweavings.com/journal/2013/03/01/love-of-reading-1st-book-auction/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Nostalgia Revisited",
+      "url": "https://brightweavings.com/journal/2013/02/27/nostalgia-revisited-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "The UK weighs in…",
+      "url": "https://brightweavings.com/journal/2013/02/26/the-uk-weighs-in/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Monday Miscellany",
+      "url": "https://brightweavings.com/journal/2013/02/25/monday-miscellany-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          6
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "A reader’s comment",
+      "url": "https://brightweavings.com/journal/2013/02/20/a-readers-comment/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Coode St Podcast",
+      "url": "https://brightweavings.com/journal/2013/02/19/coode-st-podcast/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Interview",
+      "url": "https://brightweavings.com/journal/2013/02/14/interview-2/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Interview",
+      "url": "https://brightweavings.com/journal/2013/02/14/interview/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Press Release",
+      "url": "https://brightweavings.com/journal/2013/02/12/press-release/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Book Lover’s Ball",
+      "url": "https://brightweavings.com/journal/2013/02/08/book-lovers-ball-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Duane Wilkins",
+      "url": "https://brightweavings.com/journal/2013/02/07/duane-wilkins/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          5
+        ]
+      ]
+    },
+    {
+      "title": "Authors and seeing their books for first time",
+      "url": "https://brightweavings.com/journal/2013/02/06/authors-and-seeing-their-books-for-first-time/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Monday = essays",
+      "url": "https://brightweavings.com/journal/2013/02/04/monday-essays/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Books and covers",
+      "url": "https://brightweavings.com/journal/2013/02/01/books-and-covers/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          7
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "It’s a wrap",
+      "url": "https://brightweavings.com/journal/2013/01/30/its-a-wrap/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Book Lover’s Ball",
+      "url": "https://brightweavings.com/journal/2013/01/28/book-lovers-ball/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "UK news bulletin",
+      "url": "https://brightweavings.com/journal/2013/01/24/uk-news-bulletin/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "The blackbird tweeting or just after…",
+      "url": "https://brightweavings.com/journal/2013/01/22/the-blackbird-tweeting-or-just-after/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Long views, short views",
+      "url": "https://brightweavings.com/journal/2013/01/19/long-views-short-views/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "It is still a book",
+      "url": "https://brightweavings.com/journal/2013/01/15/it-is-still-a-book/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Rainy Sunday entry",
+      "url": "https://brightweavings.com/journal/2013/01/13/rainy-sunday-entry/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Readers…",
+      "url": "https://brightweavings.com/journal/2013/01/08/readers/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "ARC Sightings",
+      "url": "https://brightweavings.com/journal/2013/01/04/arcs-in-the-wild/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "The Author as Dread Pirate Roberts",
+      "url": "https://brightweavings.com/journal/2013/01/01/the-author-as-dread-pirate-roberts/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Replies and more",
+      "url": "https://brightweavings.com/journal/2012/12/28/replies-and-more-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "The ARC of changes",
+      "url": "https://brightweavings.com/journal/2012/12/27/the-arc-of-changes/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Grace in the marketplace",
+      "url": "https://brightweavings.com/journal/2012/12/23/grace-in-the-marketplace/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "Newtown",
+      "url": "https://brightweavings.com/journal/2012/12/21/newtown/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          6
+        ]
+      ]
+    },
+    {
+      "title": "ARC in the wild…",
+      "url": "https://brightweavings.com/journal/2012/12/17/arc-in-the-wild/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "In Praise of the Publicist",
+      "url": "https://brightweavings.com/journal/2012/12/14/in-praise-of-the-publicist/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "ARC of Stars",
+      "url": "https://brightweavings.com/journal/2012/12/13/arc-of-stars/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "Words, words, words",
+      "url": "https://brightweavings.com/journal/2012/12/10/words-words-words/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Done, really done",
+      "url": "https://brightweavings.com/journal/2012/12/09/done-really-done/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "Author encounters of the cyber sort",
+      "url": "https://brightweavings.com/journal/2012/12/07/author-encounters-of-the-cyber-sort-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          9
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "The Second Veil…",
+      "url": "https://brightweavings.com/journal/2012/12/05/the-second-veil/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Reveals…",
+      "url": "https://brightweavings.com/journal/2012/12/03/reveals/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "A quickie…",
+      "url": "https://brightweavings.com/journal/2012/11/28/a-quickie/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "The proof is in the proofing…",
+      "url": "https://brightweavings.com/journal/2012/11/24/the-proof-is-in-the-proofing/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "In which there is more wrestling",
+      "url": "https://brightweavings.com/journal/2012/11/21/199/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Salon du Livre Love",
+      "url": "https://brightweavings.com/journal/2012/11/19/salon-du-livre-love/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "What happened to my day off?",
+      "url": "https://brightweavings.com/journal/2012/11/15/what-happened-to-my-day-off/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          7
+        ]
+      ]
+    },
+    {
+      "title": "Unforeseen obstacles!",
+      "url": "https://brightweavings.com/journal/2012/11/12/unforeseen-obstacles-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Decisions, decisions…",
+      "url": "https://brightweavings.com/journal/2012/11/09/decisions-decisions-2/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Artists and Models … er Friends",
+      "url": "https://brightweavings.com/journal/2012/11/06/artists-and-models-er-friends/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          10
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "WFC, aftermath",
+      "url": "https://brightweavings.com/journal/2012/11/05/wfc-aftermath/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "WFC, The 2nd Prelude",
+      "url": "https://brightweavings.com/journal/2012/11/01/wfc-the-2nd-prelude/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "World Fantasy Convention, the Prelude",
+      "url": "https://brightweavings.com/journal/2012/10/30/world-fantasy-convention-the-prelude/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ]
+      ]
+    },
+    {
+      "title": "Worth a discussion?",
+      "url": "https://brightweavings.com/journal/2012/10/27/worth-a-discussion/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ]
+      ]
+    },
+    {
+      "title": "Don’t tell anyone …",
+      "url": "https://brightweavings.com/journal/2012/10/26/dont-tell-anyone/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "All right coppers, you got me … I surrender!",
+      "url": "https://brightweavings.com/journal/2012/10/24/all-right-coppers-you-got-me-i-surrender/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ]
+      ]
+    },
+    {
+      "title": "And the bell goes…",
+      "url": "https://brightweavings.com/journal/2012/10/23/and-the-bell-goes/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Q: How many authors does it take to screw in a lightbulb?",
+      "url": "https://brightweavings.com/journal/2012/10/22/q-how-many-authors-does-it-take-to-screw-in-a-lightbulb/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "Howard Jacobson, a bravo",
+      "url": "https://brightweavings.com/journal/2012/10/19/howard-jacobson-a-bravo/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "A love letter to Bright Weavings",
+      "url": "https://brightweavings.com/journal/2012/10/18/a-love-letter-to-bright-weavings/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          11
+        ],
+        [
+          "author",
+          8
+        ]
+      ]
+    },
+    {
+      "title": "On the strangeness of the past",
+      "url": "https://brightweavings.com/journal/2012/10/17/on-the-strangeness-of-the-past/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ],
+        [
+          "author",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "Writing of the past",
+      "url": "https://brightweavings.com/journal/2012/10/16/writing-of-the-past/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ],
+        [
+          "author",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "But I digress…",
+      "url": "https://brightweavings.com/journal/2012/10/15/but-i-digress/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ],
+        [
+          "author",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "I’d like to thank my agent and my barista…",
+      "url": "https://brightweavings.com/journal/2012/10/14/id-like-to-thank-my-agent-and-my-barista/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ],
+        [
+          "author",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "Scheduling",
+      "url": "https://brightweavings.com/journal/2012/10/13/scheduling/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ]
+      ]
+    },
+    {
+      "title": "Figuring it out as we go…",
+      "url": "https://brightweavings.com/journal/2012/10/12/figuring-it-out-as-we-go/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ],
+        [
+          "author",
+          9
+        ]
+      ]
+    },
+    {
+      "title": "Once more, with feeling",
+      "url": "https://brightweavings.com/journal/2012/10/11/once-more-with-feeling/",
+      "account": "Admin4Site",
+      "lists": [
+        [
+          "river-journal",
+          12
+        ]
+      ]
+    },
+    {
+      "title": "Autumn leaves…",
+      "url": "https://brightweavings.com/journal/2016/10/26/autumn-leaves/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "August, it seems to be",
+      "url": "https://brightweavings.com/journal/2016/08/10/august-it-seems-to-be/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Father’s Day",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "author",
+          1
+        ]
+      ]
+    },
+    {
+      "title": "Photo Finish",
+      "url": "https://brightweavings.com/journal/2016/06/08/photo-finish/",
+      "account": "Guy Kay",
+      "lists": [
+        [
+          "author",
+          1
+        ]
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": "limits",
+      "grammar": "testimony",
+      "evidence": "inferred",
+      "question": "What warrants an imagined encounter?",
+      "rows": [
+        [
+          "research",
+          "lions-list"
+        ],
+        [
+          "ethical question",
+          "home-away"
+        ],
+        [
+          "edited address",
+          "privacy"
+        ],
+        [
+          "publication record",
+          "journal-privacy"
+        ],
+        [
+          "author letter",
+          "under-letter"
+        ],
+        [
+          "retrospective",
+          "near-history"
+        ]
+      ],
+      "rule": "Open the record at a chosen witness. Preserve identical or related themes without treating later reflections as contemporary notes. Only the address has an explicit revision link here."
+    },
+    {
+      "id": "travel",
+      "grammar": "itinerary",
+      "evidence": "inferred",
+      "question": "How does travel become a narrative explanation?",
+      "rows": [
+        [
+          "reported road",
+          "ysabel-journal"
+        ],
+        [
+          "later origin story",
+          "origin"
+        ],
+        [
+          "competing catalyst",
+          "big-2016"
+        ],
+        [
+          "plausibility test",
+          "danica"
+        ]
+      ],
+      "rule": "Use reading steps. Treat a road anecdote and the later explanation as different tellings. Do not assume that they name the same drive or that the heroine follows this route."
+    },
+    {
+      "id": "revisions",
+      "grammar": "matrix",
+      "evidence": "inferred",
+      "question": "Who controls a text after publication?",
+      "rows": [
+        [
+          "author recollection",
+          "tigana"
+        ],
+        [
+          "unresolved character",
+          "fionavar"
+        ],
+        [
+          "reader return",
+          "rereading"
+        ],
+        [
+          "public expectation",
+          "fans"
+        ],
+        [
+          "tour access",
+          "online-tours"
+        ]
+      ],
+      "rule": "Separate explicit author testimony, audience reports and present interpretation. Blank cells mean the witness is silent."
+    }
+  ],
+  "matches": [
+    {
+      "sources": [
+        "exile",
+        "under-letter"
+      ],
+      "evidence": "disputed",
+      "claim": "A duplicated archive title conceals distinct texts. Identify Exile by its internal heading and its opening and closing argument in the 2013 guest contribution. Preserve the 2010 letter separately."
+    },
+    {
+      "sources": [
+        "privacy",
+        "journal-privacy"
+      ],
+      "evidence": "secondary",
+      "claim": "The archive’s final note explicitly calls the later journal text an update. Do not substitute one paginated text for the other."
+    },
+    {
+      "sources": [
+        "home-away",
+        "manitoba",
+        "collection"
+      ],
+      "evidence": "inferred",
+      "claim": "The shared phrase can support discovery. Keep the adaptation, recorded event and announced book separately addressable."
+    }
+  ],
+  "selfCheck": "from pathlib import Path\nimport copy, hashlib, json, re\nfrom collections import Counter\nif not __debug__: raise RuntimeError('Enable assertions')\ndoc=json.loads(Path('research/kay/essays.json').read_text())\ndef by(rows):\n    d={r['id']:r for r in rows}\n    assert len(d)==len(rows)\n    return d\ndef check(x):\n    src=by(x['sources'])\n    anchors=by(x['anchors'])\n    assert x['id']=='kay/essays' and len(src)==len(anchors)==55\n    assert len({r['url'] for r in src.values()})==55\n    assert {r['source'] for r in anchors.values()}==set(src)\n    for k,r in src.items():\n        a=anchors['read-'+k]\n        assert a['evidence']==r['evidence'] in ('primary','secondary','disputed')\n        assert a['source']==k and a['locator'] and a['claim']\n        assert r['url'].startswith('https://')\n        if 'archive' in r:\n            b=r['archive']\n            assert re.fullmatch('[0-9a-f]{64}',b['sha256'])\n            assert all(0<int(n)<=b['blocks'] for n in re.findall('[0-9]+',a['locator']))\n    order=x['archive']['order']\n    assert len(order)==len(set(order))==30 and len(x['archive']['pages'])==6\n    for i,k in enumerate(order):\n        row=src[k]['archive']\n        assert (row['page'],row['slot'])==(1+i//5,1+i%5)\n    assert {k for k in order if src[k]['scope']=='outside prose'}=={'drabbles','birds','mostly-quiet'}\n    assert sum(r['form']=='bibliography' for r in src.values())==6\n    assert sum(r['scope']=='sampled journal' for r in src.values())==5\n    assert src['exile']['title']==src['under-letter']['title']\n    assert src['exile']['display']=='Exile' and '/2013/04/04/' in src['exile']['external']\n    assert src['under-letter']['date']=='2010' and src['exile']['archive']['sha256']!=src['under-letter']['archive']['sha256']\n    assert src['tolkien-lecture']['date']=='2021-05-11' and src['tolkien-lecture']['claimedDate']=='2022-05-11'\n    assert src['lovereading']['scope']=='notice only'\n    assert src['privacy']['form']=='address' and src['journal-privacy']['scope']=='metadata only'\n    assert [src[k]['form'] for k in ('flood','sheehan','five')]==['interview','review of Kay','questionnaire']\n    assert [src[k]['date'] for k in ('write-club','advice')]==['2016-07-06','2019']\n    z=src['collection']\n    assert z['scope']=='forthcoming' and z['date']=='2027' and z['evidence']=='secondary'\n    assert len(z['isbn13'])==13 and sum(int(q)*(1 if j%2==0 else 3) for j,q in enumerate(z['isbn13']))%10==0\n    reg=x['journalRegister']\n    assert len({r['url'] for r in reg})==len(reg)==132\n    assert Counter(r['account'] for r in reg)=={'Guy Kay':85,'Admin4Site':47}\n    assert Counter(k for r in reg for k,n in r['lists'])=={'author':85,'children-journal':11,'river-journal':117}\n    for r in reg:\n        assert (r['account']=='Guy Kay')==any(k=='author' for k,n in r['lists'])\n    for q in x['matches']:assert set(q['sources'])<=set(src)\n    assert {r['grammar'] for r in x['plates']}=={'itinerary','matrix','testimony'}\n    for p in x['plates']:\n        assert p['evidence']=='inferred' and all(k in src and src[k]['scope']!='forthcoming' for label,k in p['rows'])\n    assert [r[1] for r in x['plates'][0]['rows']][2:4]==['privacy','journal-privacy']\n    assert hashlib.sha256(json.dumps({k:v for k,v in x.items() if k!='selfCheck'},sort_keys=True).encode()).hexdigest()=='be9e0c0eec8a24174e68623340e55a91d21eef285c23d0f43559381ab2bc5c20'\ncheck(doc)\ncases=[\n    lambda x:x['archive']['order'].reverse(),\n    lambda x:x['sources'][0].update(scope='text'),\n    lambda x:x['sources'][5].update(date='2022-05-11'),\n    lambda x:x['sources'][6].update(scope='text'),\n    lambda x:x['sources'][27].update(display='Under Heaven'),\n    lambda x:x['sources'][30].update(date='2013'),\n    lambda x:x['sources'][-1].update(scope='text'),\n    lambda x:x['sources'][-1].update(isbn13='9781834600155'),\n    lambda x:x['sources'][-2].update(form='essay'),\n    lambda x:x['journalRegister'].append(x['journalRegister'][0]),\n    lambda x:x['journalRegister'][0].update(account='Admin4Site'),\n    lambda x:x['anchors'][18].update(locator='Archive blocks 54'),\n    lambda x:x['anchors'][6].update(evidence='primary'),\n    lambda x:x['plates'][0]['rows'].reverse(),\n    lambda x:x['plates'][1]['rows'].append(['journey','collection'])\n]\nfor mutate in cases:\n    y=copy.deepcopy(doc)\n    mutate(y)\n    try:check(y)\n    except AssertionError:pass\n    else:raise AssertionError('mutation accepted')\nprint('PASS',len(cases))\n"
+}

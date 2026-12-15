@@ -1,0 +1,433 @@
+{
+  "id": "kay/beyond-this-dark-house",
+  "title": "Beyond This Dark House | Two ways of returning",
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "summary": "Trace the repeated steering gesture across 15 stanzas of Night Drive and compare the cemetery walk in the separate 2025 poem Mostly Quiet.",
+  "targets": [
+    "beyond-this-dark-house",
+    "mostly-quiet"
+  ],
+  "confidence": "High for the two online poems. The book’s full contents, original journal placements and edition-specific pagination require collation.",
+  "sources": {
+    "ca": {
+      "title": "Bibliographic record · National Library of Canada",
+      "url": "https://publications.gc.ca/collections/collection_2011/collectionscanada/SN2-11-2003-05.pdf#page=30",
+      "evidence": "secondary",
+      "scope": "Kay, Guy Gavriel entry under Canadian poetry"
+    },
+    "prh": {
+      "title": "Penguin Canada · paperback",
+      "url": "https://www.penguinrandomhouse.com/books/391856/beyond-this-dark-house-by-guy-gavriel-kay/",
+      "evidence": "secondary",
+      "scope": "Reissue details and earlier periodicals"
+    },
+    "gb": {
+      "title": "Google Books · 2003 record",
+      "url": "https://books.google.com/books/about/Beyond_this_Dark_House.html?id=FYJ2vgEACAAJ",
+      "evidence": "secondary",
+      "scope": "Extent and ISBN"
+    },
+    "gb12": {
+      "title": "Google Books · Penguin 2012",
+      "url": "https://books.google.com/books?id=BGff6SK-C2UC",
+      "evidence": "secondary",
+      "scope": "Bibliographic information"
+    },
+    "qq": {
+      "title": "Quill & Quire · Robert Wiersema",
+      "url": "https://quillandquire.com/review/beyond-this-dark-house/",
+      "evidence": "secondary",
+      "scope": "Review and edition box"
+    },
+    "qa": {
+      "title": "Penguin Canada interview reprinted on BrightWeavings",
+      "url": "https://brightweavings.com/books/books/beyond-this-dark-house/",
+      "evidence": "primary",
+      "scope": "Author testimony on selection, narrative form and influences only"
+    },
+    "review": {
+      "title": "Web Del Sol Review of Books",
+      "url": "https://wdsreviewofbooks.webdelsol.com/Gavriel%20Kay.htm",
+      "evidence": "secondary",
+      "scope": "Critical readings without independent full texts"
+    },
+    "nd": {
+      "title": "Guy Kay · Father’s Day, 19 June 2016",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "evidence": "primary",
+      "scope": "Night Drive: Elegy, complete author post with publisher permission"
+    },
+    "mq": {
+      "title": "Guy Gavriel Kay · Mostly Quiet, 25 July 2025",
+      "url": "https://newpoetry.ca/2025/07/25/mostly-quiet/",
+      "evidence": "primary",
+      "scope": "Complete standalone poem, NewPoetry"
+    },
+    "news": {
+      "title": "BrightWeavings · Mostly Quiet, 26 July 2025",
+      "url": "https://brightweavings.com/mostly-quiet/",
+      "evidence": "primary",
+      "scope": "Author statement reproduced in post"
+    }
+  },
+  "anchors": [
+    {
+      "id": "first",
+      "source": "ca",
+      "url": "https://publications.gc.ca/collections/collection_2011/collectionscanada/SN2-11-2003-05.pdf#page=30",
+      "locator": "May 2003 · Kay, Guy Gavriel",
+      "mode": "edition",
+      "claim": "Toronto, Penguin Canada, 2003. ISBN 0-14-301378-5.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "extent",
+      "source": "gb",
+      "url": "https://books.google.com/books/about/Beyond_this_Dark_House.html?id=FYJ2vgEACAAJ",
+      "locator": "2003 bibliographic information",
+      "mode": "edition",
+      "claim": "Google lists 106 pages for that ISBN. The review lists 110. Hold page-level links until the print copy is collated.",
+      "evidence": "disputed"
+    },
+    {
+      "id": "review-count",
+      "source": "qq",
+      "url": "https://quillandquire.com/review/beyond-this-dark-house/",
+      "locator": "May 2003 · Page Count and ISBN",
+      "mode": "edition",
+      "claim": "The review lists 110 pages for 0-14-301378-5.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "paper",
+      "source": "prh",
+      "url": "https://www.penguinrandomhouse.com/books/391856/beyond-this-dark-house-by-guy-gavriel-kay/",
+      "locator": "Product Details · 1 April 2008",
+      "mode": "edition",
+      "claim": "The 128-page paperback has ISBN 9780143168645.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "digital",
+      "source": "gb12",
+      "url": "https://books.google.com/books?id=BGff6SK-C2UC",
+      "locator": "24 July 2012 · Bibliographic information",
+      "mode": "edition",
+      "claim": "The 2012 Penguin record gives 120 pages and ISBN 9780143187356.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "journals",
+      "source": "prh",
+      "url": "https://www.penguinrandomhouse.com/books/391856/beyond-this-dark-house-by-guy-gavriel-kay/",
+      "locator": "Book description · opening paragraph",
+      "mode": "bibliography",
+      "claim": "The Antigonish Review and Prism published earlier work. The notice supplies no concordance of journal issues to the collected poems.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "selection",
+      "source": "qa",
+      "url": "https://brightweavings.com/books/books/beyond-this-dark-house/",
+      "locator": "Questions 1–2 · fiction and arrangement",
+      "mode": "poetics",
+      "claim": "Kay kept writing after he stopped submitting poems. He attributes the narrative arrangement of this selection to years of novel writing.",
+      "evidence": "primary"
+    },
+    {
+      "id": "variation",
+      "source": "qa",
+      "url": "https://brightweavings.com/books/books/beyond-this-dark-house/",
+      "locator": "Question on Dylan Thomas and Tennyson",
+      "mode": "poetics",
+      "claim": "Kay describes variation on older writing and myth. The interviewer names Over Sir John’s Hill as one antecedent.",
+      "evidence": "primary"
+    },
+    {
+      "id": "convent",
+      "source": "qq",
+      "url": "https://quillandquire.com/review/beyond-this-dark-house/",
+      "locator": "Opening poem and Arthurian discussion",
+      "mode": "criticism",
+      "claim": "Wiersema places Night Drive first and reads Guinevere at Almesbury from the isolated queen’s perspective.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "orpheus",
+      "source": "review",
+      "url": "https://wdsreviewofbooks.webdelsol.com/Gavriel%20Kay.htm",
+      "locator": "Being Orpheus discussion",
+      "mode": "criticism",
+      "claim": "The reviewer hears the turn backwards through an imagined new music and follows shifts between third person, first person and a collective voice.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "wine",
+      "source": "review",
+      "url": "https://wdsreviewofbooks.webdelsol.com/Gavriel%20Kay.htm",
+      "locator": "Wine discussion",
+      "mode": "criticism",
+      "claim": "Night traffic takes on the sound of water. The anticipated daylight reading of the houses works against that nocturnal effect.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "father",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Author’s introduction",
+      "mode": "poetics",
+      "claim": "Kay identifies his father as the occasion and acknowledges Penguin’s permission to share the poem.",
+      "evidence": "primary"
+    },
+    {
+      "id": "weight",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 1–10",
+      "mode": "perception",
+      "claim": "A motorist in Winnipeg feels bodily weight and lightness together but cannot specify their seat.",
+      "evidence": "primary"
+    },
+    {
+      "id": "willow",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 11–27",
+      "mode": "memory",
+      "claim": "At the Waterloo house the grown willow calls up football routes around the sapling. Another car interrupts.",
+      "evidence": "primary"
+    },
+    {
+      "id": "bikes",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 28–37",
+      "mode": "memory",
+      "claim": "On Mathers Bay the boy racing to the intersection gives way to the father who would forbid his sons that risk.",
+      "evidence": "primary"
+    },
+    {
+      "id": "addresses",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 38–55",
+      "mode": "perception",
+      "claim": "The circuit of houses becomes an array of imagined graves before the stop at the second family home.",
+      "evidence": "primary"
+    },
+    {
+      "id": "meal",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 56–70",
+      "mode": "conjecture",
+      "claim": "The child timed his order. The adult can only surmise how his father synchronized his arrival with the food.",
+      "evidence": "primary"
+    },
+    {
+      "id": "mother",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 71–85",
+      "mode": "report",
+      "claim": "The driver heads east on Mathers, then south on Waverley. A first date on Pembina and the return to Enniskillen come through his mother’s story.",
+      "evidence": "primary"
+    },
+    {
+      "id": "gesture",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 86–98",
+      "mode": "perception",
+      "claim": "The adult notices his steering hand and elbow on an unplanned outing.",
+      "evidence": "primary"
+    },
+    {
+      "id": "uncle",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 99–115",
+      "mode": "conjecture",
+      "claim": "Uncle Jack and the demolished Y lead to Florida through a family comparison of hair colour. The father’s last thoughts are imagined.",
+      "evidence": "primary"
+    },
+    {
+      "id": "sons",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 116–146",
+      "mode": "memory",
+      "claim": "Wellington Crescent leads into the father’s years overseas, then games with his sons and questions about what they inherited.",
+      "evidence": "primary"
+    },
+    {
+      "id": "return",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 147–162",
+      "mode": "memory",
+      "claim": "A remembered ride home supplies the father’s matching gesture. The speaker connects his father’s touch and a son’s naming.",
+      "evidence": "primary"
+    },
+    {
+      "id": "visors",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 163–171",
+      "mode": "conjecture",
+      "claim": "The Grant turn and lowered visors belong to a possible summer ride. An autumn alternative stays open.",
+      "evidence": "primary"
+    },
+    {
+      "id": "answer",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 172–183",
+      "mode": "reading",
+      "claim": "The closing locates both sensations across the city and within the speaker, then extends the time of absence into the future.",
+      "evidence": "primary"
+    },
+    {
+      "id": "later",
+      "source": "news",
+      "url": "https://brightweavings.com/mostly-quiet/",
+      "locator": "Kay’s comment below the link",
+      "mode": "poetics",
+      "claim": "Kay calls Mostly Quiet a new poem about two friends. The July 2025 notice postdates all three edition records.",
+      "evidence": "primary"
+    },
+    {
+      "id": "two",
+      "source": "mq",
+      "url": "https://newpoetry.ca/2025/07/25/mostly-quiet/",
+      "locator": "Mostly Quiet · dedication, 1–9",
+      "mode": "memory",
+      "claim": "Addressed to George Jonas and Eddie Greenspan, the poem measures the separation of their graves against differing habits of affection and memories of fathers.",
+      "evidence": "primary"
+    },
+    {
+      "id": "walk",
+      "source": "mq",
+      "url": "https://newpoetry.ca/2025/07/25/mostly-quiet/",
+      "locator": "Mostly Quiet · 10–19",
+      "mode": "perception",
+      "claim": "A pause by one grave before the walk to another allows joggers, a cyclist, a dog and changes of light to enter.",
+      "evidence": "primary"
+    },
+    {
+      "id": "repeat",
+      "source": "mq",
+      "url": "https://newpoetry.ca/2025/07/25/mostly-quiet/",
+      "locator": "Mostly Quiet · 19–25",
+      "mode": "reading",
+      "claim": "A repeated admission about death gives way to further passers-by. Leaves travel along the path outward.",
+      "evidence": "primary"
+    },
+    {
+      "id": "hinge",
+      "source": "nd",
+      "url": "https://brightweavings.com/journal/2016/06/19/fathers-day/",
+      "locator": "Night Drive · 96–98 and 158–160",
+      "mode": "comparison",
+      "claim": "The son seems to repeat his father before the reader learns the model for his posture. The embodied memory precedes its explanation.",
+      "evidence": "inferred"
+    }
+  ],
+  "edition": {
+    "book": "Beyond This Dark House",
+    "author": "Guy Gavriel Kay",
+    "firstPublished": 2003,
+    "isbns": [
+      "0143013785",
+      "9780143168645",
+      "9780143187356"
+    ],
+    "pageAnchor": null,
+    "rights": "Copyrighted. Store metadata and paraphrase only."
+  },
+  "readings": [
+    {
+      "source": "nd",
+      "title": "Night Drive: Elegy",
+      "membership": "opening",
+      "lineCount": 183,
+      "stanzaLengths": [
+        10,
+        7,
+        10,
+        10,
+        18,
+        15,
+        15,
+        13,
+        17,
+        10,
+        11,
+        10,
+        16,
+        9,
+        12
+      ],
+      "sha256": "fe76c86d402f47b0b632d234d9e0cf6affd4a45a09e6dadfdc0c8f057fe16af9"
+    },
+    {
+      "source": "mq",
+      "title": "Mostly Quiet",
+      "membership": "separate",
+      "lineCount": 25,
+      "sha256": "7982b44d8f3de2e2f484b5d41d5829ecc3366385c6be3289cff5ec1c9c85f83c"
+    }
+  ],
+  "plate": {
+    "evidence": "inferred",
+    "grammar": "score",
+    "anchors": [
+      "weight",
+      "willow",
+      "bikes",
+      "addresses",
+      "meal",
+      "mother",
+      "gesture",
+      "uncle",
+      "sons",
+      "return",
+      "visors",
+      "answer",
+      "two",
+      "walk",
+      "repeat"
+    ],
+    "currentDrive": [
+      "willow",
+      "bikes",
+      "addresses",
+      "mother",
+      "gesture",
+      "sons"
+    ],
+    "memoryOnly": [
+      "meal",
+      "uncle",
+      "return",
+      "visors"
+    ],
+    "echoes": [
+      [
+        "gesture",
+        "return"
+      ],
+      [
+        "weight",
+        "answer"
+      ]
+    ],
+    "standalone": [
+      "two",
+      "walk",
+      "repeat"
+    ],
+    "duration": null
+  },
+  "selfCheck": "import copy, json\nfrom pathlib import Path\nif not __debug__: raise RuntimeError('Enable assertions')\nd=json.loads(Path('research/kay/beyond-this-dark-house.json').read_text(encoding='utf-8'))\ndef check(x):\n a={r['id']:r for r in x['anchors']}\n assert list(a)==['first', 'extent', 'review-count', 'paper', 'digital', 'journals', 'selection', 'variation', 'convent', 'orpheus', 'wine', 'father', 'weight', 'willow', 'bikes', 'addresses', 'meal', 'mother', 'gesture', 'uncle', 'sons', 'return', 'visors', 'answer', 'later', 'two', 'walk', 'repeat', 'hinge'] and len(a)==len(x['anchors'])\n assert set(x['sources'])=={r['source'] for r in a.values()}\n for r in a.values():\n  s=x['sources'][r['source']]\n  assert s['url']==r['url'] and r['url'].startswith('https://') and r['locator'] and r['claim']\n  assert r['evidence'] in {s['evidence'],'inferred','disputed'}\n  if r['mode'] in ('reading','memory','conjecture','report','dream','dialogue','perception'):\n   assert r['evidence']=='primary'\n assert x['plate']['evidence']=='inferred'\n assert all(k in a for k in x['plate']['anchors'])\n n,m=x['readings']\n assert x['edition']['pageAnchor'] is None and x['edition']['firstPublished']==2003\n assert x['edition']['isbns']==['0143013785','9780143168645','9780143187356']\n assert a['extent']['evidence']=='disputed'\n assert n['membership']=='opening' and m['membership']=='separate'\n assert n['lineCount']==sum(n['stanzaLengths'])==183 and m['lineCount']==25\n assert n['stanzaLengths']==[10,7,10,10,18,15,15,13,17,10,11,10,16,9,12] and sum(n['stanzaLengths'][:8])==98\n p=x['plate']\n assert p['currentDrive']==['willow','bikes','addresses','mother','gesture','sons']\n assert p['memoryOnly']==['meal','uncle','return','visors']\n assert p['echoes']==[['gesture','return'],['weight','answer']]\n assert p['duration'] is None and p['standalone']==['two','walk','repeat']\n assert [r for r in p['anchors'] if a[r]['source']=='mq']==p['standalone']\n assert a['meal']['mode']=='conjecture' and a['mother']['mode']=='report'\n assert a['convent']['evidence']=='secondary' and a['hinge']['evidence']=='inferred'\n\ncheck(d)\ncases=[\n lambda x:x['anchors'].append(x['anchors'][0]),\n lambda x:x['anchors'][0].update(url=x['anchors'][-1]['url']),\n lambda x:x['plate'].update(evidence='primary'),\n lambda x:x['plate']['anchors'].append('unknown'),\n lambda x:x['readings'][1].update(membership='opening'),\n lambda x:x['edition'].update(pageAnchor=106),\n lambda x:x['readings'][0]['stanzaLengths'].reverse(),\n lambda x:x['plate']['currentDrive'].append('uncle'),\n lambda x:x['plate']['echoes'][0].reverse(),\n lambda x:x['plate'].update(duration=90),\n lambda x:next(a for a in x['anchors'] if a['id']=='meal').update(mode='perception'),\n lambda x:next(a for a in x['anchors'] if a['id']=='convent').update(evidence='primary'),\n]\nrejected=0\nfor mutate in cases:\n broken=copy.deepcopy(d)\n mutate(broken)\n try:\n  check(broken)\n except AssertionError:\n  rejected+=1\n else:\n  raise AssertionError('Mutation survived')\nprint('PASS',rejected)\n"
+}

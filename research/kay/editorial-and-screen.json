@@ -1,0 +1,957 @@
+{
+  "id": "kay/editorial-and-screen",
+  "title": "Guy Gavriel Kay · From editorial discussions to screen credits",
+  "summary": "Separate the Doriath reconstruction from book editorship, test five reported TV bylines against CBC radio listings and trace the first screenplay draft for The Last Light of the Sun.",
+  "targets": [
+    "the-silmarillion",
+    "scales-of-justice",
+    "the-last-light-of-the-sun",
+    "the-lions-of-al-rassan",
+    "ysabel",
+    "under-heaven",
+    "the-fionavar-tapestry"
+  ],
+  "baseline": "44e8bd58c057771bb9ca1416b1f7bb99342aa932",
+  "confidence": "Direct accounts and CBC listings establish roles in context. Episode dates and credits from indexes remain provisional. Radio sampling is selective. No film release or current option is inferred.",
+  "sources": [
+    {
+      "id": "estate",
+      "title": "Tolkien Estate · timeline",
+      "url": "https://www.tolkienestate.com/life/timeline-1950-2018/",
+      "scope": "1977 publication and named editor.",
+      "evidence": "primary"
+    },
+    {
+      "id": "kay",
+      "title": "Alison Flood interviewing Kay · The Guardian, 29 October 2014",
+      "url": "https://www.theguardian.com/books/2014/oct/29/guy-gavriel-kay-jrr-tolkien-interview-fionovar-tapesty-the-summer-tree",
+      "scope": "First-person recollections of work near Oxford. The framing narrative is secondary.",
+      "evidence": "primary"
+    },
+    {
+      "id": "interview",
+      "title": "Challenging Destiny · Kay interview",
+      "url": "https://www.challengingdestiny.com/interviews/kay.htm",
+      "scope": "Kay on the Tolkien papers and the years of radio and television work.",
+      "evidence": "primary"
+    },
+    {
+      "id": "doriath",
+      "title": "Tolkien Library · review of Arda Reconstructed",
+      "url": "https://tolkienlibrary.com/press/897-review-arda-reconstructed-the-creation-of-the-published-silmarillion",
+      "scope": "Quotes Christopher Tolkien on chapter 22. Citation points to The War of the Jewels, p. 356. Indirect access.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "bio",
+      "title": "BrightWeavings · biographical notice",
+      "url": "https://brightweavings.com/journal/about-guy-gavriel-kay-2/",
+      "scope": "Biographical summary of estate work and separate CBC roles.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "ordway",
+      "title": "Holly Ordway · biography",
+      "url": "https://brightweavings.com/guygavrielkay/",
+      "scope": "See the paragraph introducing Greenspan and Jonas. Repost date differs from the biography’s internal horizon.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "reference",
+      "title": "Contemporary Authors · Kay, Guy Gavriel 1954–",
+      "url": "https://www.encyclopedia.com/arts/educational-magazines/kay-guy-gavriel-1954-0",
+      "scope": "Earlier career dates and attribution of Second Time Around. Its bibliographic editor label is broader than the estate’s.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "1982-12",
+      "title": "CBC Radio Guide · 1982-12",
+      "url": "https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-1982-12.pdf#page=18",
+      "scope": "Network listing. Dates are schedule evidence. A page fragment opens the first cited item in the issue.",
+      "evidence": "primary"
+    },
+    {
+      "id": "1983-09",
+      "title": "CBC Radio Guide · 1983-09",
+      "url": "https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-1983-09.pdf#page=19",
+      "scope": "Network listing. Dates are schedule evidence. A page fragment opens the first cited item in the issue.",
+      "evidence": "primary"
+    },
+    {
+      "id": "1984-03",
+      "title": "CBC Radio Guide · 1984-03",
+      "url": "https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-1984-03.pdf#page=19",
+      "scope": "Network listing. Dates are schedule evidence. A page fragment opens the first cited item in the issue.",
+      "evidence": "primary"
+    },
+    {
+      "id": "1986-07",
+      "title": "CBC Radio Guide · 1986-07",
+      "url": "https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-Radio-Guide-1986-07.pdf#page=18",
+      "scope": "Network listing. Dates are schedule evidence. A page fragment opens the first cited item in the issue.",
+      "evidence": "primary"
+    },
+    {
+      "id": "1986-08",
+      "title": "CBC Radio Guide · 1986-08",
+      "url": "https://www.worldradiohistory.com/CANADA/CBC-Radio-Guide/CBC-Radio-Guide-1986-08.pdf#page=15",
+      "scope": "Network listing. Dates are schedule evidence. A page fragment opens the first cited item in the issue.",
+      "evidence": "primary"
+    },
+    {
+      "id": "york",
+      "title": "York University · archival series S00444.556",
+      "url": "https://archivesfa.library.yorku.ca/serieslist/S00444.556.htm",
+      "scope": "Finding aid only. Uncertain folder dates do not date broadcasts.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "award",
+      "title": "Law Reform Commission of Canada · Fifteenth Annual Report, 1985–86",
+      "url": "https://lareau-legal.ca/Annual15.pdf#page=11",
+      "scope": "Law Day report, award sponsors and named outlet. Scan hosted by François Lareau.",
+      "evidence": "primary"
+    },
+    {
+      "id": "award-fr",
+      "title": "Commission de réforme du droit du Canada · Rapport annuel, 1985–86",
+      "url": "https://publications.gc.ca/collections/collection_2022/jus/J31-1-1986-fra.pdf#page=12",
+      "scope": "French-language edition of the same report, same recipient.",
+      "evidence": "primary"
+    },
+    {
+      "id": "volume",
+      "title": "The Scales of Justice · CBC Enterprises, 1986",
+      "url": "https://books.google.com/books/about/The_Scales_of_Justice.html?id=IpshAQAAMAAJ",
+      "scope": "Catalog metadata for a 339-page book. No inference about individual script credits.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "cbc-tv",
+      "title": "John Corcelli · The History of Canadian Broadcasting",
+      "url": "https://broadcasting-history.ca/scales-of-justice/",
+      "scope": "January 2006 account reposted in 2021. Network, first and last air dates, nine listed titles and four series writers.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "register",
+      "title": "Scales of Justice · episode table, revision 1348323955",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scales_of_Justice_(TV_series)&oldid=1348323955",
+      "scope": "Provisional Canadian telecast order, dates and bylines. Follow the newspaper leads in notes 13–22 to check against the end titles.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "imdb",
+      "title": "IMDb · Guy Gavriel Kay",
+      "url": "https://www.imdb.com/name/nm1841019/",
+      "scope": "Writer and Producer tabs. Secondary credit leads. Video is a format, not a production history.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "log",
+      "title": "IMDb · Logan",
+      "url": "https://www.imdb.com/title/tt0695381/fullcredits/",
+      "scope": "Episode writer listing and database year. Metadata only.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "nel",
+      "title": "IMDb · Nelles",
+      "url": "https://www.imdb.com/fr/title/tt0851023/",
+      "scope": "Episode writer listing and database year. Metadata only.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "cof",
+      "title": "IMDb · Coffin",
+      "url": "https://www.imdb.com/title/tt1505674/fullcredits/",
+      "scope": "Episode writer listing and database year. Metadata only.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "tru",
+      "title": "IMDb · Truscott",
+      "url": "https://www.imdb.com/title/tt1505675/fullcredits/",
+      "scope": "Episode writer listing and database year. Metadata only.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "lions",
+      "title": "Zwick Feeds the Lions · trade notice",
+      "url": "https://brightweavings.com/lions_pr/",
+      "scope": "20 January 2005 report archived in 2014.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "journal",
+      "title": "Kay · Ysabel journal",
+      "url": "https://brightweavings.com/books/ysabel-journal/",
+      "scope": "2 November 2006 press text and 24 March 2007 journal entry. The draft concerns Last Light.",
+      "evidence": "primary"
+    },
+    {
+      "id": "news",
+      "title": "BrightWeavings · dated news archive",
+      "url": "https://brightweavings.com/news/",
+      "scope": "The Toronto option announcement and the May 13 and December development notices. Read dates against contemporaneous reports.",
+      "evidence": "primary"
+    },
+    {
+      "id": "ysabel",
+      "title": "Aidan Moher · Ysabel option",
+      "url": "https://aidanmoher.com/blog/2009/05/news/an-aside-ysabel-by-guy-gavriel-kay-optioned-for-film/",
+      "scope": "12 May 2009, contemporaneous dating.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "under",
+      "title": "Bob Armstrong · Winnipeg Free Press",
+      "url": "https://www.winnipegfreepress.com/arts-and-life/entertainment/books/2012/05/19/cbcs-lang-writes-about-innovation",
+      "scope": "19 May 2012 item on Zhang Ziyi and Mosaic.",
+      "evidence": "secondary"
+    },
+    {
+      "id": "fionavar",
+      "title": "Temple Street · production release via TV, eh?",
+      "url": "https://www.tv-eh.com/tag/guy-gavriel-kay/",
+      "scope": "19 December 2017 statement on acquisition of television rights.",
+      "evidence": "primary"
+    },
+    {
+      "id": "voyager",
+      "title": "The Voyager Diaries · production listing",
+      "url": "https://www.filmsenfrance.com/the-voyager-diaries-2014.html",
+      "scope": "French production credit list. Does not establish job seniority.",
+      "evidence": "secondary"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "edit",
+      "medium": "book",
+      "evidence": "primary",
+      "refs": [
+        "estate"
+      ],
+      "locator": "1977 entry · The Silmarillion",
+      "claim": "The estate identifies Christopher Tolkien as editor of J. R. R. Tolkien’s posthumously published work.",
+      "author": "J. R. R. Tolkien",
+      "editor": "Christopher Tolkien",
+      "year": 1977
+    },
+    {
+      "id": "assist",
+      "medium": "book",
+      "evidence": "primary",
+      "refs": [
+        "kay",
+        "interview"
+      ],
+      "locator": "Flood, paragraphs on 1974–75 and false starts. Interview question on the Tolkien papers.",
+      "claim": "Kay recalls a year spent studying the papers near Oxford. Abandoned drafts provided a practical lesson in revision.",
+      "kay": [
+        "editorial-assistance"
+      ],
+      "years": [
+        1974,
+        1975
+      ]
+    },
+    {
+      "id": "doriath",
+      "medium": "book",
+      "evidence": "secondary",
+      "refs": [
+        "doriath"
+      ],
+      "locator": "Quenta Silmarillion XXII, Of the Ruin of Doriath. Compare The War of the Jewels, The Tale of Years, note on chapter 22, p. 356.",
+      "claim": "Christopher describes Kay’s substantial contribution to discussions of the reconstructed chapter and takes responsibility for writing the final chapter himself.",
+      "finalWriter": "Christopher Tolkien",
+      "kay": [
+        "editorial-discussion"
+      ]
+    },
+    {
+      "id": "credit",
+      "medium": "book",
+      "evidence": "disputed",
+      "refs": [
+        "reference",
+        "estate",
+        "bio",
+        "doriath"
+      ],
+      "locator": "Contemporary Authors, Writings, first fantasy entry. Compare the estate’s 1977 entry.",
+      "claim": "A reference work groups Kay with Christopher as editors. Preserve the variant as a catalog claim. Do not turn assistance into a second title-page editor credit, a coauthor byline or an assignment of individual sentences.",
+      "registerAsCoeditor": false
+    },
+    {
+      "id": "series",
+      "medium": "radio",
+      "evidence": "secondary",
+      "refs": [
+        "bio",
+        "ordway",
+        "reference"
+      ],
+      "locator": "Biographical notice, second career paragraph. Ordway on CBC. Contemporary Authors, Career.",
+      "claim": "The biographical sources assign Kay principal writing and associate production on CBC Radio. The 1982–89 employment interval is a career estimate.",
+      "kay": [
+        "principal-writer",
+        "associate-producer"
+      ],
+      "years": [
+        1982,
+        1989
+      ]
+    },
+    {
+      "id": "memory",
+      "medium": "broadcast",
+      "evidence": "primary",
+      "refs": [
+        "interview"
+      ],
+      "locator": "Answer on working in other genres.",
+      "claim": "Kay estimates eight years of docudrama work across the media. The recollection cannot supply an episode count.",
+      "yearsRecalled": 8
+    },
+    {
+      "id": "persons",
+      "medium": "radio",
+      "evidence": "primary",
+      "refs": [
+        "1982-12",
+        "1983-09"
+      ],
+      "locator": "December 1982, Sunday Stereo Theatre, 7.05. Also September 4, 1983, Part II.",
+      "claim": "The two schedules name the same part. Kay, Ian Malcolm and George Jonas share the script credit. The underlying book belongs to Jonas and Barbara Amiel.",
+      "work": "By Persons Unknown",
+      "part": 2,
+      "writers": [
+        "Guy Gavriel Kay",
+        "Ian Malcolm",
+        "George Jonas"
+      ],
+      "bookAuthors": [
+        "George Jonas",
+        "Barbara Amiel"
+      ],
+      "listings": [
+        "1982-12",
+        "1983-09-04"
+      ]
+    },
+    {
+      "id": "children",
+      "medium": "radio",
+      "evidence": "primary",
+      "refs": [
+        "1984-03"
+      ],
+      "locator": "March 4, Sunday, The Scales of Justice.",
+      "claim": "Part one carries a direct Kay byline.",
+      "work": "Truscott · The Children’s Hour",
+      "part": 1,
+      "writers": [
+        "Guy Gavriel Kay"
+      ],
+      "listings": [
+        "1984-03-04"
+      ]
+    },
+    {
+      "id": "darkest",
+      "medium": "radio",
+      "evidence": "primary",
+      "refs": [
+        "1984-03"
+      ],
+      "locator": "March 11, Stereo Listings, The Scales of Justice.",
+      "claim": "The following Sunday carries a second title and cast. The listing examined gives no separate writing credit here.",
+      "work": "Truscott · The Darkest Hour",
+      "part": 2,
+      "writers": [],
+      "listings": [
+        "1984-03-11"
+      ]
+    },
+    {
+      "id": "folders",
+      "medium": "archive",
+      "evidence": "secondary",
+      "refs": [
+        "york"
+      ],
+      "locator": "2009-030/051, folders (6) and (7).",
+      "claim": "The titles credit Kay on The Children’s Hour and Truscott part II. The ambiguous date supplied by the catalog is retained verbatim.",
+      "shelfmarks": [
+        "2009-030/051 (6)",
+        "2009-030/051 (7)"
+      ],
+      "dateAsFiled": "[196-?]",
+      "writers": [
+        "Guy Gavriel Kay"
+      ]
+    },
+    {
+      "id": "join",
+      "medium": "archive",
+      "evidence": "inferred",
+      "refs": [
+        "york",
+        "1984-03"
+      ],
+      "locator": "Second folder title and March 11 listing.",
+      "claim": "Match the second radio title to folder (7) by case and part number. Inspect the actual script before calling the copies identical.",
+      "links": [
+        "darkest",
+        "folders"
+      ],
+      "verifiedIdentical": false
+    },
+    {
+      "id": "palmer",
+      "medium": "radio",
+      "evidence": "primary",
+      "refs": [
+        "1986-07"
+      ],
+      "locator": "July 6, fourth season listing, credits after cast.",
+      "claim": "The named writer is Jack Batten. Kay has two other jobs and George Jonas produces.",
+      "work": "The Douglas Palmer Case",
+      "writers": [
+        "Jack Batten"
+      ],
+      "kay": [
+        "legal-consultant",
+        "associate-producer"
+      ],
+      "listings": [
+        "1986-07-06"
+      ]
+    },
+    {
+      "id": "allen",
+      "medium": "radio",
+      "evidence": "primary",
+      "refs": [
+        "1986-08"
+      ],
+      "locator": "August 3, Stereo Theatre, 7.05 p.m., title and byline.",
+      "claim": "Kay receives the script byline for the Gordon Allen installment.",
+      "work": "The Gordon Allen Case",
+      "writers": [
+        "Guy Gavriel Kay"
+      ],
+      "listings": [
+        "1986-08-03"
+      ]
+    },
+    {
+      "id": "second",
+      "medium": "radio",
+      "evidence": "secondary",
+      "refs": [
+        "reference"
+      ],
+      "locator": "Writings, Other. See also Awards.",
+      "claim": "The bibliography attributes this radio drama to Kay and gives 1985 for the award. Treat its personal award attribution separately from the commission’s record.",
+      "work": "Second Time Around",
+      "writers": [
+        "Guy Gavriel Kay"
+      ]
+    },
+    {
+      "id": "award",
+      "medium": "award",
+      "evidence": "primary",
+      "refs": [
+        "award",
+        "award-fr"
+      ],
+      "locator": "Law Day, winners paragraph. French edition, page with Second Time Around.",
+      "claim": "The report names CBC Radio as recipient for this entry. The competition had two sponsors. Brian Dickson made the announcement.",
+      "work": "Second Time Around",
+      "recipient": "CBC Radio",
+      "sponsors": [
+        "Law Reform Commission of Canada",
+        "Canadian Bar Association"
+      ],
+      "period": "1985–86"
+    },
+    {
+      "id": "printed",
+      "medium": "book",
+      "evidence": "secondary",
+      "refs": [
+        "volume"
+      ],
+      "locator": "Bibliographic information, author and publisher.",
+      "claim": "The 1986 print record is under George Jonas. Its case overlap with radio and TV cannot transfer script authorship.",
+      "author": "George Jonas",
+      "year": 1986
+    },
+    {
+      "id": "tvSeries",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "cbc-tv",
+        "bio",
+        "imdb"
+      ],
+      "locator": "Broadcast Run and series credits. BrightWeavings on TV. IMDb producer and writer tabs.",
+      "claim": "Corcelli identifies George Jonas as producer and lists four writers at series level. IMDb assigns Kay five writing entries and one 1992 associate producer entry. The latter stays unassigned to a specific title.",
+      "network": "CBC Television",
+      "span": [
+        "1991-01-06",
+        "1995-02-26"
+      ],
+      "listedWriters": [
+        "George Jonas",
+        "Guy Gavriel Kay",
+        "Michael Tait",
+        "Gord Wiseman"
+      ]
+    },
+    {
+      "id": "logan",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register",
+        "log"
+      ],
+      "locator": "Episodes, row 1, press lead 13. Compare episode credits.",
+      "claim": "The episode table attributes this script to George Jonas and Guy Gavriel Kay.",
+      "case": "Logan",
+      "writers": [
+        "George Jonas",
+        "Guy Gavriel Kay"
+      ],
+      "director": "David Cronenberg",
+      "reportedAirDate": "1991-01-06",
+      "databaseYear": 1990
+    },
+    {
+      "id": "horvath",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 2, press lead 14.",
+      "claim": "The episode table attributes this script to George Jonas and Michael Tait.",
+      "case": "Horvath",
+      "writers": [
+        "George Jonas",
+        "Michael Tait"
+      ],
+      "director": "David Cronenberg",
+      "reportedAirDate": "1991-03-17"
+    },
+    {
+      "id": "stewart",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 3, press lead 15.",
+      "claim": "The episode table attributes this script to George Jonas and Michael Tait.",
+      "case": "Stewart",
+      "writers": [
+        "George Jonas",
+        "Michael Tait"
+      ],
+      "director": "Sturla Gunnarsson",
+      "reportedAirDate": "1991-11-17"
+    },
+    {
+      "id": "nelles",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register",
+        "nel"
+      ],
+      "locator": "Episodes, row 4, press lead 16. Compare episode credits.",
+      "claim": "The episode table attributes this script to George Jonas and Guy Gavriel Kay.",
+      "case": "Nelles",
+      "writers": [
+        "George Jonas",
+        "Guy Gavriel Kay"
+      ],
+      "director": "Michael Anderson",
+      "reportedAirDate": "1992-03-01",
+      "databaseYear": 1992
+    },
+    {
+      "id": "pappajohn",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 5, press lead 17.",
+      "claim": "The episode table attributes this script to George Jonas.",
+      "case": "Pappajohn",
+      "writers": [
+        "George Jonas"
+      ],
+      "director": "Michael Anderson",
+      "reportedAirDate": "1992-11-15"
+    },
+    {
+      "id": "coffin",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register",
+        "cof"
+      ],
+      "locator": "Episodes, row 6, press lead 18. Compare episode credits.",
+      "claim": "The episode table attributes this script to George Jonas and Guy Gavriel Kay.",
+      "case": "Coffin",
+      "writers": [
+        "George Jonas",
+        "Guy Gavriel Kay"
+      ],
+      "director": "Eric Till",
+      "reportedAirDate": "1993-01-17",
+      "databaseYear": 1992
+    },
+    {
+      "id": "truscott",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register",
+        "tru"
+      ],
+      "locator": "Episodes, row 7, press lead 19. Compare episode credits.",
+      "claim": "The episode table attributes this script to George Jonas and Guy Gavriel Kay.",
+      "case": "Truscott",
+      "writers": [
+        "George Jonas",
+        "Guy Gavriel Kay"
+      ],
+      "director": "Sturla Gunnarsson",
+      "reportedAirDate": "1993-02-21",
+      "databaseYear": 1992
+    },
+    {
+      "id": "marigny",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 8, press lead 20.",
+      "claim": "The episode table attributes this script to George Jonas and Guy Gavriel Kay.",
+      "case": "de Marigny",
+      "writers": [
+        "George Jonas",
+        "Guy Gavriel Kay"
+      ],
+      "director": "Michael Anderson",
+      "reportedAirDate": "1993-10-31"
+    },
+    {
+      "id": "belshaw",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 9, press lead 21.",
+      "claim": "The episode table attributes this script to George Jonas.",
+      "case": "Belshaw",
+      "writers": [
+        "George Jonas"
+      ],
+      "director": "Eric Till",
+      "reportedAirDate": "1994-10-30"
+    },
+    {
+      "id": "gamble",
+      "medium": "television",
+      "evidence": "secondary",
+      "refs": [
+        "register"
+      ],
+      "locator": "Episodes, row 10, press lead 22.",
+      "claim": "The episode table attributes this script to George Jonas.",
+      "case": "Gamble and Nichols",
+      "writers": [
+        "George Jonas"
+      ],
+      "director": "Sturla Gunnarsson",
+      "reportedAirDate": "1995-02-26"
+    },
+    {
+      "id": "roster",
+      "medium": "television",
+      "evidence": "disputed",
+      "refs": [
+        "cbc-tv",
+        "register",
+        "imdb",
+        "log",
+        "cof",
+        "tru"
+      ],
+      "locator": "Corcelli’s nine-title roster and the ten episode rows. Compare the individual IMDb year fields.",
+      "claim": "Stewart explains the extra title in the dated list. The year fields for Logan, Coffin and Truscott disagree with the dates in the episode table. They do not establish production years or earlier broadcasts.",
+      "excludedFromNine": [
+        "stewart"
+      ],
+      "conflictingYears": [
+        "logan",
+        "coffin",
+        "truscott"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "lions",
+      "medium": "development",
+      "evidence": "secondary",
+      "refs": [
+        "lions"
+      ],
+      "locator": "Trade notice dated 20 January 2005.",
+      "claim": "Warner Bros. attached Edward Zwick. The reported script assignment went to Vera Blasi.",
+      "work": "The Lions of Al-Rassan",
+      "stage": "attachment",
+      "screenwriter": "Vera Blasi",
+      "report": "2005-01-20"
+    },
+    {
+      "id": "last",
+      "medium": "development",
+      "evidence": "primary",
+      "refs": [
+        "journal"
+      ],
+      "locator": "2 November 2006 announcement by Chartoff and Ravinett.",
+      "claim": "The agreement gives Kay both a producer role and a screenplay assignment.",
+      "work": "The Last Light of the Sun",
+      "stage": "agreement",
+      "screenwriter": "Guy Gavriel Kay",
+      "report": "2006-11-02"
+    },
+    {
+      "id": "draft",
+      "medium": "development",
+      "evidence": "primary",
+      "refs": [
+        "journal"
+      ],
+      "locator": "24 March 2007 entry at 9.51 p.m.",
+      "claim": "Kay reports finishing a first draft. This is the report date. It does not date a shoot.",
+      "work": "The Last Light of the Sun",
+      "stage": "first-draft",
+      "screenwriter": "Guy Gavriel Kay",
+      "report": "2007-03-24"
+    },
+    {
+      "id": "ysabel",
+      "medium": "development",
+      "evidence": "primary",
+      "refs": [
+        "news",
+        "ysabel"
+      ],
+      "locator": "Toronto announcement naming Maryke McEwen. Dated coverage on 12 May 2009.",
+      "claim": "Kinetic and StrømHaus announced a feature option. The date here is that of coverage.",
+      "work": "Ysabel",
+      "stage": "option",
+      "report": "2009-05-12"
+    },
+    {
+      "id": "under",
+      "medium": "development",
+      "evidence": "primary",
+      "refs": [
+        "news",
+        "under"
+      ],
+      "locator": "May 13 news item and Bob Armstrong on May 19, 2012.",
+      "claim": "Zhang Ziyi was attached to star and produce. A development deal is the extent of this record.",
+      "work": "Under Heaven",
+      "stage": "development",
+      "report": "2012-05-19"
+    },
+    {
+      "id": "tapestry",
+      "medium": "development",
+      "evidence": "primary",
+      "refs": [
+        "news",
+        "fionavar"
+      ],
+      "locator": "December 2017 news entry and December 19 company release.",
+      "claim": "Temple Street announced television rights to the trilogy. This identifies a project rather than a broadcast season.",
+      "work": "The Fionavar Tapestry",
+      "stage": "rights",
+      "report": "2017-12-19"
+    },
+    {
+      "id": "white",
+      "medium": "short",
+      "evidence": "secondary",
+      "refs": [
+        "imdb"
+      ],
+      "locator": "IMDb, Producer.",
+      "claim": "An executive producer listing warrants an index lead only. No screenplay attribution follows.",
+      "work": "White",
+      "year": 2012,
+      "kay": [
+        "executive-producer"
+      ]
+    },
+    {
+      "id": "voyager",
+      "medium": "short",
+      "evidence": "secondary",
+      "refs": [
+        "imdb",
+        "voyager"
+      ],
+      "locator": "IMDb, Producer.",
+      "claim": "An executive producer listing warrants an index lead only. No screenplay attribution follows.",
+      "work": "The Voyager Diaries",
+      "year": 2014,
+      "kay": [
+        "executive-producer"
+      ]
+    },
+    {
+      "id": "tigana",
+      "medium": "video",
+      "evidence": "secondary",
+      "refs": [
+        "imdb"
+      ],
+      "locator": "IMDb, Writer, 2020 video entries, job field.",
+      "claim": "The database role is author. Scope, format and source relationship need a viewable copy.",
+      "work": "Tigana",
+      "year": 2020,
+      "kay": [
+        "author"
+      ]
+    },
+    {
+      "id": "arbonne",
+      "medium": "video",
+      "evidence": "secondary",
+      "refs": [
+        "imdb"
+      ],
+      "locator": "IMDb, Writer, 2020 video entries, job field.",
+      "claim": "The database role is author. Scope, format and source relationship need a viewable copy.",
+      "work": "A Song for Arbonne",
+      "year": 2020,
+      "kay": [
+        "author"
+      ]
+    },
+    {
+      "id": "ys-video",
+      "medium": "video",
+      "evidence": "secondary",
+      "refs": [
+        "imdb"
+      ],
+      "locator": "IMDb, Writer, 2020 video entries, job field.",
+      "claim": "The database role is author. Scope, format and source relationship need a viewable copy.",
+      "work": "Ysabel",
+      "year": 2020,
+      "kay": [
+        "author"
+      ]
+    }
+  ],
+  "plate": {
+    "archetype": "matrix",
+    "evidence": "inferred",
+    "title": "Who receives which credit?",
+    "columns": [
+      "source author",
+      "editor",
+      "writer",
+      "consultant",
+      "producer",
+      "rights holder"
+    ],
+    "lanes": {
+      "book": [
+        "edit",
+        "assist",
+        "doriath",
+        "credit",
+        "printed"
+      ],
+      "radio": [
+        "series",
+        "persons",
+        "children",
+        "darkest",
+        "palmer",
+        "allen",
+        "second"
+      ],
+      "broadcast": [
+        "memory"
+      ],
+      "archive": [
+        "folders",
+        "join"
+      ],
+      "award": [
+        "award"
+      ],
+      "television": [
+        "tvSeries",
+        "logan",
+        "horvath",
+        "stewart",
+        "nelles",
+        "pappajohn",
+        "coffin",
+        "truscott",
+        "marigny",
+        "belshaw",
+        "gamble",
+        "roster"
+      ],
+      "development": [
+        "lions",
+        "last",
+        "draft",
+        "ysabel",
+        "under",
+        "tapestry"
+      ],
+      "short": [
+        "white",
+        "voyager"
+      ],
+      "video": [
+        "tigana",
+        "arbonne",
+        "ys-video"
+      ]
+    },
+    "interaction": "Group rows by medium. Pin a case or work across lanes, then select a job. Use open cells for unknown credits and separate the schedule from the year on a catalog record.",
+    "counterexamples": [
+      "Palmer names Kay as consultant and associate producer. Only Batten enters the script cell.",
+      "Compare children, darkest, folders and truscott. Never carry a radio byline to the television row.",
+      "A 2020 video title match cannot convert the Ysabel option into a feature release."
+    ]
+  },
+  "selfCheck": "import copy, datetime, json\nfrom pathlib import Path\nfrom urllib.parse import urlparse\nif not __debug__: raise RuntimeError('Enable assertions')\ndoc=json.loads(Path('research/kay/editorial-and-screen.json').read_text())\ndef check(z):\n    def index(rows):\n        d={r['id']:r for r in rows}\n        assert len(d)==len(rows)\n        return d\n    a=index(z['anchors'])\n    sources=index(z['sources'])\n    for v in sources.values():\n        u=urlparse(v['url'])\n        assert u.scheme=='https' and u.hostname\n    assert len(a)==39\n    assert set(sources)=={r for v in a.values() for r in v['refs']}\n    for v in a.values():\n        assert v['refs'] and v['locator'] and v['claim']\n        assert v['evidence'] in ('primary','secondary','inferred','disputed')\n        if v['evidence']=='primary':assert sources[v['refs'][0]]['evidence']=='primary'\n    ct='Christopher Tolkien'\n    kay='Guy Gavriel Kay'\n    assert a['edit']['author']=='J. R. R. Tolkien' and a['edit']['editor']==a['doriath']['finalWriter']==ct\n    assert a['assist']['years']==[1974,1975] and a['edit']['year']==1977\n    assert a['doriath']['kay']==['editorial-discussion'] and not a['credit']['registerAsCoeditor']\n    assert a['persons']['writers']==[kay,'Ian Malcolm','George Jonas']\n    assert a['persons']['bookAuthors']==['George Jonas','Barbara Amiel'] and len(a['persons']['listings'])==2\n    assert a['children']['writers']==[kay] and not a['darkest']['writers']\n    assert a['folders']['dateAsFiled']=='[196-?]' and a['folders']['writers']==[kay]\n    assert a['join']['links']==['darkest','folders'] and a['join']['evidence']=='inferred' and not a['join']['verifiedIdentical']\n    assert a['palmer']['writers']==['Jack Batten'] and a['palmer']['kay']==['legal-consultant','associate-producer']\n    assert a['second']['work']==a['award']['work'] and a['award']['recipient']=='CBC Radio'\n    tv=[v for v in a.values() if 'reportedAirDate' in v]\n    dates=[v['reportedAirDate'] for v in tv]\n    assert len(tv)==len(set(dates))==10 and dates==sorted(dates)\n    assert all(datetime.date.fromisoformat(day).weekday()==6 for day in dates)\n    assert a['tvSeries']['span']==[dates[0],dates[-1]]\n    assert [v['id'] for v in tv if kay in v['writers']]==['logan','nelles','coffin','truscott','marigny']\n    assert all(v['evidence']=='secondary' and 'George Jonas' in v['writers'] for v in tv)\n    assert a['roster']['excludedFromNine']==['stewart'] and a['roster']['resolution']=='open'\n    assert [v['id'] for v in tv if 'databaseYear' in v and v['databaseYear']!=int(v['reportedAirDate'][:4])]==a['roster']['conflictingYears']==['logan','coffin','truscott']\n    projects=[v for v in a.values() if v['medium']=='development']\n    assert len({v['work'] for v in projects})==5\n    assert [v['stage'] for v in projects]==['attachment','agreement','first-draft','option','development','rights']\n    assert a['last']['report']<a['draft']['report'] and a['last']['work']==a['draft']['work']\n    assert a['lions']['screenwriter']=='Vera Blasi' and [v['id'] for v in projects if v.get('screenwriter')==kay]==['last','draft']\n    assert all(v['kay']==['author'] for v in a.values() if v['medium']=='video')\n    assert all(v['kay']==['executive-producer'] for v in a.values() if v['medium']=='short')\n    assert len({item for group in z['plate']['lanes'].values() for item in group})==len(a)\n    assert all(k in a for row in z['plate']['lanes'].values() for k in row)\ncheck(doc)\ntests=[\n ('edit','editor','Guy Gavriel Kay'), ('doriath','finalWriter','Guy Gavriel Kay'),\n ('persons','listings',['1982-12']),('palmer','writers',['Guy Gavriel Kay']),\n ('darkest','writers',['Guy Gavriel Kay']),('join','verifiedIdentical',True),\n ('award','recipient','Guy Gavriel Kay'),('roster','excludedFromNine',[]),\n ('marigny','writers',['George Jonas']),('coffin','databaseYear',1993),\n ('lions','screenwriter','Guy Gavriel Kay'),('draft','stage','released'),\n ('white','kay',['writer']),('tigana','kay',['screenwriter']),\n ('edit','refs',['bad']),('nelles','evidence','primary')]\nfor key,field,value in tests:\n    m=copy.deepcopy(doc)\n    v=next(item for item in m['anchors'] if item['id']==key)\n    assert v[field]!=value\n    v[field]=value\n    try:check(m)\n    except AssertionError:\n        continue\n    raise AssertionError((key,field))\nprint('PASS',len(tests))\n"
+}
