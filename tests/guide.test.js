@@ -13,7 +13,7 @@ const bible = collection();
 test("the public guides agree with the current release, including reviewed shelf identities", () => {
   const next = generate(docs, model, bible);
   for (const key of Object.keys(docs)) assert.equal(next[key], docs[key], "Run node tools/guide.js for " + key);
-  assert.match(next.readme, /694 works.*32 subjects.*235 research groups.*261 works.*73 open Bible books.*360.*10 forms/);
+  assert.match(next.readme, /651 works.*reading list of 43.*32 subjects.*235 research groups.*261 works.*73 open Bible books.*317.*10 forms/);
   assert.match(next.readme, /300 distinct selections.*691 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   assert.match(next.readme, /\*\*8,422\*\*.*\*\*1,863\*\*.*\*\*28,005\*\*/);
@@ -26,13 +26,15 @@ test("the directory links every work to the reader, its JSON row and its own evi
   const { entries, subjects } = model.works;
   const rows = docs.works.split("\n").filter(line => line.startsWith("| ["));
   assert.equal(rows.length, entries.length);
-  assert.match(docs.works, /\| Timeline \| 694 \| [\d,]+ \|/);
+  assert.match(docs.works, /\| Timeline \| 651 \| [\d,]+ \|/);
   assert.match(docs.works, /\| Route maps \| 261 \| 8,422 \|/);
   assert.match(docs.works, /\| Concordance \| 83 \| [\d,]+ \|/);
   const byId = new Map(rows.map(line => [
     line.match(/\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/)[1], line,
   ]));
-  const marks = entries.reduce((total, w) => total + (w.marks?.length || 0), 0);
+  const listed = entries.filter(w => w.basis);
+  for (const w of listed) assert.match(byId.get(w.id), /\| Reading list · (?:records|notices) \| — \| — \|/, w.id);
+  const marks = entries.reduce((total, w) => total + (!w.basis && w.marks?.length || 0), 0);
   const total = marks.toLocaleString("en-US") + " selectable marks";
   assert.ok(docs.works.includes(total) && docs.readme.includes(total));
   for (const id of Object.keys(subjects)) {
@@ -51,7 +53,7 @@ test("the directory links every work to the reader, its JSON row and its own evi
       assert.ok(notes.includes(`<a id="${anchor}"></a>`), work.id);
     }
   }
-  assert.match(byId.get("reynard-triumphant"), /Bibliography only/);
+  assert.match(byId.get("reynard-triumphant"), /Reading list · records/);
   assert.doesNotMatch(byId.get("dead-souls"), /Bibliography only/);
 });
 

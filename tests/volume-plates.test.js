@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { validateSubject } = require("../engine/plates");
-const { tables, figure, locator } = require("../atlas/reader/volume-figure");
+const { tables, shelve, families, figure, locator } = require("../atlas/reader/volume-figure");
 const cite = require("../atlas/reader/cite");
 const { library } = require("../tools/data");
 
@@ -30,11 +30,21 @@ test("volume evidence has exact membership, source bounds and directed movement 
   assert.throws(() => validateSubject({ room: plate }, [], "one"), /unknown field/);
 });
 
-test("every work has browsable source-linked sequences and links, including bibliography-only works", () => {
+test("every work read here has browsable source-linked views, and each view holds enough to show", () => {
   assert.equal(books.length, 694);
   for (const [k, w] of books.entries()) {
-    const { aid } = w, data = tables(aid);
-    assert.ok(aid.focus && aid.limit && data.timeline?.length && (data.network?.length || data.genealogy?.length), w.id);
+    const { aid } = w;
+    const { data, notes } = shelve(aid, w.basis);
+    assert.ok(aid.focus && aid.limit && (w.basis ? !Object.keys(data).length : data.timeline?.length), w.id);
+    const kept = [...Object.values(data), ...Object.values(notes)].flat();
+    for (const [field, test] of [["events", r => r.form !== undefined || r.place !== undefined || !r.a], ["routes", r => r.a && !r.verb], ["links", r => r.verb]])
+      assert.ok(kept.filter(test).length >= (aid[field]?.length || 0), w.id + " lost " + field);
+    for (const { label } of (aid.places || []).map(([label]) => ({ label })))
+      assert.ok(kept.some(r => r.label === label), w.id + " lost " + label);
+    if (data.atlas) assert.ok(new Set(data.atlas.filter(p => p.lon !== undefined).map(p => p.lon + "," + p.lat)).size >= 3, w.id);
+    if (data.genealogy) assert.ok(families(data.genealogy)[0].length >= 5, w.id);
+    if (data.routes) assert.ok(data.routes.length >= 3, w.id);
+    if (data.network) assert.ok(data.network.length >= 4, w.id);
     const inventory = new Set(Object.keys(data));
     if (w.atlas) inventory.add("atlas");
     assert.deepEqual(new Set(entries[k].aids), inventory, w.id);
@@ -43,9 +53,9 @@ test("every work has browsable source-linked sequences and links, including bibl
       for (const r of rows) {
         assert.ok(r.label && r.meta && r.detail && r.refs.length, w.id + " " + view);
         for (const n of r.refs) assert.match(aid.sources[n - 1][1], /^https?:\/\//i, w.id);
-        if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent"].includes(r.kind), w.id);
+        if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent", "claim"].includes(r.kind), w.id);
         if (view === "routes") for (const name of [r.a, r.b])
-          assert.ok(data.atlas.some(p => p.label === name), w.id + " " + name);
+          assert.ok((data.atlas || notes.atlas).some(p => p.label === name), w.id + " " + name);
         const route = "#work/" + w.id + "?view=" + view + "&point=" + r.key;
         const citation = cite({ id: w.id, revision: "e".repeat(40), title: w.title,
           locator: locator(view, r), route });
@@ -119,11 +129,56 @@ test("portable diagrams cover both ends of every index at desktop and phone widt
   }
 });
 
+test("a family tree shows everyone in the selected family, with whole names, at both widths", () => {
+  const plain = svg => [...svg.matchAll(/<g data-person="[^"]*">(.*?)<\/g>/gs)].map(m =>
+    [...m[1].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(t => t[1]).join("").replace(/\s/g, ""));
+  const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+  let trees = 0;
+  for (const w of books) {
+    const data = tables(w.aid), rows = data.genealogy;
+    if (!rows || w.basis) continue;
+    for (const names of families(rows)) {
+      const i = rows.findIndex(r => names.includes(r.a));
+      for (const small of [false, true]) {
+        const svg = figure(w, data, "genealogy", i, { small });
+        assert.deepEqual(plain(svg).sort(), names.map(n => escape(n).replace(" · ", "").replace(/\s/g, "")).sort(), w.id);
+        assert.equal(svg.match(/tabindex="0"/g).length, 1, w.id);
+      }
+      trees++;
+    }
+  }
+  assert.ok(trees > 130);
+  const pride = figure(book("pride-and-prejudice"), tables(book("pride-and-prejudice").aid), "genealogy", 0, { small: true });
+  for (const name of ["Jane", "Elizabeth", "Mary", "Catherine", "Lydia"]) assert.match(pride, new RegExp(">" + name + "\\b"));
+});
+
+test("kinship keeps contested parents beside accepted ones and leaves false claims among the connections", () => {
+  const has = (id, view, a, b, kind) => tables(book(id).aid)[view]?.some(r => r.a === a && r.b === b && r.kind === kind);
+  assert.ok(has("tale-of-genji", "genealogy", "Genji", "Kaoru", "claim"));
+  assert.ok(has("tale-of-genji", "network", "Genji", "Tamakazura", "claim"));
+  assert.ok(has("tain-bo-cuailnge", "genealogy", "Lug Mac Ethlend", "Cuchulainn / Setanta", "claim") ||
+    has("tain-bo-cuailnge", "network", "Lug Mac Ethlend", "Cuchulainn / Setanta", "claim"));
+  assert.ok(has("les-miserables", "network", "Father Fauchelevent", "Cosette", "claim"));
+  assert.ok(has("wuthering-heights", "network", "Catherine Earnshaw", "Heathcliff", "bond") ||
+    shelve(book("wuthering-heights").aid).notes.network.some(r => r.a === "Catherine Earnshaw" && r.b === "Heathcliff"));
+});
+
+test("works known only from notices or records stay on the reading list without figures", () => {
+  const listed = books.filter(w => w.basis);
+  assert.equal(listed.length, 43);
+  for (const w of listed) {
+    const entry = entries.find(e => e.id === w.id);
+    assert.deepEqual([entry.form, entry.aids], ["listed", []], w.id);
+    assert.ok(w.aid.sources.length && w.marks.length, w.id);
+  }
+  assert.ok(entries.every(e => (e.form === "listed") === listed.some(w => w.id === e.id)));
+});
+
 test("geographic insets wrap the meridian, preserve gaps, and escape XML in the downloaded SVG", () => {
   const work = { title: "A & <B>", aid: { sources: [["A & B", "https://example.org/"]], limit: "A gap",
     events: [["I", "Passage", "First", 1]],
-    places: [["West", "Town", "One", 1, 179, 2], ["Off chart", "Sea", "Two", 1], ["East", "Town", "Three", 1, -179, 1]],
-    routes: [["Traveller", "West", "Off chart", "I", 1], ["Traveller", "Off chart", "East", "II", 1]] } };
+    places: [["West", "Town", "One", 1, 179, 2], ["Off chart", "Sea", "Two", 1], ["East", "Town", "Three", 1, -179, 1], ["Farther east", "Town", "Four", 1, -178, 1]],
+    routes: [["Traveller", "West", "Off chart", "I", 1], ["Traveller", "Off chart", "East", "II", 1], ["Traveller", "Off chart", "Farther east", "III", 1]] } };
   const data = tables(work.aid);
   const svg = figure(work, data, "atlas", 0, { land: corpus.land });
   assert.match(svg, /A &amp; &lt;B&gt;/);

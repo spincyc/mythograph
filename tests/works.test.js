@@ -25,7 +25,7 @@ test("every numbered guide has one work, in subject order, including late compan
   assert.equal(records.filter(r => r.atlas).length, 261);
   assert.equal(records.filter(r => r.marks).length, 360);
   assert.equal(records.filter(r => !r.checks.length).length, 9);
-  assert.deepEqual(new Set(index.entries.map(e => e.form)), new Set([...forms, "atlas", "bible"]));
+  assert.deepEqual(new Set(index.entries.map(e => e.form)), new Set([...forms, "atlas", "bible", "listed"]));
   const roots = new Map(require("../data/taxonomy.json").collections.map(c => [c.id, c.title]));
   for (const r of records.filter(r => r.atlas)) assert.equal(sheets.get(r.atlas).title, roots.get(r.group), r.id);
   const canon = require("../data/bible/canon.json");
@@ -48,7 +48,7 @@ test("every numbered guide has one work, in subject order, including late compan
     for (const key of ["title", "author", "edition", "group", "atlas", "bible", "heading"])
       assert.equal(entry[key], r[key], entry.id + "." + key);
     assert.equal(entry.theme, r.field[0], entry.id);
-    assert.equal(entry.form, r.form || (r.atlas ? "atlas" : "bible"), entry.id);
+    assert.equal(entry.form, r.basis ? "listed" : r.form || (r.atlas ? "atlas" : "bible"), entry.id);
     assert.ok(!("marks" in entry || "checks" in entry), entry.id);
     if (r.plate) assert.ok(corpus.studies[r.plate[0]], entry.id);
   }
@@ -97,6 +97,7 @@ test("the schema rejects ambiguous identities, mixed destinations and malformed 
   const validate = patch => work({ ...reading, ...patch }, "example", sheets);
   assert.throws(() => validate({ id: "a/b" }), /invalid id/);
   assert.throws(() => validate({ form: "anything" }), /unknown reading form/);
+  assert.throws(() => validate({ basis: "rumour" }), /unknown reading basis/);
   assert.throws(() => validate({ atlas: "piranesi" }), /unknown field/);
   assert.throws(() => validate({ checks: [0] }), /invalid check/);
   assert.throws(() => validate({ field: ["Topic", "Source", "file:///private"] }), /invalid field source/);

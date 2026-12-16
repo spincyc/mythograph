@@ -2,12 +2,40 @@
 // view so a detour through the setting or a relation can be retraced.
 ((MR) => {
   const { $, esc, fold, option } = MR;
-  const { names, figure, tables } = MR.volume;
+  const { names, figure, shelve, families } = MR.volume;
+  const headings = { timeline: "Scenes and dates", atlas: "Places", routes: "Journeys", genealogy: "Family", network: "Connections" };
+
+  // Rows below the minimum for a figure keep their text and sources.
+  function remarks(notes, source) {
+    const total = Object.values(notes).flat().length;
+    return total ? `<details class="volume-notes"><summary>Also recorded · ${total}</summary>
+      ${Object.entries(notes).map(([v, rows]) => `<h3>${headings[v]}</h3><ul>${rows.map(r =>
+        `<li><b>${esc(r.label)}</b> · ${esc(r.meta)}<br>${esc(r.detail)} <span class="volume-cites">${r.refs.map(source).join(" · ")}</span></li>`).join("")}</ul>`).join("")}</details>` : "";
+  }
+
+  // A listed work has been found, described and sourced, but not read closely.
+  function listing(work, root, source, notes) {
+    const { aid } = work;
+    root.innerHTML = `<p class="volume-listed"><b>On the reading list.</b> ${work.basis === "register"
+      ? "This entry rests on catalogue and publication records." : "This entry rests on blurbs, reviews and published excerpts."}
+      The work has not been read in depth here, so it has no charts.</p>
+      <p>${esc(aid.focus)}</p><p>${esc(aid.limit)}</p>${remarks(notes, source).replace("<details", "<details open")}
+      <h3>Sources</h3><ol>${aid.sources.map((_, j) => "<li>" + source(j + 1) + "</li>").join("")}</ol>`;
+    return { dispose() {}, resize() {}, citation: () => null };
+  }
 
   function bind(work, land, openSheet, initial, point, initialStop) {
-    const root = $("volumePlates"), aid = work.aid, data = tables(aid);
+    const root = $("volumePlates"), aid = work.aid;
+    const source = n => {
+      const [title, url] = aid.sources[n - 1];
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
+    };
+    const { data, notes } = shelve(aid, work.basis);
+    if (work.basis) return listing(work, root, source, notes);
     const views = Object.keys(names).filter(v => data[v]?.length);
-    let view = views.includes(initial) ? initial : "timeline";
+    // Follow an older link to the view that now holds the same record.
+    const holds = v => data[v].some(r => r.key === point);
+    let view = views.includes(initial) ? initial : views.find(v => point && holds(v)) || "timeline";
     let i = Math.max(0, data[view].findIndex(r => r.key === point)), zoom = 0;
     let matrix = false;
     const last = {};
@@ -17,7 +45,7 @@
       if (art) URL.revokeObjectURL(art);
       art = null;
     }
-    if (land) last.atlas = data.atlas.findIndex(r => r.lon !== undefined);
+    if (land && data.atlas) last.atlas = data.atlas.findIndex(r => r.lon !== undefined);
     // Start on the best-connected branch rather than an isolated pair.
     for (const v of ["genealogy", "network"]) {
       const counts = new Map();
@@ -31,17 +59,13 @@
       });
     }
     if (!point) i = last[view] || 0;
-    const source = n => {
-      const [title, url] = aid.sources[n - 1];
-      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
-    };
     const btn = (v, j, caption) =>
       `<button type="button" data-view="${v}" data-point="${j}">${esc(caption)}</button>`;
     const sheet = aid.sheets ? `<div class="volume-sheets"><button id="workOpen">Open atlas →</button>
       <select id="volumeSheet" aria-label="Related sheets"><option value="">All sheets in this collection…</option>${aid.sheets.map(([id, name]) => option(id, name)).join("")}</select></div>` :
       work.bible ? '<button id="workOpen">Read this book →</button>' : "";
     root.innerHTML = `<div class="volume-intro">${sheet}<p>${esc(aid.focus)}</p></div>
-      <nav aria-label="Visual aids">${views.map(v =>
+      <nav aria-label="Visual aids" ${views.length > 1 ? "" : "hidden"}>${views.map(v =>
         `<button type="button" data-layer="${v}">${names[v]} <span>${data[v].length}</span></button>`).join("")}</nav>
       <div class="volume-spread">
         <div class="volume-left">
@@ -49,6 +73,7 @@
           <div class="volume-bar">
             <div id="volumeZoom" hidden><button id="zoomOutVolume" aria-label="Zoom out">−</button>
               <button id="fitVolume">Fit</button><button id="zoomInVolume" aria-label="Zoom to selected place">+</button></div>
+            <button id="volumeWhole" aria-pressed="false" hidden></button>
             <button id="volumeRegion" hidden>Close-up</button>
             <button id="volumeMatrix" hidden>Scene grid</button><span id="volumeHint"></span><button id="volumeSave">Save SVG ↓</button>
           </div>
@@ -65,6 +90,7 @@
         <input id="volumeSearch" type="search" placeholder="Search this view…" aria-label="Search this view">
         <select id="volumeIndex" aria-label="Go to any entry in this view"></select>
       </div>
+      ${remarks(notes, source)}
       <details class="volume-references"><summary>Scope and sources · ${aid.sources.length}</summary>
         <p>${esc(aid.limit)}</p>
         ${land ? '<p>Modern coastlines from <a target="_blank" rel="noopener noreferrer" href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth, 1∶50 million</a>. Local detail is approximate. Feature credits accompany each pin, including GeoNames and STEPBible (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and Pleiades (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>). Arrows connect documented stops without tracing the exact path.</p>' : ""}
@@ -95,8 +121,8 @@
     function related(row) {
       let links = "";
       const jump = place => {
-        const j = data.atlas.findIndex(p => p.label === place);
-        return btn("atlas", j, "Locate · " + place);
+        const j = data.atlas ? data.atlas.findIndex(p => p.label === place) : -1;
+        return j < 0 ? "" : btn("atlas", j, "Locate · " + place);
       };
       if (view === "timeline" && row.place) links += jump(row.place);
       if (view === "routes") links += jump(row.a) + jump(row.b);
@@ -172,12 +198,31 @@
         if (box.isConnected && (pending === task || !pending)) $("volumeSave").disabled = false;
       }
     }
-    let small;
+    let small, whole = false;
     function render() {
       dispose();
       $("volumeSave").disabled = false;
       small = box.clientWidth < 535;
+      const { scrollLeft, scrollTop } = box, again = box.dataset.view === view;
       box.innerHTML = figure(work, data, view, i, { land, zoom, small, matrix });
+      box.dataset.view = view;
+      // Wide families keep readable names and scroll inside the frame.
+      const svg = box.firstElementChild, span = svg.width.baseVal.value / (small ? 358 : 730);
+      $("volumeWhole").hidden = span <= 1;
+      if (span > 1) $("volumeWhole").textContent = "Whole family · " + families(data[view]).find(names => names.includes(data[view][i].a)).length + " people";
+      $("volumeWhole").setAttribute("aria-pressed", whole);
+      svg.style.width = whole ? "" : 100 * span + "%";
+      box.classList.toggle("wide", span > 1 && !whole);
+      if (span > 1 && !whole) {
+        const at = svg.getBoundingClientRect();
+        const marks = [...svg.querySelectorAll('[data-person="on"]')].map(m => m.getBoundingClientRect());
+        const x = [Math.min(...marks.map(m => m.left)) - at.left, Math.max(...marks.map(m => m.right)) - at.left];
+        const y = [Math.min(...marks.map(m => m.top)) - at.top, Math.max(...marks.map(m => m.bottom)) - at.top];
+        const { clientWidth: w, clientHeight: h } = box;
+        const seen = again && x[0] >= scrollLeft && x[1] <= scrollLeft + w && y[0] >= scrollTop && y[1] <= scrollTop + h;
+        if (seen) box.scrollTo(scrollLeft, scrollTop);
+        else box.scrollTo((x[0] + x[1] - w) / 2, (y[0] + y[1] - h) / 2);
+      }
       $("volumeRegion").hidden = true;
       if (view === "paths") mapPreview(data.paths[i]);
       const map = view === "atlas" && data[view][i].lon !== undefined && land;
@@ -212,7 +257,7 @@
         paths: "Select a stop for a local view. Select it again for the full route.",
         chronology: "Use the full sheet for parallel strands.",
         words: aid.words ? "Select a verse to open the text." : "Select a unit to compare exact counts.",
-        genealogy: "Select a relative to follow the branch.",
+        genealogy: "Select a relative to see the evidence.",
         network: "Select a name to trace its other links.",
         routes: "Select a leg to locate its stops.",
         atlas: geo ? "Zoom centres on the selected site." : "Schematic · positions carry no distance.",
@@ -273,6 +318,7 @@
     };
     list.onchange = () => { if (list.value !== "") show(view, +list.value); };
     $("volumeRegion").onclick = () => { closeUp = !closeUp; render(); };
+    $("volumeWhole").onclick = () => { whole = !whole; render(); };
     $("volumeMatrix").onclick = () => { matrix = !matrix; render(); };
     $("zoomInVolume").onclick = () => { zoom++; render(); };
     $("zoomOutVolume").onclick = () => { zoom--; render(); };

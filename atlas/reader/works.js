@@ -5,7 +5,7 @@
   const forms = {
     atlas: "Atlas", bible: "Bible book", journey: "Journey", sequence: "Sequence",
     witness: "Witnesses", exchange: "Exchange", kinship: "Kinship", comparison: "Comparison",
-    setting: "Setting", catalogue: "Catalogue", stage: "Stage", ecology: "Ecology",
+    setting: "Setting", catalogue: "Catalogue", stage: "Stage", ecology: "Ecology", listed: "Reading list",
   };
   const features = [
     ["piranesi", "house", "Explore the House", "Follow the tides through the halls."],
@@ -110,7 +110,9 @@
     input.placeholder = atlasMode ? "Filter worlds, authors, regions…" : "Find a title, author or collection…";
     input.setAttribute("aria-label", atlasMode ? "Filter worlds in catalogue" : "Filter works in catalogue");
     $("total").textContent = atlasMode ? MR.count(MR.shelves.size, "world") + " · " + MR.count(MR.worlds.length, "sheet")
-      : MR.count(entries.length, "work") + " · " + MR.count(Object.keys(index.subjects).length, "subject");
+      : MR.count(entries.filter(w => w.form !== "listed").length, "work") + " · " +
+        (entries.some(w => w.form === "listed") ? entries.filter(w => w.form === "listed").length + " on the reading list · " : "") +
+        MR.count(Object.keys(index.subjects).length, "subject");
     if (atlasMode) {
       input.value = MR.catalogQuery || "";
       MR.applyCatalogView();
@@ -299,6 +301,12 @@
         `<li><b>${esc(cue)} · ${esc(name)}</b> (${esc(kind)}) — ${esc(text)}</li>`).join("")}</ol>`;
   }
 
+  // The marks of a listed work are notes from notices, so they stay as text.
+  const jottings = w => `<h2>What is known so far</h2><p class="work-opening">${esc(w.opening)}</p>
+    <ul class="work-jottings">${w.marks.map(([cue, name, text, kind]) =>
+      `<li><b>${esc(name)}</b> · ${esc(cue)} <small>(${esc(kind)})</small><br>${esc(text)}</li>`).join("")}</ul>
+    <p class="work-limit"><b>Limits of the evidence</b><br>${esc(w.limit)}</p>`;
+
   async function openPlate(w) {
     const [id, title, section] = w.plate;
     let html;
@@ -361,18 +369,18 @@
       <h1 id="workTitle">${esc(w.title)}</h1>
       <p class="work-author">${esc(w.author)} · ${esc(w.edition)}</p>
       <div id="volumePlates"></div>
-      ${w.marks ? figure(w) : ""}
+      ${w.basis ? jottings(w) : w.marks ? figure(w) : ""}
       <div class="work-actions">
         ${w.plate ? button("workStudy", "Explore · " + w.plate[1] + " →") : ""}
-        ${w.marks ? button("workDownload", "Download SVG") : ""}
+        ${w.marks && !w.basis ? button("workDownload", "Download SVG") : ""}
         ${button("workBib", "Copy BibTeX")}${button("workCSL", "Copy CSL-JSON")}
       </div>${evidence(w, group)}`;
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
     $("workClose").focus({ preventScroll: true });
     current.volume = MR.bindVolume(w, land, (id, event, path) => openNative(w, id, event, path), view, point, stop);
-    if (w.marks) bindFigure(w);
-    else $("workOpen").onclick = () => openNative(w);
+    if (w.marks && !w.basis) bindFigure(w);
+    if (!w.marks) $("workOpen").onclick = () => openNative(w);
     if (w.plate) $("workStudy").onclick = () => openPlate(w);
     $("workArticle").onclick = event => {
       const verse = event.target.dataset.verse;
@@ -400,7 +408,8 @@
     let section, land;
     try {
       section = inline ? inline.sections[item.subject] : await load("data/works/" + item.subject + ".json");
-      if (section.records[id].aid.places?.some(p => p.length === 6)) {
+      const { aid, basis } = section.records[id];
+      if (!basis && MR.volume.tables(aid).atlas?.some(p => p.lon !== undefined)) {
         try { land = inline ? inline.land : await load("data/work-land.json"); }
         catch { if (live()) MR.showToast("Coastlines unavailable. Showing the setting index."); }
       }
@@ -422,8 +431,8 @@
       else history.pushState({ workFrom: true }, "", url(w));
     }
     renderReader(w, section.groups[w.group], position, land, view, point, stop);
-    if (mark) $("workFigure").scrollIntoView({ block: "nearest" });
-    if (point && !current.volume.citation()) MR.showToast("Unknown visual selection. Showing the nearest available view.");
+    if (mark && !w.basis) $("workFigure").scrollIntoView({ block: "nearest" });
+    if (point && !w.basis && !current.volume.citation()) MR.showToast("Unknown visual selection. Showing the nearest available view.");
   }
 
   function workRoute({ worldId, params }) {
@@ -490,7 +499,7 @@
     $("workPlateDialog").onclose = () => $("workPlate")?.remove();
     window.addEventListener("resize", () => {
       current?.volume.resize();
-      if (current?.work.marks && current.compact !== ($("workFigure").clientWidth < 520)) draw();
+      if (current?.work.marks && !current.work.basis && current.compact !== ($("workFigure").clientWidth < 520)) draw();
     });
     if (!location.hash && entries.length === 1) history.replaceState(null, "", url(entries[0]));
   };

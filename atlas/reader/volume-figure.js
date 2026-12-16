@@ -7,7 +7,48 @@
   const types = { parent: "Parentage", union: "Partners", kin: "Kinship", descent: "Listed descent",
     bond: "Association", contrast: "Comparison", transmission: "Transfer", claim: "Contested" };
 
-  function tables(aid) {
+  // A view needs enough to show. Anything smaller stays readable as notes,
+  // and a short family joins the other connections.
+  const minimum = { atlas: 3, genealogy: 5, routes: 3, network: 4 };
+  const relation = /\b(?:father|fatherhood|mother|parent|son|daughter|brother|sister|sibling|twin|ancestor|spouse|husband|wife)\b/i;
+  const denied = /reject|fabricat|pose|passes off|cover|purported|propos|presents|requests|reports|addresses|understands|earlier birth/i;
+  const familial = ({ kind, verb }) => ["parent", "union", "kin", "descent"].includes(kind) ||
+    (kind === "claim" && relation.test(verb) && !denied.test(verb));
+
+  function families(rows) {
+    const root = new Map();
+    const find = name => {
+      if (!root.has(name)) root.set(name, name);
+      while (root.get(name) !== name) name = root.get(name);
+      return name;
+    };
+    for (const { a, b } of rows) root.set(find(b), find(a));
+    const groups = new Map();
+    for (const name of root.keys()) {
+      const key = find(name);
+      groups.set(key, [...groups.get(key) || [], name]);
+    }
+    return [...groups.values()].sort((a, b) => b.length - a.length);
+  }
+
+  function sort(data, listed) {
+    const notes = {};
+    if (listed) return { data: {}, notes: data };
+    const set = (view, ready) => {
+      if (!data[view] || ready) return;
+      if (view === "genealogy") data.network = [...data.genealogy, ...data.network || []];
+      else notes[view] = data[view];
+      delete data[view];
+    };
+    const sites = new Set((data.atlas || []).filter(p => p.lon !== undefined).map(p => p.lon + "," + p.lat));
+    set("atlas", sites.size >= minimum.atlas);
+    set("routes", data.routes?.length >= minimum.routes);
+    set("genealogy", data.genealogy && families(data.genealogy)[0].length >= minimum.genealogy);
+    set("network", data.network?.length >= minimum.network);
+    return { data, notes };
+  }
+
+  function shelve(aid, listed) {
     const data = {};
     const add = (view, item) => (data[view] ??= []).push(item);
     for (const [meta, label, detail, ref, place, form] of aid.events)
@@ -19,7 +60,7 @@
     for (const [meta, a, b, detail, ref] of aid.routes || [])
       add("routes", { meta, label: a + " → " + b, a, b, detail, refs: [ref] });
     for (const [a, verb, b, detail, ref, kind] of aid.links || [])
-      add(["parent", "union", "kin", "descent"].includes(kind) ? "genealogy" : "network",
+      add(familial({ kind, verb }) ? "genealogy" : "network",
         { meta: types[kind], label: a + " · " + verb + " · " + b, a, b, kind, verb, detail, refs: [ref] });
     for (const [sheet, bi, ri, title, label, time, detail, refs, stops, breaks] of aid.paths || [])
       add("paths", { sheet, bi, ri, meta: title + " · " + time, label, detail, refs, stops, breaks });
@@ -45,8 +86,9 @@
           detail: "Exact occurrences in unit " + (i + 1) + " of " + size + " in this edition. Raw counts depend on section length." });
       }
     }
+    const result = sort(data, listed);
     // Inserting an unrelated row or editing its note leaves links intact.
-    for (const rows of Object.values(data)) {
+    for (const rows of [...Object.values(result.data), ...Object.values(result.notes)]) {
       const used = new Set();
       for (const row of rows) {
         let hash = 2166136261;
@@ -60,8 +102,9 @@
         used.add(row.key);
       }
     }
-    return data;
+    return result;
   }
+  const tables = aid => shelve(aid).data;
 
   const pine = "#163f3b", teal = "#206b62", blue = "#436385", copper = "#a24226",
     gold = "#91672a", rule = "#bdcabb", light = "#f9f6ed", wash = "#e5ede3", sea = "#cde2e2";
@@ -95,8 +138,8 @@
 
   // A line is reading order here. Only the separately curated chronology
   // transports the reader to a dated, segmented time axis.
-  function sequence({ view, rows, i, w, small, data }) {
-    const places = data.atlas?.map(p => p.label) || [];
+  function sequence({ view, rows, i, w, small }) {
+    const places = [...new Set(rows.map(r => r.place).filter(Boolean))];
     const n = rows.length, size = Math.min(n, small ? 6 : 8), start = startAt(n, i, size);
     const step = small ? 57 : 45, x = small ? 33 : 48;
     const h = 80 + step * size;
@@ -189,13 +232,364 @@
     return { ink, h, legend: "Legs " + (ids[0] + 1) + "–" + (ids.at(-1) + 1) + " · ● departure   ← arrival" };
   }
 
-  // Local family and association graphs. Traverse only attested links, nearest
-  // first. A different selection exposes the next part of a large component.
-  function relatives({ view, rows, i, w, small }) {
-    const tree = view === "genealogy";
+  // Names are never shortened on a card. Wrap them and let the card grow.
+  function wrap(value, size, width) {
+    const measure = s => [...s].reduce((n, ch) => n + size *
+      (/[.,!ijlt :’·]/.test(ch) ? .37 : /[MWmw@]|[^\x00-\u036f\u2010-\u2027]/.test(ch) ? 1 : /[A-Z]/.test(ch) ? .76 : .67), 0);
+    const lines = [""];
+    for (let word of String(value).split(" ")) {
+      const next = lines.at(-1) ? lines.at(-1) + " " + word : word;
+      if (measure(next) <= width) { lines[lines.length - 1] = next; continue; }
+      if (lines.at(-1)) lines.push("");
+      while (measure(word) > width && [...word].length > 1) {
+        let n = [...word].length - 1;
+        while (n > 1 && measure([...word].slice(0, n).join("")) > width) n--;
+        lines[lines.length - 1] = [...word].slice(0, n).join("");
+        lines.push("");
+        word = [...word].slice(n).join("");
+      }
+      lines[lines.length - 1] = word;
+    }
+    return lines;
+  }
+  function plaque(name, width, small) {
+    const [label, ...rest] = name.split(" · ");
+    const size = small ? 12 : 13;
+    const lines = wrap(label, size, width - 14).map(s => [s, size, true]);
+    if (rest.length) lines.push(...wrap(rest.join(" · "), 11, width - 14).map(s => [s, 11, false]));
+    return { lines, height: Math.max(40, lines.length * 15 + 14) };
+  }
+  const card = (x, y, width, height, lines, on) => rect(x - width / 2, y - height / 2, width, height, on ? pine : light, on ? pine : teal, 5) +
+    lines.map(([s, size, bold], k) => `<text x="${x}" y="${y - lines.length * 7.5 + k * 15 + 11.5}" fill="${on ? light : bold ? pine : teal}" font-size="${size}" font-weight="${bold ? 700 : 400}" text-anchor="middle" font-family="system-ui,sans-serif">${esc(s)}</text>`).join("");
+
+  // How many generations the second name stands below the first.
+  function descent({ kind, verb }) {
+    if (kind === "parent" || kind === "descent") return 1;
+    if (kind === "union") return 0;
+    if (/^(?:is |the |called )*(?:son|nephew|niece|stepson|descend)/i.test(verb)) return -1;
+    if (/grand(?:child|son|daughter)/i.test(verb)) return -2;
+    if (/great-grand/i.test(verb)) return 3;
+    if (/grand|great-(?:uncle|aunt)/i.test(verb)) return 2;
+    if (/brother|sister|sibling|twin|cousin|co-parent|shares|spouse|husband|wife/i.test(verb)) return 0;
+    return /father|mother|parent|uncle|aunt|ancest|forebear|raises|adopts|foster|nephew|include|daughter|sons?\b/i.test(verb) ? 1 : 0;
+  }
+  const soft = ({ kind, verb }) => kind !== "parent" || /adopt|foster|rais|oath|dynast|divine/i.test(verb);
+
+  // Assign generations, then order each one to shorten and uncross its lines.
+  // Positions with a minimum gap are a least-squares isotonic regression.
+  function pedigree(rows, members, small) {
+    const links = rows.map((row, j) => ({ ...row, j })).filter(r => members.has(r.a) && r.a !== r.b);
+    const root = new Map(), shift = new Map();
+    for (const name of members) { root.set(name, name); shift.set(name, 0); }
+    const find = name => {
+      let d = 0;
+      while (root.get(name) !== name) { d += shift.get(name); name = root.get(name); }
+      return [name, d];
+    };
+    const children = new Map(), down = [];
+    const reaches = (from, to) => from === to || (children.get(from) || []).some(n => reaches(n, to));
+    const priority = r => r.kind === "parent" ? 0 : r.kind === "descent" ? 1 : r.kind === "union" ? 2 : descent(r) ? 4 : 3;
+    for (const r of [...links].sort((a, b) => priority(a) - priority(b))) {
+      if (priority(r) < 2 && !reaches(r.b, r.a)) {
+        children.set(r.a, [...children.get(r.a) || [], r.b]);
+        down.push(r);
+      }
+      const [p, d] = find(r.a), [q, e] = find(r.b);
+      if (p !== q) { root.set(q, p); shift.set(q, d + descent(r) - e); }
+    }
+    const level = new Map([...members].map(name => [name, find(name)[1]]));
+    const descended = new Set(down.map(r => r.b));
+    const unions = links.filter(r => r.kind === "union");
+    for (let pass = 0, moved = true; moved && pass < members.size; pass++) {
+      moved = false;
+      const lower = (name, to) => { if (level.get(name) < to) { level.set(name, to); moved = true; } };
+      for (const { a, b } of down) lower(b, level.get(a) + 1);
+      for (const { a, b } of unions) {
+        if (!descended.has(a)) lower(a, level.get(b));
+        if (!descended.has(b)) lower(b, level.get(a));
+      }
+    }
+    const ranks = [...new Set(level.values())].sort((a, b) => a - b);
+    for (const [name, n] of level) level.set(name, ranks.indexOf(n));
+
+    // Children with the same recorded parents hang from one bracket.
+    const brackets = new Map();
+    const partners = (a, b) => unions.some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
+    for (const child of members) {
+      const born = down.filter(r => r.b === child);
+      const strict = [...new Set(born.filter(r => !soft(r)).map(r => r.a))];
+      const sets = strict.length > 2 ? strict.map(p => [p]) : strict.length ? [strict] : [];
+      if (strict.length > 2) {
+        const pair = strict.flatMap((a, k) => strict.slice(k + 1).map(b => [a, b])).find(([a, b]) => partners(a, b));
+        if (pair) sets.splice(0, sets.length, pair, ...strict.filter(p => !pair.includes(p)).map(p => [p]));
+      }
+      for (const [parents, dashed] of [...sets.map(p => [p, false]),
+        ...[...new Set(born.filter(soft).map(r => r.a))].filter(p => !strict.includes(p)).map(p => [[p], true])]) {
+        const key = JSON.stringify([[...parents].sort(), dashed]);
+        if (!brackets.has(key)) brackets.set(key, { parents, dashed, children: [] });
+        brackets.get(key).children.push(child);
+      }
+    }
+    const width = small ? 108 : 132;
+    const people = new Map([...members].map(name => [name, { level: level.get(name), width, x: 0, ...plaque(name, width, small) }]));
+    const height = Math.max(...[...people.values()].map(p => p.height));
+    const nodes = new Map(people), segments = [];
+    for (const [key, f] of brackets) {
+      const base = Math.max(...f.parents.map(p => level.get(p)));
+      const last = Math.max(...f.children.map(c => level.get(c)));
+      let tops = f.parents;
+      for (let g = base; g < last; g++) {
+        const bottoms = f.children.filter(c => level.get(c) === g + 1);
+        if (last > g + 1) {
+          const via = key + g;
+          nodes.set(via, { level: g + 1, width: 8, x: 0 });
+          bottoms.push(via);
+        }
+        segments.push({ gap: g, tops, bottoms, f });
+        tops = [bottoms.at(-1)];
+      }
+    }
+
+    // Partners and co-parents stay side by side.
+    const beside = new Map();
+    const tie = (a, b) => {
+      if (level.get(a) !== level.get(b)) return;
+      for (const [p, q] of [[a, b], [b, a]]) beside.set(p, new Set([...beside.get(p) || [], q]));
+    };
+    for (const { a, b } of unions) tie(a, b);
+    for (const { parents: [a, b] } of brackets.values()) if (b) tie(a, b);
+    const akin = new Map();
+    for (const r of links) if (level.get(r.a) === level.get(r.b)) for (const [p, q] of [[r.a, r.b], [r.b, r.a]])
+      akin.set(p, [...akin.get(p) || [], q]);
+    const layers = ranks.map(() => []);
+    const seated = new Set();
+    const place = name => {
+      if (seated.has(name)) return;
+      const couple = [name];
+      seated.add(name);
+      for (let k = 0; k < couple.length; k++) for (const other of beside.get(couple[k]) || []) {
+        if (seated.has(other)) continue;
+        seated.add(other);
+        if (couple.indexOf(couple[k]) === 0 && couple.length > 1) { couple.unshift(other); k++; }
+        else couple.push(other);
+      }
+      layers[nodes.get(name).level].push(couple);
+      for (const s of segments) if (s.tops.some(t => couple.includes(t))) s.bottoms.forEach(place);
+      for (const n of couple) for (const other of akin.get(n) || []) place(other);
+    };
+    for (const name of members) if (!descended.has(name)) place(name);
+    for (const name of nodes.keys()) place(name);
+
+    const x = name => nodes.get(name).x;
+    const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+    const above = new Map(), below = new Map();
+    for (const s of segments) {
+      for (const b of s.bottoms) above.set(b, [...above.get(b) || [], s.tops]);
+      for (const t of s.tops) below.set(t, [...below.get(t) || [], s.bottoms]);
+    }
+    const pull = (name, map) => map.has(name) ? mean(map.get(name).map(set => mean(set.map(x)))) : undefined;
+    function settle(layer, want) {
+      const row = layer.flat();
+      const offsets = [0];
+      for (let k = 1; k < row.length; k++) {
+        const near = beside.get(row[k])?.has(row[k - 1]);
+        offsets[k] = offsets[k - 1] + (nodes.get(row[k]).width + nodes.get(row[k - 1]).width) / 2 + (near ? 22 : 16);
+      }
+      const pools = [];
+      row.forEach((name, k) => {
+        const goal = want(name), near = beside.get(name);
+        const weight = goal !== undefined ? 1 : near ? .3 : .02;
+        pools.push({ sum: ((goal ?? (near ? mean([...near].map(x)) : x(name))) - offsets[k]) * weight, weight, size: 1 });
+        while (pools.length > 1 && pools.at(-2).sum / pools.at(-2).weight > pools.at(-1).sum / pools.at(-1).weight) {
+          const { sum, weight, size } = pools.pop();
+          const last = pools.at(-1);
+          last.sum += sum; last.weight += weight; last.size += size;
+        }
+      });
+      let k = 0;
+      for (const { sum, weight, size } of pools) for (let n = 0; n < size; n++, k++) nodes.get(row[k]).x = sum / weight + offsets[k];
+    }
+    const crossings = () => {
+      let count = 0;
+      for (let g = 0; g < layers.length; g++) {
+        const pairs = segments.filter(s => s.gap === g).flatMap(s => s.bottoms.map(b => [mean(s.tops.map(x)), x(b)]));
+        pairs.forEach(([a, b], k) => { for (const [c, d] of pairs.slice(k + 1)) if ((a - c) * (b - d) < -1) count++; });
+      }
+      return count;
+    };
+    const snapshot = () => ({ score: crossings(), order: layers.map(layer => layer.map(c => [...c])) });
+    for (const layer of layers) settle(layer, () => undefined);
+    let best = snapshot();
+    for (let sweep = 0; sweep < 14; sweep++) {
+      const map = sweep % 2 ? below : above;
+      for (const layer of sweep % 2 ? [...layers].reverse() : layers) {
+        const goal = new Map(layer.map(couple => {
+          const goals = couple.map(n => pull(n, map)).filter(v => v !== undefined);
+          const near = couple.flatMap(n => akin.get(n) || []).filter(n => !couple.includes(n));
+          return [couple, goals.length ? mean(goals) : mean((near.length ? near : couple).map(x))];
+        }));
+        layer.sort((a, b) => goal.get(a) - goal.get(b));
+        for (const couple of layer) {
+          const ends = [pull(couple[0], map), pull(couple.at(-1), map)];
+          if (ends[0] !== undefined && ends[1] !== undefined && ends[0] > ends[1] + 1) couple.reverse();
+        }
+        settle(layer, n => pull(n, map));
+      }
+      const now = snapshot();
+      if (now.score < best.score) best = now;
+    }
+    best.order.forEach((layer, k) => { layers[k] = layer; });
+    for (const layer of layers) settle(layer, () => undefined);
+    for (let pass = 0; pass < 24; pass++) {
+      const map = pass % 2 ? below : above;
+      for (const layer of pass % 2 ? [...layers].reverse() : layers) settle(layer, n => pull(n, map));
+    }
+    for (const layer of layers) settle(layer, n => {
+      const pulls = [pull(n, above), pull(n, below)].filter(v => v !== undefined);
+      return pulls.length ? mean(pulls) : undefined;
+    });
+    // Close up any stretch that only connecting lines would cross.
+    let reach = -Infinity, slack = 0;
+    for (const n of [...nodes.values()].sort((a, b) => (a.x - a.width / 2) - (b.x - b.width / 2))) {
+      const start = n.x - n.width / 2, end = n.x + n.width / 2;
+      if (reach > -Infinity) slack += Math.max(0, start - reach - 30);
+      reach = Math.max(reach, end);
+      n.x -= slack;
+    }
+    // Several parent sets meet one person at separate points on the card.
+    const port = (name, s, side) => {
+      const all = segments.filter(t => t[side].includes(name));
+      return people.has(name) ? (all.indexOf(s) - (all.length - 1) / 2) * Math.min(16, 90 / all.length) : 0;
+    };
+    for (const s of segments) {
+      s.up = s.tops.map(n => port(n, s, "tops"));
+      s.low = new Map(s.bottoms.map(n => [n, port(n, s, "bottoms")]));
+    }
+    const left = Math.min(...[...nodes.values()].map(n => n.x - n.width / 2));
+    const right = Math.max(...[...nodes.values()].map(n => n.x + n.width / 2));
+    const index = new Map(layers.flatMap(layer => layer.flat().map((name, k) => [name, k])));
+    return { links, people, nodes, segments, brackets, height, left, right, index, depth: layers.length };
+  }
+
+  // Everyone joined to the selected pair appears, however wide the family.
+  // The reader scrolls across it and the exported drawing is complete.
+  const charts = new WeakMap();
+  function family({ view, rows, i, w, small }) {
+    if (!charts.has(rows)) charts.set(rows, { groups: families(rows), plans: new Map() });
+    const { groups, plans } = charts.get(rows);
+    const number = groups.findIndex(names => names.includes(rows[i].a));
+    const key = number + (small ? "s" : "");
+    if (!plans.has(key)) plans.set(key, pedigree(rows, new Set(groups[number]), small));
+    const { links, people, nodes, segments, brackets, height, left, right, index, depth } = plans.get(key);
+    const width = Math.max(w, right - left + 36);
+    const dx = (width - right - left) / 2;
+    const x = name => nodes.get(name).x + dx;
+
+    // Pack overlapping brackets and arcs into their own lanes.
+    const pack = items => {
+      const lanes = [];
+      for (const item of items.sort((a, b) => (a.hi - a.lo) - (b.hi - b.lo))) {
+        let lane = lanes.findIndex(used => used.every(u => item.lo > u.hi + 6 || item.hi < u.lo - 6));
+        if (lane < 0) lane = lanes.push([]) - 1;
+        lanes[lane].push(item);
+        item.lane = lane;
+      }
+      return lanes.length;
+    };
+    const joined = ({ parents: [a, b] }) => b && Math.abs(index.get(a) - index.get(b)) === 1 &&
+      nodes.get(a).level === nodes.get(b).level && links.some(r => r.kind === "union" &&
+        ((r.a === a && r.b === b) || (r.a === b && r.b === a)));
+    for (const s of segments) {
+      s.stems = s.tops === s.f.parents && joined(s.f) ? [mean2(x(s.tops[0]), x(s.tops[1]))] : s.tops.map((n, k) => x(n) + s.up[k]);
+      const [only] = s.bottoms;
+      if (s.bottoms.length === 1 && s.stems.length === 1 && Math.abs(s.stems[0] - x(only)) < 20) s.low.set(only, s.stems[0] - x(only));
+      const reach = [...s.stems, ...s.bottoms.map(b => x(b) + s.low.get(b))];
+      s.lo = Math.min(...reach);
+      s.hi = Math.max(...reach);
+    }
+    const siblings = (a, b) => [...brackets.values()].some(f => f.children.includes(a) && f.children.includes(b));
+    const ties = [];
+    const seen = new Set();
+    for (const r of links) {
+      if (r.kind === "parent" || r.kind === "descent") continue;
+      const pair = [r.a, r.b].sort().join("\n") + (r.kind === "union");
+      if (r.j !== i && (seen.has(pair) || (r.kind !== "union" && siblings(r.a, r.b)))) continue;
+      seen.add(pair);
+      const p = nodes.get(r.a), q = nodes.get(r.b);
+      const near = p.level === q.level && Math.abs(index.get(r.a) - index.get(r.b)) === 1;
+      const [lo, hi] = [x(r.a), x(r.b)].sort((a, b) => a - b);
+      ties.push({ ...r, near, flat: p.level === q.level, level: p.level, lo, hi });
+    }
+    const tops = [], gaps = [];
+    let y = 46;
+    for (let g = 0; g < depth; g++) {
+      const arcs = pack(ties.filter(t => t.flat && !t.near && t.level === g));
+      y += arcs * 9;
+      tops[g] = y + height / 2;
+      y += height;
+      const here = segments.filter(s => s.gap === g);
+      gaps[g] = { from: y, step: 9 };
+      y += g === depth - 1 ? 18 : 34 + pack(here) * 9;
+    }
+    const h = y;
+    const at = name => tops[nodes.get(name).level];
+    const trunk = s => gaps[s.gap].from + 16 + s.lane * gaps[s.gap].step;
+    const tones = [teal, blue, gold, "#6d4b74"];
+    const query = (x, y, tone) => dot(x, y, 8, light, tone) + mid(x, y + 4, "?", 11, tone, 30, true);
+    let ink = text(18, 24, rows[i].label, 14, copper, width - 36, "start", true), chosen = "";
+    const selected = rows[i];
+    [...brackets.values()].forEach((f, n) => {
+      const tone = tones[n % tones.length], dash = f.dashed ? 'stroke-dasharray="5 4"' : "";
+      for (const s of segments.filter(s => s.f === f)) {
+        const lane = trunk(s);
+        const stem = (u, k) => `M${u} ${s.stems.length < s.tops.length ? at(s.tops[0]) : at(s.tops[k]) + (people.has(s.tops[k]) ? height / 2 : -height / 2)}V${lane}`;
+        ink += path(s.stems.map(stem).join("") + (s.hi - s.lo > .5 ? `M${s.lo} ${lane}H${s.hi}` : ""), tone, 1.6, dash);
+        for (const b of s.bottoms) {
+          const person = people.has(b);
+          const d = `M${x(b) + s.low.get(b)} ${lane}V${at(b) + (person ? -height / 2 : height / 2)}`;
+          const row = person && links.find(r => r.b === b && f.parents.includes(r.a) && (r.kind === "parent" || r.kind === "descent"));
+          ink += row ? hit(view, rows, row.j, path(d, "transparent", 14) + path(d, tone, 1.6, dash), false) : path(d, tone, 1.6, dash);
+        }
+        if ((selected.kind === "parent" || selected.kind === "descent") && f.parents.includes(selected.a) && f.children.includes(selected.b)) {
+          const target = nodes.get(selected.b).level;
+          if (s.gap < target) {
+            const u = s.stems[Math.max(0, s.stems.length < s.tops.length ? 0 : s.tops.indexOf(selected.a))];
+            const b = s.gap + 1 === target ? selected.b : s.bottoms.at(-1);
+            chosen += path(stem(u, Math.max(0, s.tops.indexOf(selected.a))) + `H${x(b) + s.low.get(b)}V${at(b) + (people.has(b) ? -height / 2 : height / 2)}`, copper, 3);
+          }
+        }
+      }
+    });
+    for (const t of ties) {
+      const on = t.j === i, union = t.kind === "union";
+      const tone = on ? copper : union ? gold : blue;
+      const a = x(t.a), b = x(t.b), y0 = at(t.a), y1 = at(t.b);
+      const side = Math.sign(b - a) * nodes.get(t.a).width / 2;
+      const top = y0 - height / 2, arc = top - 8 - (t.lane || 0) * 9;
+      const d = t.near ? `M${a + side} ${y0}H${b - side}` : t.flat ? `M${a + side / 2} ${top}V${arc}H${b - side / 2}V${top}` :
+        `M${a} ${y0 + Math.sign(y1 - y0) * height / 2}C${a} ${(y0 + y1) / 2} ${b} ${(y0 + y1) / 2} ${b} ${y1 - Math.sign(y1 - y0) * height / 2}`;
+      const line = path(d, "transparent", 14) + (union ? path(d, tone, on ? 6 : 5) + path(d, light, on ? 1.5 : 2) :
+        path(d, tone, on ? 3 : 1.5, 'stroke-dasharray="5 4"')) +
+        (t.kind === "claim" ? query(t.flat ? (a + b) / 2 : b, t.near ? y0 : t.flat ? arc : y1 - Math.sign(y1 - y0) * (height / 2 + 10), tone) : "");
+      if (on) chosen += line;
+      else ink += hit(view, rows, t.j, line, false);
+    }
+    ink += chosen && hit(view, rows, i, chosen, false);
+    for (const [name, p] of people) {
+      const on = name === selected.a || name === selected.b;
+      const own = links.find(r => r.b === name && r.kind === "parent") || links.find(r => r.a === name || r.b === name);
+      ink += hit(view, rows, name === selected.a ? i : own.j, `<g data-person="${on ? "on" : ""}">${card(x(name), at(name), p.width, height, p.lines, on)}</g>`, name === selected.a);
+    }
+    const count = people.size + " people" + (groups.length > 1 ? " · family " + (number + 1) + " of " + groups.length : "");
+    return { ink, h, width, legend: count + (small ? " · Partners ═ · Kin ╌" : "  ·  Partners ═  ·  Kin, adoption or listed line ╌  ·  Contested ?") };
+  }
+  const mean2 = (a, b) => (a + b) / 2;
+
+  // Associations have no order of generations. Seat the nearest names first
+  // and say how many more the index holds.
+  function associates({ view, rows, i, w, small }) {
     const levels = new Map(), people = new Map(), edges = [];
     const capacity = small ? 2 : 4;
-    const rank = kind => kind === "parent" || kind === "descent" ? 1 : 0;
     function seat(name, level, j) {
       const members = levels.get(level) || [];
       if (members.length === capacity || (levels.size >= 5 && !members.length)) return false;
@@ -205,67 +599,48 @@
     }
     const first = rows[i];
     seat(first.a, 0, i);
-    if (first.a !== first.b) seat(first.b, tree ? rank(first.kind) : 1, i);
-    const queue = tree && first.kind === "kin" ? [] : [...people.keys()];
+    if (first.a !== first.b) seat(first.b, 1, i);
+    const queue = [...people.keys()];
     for (const name of queue) {
       const { level } = people.get(name);
-      rows.forEach(({ a, b, kind }, j) => {
-        if ((tree && kind === "kin") || (a !== name && b !== name)) return;
+      rows.forEach(({ a, b }, j) => {
+        if (a !== name && b !== name) return;
         const other = a === name ? b : a;
-        if (people.has(other)) return;
-        const change = (tree ? rank(kind) : 1) * (a === name ? 1 : -1);
-        if (seat(other, level + change, j)) queue.push(other);
+        if (!people.has(other) && seat(other, level + (a === name ? 1 : -1), j)) queue.push(other);
       });
     }
     const ranks = [...levels.keys()].sort((a, b) => a - b);
-    const step = small ? 111 : 102;
-    const h = (ranks.length - 1) * step + 127;
-    for (const [rank, level] of ranks.entries()) {
+    for (const level of ranks) {
       const line = levels.get(level);
       const spacing = Math.min((w - 14) / line.length, w * .52);
-      line.forEach((name, n) => Object.assign(people.get(name), {
-        x: w / 2 + spacing * (n - (line.length - 1) / 2), y: 61 + step * rank,
-        width: Math.min(spacing - 26, small ? 148 : 192),
-      }));
+      line.forEach((name, n) => {
+        const width = Math.min(spacing - 18, small ? 158 : 196);
+        Object.assign(people.get(name), { x: w / 2 + spacing * (n - (line.length - 1) / 2), width, ...plaque(name, width, small) });
+      });
     }
-    rows.forEach((row, j) => {
-      const p = people.get(row.a), q = people.get(row.b);
-      if (p && q && row.a !== row.b && (j === i || !tree ||
-          (row.kind !== "kin" && q.level === p.level + rank(row.kind)))) edges.push(j);
-    });
-    let ink = "";
+    const height = Math.max(...[...people.values()].map(p => p.height));
+    const step = height + (small ? 67 : 58);
+    for (const p of people.values()) p.y = 66 + height / 2 + step * ranks.indexOf(p.level);
+    const h = (ranks.length - 1) * step + height + 92;
+    rows.forEach((row, j) => { if (people.has(row.a) && people.has(row.b) && row.a !== row.b) edges.push(j); });
+    let ink = text(18, 24, first.label, 14, copper, w - 36, "start", true);
     for (const j of edges.sort((a, b) => (a === i) - (b === i))) {
       const { a, b, kind } = rows[j], on = j === i;
       const p = people.get(a), q = people.get(b);
-      const color = on ? copper : kind === "union" ? gold : rank(kind) ? teal : blue;
-      const dashed = ["claim", "kin", "contrast", "descent"].includes(kind);
-      const side = p.y === q.y;
-      const y = p.y + 22, z = q.y - 22, m = (y + z) / 2;
-      const top = p.y - 34 - j % 3 * 6;
-      const d = side ? `M${p.x} ${p.y - 21}V${top}H${q.x}V${q.y - 21}` :
-        `M${p.x} ${y}C${p.x} ${m + 8} ${q.x} ${m - 8} ${q.x} ${z}`;
+      const color = on ? copper : kind === "union" ? gold : blue;
+      const side = p.y === q.y, fall = Math.sign(q.y - p.y) * height / 2;
+      const top = p.y - height / 2 - 12 - j % 3 * 6, m = (p.y + q.y) / 2;
+      const d = side ? `M${p.x} ${p.y - height / 2}V${top}H${q.x}V${q.y - height / 2}` :
+        `M${p.x} ${p.y + fall}C${p.x} ${m} ${q.x} ${m} ${q.x} ${q.y - fall}`;
       ink += hit(view, rows, j, path(d, "transparent", 14) +
-        path(d, color, on ? 3 : 1.7, dashed ? 'stroke-dasharray="5 4"' : "") +
-        (side ? dot((p.x + q.x) / 2, top, 3.5, color) : rank(kind) && q.y > p.y ? arrow(q.x, z, color) : ""), false);
+        path(d, color, on ? 3 : 1.7, ["claim", "kin", "contrast", "descent"].includes(kind) ? 'stroke-dasharray="5 4"' : "") +
+        (side ? dot((p.x + q.x) / 2, top, 3.5, color) : fall > 0 ? arrow(q.x, q.y - fall, color) : ""), false);
     }
-    for (const [name, { x, y, width, j }] of people) {
-      const on = j === i, color = on ? light : pine;
-      const split = name.indexOf(" · ");
-      const count = rows.filter(e => e.a === name || e.b === name).length;
-      const sub = split > 0 ? name.slice(split + 3) : count + (count === 1 ? " link" : " links");
-      const label = split > 0 ? name.slice(0, split) : name;
-      ink += hit(view, rows, j, rect(x - width / 2, y - 22, width, 44, on ? pine : light, teal, 5) +
-        mid(x, y - 2, label, small ? 13 : 15, color, width - 8, true) +
-        mid(x, y + 14, sub, 11, on ? "#efcf8e" : teal, width - 8), on && name === first.a);
-    }
-    const p = people.get(first.a), q = people.get(first.b);
-    const y = p.y === q.y ? p.y + 43 : (p.y + q.y) / 2;
-    const x = (p.x + q.x) / 2;
-    const width = Math.min(218, w - 25, 22 + first.verb.length * 8, x * 2 - 10, (w - x) * 2 - 10);
-    ink += rect(x - width / 2, y - 12, width, 24, copper, "none", 10) +
-      mid(x, y + 4, first.verb, 12, light, width - 4, true);
-    return { ink, h, legend: tree ? "Parent ↓   ·   Partners ─   ·   Kin / listed line ╌" :
-      "Local network · comparison or claim ╌" };
+    for (const [name, { x, y, width, lines, j }] of people)
+      ink += hit(view, rows, j, card(x, y, width, height, lines, name === first.a || name === first.b), name === first.a);
+    const all = families(rows).find(names => names.includes(first.a)).length;
+    return { ink, h, legend: (people.size < all ? "Nearest " + people.size + " of " + all + " linked names" : "All " + all + " linked names") +
+      " · comparison or claim ╌" };
   }
 
   // A place can recur many times, sometimes without a route. The columns
@@ -455,10 +830,11 @@
   }
 
   function figure(work, data, view, i, { small = false, land, zoom = 0, matrix = false } = {}) {
-    const w = small ? 358 : 730, rows = data[view];
-    const renderer = { timeline: sequence, paths: sequence, chronology: sequence, genealogy: relatives, network: relatives,
+    const window = small ? 358 : 730, rows = data[view];
+    const renderer = { timeline: sequence, paths: sequence, chronology: sequence, genealogy: family, network: associates,
       routes: journeys, atlas: geography, words }[view];
-    const { h, ink, legend } = renderer({ view, rows, i, w, small, land, data, aid: work.aid, zoom, matrix });
+    const { h, ink, legend, width } = renderer({ view, rows, i, w: window, small, land, data, aid: work.aid, zoom, matrix });
+    const w = width || window;
     const title = work.title + " · " + names[view];
     const desc = [rows[i].meta, rows[i].label, rows[i].detail, work.aid.limit,
       ...rows[i].refs.map(n => work.aid.sources[n - 1].join(" · "))].join(" — ");
@@ -467,12 +843,13 @@
       text(15, 25, title, 16, pine, w - 111, "start", true, true) +
       text(w - 15, 25, (i + 1) + " / " + rows.length, 12, copper, 98, "end", true) +
       `<svg x="0" y="40" width="${w}" height="${h}" overflow="hidden">${ink}</svg>` +
-      path(`M15 ${h + 42}H${w - 15}`, rule) + mid(w / 2, h + 66, legend, small ? 11 : 13, teal, w - 15, true) + "</svg>";
+      path(`M15 ${h + 42}H${w - 15}`, rule) + (width > window ? text(15, h + 66, legend, small ? 11 : 13, teal, w - 15, "start", true)
+        : mid(w / 2, h + 66, legend, small ? 11 : 13, teal, w - 15, true)) + "</svg>";
   }
   // Consecutive alternative names (A/B/C) must not look like a file path
   // to the citation guard. Keep separators typographic in the public note.
   const locator = (view, row) => (names[view] + " · " + row.meta + " · " + row.label).replaceAll("/", "∕");
-  const volume = { tables, names, figure, locator };
+  const volume = { tables, shelve, families, names, figure, locator };
   if (typeof _MR !== "undefined") _MR.volume = volume;
   if (typeof module !== "undefined" && module.exports) module.exports = volume;
 })();
