@@ -1,6 +1,7 @@
 # Selection inventory
 
-The [works directory](works.md) lists 694 entries in the complete reader.
+The [works directory](works.md) lists 694 entries in the complete reader, 43 of
+them on a reading list.
 The catalogue gives each entry its own address. The inventory keeps the
 original scope names so an editor can trace a reading to its research group.
 
@@ -8,7 +9,7 @@ original scope names so an editor can trace a reading to its research group.
 |---|---:|---:|---|
 | `live` | 58 | 261 | The linked atlas sheet and its selection |
 | `bible` | 1 | 73 | The corresponding book in the Douay-Rheims Bible reader |
-| `proposed` | 176 | 360 | A work figure with selectable marks, source evidence and limits |
+| `proposed` | 176 | 360 | A work figure with selectable marks, source evidence and limits, or a reading-list note for 43 works |
 
 The `proposed` label records the original design phase. All 176 groups
 now have entries in the catalogue. The [reading guides](readings/README.md)

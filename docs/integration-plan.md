@@ -8,7 +8,7 @@ Make that level of attention the standard for each work. Give it one strong open
 
 ## Implementation status
 
-The complete reader now includes all **694 entries** in the [works directory](works.md). Open **All works** to search the 32 subjects. From there, 261 entries link to atlas sheets, 73 open books in the Douay-Rheims Bible reader and 360 offer interactive figures. Each figure has selectable marks, sources and an explanation of what the evidence leaves open. A listing can support a bibliographic entry even when no scene can be verified.
+The complete reader now includes all **694 entries** in the [works directory](works.md). Open **All works** to search the 32 subjects. From there, 261 entries link to atlas sheets, 73 open books in the Douay-Rheims Bible reader and 317 offer interactive figures. Each figure has selectable marks, sources and an explanation of what the evidence leaves open. The other 43 form a reading list. They rest on notices or catalogue records, so they keep their notes and sources without figures.
 
 Try [the torn pages](../README.md#finding-your-way) in a full build from this checkout. Open the return to the Second Northern Hall, then follow the links to the reconstructed interview and the damaged journal. The [visit keys](maps.md) distinguish departure from return. The scene strip follows the seven parts of the novel. Journal 2 has its own inset and keeps its original bookmark.
 
