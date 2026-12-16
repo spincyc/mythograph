@@ -116,7 +116,8 @@
 
   async function copyCitation(record, format = "BibTeX") {
     try {
-      const citation = MR.cite({ ...record, revision: MR.atlasData.revision });
+      const { revision, publicLinks } = MR.atlasData;
+      const citation = MR.cite({ ...record, revision, publicLinks, contentDigest: true });
       const text = format === "BibTeX" ? citation.bibtex : JSON.stringify(citation.csl, null, 2);
       try {
         await navigator.clipboard.writeText(text);
@@ -150,7 +151,10 @@
     };
     const copySheet = (format) => {
       const { id, name, title } = MR.data;
-      return copyCitation({ id, title, locator: name, route: "#" + id }, format);
+      const visit = MR.routes[MR.activeRoute]?.visits?.[MR.current];
+      const locator = visit ? [visit.place, visit.label, visit.locator].join(" · ") : name;
+      const route = MR.formatHashRoute(id, visit && { visit: visit.id });
+      return copyCitation({ id, title, locator, route }, format);
     };
     $("copyBibtex").onclick = () => copySheet("BibTeX");
     $("copyCsl").onclick = () => copySheet("CSL-JSON");
@@ -195,12 +199,13 @@
       const isDyn = Boolean(MR.isDynamicChart?.());
       const useOverlay = MR.usesJourneyOverlay ? MR.usesJourneyOverlay() : true;
       const partial = !isDyn && MR.current >= 0 && $("scope").value === "part";
-      const selected = useOverlay ? MR.visibleRoutes(!partial) : [];
+      // Capture the resolved reading before relief I/O. Toolbar settings,
+      // playback and the active relief bitmap can all change during the wait.
+      const style = MR.style;
+      const displayOpts = { ...MR.displayOpts };
+      const selected = useOverlay ? MR.visibleRoutes(!partial).map(r => ({ ...r, stops: [...r.stops] })) : [];
       const selectedKeys = trips.keys(selected);
-      const exportDynamicView =
-        isDyn && MR.dynamicView
-          ? { ...MR.dynamicView, playhead: MR.dynamicView.playhead ? { ...MR.dynamicView.playhead } : null }
-          : null;
+      const exportDynamicView = isDyn && MR.dynamicView ? structuredClone(MR.dynamicView) : null;
       const exportDynamicKey = isDyn ? MR.dynamicViewKey?.(exportDynamicView) || "" : "";
       const exportPlayhead = exportDynamicView?.playhead || null;
       const exportActiveBooks =
@@ -209,14 +214,15 @@
           : null;
       const dynSummary = isDyn ? MR.getDynamicSummary?.() || "" : "";
       const box = {
-        region: MR.frame,
+        region: [...MR.frame],
         journey: selected.length ? trips.bounds(MR.data, selected) : world,
         world,
         view: crop(),
       }[mode];
       const subject = mode === "region" ? MR.activeRegion : mode === "view" ? "Detail" : "";
       const title =
-        [dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""), subject, partial ? "Stop " + (MR.current + 1) : ""]
+        [dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""), subject, partial ? "Stop " + (MR.current + 1) : "",
+          partial ? MR.routes[MR.activeRoute]?.visits?.[MR.current]?.label : ""]
           .filter(Boolean)
           .join(" · ") || MR.data.name;
       const filename = [
@@ -239,8 +245,8 @@
       try {
         const grain = exportGrainDataURI();
         const exportData = { ...MR.data, assets: { ...MR.shared, grain } };
-        const styleObj = MR.data.styles[MR.style];
-        if (styleObj.usesRelief && MR.displayOpts.terrain && (exportData._reliefHdUrl || (!exportData.relief && exportData._reliefUrl))) {
+        const styleObj = MR.data.styles[style];
+        if (styleObj.usesRelief && displayOpts.terrain && (exportData._reliefHdUrl || (!exportData.relief && exportData._reliefUrl))) {
           if (wantsHd && exportData._reliefHdUrl) $("status").textContent = "Loading high-resolution relief…";
           const relUri = await resolveReliefDataURI(exportData, { preferHd: wantsHd });
           if (relUri) exportData.relief = relUri;
@@ -253,7 +259,7 @@
         const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
 
         const plateOpts = {
-          displayOpts: MR.displayOpts,
+          displayOpts,
           activeBooks: exportActiveBooks,
           dynamicView: exportDynamicView,
           dynamicKey: exportDynamicKey,
@@ -267,45 +273,34 @@
           routes: selected,
           allNames: selectedKeys,
           badgeMode: (styleObj.genealogy || styleObj.timeline) && selected.length === 1 ? "numbers" : "letters",
-          displayOpts: MR.displayOpts,
-          activeBooks: exportActiveBooks,
-          dynamicView: exportDynamicView,
-          dynamicKey: exportDynamicKey,
-          playhead: exportPlayhead,
+          ...plateOpts,
         };
-        if (preferTiled) {
-          let reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
-          if (styleObj.usesRelief && MR.displayOpts.terrain && wantsHd && MR.data._reliefHdUrl && !MR.activeRelief.isHd) {
-            reliefImg = (await MR.ensureReliefBitmap(MR.data, { hd: true })) || reliefImg;
+        const tiled = async () => {
+          if (styleObj.usesRelief && displayOpts.terrain && exportData.relief) {
+            const img = new Image();
+            img.src = exportData.relief;
+            await img.decode();
+            tiledOptions.reliefImg = img;
           }
+          return runTiledPng(exportData, style, tiledOptions);
+        };
+        const svg = () => trips.sheet(exportData, map.plate(exportData, style, plateOpts),
+          box, title, selected, targetSize, selectedKeys, { displayOpts, preserveCrop: mode === "view" });
+        if (format === "svg") href = urlFor(svg());
+        else if (preferTiled) {
           try {
-            tiledMeta = await runTiledPng(exportData, MR.style, { ...tiledOptions, reliefImg });
+            tiledMeta = await tiled();
             href = tiledMeta.href;
           } catch {
-            const p = map.plate(exportData, MR.style, plateOpts);
-            const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
-              displayOpts: MR.displayOpts,
-              preserveCrop: mode === "view",
-            });
-            href = await pngFromSVG(svg);
+            href = await pngFromSVG(svg());
           }
         } else {
-          const p = map.plate(exportData, MR.style, plateOpts);
-          const svg = trips.sheet(exportData, p, box, title, selected, targetSize, selectedKeys, {
-            displayOpts: MR.displayOpts,
-            preserveCrop: mode === "view",
-          });
-          if (format === "svg") {
-            href = urlFor(svg);
-          } else {
-            try {
-              href = await pngFromSVG(svg);
-            } catch (pngErr) {
-              if (!canTiled) throw pngErr;
-              const reliefImg = MR.activeRelief.worldId === MR.data.id ? MR.activeRelief.bitmap : null;
-              tiledMeta = await runTiledPng(exportData, MR.style, { ...tiledOptions, reliefImg });
-              href = tiledMeta.href;
-            }
+          try {
+            href = await pngFromSVG(svg());
+          } catch (error) {
+            if (!canTiled) throw error;
+            tiledMeta = await tiled();
+            href = tiledMeta.href;
           }
         }
 

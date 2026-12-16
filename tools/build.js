@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
+const { shelfCounts } = require("./inventory");
 const { bibleIndex, renderBible, travelIndex } = require("./bible");
 const { renderStudies } = require("./studies");
 const STUDY_CATALOG = [
@@ -64,6 +65,10 @@ const READER_MODULES = [
   "catalogue.js",
   "explorer.js",
   "journeys-ui.js",
+  "visits.js",
+  "progress.js",
+  "tours.js",
+  "taxonomy.js",
   "dynamic-ui.js",
   "compare.js",
   "search.js",
@@ -1587,31 +1592,17 @@ function readerCitations(data, comparisons) {
   const hash = createHash("sha256");
   for (const { relief, ...sheet } of data.worlds) hash.update(JSON.stringify(sheet));
   hash.update(JSON.stringify(comparisons));
-  const revision = hash.digest("hex").slice(0, 40);
-  if (!data.citations) return { revision };
+  if (data.tours) hash.update(JSON.stringify(require("../data/tours.json")));
+  if (data.taxonomy) hash.update(JSON.stringify(require("../data/taxonomy.json")));
   const urls = new Set();
   for (const w of data.worlds) {
     for (const src of w.geography.sources || []) urls.add(src);
     for (const b of w.books) for (const src of b.sources) urls.add(src);
   }
-  return { revision, citations: Object.fromEntries(Object.entries(data.citations).filter(([url]) => urls.has(url))) };
-}
-
-// A work can have routes on several sheets. Count its title once on the
-// collection shelf, keeping whole-work overviews separate from their parts.
-function shelfCounts(worlds) {
-  const shelves = new Map();
-  for (const w of worlds) {
-    if (w.geography?.chart === "genealogy" || w.geography?.chart === "diagram") continue;
-    if (!shelves.has(w.title)) shelves.set(w.title, new Map());
-    const titles = shelves.get(w.title);
-    for (const b of w.books) titles.set(b.title, b.unit || "book");
-  }
-  return Object.fromEntries([...shelves].map(([title, titles]) => {
-    const counts = {};
-    for (const unit of titles.values()) counts[unit] = (counts[unit] || 0) + 1;
-    return [title, counts];
-  }));
+  const citations = Object.fromEntries(Object.entries(data.citations || {}).filter(([url]) => urls.has(url)));
+  hash.update(JSON.stringify(citations));
+  const revision = hash.digest("hex").slice(0, 40);
+  return { revision, publicLinks: data.reviewed === true, ...(data.citations ? { citations } : {}) };
 }
 
 function deduplicateModel(data, comparisons) {
@@ -1637,7 +1628,7 @@ function deduplicateModel(data, comparisons) {
     ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
     ...readerCitations(data, comparisons),
     ...companions(data),
-    shelfCounts: shelfCounts(data.worlds),
+    shelfCounts: shelfCounts(data.worlds, data.reviewed === true),
     shared: { grain: data.shared.grain },
     worlds,
   };
@@ -1735,170 +1726,202 @@ function buildCompactSearch(worlds, comparisons) {
   return index;
 }
 
-function buildServiceWorker(cacheHash, extraShell = []) {
-  const shellItems = [
-    "./",
-    "index.html",
-    "app.css",
-    "app.js",
-    "icon.svg",
-    "manifest.webmanifest",
-    "fonts/fonts.css",
-    "fonts/Bold.woff2",
-    "fonts/SemiBoldItalic.woff2",
-    "data/manifest.json",
-    ...extraShell,
-  ]
-    .map((p) => `  ${JSON.stringify(p)},`)
-    .join("\n");
-  return `const CACHE_NAME = "mythograph-${cacheHash}";
-const SHELL = [
-${shellItems}
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting()),
-  );
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k.startsWith("mythograph-") && k !== CACHE_NAME)
-            .map((k) => caches.delete(k)),
-        ),
-      )
-      .then(() => self.clients.claim()),
-  );
-});
-
-function cacheFirst(req) {
-  return caches.open(CACHE_NAME).then((cache) =>
-    cache.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok) cache.put(req, res.clone());
-        return res;
-      });
-    }),
-  );
-}
-
-function staleWhileRevalidate(req, fallbackUrl) {
-  return caches.open(CACHE_NAME).then((cache) =>
-    cache.match(req).then((hit) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => hit || (fallbackUrl ? cache.match(fallbackUrl) : undefined));
-      return hit || net;
-    }),
-  );
-}
-
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (req.mode === "navigate") {
-    const page = url.pathname.split("/").pop();
-    const fallback = page === "bible.html" || page === "studies.html" ? page : "index.html";
-    event.respondWith(staleWhileRevalidate(req, fallback));
-    return;
-  }
-  const p = url.pathname;
-  if (p.includes("/relief/") || p.includes("/relief-hd/") || p.includes("/fonts/")) {
-    event.respondWith(cacheFirst(req));
-    return;
-  }
-  event.respondWith(staleWhileRevalidate(req));
-});
-
-self.addEventListener("message", (event) => {
-  const msg = event.data;
-  if (
-    !msg ||
-    (msg.type !== "CACHE_URLS" && msg.type !== "CACHE_ALL" && msg.type !== "CACHE_WORLD") ||
-    !Array.isArray(msg.urls)
-  ) {
-    return;
-  }
-  const reply = (payload) => {
-    if (event.ports && event.ports[0]) event.ports[0].postMessage(payload);
-    else if (event.source) event.source.postMessage(payload);
-  };
+// Serialized into sw.js. The registration scope distinguishes installations on
+// the same origin, even when the two sites have byte-identical files.
+function offlineWorker(assets, shell, revision) {
   const scope = self.registration.scope;
-  const targets = [...new Set(msg.urls)]
-    .map((u) => {
-      try {
-        const resolved = new URL(u, scope);
-        return resolved.origin === self.location.origin ? resolved.href : null;
-      } catch {
-        return null;
+  const prefix = "mythograph:" + encodeURIComponent(scope) + ":";
+  const name = prefix + revision;
+  const library = (files) => Object.keys(files).filter((file) => !file.startsWith("relief-hd/"));
+  const urlOf = (file) => new URL(file, scope).href;
+  const fileOf = (url) => {
+    if (!url.startsWith(scope)) return null;
+    const file = url.slice(scope.length).split(/[?#]/)[0] || "index.html";
+    return Object.hasOwn(assets, file) ? file : null;
+  };
+  const download = (file) => fetch(urlOf(file), { integrity: assets[file], cache: "no-store" });
+
+  async function migrate(cache) {
+    const required = new Set(shell);
+    const copies = new Map();
+    const previousKeys = [];
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(prefix) || key === name) continue;
+      previousKeys.push(key);
+      const old = await caches.open(key);
+      const metadata = await old.match(urlOf(".offline-assets"));
+      if (!metadata) continue;
+      const previous = await metadata.json();
+      const saved = new Set((await old.keys()).map((request) => request.url));
+      if (library(previous).every((file) => saved.has(urlOf(file)))) {
+        for (const file of library(assets)) required.add(file);
       }
-    })
-    .filter(Boolean);
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      let done = 0;
-      let failed = 0;
-      const total = targets.length;
-      const concurrency = 4;
-      let cursor = 0;
-      const worker = async () => {
-        while (cursor < total) {
-          const url = targets[cursor++];
-          try {
-            const hit = await cache.match(url);
-            if (!hit) {
-              const res = await fetch(url);
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              await cache.put(url, res);
-            }
-            done++;
-          } catch {
-            failed++;
+      for (const file of Object.keys(assets)) {
+        if (!saved.has(urlOf(file))) continue;
+        required.add(file);
+        if (assets[file] === previous[file]) copies.set(file, old);
+      }
+    }
+    for (const request of await cache.keys()) required.delete(fileOf(request.url));
+    await fill(cache, [...required], copies);
+    return previousKeys;
+  }
+
+  // A failed download or cache write must leave the active generation usable.
+  // The browser keeps a successful update waiting until older tabs close.
+  async function install() {
+    const cache = await caches.open(name);
+    try {
+      await migrate(cache);
+      await cache.put(urlOf(".offline-assets"), new Response(JSON.stringify(assets)));
+    } catch (error) {
+      await caches.delete(name);
+      throw error;
+    }
+  }
+
+  self.addEventListener("install", (event) => event.waitUntil(install()));
+  self.addEventListener("activate", (event) => {
+    event.waitUntil((async () => {
+      // Carry over saves made while this worker was waiting. Keep the
+      // previous caches if any of these late additions cannot be migrated.
+      const old = await migrate(await caches.open(name)).catch(() => []);
+      for (const key of old) await caches.delete(key);
+      await self.clients.claim();
+    })());
+  });
+
+  self.addEventListener("fetch", (event) => {
+    const file = fileOf(event.request.url);
+    // Let sibling sites and nested installations handle their own requests.
+    if (event.request.method !== "GET" || !file) return;
+    event.respondWith((async () => {
+      const url = urlOf(file);
+      const cache = await caches.open(name).catch(() => null);
+      const hit = await cache?.match(url).catch(() => null);
+      if (hit) return hit;
+      const response = await download(file);
+      if (cache && response.ok) await cache.put(url, response.clone()).catch(() => {});
+      return response;
+    })());
+  });
+
+  // Recheck cache membership on every retry. A previously saved file may
+  // have been evicted. Only missing files should cost another download.
+  async function fill(cache, files, copies, report) {
+    let cursor = 0;
+    let error;
+    async function run() {
+      while (!error && cursor < files.length) {
+        const file = files[cursor++];
+        try {
+          if (!Object.hasOwn(assets, file)) throw new Error("Unknown offline asset");
+          const url = urlOf(file);
+          if (!(await cache.match(url))) {
+            const response = (await copies?.get(file)?.match(url)) || (await download(file));
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            await cache.put(url, response);
           }
-          if (event.source && !(event.ports && event.ports[0])) {
-            event.source.postMessage({ type: "CACHE_PROGRESS", done, cached: done, failed, total });
+          report?.(file, true);
+        } catch (cause) {
+          if (report) report(file, false);
+          else error = cause;
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: 4 }, run));
+    if (error) throw error;
+  }
+
+  // The installing worker may already have inventoried our cache. Ask it
+  // to reconcile late saves using its own digests before promising offline
+  // access. Never substitute a stale payload in the replacement cache.
+  function mirrorSave(worker) {
+    return new Promise((resolve) => {
+      const { port1, port2 } = new MessageChannel();
+      function finish(ok) {
+        clearTimeout(timer);
+        port1.close();
+        resolve(ok);
+      }
+      const timer = setTimeout(() => finish(false), 30000);
+      port1.onmessage = event => finish(event.data === true);
+      try {
+        worker.postMessage({ type: "MIRROR_SAVES" }, [port2]);
+      } catch {
+        finish(false);
+      }
+    });
+  }
+
+  self.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (msg?.type === "MIRROR_SAVES" && event.ports[0]) {
+      event.waitUntil(caches.open(name).then(migrate).then(
+        () => event.ports[0].postMessage(true),
+        () => event.ports[0].postMessage(false),
+      ));
+      return;
+    }
+    if (!["CACHE_URLS", "CACHE_ALL", "CACHE_WORLD"].includes(msg?.type)) return;
+    const urls = msg.type === "CACHE_ALL" && !msg.urls ? library(assets) : msg.urls;
+    if (!Array.isArray(urls)) return;
+    const files = [...new Set(urls.map((url) => {
+      try {
+        return fileOf(new URL(url, scope).href) || url;
+      } catch {
+        return url;
+      }
+    }))];
+    const missing = [];
+    let done = 0;
+    const reply = (type, extra = {}) => {
+      const target = event.ports[0] || event.source;
+      target?.postMessage({
+        type, requestId: msg.requestId, scope: msg.type, worldId: msg.worldId,
+        done, cached: done, failed: missing.length, total: files.length, ...extra,
+      });
+    };
+    event.waitUntil((async () => {
+      try {
+        const cache = await caches.open(name);
+        // A saved sheet must also boot after a partial eviction. Include
+        // missing prerequisites, without counting an intact shell as new
+        // successes when every sheet asset fails.
+        if (msg.type === "CACHE_WORLD" && msg.worldId) {
+          const present = new Set((await cache.keys()).map(request => request.url));
+          for (const file of shell) {
+            if (!present.has(urlOf(file)) && !files.includes(file)) files.push(file);
           }
         }
-      };
-      await Promise.all(Array.from({ length: Math.min(concurrency, total || 1) }, worker));
-      if (failed > 0 && done === 0) {
-        reply({
-          type: "CACHE_ERROR",
-          done,
-          cached: done,
-          failed,
-          total,
-          message: "Offline save failed — check your connection.",
+        await fill(cache, files, null, (file, saved) => {
+          if (saved) done++;
+          else missing.push(file);
+          if (!event.ports[0]) reply("CACHE_PROGRESS");
         });
-      } else {
-        const message =
-          failed > 0
-            ? \`Saved \${done}/\${total} assets for offline use (\${failed} unavailable).\`
-            : msg.type === "CACHE_WORLD"
-              ? "World saved for offline reading."
-              : "Atlas cached for offline reading.";
-        reply({ type: "CACHE_DONE", done, cached: done, failed, total, message });
+      } catch {
+        missing.push(...files);
       }
-    })(),
-  );
-});
-`;
+      const successor = self.registration.installing || self.registration.waiting;
+      if (done && !missing.length && successor && (msg.worldId || msg.type === "CACHE_ALL")) {
+        if (!await mirrorSave(successor)) {
+          reply("CACHE_PARTIAL", {
+            missing, updatePending: true,
+            message: "Saved for this edition only. Retry to include the pending update.",
+          });
+          return;
+        }
+      }
+      const subject = msg.type === "CACHE_WORLD" ? "Sheet" : msg.type === "CACHE_ALL" ? "Atlas" : "Selection";
+      if (!done) {
+        reply("CACHE_ERROR", { missing, message: subject + " save failed. Check your connection and storage." });
+      } else if (missing.length) {
+        reply("CACHE_PARTIAL", { missing, message: subject + " partially saved (" + done + "/" + files.length + "). Retry to save missing files." });
+      } else {
+        reply("CACHE_DONE", { missing, message: subject + " saved offline." });
+      }
+    })());
+  });
 }
 
 function decodeReliefDataUri(uri) {
@@ -1910,10 +1933,15 @@ function decodeReliefDataUri(uri) {
   return { mime, ext, bytes: Buffer.from(uri.slice(idx + 8), "base64") };
 }
 
+function readerCSS() {
+  return [read("reader.css").replace("/* HEADER */", read("header.css").trimEnd()),
+    read("tours.css"), read("taxonomy.css")].join("\n");
+}
+
 function renderHTML(data, options = {}) {
   const shouldMinify = options.minify !== false;
   const rawScripts = loadScripts();
-  const rawCss = read("reader.css").replace("/* HEADER */", read("header.css").trimEnd());
+  const rawCss = readerCSS();
   const cmpData = hasComparisons(data) ? readComparisonsData() : null;
   const compact = deduplicateModel(data, cmpData);
   const embed = (id, html) =>
@@ -1922,6 +1950,8 @@ function renderHTML(data, options = {}) {
   const embedded =
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
     (data.studies ? embed("studies", renderStudies(data.shared.font)) : "") +
+    (data.taxonomy ? embed("taxonomy", require("../data/taxonomy.json")) : "") +
+    (data.tours ? embed("tours", require("../data/tours.json")) : "") +
     (cmpData ? embed("comparisons", cmpData) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
@@ -1955,27 +1985,10 @@ function buildSite(data, dir, options = {}) {
   const manifestWorlds = [];
   let totalEntries = 0;
 
-  // Deduplicate canonical volume titles per collection so genealogy/timeline/diagram/multi-sheet maps do not inflate counts.
-  const shelfBookSets = new Map();
-  for (const w of data.worlds) {
-    const ch = w.geography?.chart || "land";
-    let rec = shelfBookSets.get(w.title);
-    if (!rec) {
-      rec = { geo: new Set(), all: new Set() };
-      shelfBookSets.set(w.title, rec);
-    }
-    for (const b of w.books || []) {
-      rec.all.add(b.title);
-      if (ch !== "genealogy" && ch !== "timeline" && ch !== "diagram") rec.geo.add(b.title);
-    }
-  }
-  const shelfBookCounts = new Map();
-  let totalUniqueBooks = 0;
-  for (const [title, rec] of shelfBookSets) {
-    const n = rec.geo.size || rec.all.size;
-    shelfBookCounts.set(title, n);
-    totalUniqueBooks += n;
-  }
+  const counts = shelfCounts(data.worlds, data.reviewed === true);
+  const shelfBookCounts = new Map(Object.entries(counts).map(([title, units]) =>
+    [title, Object.values(units).reduce((a, b) => a + b, 0)]));
+  const totalUniqueBooks = [...shelfBookCounts.values()].reduce((a, b) => a + b, 0);
   const seenShelfTitles = new Set();
 
   for (const w of data.worlds) {
@@ -2075,6 +2088,9 @@ function buildSite(data, dir, options = {}) {
   if (data.taxonomy) {
     fs.copyFileSync(path.join(__dirname, "../data/taxonomy.json"), path.join(dir, "data", "taxonomy.json"));
   }
+  if (data.tours) {
+    fs.copyFileSync(path.join(__dirname, "../data/tours.json"), path.join(dir, "data", "tours.json"));
+  }
   fs.writeFileSync(path.join(dir, "data", "search.json"), JSON.stringify(buildCompactSearch(data.worlds, cmpData)));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
@@ -2087,9 +2103,11 @@ function buildSite(data, dir, options = {}) {
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
       ...readerCitations(data, cmpData),
       ...companions(data),
-      shelfCounts: shelfCounts(data.worlds),
+      shelfCounts: counts,
       stats: { books: totalUniqueBooks, sheets: data.worlds.length, entries: totalEntries },
       _searchUrl: "data/search.json",
+      ...(data.tours ? { _toursUrl: "data/tours.json" } : {}),
+      ...(data.taxonomy ? { _taxonomyUrl: "data/taxonomy.json" } : {}),
       ...(cmpData ? { _comparisonsUrl: "data/comparisons.json" } : {}),
       _pwa: true,
       worlds: manifestWorlds,
@@ -2103,7 +2121,7 @@ function buildSite(data, dir, options = {}) {
   // URLs inside fonts/fonts.css resolve relative to fonts/, so baseUrl is "".
   fs.writeFileSync(path.join(dir, "fonts", "fonts.css"), fontsCSS({ baseUrl: "" }));
 
-  const rawCss = read("reader.css").replace("/* HEADER */", read("header.css").trimEnd());
+  const rawCss = readerCSS();
   const rawJs = loadScripts();
   fs.writeFileSync(path.join(dir, "app.css"), shouldMinify ? minifyCSS(rawCss) : rawCss);
   fs.writeFileSync(path.join(dir, "app.js"), shouldMinify ? minifyJS(rawJs) : rawJs);
@@ -2164,8 +2182,10 @@ function buildSite(data, dir, options = {}) {
   if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"), renderBible(undefined, data.shared.font));
   if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
 
-  // Deterministic content-hashed PWA service worker (zero timestamps).
-  const shellFiles = [
+  // Keep lazy payloads and positional indexes in the same generation. Only
+  // shell files install eagerly. Explicit atlas saves include all reading
+  // assets, with print-resolution relief reserved for individual sheet saves.
+  const shell = [
     "app.css",
     "app.js",
     "data/manifest.json",
@@ -2176,21 +2196,26 @@ function buildSite(data, dir, options = {}) {
     "index.html",
     "manifest.webmanifest",
   ];
-  const hasher = createHash("sha256");
-  const swExtra = [];
-  if (cmpData) {
-    shellFiles.push("data/comparisons.json");
-    swExtra.push("data/comparisons.json");
+  if (cmpData) shell.push("data/comparisons.json");
+  const files = [...shell, "data/search.json"];
+  if (data.taxonomy) files.push("data/taxonomy.json");
+  if (data.tours) files.push("data/tours.json");
+  if (data.bible) files.push("bible.html");
+  if (data.studies) files.push("studies.html");
+  for (const world of manifestWorlds) {
+    files.push(world._url, world._thumbUrl);
+    if (world._reliefUrl) files.push(world._reliefUrl);
+    if (world._reliefHdUrl) files.push(world._reliefHdUrl);
   }
-  if (data.taxonomy) shellFiles.push("data/taxonomy.json");
-  if (data.bible) shellFiles.push("bible.html");
-  if (data.studies) shellFiles.push("studies.html");
-  for (const rel of shellFiles) {
-    hasher.update(rel + "\0");
-    hasher.update(fs.readFileSync(path.join(dir, rel)));
+  const assets = {};
+  for (const file of files) {
+    const bytes = fs.readFileSync(path.join(dir, file));
+    assets[file] = "sha256-" + createHash("sha256").update(bytes).digest("base64");
   }
-  const cacheHash = hasher.digest("hex").slice(0, 12);
-  fs.writeFileSync(path.join(dir, "sw.js"), buildServiceWorker(cacheHash, swExtra));
+  const source = offlineWorker.toString().replaceAll("\r\n", "\n");
+  const worker = `(${source})(${JSON.stringify(assets)}, ${JSON.stringify(shell)}`;
+  const revision = createHash("sha256").update(worker).digest("hex");
+  fs.writeFileSync(path.join(dir, "sw.js"), `${worker}, "${revision}");\n`);
 }
 
 function build(options = {}) {

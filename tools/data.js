@@ -3,6 +3,7 @@
 const path = require("node:path");
 const { compile, defaultSpec } = require("../engine/spec");
 const { sharedAssets, attachRelief } = require("../engine/assets");
+const { assignment } = require("./inventory");
 const { slug } = require("../engine/styles");
 
 function filterCollection(worlds, collection) {
@@ -28,8 +29,15 @@ function library(options = {}) {
     reliefTier === "none"
       ? worlds.map((w) => ({ ...w, relief: null }))
       : worlds.map((w) => attachRelief(w, reliefTier !== undefined ? { ...options, reliefTier } : options));
-  const full = !options.collection && !options.ids?.length && (!options.spec || path.resolve(options.spec) === defaultSpec);
-  const companions = full ? { bible: true, studies: true, taxonomy: true } : {};
-  return { ...model, shared: sharedAssets(options), worlds: attached, ...companions };
+  const reviewed = !options.spec || path.resolve(options.spec) === defaultSpec;
+  if (reviewed) {
+    for (const world of attached) world.books.forEach((book, index) => {
+      const member = assignment(world, index);
+      if (member) book._selectionId = member.id;
+    });
+  }
+  const full = !options.collection && !options.ids?.length && reviewed;
+  const companions = full ? { bible: true, studies: true, taxonomy: true, tours: true } : {};
+  return { ...model, shared: sharedAssets(options), worlds: attached, reviewed, ...companions };
 }
 module.exports = { compile, library, filterCollection };

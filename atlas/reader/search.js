@@ -409,21 +409,65 @@
     $("matches").scrollTop = 0;
   }
 
-  function find() {
+  function finderSnapshot(hit, index) {
+    return {
+      query: $("query").value, scope: MR.searchFilterTitle, index, scroll: $("matches").scrollTop,
+      label: hit.label, world: hit.item.id, route: hit.r?.name || hit.routeName,
+    };
+  }
+
+  function rememberFinder(snapshot) {
+    history.replaceState({ ...history.state, finder: snapshot }, "");
+    $("finder").close();
+  }
+
+  async function restoreFinder() {
+    const saved = history.state?.finder;
+    if (!saved) return;
+    const { finder, ...rest } = history.state;
+    history.replaceState(rest, "");
+    find(saved);
+    await search();
+    const index = saved.index;
+    const hit = MR.searchMatches[index];
+    if (!hit || hit.label !== saved.label || hit.item.id !== saved.world ||
+        (hit.r?.name || hit.routeName) !== saved.route) return;
+    listMatches(Math.floor(index / 40) * 40);
+    const button = $("matches").querySelector(`[data-hit="${index}"]`);
+    $("matches").scrollTop = saved.scroll;
+    button?.focus({ preventScroll: true });
+  }
+
+  function showOccurrences(button, hit, route, indices) {
+    const list = document.createElement("div");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Visits to " + hit.stop);
+    list.innerHTML = indices.map((index, i) => {
+      const label = route.visits?.[index]?.label || "Visit " + (i + 1) + " of " + indices.length;
+      const context = [route.stops[index - 1], hit.stop, route.stops[index + 1]].filter(Boolean).join(" → ");
+      return `<button class="search-hit" type="button" data-hit="${button.dataset.hit}" data-stop="${index}">
+        <div><strong>${esc(label)}</strong><small>${esc(context)}</small></div>
+        <span class="hit-kind">Stop ${index + 1}</span></button>`;
+    }).join("");
+    button.replaceWith(list);
+    list.firstElementChild.focus();
+  }
+
+  function find(saved = null) {
     MR.closePopovers(false);
     if (MR.searchTimer) {
       clearTimeout(MR.searchTimer);
       MR.searchTimer = 0;
     }
     const inWorld = !MR.dom.main.hidden && MR.data;
-    MR.searchFilterTitle = inWorld ? MR.data.title : "";
+    MR.searchFilterTitle = saved?.scope ?? (inWorld ? MR.data.title : "");
     $("findScope").hidden = !inWorld;
     if (inWorld) {
-      for (const b of $("findScope").children) b.setAttribute("aria-pressed", String(b.dataset.scope === "world"));
+      for (const b of $("findScope").children) b.setAttribute("aria-pressed", String((b.dataset.scope === "world") === Boolean(MR.searchFilterTitle)));
     }
     $("findNote").textContent = (MR.searchFilterTitle || "All worlds") + " · Results may contain spoilers.";
-    $("query").value = "";
-    search();
+    $("query").value = saved?.query || "";
+    if (saved?.index == null) search();
     $("finder").showModal();
     $("query").focus();
   }
@@ -485,95 +529,94 @@
       const button = e.target.closest("button");
       if (!button) return;
       if (button.dataset.page !== undefined) return listMatches(+button.dataset.page);
-      const hitIdx = button.dataset.hit ?? button.dataset.staleHit;
+      const hitIdx = button.dataset.hit;
       const hit = hitIdx !== undefined ? MR.searchMatches[+hitIdx] : null;
       if (!hit) return;
-      $("finder").close();
-
-      if (hit.type === "Bible") return MR.openBible(hit.code, hit.cv, hit.track);
-      if (hit.type === "Comparison") return MR.openCompare(hit.compareId, { query: "", domain: "" });
-      if (hit.type === "Study") {
+      const snapshot = finderSnapshot(hit, +hitIdx);
+      if (hit.type === "Study" || hit.type === "Bible") {
+        const study = hit.type === "Study";
+        if ($(study ? "studies-data" : "bible-data")) button.focus?.();
+        else rememberFinder(snapshot);
+        if (!study) return MR.openBible(hit.code, hit.cv, hit.track);
         if (MR.openStudies) return MR.openStudies(hit.studyId);
         window.location.href = hit.studyId ? "studies.html#" + hit.studyId : "studies.html";
         return;
       }
+      if (hit.type === "Comparison") {
+        $("finder").close();
+        return MR.openCompare(hit.compareId, { query: "", domain: "" });
+      }
+      const queryToken = MR.searchToken;
       const myNav = ++MR.navToken;
+      const stillWanted = () => queryToken === MR.searchToken && $("finder").open && button.isConnected;
+      const request = { stillWanted, beforeCommit: () => rememberFinder(snapshot) };
+      const missing = () => { $("findNote").textContent = "This search result is unavailable in this edition."; };
       let loaded;
       try {
         loaded = await MR.ensureWorldLoaded(hit.item);
       } catch (err) {
-        if (myNav === MR.navToken) {
+        if (myNav === MR.navToken && stillWanted()) {
           console.error(err);
-          MR.showToast(
-            "Could not load " + (hit.item.name || hit.item.title) + ". Please check your connection and retry.",
-            4200,
-          );
+          $("findNote").textContent = "Could not load " + (hit.item.name || hit.item.title) + ". Check your connection and retry.";
         }
         return;
       }
-      if (myNav !== MR.navToken) return;
+      if (myNav !== MR.navToken || !stillWanted()) return;
 
       const b = hit.b || (hit.bookTitle ? loaded.books.find((x) => x.title === hit.bookTitle) : null);
       const r = hit.r || (b && hit.routeName ? b.routes.find((x) => x.name === hit.routeName) : null);
-      const opened = await MR.openShelf(loaded, b?.series);
-      if (!opened) return;
+      if ((hit.bookTitle && !b) || (hit.routeName && !r) || (hit.stop && !r)) return missing();
+
+      const g = loaded.geography;
+      const params = {};
+      let occurrence;
+      if (hit.stop) {
+        const indices = r.stops.flatMap((s, i) => s === hit.stop ? [i] : []);
+        if (indices.length > 1 && button.dataset.stop == null) return showOccurrences(button, hit, r, indices);
+        const index = button.dataset.stop == null ? indices[0] : Number(button.dataset.stop);
+        if (!indices.includes(index)) return missing();
+        if (r.visits) params.visit = r.visits[index].id;
+        else occurrence = { book: b, route: r, index };
+      } else if (hit.type === "Person" || hit.type === "Event") {
+        const entry = (g.nodes || g.events)?.find(e => e.name === hit.label);
+        if (!entry) return missing();
+        params[g.nodes ? "node" : "event"] = entry.id;
+      } else if (hit.type === "Entry") {
+        const item = [...MR.diagramHits(loaded).values()].find(h => h.title === hit.label);
+        if (item) params.item = item.id;
+      }
+      const point = ["Landmark", "Detail", "Entry"].includes(hit.type) && !params.item;
+      if (point && ![loaded.places.details, loaded.places.settlements, loaded.places.estimates]
+        .some(table => Object.hasOwn(table || {}, hit.label))) return missing();
+      if (!await MR.openReading(MR.formatHashRoute(loaded.id, params), request)) return;
+      if (occurrence) return MR.selectVisit(occurrence);
+      if (hit.stop) return;
 
       if (hit.type === "Region") {
         MR.setRegion(hit.label, { fitView: true, close: true });
-      } else if (
-        hit.type === "Landmark" ||
-        hit.type === "Detail" ||
-        hit.type === "Person" ||
-        hit.type === "Event" ||
-        hit.type === "Entry"
-      ) {
-        const g = MR.data.geography;
-        if (g.chart === "diagram") {
-          const geom = MR.map.prepareWorld(MR.data, "diagram", { maxLod: 0 });
-          if (typeof AtlasDiagram !== "undefined" && !geom.hits?.length) {
-            const c = MR.data.styles?.[MR.style] || Object.values(MR.data.styles || {})[0];
-            if (c) AtlasDiagram.buildScene(c, g, geom, MR.data);
-          }
-          const ditem = geom.hits?.find((h) => h.title === hit.label);
-          if (ditem && MR.focusDiagramEntry({ diagItem: ditem.id })) return;
-        } else {
-          const entry = (g.nodes || g.events)?.find((e) => e.name === hit.label);
-          if (entry && MR.focusDiagramEntry(g.nodes ? { diagNode: entry.id } : { diagEvent: entry.id })) return;
-        }
+      } else if (point) {
         const dEntry = MR.data.places.details?.[hit.label];
         const pt = dEntry ? (Array.isArray(dEntry) ? dEntry.slice(0, 2) : dEntry.at) : trips.position(MR.data, hit.label);
         const [a, y0] = pt;
-        const spanX =
-          hit.type === "Detail"
-            ? 72
-            : hit.type === "Person" || hit.type === "Event" || hit.type === "Entry"
-              ? 180
-              : 95;
-        const spanY =
-          hit.type === "Detail"
-            ? 48
-            : hit.type === "Person" || hit.type === "Event" || hit.type === "Entry"
-              ? 120
-              : 65;
+        const [spanX, spanY] = hit.type === "Detail" ? [72, 48] : hit.type === "Entry" ? [180, 120] : [95, 65];
         MR.frame = MR.clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
         if (!MR.isDynamicChart()) MR.a11y?.stop(hit.label);
         MR.fit(MR.frame, true);
       } else if (b) {
+        if (MR.activeSeries !== b.series) MR.selectSeries(b.series);
+        MR.routes = [];
         MR.previousName = r?.name || "";
         MR.setBook(b);
         $("books").querySelector(".vol-row.selected")?.scrollIntoView({ block: "nearest" });
-        if (hit.stop && r) {
-          const si = r.stops.indexOf(hit.stop);
-          if (si >= 0) MR.showStop(si, true);
-        }
         if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
       }
     };
 
-    $("searchAll").onclick = $("searchWorld").onclick = find;
-    if ($("heroSearch")) $("heroSearch").onclick = find;
+    $("searchAll").onclick = $("searchWorld").onclick = () => find();
+    if ($("heroSearch")) $("heroSearch").onclick = () => find();
   }
 
+  MR.restoreFinder = restoreFinder;
   MR.ensureSearchIndex = ensureSearchIndex;
   MR.search = search;
   MR.listMatches = listMatches;

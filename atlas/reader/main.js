@@ -233,167 +233,230 @@
 
   function setupPwa() {
     if (!MR.atlasData?._pwa || !("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
-    const offlineBtn = $("saveOffline");
-    const infoOfflineBtn = $("saveWorldOffline");
-    let swReg = null;
+    const atlas = $("saveOffline");
+    const sheet = $("saveWorldOffline");
+    const saves = new Map();
+    let registration;
+    let serial = 0;
+
+    function display(button, state, initial, scope) {
+      const label = state?.label || initial;
+      button.disabled = !!state?.pending;
+      button.classList.toggle("is-saved", !!state?.complete);
+      button.querySelector("span").textContent = label;
+      button.title = scope + " — " + label;
+      button.setAttribute("aria-label", button.title);
+    }
+
+    function refresh() {
+      display(atlas, saves.get(null), "Save offline", "Atlas");
+      display(sheet, saves.get(MR.data?.id), "Save current world offline", "Sheet");
+    }
+    $("guide").addEventListener("click", refresh);
+
+    function waitForReply(state) {
+      clearTimeout(state.timer);
+      state.timer = setTimeout(() => {
+        state.pending = false;
+        state.label = "No response · Retry";
+        refresh();
+      }, 60000);
+    }
 
     navigator.serviceWorker.addEventListener("message", (event) => {
       const msg = event.data;
-      if (!msg || typeof msg !== "object") return;
-      if (msg.type === "CACHE_PROGRESS" && typeof msg.done === "number" && typeof msg.total === "number") {
-        const label = `Saving ${msg.done}/${msg.total}…`;
-        if (offlineBtn) {
-          const sp = offlineBtn.querySelector("span");
-          if (sp) sp.textContent = label;
-        }
-      } else if (msg.type === "CACHE_DONE" || msg.type === "OFFLINE_READY") {
-        if (offlineBtn) {
-          offlineBtn.disabled = false;
-          offlineBtn.classList.add("is-saved");
-          const sp = offlineBtn.querySelector("span");
-          if (sp) sp.textContent = "Saved offline";
-        }
-        if (infoOfflineBtn) infoOfflineBtn.disabled = false;
-        MR.showToast(msg.message || "Atlas cached for offline reading.");
-      } else if (msg.type === "CACHE_ERROR") {
-        if (offlineBtn) {
-          offlineBtn.disabled = false;
-          const sp = offlineBtn.querySelector("span");
-          if (sp) sp.textContent = "Save offline";
-        }
-        if (infoOfflineBtn) infoOfflineBtn.disabled = false;
-        MR.showToast(msg.message || "Offline save could not complete.", 4200);
+      if (!msg || event.source !== registration?.active) return;
+      const world = msg.scope === "CACHE_WORLD" ? msg.worldId : null;
+      const state = saves.get(world);
+      // A direct worker request can report its result, but only a matching
+      // button request can certify the atlas or the selected sheet.
+      if (!state?.pending || state.id !== msg.requestId || state.scope !== msg.scope) {
+        if (!msg.requestId && msg.message) MR.showToast(msg.message);
+        return;
       }
+      if (msg.type === "CACHE_PROGRESS") {
+        waitForReply(state);
+        state.label = `Saving ${msg.done + msg.failed}/${msg.total}…`;
+      } else {
+        clearTimeout(state.timer);
+        state.pending = false;
+        state.complete = msg.type === "CACHE_DONE" && msg.total > 0 && msg.done === msg.total && !msg.failed;
+        state.label = state.complete ? "Saved offline" : msg.done ? "Partial · Retry" : "Failed · Retry";
+        MR.showToast(msg.message, 4200);
+      }
+      refresh();
     });
 
-    navigator.serviceWorker
-      .register("./sw.js")
-      .then((reg) => {
-        swReg = reg;
-        if (offlineBtn) offlineBtn.hidden = false;
-        if (infoOfflineBtn) infoOfflineBtn.hidden = false;
-      })
-      .catch(() => {
-        // Silently skip offline UI if service worker registration is blocked
-      });
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      registration = reg;
+      atlas.hidden = sheet.hidden = false;
+      refresh();
+    }).catch(() => {
+      // Silently skip offline UI if service worker registration is blocked.
+    });
 
-    const sendSwMessage = (payload, btn, pendingLabel) => {
-      const target = navigator.serviceWorker.controller || swReg?.active || swReg?.waiting || swReg?.installing;
-      if (!target) {
+    function save(world) {
+      // A parent installation may still control the first visit to a nested
+      // atlas. Send only to this registration's active generation.
+      const target = registration?.active;
+      if (target?.state !== "activated") {
         MR.showToast("Offline service is initializing — try again in a moment.");
         return;
       }
-      if (btn) {
-        btn.disabled = true;
-        const sp = btn.querySelector("span");
-        if (sp && pendingLabel) sp.textContent = pendingLabel;
-      }
-      target.postMessage(payload);
-      MR.showToast("Caching atlas assets for offline use…");
-    };
+      const worldId = world?.id || null;
+      const scope = world ? "CACHE_WORLD" : "CACHE_ALL";
+      const state = { id: ++serial, scope, pending: true, label: "Saving…" };
+      saves.set(worldId, state);
+      waitForReply(state);
+      refresh();
+      // Opening a sheet prepares all the shelf's JSON before displaying it.
+      // Only the requested sheet needs its preview and relief.
+      const urls = world && [
+        ...(MR.shelves.get(world.title) || [world]).map(item => item._dataUrl || item._url),
+        world._thumbUrl, world._reliefUrl, world._reliefHdUrl,
+      ].filter(Boolean);
+      target.postMessage({ type: scope, requestId: state.id, worldId, urls });
+    }
+    atlas.onclick = () => save();
+    sheet.onclick = () => { if (MR.data) save(MR.data); };
+  }
 
-    if (offlineBtn) {
-      offlineBtn.onclick = () => {
-        const urls = MR.worlds.flatMap((w) => [w._dataUrl || w._url, w._thumbUrl, w._reliefUrl].filter(Boolean));
-        if (MR.atlasData._searchUrl) urls.push(MR.atlasData._searchUrl);
-        if (MR.atlasData.comparisons) urls.push(MR.atlasData._comparisonsUrl || "data/comparisons.json");
-        if (MR.atlasData.bible) urls.push("bible.html");
-        if (MR.atlasData.studies) urls.push("studies.html");
-        sendSwMessage({ type: "CACHE_ALL", urls }, offlineBtn, "Saving…");
-      };
+  function unavailable(message = "This reading is unavailable in this edition.") {
+    if ($("finder")?.open) $("findNote").textContent = message;
+    else if ($("compareDialog")?.open) $("compareError").textContent = message;
+    else MR.showToast?.(message, 4200);
+    return false;
+  }
+
+  function diagramHits(target, params = {}) {
+    const g = target.geography;
+    const view = MR.diagramParams(target, params);
+    const geom = AtlasDiagram.prepare(g, view);
+    const style = target.styles[MR.style] || Object.values(target.styles)[0];
+    AtlasDiagram.buildScene(style, g, geom, target, { dynamicView: view });
+    return geom.hitById;
+  }
+  MR.diagramHits = diagramHits;
+
+  // Hash navigation, comparisons and tours share the same commit point.
+  // Do not suppress unrelated URL writes during the asynchronous prepare step.
+  async function openReading(hash, { fromHash = false, beforeCommit, stillWanted, preserveReturnStack = true } = {}) {
+    const token = ++MR.navToken;
+    const { worldId, params, hasParams } = MR.parseHashRoute(hash);
+    const current = () => token === MR.navToken && (!stillWanted || stillWanted());
+    const target = MR.worldsById.get(worldId);
+    if (!target) return unavailable();
+    const shelf = MR.shelves.get(target.title) || [target];
+    try {
+      await Promise.all(shelf.map(w => MR.ensureWorldLoaded(w)));
+    } catch {
+      return current() && unavailable("Could not load " + target.name + ". Check your connection and retry.");
     }
-    if (infoOfflineBtn) {
-      infoOfflineBtn.onclick = () => {
-        if (!MR.data) return;
-        const urls = [MR.data._dataUrl || MR.data._url, MR.data._thumbUrl, MR.data._reliefUrl, MR.data._reliefHdUrl].filter(Boolean);
-        sendSwMessage({ type: "CACHE_WORLD", worldId: MR.data.id, urls }, infoOfflineBtn, "Saving…");
-      };
+    if (!current()) return false;
+    const g = target.geography;
+    const visit = params.visit && MR.findVisit(target, params.visit);
+    const selectors = ["event", "node", "item", "visit"].filter(key => params[key]);
+    if (selectors.length > 1 || (params.visit && !visit) ||
+        (params.preset && !MR.resolvePreset(MR.describeDynamicControls(target), params.preset)) ||
+        (params.event && !g.events?.some(e => e.id === params.event)) ||
+        (params.node && !g.nodes?.some(n => n.id === params.node)) ||
+        (params.item && g.chart !== "diagram")) return unavailable();
+
+    const aliases = g.spec?.bookmarkAliases;
+    if (aliases) {
+      for (const key of ["focus", "item"]) {
+        if (Object.hasOwn(aliases, params[key])) params[key] = aliases[params[key]];
+      }
     }
+    if (params.item) {
+      const hits = diagramHits(target, params);
+      if (!hits.has(params.item)) {
+        // A former concordance cell now opens the same scene with its
+        // motif selected. Unknown keys never send the reader to a guess.
+        const old = g.archetype === "concordance" && g.spec.cells?.find(c =>
+          "cell:" + c.motifId + ":" + c.unitId === params.item && c.unavailable);
+        const excerpt = g.archetype === "concordance" && g.spec.excerpts?.find(c => c.id === params.item);
+        const alias = old || excerpt;
+        if (!alias || !hits.has(alias.unitId)) return unavailable();
+        params.item = alias.unitId;
+        params.lens = alias.motifId;
+      }
+    }
+
+    beforeCommit?.();
+    MR._syncingHash = true;
+    try {
+      const same = !MR.dom.main.hidden && MR.data?.id === worldId;
+      if (!same && !MR.dom.main.hidden && MR.shelfItems.includes(target)) {
+        MR.selectCompanion(target);
+      } else if (!same) {
+        MR.displayShelf(target, null, { preserveReturnStack });
+      }
+      $("callout").hidden = true;
+      MR.selectedDiagHit = MR.hoveredHit = null;
+      if (visit) MR.selectVisit(visit);
+      else if (MR.isDynamicChart()) {
+        if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: true });
+        else MR.resetDynamicView({ refit: true, fromHash: true });
+        if (selectors.length) {
+          const found = MR.focusDiagramEntry({ diagEvent: params.event, diagNode: params.node, diagItem: params.item });
+          if (!found) return unavailable();
+          if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
+        }
+      } else if (same && MR.routes[MR.activeRoute]?.visits) MR.setBook(null);
+    } finally {
+      MR._syncingHash = false;
+    }
+    if (!fromHash) {
+      const here = MR.parseHashRoute();
+      const sameAddress = MR.formatHashRoute(here.worldId, here.params) === MR.formatHashRoute(worldId, params);
+      if (sameAddress && beforeCommit) history.pushState(null, "");
+      else MR.updateUrlHash(worldId, { params });
+    }
+    return true;
   }
 
   async function syncFromHash() {
     const route = MR.parseHashRoute();
     const id = route.worldId;
+    ++MR.navToken;
+    if ($("finder")?.open) $("finder").close();
     if (id === "compare" || id.startsWith("compare/")) {
       const atlasId = id.startsWith("compare/") ? id.slice(8) : route.params.lens || "";
       await MR.openCompare?.(atlasId);
-      return;
-    }
-    if ($("compareDialog")?.open) $("compareDialog").close();
-    if (id.startsWith("bible/")) {
-      const match = /^bible\/([A-Z0-9]{3})\/(\d+:\d+)$/.exec(id);
-      if (!match || route.hasParams) return;
-      if (typeof MR.openBible !== "function") {
-        MR.showToast?.("Douay-Rheims Bible is available in the full Mythograph build.", 3400);
-        return;
+    } else {
+      if ($("compareDialog")?.open) $("compareDialog").close();
+      if (id.startsWith("bible/")) {
+        const match = /^bible\/([A-Z0-9]{3})\/(\d+:\d+)$/.exec(id);
+        if (typeof MR.openBible !== "function")
+          return unavailable("Douay-Rheims Bible is available in the full Mythograph build.");
+        if (!match || route.hasParams || !validBibleVerse(match[1], match[2])) return unavailable("Unknown verse.");
+        // Consume the link so Back from bible.html cannot immediately reopen it.
+        history.replaceState(history.state, "", location.pathname + location.search);
+        return MR.openBible(match[1], match[2]);
       }
-      if (!validBibleVerse(match[1], match[2])) return;
-      // Consume the link so Back from bible.html cannot immediately reopen it.
-      history.replaceState(history.state, "", location.pathname + location.search);
-      MR.openBible(match[1], match[2]);
-      return;
+      if (!id) {
+        if ($("library").hidden) MR.library();
+      } else if (!await openReading(location.hash, { fromHash: true })) return;
     }
-    if (!id) {
-      if ($("library").hidden) {
-        MR._syncingHash = true;
-        try {
-          MR.library();
-        } finally {
-          MR._syncingHash = false;
-        }
-      }
-      return;
-    }
-    const target = MR.worldsById.get(id);
-    if (!target) return;
-    if (!MR.dom.main.hidden && MR.data?.id === target.id) {
-      if (MR.isDynamicChart(MR.data)) {
-        MR._syncingHash = true;
-        try {
-          if (route.hasParams) {
-            MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
-            if (route.params.event && MR.data.geography?.chart === "timeline") {
-              MR.focusDiagramEntry?.({ diagEvent: route.params.event });
-            }
-          } else if (MR.dynamicViewKey?.()) {
-            MR.resetDynamicView?.({ refit: true, fromHash: true });
-          }
-        } finally {
-          MR._syncingHash = false;
-        }
-      }
-      return;
-    }
-    MR._syncingHash = true;
-    try {
-      let opened = true;
-      if (
-        !MR.dom.main.hidden &&
-        MR.data?.title === target.title &&
-        MR.shelfItems.some((w) => w.id === target.id)
-      ) {
-        const myToken = ++MR.navToken;
-        await MR.ensureWorldLoaded(target);
-        if (myToken !== MR.navToken) return;
-        const curBookTitles = MR.selectedBooks.map((b) => b.title);
-        MR.selectMap(target, MR.activeSeries, curBookTitles);
-      } else {
-        opened = await MR.openShelf(target);
-      }
-      if (opened && MR.data?.id === target.id && route.hasParams && MR.isDynamicChart(MR.data)) {
-        MR.applyDynamicParams?.(route.params, { fromHash: true, refit: true });
-        if (route.params.event && MR.data.geography?.chart === "timeline") {
-          MR.focusDiagramEntry?.({ diagEvent: route.params.event });
-        } else if (route.params.node && MR.data.geography?.chart === "genealogy") {
-          MR.focusDiagramEntry?.({ diagNode: route.params.node });
-        } else if (route.params.item && MR.data.geography?.chart === "diagram") {
-          MR.focusDiagramEntry?.({ diagItem: route.params.item });
-        }
-      }
-    } finally {
-      MR._syncingHash = false;
-    }
+    if (history.state?.compareReturn) return MR.restoreBibleReturn?.();
+    if (history.state?.taxonomyReturn) return MR.restoreTaxonomy?.();
+    if (history.state?.finder) await MR.restoreFinder?.();
   }
+
+  // A traversal can deliver popstate and then hashchange for the same URL.
+  // pushState itself dispatches neither, so the next Back must still run.
+  let traversed;
+  function popstate() {
+    traversed = location.href;
+    return syncFromHash();
+  }
+  function hashchange(event) {
+    const duplicate = traversed && traversed === event?.newURL;
+    traversed = null;
+    if (!duplicate && (!event?.newURL || event.newURL === location.href)) return syncFromHash();
+  }
+  MR.openReading = openReading;
 
   async function boot() {
     MR.initDomRefs();
@@ -433,9 +496,14 @@
     MR.bindExplorerEvents();
     MR.bindJourneyEvents();
     MR.bindDynamicEvents?.();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && history.state?.finder) MR.restoreFinder?.();
+    });
     MR.bindCompareEvents?.();
     MR.bindSearchEvents();
     bindCompanions();
+    MR.bindTours?.();
+    MR.bindTaxonomy?.();
     MR.bindExportEvents();
     MR.bindViewportEvents();
     bindGlobalShortcuts();
@@ -443,12 +511,13 @@
     setupPwa();
     MR.buildLibrary();
 
-    window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("popstate", syncFromHash);
+    window.addEventListener("hashchange", hashchange);
+    window.addEventListener("popstate", popstate);
     if (MR.parseHashRoute().worldId) {
       await syncFromHash();
-    }
-    MR.restoreBibleReturn?.();
+    } else if (history.state?.compareReturn) MR.restoreBibleReturn?.();
+    else if (history.state?.taxonomyReturn) MR.restoreTaxonomy?.();
+    else if (history.state?.finder) MR.restoreFinder?.();
   }
 
   MR.boot = boot;

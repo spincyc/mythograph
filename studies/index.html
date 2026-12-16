@@ -400,7 +400,9 @@
           if (embedded) display(el.dataset.id);
         };
         for (const a of grid.children) a.href = "#" + a.dataset.id;
-        if (!embedded) {
+        if (embedded) {
+          display(document.body.dataset.start);
+        } else {
           grid.onclick = null;
           window.addEventListener("hashchange", () => display(location.hash.slice(1)));
           display(location.hash.slice(1));
