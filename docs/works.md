@@ -14,6 +14,9 @@ Titles open the hosted reader once this build is published. For a [local build](
 | --- | ---: | ---: |
 | Who holds power | 5 | 165 |
 | War and home | 1 | 48 |
+| Killings and silver | 1 | 31 |
+| Eighteen days | 1 | 59 |
+| House of Kuru | 1 | 35 |
 | Timeline | 651 | 18,671 |
 | Route maps | 279 | 8,561 |
 | Atlas | 133 | 3,101 |
@@ -84,7 +87,7 @@ Titles open the hosted reader once this build is published. For a [local build](
 | --- | --- | --- | ---: | --- | --- |
 | [The Tale of Genji](https://spincyc.github.io/mythograph/#work/tale-of-genji) | Murasaki Shikibu | exchange | 4 | Timeline 41 · Atlas 19 · Journeys 9 · Genealogy 23 · Connections 8 | [Record](../data/works/asia.json#L3) · [Evidence](readings/asia.md#reading-335) · [Visual data](../data/plates/asia.json) |
 | [Hindoo Tales, or The Adventures of Ten Princes](https://spincyc.github.io/mythograph/#work/hindoo-tales) | Daṇḍin | stage | 4 | Timeline 84 · Atlas 20 · Journeys 3 · Genealogy 44 · Connections 11 | [Record](../data/works/asia.json#L20) · [Evidence](readings/asia.md#reading-336) · [Visual data](../data/plates/asia.json) |
-| [The Mahābhārata](https://spincyc.github.io/mythograph/#work/mahabharata) | Traditionally attributed to Vyāsa | kinship | 5 | Timeline 35 · Journeys 11 · Genealogy 51 · Connections 11 | [Record](../data/works/asia.json#L37) · [Evidence](readings/asia.md#reading-337) · [Visual data](../data/plates/asia.json) |
+| [The Mahābhārata](https://spincyc.github.io/mythograph/#work/mahabharata) | Traditionally attributed to Vyāsa | kinship | 5 | Eighteen days 59 · House of Kuru 35 · Timeline 35 · Journeys 11 · Genealogy 51 · Connections 11 | [Record](../data/works/asia.json#L37) · [Evidence](readings/asia.md#reading-337) · [Visual data](../data/plates/asia.json) · [Figure data](../data/figures/mahabharata-house.json) · [Figure data 2](../data/figures/mahabharata-war.json) |
 | [Vālmīki’s Rāmāyaṇa](https://spincyc.github.io/mythograph/#work/ramayana) | Traditionally attributed to Vālmīki | comparison | 4 | Timeline 34 · Journeys 9 · Genealogy 18 · Connections 8 | [Record](../data/works/asia.json#L55) · [Evidence](readings/asia.md#reading-338) · [Visual data](../data/plates/asia.json) |
 | [Dream of the Red Chamber](https://spincyc.github.io/mythograph/#work/dream-of-the-red-chamber) | Traditionally attributed to Cao Xueqin | witness | 5 | Timeline 42 · Journeys 4 · Genealogy 37 · Connections 4 | [Record](../data/works/asia.json#L72) · [Evidence](readings/asia.md#reading-339) · [Visual data](../data/plates/asia.json) |
 | [The Thousand and One Nights](https://spincyc.github.io/mythograph/#work/thousand-and-one-nights) | Anonymous storytellers and compilers | stage | 5 | Timeline 25 · Atlas 16 · Genealogy 7 · Connections 85 | [Record](../data/works/asia.json#L90) · [Evidence](readings/asia.md#reading-340) · [Visual data](../data/plates/asia.json) |
@@ -704,7 +707,7 @@ Titles open the hosted reader once this build is published. For a [local build](
 | Work | Author or credit | Form | Marks | Visual aids | Sources |
 | --- | --- | --- | ---: | --- | --- |
 | [Beowulf](https://spincyc.github.io/mythograph/#work/beowulf) | Anonymous Old English poet | kinship | 4 | Timeline 68 · Journeys 10 · Genealogy 24 · Connections 18 | [Record](../data/works/legends.json#L3) · [Evidence](readings/legends.md#reading-407) · [Visual data](../data/plates/legends.json) |
-| [The Story of Burnt Njal](https://spincyc.github.io/mythograph/#work/burnt-njal) | Anonymous Icelandic saga | exchange | 5 | Timeline 61 · Atlas 20 · Journeys 6 · Genealogy 48 · Connections 12 | [Record](../data/works/legends.json#L20) · [Evidence](readings/legends.md#reading-408) · [Visual data](../data/plates/legends.json) |
+| [The Story of Burnt Njal](https://spincyc.github.io/mythograph/#work/burnt-njal) | Anonymous Icelandic saga | exchange | 5 | Killings and silver 31 · Timeline 61 · Atlas 20 · Journeys 6 · Genealogy 48 · Connections 12 | [Record](../data/works/legends.json#L20) · [Evidence](readings/legends.md#reading-408) · [Visual data](../data/plates/legends.json) · [Figure data](../data/figures/burnt-njal.json) |
 | [Poetic Edda](https://spincyc.github.io/mythograph/#work/poetic-edda) | Anonymous Norse poets | comparison | 4 | Timeline 23 · Connections 12 | [Record](../data/works/legends.json#L38) · [Evidence](readings/legends.md#reading-409) · [Visual data](../data/plates/legends.json) |
 | [Prose Edda](https://spincyc.github.io/mythograph/#work/prose-edda) | Snorri Sturluson | witness | 5 | Timeline 40 · Journeys 9 · Genealogy 36 · Connections 8 | [Record](../data/works/legends.json#L55) · [Evidence](readings/legends.md#reading-410) · [Visual data](../data/plates/legends.json) |
 | [The Saga of Grettir the Strong](https://spincyc.github.io/mythograph/#work/grettir-the-strong) | Anonymous Icelandic saga | comparison | 5 | Timeline 95 · Atlas 19 · Journeys 6 · Genealogy 46 · Connections 9 | [Record](../data/works/legends.json#L73) · [Evidence](readings/legends.md#reading-411) · [Visual data](../data/plates/legends.json) |

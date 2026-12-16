@@ -16,21 +16,21 @@ for (const file of fs.readdirSync(path.join(__dirname, "../data/figures")).sort(
   if (!file.endsWith(".json")) continue;
   const record = { ...validateFigure(loadData("figures/" + file.slice(0, -5)), "figures/" + file), file };
   for (const id of Object.keys(record.works)) {
-    expect(!figures.has(id), "figures/" + file, "second figure for " + id);
-    figures.set(id, record);
+    if (!figures.has(id)) figures.set(id, []);
+    expect(figures.get(id).every(f => f.view !== record.view), "figures/" + file, "second " + record.view + " figure for " + id);
+    figures.get(id).push(record);
   }
 }
 
 // Number the figure's sources after the plate's, reusing any it already cites.
-function addFigure(aid, id) {
-  if (!figures.has(id)) return;
-  const { view, works, sources, file, ...data } = figures.get(id);
+function addFigure(aid, id, { view, works, sources, file, ...data }) {
   const numbers = sources.map(row => {
     const i = aid.sources.findIndex(([, url]) => url === row[1]);
     return i < 0 ? aid.sources.push(row) : i + 1;
   });
   aid[view] = { ...data, part: works[id] };
   if (view === "power") aid.power.terms = data.terms.map(row => [...row.slice(0, 7), row[7].map(n => numbers[n - 1])]);
+  else if (data.volumes) aid[view].volumes = Object.fromEntries(Object.entries(data.volumes).map(([book, n]) => [book, numbers[n - 1]]));
   else aid[view].source = numbers[0];
 }
 
@@ -71,7 +71,7 @@ function volumePlates(worlds) {
     expect(plate, id, "missing volume data");
     const aid = { ...plate, sources: [...plate.sources] };
     addLocations(aid, id);
-    addFigure(aid, id);
+    for (const figure of figures.get(id) || []) addFigure(aid, id, figure);
     if (counts[id]) {
       aid.frequency = counts[id];
       expect(aid.sources[0][1] === counts[id].url, id, "wrong concordance edition");

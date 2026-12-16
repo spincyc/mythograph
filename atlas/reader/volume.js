@@ -3,6 +3,7 @@
 ((MR) => {
   const { $, esc, fold, option } = MR;
   const { names, figure, shelve, families } = MR.volume;
+  const made = MR.sourceFigure;
   const headings = { timeline: "Scenes and dates", atlas: "Places", routes: "Journeys", genealogy: "Family", network: "Connections" };
 
   // Rows below the minimum for a figure keep their text and sources.
@@ -106,7 +107,7 @@
       ${remarks(notes, source)}
       <details class="volume-references"><summary>Scope and sources · ${aid.sources.length}</summary>
         <p>${esc(aid.limit)}</p>
-        ${[aid.power, aid.lives].map(s => s ? "<p>" + esc(s.note) + "</p>" : "").join("")}
+        ${Object.keys(made.rows).map(v => aid[v] ? "<p>" + esc(aid[v].note) + "</p>" : "").join("")}
         ${land ? '<p>Modern coastlines from <a target="_blank" rel="noopener noreferrer" href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth, 1∶50 million</a>. Local detail is approximate. Feature credits accompany each pin, including GeoNames and STEPBible (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and Pleiades (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>). Arrows connect documented stops without tracing the exact path.</p>' : ""}
         <ol>${aid.sources.map((_, j) => "<li>" + source(j + 1) + "</li>").join("")}</ol>
       </details>`;
@@ -138,26 +139,7 @@
         const j = data.atlas ? data.atlas.findIndex(p => p.label === place) : -1;
         return j < 0 ? "" : btn("atlas", j, "Locate · " + place);
       };
-      if (view === "power") {
-        const seat = data.power.filter(r => r.seat === row.seat), k = seat.indexOf(row);
-        const add = (r, caption) => { if (r) links += btn("power", data.power.indexOf(r), caption); };
-        add(seat[k - 1], "Before · " + seat[k - 1]?.label);
-        add(seat[k + 1], "Next · " + seat[k + 1]?.label);
-        for (const r of data.power) if (r !== row && r.label === row.label && r.seat !== row.seat) add(r, "Also · " + r.meta);
-      }
-      if (view === "lives") {
-        const find = label => data.lives.findIndex(r => r.label === label);
-        for (const [a, b, means] of aid.lives.news) {
-          if (a === row.label) links += btn("lives", find(b), "Carried by " + means + " · " + b);
-          if (b === row.label) links += btn("lives", find(a), "News of · " + a);
-        }
-        const next = new Map();
-        for (const name of row.people) {
-          const j = data.lives.findIndex((r, k) => k > i && r.people.includes(name));
-          if (j > 0) next.set(j, [...next.get(j) || [], name]);
-        }
-        for (const [j, names] of next) links += btn("lives", j, names.join(", ") + " next · " + data.lives[j].label);
-      }
+      for (const [j, caption] of made.links[view]?.(data[view], row, aid[view]) || []) links += btn(view, j, caption);
       if (view === "timeline" && row.place) links += jump(row.place);
       if (view === "routes") links += jump(row.a) + jump(row.b);
       if (view === "atlas" && land) {
@@ -238,7 +220,7 @@
     function frame(again, left, top) {
       // A tall figure scrolls in its own box on a phone, so the note stays
       // near. On a wide page, the reader follows a selection made elsewhere.
-      const tall = view === "lives";
+      const tall = made.tall.has(view);
       root.classList.toggle("tall", tall);
       if (tall) {
         const inner = box.scrollHeight > box.clientHeight + 4;
@@ -306,8 +288,7 @@
       const geo = view === "atlas" && row.lon !== undefined;
       const extra = geo ? [row.lat + "°", row.lon + "°"].join(", ") : row.form;
       $("volumeHint").textContent = {
-        power: "Select a bar to see how the post changed hands.",
-        lives: "Select a scene to follow the people in it.",
+        ...made.hints,
         timeline: "Select a scene or a position on the strip.",
         paths: "Select a stop for a local view. Select it again for the full route.",
         chronology: "Use the full sheet for parallel strands.",

@@ -149,7 +149,7 @@ function companionTables(source, timelines, trees, diagrams) {
 function directory(works, worlds) {
   const { volumePlates, figures } = require("./volume-plates");
   const volume = volumePlates(worlds);
-  const figureFiles = new Map([...figures].map(([id, record]) => [id, record.file]));
+  const figureFiles = new Map([...figures].map(([id, records]) => [id, records.map(r => r.file)]));
   const { names, tables } = require("../atlas/reader/volume-figure");
   const totals = Object.fromEntries(Object.keys(names).map(k => [k, { works: 0, entries: 0 }]));
   let located = 0, pins = 0;
@@ -202,7 +202,7 @@ function directory(works, worlds) {
       pins += sites;
       const views = Object.keys(names).filter(k => data[k]).map(k => names[k] + " " + data[k].length);
       const plates = w.bible ? "../data/bible/threads.json" : "../data/plates/" + id + ".json";
-      const figure = figureFiles.has(w.id) ? " · [Figure data](../data/figures/" + figureFiles.get(w.id) + ")" : "";
+      const figure = (figureFiles.get(w.id) || []).map((file, i) => " · [Figure data" + (i ? " " + (i + 1) : "") + "](../data/figures/" + file + ")").join("");
       const sources = record + " · " + evidence + " · [Visual data](" + plates + ")" + figure;
       lines.push(row([title, plain(w.author), form, (!w.basis && w.marks?.length) || "—", views.join(" · ") || "—", sources]));
     }

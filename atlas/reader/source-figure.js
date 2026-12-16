@@ -1,6 +1,8 @@
 // Figures drawn for a particular work. Power follows posts and whoever holds
-// them. Lives follows people between two sides of a story. Both are shared by
-// the compiler and the reader, and take their drawing helpers from volume-figure.
+// them. Lives follows people between two sides of a story. Feud sets killings
+// against their price in silver, war shows who is left on each day, and house
+// draws a line of descent. All are shared by the compiler and the reader,
+// and take their drawing helpers from volume-figure.
 (() => {
   "use strict";
   const endings = { killed: "Killed", jailed: "Jailed", removed: "Removed", promoted: "Moved up",
@@ -274,7 +276,300 @@
       legend: small ? "Reading order · dashes are letters" : "In the order of the novel · dashed lines are letters · a cross marks a death" };
   }
 
-  const source = { rows: { power: powerRows, lives: livesRows }, draw: { power, lives } };
+  // ---- Killings and silver ---------------------------------------------
+  const feudRows = ({ quarrels, source }) => quarrels.flatMap(([title, left, right, rows], q) =>
+    rows.map(([chapter, side, killer, slain, how, silver, price, answers, detail, aside]) => ({
+      meta: title + " · ch. " + chapter, label: how === "peace" ? killer + " make peace" : killer + " → " + slain,
+      form: price, detail, refs: [source], q, chapter, side, killer, slain, how, silver, price, answers, aside })));
+
+  function feud(kit, { rows, i, w, small, aid }) {
+    const { path, rect, dot, text, mid, hit, ink: { pine, teal, copper, rule, light } } = kit;
+    const { quarrels } = aid.feud, chosen = rows[i];
+    const c = w / 2, bead = small ? 11 : 13, off = bead + (small ? 7 : 9);
+    const full = c - off - (small ? 8 : 12), per = full / Math.max(...rows.map(r => r.silver || 0));
+    const step = small ? 66 : 48, bar = 9, silver = "#93a6a6";
+    const row = name => rows.findIndex(r => r.slain === name);
+    // The selected killing lights up with the one it answers and its answers.
+    const linked = j => j === i || rows[j].slain === chosen.answers || rows[j].answers === chosen.slain;
+
+    let y = 30, heads = "", last = -1;
+    const ys = rows.map(r => {
+      if (r.q !== last) {
+        last = r.q;
+        const [title, left, right] = quarrels[r.q];
+        y += r.q ? 26 : 0;
+        heads += rect(c - title.length * 5.2, y - 10, title.length * 10.4, 24, light) + text(c, y + 8, title, small ? 17 : 19, pine, w - 20, "middle", true, true) +
+          text(c - off, y + 30, left.toUpperCase(), small ? 9.5 : 11, teal, c - off - 4, "end", true) +
+          text(c + off, y + 30, right.toUpperCase(), small ? 9.5 : 11, teal, c - off - 4, "start", true) +
+          path(`M14 ${y + 38}H${w - 14}`, rule, 1);
+        y += 44;
+      }
+      y += step;
+      return y - step + (small ? 30 : 21);
+    });
+
+    // Labels shrink a little before they are cut. Real type runs narrower
+    // than the cautious estimate in the kit.
+    const line = (x, y, value, size, tone, anchor, bold, serif) => {
+      const room = c - off - 5, em = serif ? .47 : bold ? .63 : .57;
+      const fit = Math.max(10, Math.min(size, room / (value.length * em)));
+      return text(x, y, value, Math.floor(fit * 10) / 10, tone, room * .7 / em, anchor, bold, serif);
+    };
+    let links = "", body = "";
+    rows.forEach((r, j) => {
+      if (!r.answers) return;
+      const a = row(r.answers), on = linked(j) && linked(a) && (j === i || a === i);
+      // Neighbours join straight down the spine. Later answers bow out.
+      const reach = j - a === 1 ? 0 : Math.min(small ? 13 : 17, 6 + (j - a) * 1.5) * (r.side === "left" ? -1 : 1);
+      const d = reach ? `M${c} ${ys[a]}C${c + reach * 1.6} ${ys[a] + 26} ${c + reach * 1.6} ${ys[j] - 26} ${c} ${ys[j]}` : `M${c} ${ys[a]}V${ys[j]}`;
+      links += on || reach ? "" : path(d, "#b9ac86", 1.6);
+      if (on) body += path(d, copper, 2.6, 'pointer-events="none"');
+    });
+    rows.forEach((r, j) => {
+      const on = j === i, near = linked(j), y0 = ys[j], sign = r.side === "right" ? 1 : -1;
+      const x = c + sign * off, anchor = sign > 0 ? "start" : "end", room = c - off - 6;
+      let mark = rect(6, y0 - (small ? 26 : 19), w - 12, step - 4, on ? "#efe2b8" : "transparent", "none", 6);
+      if (r.how === "peace") {
+        mark += `<path d="M${c} ${y0 - bead - 1}l${bead + 1} ${bead + 1}-${bead + 1} ${bead + 1}-${bead + 1} -${bead + 1}Z" fill="${teal}"/>` +
+          mid(c, y0 + 4, r.chapter, small ? 9 : 10.5, light, 40, true) +
+          text(c - off, y0 + 4, small ? "Peace" : r.killer + " make peace", 13, pine, room, "end", true) +
+          text(c + off, y0 + 4, r.price, small ? 12 : 13, teal, room, "start");
+        body += hit("feud", rows, j, mark, on);
+        return;
+      }
+      const verb = /\band\b|sons|burners|band/.test(r.killer) ? " kill " : " kills ";
+      if (small) mark += line(x, y0 - 13, r.killer + verb.trimEnd(), 11.5, teal, anchor) + line(x, y0 + 2, r.slain, 12.5, pine, anchor, true);
+      else {
+        // Names run outwards from the spine on both sides.
+        const gap = 13 * .55, a = r.killer + verb, names = `<tspan fill="${teal}">${kit.esc(a)}</tspan><tspan font-weight="700">${kit.esc(r.slain)}</tspan>`;
+        mark += `<text x="${x}" y="${y0 - 2}" font-family="system-ui,sans-serif" font-size="13" fill="${pine}" text-anchor="${anchor}"${
+          (a.length + r.slain.length) * gap > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : ""}>${names}</text>`;
+      }
+      const by = y0 + (small ? 9 : 5), tone = near ? (on ? pine : copper) : silver;
+      let end = x;
+      if (r.silver) {
+        const length = Math.max(3, r.silver * per);
+        const bx = sign > 0 ? x : x - length;
+        mark += r.how === "refused" ? rect(bx, by, length, bar, "#f7e3d6", copper, 2) : rect(bx, by, length, bar, tone, "none", 2);
+        for (let n = 100; n < r.silver; n += 100) mark += path(`M${x + sign * n * per} ${by}v${bar}`, r.how === "refused" ? copper : light, 1);
+        if (r.how === "refused") mark += path(`M${bx + 4} ${by + bar + 3}L${bx + length - 4} ${by - 3}`, copper, 1.6);
+        end = x + sign * length;
+      } else {
+        const gx = x + sign * 5, gy = by + bar / 2;
+        mark += { none: path(`M${gx - 4} ${gy - 4}l8 8m0 -8l-8 8`, copper, 2),
+          offset: path(`M${gx - 5} ${gy - 2.5}h10m-10 5h10`, teal, 2),
+          sum: `<circle cx="${gx}" cy="${gy}" r="4.6" fill="none" stroke="${teal}" stroke-width="1.8"/>` }[r.how];
+        end = gx + sign * 5;
+      }
+      // A long bar has no room beside it, so its price goes underneath.
+      const size = small ? 11 : 12, fits = Math.abs(end - x) + 6 + r.price.length * size * .55 <= room;
+      mark += fits ? text(end + sign * 6, by + bar - .5, r.price, size, r.how === "refused" || r.how === "none" ? copper : teal, 400, anchor)
+        : line(x, by + bar + 11, r.price, size, r.how === "refused" ? copper : teal, anchor);
+      if (r.aside) mark += line(c - sign * off, y0 + 4, r.aside, small ? 11.5 : 13.5, near ? copper : "#7b6a3c", sign > 0 ? "end" : "start", false, true);
+      mark += dot(c, y0, bead + 2, light) + dot(c, y0, bead, on ? pine : near ? copper : "#eadfbb", on || near ? "none" : "#b9ac86") +
+        mid(c, y0 + 4, r.chapter, small ? 10 : 11.5, on || near ? light : pine, 40, true);
+      body += hit("feud", rows, j, mark, on);
+    });
+
+    // One glyph each for the settlements that have no length.
+    let key = "", kx = small ? 14 : 20, ky = y + 22;
+    const step2 = per * 100;
+    for (const [glyph, label, width] of [
+      [(x, k) => rect(x, k - 8, step2, bar, silver, "none", 2), "100 ounces", step2 + 6],
+      [(x, k) => `<circle cx="${x + 5}" cy="${k - 4}" r="4.6" fill="none" stroke="${teal}" stroke-width="1.8"/>`, "paid, sum not given", 16],
+      [(x, k) => path(`M${x} ${k - 6.5}h10m-10 5h10`, teal, 2), "set against another", 16],
+      [(x, k) => path(`M${x + 1} ${k - 8}l8 8m0 -8l-8 8`, copper, 2), "no price", 16]]) {
+      const need = width + label.length * 6.1 + 22;
+      if (kx + need > w) { kx = small ? 14 : 20; ky += 20; }
+      key += glyph(kx, ky) + text(kx + width, ky, label, 12, pine, 170);
+      kx += need;
+    }
+    return { h: ky + 12, tall: true, ink: `<g pointer-events="none">${links}</g>` + heads + body + key,
+      legend: small ? "Numbers on the spine are chapters" : "Numbers on the spine are chapters · a link joins a killing to the one it answers" };
+  }
+
+  const fill = (d, color) => `<path d="${d}" fill="${color}"/>`;
+
+  // ---- Who is left -------------------------------------------------------
+  const days = Array.from({ length: 18 }, (_, i) => String(i + 1)).flatMap(d => ["14", "18"].includes(d) ? [d, d + "n"] : [d]);
+  const place = (locator, volumes) => {
+    const [book, section] = locator.split(".");
+    return { at: "Book " + book + " · " + section, refs: [volumes[book]] };
+  };
+  const dayName = day => !day ? "Outlives the war" : day.endsWith("n") ? "Night of day " + day.slice(0, -1) : "Day " + day;
+  const warRows = ({ hosts, volumes }) => hosts.flatMap(([host, , rows], h) => rows.map(([name, day, by, locator, detail]) => {
+    const { at, refs } = place(locator, volumes);
+    return { meta: dayName(day) + " · " + at, label: name, form: day ? "killed by " + by : host, detail, refs, h, day, by };
+  }));
+
+  function war(kit, { rows, i, w, small, aid }) {
+    const { path, rect, dot, text, mid, hit, ink: { pine, teal, copper, rule, light } } = kit;
+    const { hosts, command, late } = aid.war, chosen = rows[i], n = days.length;
+    const left = small ? 112 : 150, slot = (w - left - (small ? 82 : 112)) / n, step = small ? 23 : 19;
+    const start = day => left + days.indexOf(day) * slot;
+    // Deaths on one day keep the order in which the book tells them.
+    const ends = rows.map(r => {
+      if (!r.day) return left + n * slot;
+      const same = rows.filter(o => o.h === r.h && o.day === r.day);
+      return start(r.day) + slot * (same.indexOf(r) + 1) / (same.length + 1);
+    });
+    const size = small ? 11 : 12;
+    const moon = (x, y) => fill(`M${x + 2} ${y - 8}a4 4 0 1 0 0 8a5.4 5.4 0 0 1 0 -8Z`, pine);
+    let y = 30, ground = "", body = "";
+    hosts.forEach(([title, divisions], h) => {
+      const own = rows.flatMap((r, j) => r.h === h ? [j] : []), top = y;
+      ground += text(small ? 10 : 14, y + 14, title, small ? 15 : 18, pine, w - 24, "start", true, true);
+      y += small ? 30 : 34;
+      // The army shrinks by whole divisions, each drawn at one height.
+      const unit = small ? 2.6 : 3.2, base = y + 11 * unit;
+      divisions.forEach(([day, count], k) => {
+        const x = start(day), to = divisions[k + 1] ? start(divisions[k + 1][0]) : left + n * slot;
+        ground += rect(x, base - count * unit, to - x - 1, count * unit, "#d9dfd2", "none", 0) +
+          text(x + 3, base - count * unit - 3, count, small ? 10 : 11, teal, 40, "start", true);
+      });
+      ground += text(left - 8, base - 2, "divisions", small ? 10.5 : 12, teal, left - 10, "end");
+      y = base + 18;
+      const foot = y + 6 + own.length * step;
+      days.forEach((day, d) => {
+        const x = left + d * slot;
+        if (day.endsWith("n")) ground += rect(x, base + 1, slot, foot - base, "#dfe3e6", "none", 0);
+        else ground += path(`M${x} ${base + 1}V${foot}`, rule, .7);
+        if (day.endsWith("n")) ground += moon(x + slot / 2, y - 3);
+        else if (!small || ["1", "5", "10", "13", "17"].includes(day)) ground += mid(x + slot / 2, y - 3, day, small ? 9 : 10, pine, 40);
+      });
+      y += 6;
+      own.forEach((j, k) => {
+        const r = rows[j], cy = y + k * step + step / 2, on = j === i;
+        const victim = chosen.by && r.by === chosen.by, slain = r.by === chosen.label, killer = r.label === chosen.by;
+        const near = !on && (slain || killer || victim);
+        const tone = on ? pine : slain || killer ? copper : victim ? "#c98a6d" : r.day ? "#a9b5ac" : "#7fa19a";
+        let mark = rect(4, cy - step / 2 + .5, w - 8, step - 1, on ? "#efe2b8" : "transparent", "none", 4);
+        mark += text(left - 8, cy + 4, r.label, small && r.label.length > 15 ? 10 : size, on ? pine : near ? copper : pine, (left - 10) * 1.3, "end", on || killer);
+        const from = late[r.label] ? start(late[r.label]) : left;
+        if (from > left) mark += path(`M${left} ${cy}H${from}`, tone, 1, 'stroke-dasharray="1 4"');
+        mark += path(`M${from} ${cy}H${ends[j]}`, tone, on ? 2.6 : 1.7);
+        for (const [name, a, b] of command) if (name === r.label && h === 0) {
+          const x = start(a);
+          mark += rect(x, cy - 4, Math.min(start(b) + slot, Math.max(ends[j], x + 6)) - x, 8, on ? pine : near ? copper : "#5f7f78", "none", 2);
+        }
+        if (r.day) mark += path(`M${ends[j] - 3.5} ${cy - 3.5}l7 7m0 -7l-7 7`, on ? pine : near ? copper : "#8c4a35", 1.8) +
+          text(ends[j] + 8, cy + 4, r.by, small ? 10.5 : 11.5, on || near ? copper : teal, 150, "start", on);
+        else mark += fill(`M${ends[j]} ${cy - 4}l7 4-7 4Z`, tone) + text(ends[j] + 11, cy + 4, "lives", small ? 10.5 : 11.5, teal, 60);
+        body += hit("war", rows, j, mark, on);
+      });
+      y = foot + 24;
+    });
+    const item = (x, k, draw, label) => draw(x, k) + text(x + 30, k, label, small ? 11 : 12, pine, 260);
+    const keys = [[(x, k) => rect(x, k - 8, 24, 8, "#5f7f78", "none", 2), "in command"],
+      [(x, k) => path(`M${x + 8} ${k - 8}l7 7m0 -7l-7 7`, "#8c4a35", 1.8), "killed, and by whom"],
+      [(x, k) => rect(x, k - 10, 24, 12, "#dfe3e6", "none", 0) + moon(x + 12, k), "night fighting"]];
+    let x = small ? 12 : 20;
+    keys.forEach(([draw, label]) => {
+      const need = 30 + label.length * 6.4 + 22;
+      if (x + need > w) { x = 12; y += 20; }
+      ground += item(x, y, draw, label);
+      x += need;
+    });
+    return { h: y + 14, ink: ground + body, legend: small ? "Days run left to right" : "Days run left to right · every line starts alive" };
+  }
+
+  // ---- A royal house ----------------------------------------------------
+  const bonds = { field: "begotten by ", before: "son of " };
+  const houseRows = ({ people, volumes }) => people.map(([label, parent, bond, mother, begetter, king, fate, locator, detail]) => {
+    const { at, refs } = place(locator, volumes);
+    return { meta: at + (king ? " · king" : "") + (fate ? " · killed in the war" : ""), label,
+      form: [mother && "mother " + mother, begetter && bonds[bond] + begetter].filter(Boolean).join(" · "), detail, refs, parent, bond, mother, begetter, king, fate };
+  });
+  const crown = (x, y, color) => fill(`M${x - 6.5} ${y + 5}l-1.5 -10 4.5 3.5 3.5 -6 3.5 6 4.5 -3.5 -1.5 10Z`, color);
+
+  function house(kit, { rows, i, w, small }) {
+    const { path, rect, dot, text, hit, ink: { pine, teal, copper, rule, light } } = kit;
+    const at = name => rows.findIndex(r => r.label === name);
+    const line = j => { const up = []; for (let k = j; k >= 0; k = at(rows[k].parent)) up.push(k); return up; };
+    const depth = rows.map((_, j) => line(j).length - 1);
+    const heir = new Set(line(depth.indexOf(Math.max(...depth)))), chosen = new Set(line(i));
+    const x0 = small ? 18 : 26, indent = small ? 23 : 50, step = small ? 35 : 25, top = 34;
+    const xs = depth.map(d => x0 + d * indent), ys = rows.map((_, j) => top + j * step + step / 2);
+    let branches = "", bright = "", body = "";
+    rows.forEach((r, j) => {
+      const p = at(r.parent);
+      if (p < 0) return;
+      const d = `M${xs[p]} ${ys[p] + 9}V${ys[j]}H${xs[j] - 10}`, dash = r.bond === "before" ? 'stroke-dasharray="3 4"' : "";
+      if (chosen.has(j)) bright += path(d, copper, 2.4, dash);
+      else if (heir.has(j)) bright = path(d, pine, 2.4, dash) + bright;
+      else branches += path(d, "#b9ac86", 1.3, dash);
+    });
+    rows.forEach((r, j) => {
+      const on = j === i, x = xs[j], y = ys[j], tone = on || chosen.has(j) ? copper : r.king ? "#a87f1f" : teal;
+      let mark = rect(x - 12, y - step / 2 + 1, w - x + 6, step - 2, on ? "#efe2b8" : "transparent", "none", 5);
+      mark += dot(x, y, 9.5, on ? "#efe2b8" : light, "none");
+      mark += r.king ? crown(x, y + 1, tone) : r.fate ? path(`M${x - 4.5} ${y - 4.5}l9 9m0 -9l-9 9`, "#8c4a35", 2) : dot(x, y, 4.2, tone, "none");
+      const main = r.fate && !r.king ? "#6b4a3f" : pine, tx = x + 14, size = small ? 12.5 : 13.5;
+      const ly = small && (r.mother || r.begetter) ? y - 2 : y + 4.5;
+      mark += text(tx, ly, r.label, size, main, w - tx, "start", true);
+      const sub = r.mother ? "by " + r.mother : "", sx = small ? tx : tx + r.label.length * size * .66 + 14, sy = small ? y + 12 : ly;
+      if (sub) mark += text(sx, sy, sub, small ? 10.5 : 12, teal, 220);
+      if (r.begetter) {
+        const gx = sx + (sub ? sub.length * (small ? 5.9 : 6.6) + 14 : 4);
+        mark += fill(`M${gx} ${sy - 9}l4.5 5-4.5 5-4.5 -5Z`, copper) + text(gx + 9, sy, r.begetter, small ? 10.5 : 12, copper, 150, "start", true);
+      }
+      body += hit("house", rows, j, mark, on);
+    });
+    let y = top + rows.length * step + 22, x = small ? 18 : 24, key = "";
+    for (const [draw, label] of [[(x, k) => crown(x, k - 3, "#a87f1f"), "king"], [(x, k) => path(`M${x - 4.5} ${k - 8.5}l9 9m0 -9l-9 9`, "#8c4a35", 2), "killed in the war"],
+      [(x, k) => fill(`M${x} ${k - 9}l4.5 5-4.5 5-4.5 -5Z`, copper), "begotten by someone else"],
+      [(x, k) => path(`M${x - 8} ${k - 4}h18`, "#8f8360", 1.6, 'stroke-dasharray="3 4"'), "born before the marriage"],
+      [(x, k) => path(`M${x - 8} ${k - 4}h18`, pine, 2.4), "the line that survives"]]) {
+      const need = 16 + label.length * 6.2 + 26;
+      if (x + need > w) { x = small ? 18 : 24; y += 20; }
+      key += draw(x, y) + text(x + 16, y, label, small ? 11 : 12, pine, 250);
+      x += need;
+    }
+    return { h: y + 14, ink: branches + bright + body + key, legend: "Each step to the right is a generation" };
+  }
+
+  // Where a reader can go next from an entry, as its row and a caption.
+  const links = {
+    power(rows, row) {
+      const seat = rows.filter(r => r.seat === row.seat), k = seat.indexOf(row), found = [];
+      if (seat[k - 1]) found.push([rows.indexOf(seat[k - 1]), "Before · " + seat[k - 1].label]);
+      if (seat[k + 1]) found.push([rows.indexOf(seat[k + 1]), "Next · " + seat[k + 1].label]);
+      rows.forEach((r, j) => { if (r !== row && r.label === row.label && r.seat !== row.seat) found.push([j, "Also · " + r.meta]); });
+      return found;
+    },
+    lives(rows, row, { news }) {
+      const find = label => rows.findIndex(r => r.label === label), found = [];
+      for (const [a, b, means] of news) {
+        if (a === row.label) found.push([find(b), "Carried by " + means + " · " + b]);
+        if (b === row.label) found.push([find(a), "News of · " + a]);
+      }
+      const next = new Map();
+      for (const name of row.people) {
+        const j = rows.findIndex((r, k) => k > rows.indexOf(row) && r.people.includes(name));
+        if (j > 0) next.set(j, [...next.get(j) || [], name]);
+      }
+      return [...found, ...[...next].map(([j, names]) => [j, names.join(", ") + " next · " + rows[j].label])];
+    },
+    feud: (rows, row) => rows.flatMap((r, j) => r.slain === row.answers ? [[j, "Answers · " + r.label]]
+      : r.answers === row.slain ? [[j, "Answered by · " + r.label]] : []),
+    war: (rows, row) => rows.flatMap((r, j) => r.label === row.by ? [[j, "Killed by · " + r.label]]
+      : r.by === row.label ? [[j, "Kills · " + r.label]] : []),
+    house: (rows, row) => rows.flatMap((r, j) => r.label === row.parent ? [[j, (row.bond === "before" ? "Household of · " : "Parent · ") + r.label]]
+      : r.label === row.begetter ? [[j, "Begotten by · " + r.label]]
+      : r.begetter === row.label ? [[j, "Begets · " + r.label]]
+      : r.parent === row.label && r.bond !== "before" ? [[j, "Child · " + r.label]] : []),
+  };
+  const hints = {
+    power: "Select a bar to see how the post changed hands.",
+    lives: "Select a scene to follow the people in it.",
+    feud: "Select a killing to see what it answers and what it costs.",
+    war: "Select a fighter to see who killed them and whom they killed.",
+    house: "Select a name to follow its descent.",
+  };
+
+  const source = { rows: { power: powerRows, lives: livesRows, feud: feudRows, war: warRows, house: houseRows },
+    draw: { power, lives, feud, war, house },
+    links, hints, tall: new Set(["lives", "feud", "war", "house"]) };
   if (typeof _MR !== "undefined") _MR.sourceFigure = source;
   if (typeof module !== "undefined" && module.exports) module.exports = source;
 })();

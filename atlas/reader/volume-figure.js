@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const special = typeof module !== "undefined" && module.exports ? require("./source-figure") : _MR.sourceFigure;
-  const names = { power: "Who holds power", lives: "War and home", timeline: "Timeline", paths: "Route maps", atlas: "Atlas", routes: "Journeys", genealogy: "Genealogy",
+  const names = { power: "Who holds power", lives: "War and home", feud: "Killings and silver", war: "Eighteen days", house: "House of Kuru", timeline: "Timeline", paths: "Route maps", atlas: "Atlas", routes: "Journeys", genealogy: "Genealogy",
     network: "Connections", chronology: "Chronology", words: "Concordance" };
   const types = { parent: "Parentage", union: "Partners", kin: "Kinship", descent: "Listed descent",
     bond: "Association", contrast: "Comparison", transmission: "Transfer", claim: "Contested" };
@@ -135,7 +135,7 @@
     const desc = esc(meta + " · " + label);
     return `<g data-view="${view}" data-point="${i}" role="button" tabindex="${selected ? 0 : -1}" aria-label="${desc}" aria-pressed="${selected}"><title>${desc}</title>${content}</g>`;
   }
-  const kit = { path, rect, dot, text, mid, hit, ink: { pine, teal, copper, rule, light } };
+  const kit = { path, rect, dot, text, mid, hit, esc, ink: { pine, teal, copper, rule, light } };
   const startAt = (n, current, size) => Math.max(0, Math.min(n - size, current - Math.floor(size / 2)));
   const arrow = (x, y, color) => `<path d="M${x - 4} ${y - 8}l4 8 4 -8Z" fill="${color}"/>`;
 
@@ -843,7 +843,8 @@
       ...rows[i].refs.map(n => work.aid.sources[n - 1].join(" · "))].join(" — ");
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h + 80}" viewBox="0 0 ${w} ${h + 80}" role="group" aria-label="${esc(title)}">` +
       `<title>${esc(title)}</title><desc>${esc(desc)}</desc>` + rect(0, 0, w, h + 80, light) +
-      text(15, 25, title, 16, pine, w - 111, "start", true, true) +
+      // A phone has room for one name. The page already gives the title.
+      text(15, 25, small && title.length > 23 ? names[view] : title, 16, pine, w - 111, "start", true, true) +
       text(w - 15, 25, (i + 1) + " / " + rows.length, 12, copper, 98, "end", true) +
       `<svg x="0" y="40" width="${w}" height="${h}" overflow="hidden">${ink}</svg>` +
       path(`M15 ${h + 42}H${w - 15}`, rule) + (width > window ? text(15, h + 66, legend, small ? 11 : 13, teal, w - 15, "start", true)
