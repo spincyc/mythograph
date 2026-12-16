@@ -1,0 +1,950 @@
+{
+  "title": "Checking passage references against the Gutenberg texts",
+  "summary": "All 2,595 passage digests in this sample match. In The Social Cancer, 33 ranges have moved forward two lines. The other 2,562 ranges still match at their recorded positions.",
+  "confidence": "Exact matches for the recorded hash lengths and these copies. Matching text does not establish a reading or identify the source of the change.",
+  "targets": [
+    "research/expansion-v3/sherlock-holmes.json",
+    "research/expansion-v4/anabasis.json",
+    "research/expansion-v4/anna-karenina.json",
+    "research/expansion-v4/betrothed.json",
+    "research/expansion-v4/burnt-njal.json",
+    "research/expansion-v4/dead-souls.json",
+    "research/expansion-v4/gatsby-shandy.json",
+    "research/expansion-v4/germinal.json",
+    "research/expansion-v4/golden-ass.json",
+    "research/expansion-v4/grettir.json",
+    "research/expansion-v4/hindoo-tales.json",
+    "research/expansion-v4/jane-eyre.json",
+    "research/expansion-v4/last-man.json",
+    "research/expansion-v4/lusiads.json",
+    "research/expansion-v4/madame-bovary.json",
+    "research/expansion-v4/middlemarch.json",
+    "research/expansion-v4/moll-flanders.json",
+    "research/expansion-v4/nibelungenlied.json",
+    "research/expansion-v4/red-and-black.json",
+    "research/expansion-v4/rizal.json",
+    "research/expansion-v4/robinson-crusoe.json",
+    "research/expansion-v4/simplicissimus.json",
+    "research/expansion-v4/tain.json",
+    "research/expansion-v4/theban-plays.json",
+    "research/expansion-v4/woman-in-white.json",
+    "research/expansion-v5/mandeville.json",
+    "research/expansion-v6/chickamauga.json",
+    "research/expansion-v6/euripides.json",
+    "research/expansion-v6/laxdaela.json",
+    "research/expansion-v6/liaisons.json",
+    "research/expansion-v6/open-window.json",
+    "research/expansion-v6/owl-creek.json",
+    "research/expansion-v6/plague-census.json",
+    "research/expansion-v6/signal-man.json",
+    "research/expansion-v7/jataka-tales.json",
+    "research/expansion-v7/kalevala.json",
+    "research/expansion-v7/martin-fierro.json",
+    "research/expansion-v7/pillow-book.json",
+    "research/expansion-v7/water-margin.json"
+  ],
+  "editions": {
+    "1661": {
+      "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+      "sha256": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      "lines": 12310,
+      "digestInDossier": true
+    },
+    "1170": {
+      "url": "https://www.gutenberg.org/cache/epub/1170/pg1170.txt",
+      "sha256": "48785a24a81d7aacd7a59593d2846ed2208e30242f5fe2e7f0a596282d710b87",
+      "lines": 9300,
+      "digestInDossier": true
+    },
+    "1399": {
+      "url": "https://www.gutenberg.org/cache/epub/1399/pg1399.txt",
+      "sha256": "a3e29e08c15c63bb22069f4256316c2ebebd422ecb5c33462ddc00ae00b27571",
+      "lines": 40229,
+      "digestInDossier": true
+    },
+    "35155": {
+      "url": "https://www.gutenberg.org/cache/epub/35155/pg35155.txt",
+      "sha256": "8294b2a37ed541d3a2935d524e5b1aa89ee57270388c3aec29afeff04cc1440c",
+      "lines": 17890,
+      "digestInDossier": true
+    },
+    "597": {
+      "url": "https://www.gutenberg.org/cache/epub/597/pg597.txt",
+      "sha256": "a12338eb349f109cc7570606d2a3e6bc95b77abf534728e0d4848b3af0e51a73",
+      "lines": 16917,
+      "digestInDossier": true
+    },
+    "1081": {
+      "url": "https://www.gutenberg.org/cache/epub/1081/pg1081.txt",
+      "sha256": "99b2454e60deebfe3cf27cdef00a78bf3bae319ecb273b3a93d47f961366771b",
+      "lines": 15004,
+      "digestInDossier": true
+    },
+    "1079": {
+      "url": "https://www.gutenberg.org/cache/epub/1079/pg1079.txt",
+      "sha256": "267f318e2b8095769aee0ba984bb9273ec380bb415ea25c1bad9358cc0f7b493",
+      "lines": 20296,
+      "digestInDossier": true
+    },
+    "64317": {
+      "url": "https://www.gutenberg.org/cache/epub/64317/pg64317.txt",
+      "sha256": "ce760ec377accd352b41bb8f64504a72d7aa18ab3afb42ded2b56cecacf29e35",
+      "lines": 6785,
+      "digestInDossier": true
+    },
+    "56528": {
+      "url": "https://www.gutenberg.org/cache/epub/56528/pg56528.txt",
+      "sha256": "5419b224014248f2fb4682a89365bf65559c65e31872a3fc535d6d4e2436b4e8",
+      "lines": 19647,
+      "digestInDossier": true
+    },
+    "1666": {
+      "url": "https://www.gutenberg.org/cache/epub/1666/pg1666.txt",
+      "sha256": "8f7a21a1a88f14a1b9b1f848ca37112feed069891e4cfaaa3a3940c681bda1a7",
+      "lines": 7551,
+      "digestInDossier": true
+    },
+    "347": {
+      "url": "https://www.gutenberg.org/cache/epub/347/pg347.txt",
+      "sha256": "1fe7d90f6525102222560392e23ab414788f816f40a08c75b2f5ce52d7b61f25",
+      "lines": 7956,
+      "digestInDossier": true
+    },
+    "11738": {
+      "url": "https://www.gutenberg.org/cache/epub/11738/pg11738.txt",
+      "sha256": "7fbf558599468e0a5c8a5fdc7fc90e927af7e08f37991be7eca10f6769d351c6",
+      "lines": 6137,
+      "digestInDossier": true
+    },
+    "1260": {
+      "url": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+      "sha256": "13414dee2951c3ee731d76d2ffd822016b2479c892162760c5d0eb2aa5fa7631",
+      "lines": 21385,
+      "digestInDossier": true
+    },
+    "18247": {
+      "url": "https://www.gutenberg.org/cache/epub/18247/pg18247.txt",
+      "sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+      "lines": 16922,
+      "digestInDossier": true
+    },
+    "32528": {
+      "url": "https://www.gutenberg.org/cache/epub/32528/pg32528.txt",
+      "sha256": "370af2900c620b935e0c6cc80297776a49444b2486639cbecefbfc8e780edf13",
+      "lines": 20012,
+      "digestInDossier": true
+    },
+    "2413": {
+      "url": "https://www.gutenberg.org/cache/epub/2413/pg2413.txt",
+      "sha256": "9692881a32f5e37772d373770c4eeda121e9018a4a09fd228839b0179754ac47",
+      "lines": 13859,
+      "digestInDossier": true
+    },
+    "145": {
+      "url": "https://www.gutenberg.org/cache/epub/145/pg145.txt",
+      "sha256": "dc2e0107e6ae07e8e33da934b2ec4e8e600826a2e0cd48df265119cd02e5fb50",
+      "lines": 33661,
+      "digestInDossier": true
+    },
+    "370": {
+      "url": "https://www.gutenberg.org/cache/epub/370/pg370.txt",
+      "sha256": "24798589d70239a14baa9cb7b8c70c067395e0798f24482aa9a1bb06f41c182f",
+      "lines": 12422,
+      "digestInDossier": true
+    },
+    "1151": {
+      "url": "https://www.gutenberg.org/cache/epub/1151/pg1151.txt",
+      "sha256": "012a4172ee642d6bf6e6470e68c823dab08fa3bb523faf41ad4c0659f99239fe",
+      "lines": 10656,
+      "digestInDossier": true
+    },
+    "44747": {
+      "url": "https://www.gutenberg.org/cache/epub/44747/pg44747.txt",
+      "sha256": "8340b1d412be834fe71ed41f932ce354286c3577750f83694981c9f6ffa2af85",
+      "lines": 21747,
+      "digestInDossier": true
+    },
+    "10676": {
+      "url": "https://www.gutenberg.org/cache/epub/10676/pg10676.txt",
+      "sha256": "db7bceada578acc26fe3e55c9e26ffd7d870f227877e9bad910d0758a7871377",
+      "lines": 13888,
+      "digestInDossier": true
+    },
+    "6737": {
+      "url": "https://www.gutenberg.org/cache/epub/6737/pg6737.txt",
+      "sha256": "6b1290356f2b6e4017400d6d62cf1774f750ea592ec38900588a379ed903ba80",
+      "lines": 20981,
+      "digestInDossier": false
+    },
+    "521": {
+      "url": "https://www.gutenberg.org/cache/epub/521/pg521.txt",
+      "sha256": "6c5c1dc78db2ecd92905b6dd75779eba2361d7ee38e55300002e5cbedda63778",
+      "lines": 10552,
+      "digestInDossier": true
+    },
+    "33858": {
+      "url": "https://www.gutenberg.org/cache/epub/33858/pg33858.txt",
+      "sha256": "c736bd0174f17b4a1084f54aa1ac0792b48b3995bd3eac676cc097e8cc00a654",
+      "lines": 15170,
+      "digestInDossier": true
+    },
+    "14391": {
+      "url": "https://www.gutenberg.org/cache/epub/14391/pg14391.txt",
+      "sha256": "03021e4990500f6a94445eae5cd20ee89e88ffd184768faa6d016d8e9c5241b3",
+      "lines": 5788,
+      "digestInDossier": true
+    },
+    "31": {
+      "url": "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+      "sha256": "2f4ec8ea09c52412660e94d5df578bfe71f6b81bcaa21226213a0c5483f402b9",
+      "lines": 9206,
+      "digestInDossier": true
+    },
+    "583": {
+      "url": "https://www.gutenberg.org/cache/epub/583/pg583.txt",
+      "sha256": "c8cb8872f6c0a2a5b6489873c6c7b8c39f006c3fa44219738186a96f2c1d1254",
+      "lines": 26264,
+      "digestInDossier": true
+    },
+    "782": {
+      "url": "https://www.gutenberg.org/cache/epub/782/pg782.txt",
+      "sha256": "486cbfae324668a9229557917f4ec5941f9341f7eb9e2f55a4fd810d077d75f5",
+      "lines": 7810,
+      "digestInDossier": true
+    },
+    "13334": {
+      "url": "https://www.gutenberg.org/cache/epub/13334/pg13334.txt",
+      "sha256": "37bfde61b9dacc80aafed8252d51131d7073102af080d3793afffaa2ddc95bac",
+      "lines": 8251,
+      "digestInDossier": true
+    },
+    "35173": {
+      "url": "https://www.gutenberg.org/cache/epub/35173/pg35173.txt",
+      "sha256": "0394fd09ceb66b21c00b96d68be38fbeaa1408d2e30fd8128b8db7bbd708e83f",
+      "lines": 3767,
+      "digestInDossier": true
+    },
+    "35451": {
+      "url": "https://www.gutenberg.org/cache/epub/35451/pg35451.txt",
+      "sha256": "e428f259d7b438517e01deeb05a4cac06645ff1a90e4e650a4a5cde84779264e",
+      "lines": 3769,
+      "digestInDossier": true
+    },
+    "17803": {
+      "url": "https://www.gutenberg.org/cache/epub/17803/pg17803.txt",
+      "sha256": "6c10fa4baa8abac0c5d9632aa8a4148e1e3bb683d5158c95815d98228744f35b",
+      "lines": 7056,
+      "digestInDossier": true
+    },
+    "52006": {
+      "url": "https://www.gutenberg.org/cache/epub/52006/pg52006.txt",
+      "sha256": "fd76ccd8de6d787668e6fb423afcdcf3253bdb1d13baed5c33ca52c3f2fe21eb",
+      "lines": 17008,
+      "digestInDossier": true
+    },
+    "269": {
+      "url": "https://www.gutenberg.org/cache/epub/269/pg269.txt",
+      "sha256": "058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587",
+      "lines": 7537,
+      "digestInDossier": true
+    },
+    "375": {
+      "url": "https://www.gutenberg.org/cache/epub/375/pg375.txt",
+      "sha256": "a64e03d1b1c8e5c24dc8a835083ab660b0690244487ec5c6f4a7884d47f882b4",
+      "lines": 766,
+      "digestInDossier": true
+    },
+    "1289": {
+      "url": "https://www.gutenberg.org/cache/epub/1289/pg1289.txt",
+      "sha256": "7aa57a53986b2fd23b3d446ed862a2211db1575ed1f1a49a4f574dc2bbe18c3a",
+      "lines": 2560,
+      "digestInDossier": true
+    },
+    "51880": {
+      "url": "https://www.gutenberg.org/cache/epub/51880/pg51880.txt",
+      "sha256": "3b4a869f6c29d097f3a4d02afd54ae871e352866ccc6a865f6bb5ca954f4b4fd",
+      "lines": 17899,
+      "digestInDossier": true
+    },
+    "5186": {
+      "url": "https://www.gutenberg.org/cache/epub/5186/pg5186.txt",
+      "sha256": "e98322160b0161120f0d0ceda251ca7f12a38915d33db6d9517734f4489d6017",
+      "lines": 25965,
+      "digestInDossier": true
+    },
+    "14765": {
+      "url": "https://www.gutenberg.org/cache/epub/14765/pg14765.txt",
+      "sha256": "5c5e06392f16923b673787c9d2befec093daadf7d0c1e72329543af54d24df26",
+      "lines": 3624,
+      "digestInDossier": true
+    },
+    "15066": {
+      "url": "https://www.gutenberg.org/cache/epub/15066/pg15066.txt",
+      "sha256": "9f28e02fd61ef9587239302ec25dd01c19bffe0b0145a29b8787fd45f9485f03",
+      "lines": 7298,
+      "digestInDossier": true
+    },
+    "76016": {
+      "url": "https://www.gutenberg.org/cache/epub/76016/pg76016.txt",
+      "sha256": "c2d9d633c9ec43c3a064403402801cdd721125bef2b71c3bf14acbe2a98cd750",
+      "lines": 3711,
+      "digestInDossier": true
+    },
+    "23863": {
+      "url": "https://www.gutenberg.org/cache/epub/23863/pg23863.txt",
+      "sha256": "9d5b723b57f462545d412593870e7f48157829777b9329350a29bc44fd654789",
+      "lines": 17295,
+      "digestInDossier": true
+    }
+  },
+  "records": [
+    {
+      "target": "research/expansion-v3/sherlock-holmes.json",
+      "spans": {
+        "1661": 36
+      },
+      "signature": "f8b4b231284e45fe2effe706cc600f256f32484358e172e7f6642c6dae69c64d"
+    },
+    {
+      "target": "research/expansion-v4/anabasis.json",
+      "spans": {
+        "1170": 89
+      },
+      "signature": "ecfe77846da8b54e625144567dcd62e93cb49223287a1ac56ad8d58b26a9746c"
+    },
+    {
+      "target": "research/expansion-v4/anna-karenina.json",
+      "spans": {
+        "1399": 55
+      },
+      "signature": "4132bd0eda4baafd881da52e5c263620c8f9aa9a8477442a6e50690eda8eeb5e"
+    },
+    {
+      "target": "research/expansion-v4/betrothed.json",
+      "spans": {
+        "35155": 71
+      },
+      "signature": "4e613391180da4dae15c7900c4d69a4cb3d07561d636cbe93e7902cdafb979b9"
+    },
+    {
+      "target": "research/expansion-v4/burnt-njal.json",
+      "spans": {
+        "597": 61
+      },
+      "signature": "a0f78e76ec79fcca73c3b9aec1c37d2b2c970c7e2641a108dfce698cb6a8c03c"
+    },
+    {
+      "target": "research/expansion-v4/dead-souls.json",
+      "spans": {
+        "1081": 66
+      },
+      "signature": "82293a0eeae394dad3d7e74ab11468ed071a5d65e99378d5cfad5a3918b7a32e"
+    },
+    {
+      "target": "research/expansion-v4/gatsby-shandy.json",
+      "spans": {
+        "64317": 102,
+        "1079": 60
+      },
+      "signature": "80fe714eff6e7a93641ef7659aadf868854330c606b5be8ceb378270afb0e934"
+    },
+    {
+      "target": "research/expansion-v4/germinal.json",
+      "spans": {
+        "56528": 75
+      },
+      "signature": "5691a73f2ce45931035f0828d9dd08713e6170ec88e1ba4f0aaf8bd86dcfa051"
+    },
+    {
+      "target": "research/expansion-v4/golden-ass.json",
+      "spans": {
+        "1666": 104
+      },
+      "signature": "cdac86e35a802257f62654a21713e073886488fc055f87cde7fb2dc354c89536"
+    },
+    {
+      "target": "research/expansion-v4/grettir.json",
+      "spans": {
+        "347": 95
+      },
+      "signature": "fe4abc858b3ae16e7603a942aa5071fa37f87f238796f84466645655c26c5f8c"
+    },
+    {
+      "target": "research/expansion-v4/hindoo-tales.json",
+      "spans": {
+        "11738": 108
+      },
+      "signature": "4b8d82766049925fe825ef5b38f77d4be181d5e251036fe2f24200cb86379261"
+    },
+    {
+      "target": "research/expansion-v4/jane-eyre.json",
+      "spans": {
+        "1260": 82
+      },
+      "signature": "2e436b713235773108d6d2197eb2877e408a3408f973ff35c6487ecf8e8c052e"
+    },
+    {
+      "target": "research/expansion-v4/last-man.json",
+      "spans": {
+        "18247": 118
+      },
+      "signature": "9d5ab39976d3211a9899c649c393ea6be27ffd324c45b828ce60dbc74ee30574"
+    },
+    {
+      "target": "research/expansion-v4/lusiads.json",
+      "spans": {
+        "32528": 76
+      },
+      "signature": "76766302b2d162798bcfe2dcb1ba1e0ad05b90a8f2befee7180b5b88bb6191d7"
+    },
+    {
+      "target": "research/expansion-v4/madame-bovary.json",
+      "spans": {
+        "2413": 118
+      },
+      "signature": "5203f9c4a2ca1fcb88935b0a51b9cebd309e802c5f188a0b4fd8e0e6e3f6830d"
+    },
+    {
+      "target": "research/expansion-v4/middlemarch.json",
+      "spans": {
+        "145": 71
+      },
+      "signature": "5c8652a5744e3dbe675f84a4e78e4d7c2853ce8805bcfcae60e5ca55f56481af"
+    },
+    {
+      "target": "research/expansion-v4/moll-flanders.json",
+      "spans": {
+        "370": 90
+      },
+      "signature": "e9dbef4f9c460590663f76aec09ae7393094b416b55d86a1f9dfbcbaa47ad7f1"
+    },
+    {
+      "target": "research/expansion-v4/nibelungenlied.json",
+      "spans": {
+        "1151": 65
+      },
+      "signature": "6ff896e54f978802e63e65458447d231ba452890f411c586cae6309931ab56a8"
+    },
+    {
+      "target": "research/expansion-v4/red-and-black.json",
+      "spans": {
+        "44747": 114
+      },
+      "signature": "ff73b48cb955b3d85cb6a32fe883cb1a834e062bba55ea80e22858262966aa25"
+    },
+    {
+      "target": "research/expansion-v4/rizal.json",
+      "spans": {
+        "6737": 33,
+        "10676": 35
+      },
+      "signature": "ac2c9cb15ec92240d8109387ba071ede5b9898e233a0336852cb7f0f0d58e537"
+    },
+    {
+      "target": "research/expansion-v4/robinson-crusoe.json",
+      "spans": {
+        "521": 68
+      },
+      "signature": "2aa70d8eaab0365ef2d6173f15e314f9215288999af59ff04769f44b8197cdf8"
+    },
+    {
+      "target": "research/expansion-v4/simplicissimus.json",
+      "spans": {
+        "33858": 60
+      },
+      "signature": "9b10bc05616de9587d69cca7a665ed79c80ef21ef87d1d264c1b5bb1620ea48e"
+    },
+    {
+      "target": "research/expansion-v4/tain.json",
+      "spans": {
+        "14391": 70
+      },
+      "signature": "afb5295bd463045212fa62ce4c7a9046c701f7e67397f1f246da869d207a1251"
+    },
+    {
+      "target": "research/expansion-v4/theban-plays.json",
+      "spans": {
+        "31": 103
+      },
+      "signature": "3bbffb819c60771bc2fa971a807e9e6b6ec96545040f98b88a73ff32d8970137"
+    },
+    {
+      "target": "research/expansion-v4/woman-in-white.json",
+      "spans": {
+        "583": 104
+      },
+      "signature": "600de20981eff1b53db73189571f235080b4fff23a669ed5a06c8bdd9f826b77"
+    },
+    {
+      "target": "research/expansion-v5/mandeville.json",
+      "spans": {
+        "782": 33
+      },
+      "signature": "53a51015a28a458d16d242c301c3b1b9ab9e3a382836433f6ccda6f746638e6c"
+    },
+    {
+      "target": "research/expansion-v6/chickamauga.json",
+      "spans": {
+        "13334": 36
+      },
+      "signature": "b3d9c0123dd40227516cc7675bf39ea11b2efa9418525dbdb871c93144ceac0f"
+    },
+    {
+      "target": "research/expansion-v6/euripides.json",
+      "spans": {
+        "35173": 37,
+        "35451": 27
+      },
+      "signature": "e39404ad7462d89dfe847981290f47b2953273511cda3fe7134939398442c56e"
+    },
+    {
+      "target": "research/expansion-v6/laxdaela.json",
+      "spans": {
+        "17803": 20,
+        "347": 2
+      },
+      "signature": "ce0ebf196123a3c32e40039a04b400310057037e8e9a2755e380b8dd8b9cbb4a"
+    },
+    {
+      "target": "research/expansion-v6/liaisons.json",
+      "spans": {
+        "52006": 59
+      },
+      "signature": "127f55bae3b2cbdc5dddb2d492b512c979b6cbb8f579d2b46805e0cf48e8b2a9"
+    },
+    {
+      "target": "research/expansion-v6/open-window.json",
+      "spans": {
+        "269": 53
+      },
+      "signature": "3149221da0856925d59ecb2b5d2d9dc11868b47369666778cdeb0307d377ba72"
+    },
+    {
+      "target": "research/expansion-v6/owl-creek.json",
+      "spans": {
+        "375": 42,
+        "13334": 6
+      },
+      "signature": "4acceed4fd81b9fb9e7577bb79e9dd61449899c9329318d4fdeee1315e4f1ff5"
+    },
+    {
+      "target": "research/expansion-v6/plague-census.json",
+      "spans": {
+        "18247": 19
+      },
+      "signature": "e27e0454a66ae55d8b41034977689c374222d6d196bb0dd0e4d5beede5abc56b"
+    },
+    {
+      "target": "research/expansion-v6/signal-man.json",
+      "spans": {
+        "1289": 40
+      },
+      "signature": "48adb263247fc60ef4484d2155ef33ec82bcc48705892e4fe2dc117af1caea79"
+    },
+    {
+      "target": "research/expansion-v7/jataka-tales.json",
+      "spans": {
+        "51880": 18
+      },
+      "signature": "9d6e81aff7c9d06946f1e9adab928398cfac5ad6cd7d80d97c06eb182cad0c5c"
+    },
+    {
+      "target": "research/expansion-v7/kalevala.json",
+      "spans": {
+        "5186": 20
+      },
+      "signature": "c3ce18964c323f7dc4930b31f6779859f3df4933f09a1e25b8521d3df6af860a"
+    },
+    {
+      "target": "research/expansion-v7/martin-fierro.json",
+      "spans": {
+        "14765": 8,
+        "15066": 11
+      },
+      "signature": "f4c6a66d187399e1a69197fb10ff2a7643ea7252c17d9a732ab570450a5c163e"
+    },
+    {
+      "target": "research/expansion-v7/pillow-book.json",
+      "spans": {
+        "76016": 16
+      },
+      "signature": "7f493d3ce7785382fc7a3e1eceb106436e52e5e6d1e06a61622d89fcd5b86196"
+    },
+    {
+      "target": "research/expansion-v7/water-margin.json",
+      "spans": {
+        "23863": 19
+      },
+      "signature": "7259b4623aa659cf902c5be792745d5279e65d67c07517fb1708df0da8a232c1"
+    }
+  ],
+  "moves": [
+    {
+      "pointer": "/scenes/dinner",
+      "original": [
+        1928,
+        1946
+      ],
+      "current": [
+        1930,
+        1948
+      ]
+    },
+    {
+      "pointer": "/scenes/return",
+      "original": [
+        2417,
+        2419
+      ],
+      "current": [
+        2419,
+        2421
+      ]
+    },
+    {
+      "pointer": "/scenes/father",
+      "original": [
+        2448,
+        2454
+      ],
+      "current": [
+        2450,
+        2456
+      ]
+    },
+    {
+      "pointer": "/scenes/marriage",
+      "original": [
+        3386,
+        3400
+      ],
+      "current": [
+        3388,
+        3402
+      ]
+    },
+    {
+      "pointer": "/scenes/daughter",
+      "original": [
+        3402,
+        3429
+      ],
+      "current": [
+        3404,
+        3431
+      ]
+    },
+    {
+      "pointer": "/scenes/compact",
+      "original": [
+        3461,
+        3475
+      ],
+      "current": [
+        3463,
+        3477
+      ]
+    },
+    {
+      "pointer": "/scenes/departure",
+      "original": [
+        3790,
+        3799
+      ],
+      "current": [
+        3792,
+        3801
+      ]
+    },
+    {
+      "pointer": "/scenes/town",
+      "original": [
+        4186,
+        4196
+      ],
+      "current": [
+        4188,
+        4198
+      ]
+    },
+    {
+      "pointer": "/scenes/grave",
+      "original": [
+        4748,
+        4760
+      ],
+      "current": [
+        4750,
+        4762
+      ]
+    },
+    {
+      "pointer": "/scenes/brothers",
+      "original": [
+        5292,
+        5307
+      ],
+      "current": [
+        5294,
+        5309
+      ]
+    },
+    {
+      "pointer": "/scenes/alone",
+      "original": [
+        5550,
+        5560
+      ],
+      "current": [
+        5552,
+        5562
+      ]
+    },
+    {
+      "pointer": "/scenes/pilot",
+      "original": [
+        7712,
+        7731
+      ],
+      "current": [
+        7714,
+        7733
+      ]
+    },
+    {
+      "pointer": "/scenes/stone",
+      "original": [
+        10599,
+        10613
+      ],
+      "current": [
+        10601,
+        10615
+      ]
+    },
+    {
+      "pointer": "/scenes/defense",
+      "original": [
+        11245,
+        11274
+      ],
+      "current": [
+        11247,
+        11276
+      ]
+    },
+    {
+      "pointer": "/scenes/broken",
+      "original": [
+        11575,
+        11586
+      ],
+      "current": [
+        11577,
+        11588
+      ]
+    },
+    {
+      "pointer": "/scenes/arrest",
+      "original": [
+        16553,
+        16568
+      ],
+      "current": [
+        16555,
+        16570
+      ]
+    },
+    {
+      "pointer": "/scenes/letters",
+      "original": [
+        18337,
+        18359
+      ],
+      "current": [
+        18339,
+        18361
+      ]
+    },
+    {
+      "pointer": "/scenes/swimmer",
+      "original": [
+        18655,
+        18662
+      ],
+      "current": [
+        18657,
+        18664
+      ]
+    },
+    {
+      "pointer": "/scenes/cloister",
+      "original": [
+        18805,
+        18824
+      ],
+      "current": [
+        18807,
+        18826
+      ]
+    },
+    {
+      "pointer": "/scenes/hut",
+      "original": [
+        18848,
+        18853
+      ],
+      "current": [
+        18850,
+        18855
+      ]
+    },
+    {
+      "pointer": "/scenes/request",
+      "original": [
+        19123,
+        19153
+      ],
+      "current": [
+        19125,
+        19155
+      ]
+    },
+    {
+      "pointer": "/scenes/smoke",
+      "original": [
+        19158,
+        19176
+      ],
+      "current": [
+        19160,
+        19178
+      ]
+    },
+    {
+      "pointer": "/scenes/silence",
+      "original": [
+        19369,
+        19385
+      ],
+      "current": [
+        19371,
+        19387
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1701668/citation",
+      "original": [
+        1938,
+        1938
+      ],
+      "current": [
+        1940,
+        1940
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1724936/citation",
+      "original": [
+        1931,
+        1931
+      ],
+      "current": [
+        1933,
+        1933
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1696817/citation",
+      "original": [
+        3180,
+        3180
+      ],
+      "current": [
+        3182,
+        3182
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1688216/citation",
+      "original": [
+        3395,
+        3395
+      ],
+      "current": [
+        3397,
+        3397
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1703320/citation",
+      "original": [
+        3386,
+        3386
+      ],
+      "current": [
+        3388,
+        3388
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1730501/citation",
+      "original": [
+        3249,
+        3249
+      ],
+      "current": [
+        3251,
+        3251
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1685146/citation",
+      "original": [
+        3407,
+        3407
+      ],
+      "current": [
+        3409,
+        3409
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1696395/citation",
+      "original": [
+        3408,
+        3408
+      ],
+      "current": [
+        3410,
+        3410
+      ]
+    },
+    {
+      "pointer": "/geography/controls/1697376/citation",
+      "original": [
+        3409,
+        3409
+      ],
+      "current": [
+        3411,
+        3411
+      ]
+    },
+    {
+      "pointer": "/unplaced/0/citation",
+      "original": [
+        19998,
+        19999
+      ],
+      "current": [
+        20000,
+        20001
+      ]
+    }
+  ],
+  "selfCheck": "import json, hashlib, re, os\nfrom pathlib import Path\nfrom collections import Counter\ndef sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()\ndef spans(x,p=''):\n if isinstance(x,dict):\n  ls=x.get('lines')\n  if isinstance(ls,list) and len(ls)==2 and all(type(l)==int for l in ls):\n   for k,v in x.items():\n    if type(v)==str and re.fullmatch(r'[0-9a-f]{24,64}',v) and re.search('sha|hash|digest',k,re.I):yield p,k,*ls,v\n  for k,v in x.items():yield from spans(v,p+'/'+k)\n if isinstance(x,list):\n  for i,v in enumerate(x):yield from spans(v,p+'/'+str(i))\n\np = Path('research/verification-v6/collation.json')\ndoc = json.loads(p.read_text(encoding='utf-8'))\nassert __debug__ and hashlib.sha256(p.with_suffix('.md').read_bytes()).hexdigest() == doc['briefSha256']\nassert sha(json.dumps({k:doc[k] for k in ['editions','records','moves']}, sort_keys=True)) == 'e20897ed00c0c3e35a12fd621b5ceb1ffe5090c828f129c1d27fbcb28a3e13c6'\ndirectory = os.environ.get('MYTHOGRAPH_PG_DIR')\neditions, cache = doc['editions'], {}\nassert len(editions) == 42 and len(doc['records']) == 39\nif directory:\n    for n, meta in editions.items():\n        raw = (Path(directory) / (n + '.txt')).read_bytes()\n        assert hashlib.sha256(raw).hexdigest() == meta['sha256'], ('edition changed', n)\n        cache[n] = raw.decode('utf-8').splitlines()\n        assert len(cache[n]) == meta['lines']\nseen, moves, count = set(), [], 0\nfor record in doc['records']:\n    f = Path(record['target'])\n    raw = f.read_text(encoding='utf-8')\n    obj = json.loads(raw)\n    stored = list(spans(obj))\n    assert sha(json.dumps(stored)) == record['signature'], f\n    for n in record['spans']:\n        assert n in editions and (editions[n]['sha256'] in raw) == editions[n]['digestInDossier']\n        seen.add(n)\n    if f.stem == 'rizal':\n        chapters = obj['editions']['N']['readingIndex']\n        assert len(chapters) == 64\n        if directory:\n            for c in chapters:\n                assert cache['6737'][c['start'] + 1].strip() == c['heading']\n                if c['id'] != 'N64':\n                    assert cache['6737'][c['start'] + 3].strip() == c['title']\n    hits = Counter()\n    total = 0\n    for path, field, first, last, digest in stored:\n        if f.stem == 'chickamauga' and path == '/edition' and digest in {editions[n]['sha256'] for n in record['spans']}:\n            continue\n        total += 1\n        if f.stem == 'rizal' and path in {v['pointer'] for v in doc['moves']}:\n            moves.append(dict(pointer=path, original=[first,last], current=[first+2,last+2]))\n        if directory:\n            sep = ' ' if f.stem == 'sherlock-holmes' else chr(10)\n            for n in record['spans']:\n                shift = 2 if n == '6737' else 0\n                excerpt = cache[n][first-1+shift:last+shift]\n                if len(excerpt) == last-first+1 and sha(sep.join(excerpt)).startswith(digest):\n                    hits[n] += 1\n                    if shift:\n                        assert moves[-1]['pointer'] == path\n                    break\n            else:\n                raise AssertionError(('passage mismatch', f, path, field))\n    assert total == sum(record['spans'].values())\n    if directory:\n        assert hits == record['spans'], (f, hits)\n    count += total\nassert seen == set(editions) and count == 2595\nassert len(moves) == 33 and sum(m['pointer'].startswith('/scenes/') for m in moves) == 23 and moves == doc['moves']\nprint('PASS', count, 'passages matched' if directory else 'local references verified, no external texts compared')\n",
+  "id": "verification-v6/collation",
+  "baseline": "7e9ccba062eaf8ebe0afd48216f80e02462b436e",
+  "briefSha256": "3087e30c642adb62660e3c572a83f78672a2e1f31f9fb2e2ce32f0eab1876f99"
+}

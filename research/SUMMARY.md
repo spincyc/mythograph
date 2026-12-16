@@ -1,8 +1,23 @@
 # Mythograph research
 
-Spoilers throughout. The [index](INDEX.json) pairs 479 briefs with structured evidence. Waves 29–34 add 65 pairs to the earlier 297. Wave 35 adds two handoffs. The starting atlas has 228 sheets in 58 collections. Proposed plates and reader features await engineering review.
+Spoilers throughout. The [index](INDEX.json) pairs 513 briefs with structured evidence. Start with the [Wave 41 register](verification-v6/register.md) for individual works, selected corrections and competing interpretations. 1,383 checks and 323 comparisons of competing readings cover the 209 groups in the Wave 40 inventory and 26 additional author groups. All 300 timeline selections and 107 titles in the Tchaikovsky and Stephenson catalogues have linked checks.
 
-Open the [final scorecard](verification-v5/final-scorecard.md) for all 40 waves and the compiler replay for all ten blueprints.
+The [Gutenberg collation](verification-v6/collation.md) checks 2,595 passage references and gives revised line ranges for the Derbyshire translation of Noli Me Tángere. The [Wave 40 scorecard](verification-v5/final-scorecard.md) preserves the earlier 479-pair snapshot and the compiler replay for all ten blueprints. The live atlas remains at 228 sheets in 58 collections. Changes to the atlas await review.
+
+## Wave 41 reading guides
+
+| Area | Briefs |
+|---|---|
+| Epic fantasy | [Malazan across thirty-two volumes](verification-v6/malazan.md) · [Middle-earth, the Wheel, Westeros and Kekon](verification-v6/epic.md) · [The Elderlings, the First Law, the Banished Lands and Darien](verification-v6/kingdoms.md) · [The Black Company, the Second Apocalypse, Covenant, Coldfire and Elric](verification-v6/annals.md) |
+| Speculative fiction | [From Arrakis to the Ring network](verification-v6/worlds.md) · [Memory, borrowed bodies and rival histories](verification-v6/memory.md) · [Unstable worlds from Earthsea to Edgewood](verification-v6/fantastic.md) · [The Culture, Stormlight and other speculative worlds](verification-v6/speculative.md) |
+| Classics and modern fiction | [Epic journeys, translated testimony and the sea](verification-v6/classics.md) · [McCarthy’s borderlands and Tennessee](verification-v6/border.md) · [Pynchon’s witnesses, records and interrupted journeys](verification-v6/pynchon.md) · [A day in Dublin and a day in London](verification-v6/modern.md) |
+| Scripture, saga and performance | [Seventy-three readings in the Douay-Rheims Bible](verification-v6/scripture.md) · [Saga, epic and competing witnesses](verification-v6/legends.md) · [Twelve traditions across editions and performances](verification-v6/sacred.md) |
+| Poetry, history and drama | [Poets, tragic families and travelling storytellers](verification-v6/poetry.md) · [Historians, travellers and romance](verification-v6/history.md) · [Shakespeare, Euripides, Ibsen and Gothic narrators](verification-v6/stage.md) |
+| Narrative traditions | [Courts, epics, colonial encounters and retellings](verification-v6/asia.md) · [From Petersburg to Paris](verification-v6/europe.md) · [Inheritance, inquiry and invention in British fiction](verification-v6/britain.md) · [Voyages, wagers and acts of testimony](verification-v6/travel.md) · [Communities, short fiction and disputed perceptions](verification-v6/stories.md) |
+| Series and other media | [The Hives, the Hierarchy, the Broken Empire, the Library and Dara](verification-v6/series.md) · [Sprawl, Narnia, the Space Trilogy and Bunyan’s pilgrims](verification-v6/pilgrims.md) · [Screen narratives, games and unstable narrators](verification-v6/media.md) |
+| Author catalogues | [Guy Gavriel Kay’s fiction and poetry](verification-v6/kay.md) · [Kay’s short fiction, essays, editorial work and screen credits](verification-v6/kayextras.md) · [Adrian Tchaikovsky’s societies and series](verification-v6/tchaikovsky.md) · [Tchaikovsky’s novellas and shared worlds](verification-v6/worldbooks.md) · [Neal Stephenson’s novels and cycles](verification-v6/stephenson.md) · [Stephenson’s collaborations, shorter pieces and public writing](verification-v6/shorter.md) |
+
+## Earlier research
 
 Start with the [integrity audit](verification-v4/corpus-integrity-audit.md) for a reproducible check of the library, or the [integration matrix](verification-v4/master-integration-index.md) for 362 assignments in five stages. The [Owl Creek comparison](expansion-v6/owl-creek.md#read-the-ending-twice) links the five short stories. The [combined atlas rehearsal](unification-v4/last-stands.md#replaying-comparisons-2640-together) tests fifteen proposals against the updated 25-atlas reader.
 

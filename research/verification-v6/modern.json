@@ -1,0 +1,275 @@
+{
+  "id": "verification-v6/modern",
+  "title": "A day in Dublin and a day in London",
+  "targets": [
+    "data/ulysses-timeline/geography.json",
+    "data/mrs-dalloway-timeline/geography.json"
+  ],
+  "confidence": "Evidence is scoped to the named passages, editions and reports. Each entry states the limits of the comparison.",
+  "summary": "Set the hour in the street beside the experience of someone listening from a window. Compare a child’s age in a vision with the family calendar. 10 checks and 2 comparisons of readings.",
+  "counts": {
+    "groups": 2,
+    "textChecks": 10,
+    "checks": 10,
+    "readings": 2,
+    "references": 8,
+    "urls": 8,
+    "byKind": {
+      "community": 3,
+      "criticism": 3,
+      "text": 2
+    }
+  },
+  "works": [
+    {
+      "id": "ulysses",
+      "title": "Ulysses",
+      "target": "data/ulysses-timeline/geography.json",
+      "checks": [
+        {
+          "at": "Telemachus, ll. 1157–60 and Ithaca, ll. 29320–46",
+          "finding": "At the shore Buck asks for a key as a weight for his shirt. Stephen hands it over. In Bloom’s kitchen Stephen declines shelter and receives his money back. These transfers are firmer evidence than the list of addresses that follows. The Ship, library and maternity hospital reappear as possible venues for future meetings.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Lotus Eaters through Ithaca, ll. 3910–25, 4733–34, 5814–16, 28326–33",
+          "finding": "The chemist lets Bloom take the fourpenny soap on credit. It moves from a hip pocket to the handkerchief pocket and back. In Ithaca the paper still adheres to the used cake. The thirteen-hour claim appears in the explanation of why Bloom returns to the tap, allowing a more precise locator than the timeline’s general inventory of possessions.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Lestrygonians and Wandering Rocks, ll. 7182, 10535–38, 10948, 11661–62, 12181",
+          "finding": "The handbill first has a human carrier. Under the figure of a skiff it becomes a recurring point of view on the Liffey. At the middle recurrence check the grammar before assigning a westward course to the paper. The quays appear to sail past from the skiff’s point of view. The final recurrence explicitly takes the skiff east. Conmee’s watch supplies a local reading at the start of the episode only.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Circe, ll. 25480–92 and 25712–24, with Ithaca, ll. 31068–69",
+          "finding": "Carr strikes Stephen. Bloom picks up the rolling hat and later stands guard. The crowd responds to the blow, while the boy at the wall reads in silence and Bloom calls his name inaudibly. Keep the eleven-year-old Rudy as a stage vision. Born in late December 1893, he would still have been ten that June. The vision cannot date the meeting.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Lestrygonians and Penelope, ll. 8367–68 and 32820–59",
+          "finding": "The seedcake moves from Molly’s mouth to Bloom’s in both recollections. Molly says she induced the proposal, withheld an answer and thought of Mulvey. The wall in Gibraltar interrupts the Howth sequence. Howth Head & Bloom Wedding conflates a remembered proposal with the separate marriage. Locate the proposal there and keep the marriage as its own fact.",
+          "refs": [
+            1,
+            2
+          ]
+        }
+      ],
+      "readings": [
+        {
+          "case": "Some readers hear renewed assent to Bloom. The repeated cake, her account of his proposal and the flower address give that reading a strong chain of correspondences.",
+          "counter": "Other readers hear Mulvey at the wall. The grammatical study tracks the compression of different ages of Molly, and the study of nostalgia finds a darker undertone to the close. The memories can coexist without a unique referent for every pronoun.",
+          "judgment": "Attach the proposal to Bloom. Give the final recollection links to both places. An answer remembered in bed cannot establish the couple’s future conduct or a completed reconciliation.",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Joyce, Project Gutenberg 4300, line numbers in the plain text",
+          "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+        },
+        {
+          "kind": "criticism",
+          "label": "A Functional Analysis of AND in Penelope, p. 11",
+          "url": "https://pala.ac.uk/uploads/2/5/1/0/25105678/he_huang.pdf#page=11"
+        },
+        {
+          "kind": "criticism",
+          "label": "Molly Bloom’s nostalgic reverie, abstract on the final affirmation",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/09670882.2018.1519964"
+        },
+        {
+          "kind": "community",
+          "label": "Readers debate the addressee of the ending",
+          "url": "https://www.reddit.com/r/jamesjoyce/comments/14nopyo"
+        }
+      ],
+      "limit": "Lineation follows the downloaded PG 4300 text, SHA-256 e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e. The recalled sequence crosses locations within a sentence.",
+      "selections": [
+        {
+          "title": "Bloomsday — 16 June 1904 (Full Day)",
+          "path": "data/ulysses-timeline/vol-01-bloomsday-16-june-1904-full-day.json",
+          "checks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Part I · Telemachia (08:00–12:00)",
+          "path": "data/ulysses-timeline/vol-02-part-i-telemachia-08-00-12-00.json",
+          "checks": [
+            1
+          ]
+        },
+        {
+          "title": "Part II · Morning & Midday (08:00–15:00)",
+          "path": "data/ulysses-timeline/vol-03-part-ii-morning-midday-08-00-15-00.json",
+          "checks": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "title": "Part II · Wandering Rocks (15:00–16:00)",
+          "path": "data/ulysses-timeline/vol-04-part-ii-wandering-rocks-15-00-16-00.json",
+          "checks": [
+            3
+          ]
+        },
+        {
+          "title": "Part II · Afternoon & Nighttown (16:00–00:00)",
+          "path": "data/ulysses-timeline/vol-05-part-ii-afternoon-nighttown-16-00-00-00.json",
+          "checks": [
+            4
+          ]
+        },
+        {
+          "title": "Part III · Nostos (00:00–03:00)",
+          "path": "data/ulysses-timeline/vol-06-part-iii-nostos-00-00-03-00.json",
+          "checks": [
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mrs-dalloway",
+      "title": "Mrs Dalloway",
+      "target": "data/mrs-dalloway-timeline/geography.json",
+      "checks": [
+        {
+          "at": "Morning · Mall, ll. 647–70",
+          "finding": "Mrs Coates and Mrs Bletchley have already offered rival readings when eleven sounds. Bowley’s toffee suggestion coincides with a change in attention. The car goes in at the gates as observers follow the aircraft. Keep that movement visible even when the crowd has lost interest. The strokes date the looking more securely than any decipherment.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Noon · Bedroom and Harley Street, ll. 3072–85",
+          "finding": "The dress goes on the bed while the couple walks down Harley Street. Rezia tentatively identifies a house by a grey car and the narrator confirms whose car it is. The appointment time is exact. It does not put the couple inside at the stroke, or retrospectively identify the occupant of the morning car.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Afternoon · Rooms opposite, ll. 4179–4209",
+          "finding": "The earlier research request to add the late clock has been met in mdal-1530-window. The gap is two minutes. The first sound seems to move the neighbour. The second returns Clarissa to guests and glasses for ices. Keep the practical change of attention with the lag even where the absolute hour is inferred.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "at": "Rezia and Peter · Bedroom and street, ll. 4922–82",
+          "finding": "Mrs Filmer’s moving apron becomes a flag in Rezia’s memory of Venice as the count reaches six. Peter hears an ambulance outside and supplies his own civic interpretation. A plausible connection to Septimus would still leave the passenger unidentified by Peter.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "at": "Party · The little room, ll. 6027–45 and 6099–6118",
+          "finding": "The chairs preserve two absent sitters, the Prime Minister and Lady Bruton. Clarissa then imagines the reported fall in her own body. The old woman across the way closes the blind and extinguishes the light. The strokes continue beyond three. Counting them as a closing hour would turn interrupted perception into a timestamp.",
+          "refs": [
+            1,
+            4
+          ]
+        }
+      ],
+      "readings": [
+        {
+          "case": "The community-building study reads Clarissa’s response as empathy. Readers describe Septimus as in a sense present at the party. The shared noon and the return to the window prepare that effect.",
+          "counter": "Clarissa resents the news, imagines the sensation herself and gains a renewed pleasure in living from it. Rezia’s flag and the shock of the sickroom are unavailable to her. This allows a more troubling reading of the use she makes of a stranger’s death.",
+          "judgment": "The match is strongest at the level of narrative construction. Keep Lady Bradshaw as the carrier of the news. Allow a link from Clarissa’s imagining to the fall with no implication of personal acquaintance or access to Rezia’s experience.",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "kind": "text",
+          "label": "Woolf, Project Gutenberg 71865, plain text",
+          "url": "https://www.gutenberg.org/cache/epub/71865/pg71865.txt"
+        },
+        {
+          "kind": "criticism",
+          "label": "Narrative Community-Building in Mrs Dalloway, on empathy",
+          "url": "https://hermes-ir.lib.hit-u.ac.jp/hermes/ir/re/71586/corres0000601750.pdf#page=18"
+        },
+        {
+          "kind": "community",
+          "label": "Book club on the expected crossing of the two stories",
+          "url": "https://www.reddit.com/r/bookclub/comments/10ojfz1"
+        },
+        {
+          "kind": "community",
+          "label": "Classic Book Club on presence by report at the party",
+          "url": "https://www.reddit.com/r/ClassicBookClub/comments/1mct01u/mrs_dalloway_wrap_up_spoilers_ahead/"
+        }
+      ],
+      "limit": "Lineation follows the downloaded PG 71865 text, SHA-256 949709f2afc38690e88703238b24d3f521d627ebacccf8ac82f972a82d4a622b. The second clock’s name and the occupant of the earlier car remain open.",
+      "selections": [
+        {
+          "title": "A Day in June — Full Day",
+          "path": "data/mrs-dalloway-timeline/vol-01-a-day-in-june-full-day-10-00-03-00.json",
+          "checks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Morning Walks & The Motor Car",
+          "path": "data/mrs-dalloway-timeline/vol-02-morning-walks-the-motor-car-10-00-11-30.json",
+          "checks": [
+            1
+          ]
+        },
+        {
+          "title": "Regent's Park, Whitehall & Harley Street (11:30–15:30)",
+          "path": "data/mrs-dalloway-timeline/vol-03-regents-park-whitehall-harley-street-11-.json",
+          "checks": [
+            2
+          ]
+        },
+        {
+          "title": "Afternoon, Bloomsbury & Clarissa's Party",
+          "path": "data/mrs-dalloway-timeline/vol-04-afternoon-bloomsbury-clarissas-party-15-.json",
+          "checks": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "selfCheck": "import json, hashlib\nfrom pathlib import Path\np = Path('research/verification-v6/modern.json')\nd = json.loads(p.read_text(encoding='utf-8'))\nassert __debug__ and hashlib.sha256(p.with_suffix('.md').read_bytes()).hexdigest() == d['briefSha256']\nassert hashlib.sha256(json.dumps(d['works'], sort_keys=True).encode()).hexdigest() == 'c918cba6edcfbdd5b1c8e80b03af9b53f6277a6dd9e4478e29608ea22d22c0bb'\nfor r in d['works']:\n    assert Path(r['target']).is_file() and r['checks'] and r['readings']\n    for entry in r['checks'] + r['readings']:\n        assert entry['refs'] and all(1 <= i <= len(r['sources']) for i in entry['refs'])\nprint('PASS', d['counts'])\n",
+  "baseline": "7e9ccba062eaf8ebe0afd48216f80e02462b436e",
+  "briefSha256": "a7154c193b667a8accc33dccefecbb10aaab4123f70fc389e973e626d3ca3b6e"
+}
