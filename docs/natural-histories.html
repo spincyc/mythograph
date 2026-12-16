@@ -85,6 +85,27 @@
   .columns span { flex: 1 1 180px }
   .columns strong { color: var(--sea) }
   footer { border-top: 1px solid var(--ink); font-size: .93rem }
+  :focus-visible { outline:3px solid var(--rust); outline-offset:4px }
+  .lead { margin:12px 0 22px; max-width:64ch }
+  .cases { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+  .cases article { border-top:1px solid var(--ink); padding-top:16px }
+  .cases .switch { margin:14px 0 }
+  .cases button { padding-inline:10px }
+  .cases figcaption { margin-top:12px }
+  .cases .tiny { margin-top:10px }
+  .cases svg,.observation { width:100%; display:block; background:var(--light); color:var(--sea) }
+  .observation { text-align:center; padding:1.4em .4em; font:bold 1.45rem var(--roman) }
+  .limit { margin-top:14px; padding-top:10px; border-top:1px dotted var(--rust); color:var(--rust); font-size:.95rem }
+  .phases { list-style:none; margin:4px 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font:600 .77rem system-ui,sans-serif }
+  .cases article:not([data-state="1"]) figure+figure,.cases article[data-state="1"] figure:first-child { display:none }
+  .culture, #evolution[data-state="2"] .loom { display:none }
+  #evolution[data-state="2"] .culture { display:flex }
+  .culture { padding:20px 0; border-block:1px solid var(--thin) }
+  .forecast { margin-top:16px; padding:12px 16px; border:1px dashed var(--rust) }
+  @media (max-width: 850px) {
+    .cases { grid-template-columns:1fr }
+    .cases svg { max-width:340px }
+  }
   @media (max-width: 680px) {
     body { font-size:16px }
     .book,.book:first-child,.book:nth-child(2) { min-height: auto; width: 100% }
@@ -105,7 +126,23 @@
   @media print {
     main { max-width:none; padding:0 }
     * { print-color-adjust:exact }
+    @page { margin:12mm }
     .switch, nav { display:none }
+    footer { padding:8px 0; font-size:9pt }
+    footer .tiny { display:none }
+    body { font-size:11pt; line-height:1.4 }
+    section+section { break-before:page }
+    .cases { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+    .cases .tiny { font-size:9pt }
+    .cases figure { display:block !important }
+    .cases figure+figure { margin-top:12px; border-top:1px solid var(--thin); padding-top:10px }
+    .cases h3 { font-size:15pt; margin-bottom:12px }
+    .cases .limit { font-size:10pt }
+    .observation { font-size:13pt; padding:6px }
+    .cases .phases { font-size:8pt }
+    .cases .index { font-size:8pt }
+    .culture { display:flex }
+    #evolution[data-state="2"] .loom { display:grid }
     section { break-inside: avoid }
     header,section { padding: 15px 0 }
     h1,h2 { font-size: 30pt }
@@ -113,13 +150,14 @@
 </style>
 <main>
   <header>
-    <div class="running"><span>Mythograph &nbsp; / &nbsp; Design studies</span><span>Natural history &nbsp; · &nbsp; I–III</span></div>
+    <div class="running"><span>Mythograph &nbsp; / &nbsp; Design studies</span><span>Natural history &nbsp; · &nbsp; I–IV</span></div>
     <h1>Natural histories</h1>
-    <p>Three ways to read a living world. Each drawing tests one question using a few selected passages. These studies contain spoilers.</p>
+    <p>Three ways to read a living world, followed by field notes from the altar, the shore and a vanished river. These studies contain spoilers.</p>
     <nav aria-label="Studies">
       <a href="#species">I &nbsp; Species</a>
       <a href="#evolution">II &nbsp; Evolution</a>
       <a href="#biomes">III &nbsp; Biomes</a>
+      <a href="#evidence">IV &nbsp; Field notes</a>
     </nav>
   </header>
 
@@ -165,7 +203,7 @@
         </svg><h3>Right whale</h3>75 · An arched mouth</div>
       </div>
       <figcaption class="caption">
-        <p aria-live="polite">Ishmael sorts whales by bulk, borrowing the names of book formats. Each cover carries one example. The sizes show his order. The emblems supply no scale or modern species identification.</p>
+        <p aria-live="polite">Ishmael sorts whales by bulk, borrowing the names of book formats. Each cover carries one example. The sizes show his order. The drawings have no scale. Modern species rank remains unresolved.</p>
         <aside>Both heads belong to the Folio. The change of chapter changes the comparison from size to shape.</aside>
       </figcaption>
     </figure>
@@ -193,6 +231,7 @@
     <div class="switch" role="group" aria-label="Track identities">
       <button aria-pressed="true">Follow names</button>
       <button aria-pressed="false">Distinguish individuals</button>
+      <button aria-pressed="false">Follow knowledge</button>
     </div>
     <figure>
       <div class="loom">
@@ -207,15 +246,21 @@
           <div class="line human"><b data-id="D">Holsten</b><em>Cold sleep</em><b data-id="D">Holsten</b></div>
         </article>
       </div>
+      <div class="columns culture">
+        <span><strong>Earlier belief</strong><br>The Portiids interpret the satellite as divine.</span>
+        <span><strong>Later practice</strong><br>They bring Kern into their own technology.</span>
+      </div>
       <figcaption class="caption">
         <p aria-live="polite">On Kern’s World, a population changes across generations. A name recurs whenever the story takes up a new cast. On the Gilgamesh, one traveller wakes to a changed ship.</p>
-        <aside>These are sample positions. Dots leave generations open. The solid line follows one person. Vertical alignment carries no date.</aside>
+        <aside>The elapsed generation count is unknown. Dots mark gaps and a solid line follows one person. Vertical alignment carries no date.</aside>
       </figcaption>
     </figure>
+    <p class="forecast"><strong>Kern’s forecast · monkeys only</strong><br>The estimate of 30 to 40 generations until contact concerns the planned monkey population. The monkeys never reach the planet.
+      <a href="https://bingebooks.com/book/children-of-time">Brin 2 forecast and the Sentry Pod, opening excerpt</a></p>
     <p class="tiny">In <a href="https://www.epicureancure.com/323/adrian-tchaikovsky-on-tropes-writing-children-of-time/">an interview with The Epicurean Cure</a>
       Tchaikovsky explains the naming convention and the time needed for evolution. His
       <a href="https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap">publisher’s recap</a>
-      describes changes in how the Portiids understand the satellite. Track that cultural history separately from inherited traits.</p>
+      describes changes in how the Portiids understand the satellite. See the <a href="../research/tchaikovsky/children-of-time.json#L98">recap notes on Kern and the ark</a> and the <a href="readings/tchaikovsky.md#reading-620">passage review</a>.</p>
   </section>
 
   <section id="biomes">
@@ -295,8 +340,109 @@
         <aside>The valley and rim stay fixed as reference points. Only the high forest has an earlier account here. These are relative heights and selected habitats.</aside>
       </figcaption>
     </figure>
-    <p class="tiny">Read <a href="https://www.fadedpage.com/books/20140326/html.php">Lewis, chapters XIV–XVI</a>, alongside the
-      <a href="../research/space-trilogy/out-of-the-silent-planet.md">journey notes</a>. The mining country described at Meldilorn is outside this section.</p>
+    <p class="tiny">Read <a href="https://www.fadedpage.com/books/20140326/html.php">Lewis, chapters XIV–XVI · Bodley Head, pp. 160–162</a>, alongside the
+      <a href="../research/space-trilogy/out-of-the-silent-planet.md">journey notes</a>. At Meldilorn, the birds on pp. 178–179 are carvings. Their kinship with Earth birds remains open. The mining country lies outside this section.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="kicker">IV &nbsp; / &nbsp; Three field notes</p>
+    <h2>What can one account establish?</h2>
+    <p class="lead">Keep the place or creature in view. Change one account at a time to test a claim about descent, range or habitat.</p>
+    <div class="cases">
+      <article id="cycle">
+        <p class="index">Reported cycle</p>
+        <h3>Who returns to the altar?</h3>
+        <div class="switch" role="group" aria-label="Phoenix account">
+          <button aria-pressed="true">Mandeville</button>
+          <button aria-pressed="false">Tacitus</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <figure>
+            <svg viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M100 6V94 M200 6V94" stroke-dasharray="3 5"/>
+              <path d="M10 78Q34 65 53 70T89 78M20 84H72M114 78H186"/>
+              <path d="M23 67Q35 46 47 62T74 54" stroke-width="5" stroke-linecap="round"/>
+              <path d="M116 41Q143 63 157 30Q166 16 174 30L183 33L173 36Q171 70 137 61ZM151 63V75L161 77" fill="var(--paper)"/>
+              <circle cx="167" cy="29" r="1.5"/>
+              <path d="M213 68Q242 63 247 55Q224 46 222 19Q242 36 258 43L282 28L294 29L279 37L269 49Q287 66 286 80L255 59Q245 69 213 68Z" fill="var(--paper)"/>
+            </svg>
+            <ol class="phases"><li>Ash &amp; worm</li><li>Living bird</li><li>Flight</li></ol>
+            <figcaption>At Heliopolis the pilgrim reports a solitary phoenix renewing itself after 500 years. He likens its return to resurrection. Each scene marks one day after the burning.</figcaption>
+            <p class="tiny"><a href="https://www.gutenberg.org/cache/epub/782/pg782.txt">Mandeville, modernized Cotton text, VII · temple at Heliopolis</a></p>
+          </figure>
+          <figure>
+            <p class="observation">Father &amp; fledgling</p>
+            <figcaption>Tacitus doubts the tale in which a young bird tests its strength with myrrh before carrying its dead father to the altar. The traditional lifespan is 500 years. A second figure, 1,461 years, measures the reported interval between sightings.</figcaption>
+            <p class="tiny"><a href="https://en.wikisource.org/wiki/The_Annals_%28Tacitus%29/Book_6#28">Tacitus, Annals 6.28 · English text based on Church and Brodribb</a></p>
+          </figure>
+        </div>
+        <p class="limit">Only Tacitus’s account here supplies two generations. Mandeville gives one bird.</p>
+      </article>
+
+      <article id="encounter">
+        <p class="index">Single encounter</p>
+        <h3>What did the islanders see?</h3>
+        <div class="switch" role="group" aria-label="Melita encounter">
+          <button aria-pressed="true">By the fire</button>
+          <button aria-pressed="false">Afterwards</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <figure>
+            <svg viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M25 14L20 24M47 8L42 18M39 37L34 47M149 14L144 24M123 7L118 17M81 5L76 15"/>
+              <path d="M25 82H125M49 77L105 71M55 71L100 79M66 69Q43 60 57 37Q57 50 69 51Q61 36 84 15Q83 29 96 45Q111 61 92 69Z" fill="var(--sand)"/>
+              <path d="M285 16L220 34L197 34L164 47Q160 55 171 53L196 46L166 64Q164 73 175 69L194 61L182 72Q181 80 190 76L215 62L233 49L285 38" fill="var(--paper)"/>
+              <path d="M96 54Q132 40 129 66C123 100 165 88 157 70Q149 52 183 56" stroke-width="5"/>
+              <path d="M177 53L190 52L185 60L177 59Z" fill="currentColor"/>
+            </svg>
+            <figcaption>Rain and cold bring the survivors to a fire on Melita. When Paul adds sticks, a viper comes out in the heat and fastens on his hand.</figcaption>
+            <p class="tiny"><a href="https://www.drbo.org/chapter/51028.htm">Douay-Rheims · Acts 28:1–3</a></p>
+          </figure>
+          <figure>
+            <p class="observation">A prediction fails</p>
+            <figcaption>The islanders expect Paul to swell or die. He shakes the animal into the fire and shows no harm. The witnesses change their judgment about Paul.</figcaption>
+            <p class="tiny"><a href="https://www.drbo.org/chapter/51028.htm">Douay-Rheims · Acts 28:4–6</a></p>
+          </figure>
+        </div>
+        <p class="limit">Both passages describe one incident. The precise species and its range remain unknown.</p>
+      </article>
+
+      <article id="change">
+        <p class="index">Changed environment</p>
+        <h3>What runs past the hotel?</h3>
+        <div class="switch" role="group" aria-label="Views of the Ogooué">
+          <button aria-pressed="true">Photograph</button>
+          <button aria-pressed="false">Motorcade</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <figure>
+            <svg viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <g id="hotel">
+                <path d="M12 46H288M189 46V18H268V46M182 18L197 8H259L275 18ZM222 46V31H236V46" fill="var(--paper)"/>
+                <path d="M198 26H206M211 26H219M237 26H245M250 26H258M198 35H206M250 35H258"/>
+              </g>
+              <path d="M18 55Q91 45 134 58T282 54M18 83Q91 73 134 86T282 82M46 67H69M95 61H130M134 75H164M220 70H245"/>
+              <path d="M47 46L41 26M48 46L51 19M54 46L61 22M87 46L85 21M89 46L99 23M111 46L115 15M123 46L119 26M139 46L141 23"/>
+            </svg>
+            <figcaption>An older photograph in Attah’s office shows the hotel by the river. Grazers in tall grass resemble cattle. Their species remains uncertain.</figcaption>
+            <p class="tiny"><a href="https://www.everand.com/book/1058837244/Firewalkers-A-Climate-Crisis-Novella-by-the-British-Master-of-Science-Fiction">Firewalkers, ch. 1 · Attah’s office photographs, Solaris preview</a></p>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <use href="#hotel"/>
+              <path d="M18 55Q91 45 134 58T282 54M18 83Q91 73 134 86T282 82"/>
+              <path d="M18 69Q91 59 134 72T282 68" stroke-dasharray="10 7"/>
+            </svg>
+            <figcaption>On the motorcade’s approach to the Roach Hotel, a road occupies the former course of the Ogooué. The hotel still stands.</figcaption>
+            <p class="tiny"><a href="https://www.everand.com/book/1058837244/Firewalkers-A-Climate-Crisis-Novella-by-the-British-Master-of-Science-Fiction">Firewalkers, ch. 1 · motorcade at the Roach Hotel, Solaris preview</a></p>
+          </figure>
+        </div>
+        <p class="limit">The local change is visible. What became of the grazers elsewhere remains open.</p>
+      </article>
+    </div>
+    <p class="tiny">Schematic drawings. Compare the notes on <a href="readings/history.md#reading-382">Mandeville</a>,
+      <a href="readings/history.md#reading-379">Tacitus</a>, <a href="readings/scripture.md#reading-312">Acts</a> and
+      <a href="readings/worldbooks.md#reading-660">Firewalkers</a>.</p>
   </section>
 
   <footer>
@@ -315,14 +461,17 @@
     evolution: 'A, B and C distinguish successive bearers of a name. A repeated D identifies the same person on both sides of sleep. We can trace population change while leaving individual parentage open.',
     biomes: 'Augray describes a warmer high plain with air, forests and gliding creatures. The outline marks the scope of his account. The witness changes, so the traveller’s route disappears.'
   }
-  for (const section of document.querySelectorAll('section')) {
+  for (const section of document.querySelectorAll('section:not(#evidence), .cases article')) {
     const buttons = section.querySelectorAll('button')
-    const note = section.querySelector('[aria-live]')
-    const original = note.textContent
+    const note = section.querySelector('p[aria-live]')
+    const original = note?.textContent
     buttons.forEach((b, i) => b.addEventListener('click', () => {
       section.dataset.state = i
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === b)))
-      note.textContent = i ? readings[section.id] : original
+      if (!note) return
+      note.textContent = i === 2
+        ? 'A belief changes into a technological relationship. The author’s recap leaves the route of cultural transmission between individuals open.'
+        : i ? readings[section.id] : original
       if (section.id === 'biomes') {
         document.getElementById('forest').textContent = i ? 'A living forest in Augray’s account' : 'Remains of an old forest'
       }

@@ -44,6 +44,15 @@
   .rule { padding:16px 0; align-items:baseline }
   .rule .label { color:var(--red); flex:0 0 12em }
   #why { flex:1 1 320px }
+  .margin { display:grid; grid-template-columns:1fr 1fr; gap:12px 32px; padding:14px 0; border-top:1px solid var(--rule) }
+  .margin a { overflow-wrap:anywhere }
+  #passage { border-left:2px solid var(--green); padding:0 14px }
+  #passage h2 { font-size:1.55rem }
+  #excerpt { white-space:pre-wrap; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:4px }
+  #sourceFile { height:auto; margin-top:8px; min-width:0; max-width:100% }
+  .branch { list-style:none; margin:12px 0 0; padding:0 0 0 10px; font:var(--sans) }
+  .branch li { border-left:2px solid; padding:5px 0 5px 10px }
+  .branch li:last-child { border-left-style:dashed }
   .edition { border-top:3px double var(--ink); padding:20px 0 24px; display:grid; grid-template-columns:1fr 1fr; gap:16px 32px }
   .variants { margin-top:12px; gap:6px }
   .word { font:italic 1.65rem/1.2 var(--roman); margin-bottom:8px }
@@ -53,7 +62,7 @@
   footer p+p { margin-top:10px }
   [hidden] { display:none !important }
   @media(max-width:770px) {
-    .intro,.edition { grid-template-columns:1fr }
+    .intro,.edition,.margin { grid-template-columns:minmax(0,1fr) }
     article { padding:12px 15px 16px; min-height:0 }
     article svg { height:72px }
     .door b { width:28px; height:32px; font-size:1.55rem }
@@ -80,13 +89,27 @@
     .rule { gap:4px }
   }
   @media print {
-    .moments,button,input,.running a { display:none }
+    @page { margin:12mm }
+    .moments,button,input,.running a,#passage details,#permalink,footer p:last-child { display:none }
+    .running { margin:0; padding:0 0 4px }
+    .intro,.edition,.margin { grid-template-columns:1fr 1fr; gap:8px 20px; padding:8px 0 }
+    h1 { font-size:32pt }
+    h2 { font-size:17pt }
+    .subtitle { font-size:15pt }
+    article { min-height:0; padding:8px 20px 12px }
+    article svg { height:48px; margin:0 0 8px }
+    .rule,footer,.controls { padding:6px 0 }
+    .note,footer { font-size:9pt; line-height:1.35 }
+    .variants { margin-top:4px }
+    .variants button { padding:2px; min-height:0 }
+    .margin { break-inside:avoid; grid-template-columns:30% 1fr }
+    .margin:has(#passage[hidden]) { grid-template-columns:1fr }
+    .variants button[aria-pressed=true] { display:block; background:none; color:var(--ink) }
     .controls { border-width:1px }
     .panes,.edition { break-inside:avoid }
-    article { min-height:0 }
     .door { border-left:1px solid }
-    .door b { display:none }
-    body { font-size:12pt; padding:0 }
+    .door b { width:24px; height:26px; font-size:16pt; background:white }
+    body { font-size:11pt; padding:0; line-height:1.35 }
   }
 </style>
 <main>
@@ -97,14 +120,14 @@
   </header>
   <div class="controls">
     <button id="prev">← Earlier</button>
-    <input type="range" min="1" max="23" value="17" id="cursor" aria-label="Paragraph in the Society text">
+    <input type="range" min="1" max="23" value="18" id="cursor" aria-label="Paragraph in the Society text">
     <span id="position"></span>
     <button id="next">Later →</button>
   </div>
   <nav class="moments" aria-label="Jump to a paragraph">
     <button data-go="2">2 · News</button><button data-go="5">5 · Window</button>
     <button data-go="14">14 · One word</button><button data-go="17">17 · Keyhole</button>
-    <button data-go="19">19 · Seasons</button><button data-go="21">21 · Latchkey</button>
+    <button data-go="18">18 · Reply</button><button data-go="19">19 · Seasons</button><button data-go="21">21 · Latchkey</button>
     <button data-go="23">23 · Diagnosis</button>
   </nav>
   <div id="reading" aria-live="polite" aria-atomic="true">
@@ -121,6 +144,11 @@
           </g>
         </svg>
         <div class="label">Louise</div><h2 id="leftTitle"></h2><p id="leftText"></p>
+        <ul class="branch" id="seasons" hidden>
+          <li>Yesterday · She dreaded a long life.</li>
+          <li>Now · She prays for one.</li>
+          <li>Imagined · Springs and summers of her own.</li>
+        </ul>
       </article>
       <article>
         <svg viewBox="0 0 310 105" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -135,6 +163,29 @@
       </div>
     </div>
     <div class="rule"><span class="label" id="relation"></span><p id="why"></p></div>
+  </div>
+  <div class="margin">
+    <div>
+      <button id="read" aria-controls="passage" aria-expanded="false">Read paragraph 18</button>
+      <p class="note"><a id="locator" href="https://www.katechopin.org/story-hour/">Society text · ¶ 18 · archived HTML line 647</a></p>
+    </div>
+    <section id="passage" aria-labelledby="passageTitle" hidden>
+      <h2 id="passageTitle" tabindex="-1"></h2>
+      <div aria-live="polite" aria-atomic="true"><p id="excerpt"></p><p class="note" id="status"></p></div>
+      <div class="variants">
+        <button id="before">Previous paragraph</button><button id="after">Next paragraph</button>
+        <button id="return">Show at the door</button>
+        <a id="permalink">Passage link</a>
+      </div>
+      <details class="note">
+        <summary>Read all 23 paragraphs from a local copy</summary>
+        <label>Choose the HTML source of the <a href="https://www.katechopin.org/story-hour/">Society text</a>.
+          The story is checked on this device against the archived reading. Nothing is uploaded.
+          <input type="file" id="sourceFile" accept=".html,.htm,text/html">
+        </label>
+        <button id="resetSource">Use the included reply</button>
+      </details>
+    </section>
   </div>
   <section class="edition" aria-label="Edition comparison">
     <div>
@@ -153,12 +204,14 @@
     </div>
   </section>
   <footer>
+    <p>The comparison shows checked differences in the printings. The passage reader always uses the Society text.</p>
     <p>Paragraphs follow the <a href="https://www.katechopin.org/story-hour/">Kate Chopin International Society reading text</a>. Equal steps measure paragraph order. The drawings stand for two points of view. The text does not locate the stairs relative to the window.</p>
     <p>Both periodicals printed <i>The Dream of an Hour</i>. Compare the right columns of <a href="https://www.katechopin.org/wp-content/uploads/2014/10/VogueDream.jpg">Vogue, 6 December 1894</a> and <a href="https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg">St. Louis Life, 5 January 1895</a>. The scans leave the authorship of the changes open.</p>
     <p><a href="readings/stories.md#reading-602">Design and acceptance check</a> · <a href="../research/expansion-v6/story-of-an-hour.md">Passage index</a> · <a href="../research/verification-v7/narrators.md#story-of-an-hour-3">Edition check</a></p>
   </footer>
 </main>
 <noscript>Read the <a href="../research/expansion-v6/story-of-an-hour.md">complete paragraph index</a> without JavaScript.</noscript>
+<script src="../tools/passage.js"></script>
 <script>
   const select = s => document.querySelector(s)
   const cursor = select('#cursor')
@@ -167,7 +220,7 @@
     ['The report','Louise hears that Brently has died.','Josephine speaks','Richards has seen the list and sought a second telegram.','A report travels','Confirmation persuades Richards. We cannot inspect either telegram.','←'],
     ['The retreat','Louise weeps, then goes upstairs alone.','In her arms','Josephine has held her sister through the first rush of grief.','A parting','The sisters’ shared experience gives way to a private one.'],
     ['By the window','She settles into a chair, exhausted.'],
-    ['Outside','Spring stirs the trees. She hears a peddler, a song and sparrows.'],
+    ['Outside','Sight · Spring stirs the trees. Sound · A peddler calls, a song carries and sparrows twitter.'],
     ['Westward','She picks out blue among the clouds.'],
     ['Stillness','A sob breaks through occasionally.'],
     ['A pause','Her gaze holds on the blue.'],
@@ -181,7 +234,7 @@
     ['A second whisper','She imagines freedom of body and spirit.'],
     ['Behind the door','Louise has been whispering to herself.','At the keyhole','Josephine asks to be let in. She fears her sister is making herself ill.','A plea enters','The direction of the voice matters. Josephine gives her own account of a danger she cannot see.','←'],
     ['The answer','Louise denies that she is making herself ill.','A voice comes out','Josephine can hear the reply through the door.','A reply leaves','The narrator takes us back to the open window. Louise’s reply has told Josephine nothing about the freedom she imagines.','→'],
-    ['Many seasons','Yesterday a long life frightened her. Now she prays for it.','Outside the room','Josephine has heard the denial. No account of the prayer reaches her.','Imagined time','Spring at the window belongs to this day. The summers ahead are possible futures.'],
+    ['Many seasons','The future opens in her imagination.','Outside the room','Josephine has heard the denial. No account of the prayer reaches her.','Imagined time','Spring at the window belongs to this day. The summers ahead are possible futures.'],
     ['Downstairs','Louise opens the bedroom door and joins her sister.','Together','Josephine goes down with her. Richards is waiting.','Bedroom opens','The sisters can see one another again. Only the reader has followed the private change.','◇'],
     ['At the foot of the stairs','Louise’s response to the sight of Brently is never described from within.','An unexpected arrival','Brently opens the front door, unaware of the reported disaster.','Front door opens','His return overturns the first report. The key belongs to a different door.','◇'],
     ['A gap','We hear no last words from Louise.','Too late','Richards has tried to shield her from the sight.','Intervention','The narrator tells us the effort failed. The next account belongs to the doctors.','◇'],
@@ -189,9 +242,17 @@
   ]
   const privateReading = ['Out of earshot?', 'The story gives no response from the household.', 'Inside the room',
     'The narrator lets the reader in. We have no evidence that Josephine shares this experience.']
+  const choices = document.querySelectorAll('.variants [aria-pressed]')
   let version = 0
+  let localSource = null
+  let request = 0
   function render(value) {
     const n = Math.max(1,Math.min(scenes.length,Number(value)))
+    select('#seasons').hidden = n !== 19
+    const entry = DoorPassage.entries[n-1]
+    select('#locator').textContent = entry.locator
+    select('#read').textContent = !select('#passage').hidden ? 'Close passage'
+      : n === 18 || localSource ? 'Read paragraph '+n : 'View reference for paragraph '+n
     cursor.value = n
     cursor.setAttribute('aria-valuetext','Paragraph '+n+' of 23')
     select('#prev').disabled = n === 1
@@ -201,7 +262,7 @@
     const details = row.length === 2 ? row.concat(privateReading) : row
     const name = version === 1 ? 'Richard' : 'Richards'
     ;['leftTitle','leftText','rightTitle','rightText','relation','why'].forEach((id,i)=>{
-      select('#'+id).textContent = (i===4 ? '¶ '+n+' · ' : '')+details[i].replaceAll('Richards',name)
+      select('#'+id).textContent = (i===4 ? '¶ '+n+' · ' : '')+details[i]
     })
     const closed = n>=4 && n<=19
     select('.panes').dataset.open = !closed
@@ -214,16 +275,85 @@
       : 'The pronoun invites another reading. Someone else may have been directing Louise’s life.'
     select('#friend').textContent = 'The friend at the door is called '+name+' in this version.'
   }
-  cursor.oninput = () => render(cursor.value)
-  select('#prev').onclick = () => render(+cursor.value-1)
-  select('#next').onclick = () => render(+cursor.value+1)
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>render(b.dataset.go))
-  const choices = document.querySelectorAll('.variants button')
-  choices.forEach((button,i)=>button.onclick=()=>{
+  async function display(n, reading, focus = false) {
+    const ticket = ++request
+    select('#passage').hidden = !reading
+    render(n)
+    const entry = DoorPassage.entries[n-1]
+    select('#read').setAttribute('aria-expanded', reading)
+    select('#excerpt').textContent = ''
+    select('#status').textContent = ''
+    if (!reading) {
+      if (focus) select('#read').focus()
+      return
+    }
+    select('#passageTitle').textContent = 'Society text · ¶ '+n
+    select('#permalink').href = entry.read
+    select('#before').disabled = n === 1
+    select('#after').disabled = n === 23
+    if (focus) select('#passageTitle').focus()
+    const result = await DoorPassage.open(n, localSource).catch(() => ({status:'unverified'}))
+    if (ticket !== request) return
+    select('#excerpt').textContent = result.text || ''
+    select('#status').textContent = {
+      verified: 'Verified against the archived Society text.',
+      changed: 'The local story differs from the archived text. The original reference remains above.',
+      unverified: 'This browser could not verify the passage. Use the source link above.',
+      reference: 'See the Society text above or open a local copy below. The included reply is at paragraph 18.'
+    }[result.status]
+  }
+  function go(n, reading, focus = false, replace = false) {
+    const entry = DoorPassage.entries[n-1]
+    const hash = reading ? entry.read : entry.mark
+    if (hash !== location.hash) {
+      history[replace ? 'replaceState' : 'pushState']({version}, '', hash)
+    }
+    display(n, reading, focus)
+  }
+  function compare(i) {
     version = i
-    choices.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
     render(cursor.value)
+  }
+  function restore() {
+    const entry = DoorPassage.resolve(location.hash)
+    const reading = entry?.read === location.hash
+    const focus = reading || !select('#passage').hidden
+    compare(history.state?.version ?? 0)
+    display(entry?.n || 18, reading, focus)
+  }
+  addEventListener('popstate', restore)
+  cursor.oninput = () => go(+cursor.value, !select('#passage').hidden, false, true)
+  select('#prev').onclick = () => go(+cursor.value-1, !select('#passage').hidden)
+  select('#next').onclick = () => go(+cursor.value+1, !select('#passage').hidden)
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,!select('#passage').hidden))
+  choices.forEach((button,i)=>button.onclick=()=>{
+    compare(i)
+    history.replaceState({version}, '')
   })
-  render(cursor.value)
+  select('#read').onclick = () => go(+cursor.value, select('#passage').hidden, true)
+  select('#before').onclick = () => go(+cursor.value-1, true, true)
+  select('#after').onclick = () => go(+cursor.value+1, true, true)
+  select('#return').onclick = () => go(+cursor.value, false, true)
+  addEventListener('keydown', e=>{
+    if (e.key === 'Escape' && !select('#passage').hidden) select('#return').click()
+  })
+  select('#sourceFile').onchange = async e=>{
+    const file = e.target.files[0]
+    if (!file) return
+    const ticket = ++request
+    select('#excerpt').textContent = ''
+    select('#status').textContent = 'Checking the story…'
+    const html = file.size <= 128 * 1024 ? await file.text().catch(()=>'') : ''
+    if (ticket !== request) return
+    localSource = html
+    display(+cursor.value, true)
+  }
+  select('#resetSource').onclick = ()=>{
+    select('#sourceFile').value = ''
+    localSource = null
+    go(18, true, true)
+  }
+  restore()
 </script>
 </html>
