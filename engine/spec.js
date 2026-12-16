@@ -180,7 +180,7 @@ function bibliography(file, value) {
   const pairs = list(items, at).map((item, i) => {
     const loc = at + "[" + i + "]";
     record(item, loc, ["url", "type", "label"]);
-    const [url] = sources([item.url], loc + ".url");
+    const [url] = sources([item.url], loc + ".url", true);
     expect(["primary", "research", "secondary"].includes(item.type), loc + ".type", "unknown source type");
     return [url, { type: item.type, label: string(item.label, loc + ".label") }];
   });

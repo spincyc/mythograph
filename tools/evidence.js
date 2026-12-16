@@ -23,7 +23,7 @@ function sourceTable(schema, owner, sources) {
   for (const [index, raw] of Object.entries(sources)) {
     const key = base === null ? index : Number(index) + base;
     const record = typeof raw === "string" ? { url: raw } : raw;
-    check(record?.url && record.url.trim(), "Missing source URL " + owner);
+    check((record?.url ?? record?.label)?.trim(), "Missing source URL or citation " + owner);
     const id = schema + "/" + owner + "#" + digest(JSON.stringify(record));
     check(!keys.has(id), "Ambiguous source record " + owner);
     keys.set(id, key);

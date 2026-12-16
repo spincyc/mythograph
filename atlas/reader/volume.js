@@ -28,6 +28,7 @@
     const root = $("volumePlates"), aid = work.aid;
     const source = n => {
       const [title, url] = aid.sources[n - 1];
+      if (!url) return esc(title);
       return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
     };
     const { data, notes } = shelve(aid, work.basis);
@@ -199,6 +200,28 @@
       }
     }
     let small, whole = false;
+    // Wide families keep readable names and scroll inside the frame. Stay put
+    // while the selected pair is in sight, otherwise centre it.
+    function frame(again, left, top) {
+      const svg = view === "genealogy" && box.querySelector("svg");
+      const span = svg ? svg.viewBox.baseVal.width / (small ? 358 : 730) : 1;
+      const wide = span > 1 && !whole;
+      $("volumeWhole").hidden = span <= 1;
+      $("volumeWhole").setAttribute("aria-pressed", whole);
+      box.classList.toggle("wide", wide);
+      if (span > 1) $("volumeWhole").textContent = "Whole family · " +
+        families(data[view]).find(names => names.includes(data[view][i].a)).length + " people";
+      if (!wide) return;
+      svg.style.width = 100 * span + "%";
+      const at = svg.getBoundingClientRect();
+      const marks = [...svg.querySelectorAll('[data-person="on"]')].map(m => m.getBoundingClientRect());
+      const x = [Math.min(...marks.map(m => m.left)) - at.left, Math.max(...marks.map(m => m.right)) - at.left];
+      const y = [Math.min(...marks.map(m => m.top)) - at.top, Math.max(...marks.map(m => m.bottom)) - at.top];
+      const { clientWidth: w, clientHeight: h } = box;
+      const seen = again && x[0] >= left && x[1] <= left + w && y[0] >= top && y[1] <= top + h;
+      if (seen) box.scrollTo(left, top);
+      else box.scrollTo((x[0] + x[1] - w) / 2, (y[0] + y[1] - h) / 2);
+    }
     function render() {
       dispose();
       $("volumeSave").disabled = false;
@@ -206,23 +229,7 @@
       const { scrollLeft, scrollTop } = box, again = box.dataset.view === view;
       box.innerHTML = figure(work, data, view, i, { land, zoom, small, matrix });
       box.dataset.view = view;
-      // Wide families keep readable names and scroll inside the frame.
-      const svg = box.firstElementChild, span = svg.width.baseVal.value / (small ? 358 : 730);
-      $("volumeWhole").hidden = span <= 1;
-      if (span > 1) $("volumeWhole").textContent = "Whole family · " + families(data[view]).find(names => names.includes(data[view][i].a)).length + " people";
-      $("volumeWhole").setAttribute("aria-pressed", whole);
-      svg.style.width = whole ? "" : 100 * span + "%";
-      box.classList.toggle("wide", span > 1 && !whole);
-      if (span > 1 && !whole) {
-        const at = svg.getBoundingClientRect();
-        const marks = [...svg.querySelectorAll('[data-person="on"]')].map(m => m.getBoundingClientRect());
-        const x = [Math.min(...marks.map(m => m.left)) - at.left, Math.max(...marks.map(m => m.right)) - at.left];
-        const y = [Math.min(...marks.map(m => m.top)) - at.top, Math.max(...marks.map(m => m.bottom)) - at.top];
-        const { clientWidth: w, clientHeight: h } = box;
-        const seen = again && x[0] >= scrollLeft && x[1] <= scrollLeft + w && y[0] >= scrollTop && y[1] <= scrollTop + h;
-        if (seen) box.scrollTo(scrollLeft, scrollTop);
-        else box.scrollTo((x[0] + x[1] - w) / 2, (y[0] + y[1] - h) / 2);
-      }
+      frame(again, scrollLeft, scrollTop);
       $("volumeRegion").hidden = true;
       if (view === "paths") mapPreview(data.paths[i]);
       const map = view === "atlas" && data[view][i].lon !== undefined && land;

@@ -9,8 +9,9 @@ function validatePlate(value, at) {
   for (const name of ["focus", "limit"]) string(value[name], at + "." + name);
   for (const [i, row] of list(value.sources, at + ".sources", 1).entries()) {
     const pos = at + ".sources[" + i + "]";
-    const [label, url] = list(row, pos, 2, 2);
+    const [label, url] = list(row, pos, 1, 2);
     string(label, pos);
+    if (row.length === 1) continue; // Cited without a link.
     string(url, pos);
     expect(/^https?:\/\//i.test(url) && URL.canParse(url), pos, "invalid HTTP source " + url);
   }

@@ -365,10 +365,10 @@ The Dalhousie study quotes Turjan meeting T’sais in Embelyon before his appren
 
 The April 1966 serial gives the million-year interval. In July, pages 115 and 121 show Firx leaving Cugel and a similar creature controlling Iucounu. Pages 127–128 distinguish the first error in encystment from Cugel’s hesitation during the second spell, which lands him beside the original cage. The joint and individual Firx routes now stop before the return to the manse, and Cugel’s route distinguishes time travel from a second exile.
 
-- [Vance, The Sorcerer Pharesm, F&SF April 1966, Pharesm’s sentence](https://galacticjourney.org/stories/Fantasy__Science_Fiction_v030n04_1966-04_AK.pdf#page=88) · text
-- [Vance, The Manse of Iucounu, F&SF July 1966 p. 115, Firx leaves](https://galacticjourney.org/stories/Fantasy__Science_Fiction_v031n01_1966-07_PDF.pdf#page=114) · text
-- [Vance, The Manse of Iucounu, F&SF July 1966 p. 121, the second creature](https://galacticjourney.org/stories/Fantasy__Science_Fiction_v031n01_1966-07_PDF.pdf#page=120) · text
-- [Vance, The Manse of Iucounu, F&SF July 1966 pp. 127–128, the two spells and the cage](https://galacticjourney.org/stories/Fantasy__Science_Fiction_v031n01_1966-07_PDF.pdf#page=127) · text
+- Jack Vance, The Sorcerer Pharesm, F&SF, April 1966 (Mercury Press), p. 89, Pharesm’s sentence; checked against an unofficial scan · text
+- Jack Vance, The Manse of Iucounu, F&SF, July 1966 (Mercury Press), p. 115, Firx leaves; checked against an unofficial scan · text
+- Jack Vance, The Manse of Iucounu, F&SF, July 1966 (Mercury Press), p. 121, the second creature; checked against an unofficial scan · text
+- Jack Vance, The Manse of Iucounu, F&SF, July 1966 (Mercury Press), pp. 127–128, the two spells and the cage; checked against an unofficial scan · text
 - [The Eyes of the Overworld, return to the manse and chapter sequence](https://en.wikipedia.org/wiki/The_Eyes_of_the_Overworld) · reference
 
 **Atlas edits** · [dying-earth/de-02.json](../../data/dying-earth/de-02.json)

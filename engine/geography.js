@@ -16,13 +16,13 @@ function box(v, at) {
   number(v[3], at, 1, HEIGHT - v[1]);
   return v;
 }
-function sources(urls, at) {
+// A sheet source is a web address or, without a page to link, a printed
+// citation. Only a phrase that cannot be read as an address counts as one.
+const citation = u => /\S\s\S/.test(u) && !/^\s*[a-z][a-z\d+.-]*:/i.test(u);
+function sources(urls, at, linked = false) {
   return list(urls, at).map((u, i) => {
-    expect(
-      typeof u === "string" && URL.canParse(u) && /^https?:\/\//.test(u),
-      at + "[" + i + "]",
-      "expected a web URL",
-    );
+    const web = URL.canParse(u) && /^https?:\/\//.test(u);
+    expect(typeof u === "string" && (web || !linked && citation(u)), at + "[" + i + "]", "expected a web URL");
     return u;
   });
 }

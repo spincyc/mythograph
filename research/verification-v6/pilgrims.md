@@ -31,7 +31,7 @@ Bobby’s comatose body at Factory, Mona’s resemblance to Angie and Bobby’s 
 <a id="sprawl-4"></a>
 **Johnny Mnemonic, after the contest above Nighttown**
 
-Johnny chooses to remain above Nighttown but climbs down to see Jones almost nightly. Jones stays at Funland in a bigger tank and Molly handles business in the Drome. Add those regular movements to the guide’s description of refuge. The partnership has three sites. [5 · text](https://library.agnescameron.info/short%20stories/Johnny%20Mnemonic%2C%20William%20Gibson%20%282000%29.pdf#page=6)
+Johnny chooses to remain above Nighttown but climbs down to see Jones almost nightly. Jones stays at Funland in a bigger tank and Molly handles business in the Drome. Add those regular movements to the guide’s description of refuge. The partnership has three sites. 5 · text
 
 <a id="sprawl-5"></a>
 **Burning Chrome, Rikki’s announcement and Jack’s call to the airline**
@@ -41,7 +41,7 @@ Rikki has a one-way ticket to Hollywood and thinks Chiba might follow. Jack give
 <a id="sprawl-6"></a>
 **New Rose Hotel, disappearance of Hiroshi Yomiuri and the call from Fox**
 
-Yomiuri disappears off Singerstrasse in Vienna. The narrator hears the news by telephone in Geneva, with Marrakech the reported destination. He meets Fox at Narita’s JAL terminal a day later. Sandii’s proposed Shinjuku reunion belongs to a promise, distinct from the encounter with Fox. [7 · text](https://www.lib.ru/GIBSON/hotel.txt)
+Yomiuri disappears off Singerstrasse in Vienna. The narrator hears the news by telephone in Geneva, with Marrakech the reported destination. He meets Fox at Narita’s JAL terminal a day later. Sandii’s proposed Shinjuku reunion belongs to a promise, distinct from the encounter with Fox. 7 · text
 
 ### Competing readings
 
@@ -63,9 +63,9 @@ Companion stories were checked against online texts. The later novel scenes rely
 2. [Simon Ayling, The Future Virtual, note 40 and discussion of Dixie on pages 108–109](https://research-repository.uwa.edu.au/files/3229720/Ayling_Simon_2012.pdf#page=112) · criticism
 3. [SuperSummary, Count Zero, chapters 30–36, materials in the orbital boxes](https://www.supersummary.com/count-zero/chapters-30-36-summary/) · guide
 4. [Mona Lisa Overdrive plot account, Factory and the prospect of contact](https://en.wikipedia.org/wiki/Mona_Lisa_Overdrive) · reference
-5. [Gibson, Johnny Mnemonic, the last paragraphs on Johnny and Jones](https://library.agnescameron.info/short%20stories/Johnny%20Mnemonic%2C%20William%20Gibson%20%282000%29.pdf#page=6) · text
+5. William Gibson, Johnny Mnemonic (Omni, May 1981), the last paragraphs on Johnny and Jones; checked against an unofficial transcription · text
 6. [Gibson, Burning Chrome, concluding pages in the University of Maryland archive](https://archive.mith.umd.edu/digitalstorytelling/wp-content/uploads/GibsonW_Burning_Chrome.pdf#page=26) · text
-7. [Gibson, New Rose Hotel, Vienna, Geneva and the JAL terminal](https://www.lib.ru/GIBSON/hotel.txt) · text
+7. William Gibson, New Rose Hotel (Omni, July 1984), Vienna, Geneva and the JAL terminal; checked against an unofficial online text · text
 8. [r/Neuromancer readers on the request for erasure and the laugh](https://www.reddit.com/r/Neuromancer/comments/kfbmhm) · community
 
 <a id="narnia"></a>

@@ -693,7 +693,7 @@ var _MR = (() => {
     try {
       url = new URL(source);
     } catch {
-      return "";
+      return `<p class="unlinked">${index + 1}. ${esc(source)}</p>`; // A printed citation.
     }
     if (url.protocol !== "https:" && url.protocol !== "http:") return "";
     const citation = MR.atlasData.citations?.[source];

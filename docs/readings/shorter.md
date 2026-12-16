@@ -223,7 +223,7 @@ The transcription corrects the index. Floor 50 belongs to Teeb’s family apartm
 
 **Try it** · The consulate and lodging share one 50. No office floor appears on the diagram.
 
-**Another question** · At Cardoza’s whiteboard, Jipi asks why the humans’ judgments count. Draw two selection loops for software, one rewarding accurate classification and another rewarding convincing imitation. Feed the mimics back as simulated conversation partners. The account supplies no individual pedigrees. [Independent transcription · Lamarck Logic whiteboard briefing and wind shear analogy](https://blog.wrouesnel.com/posts/jipi-and-the-paranoid-chip/files/Neal%20Stephenson%20Jipi%20and%20the%20Paranoid%20Chip.html)
+**Another question** · At Cardoza’s whiteboard, Jipi asks why the humans’ judgments count. Draw two selection loops for software, one rewarding accurate classification and another rewarding convincing imitation. Feed the mimics back as simulated conversation partners. The account supplies no individual pedigrees. Neal Stephenson, Jipi and the Paranoid Chip (Forbes, 7 July 1997), Lamarck Logic whiteboard briefing and wind shear analogy; checked against an unofficial transcription.
 
 <a id="reading-518"></a>
 ### Crunch

@@ -504,7 +504,7 @@ The Flame Bringers’ itinerary ends at Karlaak, just like Elric’s. The map ri
 
 **Try it** · After the interception, Karlaak appears twice in Elric’s itinerary and never in the raiders’ list of visits.
 
-**Development and transformation** · At dawn above the camp, Slorm brings the only five young dragons that have slept long enough to wake. Pair five flight marks with a band showing another century of sleep for most of Imrryr’s dragons. The story leaves their total number open. [Michael Moorcock · The Flame Bringers in The Mighty Swordsmen, pp. 180–185 · story reprint](https://galacticjourney.org/stories/7012TheMightySwordsmen.pdf#page=183)
+**Development and transformation** · At dawn above the camp, Slorm brings the only five young dragons that have slept long enough to wake. Pair five flight marks with a band showing another century of sleep for most of Imrryr’s dragons. The story leaves their total number open. Michael Moorcock, The Flame Bringers, in The Mighty Swordsmen, ed. Hans Stefan Santesson (Lancer, 1970), pp. 180–185; checked against an unofficial scan.
 
 <a id="reading-135"></a>
 ### Stormbringer

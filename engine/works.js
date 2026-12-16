@@ -21,8 +21,9 @@ function work(row, where, worlds) {
   expect(Number.isSafeInteger(row.guide) && row.guide > 0, at, "invalid guide");
   unique(list(row.checks, at + ".checks"), at + ".checks");
   for (const n of row.checks) expect(Number.isSafeInteger(n) && n > 0, at, "invalid check");
-  for (const s of list(row.field, at + ".field", 3, 3)) string(s, at + ".field");
-  expect(/^https?:\/\//.test(row.field[2]) && URL.canParse(row.field[2]), at, "invalid field source");
+  for (const s of list(row.field, at + ".field", 2, 3)) string(s, at + ".field");
+  if (row.field.length === 3)
+    expect(/^https?:\/\//.test(row.field[2]) && URL.canParse(row.field[2]), at, "invalid field source");
   if (atlas) {
     const sheet = worlds.get(row.atlas);
     expect(sheet, at, "unknown atlas " + row.atlas);

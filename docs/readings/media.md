@@ -66,7 +66,7 @@ The transcript labels Ben’s lines as Gale’s. After the house shakes and the 
 
 **Try it** · Goodwin highlights only the tail. Both branches together still count one crash.
 
-**Encounters and relationships** · In Par Avion, Claire spots a flock over the beach and Charlie doubts the glint she saw. Mark the one confirmed tag beside Desmond’s find. Draw Claire’s predicted southward migration with a dotted arrow and leave the destination open. [Springfield · Lost S03E12 Par Avion · dialogue transcript, beach picnic and tag confirmation](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e12&tv-show=lost)
+**Encounters and relationships** · In Par Avion, Claire spots a flock over the beach and Charlie doubts the glint she saw. Mark the one confirmed tag beside Desmond’s find. Draw Claire’s predicted southward migration with a dotted arrow and leave the destination open. Lost S03E12, Par Avion (ABC, 2007), beach picnic and tag confirmation; checked against an unofficial transcript.
 
 <a id="reading-421"></a>
 ### Lost · Season 4
@@ -183,7 +183,7 @@ At shots 251–252 the wife moves offscreen, then reports fainting. The English 
 
 **Try it** · Tajomaru agrees with the husband on release and the woodcutter on responsibility. No vote resolves the death.
 
-**Kinds and names** · Give animal encounters separate marks for conjecture, contact and sound. Tajomaru suspects a snake upstream at shot 69. A mosquito lands on his neck at 96, while a distant cicada breaks the silence in the woodcutter’s account at 373. Keep species identities open. [Rashomon · English continuity script, shots 69, 96 and 373](https://thesuccessfulscreenwriter.com/wp-content/uploads/Rashomon-Continuity-Script.pdf)
+**Kinds and names** · Give animal encounters separate marks for conjecture, contact and sound. Tajomaru suspects a snake upstream at shot 69. A mosquito lands on his neck at 96, while a distant cicada breaks the silence in the woodcutter’s account at 373. Keep species identities open. Rashomon · English continuity script, shots 69, 96 and 373, published in Donald Richie, ed., Rashomon: Akira Kurosawa, Director (Rutgers University Press, 1987); checked against an unofficial copy that names no edition.
 
 <a id="the-wire"></a>
 ## The Wire
@@ -207,7 +207,7 @@ McNulty tells Phelan the two are cousins. D’Angelo asks about his uncle later 
 
 **Try it** · Selecting pilot row 176 leaves one D’Angelo and preserves the nephew label at finale row 586.
 
-**Encounters and relationships** · In The Hunt, Wallace phones Poot from his grandmother’s bayside home and says the crickets keep him awake. Pair the reported sound with its effect on sleep in a soundscape strip. One listener’s account establishes neither species nor abundance. [Springfield unofficial dialogue transcript · S01E11 The Hunt · Wallace’s phone call to Poot](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e11&tv-show=the-wire)
+**Encounters and relationships** · In The Hunt, Wallace phones Poot from his grandmother’s bayside home and says the crickets keep him awake. Pair the reported sound with its effect on sleep in a soundscape strip. One listener’s account establishes neither species nor abundance. The Wire S01E11, The Hunt (HBO, 2002), Wallace’s phone call to Poot; checked against an unofficial transcript.
 
 <a id="reading-428"></a>
 ### The Wire · Season 2
@@ -226,7 +226,7 @@ In Collateral Damage, the parish dispute prompts Valchek to request a detail tar
 
 **Try it** · Rows 254–264 show one request shared by police and docks. No arrow leads from that request to the city’s case.
 
-**Encounters and relationships** · Pair two exchanges in Stray Rounds. The bar crowd jokes about Ziggy’s duck refusing cheap rye, then blames whiskey for its death. Label each claim as dialogue about one captive bird. Leave species and clinical cause unassigned. [Springfield · Stray Rounds, bar exchanges · unofficial dialogue transcript](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e09&tv-show=the-wire)
+**Encounters and relationships** · Pair two exchanges in Stray Rounds. The bar crowd jokes about Ziggy’s duck refusing cheap rye, then blames whiskey for its death. Label each claim as dialogue about one captive bird. Leave species and clinical cause unassigned. The Wire S02E09, Stray Rounds (HBO, 2003), bar exchanges; checked against an unofficial transcript.
 
 <a id="reading-429"></a>
 ### The Wire · Season 3
@@ -245,7 +245,7 @@ Colvin defends a weekly felony count in episode 3. Episode 8 pairs a reported 8%
 
 **Try it** · The 8% label stays above both strips. Neither inherits a crime rate or a safety verdict.
 
-**Encounters and relationships** · In Moral Midgetry, a pitch to the public health school names lice and tuberculosis alongside proposals for outreach. Draw the gathering place as a point of contact for both exposure and care. The speakers supply no transmission counts or confirmed diagnoses. [Springfield · S03E08 Moral Midgetry, appeal to Gene and monthly review · unofficial dialogue transcript](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s03e08&tv-show=the-wire)
+**Encounters and relationships** · In Moral Midgetry, a pitch to the public health school names lice and tuberculosis alongside proposals for outreach. Draw the gathering place as a point of contact for both exposure and care. The speakers supply no transmission counts or confirmed diagnoses. The Wire S03E08, Moral Midgetry (HBO, 2004), appeal to Gene and monthly review; checked against an unofficial transcript.
 
 <a id="reading-430"></a>
 ### The Wire · Season 4
@@ -264,7 +264,7 @@ In episode 12, officials debate a $54 million shortfall. A later conversation ci
 
 **Try it** · Selecting both rows still yields one shortfall and two reports. No $4 million payment appears.
 
-**Kinds and names** · In Boys of Summer, the boys see white plumage and wonder if a pigeon is a valuable homer. Draw one pigeon beside Dukie’s explanation of leg bands. Keep homing status a disputed identification within the scene, never a separate species. [Springfield · S4E1 Boys of Summer, pigeon discussion and Dukie’s reply to Randy · unofficial dialogue transcript](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s04e01&tv-show=the-wire)
+**Kinds and names** · In Boys of Summer, the boys see white plumage and wonder if a pigeon is a valuable homer. Draw one pigeon beside Dukie’s explanation of leg bands. Keep homing status a disputed identification within the scene, never a separate species. The Wire S04E01, Boys of Summer (HBO, 2006), pigeon discussion and Dukie’s reply to Randy; checked against an unofficial transcript.
 
 <a id="reading-431"></a>
 ### The Wire · Season 5
@@ -307,7 +307,7 @@ US pilot transcripts show Pete reporting an unnamed body. Hayward says Laura, th
 
 **Try it** · Pete’s bubble never names Laura. Hiding the impersonation leaves the cousin bracket intact.
 
-**Kinds and names** · In the pilot Cooper wonders about the trees on his drive into town. Truman names Douglas firs in the hospital corridor, and Cooper later recognizes their scent near a logging road. Pair sight and scent on a species card, crediting the identification to Truman and leaving range uncharted. [Springfield! Springfield! · US pilot dialogue transcript, arrival, hospital corridor and logging road](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e01&tv-show=twin-peaks)
+**Kinds and names** · In the pilot Cooper wonders about the trees on his drive into town. Truman names Douglas firs in the hospital corridor, and Cooper later recognizes their scent near a logging road. Pair sight and scent on a species card, crediting the identification to Truman and leaving range uncharted. Twin Peaks, US pilot (ABC, 1990), arrival, hospital corridor and logging road; checked against an unofficial transcript.
 
 <a id="reading-433"></a>
 ### Twin Peaks · Season 2
@@ -326,7 +326,7 @@ The finale transcript separates the bedside inquiry from the laughing repetition
 
 **Try it** · Selecting BOB highlights both reflections while Leland, Cooper and Cooper’s double retain separate identities.
 
-**Kinds and names** · At the Stop Ghostwood benefit in S2 E17, Pinkle credits the pine weasel with keeping rodents in check. Pair his claim on a species card with the uproar when the animal gets loose. One stage appearance cannot establish its behavior in the forest. [Springfield! Springfield! · Wounds and Scars, Stop Ghostwood benefit, dialogue transcript](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e17&tv-show=twin-peaks)
+**Kinds and names** · At the Stop Ghostwood benefit in S2 E17, Pinkle credits the pine weasel with keeping rodents in check. Pair his claim on a species card with the uproar when the animal gets loose. One stage appearance cannot establish its behavior in the forest. Twin Peaks S02E17, Wounds and Scars (ABC, 1991), Stop Ghostwood benefit; checked against an unofficial transcript.
 
 <a id="reading-434"></a>
 ### Twin Peaks · Fire Walk with Me
@@ -427,7 +427,7 @@ In chapter V, Ersilia’s strings survive dismantled houses. In Leandra the Pena
 
 **Try it** · Reversal exchanges Ersilia at 27 with Leandra at 29. Only Baucis at 28 stays fixed.
 
-**Descent and its limits** · In Theodora, Hidden Cities 4, surviving rats produce more resistant offspring that refill the sewers. Draw a loop through successive generations ending at the final slaughter. Give the griffons and other creatures emerging from hiding a separate return, with no descent arrow from rats. [Calvino, Invisible Cities · Weaver translation, chapter IX, Hidden Cities 4, pp. 159–160 · primary text](https://tehne.com/assets/i/upload/library/italo-calvino-invisible-cities-1974.pdf#page=166)
+**Descent and its limits** · In Theodora, Hidden Cities 4, surviving rats produce more resistant offspring that refill the sewers. Draw a loop through successive generations ending at the final slaughter. Give the griffons and other creatures emerging from hiding a separate return, with no descent arrow from rats. Italo Calvino, Invisible Cities, tr. William Weaver (Harcourt Brace, 1974), chapter IX, Hidden Cities 4, pp. 159–160; checked against an unofficial scan.
 
 <a id="kafka"></a>
 ## Franz Kafka, The Trial and The Castle

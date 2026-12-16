@@ -18,7 +18,7 @@
   const cache = new Map();
   let inline, index, entries, byId, current, atlasMode = false, page = 1, query = "";
   const url = (w, key) => "#work/" + w.id + (key ? "?mark=" + key : "");
-  const link = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  const link = (href, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>` : esc(label);
   const button = (id, label) => `<button type="button" id="${id}">${esc(label)}</button>`;
 
   async function load(path, html = false) {

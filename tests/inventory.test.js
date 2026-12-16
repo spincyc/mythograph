@@ -118,7 +118,7 @@ test("the private report links every dispute, group, reviewed identity and candi
       const text = article.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
       assert.ok(text.includes(item.finding) && text.includes(item.review.resolution), key);
       for (const source of [...item.refs.map(n => work.sources[n - 1]), ...item.review.sources]) {
-        assert.ok(text.includes(source.url) && text.includes(source.label), key);
+        assert.ok(text.includes(source.url ?? source.label) && text.includes(source.label), key);
       }
     }
   }

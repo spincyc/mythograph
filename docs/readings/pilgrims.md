@@ -85,7 +85,7 @@ The sample gives Molly’s offer of shelter. Johnny’s closing account makes th
 
 **Try it** · Johnny’s home marker stays overhead during visits. Jones remains at Funland when his tank changes.
 
-**Encounters and relationships** · At the close, sketch the larger tank at Funland with an incoming line for weekly seawater deliveries. Branch Jones’s communications toward the children through lights and toward Johnny through a new display. This depicts one captive dolphin’s surroundings and relationships, without implying a wild range. [William Gibson, Johnny Mnemonic · closing paragraphs, online transcription, PDF p. 13](https://library.agnescameron.info/short%20stories/Johnny%20Mnemonic%2C%20William%20Gibson%20%282000%29.pdf#page=13)
+**Encounters and relationships** · At the close, sketch the larger tank at Funland with an incoming line for weekly seawater deliveries. Branch Jones’s communications toward the children through lights and toward Johnny through a new display. This depicts one captive dolphin’s surroundings and relationships, without implying a wild range. William Gibson, Johnny Mnemonic (Omni, May 1981), closing paragraphs; checked against an unofficial transcription, PDF p. 13.
 
 <a id="reading-445"></a>
 ### Burning Chrome
@@ -123,7 +123,7 @@ The verification heading misnames the caller. In Gibson’s text the Welshman ph
 
 **Try it** · When the narrator flees into Shinjuku with Fox, the circle for Sandii’s promised reunion stays open.
 
-**Encounters and relationships** · Near the close, trace moths circling the New Rose floodlights. Pair this nighttime observation with the pigeons of Dam Square in Sandii’s first childhood story at Yokohama. Label the latter as hearsay and leave both species unidentified. [Gibson · New Rose Hotel · online text, Yokohama recollection and closing floodlights](https://www.lib.ru/GIBSON/hotel.txt)
+**Encounters and relationships** · Near the close, trace moths circling the New Rose floodlights. Pair this nighttime observation with the pigeons of Dam Square in Sandii’s first childhood story at Yokohama. Label the latter as hearsay and leave both species unidentified. William Gibson, New Rose Hotel (Omni, July 1984), Yokohama recollection and closing floodlights; checked against an unofficial online text.
 
 <a id="narnia"></a>
 ## C. S. Lewis, The Chronicles of Narnia
