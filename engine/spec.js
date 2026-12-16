@@ -119,6 +119,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     "category",
     "preview",
     "layout",
+    "companion",
     "geography",
     "anchors",
     "land",
@@ -137,6 +138,10 @@ function compileMap(input, at, owner, engine, options = {}) {
   const author = input.author === undefined ? "" : string(input.author, at + ".author");
   const layout = string(input.layout ?? engine.defaultLayout, at + ".layout");
   expect(Object.hasOwn(engine.layouts, layout), at + ".layout", "unknown layout " + layout);
+  // A companion sheet illustrates one research group's works and stays out
+  // of the reviewed collections.
+  const companion = input.companion === undefined ? undefined : string(input.companion, at + ".companion");
+  expect(companion === undefined || idPattern.test(companion), at + ".companion", "invalid research group");
   const preview = box(input.preview ?? [0, 0, WORLD_W, WORLD_H], at + ".preview");
   const shape = geometry(input, owner, at, {
     allLevels: options.allLevels,
@@ -164,6 +169,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     title,
     author,
     category,
+    ...(companion ? { companion } : {}),
     preview,
     ...shape,
     books,

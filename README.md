@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
+The [works directory](docs/works.md) lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 7 open a companion map, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
 
 <!-- /guide -->
 
@@ -24,7 +24,7 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 **Find a work.** Start in **All works**. Search by title, author or collection. Narrow the results by subject, form, field or visual aid and change the sort order. Open a title for its reading, atlas or Bible book. Each work has a link of its own, such as [*A Brightness Long Ago*](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago). Append `#work/a-brightness-long-ago` to a local reader URL to open the same work.
 
-**Explore a volume.** Try the [visual aids](docs/volume-plates.md) in *Ulysses*. Choose **Atlas**, search for “Eccles Street” and zoom in. Open **Connections** to follow a household, **Chronology** to find a scene on the larger time chart, or **Concordance** to compare four words across all 18 episodes. Every entry has a source and an address you can return to. **Scope and sources** explains which parts of the work the evidence covers. Some works open on a figure made for them, such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace).
+**Explore a volume.** Try the [visual aids](docs/volume-plates.md) in *Ulysses*. Choose **Atlas**, search for “Eccles Street” and zoom in. Open **Connections** to follow a household, **Chronology** to find a scene on the larger time chart, or **Concordance** to compare four words across all 18 episodes. Every entry has a source and an address you can return to. **Scope and sources** explains which parts of the work the evidence covers. Some works open on a figure made for them, such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace). The seven Narnia books open on [a map drawn for them](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader).
 
 **Read a mark.** In *A Brightness Long Ago*, select Danio’s guess about the opposite stair, then Adria’s account. The labels distinguish what each person saw from what Danio inferred. Follow the sources to the chapter extract, copy the link to an individual mark, cite the reading or print it. Some works have only bibliographical evidence. For example, *Reynard Triumphant* compares series listings and a provisional publication date.
 
@@ -66,9 +66,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **58 literary and screen collections** contain **228 sheets** with 1,499 named regions and zones. Explore the 79 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
+The **59 literary and screen collections** contain **229 sheets** with 1,505 named regions and zones. Explore the 80 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 65 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **300 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 691 local records, including 365 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **307 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 698 local records, including 372 geographical selections, 300 timeline selections and 26 genealogy guides. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -151,7 +151,8 @@ The atlas sheets contain **300 distinct selections** across books, parts, season
 | [Mason & Dixon · Voyages & Survey of the Line](data/mason-dixon/map.json) | Land (2-Panel) | 3 | 9 | 46 | 13 | 2 | 168 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [Inherent Vice · Gordita Beach & Los Angeles](data/inherent-vice/map.json) | Urban Survey (1970) | 1 | 9 | 26 | 3 | 0 | 108 |
-| **Total** |  | **365** | **834** | **8,422** | **1,508** | **1,863** | **28,005** |
+| [The Chronicles of Narnia · The Narnian World](data/narnia/map.json) | Land | 7 | 6 | 64 | 14 | 2 | 213 |
+| **Total** |  | **372** | **840** | **8,486** | **1,522** | **1,865** | **28,218** |
 
 <!-- /guide -->
 

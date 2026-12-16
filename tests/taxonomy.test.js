@@ -11,7 +11,8 @@ test("each live collection opens on its first registered sheet and lists its act
   const shelves = new Map();
   for (const file of maps) {
     const filename = path.join(__dirname, "../data", file);
-    const { id, title, geography } = require(filename);
+    const { id, title, geography, companion } = require(filename);
+    if (companion) continue;
     const { chart = "land", archetype } = require(path.join(path.dirname(filename), geography));
     if (!shelves.has(title)) shelves.set(title, { worldId: id, forms: new Set() });
     const { forms } = shelves.get(title);

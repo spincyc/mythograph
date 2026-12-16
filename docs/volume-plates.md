@@ -2,7 +2,7 @@
 
 The [work directory](works.md) lists the views and entry counts for each work. Start with **All works** and filter by visual aid. Open a title, choose a view, and select a mark for the full label, passage or scene, interpretation and supporting source. **Scope and sources** describes the coverage and gives the complete source list for that volume. The separate collection evidence preserves the earlier findings and any later reviews.
 
-Start with [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3?view=power) or [war and home in *War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace?view=lives). Then try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet?view=genealogy), the [Dublin sites in *Ulysses*](https://spincyc.github.io/mythograph/#work/ulysses?view=atlas), or the [terms in Genesis](https://spincyc.github.io/mythograph/#work/bible-gen?view=words). The hosted links require the corresponding build. The same fragments work in a standalone build.
+Start with [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3?view=power), [war and home in *War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace?view=lives) or [Reepicheep’s voyage](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader?view=paths). Then try the [households in *Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet?view=genealogy), the [Dublin sites in *Ulysses*](https://spincyc.github.io/mythograph/#work/ulysses?view=atlas), or the [terms in Genesis](https://spincyc.github.io/mythograph/#work/bible-gen?view=words). The hosted links require the corresponding build. The same fragments work in a standalone build.
 
 **Search this view** matches the whole index, including notes and entries beyond the visible window. Press Enter for the first result or choose any match. Arrow keys move through a focused diagram. Home and End select the first and last entries. The link in the address bar follows a selection. **Save SVG** exports the current window with its witness and source in the SVG description. The full index stays in the reader.
 
@@ -18,6 +18,8 @@ A view appears only when there is enough to show. Records that fall short stay o
 | Connections | Four links |
 
 **Who holds power** and **War and home** are drawn for particular works. They appear only where someone has written the [figure record](../data/figures) behind them, and they open first.
+
+The seven Narnia books share [a map made for them](../data/narnia/map.json). Each opens on **Route maps** with the journey that visits the most places. The order of places and their broad directions follow the reading notes and the encyclopedia articles the map cites. The routes have not yet been checked line by line against the seven texts. The coasts, the distances and the space between named places are this atlas’s own, and nothing is traced from a published map. A [companion sheet](maps.md#one-map) like this one belongs to a group of works, outside the reviewed atlas collections.
 
 Works known only from blurbs, reviews or catalogue records are on the **reading list**. They keep their notes and sources and have no figures until someone reads the work closely. A work record marks this with `"basis": "notice"` or `"basis": "register"`.
 
@@ -36,7 +38,7 @@ Works known only from blurbs, reviews or catalogue records are on the **reading 
 | Chronology | The 261 works with collection maps also have a position in a larger time chart. This view orders entries by that chart and links directly to the event. A volume with a single book assignment takes only the events tagged for that book. Whole-work readings can include several parts. An event shared between books can occur in several indexes. |
 | Concordance | Four word tracks use the numbered units of one edition, with the calculation described below. A gap means the term was absent by that counting rule. |
 
-A connections graph shows the names nearest to the selection and says how many more there are. Truncated labels expand in the selected record. Search or use the index below the figure to reach every entry. Where a work belongs to an illustrated collection, **Open atlas** returns to its mapped reading. The adjacent menu also opens other maps, genealogies, analytical studies and time charts on the same shelf.
+A connections graph shows the names nearest to the selection and says how many more there are. Truncated labels expand in the selected record. Search or use the index below the figure to reach every entry. Where a work belongs to an illustrated collection, **Open atlas** returns to its mapped reading. If the shelf has more than one sheet, a menu beside it opens other maps, genealogies, analytical studies and time charts on the same shelf.
 
 ## Evidence and geography
 

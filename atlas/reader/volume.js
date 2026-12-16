@@ -34,6 +34,8 @@
     const { data, notes } = shelve(aid, work.basis);
     if (work.basis) return listing(work, root, source, notes);
     const views = Object.keys(names).filter(v => data[v]?.length);
+    // A map drawn for these works leads. Open it on the widest journey.
+    if (work.sheet) views.unshift(...views.splice(views.indexOf("paths"), 1));
     // Follow an older link to the view that now holds the same record.
     const holds = v => data[v].some(r => r.key === point);
     let view = views.includes(initial) ? initial : views.find(v => point && holds(v)) || views[0];
@@ -59,6 +61,10 @@
         if (degree > high) { last[v] = j; high = degree; }
       });
     }
+    if (work.sheet) {
+      const reach = data.paths.map(r => new Set(r.stops).size);
+      last.paths = reach.indexOf(Math.max(...reach));
+    }
     // Open on the season's hardest fall, a death before an arrest.
     if (data.power) {
       const falls = how => data.power.findIndex(r => r.until === aid.power.part && r.how === how);
@@ -67,8 +73,9 @@
     if (!point) i = last[view] || 0;
     const btn = (v, j, caption) =>
       `<button type="button" data-view="${v}" data-point="${j}">${esc(caption)}</button>`;
-    const sheet = aid.sheets ? `<div class="volume-sheets"><button id="workOpen">Open atlas →</button>
-      <select id="volumeSheet" aria-label="Related sheets"><option value="">All sheets in this collection…</option>${aid.sheets.map(([id, name]) => option(id, name)).join("")}</select></div>` :
+    const shelf = aid.sheets?.length > 1 ? `<select id="volumeSheet" aria-label="Related sheets">
+      <option value="">All sheets in this collection…</option>${aid.sheets.map(([id, name]) => option(id, name)).join("")}</select>` : "";
+    const sheet = aid.sheets ? `<div class="volume-sheets"><button id="workOpen">Open atlas →</button>${shelf}</div>` :
       work.bible ? '<button id="workOpen">Read this book →</button>' : "";
     root.innerHTML = `<div class="volume-intro">${sheet}<p>${esc(aid.focus)}</p></div>
       <nav aria-label="Visual aids" ${views.length > 1 ? "" : "hidden"}>${views.map(v =>
@@ -371,7 +378,7 @@
     $("zoomInVolume").onclick = () => { zoom++; render(); };
     $("zoomOutVolume").onclick = () => { zoom--; render(); };
     $("fitVolume").onclick = () => { zoom = 0; render(); };
-    if (aid.sheets) $("volumeSheet").onchange = e => {
+    if (shelf) $("volumeSheet").onchange = e => {
       if (e.target.value) openSheet(e.target.value);
       e.target.value = "";
     };

@@ -65,7 +65,7 @@ function volumePlates(worlds) {
 
   return work => {
     if (!worlds && work.aid) return work.aid;
-    const { subject, bible, id, atlas, book } = work;
+    const { subject, bible, id, book } = work, atlas = work.atlas || work.sheet;
     if (!subjects.has(subject)) subjects.set(subject, load(subject));
     const plate = subjects.get(subject)[bible || id];
     expect(plate, id, "missing volume data");
@@ -81,9 +81,6 @@ function volumePlates(worlds) {
       const companions = worlds.filter(w => w.title === root.title);
       aid.sheets = companions.map(w => [w.id, w.name]);
       const timeline = companions.find(w => w.geography.events);
-      const events = timeline.geography.events.filter(e => !book || e.books?.includes(book));
-      expect(events.length, id, "empty chronology");
-      aid.timeline = timeline.id;
       // The last cell is the address, or the citation of an unlinked source.
       function reference(url, label, n) {
         expect(url, id, "missing sheet source " + n);
@@ -92,9 +89,16 @@ function volumePlates(worlds) {
         if (!/^https?:\/\//.test(url)) return aid.sources.push([url]);
         return aid.sources.push([label + " · " + new URL(url).hostname + " №" + (n + 1), url]);
       }
-      aid.chronology = events.slice().sort((a, b) => a.t - b.t).map(e =>
-        [e.date, e.name, e.note, e.refs.map(n => reference(timeline.geography.sources[n], timeline.name, n)),
-          e.id, e.locator, e.certainty, e.track]);
+      // Only a companion sheet can come without a timeline.
+      expect(timeline || root.companion, id, "missing timeline");
+      if (timeline) {
+        const events = timeline.geography.events.filter(e => !book || e.books?.includes(book));
+        expect(events.length, id, "empty chronology");
+        aid.timeline = timeline.id;
+        aid.chronology = events.slice().sort((a, b) => a.t - b.t).map(e =>
+          [e.date, e.name, e.note, e.refs.map(n => reference(timeline.geography.sources[n], timeline.name, n)),
+            e.id, e.locator, e.certainty, e.track]);
+      }
 
       // Index all mapped stops without copying rendered geometry into each
       // subject. Jump back by sheet, book and route, even for repeated names.
@@ -115,6 +119,8 @@ function volumePlates(worlds) {
         });
       }
       expect(aid.paths.length, id, "empty map index");
+      // The work page has to say what the map leaves out or only estimates.
+      if (root.companion) aid.limit += " " + root.books.find(b => b.title === book).limits;
     }
     return aid;
   };

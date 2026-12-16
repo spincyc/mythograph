@@ -225,6 +225,18 @@ def check(browser, source, width):
         expect(page).to_have_url(re.compile(r"#work/war-and-peace\?view=lives&point=[a-z0-9-]+$"))
         fits()
 
+        # A reading with a companion map opens on it and leads to its volume.
+        page.goto(base + "#work/voyage-of-the-dawn-treader")
+        opened("The Voyage of the Dawn Treader")
+        expect(get('[data-layer="paths"]')).to_have_attribute("aria-pressed", "true")
+        expect(get("#volumeDetail h3")).to_have_text("Reepicheep")
+        expect(get("#volumeFigure img")).to_have_attribute("alt", re.compile("Dark Island"))
+        assert get("#volumeSheet").count() == 0
+        fits()
+        get("#workOpen").click()
+        expect(page).to_have_url(re.compile("#narnia"))
+        expect(get("#books .vol-row.selected")).to_contain_text("The Voyage of the Dawn Treader")
+
         page.goto(base + "#work/stonewielder?view=paths")
         opened("Stonewielder")
         get("#volumeSearch").fill("Blues")

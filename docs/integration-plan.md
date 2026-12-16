@@ -20,7 +20,7 @@ Try [the torn pages](../README.md#finding-your-way) in a full build from this ch
 | Further studies | [Mandeville](mandeville.html), [Hamlet](hamlet.html), [The Story of an Hour](the-door.html) and [Natural histories](natural-histories.html) open from their work pages. These links also work from a local checkout. | Mandeville’s geographic fit missed its tolerance. The study uses a schematic. Any additional atlas sheets need separate review. Test the stage controls with *Othello* before sharing them. |
 | Connections | All [guided tours](tours.md) and seven paired readings are available on the site and in the complete single file. | Nineteen directions on maps remain manual. Reading limits cover prompts only. Bookmarks omit camera positions. Further gallery proposals need individual review. |
 
-The [collection guide](../README.md#collection) counts 58 atlas collections and 228 sheets. Work figures and studies have their own places in the reader and leave those atlas counts unchanged. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
+The [collection guide](../README.md#collection) counts 59 atlas collections and 229 sheets. One of these is the [companion map of Narnia](../data/narnia/map.json), which serves seven works and stays out of the 58 reviewed collections. Work figures and studies have their own places in the reader and leave those atlas counts unchanged. Run the [editorial checks](../README.md#editorial-checks-and-guides) and [browser checks](../README.md#browser-checks) before release.
 
 ## Original review
 

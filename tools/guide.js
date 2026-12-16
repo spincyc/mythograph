@@ -161,7 +161,7 @@ function directory(works, worlds) {
   const readings = entries.filter(w => w.form && !w.basis);
   const marks = sum(readings, w => w.marks.length);
   const summary = `**${number(entries.length - listed.length)} works** and a reading list of ${listed.length} more, in ${ordered.length} subjects and ${groups} research groups. ` +
-    `${entries.filter(w => w.atlas).length} works link to atlas sheets, ${entries.filter(w => w.bible).length} open Bible books and ` +
+    `${entries.filter(w => w.atlas).length} works link to atlas sheets, ${entries.filter(w => w.sheet).length} open a companion map, ${entries.filter(w => w.bible).length} open Bible books and ` +
     `${readings.length} have their own readings with ${number(marks)} selectable marks across ${new Set(readings.map(w => w.form)).size} forms.`;
   const plain = text => text.replace(/([\\|[\]*_`])/g, "\\$1");
   const lines = [

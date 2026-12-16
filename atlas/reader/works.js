@@ -343,7 +343,7 @@
   function openNative(w, target, event, path) {
     if (w.bible) return MR.openBible(w.bible);
     const params = event ? { event } : !target && w.visit ? { visit: w.visit } : null;
-    const hash = MR.formatHashRoute(target || w.atlas, params);
+    const hash = MR.formatHashRoute(target || w.atlas || w.sheet, params);
     return MR.openReading(hash, { beforeCommit: closeReader, stillWanted: () => current?.work === w }).then(opened => {
       if (!opened || (!w.book && !path) || params) return;
       const book = path ? MR.data.books[path.bi] : MR.data.books.find(b => b.title === w.book);
@@ -380,7 +380,7 @@
     $("workClose").focus({ preventScroll: true });
     current.volume = MR.bindVolume(w, land, (id, event, path) => openNative(w, id, event, path), view, point, stop);
     if (w.marks && !w.basis) bindFigure(w);
-    if (!w.marks) $("workOpen").onclick = () => openNative(w);
+    if (!w.marks || w.sheet) $("workOpen").onclick = () => openNative(w);
     if (w.plate) $("workStudy").onclick = () => openPlate(w);
     $("workArticle").onclick = event => {
       const verse = event.target.dataset.verse;

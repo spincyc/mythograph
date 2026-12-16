@@ -236,7 +236,8 @@ function localRows(worlds, collections, groups) {
 }
 
 function inventory() {
-  const { worlds } = require("./data").compile();
+  // Companion sheets belong to one proposed group, outside this register.
+  const worlds = require("./data").compile().worlds.filter(w => !w.companion);
   const collections = unique(json("data/taxonomy.json").collections, row => row.id, "taxonomy root");
   const { groups, changes } = research(collections);
   for (const { title, worldId, id } of collections.values()) {

@@ -13,7 +13,7 @@ function work(row, where, worlds) {
   const atlas = Object.hasOwn(row, "atlas");
   const bible = Object.hasOwn(row, "bible");
   const extra = atlas ? ["atlas", "book", "visit"] : bible ? ["bible"] :
-    ["question", "opening", "form", "heading", "marks", "limit", "basis"];
+    ["question", "opening", "form", "heading", "marks", "limit", "basis", "sheet", "book"];
   record(row, where, [...fields, ...extra]);
   const at = where + " " + row.id;
   for (const key of ["id", "title", "author", "edition", "group"]) string(row[key], at + "." + key);
@@ -40,6 +40,12 @@ function work(row, where, worlds) {
     for (const key of ["question", "opening", "heading", "limit"]) string(row[key], at + "." + key);
     expect(forms.includes(row.form), at, "unknown reading form " + row.form);
     expect(row.basis === undefined || bases.includes(row.basis), at, "unknown reading basis " + row.basis);
+    // A reading can also open its volume on a companion sheet.
+    if (row.sheet !== undefined) {
+      const sheet = worlds.get(row.sheet);
+      expect(sheet?.companion === row.group && !row.basis, at, "no companion sheet " + row.sheet);
+      expect(sheet.books.filter(book => book.title === row.book).length === 1, at, "missing or ambiguous book");
+    } else expect(row.book === undefined, at, "book without a sheet");
     const marks = list(row.marks, at + ".marks", 2);
     unique(marks.map((mark, i) => {
       const pos = at + ".marks[" + i + "]";

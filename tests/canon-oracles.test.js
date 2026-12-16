@@ -116,7 +116,8 @@ function expectedProjection(sheet, original) {
 
 test("Wave 21 · all added sheets and their 314 preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
-  assert.deepEqual([...worlds].filter(id => !previous.has(id)).sort(), ids(sheets.fixtures));
+  const added = [...worlds].filter(id => !previous.has(id) && !require(`../data/${id}/map.json`).companion);
+  assert.deepEqual(added.sort(), ids(sheets.fixtures));
   assert.equal(sheets.fixtures.length, 67);
   let count = 0;
   for (const { id, chart, projections } of sheets.fixtures) {

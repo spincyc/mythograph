@@ -2,7 +2,7 @@
 
 # Works
 
-This directory lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
+This directory lists **651 works** and a reading list of 43 more, in 32 subjects and 235 research groups. 261 works link to atlas sheets, 7 open a companion map, 73 open Bible books and 317 have their own readings with 1,544 selectable marks across 10 forms.
 
 Titles open the hosted reader once this build is published. For a [local build](../README.md#build-your-own-atlas), append the same `#work/<id>` fragment or pass the ID to `node tools/build.js --work <id>`.
 
@@ -15,7 +15,7 @@ Titles open the hosted reader once this build is published. For a [local build](
 | Who holds power | 5 | 165 |
 | War and home | 1 | 48 |
 | Timeline | 651 | 18,671 |
-| Route maps | 261 | 8,422 |
+| Route maps | 268 | 8,486 |
 | Atlas | 133 | 3,101 |
 | Journeys | 229 | 2,575 |
 | Genealogy | 135 | 2,407 |
@@ -810,13 +810,13 @@ Titles open the hosted reader once this build is published. For a [local build](
 | [Johnny Mnemonic](https://spincyc.github.io/mythograph/#work/johnny-mnemonic) | William Gibson | setting | 4 | Timeline 8 · Journeys 4 · Connections 5 | [Record](../data/works/pilgrims.json#L60) · [Evidence](readings/pilgrims.md#reading-444) · [Visual data](../data/plates/pilgrims.json) |
 | [Burning Chrome](https://spincyc.github.io/mythograph/#work/burning-chrome) | William Gibson | exchange | 5 | Timeline 9 · Connections 5 | [Record](../data/works/pilgrims.json#L77) · [Evidence](readings/pilgrims.md#reading-445) · [Visual data](../data/plates/pilgrims.json) |
 | [New Rose Hotel](https://spincyc.github.io/mythograph/#work/new-rose-hotel) | William Gibson | witness | 5 | Timeline 10 · Atlas 9 · Journeys 3 · Connections 6 | [Record](../data/works/pilgrims.json#L95) · [Evidence](readings/pilgrims.md#reading-446) · [Visual data](../data/plates/pilgrims.json) |
-| [The Lion, the Witch and the Wardrobe](https://spincyc.github.io/mythograph/#work/the-lion-the-witch-and-the-wardrobe) | C. S. Lewis | exchange | 4 | Timeline 15 · Journeys 12 · Connections 9 | [Record](../data/works/pilgrims.json#L113) · [Evidence](readings/pilgrims.md#reading-447) · [Visual data](../data/plates/pilgrims.json) |
-| [Prince Caspian](https://spincyc.github.io/mythograph/#work/prince-caspian) | C. S. Lewis | sequence | 5 | Timeline 13 · Journeys 8 · Genealogy 5 · Connections 4 | [Record](../data/works/pilgrims.json#L130) · [Evidence](readings/pilgrims.md#reading-448) · [Visual data](../data/plates/pilgrims.json) |
-| [The Voyage of the Dawn Treader](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader) | C. S. Lewis | catalogue | 7 | Timeline 14 · Journeys 11 · Connections 9 | [Record](../data/works/pilgrims.json#L148) · [Evidence](readings/pilgrims.md#reading-449) · [Visual data](../data/plates/pilgrims.json) |
-| [The Silver Chair](https://spincyc.github.io/mythograph/#work/the-silver-chair) | C. S. Lewis | sequence | 6 | Timeline 14 · Journeys 11 · Connections 8 | [Record](../data/works/pilgrims.json#L168) · [Evidence](readings/pilgrims.md#reading-450) · [Visual data](../data/plates/pilgrims.json) |
-| [The Horse and His Boy](https://spincyc.github.io/mythograph/#work/the-horse-and-his-boy) | C. S. Lewis | journey | 6 | Timeline 11 · Journeys 8 · Genealogy 6 · Connections 4 | [Record](../data/works/pilgrims.json#L187) · [Evidence](readings/pilgrims.md#reading-451) · [Visual data](../data/plates/pilgrims.json) |
-| [The Magician’s Nephew](https://spincyc.github.io/mythograph/#work/the-magicians-nephew) | C. S. Lewis | sequence | 6 | Timeline 11 · Journeys 8 · Connections 8 | [Record](../data/works/pilgrims.json#L206) · [Evidence](readings/pilgrims.md#reading-452) · [Visual data](../data/plates/pilgrims.json) |
-| [The Last Battle](https://spincyc.github.io/mythograph/#work/the-last-battle) | C. S. Lewis | witness | 5 | Timeline 14 · Journeys 6 · Connections 10 | [Record](../data/works/pilgrims.json#L225) · [Evidence](readings/pilgrims.md#reading-453) · [Visual data](../data/plates/pilgrims.json) |
+| [The Lion, the Witch and the Wardrobe](https://spincyc.github.io/mythograph/#work/the-lion-the-witch-and-the-wardrobe) | C. S. Lewis | exchange | 4 | Timeline 15 · Route maps 9 · Journeys 12 · Connections 9 | [Record](../data/works/pilgrims.json#L113) · [Evidence](readings/pilgrims.md#reading-447) · [Visual data](../data/plates/pilgrims.json) |
+| [Prince Caspian](https://spincyc.github.io/mythograph/#work/prince-caspian) | C. S. Lewis | sequence | 5 | Timeline 13 · Route maps 11 · Journeys 8 · Genealogy 5 · Connections 4 | [Record](../data/works/pilgrims.json#L130) · [Evidence](readings/pilgrims.md#reading-448) · [Visual data](../data/plates/pilgrims.json) |
+| [The Voyage of the Dawn Treader](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader) | C. S. Lewis | catalogue | 7 | Timeline 14 · Route maps 9 · Journeys 11 · Connections 9 | [Record](../data/works/pilgrims.json#L148) · [Evidence](readings/pilgrims.md#reading-449) · [Visual data](../data/plates/pilgrims.json) |
+| [The Silver Chair](https://spincyc.github.io/mythograph/#work/the-silver-chair) | C. S. Lewis | sequence | 6 | Timeline 14 · Route maps 6 · Journeys 11 · Connections 8 | [Record](../data/works/pilgrims.json#L168) · [Evidence](readings/pilgrims.md#reading-450) · [Visual data](../data/plates/pilgrims.json) |
+| [The Horse and His Boy](https://spincyc.github.io/mythograph/#work/the-horse-and-his-boy) | C. S. Lewis | journey | 6 | Timeline 11 · Route maps 12 · Journeys 8 · Genealogy 6 · Connections 4 | [Record](../data/works/pilgrims.json#L187) · [Evidence](readings/pilgrims.md#reading-451) · [Visual data](../data/plates/pilgrims.json) |
+| [The Magician’s Nephew](https://spincyc.github.io/mythograph/#work/the-magicians-nephew) | C. S. Lewis | sequence | 6 | Timeline 11 · Route maps 7 · Journeys 8 · Connections 8 | [Record](../data/works/pilgrims.json#L206) · [Evidence](readings/pilgrims.md#reading-452) · [Visual data](../data/plates/pilgrims.json) |
+| [The Last Battle](https://spincyc.github.io/mythograph/#work/the-last-battle) | C. S. Lewis | witness | 5 | Timeline 14 · Route maps 10 · Journeys 6 · Connections 10 | [Record](../data/works/pilgrims.json#L225) · [Evidence](readings/pilgrims.md#reading-453) · [Visual data](../data/plates/pilgrims.json) |
 | [Out of the Silent Planet](https://spincyc.github.io/mythograph/#work/out-of-the-silent-planet) | C. S. Lewis | journey | 6 | Timeline 13 · Journeys 9 · Connections 7 | [Record](../data/works/pilgrims.json#L243) · [Evidence](readings/pilgrims.md#reading-454) · [Visual data](../data/plates/pilgrims.json) |
 | [Perelandra](https://spincyc.github.io/mythograph/#work/perelandra) | C. S. Lewis | comparison | 5 | Timeline 12 · Journeys 3 · Connections 7 | [Record](../data/works/pilgrims.json#L262) · [Evidence](readings/pilgrims.md#reading-455) · [Visual data](../data/plates/pilgrims.json) |
 | [That Hideous Strength](https://spincyc.github.io/mythograph/#work/that-hideous-strength) | C. S. Lewis | witness | 5 | Timeline 14 · Journeys 5 · Connections 7 | [Record](../data/works/pilgrims.json#L280) · [Evidence](readings/pilgrims.md#reading-456) · [Visual data](../data/plates/pilgrims.json) |

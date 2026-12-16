@@ -35,7 +35,7 @@ function library(options = {}) {
     const selected = options.work && works.entries.find(w => w.id === options.work);
     if (options.work && !selected) throw new Error("Unknown work " + options.work);
     if (selected) {
-      const sheet = worlds.find(w => w.id === selected.atlas);
+      const sheet = worlds.find(w => w.id === (selected.atlas || selected.sheet));
       worlds = sheet ? worlds.filter(w => w.title === sheet.title) : [];
     }
     const subset = selected ? { subjects: works.subjects, entries: [selected] } : works;
