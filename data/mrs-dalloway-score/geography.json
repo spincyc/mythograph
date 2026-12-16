@@ -18,6 +18,7 @@
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_29",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_30",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_33",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_35",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_36",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_71",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_73",
@@ -49,8 +50,10 @@
     "summary": "Four staves separating Big Ben and street attacks, St Margaret's after-chimes, spoken vocal lines, and backward recollections",
     "anchors": [
       "data/mrs-dalloway-timeline/geography.json#mdal-1000-flowers",
+      "data/mrs-dalloway-timeline/geography.json#mdal-railings",
       "data/mrs-dalloway-timeline/geography.json#mdal-1130-chimes",
       "data/mrs-dalloway-timeline/geography.json#mdal-six",
+      "data/mrs-dalloway-timeline/geography.json#mdal-1805-ambulance",
       "data/mrs-dalloway-timeline/geography.json#mdal-0030-epiphany"
     ],
     "header": {
@@ -63,14 +66,14 @@
     "sections": [
       { "label": "MORNING WALK (~10–11:30)", "startLine": 4, "endLine": 76 },
       { "label": "PARK & NOON (11:30–13:30)", "startLine": 77, "endLine": 158 },
-      { "label": "AFTERNOON & SIX (15–18:05)", "startLine": 159, "endLine": 236 },
-      { "label": "PARTY & NIGHT (21:30–03:00)", "startLine": 237, "endLine": 296 }
+      { "label": "AFTERNOON & SIX STROKES", "startLine": 159, "endLine": 236 },
+      { "label": "PARTY & NIGHT", "startLine": 237, "endLine": 296 }
     ],
     "staves": [
       {
         "id": "bells",
         "label": "Big Ben & Street Cues",
-        "subtitle": "Leaden circles, motor car, plane & ambulance",
+        "subtitle": "Clocks, car, plane, sparrows & ambulance",
         "category": "external",
         "staffLines": 5,
         "color": "#9c2f24",
@@ -88,7 +91,7 @@
       {
         "id": "voices",
         "label": "Spoken & Inner Voices",
-        "subtitle": "Clarissa, Peter, Sally & crowd utterances",
+        "subtitle": "Septimus, Clarissa, Peter & Sally",
         "category": "voice",
         "staffLines": 3,
         "color": "#1f5a7a",
@@ -97,12 +100,21 @@
       {
         "id": "echoes",
         "label": "Recollections & Echoes",
-        "subtitle": "Wartime phantoms, counts & backward ties",
+        "subtitle": "Counts & backward ties",
         "category": "recollection",
         "staffLines": 2,
         "color": "#6a3a7a",
         "order": 3
       }
+    ],
+    "bookmarkAliases": {
+      "septimus-evans": "septimus-greek",
+      "rail:septimus-evans": "rail:septimus-greek"
+    },
+    "bookmarkStepIds": [
+      "bb-1000", "car-backfire", "bb-1100", "sparrows", "bb-1130", "st-margaret-1130", "peter-remember",
+      "bb-1200", "shop-1330", "bb-1500", "rezia-six", "ambulance-bell", "sally-voice", "clarissa-midnight",
+      "septimus-greek"
     ],
     "cues": [
       {
@@ -139,19 +151,32 @@
         "dynamic": "mf",
         "locator": "Harcourt · pp. 29–30",
         "evidence": "primary",
-        "note": "Eleven strikes as Coates, Bletchley, and Bowley read dissolving smoke letters over the Mall."
+        "note": "Mrs Coates and Mrs Bletchley guess before the eleven strokes. Bowley offers toffee as the car enters the gates."
       },
       {
-        "id": "septimus-evans",
+        "id": "sparrows",
         "line": 35,
-        "lane": "echoes",
+        "endLine": 36,
+        "lane": "bells",
+        "kind": "direction",
+        "agent": "Sparrows",
+        "sound": "One sparrow, then two",
+        "syncGroup": "railings",
+        "locator": "Harcourt · pp. 35–36",
+        "evidence": "primary",
+        "note": "A sparrow chirps on the railing in Regent’s Park. A second joins its song."
+      },
+      {
+        "id": "septimus-greek",
+        "line": 36,
+        "lane": "voices",
         "kind": "reported",
         "agent": "Septimus",
-        "sound": "Evans behind the railings",
-        "dynamic": "p",
-        "locator": "Harcourt · pp. 33–36",
+        "sound": "Hears Greek in the song",
+        "syncGroup": "railings",
+        "locator": "Harcourt · p. 36",
         "evidence": "primary",
-        "note": "Untied wartime recollection: Septimus hears dead comrade Evans behind Regent's Park railings."
+        "note": "Septimus hears his name and Greek words in the sparrows’ song. He then senses Evans behind the railings."
       },
       {
         "id": "bb-1130",
@@ -251,7 +276,7 @@
         "dynamic": "mf",
         "locator": "Harcourt · p. 229",
         "evidence": "primary",
-        "note": "Peter hears the ambulance bell and praises civilization without knowing Septimus lies inside."
+        "note": "The passenger is unnamed. Peter admires London’s response to the bell. The preceding scene suggests a possible link to Septimus."
       },
       {
         "id": "sally-voice",
@@ -277,7 +302,7 @@
         "echoOf": "bb-1000",
         "locator": "Harcourt · p. 283",
         "evidence": "primary",
-        "note": "In the quiet room after news of the young man's death, Clarissa counts three strokes as the old lady lowers the blind. The hour is unstated."
+        "note": "In the quiet room after news of the young man's death, Clarissa counts to three as the old lady lowers the blind. The clock keeps striking. The hour is unstated."
       }
     ]
   },
@@ -286,33 +311,34 @@
     "modes": [
       { "id": "all", "label": "Full Score" },
       { "id": "cues-only", "label": "Bells & Street Cues" },
-      { "id": "voices-only", "label": "Spoken Voices" },
+      { "id": "voices-only", "label": "Spoken & Inner Voices" },
       { "id": "recollections", "label": "Echoes & Ties" }
     ],
     "scrubber": {
       "kind": "stage",
       "label": "Score Measure",
       "min": 0,
-      "max": 13,
+      "max": 14,
       "step": 1,
       "playable": true,
       "nullable": true,
-      "nullLabel": "All 14 Cues",
+      "nullLabel": "All 15 Cues",
       "stops": [
         { "value": 0, "id": "bb-1000", "label": "p. 4 · Big Ben (~10:00)", "detail": "Victoria St · hour inferred" },
         { "value": 1, "id": "car-backfire", "label": "p. 19 · Motor Car Backfire", "detail": "Bond St pistol shot" },
         { "value": 2, "id": "bb-1100", "label": "p. 29 · Eleven & Plane", "detail": "Skywriting over the Mall" },
-        { "value": 3, "id": "septimus-evans", "label": "p. 35 · Evans Behind Railings", "detail": "Untied wartime echo" },
-        { "value": 4, "id": "bb-1130", "label": "p. 71 · Big Ben (11:30)", "detail": "Peter's visit interrupted" },
-        { "value": 5, "id": "st-margaret-1130", "label": "p. 74 · St Margaret's", "detail": "Hostess after-chime" },
-        { "value": 6, "id": "peter-remember", "label": "pp. 73–88 · Remember My Party", "detail": "Echoes to Regent's Park" },
-        { "value": 7, "id": "bb-1200", "label": "p. 142 · Noon (12:00)", "detail": "Green dress & Harley St" },
-        { "value": 8, "id": "shop-1330", "label": "p. 155 · Shop Clock (13:30)", "detail": "Lady Bruton's lunch" },
-        { "value": 9, "id": "bb-1500", "label": "p. 178 · Three O'Clock", "detail": "Red & white roses" },
-        { "value": 10, "id": "rezia-six", "label": "p. 227 · Rezia Counts Six", "detail": "After Septimus's leap" },
-        { "value": 11, "id": "ambulance-bell", "label": "p. 229 · Ambulance Bell", "detail": "Peter in Bloomsbury" },
-        { "value": 12, "id": "sally-voice", "label": "p. 260 · Sally Seton's Voice", "detail": "Party recognition" },
-        { "value": 13, "id": "clarissa-midnight", "label": "p. 283 · Quiet-Room Echo", "detail": "Quiet room epiphany" }
+        { "value": 3, "id": "sparrows", "label": "pp. 35–36 · Park Railings", "detail": "One sparrow sings, then two" },
+        { "value": 4, "id": "septimus-greek", "label": "p. 36 · Septimus Hears Greek", "detail": "Words in the sparrows’ song" },
+        { "value": 5, "id": "bb-1130", "label": "p. 71 · Big Ben (11:30)", "detail": "Peter’s visit interrupted" },
+        { "value": 6, "id": "st-margaret-1130", "label": "p. 74 · St Margaret's", "detail": "Hostess after-chime" },
+        { "value": 7, "id": "peter-remember", "label": "pp. 73–88 · Remember My Party", "detail": "Echoes to Regent's Park" },
+        { "value": 8, "id": "bb-1200", "label": "p. 142 · Noon (12:00)", "detail": "Green dress & Harley St" },
+        { "value": 9, "id": "shop-1330", "label": "p. 155 · Shop Clock (13:30)", "detail": "Lady Bruton's lunch" },
+        { "value": 10, "id": "bb-1500", "label": "p. 178 · Three O'Clock", "detail": "Red & white roses" },
+        { "value": 11, "id": "rezia-six", "label": "p. 227 · Rezia Counts Six", "detail": "After Septimus's leap" },
+        { "value": 12, "id": "ambulance-bell", "label": "p. 229 · Ambulance Bell", "detail": "Peter hears the bell · passenger unnamed" },
+        { "value": 13, "id": "sally-voice", "label": "p. 260 · Sally Seton's Voice", "detail": "Party recognition" },
+        { "value": 14, "id": "clarissa-midnight", "label": "p. 283 · Quiet-Room Echo", "detail": "Quiet room epiphany" }
       ]
     },
     "lenses": [
@@ -333,14 +359,14 @@
       {
         "id": "recollections-and-ties",
         "label": "Inner Echoes & Backward Ties",
-        "note": "Highlights Evans's phantom voice, Rezia's count of six, and Clarissa's party echo back to Victoria Street.",
+        "note": "Highlights Rezia’s count of six and the party clock’s echo of Victoria Street.",
         "mode": "recollections"
       },
       {
         "id": "eleven-thirty-double-chime",
         "label": "11:30 · Big Ben & St Margaret's Pair",
         "note": "Drops the conductor bar at p. 74 and illuminates the echo chain linking Big Ben, St Margaret's, and Clarissa's call.",
-        "step": 5,
+        "step": 6,
         "focusId": "st-margaret-1130"
       },
       {
@@ -351,8 +377,8 @@
       },
       {
         "id": "spoken-voices-solo",
-        "label": "Spoken Voices & Vocal Recognition",
-        "note": "Solos spoken vocal phrases—Clarissa's 'Remember my party!' and the voice that reveals Sally Seton.",
+        "label": "Spoken & Inner Voices",
+        "note": "Follow the Greek words Septimus hears, Clarissa’s call and Sally’s voice.",
         "mode": "voices-only"
       }
     ]

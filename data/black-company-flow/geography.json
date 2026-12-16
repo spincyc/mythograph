@@ -3,9 +3,9 @@
   "archetype": "flow",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MERCENARY ATTRITION & ANNALIST CUSTODY PLATE",
-  "subtitle": "From Beryl to Barrowland, Dejagore, Fifteen-Year Stasis & Shivetya's Seat — Company Headcount & Whose Past Each Annalist Recovers",
+  "subtitle": "From Beryl to Barrowland, Dejagore, Fifteen-Year Stasis & Shivetya's Seat — Company Movements & Whose Past Each Annalist Recovers",
   "edition": "GLEN COOK (1984–2000) · BOOKS OF THE NORTH, SOUTH & GLITTERING STONE",
-  "note": "Minard attrition and annalist-custody plate tracing the last Free Company of Khatovar across Glen Cook's ten-volume cycle (The Black Company to Soldiers Live). Contrasts veteran attrition from Beryl to the Barrowland nadir (~7 survivors), southern recruitment via the Nar and Taglios, the fractured siege of Dejagore/Stormgard/Jaicur, and the fifteen-year ice stasis against the succession of Annalists (Croaker, Lady, Murgen, Sleepy, Croaker/Shivetya). Preserves verified primary limits from order-annalists.json: Murgen's belief that Croaker died at Dejagore belongs strictly to Murgen's siege viewpoint and never adds a death to Croaker's timeline.",
+  "note": "Campaign and annalist-custody plate tracing the last Free Company of Khatovar across Glen Cook's ten-volume cycle (The Black Company to Soldiers Live). Contrasts veteran attrition from Beryl to the Barrowland nadir (~7 survivors), southern recruitment via the Nar and Taglios, the fractured siege of Dejagore/Stormgard/Jaicur, and the fifteen-year ice stasis against the succession of Annalists (Croaker, Lady, Murgen, Sleepy, Croaker/Shivetya). Preserves verified primary limits from order-annalists.json: Murgen's belief that Croaker died at Dejagore belongs strictly to Murgen's siege viewpoint and never adds a death to Croaker's timeline.",
   "sources": [
     "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
     "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
@@ -56,10 +56,9 @@
         "date": "Vol. 1",
         "chapter": "Croaker",
         "weight": 1.0,
-        "strength": 400,
+        "eventLabel": "Contract ends",
+        "recordLabel": "Croaker writes",
         "phase": "north",
-        "metric": 100,
-        "secondaryMetric": 0,
         "major": true,
         "note": "The Company breaks its Beryl contract to follow Soulcatcher north across the sea into the Lady's imperial war."
       },
@@ -70,10 +69,9 @@
         "date": "Vol. 1",
         "chapter": "Croaker",
         "weight": 1.0,
-        "strength": 260,
+        "eventLabel": "Siege",
+        "recordLabel": "Charm",
         "phase": "north",
-        "metric": 95,
-        "secondaryMetric": 1,
         "major": true,
         "note": "Massive Rebel assault on Charm; the Lady endures, Soulcatcher is struck down, and Croaker's devotion to the Lady deepens."
       },
@@ -84,10 +82,9 @@
         "date": "Vol. 2",
         "chapter": "Croaker",
         "weight": 1.0,
-        "strength": 140,
+        "eventLabel": "Defection",
+        "recordLabel": "White Rose",
         "phase": "north",
-        "metric": 88,
-        "secondaryMetric": 2,
         "major": false,
         "note": "Marron Shed's black castle falls at Juniper; the Company splinters and defects to protect the new White Rose (Darling)."
       },
@@ -98,10 +95,9 @@
         "date": "Vol. 3",
         "chapter": "Croaker",
         "weight": 1.05,
-        "strength": 7,
+        "eventLabel": "Veterans remain",
+        "recordLabel": "True names",
         "phase": "nadir",
-        "metric": 82,
-        "secondaryMetric": 3,
         "major": true,
         "note": "Silent and Lady speak true names, stripping sorcery; the Dominator is pinned under a silver spike; only a tiny veteran core survives to seek Khatovar."
       },
@@ -112,10 +108,9 @@
         "date": "Vol. 5",
         "chapter": "Croaker",
         "weight": 1.05,
-        "strength": 180,
+        "eventLabel": "Nar enlist",
+        "recordLabel": "Southward",
         "phase": "south",
-        "metric": 84,
-        "secondaryMetric": 4,
         "major": true,
         "note": "Beyond Beryl, Mogaba and the Nar (descendants of an earlier Gea-Xle passage) enlist; Taglios hires the rebuilt Company against the Shadowmasters."
       },
@@ -126,10 +121,9 @@
         "date": "Vol. 6-7",
         "chapter": "Lady · Murgen",
         "weight": 1.08,
-        "strength": 110,
+        "eventLabel": "Siege",
+        "recordLabel": "Two lost volumes",
         "phase": "south",
-        "metric": 46,
-        "secondaryMetric": 5,
         "major": true,
         "note": "Outside Dejagore (also called Stormgard and Jaicur), Soulcatcher captures Croaker; Lady writes retrospectively as Captain & Annalist while Murgen keeps siege notes believing Croaker dead."
       },
@@ -140,10 +134,9 @@
         "date": "Vol. 8",
         "chapter": "Murgen",
         "weight": 1.05,
-        "strength": 320,
+        "eventLabel": "Shadowgate",
+        "recordLabel": "Smoke",
         "phase": "south",
-        "metric": 64,
-        "secondaryMetric": 6,
         "major": false,
         "note": "Murgen distinguishes deliberate reconnaissance via Smoke from involuntary Dejagore slips; Lady takes Longshadow before Croaker crosses the Shadowgate."
       },
@@ -157,10 +150,9 @@
         "breakBefore": true,
         "breakGap": 26,
         "breakLabel": "~15-YR STASIS",
-        "strength": 45,
+        "eventLabel": "Underground",
+        "recordLabel": "Sleepy writes",
         "phase": "stasis",
-        "metric": 38,
-        "secondaryMetric": 7,
         "major": true,
         "note": "Soulcatcher traps Croaker, Lady, and Murgen in stasis; for nearly fifteen years Sleepy, Sahra, Goblin, and One-Eye sustain the Company underground."
       },
@@ -171,10 +163,9 @@
         "date": "Vol. 9-10",
         "chapter": "Sleepy / Croaker",
         "weight": 1.08,
-        "strength": 140,
+        "eventLabel": "Rescue",
+        "recordLabel": "Croaker resumes",
         "phase": "plain",
-        "metric": 76,
-        "secondaryMetric": 8,
         "major": false,
         "note": "Sleepy frees the Captured onto the Glittering Plain; Croaker resumes the Annals under Captain Sleepy after four years without battlefield deaths in Hsien."
       },
@@ -185,70 +176,18 @@
         "date": "Vol. 10",
         "chapter": "Croaker",
         "weight": 1.08,
-        "strength": 85,
+        "eventLabel": "Return",
+        "recordLabel": "Shivetya",
         "phase": "plain",
-        "metric": 100,
-        "secondaryMetric": 9,
         "major": true,
         "note": "Reckoning at Taglios and Voroshk world; Murgen and Sleepy fall; Croaker exchanges bodies with Shivetya to hold the vast memory of the Plain."
       }
     ],
     "ribbon": {
       "keyTitle": "COMPANY",
-      "railTitle": "ACTIVE COMPANY STRENGTH",
-      "railSubtitle": "Schematic veteran & levy headcount",
-      "midY": 318,
-      "maxHalfHeight": 42,
-      "minHeight": 4.6,
-      "maxValue": 400,
-      "gaugeTicks": [400, 200, 50],
-      "legendSamples": [
-        { "phase": "north", "swatchH": 15, "label": "~400 Beryl Roster" },
-        { "phase": "nadir", "swatchH": 4, "label": "~7 Barrowland Core" },
-        { "phase": "south", "swatchH": 13, "label": "~320 Overlook Peak" }
-      ],
-      "profile": [
-        { "stage": "beryl-contract", "value": 400, "phase": "north", "label": "~400", "labelDx": 42 },
-        { "stage": "tower-charm", "value": 260, "phase": "north", "label": "~260", "labelDx": 42 },
-        { "stage": "juniper-turn", "dx": -4, "value": 210, "phase": "north", "fracture": true },
-        { "stage": "juniper-turn", "dx": 6, "value": 140, "phase": "north", "label": "~140", "labelDx": 40 },
-        { "stage": "barrowland", "dx": -6, "value": 85, "phase": "north", "fracture": true },
-        { "stage": "barrowland", "dx": 6, "value": 7, "phase": "nadir", "label": "~7 Core", "labelDx": 42 },
-        { "stage": "nar-taglios", "value": 180, "phase": "south", "label": "~180", "labelDx": 40 },
-        { "stage": "dejagore-siege", "dx": -6, "value": 170, "phase": "south", "fracture": true },
-        { "stage": "dejagore-siege", "dx": 6, "value": 110, "phase": "south", "label": "Split", "labelDx": 36 },
-        { "stage": "overlook-fall", "value": 320, "phase": "south", "label": "~320", "labelDx": 42 },
-        { "stage": "stasis-underground", "value": 45, "phase": "stasis", "label": "Cell", "labelDx": 34 },
-        { "stage": "hsien-return", "value": 140, "phase": "plain", "label": "Hsien", "labelDx": 36 },
-        { "stage": "taglios-shivetya", "value": 85, "phase": "plain", "label": "Plain", "labelDx": -38 }
-      ],
-      "banners": [
-        { "stage": "tower-charm", "dx": -14, "yOffset": 18, "phase": "north", "lines": ["Books of the North"] },
-        { "stage": "overlook-fall", "dx": -26, "yOffset": 18, "phase": "south", "lines": ["Taglian & Nar Levies"] }
-      ]
-    },
-    "secondaryRibbon": {
-      "label": "Annals Record Completeness",
-      "keyLabel": "Surviving Record Coverage",
-      "railShort": "Record %",
-      "color": "#c99446",
-      "maxHeight": 38,
-      "minHeight": 7,
-      "seamGap": 3.5,
-      "maxValue": 100,
-      "profile": [
-        { "stage": "beryl-contract", "value": 92, "label": "Croaker", "labelDx": 40 },
-        { "stage": "tower-charm", "value": 90 },
-        { "stage": "juniper-turn", "value": 86 },
-        { "stage": "barrowland", "value": 82 },
-        { "stage": "nar-taglios", "value": 84 },
-        { "stage": "dejagore-siege", "value": 46, "label": "2 Vols Lost", "labelDx": 44 },
-        { "stage": "overlook-fall", "value": 64 },
-        { "stage": "stasis-underground", "value": 38, "label": "Hidden", "labelDx": 36 },
-        { "stage": "hsien-return", "value": 76 },
-        { "stage": "taglios-shivetya", "value": 100, "label": "Shivetya", "labelDx": -44 }
-      ],
-      "banner": { "stage": "dejagore-siege", "dx": -14, "dy": 4, "value": 52, "text": "Annals Coverage (4-Yr Gap at Dejagore)" }
+      "railTitle": "COMPANY ROUTE",
+      "railSubtitle": "Events in sequence",
+      "midY": 318
     },
     "strands": [
       {
@@ -258,10 +197,9 @@
         "badges": ["Northern Branch"],
         "note": "As Croaker marches south after Barrowland, thieves steal the Silver Spike back to Oar; Case chronicles the final northern reckoning.",
         "color": "#546e82",
-        "minHalf": 5.5,
         "waypoints": [
-          { "stage": "barrowland", "dx": 4, "yOffset": -44, "value": 40 },
-          { "stage": "nar-taglios", "dx": 4, "yOffset": -76, "value": 32 }
+          { "stage": "barrowland", "dx": 4, "yOffset": -44 },
+          { "stage": "nar-taglios", "dx": 4, "yOffset": -76 }
         ],
         "terminal": { "kind": "saved" },
         "labels": [
@@ -275,15 +213,14 @@
         "badges": ["Alive (Captive)"],
         "note": "Primary rule from order-annalists.json: Murgen claims the Annals believing Croaker died outside Dejagore, yet Croaker survives as Soulcatcher's captive and later escapes to rejoin Lady.",
         "color": "#2f6b47",
-        "minHalf": 6.0,
         "waypoints": [
-          { "stage": "dejagore-siege", "dx": -16, "yOffset": 46, "value": 36 },
-          { "stage": "dejagore-siege", "dx": 28, "yOffset": 58, "value": 36 },
-          { "stage": "overlook-fall", "dx": -12, "yOffset": 44, "value": 36 }
+          { "stage": "dejagore-siege", "dx": -16, "yOffset": 46 },
+          { "stage": "dejagore-siege", "dx": 28, "yOffset": 58 },
+          { "stage": "overlook-fall", "dx": -12, "yOffset": 44 }
         ],
         "terminal": { "kind": "saved" },
         "labels": [
-          { "stage": "dejagore-siege", "dx": 10, "yOffset": 74, "text": "Croaker captive (NOT dead)", "italic": true }
+          { "stage": "dejagore-siege", "dx": 10, "yOffset": 40, "text": "Croaker survives in captivity", "italic": true }
         ]
       },
       {
@@ -294,11 +231,10 @@
         "note": "Their bodies do not age across nearly fifteen years inside Soulcatcher's stasis trap while Sleepy, Sahra, Goblin, and One-Eye age and bleed in Taglios.",
         "color": "#6a3a7a",
         "hatched": true,
-        "minHalf": 6.5,
         "waypoints": [
-          { "stage": "overlook-fall", "dx": 10, "yOffset": -44, "value": 40 },
-          { "stage": "stasis-underground", "dx": 0, "yOffset": -62, "value": 40 },
-          { "stage": "hsien-return", "dx": -8, "yOffset": -44, "value": 40 }
+          { "stage": "overlook-fall", "dx": 10, "yOffset": -44 },
+          { "stage": "stasis-underground", "dx": 0, "yOffset": -62 },
+          { "stage": "hsien-return", "dx": -8, "yOffset": -44 }
         ],
         "terminal": { "kind": "saved" },
         "labels": [
@@ -396,7 +332,7 @@
         "stage": "tower-charm",
         "kind": "slain",
         "tier": 0,
-        "delta": "-140",
+        "delta": "SIEGE",
         "pillSide": "right",
         "title": "Tower at Charm",
         "lines": ["Heavy siege toll; Soulcatcher", "broken; Darling spared"],
@@ -453,32 +389,12 @@
       }
     ],
     "metricSeries": {
-      "label": "RECORD & VOL.",
-      "unit": "%",
-      "domain": [0, 110],
-      "ticks": [100, 50, 0],
-      "color": "#8f6b3e",
-      "fillColor": "#dec79c",
+      "label": "ANNALS",
       "biomes": [
         { "snapLeft": true, "toStage": "barrowland", "toDx": 16, "label": "BOOKS OF THE NORTH", "color": "#d9dfe4" },
         { "fromStage": "barrowland", "fromDx": 16, "beforeBreak": 0, "label": "BOOKS OF THE SOUTH", "color": "#e8d2a4" },
         { "afterBreak": 0, "snapRight": true, "label": "GLITTERING STONE", "color": "#d4e0d5" }
-      ],
-      "callouts": [
-        { "stage": "beryl-contract", "value": 100, "label": "Beryl Start", "dy": -7, "align": "start" },
-        { "stage": "dejagore-siege", "value": 46, "label": "4-Yr Vol. Loss", "dy": 14 },
-        { "stage": "taglios-shivetya", "value": 100, "label": "Shivetya Memory", "dy": -7, "align": "end" }
-      ],
-      "secondary": {
-        "label": "Cycle Volume #",
-        "shortLabel": "Volume",
-        "domain": [0, 10],
-        "color": "#286482",
-        "callouts": [
-          { "stage": "barrowland", "value": 3, "label": "Vol. 3", "dy": -7 },
-          { "stage": "stasis-underground", "value": 7, "label": "Vol. 9 Water Sleeps", "dy": 14 }
-        ]
-      }
+      ]
     },
     "ledger": {
       "label": "ANNALIST LEDGER",
@@ -500,7 +416,7 @@
           "beforeBreak": 0,
           "label": "LADY (RETROSPECTIVE) & MURGEN (SIEGE / SMOKE)",
           "sub": "Intersecting siege intervals · 2 volumes / 4 years lost",
-          "badge": { "stage": "dejagore-siege", "dx": 4, "text": "Split Pen" },
+          "badge": { "text": "Split Pen" },
           "fill": "#e6cba2",
           "stroke": "#9a5a24",
           "text": "#42240d",
@@ -622,21 +538,21 @@
       "nullable": true,
       "nullLabel": "Full Cycle (Beryl to Shivetya)",
       "stops": [
-        { "value": 0, "id": "beryl-contract", "label": "Beryl Contract", "detail": "Vol. 1 · Croaker · ~400 veterans leave Beryl for Soulcatcher" },
-        { "value": 1, "id": "tower-charm", "label": "Tower at Charm", "detail": "Vol. 1 · Croaker · ~260 left after Rebel siege of Charm" },
-        { "value": 2, "id": "juniper-turn", "label": "Juniper & Defection", "detail": "Vol. 2 · Croaker · ~140 defect to protect Darling" },
+        { "value": 0, "id": "beryl-contract", "label": "Beryl Contract", "detail": "Vol. 1 · Croaker · Veterans leave Beryl for Soulcatcher" },
+        { "value": 1, "id": "tower-charm", "label": "Tower at Charm", "detail": "Vol. 1 · Croaker · Rebel siege of Charm" },
+        { "value": 2, "id": "juniper-turn", "label": "Juniper & Defection", "detail": "Vol. 2 · Croaker · Company defects to protect Darling" },
         { "value": 3, "id": "barrowland", "label": "Barrowland Nadir", "detail": "Vol. 3 · Croaker · ~7 veterans remain to march south" },
-        { "value": 4, "id": "nar-taglios", "label": "Nar & Taglios", "detail": "Vol. 5 · Croaker · Mogaba's Nar lift strength to ~180" },
+        { "value": 4, "id": "nar-taglios", "label": "Nar & Taglios", "detail": "Vol. 5 · Croaker · Mogaba’s Nar enlist" },
         { "value": 5, "id": "dejagore-siege", "label": "Dejagore / Stormgard", "detail": "Vol. 6-7 · Lady & Murgen · Croaker captive (believed dead); 2 vols lost" },
-        { "value": 6, "id": "overlook-fall", "label": "Overlook & Shadowgate", "detail": "Vol. 8 · Murgen · ~320 take Longshadow & enter Plain" },
-        { "value": 7, "id": "stasis-underground", "label": "15-Year Stasis", "detail": "Vol. 9 · Sleepy · ~45 underground while Captured lie frozen" },
+        { "value": 6, "id": "overlook-fall", "label": "Overlook & Shadowgate", "detail": "Vol. 8 · Murgen · Forces take Longshadow & enter Plain" },
+        { "value": 7, "id": "stasis-underground", "label": "15-Year Stasis", "detail": "Vol. 9 · Sleepy · Company underground while Captured lie frozen" },
         { "value": 8, "id": "hsien-return", "label": "Rescue & Hsien", "detail": "Vol. 9-10 · Sleepy / Croaker · Captured freed; 4 yrs peace" },
         { "value": 9, "id": "taglios-shivetya", "label": "Taglios & Shivetya", "detail": "Vol. 10 · Croaker · Murgen & Sleepy fall; Shivetya body swap" }
       ]
     },
     "lenses": [
-      { "id": "primary", "label": "Active Company Headcount", "group": "Force & Record" },
-      { "id": "secondary", "label": "Annals Record Completeness", "group": "Force & Record" },
+      { "id": "primary", "label": "Company Movements", "group": "Force & Record" },
+      { "id": "secondary", "label": "Annals Record", "group": "Force & Record" },
       { "id": "croaker-captivity", "label": "Croaker Captive (Not Dead)", "group": "Parallel Strands" },
       { "id": "captured-stasis", "label": "15-Year Ice Stasis", "group": "Parallel Strands" },
       { "id": "northern-remnant", "label": "Northern Silver Spike Remnant", "group": "Parallel Strands" },
@@ -648,7 +564,7 @@
       {
         "id": "barrowland-nadir",
         "label": "Barrowland Nadir (~7 Survivors)",
-        "note": "Halts at the end of The White Rose where the Northern Company erodes from ~400 at Beryl to a handful turning south.",
+        "note": "Halts at the end of The White Rose where the Northern Company erodes from Beryl to a handful turning south.",
         "mode": "active-only",
         "step": 3
       },

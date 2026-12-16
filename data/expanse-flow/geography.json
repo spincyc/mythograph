@@ -25,7 +25,7 @@
   ],
   "spec": {
     "title": "INTERRUPTED CLEARANCE AT MEDINA",
-    "colophon": "Limit verified against Persepolis Rising Ch. 1 (pp. 20-25): text establishes >4h data age and 8-8.5h execution floor in this incident; schematic safety-margin index implies no general threshold equation, ship mass, per-gate delay, or Savage Landing transit.",
+    "colophon": "Limit verified against Persepolis Rising Ch. 1 (pp. 20-25): text establishes >4h data age and 8-8.5h execution floor in this incident. The account supplies no general threshold equation, ship mass or per-gate delay. Savage Landing brakes before crossing.",
     "calendar": "Persepolis Rising · Chapter 1 (Drummer · TSL-5 & Slow Zone)",
     "spanTag": "Local Event to >4h Replay",
     "spineLabel": "INCIDENT SPINE",
@@ -53,10 +53,9 @@
         "date": "Origin",
         "chapter": "Ch. 1 p. 25",
         "weight": 1.0,
-        "strength": 100,
+        "eventLabel": "Unannounced",
+        "recordLabel": "Freehold",
         "phase": "normal",
-        "metric": 0,
-        "secondaryMetric": 15,
         "major": true,
         "note": "Unannounced vessel departs Freehold outside Transport Union scheduling; origin is established only later when Drummer audits the replay."
       },
@@ -67,10 +66,9 @@
         "date": "Request",
         "chapter": "Ch. 1 p. 24",
         "weight": 1.0,
-        "strength": 92,
+        "eventLabel": "Hail",
+        "recordLabel": "Castila",
         "phase": "normal",
-        "metric": 0.3,
-        "secondaryMetric": 20,
         "major": false,
         "note": "Transport Union vessel Savage Landing hails Medina Station from the Castila approach requesting routine gate transit."
       },
@@ -81,10 +79,9 @@
         "date": "Cleared",
         "chapter": "Ch. 1 p. 24",
         "weight": 1.0,
-        "strength": 88,
+        "eventLabel": "Slot granted",
+        "recordLabel": "Medina",
         "phase": "normal",
-        "metric": 0.5,
-        "secondaryMetric": 24,
         "major": false,
         "note": "Medina traffic control assigns Savage Landing a compliant transit slot inside calculated Slow Zone mass-energy margins."
       },
@@ -95,10 +92,9 @@
         "date": "Spike I",
         "chapter": "Ch. 1 pp. 24-25",
         "weight": 1.05,
-        "strength": 36,
+        "eventLabel": "First spike",
+        "recordLabel": "Drive detected",
         "phase": "spike",
-        "metric": 0.8,
-        "secondaryMetric": 82,
         "major": true,
         "note": "An unexpected drive signature bursts into the Slow Zone from Freehold, driving the transit risk curve sharply upward without notice."
       },
@@ -109,10 +105,9 @@
         "date": "Revoked",
         "chapter": "Ch. 1 pp. 24-25",
         "weight": 1.05,
-        "strength": 20,
+        "eventLabel": "Slot revoked",
+        "recordLabel": "Order reversed",
         "phase": "revoked",
-        "metric": 1.0,
-        "secondaryMetric": 90,
         "major": true,
         "note": "Local Medina controllers act immediately without waiting for TSL-5, reversing Savage Landing's transit permission mid-communication."
       },
@@ -123,10 +118,9 @@
         "date": "Spike II",
         "chapter": "Ch. 1 p. 25",
         "weight": 1.05,
-        "strength": 16,
+        "eventLabel": "Second spike",
+        "recordLabel": "Gate crossed",
         "phase": "revoked",
-        "metric": 1.3,
-        "secondaryMetric": 98,
         "major": true,
         "note": "Residual signal confirms the Freehold runner crossed the second gate to Auberon, making the risk curve climb a second time for one ship."
       },
@@ -137,10 +131,9 @@
         "date": "Braked",
         "chapter": "Ch. 1 pp. 24-25",
         "weight": 1.05,
-        "strength": 66,
+        "eventLabel": "Braking",
+        "recordLabel": "Queue builds",
         "phase": "recovery",
-        "metric": 1.6,
-        "secondaryMetric": 42,
         "major": true,
         "note": "Savage Landing telemetry confirms hard emergency deceleration; no crossing occurs, averting loss while backing up scheduled queues."
       },
@@ -154,10 +147,9 @@
         "breakBefore": true,
         "breakGap": 28,
         "breakLabel": ">4h LIGHT-LAG",
-        "strength": 72,
+        "eventLabel": "Log received",
+        "recordLabel": ">4h old",
         "phase": "replay",
-        "metric": 4.2,
-        "secondaryMetric": 30,
         "major": true,
         "note": "The preserved local exchange between Medina traffic control and Savage Landing reaches TSL-5 over a delayed channel already more than four hours old."
       },
@@ -168,68 +160,18 @@
         "date": "8-8.5h Floor",
         "chapter": "Ch. 1 pp. 20-25",
         "weight": 1.25,
-        "strength": 78,
+        "eventLabel": "Audit",
+        "recordLabel": "Earliest execution",
         "phase": "replay",
-        "metric": 8.25,
-        "secondaryMetric": 25,
         "major": true,
         "note": "Earliest execution of any order from TSL-5 is 8 to 8.5 hours after a request; Drummer can audit queue fallout and counterfactual loss, never steer the crossing."
       }
     ],
     "ribbon": {
-      "keyTitle": "MARGIN",
-      "railTitle": "TRANSIT CLEARANCE MARGIN",
-      "railSubtitle": "Schematic safety headroom (0-100)",
-      "midY": 318,
-      "maxHalfHeight": 42,
-      "minHeight": 5.0,
-      "maxValue": 100,
-      "gaugeTicks": [100, 50, 20],
-      "legendSamples": [
-        { "phase": "normal", "swatchH": 15, "label": "100 Scheduled Margin" },
-        { "phase": "revoked", "swatchH": 5, "label": "16 Double-Spike Floor" },
-        { "phase": "replay", "swatchH": 11, "label": "78 Delayed Audit" }
-      ],
-      "profile": [
-        { "stage": "freehold-launch", "value": 100, "phase": "normal", "label": "Nominal", "labelDx": 44 },
-        { "stage": "castila-hail", "value": 92, "phase": "normal" },
-        { "stage": "clearance-issued", "dx": -4, "value": 88, "phase": "normal", "label": "Cleared", "labelDx": 42 },
-        { "stage": "unannounced-entry", "dx": -6, "value": 84, "phase": "normal", "fracture": true },
-        { "stage": "unannounced-entry", "dx": 6, "value": 36, "phase": "spike", "label": "Spike I", "labelDx": 42 },
-        { "stage": "clearance-revoked", "dx": -4, "value": 24, "phase": "spike", "fracture": true },
-        { "stage": "clearance-revoked", "dx": 6, "value": 20, "phase": "revoked", "label": "Revoked", "labelDx": 46 },
-        { "stage": "auberon-transit", "dx": 0, "value": 16, "phase": "revoked", "label": "Spike II", "labelDx": 44 },
-        { "stage": "aborted-brake", "dx": -6, "value": 22, "phase": "revoked", "fracture": true },
-        { "stage": "aborted-brake", "dx": 6, "value": 66, "phase": "recovery", "label": "Held", "labelDx": 42 },
-        { "stage": "archived-log", "dx": -4, "value": 72, "phase": "replay" },
-        { "stage": "drummer-tsl5", "dx": 0, "value": 78, "phase": "replay", "label": "Replay", "labelDx": -42 }
-      ],
-      "banners": [
-        { "stage": "castila-hail", "dx": 14, "yOffset": 20, "phase": "normal", "lines": ["Scheduled Union Traffic"] },
-        { "stage": "archived-log", "dx": 42, "yOffset": 17, "phase": "replay", "lines": ["Archived TSL-5 Log"] }
-      ]
-    },
-    "secondaryRibbon": {
-      "label": "Ring Queue Backlog",
-      "keyLabel": "Queue Congestion Load",
-      "railShort": "Queue Load",
-      "color": "#c99446",
-      "maxHeight": 42,
-      "minHeight": 8,
-      "seamGap": 3.5,
-      "maxValue": 100,
-      "profile": [
-        { "stage": "freehold-launch", "value": 22, "label": "Routine", "labelDx": 44 },
-        { "stage": "castila-hail", "value": 28 },
-        { "stage": "clearance-issued", "value": 34 },
-        { "stage": "unannounced-entry", "value": 58, "label": "Hold", "labelDx": 44 },
-        { "stage": "clearance-revoked", "value": 78 },
-        { "stage": "auberon-transit", "value": 92, "label": "Backlog", "labelDx": 46 },
-        { "stage": "aborted-brake", "value": 96 },
-        { "stage": "archived-log", "value": 84 },
-        { "stage": "drummer-tsl5", "value": 76, "label": "Cascading", "labelDx": -46 }
-      ],
-      "banner": { "stage": "clearance-revoked", "dx": -26, "dy": 4, "value": 78, "text": "Transport Union Queue Cascade" }
+      "keyTitle": "TRAFFIC",
+      "railTitle": "MEDINA CLEARANCE",
+      "railSubtitle": "Events in sequence",
+      "midY": 318
     },
     "strands": [
       {
@@ -239,15 +181,14 @@
         "badges": ["No Crossing"],
         "note": "Receiving Medina's mid-communication revocation, Savage Landing executes a hard braking burn verified in telemetry. The ship never enters the gate.",
         "color": "#2f6b47",
-        "minHalf": 6.5,
         "waypoints": [
-          { "stage": "clearance-revoked", "dx": 6, "yOffset": -26, "value": 35 },
-          { "stage": "auberon-transit", "dx": 0, "yOffset": -62, "value": 35 },
-          { "stage": "aborted-brake", "dx": 4, "yOffset": -76, "value": 35 }
+          { "stage": "clearance-revoked", "dx": 6, "yOffset": -26 },
+          { "stage": "auberon-transit", "dx": 0, "yOffset": -62 },
+          { "stage": "aborted-brake", "dx": 4, "yOffset": -76 }
         ],
         "terminal": { "kind": "saved" },
         "labels": [
-          { "stage": "auberon-transit", "dx": 8, "yOffset": -60, "text": "BRAKING TELEMETRY", "onRibbon": true, "size": 8.2 },
+          { "stage": "auberon-transit", "dx": 8, "yOffset": -45, "text": "BRAKING TELEMETRY", "size": 8.2 },
           { "stage": "aborted-brake", "dx": -18, "yOffset": -94, "text": "Crossing prevented", "italic": true }
         ]
       },
@@ -258,16 +199,15 @@
         "badges": ["Conditional Only"],
         "note": "In Ch. 1 (p. 25), Drummer considers what might have happened had Savage Landing continued through the gate on top of the Freehold ship's dual spike. No transit or loss occurred.",
         "color": "#a63429",
-        "hatched": true,
-        "minHalf": 5.5,
+        "projected": true,
         "waypoints": [
-          { "stage": "castila-hail", "dx": 14, "yOffset": 46, "value": 24 },
-          { "stage": "clearance-revoked", "dx": 0, "yOffset": 58, "value": 24 },
-          { "stage": "aborted-brake", "dx": 6, "yOffset": 62, "value": 16 }
+          { "stage": "castila-hail", "dx": 14, "yOffset": 46 },
+          { "stage": "clearance-revoked", "dx": 0, "yOffset": 58 },
+          { "stage": "aborted-brake", "dx": 6, "yOffset": 62 }
         ],
         "terminal": { "kind": "zero", "text": "?" },
         "labels": [
-          { "stage": "clearance-revoked", "dx": 2, "yOffset": 76, "text": "Conditional: had Savage Landing continued (open)", "italic": true }
+          { "stage": "clearance-revoked", "dx": 2, "yOffset": 43, "text": "If Savage Landing had continued", "italic": true }
         ]
       },
       {
@@ -278,15 +218,14 @@
         "note": "Because data arrives over four hours old at TSL-5, the earliest execution of a command sent after a request is 8 to 8.5 hours — proving Drummer's playback cursor cannot act as live gate control.",
         "color": "#6a3a7a",
         "hatched": true,
-        "minHalf": 7.5,
         "waypoints": [
-          { "stage": "archived-log", "dx": -22, "yOffset": -54, "value": 42 },
-          { "stage": "archived-log", "dx": 42, "yOffset": -54, "value": 42 },
-          { "stage": "drummer-tsl5", "dx": -6, "yOffset": -54, "value": 42 }
+          { "stage": "archived-log", "dx": -22, "yOffset": -54 },
+          { "stage": "archived-log", "dx": 42, "yOffset": -54 },
+          { "stage": "drummer-tsl5", "dx": -6, "yOffset": -54 }
         ],
         "terminal": { "kind": "saved" },
         "labels": [
-          { "stage": "archived-log", "dx": 74, "yOffset": -51, "text": "8-8.5h FLOOR", "onRibbon": true, "size": 8.4 }
+          { "stage": "archived-log", "dx": 74, "yOffset": -40, "text": "8-8.5h FLOOR", "size": 8.4 }
         ]
       }
     ],
@@ -445,33 +384,13 @@
       }
     ],
     "metricSeries": {
-      "label": "LATENCY & RISK",
-      "unit": "h",
-      "domain": [0, 9],
-      "ticks": [8, 4, 0],
-      "color": "#4f8aa8",
-      "fillColor": "#284558",
+      "label": "TRAFFIC LOG",
       "biomes": [
         { "snapLeft": true, "toStage": "unannounced-entry", "toDx": -16, "label": "NOMINAL QUEUE", "color": "#23394a" },
         { "fromStage": "unannounced-entry", "fromDx": -16, "toStage": "aborted-brake", "toDx": -16, "label": "DOUBLE RISK SPIKE", "color": "#4a2725" },
         { "fromStage": "aborted-brake", "fromDx": -16, "beforeBreak": 0, "label": "SAFE HOLD", "color": "#243d30" },
         { "afterBreak": 0, "snapRight": true, "label": "TSL-5 DELAYED REPLAY", "color": "#382644" }
-      ],
-      "callouts": [
-        { "stage": "freehold-launch", "value": 0, "label": "0h Local", "dy": -7, "align": "start" },
-        { "stage": "archived-log", "value": 4.2, "label": ">4h Data Age", "dy": -7 },
-        { "stage": "drummer-tsl5", "value": 8.25, "label": "8-8.5h Exec", "dy": 14, "align": "end" }
-      ],
-      "secondary": {
-        "label": "Dual Risk Pulse",
-        "shortLabel": "Risk curve",
-        "domain": [0, 110],
-        "color": "#d65a47",
-        "callouts": [
-          { "stage": "unannounced-entry", "value": 82, "label": "Spike I (Slow Zone)", "dy": -7 },
-          { "stage": "auberon-transit", "value": 98, "label": "Spike II (Auberon)", "dy": 14 }
-        ]
-      }
+      ]
     },
     "ledger": {
       "label": "CONTROL LEDGER",
@@ -494,7 +413,7 @@
           "toDx": -14,
           "label": "FREEHOLD BREACH · MEDINA REVOKES CLEARANCE",
           "sub": "Local control acts immediately; Freehold clears Auberon",
-          "badge": { "stage": "clearance-revoked", "dx": 4, "text": "Revoked" },
+          "badge": { "text": "Revoked" },
           "fill": "#e4beb8",
           "stroke": "#a63429",
           "text": "#4c120d",
@@ -618,8 +537,8 @@
       ]
     },
     "lenses": [
-      { "id": "primary", "label": "Clearance Safety Margin", "group": "Traffic Streams" },
-      { "id": "secondary", "label": "Ring Queue Backlog", "group": "Traffic Streams" },
+      { "id": "primary", "label": "Clearance Decisions", "group": "Traffic Streams" },
+      { "id": "secondary", "label": "Traffic Log", "group": "Traffic Streams" },
       { "id": "freehold-rogue", "label": "Unannounced Freehold Ship", "group": "Ship Tracks" },
       { "id": "savage-landing-abort", "label": "Savage Landing (Aborted)", "group": "Ship Tracks" },
       { "id": "counterfactual-loss", "label": "Hypothesis (Possible Loss)", "group": "Conditional & Replay" },

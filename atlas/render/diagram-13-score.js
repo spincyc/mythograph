@@ -378,7 +378,7 @@
       hdr.subtitle ||
       geo?.subtitle ||
       s.summary ||
-      "Synchronized multi-stave score distinguishing direct stage cues, vocal lines, and internal recollections";
+      "Multi-stave score distinguishing direct stage cues, vocal lines, and internal recollections";
     const kicker = hdr.kicker || geo?.kicker || "MYTHOGRAPH · ACOUSTIC & CUE SCORE";
     const edition = hdr.edition || geo?.edition || s.edition || "";
     const anchorsStr = Array.isArray(s.anchors) && s.anchors.length ? `Anchors: ${s.anchors.join(" · ")}` : "";
@@ -464,6 +464,7 @@
           dynamic: rc.dynamic ? String(rc.dynamic) : "",
           intensity: parseDynamicLevel(rc.dynamic, rc.intensity),
           echoOf: rc.echoOf ? String(rc.echoOf) : null,
+          syncGroup: rc.syncGroup || null,
           locator: rc.locator ? String(rc.locator) : `${axisLabel} ${line}`,
           evidence: String(rc.evidence || "primary"),
           note: rc.note ? String(rc.note) : "",
@@ -474,6 +475,7 @@
       .sort((a, b) => a.line - b.line || a.order - b.order || a.origIdx - b.origIdx);
 
     const cueById = new Map(cues.map((q) => [q.id, q]));
+    const sharesMoment = (q, other) => q === other || (q.syncGroup && q.syncGroup === other.syncGroup);
 
     // Build bidirectional echo graph so clicking either source or echo highlights the full chain
     const echoChildren = new Map(cues.map((q) => [q.id, []]));
@@ -539,6 +541,7 @@
             }
           }
         }
+        for (const c of cues) if (sharesMoment(q, c)) focusCueIds.add(c.id);
       } else if (staveMap.has(dynFocusId)) {
         focusLabel = staveMap.get(dynFocusId).label;
         for (const q of cues) {
@@ -641,18 +644,16 @@
       }
     }
 
-    // Active simultaneous cues at conductorLine
-    const coincidenceTol = Math.max(1.2, rawSpan * 0.035);
+    // Pages and measures locate text. Only an explicit group joins a selected
+    // cue to other staves. A free playhead shows the text at its position.
     const activeAtConductor = new Set();
     if (conductorLine !== null) {
       for (const q of cues) {
-        if (q.endLine !== null && conductorLine >= q.line - coincidenceTol * 0.4 && conductorLine <= q.endLine + coincidenceTol * 0.4) {
-          activeAtConductor.add(q.id);
-        } else if (Math.abs(q.line - conductorLine) <= coincidenceTol) {
-          activeAtConductor.add(q.id);
-        }
+        const active = conductorCue
+          ? sharesMoment(q, conductorCue)
+          : q.line <= conductorLine && conductorLine <= (q.endLine ?? q.line);
+        if (active) activeAtConductor.add(q.id);
       }
-      if (conductorCue) activeAtConductor.add(conductorCue.id);
     }
 
     const cueAlpha = (q) => {
@@ -1090,7 +1091,7 @@
           });
 
           // Untied off-excerpt tail for reported cues with no echoOf
-          if (q.kind === "reported" && !q.echoOf) {
+          if (q.kind === "reported" && !q.echoOf && !q.syncGroup) {
             const tailX = Math.max(scoreX0, p.x - 24);
             scene.line(tailX, p.y, p.x - 8, p.y, {
               stroke: pal.stroke,
@@ -1229,6 +1230,7 @@
 
           const relIds = [
             st.id,
+            ...cues.filter((c) => c !== q && sharesMoment(q, c)).map((c) => c.id),
             ...(q.echoOf ? [q.echoOf, `tie:${q.echoOf}->${q.id}`] : []),
             ...(echoChildren.get(q.id) || []).flatMap((ch) => [ch.id, `tie:${q.id}->${ch.id}`]),
           ];
@@ -1250,7 +1252,7 @@
               .join(" "),
             color: pal.stroke,
             relatedIds: Array.from(new Set(relIds)),
-            meta: { kind: "cue", line: q.line, lane: q.lane, cueKind: q.kind, agent: q.agent },
+            meta: { kind: "cue", line: q.line, lane: q.lane, cueKind: q.kind, agent: q.agent, clickPatch: { step: cues.indexOf(q), focusId: null } },
           });
         });
       }
@@ -1308,7 +1310,7 @@
         ? `CONDUCTOR: ${conductorCue.locator}`
         : focusLabel
           ? `SOLO: ${focusLabel}`
-          : `${cues.length} synchronized entries`;
+          : `${cues.length} cues in reading order`;
     scene.text(modeSummary, rightEdge - 12, railY + 15.5, {
       size: 8.1,
       italic: true,
@@ -1426,6 +1428,7 @@
           note: footStr,
           color: pal.stroke,
           relatedIds: [q.id, q.lane, ...(q.echoOf ? [q.echoOf] : [])],
+          meta: { clickPatch: { step: cues.indexOf(q), focusId: null } },
         });
       });
     });
@@ -1439,13 +1442,15 @@
         : conductorLine !== null
           ? `${axisLabel} ${Math.round(conductorLine)}`
           : focusLabel || (dynMode ? `Mode: ${dynMode}` : `Solo: ${dynLens || dynFilterIds[0]}`);
+      const source = cueById.get(conductorCue?.echoOf);
       const rSub = actList.length
-        ? `${actList.length} simultaneous cue${actList.length > 1 ? "s" : ""}: ${actList.map((q) => q.agent).join(", ")}`
+        ? [actList.map((q) => q.agent).join(", "), source && `Echo of ${source.agent} (${source.locator})`].filter(Boolean).join(" · ")
         : `${directCount} direct cues · ${voiceCount} voices · ${reportCount} reports`;
       readout = {
         title: rTitle,
         subtitle: rSub,
         summary: `${rTitle} · ${rSub}`,
+        activeCueIds: actList.map((q) => q.id),
         metrics: [
           { label: "Direct Cues", value: String(directCount) },
           { label: "Voices", value: String(voiceCount) },

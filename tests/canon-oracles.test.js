@@ -50,16 +50,36 @@ function projection(g, preset) {
 function expectedProjection(sheet, original) {
   const p = { ...original };
   const hotspots = {
+    "mrs-dalloway-score": 30, // The sparrows and Septimus's hearing have separate cues.
     "sorcerers-house-testimony": 47,
     "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
     "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
   };
   if (sheet === "aeneid-itinerary") p.hotspots += 3;
-  if (p.id === "part6-flood-surge") p.hotspots = 79;
+  if (p.id === "claim-validity-floor") p.key = "m=evidence";
+  // Compare only the two local branches in the strip. Every state stays on the tree.
+  if (p.id === "flip-time-golem-gate") p.hotspots = 33;
+  if (p.id === "flip-veracruz-departure") p.hotspots = 34;
+  // Old links now select actual scenes. Only the seven parts, journal and
+  // three events (or the eight Sepich divisions) have hit targets.
+  if (sheet === "piranesi-concordance") {
+    p.hotspots = 11;
+    p.key = {
+      "exact-base-only": "s=1", "merged-plurals-erasure": "l=erasure",
+      "density-rank-parts": "f=j2-excised", "part6-flood-surge": "s=6",
+      "statues-across-worlds": "l=statue;s=7",
+    }[p.id];
+  }
   if (sheet === "suttree-concordance") {
-    p.hotspots = ["twin-and-dead-double", "typhoid-and-mcanally-finale"].includes(p.id) ? 79 : 81;
+    p.hotspots = 8;
+    p.key = {
+      "exact-lexical-anchors": "l=river;s=0", "merged-thematic-recurrence": "l=rivers;s=5",
+      "density-rate-ranking": "s=4", "twin-and-dead-double": "l=twin",
+      "typhoid-and-mcanally-finale": "s=7",
+    }[p.id];
   }
   if (sheet in hotspots) p.hotspots = hotspots[sheet];
+  if (p.id === "eleven-thirty-double-chime") p.key = "f=st-margaret-1130;s=6";
   if (p.id === "confrontation-finis-africae") p.key = "f=act-11;s=18";
   if (p.id === "book-xxiv-ransom-step") p.key = "s=8";
   if (p.id === "forecastle-lays") p.key = "f=queequeg-lay;s=1";
@@ -238,7 +258,7 @@ function checkContent(fixture, rule, g) {
     }
     case "unsupported":
       assert.ok(s.units.length && s.cells.length, id);
-      assert.ok(s.units.every(u => u.unavailable && u.tokens === 0 && !("sha256" in u)), id);
+      assert.ok(s.units.every(u => u.unavailable && !("tokens" in u) && !("sha256" in u)), id);
       assert.ok(s.cells.every(c => c.unavailable && !Object.keys(c).some(key => /offsets$/i.test(key))), id);
       break;
     default: assert.fail(`unknown rule ${rule}`);
@@ -256,6 +276,7 @@ test("Wave 21 · forty spatial, chronology, relation and analytical counterexamp
       const field = target.split("/").pop();
       let record = pointer(changed, target.slice(0, target.lastIndexOf("/")));
       // The revised sequences change the array index of these witnesses.
+      if (fixture.id === "mrs-dalloway-score") record = byId(changed.spec.cues, "st-margaret-1130");
       if (rule === "night") record = byId(changed.events, "nr-d7-night2");
       if (rule === "typed-kin") {
         const [from, to] = fixture.relation;

@@ -921,7 +921,10 @@
         : 0;
     const dynBar = $("dynamicBar");
     const dynBarH = dynBar && !dynBar.hidden ? Math.max(62, (dynBar.offsetHeight || 48) + 18) : 0;
-    const bottomInset = mobileDrawerH + (!$("dock").hidden ? 96 : dynBarH || 24);
+    const dock = $("dock");
+    const dockGap = window.innerWidth <= 720 && !mobileDrawerH ? 56 : 14;
+    const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
+    const bottomInset = mobileDrawerH + (dockHeight || dynBarH || 24);
     const pad = MR.viewW < 620 ? 10 : 24;
     const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
     const availH = Math.max(120, MR.viewH - bottomInset - 2 * pad);
@@ -1239,16 +1242,21 @@
           MR.selectedDiagHit = null;
           drawHover();
         } else if (DIAG_HIT_KINDS.has(MR.tap.hit?.kind)) {
-          const handledExclusively = MR.tap.hit.kind === "ditem" && MR.handleDynamicHit?.(MR.tap.hit, e);
-          if (!handledExclusively) {
-            MR.selectedDiagHit = MR.tap.hit;
-            drawHover();
-            MR.openDiagramCallout?.(MR.tap.hit);
-          }
+          const hit = MR.tap.hit;
+          MR.selectDiagramMark(() => {
+            const handledExclusively = hit.kind === "ditem" && MR.handleDynamicHit?.(hit, e);
+            if (!handledExclusively) {
+              MR.selectedDiagHit = hit;
+              drawHover();
+              MR.openDiagramCallout?.(hit);
+            }
+            return true;
+          });
         } else {
           if (MR.selectedDiagHit) {
             MR.selectedDiagHit = null;
             drawHover();
+            MR.syncDynamicUrlHash({ preserveView: true });
           }
           if (MR.tap.hit?.kind === "stop") {
             MR.openCallout(MR.tap.hit.badge);

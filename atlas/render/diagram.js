@@ -130,7 +130,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
             value: idx,
             id: String(st.id || idx),
             label: cleanLabel(st.place || st.id),
-            detail: [st.date, st.strength !== undefined ? `Strength ${st.strength}` : ""].filter(Boolean).join(" · "),
+            detail: [st.date, Number.isFinite(st.strength) && sp.ribbon?.unit && sp.ribbon.source ? `${st.strength} ${sp.ribbon.unit}` : st.eventLabel].filter(Boolean).join(" · "),
           })),
         };
       }
@@ -488,6 +488,12 @@ const AtlasDiagram = ((sceneMod, registry) => {
     } else if (arch === "concordance") {
       const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
       const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];
+      if (units.length && units.every(u => u.unavailable || u.status === "unavailable")) {
+        const entries = sp.inset ? [...units, sp.inset, ...(sp.inset.events || [])] : units;
+        out.entities = entries.map(item => ({ id: item.id, label: cleanLabel(item.label || item.id), kind: "scene" }));
+        out.modes = [{ id: "all", label: "Scene index" }];
+        return out;
+      }
       out.defaultMode = "all";
       out.modes = [
         { id: "all", label: "All Occurrences" },
@@ -928,38 +934,6 @@ const AtlasDiagram = ((sceneMod, registry) => {
       ];
       out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
       out.clickAction = "scrub";
-    } else if (arch === "concordance") {
-      const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
-      const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "All Occurrences" },
-        { id: "exact", label: "Exact Tokens" },
-        { id: "thematic", label: "Merged & Thematic" },
-        { id: "density-sort", label: "Density (‰)" },
-      ];
-      if (units.length) {
-        out.scrubber = {
-          kind: "stage",
-          label: "Textual Unit",
-          min: 0,
-          max: units.length - 1,
-          step: 1,
-          nullable: true,
-          stops: units.map((u, idx) => ({
-            value: idx,
-            id: String(u.id || `u-${idx}`),
-            label: cleanLabel(u.shortLabel || u.locator || u.label || `Unit ${idx + 1}`),
-            detail: u.tokens ? `${u.tokens} tokens` : "",
-          })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Motifs", group: "motif" },
-        ...motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), group: "motif" })),
-      ];
-      out.entities = motifs.map((m) => ({ id: String(m.id || m.term), label: cleanLabel(m.label || m.term || m.id), kind: "motif" }));
-      out.clickAction = "isolate";
     }
 
     return out;

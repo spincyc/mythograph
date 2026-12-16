@@ -2455,10 +2455,15 @@ function geometry(spec, file, origin = file, options = {}) {
   const passageModes = ["land", "sea", "river", "air", "portal", "starship"];
   const passages = list(paths, pathAt).map((p, i) => {
     const loc = pathAt + "[" + i + "]";
-    record(p, loc, ["from", "to", "via", "names", "directed", "mode"]);
+    record(p, loc, ["from", "to", "via", "names", "directed", "mode", "break"]);
     for (const k of ["from", "to"])
       expect(hasStop(string(p[k], loc + "." + k)), loc + "." + k, "unknown stop " + p[k]);
     const directed = boolean(p.directed ?? false, loc + ".directed");
+    const interruption = Object.hasOwn(p, "break") ? string(p.break, loc + ".break") : null;
+    if (interruption) {
+      for (const key of ["via", "mode"])
+        expect(!Object.hasOwn(p, key), loc + "." + key, "a break cannot specify " + key);
+    }
     let mode;
     if (Object.hasOwn(p, "mode")) {
       mode = string(p.mode, loc + ".mode");
@@ -2476,7 +2481,7 @@ function geometry(spec, file, origin = file, options = {}) {
     return {
       from: p.from,
       to: p.to,
-      via: line(p.via, loc + ".via", 1, false),
+      ...(interruption ? { break: interruption } : { via: line(p.via, loc + ".via", 1, false) }),
       ...(directed ? { directed: true } : {}),
       ...(mode ? { mode } : {}),
       ...(names ? { names } : {}),

@@ -2,44 +2,42 @@
   "chart": "diagram",
   "archetype": "concordance",
   "preferDark": false,
-  "kicker": "MYTHOGRAPH · MOTIF & LEXICAL CONCORDANCE GRID · PLATE II",
-  "subtitle": "Susanna Clarke (2020) · Motifs in Parts 1–7 and the missing Journal 2",
-  "edition": "Bloomsbury (2020) · Parts 1–7 Structural Motif Index",
-  "note": "Follow tides, statues, the albatross and traces of erasure through the seven parts of Piranesi. The scene locators are inferred. Journal 2 is a damaged object in the story, separate from the published parts. Lexical counts and rates require a complete text for each part, an edition digest and a reproducible tokenizer.",
+  "kicker": "MYTHOGRAPH · SCENE INDEX",
+  "subtitle": "How does a gull’s nest restore an interview from years before?",
+  "edition": "Susanna Clarke · Bloomsbury (2020)",
+  "note": "The seven published parts follow the order of disclosure. Journal 2 belongs to the story. The interview in Battersea took place in 2012, years before Piranesi recovered the pages. Scene locators are inferred unless marked otherwise.",
   "sources": [
     "https://en.wikipedia.org/wiki/Piranesi_(novel)",
     "https://en.wikipedia.org/wiki/Susanna_Clarke",
     "https://susannaclarke.uk/",
     "https://www.theguardian.com/books/2020/sep/17/piranesi-by-susanna-clarke-review-an-elegant-study-in-solitude",
-    "https://www.litcharts.com/lit/piranesi"
+    "https://www.litcharts.com/lit/piranesi",
+    "https://timesofindia.indiatimes.com/life-style/books/features/exclusive-excerpt-piranesi-by-susanna-clarke/articleshow/78364526.cms",
+    "https://www.litcharts.com/lit/piranesi/part-5"
   ],
   "stops": [
-    { "name": "Part 1 · The Man Who Is Called Piranesi", "at": [260, 188], "major": true, "note": "Ninth Vestibule three-tide convergence, Journals 1–10, and statue galleries." },
-    { "name": "Journal 2 · Excised (Unavailable)", "at": [380, 188], "major": true, "note": "The gull-nest scraps belong to a journal within the story. The index keeps it separate from the seven published parts." },
-    { "name": "Part 3 · The Prophet", "at": [624, 188], "note": "Laurence Arne-Sayles names Ketterley; 'Ovenden' under O exposes altered Journal 21 numbering." },
-    { "name": "Part 4 · 16 & Gull-Nest Scraps", "at": [746, 188], "major": true, "note": "Scraps from a gull’s nest, yellow chalk directions and a blue reply precede the question in pebbles that names Matthew." },
-    { "name": "Part 6 · Four-Tide Flood", "at": [990, 188], "major": true, "note": "Day 27 Month 9 convergence drowns Ketterley while Piranesi and Raphael climb the Horned Giant." },
-    { "name": "Part 7 · Return to London", "at": [1112, 188], "note": "Gregorian dates resume (26 Nov 2018); London passers-by recognized through memories of House statues." }
+    { "name": "Part 1 · The Ninth Vestibule", "at": [420, 158], "note": "Piranesi tests his calculations as three tides meet among the statues. He records the day in the Year of the Albatross." },
+    { "name": "Part 2 · The Other", "at": [420, 275], "note": "The Other warns Piranesi about a stranger. Piranesi recalls the white cross of an albatross in flight." },
+    { "name": "Part 3 · The Prophet", "at": [420, 391], "note": "A reference in the index points to Journal 21. The numbers on the journals have changed." },
+    { "name": "Part 4 · The gulls’ nests", "at": [420, 508], "note": "Piranesi retrieves torn paper. Yellow chalk, a blue reply and a question in pebbles lead to the name Matthew." },
+    { "name": "Part 5 · Matthew", "at": [420, 624], "note": "Piranesi reads an older account of the interview in Battersea and recognizes his captor." },
+    { "name": "Part 6 · The flood", "at": [420, 740], "note": "Four tides converge. Piranesi replaces the erased warning and climbs the statue of the Horned Giant with Raphael." },
+    { "name": "Part 7 · Return to London", "at": [420, 857], "note": "The journal resumes Gregorian dates. In London, passers-by remind the narrator of statues in the House." },
+    { "name": "Journal 2 · Torn pages", "at": [1110, 190], "note": "The missing pages lead from the Second Northern Hall to the gulls’ nests and back. Reading the pieces takes Piranesi further back in time." }
   ],
   "spec": {
     "work": "Piranesi",
-    "edition": "Bloomsbury (2020) · Parts 1–7 Structural Index",
-    "tokenizer": "Unavailable for this edition",
+    "bookmarkStepIds": ["part-1", "j2-excised", "part-2", "part-3", "part-4", "part-5", "part-6", "part-7"],
+    "edition": "Susanna Clarke · Bloomsbury (2020)",
     "scope": "Seven uncollated parts · Journal 2 is a separate narrative object",
     "summary": "Inferred scene locators for motifs and traces of erasure in seven parts.",
-    "anchors": [
-      "data/piranesi-timeline/geography.json#pir-three-tides",
-      "data/piranesi-timeline/geography.json#pir-index",
-      "data/piranesi-timeline/geography.json#pir-part4-fragments",
-      "data/piranesi-timeline/geography.json#pir-part6-wave",
-      "data/piranesi-timeline/geography.json#pir-city"
-    ],
+    "anchors": ["data/piranesi-timeline/geography.json#pir-three-tides", "data/piranesi-timeline/geography.json#pir-index", "data/piranesi-timeline/geography.json#pir-part4-fragments", "data/piranesi-timeline/geography.json#pir-part5-truth", "data/piranesi-timeline/geography.json#pir-battersea-trap", "data/piranesi-timeline/geography.json#pir-part6-wave", "data/piranesi-timeline/geography.json#pir-city"],
     "header": {
-      "title": "Piranesi — Tides, Albatross, Statues & Journals",
-      "subtitle": "Inferred motif locations · Lexical counts and rates unavailable for all seven parts",
-      "kicker": "MYTHOGRAPH · LEXICAL CONCORDANCE",
-      "footerLeft": "Crosshatching marks unavailable text. All zeros reflect the absence of processed text.",
-      "footerRight": "Piranesi (2020) · Curated Structural Index"
+      "title": "Piranesi · The torn pages",
+      "subtitle": "How does a gull’s nest restore an interview from years before?",
+      "kicker": "MYTHOGRAPH · SCENE INDEX",
+      "footerLeft": "Scene paraphrases · Part locators are inferred. The first day of the ninth month records the recovery.",
+      "footerRight": "The text has not been measured."
     },
     "motifs": [
       { "id": "tide", "term": "tide", "label": "tide", "rule": "exact", "group": "tide", "color": "#1f5a7a", "note": "Ninth Vestibule convergence (Pt. 1), tide-tables, and the lethal four-tide Flood (Pt. 6)." },
@@ -51,14 +49,13 @@
       { "id": "erasure", "term": "erasure", "label": "erasure / trace", "rule": "thematic", "color": "#6a3a7a", "note": "Thematic audit of torn gull-nest scraps, altered numbering, yellow chalk, and erased flood warning." }
     ],
     "units": [
-      { "id": "part-1", "shortLabel": "Pt. 1", "label": "Part 1 · Piranesi", "locator": "Part One · First Day of the Fifth Month", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "j2-excised", "shortLabel": "J.2 (N/A)", "label": "Journal 2 (Excised)", "locator": "Nov–Dec 2012 · Torn by Ketterley (excluded)", "tokens": 0, "unavailable": true, "evidence": "primary" },
-      { "id": "part-2", "shortLabel": "Pt. 2", "label": "Part 2 · The Other", "locator": "Part Two · Warning of 16 & Albatross", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "part-3", "shortLabel": "Pt. 3", "label": "Part 3 · Prophet", "locator": "Part Three · Arne-Sayles & Ovenden Index", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "part-4", "shortLabel": "Pt. 4", "label": "Part 4 · 16", "locator": "Part Four · Gull Nest, Yellow Chalk & Pebbles", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "part-5", "shortLabel": "Pt. 5", "label": "Part 5 · Matthew", "locator": "Part Five · Events of 15 November 2012", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "part-6", "shortLabel": "Pt. 6", "label": "Part 6 · Flood", "locator": "Part Six · Day 27 Month 9 Four-Tide Wave", "tokens": 0, "evidence": "inferred", "unavailable": true },
-      { "id": "part-7", "shortLabel": "Pt. 7", "label": "Part 7 · Return", "locator": "Part Seven · 26 November 2018 & London", "tokens": 0, "evidence": "inferred", "unavailable": true }
+      { "id": "part-1", "shortLabel": "Pt. 1", "label": "Part 1 · The Ninth Vestibule", "locator": "First day of the fifth month", "evidence": "inferred", "unavailable": true, "excerpt": "Piranesi tests his calculations as three tides meet among the statues. He records the day in the Year of the Albatross.", "motifIds": ["tide", "statue", "journal", "albatross"] },
+      { "id": "part-2", "shortLabel": "Pt. 2", "label": "Part 2 · The Other", "locator": "A warning about 16", "evidence": "inferred", "unavailable": true, "excerpt": "The Other warns Piranesi about a stranger. Piranesi recalls the white cross of an albatross in flight.", "motifIds": ["albatross"] },
+      { "id": "part-3", "shortLabel": "Pt. 3", "label": "Part 3 · The Prophet", "locator": "Ovenden under O", "evidence": "inferred", "unavailable": true, "excerpt": "A reference in the index points to Journal 21. The numbers on the journals have changed.", "motifIds": ["journal", "erasure"] },
+      { "id": "part-4", "shortLabel": "Pt. 4", "label": "Part 4 · The gulls’ nests", "locator": "The western halls", "evidence": "inferred", "unavailable": true, "excerpt": "Piranesi retrieves torn paper. Yellow chalk, a blue reply and a question in pebbles lead to the name Matthew.", "motifIds": ["journal", "erasure"] },
+      { "id": "part-5", "shortLabel": "Pt. 5", "label": "Part 5 · Matthew", "locator": "The reconstructed pages", "evidence": "inferred", "unavailable": true, "excerpt": "Piranesi reads an older account of the interview in Battersea and recognizes his captor.", "motifIds": ["journal", "erasure"] },
+      { "id": "part-6", "shortLabel": "Pt. 6", "label": "Part 6 · The flood", "locator": "Day 27 of the ninth month", "evidence": "inferred", "unavailable": true, "excerpt": "Four tides converge. Piranesi replaces the erased warning and climbs the statue of the Horned Giant with Raphael.", "motifIds": ["tide", "erasure", "statue"] },
+      { "id": "part-7", "shortLabel": "Pt. 7", "label": "Part 7 · Return to London", "locator": "26 November 2018", "evidence": "inferred", "unavailable": true, "excerpt": "The journal resumes Gregorian dates. In London, passers-by remind the narrator of statues in the House.", "motifIds": ["journal", "statue"] }
     ],
     "cells": [
       { "motifId": "tide", "unitId": "part-1", "locator": "Part 1 · Ninth Vestibule", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 1 · Ninth Vestibule" },
@@ -118,116 +115,63 @@
       { "motifId": "erasure", "unitId": "part-7", "locator": "Part 7 · Dual-life reconciliation", "unavailable": true, "evidence": "inferred", "excerpt": "Inferred locator · Part 7 · Dual-life reconciliation" }
     ],
     "excerpts": [
-      {
-        "id": "ex-p1-tides",
-        "motifId": "tide",
-        "unitId": "part-1",
-        "rule": "thematic",
-        "locator": "Part 1 · First Day of the Fifth Month · Ninth Vestibule",
-        "text": "Paraphrase · Piranesi opens his journals testing tidal calculations as three tides converge—establishing the House's rhythm before the Flood.",
-        "evidence": "inferred"
-      },
-      {
-        "id": "ex-p4-erasure",
-        "motifId": "erasure",
-        "unitId": "part-4",
-        "rule": "thematic",
-        "locator": "Part 4 · 88th Western Hall gull nest & yellow chalk",
-        "text": "Paraphrase · Shredded Journal 2 scraps, replies in yellow and white chalk, and stones spelling Matthew Rose Sorensen reveal traces of erasure.",
-        "evidence": "inferred"
-      },
-      {
-        "id": "ex-p6-flood",
-        "motifId": "tide",
-        "unitId": "part-6",
-        "rule": "thematic",
-        "locator": "Part 6 · Day 27 Month 9 · Four-Tide Convergence",
-        "text": "Paraphrase · Four tides converge and drown Ketterley while Piranesi and Raphael climb the Horned Giant.",
-        "evidence": "inferred"
-      },
-      {
-        "id": "ex-p7-statues",
-        "motifId": "statue",
-        "unitId": "part-7",
-        "rule": "thematic",
-        "locator": "Part 7 · Closing entry · London streets",
-        "text": "Paraphrase · Back in Gregorian London, the narrator recognizes ordinary strangers through memories of the House's marble statues—merging both worlds.",
-        "evidence": "inferred"
-      }
-    ]
+      { "id": "ex-p1-tides", "motifId": "tide", "unitId": "part-1", "rule": "thematic", "locator": "Part 1 · First Day of the Fifth Month · Ninth Vestibule", "text": "Paraphrase · Piranesi opens his journals testing tidal calculations as three tides converge—establishing the House's rhythm before the Flood.", "evidence": "inferred" },
+      { "id": "ex-p4-erasure", "motifId": "erasure", "unitId": "part-4", "rule": "thematic", "locator": "Part 4 · 88th Western Hall gull nest & yellow chalk", "text": "Paraphrase · Scraps from gulls’ nests, yellow chalk directions, a blue reply and a question in pebbles lead Piranesi to the name Matthew.", "evidence": "inferred" },
+      { "id": "ex-p6-flood", "motifId": "tide", "unitId": "part-6", "rule": "thematic", "locator": "Part 6 · Day 27 Month 9 · Four-Tide Convergence", "text": "Paraphrase · Four tides converge and drown Ketterley while Piranesi and Raphael climb the Horned Giant.", "evidence": "inferred" },
+      { "id": "ex-p7-statues", "motifId": "statue", "unitId": "part-7", "rule": "thematic", "locator": "Part 7 · Closing entry · London streets", "text": "Paraphrase · Back in Gregorian London, the narrator recognizes ordinary strangers through memories of the House's marble statues—merging both worlds.", "evidence": "inferred" }
+    ],
+    "inset": {
+      "id": "j2-excised",
+      "label": "Journal 2 · Torn pages",
+      "locator": "A damaged journal in the House",
+      "evidence": "inferred",
+      "excerpt": "The missing pages lead from the Second Northern Hall to the gulls’ nests and back. Reading the pieces takes Piranesi further back in time.",
+      "events": [
+        { "id": "pir-part4-fragments", "label": "Recovery · Eighty-Eighth Western Hall", "unitId": "part-4", "locator": "Part 4 · First day of the ninth month", "evidence": "primary", "refs": [5], "excerpt": "No gulls are in the hall. Fresh droppings on the statues suggest recent use. Piranesi frees 79 scraps of paper from the seaweed of 35 nests." },
+        { "id": "pir-part5-truth", "label": "Reconstruction · Second Northern Hall", "unitId": "part-5", "locator": "Part 5 · Matthew’s account", "evidence": "secondary", "refs": [6], "excerpt": "Back in the hall, Piranesi fits pieces of writing together. The restored account reveals who brought him to the House." },
+        { "id": "pir-battersea-trap", "label": "Earlier interview · Battersea", "unitId": "part-5", "locator": "Part 5 · 15 November 2012", "evidence": "secondary", "refs": [6], "excerpt": "Matthew shows Ketterley his indexed notebooks. Ketterley then asks how he keeps his records. The visit happened years before the discovery in the nests." }
+      ]
+    }
   },
   "dynamic": {
     "defaultMode": "all",
     "modes": [
-      { "id": "all", "label": "All Rules" },
-      { "id": "exact", "label": "Exact Base" },
-      { "id": "thematic", "label": "Merged & Erasure" },
-      { "id": "density-sort", "label": "Density unavailable" }
+      { "id": "all", "label": "Scene index" }
     ],
     "scrubber": {
       "kind": "stage",
       "label": "Novel Part",
-      "min": 0,
+      "min": 1,
       "max": 7,
       "step": 1,
       "playable": true,
       "nullable": true,
-      "nullLabel": "All 8 Units",
+      "nullLabel": "All seven parts",
       "stops": [
-        { "value": 0, "id": "part-1", "label": "Pt. 1 · Piranesi", "detail": "Ninth Vestibule three tides" },
-        { "value": 1, "id": "j2-excised", "label": "J.2 · Excised (N/A)", "detail": "Shredded by Ketterley (excl.)" },
-        { "value": 2, "id": "part-2", "label": "Pt. 2 · The Other", "detail": "Albatross & warning of 16" },
-        { "value": 3, "id": "part-3", "label": "Pt. 3 · Prophet", "detail": "Ovenden index & J.21 gap" },
-        { "value": 4, "id": "part-4", "label": "Pt. 4 · 16", "detail": "Gull nest, chalk & pebbles" },
-        { "value": 5, "id": "part-5", "label": "Pt. 5 · Matthew", "detail": "15 Nov 2012 restored" },
-        { "value": 6, "id": "part-6", "label": "Pt. 6 · The Flood", "detail": "Four-tide convergence" },
-        { "value": 7, "id": "part-7", "label": "Pt. 7 · Return", "detail": "26 Nov 2018 & London statues" }
+        { "value": 1, "id": "part-1", "label": "Part 1 · The Ninth Vestibule", "detail": "First day of the fifth month" },
+        { "value": 2, "id": "part-2", "label": "Part 2 · The Other", "detail": "A warning about 16" },
+        { "value": 3, "id": "part-3", "label": "Part 3 · The Prophet", "detail": "Ovenden under O" },
+        { "value": 4, "id": "part-4", "label": "Part 4 · The gulls’ nests", "detail": "The western halls" },
+        { "value": 5, "id": "part-5", "label": "Part 5 · Matthew", "detail": "The reconstructed pages" },
+        { "value": 6, "id": "part-6", "label": "Part 6 · The flood", "detail": "Day 27 of the ninth month" },
+        { "value": 7, "id": "part-7", "label": "Part 7 · Return to London", "detail": "26 November 2018" }
       ]
     },
     "lenses": [
       { "id": "all", "label": "All Motifs", "group": "Motifs" },
       { "id": "tide", "label": "tide", "group": "Motifs" },
-      { "id": "tides", "label": "tides (plural)", "group": "Motifs" },
       { "id": "albatross", "label": "albatross", "group": "Motifs" },
       { "id": "statue", "label": "statue", "group": "Motifs" },
-      { "id": "statues", "label": "statues (plural)", "group": "Motifs" },
       { "id": "journal", "label": "journal", "group": "Motifs" },
       { "id": "erasure", "label": "erasure / trace", "group": "Motifs" }
     ],
     "clickAction": "isolate",
     "presets": [
-      {
-        "id": "exact-base-only",
-        "label": "Exact Base Terms Only",
-        "note": "Shows the base terms selected for study. Their frequencies remain unavailable.",
-        "mode": "exact"
-      },
-      {
-        "id": "merged-plurals-erasure",
-        "label": "Merge Plurals + Erasure Traces",
-        "note": "Groups tide with tides and statue with statues alongside erasure in Parts 3–5.",
-        "mode": "thematic"
-      },
-      {
-        "id": "density-rank-parts",
-        "label": "Part Densities Unavailable",
-        "note": "All seven parts lack verified token streams. The rows stay in index order.",
-        "mode": "density-sort"
-      },
-      {
-        "id": "part6-flood-surge",
-        "label": "Part 6 · Four-Tide Flood",
-        "note": "Focuses Part 6, where four tides converge after Ketterley erases the warning.",
-        "step": 6,
-        "focusId": "part-6"
-      },
-      {
-        "id": "statues-across-worlds",
-        "label": "Statues From House to London (Pt. 7)",
-        "note": "Isolates the statue motif as Piranesi carries House imagery into Part 7's Gregorian London streets.",
-        "focusId": "statue",
-        "step": 7
-      }
+      { "id": "exact-base-only", "label": "Three tides", "note": "Open the Ninth Vestibule in Part 1.", "step": 1 },
+      { "id": "merged-plurals-erasure", "label": "Traces of erasure", "note": "Follow altered numbers, scraps and the erased warning.", "lens": "erasure" },
+      { "id": "density-rank-parts", "label": "The damaged journal", "note": "Follow the paper from the nests to the interview.", "focusId": "j2-excised" },
+      { "id": "part6-flood-surge", "label": "Four tides", "note": "Return to the flood in Part 6.", "step": 6 },
+      { "id": "statues-across-worlds", "label": "Statues in London", "note": "Compare the statues in the House with passers-by in London.", "lens": "statue", "step": 7 }
     ]
   }
 }

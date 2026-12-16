@@ -151,6 +151,7 @@
         note: single ? apps[0].route.note || "" : "",
         refs: single ? apps[0].route.refs || [] : [],
         ...(hasMembers ? { members: [...memberSet] } : {}),
+        ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
         _books: apps.map((a) => a.book),
         _bookNums: apps.map((a) => a.bookNum),
         _segments: segments,
@@ -583,9 +584,14 @@
       }
       return body.length ? `<details><summary>Sources &amp; coverage</summary>${body.join("")}</details>` : "";
     }
-    function description(length) {
+    function description(route) {
+      const length = route.stops.length;
       if (tour) return length === 1 ? "One selection" : length + " stops in tour order";
-      return length === 1 ? "One documented location" : length + " stops · " + (length - 1) + " legs";
+      if (length === 1) return "One documented location";
+      const breaks = route.stops.filter((_, i) => trips.breakBefore(MR.data, route, i)).length;
+      const legs = length - 1 - breaks;
+      return length + " stops · " + legs + (legs === 1 ? " leg" : " legs") +
+        (breaks ? " · " + breaks + (breaks === 1 ? " break" : " breaks") : "");
     }
 
     $("legend").innerHTML = MR.routes
@@ -599,8 +605,9 @@
       const approx = trips.estimated(MR.data, stopName);
       const badgeText = multi ? trips.letter(names.indexOf(stopName)) : String(globalIdx + 1);
       const isSel = MR.activeRoute === routeIdx && MR.current === globalIdx && !continued;
+      const interruption = !continued && trips.breakBefore(MR.data, MR.routes[routeIdx], globalIdx);
       return `<button type="button" data-route="${routeIdx}" data-index="${globalIdx}"${continued ? ' data-cont="1"' : ""} class="${isSel ? "selected" : ""}">
-        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
+        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${interruption ? "‖ Break · " : ""}${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
     };
 
     $("record").innerHTML = MR.routes
@@ -640,7 +647,7 @@
               <span class="entry-vols">${segs.length} ${selectionLabel().toLowerCase()}</span>
             </div>
             ${membersHtml}
-            <p class="muted-meta">${description(r.stops.length)} across ${segs.length} ${selectionLabel().toLowerCase()}</p>
+            <p class="muted-meta">${description(r)} across ${segs.length} ${selectionLabel().toLowerCase()}</p>
             ${segHtml}
           </article>`;
         }
@@ -659,7 +666,7 @@
           ${membersHtml}
           ${r.time ? `<p class="time-note">${esc(r.time)}</p>` : ""}
           ${r.note ? `<p>${esc(r.note)}</p>` : ""}
-          <p class="muted-meta">${description(r.stops.length)}</p>
+          <p class="muted-meta">${description(r)}</p>
           <div class="stops">${stops}</div>
           ${coverage(seg)}
         </article>`;
@@ -675,6 +682,7 @@
     const route = MR.routes[MR.activeRoute];
     const hasRoutes = MR.routes.length > 0;
     const multiStop = route && route.stops.length > 1;
+    MR.renderVisit?.(route);
     $("dock").hidden = !hasRoutes;
     $("progress").hidden = !multiStop;
     $("syncAll").hidden = MR.routes.length < 2;
@@ -692,10 +700,12 @@
       $("place").textContent = route._isMultiBook ? `${route._books.length} ${selectionLabel().toLowerCase()} · Full route` : "Full route";
     } else {
       const stopBook = MR.mergedCatalog?.isMulti ? route._stopBooks?.[MR.current] : null;
+      const interruption = trips.breakBefore(MR.data, route, MR.current);
+      const place = (interruption ? "‖ Break · " : "") + route.stops[MR.current];
       if (stopBook) {
-        $("place").innerHTML = `${esc(route.stops[MR.current])} <span class="place-book">· ${esc(stopBook.title)}</span>`;
+        $("place").innerHTML = `${esc(place)} <span class="place-book">· ${esc(stopBook.title)}</span>`;
       } else {
-        $("place").textContent = route.stops[MR.current];
+        $("place").textContent = place;
       }
     }
     for (const el of $("record").querySelectorAll(".selected")) el.classList.remove("selected");
@@ -710,17 +720,22 @@
     if (!route) return;
     if (index < 0 || index >= route.stops.length) {
       MR.current = -1;
+      progress();
       if (panCamera) MR.fit(MR.frame, true);
       else MR.schedule(true);
     } else {
+      const interrupted = trips.breakBefore(MR.data, route, index);
+      const reverseBreak = MR.current > index && trips.breakBefore(MR.data, route, MR.current);
       MR.current = index;
+      // A visit may open a passage above the controls. Fit after it has its final height.
+      progress();
       if (!MR.playTimer) MR.a11y?.stop(route.stops[index], route, index);
       if (panCamera) {
         const pt = trips.position(MR.data, route.stops[index]);
-        if (index === 0 || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
-          MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), true);
+        if (index === 0 || interrupted || reverseBreak || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
+          MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), !interrupted && !reverseBreak);
         } else {
-          const seg = { ...route, stops: route.stops.slice(index - 1, index + 1) };
+          const seg = { name: route._stopNames?.[index] || route.name, stops: route.stops.slice(index - 1, index + 1) };
           MR.fit(MR.clampBoxToWorldAndPanel(trips.bounds(MR.data, [seg]), pt), true);
         }
       } else {
@@ -728,7 +743,6 @@
       }
     }
     MR.forceCommit = true;
-    progress();
   }
 
   function stopPlayback() {
@@ -767,7 +781,7 @@
             visibleRoutes.push(r);
           }
           const col = r.color || trips.color(i, c);
-          const extra = stop !== name ? ` (${stop})` : "";
+          const extra = (stop !== name ? ` (${stop})` : "") + (trips.breakBefore(MR.data, r, j) ? " · ‖ Break" : "");
           const bkNote = MR.mergedCatalog?.isMulti && r._stopBooks?.[j] ? ` · ${r._stopBooks[j].title}` : "";
           return `<button type="button" data-route="${i}" data-index="${j}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(r.name)} · Stop ${j + 1}${esc(extra)}${esc(bkNote)}</span></button>`;
         });
@@ -927,10 +941,31 @@
     const btn = e.target.closest("[data-diag-node], [data-diag-event], [data-diag-link], [data-diag-item]");
     if (!btn) return false;
     if ($("indexItems").contains(btn)) indexTrigger = btn;
-    return focusDiagramEntry(btn.dataset);
+    // Request the same trace as a tap only for a user activation.
+    // Restoring a saved link must preserve the link's view.
+    return focusDiagramEntry(btn.dataset, true);
   }
 
-  function focusDiagramEntry({ diagNode, diagEvent, diagLink, diagItem }) {
+  // Widening a view or applying a mark's click patch normally replaces the
+  // URL. Defer that write so Back restores the previous mark AND its view.
+  function selectDiagramMark(choose) {
+    if (MR._syncingHash) return choose();
+    const previousView = MR.dynamicViewKey?.();
+    MR._syncingHash = true;
+    try {
+      if (!choose()) return false;
+    } finally {
+      MR._syncingHash = false;
+    }
+    MR.syncDynamicUrlHash?.({ replace: false, preserveView: previousView === MR.dynamicViewKey?.() });
+    return true;
+  }
+
+  function focusDiagramEntry(target, trace = false) {
+    return selectDiagramMark(() => focusMark(target, trace));
+  }
+
+  function focusMark({ diagNode, diagEvent, diagLink, diagItem }, trace) {
     const chart = MR.data.geography.chart;
     const readGeom = () => {
       const g = MR.getCurrentGeom ? MR.getCurrentGeom() : MR.map.prepareWorld(MR.data, chart, { maxLod: 0 });
@@ -969,6 +1004,9 @@
         : relation
           ? { kind: "tlink", link: relation, geom }
           : { kind: "ditem", item, geom };
+    const tracesSelection = geom.sceneMeta?.geometry?.kind === "scene-index" ||
+      ["testimony", "score", "matrix"].includes(MR.data.geography.archetype);
+    if (trace && tracesSelection && item?.meta?.clickPatch) MR.handleDynamicHit?.(hit);
     const [a, b] = relation ? relation.mid || relation.fromEv.at : (node || event || item).at || [700, 480];
     const mobile = window.innerWidth <= 720;
     if (mobile) {
@@ -979,8 +1017,17 @@
       ? Math.min(480, Math.max(240, (MR.viewW - MR.drawerInsetLeft()) / 1.65))
       : Math.min(420, Math.max(185, (MR.viewW - MR.drawerInsetLeft()) / 1.85));
     const height = (width * 2) / 3;
-    const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
-    MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
+    if (item && geom.sceneMeta?.geometry?.kind === "scene-index") {
+      // Reserve the lower half of the view for the callout. This space
+      // can extend past the plate when the last row is selected.
+      const unitsPerPixel = item.w / Math.max(1, MR.viewW - MR.drawerInsetLeft());
+      const above = mobile ? unitsPerPixel * (($("drawerToggle").offsetHeight || 34) + 24) : 0;
+      const below = unitsPerPixel * MR.viewH / 2;
+      MR.fit([item.x - 8, item.y - 8 - above, item.w + 16, item.h + 16 + above + below], false);
+    } else {
+      const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
+      MR.fit(MR.clampBoxToWorldAndPanel(box, [a, b]), false);
+    }
     MR.drawHover?.();
     openDiagramCallout(hit);
     $("hideVisit").focus({ preventScroll: true });
@@ -1253,7 +1300,11 @@
       }
       if (it.subtitle) items.push(`<div class="diag-meta">${esc(it.subtitle)}</div>`);
       if (it.note) items.push(`<p class="diag-note">${esc(it.note)}</p>`);
-      if (it.locator || it.refs?.length) items.push(claimLinks(it));
+      if (hit.geom?.sceneMeta?.geometry?.kind === "scene-index" && it.meta?.refs?.length) {
+        items.push(claimLinks(it.meta, "Sources for " + it.title));
+      } else if (it.locator || it.refs?.length) {
+        items.push(claimLinks(it));
+      }
       if (it.relatedIds?.length && hit.geom?.hitById) {
         const relBtns = [];
         for (const rid of it.relatedIds) {
@@ -1270,6 +1321,8 @@
       }
     }
 
+    const sceneLinks = MR.visitLinks?.(hit);
+    if (sceneLinks) items.unshift(sceneLinks);
     $("visitName").textContent = title;
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
@@ -1576,6 +1629,7 @@
       if (MR.selectedDiagHit) {
         MR.selectedDiagHit = null;
         MR.drawHover?.();
+        MR.syncDynamicUrlHash?.({ preserveView: true });
       }
     };
     $("visits").onclick = (e) => {
@@ -1615,7 +1669,7 @@
       renderNotes();
       showStop(+btn.dataset.index, true);
       $("callout").hidden = true;
-      $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+      if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
     };
 
     // Playback dock controls
@@ -1686,6 +1740,7 @@
   MR.stopPlayback = stopPlayback;
   MR.openCallout = openCallout;
   MR.renderDiagramIndex = renderDiagramIndex;
+  MR.selectDiagramMark = selectDiagramMark;
   MR.focusDiagramEntry = focusDiagramEntry;
   MR.openDiagramCallout = openDiagramCallout;
   MR.bindJourneyEvents = bindJourneyEvents;

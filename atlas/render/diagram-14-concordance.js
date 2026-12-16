@@ -340,10 +340,108 @@
     return { units, motifs, motifById, cellMap, excerpts };
   }
 
+  // With no measured text there is no grid, denominator or meaningful rule switch.
+  // Keep publication order intact while a lens brings individual passages forward.
+  function buildSceneIndex(scene, s, c, geo, dv, units) {
+    const T = theme(c);
+    const { leftX, rightX, topY, height, width } = drawPlateChrome(scene, c, {
+      title: s.work, subtitle: geo.subtitle, edition: geo.edition, ...s.header,
+    });
+    const { inset } = s;
+    const events = inset?.events || [];
+    const steps = geo.dynamic?.scrubber?.stops;
+    const stepId = steps?.find(st => st.value === dv?.step)?.id ?? units[dv?.step]?.id;
+    // Legacy links may name a motif, a cell or one of the original excerpt cards.
+    const focus = dv?.focusId;
+    const cell = focus?.startsWith("cell:") ? focus.split(":") : null;
+    const excerpt = focus && s.excerpts?.find(ex => ex.id === focus);
+    const focusId = cell?.[2] || excerpt?.unitId || focus;
+    const lensId = dv?.lens || cell?.[1] || excerpt?.motifId || focus;
+    const lens = s.motifs?.find(m => m.id === lensId);
+    const selection = stepId || focusId;
+    const stripWidth = inset ? 790 : width;
+    const stepHeight = height / units.length;
+
+    function panel(item, kind, box, marked = false, index = null) {
+      const { x, y, w, h } = box;
+      const selected = item.id === selection;
+      const color = kind === "scene" ? T.accent2 : T.accent;
+      const ink = selected ? T.pen : color;
+      const bg = kind === "scene" ? T.panel : T.panelAlt;
+      const title = item.label;
+      const note = (item.excerpt || item.locator || title).replace(/^Paraphrase · /, "");
+      const subtitle = item.locator || item.shortLabel || "";
+      const evidence = item.evidence || "inferred";
+      scene.rect(x, y, w, h, {
+        rx: 4, fill: selected || marked ? T.mix(bg, color, 0.12) : bg,
+        stroke: selected ? T.pen : marked ? color : T.border, sw: selected ? 2.5 : 1, layer: "nodes",
+      });
+      if (marked || selected) scene.rect(x + 5, y + 5, 6, h - 10, { fill: ink, layer: "nodes" });
+      const text = (str, dx, dy, size, opts = {}) => scene.text(str, x + dx, y + dy, {
+        size, fill: T.pen, anchor: "start", layer: "labels", ...opts,
+      });
+      const stacked = kind !== "scene";
+      const textX = stacked ? 24 : inset ? 301 : 414;
+      const titleWidth = stacked ? w - 48 : textX - 48;
+      const heading = fitCal(title, titleWidth, stacked ? 23 : 20, 14);
+      text(heading.text, 24, stacked ? 35 : h / 2 - 6, heading.size, { fill: ink });
+      const loc = fitCal(subtitle, titleWidth, stacked ? 17 : 16, 12, { italic: true });
+      text(loc.text, 24, stacked ? 60 : h / 2 + 20, loc.size, { italic: true });
+      const size = stacked ? 18 : 17;
+      const lines = wrapCal(note, w - textX - 28, size);
+      const first = stacked ? 92 : (h - (lines.length - 1) * 24) / 2;
+      lines.forEach((line, i) => text(line, textX, first + i * 24, size, { weight: 500 }));
+      text(evidence.toUpperCase(), w - 18, h - 9, 10, { anchor: "end", ls: 1.1, fill: T.muted });
+      const relatedIds = kind === "inset" ? events.map(e => e.id)
+        : kind === "event" ? [inset.id, item.unitId]
+          : events.filter(e => e.unitId === item.id).map(e => e.id);
+      const clickPatch = kind === "scene"
+        ? { step: steps?.find(st => st.id === item.id)?.value ?? index, focusId: null }
+        : { step: null, focusId: item.id };
+      scene.hit({
+        ...box, id: item.id, title, subtitle, note, badges: [evidence], color, relatedIds,
+        meta: {
+          kind, clickPatch, refs: item.refs || [],
+          ...(kind === "event" ? { eventId: item.id } : {}),
+        },
+      });
+    }
+
+    units.forEach((u, i) => {
+      const passage = lens && s.cells?.find(cell => cell.unitId === u.id && cell.motifId === lens.id && cell.excerpt);
+      const marked = lens && (u.motifIds ? u.motifIds.includes(lens.inflectedOf || lens.id) : !!passage);
+      const item = marked && !u.motifIds ? { ...u, ...passage, refs: passage.refs } : u;
+      panel(item, "scene", { x: leftX, y: topY + i * stepHeight + 4, w: stripWidth, h: stepHeight - 8 }, marked, i);
+    });
+    if (inset) {
+      const x = leftX + stripWidth + 32;
+      const pitch = height / (events.length + 1);
+      [inset, ...events].forEach((item, i) => {
+        const y = topY + i * pitch;
+        panel(item, i ? "event" : "inset", { x, y: y + 10, w: rightX - x, h: pitch - 20 },
+          i && (item.unitId === selection || selection === inset.id));
+        if (i) {
+          const mid = (x + rightX) / 2;
+          scene.line(mid, y - 10, mid, y + 6, { stroke: T.accent, sw: 2, layer: "links" });
+          scene.path(`M${mid - 5} ${y} L${mid} ${y + 8} L${mid + 5} ${y} Z`, { fill: T.accent, layer: "links" });
+        }
+      });
+    }
+    const selected = scene.hits.find(h => h.id === selection);
+    const readout = selected ? { title: selected.title, subtitle: selected.subtitle, note: selected.note }
+      : lens ? { title: lens.label } : null;
+    scene.setMeta({ dynamicActive: !!readout, readout, geometry: { kind: "scene-index", archetype: "concordance" } });
+  }
+
   function buildConcordance(scene, spec, c, geo, data, dvArg = null) {
     const T = theme(c || {});
     const s = spec || {};
     const dv = unwrapDv(dvArg);
+
+    const source = s.rows || s.units;
+    if (source?.length && source.every(u => u.unavailable || u.status === "unavailable")) {
+      return buildSceneIndex(scene, s, c, geo, dv, source);
+    }
 
     const norm = normalizeConcordanceData(s);
     const { units, motifs: rawMotifs, motifById, cellMap, excerpts } = norm;

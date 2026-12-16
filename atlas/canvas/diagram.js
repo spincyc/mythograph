@@ -563,6 +563,21 @@
         }
         if (!Number.isFinite(cx) || !Number.isFinite(cy)) return;
 
+        // Categorical plates have no intermediate states. Snap both the
+        // reticle and its captions to the same recorded observation.
+        let category;
+        if (g.categorical) {
+          if (!samples.length) return;
+          if (Number.isFinite(ph.x) && Number.isFinite(ph.y)) {
+            const distance = (p) => Math.hypot(p.x - uVal, p.y - vVal);
+            category = samples.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+          } else {
+            category = samples[Math.round(clamp01(ph.norm) * (samples.length - 1))];
+          }
+          cx = px0 + (category.x / 100) * (px1 - px0);
+          cy = py1 - (category.y / 100) * (py1 - py0);
+        }
+
         // Dashed crosshairs
         ctx.beginPath();
         ctx.moveTo(cx, py0);
@@ -598,8 +613,8 @@
         ctx.fill();
 
         if (Number.isFinite(uVal) && Number.isFinite(vVal)) {
-          drawOverlayChip(ctx, cx, Math.min((world?.[3] || 960) - 20, py1 + 12), `X ${Math.round(uVal)}`, c, col, u, "center");
-          drawOverlayChip(ctx, px0 - 6, cy, `Y ${Math.round(vVal)}`, c, col, u, "right");
+          drawOverlayChip(ctx, cx, Math.min((world?.[3] || 960) - 20, py1 + 12), category ? category.xBand : `X ${Math.round(uVal)}`, c, col, u, "center");
+          drawOverlayChip(ctx, px0 - 6, cy, category ? category.yBand : `Y ${Math.round(vVal)}`, c, col, u, "right");
         }
       } else if (arch === "matrix") {
         const bounds = Array.isArray(g.colBounds) ? g.colBounds : [];

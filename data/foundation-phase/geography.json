@@ -31,6 +31,7 @@
     "plotTag": "CATEGORICAL TRAJECTORY (NO INTERPOLATION)",
     "footerLeft": "Limit: Categorical states from Foundation's Edge Prologue (retrospective). No numerical crisis probability is supplied; closing paragraph introduces a doubter.",
     "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY STATE FOR DOSSIER",
+    "categorical": true,
     "xAxis": {
       "label": "PUBLIC KNOWLEDGE OF THE SECOND FOUNDATION (CATEGORICAL REGIMES)",
       "splitX": 50,
@@ -405,19 +406,15 @@
           ]
         },
         {
-          "kind": "meters",
+          "kind": "evidence",
           "heading": "B · CATEGORICAL PLAN REGIMES (QUALITATIVE)",
           "tone": "gold",
-          "max": 100,
-          "threshold": 50,
-          "thresholdLabel": "Unsupervised Illusion Boundary",
           "items": [
             {
               "id": "mtr-crises",
               "name": "Crises I-IV (Obscure)",
               "status": "One Line of Action",
               "metric": "REGULAR",
-              "value": 86,
               "tone": "emerald",
               "relatedIds": ["constraint"],
               "note": "Qualitative category: recurring constraints steer Terminus without visible intervention."
@@ -427,7 +424,6 @@
               "name": "Mule Break (5th Crisis)",
               "status": "Curve Shattered",
               "metric": "DISRUPTED",
-              "value": 18,
               "tone": "coral",
               "relatedIds": ["fall", "search"],
               "note": "Qualitative category: the Mule conquers Terminus and exposes the rumor of a Second Foundation."
@@ -437,7 +433,6 @@
               "name": "Rescue & Conflict Cell",
               "status": "Exposed Recovery",
               "metric": "CONTESTED",
-              "value": 46,
               "tone": "gold",
               "relatedIds": ["response", "conflict"],
               "note": "Qualitative category: both Bayta/Rossem rescue and First Foundation hostility occupy this exposed recovery state."
@@ -447,7 +442,6 @@
               "name": "Palver's Cover (377 F.E.)",
               "status": "Apparent Victory",
               "metric": "MASKED",
-              "value": 82,
               "tone": "violet",
               "relatedIds": ["conceal", "trevize-doubt"],
               "note": "Qualitative category: secrecy returns under new political conditions, yet remains vulnerable to doubt."

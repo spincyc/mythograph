@@ -238,9 +238,16 @@
         ]
       }
     ],
+    "stageViews": {
+      "quarterdeck-rank": { "railLens": "hierarchy", "eraCompare": "ch26-27-roster", "ranks": [1, 2] },
+      "working-pairs": { "railLens": "subversion", "vectorIds": ["pair-first", "pair-second", "pair-third"] },
+      "station-switch": { "eraCompare": "synthesis", "ranks": [2, 3, 4], "highlightLocks": true },
+      "chapter-boundary": { "railLens": "patronage", "eraCompare": "later-ruptures" }
+    },
     "vectors": [
       {
         "id": "pair-first",
+        "cellIds": ["starbuck", "queequeg", "boat1-crew"],
         "index": "I",
         "tag": "FIRST BOAT PAIR",
         "title": "Starbuck <-> Queequeg",
@@ -266,6 +273,7 @@
       },
       {
         "id": "pair-second",
+        "cellIds": ["stubb", "tashtego", "boat2-crew"],
         "index": "II",
         "tag": "SECOND BOAT PAIR",
         "title": "Stubb <-> Tashtego",
@@ -291,6 +299,7 @@
       },
       {
         "id": "pair-third",
+        "cellIds": ["flask", "daggoo", "boat3-crew"],
         "index": "III",
         "tag": "THIRD BOAT PAIR",
         "title": "Flask <-> Daggoo",
@@ -496,9 +505,9 @@
     "defaultMode": "all",
     "modes": [
       { "id": "all", "label": "Full Roster" },
-      { "id": "hierarchy", "label": "Rank Only (Base)" },
-      { "id": "subversion", "label": "Boat Pairings" },
-      { "id": "patronage", "label": "Ch. 48 Boundary" }
+      { "id": "hierarchy", "label": "Quarterdeck Rank", "note": "Captain Ahab above the three headsmen" },
+      { "id": "subversion", "label": "Boat Pairings", "note": "Three equal working pairs · each headsman with his harpooneer" },
+      { "id": "patronage", "label": "Ch. 47–48 Boundary", "note": "Fedallah is named later. Chapter 27 lists three pairs." }
     ],
     "scrubber": {
       "kind": "stage",
@@ -510,10 +519,10 @@
       "nullable": true,
       "nullLabel": "All 4 Structural Views",
       "stops": [
-        { "value": 0, "id": "compact", "label": "I · Quarterdeck Rank (Ch. 26–27 Base)", "detail": "Captain Ahab above Starbuck, Stubb, and Flask" },
-        { "value": 1, "id": "subversion-breaches", "label": "II · Boats Layer (Three Working Pairs)", "detail": "Reveals Queequeg, Tashtego, and Daggoo paired vertically to each mate" },
-        { "value": 2, "id": "institutional-schism", "label": "III · Mid-Chase Station Switch", "detail": "Ch. 62 · The headsman and harpooneer trade places" },
-        { "value": 3, "id": "armed-mandate", "label": "IV · Ch. 48 Scope Guard (No 4th Column)", "detail": "Five figures appear in Ch. 47. Ch. 48 names Fedallah." }
+        { "value": 0, "id": "quarterdeck-rank", "label": "I · Quarterdeck Rank (Ch. 26–27 Base)", "detail": "Captain Ahab above Starbuck, Stubb, and Flask" },
+        { "value": 1, "id": "working-pairs", "label": "II · Boats Layer (Three Working Pairs)", "detail": "Reveals Queequeg, Tashtego, and Daggoo paired vertically to each mate" },
+        { "value": 2, "id": "station-switch", "label": "III · Mid-Chase Station Switch", "detail": "Ch. 62 · The headsman and harpooneer trade places" },
+        { "value": 3, "id": "chapter-boundary", "label": "IV · Ch. 48 Scope Guard (No 4th Column)", "detail": "Five figures appear in Ch. 47. Ch. 48 names Fedallah." }
       ]
     },
     "lenses": [

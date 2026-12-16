@@ -98,10 +98,7 @@
         return { stroke: "#141414", fill: "#141414", tint: "#ececec", bg: "#f9f9f9", text: "#121212", onFill: "#ffffff", dash: null, sw: 2.5 };
       }
       if (cls === "flipped-active") {
-        return { stroke: "#101010", fill: "#101010", tint: "#e0e0e0", bg: "#f3f3f3", text: "#101010", onFill: "#ffffff", dash: null, sw: 2.8 };
-      }
-      if (cls === "flipped-suspended") {
-        return { stroke: "#777777", fill: "#ffffff", tint: "#f5f5f5", bg: "#ffffff", text: "#555555", onFill: "#333333", dash: [5, 4], sw: 1.5 };
+        return { stroke: "#101010", fill: "#101010", tint: "#e0e0e0", bg: "#f3f3f3", text: "#101010", onFill: "#ffffff", dash: [7, 4], sw: 2.8 };
       }
       if (cls === "counterfactual") {
         return { stroke: "#3a3a3a", fill: "#ffffff", tint: "#f3f3f3", bg: "#ffffff", text: "#262626", onFill: "#121212", dash: [7, 4], sw: 2.0 };
@@ -119,8 +116,6 @@
       base = T.dark ? T.accent3 : "#225b44";
     } else if (cls === "flipped-active") {
       base = T.dark ? T.highlight : "#b86b11";
-    } else if (cls === "flipped-suspended") {
-      base = T.muted;
     } else if (cls === "counterfactual") {
       base = T.dark ? T.accent : "#a13528";
     } else if (cls === "gate") {
@@ -136,8 +131,7 @@
     const onFill = luminance(stroke) < 0.52 ? "#fbf6ea" : "#1f150c";
 
     if (cls === "canonical") return { stroke, fill: stroke, tint, bg, text, onFill, dash: null, sw: 2.5 };
-    if (cls === "flipped-active") return { stroke, fill: stroke, tint, bg, text, onFill, dash: null, sw: 2.8 };
-    if (cls === "flipped-suspended") return { stroke: T.muted, fill: T.panel, tint: T.panelAlt, bg: T.panel, text: T.muted, onFill: T.pen, dash: [5, 4], sw: 1.5 };
+    if (cls === "flipped-active") return { stroke, fill: stroke, tint, bg, text, onFill, dash: [7, 4], sw: 2.8 };
     if (cls === "counterfactual") return { stroke, fill: T.panel, tint, bg, text, onFill: stroke, dash: [7, 4], sw: 2.1 };
     if (cls === "gate") return { stroke, fill: T.panel, tint, bg, text, onFill: stroke, dash: null, sw: 1.8 };
     return { stroke, fill: T.panel, tint, bg, text, onFill: stroke, dash: [2.2, 3.2], sw: 2.1 };
@@ -198,8 +192,8 @@
 
   function drawTerminalSeal(scene, kind, cx, cy, r, pal, T, layer = "nodes") {
     scene.circle(cx, cy, r + 2, { fill: T.panel, stroke: "none", opacity: 0.92, layer });
-    if (kind === "canonical" || kind === "flipped-active") {
-      // Filled wax-seal terminal for narrated / active outcome
+    if (kind === "canonical") {
+      // Filled wax-seal terminal for narrated outcome
       scene.circle(cx, cy, r, { fill: pal.stroke, stroke: T.panel, sw: 1.2, layer });
       scene.circle(cx, cy, r * 0.62, { fill: "none", stroke: pal.onFill, sw: 0.9, opacity: 0.85, layer });
       scene.circle(cx, cy, r * 0.25, { fill: pal.onFill, stroke: "none", layer });
@@ -207,7 +201,7 @@
       // Double-framed diamond convergence seal
       scene.path(diamondPath(cx, cy, r * 1.12, r * 1.12), { fill: pal.bg, stroke: pal.stroke, sw: 1.5, layer });
       scene.path(diamondPath(cx, cy, r * 0.65, r * 0.65), { fill: pal.stroke, stroke: "none", layer });
-    } else if (kind === "counterfactual" || kind === "flipped-suspended") {
+    } else if (kind === "counterfactual" || kind === "flipped-active") {
       // Unfilled hollow dashed ring for forecast / counterfactual terminal
       scene.circle(cx, cy, r, { fill: T.panel, stroke: pal.stroke, sw: 1.55, dash: [3.2, 2.2], layer });
       scene.circle(cx, cy, r * 0.42, { fill: "none", stroke: pal.stroke, sw: 1.0, layer });
@@ -499,88 +493,35 @@
       ? clamp(Math.round(Number(dv.step)), 0, maxLayer)
       : null;
     const isDynamic = Boolean(dynMode || dynLens || dynFocusId || dynFilterIds.length || dynStep !== null);
-    const isFlipped = dynMode === "flip-assumption";
+    // A supposition needs a particular fork and a narrated comparison. Open
+    // questions, disputed accounts and loopbacks stay in their original modes.
+    const wantsFlip = dynMode === "flip-assumption";
+    const focusedEdge = transitions.find((tr) => tr.id === dynFocusId || `dossier:${tr.id}` === dynFocusId);
+    const selectedGate = focusedEdge?.from || dynFocusId?.replace(/^gate:/, "");
+    const choices = wantsFlip ? (fwdOut.get(selectedGate) || []).filter((tr) => !tr.isLoopback) : [];
+    const alternatives = choices.filter((tr) => tr.cls === "counterfactual");
+    const originals = choices.filter((tr) => tr.cls === "canonical");
+    const isFlipped = Boolean(alternatives.length && originals.length);
+    const branchNames = (edges) => edges.map((tr) => stateById.get(tr.to).label).join(" / ");
+    const comparison = isFlipped
+      ? `Hypothetical · ${branchNames(alternatives)}. Narrated · ${branchNames(originals)}.`
+      : "Select a fork with both a narrated and a hypothetical branch.";
 
-    // Determine effective branch classes (accounting for flip-assumption!)
-    const flippedGateIds = new Set();
-    if (isFlipped) {
-      // If a pivot or transition is focused, flip its pivot; otherwise flip all pivots that have a counterfactual branch
-      if (dynFocusId && stateById.has(dynFocusId) && stateById.get(dynFocusId).isPivot) {
-        flippedGateIds.add(dynFocusId);
-      } else if (dynFocusId) {
-        const focTr = transitions.find((t) => t.id === dynFocusId || `gate:${t.from}` === dynFocusId);
-        if (focTr) flippedGateIds.add(focTr.from);
-      }
-      if (!flippedGateIds.size) {
-        for (const st of states) {
-          const outs = outAll.get(st.id) || [];
-          if (outs.some((e) => e.cls === "counterfactual" || e.cls === "disputed") && outs.some((e) => e.cls === "canonical")) {
-            flippedGateIds.add(st.id);
-          }
-        }
-        if (!flippedGateIds.size) {
-          for (const st of states) {
-            if (st.isPivot) flippedGateIds.add(st.id);
-          }
-        }
+    // Follow the selected alternative only as far as its own consequences.
+    // At a join the common state belongs to more than one reading.
+    const hypothetical = new Set();
+    const changedEdges = new Set(isFlipped ? alternatives : []);
+    for (const tr of changedEdges) {
+      const incoming = fwdIn.get(tr.to).filter((edge) => !edge.isLoopback);
+      if (!incoming.every((edge) => changedEdges.has(edge))) continue;
+      hypothetical.add(tr.to);
+      for (const next of fwdOut.get(tr.to)) {
+        if (next.cls === "canonical" && !next.isLoopback) changedEdges.add(next);
       }
     }
-
-    // Compute flip-promoted & flip-suspended state reachability
-    const flipPromotedStates = new Set();
-    const flipSuspendedStates = new Set();
     for (const tr of transitions) {
-      if (isFlipped && flippedGateIds.has(tr.from)) {
-        if (tr.cls === "counterfactual" || tr.cls === "disputed") {
-          tr.effectiveCls = "flipped-active";
-          tr.effectiveLabel = "SUPPOSED ACTIVE";
-        } else if (tr.cls === "canonical") {
-          tr.effectiveCls = "flipped-suspended";
-          tr.effectiveLabel = "SUSPENDED";
-        } else {
-          tr.effectiveCls = tr.cls;
-          tr.effectiveLabel = tr.modeLabel;
-        }
-      } else {
-        tr.effectiveCls = tr.cls;
-        tr.effectiveLabel = tr.modeLabel;
-      }
-    }
-
-    if (isFlipped) {
-      // BFS downstream from flipped-active edges vs flipped-suspended edges
-      const walkFrom = (startEdgeCls, destSet) => {
-        const q = [];
-        for (const tr of transitions) {
-          if (tr.effectiveCls === startEdgeCls) {
-            destSet.add(tr.to);
-            q.push(tr.to);
-          }
-        }
-        let i = 0;
-        while (i < q.length) {
-          const u = q[i++];
-          for (const tr of fwdOut.get(u) || []) {
-            if (!destSet.has(tr.to)) {
-              destSet.add(tr.to);
-              q.push(tr.to);
-            }
-          }
-        }
-      };
-      walkFrom("flipped-active", flipPromotedStates);
-      walkFrom("flipped-suspended", flipSuspendedStates);
-      // Downstream edges of promoted/suspended states inherit their status
-      for (const tr of transitions) {
-        if (flippedGateIds.has(tr.from)) continue;
-        if (flipPromotedStates.has(tr.from) && !flipSuspendedStates.has(tr.from)) {
-          tr.effectiveCls = "flipped-active";
-          tr.effectiveLabel = "FOLLOWS SUPPOSITION";
-        } else if (flipSuspendedStates.has(tr.from) && !flipPromotedStates.has(tr.from)) {
-          tr.effectiveCls = "flipped-suspended";
-          tr.effectiveLabel = "SUSPENDED";
-        }
-      }
+      tr.effectiveCls = changedEdges.has(tr) ? "flipped-active" : tr.cls;
+      tr.effectiveLabel = changedEdges.has(tr) ? "HYPOTHETICAL" : tr.modeLabel;
     }
 
     // Compute lineage focus set (root -> node -> leaf) when dynFocusId is active
@@ -590,7 +531,12 @@
     let focusTransition = null;
     let focusState = null;
 
-    if (dynFocusId) {
+    if (wantsFlip) {
+      if (isFlipped) {
+        focusState = stateById.get(selectedGate);
+        for (const tr of [...choices, ...changedEdges]) focusTransIds.add(tr.id);
+      }
+    } else if (dynFocusId) {
       let seedStates = [];
       if (stateById.has(dynFocusId)) {
         focusState = stateById.get(dynFocusId);
@@ -718,7 +664,6 @@
       if (dynStep !== null && st.layer > dynStep) a = Math.min(a, 0.22);
       if (dynMode === "canonical-only" && !canonicalStates.has(st.id)) a = Math.min(a, 0.16);
       if (dynMode === "counterfactual" && !counterfactualStates.has(st.id)) a = Math.min(a, 0.18);
-      if (isFlipped && flipSuspendedStates.has(st.id) && !flipPromotedStates.has(st.id)) a = Math.min(a, 0.26);
       if (focusStateIds.size && !focusStateIds.has(st.id)) a = Math.min(a, 0.16);
       if (!matchesLens(st, false)) a = Math.min(a, 0.2);
       return a;
@@ -730,8 +675,7 @@
       if (dynStep !== null && toLayer > dynStep) a = Math.min(a, 0.18);
       if (dynMode === "canonical-only" && !canonicalTrans.has(tr.id)) a = Math.min(a, 0.14);
       if (dynMode === "counterfactual" && !counterfactualTrans.has(tr.id)) a = Math.min(a, 0.16);
-      if (isFlipped && tr.effectiveCls === "flipped-suspended") a = Math.min(a, 0.26);
-      if (focusTransIds.size && !focusTransIds.has(tr.id)) a = Math.min(a, 0.14);
+      if (!wantsFlip && focusTransIds.size && !focusTransIds.has(tr.id)) a = Math.min(a, 0.14);
       if (!matchesLens(tr, true)) a = Math.min(a, 0.18);
       return a;
     };
@@ -802,8 +746,8 @@
     }
 
     if (isDynamic) {
-      const modeTag = isFlipped
-        ? "SUPPOSITION FLIPPED"
+      const modeTag = wantsFlip
+        ? (isFlipped ? "HYPOTHETICAL BRANCH" : "SELECT A FORK")
         : dynMode === "canonical-only"
           ? "CANONICAL ONLY"
           : dynMode === "counterfactual"
@@ -990,7 +934,7 @@
         y: gy,
         r: outs.length >= 2 ? 12.5 : 9.5,
         isFork: outs.length >= 2,
-        flipped: isFlipped && flippedGateIds.has(st.id),
+        flipped: isFlipped && selectedGate === st.id,
         label: customGate?.label || (outs.length >= 2 ? "Condition Gate" : "Guard"),
         condition: customGate?.condition || outs.map((e) => e.guard).filter(Boolean).join(" / "),
         note: customGate?.note || "",
@@ -1062,10 +1006,10 @@
           layer: "links",
         });
 
-        // Endpoint directional marker (solid arrow for canonical/flipped-active, open chevron for counterfactual, diamond for disputed)
-        if (tr.effectiveCls === "canonical" || tr.effectiveCls === "flipped-active") {
+        // Endpoint directional marker (solid arrow for canonical, open chevron for counterfactual, diamond for disputed)
+        if (tr.effectiveCls === "canonical") {
           scene.arrow(tx, adjTy, 0, { fill: pal.stroke, len: 8.5, halfW: 3.8, layer: "links" });
-        } else if (tr.effectiveCls === "counterfactual" || tr.effectiveCls === "flipped-suspended") {
+        } else if (tr.effectiveCls === "counterfactual" || tr.effectiveCls === "flipped-active") {
           drawOpenArrow(scene, tx, adjTy, 0, 8.2, 4.0, pal.stroke, 1.85, "links");
         } else {
           drawOpenArrow(scene, tx, adjTy, 0, 7.2, 3.6, pal.stroke, 1.7, "links");
@@ -1142,7 +1086,7 @@
           fillOp: 0.96,
           stroke: pal.stroke,
           sw: tr.effectiveCls === "flipped-active" ? 1.45 : 0.95,
-          dash: tr.effectiveCls === "counterfactual" ? [4, 2.5] : tr.effectiveCls === "disputed" ? [1.8, 2.2] : undefined,
+          dash: tr.effectiveCls === "counterfactual" || tr.effectiveCls === "flipped-active" ? [4, 2.5] : tr.effectiveCls === "disputed" ? [1.8, 2.2] : undefined,
           layer: "annotations",
         });
         // Top micro-ribbon inside guard pill
@@ -1269,7 +1213,7 @@
           cy: gate.y,
           r: gate.r + 3,
           title: `${gate.label}: ${st.label}`,
-          subtitle: gate.flipped ? "Supposition Flipped — Counterfactual Active" : "Branching Condition Gate",
+          subtitle: gate.flipped ? "Hypothetical and narrated branches" : "Branching Condition Gate",
           badges: [gate.flipped ? "FLIPPED" : "CONDITION GATE"],
           note: gate.condition || gate.note || "Click to inspect branch lineage or flip assumption.",
           color: pal.stroke,
@@ -1282,11 +1226,7 @@
     for (const st of states) {
       const b = boxById.get(st.id);
       if (!b) continue;
-      let effCls = st.domClass;
-      if (isFlipped) {
-        if (flipPromotedStates.has(st.id)) effCls = "flipped-active";
-        else if (flipSuspendedStates.has(st.id) && !st.isRoot) effCls = "flipped-suspended";
-      }
+      const effCls = hypothetical.has(st.id) ? "flipped-active" : st.domClass;
       const pal = branchPalette(effCls, T, st.color);
       const a = stateAlpha(st);
       const isFocused = dynFocusId === st.id;
@@ -1324,7 +1264,7 @@
             fill: pal.bg,
             stroke: pal.stroke,
             sw: isFocused ? 2.5 : st.isRoot ? 1.9 : 1.45,
-            dash: effCls === "counterfactual" || effCls === "flipped-suspended" ? [6, 3.2] : effCls === "disputed" ? [2.2, 2.8] : undefined,
+            dash: effCls === "counterfactual" || effCls === "flipped-active" ? [6, 3.2] : effCls === "disputed" ? [2.2, 2.8] : undefined,
             layer: "nodes",
           });
         }
@@ -1366,11 +1306,9 @@
           ? "INITIAL"
           : st.isConvergent
             ? "CONVERGENT"
-            : isFlipped && flipPromotedStates.has(st.id)
-              ? "SUPPOSED"
-              : isFlipped && flipSuspendedStates.has(st.id)
-                ? "SUSPENDED"
-                : st.scope.toUpperCase();
+            : hypothetical.has(st.id)
+              ? "HYPOTHETICAL"
+              : st.scope.toUpperCase();
         const fScope = fitCal(rolePrefix, b.w - 30, 7.5, 6.6, { ls: 0.85 });
         scene.text(fScope.text, b.x + 10, b.y + 12.2, {
           size: fScope.size,
@@ -1484,34 +1422,20 @@
     });
 
     const terminals = states.filter((st) => st.isTerminal);
-    const enactedTerms = terminals.filter((st) => st.domClass === "canonical");
-    const counterTerms = terminals.filter((st) => st.domClass === "counterfactual");
-    const disputedTerms = terminals.filter((st) => st.domClass === "disputed");
-
-    const stripCards = [];
-    for (const st of enactedTerms) {
-      stripCards.push({
-        st,
-        cls: isFlipped && flipSuspendedStates.has(st.id) ? "flipped-suspended" : "canonical",
-        kicker: isFlipped && flipSuspendedStates.has(st.id) ? "SUSPENDED ENACTED OUTCOME" : "ENACTED OUTCOME",
-      });
-    }
-    for (const st of counterTerms) {
-      stripCards.push({
-        st,
-        cls: isFlipped && flipPromotedStates.has(st.id) ? "flipped-active" : "counterfactual",
-        kicker: isFlipped && flipPromotedStates.has(st.id) ? "SUPPOSED ACTIVE OUTCOME" : "COUNTERFACTUAL FORECAST",
-      });
-    }
-    for (const st of disputedTerms) {
-      stripCards.push({
-        st,
-        cls: isFlipped && flipPromotedStates.has(st.id) ? "flipped-active" : "disputed",
-        kicker: "OPEN / DISPUTED OUTCOME",
-      });
-    }
-
-    const showStrip = stripCards.slice(0, 4);
+    // Put both readings side by side even if the narrated branch leads
+    // to another fork instead of a terminal (e.g. the flight to Miami).
+    const comparisonStates = isFlipped
+      ? [...alternatives, ...originals].map((tr) => stateById.get(tr.to))
+      : [];
+    const stripStates = new Set(isFlipped ? comparisonStates : terminals);
+    const showStrip = Array.from(stripStates).slice(0, 4).map((st) => ({
+      st,
+      cls: hypothetical.has(st.id) ? "flipped-active" : st.domClass,
+      kicker: hypothetical.has(st.id) ? "HYPOTHETICAL"
+        : st.domClass === "canonical" ? "NARRATED"
+        : st.domClass === "counterfactual" ? "COUNTERFACTUAL / FORECAST"
+        : "OPEN / DISPUTED OUTCOME",
+    }));
     if (showStrip.length) {
       const pad = 8;
       const cw = (mainW - pad * (showStrip.length + 1)) / showStrip.length;
@@ -1627,8 +1551,8 @@
       sw: isFlipped ? 1.5 : 0.9,
       layer: "bands",
     });
-    const auditTitle = isFlipped
-      ? "ASSUMPTION FLIP ACTIVE"
+    const auditTitle = wantsFlip
+      ? (isFlipped ? focusState.label.toUpperCase() : "SELECT A FORK")
       : dynMode === "canonical-only"
         ? "CANONICAL TRAJECTORY"
         : dynMode === "counterfactual"
@@ -1649,8 +1573,8 @@
     const nCanon = transitions.filter((t) => t.cls === "canonical").length;
     const nCounter = transitions.filter((t) => t.cls === "counterfactual").length;
     const nDisp = transitions.filter((t) => t.cls === "disputed").length;
-    const auditBody = isFlipped
-      ? `Guard inverted at ${flippedGateIds.size} gate${flippedGateIds.size > 1 ? "s" : ""}: ${counterTerms[0]?.label || "counterfactual branch"} promoted while ${enactedTerms[0]?.label || "canonical branch"} is suspended.`
+    const auditBody = wantsFlip
+      ? comparison
       : `${nCanon} asserted, ${nCounter} counterfactual, ${nDisp} disputed transitions across ${numCols} decision stages. Guard, witness & status remain separate.`;
     const aLines = wrapCal(auditBody, innerDW - 18, 8.6, { maxLines: isFlipped ? 4 : 3, italic: false });
     aLines.forEach((ln, li) => {
@@ -1738,7 +1662,7 @@
         });
 
         // Guard clause
-        const gLines = wrapCal(tr.guard ? `If: ${tr.guard}` : `${fromLbl} -> ${toLbl}`, innerDW - 18, 8.3, {
+        const gLines = wrapCal(tr.guard || `${fromLbl} -> ${toLbl}`, innerDW - 18, 8.3, {
           maxLines: dCardH >= 96 ? 2 : 1,
           italic: true,
         });
@@ -1814,13 +1738,13 @@
     let readout = null;
     if (isDynamic) {
       const activeStage = dynStep !== null ? stageMetaList[dynStep] : null;
-      const title = isFlipped
-        ? "Assumption Flipped"
+      const title = wantsFlip
+        ? (isFlipped ? focusState.label : "Select a fork")
         : activeStage
           ? `${activeStage.date} · ${activeStage.place}`
           : focusTargetLabel || (dynMode === "canonical-only" ? "Canonical Path" : dynMode === "counterfactual" ? "Counterfactual Branches" : `Lens: ${dynLens || dynFilterIds[0]}`);
-      const sub = isFlipped
-        ? `Promoted: ${counterTerms[0]?.label || "Counterfactual"}`
+      const sub = wantsFlip
+        ? comparison
         : focusState
           ? `${focusState.scope}${focusState.locator ? " · " + focusState.locator : ""}`
           : focusTransition
@@ -1834,7 +1758,10 @@
           { label: "Enacted", value: String(nCanon) },
           { label: "Counterfactual", value: String(nCounter) },
           ...(nDisp ? [{ label: "Disputed", value: String(nDisp) }] : []),
-          { label: "Enacted End", value: enactedTerms[0]?.label || "—" },
+          ...(isFlipped ? [
+            { label: "Hypothetical", value: branchNames(alternatives) },
+            { label: "Narrated", value: branchNames(originals) },
+          ] : []),
         ],
         note: focusTransition?.guard || focusState?.note || "",
       };

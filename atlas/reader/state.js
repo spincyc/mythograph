@@ -643,7 +643,14 @@ var _MR = (() => {
       if (dv.mode && dv.mode !== "all" && dv.mode !== "default" && dv.mode !== defMode) {
         params.mode = String(dv.mode);
       }
-      if (dv.step != null && dv.step !== "") params.step = String(dv.step);
+      if (dv.step != null && dv.step !== "") {
+        // Keep published numbers in an append-only list of IDs, even if
+        // a mark moves off the scrubber or a new cue is inserted.
+        const ids = geo?.spec?.bookmarkStepIds;
+        const cue = ids && geo.dynamic?.scrubber?.stops?.find(s => s.value === dv.step);
+        const bookmark = cue ? ids.indexOf(cue.id) : -1;
+        params.step = String(bookmark >= 0 ? bookmark : dv.step);
+      }
       if (dv.lens && dv.lens !== "all") params.lens = String(dv.lens);
       if (dv.focusId) {
         params.focus = String(dv.focusId);
