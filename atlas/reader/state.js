@@ -457,6 +457,9 @@ var _MR = (() => {
       clearTimeout(MR.toastTimer);
       MR.toastTimer = 0;
     }
+    // A modal makes content outside it inert, including status messages.
+    const host = document.querySelector("dialog[open]") || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
     el.textContent = msg;
     el.hidden = false;
     el.classList.add("visible");

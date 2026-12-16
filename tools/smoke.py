@@ -65,7 +65,7 @@ def tour(page, cards, html):
                     else page.evaluate("document.querySelector('#realm')?.textContent || ''")
                 )
                 page.click("#guide")
-                page.click("#info .close")
+                page.click("#infoDialog .close")
                 if page.locator("#regions").is_visible():
                     page.click("#regionsBtn")
                     page.locator("#regionsList .region-opt").first.click()

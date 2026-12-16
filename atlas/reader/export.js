@@ -114,11 +114,46 @@
     return "";
   }
 
+  async function copyCitation(record, format = "BibTeX") {
+    try {
+      const citation = MR.cite({ ...record, revision: MR.atlasData.revision });
+      const text = format === "BibTeX" ? citation.bibtex : JSON.stringify(citation.csl, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Offline and non-secure readers may lack the Clipboard API.
+        const button = document.activeElement;
+        const field = document.createElement("textarea");
+        field.readOnly = true;
+        field.value = text;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.querySelector("dialog[open]").appendChild(field);
+        try {
+          field.select();
+          if (!document.execCommand("copy")) throw new Error("Copy denied");
+        } finally {
+          field.remove();
+          button?.focus({ preventScroll: true });
+        }
+      }
+      MR.showToast(format + " copied.");
+    } catch {
+      MR.showToast("Could not copy " + format + ".");
+    }
+  }
+
   function bindExportEvents() {
     $("guide").onclick = () => {
       MR.closePopovers(false);
-      $("info").showModal();
+      $("infoDialog").showModal();
     };
+    const copySheet = (format) => {
+      const { id, name, title } = MR.data;
+      return copyCitation({ id, title, locator: name, route: "#" + id }, format);
+    };
+    $("copyBibtex").onclick = () => copySheet("BibTeX");
+    $("copyCsl").onclick = () => copySheet("CSL-JSON");
     document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
 
     $("export").onclick = () => {
@@ -293,6 +328,7 @@
   }
 
   MR.initExportFormats = initExportFormats;
+  MR.copyCitation = copyCitation;
   MR.crop = crop;
   MR.resolveReliefDataURI = resolveReliefDataURI;
   MR.bindExportEvents = bindExportEvents;

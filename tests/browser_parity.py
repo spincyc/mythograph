@@ -311,6 +311,34 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         spot_after_open = eval_js(cdp, sid, "({w: document.getElementById('spotCanvas').width, h: document.getElementById('spotCanvas').height})")
         assert spot_after_open["w"] == 0 and spot_after_open["h"] == 0, f"spotCanvas must be zeroed on open: {spot_after_open}"
 
+        # Exercise the actual controls without writing to the host clipboard.
+        citations = eval_js(cdp, sid, """(async () => {
+            const $ = id => document.getElementById(id);
+            const copies = [], messages = [];
+            Object.defineProperty(navigator, 'clipboard', { configurable: true,
+                value: { async writeText(text) { copies.push(text); } } });
+            const copy = async button => {
+                button.click();
+                await Promise.resolve();
+                messages.push(document.querySelector('dialog[open] #toast:not([hidden])')?.textContent);
+            };
+            $('guide').click();
+            await copy($('copyBibtex'));
+            await copy($('copyCsl'));
+            $('infoDialog').close();
+            await _MR.openCompare('late-letters');
+            await copy(document.querySelector('[data-cmp-cite]'));
+            $('compareDialog').close();
+            delete navigator.clipboard;
+            return { copies, messages, id: _MR.data.id };
+        })()""", await_promise=True)
+        bib, csl, lens = citations["copies"]
+        assert citations["messages"] == ["BibTeX copied.", "CSL-JSON copied.", "BibTeX copied."], citations
+        url = "https://spincyc.github.io/mythograph/#"
+        assert bib.startswith("@misc{") and url + citations["id"] in bib
+        assert json.loads(csl)[0]["URL"] == url + citations["id"] and manifest["revision"] in bib
+        assert url + "compare/late-letters" in lens and "Letters That Arrive Too Late" in lens
+
         # Test muted-route fix: pick 1st book, add 2nd route, mute both -> overlay must clear!
         mute_check = eval_js(cdp, sid, """(() => {
             const b = document.querySelector('#books [data-book-pick]');
@@ -515,6 +543,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
+        errs.extend(event["params"] for event in cdp._events
+                    if event.get("method") == "Runtime.consoleAPICalled" and event["params"]["type"] == "error")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
         assert not errs, f"JS errors occurred: {errs}"
         assert not cdp.missing_paths, f"Missing --site assets (404): {cdp.missing_paths}"

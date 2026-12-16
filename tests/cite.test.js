@@ -48,6 +48,18 @@ test("all pilot routes, live sheet IDs, tour stops and Bible books yield public 
   }
 });
 
+test("comparative citations accept only a single public lens slug", () => {
+  for (const { id, title, domain } of require("../data/comparisons.json").atlases) {
+    const route = "#compare/" + id;
+    const got = cite({ id: "compare-" + id, title, locator: domain, route, revision });
+    assert.equal(got.permalink, base + route);
+    assert.ok(got.bibtex.includes(got.permalink));
+  }
+  for (const route of ["#compare/", "#compare/../private", "#compare/a/b", "#compare/a?notes=private"]) {
+    assert.throws(() => cite({ ...sheet, route }));
+  }
+});
+
 test("canonical parameter order, single encoding and stable revision keys", () => {
   for (const [id, query, ordered] of [
     ["odyssey-itinerary", "item=scheria-sighting&step=0", "step=0&item=scheria-sighting"],

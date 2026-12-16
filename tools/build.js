@@ -1567,15 +1567,20 @@ function pickMostCommon(items) {
   return { obj: bestObj, json: bestJson };
 }
 
-// Include only references present in the requested subset of the atlas.
-function readerCitations(data) {
-  if (!data.citations) return {};
+// Pin citations to the same content in offline and site builds, independent of
+// raster tier, local paths or Git availability in a source archive.
+function readerCitations(data, comparisons) {
+  const hash = createHash("sha256");
+  for (const { relief, ...sheet } of data.worlds) hash.update(JSON.stringify(sheet));
+  hash.update(JSON.stringify(comparisons));
+  const revision = hash.digest("hex").slice(0, 40);
+  if (!data.citations) return { revision };
   const urls = new Set();
   for (const w of data.worlds) {
     for (const src of w.geography.sources || []) urls.add(src);
     for (const b of w.books) for (const src of b.sources) urls.add(src);
   }
-  return { citations: Object.fromEntries(Object.entries(data.citations).filter(([url]) => urls.has(url))) };
+  return { revision, citations: Object.fromEntries(Object.entries(data.citations).filter(([url]) => urls.has(url))) };
 }
 
 // A work can have routes on several sheets. Count its title once on the
@@ -1595,7 +1600,7 @@ function shelfCounts(worlds) {
   }));
 }
 
-function deduplicateModel(data) {
+function deduplicateModel(data, comparisons) {
   const styles = {};
   const defLayout = pickMostCommon(data.worlds.map((w) => w.layout));
   const defJourneys = pickMostCommon(data.worlds.map((w) => w.journeys));
@@ -1616,7 +1621,7 @@ function deduplicateModel(data) {
     styles,
     ...(defLayout.obj ? { layout: defLayout.obj } : {}),
     ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
-    ...readerCitations(data),
+    ...readerCitations(data, comparisons),
     ...companions(data),
     shelfCounts: shelfCounts(data.worlds),
     shared: { grain: data.shared.grain },
@@ -1888,11 +1893,11 @@ function renderHTML(data, options = {}) {
   const shouldMinify = options.minify !== false;
   const rawScripts = loadScripts();
   const rawCss = read("reader.css").replace("/* HEADER */", read("header.css").trimEnd());
-  const compact = deduplicateModel(data);
+  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
+  const compact = deduplicateModel(data, cmpData);
   const embed = (id, html) =>
     '<script type="application/json" id="' + id + '-data">' +
     JSON.stringify(html).replaceAll("<", "\\u003c") + "</script>";
-  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
   const embedded =
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
     (data.studies ? embed("studies", renderStudies(data.shared.font)) : "") +
@@ -2053,7 +2058,7 @@ function buildSite(data, dir, options = {}) {
       styles,
       ...(defLayout.obj ? { layout: defLayout.obj } : {}),
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
-      ...readerCitations(data),
+      ...readerCitations(data, cmpData),
       ...companions(data),
       shelfCounts: shelfCounts(data.worlds),
       stats: { books: totalUniqueBooks, sheets: data.worlds.length, entries: totalEntries },

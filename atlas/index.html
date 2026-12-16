@@ -363,9 +363,13 @@
   <div id="matches"></div>
 </dialog>
 
-<dialog id="info">
+<dialog id="infoDialog" aria-labelledby="infoTitle">
   <button class="close" aria-label="Close notes"><svg><use href="#cross"/></svg></button>
-  <h3>Atlas notes</h3>
+  <h3 id="infoTitle">Atlas notes</h3>
+  <div role="group" aria-label="Cite this sheet">
+    <button id="copyBibtex" class="quiet-btn" type="button">Copy BibTeX</button>
+    <button id="copyCsl" class="quiet-btn" type="button">Copy CSL-JSON</button>
+  </div>
   <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops, <kbd>Alt</kbd>+<kbd>←</kbd> returns to prior sheet.</p>
   <div id="journeyNotes">
     <h4>Reading &amp; comparing journeys</h4>

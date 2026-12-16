@@ -285,6 +285,7 @@
                 : ""
             }
             <button type="button" class="cmp-mini-btn" data-cmp-copy="${esc(active.id)}" title="Copy deep link to this comparative atlas">Link</button>
+            <button type="button" class="cmp-mini-btn" data-cmp-cite title="Copy BibTeX for this comparative atlas">Cite</button>
             ${
               list.length > 1
                 ? `<button type="button" class="cmp-mini-btn" data-cmp-atlas="${esc(prevAtlas.id)}" aria-label="Previous lens" title="Previous lens: ${esc(prevAtlas.title)}">‹</button>
@@ -584,6 +585,11 @@
         cmpState.primaryOnly = !cmpState.primaryOnly;
         cmpState.highlightIdx = -1;
         renderCompareBody();
+        return;
+      }
+      if (e.target.closest("[data-cmp-cite]")) {
+        const { id, title, domain } = cmpState.data.atlases.find(a => a.id === cmpState.activeId);
+        MR.copyCitation({ id: "compare-" + id, title, locator: domain, route: "#compare/" + id });
         return;
       }
       const copyBtn = e.target.closest("[data-cmp-copy]");
