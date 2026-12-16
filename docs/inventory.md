@@ -74,7 +74,7 @@ selection URLs or source data.
   apiece using collection, title, series and unit. 60 timeline records attract
   multiple spatial candidates. Use `candidates` and `multiple` to review
   them. This report grants none of these matches a new identity.
-- **Visits and context.** `rows` retain all 40,269 stops in order. Each
+- **Visits and context.** `rows` retain all 40,232 stops in order. Each
   route lists zero-based `returns` for later occurrences of a stop and
   keeps explicit visit IDs where available. The 260 pairs in `context`
   flag routed timeline events outside the selection's stated membership.

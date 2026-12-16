@@ -65,6 +65,10 @@ def check(browser, source, width):
         expect(get("#workList")).to_be_hidden()
         get("#showWorks").click()
 
+        get("#workAid").select_option("words")
+        expect(get("#workCount")).to_contain_text("of 83 works")
+        expect(page).to_have_url(re.compile(r"#works\?aid=words$"))
+        get("#workReset").click()
         query.fill("Behemoth")
         expect(get('#workList a[href="#work/behemoth"]')).to_be_visible()
         get("#workReset").click()
@@ -148,6 +152,58 @@ def check(browser, source, width):
         expect(hit).to_be_focused()
         get("#finder .close").click()
 
+        # A complete journey through a book's aids works without a server.
+        page.goto(base + "#work/ulysses")
+        opened("Ulysses")
+        get('[data-layer="atlas"]').click()
+        get("#volumeSearch").fill("Eccles Street")
+        get("#volumeSearch").press("Enter")
+        expect(get("#volumeDetail")).to_contain_text("Eccles Street")
+        get("#zoomInVolume").click()
+        get("#volumeMatrix").click()
+        expect(get("#volumeMatrix")).to_have_text("Show map")
+        get("#volumeMatrix").click()
+        expect(get("#volumeFigure")).to_contain_text("Natural Earth")
+        if site:
+            assert "/data/work-land.json" in fetched
+        get('[data-layer="genealogy"]').click()
+        expect(get("#volumeFigure [tabindex='0']")).to_have_count(1)
+        get("#volumeFigure [tabindex='0']").press("Home")
+        get("#volumeNext").click()
+        expect(get("#volumeIndex")).to_have_value("1")
+        location = page.url
+        expect(page).to_have_url(re.compile(r"#work/ulysses\?view=genealogy&point=[a-z0-9-]+$"))
+        page.goto("about:blank")
+        page.goto(location)
+        expect(get("#volumeIndex")).to_have_value("1")
+        get('[data-layer="words"]').click()
+        expect(get("#volumeIndex option")).to_have_count(18)
+        get('[data-layer="chronology"]').click()
+        fits()
+        get("#volumeEvent").click()
+        expect(reader).to_be_hidden()
+        expect(page).to_have_url(re.compile(r"#ulysses-timeline\?event="))
+
+        page.goto(base + "#work/stonewielder?view=paths")
+        opened("Stonewielder")
+        get("#volumeSearch").fill("Blues")
+        get("#volumeSearch").press("Enter")
+        expect(get("#volumeDetail h3")).to_have_text("Blues")
+        expect(get("#volumeDetail")).to_contain_text("Break ·")
+        expect(get("#volumeFigure img")).to_be_visible()
+        tower = get(".volume-stops button").filter(has_text="Sky Tower")
+        tower.click()
+        expect(tower).to_have_attribute("aria-pressed", "true")
+        expect(get("#volumeFigure img")).to_have_attribute("alt", "Blues · Sky Tower")
+        expect(page).to_have_url(re.compile(r"#work/stonewielder\?view=paths&point=[a-z0-9-]+&stop=3$"))
+        get("#volumeRegion").click()
+        expect(get("#volumeRegion")).to_have_text("Tower Sea")
+        expect(get("#volumeFigure img")).to_be_visible()
+        fits()
+        get("#volumePath").click()
+        expect(reader).to_be_hidden()
+        page.wait_for_function("() => _MR.data.id === 'malazan' && _MR.routes[_MR.activeRoute]?.name === 'Blues'")
+
         # Reach the two existing readers through their new work records.
         page.goto(base + "#work/piranesi")
         opened("Piranesi")
@@ -173,7 +229,7 @@ def audit(browser, standalone):
         totals = page.evaluate("""async () => {
             const get = selector => document.querySelector(selector);
             const {index, sections} = JSON.parse(get("#works-data").textContent);
-            let count = 0;
+            let count = 0, views = 0;
             for (const {subject, id, title} of index.entries) {
                 const work = sections[subject].records[id];
                 await _MR.openWork(id, {fromHash: true});
@@ -182,6 +238,16 @@ def audit(browser, standalone):
                     !get("#workEvidence") || !get(".work-field a[href]") ||
                     (!work.marks && !get("#workOpen")) || (work.plate && !get("#workStudy")))
                     throw Error("Incomplete reader for " + id);
+                for (const tab of document.querySelectorAll("#volumePlates [data-layer]")) {
+                    tab.click();
+                    const view = tab.dataset.layer;
+                    const figure = get("#volumeFigure");
+                    if (!figure.querySelector('svg [tabindex="0"]') ||
+                        !get("#volumeDetail a[href]") || !get("#volumeIndex").length ||
+                        reader.scrollWidth > reader.clientWidth + 1)
+                        throw Error("Invalid or clipped " + view + " for " + id);
+                    views++;
+                }
                 get("#workEvidence").open = true;
                 for (const [i, mark] of (work.marks || []).entries()) {
                     get('#workFigure [data-mark="' + i + '"]').dispatchEvent(new MouseEvent("click", {bubbles: true}));
@@ -192,11 +258,11 @@ def audit(browser, standalone):
                 }
                 if (reader.scrollWidth > reader.clientWidth + 1) throw Error("Clipped work " + id);
             }
-            return [index.entries.length, count];
+            return [index.entries.length, count, views];
         }""")
-        assert totals == [694, 1729], totals
+        assert totals[:2] == [694, 1729] and totals[2] >= 2 * 694, totals
         assert not errors, errors
-        print("Checked %d work readers and %d selections." % tuple(totals))
+        print("Checked %d work readers, %d selections and %d views." % tuple(totals))
 
 
 if __name__ == "__main__":

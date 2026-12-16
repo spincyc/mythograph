@@ -64,6 +64,8 @@ const READER_MODULES = [
   "compositor.js",
   "catalogue.js",
   "work-figure.js",
+  "volume-figure.js",
+  "volume.js",
   "works.js",
   "explorer.js",
   "journeys-ui.js",
@@ -1938,7 +1940,7 @@ function decodeReliefDataUri(uri) {
 
 function readerCSS() {
   return [read("reader.css").replace("/* HEADER */", read("header.css").trimEnd()),
-    read("tours.css"), read("taxonomy.css"), read("works.css")].join("\n");
+    read("tours.css"), read("taxonomy.css"), read("works.css"), read("volume.css")].join("\n");
 }
 
 function renderHTML(data, options = {}) {
@@ -2096,6 +2098,7 @@ function buildSite(data, dir, options = {}) {
       fs.writeFileSync(path.join(dir, file), content);
       workAssets.push(file);
     };
+    if (data.corpus.land) put("data/work-land.json", JSON.stringify(data.corpus.land));
     fs.writeFileSync(path.join(dir, "data/works.json"), JSON.stringify(data.corpus.index));
     fs.writeFileSync(path.join(dir, "work-vignettes.svg"), read("work-vignettes.svg"));
     for (const [id, body] of Object.entries(data.corpus.sections))

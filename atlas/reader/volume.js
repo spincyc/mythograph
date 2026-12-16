@@ -1,0 +1,305 @@
+// Each diagram has an equivalent, searchable index. Keep selections per
+// view so a detour through the setting or a relation can be retraced.
+((MR) => {
+  const { $, esc, fold, option } = MR;
+  const { names, figure, tables } = MR.volume;
+
+  function bind(work, land, openSheet, initial, point, initialStop) {
+    const root = $("volumePlates"), aid = work.aid, data = tables(aid);
+    const views = Object.keys(names).filter(v => data[v]?.length);
+    let view = views.includes(initial) ? initial : "timeline";
+    let i = Math.max(0, data[view].findIndex(r => r.key === point)), zoom = 0;
+    let matrix = false;
+    const last = {};
+    let art, pending, stop, closeUp = false;
+    function dispose() {
+      pending = null;
+      if (art) URL.revokeObjectURL(art);
+      art = null;
+    }
+    if (land) last.atlas = data.atlas.findIndex(r => r.lon !== undefined);
+    // Start on the best-connected branch rather than an isolated pair.
+    for (const v of ["genealogy", "network"]) {
+      const counts = new Map();
+      for (const { a, b } of data[v] || []) {
+        for (const name of [a, b]) counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      let high = 0;
+      (data[v] || []).forEach(({ a, b, kind }, j) => {
+        const degree = counts.get(a) + counts.get(b) + (kind === "parent" || kind === "descent" ? 3 : 0);
+        if (degree > high) { last[v] = j; high = degree; }
+      });
+    }
+    if (!point) i = last[view] || 0;
+    const source = n => {
+      const [title, url] = aid.sources[n - 1];
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
+    };
+    const btn = (v, j, caption) =>
+      `<button type="button" data-view="${v}" data-point="${j}">${esc(caption)}</button>`;
+    const sheet = aid.sheets ? `<div class="volume-sheets"><button id="workOpen">Open atlas →</button>
+      <select id="volumeSheet" aria-label="Related sheets"><option value="">All sheets in this collection…</option>${aid.sheets.map(([id, name]) => option(id, name)).join("")}</select></div>` :
+      work.bible ? '<button id="workOpen">Read this book →</button>' : "";
+    root.innerHTML = `<div class="volume-intro">${sheet}<p>${esc(aid.focus)}</p></div>
+      <nav aria-label="Visual aids">${views.map(v =>
+        `<button type="button" data-layer="${v}">${names[v]} <span>${data[v].length}</span></button>`).join("")}</nav>
+      <div class="volume-spread">
+        <div class="volume-left">
+          <div id="volumeFigure"></div>
+          <div class="volume-bar">
+            <div id="volumeZoom" hidden><button id="zoomOutVolume" aria-label="Zoom out">−</button>
+              <button id="fitVolume">Fit</button><button id="zoomInVolume" aria-label="Zoom to selected place">+</button></div>
+            <button id="volumeRegion" hidden>Close-up</button>
+            <button id="volumeMatrix" hidden>Scene grid</button><span id="volumeHint"></span><button id="volumeSave">Save SVG ↓</button>
+          </div>
+        </div>
+        <section class="volume-note">
+          <div class="volume-bar">
+            <button id="volumePrev" aria-label="Previous selection">←</button>
+            <span id="volumeCount"></span><button id="volumeNext" aria-label="Next selection">→</button>
+          </div>
+          <div id="volumeDetail" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="volume-browser">
+        <input id="volumeSearch" type="search" placeholder="Search this view…" aria-label="Search this view">
+        <select id="volumeIndex" aria-label="Go to any entry in this view"></select>
+      </div>
+      <details class="volume-references"><summary>Scope and sources · ${aid.sources.length}</summary>
+        <p>${esc(aid.limit)}</p>
+        ${land ? '<p>Modern coastlines from <a target="_blank" rel="noopener noreferrer" href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth, 1∶50 million</a>. Local detail is approximate. Feature credits accompany each pin, including GeoNames and STEPBible (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and Pleiades (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>). Arrows connect documented stops without tracing the exact path.</p>' : ""}
+        <ol>${aid.sources.map((_, j) => "<li>" + source(j + 1) + "</li>").join("")}</ol>
+      </details>`;
+    const box = $("volumeFigure"), list = $("volumeIndex"), input = $("volumeSearch");
+    const tabs = root.querySelectorAll("[data-layer]");
+    const caption = (r, j) => (j + 1) + "  ·  " + r.meta + "  /  " + r.label;
+    function index() {
+      const query = fold(input.value).split(" ").filter(Boolean);
+      const exact = [], matches = [], notes = [];
+      data[view].forEach((r, j) => {
+        const title = caption(r, j);
+        const item = option(j, title);
+        if (!query.length) return matches.push(item);
+        const name = fold([title, ...(r.stops || [])].join(" "));
+        if (fold(r.label) === query.join(" ")) exact.push(item);
+        else if (query.every(q => name.includes(q))) matches.push(item);
+        else if (query.every(q => (name + " " + fold(r.detail)).includes(q))) notes.push(item);
+      });
+      list.innerHTML = [...exact, ...matches, ...notes].join("");
+      const n = list.length;
+      list.disabled = !n;
+      if (query.length) list.insertAdjacentHTML("afterbegin", option("", n ? "Choose a match · " + n : "No matches"));
+      list.value = query.length ? "" : i;
+    }
+
+    function related(row) {
+      let links = "";
+      const jump = place => {
+        const j = data.atlas.findIndex(p => p.label === place);
+        return btn("atlas", j, "Locate · " + place);
+      };
+      if (view === "timeline" && row.place) links += jump(row.place);
+      if (view === "routes") links += jump(row.a) + jump(row.b);
+      if (view === "atlas" && land) {
+        if (row.lon !== undefined) data.atlas.forEach((p, j) => {
+          if (p !== row && p.lon === row.lon && p.lat === row.lat)
+            links += btn("atlas", j, "Same point · " + p.label);
+        });
+      }
+      if (view === "atlas" && land && row.lon === undefined) {
+        links += btn("atlas", data.atlas.findIndex(p => p.lon !== undefined), "See mapped places →");
+      }
+      if (view === "atlas") {
+        for (const v of ["timeline", "routes"]) (data[v] || []).forEach((r, j) => {
+          if ([r.place, r.a, r.b].includes(row.label)) links += btn(v, j, caption(r, j));
+        });
+      }
+      if (view === "genealogy" || view === "network") {
+        for (const v of ["genealogy", "network"]) (data[v] || []).forEach((r, j) => {
+          if (r !== row && [r.a, r.b].some(p => p === row.a || p === row.b)) links += btn(v, j, r.label);
+        });
+      }
+      if (row.sheet) links += '<button id="volumePath">Follow on the atlas →</button>';
+      if (row.event) links += '<button id="volumeEvent">Open on the full timeline →</button>';
+      if (work.bible && (view === "words" || view === "timeline")) {
+        const cv = row.meta.match(/\d+:\d+/)?.[0];
+        if (cv) links += `<button data-verse="${work.bible} ${cv}">Read ${cv} →</button>`;
+      }
+      return links && `<div class="volume-related">${links}</div>`;
+    }
+
+    // Render a real crop of the parent chart, using exactly its projection,
+    // waypoints and discontinuities. The sequence remains usable offline if
+    // the site cache has this subject but lacks a particular chart.
+    async function mapPreview(row) {
+      const task = pending = {};
+      $("volumeSave").disabled = true;
+      try {
+        const sheet = await MR.ensureWorldLoaded(MR.worlds.find(w => w.id === row.sheet));
+        if (pending !== task) return;
+        const data = { ...sheet, assets: MR.shared };
+        const trip = data.books[row.bi].routes[row.ri];
+        const route = stop === undefined ? trip : { name: trip.name, stops: [row.stops[stop]] };
+        const style = Object.keys(MR.map.stylesFor(data))[0];
+        const plate = MR.map.plate(data, style);
+        const place = row.stops[stop];
+        const region = place && sheet.places.within?.[place];
+        const area = region && sheet.places.regions[region];
+        const valid = area && MR.trips.isContainedIn(data, place, region);
+        $("volumeRegion").hidden = !valid;
+        $("volumeRegion").textContent = closeUp ? (region || "Region") : "Close-up";
+        const frame = valid && !closeUp ? area : MR.trips.bounds(data, [route]);
+        const evidence = esc([row.meta, row.detail, ...row.refs.map(n => aid.sources[n - 1].join(" · "))].join(" — "));
+        const title = [work.title, row.label, place].filter(Boolean).join(" · ");
+        const svg = MR.trips.sheet(data, plate, frame, title, [route], 1800)
+          .replace("</svg>", () => "<desc>" + evidence + "</desc></svg>");
+        art = MR.urlFor(svg);
+        const image = new Image();
+        image.src = art;
+        image.alt = row.label + " · " + route.stops.join(" · ");
+        image.tabIndex = 0;
+        await image.decode();
+        if (pending !== task) return;
+        const focused = box.contains(document.activeElement);
+        box.replaceChildren(image);
+        if (focused) image.focus({ preventScroll: true });
+      } catch {
+        if (pending === task) {
+          dispose();
+          $("volumeHint").textContent = "Map unavailable. The route index is still available.";
+        }
+      } finally {
+        if (box.isConnected && (pending === task || !pending)) $("volumeSave").disabled = false;
+      }
+    }
+    let small;
+    function render() {
+      dispose();
+      $("volumeSave").disabled = false;
+      small = box.clientWidth < 535;
+      box.innerHTML = figure(work, data, view, i, { land, zoom, small, matrix });
+      $("volumeRegion").hidden = true;
+      if (view === "paths") mapPreview(data.paths[i]);
+      const map = view === "atlas" && data[view][i].lon !== undefined && land;
+      $("volumeMatrix").hidden = !map;
+      $("volumeMatrix").textContent = matrix ? "Show map" : "Setting grid";
+      $("volumeZoom").hidden = !map || matrix;
+      $("zoomOutVolume").disabled = $("fitVolume").disabled = zoom === 0;
+      $("zoomInVolume").disabled = zoom === 9;
+    }
+    function show(v, j, navigate = true, focus = false) {
+      const rows = data[v], row = rows?.[j];
+      if (!row) return;
+      last[view] = i;
+      closeUp = false;
+      stop = !navigate && point === row.key && row.stops?.[initialStop - 1] ? initialStop - 1 : undefined;
+      if (view !== v) { zoom = 0; matrix = false; }
+      view = v;
+      i = j;
+      if (navigate) history.replaceState(history.state, "", address());
+      for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.layer === view);
+      input.value = "";
+      index();
+      render();
+      if (focus) box.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
+      $("volumeCount").textContent = (j + 1) + "  of  " + rows.length;
+      $("volumePrev").disabled = j === 0;
+      $("volumeNext").disabled = j + 1 === rows.length;
+      const geo = view === "atlas" && row.lon !== undefined;
+      const extra = geo ? [row.lat + "°", row.lon + "°"].join(", ") : row.form;
+      $("volumeHint").textContent = {
+        timeline: "Select a scene or a position on the strip.",
+        paths: "Select a stop for a local view. Select it again for the full route.",
+        chronology: "Use the full sheet for parallel strands.",
+        words: aid.words ? "Select a verse to open the text." : "Select a unit to compare exact counts.",
+        genealogy: "Select a relative to follow the branch.",
+        network: "Select a name to trace its other links.",
+        routes: "Select a leg to locate its stops.",
+        atlas: geo ? "Zoom centres on the selected site." : "Schematic · positions carry no distance.",
+      }[view];
+      const itinerary = row.stops ? `<ol class="volume-stops">${row.stops.map((s, k) =>
+        `<li>${row.breaks[k] ? "<em>Break · " + esc(row.breaks[k]) + "</em>" : ""}<button data-stop="${k}" type="button" aria-pressed="${stop === k}">${esc(s)}</button></li>`).join("")}</ol>` : "";
+      const sources = row.refs.map(source).join(" · ");
+      const citations = row.refs.length < 4 ? sources :
+        `<details><summary>Evidence · ${row.refs.length} sources</summary>${sources}</details>`;
+      $("volumeDetail").innerHTML = `<small>${esc([row.meta, extra].filter(Boolean).join(" · "))}</small>
+        <h3>${esc(row.label)}</h3><p>${esc(row.detail)}</p>
+        <div class="volume-cites">${citations}</div>${related(row)}${itinerary}`;
+      if (row.sheet) $("volumePath").onclick = () => openSheet(row.sheet, null, row);
+      if (row.event) $("volumeEvent").onclick = () => openSheet(aid.timeline, row.event);
+    }
+    function address() {
+      return "#work/" + work.id + "?view=" + view + "&point=" + data[view][i].key +
+        (stop === undefined ? "" : "&stop=" + (stop + 1));
+    }
+    root.onclick = e => {
+      const tab = e.target.closest("[data-layer]");
+      const mark = e.target.closest("[data-point]");
+      const site = e.target.closest("[data-stop]");
+      if (site) {
+        const k = +site.dataset.stop;
+        stop = k === stop ? undefined : k;
+        closeUp = false;
+        history.replaceState(history.state, "", address());
+        for (const b of root.querySelectorAll("[data-stop]")) b.setAttribute("aria-pressed", +b.dataset.stop === stop);
+        render();
+        if (small) box.scrollIntoView({ block: "nearest" });
+      } else if (tab) {
+        const v = tab.dataset.layer;
+        if (v !== view) show(v, last[v] || 0);
+      } else if (mark) show(mark.dataset.view, +mark.dataset.point);
+    };
+    box.onkeydown = e => {
+      if (e.metaKey || e.altKey || e.ctrlKey) return;
+      const keys = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1,
+        ArrowUp: i - 1, Home: 0, End: data[view].length - 1 };
+      if (Object.hasOwn(keys, e.key)) {
+        e.preventDefault();
+        show(view, keys[e.key], true, true);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const mark = e.target.closest("[data-point]");
+        if (mark) show(mark.dataset.view, +mark.dataset.point, true, true);
+      }
+    };
+    $("volumePrev").onclick = () => show(view, i - 1);
+    $("volumeNext").onclick = () => show(view, i + 1);
+    input.oninput = index;
+    input.onkeydown = e => {
+      if (e.key === "Enter" && input.value.trim() && !list.disabled) {
+        e.preventDefault();
+        show(view, +list.options[1].value);
+      }
+    };
+    list.onchange = () => { if (list.value !== "") show(view, +list.value); };
+    $("volumeRegion").onclick = () => { closeUp = !closeUp; render(); };
+    $("volumeMatrix").onclick = () => { matrix = !matrix; render(); };
+    $("zoomInVolume").onclick = () => { zoom++; render(); };
+    $("zoomOutVolume").onclick = () => { zoom--; render(); };
+    $("fitVolume").onclick = () => { zoom = 0; render(); };
+    if (aid.sheets) $("volumeSheet").onchange = e => {
+      if (e.target.value) openSheet(e.target.value);
+      e.target.value = "";
+    };
+    $("volumeSave").onclick = () => {
+      const a = document.createElement("a");
+      a.href = art || MR.urlFor(figure(work, data, view, i, { land, zoom, matrix }));
+      a.download = [work.id, view, data[view][i].key].join("-") + ".svg";
+      a.click();
+      if (!art) setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    show(view, i, false);
+    return {
+      dispose,
+      resize() { if (small !== (box.clientWidth < 535)) render(); },
+      citation() {
+        if (location.hash !== address()) return null;
+        const r = data[view][i];
+        const site = stop === undefined ? "" : " · " + (stop + 1) + " · " + r.stops[stop].replaceAll("/", "∕");
+        return { id: "work-" + work.id + "-" + view + "-" + r.key + (site ? "-" + (stop + 1) : ""),
+          title: work.title, route: address(), locator: MR.volume.locator(view, r) + site };
+      },
+    };
+  }
+  MR.bindVolume = bind;
+})(_MR);

@@ -18,9 +18,9 @@
 
 Checks [1 correct · partial](../../research/verification-v7/fantastic.md#earthsea-1)
 
-The raiders’ note acknowledges two stand-ins, but the sea and land legs make Atuan look like their departure point and Gont Port their landing.
+The island map locates the raiders at Ten Alders. The volume’s schematic follows one band from East Port up the Vale of the Ar. Ged’s own route still uses Gont Port.
 
-**Design** · On selecting the raid, replace those legs with a schematic profile of the Vale. Start at East Port by the mouth of the Ar and follow one band uphill to Ten Alders.
+**Design** · The chapter gives the raiders a direction and a landing. A schematic lets us follow their climb without guessing the coordinates of East Port.
 
 **Try it** · Switch from raiders to Ged. Only Ged’s route should touch Gont Port, and neither should start at Atuan.
 
@@ -33,7 +33,7 @@ The raiders’ note acknowledges two stand-ins, but the sea and land legs make A
 
 Checks [2 correct · partial](../../research/verification-v7/fantastic.md#earthsea-2)
 
-The parents’ route puts Tenar at five when she leaves home. Her father’s genealogy entry says six, erasing the year between losing her family and losing her name.
+Tenar leaves her family at five. Her consecration as Arha comes at six. The parents’ route and her father’s entry distinguish these moments.
 
 **Design** · Give Tenar two linked moments on the timeline. Keep her village name through the first year at the Tombs and change the label to Arha at consecration.
 
@@ -78,7 +78,7 @@ The genealogy distinguishes Tenar’s foster care from Kalessin’s spoken kinsh
 
 Checks [5 correct · partial](../../research/verification-v7/fantastic.md#earthsea-5), [6 correct · partial](../../research/verification-v7/fantastic.md#earthsea-6), [7](../../research/verification-v6/fantastic.md#earthsea-7)
 
-Emer shelters Irioth on the High Marsh. Her route lists the marsh and then Semel, which the gazetteer treats both as the containing island and as a city. A line between them suggests a journey her note never describes.
+Emer shelters Irioth on the High Marsh. Semel names the island that contains her home. Her single stop keeps the two scales together.
 
 **Design** · Give Emer one home marker. At island scale label it Semel, then reveal High Marsh on zoom.
 
@@ -89,11 +89,11 @@ Emer shelters Irioth on the High Marsh. Her route lists the marsh and then Semel
 <a id="reading-063"></a>
 ### The Other Wind
 
-[Record](../../data/earthsea/earthsea-06.json#L320) · [View](../../data/earthsea/passages.json) · [Wave 41](../../research/verification-v6/fantastic.md#earthsea) · [Wave 42](../../research/verification-v7/fantastic.md#earthsea)
+[Record](../../data/earthsea/earthsea-06.json#L321) · [View](../../data/earthsea/passages.json) · [Wave 41](../../research/verification-v6/fantastic.md#earthsea) · [Wave 42](../../research/verification-v7/fantastic.md#earthsea)
 
 Checks [8 correct · partial](../../research/verification-v7/fantastic.md#earthsea-8)
 
-The raiders’ route runs from Semel through Havnor Great Port to the Far West. That continuous line risks turning the westward departure of one dragon after Tehanu’s parley into a homeward flight for the whole band.
+The island marker locates the raids on Havnor. After Tehanu’s parley one dragon flies west out of sight. That observation leaves the other raiders’ destinations open.
 
 **Design** · At Tehanu’s call, open a hillside inset on Havnor. Let the dragon’s westbound arrow fade where the witnesses lose sight of it.
 
@@ -109,11 +109,11 @@ The raiders’ route runs from Semel through Havnor Great Port to the Far West. 
 <a id="reading-145"></a>
 ### Titus Groan
 
-[Record](../../data/gormenghast/gh-01.json#L85) · [View](../../data/gormenghast-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#gormenghast) · [Wave 42](../../research/verification-v7/fantastic.md#gormenghast)
+[Record](../../data/gormenghast/gh-01.json#L75) · [View](../../data/gormenghast-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#gormenghast) · [Wave 42](../../research/verification-v7/fantastic.md#gormenghast)
 
 Checks [1 correct · partial](../../research/verification-v7/fantastic.md#gormenghast-1)
 
-The cutaway sends Sepulchrave to the Owl-Roost Battlement. The timeline stops at his entry into the tower, faithful to the moment Flay sees Swelter’s body slip over three steps at its base.
+The cutaway and the timeline follow Sepulchrave as far as the Tower of Flints. Flay sees Swelter’s body slip over the three steps at its base. The high galleries belong to the owls.
 
 **Design** · When Sepulchrave Disappears is selected, end the Earl’s route at a separate tower entrance and leave the high galleries to the owls.
 
@@ -128,7 +128,7 @@ The cutaway sends Sepulchrave to the Owl-Roost Battlement. The timeline stops at
 
 Checks [2](../../research/verification-v6/fantastic.md#gormenghast-2), [3 correct · partial](../../research/verification-v7/fantastic.md#gormenghast-3)
 
-The outer map gives Fuchsia a round trip to Silver Mere. The castle route ends in her secret attic. In chapter 75 the attic is a memory as she looks over the flood from a makeshift bedroom.
+The outer map locates Fuchsia inside the castle. In chapter 75 she remembers the attic as she looks out from a makeshift bedroom. The interior route ends before that scene.
 
 **Design** · At Fuchsia Falls, keep one castle marker and open a section showing the bedroom window above floodwater. Treat the water as scenery.
 
@@ -178,7 +178,7 @@ Marya’s route calls the portrait a trace, yet the braid encloses both spouses 
 
 Checks [2 correct · partial](../../research/verification-v7/fantastic.md#babel-2)
 
-The timeline credits Voleta with the escape from Marat. On the tower cutaway her stops through the Silk Gardens match Iren’s, concealing the moment she slips away from ship repairs to watch the Golden Zoo from above.
+Voleta slips away from ship repairs and watches the Golden Zoo from above. Her route shows the detour while Iren’s stays with the ship in the Silk Gardens.
 
 **Design** · When the reader selects the escape, expand the Gardens and trace Voleta’s detour through the trees to the Zoo.
 
@@ -189,11 +189,11 @@ The timeline credits Voleta with the escape from Marat. On the tower cutaway her
 <a id="reading-150"></a>
 ### The Hod King
 
-[Record](../../data/babel/babel-03.json#L125) · [View](../../data/babel-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#babel) · [Wave 42](../../research/verification-v7/fantastic.md#babel)
+[Record](../../data/babel/babel-03.json#L109) · [View](../../data/babel-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#babel) · [Wave 42](../../research/verification-v7/fantastic.md#babel)
 
 Checks [3 correct · indirect](../../research/verification-v7/fantastic.md#babel-3)
 
-The timeline links the dressing room to the airship through Iren’s rescue. Yet her itinerary skips the theater, and both routes send Iren and the wounded Voleta via Pell’s estate.
+Ann helps Iren escape the closet. Iren finds Voleta wounded backstage and carries her to the docks. Edith’s rescue of Marya takes a separate path through Pell’s estate.
 
 **Design** · When the reader selects the ambush, join their paths at the theater and trace the escape together to the docks. Reserve the estate visit for Edith’s rescue of Marya.
 
@@ -208,7 +208,7 @@ The timeline links the dressing room to the airship through Iren’s rescue. Yet
 
 Checks [4 qualify · partial](../../research/verification-v7/fantastic.md#babel-4)
 
-Edith demands a show of hands in Nebos to save Adam, Runa and the children. The braid places her at the vote, but her elevation route skips the city altogether.
+Edith demands a show of hands in Nebos to save Adam, Runa and the children. The vote comes before the descent through the Warren.
 
 **Design** · Link Edith’s stops to the braid. Mark her visit to Nebos at the vote and her descent through the Warren before she hears the Sphinx’s recording.
 
@@ -224,11 +224,11 @@ Edith demands a show of hands in Nebos to save Adam, Runa and the children. The 
 <a id="reading-153"></a>
 ### Perdido Street Station
 
-[Record](../../data/bas-lag-new-crobuzon/nc-01.json#L48) · [View](../../data/bas-lag-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
+[Record](../../data/bas-lag-new-crobuzon/nc-01.json#L47) · [View](../../data/bas-lag-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
 
 Checks [1 retain · partial](../../research/verification-v7/fantastic.md#bas-lag-1)
 
-Lin’s city route places her rescue at Perdido Street Station, where the moths’ trail ends. The chronicle preserves a cruel second scene. One moth escapes the trap and reaches Lin in Motley’s warehouse.
+Lin remains in Motley’s warehouse while Isaac sets the trap at Perdido Street Station. The last moth escapes the station and returns to the warehouse, where the Weaver takes Isaac.
 
 **Design** · Key the city routes to the two events. Keep Lin at the warehouse and extend only the surviving moth’s trail from the station when the reader advances.
 
@@ -239,11 +239,11 @@ Lin’s city route places her rescue at Perdido Street Station, where the moths�
 <a id="reading-154"></a>
 ### The Scar
 
-[Record](../../data/bas-lag/bl-02.json#L285) · [View](../../data/bas-lag/passages.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
+[Record](../../data/bas-lag/bl-02.json#L281) · [View](../../data/bas-lag/passages.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
 
 Checks [2 correct · partial](../../research/verification-v7/fantastic.md#bas-lag-2), [3 correct · partial](../../research/verification-v7/fantastic.md#bas-lag-3)
 
-The Armada Fleet route closes a loop from Mutiny Anchorage back to Garwater. That last passage risks turning a change of course into a completed voyage back to the floating city’s starting point.
+Armada turns after the mutiny. Garwater travels with the city. The final sighting leaves its next landfall open.
 
 **Design** · Give Armada one moving marker with Garwater aboard. When Tanner spreads Hedrigall’s story and the mutiny succeeds, turn its heading away from the Scar and leave the next landfall open.
 
@@ -254,11 +254,11 @@ The Armada Fleet route closes a loop from Mutiny Anchorage back to Garwater. Tha
 <a id="reading-155"></a>
 ### Iron Council
 
-[Record](../../data/bas-lag-new-crobuzon/nc-03.json#L358) · [View](../../data/bas-lag-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
+[Record](../../data/bas-lag-new-crobuzon/nc-03.json#L359) · [View](../../data/bas-lag-timeline/geography.json) · [Wave 41](../../research/verification-v6/fantastic.md#bas-lag) · [Wave 42](../../research/verification-v7/fantastic.md#bas-lag)
 
 Checks [4 correct · partial](../../research/verification-v7/fantastic.md#bas-lag-4), [5](../../research/verification-v6/fantastic.md#bas-lag-5)
 
-The city route takes the Perpetual Train through Crow to Perdido Street Station and calls the freeze eternal. The timeline leaves it poised outside New Crobuzon with no release date.
+The city map and the continental map both stop the train outside New Crobuzon. The urban view uses an isolated marker at the edge of the rail survey. Its position is schematic and the duration of the halt remains open.
 
 **Design** · Use the continental map’s estimated approaches as a shared endpoint. At the time golem, hold the train at the city map’s edge while the city clock advances.
 
@@ -405,7 +405,7 @@ Firx’s route ends at Kauchique. The note mentions his removal, but the timelin
 
 Checks [3 correct · partial](../../research/verification-v7/fantastic.md#dying-earth-3)
 
-Cugel’s route makes Smolod his second stop. From the dune he barely glances east at the village before a red gleam draws him west to Flutic.
+From the dune Cugel barely glances east at Smolod before a red gleam draws him west to Flutic. His earlier exile included a visit to Smolod, which he avoids this time.
 
 **Design** · At Shanglestone Strand, open a compass inset showing Smolod and Grodz eastward. On departure, close the inset and trace the existing beach passage straight to Flutic.
 

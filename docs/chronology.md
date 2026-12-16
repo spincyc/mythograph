@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 2,523 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 2,524 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 641 connections, including 138 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -31,7 +31,7 @@ The reader’s **Links** view lets you inspect 641 connections, including 138 ju
 | [Little, Big](#little-big) | warp · narrative | 6 parts | 41 | 5 |
 | [The Ægypt Cycle](#aegypt) | warp · dilation | 4 books | 43 | 5 |
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
-| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 42 | 8 |
+| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 43 | 8 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
 | [The Solar Cycle](#solar-cycle) | cycle | 12 books | 57 | 15 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
