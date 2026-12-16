@@ -1277,12 +1277,12 @@
         return meta;
       });
 
-      // Swordholder Deterrence Threshold horizon line (mode === "swordholder")
-      if (isDyn && dyn.mode === "swordholder" && dyn.meterThreshold !== null) {
+      // Show a threshold only when supplied for this view.
+      if (isDyn && dyn.meterThreshold !== null && dyn.selectedSection.thresholdLabel) {
         const sy = Y(dyn.meterThreshold);
         const thCol = resolveColor(T, "coral", "stroke");
         scene.line(px0, sy, px1, sy, { stroke: thCol, sw: 2.1, dash: [7, 3.5], opacity: 0.94, layer: "hud" });
-        const thLbl = `SWORDHOLDER THRESHOLD (~${Math.round(dyn.meterThreshold)}%)`;
+        const thLbl = dyn.selectedSection.thresholdLabel.toUpperCase();
         const tw = Math.max(130, Math.round(estWidth(thLbl, 8.2, { ls: 0.6 }) * 1.1 + 16));
         scene.rect(px1 - tw - 8, sy - 17, tw, 14, {
           rx: 2,
@@ -1300,9 +1300,9 @@
           anchor: "middle",
           layer: "hud",
         });
-        // Vertical margin drops from each Swordholder entity to the threshold line
+        // Vertical margin drops from each selected entity to the threshold line
         for (const m of entMeta) {
-          if (!dyn.swordholderIds.has(m.id)) continue;
+          if (!dyn.sectionIds.has(m.id)) continue;
           const above = num(m.e.y, 50) >= dyn.meterThreshold;
           const dCol = resolveColor(T, above ? "emerald" : "coral", "stroke");
           scene.line(m.nx, m.ny, m.nx, sy, { stroke: dCol, sw: 1.5, dash: [3, 2.5], opacity: 0.85, layer: "hud" });
@@ -1635,8 +1635,8 @@
         py1,
         panelX: panel.x,
       };
-      const xChip = `X ${Math.round(ap.u)}${ap.xBand ? " · " + ap.xBand : ""}`;
-      const yChip = `Y ${Math.round(ap.v)}${ap.yBand ? " · " + ap.yBand : ""}`;
+      const xChip = spec.categorical ? ap.xBand : `X ${Math.round(ap.u)}${ap.xBand ? " · " + ap.xBand : ""}`;
+      const yChip = spec.categorical ? ap.yBand : `Y ${Math.round(ap.v)}${ap.yBand ? " · " + ap.yBand : ""}`;
       emitCrosshairs(scene, cx, cy, plotBox, T, {
         xLabel: xChip,
         yLabel: yChip,
@@ -1657,7 +1657,8 @@
         yRange: [0, 100],
         splitX,
         splitY,
-        trajectorySamples: dyn.trajPoints.map((pt) => ({ x: pt.u, y: pt.v, id: pt.id, name: pt.name })),
+        categorical: Boolean(spec.categorical),
+        trajectorySamples: dyn.trajPoints.map(({ u, v, id, name, xBand, yBand }) => ({ x: u, y: v, id, name, xBand, yBand })),
         points: dyn.trajPoints.map((pt, i) => ({
           idx: i,
           id: pt.id,
@@ -1931,7 +1932,7 @@
 
     const itemAlpha = (relIds, kind) => {
       if (!isDyn) return 1;
-      if (dyn.mode === "swordholder") return kind === "meters" ? 1 : 0.28;
+      if (dyn.selectedSection) return kind === dyn.selectedSection.kind ? 1 : 0.28;
       if (dyn.mode === "hidden-strings") return kind === "chain" || kind === "dual-chain" ? 1 : 0.34;
       if (dyn.mode === "apparent") return kind === "chain" || kind === "dual-chain" ? 0.85 : 0.45;
       if (!dyn.activeEntityIds || !dyn.activeEntityIds.size) return 1;
@@ -1953,7 +1954,7 @@
       }
 
       const kind = String(sec.kind || "cards").toLowerCase();
-      const secAlpha = isDyn && dyn.mode === "swordholder" && kind !== "meters" ? 0.28 : 1;
+      const secAlpha = isDyn && dyn.selectedSection && sec !== dyn.selectedSection ? 0.28 : 1;
       withAlpha(scene, secAlpha, () => {
         drawSubheading(sec.heading, sec.tone);
       });
@@ -2365,12 +2366,13 @@
           });
         });
         curY += 4;
-      } else if (kind === "meters") {
-        // Horizontal comparative probability / rating bar ledger with threshold marker
+      } else if (kind === "meters" || kind === "evidence") {
+        // Qualitative rows carry a conclusion, with no numerical rating.
+        const measured = kind === "meters";
         const items = Array.isArray(sec.items) ? sec.items : [];
         const maxVal = Math.max(1, num(sec.max, 100));
-        const threshold = sec.threshold !== undefined ? clamp(num(sec.threshold, 50), 0, maxVal) : null;
-        const rowH = 44;
+        const threshold = measured && Number.isFinite(sec.threshold) ? clamp(sec.threshold, 0, maxVal) : null;
+        const rowH = measured ? 44 : 25;
         const rowGap = 6;
         const barX = sx + 10;
         const barW = sw - 20;
@@ -2381,7 +2383,8 @@
           const col = resolveColor(T, it.tone || it.color || "cyan", "accent");
           const cardFill = T.ink ? "#ffffff" : T.mix(panelBg, col, T.dark ? 0.1 : 0.06);
           const ma = itemAlpha(it.relatedIds, kind);
-          const isLit = isDyn && (dyn.mode === "swordholder" || (dyn.activePoint?.entity?.id && (it.relatedIds || []).includes(dyn.activePoint.entity.id)));
+          const valStr = String(it.metric || (measured ? `${Math.round(num(it.value, 0))}%` : ""));
+          const isLit = isDyn && (sec === dyn.selectedSection || (dyn.activePoint?.entity?.id && (it.relatedIds || []).includes(dyn.activePoint.entity.id)));
           withAlpha(scene, ma, () => {
             scene.rect(sx, curY, sw, rowH, {
               rx: 2.5,
@@ -2393,7 +2396,6 @@
             });
             scene.rect(sx, curY, 3, rowH, { rx: 1, fill: col, opacity: 0.92, layer: "nodes" });
 
-            const valStr = String(it.metric || `${Math.round(num(it.value, 0))}%`);
             const valW = estWidth(valStr, 10.6) + 8;
             const statusStr = it.status ? String(it.status) : "";
             const statusW = statusStr ? estWidth(statusStr, 8.0, { italic: true }) + 12 : 0;
@@ -2424,6 +2426,7 @@
               layer: "labels",
             });
 
+            if (!measured) return;
             // Horizontal bar track & filled meter
             const trackY = curY + 25;
             const trackH = 10;
@@ -2446,7 +2449,6 @@
             }
           });
 
-          const valStrHit = String(it.metric || `${Math.round(num(it.value, 0))}%`);
           scene.hit({
             id: it.id || `mtr_${sIdx}_${i}`,
             shape: "rect",
@@ -2455,9 +2457,9 @@
             w: sw,
             h: rowH,
             rx: 2.5,
-            title: `${it.name || it.title || ""} (${valStrHit})`,
+            title: `${it.name || it.title || ""} (${valStr})`,
             subtitle: it.status ? String(it.status) : "",
-            badges: [valStrHit],
+            badges: [valStr],
             note: it.note || "",
             color: col,
             relatedIds: Array.isArray(it.relatedIds) ? it.relatedIds : [],
@@ -2472,9 +2474,9 @@
           const tCol = resolveColor(T, "coral", "stroke");
           scene.line(tx, topMetersY - 2, tx, curY - rowGap + 2, {
             stroke: tCol,
-            sw: isDyn && dyn.mode === "swordholder" ? 2.0 : 1.15,
+            sw: isDyn && sec === dyn.selectedSection ? 2.0 : 1.15,
             dash: [3, 2.5],
-            opacity: isDyn && dyn.mode === "swordholder" ? 1 : 0.85,
+            opacity: isDyn && sec === dyn.selectedSection ? 1 : 0.85,
             layer: "annotations",
           });
           if (sec.thresholdLabel) {
@@ -3101,22 +3103,15 @@
         u,
         v,
         entity: e,
+        xBand: resolveXBand(u),
+        yBand: resolveYBand(v),
         regime: findRegimeAt(u, v),
         milestoneId: findMilestoneForEntity(id),
       };
     });
     const trajById = new Map(trajPoints.map((pt) => [pt.id, pt]));
 
-    // Discover Swordholder/deterrence meters & covert chains automatically from spec.sidebar
     const sbSections = Array.isArray(s.sidebar?.sections) ? s.sidebar.sections : [];
-    const meterSec = sbSections.find((sec) => String(sec.kind || "").toLowerCase() === "meters") || null;
-    const meterThreshold = meterSec && meterSec.threshold !== undefined ? num(meterSec.threshold, 50) : null;
-    const swordholderIds = new Set();
-    if (meterSec && Array.isArray(meterSec.items)) {
-      for (const it of meterSec.items) {
-        for (const rid of it.relatedIds || []) swordholderIds.add(rid);
-      }
-    }
     const covertEntityIds = new Set();
     for (const v of s.vectors || []) {
       const tone = String(v.color || v.tone || "").toLowerCase();
@@ -3136,6 +3131,16 @@
     else if (mode === "puppetry" || mode === "covert" || mode === "hidden") mode = "hidden-strings";
     else if (mode === "deterrence" || mode === "threshold") mode = "swordholder";
     else if (mode === "contours" || mode === "horizon") mode = "frontiers";
+
+    // Only a section explicitly linked to this view may project its threshold.
+    // Older links used the Swordholder mode for a qualitative evidence table.
+    if (mode === "swordholder" && sbSections.some((sec) => sec.mode === "evidence")) mode = "evidence";
+    if (mode === "swordholder" && !sbSections.some((sec) => sec.mode === mode)) mode = "";
+    const selectedSection = sbSections.find((sec) => mode && sec.mode === mode);
+    const sectionIds = new Set((selectedSection?.items || []).flatMap((item) => item.relatedIds || []));
+    const meterThreshold = selectedSection?.kind === "meters" && Number.isFinite(selectedSection.threshold)
+      ? selectedSection.threshold : null;
+    const modeInfo = geo?.dynamic?.modes?.find((m) => m.id === mode || (m.id === "raw" && mode === "no-frontiers"));
 
     // Filter cohorts (e.g. Work / Volume or Era chips from AtlasDiagram.describeControls)
     const cohortFilters = Array.isArray(dv.filterIds)
@@ -3189,7 +3194,8 @@
     const sampleNormalized = (norm) => {
       if (!trajPoints.length) return;
       const clamped = clamp(norm, 0, 1);
-      const fIdx = clamped * Math.max(0, trajPoints.length - 1);
+      const position = clamped * (trajPoints.length - 1);
+      const fIdx = s.categorical ? Math.round(position) : position;
       const i0 = Math.floor(fIdx);
       const i1 = Math.min(trajPoints.length - 1, i0 + 1);
       const frac = fIdx - i0;
@@ -3295,7 +3301,7 @@
         const matched = cohortFilters.some((cf) => bk === cf || er === cf || bk.includes(cf) || er.includes(cf) || idL === cf);
         if (!matched) ok = false;
       }
-      if (mode === "swordholder" && swordholderIds.size && !swordholderIds.has(pt.id)) ok = false;
+      if (selectedSection && sectionIds.size && !sectionIds.has(pt.id)) ok = false;
       if (mode === "hidden-strings" && covertEntityIds.size && !covertEntityIds.has(pt.id)) ok = false;
       if (ok) {
         inRegimeIds.add(pt.id);
@@ -3313,7 +3319,7 @@
     } else if (hasScrub && milestones.length && trajPoints.length > 1) {
       const mIdx = clamp(Math.round((activeIdx / (trajPoints.length - 1)) * (milestones.length - 1)), 0, milestones.length - 1);
       activeMilestoneIds.add(milestones[mIdx].id || "ms_" + mIdx);
-    } else if (regimeKey || bookEraFilter || cohortFilters.length > 0 || mode === "swordholder" || mode === "hidden-strings") {
+    } else if (regimeKey || bookEraFilter || cohortFilters.length > 0 || selectedSection || mode === "hidden-strings") {
       milestones.forEach((ms, idx) => {
         if ((ms.relatedIds || []).some((rid) => inRegimeIds.has(rid))) {
           activeMilestoneIds.add(ms.id || "ms_" + idx);
@@ -3330,8 +3336,8 @@
         const hasVec = (s.vectors || []).some((v) => v.from === m.id || v.to === m.id);
         return hasVec ? { active: true, focal: false, alpha: 0.96 } : { active: false, focal: false, alpha: 0.24 };
       }
-      if (mode === "swordholder" && swordholderIds.size) {
-        return swordholderIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.20 };
+      if (selectedSection && sectionIds.size) {
+        return sectionIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.20 };
       }
       if (mode === "hidden-strings" && covertEntityIds.size) {
         return covertEntityIds.has(m.id) ? { active: true, focal: false, alpha: 1 } : { active: false, focal: false, alpha: 0.22 };
@@ -3364,8 +3370,8 @@
         if (isCovert) return { alpha: 1.0, swBoost: 1.05, showLabel: true };
         return { alpha: 0.14, swBoost: 0, showLabel: false };
       }
-      if (mode === "swordholder") {
-        const touches = (typeof v.from === "string" && swordholderIds.has(v.from)) || (typeof v.to === "string" && swordholderIds.has(v.to));
+      if (selectedSection) {
+        const touches = (typeof v.from === "string" && sectionIds.has(v.from)) || (typeof v.to === "string" && sectionIds.has(v.to));
         return touches ? { alpha: 1.0, swBoost: 0.7, showLabel: true } : { alpha: 0.14, swBoost: 0, showLabel: false };
       }
       if (mode === "frontiers") return { alpha: 0.28, swBoost: 0, showLabel: false };
@@ -3391,7 +3397,7 @@
     let readout = null;
     if (isDynamic) {
       let frontierSide = "";
-      if (activePoint && frontiers.length) {
+      if (!s.categorical && activePoint && frontiers.length) {
         const fr = frontiers[0];
         const fy = sampleFrontierYAt(fr.points, activePoint.u);
         if (fy !== null) {
@@ -3405,25 +3411,26 @@
       let title = "";
       let subtitle = "";
       if (activePoint) {
-        title = activePoint.entity?.name || `Point (${Math.round(activePoint.u)}, ${Math.round(activePoint.v)})`;
+        title = activePoint.entity?.name || activePoint.entityId;
         subtitle = [
-          `X=${Math.round(activePoint.u)} · Y=${Math.round(activePoint.v)}`,
+          s.categorical ? [activePoint.xBand, activePoint.yBand].join(" · ")
+            : `X=${Math.round(activePoint.u)} · Y=${Math.round(activePoint.v)}`,
           activePoint.regime,
           msObj ? msObj.metric || msObj.title : "",
         ]
           .filter(Boolean)
           .join(" · ");
-      } else if (mode === "swordholder") {
-        title = "SWORDHOLDER DETERRENCE THRESHOLD";
-        subtitle = `Strike Threshold ~${Math.round(meterThreshold ?? 50)}% · ${swordholderIds.size} candidates`;
+      } else if (selectedSection) {
+        title = (modeInfo?.label || selectedSection.heading).toUpperCase();
+        subtitle = modeInfo?.note || selectedSection.thresholdLabel || "";
       } else if (mode === "hidden-strings") {
-        title = "HIDDEN STRINGS & COVERT PUPPETRY";
-        subtitle = "Exposing non-sentient proxy leashes & contagion vectors";
+        title = modeInfo?.label || "Hidden connections";
+        subtitle = modeInfo?.note || "";
       } else if (mode === "apparent") {
         title = "APPARENT SURFACE COMMAND";
         subtitle = "Baseline crew perception (covert strings masked)";
       } else if (mode === "no-frontiers") {
-        title = "PURE COORDINATE FIELD";
+        title = modeInfo?.label || "Coordinate field";
         subtitle = "Frontiers & iso-contours hidden";
       } else if (mode === "frontiers") {
         title = "FRONTIERS & ISO-CONTOURS";
@@ -3440,7 +3447,7 @@
         title = `COHORT: ${dv.filterIds.join(" + ").toUpperCase()}`;
         subtitle = `${inRegimeIds.size} of ${trajPoints.length} plotted entities`;
       } else if (mode === "vectors") {
-        title = "CAUSAL & TRAJECTORY VECTORS";
+        title = modeInfo?.label || "Transitions";
         subtitle = `${(s.vectors || []).length} phase-space transitions highlighted`;
       }
 
@@ -3450,8 +3457,8 @@
         mode: mode || "all",
         regimeKey,
         showFrontiers,
-        xVal: activePoint ? activePoint.u : null,
-        yVal: activePoint ? activePoint.v : null,
+        xVal: !s.categorical && activePoint ? activePoint.u : null,
+        yVal: !s.categorical && activePoint ? activePoint.v : null,
         xBand: activePoint ? activePoint.xBand : null,
         yBand: activePoint ? activePoint.yBand : null,
         regime: activePoint ? activePoint.regime : null,
@@ -3460,7 +3467,10 @@
         metrics: [
           ...(activePoint
             ? [
-                { label: "Coords", value: `(${Math.round(activePoint.u)}, ${Math.round(activePoint.v)})` },
+                ...(s.categorical ? [
+                  { label: "Column", value: activePoint.xBand },
+                  { label: "Row", value: activePoint.yBand },
+                ] : [{ label: "Coords", value: `(${Math.round(activePoint.u)}, ${Math.round(activePoint.v)})` }]),
                 ...(activePoint.regime ? [{ label: "Regime", value: activePoint.regime }] : []),
                 ...(msObj ? [{ label: "Scale", value: msObj.metric || msObj.title }] : []),
               ]
@@ -3486,7 +3496,8 @@
       activeEntityIds,
       activeMilestoneIds,
       meterThreshold,
-      swordholderIds,
+      selectedSection,
+      sectionIds,
       entityState,
       vectorState,
       readout,

@@ -51,7 +51,7 @@ const Journeys = ((map, labelsMod) => {
   function buildPassageIndex(data) {
     const passages = data.passages || [];
     const byPair = new Map();
-    const coordsList = new Array(passages.length);
+    const coordsList = [];
     for (let i = 0; i < passages.length; i++) {
       const p = passages[i];
       const fwdKey = p.from + "\0" + p.to;
@@ -70,9 +70,11 @@ const Journeys = ((map, labelsMod) => {
         }
         revArr.push(p);
       }
+      // A narrative break belongs to this pair only. Never snap it to nearby pins.
+      if (p.break) continue;
       const pf = position(data, p.from);
       const pt = position(data, p.to);
-      coordsList[i] = { passage: p, fx: pf[0], fy: pf[1], tx: pt[0], ty: pt[1] };
+      coordsList.push({ passage: p, fx: pf[0], fy: pf[1], tx: pt[0], ty: pt[1] });
     }
     return { byPair, coordsList };
   }
@@ -98,32 +100,25 @@ const Journeys = ((map, labelsMod) => {
       segs: new Map(),
       passageIndex: byPair,
       passageCoords: coordsList,
+      hasBreaks: coordsList.length < (data.passages?.length || 0),
     };
     segCache.set(key, entry);
     return entry;
   }
 
-  function findPassage(data, a, b, name, cacheEntry) {
-    const entry = cacheEntry || getSegCacheEntry(data);
+  function exactPassage(entry, a, b, name) {
     const relevant = entry.passageIndex.get(a + "\0" + b);
-    if (relevant && relevant.length) {
-      let exact = null;
-      for (let i = 0; i < relevant.length; i++) {
-        if (relevant[i].names?.includes(name)) {
-          exact = relevant[i];
-          break;
-        }
-      }
-      if (!exact) {
-        for (let i = 0; i < relevant.length; i++) {
-          if (!relevant[i].names) {
-            exact = relevant[i];
-            break;
-          }
-        }
-      }
-      if (exact) return { passage: exact, forward: exact.from === a, snapped: false };
-    }
+    return relevant?.find(p => p.names?.includes(name)) || relevant?.find(p => !p.names);
+  }
+
+  function breakBefore(data, route, i, entry = getSegCacheEntry(data), stops = route.stops) {
+    if (!entry.hasBreaks || i <= 0 || i >= stops.length) return null;
+    return exactPassage(entry, stops[i - 1], stops[i], route._stopNames?.[i] || route.name)?.break || null;
+  }
+
+  function findPassage(data, a, b, name, entry) {
+    const exact = exactPassage(entry, a, b, name);
+    if (exact) return { passage: exact, forward: exact.from === a, snapped: false };
 
     // Proximity-snapped passage fallback: heals colocated aliases (e.g. Malaz Harbour <-> Malaz City at 1.4u).
     const coordsList = entry.passageCoords;
@@ -178,6 +173,11 @@ const Journeys = ((map, labelsMod) => {
     const hit = segs.get(cacheKey);
     if (hit) return hit;
     const match = findPassage(data, a, b, name, entry);
+    if (match?.passage.break) {
+      const result = { points: [], mode: null, passage: match.passage };
+      segs.set(cacheKey, result);
+      return result;
+    }
     const pa = position(data, a), pb = position(data, b);
     const via = match ? (match.forward ? match.passage.via : [...match.passage.via].reverse()) : [];
     const points = [pa, ...via, pb];
@@ -222,14 +222,15 @@ const Journeys = ((map, labelsMod) => {
     return samples > 0 && waterHits / samples >= 0.45 ? "sea" : "land";
   }
 
-  function segment(data, a, b, name, cacheEntry) {
-    return segmentInfo(data, a, b, name, cacheEntry).points;
-  }
-
   function legs(data, route) {
     if (data.geography.chart === "genealogy" || data.geography.chart === "timeline" || data.geography.chart === "diagram") return [];
     const entry = getSegCacheEntry(data);
-    return route.stops.slice(1).map((end, i) => segment(data, route.stops[i], end, route._stopNames?.[i + 1] || route.name, entry));
+    const result = [];
+    for (let i = 1; i < route.stops.length; i++) {
+      const info = segmentInfo(data, route.stops[i - 1], route.stops[i], route._stopNames?.[i] || route.name, entry);
+      if (info.points.length) result.push(info.points);
+    }
+    return result;
   }
 
   // Follow only recorded branches whose endpoints belong to this tour,
@@ -264,7 +265,10 @@ const Journeys = ((map, labelsMod) => {
             ...pedigreeBranches(pedigree, names).flatMap((branch) => branch.pts),
           ];
         })
-      : routes.flatMap((r) => [position(data, r.stops[0]), ...legs(data, r).flat()]);
+      : routes.flatMap((r) => [
+          ...r.stops.map(name => position(data, name)),
+          ...legs(data, r).flatMap(points => points.slice(1, -1)),
+        ]);
     if (!points.length) return world;
     const xs = points.map((p) => p[0]),
       ys = points.map((p) => p[1]);
@@ -598,6 +602,10 @@ const Journeys = ((map, labelsMod) => {
     const presenceRingMap = new Map();
     const absorbedVisits = new Map();
     const absorbedByRoute = routes.map((r) => new Array(r.stops.length).fill(null));
+    const breaksByRoute = routes.map((r) => cacheEntry.hasBreaks
+      ? r.stops.map((_, i) => breakBefore(data, r, i, cacheEntry))
+      : []);
+    const interrupted = breaksByRoute.some(row => row.some(Boolean));
     const standaloneStops = new Set();
 
     routes.forEach((route, ri) => {
@@ -609,27 +617,23 @@ const Journeys = ((map, labelsMod) => {
       const fullStops = route.fullStops || stops;
       const L = stops.length;
       const absorbedInto = absorbedByRoute[ri];
+      const breaks = breaksByRoute[ri];
       const stopSet = new Set(stops);
 
       // O(L) precomputation of nearest distinct preceding & following stops.
       const prevDiffArr = new Array(L);
       let lastDiff = null;
       for (let si = 0; si < L; si++) {
-        if (si > 0 && stops[si] !== stops[si - 1]) lastDiff = stops[si - 1];
+        if (breaks[si]) lastDiff = null;
+        else if (si > 0 && stops[si] !== stops[si - 1]) lastDiff = stops[si - 1];
         prevDiffArr[si] = lastDiff;
       }
-      const nextDiffArr = new Array(L);
-      let upcomingDiff = null;
-      for (let si = L - 1; si >= 0; si--) {
-        if (si < L - 1 && stops[si] !== stops[si + 1]) upcomingDiff = stops[si + 1];
-        nextDiffArr[si] = upcomingDiff;
-      }
-
       // Single O(fullStops - L) peek for the trailing stop run when scrubbing step-by-step.
       let tailPeek = null;
       if (L > 0 && fullStops.length > L) {
         const tailStop = stops[L - 1];
         for (let k = L; k < fullStops.length; k++) {
+          if (breakBefore(data, route, k, cacheEntry, fullStops)) break;
           if (fullStops[k] !== tailStop) {
             // Only peek-absorb when the next unrevealed stop is already revealed earlier in stops
             // AND is contained inside tailStop (avoids leaking spoilers or dropping visits from visitMap).
@@ -641,14 +645,15 @@ const Journeys = ((map, labelsMod) => {
         }
       }
 
-      for (let si = 0; si < L; si++) {
+      let nextDiff = tailPeek;
+      for (let si = L - 1; si >= 0; si--) {
+        if (breaks[si + 1]) nextDiff = null;
+        else if (si < L - 1 && stops[si] !== stops[si + 1]) nextDiff = stops[si + 1];
         const cur = stops[si];
         const prevDiff = prevDiffArr[si];
-        const nextFromStops = nextDiffArr[si];
-        const nextDiff = nextFromStops || tailPeek;
 
         const prevIn = !!(prevDiff && isContainedIn(data, prevDiff, cur));
-        const nextIn = nextFromStops ? isContainedIn(data, nextFromStops, cur) : !!tailPeek;
+        const nextIn = !!(nextDiff && isContainedIn(data, nextDiff, cur));
 
         if (prevIn && nextIn) {
           const pCur = position(data, cur);
@@ -666,7 +671,11 @@ const Journeys = ((map, labelsMod) => {
 
       // Build plotted stop list (non-absorbed stops) and collect presence rings for absorbed area visits.
       const plotted = [];
+      let run = 0;
       for (let si = 0; si < L; si++) {
+        // Count boundaries before absorption so collapsing an area into a
+        // nearby child cannot reconnect the two sides of a break.
+        if (breaks[si]) run++;
         const cur = stops[si];
         const anchor = absorbedInto[si];
         if (anchor) {
@@ -704,15 +713,16 @@ const Journeys = ((map, labelsMod) => {
           }
         } else {
           standaloneStops.add(cur);
-          plotted.push({ name: cur, stopIdx: si });
+          plotted.push({ name: cur, stopIdx: si, run });
         }
       }
 
       for (let pi = 0; pi < plotted.length - 1; pi++) {
         const aObj = plotted[pi], bObj = plotted[pi + 1];
         const a = aObj.name, b = bObj.name;
-        if (a === b) continue;
+        if (a === b || aObj.run !== bObj.run) continue;
         const info = segmentInfo(data, a, b, route._stopNames?.[bObj.stopIdx] || route.name, cacheEntry);
+        if (!info.points.length) continue;
         const { key, canonFwd } = corridorKey(a, b, info.points);
         const chosen = ri === activeRoute && active > aObj.stopIdx && active <= bObj.stopIdx;
         let groupLegs = corridors.get(key);
@@ -849,6 +859,7 @@ const Journeys = ((map, labelsMod) => {
         const info = visitMap.get(targetName);
         if (!info) continue;
         info.visits.push({ routeIdx: ri, stopIdx: si, route, stopName: name });
+        if (breaksByRoute[ri][si]) info.breakBefore = true;
         info.routeSet.add(ri);
         if (absorbedChild && targetName === absorbedChild) info.absorbedAreas.add(name);
         if (si === 0) info.isOrigin = true;
@@ -928,7 +939,7 @@ const Journeys = ((map, labelsMod) => {
       const halfH = r;
 
       const offscreen = x < box[0] || x > box[0] + box[2] || y < box[1] || y > box[1] + box[3];
-      let clampBox = diagram && offscreen ? world : box;
+      let clampBox = (diagram || interrupted) && offscreen ? world : box;
       if (cells) {
         for (let ci = 0; ci < cells.length; ci++) {
           const cell = cells[ci];
@@ -1074,6 +1085,7 @@ const Journeys = ((map, labelsMod) => {
         routeColors,
         isOrigin: s.isOrigin,
         isDest: s.isDest,
+        breakBefore: !!s.breakBefore,
         isRingAnchored: s.isRingAnchored,
         absorbedAreas: [...s.absorbedAreas],
         visits: s.visits,
@@ -1158,7 +1170,10 @@ const Journeys = ((map, labelsMod) => {
           pins += circle(b.x, b.y, 9, ring);
         }
       } else if (!b.isRingAnchored) {
-        if (b.isOrigin && !b.isDest) {
+        if (b.breakBefore) {
+          pins += circle(b.x, b.y, unit * 6, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(unit * 1.5)}"`) +
+            text("‖", b.x, b.y + 3 * unit, 9 * unit, `fill="${haloColor}"`);
+        } else if (b.isOrigin && !b.isDest) {
           pins +=
             circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
             circle(b.x, b.y, unit * 1.8, `fill="${b.routeColors[0]}"`);
@@ -1237,9 +1252,8 @@ const Journeys = ((map, labelsMod) => {
     return renderSVG(layout, c, unit, displayOpts, options.zoomRatio);
   }
 
-  function wrap(labels, max) {
+  function wrap(labels, max, sep = "   /   ") {
     const rows = [];
-    const sep = "   /   ";
     for (const item of labels) {
       if (!rows.length || rows[rows.length - 1].length + sep.length + item.length > max) rows.push(item);
       else rows[rows.length - 1] += sep + item;
@@ -1264,16 +1278,21 @@ const Journeys = ((map, labelsMod) => {
     const useTwoCol = totalStops > 28 && routes.length === 1;
     let hasApprox = false;
     let hasMultiStop = false;
+    let interrupted = false;
 
     routes.forEach((route, i) => {
-      if (route.stops.length > 1) hasMultiStop = true;
+      const explanations = [];
       const record = route.stops.map((name, step) => {
         const est = estimated(data, name);
         if (est) hasApprox = true;
         const idx = nameIndex.has(name) ? nameIndex.get(name) : -1;
         const label = (c.genealogy || c.timeline || c.diagram) && routes.length === 1 ? step + 1 : letter(idx >= 0 ? idx : 0);
-        return label + "  " + name + (est ? " *" : "");
+        const gap = breakBefore(data, route, step);
+        if (gap) explanations.push("‖ Break before " + label + " · " + gap);
+        return (gap ? "‖ " : "") + label + "  " + name + (est ? " *" : "");
       });
+      if (route.stops.length > explanations.length + 1) hasMultiStop = true;
+      if (explanations.length) interrupted = true;
       const rColor = route.color || color(i, c);
       const dash = c.genealogy || c.timeline || c.diagram ? [] : dashFor(data, i, data.geography?.chart === "stars" ? "starship" : "land", 1);
       body +=
@@ -1297,6 +1316,12 @@ const Journeys = ((map, labelsMod) => {
           height += 21;
         }
       }
+      for (const explanation of explanations) {
+        for (const line of wrap(explanation.split(/\s+/), 110, " ")) {
+          body += text(line, 25, height, 14.2, 'text-anchor="start"');
+          height += 21;
+        }
+      }
       height += 6;
     });
 
@@ -1307,6 +1332,7 @@ const Journeys = ((map, labelsMod) => {
         if (c.genealogy) notes.push("The list gives tour order. Lines show the relationships recorded in the family tree.");
         else if (c.timeline) notes.push("The list gives tour order. The axes show how the events fit the timeline.");
         else if (c.diagram) notes.push("The list gives tour order across the diagram.");
+        else if (interrupted) notes.push("Arrows follow the sequence of stops between breaks.");
         else notes.push("Arrows follow the sequence of stops in each route.");
       }
       body += text(notes.join(" "), 25, height + 3, 13, 'text-anchor="start" opacity=".82"');
@@ -1441,6 +1467,7 @@ const Journeys = ((map, labelsMod) => {
     isContainedIn,
     sheet,
     position,
+    breakBefore,
     segmentInfo,
     legs,
     bounds,

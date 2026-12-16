@@ -281,6 +281,7 @@
         "breakGap": 26,
         "breakLabel": "28-YR RIFT",
         "phase": "drift",
+        "eventLabel": "Fate unreported",
         "metric": 1240,
         "major": true,
         "note": "Holden embraces the Man in the jakes. The next visitors react with horror. The account withholds what they see."
@@ -288,7 +289,9 @@
     ],
     "ribbon": {
       "keyTitle": "HEADCOUNT",
-      "railTitle": "MINARD ATTRITION RIBBON",
+      "unit": "Riders",
+      "source": "Blood Meridian, chapters 1–22",
+      "railTitle": "RIDERS BY COMPANY",
       "railSubtitle": "Width scales active company",
       "maxHalfHeight": 58,
       "minHeight": 4.4,
@@ -296,7 +299,7 @@
       "gaugeTicks": [45, 25, 10],
       "legendSamples": [
         { "phase": "filibuster", "swatchH": 16, "label": "45 Filibusters" },
-        { "phase": "glanton", "swatchH": 10, "label": "25 Glanton Peak" },
+        { "phase": "glanton", "swatchH": 10, "label": "26 Glanton Peak" },
         { "phase": "drift", "swatchH": 4, "label": "1 Rider" }
       ],
       "profile": [
@@ -384,7 +387,7 @@
         ],
         "terminal": { "kind": "vanished", "text": "?" },
         "labels": [
-          { "stage": "fort-griffin", "dx": -24, "yOffset": -18, "text": "1 (Man)" }
+          { "stage": "fort-griffin", "dx": -24, "yOffset": -18, "text": "Last seen" }
         ]
       }
     ],
@@ -666,9 +669,7 @@
           "toDx": 26,
           "label": "LEY QUINTA · 100 PESOS / SCALP",
           "sub": "Gov. Trias gold payout · Chihuahua contract",
-          "labelStage": "corralitos-janos",
-          "labelDx": 24,
-          "badge": { "stage": "chihuahua-triumph", "dx": -2, "text": "Jul 21" },
+          "badge": { "text": "Jul 21" },
           "fill": "#d9b672",
           "stroke": "#855718",
           "text": "#2a1d11"

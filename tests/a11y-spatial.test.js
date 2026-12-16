@@ -25,6 +25,19 @@ test("positions compare only the same panel, and route ordinals distinguish retu
   assert.equal(stopSummary(sheet("babel"), "The Basement"), fixtures.find(f => f.id === "elevation").expected);
 });
 
+test("a repeated stop speaks the evidence for the selected occurrence only", () => {
+  const route = {
+    name: "Return", stops: ["Albany", "Albany"],
+    visits: [
+      { label: "First sight", locator: "I", note: "The door is closed." },
+      { label: "Welcome", locator: "II", note: "A host opens the door." },
+    ],
+  };
+  const spoken = stopSummary(sheet("aegypt"), "Albany", route, 1);
+  assert.match(spoken, /Stop 2 of 2\. Welcome\. II\. A host opens the door\./);
+  assert.doesNotMatch(spoken, /First sight|closed/);
+});
+
 test("local dates, reading positions and evidence stay separate, including zero and disputed dates", () => {
   const g = sheet("aegypt-timeline").geography;
   const event = g.events[0];
@@ -42,11 +55,27 @@ test("local dates, reading positions and evidence stay separate, including zero 
   assert.doesNotMatch(hitSummary(family, { union }), /parent|child/);
 });
 
+test("flow descriptions require a sourced unit and preserve a measured zero", () => {
+  const stage = { id: "halt", place: "Train Halt", eventLabel: "Together", strength: 0 };
+  const ribbon = { unit: "troops", source: "roll", profile: [{ stage: "halt", value: 100 }] };
+  const g = { archetype: "flow", spec: { stages: [stage], ribbon } };
+  const hit = { item: { meta: { kind: "stage", entityId: stage.id } } };
+  assert.equal(hitSummary(g, hit), "Train Halt. 0 troops.");
+  delete ribbon.source;
+  assert.equal(hitSummary(g, hit), "Train Halt. Together.");
+});
+
+test("scene descriptions include the annotation when no counts are available", () => {
+  assert.equal(hitSummary({ archetype: "concordance", spec: {} }, {
+    item: { title: "Window", subtitle: "Page 32", note: "The tide rises.", meta: { kind: "scene" } },
+  }), "Window. Page 32. The tide rises.");
+});
+
 // Select real hits from the compiled scenes. The Aeneid now uses ordinal
 // steps, and the Dracula journal's current claim says only "shorthand".
 const examples = {
   matrix: ["cell_phase_crv01", /TIME & CUE\. Column First June Morning\. June 1 AM/],
-  flow: ["stage_train-halt", /Train Halt.*Day 1 · 0h.*crew agency.*100\. tier 0\. Local calendar/],
+  flow: ["stage_train-halt", /Train Halt.*Day 1 · 0h.*tier 0\. Local calendar/],
   cosmology: ["spine_0", /Step I\. Malizia\. End Is Injury\. XI.22–24/],
   epistemic: ["ent-mother", /Mother\. Gives “Duny”.*pp\. 7–8.*stated/],
   "faction-board": ["joffrey", /King Joffrey.*Lord Tywin Lannister.*reported.*invoked by Cersei/],

@@ -369,7 +369,14 @@
 
     // Helper: scale count -> half-height in pixels
     const hasArtifacts = artifacts.length > 0;
-    const hasSecRibbon = !!(secRibbonSpec && Array.isArray(secRibbonSpec.profile) && secRibbonSpec.profile.length >= 2);
+    // Width needs a cited quantity. Narrative sequence alone carries no magnitude.
+    const hasMeasure = (ribbon) => Boolean(ribbon?.unit && ribbon.source);
+    const measured = hasMeasure(ribbonSpec);
+    const hasCount = (stage) => measured && Number.isFinite(stage?.strength);
+    const stageDetail = (stage) => hasCount(stage)
+      ? `${ribbonSpec.unit} ${formatCount(stage.strength)}`
+      : stage.eventLabel || "";
+    const hasSecRibbon = hasMeasure(secRibbonSpec) && Array.isArray(secRibbonSpec.profile) && secRibbonSpec.profile.length >= 2;
     const ribbonMidY = num(
       ribbonSpec.midY,
       hasSecRibbon ? band1Y + 196 : hasArtifacts ? band1Y + 174 : band1Y + 158,
@@ -383,20 +390,19 @@
         ? ribbonSpec.profile
         : stages.map((st) => ({
             stage: st.id,
-            value: num(st.strength, 1),
+            value: st.strength,
             phase: st.phase || phaseKeys[0] || "default",
             label: st.strengthLabel,
           }));
 
-    const profilePts = rawProfile.map((p) => ({
+    const profilePts = (measured ? rawProfile : []).map((p) => ({
       ...p,
       x: p.stage ? xOf(p.stage, p.dx || 0) : r2(num(p.x, spineLeft + 24)),
-      value: Math.max(0, num(p.value, 0)),
     }));
     const maxVal = Math.max(
       1,
       num(ribbonSpec.maxValue, 0),
-      ...profilePts.map((p) => p.value),
+      ...profilePts.map((p) => num(p.value, 0)),
     );
     const halfHeight = (val) => {
       const v = Math.max(0, num(val, 0));
@@ -405,7 +411,7 @@
     };
 
     const ribbonHalfAtX = (x) => {
-      if (!profilePts.length) return minRibbonHalf;
+      if (!profilePts.length) return 2;
       if (x <= profilePts[0].x) return halfHeight(profilePts[0].value);
       if (x >= profilePts[profilePts.length - 1].x) return halfHeight(profilePts[profilePts.length - 1].value);
       for (let i = 0; i < profilePts.length - 1; i++) {
@@ -430,9 +436,8 @@
       secPts = secRibbonSpec.profile.map((p) => ({
         ...p,
         x: p.stage ? xOf(p.stage, p.dx || 0) : r2(num(p.x, spineLeft + 24)),
-        value: Math.max(0, num(p.value, 0)),
       }));
-      secMaxVal = Math.max(1, num(secRibbonSpec.maxValue, 0), ...secPts.map((p) => p.value));
+      secMaxVal = Math.max(1, num(secRibbonSpec.maxValue, 0), ...secPts.map((p) => num(p.value, 0)));
     }
     const secHeight = (val) => {
       const v = Math.max(0, num(val, 0));
@@ -513,7 +518,7 @@
     });
     kx += upperWidth(keyScaleLabel, 8.4, 0.9) + 10;
 
-    const samples = Array.isArray(ribbonSpec.legendSamples) ? ribbonSpec.legendSamples.slice(0, 3) : [];
+    const samples = measured && Array.isArray(ribbonSpec.legendSamples) ? ribbonSpec.legendSamples.slice(0, 3) : [];
     for (const sm of samples) {
       const ph = getPhase(sm.phase);
       const swH = Math.max(4, Math.min(15, num(sm.swatchH, 10)));
@@ -651,7 +656,7 @@
     });
 
     // Calibrated Vertical Thickness Gauge aligned exactly with ribbonMidY!
-    const gaugeTicks = Array.isArray(ribbonSpec.gaugeTicks) && ribbonSpec.gaugeTicks.length
+    const gaugeTicks = !measured ? [] : Array.isArray(ribbonSpec.gaugeTicks) && ribbonSpec.gaugeTicks.length
       ? [...ribbonSpec.gaugeTicks].sort((a, b) => b - a).slice(0, 3)
       : [maxVal, Math.round(maxVal * 0.5), Math.max(1, Math.round(maxVal * 0.2))];
     const gaugeBarX = railLeft + 74;
@@ -687,13 +692,20 @@
         scene.text(lbl, gaugeBarX - 13, ribbonMidY + hh + 3.2, { size: 8.6, fill: tCol, anchor: "end", layer: "labels" });
       }
     });
-    scene.line(gaugeBarX - 4, ribbonMidY, gaugeBarX + 18, ribbonMidY, {
-      stroke: T.pen,
-      sw: 0.7,
-      dash: [2, 1.5],
-      layer: "grid",
-    });
-    scene.text("axis", gaugeBarX - 13, ribbonMidY + 3, { size: 8.4, italic: true, fill: T.muted, anchor: "end", layer: "labels" });
+    if (measured) {
+      scene.line(gaugeBarX - 4, ribbonMidY, gaugeBarX + 18, ribbonMidY, {
+        stroke: T.pen, sw: 0.7, dash: [2, 1.5], layer: "grid",
+      });
+      scene.text("axis", gaugeBarX - 13, ribbonMidY + 3, { size: 8.4, italic: true, fill: T.muted, anchor: "end", layer: "labels" });
+    } else {
+      phaseKeys.forEach((key, i) => {
+        const phase = getPhase(key);
+        const y = ribbonMidY + (i - phaseKeys.length / 2) * 23;
+        scene.line(railLeft + 9, y, railLeft + 20, y, { stroke: phase.fill, sw: 4, layer: "legend" });
+        const label = fitText(phase.label, railW - 30, 8.6, 7.2);
+        scene.text(label.text, railLeft + 24, y + 3, { size: label.size, anchor: "start", fill: T.pen, layer: "legend" });
+      });
+    }
 
     // Optional secondary ribbon thickness indicator on Left Rail
     if (hasSecRibbon) {
@@ -767,7 +779,7 @@
     }
     // Primary metric Y-axis ticks on right rim of Band II Left Rail
     const mDom = Array.isArray(metricSpec?.domain) && metricSpec.domain.length === 2 ? metricSpec.domain : [0, 100];
-    const mTicks = Array.isArray(metricSpec?.ticks) && metricSpec.ticks.length
+    const mTicks = !metricSpec?.unit ? [] : Array.isArray(metricSpec?.ticks) && metricSpec.ticks.length
       ? metricSpec.ticks
       : [mDom[1], (mDom[0] + mDom[1]) * 0.5, mDom[0]];
     const mBot = metricTop + metricH;
@@ -1103,7 +1115,7 @@
     for (let i = 0; i < profilePts.length - 1; i++) {
       const a = profilePts[i];
       const b = profilePts[i + 1];
-      if (breaks.some((br) => a.x < br.x && b.x > br.x)) {
+      if (!Number.isFinite(a.value) || !Number.isFinite(b.value) || breaks.some((br) => a.x < br.x && b.x > br.x)) {
         segFills.push(null);
         continue;
       }
@@ -1146,7 +1158,7 @@
           for (let i = 0; i < secPts.length - 1; i++) {
             const a = secPts[i];
             const b = secPts[i + 1];
-            if (breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
+            if (!Number.isFinite(a.value) || !Number.isFinite(b.value) || breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
             const dx = b.x - a.x;
             const c1x = r2(a.x + dx * 0.42);
             const c2x = r2(b.x - dx * 0.42);
@@ -1178,7 +1190,7 @@
           // Secondary ribbon count labels
           const secContrast = contrastOnFill(sFill, T);
           for (const sp of secPts) {
-            if (!sp.label) continue;
+            if (!Number.isFinite(sp.value) || !sp.label) continue;
             const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
             const h = secHeight(sp.value);
             const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
@@ -1208,7 +1220,23 @@
         });
       }
 
-      // 5C. Primary Tapered Variable-Width Minard Ribbon
+      // 5C. Event paths have a constant stroke and stop at each narrative break.
+      if (!measured) {
+        scene.withAlpha(streamAlpha("primary"), () => {
+          stages.forEach((st, idx) => {
+            const sx = xOf(st.id);
+            const color = getPhase(st.phase).fill;
+            if (idx && !st.breakBefore) {
+              scene.line(xOf(stages[idx - 1].id), ribbonMidY, sx, ribbonMidY, {
+                stroke: color, sw: 4, layer: "bands",
+              });
+            }
+            scene.circle(sx, ribbonMidY, 5, { fill: T.paper, stroke: color, sw: 2, layer: "nodes" });
+          });
+        });
+      }
+
+      // Tapered Minard ribbon for quantities
       scene.withAlpha(streamAlpha("primary"), () => {
         for (let i = 0; i < profilePts.length - 1; i++) {
           const a = profilePts[i];
@@ -1287,15 +1315,17 @@
         const wps = (st.waypoints || []).map((wp) => ({
           x: wp.stage ? xOf(wp.stage, wp.dx || 0) : r2(num(wp.x, spineLeft + 40)),
           y: r2(ribbonMidY + num(wp.yOffset, 0)),
-          value: Math.max(0, num(wp.value, 1)),
+          value: wp.value,
           scaleMax: st.scaleMode === "secondary" && hasSecRibbon ? secMaxVal : maxVal,
           scaleHalf: st.scaleMode === "secondary" && hasSecRibbon ? secMaxH * 0.5 : maxRibbonHalf,
         }));
         if (wps.length < 2) continue;
         if (!isGhostPass) strandGeom.set(st.id, wps);
 
+        const scaled = (st.scaleMode === "secondary" ? hasSecRibbon : measured) &&
+          !st.projected && wps.every((wp) => Number.isFinite(wp.value));
         const sHalf = (wp) => {
-          if (wp.value <= 0) return 0;
+          if (!scaled || wp.value <= 0) return 0;
           const hh = (wp.value / Math.max(1, wp.scaleMax)) * wp.scaleHalf;
           return Math.max(st.minHalf || 2.1, Math.min(st.maxHalf || 24, hh));
         };
@@ -1306,34 +1336,41 @@
 
         scene.withAlpha(stA, () => {
           const topPts = wps.map((wp) => [wp.x, r2(wp.y - sHalf(wp))]);
-          const botPts = wps.map((wp) => [wp.x, r2(wp.y + sHalf(wp))]);
           let dTop = `M${topPts[0][0]} ${topPts[0][1]}`;
           for (let i = 1; i < topPts.length; i++) {
             const mx = r2((topPts[i - 1][0] + topPts[i][0]) * 0.5);
             dTop += `C${mx} ${topPts[i - 1][1]} ${mx} ${topPts[i][1]} ${topPts[i][0]} ${topPts[i][1]}`;
           }
-          let dBot = `L${botPts[botPts.length - 1][0]} ${botPts[botPts.length - 1][1]}`;
-          for (let i = botPts.length - 2; i >= 0; i--) {
-            const mx = r2((botPts[i + 1][0] + botPts[i][0]) * 0.5);
-            dBot += `C${mx} ${botPts[i + 1][1]} ${mx} ${botPts[i][1]} ${botPts[i][0]} ${botPts[i][1]}`;
-          }
-          scene.path(`${dTop}${dBot}Z`, {
-            fill: stCol,
-            fillOp: st.opacity ?? (T.ink ? 0.55 : 0.92),
-            stroke: T.pen,
-            sw: stBoost ? 1.85 : 1.0,
-            layer: "bands",
-          });
-          if (T.ink && st.hatched) {
-            scene.path(`${dTop}${dBot}Z`, { fill: ledgerHatch, stroke: "none", layer: "bands" });
+          if (!scaled) {
+            scene.path(dTop, {
+              fill: "none", stroke: stCol, sw: stBoost ? 4 : 3,
+              dash: st.projected ? [6, 4] : undefined, layer: "bands",
+            });
+          } else {
+            const botPts = wps.map((wp) => [wp.x, r2(wp.y + sHalf(wp))]);
+            let dBot = `L${botPts[botPts.length - 1][0]} ${botPts[botPts.length - 1][1]}`;
+            for (let i = botPts.length - 2; i >= 0; i--) {
+              const mx = r2((botPts[i + 1][0] + botPts[i][0]) * 0.5);
+              dBot += `C${mx} ${botPts[i + 1][1]} ${mx} ${botPts[i][1]} ${botPts[i][0]} ${botPts[i][1]}`;
+            }
+            scene.path(`${dTop}${dBot}Z`, {
+              fill: stCol,
+              fillOp: st.opacity ?? (T.ink ? 0.55 : 0.92),
+              stroke: T.pen,
+              sw: stBoost ? 1.85 : 1.0,
+              layer: "bands",
+            });
+            if (T.ink && st.hatched) {
+              scene.path(`${dTop}${dBot}Z`, { fill: ledgerHatch, stroke: "none", layer: "bands" });
+            }
           }
 
           // Strand inline labels
           for (const lbl of st.labels || []) {
             const lx = lbl.stage ? xOf(lbl.stage, lbl.dx || 0) : r2(num(lbl.x, wps[0].x));
             const ly = r2(ribbonMidY + num(lbl.yOffset, 0));
-            const col = lbl.onRibbon ? contrastOnFill(stCol, T).fg : T.text(st.color || T.pen);
-            const halo = lbl.onRibbon ? contrastOnFill(stCol, T).halo : T.paper;
+            const col = scaled && lbl.onRibbon ? contrastOnFill(stCol, T).fg : T.text(st.color || T.pen);
+            const halo = scaled && lbl.onRibbon ? contrastOnFill(stCol, T).halo : T.paper;
             scene.text(lbl.text, lx, ly, {
               size: num(lbl.size, 8.8),
               italic: !!lbl.italic,
@@ -1408,7 +1445,7 @@
       // 5E. Direct Minard Headcount Numerals & Inner Phase Banners
       scene.withAlpha(streamAlpha("primary"), () => {
         for (const p of profilePts) {
-          if (!p.label) continue;
+          if (!Number.isFinite(p.value) || !p.label) continue;
           const lx = p.labelStage ? xOf(p.labelStage, p.labelDx || 0) : r2(p.x + num(p.labelDx, 0));
           const hh = halfHeight(p.value);
           const isNarrow = hh < 13;
@@ -1427,7 +1464,7 @@
           });
         }
 
-        for (const bn of ribbonSpec.banners || []) {
+        for (const bn of measured ? ribbonSpec.banners || [] : []) {
           const bx = bn.stage ? xOf(bn.stage, bn.dx || 0) : r2(num(bn.x, spineLeft + spineW * 0.5));
           const ph = getPhase(bn.phase);
           const ct = contrastOnFill(ph.fill, T);
@@ -1556,6 +1593,18 @@
         });
       }
     });
+
+    // Keep the active label whole when the progress clip cuts through a stage.
+    if (!measured) {
+      stages.forEach((st, idx) => {
+        if (!st.eventLabel || !stageTimeAlpha(st.id)) return;
+        const anchor = idx === 0 ? "start" : idx === stages.length - 1 ? "end" : "middle";
+        scene.text(st.eventLabel, xOf(st.id), ribbonMidY - 12, {
+          size: 10.5, anchor, fill: T.pen, halo: T.paper, haloW: 3,
+          opacity: stageTimeAlpha(st.id) * streamAlpha("primary"), layer: "labels",
+        });
+      });
+    }
 
     // 5G. Upper Inflection & Reinforcement Callouts
     for (const uc of upperCallouts) {
@@ -1814,7 +1863,17 @@
 
     // Primary Metric Area & Line Curve (split cleanly across temporal rifts + synchronized progress clip)
     let secMetricToY = null;
-    if (metricSpec) {
+    if (!metricSpec?.unit) {
+      // Documentary cues share a baseline. They supply no numeric axis or trend.
+      stages.forEach((st, idx) => {
+        if (!st.recordLabel || !stageTimeAlpha(st.id)) return;
+        const anchor = idx === 0 ? "start" : idx === stages.length - 1 ? "end" : "middle";
+        scene.text(st.recordLabel, xOf(st.id), metricTop + 46, {
+          size: 10, anchor, fill: T.pen, halo: T.paper, haloW: 3,
+          opacity: stageTimeAlpha(st.id) * streamAlpha("secondary"), layer: "labels",
+        });
+      });
+    } else {
       const mStroke = T.ink ? "#141414" : T.stroke(metricSpec.color || "#8f6b3e");
       const mTopCol = T.ink ? "#c8c8c8" : T.dark ? colorMix(mStroke, "#1b3348", 0.35) : metricSpec.fillColor || "#dec79c";
       const mAreaGrad = T.ink
@@ -1839,7 +1898,7 @@
           chunks.push(curChunk);
           curChunk = [];
         }
-        if (st.metric !== undefined) curChunk.push(st);
+        if (Number.isFinite(st.metric)) curChunk.push(st);
       }
       if (curChunk.length) chunks.push(curChunk);
 
@@ -1860,7 +1919,7 @@
             sChunks.push(sc);
             sc = [];
           }
-          if (st.secondaryMetric !== undefined) sc.push(st);
+          if (Number.isFinite(st.secondaryMetric)) sc.push(st);
         }
         if (sc.length) sChunks.push(sc);
       }
@@ -1942,7 +2001,11 @@
         const fillCol = T.ink ? (lp.hatched ? "#e6e6e6" : "#f4f4f4") : T.dark ? T.fill(lp.stroke || rawFill) : rawFill;
         const strokeCol = T.ink ? "#1a1a1a" : T.stroke(lp.stroke || T.border);
         const txtCol = T.ink ? "#121212" : T.dark ? T.pen : lp.text || T.pen;
-        const cx = lp.labelStage ? xOf(lp.labelStage, lp.labelDx || 0) : r2((lx0 + lx1) * 0.5);
+        // Reserve the badge at the right edge before centering either line.
+        const bText = lp.badge?.text || "";
+        const bw = bText ? Math.max(48, Math.ceil(estWidth(bText, 8.2) + 20)) : 0;
+        const badgeReserve = bw ? bw + 12 : 0;
+        const cx = r2((lx0 + lx1 - badgeReserve) * 0.5);
 
         scene.rect(lx0, ledgerY, pw, ledgerH, {
           rx: 2,
@@ -1954,7 +2017,6 @@
         if (lp.hatched) {
           scene.rect(lx0, ledgerY, pw, ledgerH, { rx: 2, fill: ledgerHatch, stroke: "none", layer: "bands" });
         }
-        const badgeReserve = lp.badge ? 62 : 0;
         const fitMain = fitText((lp.label || "").toUpperCase(), Math.max(32, (pw - 16 - badgeReserve) / 1.12), 8.9, 7.0, { ls: 0.3 });
         scene.text(fitMain.text, cx, ledgerY + 14.5, {
           size: fitMain.size,
@@ -1974,12 +2036,10 @@
             layer: "labels",
           });
         }
-        if (lp.badge) {
-          const bx = lp.badge.stage ? xOf(lp.badge.stage, lp.badge.dx || 0) : r2(lx1 - 34);
-          const bText = lp.badge.text || "";
-          const bw = Math.max(48, Math.ceil(estWidth(bText, 8.2) + 20));
+        if (bw) {
+          const bx = r2(lx1 - 6 - bw * 0.5);
           const bFill = T.ink ? "#141414" : T.highlight;
-          const bFg = T.ink ? "#ffffff" : "#1f150c";
+          const bFg = contrastOnFill(bFill, T).fg;
           scene.rect(bx - bw * 0.5, ledgerY + 8, bw, 20, {
             rx: 10,
             fill: bFill,
@@ -2078,7 +2138,7 @@
         w: Math.min(colMaxW * 0.9, spineRight - Math.max(spineLeft, sx - colMaxW * 0.45)),
         h: 72,
         title: st.place || st.id,
-        subtitle: [st.date, st.chapter, st.strength !== undefined ? `Strength: ${formatCount(st.strength)}` : ""].filter(Boolean).join(" · "),
+        subtitle: [st.date, st.chapter, stageDetail(st)].filter(Boolean).join(" · "),
         badges: st.badges || (st.phase ? [getPhase(st.phase).label] : []),
         note: st.note || "",
         color: getPhase(st.phase).fill,
@@ -2280,38 +2340,32 @@
       if (stageIdx !== null && activeStageObj && stageXVal !== null) {
         const st = activeStageObj;
         const prevSt = stageIdx > 0 ? stages[stageIdx - 1] : null;
-        let peakStrength = 0;
-        for (let i = 0; i <= stageIdx; i++) {
-          peakStrength = Math.max(peakStrength, num(stages[i].strength, 0));
-        }
-        const curStr = num(st.strength, 0);
-        const prevStr = prevSt ? num(prevSt.strength, curStr) : curStr;
-        const strDelta = curStr - prevStr;
-        const attrPct = peakStrength > 0 ? Math.round(((curStr - peakStrength) / peakStrength) * 100) : 0;
-
+        // Only report an observation at this stage, including a detached
+        // continuation. Interpolating geometry cannot establish a headcount.
+        const secPoint = hasSecRibbon && secPts.find((p) => p.stage === st.id);
+        const continuation = hasSecRibbon && strandsSpec
+          .find((strand) => strand.scaleMode === "secondary")
+          ?.waypoints?.find((p) => p.stage === st.id);
+        const secValue = secPoint?.value ?? continuation?.value;
         const pips = [{ y: ribbonMidY, color: getPhase(st.phase).fill, r: 4.0 }];
-        if (hasSecRibbon && secPts.length) {
-          pips.push({ y: secTopAtX(stageXVal), color: secRibbonSpec.color || T.highlight, r: 3.4 });
+        if (Number.isFinite(secValue)) {
+          const y = secPoint ? secTopAtX(secPoint.x) : ribbonMidY + num(continuation.yOffset, 0);
+          pips.push({ y, color: secRibbonSpec.color || T.highlight, r: 3.4 });
         }
-        if (metricSpec && st.metric !== undefined) {
+        if (metricSpec?.unit && Number.isFinite(st.metric)) {
           pips.push({ y: mToY(st.metric), color: metricSpec.color || T.trim, r: 3.4 });
         }
-        if (secMetricToY && st.secondaryMetric !== undefined) {
+        if (secMetricToY && Number.isFinite(st.secondaryMetric)) {
           pips.push({ y: secMetricToY(st.secondaryMetric), color: metricSpec.secondary?.color || T.accent, r: 3.2 });
         }
 
         const headTitle = `${st.place || st.id}${st.date ? " · " + st.date : ""}`;
-        const attrTxt =
-          peakStrength > 0 && curStr < peakStrength
-            ? `${formatCount(curStr)} (${attrPct}% from peak)`
-            : `Strength ${formatCount(curStr)}`;
-        const metricTxt =
-          st.metric !== undefined
-            ? `${formatMetricTick(st.metric, metricSpec?.unit || "")}`
-            : "";
+        const detail = stageDetail(st);
+        const metricTxt = metricSpec?.unit && Number.isFinite(st.metric) ? formatMetricTick(st.metric, metricSpec?.unit || "") : st.recordLabel;
+        const sublabel = [detail, metricTxt].filter(Boolean).join(" · ");
 
         scene.drawPlayheadLine(stageXVal, band1Y - 2, band3Y + band3H, T.highlight, headTitle, {
-          sublabel: [attrTxt, metricTxt].filter(Boolean).join(" · "),
+          sublabel,
           pips,
           minX: spineLeft,
           maxX: spineRight,
@@ -2319,44 +2373,28 @@
           layer: "hud",
         });
 
-        // Interpolate secondary ribbon count at active stage X if present
-        let secValAtStage = null;
-        if (hasSecRibbon && secPts.length) {
-          if (stageXVal <= secPts[0].x) secValAtStage = secPts[0].value;
-          else if (stageXVal >= secPts[secPts.length - 1].x) secValAtStage = secPts[secPts.length - 1].value;
-          else {
-            for (let i = 0; i < secPts.length - 1; i++) {
-              if (stageXVal >= secPts[i].x && stageXVal <= secPts[i + 1].x) {
-                const t = (stageXVal - secPts[i].x) / Math.max(0.001, secPts[i + 1].x - secPts[i].x);
-                secValAtStage = Math.round(secPts[i].value + (secPts[i + 1].value - secPts[i].value) * t);
-                break;
-              }
-            }
-          }
+        const metrics = [];
+        if (hasCount(st)) {
+          // Adjacent companies may count the same unit without sharing a roster.
+          const delta = ribbonSpec.cohort && hasCount(prevSt) && !st.breakBefore ? st.strength - prevSt.strength : 0;
+          metrics.push({
+            label: ribbonSpec.unit,
+            value: formatCount(st.strength),
+            delta: delta ? (delta > 0 ? "+" : "-") + formatCount(Math.abs(delta)) : "",
+          });
         }
-
-        const metrics = [
-          {
-            label: ribbonSpec.keyTitle || "Strength",
-            value: formatCount(curStr),
-            delta: prevSt && strDelta !== 0 ? (strDelta > 0 ? `+${formatCount(strDelta)}` : `-${formatCount(Math.abs(strDelta))}`) : "",
-          },
-        ];
-        if (peakStrength > 0 && curStr < peakStrength) {
-          metrics.push({ label: "Cumulative Attrition", value: `${attrPct}%` });
+        if (Number.isFinite(secValue)) {
+          metrics.push({ label: secRibbonSpec.unit, value: formatCount(secValue) });
         }
-        if (secValAtStage !== null) {
-          metrics.push({ label: secRibbonSpec.label || "Secondary", value: formatCount(secValAtStage) });
-        }
-        if (st.metric !== undefined) {
-          const mDelta = prevSt && prevSt.metric !== undefined ? st.metric - prevSt.metric : 0;
+        if (metricSpec?.unit && Number.isFinite(st.metric)) {
+          const mDelta = !st.breakBefore && Number.isFinite(prevSt?.metric) ? st.metric - prevSt.metric : 0;
           metrics.push({
             label: metricSpec?.label || "Metric",
             value: formatMetricTick(st.metric, metricSpec?.unit || ""),
             delta: mDelta !== 0 ? `${mDelta > 0 ? "+" : ""}${formatMetricTick(mDelta, metricSpec?.unit || "")}` : "",
           });
         }
-        if (st.secondaryMetric !== undefined) {
+        if (metricSpec?.secondary && Number.isFinite(st.secondaryMetric)) {
           metrics.push({
             label: metricSpec?.secondary?.label || "Secondary Metric",
             value: formatCount(st.secondaryMetric),
@@ -2366,14 +2404,14 @@
         readout = {
           title: st.place || st.id,
           subtitle: [st.date, st.chapter, getPhase(st.phase).label].filter(Boolean).join(" · "),
-          summary: `${headTitle} · ${attrTxt}${metricTxt ? " · " + metricTxt : ""}`,
+          summary: [headTitle, sublabel].filter(Boolean).join(" · "),
           metrics,
           note: st.note || "",
         };
       } else if (isolateId) {
         readout = {
           title: `Isolated Stream: ${isolateId}`,
-          subtitle: `${stages.length} campaign stages`,
+          subtitle: `${stages.length} stages`,
           summary: `Stream isolated: ${isolateId}`,
           metrics: [{ label: "Stages", value: String(stages.length) }],
         };
@@ -2397,7 +2435,7 @@
           x: stageX.get(st.id),
           place: st.place || st.id,
           date: st.date || "",
-          strength: st.strength,
+          strength: hasCount(st) ? st.strength : undefined,
           metric: st.metric,
           secondaryMetric: st.secondaryMetric,
         })),

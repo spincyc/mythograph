@@ -1,6 +1,7 @@
 // Spoken descriptions use the selected record and its own clock, never screen
 // pixels, animation frames or an assumed common chronology.
 (() => {
+  const trips = typeof module !== "undefined" ? require("../journeys") : _MR.trips;
   const plain = value => (Array.isArray(value) ? value.join(" ") : String(value ?? "")).replace(/\s+/g, " ").trim();
   const say = (...parts) => parts.map(plain).filter(Boolean).map(s => /[.!?]$/.test(s) ? s : s + ".").join(" ");
   const value = v => plain(v) || "unavailable";
@@ -25,15 +26,18 @@
 
   function stopSummary(world, place, route, index) {
     const { geography: g, places } = world;
-    const visit = route && say(route.name, "Stop " + (index + 1) + " of " + route.stops.length);
+    const reading = route?.visits?.[index];
+    const visit = route && say(route.name, "Stop " + (index + 1) + " of " + route.stops.length,
+      reading?.label, reading?.locator, reading?.note);
+    const interruption = route && trips.breakBefore(world, route, index);
     const level = g.levels?.levels?.find(l => l.name === place);
     if (level) {
       const status = level.canonical === true ? "listed" : level.canonical === false ? "reconstructed" : "unclassified";
-      return say(visit, place, "Level " + value(level.level) + ", " + status, level.summary);
+      return say(visit, place, "Level " + value(level.level) + ", " + status, level.summary, interruption);
     }
     const point = key => places.settlements?.[key] || places.estimates?.[key] || places.details?.[key];
     const here = point(place);
-    const prev = route?.stops[index - 1];
+    const prev = !interruption && route?.stops[index - 1];
     const there = prev && point(prev);
     const estimate = g.allEstimated || Object.hasOwn(places.estimates || {}, place);
     const type = g.chart === "stars" ? "chart" : g.chart === "elevation" ? "section" : "map";
@@ -48,7 +52,7 @@
         position = "Drawn " + sides.join(" and ") + " " + prev;
       }
     }
-    return say(visit, place, here?.[6], estimate ? "Estimated " + type + " position" : "Mapped landmark", position);
+    return say(visit, place, here?.[6], estimate ? "Estimated " + type + " position" : "Mapped landmark", interruption || position);
   }
 
   function band(bands, key, coordinate) {
@@ -72,8 +76,9 @@
       case "flow": {
         const stage = byId(s.stages, meta.entityId);
         if (stage && meta.kind === "stage") {
-          const profile = s.ribbon?.profile?.find(p => p.stage === stage.id);
-          return describe(stage, stage.place, stage.date, profile && s.ribbon.railSubtitle, profile?.value,
+          const amount = Number.isFinite(stage.strength) && s.ribbon?.unit && s.ribbon.source
+            ? [stage.strength, s.ribbon.unit] : stage.eventLabel;
+          return describe(stage, stage.place, stage.date, amount,
             stage.metric != null ? [s.metricSeries?.unit, stage.metric] : "");
         }
         break;
@@ -135,6 +140,7 @@
         break;
       }
       case "testimony": {
+        if (meta.kind === "witness") return describe(item, item.title, item.subtitle, item.badges, item.note);
         const r = byId(s.actions, meta.entityId || id);
         if (r) return describe(r, r.actor, r.kind, name(s.carriers, r.carrier), r.claim);
         break;
@@ -152,6 +158,9 @@
         break;
       }
       case "concordance": {
+        if (["scene", "inset", "event"].includes(meta.kind)) {
+          return describe(item, item.title, item.subtitle, item.badges, item.note);
+        }
         const row = byId(s.rows, meta.unitId);
         if (row) return describe(row, row.label, name(s.motifs, meta.motifId),
           "Matches " + value(meta.count), "Tokens " + value(row.tokens));

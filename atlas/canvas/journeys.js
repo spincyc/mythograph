@@ -161,7 +161,20 @@
         ctx.lineWidth = isHover || b.chosen ? 3.2 : 1.9;
         ctx.stroke();
       } else if (!b.isRingAnchored) {
-        if (b.isOrigin && !b.isDest) {
+        if (b.breakBefore) {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, unit * 6, 0, Math.PI * 2);
+          ctx.fillStyle = b.routeColors[0];
+          ctx.fill();
+          ctx.strokeStyle = haloColor;
+          ctx.lineWidth = 1.5 * unit;
+          ctx.stroke();
+          ctx.font = `700 ${9 * unit}px Arial, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = haloColor;
+          ctx.fillText("‖", b.x, b.y);
+        } else if (b.isOrigin && !b.isDest) {
           ctx.beginPath();
           ctx.arc(b.x, b.y, unit * 4.5, 0, Math.PI * 2);
           ctx.fillStyle = haloColor;

@@ -29,6 +29,7 @@
     "plotTag": "INTERPRETATION & EPISTEMIC FRONTIER (NO EMPIRICAL GPS)",
     "footerLeft": "Sources: Pynchon, Gravity's Rainbow Pt I (PRH excerpt); N. Engelhardt, Modernism, Fiction & Mathematics (EUP). Limit: models Pynchon's argument on reading, not Slothrop causality.",
     "footerRight": "ARCHETYPE: PHASE-SPACE · CLICK ANY NODE FOR DOSSIER",
+    "categorical": true,
     "xAxis": {
       "label": "EPISTEMIC MODEL (BINARY 0/1 TO POISSON)",
       "splitX": 50,
@@ -43,10 +44,10 @@
       "label": "INFERENTIAL DEMAND (COPY TO PROPHECY)",
       "splitY": 50,
       "bands": [
-        { "v0": 0, "v1": 25, "lines": ["0–25%", "Literal Copy"] },
-        { "v0": 25, "v1": 50, "lines": ["25–50%", "Aggregate Fit"] },
-        { "v0": 50, "v1": 75, "lines": ["50–75%", "Suspected Link"] },
-        { "v0": 75, "v1": 100, "lines": ["75–100%", "Local Prophecy"] }
+        { "v0": 0, "v1": 25, "lines": ["Literal Copy"] },
+        { "v0": 25, "v1": 50, "lines": ["Model"] },
+        { "v0": 50, "v1": 75, "lines": ["Interpretation"] },
+        { "v0": 75, "v1": 100, "lines": ["Local Forecast"] }
       ]
     },
     "quadrants": [
@@ -384,7 +385,7 @@
               "code": "R1",
               "tone": "gold",
               "title": "Copying Is Not Predicting",
-              "text": "Bloat's photograph reproduces Slothrop's star wall faithfully without making any causal or future claim.",
+              "text": "Bloat records the positions of the stars and names. His photograph loses their colours.",
               "note": "Part I: Bloat photographs the wall beside Slothrop's desk."
             },
             {
@@ -414,19 +415,16 @@
           ]
         },
         {
-          "kind": "meters",
-          "heading": "B · CLAIM VALIDITY AGAINST MAP SCOPE",
+          "kind": "evidence",
+          "mode": "evidence",
+          "heading": "B · WHAT EACH MAP CAN SHOW",
           "tone": "gold",
-          "max": 100,
-          "threshold": 50,
-          "thresholdLabel": "Valid Inferential Scope Floor (~50%)",
           "items": [
             {
               "id": "mtr-bloat",
               "name": "Bloat's Copy",
-              "status": "Literal Archive",
-              "metric": "92%",
-              "value": 92,
+              "status": "Stars and names",
+              "metric": "Observation",
               "tone": "gold",
               "relatedIds": ["photo", "stars"],
               "note": "The photo records stars and names. It loses their colours and cannot establish that the meetings took place."
@@ -434,21 +432,19 @@
             {
               "id": "mtr-mexico",
               "name": "Mexico's Poisson",
-              "status": "Aggregate Law",
-              "metric": "88%",
-              "value": 88,
+              "status": "London squares",
+              "metric": "Aggregate fit",
               "tone": "emerald",
               "relatedIds": ["grid", "refusal", "scale"],
               "note": "Valid statistical account of distributions over squares precisely because Mexico refuses singular prophecy."
             },
             {
               "id": "mtr-pointsman",
-              "name": "Local Forecast",
-              "status": "Refused (GR 64)",
-              "metric": "12%",
-              "value": 12,
+              "name": "Pointsman’s request",
+              "status": "GR 64",
+              "metric": "Refused prediction",
               "tone": "coral",
-              "relatedIds": ["question", "binary"],
+              "relatedIds": ["refusal", "question", "binary"],
               "note": "Asking an aggregate statistical surface for a deterministic local hit violates the scale of the model."
             }
           ]
@@ -492,8 +488,8 @@
           "relatedIds": ["stars", "photo"],
           "lines": [
             "Copies stars and names",
-            "in monochrome without",
-            "asserting causal law."
+            "in monochrome. The",
+            "colours are lost."
           ],
           "note": "Bloat's camera preserves the arrangement of office marks as a literal record."
         },
@@ -570,10 +566,10 @@
     "defaultMode": "all",
     "modes": [
       { "id": "all", "label": "With Frontier" },
-      { "id": "swordholder", "label": "Scope Validity" },
+      { "id": "evidence", "label": "Evidence and limits", "note": "Observation · Aggregate fit · Refused prediction" },
       { "id": "vectors", "label": "Comparison Arcs" },
       { "id": "frontiers", "label": "Scale Frontier" },
-      { "id": "raw", "label": "Pure Coordinates" }
+      { "id": "raw", "label": "Categories" }
     ],
     "scrubber": {
       "kind": "epoch",
@@ -585,16 +581,16 @@
       "nullable": true,
       "nullLabel": "All 10 Epistemic States",
       "stops": [
-        { "value": 0, "id": "stars", "label": "Named Stars (Wall)", "detail": "Bloat · X=30, Y=16 · Coloured office wall display" },
-        { "value": 1, "id": "photo", "label": "Bloat's Photograph", "detail": "Bloat · X=42, Y=24 · Monochrome copy of the marks" },
-        { "value": 2, "id": "binary", "label": "Pointsman's Binary Model", "detail": "Pointsman · X=14, Y=36 · Pavlovian 0 or 1 states" },
-        { "value": 3, "id": "jamf-scope", "label": "Jamf Conditioning Claim", "detail": "Outside scope · X=18, Y=66 · Excluded from proof" },
-        { "value": 4, "id": "question", "label": "Pointsman's Request", "detail": "Pointsman · X=26, Y=86 · Demands particular local hit" },
-        { "value": 5, "id": "middle", "label": "The Excluded Middle", "detail": "Mexico · X=62, Y=42 · Probabilities between 0 and 1" },
-        { "value": 6, "id": "grid", "label": "Mexico's Statistical Map", "detail": "Mexico · X=80, Y=36 · Aggregate Poisson distribution" },
-        { "value": 7, "id": "two-surfaces", "label": "Two Inscribed Surfaces", "detail": "Comparison · X=54, Y=60 · Copy vs. statistic link" },
-        { "value": 8, "id": "refusal", "label": "Prediction Refused", "detail": "Mexico · X=76, Y=82 · Declines singular forecast" },
-        { "value": 9, "id": "scale", "label": "Scale of Claim (GR 64)", "detail": "Critical Gloss · X=91, Y=62 · Engelhardt (EUP)" }
+        { "value": 0, "id": "stars", "label": "Named Stars (Wall)", "detail": "Bloat · Coloured office wall display" },
+        { "value": 1, "id": "photo", "label": "Bloat's Photograph", "detail": "Bloat · Monochrome copy of the marks" },
+        { "value": 2, "id": "binary", "label": "Pointsman's Binary Model", "detail": "Pointsman · Pavlovian 0 or 1 states" },
+        { "value": 3, "id": "jamf-scope", "label": "Jamf Conditioning Claim", "detail": "Outside scope · Excluded from proof" },
+        { "value": 4, "id": "question", "label": "Pointsman's Request", "detail": "Pointsman · Demands particular local hit" },
+        { "value": 5, "id": "middle", "label": "The Excluded Middle", "detail": "Mexico · Probabilities between 0 and 1" },
+        { "value": 6, "id": "grid", "label": "Mexico's Statistical Map", "detail": "Mexico · Aggregate Poisson distribution" },
+        { "value": 7, "id": "two-surfaces", "label": "Two Inscribed Surfaces", "detail": "Comparison · Copy vs. statistic link" },
+        { "value": 8, "id": "refusal", "label": "Prediction Refused", "detail": "Mexico · Declines singular forecast" },
+        { "value": 9, "id": "scale", "label": "Scale of Claim (GR 64)", "detail": "Critical Gloss · Engelhardt (EUP)" }
       ]
     },
     "lenses": [
@@ -623,9 +619,9 @@
       },
       {
         "id": "claim-validity-floor",
-        "label": "Scope Validity (92% / 88% vs. 12%)",
-        "note": "Compares Bloat's monochrome copy (92%) and Mexico's aggregate fit (88%) against Pointsman's refused local forecast (12%).",
-        "mode": "swordholder"
+        "label": "Observation, fit and refusal",
+        "note": "Bloat records the stars and names but loses their colours. Mexico fits a distribution across squares and refuses to predict the next hit.",
+        "mode": "evidence"
       },
       {
         "id": "pointsman-overreach",

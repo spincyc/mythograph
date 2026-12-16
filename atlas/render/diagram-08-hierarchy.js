@@ -230,7 +230,12 @@
     }
     const groupById = new Map(groups.map((g) => [String(g.id), g]));
     const vecById = new Map(vectors.map((v, i) => [String(v.id || `vec_${i}`), v]));
-    const stages = derivePowerStages(sp, tiers, groups, vectors, geo);
+    const stops = geo?.dynamic?.scrubber?.stops || [];
+    const stages = sp.stageViews
+      ? stops.map((stop) => ({ ...stop, ...sp.stageViews[stop.id] }))
+      : derivePowerStages(sp, tiers, groups, vectors, geo).map((stage) => ({
+          ...stage, ...stops.find((stop) => stop.id === stage.id),
+        }));
 
     let railLens = ""; // "hierarchy" | "subversion" | "patronage"
     let eraCompare = null; // col.id | "synthesis"
@@ -425,6 +430,12 @@
       if (activeStage.highlightMatrix) highlightMatrix = true;
     }
 
+    const mode = geo?.dynamic?.modes?.find((m) => m.id === railLens);
+    const modeStage = stages.find((stage) => stage.railLens === railLens);
+    if (sp.stageViews && mode && !activeStage && !stageVecIds.size) {
+      for (const id of modeStage?.vectorIds || []) stageVecIds.add(id);
+    }
+
     // Compute active ranks & active cells set
     const activeRanks = new Set();
     const activeCellIds = new Set();
@@ -437,6 +448,21 @@
       for (const cl of t.cells) activeCellIds.add(cl.id);
     };
 
+    const addVector = (id) => {
+      const vec = vecById.get(id);
+      if (!vec) return;
+      activeVecIds.add(id);
+      // Equal stations share ranks. Only the named members form the pair.
+      if (vec.cellIds) {
+        for (const cid of vec.cellIds) {
+          if (!cellToTier.has(cid)) continue;
+          activeCellIds.add(cid);
+          activeRanks.add(cellToTier.get(cid).rank);
+        }
+      } else {
+        for (const rk of vectorTouchedRanks(vec)) addRank(rk);
+      }
+    };
     if (focusCellId) {
       activeCellIds.add(focusCellId);
       if (focusRank !== null) activeRanks.add(focusRank);
@@ -448,9 +474,7 @@
         for (let r = g.fromTier; r <= g.toTier; r++) addRank(r);
       }
     } else if (focusVecId) {
-      activeVecIds.add(focusVecId);
-      const v = vecById.get(focusVecId);
-      for (const rk of vectorTouchedRanks(v)) addRank(rk);
+      addVector(focusVecId);
     } else if (filterRanks.size > 0 || filterCellIds.size > 0) {
       for (const cid of filterCellIds) activeCellIds.add(cid);
       for (const rk of filterRanks) {
@@ -460,11 +484,7 @@
     } else if (stageRanks.size > 0) {
       for (const rk of stageRanks) addRank(rk);
     } else if (stageVecIds.size > 0) {
-      for (const vid of stageVecIds) {
-        activeVecIds.add(vid);
-        const v = vecById.get(vid);
-        for (const rk of vectorTouchedRanks(v)) addRank(rk);
-      }
+      for (const vid of stageVecIds) addVector(vid);
     }
 
     // Vectors synced to focal stratum / group / stage
@@ -475,8 +495,12 @@
     const isDynamic = Boolean(railLens || eraCompare || hasStratumIsolation || activeStage);
 
     // Precompute touched vectors when isolating a stratum/group
-    if (hasStratumIsolation && activeVecIds.size === 0) {
+    if (hasStratumIsolation && !activeVecIds.size && railLens !== "hierarchy" && railLens !== "patronage") {
       vectors.forEach((v, i) => {
+        if (v.cellIds) {
+          if (v.cellIds.some((cid) => activeCellIds.has(cid))) activeVecIds.add(v.id);
+          return;
+        }
         const touched = vectorTouchedRanks(v);
         for (const rk of touched) {
           if (activeRanks.has(rk)) {
@@ -494,7 +518,7 @@
         return { active: false, focal: false, alpha: 0.16 };
       }
       if (hasStratumIsolation) {
-        if (activeCellIds.has(cell.id) || activeRanks.has(tier.rank)) {
+        if (activeCellIds.has(cell.id)) {
           return { active: true, focal: focusRank === tier.rank, alpha: 1 };
         }
         return { active: false, focal: false, alpha: 0.17 };
@@ -660,32 +684,22 @@
         const cl = cellById.get(focusCellId);
         const t = cellToTier.get(focusCellId);
         title = `${cl?.name || focusCellId} · TIER ${toRoman(t?.rank || 1)}`;
-        subtitle = [cl?.role || cl?.domain || "", `${activeVecIds.size} linked vector(s)`].filter(Boolean).join(" · ");
+        subtitle = [cl?.role || cl?.domain || "", `${activeVecIds.size} links`].filter(Boolean).join(" · ");
       } else if (focusRank !== null) {
         const t = tierByRank.get(focusRank);
         title = `TIER ${t?.roman || focusRank} · ${(t?.cells || []).map((c) => c.name).join(" / ")}`;
-        subtitle = `${activeVecIds.size} linked vector(s) · ${threatRanks.has(focusRank) ? "On Threat/Patronage Rail" : "Interior Stratum"}`;
+        subtitle = [`${activeVecIds.size} links`, threatRanks.has(focusRank) && sp.threatRail?.label].filter(Boolean).join(" · ");
       } else if (focusGroupId) {
         const g = groupById.get(focusGroupId);
         title = g ? `${g.label} (TIERS ${toRoman(g.fromTier)}–${toRoman(g.toTier)})` : focusGroupId;
-        subtitle = [g?.sublabel || "", `${activeCellIds.size} strata · ${activeVecIds.size} vectors`].filter(Boolean).join(" · ");
+        subtitle = [g?.sublabel || "", `${activeCellIds.size} stations · ${activeVecIds.size} links`].filter(Boolean).join(" · ");
       } else if (focusVecId) {
         const v = vecById.get(focusVecId);
-        title = `VECTOR · ${v?.title || focusVecId}`;
+        title = v?.title || focusVecId;
         subtitle = v?.tag || v?.summary || `Spans ${activeRanks.size} strata`;
       } else if (railLens) {
-        title =
-          railLens === "hierarchy"
-            ? "OFFICIAL ORDER · HIERARCHY LENS"
-            : railLens === "subversion"
-              ? "SUBVERSION & MOBILITY VECTORS"
-              : "PATRONAGE & SYSTEMIC MANDATE RAIL";
-        subtitle =
-          railLens === "hierarchy"
-            ? `${tiers.length} ranked strata · subversion & threat rails muted`
-            : railLens === "subversion"
-              ? `${vectors.length} cross-stratum arcs & insurgencies highlighted`
-              : sp.threatRail?.label || "Bilateral mandate & matrix spotlight";
+        title = mode?.label || modeStage?.label || "Selected relationships";
+        subtitle = mode?.note || modeStage?.detail || "";
       } else if (eraCompare) {
         const colObj = splitCols.find((c) => c.id === eraCompare);
         title = eraCompare === "synthesis" ? synth?.name || "SYNTHESIS BLOC" : colObj?.name || eraCompare;
@@ -708,9 +722,9 @@
         activeVectorIds: Array.from(activeVecIds),
         metrics: [
           ...(activeStage ? [{ label: "Stage", value: `${stageIndex + 1}/${stages.length}` }] : []),
-          ...(railLens ? [{ label: "Lens", value: railLens.toUpperCase() }] : []),
+          ...(railLens ? [{ label: "Lens", value: mode?.label || title }] : []),
           ...(activeRanks.size ? [{ label: "Strata", value: `${activeRanks.size}/${tiers.length}` }] : []),
-          ...(activeVecIds.size ? [{ label: "Vectors", value: `${activeVecIds.size}/${vectors.length}` }] : []),
+          ...(activeVecIds.size ? [{ label: "Links", value: String(activeVecIds.size) }] : []),
         ],
       };
     }
@@ -1627,13 +1641,13 @@
             ? (T.dark ? S.colorMix("#1b2633", cell.color, 0.5) : "#202730")
             : cTint;
         const barTitleCol = (useDarkBar || (T.ink && cell.darkHeader))
-          ? "#f7f2e6"
+          ? (T.ink ? "#ffffff" : "#f7f2e6")
           : T.ink
             ? "#121212"
             : T.dark
               ? S.colorMix(cText, "#fbf5e6", 0.36)
               : S.colorMix(cText, T.pen, 0.36);
-        const barSubCol = (useDarkBar || (T.ink && cell.darkHeader)) ? "#d5ccb8" : T.muted;
+        const barSubCol = (useDarkBar || (T.ink && cell.darkHeader)) ? (T.ink ? "#ebebeb" : "#d5ccb8") : T.muted;
 
         scene.poly(
           [
@@ -2298,8 +2312,8 @@
           cx: bx,
           cy: by,
           r: 11,
-          title: `Vector ${badgeLabel} · ${vec.title}`,
-          subtitle: vec.tag || "Mobility & Subversion Vector",
+          title: `${badgeLabel} · ${vec.title}`,
+          subtitle: vec.tag || "Relationship",
           badges: (vec.route || []).map((r) => r.label),
           note: vec.note || vec.summary || "",
           color: col,
@@ -2621,8 +2635,8 @@
           y,
           w: cardW,
           h: cardsH,
-          title: `Vector ${badgeLabel} · ${vec.title}`,
-          subtitle: vec.tag || "Mobility & Subversion Vector",
+          title: `${badgeLabel} · ${vec.title}`,
+          subtitle: vec.tag || "Relationship",
           badges: route.map((r) => r.label),
           note: vec.note || vec.summary || "",
           color: col,

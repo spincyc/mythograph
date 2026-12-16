@@ -1839,17 +1839,24 @@
     return null;
   }
 
-  function syncDynamicUrlHash() {
+  function syncDynamicUrlHash({ replace = true, preserveView = false } = {}) {
     if (!MR.data || MR.dom.main?.hidden || MR._syncingHash) return;
-    const params = MR.isDynamicChart(MR.data) ? MR.serializeDynamicParams(MR.dynamicView, MR.data) : null;
-    MR.updateUrlHash(MR.data.id, { replace: true, params });
+    const current = preserveView && MR.parseHashRoute();
+    const params = current && current.worldId === MR.data.id
+      ? current.params : MR.serializeDynamicParams();
+    const hit = !$("callout")?.hidden && MR.selectedDiagHit;
+    for (const key of ["node", "event", "item"]) {
+      if (hit?.[key]?.id) params[key] = hit[key].id;
+      else delete params[key];
+    }
+    MR.updateUrlHash(MR.data.id, { replace, params });
+    return params;
   }
 
   let copyLinkTimer = 0;
   function copyDynamicLink() {
     if (!MR.data) return;
-    syncDynamicUrlHash();
-    const params = MR.isDynamicChart(MR.data) ? MR.serializeDynamicParams(MR.dynamicView, MR.data) : null;
+    const params = syncDynamicUrlHash();
     const hash = MR.formatHashRoute(MR.data.id, params);
     const base = typeof location !== "undefined" ? location.href.split("#")[0] : "";
     const fullUrl = base + hash;
@@ -1891,6 +1898,67 @@
     }
   }
 
+  function resolvePreset(ctrl, name) {
+    if (!name) return null;
+    const q = fold(name);
+    return ctrl?.presets?.find(p => p.id === name || fold(p.id) === q || fold(p.label) === q);
+  }
+  MR.resolvePreset = resolvePreset;
+
+  // Preview hit membership using the same view that the reader will apply.
+  function diagramParams(target, params, ctrl = describeDynamicControls(target)) {
+    const base = defaultDynamicViewFor(target);
+    const preset = resolvePreset(ctrl, params.preset);
+    if (preset) {
+      if (preset.mode) base.mode = preset.mode;
+      if (preset.step != null) base.step = preset.step;
+      if (preset.lens) base.lens = preset.lens;
+      if (preset.focusId) base.focusId = preset.focusId;
+      if (preset.hops != null) base.hops = preset.hops === 2 ? 2 : 1;
+      if (Array.isArray(preset.filterIds)) base.filterIds = [...preset.filterIds];
+    }
+    if (params.mode) {
+      const defMode = ctrl?.defaultMode || "all";
+      base.mode = params.mode === "all" || params.mode === "default" || params.mode === defMode ? null : String(params.mode);
+    }
+    if (params.step !== undefined && params.step !== "") {
+      const n = Number(params.step);
+      if (Number.isFinite(n)) {
+        const sc = ctrl?.scrubber;
+        const min = sc?.min ?? 0;
+        const max = sc?.max ?? Math.max(0, (sc?.stops?.length || 1) - 1);
+        // Only explicit URL steps use the bookmark order. Presets and
+        // internal view snapshots already use the current scrubber order.
+        const id = target.geography.spec?.bookmarkStepIds?.[n];
+        const cue = id && sc?.stops?.find(s => s.id === id);
+        if (id && id === target.geography.spec.inset?.id) {
+          base.focusId = id;
+          base.step = null;
+        } else base.step = cue?.value ?? (sc ? clamp(Math.round(n), min, max) : Math.round(n));
+      }
+    }
+    if (params.lens) {
+      const resolved = resolveOptionByIdOrWord(ctrl?.lenses || [], params.lens, (l) => l.id, (l) => l.label);
+      base.lens = resolved || (params.lens === "all" ? null : String(params.lens));
+    }
+    const rawFocus = params.focus ?? params.focusId;
+    if (rawFocus) base.focusId = String(rawFocus);
+    if (params.hops !== undefined) {
+      const h = Number(params.hops);
+      if (Number.isFinite(h)) base.hops = h === 2 ? 2 : 1;
+    }
+    const rawFilters = params.filters ?? params.filterIds;
+    if (rawFilters) {
+      const arr = String(rawFilters)
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (arr.length) base.filterIds = arr;
+    }
+    return base;
+  }
+  MR.diagramParams = diagramParams;
+
   function applyDynamicParams(params, opts = {}) {
     if (!params || typeof params !== "object" || !MR.isDynamicChart()) return false;
     const keys = Object.keys(params);
@@ -1902,9 +1970,8 @@
     let presetBooks = null;
 
     // 1. Apply preset base first if specified (allowing explicit query params to override it!)
-    if (params.preset && ctrl?.presets?.length) {
-      const q = fold(params.preset);
-      const preset = ctrl.presets.find((p) => p.id === params.preset || fold(p.id) === q || fold(p.label) === q);
+    if (ch !== "diagram" && params.preset && ctrl?.presets?.length) {
+      const preset = resolvePreset(ctrl, params.preset);
       if (preset) {
         if (ch === "timeline") {
           if (Array.isArray(preset.books) && preset.books.length) presetBooks = [...preset.books];
@@ -1932,16 +1999,11 @@
           if (preset.eraMode) base.eraMode = preset.eraMode;
           if (preset.showForms !== undefined) base.showForms = Boolean(preset.showForms);
           if (preset.dissolveErased !== undefined) base.dissolveErased = Boolean(preset.dissolveErased);
-        } else if (ch === "diagram") {
-          if (preset.mode) base.mode = preset.mode;
-          if (preset.step != null) base.step = preset.step;
-          if (preset.lens) base.lens = preset.lens;
-          if (preset.focusId) base.focusId = preset.focusId;
-          if (preset.hops != null) base.hops = preset.hops === 2 ? 2 : 1;
-          if (Array.isArray(preset.filterIds)) base.filterIds = [...preset.filterIds];
         }
       }
     }
+
+    if (ch === "diagram") Object.assign(base, diagramParams(MR.data, params, ctrl));
 
     // 2. Layer explicit query parameters on top
     if (ch === "timeline") {
@@ -2060,38 +2122,6 @@
       if (rawForms !== undefined) base.showForms = rawForms;
       const rawDissolve = parseBoolParam(params.dissolve ?? params.dissolveErased);
       if (rawDissolve !== undefined) base.dissolveErased = rawDissolve;
-    } else if (ch === "diagram") {
-      if (params.mode) {
-        const defMode = ctrl?.defaultMode || "all";
-        base.mode = params.mode === "all" || params.mode === "default" || params.mode === defMode ? null : String(params.mode);
-      }
-      if (params.step !== undefined && params.step !== "") {
-        const n = Number(params.step);
-        if (Number.isFinite(n)) {
-          const sc = ctrl?.scrubber;
-          const min = sc?.min ?? 0;
-          const max = sc?.max ?? Math.max(0, (sc?.stops?.length || 1) - 1);
-          base.step = sc ? clamp(Math.round(n), min, max) : Math.round(n);
-        }
-      }
-      if (params.lens) {
-        const resolved = resolveOptionByIdOrWord(ctrl?.lenses || [], params.lens, (l) => l.id, (l) => l.label);
-        base.lens = resolved || (params.lens === "all" ? null : String(params.lens));
-      }
-      const rawFocus = params.focus ?? params.focusId;
-      if (rawFocus) base.focusId = String(rawFocus);
-      if (params.hops !== undefined) {
-        const h = Number(params.hops);
-        if (Number.isFinite(h)) base.hops = h === 2 ? 2 : 1;
-      }
-      const rawFilters = params.filters ?? params.filterIds;
-      if (rawFilters) {
-        const arr = String(rawFilters)
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        if (arr.length) base.filterIds = arr;
-      }
     }
 
     updateDynamicView(base, {

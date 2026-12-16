@@ -247,11 +247,20 @@ test("all 65 analytical diagrams across all 14 archetypes expose dynamic control
 
     const geom0 = AtlasDiagram.prepare(geo);
     const baseScene = AtlasDiagram.buildScene(w.styles.parchment, geo, geom0, w, {});
+    const sceneIndex = ["piranesi-concordance", "suttree-concordance"].includes(w.id);
+    if (sceneIndex) {
+      assert.deepEqual(controls.modes.map(m => m.id), ["all"]);
+      assert.equal(baseScene.meta.geometry.kind, "scene-index");
+    }
 
     for (const preset of geo.dynamic.presets) {
       const geom = AtlasDiagram.prepare(geo, preset);
       const scene = AtlasDiagram.buildScene(w.styles.parchment, geo, geom, w, { dynamicView: preset });
       assert.equal(scene.meta.dynamicActive, true, `${w.id} preset ${preset.id} should activate dynamic scene`);
+      if (sceneIndex) {
+        assert.ok(scene.meta.readout.title);
+        assert.notDeepEqual(scene.cmds, baseScene.cmds, `${w.id} preset ${preset.id} must change the scene`);
+      }
       const plate = Cartography.plate({ ...w, assets: { font: "", grain: "" } }, "parchment", { dynamicView: preset });
       assert.ok(plate.ground && !plate.ground.includes("NaN") && !plate.ground.includes("undefined"), `${w.id} preset ${preset.id} SVG dirty`);
       const mctx = createMockCtx();

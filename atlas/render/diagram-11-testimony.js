@@ -791,7 +791,7 @@
     const nodeAlpha = (id, kind = "generic") => {
       if (!isDynamic) return 1;
       let al = 1;
-      if (chain && !chain.all.has(id)) al = Math.min(al, 0.16);
+      if (chain && !chain.all.has(id)) al = Math.min(al, 0.65);
       if (dynMode === "channel-trace" && kind === "witness") al = Math.min(al, 0.34);
       if (dynMode === "firsthand-only" && kind === "witness") {
         const w = M.witnessById.get(id);
@@ -834,7 +834,7 @@
     const mainH = chrome.bottomY - mainY - bottomLedgerH - 8;
     const bottomLedgerY = mainY + mainH + 8;
 
-    const rightW = 308;
+    const rightW = 294;
     const gutter = 12;
     const graphPanel = { x: chrome.leftX, y: mainY, w: chrome.width - rightW - gutter, h: mainH };
     const matrixPanel = { x: graphPanel.x + graphPanel.w + gutter, y: mainY, w: rightW, h: mainH };
@@ -919,7 +919,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. OUTER PANEL CHROME (LAYERED GRAPH + WITNESS MATRIX + EVIDENCE LEDGER)
+    // 3. OUTER PANEL CHROME (LAYERED GRAPH + ATTRIBUTIONS + EVIDENCE LEDGER)
     // -------------------------------------------------------------------------
     for (const pan of [graphPanel, matrixPanel, ledgerPanel]) {
       scene.rect(pan.x, pan.y, pan.w, pan.h, {
@@ -957,7 +957,7 @@
       { size: 8.5, italic: true, fill: T.muted, anchor: "end", layer: "titles" },
     );
 
-    scene.text("WITNESS ACCESS MATRIX", matrixPanel.x + 12, matrixPanel.y + 16.5, {
+    scene.text("ATTRIBUTIONS & ACCESS", matrixPanel.x + 12, matrixPanel.y + 16.5, {
       size: 9.1,
       ls: 1.2,
       fill: T.trim,
@@ -980,25 +980,24 @@
     );
 
     // -------------------------------------------------------------------------
-    // 4. FOUR ARCHITECTURAL STRATA GEOMETRY INSIDE MAIN GRAPH FIELD
+    // 4. THREE STRATA GEOMETRY INSIDE MAIN GRAPH FIELD
     // -------------------------------------------------------------------------
-    const railW = 114;
+    const railW = 94;
     const fieldX0 = r2(graphPanel.x + railW + 8);
     const fieldX1 = r2(graphPanel.x + graphPanel.w - 14);
     const fieldW = Math.max(160, fieldX1 - fieldX0);
     const fieldY0 = r2(graphPanel.y + panelHdrH + 6);
     const fieldH = Math.max(200, graphPanel.h - panelHdrH - 12);
 
-    const s1H = Math.round(fieldH * 0.16); // Origin Event / Content Key
-    const s2H = Math.round(fieldH * 0.34); // Material Carriers / Copies / Channels
-    const s3H = Math.round(fieldH * 0.29); // Witness Access / Disclosure Terminals
-    const s4H = fieldH - s1H - s2H - s3H - 18; // Competing Attributions / Modality Diffs
+    // Reserve the outer rows first. All carriers share the remaining height.
+    const s1H = 62;
+    const s3H = 100;
+    const s2H = fieldH - s1H - s3H - 12;
 
     const strata = [
       { id: "origin", num: "I", title: "ORIGIN CONTENT", sub: "Proposition key", y: fieldY0, h: s1H },
       { id: "carriers", num: "II", title: "CARRIERS", sub: "Copies & channels", y: fieldY0 + s1H + 6, h: s2H },
       { id: "witnesses", num: "III", title: "WITNESSES", sub: "Access & custody", y: fieldY0 + s1H + s2H + 12, h: s3H },
-      { id: "attributions", num: "IV", title: "ATTRIBUTIONS", sub: "Gaps & modality", y: fieldY0 + s1H + s2H + s3H + 18, h: s4H },
     ];
 
     // Draw stratum rails & subtle horizontal field bands
@@ -1050,15 +1049,14 @@
     const stOrigin = strata[0];
     const stCarriers = strata[1];
     const stWitnesses = strata[2];
-    const stAttrs = strata[3];
 
     // -------------------------------------------------------------------------
     // 5. COMPUTE POSITIONS FOR PROPOSITIONS, CARRIERS, ACTIONS, WITNESSES, ATTRS
     // -------------------------------------------------------------------------
     // 5A. Propositions (Stratum I)
     const propCards = M.propositions.map((p, idx) => {
-      const gap = 14;
-      const cw = Math.min(280, Math.max(130, (fieldW - 24 - (M.propositions.length - 1) * gap) / Math.max(1, M.propositions.length)));
+      const gap = 8;
+      const cw = Math.min(280, Math.max(0, (fieldW - 24 - (M.propositions.length - 1) * gap) / Math.max(1, M.propositions.length)));
       const totalW = M.propositions.length * cw + (M.propositions.length - 1) * gap;
       const startX = fieldX0 + (fieldW - totalW) * 0.5;
       const x = r2(startX + idx * (cw + gap));
@@ -1073,72 +1071,70 @@
     });
 
     // 5B. Carriers (Stratum II horizontal tracks) + Action X positions
-    const carrierPlaqueW = 162;
-    const trackX0 = r2(fieldX0 + carrierPlaqueW + 14);
+    const carrierPlaqueW = Math.ceil(Math.max(174, ...M.carriers.map(cr =>
+      30 + Math.max(upperWidth(cr.label, 10), upperWidth(cr.medium, 8.6)))));
+    const trackX0 = r2(fieldX0 + carrierPlaqueW + 28);
     const trackX1 = r2(fieldX1 - 18);
-    const trackW = Math.max(120, trackX1 - trackX0);
-
-    const crPadY = Math.min(26, stCarriers.h * 0.22);
-    const crUsableH = Math.max(24, stCarriers.h - crPadY * 2);
+    const pitch = (stCarriers.h - 6) / M.carriers.length;
+    const plaqueH = r2(Math.min(36, pitch - 5));
     const carrierLayouts = M.carriers.map((cr, idx) => {
-      const frac = M.carriers.length === 1 ? 0.5 : idx / (M.carriers.length - 1);
-      const y = r2(stCarriers.y + crPadY + frac * crUsableH);
-      return {
-        ...cr,
-        y,
-        plaqueX: r2(fieldX0 + 8),
-        plaqueW: carrierPlaqueW,
-        trackX0,
-        trackX1,
-      };
+      const y = r2(stCarriers.y + 3 + (idx + 0.5) * pitch);
+      const plaque = { x: fieldX0 + 14, y: r2(y - plaqueH / 2), w: carrierPlaqueW, h: plaqueH };
+      return { ...cr, y, plaque, trackX0, trackX1 };
     });
     const carrierLayoutById = new Map(carrierLayouts.map((cl) => [cl.id, cl]));
 
-    // Chronological X coordinates for actions across trackX0..trackX1
-    const nActs = Math.max(1, M.actions.length);
-    const actPadX = Math.min(64, Math.max(32, trackW / (nActs * 2 + 1)));
-    const actSpanW = Math.max(30, trackW - actPadX * 2);
-    const actionLayouts = M.actions.map((a, idx) => {
-      const frac = M.actions.length <= 1 ? 0.5 : idx / (M.actions.length - 1);
-      const x = r2(trackX0 + actPadX + frac * actSpanW);
+    // Place complete activity labels in order. Consecutive steps on the
+    // same carrier need extra room, even when other tracks are nearly empty.
+    const lastRight = new Map();
+    let lastX = trackX0;
+    const actionLayouts = M.actions.map((a) => {
       const cr = carrierLayoutById.get(a.carrier) || carrierLayouts[0];
-      return { ...a, x, y: cr.y, carrierObj: cr };
+      const w = Math.ceil(Math.max(34, upperWidth(a.kind, 9) + 12));
+      const x = Math.max(lastX + 6, (lastRight.get(cr.id) || trackX0) + w / 2 + 4);
+      lastRight.set(cr.id, x + w / 2);
+      lastX = x;
+      return { ...a, x, y: cr.y, w, carrierObj: cr };
+    });
+    const spare = trackX1 - Math.max(trackX0, ...lastRight.values());
+    actionLayouts.forEach((a, i) => {
+      a.x = r2(a.x + spare * (i + 0.5) / actionLayouts.length);
+      a.box = { x: r2(a.x - a.w / 2), y: r2(a.y - 12), w: a.w, h: 24 };
     });
 
     // 5C. Witnesses / Participants (Stratum III)
-    const wGap = 14;
+    const wGap = 7;
     const wCount = M.witnesses.length;
-    const wCardW = Math.min(188, Math.max(106, (fieldW - 28 - (wCount - 1) * wGap) / Math.max(1, wCount)));
+    const wCardW = Math.min(188, (fieldW - 16 - (wCount - 1) * wGap) / wCount);
     const wTotalW = wCount * wCardW + (wCount - 1) * wGap;
     const wStartX = fieldX0 + (fieldW - wTotalW) * 0.5;
-    const wCardH = Math.min(72, stWitnesses.h - 24);
-    const wCardY = r2(stWitnesses.y + (stWitnesses.h - wCardH) * 0.5 + 4);
-
     const witnessLayouts = M.witnesses.map((w, idx) => {
       const x = r2(wStartX + idx * (wCardW + wGap));
-      return {
-        ...w,
-        x,
-        y: wCardY,
-        w: r2(wCardW),
-        h: wCardH,
-        cx: r2(x + wCardW * 0.5),
-        cy: r2(wCardY + wCardH * 0.5),
-      };
+      const y = stWitnesses.y + 10;
+      const h = stWitnesses.h - 16;
+      const names = wrapText(w.name, (wCardW - 12) / 1.13, 10.2);
+      const roles = wrapText(w.rolesObserved.join(", ").toLowerCase() || "Participant", (wCardW - 12) / 1.13, 9, { italic: true });
+      const verdict = w.attestedAccess ? "Attested access" : w.carriedOnly ? "Carried only"
+        : w.inferredOnly ? "Inferred receipt" : w.addressedOnly ? "Addressed only" : "Access unknown";
+      return { ...w, x, y, w: r2(wCardW), h, cx: r2(x + wCardW / 2), cy: y + h / 2, names, roles, verdict };
     });
     const witnessLayoutById = new Map(witnessLayouts.map((wl) => [wl.id, wl]));
 
-    // 5D. Attributions (Stratum IV)
-    const aGap = 10;
-    const visAttrs = M.attributions.slice(0, 4);
-    const aCount = Math.max(1, visAttrs.length);
-    const aCardW = r2((fieldW - 20 - (aCount - 1) * aGap) / aCount);
-    const aCardH = Math.max(38, stAttrs.h - 14);
-    const aCardY = r2(stAttrs.y + (stAttrs.h - aCardH) * 0.5);
-    const attrLayouts = visAttrs.map((at, idx) => {
-      const x = r2(fieldX0 + 10 + idx * (aCardW + aGap));
-      return { ...at, x, y: aCardY, w: aCardW, h: aCardH, cx: r2(x + aCardW * 0.5), cy: r2(aCardY + aCardH * 0.5) };
+    // 5D. The margin holds the attributions, instead of repeating just
+    // the first five witnesses. The inspector and step label follow them.
+    const mX = matrixPanel.x + 10;
+    const mW = matrixPanel.w - 20;
+    let mY = matrixPanel.y + panelHdrH + 10;
+    const attrLayouts = M.attributions.map((at) => {
+      const width = (mW - 18) / 1.13;
+      const heading = wrapText(at.label, width, 10.4);
+      const lines = wrapText(at.note || at.locator, width, 9.4, { italic: true });
+      const h = 26 + (heading.length + lines.length) * 13;
+      const card = { ...at, x: mX, y: mY, w: mW, h, heading, lines };
+      mY += card.h + 6;
+      return card;
     });
+    mY += 4;
 
     // -------------------------------------------------------------------------
     // 6. DRAW LINKS & TRANSMISSION ARROWS (ORIGIN → CARRIERS → ACTIONS ↔ WITNESSES)
@@ -1151,11 +1147,11 @@
       const al = Math.min(nodeAlpha(pc.id, "prop"), nodeAlpha(cr.id, "carrier"));
       const x0 = pc.cx;
       const y0 = r2(pc.y + pc.h);
-      const x1 = r2(cr.plaqueX + cr.plaqueW * 0.5);
-      const y1 = r2(cr.y - 16);
+      const x1 = cr.plaque.x + cr.plaque.w;
+      const y1 = cr.y;
       const midY = r2((y0 + y1) * 0.5);
       scene.withAlpha(al, () => {
-        scene.path(`M${x0} ${y0} C${x0} ${midY} ${x1} ${midY} ${x1} ${y1}`, {
+        scene.path(`M${x0} ${y0} C${x0} ${midY} ${x1 + 34} ${midY} ${x1} ${y1}`, {
           fill: "none",
           stroke: T.ink ? "#242424" : T.trim,
           sw: 1.25,
@@ -1177,31 +1173,35 @@
         if (txAct) {
           // Double-line forked derivation from transcription action medallion down to derived carrier rail
           const fx = txAct.x;
-          const fy0 = r2(par.y + 11);
+          const fy0 = r2(par.y + 12);
           const fy1 = r2(cr.y - 4);
           scene.line(fx - 1.6, fy0, fx - 1.6, fy1, { stroke: col, sw: 1.15, layer: "links" });
           scene.line(fx + 1.6, fy0, fx + 1.6, fy1, { stroke: col, sw: 1.15, layer: "links" });
           scene.arrow(fx, cr.y - 1, Math.PI * 0.5, { len: 7.2, halfW: 3.4, fill: col, layer: "links" });
-          // Left plaque fork brace
-          const px = r2(cr.plaqueX - 4);
-          scene.path(`M${r2(par.plaqueX + 8)} ${r2(par.y + 15)} V${cr.y} H${cr.plaqueX}`, {
-            fill: "none",
-            stroke: col,
-            sw: 1.2,
-            dash: [2.5, 2],
-            layer: "links",
-          });
-        } else {
-          scene.path(`M${r2(par.plaqueX + 12)} ${r2(par.y + 16)} V${cr.y} H${cr.plaqueX}`, {
-            fill: "none",
-            stroke: col,
-            sw: 1.35,
-            layer: "links",
-          });
-          scene.arrow(cr.plaqueX, cr.y, 0, { len: 6.5, halfW: 3.0, fill: col, layer: "links" });
         }
+        const px = cr.plaque.x - 8;
+        scene.path(`M${par.plaque.x} ${par.y} H${px} V${cr.y} H${cr.plaque.x}`, {
+          fill: "none", stroke: col, sw: 1.2, dash: txAct ? [2.5, 2] : null, layer: "links",
+        });
+        scene.arrow(cr.plaque.x, cr.y, 0, { len: 6.5, halfW: 3.0, fill: col, layer: "links" });
       });
     });
+
+    // A curve midpoint can land under a card or on a different edge.
+    // Search outward along the cubic so its badge and hit stay together.
+    const occupied = [...actionLayouts.map(a => a.box), ...carrierLayouts.map(c => c.plaque), ...witnessLayouts];
+    function edgeTarget(x0, y0, x1, y1) {
+      const r = 8;
+      for (let i = 0; i < 19; i++) {
+        const t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / 20;
+        const x = r2(x0 + (x1 - x0) * t * t * (3 - 2 * t));
+        const y = r2(y0 + (y1 - y0) * (t ** 3 + 1.5 * t * (1 - t)));
+        if (occupied.some(b => x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h)) continue;
+        occupied.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r });
+        return { cx: x, cy: y, r };
+      }
+      return { cx: r2((x0 + x1) / 2), cy: r2((y0 + y1) / 2), r };
+    }
 
     // 6C. Typed Witness-Access Ribbons connecting Actions (Stratum II) ↔ Witnesses (Stratum III)
     actionLayouts.forEach((a, idx) => {
@@ -1213,8 +1213,8 @@
       // Determine ribbon endpoints & direction (actor -> action for compose/dispatch; action -> actor for hear/read/carry/receive/report)
       const drawTypedRibbon = (xStart, yStart, xEnd, yEnd, styleObj, ribbonLabel, hitId, related) => {
         const midY = r2((yStart + yEnd) * 0.5);
-        const mx = r2((xStart + xEnd) * 0.5);
-        const ang = Math.atan2(yEnd - midY, xEnd - xStart) || (yEnd >= yStart ? Math.PI * 0.5 : -Math.PI * 0.5);
+        const target = edgeTarget(xStart, yStart, xEnd, yEnd);
+        const { cx: mx, cy: my } = target;
         const curveD = `M${r2(xStart)} ${r2(yStart)} C${r2(xStart)} ${midY} ${r2(xEnd)} ${midY} ${r2(xEnd)} ${r2(yEnd)}`;
 
         scene.withAlpha(al, () => {
@@ -1246,11 +1246,11 @@
 
           // Explicit epistemic gap badge on inferred / hearsay ribbons
           if (styleObj.gap) {
-            scene.circle(mx, midY, 6.2, { fill: T.panel, stroke: styleObj.stroke, sw: 1.1, dash: [2, 1.5], layer: "annotations" });
-            scene.text("?", mx, midY + 2.8, { size: 8.2, weight: 700, fill: styleObj.text, anchor: "middle", layer: "annotations" });
+            scene.circle(mx, my, 6.2, { fill: T.panel, stroke: styleObj.stroke, sw: 1.1, dash: [2, 1.5], layer: "annotations" });
+            scene.text("?", mx, my + 2.8, { size: 8.2, weight: 700, fill: styleObj.text, anchor: "middle", layer: "annotations" });
           } else if (styleObj.barb) {
-            scene.circle(mx, midY, 5.8, { fill: T.panel, stroke: styleObj.stroke, sw: 1.15, layer: "annotations" });
-            scene.path(`M${r2(mx - 2.8)} ${r2(midY - 2.8)} L${r2(mx + 2.8)} ${r2(midY + 2.8)} M${r2(mx + 2.8)} ${r2(midY - 2.8)} L${r2(mx - 2.8)} ${r2(midY + 2.8)}`, {
+            scene.circle(mx, my, 5.8, { fill: T.panel, stroke: styleObj.stroke, sw: 1.15, layer: "annotations" });
+            scene.path(`M${r2(mx - 2.8)} ${r2(my - 2.8)} L${r2(mx + 2.8)} ${r2(my + 2.8)} M${r2(mx + 2.8)} ${r2(my - 2.8)} L${r2(mx - 2.8)} ${r2(my + 2.8)}`, {
               fill: "none",
               stroke: styleObj.stroke,
               sw: 1.2,
@@ -1272,13 +1272,11 @@
           }
         });
 
-        // Interactive midpoint hit for every transmission arrow
+        // Interactive hit for every transmission arrow
         scene.hit({
           id: hitId,
           shape: "circle",
-          cx: mx,
-          cy: midY,
-          r: 8,
+          ...target,
           title: ribbonLabel,
           subtitle: `#${a.order} · ${styleObj.label} · Evidence: ${a.evidence}`,
           badges: [styleObj.short, a.kind.toUpperCase(), a.carrier],
@@ -1292,7 +1290,7 @@
       if (wActor) {
         const upDir = a.kind === "compose" || a.kind === "dispatch";
         const ax = a.x;
-        const ay = r2(a.y + 11);
+        const ay = r2(a.y + 12);
         const wx = r2(wActor.cx + (idx % 2 === 0 ? -8 : 8));
         const wy = r2(wActor.y - 2);
         if (upDir) {
@@ -1305,7 +1303,7 @@
         const dispStyle = txStyle("dispatch", T);
         drawTypedRibbon(
           r2(a.x + 8),
-          r2(a.y + 11),
+          r2(a.y + 12),
           r2(wRec.cx),
           r2(wRec.y - 2),
           dispStyle,
@@ -1330,7 +1328,7 @@
           sw: bfsCol ? 1.9 : 1.2,
           layer: "nodes",
         });
-        scene.text("PROPOSITION / CONTENT KEY", pc.cx, pc.y + 13, {
+        scene.text("CONTENT KEY", pc.cx, pc.y + 13, {
           size: 7.2,
           ls: 1.0,
           fill: T.trim,
@@ -1373,11 +1371,37 @@
     });
 
     // 7B. Stratum II — Physical Carrier Tracks & Action Medallions
+    // An output links two tracks. Only an attested transcription or copy
+    // identifies a copyist. A report can draw on more than one source.
+    function carrierProvenance(cr, includeNote = false) {
+      const incoming = M.actions.filter(a => a.output === cr.id);
+      const result = [];
+      if (cr.evidence !== "primary") {
+        if (incoming.some(a => a.kind === "compose" && a.evidence === "disputed")) {
+          result.push("Authorship disputed");
+        } else if (incoming.length) {
+          result.push(`${humanizeKey(cr.evidence)} connection`);
+        }
+        if (includeNote && incoming.length && cr.note) result.push(cr.note);
+        return result;
+      }
+      const primary = incoming.filter(a => a.evidence === "primary");
+      function sources(actions, sourcePrefix, actorPrefix) {
+        const ids = new Set(actions.map(a => a.carrier));
+        for (const id of ids) result.push(`${sourcePrefix} ${M.carrierById.get(id).label}`);
+        if (ids.size) result.push(`${actorPrefix} ${[...new Set(actions.map(a => a.actor))].join(", ")}`);
+      }
+      sources(primary.filter(a => a.kind === "report"), "Includes", "Report by");
+      sources(primary.filter(a => a.txType === "copy" && (a.kind === "transcribe" || a.kind === "copy")),
+        "Copied from", "Copy made by");
+      return result;
+    }
+
     carrierLayouts.forEach((cr) => {
       const al = nodeAlpha(cr.id, "carrier");
       const bfsCol = bfsHighlightColor(cr.id);
       const crStroke = bfsCol || (T.ink ? "#181818" : T.stroke(cr.color));
-      const crFill = T.ink ? "#f3f3f3" : T.fill(cr.color);
+      const { x: px, y: py, w: pw, h: ph } = cr.plaque;
 
       scene.withAlpha(al, () => {
         // Horizontal carrier timeline track rail
@@ -1391,48 +1415,43 @@
         scene.arrow(cr.trackX1 + 2, cr.y, 0, { len: 6, halfW: 2.7, fill: crStroke, layer: "links" });
 
         // Left Carrier Identity Plaque
-        const ph = 36;
-        const py = r2(cr.y - ph * 0.5);
-        scene.rect(cr.plaqueX, py, cr.plaqueW, ph, {
+        scene.rect(px, py, pw, ph, {
           rx: 3.5,
           fill: T.panel,
           stroke: crStroke,
           sw: bfsCol ? 1.85 : 1.15,
           layer: "nodes",
         });
-        scene.rect(cr.plaqueX, py, 4, ph, { rx: 1.5, fill: crStroke, stroke: "none", layer: "nodes" });
-        const lbFit = fitText(cr.label, cr.plaqueW - 26, 9.6, 7.6);
-        scene.text(lbFit.text, cr.plaqueX + 10, py + 14, {
-          size: lbFit.size,
+        scene.rect(px, py, 4, ph, { rx: 1.5, fill: crStroke, stroke: "none", layer: "nodes" });
+        scene.text(cr.label, px + 10, cr.y - 2, {
+          size: 10,
           weight: 700,
           fill: T.pen,
           anchor: "start",
           layer: "labels",
         });
-        const mdFit = fitText(cr.medium, cr.plaqueW - 24, 8.0, 6.8, { italic: true });
-        scene.text(mdFit.text, cr.plaqueX + 10, py + 27, {
-          size: mdFit.size,
+        scene.text(cr.medium, px + 10, cr.y + 9, {
+          size: 8.6,
           italic: true,
           fill: T.ink ? "#333333" : T.text(cr.color),
           anchor: "start",
           layer: "annotations",
         });
-        drawEvidencePip(scene, cr.evidence, cr.plaqueX + cr.plaqueW - 9, py + 11, 3.0, T, "nodes");
+        drawEvidencePip(scene, cr.evidence, px + pw - 9, cr.y - 5, 3.0, T, "nodes");
       });
 
       scene.hit({
         id: cr.id,
         shape: "rect",
-        x: cr.plaqueX,
-        y: cr.y - 18,
-        w: cr.plaqueW,
-        h: 36,
+        ...cr.plaque,
+        rx: 3.5,
         title: `${cr.label} (${cr.medium})`,
-        subtitle: cr.derivedFrom ? `Derived from ${cr.derivedFrom} · Key: ${cr.contentKey}` : `Primary Carrier · Key: ${cr.contentKey}`,
-        badges: [cr.medium, cr.derivedFrom ? "Derived Copy" : "Origin Carrier", `Evidence: ${cr.evidence}`],
+        subtitle: [...carrierProvenance(cr), `Key: ${cr.contentKey}`].join(" · "),
+        badges: [cr.medium, `Evidence: ${cr.evidence}`],
         note: [cr.locator, cr.note].filter(Boolean).join(" — "),
         color: cr.color,
-        relatedIds: [cr.contentKey, ...(cr.derivedFrom ? [cr.derivedFrom] : [])],
+        relatedIds: [propCardByKey.get(cr.contentKey)?.id, cr.derivedFrom,
+          ...actionLayouts.filter(a => a.carrier === cr.id || a.output === cr.id).map(a => a.id)].filter(Boolean),
         meta: { kind: "carrier", action: "trace", entityId: cr.id, clickPatch: { focusId: cr.id } },
       });
     });
@@ -1446,48 +1465,25 @@
       const stroke = bfsCol || ts.stroke;
 
       scene.withAlpha(al, () => {
-        if (isStepHit) {
-          scene.circle(a.x, a.y, 13.5, {
-            fill: "none",
-            stroke: T.ink ? T.pen : T.highlight,
-            sw: 1.75,
-            layer: "nodes",
-          });
-        }
-        scene.circle(a.x, a.y, 10.6, {
-          fill: T.panel,
-          stroke,
-          sw: isStepHit ? 1.8 : 1.35,
-          dash: ts.gap ? [2.8, 1.8] : null,
-          layer: "nodes",
+        const { x, y, w, h } = a.box;
+        scene.rect(x, y, w, h, {
+          rx: 5, fill: T.panel, stroke: isStepHit && !T.ink ? T.highlight : stroke,
+          sw: isStepHit ? 2.1 : 1.2, dash: ts.gap ? [2.8, 1.8] : null, layer: "nodes",
         });
-        drawActivityGlyph(scene, a.kind, a.x, a.y, 4.6, stroke, T.panel, "nodes");
-
-        // Compact pill label directly above medallion
-        const tag = `#${a.order} ${a.kind.toUpperCase()}`;
-        const tagW = Math.max(44, Math.ceil(upperWidth(tag, 7.2, 0.35) + 12));
-        scene.rect(r2(a.x - tagW * 0.5), r2(a.y - 26), tagW, 13.5, {
-          rx: 6.75,
-          fill: ts.fill,
-          stroke,
-          sw: 0.75,
-          layer: "annotations",
+        drawActivityGlyph(scene, a.kind, a.x - 8, a.y - 5.5, 3.8, stroke, T.panel, "nodes");
+        scene.text(String(a.order), a.x + 5, a.y - 3.5, {
+          size: 8.6, fill: ts.text, anchor: "middle", layer: "labels",
         });
-        scene.text(tag, a.x, r2(a.y - 17), {
-          size: 7.2,
-          ls: 0.35,
-          fill: ts.text,
-          anchor: "middle",
-          layer: "annotations",
+        scene.text(a.kind, a.x, a.y + 8.5, {
+          size: 8.6, fill: ts.text, anchor: "middle", layer: "labels",
         });
       });
 
       scene.hit({
         id: a.id,
-        shape: "circle",
-        cx: a.x,
-        cy: a.y,
-        r: 13,
+        shape: "rect",
+        ...a.box,
+        rx: 5,
         title: `#${a.order} · ${a.actor} — ${a.kind}`,
         subtitle: `Carrier: ${a.carrierObj.label} (${a.carrierObj.medium}) · ${ts.label}`,
         badges: [ts.short, a.kind.toUpperCase(), `Evidence: ${a.evidence}`],
@@ -1521,45 +1517,21 @@
           dash: w.inferredOnly || w.addressedOnly ? [4, 2.5] : null,
           layer: "nodes",
         });
-        scene.rect(w.x + 0.6, w.y + 0.6, w.w - 1.2, 20, {
-          rx: 3.5,
-          fill: fillTop,
-          stroke: "none",
-          layer: "nodes",
+        scene.rect(w.x + 0.6, w.y + 0.6, w.w - 1.2, 29, {
+          rx: 3.5, fill: fillTop, stroke: "none", layer: "nodes",
         });
-        const nmFit = fitText(w.name, w.w - 16, 10.2, 8.0);
-        scene.text(nmFit.text, w.cx, w.y + 14, {
-          size: nmFit.size,
-          weight: 700,
-          fill: T.pen,
-          anchor: "middle",
-          layer: "labels",
+        w.names.forEach((line, i) => {
+          scene.text(line, w.cx, w.y + 18 + (i - (w.names.length - 1) / 2) * 12, {
+            size: 10.2, weight: 700, fill: T.pen, anchor: "middle", layer: "labels",
+          });
         });
-
-        // Status verdict line (explicitly distinguishes ATTESTED vs CARRIED ONLY vs INFERRED)
-        const verdict = w.attestedAccess
-          ? "ATTESTED ACCESS"
-          : w.carriedOnly
-            ? "CARRIED · NO READ EDGE"
-            : w.inferredOnly
-              ? "INFERRED RECEIPT"
-              : "ADDRESSED ONLY";
-        const vFit = fitText(verdict, w.w - 14, 7.4, 6.4, { ls: 0.4 });
-        scene.text(vFit.text, w.cx, w.y + 34, {
-          size: vFit.size,
-          ls: 0.4,
-          fill: T.ink ? "#141414" : T.text(statusCol),
-          anchor: "middle",
-          layer: "titles",
+        scene.text(w.verdict, w.cx, w.y + 43, {
+          size: 9, fill: T.ink ? "#141414" : T.text(statusCol), anchor: "middle", layer: "titles",
         });
-
-        const rolesTxt = fitText(w.rolesObserved.join(" · ") || "Participant", w.w - 14, 7.8, 6.7, { italic: true });
-        scene.text(rolesTxt.text, w.cx, w.y + 49, {
-          size: rolesTxt.size,
-          italic: true,
-          fill: T.muted,
-          anchor: "middle",
-          layer: "annotations",
+        w.roles.forEach((line, i) => {
+          scene.text(line, w.cx, w.y + 56 + i * 11, {
+            size: 9, italic: true, fill: T.muted, anchor: "middle", layer: "annotations",
+          });
         });
       });
 
@@ -1572,8 +1544,8 @@
         w: w.w,
         h: w.h,
         title: w.name,
-        subtitle: w.attestedAccess ? "Directly Attested Access" : w.carriedOnly ? "Physical Carrier — No Read Edge" : "Inferred / Addressed Witness",
-        badges: w.rolesObserved.slice(0, 3),
+        subtitle: w.verdict,
+        badges: w.rolesObserved,
         note: w.note || wActs.map((a) => `#${a.order} ${a.kind}: ${a.claim}`).join(" | "),
         color: stroke,
         relatedIds: wActs.map((a) => a.id),
@@ -1581,9 +1553,9 @@
       });
     });
 
-    // 7D. Stratum IV — Competing Attributions & Modality Diff Cards
+    // 7D. Margin — Competing Attributions & Modality Diff Cards
     attrLayouts.forEach((at) => {
-      const al = isDynamic && chain && !chain.all.has(at.id) && (!at.carrier || !chain.all.has(at.carrier)) ? 0.2 : 1;
+      const al = isDynamic && chain && !chain.all.has(at.id) && (!at.carrier || !chain.all.has(at.carrier)) ? 0.65 : 1;
       const aCol =
         at.status === "attested"
           ? T.accent3
@@ -1603,23 +1575,21 @@
           layer: "nodes",
         });
         scene.rect(at.x, at.y, 3.2, at.h, { rx: 1.4, fill: stroke, stroke: "none", layer: "nodes" });
-        const topLine = fitText(at.label, at.w - 16, 8.6, 7.2);
-        scene.text(topLine.text, at.x + 9, at.y + 13.5, {
-          size: topLine.size,
-          weight: 700,
-          fill: T.ink ? T.pen : T.text(aCol),
-          anchor: "start",
-          layer: "labels",
-        });
-        const noteLines = wrapText(at.note || at.locator, at.w - 16, 7.8, { italic: true, maxLines: 2 });
-        noteLines.forEach((ln, li) => {
-          scene.text(ln, at.x + 9, at.y + 25.5 + li * 10.5, {
-            size: 7.8,
-            italic: true,
-            fill: T.muted,
-            anchor: "start",
-            layer: "annotations",
+        let y = at.y + 14;
+        for (const line of at.heading) {
+          scene.text(line, at.x + 9, y, {
+            size: 10.4, fill: T.ink ? T.pen : T.text(aCol), anchor: "start", layer: "labels",
           });
+          y += 13;
+        }
+        for (const line of at.lines) {
+          scene.text(line, at.x + 9, y, {
+            size: 9.4, italic: true, fill: T.muted, anchor: "start", layer: "annotations",
+          });
+          y += 13;
+        }
+        scene.text([at.status.toUpperCase(), at.locator].filter(Boolean).join(" · "), at.x + 9, y + 2, {
+          size: 8.6, fill: T.trim, anchor: "start", layer: "annotations",
         });
       });
 
@@ -1641,60 +1611,9 @@
     });
 
     // -------------------------------------------------------------------------
-    // 8. RIGHT WITNESS ACCESS MATRIX & PROVENANCE INSPECTOR
+    // 8. PROVENANCE INSPECTOR
     // -------------------------------------------------------------------------
-    const mX = matrixPanel.x + 10;
-    const mW = matrixPanel.w - 20;
-    let mY = matrixPanel.y + panelHdrH + 10;
-
-    // 8A. Witness Access Cards
-    const maxWMatrix = Math.min(M.witnesses.length, 5);
-    const wRowH = Math.min(54, Math.max(40, Math.floor(245 / Math.max(1, maxWMatrix))));
-    for (let wi = 0; wi < maxWMatrix; wi++) {
-      const w = M.witnesses[wi];
-      const al = nodeAlpha(w.id, "witness");
-      const stCol = w.attestedAccess ? T.accent3 : w.carriedOnly ? T.trim : T.highlight;
-      const stroke = T.ink ? "#1c1c1c" : T.stroke(stCol);
-      scene.withAlpha(al, () => {
-        scene.rect(mX, mY, mW, wRowH, {
-          rx: 3,
-          fill: T.panelAlt,
-          fillOp: T.ink ? 0.65 : 0.72,
-          stroke: bfsHighlightColor(w.id) || T.border,
-          sw: bfsHighlightColor(w.id) ? 1.5 : 0.8,
-          layer: "nodes",
-        });
-        scene.rect(mX, mY, 3.2, wRowH, { rx: 1.4, fill: stroke, stroke: "none", layer: "nodes" });
-
-        const wFit = fitText(w.name, mW - 104, 9.6, 7.8);
-        scene.text(wFit.text, mX + 10, mY + 15, { size: wFit.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
-
-        const tag = w.attestedAccess ? "ATTESTED" : w.carriedOnly ? "CARRIED ONLY" : "INFERRED";
-        const tw = Math.ceil(upperWidth(tag, 6.9, 0.35) + 12);
-        scene.rect(mX + mW - tw - 6, mY + 5, tw, 13.5, {
-          rx: 6.75,
-          fill: T.ink ? "#ececec" : T.fill(stCol),
-          stroke,
-          sw: 0.75,
-          layer: "nodes",
-        });
-        scene.text(tag, mX + mW - tw * 0.5 - 6, mY + 14, {
-          size: 6.9,
-          ls: 0.35,
-          fill: T.ink ? "#141414" : T.text(stCol),
-          anchor: "middle",
-          layer: "labels",
-        });
-
-        const rlFit = fitText(w.rolesObserved.join(" · ") || "—", mW - 18, 7.9, 6.8, { italic: true });
-        scene.text(rlFit.text, mX + 10, mY + 30.5, { size: rlFit.size, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
-      });
-      mY += wRowH + 6;
-    }
-
-    // 8B. Provenance Chain / Epistemic Guard Inspector Card
-    mY += 4;
-    const inspH = Math.max(96, matrixPanel.y + matrixPanel.h - mY - 8);
+    const inspH = matrixPanel.y + matrixPanel.h - mY - 8;
     scene.rect(mX, mY, mW, inspH, {
       rx: 3.5,
       fill: T.panel,
@@ -1709,7 +1628,7 @@
       layer: "bands",
     });
 
-    scene.text(chain ? "BFS PROVENANCE CHAIN TRACE" : "EPISTEMIC ACCESS AUDIT", mX + 11, mY + 15.5, {
+    scene.text(chain ? "PROVENANCE TRACE" : "ACCESS AND CUSTODY", mX + 11, mY + 15.5, {
       size: 8.3,
       ls: 1.05,
       fill: chain ? (T.ink ? T.pen : T.text(T.highlight)) : T.trim,
@@ -1718,40 +1637,41 @@
     });
     scene.line(mX + 10, mY + 22, mX + mW - 8, mY + 22, { stroke: T.border, sw: 0.6, opacity: 0.65, layer: "grid" });
 
-    let iy = mY + 36;
+    const carrier = carrierLayoutById.get(resolvedFocusId);
+    // A witness may have read one copy but only carried another. Limit
+    // access statements to primary actions on the selected medium.
+    const steps = M.actions.filter(a => !carrier || a.carrier === carrier.id);
+    const actors = (kind) => [...new Set(steps.filter(a => a.kind === kind && a.evidence === "primary").map(a => a.actor))].join(", ");
+    const lines = [];
     if (chain) {
-      const fFit = fitText(`Focus: ${focusDisplayName}`, mW - 22, 9.2, 7.6);
-      scene.text(fFit.text, mX + 11, iy, { size: fFit.size, weight: 700, fill: T.pen, anchor: "start", layer: "labels" });
-      iy += 15;
-      const upNames = Array.from(chain.upstream).slice(0, 4).join(", ") || "None (origin)";
-      const dnNames = Array.from(chain.downstream).slice(0, 4).join(", ") || "None (terminal)";
-      const uFit = fitText(`Upstream (${chain.upstream.size}): ${upNames}`, mW - 22, 8.1, 7.0);
-      scene.text(uFit.text, mX + 11, iy, { size: uFit.size, fill: T.ink ? T.pen : T.text(T.accent2), anchor: "start", layer: "labels" });
-      iy += 14;
-      const dFit = fitText(`Downstream (${chain.downstream.size}): ${dnNames}`, mW - 22, 8.1, 7.0);
-      scene.text(dFit.text, mX + 11, iy, { size: dFit.size, fill: T.ink ? T.pen : T.text(T.accent3), anchor: "start", layer: "labels" });
+      lines.push(focusDisplayName);
+      if (carrier) {
+        lines.push(...carrierProvenance(carrier, true));
+        if (actors("carry")) lines.push(`Carried by ${actors("carry")}`);
+        if (actors("dispatch")) lines.push(`Sent by ${actors("dispatch")}`);
+        if (actors("receive")) lines.push(`Received by ${actors("receive")}`);
+      } else {
+        for (const a of M.actions.filter(a => chain.all.has(a.id)).slice(0, 5)) {
+          lines.push(`#${a.order} ${a.actor} · ${a.kind} · ${M.carrierById.get(a.carrier)?.label || a.carrier}`);
+        }
+      }
     } else {
-      const directCnt = M.actions.filter(isFirsthandAttested).length;
-      const gapCnt = M.actions.filter(isDisputedOrGap).length;
-      const readers = M.witnesses.filter((w) => w.rolesObserved.includes("READ") || w.rolesObserved.includes("HEARD"));
-      const lines = [
-        `Directly attested steps: ${directCnt} of ${M.actions.length}`,
-        `Unattested / inferred gaps: ${gapCnt}`,
-        readers.length
-          ? `Attested readers/hearers: ${readers.map((r) => r.name).join(", ")}`
-          : "No directly attested reader in this sample.",
-        M.anchors.length ? `Anchors: ${M.anchors.slice(0, 2).join(" · ")}` : "",
-      ].filter(Boolean);
-      lines.forEach((ln) => {
-        if (iy > mY + inspH - 8) return;
-        const wLines = wrapText(ln, mW - 22, 8.2, { italic: true, maxLines: 2 });
-        wLines.forEach((wl) => {
-          if (iy > mY + inspH - 6) return;
-          scene.text(wl, mX + 11, iy, { size: 8.2, italic: true, fill: T.muted, anchor: "start", layer: "annotations" });
-          iy += 12.2;
-        });
-        iy += 3;
-      });
+      lines.push(`Directly attested steps: ${steps.filter(isFirsthandAttested).length} of ${steps.length}`);
+      lines.push(`Disputed steps and gaps: ${steps.filter(isDisputedOrGap).length}`);
+    }
+    if (carrier || !chain) {
+      if (actors("read")) lines.push(`Read by ${actors("read")}`);
+      if (actors("hear")) lines.push(`Heard by ${actors("hear")}`);
+      if (!actors("read") && !actors("hear")) lines.push("No reading or hearing attested here.");
+    }
+    if (!chain) lines.push("Select a carrier to trace its copies and check who could read or hear it.");
+    let iy = mY + 40;
+    for (const text of lines) {
+      for (const line of wrapText(text, (mW - 22) / 1.13, 10)) {
+        scene.text(line, mX + 11, iy, { size: 10, fill: T.pen, anchor: "start", layer: "labels" });
+        iy += 14;
+      }
+      iy += 4;
     }
 
     // -------------------------------------------------------------------------
@@ -1917,12 +1837,8 @@
         const ts = txStyle(a.txType, T);
         const title = `STEP #${a.order} · ${a.actor} (${a.kind})`;
         const sub = `${ts.label} · ${a.carrierObj.label}`;
-        scene.drawPlayheadLine(a.x, stCarriers.y, stWitnesses.y + stWitnesses.h, T.highlight, title, {
-          sublabel: sub,
-          pips: [{ y: a.y, color: ts.stroke, r: 4.2 }],
-          minX: trackX0,
-          maxX: trackX1,
-          labelY: stCarriers.y + 14,
+        scene.drawReadoutChip(mX + mW / 2, mY + inspH - 24, title, sub, c, {
+          maxW: mW - 16,
           layer: "hud",
         });
         readout = {
@@ -1951,11 +1867,9 @@
             ? `${M.actions.filter(isFirsthandAttested).length}/${M.actions.length} steps directly attested · unattested dispatches dimmed`
             : `${M.actions.filter(isDisputedOrGap).length} gap/disputed · ${M.carriers.length} carriers`;
 
-        scene.drawReadoutChip(r2(fieldX0 + fieldW * 0.5), stCarriers.y + 14, title, sub, c, {
+        scene.drawReadoutChip(mX + mW / 2, mY + inspH - 24, chain ? "TRACE" : title, sub, c, {
           color: dynMode === "disputed-highlight" ? T.accent : dynMode === "firsthand-only" ? T.accent3 : T.highlight,
-          minX: fieldX0 + 6,
-          maxX: fieldX1 - 6,
-          maxW: Math.min(390, fieldW - 20),
+          maxW: mW - 16,
           layer: "hud",
         });
 
@@ -1988,7 +1902,7 @@
         spineLeft: trackX0,
         spineRight: trackX1,
         band1Top: stCarriers.y,
-        band3Bottom: stWitnesses.y + stWitnesses.h,
+        band3Bottom: stWitnesses.y,
         xs: actionLayouts.map((a) => a.x),
         stages: actionLayouts.map((a, idx) => ({
           id: a.id,

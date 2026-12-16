@@ -16,6 +16,7 @@
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_29",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_30",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_33",
+    "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_36",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_122",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_125",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_142",
@@ -26,7 +27,7 @@
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_280",
     "https://www.gutenberg.org/cache/epub/71865/pg71865-images.html#Page_283"
   ],
-  "note": "The Westminster dial advances 18 degrees per hour. Woolf gives the noon parallel explicitly. The opening, afternoon half-hour and party times are reconstructed.",
+  "note": "The Westminster dial advances 18 degrees per hour. Woolf gives the noon parallel explicitly. The opening, afternoon half-hour and party times are reconstructed. The fall precedes Rezia’s six strokes. The dial spaces the fall and the ambulance by reading order near six.",
   "stops": [
     {
       "name": "Big Ben Westminster Chimes",
@@ -71,27 +72,27 @@
       "note": "At exact noon (12:00 PM), Clarissa lays her torn green silk dress on her attic bed as Septimus and Rezia walk down Harley Street."
     },
     {
-      "name": "Septimus's Leap (6:00 PM)",
+      "name": "Septimus’s Leap (Before Six)",
       "at": [452, 658],
       "major": true,
-      "note": "When Dr. Holmes ascends the Bloomsbury stairs at 6:00 PM, Septimus throws himself onto Mrs. Filmer's railings; his track terminates into a ghosted evening arc."
+      "note": "Septimus jumps as Holmes comes in. Only afterward does Rezia count six strokes (Harcourt, pp. 226–227)."
     },
     {
       "name": "Tottenham Court Road Ambulance Bell",
       "at": [434, 675],
       "major": true,
-      "note": "Catalyst 4 (~6:05 PM): Peter Walsh hears the racing ambulance bell and praises British civilisation, unaware it carries Septimus's body."
+      "note": "Peter Walsh hears the bell and admires how London makes way. The passenger is unnamed. The preceding scene suggests a possible link to Septimus (Harcourt, pp. 226–229)."
     },
     {
       "name": "Clarissa's Quiet-Room Epiphany",
       "at": [268, 444],
       "major": true,
-      "note": "After Sir William and Lady Bradshaw bring news of the suicide at ~11:30 PM, Clarissa withdraws around 12:30 AM, feels Septimus's plunge, and reaffirms life."
+      "note": "When the Bradshaws bring news of the suicide, Clarissa withdraws, imagines the fall and returns to her guests. The hour is unstated."
     }
   ],
   "spec": {
     "title": "MRS DALLOWAY",
-    "footerLeft": "Canon verified (Woolf, Hogarth Press 1925) · Unnumbered Harley St. · Unnamed Bond St. florist · Bradshaw telephone delay",
+    "footerLeft": "Woolf · Mrs Dalloway (1925) · Fall before six · Rezia counts six · Peter hears a bell · Passenger unnamed",
     "footerRight": "UNIFORM 18 DEG / HR WESTMINSTER CLOCK · 6 TRACKS · 5 CATALYSTS",
     "layout": {
       "cx": 452,
@@ -145,7 +146,7 @@
           "t1": 1230,
           "color": "#b8744b",
           "textColor": "#673a20",
-          "note": "3:30 PM to 8:30 PM: Elizabeth rides the Strand omnibus, Septimus shares a brief lucidity helping Rezia trim a hat, and leaps at 6:00 PM as Dr. Holmes enters."
+          "note": "3:30 PM to 8:30 PM: Elizabeth rides the Strand omnibus, Septimus shares a brief lucidity helping Rezia trim a hat, and leaps shortly before six as Dr. Holmes enters."
         },
         {
           "id": "night",
@@ -172,13 +173,13 @@
         { "id": "c1532", "t": 932, "major": false, "chime": "secondary", "color": "#8f6517", "hitTitle": "~3:32 PM · Second Clock", "note": "An unnamed clock strikes two minutes after Big Ben. The interval is explicit and the hour is estimated." },
         { "id": "h16", "t": 960, "label": "4", "major": false },
         { "id": "h17", "t": 1020, "label": "5", "major": false },
-        { "id": "h18", "t": 1080, "label": "6 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "6:00 PM · Big Ben Strikes Six", "note": "As Dr. Holmes forces his way up Mrs. Filmer's Bloomsbury stairs, Septimus flings himself onto the area railings; his conscious track ends." },
+        { "id": "h18", "t": 1080, "label": "6 PM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "Rezia Counts Six Strokes", "note": "After the fall Rezia hears an unnamed clock strike six. Mrs Filmer’s apron recalls a flag at Venice (Harcourt, p. 227)." },
         { "id": "h19", "t": 1140, "label": "7", "major": false },
         { "id": "h20", "t": 1200, "label": "8", "major": false },
         { "id": "h21", "t": 1260, "label": "9", "major": false },
         { "id": "h22", "t": 1320, "label": "10", "major": true, "chime": "primary", "meridian": true, "color": "#c6922c", "hitTitle": "10:00 PM · Westminster Party Gathers", "note": "Guests assemble at Dean's Yard: Peter Walsh, Sally Seton (Lady Rosseter), Aunt Helena Parry, and the Prime Minister." },
         { "id": "h23", "t": 1380, "label": "11", "major": false },
-        { "id": "h24", "t": 1440, "label": "12 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "~12:00 AM · Party Clock", "note": "Clarissa hears a clock strike in the small room after the Bradshaws bring news of the suicide. Midnight is inferred." },
+        { "id": "h24", "t": 1440, "label": "12 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "Party Clock · Hour Unstated", "note": "Clarissa hears a clock strike in the small room after the Bradshaws bring news of the suicide. The clock goes on striking after she counts three. Its hour is unstated." },
         { "id": "h25", "t": 1500, "label": "1", "major": false },
         { "id": "h26", "t": 1560, "label": "2", "major": false },
         { "id": "h27", "t": 1620, "label": "3 AM", "major": true, "chime": "primary", "meridian": true, "ripple": true, "color": "#c6922c", "hitTitle": "3:00 AM · Small Hours", "note": "The party winds down; Peter feels extraordinary terror and ecstasy as Clarissa enters the doorway: 'For there she was.'" }
@@ -228,21 +229,21 @@
         "name": "Septimus Warren Smith",
         "shortLabel": "Septimus Warren Smith",
         "keyholeLabel": "SEPTIMUS SMITH",
-        "role": "Shell-Shocked Veteran · Ends 6 PM",
+        "role": "Shell-Shocked Veteran · Ends Before Six",
         "color": "#6e2e4a",
-        "note": "Clarissa's unmet existential double; haunted by WWI officer Evans and crushed by Bradshaw's Proportion, his active consciousness ceases at 6:00 PM.",
+        "note": "Clarissa's unmet existential double; haunted by WWI officer Evans and crushed by Bradshaw's Proportion, his active consciousness ceases before six.",
         "spans": [
-          { "t0": 625, "t1": 1080, "mode": "active" },
-          { "t0": 1080, "t1": 1620, "mode": "ghost" }
+          { "t0": 625, "t1": 1078, "mode": "active" },
+          { "t0": 1078, "t1": 1620, "mode": "ghost" }
         ],
         "focalArcs": [
           { "t0": 630, "t1": 660 },
           { "t0": 695, "t1": 765 },
-          { "t0": 1035, "t1": 1080 }
+          { "t0": 1035, "t1": 1078 }
         ],
         "terminatesAt": {
-          "t": 1080,
-          "label": "6:00 PM · Septimus's Leap",
+          "t": 1078,
+          "label": "Before Six · Septimus’s Leap",
           "color": "#6e2e4a",
           "note": "Throws himself from Mrs. Filmer's Bloomsbury window onto the iron railings to escape Dr. Holmes's forced confinement."
         }
@@ -254,7 +255,7 @@
         "keyholeLabel": "LUCREZIA (REZIA)",
         "role": "Milanese Milliner · Wife",
         "color": "#a8525c",
-        "note": "Guides Septimus across Bond Street, Regent's Park, and Harley Street; shares a brief hat-making peace at 5:30 PM before Dr. Holmes sedates her after 6:00 PM.",
+        "note": "Guides Septimus across Bond Street, Regent's Park, and Harley Street; shares a brief hat-making peace at 5:30 PM before Holmes gives her a draught and she hears six strokes.",
         "spans": [
           { "t0": 625, "t1": 1140, "mode": "active" },
           { "t0": 1140, "t1": 1620, "mode": "silent" }
@@ -314,7 +315,7 @@
       { "id": "p-1100", "track": "peter", "t": 660, "kind": "major", "label": "Peter Visits Dean's Yard", "note": "11:00 AM: Plays with his pocketknife, confesses his new affair in India, and breaks into tears." },
       { "id": "p-1130", "track": "peter", "t": 690, "kind": "major", "label": "Leaves on 11:30 Chime", "note": "11:30 AM: Walks past boys marching to the Cenotaph, feeling strangely rejuvenated." },
       { "id": "p-1145", "track": "peter", "t": 705, "kind": "catalyst", "label": "Bench Dream & Near-Miss", "note": "11:45 AM: Wakes from his Solitary Traveller dream and mistakes the Smiths for quarreling lovers." },
-      { "id": "sep-1145", "track": "septimus", "t": 705, "kind": "catalyst", "label": "Hallucinates Evans", "note": "11:45 AM: Sees dead officer Evans walking through Regent's Park behind the railings." },
+      { "id": "sep-1145", "track": "septimus", "t": 661, "timeLabel": "Around eleven", "kind": "catalyst", "label": "Hallucinates Evans", "note": "Around eleven, after hearing Greek in the sparrows’ song, Septimus senses Evans behind the railings (Harcourt, p. 36)." },
       { "id": "rez-1145", "track": "rezia", "t": 705, "kind": "catalyst", "label": "Hears Singing Beggar", "note": "11:45 AM: Rezia pities the ancient beggar woman outside Regent's Park tube station." },
       { "id": "c-1200", "track": "clarissa", "t": 720, "kind": "major", "label": "Green Dress on Attic Bed", "note": "At noon Clarissa lays her green dress on the bed." },
       { "id": "sep-1200", "track": "septimus", "t": 720, "kind": "major", "label": "Walking Down Harley Street", "note": "Septimus walks down Harley Street with Rezia as twelve strikes." },
@@ -329,15 +330,15 @@
       { "id": "re-1630", "track": "richard-elizabeth", "t": 990, "kind": "major", "label": "Strand & Fleet St. Omnibus", "note": "4:30 PM: Elizabeth rides atop an omnibus into the City, imagining a modern profession." },
       { "id": "sep-1730", "track": "septimus", "t": 1050, "kind": "major", "label": "Hat-Making Lucidity", "note": "5:30 PM: Septimus laughs tenderly while designing Mrs. Peters's hat with Rezia." },
       { "id": "rez-1730", "track": "rezia", "t": 1050, "kind": "major", "label": "Trims Hat with Septimus", "note": "5:30 PM: Rezia feels her husband has returned to her moments before Holmes arrives." },
-      { "id": "sep-1800", "track": "septimus", "t": 1080, "kind": "termination", "label": "Leaps onto Railings" },
-      { "id": "rez-1800", "track": "rezia", "t": 1080, "kind": "minor", "label": "Tries to Block Dr. Holmes", "note": "6:00 PM: Rezia runs down the stairs to stop Dr. Holmes, who brushes past her." },
-      { "id": "p-1805", "track": "peter", "t": 1085, "kind": "catalyst", "label": "Hears Ambulance Bell", "note": "6:05 PM: Peter praises the ambulance bell on Tottenham Court Road as a triumph of civilisation." },
+      { "id": "sep-1800", "track": "septimus", "t": 1078, "kind": "termination", "label": "Leaps onto Railings" },
+      { "id": "rez-1800", "track": "rezia", "t": 1080, "kind": "minor", "label": "Counts Six Strokes", "note": "After the fall Rezia counts to six as the clock strikes. Mrs Filmer’s apron reminds her of a flag at Venice." },
+      { "id": "p-1805", "track": "peter", "t": 1081, "kind": "catalyst", "label": "Hears Ambulance Bell", "note": "Peter hears the bell as the ambulance crosses Tottenham Court Road. The passenger is unnamed (Harcourt, pp. 229–230)." },
       { "id": "c-2145", "track": "clarissa", "t": 1305, "kind": "major", "label": "Hosts Westminster Party", "note": "9:45 PM: Clarissa welcomes London society, old friends, and the Prime Minister." },
       { "id": "p-2200", "track": "peter", "t": 1320, "kind": "minor", "label": "Peter Arrives at Party", "note": "10:00 PM: Peter enters Dean's Yard guardedly and reconnects with Sally Seton." },
       { "id": "re-2200", "track": "richard-elizabeth", "t": 1320, "kind": "minor", "label": "Party Welcome", "note": "10:00 PM: Richard admires his poised daughter Elizabeth across the room." },
       { "id": "soc-2330", "track": "society", "t": 1410, "kind": "catalyst", "label": "Bradshaws Bring Suicide News", "note": "11:30 PM: Delayed by a telephone call reporting the death, Lady Bradshaw mentions a young veteran's suicide." },
       { "id": "c-2330", "track": "clarissa", "t": 1410, "kind": "catalyst", "label": "Hears of Young Man's Death", "note": "11:30 PM: Shocked that death should intrude in the middle of her party, Clarissa withdraws alone." },
-      { "id": "c-0030", "track": "clarissa", "t": 1470, "kind": "major", "label": "Quiet-Room Epiphany", "note": "12:30 AM: Clarissa feels his plunge in her body, recognizes Bradshaw's cruelty, watches the old lady turn off her light, and feels glad he threw it away." },
+      { "id": "c-0030", "track": "clarissa", "t": 1470, "kind": "major", "label": "Quiet-Room Epiphany", "note": "After hearing the news, Clarissa feels his plunge in her body, recognizes Bradshaw's cruelty, watches the old lady turn off her light, and feels glad he threw it away." },
       { "id": "p-0200", "track": "peter", "t": 1560, "kind": "major", "label": "Reminisces with Sally", "note": "2:00 AM: Peter and Sally Seton sit together recalling Bourton across 33 years." },
       { "id": "c-0300", "track": "clarissa", "t": 1620, "kind": "major", "label": "'For there she was'", "note": "3:00 AM: Clarissa returns from the quiet room to stand before Peter and Sally." }
     ],
@@ -386,18 +387,18 @@
       {
         "num": 4,
         "id": "cat-ambulance",
-        "t": 1083,
+        "t": 1081,
         "tFrom": 1080,
-        "tTo": 1086,
-        "timeLabel": "~6:05 PM",
-        "name": "Ambulance Bell (Tottenham Ct. Rd.)",
-        "fromTrack": "septimus",
+        "tTo": 1081,
+        "timeLabel": "Early evening",
+        "name": "Ambulance Bell · Possible Link",
+        "fromTrack": "rezia",
         "toTrack": "peter",
         "color": "#2b5c86",
         "badgeRadius": 191,
         "badgeAngleOffset": 6.5,
-        "handoff": "Septimus's Fall -> Peter Walsh",
-        "detail": "Peter praises the rushing bell as 'civilisation,' unaware it bears Septimus."
+        "handoff": "Rezia’s six strokes → Peter’s bell",
+        "detail": "The passenger is unnamed. The cut suggests a link to Septimus (pp. 227–229)."
       },
       {
         "num": 5,
@@ -452,7 +453,7 @@
       {
         "id": "epiphany-double",
         "kind": "core-sweep",
-        "from": { "track": "septimus", "t": 1080 },
+        "from": { "track": "septimus", "t": 1078 },
         "to": { "track": "clarissa", "t": 1470 },
         "color": "#6e2e4a",
         "accentColor": "#c6922c",
@@ -462,7 +463,7 @@
         "submotto": "UNMET DOUBLES · CYMBELINE",
         "submottoColor": "#8f6517",
         "title": "Unmet Existential Doubles (Cymbeline Chord)",
-        "note": "Septimus and Clarissa never meet, yet both echo Shakespeare's Cymbeline dirge and share an intuitive terror of Sir William Bradshaw forcing the soul. His 6:00 PM leap culminates in her 12:30 AM affirmation of life."
+        "note": "Septimus and Clarissa never meet, yet both echo Shakespeare's Cymbeline dirge and share an intuitive terror of Sir William Bradshaw forcing the soul. He leaps before six. At the party she hears the news secondhand and imagines his fall."
       },
       {
         "id": "noon-double",
@@ -489,11 +490,11 @@
       { "t": 930, "side": "right", "yHint": 670, "xMin": 704, "time": "~3:30 PM", "title": "The Window Opposite", "sub": "Big Ben · unnamed clock two minutes later", "color": "#8f6517" },
       { "t": 990, "side": "right", "yHint": 732, "xMin": 656, "time": "4:30 PM", "title": "Strand & Fleet St. Omnibus", "sub": "Elizabeth imagines a modern career", "color": "#215a5f" },
       { "t": 1050, "side": "right", "yHint": 792, "xMin": 594, "time": "5:30 PM", "title": "Rezia's Hat · Final Lucidity", "sub": "Brief Bloomsbury calm before Holmes", "color": "#8f3f48" },
-      { "t": 1080, "side": "bottom-right", "yHint": 856, "dx": 22, "cardW": 218, "time": "6:00 PM", "title": "Septimus's Leap (Ceases)", "sub": "Dr. Holmes enters · Bloomsbury railings", "color": "#6e2e4a" },
-      { "t": 1086, "side": "bottom-left", "yHint": 856, "dx": 22, "cardW": 224, "badgeNum": 4, "time": "6:05 PM", "title": "Ambulance Bell", "sub": "Peter hails 'civilisation' on Tottenham Ct. Rd.", "color": "#2b5c86" },
+      { "t": 1078, "side": "bottom-right", "yHint": 856, "dx": 22, "cardW": 218, "time": "Before six", "title": "Septimus’s Leap", "sub": "Rezia counts six strokes afterward", "color": "#6e2e4a" },
+      { "t": 1081, "side": "bottom-left", "yHint": 856, "dx": 22, "cardW": 224, "badgeNum": 4, "time": "Early evening", "title": "Ambulance Bell", "sub": "Peter hears it · passenger unnamed", "color": "#2b5c86" },
       { "t": 1320, "side": "left", "yHint": 706, "xMax": 196, "time": "9:30–10:00 PM", "title": "Westminster Party", "sub": "Prime Minister, Sally, Aunt Helena", "color": "#142f30" },
       { "t": 1410, "side": "left-compact", "yHint": 504, "xMax": 156, "badgeNum": 5, "time": "11:30 PM · CATALYST", "title": "Bradshaws' News", "sub": "Phone delay · suicide told", "color": "#2b5c86" },
-      { "t": 1470, "side": "left", "yHint": 384, "xMax": 182, "time": "12:30 AM", "title": "Clarissa's Quiet Room", "sub": "Feels his plunge · old lady's light", "color": "#6e2e4a" },
+      { "t": 1470, "side": "left", "yHint": 384, "xMax": 182, "time": "During the party", "title": "Clarissa’s Quiet Room", "sub": "Feels his plunge · old lady's light", "color": "#6e2e4a" },
       { "t": 1560, "side": "left", "yHint": 266, "xMax": 236, "time": "2:00 AM", "title": "Peter & Sally Reunite", "sub": "Bourton memories bridge 33 years", "color": "#3d6e62" },
       { "t": 1620, "side": "left", "yHint": 148, "xMax": 302, "time": "3:00 AM", "title": "Small-Hours Chime", "sub": "Clarissa returns: 'For there she was.'", "color": "#8f6517" }
     ],
@@ -529,10 +530,10 @@
           },
           {
             "num": 4,
-            "name": "Ambulance Bell (Tottenham Ct. Rd.)",
-            "meta": "~6:05 PM",
-            "chain": "Septimus's Fall -> Peter Walsh",
-            "detail": "Peter praises the rushing bell as 'civilisation,' unaware it bears Septimus."
+            "name": "Ambulance Bell · Possible Link",
+            "meta": "Early evening",
+            "chain": "Rezia’s six strokes → Peter’s bell",
+            "detail": "The passenger is unnamed. The cut suggests a link to Septimus (pp. 227–229)."
           },
           {
             "num": 5,
@@ -575,7 +576,7 @@
           },
           {
             "motif": "Plunge & Epiphany",
-            "meta": "18:00 / ~00:30",
+            "meta": "Before six / party",
             "clarissa": "Feels his leap in her own body, affirms life, and rejoins her guests (“there she was”).",
             "septimus": "Flings himself onto Mrs. Filmer’s railings (“I’ll give it you!”) to keep his soul whole."
           }
@@ -590,12 +591,12 @@
       "encodingsHeading": "Signals, Chimes & Chords",
       "colophon": "WOOLF (1925) · HARLEY ST. UNNUMBERED · BOND ST. FLORIST · PHONE DELAY",
       "encodings": [
-        { "glyph": "chime", "color": "#c6922c", "label": "Big Ben Major Chime", "sub": "Brass pip + leaden-circle meridian" },
+        { "glyph": "chime", "color": "#c6922c", "label": "Major Dial Marker", "sub": "Brass pip + leaden-circle meridian" },
         { "glyph": "secondary-chime", "color": "#8f6517", "label": "Secondary Chimes", "sub": "St. Margaret’s or an unnamed clock" },
         { "glyph": "bridge", "color": "#2b5c86", "label": "Focalization Baton-Pass", "sub": "Radial cobalt bridge + badge 1–5" },
         { "glyph": "chord", "color": "#6e2e4a", "secondaryColor": "#c6922c", "label": "Unmet-Double Resonance", "sub": "Interior plum & gilded brass chord" },
         { "glyph": "tunnel", "color": "#3d6e62", "secondaryColor": "#6e2e4a", "label": "Bourton & WWI Tunnels", "sub": "Sage (1890) & plum (1918) chords" },
-        { "glyph": "terminus", "color": "#6e2e4a", "label": "Septimus Cessation (6 PM)", "sub": "Plum stop-bar + ghosted evening arc" }
+        { "glyph": "terminus", "color": "#6e2e4a", "label": "Septimus · Before Six", "sub": "Plum stop-bar + ghosted evening arc" }
       ]
     }
   },
@@ -653,7 +654,7 @@
           "value": 705,
           "id": "cat-bench",
           "label": "11:45 AM · Regent's Park Bench",
-          "detail": "Catalyst III: Peter dreams beside Septimus hallucinating Evans"
+          "detail": "Peter wakes and passes Septimus and Rezia"
         },
         {
           "value": 720,
@@ -688,8 +689,8 @@
         {
           "value": 1080,
           "id": "h18",
-          "label": "6:00 PM · Septimus's Leap",
-          "detail": "Catalyst IV: Septimus leaps onto the railings; ghost ring & ambulance bell"
+          "label": "Rezia Counts Six Strokes",
+          "detail": "The fall precedes the strokes. Peter hears an ambulance. The passenger is unnamed."
         },
         {
           "value": 1320,
@@ -706,7 +707,7 @@
         {
           "value": 1470,
           "id": "c-0030",
-          "label": "12:30 AM · Quiet-Room Epiphany",
+          "label": "Party · Quiet-Room Epiphany",
           "detail": "Epiphany Double chord: Clarissa feels Septimus's plunge and Cymbeline peace"
         },
         {
@@ -785,8 +786,8 @@
       },
       {
         "id": "six-pm-septimus-leap",
-        "label": "6:00 PM · Septimus's Leap & Ghost Ring",
-        "note": "Advances to Big Ben's six o'clock strike: Septimus leaps onto the railings, his track turns ghostly, and the Epiphany chord fires across the core.",
+        "label": "Six Strokes · After the Fall",
+        "note": "Rezia counts six after Septimus falls. Peter’s ambulance bell follows in the text. The passenger is unnamed.",
         "step": 1080
       },
       {
@@ -797,7 +798,7 @@
       },
       {
         "id": "midnight-epiphany-cymbeline",
-        "label": "12:30 AM · Quiet-Room Epiphany",
+        "label": "Party · Quiet-Room Epiphany",
         "note": "After the Bradshaws bring word of the suicide to Westminster, Clarissa withdraws to the quiet room and feels kinship with Septimus's plunge.",
         "mode": "chords",
         "step": 1470

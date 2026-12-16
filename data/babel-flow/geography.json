@@ -58,10 +58,9 @@
         "date": "Day 1 · 0h",
         "chapter": "Opening",
         "weight": 1.0,
-        "strength": 100,
+        "eventLabel": "Together",
         "phase": "shared",
         "metric": 0,
-        "secondaryMetric": 2,
         "major": true,
         "note": "Congestion forces disembarkation short of Central Station; conductor's instruction and Everyman's Guide warn travelers to keep companions in view."
       },
@@ -72,10 +71,9 @@
         "date": "Day 1 · Entry",
         "chapter": "Market",
         "weight": 1.0,
-        "strength": 74,
+        "eventLabel": "Tracks lost",
         "phase": "shared",
         "metric": 0,
-        "secondaryMetric": 2,
         "major": false,
         "note": "Entering the Market on foot, Senlin loses sight of the railway tracks and his orientation as the dense crowd opens unpredictable gaps."
       },
@@ -86,10 +84,9 @@
         "date": "Day 1 · Sight",
         "chapter": "Market",
         "weight": 1.0,
-        "strength": 84,
+        "eventLabel": "Tower in sight",
         "phase": "shared",
         "metric": 0,
-        "secondaryMetric": 2,
         "major": true,
         "note": "A break in the awnings restores clear sight of the Tower for both Senlin and Marya; Senlin pictures resting at The Baths later that same day."
       },
@@ -100,10 +97,9 @@
         "date": "Day 1 · Pause",
         "chapter": "Bazaar",
         "weight": 1.0,
-        "strength": 56,
+        "eventLabel": "Bazaar pause",
         "phase": "fracture",
         "metric": 0,
-        "secondaryMetric": 2,
         "major": false,
         "note": "They pause for a possible purchase; a cart, Marya's conspicuous hat, and the crowd expose competing approaches to keeping track of a companion."
       },
@@ -114,10 +110,9 @@
         "date": "Day 1 · Split",
         "chapter": "Bazaar",
         "weight": 1.02,
-        "strength": 28,
+        "eventLabel": "Senlin waits",
         "phase": "fracture",
         "metric": 0,
-        "secondaryMetric": 1,
         "major": true,
         "note": "Senlin proposes to wait with the luggage by the socks cart; Marya steps onward past two older sisters tied together by a rope."
       },
@@ -128,10 +123,9 @@
         "date": "Day 1 · Loss",
         "chapter": "Excerpt End",
         "weight": 1.02,
-        "strength": 10,
+        "eventLabel": "No transfer seen",
         "phase": "fracture",
         "metric": 0,
-        "secondaryMetric": 1,
         "major": true,
         "note": "Reaching down for the trunk handle, Senlin discovers absence alone. No thief or trunk route is witnessed; Marya's path ends beyond observation."
       },
@@ -145,10 +139,9 @@
         "breakBefore": true,
         "breakGap": 26,
         "breakLabel": "TOWER ASCENT",
-        "strength": 34,
+        "eventLabel": "Escape with Edith",
         "phase": "lower",
         "metric": 2,
-        "secondaryMetric": 2,
         "major": false,
         "note": "Entering the Tower alone after days outside, Senlin is robbed by Adam in the Basement and escapes the Parlor's hanging cages alongside Edith."
       },
@@ -159,10 +152,9 @@
         "date": "Tier III",
         "chapter": "Vol. 1",
         "weight": 1.05,
-        "strength": 52,
+        "eventLabel": "Portrait found",
         "phase": "lower",
         "metric": 3,
-        "secondaryMetric": 2,
         "major": true,
         "note": "Reaching the intended third-level honeymoon destination under changed circumstances: Ogier's disturbed portrait confirms Marya sat for him; Tarrou is made a hod."
       },
@@ -173,10 +165,9 @@
         "date": "Tier IV",
         "chapter": "Vol. 1",
         "weight": 1.05,
-        "strength": 68,
+        "eventLabel": "Four aboard",
         "phase": "airship",
         "metric": 4,
-        "secondaryMetric": 4,
         "major": true,
         "note": "Waking among Goll's people, Senlin unites with Edith, Adam, and Voleta and escapes New Babel aboard the stolen airship Stone Cloud."
       },
@@ -187,10 +178,9 @@
         "date": "Mid-Tower",
         "chapter": "Vol. 2-3",
         "weight": 1.05,
-        "strength": 82,
+        "eventLabel": "Crew divides",
         "phase": "airship",
         "metric": 6,
-        "secondaryMetric": 5,
         "major": false,
         "note": "Sky piracy, Marat's Silk Reef, Byron and the Sphinx's zoetrope vault; Edith commands State of Art while Senlin investigates Pelphia."
       },
@@ -201,66 +191,18 @@
         "date": "Summit",
         "chapter": "Vol. 4",
         "weight": 1.08,
-        "strength": 94,
+        "eventLabel": "Summit",
         "phase": "summit",
         "metric": 9,
-        "secondaryMetric": 5,
         "major": true,
         "note": "Adam faces trial in Nebos with Ida and Runa; the Brick Layer's hidden work is revealed as the Tower's political order collapses."
       }
     ],
     "ribbon": {
-      "keyTitle": "BEARING",
-      "railTitle": "SENLIN'S OBSERVED BEARING",
-      "railSubtitle": "Orientation & crew agency (0-100)",
-      "midY": 318,
-      "maxHalfHeight": 42,
-      "minHeight": 4.8,
-      "maxValue": 100,
-      "gaugeTicks": [100, 50, 10],
-      "legendSamples": [
-        { "phase": "shared", "swatchH": 15, "label": "100 Shared Bearing" },
-        { "phase": "fracture", "swatchH": 4, "label": "10 Market Loss" },
-        { "phase": "summit", "swatchH": 14, "label": "94 Full Crew Ascent" }
-      ],
-      "profile": [
-        { "stage": "train-halt", "value": 100, "phase": "shared", "label": "Together", "labelDx": 42 },
-        { "stage": "market-stalls", "value": 74, "phase": "shared" },
-        { "stage": "butcher-stall", "value": 84, "phase": "shared", "label": "Tower Seen", "labelDx": 44 },
-        { "stage": "clothing-bazaar", "dx": -4, "value": 70, "phase": "shared", "fracture": true },
-        { "stage": "clothing-bazaar", "dx": 6, "value": 56, "phase": "fracture" },
-        { "stage": "socks-cart", "dx": -4, "value": 42, "phase": "fracture", "fracture": true },
-        { "stage": "socks-cart", "dx": 6, "value": 28, "phase": "fracture", "label": "Waits", "labelDx": 34 },
-        { "stage": "missing-trunk", "value": 10, "phase": "fracture", "label": "Lost", "labelDx": 28, "fracture": true, "fractureStyle": "solid" },
-        { "stage": "basement-parlor", "value": 34, "phase": "lower", "label": "Edith", "labelDx": 34 },
-        { "stage": "the-baths", "value": 52, "phase": "lower", "label": "Lead", "labelDx": 34 },
-        { "stage": "new-babel", "value": 68, "phase": "airship", "label": "4 Crew", "labelDx": 38 },
-        { "stage": "sphinx-pelphia", "value": 82, "phase": "airship" },
-        { "stage": "nebos-fall", "value": 94, "phase": "summit", "label": "Summit", "labelDx": -40 }
-      ],
-      "banners": [
-        { "stage": "market-stalls", "dx": 14, "yOffset": 19, "phase": "shared", "lines": ["Market Entry (Together)"] },
-        { "stage": "new-babel", "dx": 28, "yOffset": 19, "phase": "airship", "lines": ["Stone Cloud & State of Art"] }
-      ]
-    },
-    "secondaryRibbon": {
-      "label": "Guide-Book Expectations",
-      "keyLabel": "Everyman's Guide Illusion",
-      "railShort": "Guide Plan",
-      "color": "#c99446",
-      "maxHeight": 38,
-      "minHeight": 7,
-      "seamGap": 3.5,
-      "maxValue": 100,
-      "profile": [
-        { "stage": "train-halt", "value": 95, "label": "Guide Law", "labelDx": 42 },
-        { "stage": "market-stalls", "value": 80 },
-        { "stage": "butcher-stall", "value": 72 },
-        { "stage": "clothing-bazaar", "value": 50 },
-        { "stage": "socks-cart", "value": 26 },
-        { "stage": "missing-trunk", "value": 14, "label": "Broken", "labelDx": 34 }
-      ],
-      "banner": { "stage": "butcher-stall", "dx": -26, "dy": 4, "value": 72, "text": "Everyman's Guide Honeymoon Plan" }
+      "keyTitle": "OBSERVED PATH",
+      "railTitle": "SENLIN’S PATH",
+      "railSubtitle": "Events in sequence",
+      "midY": 318
     },
     "strands": [
       {
@@ -270,15 +212,13 @@
         "badges": ["Observed Endpoint"],
         "note": "At the clothing bazaar, Marya walks past two older sisters tied together by a rope while Senlin stops by the socks cart. Her itinerary stops being observed there until Ogier's portrait surfaces in The Baths.",
         "color": "#286482",
-        "minHalf": 6.0,
         "waypoints": [
-          { "stage": "clothing-bazaar", "dx": 4, "yOffset": -44, "value": 36 },
-          { "stage": "socks-cart", "dx": 4, "yOffset": -74, "value": 36 },
-          { "stage": "missing-trunk", "dx": -4, "yOffset": -80, "value": 20 }
+          { "stage": "clothing-bazaar", "dx": 4, "yOffset": -44 },
+          { "stage": "socks-cart", "yOffset": -64 }
         ],
-        "terminal": { "kind": "zero", "text": "?" },
+        "terminal": { "kind": "vanished", "text": "?" },
         "labels": [
-          { "stage": "socks-cart", "dx": -6, "yOffset": -94, "text": "Marya passes roped sisters (last seen)", "italic": true }
+          { "stage": "socks-cart", "dx": -6, "yOffset": -82, "text": "Marya passes roped sisters (last seen)", "italic": true }
         ]
       },
       {
@@ -288,15 +228,14 @@
         "badges": ["Unchosen Route"],
         "note": "Once disoriented among the stalls, Senlin retrospectively considers that sticking to the railway tracks toward Central Station might have preserved their bearings.",
         "color": "#9a661a",
-        "hatched": true,
-        "minHalf": 4.8,
+        "projected": true,
         "waypoints": [
-          { "stage": "train-halt", "dx": 8, "yOffset": 52, "value": 22 },
-          { "stage": "market-stalls", "dx": 4, "yOffset": 64, "value": 22 }
+          { "stage": "train-halt", "dx": 8, "yOffset": 52 },
+          { "stage": "market-stalls", "dx": -14, "yOffset": 59 }
         ],
-        "terminal": { "kind": "zero", "text": "Alt" },
+        "terminal": { "kind": "ring" },
         "labels": [
-          { "stage": "market-stalls", "dx": -8, "yOffset": 78, "text": "Plan: Central Station via tracks", "italic": true }
+          { "stage": "market-stalls", "dx": -58, "yOffset": 42, "text": "Central Station via tracks (plan)", "italic": true }
         ]
       },
       {
@@ -306,16 +245,15 @@
         "badges": ["Intention Only"],
         "note": "Glimpsing the Tower above the butcher's stall, Senlin imagines lodging peacefully at The Baths later that afternoon. In the opening passage, The Baths exists strictly as an unfulfilled plan.",
         "color": "#6a3a7a",
-        "hatched": true,
-        "minHalf": 5.2,
+        "projected": true,
         "waypoints": [
-          { "stage": "butcher-stall", "dx": 4, "yOffset": 48, "value": 24 },
-          { "stage": "clothing-bazaar", "dx": 0, "yOffset": 62, "value": 24 },
-          { "stage": "missing-trunk", "dx": 6, "yOffset": 66, "value": 24 }
+          { "stage": "butcher-stall", "dx": 4, "yOffset": 48 },
+          { "stage": "clothing-bazaar", "dx": 0, "yOffset": 62 },
+          { "stage": "missing-trunk", "dx": -16, "yOffset": 60 }
         ],
-        "terminal": { "kind": "zero", "text": "Plan" },
+        "terminal": { "kind": "ring" },
         "labels": [
-          { "stage": "socks-cart", "dx": 0, "yOffset": 80, "text": "Projected: The Baths (imagined rest)", "italic": true }
+          { "stage": "socks-cart", "dx": -66, "yOffset": 43, "text": "The Baths (imagined rest)", "italic": true }
         ]
       }
     ],
@@ -473,7 +411,7 @@
       }
     ],
     "metricSeries": {
-      "label": "RINGDOM & CREW",
+      "label": "RINGDOM",
       "unit": "tier",
       "domain": [0, 10],
       "ticks": [9, 4, 0],
@@ -489,17 +427,7 @@
         { "stage": "train-halt", "value": 0, "label": "Ground Market", "dy": -7, "align": "start" },
         { "stage": "the-baths", "value": 3, "label": "Tier III Baths", "dy": -7 },
         { "stage": "nebos-fall", "value": 9, "label": "Summit / Nebos", "dy": 14, "align": "end" }
-      ],
-      "secondary": {
-        "label": "Allied Party Size",
-        "shortLabel": "Party",
-        "domain": [0, 6],
-        "color": "#286482",
-        "callouts": [
-          { "stage": "socks-cart", "value": 1, "label": "Alone (1)", "dy": 14 },
-          { "stage": "new-babel", "value": 4, "label": "4 on Stone Cloud", "dy": -7 }
-        ]
-      }
+      ]
     },
     "ledger": {
       "label": "OBSERVATION LEDGER",
@@ -521,7 +449,7 @@
           "beforeBreak": 0,
           "label": "BAZAAR FRACTURE · SIGHT LOST",
           "sub": "Socks cart, roped sisters & vanished trunk",
-          "badge": { "stage": "socks-cart", "dx": 2, "text": "Split" },
+          "badge": { "text": "Split" },
           "fill": "#e4c2b8",
           "stroke": "#a63829",
           "text": "#4c120d",
@@ -656,7 +584,7 @@
       ]
     },
     "lenses": [
-      { "id": "primary", "label": "Senlin's Observed Bearing", "group": "Witnessed Paths" },
+      { "id": "primary", "label": "Senlin's Observed Path", "group": "Witnessed Paths" },
       { "id": "marya-beyond-sisters", "label": "Marya (Past Bound Sisters)", "group": "Witnessed Paths" },
       { "id": "plan-central-station", "label": "Plan · Central Station Tracks", "group": "Projected Plans" },
       { "id": "plan-baths-lodging", "label": "Plan · The Baths Intention", "group": "Projected Plans" },

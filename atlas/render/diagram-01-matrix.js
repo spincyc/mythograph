@@ -2677,6 +2677,7 @@
     // 7. OPTIONAL BOTTOM SUBSTRIP (Zoom Funnel OR Companion Progression Strip)
     // -----------------------------------------------------------------------
     const upperBottomY = motBox ? motBox.y1 : ribBox ? ribBox.y1 : matrixBotY;
+    let threadReadout = null;
     if (hasSubstrip && subBox) {
       const { brgY0, brgY1, y0: iTop, y1: iBot, h: iH } = subBox;
       const items = substrip.items;
@@ -2939,7 +2940,7 @@
           w: cardW,
           h: cardH,
           title: `${idxLbl}. ${fullItTitle}`,
-          subtitle: [metaLbl, it.sublabel || it.place || botLabel].filter(Boolean).join(" · "),
+          subtitle: [metaLbl, it.sublabel || it.place || botLabel, substrip.timeRange].filter(Boolean).join(" · "),
           badges: [substrip.sublabel || substrip.label, ...(isCapsBadge ? [botLabel] : [])],
           note: it.note || `${fullItTitle}${metaLbl ? " (" + metaLbl + ")" : ""}${botLabel ? " — " + botLabel : ""}`,
           color: col,
@@ -2970,6 +2971,8 @@
           const col = resolveAccent(th.color, T, T.accent, ti);
           const rawList = th.items || th.sections || [];
           const xs = [];
+          const relatedIds = [];
+          const selected = substrip.selectableThreads && th.id === dynFocusId;
           for (const rawS of rawList) {
             const s0 = th.zeroBased ? rawS : rawS - 1;
             if (s0 < 0 || s0 >= M) continue;
@@ -2977,12 +2980,18 @@
             const slot = shared.indexOf(ti);
             const dx = shared.length > 1 ? (slot - (shared.length - 1) * 0.5) * 7.5 : 0;
             xs.push(itemCenters[s0] + dx);
+            relatedIds.push("sub_" + (items[s0].id || s0));
+            if (selected) {
+              scene.rect(itemCenters[s0] - cardW / 2, cardTop, cardW, cardH, {
+                rx: 2, fill: col, fillOp: 0.1, stroke: col, sw: 2.4, layer: "hud",
+              });
+            }
           }
           if (xs.length < 2) continue;
 
           scene.line(xs[0], railY, xs[xs.length - 1], railY, {
             stroke: col,
-            sw: 1.4,
+            sw: selected ? 2.4 : 1.4,
             dash: th.dashed ? [4, 2.5] : undefined,
             layer: "links",
           });
@@ -2998,11 +3007,11 @@
               { fill: col, stroke: "none", layer: "nodes" },
             );
           }
-          threadMeta.push({ th, railY, col, xs });
+          threadMeta.push({ th, railY, col, xs, relatedIds, selected });
         }
 
         // Pass 2: draw all thread label masks & text strictly on top so drop-ticks never strike through text
-        for (const { th, railY, col, xs } of threadMeta) {
+        for (const { th, railY, col, xs, relatedIds, selected } of threadMeta) {
           if (!th.label) continue;
           const fL = fitCal(th.label, matrixW * 0.45, 8.9, 7.6);
           const pillW = measureW(fL.text, fL.size) + 18;
@@ -3026,6 +3035,22 @@
             anchor: "middle",
             layer: "annotations",
           });
+          if (substrip.selectableThreads && th.id) {
+            const x = Math.min(xs[0], anchorX - pillW / 2);
+            const right = Math.max(xs[xs.length - 1], anchorX + pillW / 2);
+            const subtitle = substrip.timeRange || substrip.sublabel || "";
+            scene.hit({
+              id: th.id, x, y: railY - 7, w: right - x, h: 14,
+              title: th.label, subtitle, note: th.note, color: col, relatedIds,
+              meta: { clickPatch: { focusId: selected ? null : th.id } },
+            });
+            if (selected) {
+              threadReadout = {
+                title: th.label, subtitle, summary: [th.label, subtitle].filter(Boolean).join(" · "),
+                note: th.note, metrics: [], relatedIds,
+              };
+            }
+          }
         }
       }
     }
@@ -3119,7 +3144,7 @@
 
     scene.setMeta({
       dynamicActive: isDynamic,
-      readout,
+      readout: threadReadout || readout,
       geometry: {
         archetype: "matrix",
         matrixX,

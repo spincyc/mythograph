@@ -937,9 +937,12 @@
     if (handDeg !== null) {
       activePhaseObj = phases.find((ph) => isDegInRange(handDeg, tValToDeg(ph.t0, ph.startDeg), tValToDeg(ph.t1, ph.endDeg))) || null;
       if (hasTimeDomain && handT !== null) {
-        const clockStr = formatMinutesClock(handT);
+        // A hand position may space events in reading order within an
+        // inferred interval. Keep the witness's own time label on selection.
+        const authored = spec.callouts?.find(co => co.t === handT)?.time
+          || spec.nodes?.find(nd => nd.t === handT && nd.timeLabel)?.timeLabel;
         const matchTk = ticks.find((tk) => Number.isFinite(tk.t) && Math.abs(tk.t - handT) <= 8 && tk.hitTitle);
-        handLabel = matchTk ? clockStr : `${clockStr}${activePhaseObj?.label ? " · " + activePhaseObj.label : ""}`;
+        handLabel = authored || [formatMinutesClock(handT), !matchTk && activePhaseObj?.label].filter(Boolean).join(" · ");
       } else if (majorTicks.length) {
         let bestTk = majorTicks[0];
         let bestD = Infinity;

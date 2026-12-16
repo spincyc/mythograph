@@ -1218,6 +1218,19 @@ function renderThumbSVG(world) {
       body += `<circle cx="${r(x0 + (x1 - x0) * 0.22)}" cy="${r(vy + vh * 0.28)}" r="${sw(4)}" fill="${esc(a1)}"/>`;
       body += `<rect x="${r(x0 + (x1 - x0) * 0.35)}" y="${r(vy + vh * 0.455)}" width="${r((x1 - x0) * 0.24)}" height="${r(vh * 0.05)}" rx="${sw(2)}" fill="${esc(a3)}" fill-opacity=".45" stroke="${esc(a3)}" stroke-width="${sw(1.0)}"/>`;
       body += `<path d="M${r(x0 + (x1 - x0) * 0.22)},${r(vy + vh * 0.28)}Q${r(x0 + (x1 - x0) * 0.48)},${r(vy + vh * 0.78)} ${r(x0 + (x1 - x0) * 0.72)},${r(vy + vh * 0.68)}" fill="none" stroke="${esc(hi)}" stroke-width="${sw(1.3)}" stroke-dasharray="4 2"/>`;
+    } else if (arch === "concordance" && world.geography.spec.units?.every(u => u.unavailable)) {
+      // Scene strip and optional inset. No invented cell intensities for unmeasured text.
+      const { units, inset } = world.geography.spec;
+      const strip = (x, width, rows, color) => {
+        const pitch = vh * 0.72 / rows;
+        for (let i = 0; i < rows; i++) {
+          const y = vy + vh * 0.19 + pitch * i;
+          body += `<rect x="${r(x)}" y="${r(y)}" width="${r(width)}" height="${r(pitch * 0.88)}" rx="${sw(2)}" fill="${esc(pan)}" stroke="${esc(bdr)}" stroke-width="${sw(0.8)}"/>`;
+          body += `<path d="M${r(x + width * 0.04)},${r(y + pitch * 0.35)}h${r(width * 0.45)}" stroke="${esc(color)}" stroke-width="${sw(2)}"/>`;
+        }
+      };
+      strip(vx + vw * 0.04, vw * (inset ? 0.54 : 0.92), units.length, a2);
+      if (inset) strip(vx + vw * 0.61, vw * 0.35, inset.events.length + 1, a1);
     } else if (arch === "concordance") {
       // Motif & lexical concordance grid with marginal histograms
       const gx = vx + vw * 0.14, gy = vy + vh * 0.28, gw = vw * 0.62, gh = vh * 0.54;
