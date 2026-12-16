@@ -714,6 +714,7 @@
       else MR.schedule(true);
     } else {
       MR.current = index;
+      if (!MR.playTimer) MR.a11y?.stop(route.stops[index], route, index);
       if (panCamera) {
         const pt = trips.position(MR.data, route.stops[index]);
         if (index === 0 || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
@@ -741,6 +742,7 @@
 
   function openCallout(badge) {
     const name = badge.name;
+    MR.a11y?.stop(name);
     const matchNames = new Set([name, ...(badge.absorbedAreas || [])]);
     const c = MR.data.styles[MR.style];
     const mainLen = Math.max(1, (MR.routes[MR.activeRoute]?.stops.length || 1) - 1);
@@ -1001,8 +1003,9 @@
     return locator + (links ? `<div class="claim-links"><strong>${esc(heading)}</strong>${links}</div>` : "");
   }
 
-  function openDiagramCallout(hit) {
+  function openDiagramCallout(hit, { announce = true } = {}) {
     if (!hit) return;
+    if (announce) MR.a11y?.hit(hit);
     const el = $("callout");
     const c = MR.data.styles[MR.style];
     const items = [];

@@ -59,6 +59,7 @@ const CANVAS_MODULES = [
 
 const READER_MODULES = [
   "state.js",
+  "a11y.js",
   "compositor.js",
   "catalogue.js",
   "explorer.js",

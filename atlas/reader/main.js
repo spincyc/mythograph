@@ -185,7 +185,7 @@
         MR.updateViewMetrics();
         MR.fit(MR.focused, false);
         if (card) {
-          MR.openDiagramCallout(card);
+          MR.openDiagramCallout(card, { announce: false });
           $("visits").scrollTop = top;
         }
       }

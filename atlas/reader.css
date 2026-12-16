@@ -23,6 +23,14 @@
 }
 * { box-sizing: border-box; }
 [hidden], .sprite { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 html, body { height: 100%; margin: 0; overflow: hidden; }
 body {
   display: flex;

@@ -1086,6 +1086,7 @@
 
     const nextKey = MR.dynamicViewKey();
     const keyChanged = prevKey !== nextKey;
+    if (!opts.keepPlaying) MR.a11y?.viewChanged();
 
     if (keyChanged || opts.force) {
       MR.lastGeom = null;
@@ -1344,6 +1345,7 @@
     }
     const fresh = defaultDynamicViewFor(MR.data);
     MR.dynamicView = fresh;
+    MR.a11y?.viewChanged();
     MR.lastGeom = null;
     MR.lastGeomKey = "";
     MR.plateKey = "";

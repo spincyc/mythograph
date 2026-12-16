@@ -492,6 +492,12 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert mobile["focus"] == "drawerToggle" and mobile["restored"] and mobile["cited"], mobile
         assert mobile["ordinals"] == ["All", "1", "2", "3"] and mobile["picked"] == "3 of 3", mobile
         assert mobile["count"] >= 26 and mobile["parts"] == ["part"] * 3, mobile
+        cdp.pump(0.4)
+        speech = eval_js(cdp, sid, """(() => {
+            const regions = document.querySelectorAll('#atlasLiveRegion[aria-live="polite"].sr-only');
+            return regions.length === 1 && regions[0].textContent;
+        })()""")
+        assert mobile["label"] in speech and "Local date" in speech and "Local calendar" in speech, speech
 
         # A chronology and a reading sequence are distinct indexes of the same events.
         order = eval_js(cdp, sid, """(() => {
@@ -509,6 +515,14 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
         assert order["story"] != order["reading"] and sorted(order["story"]) == sorted(order["reading"])
         assert order["endpoints"] == 2 and order["located"], order
+        projection = eval_js(cdp, sid, """(() => {
+            const button = document.querySelector('#dynModes [data-dyn-proj][aria-pressed="false"]');
+            button.click();
+            return button.textContent;
+        })()""")
+        cdp.pump(0.4)
+        speech = eval_js(cdp, sid, "document.getElementById('atlasLiveRegion').textContent")
+        assert "Projection " + projection in speech, speech
 
         # First observation of the newly opened sheet used to dismiss a searched card.
         eval_js(cdp, sid, """(() => {

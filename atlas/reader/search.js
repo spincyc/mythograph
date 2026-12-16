@@ -526,6 +526,7 @@
               ? 120
               : 65;
         MR.frame = MR.clampBoxToWorldAndPanel([a - spanX, y0 - spanY, spanX * 2, spanY * 2], [a, y0]);
+        if (!MR.isDynamicChart()) MR.a11y?.stop(hit.label);
         MR.fit(MR.frame, true);
       } else if (b) {
         MR.previousName = r?.name || "";

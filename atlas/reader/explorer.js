@@ -161,6 +161,7 @@
 
   function library() {
     MR.navToken++;
+    MR.a11y?.clear();
     MR.stopPlayback();
     MR.stopDynamicPlay?.();
     MR.clearNavReturnStack?.();
@@ -330,6 +331,7 @@
       MR.style = Object.keys(styles)[0];
     }
     MR.initDynamicView?.(MR.data);
+    MR.a11y?.sheet();
     MR.renderDiagramIndex();
     $("styles").replaceChildren();
     for (const [id, label] of Object.entries(styles)) {
