@@ -122,3 +122,96 @@ test("diagram item links address real scene hotspots", () => {
   stop.deepLinkHash = "#odyssey-itinerary?item=missing";
   assert.match(lintCanon(corpus)[0], /land.*unknown item missing/);
 });
+
+// Replay the six false negatives from research/audit-v3 independently.
+// Clone the actual records so a passing check cannot rely on another defect.
+function auditFixture() {
+  const names = ["moby-dick-concordance", "iliad-ledger", "odyssey-timeline", "odyssey-genealogy", "mrs-dalloway-mandala"];
+  const worlds = names.map(id => ({ id, geography: require(`../data/${id}/geography.json`) }));
+  const { tours } = require("../data/tours.json");
+  const { atlases } = require("../data/comparisons.json");
+  const stops = tours.find(t => t.id === "t01").stops.filter(s => ["r03", "r04"].includes(s.id));
+  const entries = atlases.find(a => a.id === "calendar").entries.filter(e => e.worldId === "mrs-dalloway-mandala");
+  return structuredClone({
+    worlds, chapters: {},
+    tours: { tours: [{ id: "t01", stops }] },
+    comparisons: { atlases: [{ id: "calendar", entries }] },
+  });
+}
+
+for (const [name, damage, message] of [
+  ["nearOffset", f => { f.chapter.positions.find(p => p.term === "white").offsets = [1013]; }, /ch-96\.positions offsets disagree/],
+  ["badDigest", f => { f.chapter.sha256 = "0".repeat(64); }, /ch-96\.sha256 disagrees/],
+  ["missingPredecessor", f => { f.loan.predecessor = "missing"; }, /e5-loan predecessor missing/],
+  ["eventTypo", f => { f.event.deepLinkHash = f.event.deepLinkHash.replace("event=", "evnet="); }, /t01\/r03.*unknown timeline parameter evnet/],
+  ["badDepth", f => { f.cone.deepLinkHash = f.cone.deepLinkHash.replace("depth=1", "depth=oops"); }, /t01\/r04.*invalid depth oops/],
+  ["fractionalStep", f => { f.clock.deepLinkHash += ".5"; }, /calendar.*invalid step 930\.5/],
+]) {
+  test("audit-v3 rejects " + name + " in isolation", () => {
+    const corpus = auditFixture();
+    assert.deepEqual(lintCanon(corpus), []);
+    const [melville, iliad] = corpus.worlds;
+    const [event, cone] = corpus.tours.tours[0].stops;
+    damage({
+      chapter: melville.geography.spec.rows.find(r => r.id === "ch-96"),
+      loan: iliad.geography.spec.entries.find(e => e.id === "e5-loan"),
+      clock: corpus.comparisons.atlases[0].entries[0],
+      event, cone,
+    });
+    const errors = lintCanon(corpus);
+    assert.equal(errors.length, 1, errors.join("\n"));
+    assert.match(errors[0], message);
+  });
+}
+
+test("valid IDs cannot point to the same or a later ledger entry", () => {
+  const corpus = auditFixture();
+  const loan = corpus.worlds[1].geography.spec.entries.find(e => e.id === "e5-loan");
+  for (const predecessor of ["e5-loan", "e5-armor-stripped"]) {
+    loan.predecessor = predecessor;
+    assert.match(lintCanon(corpus)[0], /e5-loan predecessor .* earlier entry/);
+  }
+});
+
+test("the clock rejects off-tick integers and the cone rejects clamped depths", () => {
+  const corpus = auditFixture();
+  const clock = corpus.comparisons.atlases[0].entries[0];
+  clock.deepLinkHash = "#mrs-dalloway-mandala?step=931";
+  const cone = corpus.tours.tours[0].stops[1];
+  cone.deepLinkHash = cone.deepLinkHash.replace("depth=1", "depth=9");
+  const errors = lintCanon(corpus).join("\n");
+  assert.match(errors, /invalid step 931/);
+  assert.match(errors, /invalid depth 9/);
+});
+
+test("visit links must resolve to an event or a selectable diagram item, including on later sheets", () => {
+  const corpus = fixture();
+  const links = [
+    { label: "Birth", hash: "#clock?event=birth" },
+    { label: "Journal", hash: "#piranesi-concordance?item=j2-excised" },
+  ];
+  corpus.worlds[0].books[0].routes[0].visits = [{ id: "pages/return", links }];
+  corpus.worlds.push({ id: "piranesi-concordance", geography: require("../data/piranesi-concordance/geography.json") });
+  assert.deepEqual(lintCanon(corpus), []);
+  links[0].hash = "#clock?event=ghost";
+  links[1].hash = "#piranesi-concordance?item=missing";
+  const errors = lintCanon(corpus).join("\n");
+  assert.match(errors, /pages\/return.links\[0\].*unknown event ghost/);
+  assert.match(errors, /pages\/return.links\[1\].*unknown item missing/);
+  links[0].hash = "#other?event=lost";
+  assert.match(lintCanon(corpus)[0], /unknown worldId other/);
+});
+
+test("public steps use the original scene identifiers after a journal becomes an inset", () => {
+  const corpus = fixture();
+  const worldId = "piranesi-concordance";
+  corpus.worlds.push({ id: worldId, geography: require("../data/piranesi-concordance/geography.json") });
+  const card = { chart: "diagram", worldId };
+  corpus.comparisons.atlases[0].entries.push(card);
+  for (const step of [0, 1, 7]) {
+    card.deepLinkHash = "#" + worldId + "?step=" + step;
+    assert.deepEqual(lintCanon(corpus), []);
+  }
+  card.deepLinkHash = "#" + worldId + "?step=8";
+  assert.match(lintCanon(corpus)[0], /invalid step 8/);
+});

@@ -144,6 +144,35 @@ Every route contains at least one place name in its `stops` array. A stop must n
 
 A passage shapes a segment without adding visits. For example, `{"from":"Haven","to":"The Mill","via":[[720,470],[580,400]],"mode":"sea"}` bends the connector and tags its travel mode (`land`, `sea`, `river`, `air`, `portal`, or `starship`). It applies in both directions unless `directed` is true. Set `names` to a list of traveler or group names to override the general path only for them. Two definitions for the same direction and selector are ambiguous and rejected.
 
+When the narrative cuts between scenes, keep both stops and supply a passage such as `{"from":"Haven","to":"The Mill","directed":true,"break":"Chapter 4 cuts to the miller's account."}`. The nonempty explanation appears in the sheet key. Omit `via` and `mode`. A break matches exact stop names and honors `directed` and `names`. Leave out `names` to cover a group and all its members. The double bar (‖) marks the first stop after the break. Omitting the passage altogether lets the atlas infer a connector.
+
+#### Linking to a particular visit
+
+In [Piranesi’s torn pages route](../data/piranesi/piranesi.json#L330), the first and third stops both name the Second Northern Hall. Open `#piranesi?visit=pages%2Fdeparture` for the missing pages or `#piranesi?visit=pages%2Freturn` for the restored journal. The reader encodes the slash in each visit ID as `%2F`. Keep the ID when inserting earlier stops so existing links still reach the same scene.
+
+To give a route these addresses, add a `visits` array with one record per stop in the same order. Each `place` must exactly match its corresponding stop. This example shows the third record with two of its companion links.
+
+```json
+{
+  "id": "pages/return",
+  "place": "Second Northern Hall",
+  "label": "Return · reconstruction",
+  "locator": "Parts Four and Five · The restored journal",
+  "note": "Back in his halls, Piranesi begins to fit the pages together. The interview they reveal took place years earlier, on 15 November 2012.",
+  "refs": [17, 11],
+  "links": [
+    { "label": "Read the Battersea interview · 2012", "hash": "#piranesi-timeline?event=pir-battersea-trap" },
+    { "label": "Seven parts and the damaged journal", "hash": "#piranesi-concordance?item=j2-excised" }
+  ]
+}
+```
+
+- Give each visit a `route/visit` ID unique across all books and routes on the sheet. Each component starts with a lowercase ASCII letter and contains only lowercase ASCII letters, digits and hyphens.
+- Supply nonempty text for `label`, `locator` and `note`. Each visit needs its own nonempty `refs` array of distinct zero-based indices into the containing book’s `sources`. The route keeps its separate references.
+- Optional `links` pair a nonempty `label` with a single timeline event (`#sheet?event=id`) or selectable diagram item (`#sheet?item=id`). Use the same letter, digit and hyphen rules for both IDs. The [compiler](../engine/spec.js) checks the format. Run `node tools/lint-canon.js` to check destinations in the default collection. A build that omits a companion sheet hides links to it.
+
+Routes without `visits` still support stepping through stops. Their stop numbers have no public visit URL. The reader shows visit evidence for a route from one book. When it combines the same route across several books, select the individual book to see its visit records.
+
 ## Engine settings
 
 The compiler loads [engine/atlas.json](../engine/atlas.json) and the [stock styles](../engine/styles/). An optional `--engine DIR` supplies its own `atlas.json`, additional `styles/*.json`, or both. Settings override defaults by field. Journey settings, elevation settings, and each layout inherit unspecified fields. Arrays and a layout's optional `local` block replace the entire inherited value.

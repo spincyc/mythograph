@@ -5,6 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { compile } = require("../engine/spec");
 const { chapterLengths } = require("../tools/bible");
+const { parameterError } = require("../tools/lint-canon");
 const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
 const AtlasGenealogy = require("../atlas/render/genealogy");
 const AtlasDiagram = require("../atlas/render/diagram");
@@ -146,14 +147,11 @@ function checkRoute(reader, world, hash, target) {
   if (!reader.isDynamicChart()) return assert.equal(hasParams, false, hash);
   if (target !== undefined) assert.equal(params.event ?? params.node ?? params.item ?? params.preset, target, hash);
   const g = world.geography;
-  const allowed = {
-    timeline: ["preset", "proj", "event"],
-    genealogy: ["preset", "mode", "focus", "depth", "lens", "node"],
-    diagram: ["preset", "mode", "focus", "lens", "step", "item"],
-  }[g.chart];
-  for (const key of Object.keys(params)) assert.ok(allowed.includes(key), hash + " / " + key);
   reader.dynamicView = null;
   reader.dynamicControls = reader.describeDynamicControls();
+  for (const [key, value] of Object.entries(params)) {
+    assert.equal(parameterError(g.chart, key, value, reader.dynamicControls, g.spec), null, hash + " / " + key);
+  }
   assert.ok(reader.applyDynamicParams(params, { fromHash: true }), hash);
   const controls = reader.dynamicControls;
   const view = reader.dynamicView;
@@ -187,6 +185,11 @@ function checkRoute(reader, world, hash, target) {
   if (params.step) assert.ok(controls.scrubber, hash);
   for (const key of ["step", "depth"]) {
     if (!(key in params)) continue;
+    if (key === "step" && g.spec?.bookmarkStepIds) {
+      const mark = controls.scrubber.stops.find(stop => stop.value === view.step)?.id ?? view.focusId;
+      assert.equal(mark, g.spec.bookmarkStepIds[params.step], hash);
+      continue;
+    }
     assert.ok(Number.isInteger(view[key]), hash);
     assert.equal(String(view[key]), params[key], hash);
   }
@@ -261,5 +264,6 @@ test("every sheet link in all 40 atlases and 14 tours resolves in the compiled r
     "#odyssey-genealogy?mode=cone&focus=missing&node=nausicaa",
     "#odyssey-genealogy?mode=cone&focus=nausicaa&depth=9&node=nausicaa",
     "#mrs-dalloway-mandala?step=9999",
+    "#mrs-dalloway-mandala?step=931",
   ]) assert.throws(() => check(hash), assert.AssertionError, hash);
 });
