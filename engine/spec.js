@@ -7,6 +7,7 @@ const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
+const visitTargetPattern = /^#([a-z][a-z0-9-]*)\?(event|item)=[a-z][a-z0-9-]*$/;
 const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
 function book(source, at, title, places, chart) {
   record(source, at, ["title", "series", "unit", "limits", "sources", "routes"]);
@@ -21,7 +22,7 @@ function book(source, at, title, places, chart) {
   };
   b.routes = list(source.routes, at + ".routes", 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
-    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases"]);
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits"]);
     const name = string(route.name, loc + ".name");
     const stops = list(route.stops, loc + ".stops", 1);
     for (const [j, k] of stops.entries()) {
@@ -48,6 +49,29 @@ function book(source, at, title, places, chart) {
       note: route.note === undefined ? "" : string(route.note, loc + ".note"),
       refs,
     };
+    // A stop name identifies a place. An optional visit identifies this
+    // occurrence, even if a new stop is inserted before it in a later edition.
+    if (route.visits !== undefined) {
+      entry.visits = list(route.visits, loc + ".visits", stops.length, stops.length).map((visit, j) => {
+        const field = loc + ".visits[" + j + "]";
+        record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links"]);
+        const { id, place, label, locator, note } = visit;
+        expect(/^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(string(id, field + ".id")), field, "expected route/visit");
+        expect(place === stops[j], field + ".place", "visit must match its stop");
+        for (const key of ["label", "locator", "note"]) string(visit[key], field + "." + key);
+        const refs = unique(list(visit.refs, field + ".refs", 1), field + ".refs");
+        for (const index of refs) expect(Number.isInteger(index) && index >= 0 && index < b.sources.length,
+          field + ".refs", "bad visit source index " + index);
+        const links = list(visit.links ?? [], field + ".links").map((link, k) => {
+          const dest = field + ".links[" + k + "]";
+          record(link, dest, ["label", "hash"]);
+          string(link.label, dest + ".label");
+          expect(visitTargetPattern.test(string(link.hash, dest + ".hash")), dest, "expected event or item link");
+          return link;
+        });
+        return { id, place, label, locator, note, refs, links };
+      });
+    }
     if (route.aliases !== undefined) {
       const field = loc + ".aliases";
       expect(route.members === undefined, field, "use aliases only for individuals");
@@ -126,6 +150,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     books.map((b) => JSON.stringify([b.series, b.title])),
     at + ".books",
   );
+  unique(books.flatMap(b => b.routes.flatMap(r => (r.visits || []).map(v => v.id))), at + ".visits");
   const travelers = new Set(books.flatMap((b) => b.routes.map((r) => r.name)));
   for (const [i, p] of shape.passages.entries())
     for (const n of p.names || []) {
@@ -199,4 +224,4 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels } 
   const citations = root.citations === undefined ? undefined : bibliography(file, root.citations);
   return { title, subtitle, sizes, worlds, ...(citations ? { citations } : {}) };
 }
-module.exports = { compile, defaultSpec };
+module.exports = { compile, defaultSpec, visitTargetPattern };

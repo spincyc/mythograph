@@ -1,0 +1,140 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { inventory, editorialReport, shelfCounts, reviewedMembers, joinDecisions, scripture } = require("../tools/inventory");
+const mappings = require("../data/selection-identity.json");
+const report = inventory();
+const { rows, shelves, summary, works, bible, candidates, context } = report;
+
+test("the editorial register covers all groups and does not register proposed works", () => {
+  assert.deepEqual(summary.scopes, {
+    live: { groups: 58, guides: 261, checks: 430, comparisons: 101, decisions: 341 },
+    bible: { groups: 1, guides: 73, checks: 73, comparisons: 11, decisions: 1 },
+    proposed: { groups: 176, guides: 360, checks: 880, comparisons: 211, decisions: 223 },
+  });
+  assert.equal(summary.groupOnly, 9);
+  assert.equal(works.filter(w => w.scope === "proposed" && w.guides.length === 1).length, 124);
+  assert.equal(works.flatMap(w => w.titles || []).length, 107);
+  assert.equal(works.filter(w => w.checks.some(c => c.review)).length, 141);
+  assert.equal(summary.changedFiles, 365);
+  assert.deepEqual(summary.decisions, { correct: 289, retain: 116, qualify: 148, disputed: 12 });
+  assert.deepEqual(works.filter(w => w.scope === "live").map(w => w.id).sort(), shelves.map(s => s.id).sort());
+  assert.equal(shelves.filter(s => s.id !== s.worldId).length, 9);
+});
+
+test("decisions require the original check number within the right group and a matching locator", () => {
+  const fixture = () => new Map([
+    ["a", { checks: [{ at: "one" }, { at: "two" }] }],
+    ["b", { checks: [{ at: "three" }] }],
+  ]);
+  const review = { id: "a", check: 1, at: "one", changes: [] };
+  for (const damage of [{ id: "b" }, { check: 2 }, { check: 0 }, { id: "absent" }]) {
+    assert.throws(() => joinDecisions(fixture(), [{ ...review, ...damage }]), /decision target/);
+  }
+  assert.throws(() => joinDecisions(fixture(), [review, review]), /Duplicate decision a\/1/);
+});
+
+test("Tobias follows the canon at 17 and check 40, preserving Douay verse keys", () => {
+  assert.equal(bible.length, 73);
+  assert.deepEqual(bible[16], { code: "TOB", name: "Tobias", check: 40, verses: ["TOB 9:3", "TOB 9:6"] });
+  const one = [{ at: "Tobias · 9:3", verses: ["TOB 9:3"], lines: [1] }];
+  assert.throws(() => scripture([{ code: "TOB", name: "Esther" }], one, ["TOB 9:3 ..."]), /Bible label/);
+  assert.throws(() => scripture([bible[16]], one, ["TOB 9:30 ..."]), /Bad verse key/);
+});
+
+test("only the two abbey captions change shelf membership, preserving the Whorl's series", () => {
+  assert.equal(summary.sheets, 228);
+  assert.deepEqual(summary.local, { spatial: 365, timeline: 300, guide: 26 });
+  assert.deepEqual(summary.units, { book: 244, part: 49, season: 3, overview: 4 });
+  assert.deepEqual([summary.oldManifest, summary.oldShelf, summary.newShelf], [300, 301, 300]);
+  const membership = groups => Object.values(groups).map(g => g.members);
+  for (const { id, before, after, oldBooks } of shelves) {
+    assert.equal(Object.keys(after).length, oldBooks, id);
+    const old = membership(before);
+    if (id === "name-of-the-rose") {
+      assert.deepEqual(after["id:name-of-the-rose/days-4-5"].members, ["name-of-the-rose/1", "name-of-the-rose-timeline/1"]);
+      assert.deepEqual(old.splice(3), [["name-of-the-rose-timeline/1"]]);
+      old[1].push("name-of-the-rose-timeline/1");
+    }
+    assert.deepEqual(membership(after), old, id);
+  }
+  const whorl = rows.filter(row => row.selection === "solar-cycle/return-to-the-whorl");
+  assert.deepEqual(whorl.map(row => row.series), [
+    "The Book of the Short Sun · Whorl Arc", "The Book of the Short Sun", "The Book of the Short Sun",
+  ]);
+  assert.equal(summary.reviewedMembers, 9);
+  assert.equal(candidates.length, 360);
+  assert.ok(candidates.every(c => c.matches.length === 1));
+  assert.equal(summary.multiple, 60);
+  assert.equal(context.length, 260);
+  assert.ok(context.some(c => c.event === "me-mirror" && c.file.includes("silmarillion")));
+  assert.deepEqual(summary.inherited, { nodes: 44, unions: 24, edges: 62 });
+});
+
+test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the default collection", () => {
+  const duplicate = structuredClone(mappings);
+  duplicate[0].members.push(duplicate[1].members[0]);
+  assert.throws(() => reviewedMembers(duplicate), /duplicate selection member/);
+  const world = { id: "name-of-the-rose", title: "Example", books: [{ title: "A different book" }] };
+  assert.throws(() => shelfCounts([world]), /Review changed selection/);
+  assert.deepEqual(shelfCounts([world], false), { Example: { book: 1 } });
+});
+
+test("every old route retains its ordered members, singletons and later visits", () => {
+  assert.equal(summary.routes, 9739);
+  assert.equal(summary.visits, 40269);
+  assert.equal(summary.returningRoutes, 1981);
+  assert.equal(summary.returns, 2968);
+  assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1856);
+  for (const row of rows) {
+    const raw = require("../" + row.file);
+    assert.equal(raw.routes.length, row.routes.length);
+    for (const [index, route] of raw.routes.entries()) {
+      const { name, stops, members, visits } = route;
+      const returns = stops.flatMap((stop, i) => stops.indexOf(stop) < i ? [i] : []);
+      assert.deepEqual(row.routes[index], { name, stops, members, returns, ids: visits?.map(v => v.id) }, row.file);
+    }
+  }
+  const pages = rows.find(row => row.world === "piranesi").routes.find(r => r.name.includes("Torn Pages"));
+  assert.deepEqual(pages.returns, [2]);
+  assert.deepEqual(pages.ids, ["pages/departure", "pages/nest", "pages/return"]);
+});
+
+test("the private report links every dispute, group, reviewed identity and candidate to its own evidence", () => {
+  const page = editorialReport(report);
+  const ids = [...page.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  const targets = new Set(ids);
+  assert.equal(ids.length, targets.size);
+  for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(targets.has(id), id);
+  assert.equal(ids.filter(id => id.startsWith("dispute-")).length, 12);
+  assert.equal(ids.filter(id => id.startsWith("group-")).length, 235);
+  assert.equal(ids.filter(id => id.startsWith("check-")).length, 1383);
+  assert.doesNotMatch(page, /<(?:script|link|img) [^>]*(?:src|href)=/);
+  for (const work of works) {
+    assert.ok(targets.has("group-" + work.id));
+    for (const [index, item] of work.checks.entries()) {
+      if (item.review?.decision !== "disputed") continue;
+      const key = "dispute-" + work.id + "-" + (index + 1);
+      const article = page.split('<article id="' + key + '">')[1].split("</article>")[0];
+      const text = article.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+      assert.ok(text.includes(item.finding) && text.includes(item.review.resolution), key);
+      for (const source of [...item.refs.map(n => work.sources[n - 1]), ...item.review.sources]) {
+        assert.ok(text.includes(source.url) && text.includes(source.label), key);
+      }
+    }
+  }
+  const identities = page.split('<h2 id="identities">')[1].split('<h2 id="groups">')[0];
+  for (const row of rows.filter(r => r.kind === "timeline")) {
+    for (const n of row.checks) assert.ok(identities.includes(`href="#check-${row.collection}-${n}"`), row.file);
+  }
+  for (const { file } of candidates) assert.ok(identities.includes(file));
+  assert.match(identities, /360 spatial candidates awaiting review/);
+});
+
+test("editorial text stays inert and source links require a web URL", () => {
+  const fixture = { ...report, works: [structuredClone(works[0])] };
+  const work = fixture.works[0];
+  work.title = "<img src=x>";
+  assert.match(editorialReport(fixture), /&lt;img src=x&gt;/);
+  work.sources[work.checks[0].refs[0] - 1].url = "javascript:alert(1)";
+  assert.throws(() => editorialReport(fixture), /Unsupported citation URL/);
+});

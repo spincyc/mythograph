@@ -1,6 +1,8 @@
 // Read source records before the renderer can sort offsets or discard unknown IDs.
 const fs = require("node:fs");
 const path = require("node:path");
+const { isDeepStrictEqual } = require("node:util");
+const { visitTargetPattern } = require("../engine/spec");
 const { resolvePart } = require("../engine/validation");
 const { chapterLengths } = require("./bible");
 const diagram = require("../atlas/render/diagram");
@@ -11,6 +13,30 @@ const genealogy = require("../atlas/render/genealogy");
 const data = path.resolve(__dirname, "../data");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
 const ids = rows => new Set((rows ?? []).map(row => row.id));
+// Published hashes must survive the reader unchanged. It also accepts
+// convenience spellings and clamps input when a reader types a URL.
+const linkFields = {
+  timeline: ["preset", "proj", "event"],
+  genealogy: ["preset", "mode", "focus", "depth", "lens", "node"],
+  diagram: ["preset", "mode", "focus", "lens", "step", "item"],
+};
+
+function parameterError(chart, key, value, controls, spec) {
+  if (!linkFields[chart]?.includes(key)) return "unknown " + chart + " parameter " + key;
+  if (key === "depth" && !/^[1-4]$/.test(value)) return "invalid depth " + value;
+  if (key === "step") {
+    const scrubber = controls?.scrubber;
+    const n = Number(value);
+    if (!scrubber || !Number.isSafeInteger(n) || String(n) !== value) return "invalid step " + value;
+    if (spec?.bookmarkStepIds) {
+      const id = spec.bookmarkStepIds[n];
+      if (!id || (spec.inset?.id !== id && !scrubber.stops.some(stop => stop.id === id))) return "invalid step " + value;
+    } else if (n < scrubber.min || n > scrubber.max || (n - scrubber.min) % (scrubber.step ?? 1) !== 0) {
+      return "invalid step " + value;
+    }
+  }
+  return null;
+}
 
 function loadCorpus() {
   const file = path.join(data, "collection.json");
@@ -81,6 +107,16 @@ function checkRelations(g, at, errors) {
 }
 
 function checkLedger(spec, at, errors) {
+  const seen = new Map();
+  for (const [i, raw] of spec.entries.entries()) {
+    const order = raw.order ?? i + 1;
+    if (seen.has(raw.id)) errors.push(`${at} duplicate ledger entry ${raw.id}`);
+    const prior = seen.get(raw.predecessor);
+    if (Object.hasOwn(raw, "predecessor") && (prior === undefined || prior >= order)) {
+      errors.push(`${at}.${raw.id} predecessor ${raw.predecessor} must identify an earlier entry in this ledger`);
+    }
+    seen.set(raw.id, order);
+  }
   // Reconcile the actual audit with the explicit posting kinds, independently of its fallback.
   const { entries } = ledger.normalizeSpec(spec);
   const audit = ledger.computeAudit(entries);
@@ -99,7 +135,7 @@ function checkLedger(spec, at, errors) {
   }
 }
 
-function checkConcordance(spec, at, errors) {
+function checkConcordance(spec, at, errors, measuredRows) {
   const units = new Map();
   function checkOffsets(cell, unit, where) {
     const unavailable = unit.unavailable || unit.status === "unavailable" || cell.unavailable;
@@ -123,8 +159,24 @@ function checkConcordance(spec, at, errors) {
     if (!unit.unavailable && unit.status !== "unavailable" && (!Number.isInteger(count) || count < 1)) {
       errors.push(where + " needs a positive integer token count");
     }
+    const start = errors.length;
     checkOffsets(unit, unit, where);
     for (const p of unit.positions ?? []) checkOffsets(p, unit, where + "." + p.term);
+    if (measuredRows) {
+      const measured = measuredRows.find(row => row.id === unit.id);
+      if (!measured) {
+        errors.push(where + " missing chapter in independent extraction");
+        continue;
+      }
+      const motifs = ids(spec.motifs);
+      const expected = measured.positions.filter(p => motifs.has(p.term));
+      if (errors.length === start && !isDeepStrictEqual(unit.positions, expected)) {
+        errors.push(where + ".positions offsets disagree with independent extraction");
+      }
+      for (const key of ["tokens", "sha256"]) {
+        if (unit[key] !== measured[key]) errors.push(where + "." + key + " disagrees with independent extraction");
+      }
+    }
   }
   for (const cell of spec.cells ?? []) {
     const where = at + "." + cell.unitId + "." + cell.motifId;
@@ -163,13 +215,13 @@ function checkLink(entry, at, worlds, chapters, errors) {
     focus: chart === "genealogy" ? g.nodes : controls?.entities,
   };
   for (const [key, value] of params) {
+    const issue = parameterError(chart, key, value, controls, g.spec);
+    if (issue) {
+      fail(issue);
+      continue;
+    }
     if (Object.hasOwn(choices, key) && !choices[key]?.some(item => item.id === value)) fail("unknown " + key + " " + value);
     if (!value || params.getAll(key).length !== 1) fail("empty or repeated " + key);
-    if (key === "step") {
-      const scrubber = controls?.scrubber;
-      const n = Number(value);
-      if (!scrubber || !Number.isFinite(n) || n < scrubber.min || n > scrubber.max) fail("invalid step " + value);
-    }
     if (key === "event" && (chart !== "timeline" || !g.events?.some(e => e.id === value))) fail("unknown event " + value);
     if (key === "node" && (chart !== "genealogy" || !g.nodes?.some(n => n.id === value))) fail("unknown node " + value);
     if (key === "preset" && !preset) fail("unknown preset " + value);
@@ -183,19 +235,47 @@ function checkLink(entry, at, worlds, chapters, errors) {
   }
 }
 
+function checkVisitLinks(book, at, worlds, chapters, errors) {
+  for (const route of book.routes ?? []) {
+    for (const visit of route.visits ?? []) {
+      for (const [i, { hash }] of (visit.links ?? []).entries()) {
+        const where = `${at} ${visit.id}.links[${i}]`;
+        const match = visitTargetPattern.exec(hash);
+        if (!match) {
+          errors.push(`${where} invalid visit target ${hash}`);
+          continue;
+        }
+        const kind = match[2] === "event" ? "timeline" : "diagram";
+        checkLink({ worldId: match[1], kind, deepLinkHash: hash }, where, worlds, chapters, errors);
+      }
+    }
+  }
+}
+
 function lintCanon({ worlds, chapters, entities = [], comparisons, tours }) {
   const errors = [];
+  // Visits can link to sheets later in the catalogue.
   const index = new Map();
   for (const world of worlds) {
-    const { id, geography: g, books = [] } = world;
-    if (index.has(id)) errors.push("duplicate worldId " + id);
-    index.set(id, world);
+    if (index.has(world.id)) errors.push("duplicate worldId " + world.id);
+    index.set(world.id, world);
+  }
+  for (const { id, geography: g, books = [] } of worlds) {
     const at = id + "/geography.json";
     checkRefs(g, g.sources?.length ?? 0, at, errors);
-    books.forEach((b, i) => checkRefs(b, b.sources?.length ?? 0, id + ".books[" + i + "]", errors));
+    books.forEach((b, i) => {
+      const where = id + ".books[" + i + "]";
+      checkRefs(b, b.sources?.length ?? 0, where, errors);
+      checkVisitLinks(b, where, index, chapters, errors);
+    });
     checkRelations(g, at, errors);
     if (g.archetype === "ledger") checkLedger(g.spec, at, errors);
-    if (g.archetype === "concordance") checkConcordance(g.spec, at, errors);
+    if (g.archetype === "concordance") {
+      // Gutenberg 2701 was independently tokenized for the Melville dossier.
+      const measured = id === "moby-dick-concordance"
+        ? require("../research/scenes-v2/moby-dick.json").concordance.rows : null;
+      checkConcordance(g.spec, at, errors, measured);
+    }
   }
   const verseCount = Object.values(chapters).flat().reduce((a, b) => a + b, 0);
   checkRefs(entities, verseCount, "bible/index.json.entities", errors);
@@ -221,4 +301,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { loadCorpus, lintCanon };
+module.exports = { loadCorpus, lintCanon, parameterError };
