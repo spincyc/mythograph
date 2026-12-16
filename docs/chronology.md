@@ -1,8 +1,10 @@
 # Chronology and evidence
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 2,338 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+<!-- guide chronology -->
 
-The reader’s **Links** view lets you inspect 591 connections, including 131 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 2,523 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+
+The reader’s **Links** view lets you inspect 641 connections, including 138 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -13,44 +15,49 @@ The reader’s **Links** view lets you inspect 591 connections, including 131 ju
 | [The Realm of the Elderlings](#elderlings) | braid | 16 books | 59 | 9 |
 | [Earthsea](#earthsea) | chronicle | 6 books | 35 | 8 |
 | [The Faithful and the Fallen](#banished) | braid | 7 books | 43 | 9 |
-| [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [Malazan](#malazan) | chronicle | 32 books | 73 | 22 |
 | [The Black Company](#black-company) | braid | 10 books | 41 | 10 |
 | [The Second Apocalypse](#second-apocalypse) | chronicle | 7 books | 63 | 12 |
 | [The Chronicles of Thomas Covenant](#covenant) | warp · dilation | 10 books | 58 | 10 |
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
-| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 42 | 8 |
+| [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
+| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 38 | 7 |
+| [The Sorcerer's House](#sorcerers-house) | clock | 1 book | 27 | 7 |
+| [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
 | [The Bas-Lag Trilogy](#bas-lag) | chronicle | 3 books | 40 | 9 |
 | [Little, Big](#little-big) | warp · narrative | 6 parts | 41 | 5 |
 | [The Ægypt Cycle](#aegypt) | warp · dilation | 4 books | 43 | 5 |
-| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 57 | 15 |
-| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 38 | 7 |
-| [The Sorcerer's House](#sorcerers-house) | clock | 1 book | 27 | 7 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 26 | 8 |
+| [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
+| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 42 | 8 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
+| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 57 | 15 |
+| [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
 | [The Broken Earth](#broken-earth) | warp · narrative | 3 books | 40 | 14 |
 | [Dune](#dune) | chronicle | 6 books | 52 | 23 |
 | [Foundation](#foundation) | chronicle | 7 books | 46 | 20 |
 | [Hyperion Cantos](#hyperion) | cycle | 4 books | 44 | 19 |
-| [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
-| [Red Rising](#red-rising) | braid | 6 books | 51 | 12 |
-| [The Expanse](#expanse) | braid | 9 books | 53 | 29 |
 | [Remembrance of Earth's Past](#three-body) | warp · dilation | 3 books | 45 | 24 |
+| [The Expanse](#expanse) | braid | 9 books | 53 | 29 |
 | [Firefall](#firefall) | braid | 2 books | 36 | 15 |
 | [The Rifters Trilogy](#rifters) | chronicle | 3 books | 39 | 13 |
-| [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
+| [Red Rising](#red-rising) | braid | 6 books | 51 | 12 |
+| [Dark](#dark) | cycle | 3 seasons | 49 | 24 |
+| [The Iliad](#iliad) | chronicle | 1 overview, 3 parts | 33 | 7 |
 | [The Odyssey](#odyssey) | warp · narrative | 1 overview, 3 parts | 46 | 18 |
+| [The Aeneid](#aeneid) | warp · narrative | 3 parts | 36 | 12 |
 | [The Divine Comedy](#divine-comedy) | clock | 3 parts | 46 | 11 |
 | [Journey to the West](#journey-to-the-west) | warp · dilation | 4 parts | 49 | 7 |
 | [Moby-Dick](#moby-dick) | chronicle | 3 parts | 46 | 13 |
 | [Ulysses](#ulysses) | clock | 1 overview, 5 parts | 48 | 15 |
 | [Mrs Dalloway](#mrs-dalloway) | clock | 1 overview, 3 parts | 35 | 11 |
 | [The Cemetery of Forgotten Books](#zafon) | warp · narrative | 4 books | 47 | 13 |
-| [Dark](#dark) | cycle | 3 seasons | 49 | 24 |
+| [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
+| [Dracula](#dracula) | chronicle | 3 parts | 35 | 11 |
+| [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
+| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 26 | 8 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |
@@ -59,6 +66,8 @@ The reader’s **Links** view lets you inspect 591 connections, including 131 ju
 | [Mason & Dixon](#mason-dixon) | warp · dilation | 3 parts | 35 | 4 |
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
+
+<!-- /guide -->
 
 <a id="middle-earth"></a>
 ## [The Lord of the Rings](../data/middle-earth-timeline/geography.json)
@@ -383,6 +392,11 @@ Follow Jonas from the bunker to 2052 and back to 1921. At the 2020 apocalypse, t
 
 The crash and its prevention are alternatives on the same night in 1971. The restored dinner has no secure calendar date here. Its position near the contemporary scenes is approximate.
 
+<a id="iliad"></a>
+## [The Iliad](../data/iliad-timeline/geography.json)
+
+The day numbers are a reconstruction. [Book I](https://www.gutenberg.org/files/2199/2199-h/2199-h.htm#chap01) gives nine days of plague before the quarrel. In [Book XXIV](https://www.gutenberg.org/files/2199/2199-h/2199-h.htm#chap24) the count depends on where the twelve days begin. Priam proposes a day for battle to resume. The poem ends at Hector’s mound.
+
 <a id="odyssey"></a>
 ## [The Odyssey](../data/odyssey-timeline/geography.json)
 
@@ -391,6 +405,11 @@ Book numbers follow Samuel Butler’s translation. The day count follows the for
 Follow Telemachus back from Sparta alongside Odysseus on Ithaca. At Scheria the account of the voyage turns back to Troy, pauses for the listeners in Book XI and rejoins the frame in Book XIII.
 
 Books XIII–XV follow different travellers over the same days. Counting the two journeys consecutively would push the reunion back. The poem gives durations for particular crossings and stays, but the spacing of the earlier adventures is approximate.
+
+<a id="aeneid"></a>
+## [The Aeneid](../data/aeneid-timeline/geography.json)
+
+Compare the two Sicilian landings in Books III and V. Aeneas counts a full year since his father’s burial, while Dido and the disguised Iris each speak of a seventh summer of wandering. The voyage years remain disputed. See [Dryden’s translation](https://www.gutenberg.org/cache/epub/228/pg228.txt) and [Book V in Latin](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=5).
 
 <a id="divine-comedy"></a>
 ## [The Divine Comedy](../data/divine-comedy-timeline/geography.json)
@@ -443,6 +462,21 @@ Daniel’s investigation opens in 1945. The second novel turns back to David Mar
 Read across to follow the order in which the books release information. For instance, the address in the angel at the end of Prisoner leads back into a mystery Labyrinth restarts in 1959.
 
 The 1945 epilogue of Martín’s account and the reported attempts on his life are kept as testimony. Fermín’s answer to Daniel about his father and Isabella’s later disclosure tell different stories. Dates for backstories and offstage events are approximate.
+
+<a id="monte-cristo"></a>
+## [The Count of Monte Cristo](../data/monte-cristo-timeline/geography.json)
+
+The *Pharaon* reaches Marseille on [24 February 1815](https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0001). Compare the detention date in [chapter 8](https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0008) with Dantès’s recollection of his arrest in [chapter 14](https://www.gutenberg.org/files/1184/1184-h/1184-h.htm#linkC2HCH0014). Reading order brings the later recollection back to its chapter.
+
+<a id="dracula"></a>
+## [Dracula](../data/dracula-timeline/geography.json)
+
+The journal dates give days and months. The year 1893 is conventional. Compare [Harker’s forced postdates](https://www.gutenberg.org/files/345/345-h/345-h.htm#chap04) with [the newspaper cutting and the captain’s log](https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07). A document can record an earlier event or bear a future date.
+
+<a id="name-of-the-rose"></a>
+## [The Name of the Rose](../data/name-of-the-rose-timeline/geography.json)
+
+The seven days follow the offices in [William Weaver’s translation](https://www.perlego.com/book/3185823/the-name-of-the-rose-pdf). The November hours are estimates. Lauds on the second day dates the discovery. Compare the two Nights with the Last Page, where the fire and Adso’s much later return share a heading.
 
 <a id="pirate-freedom"></a>
 ## [Pirate Freedom](../data/pirate-freedom-timeline/geography.json)

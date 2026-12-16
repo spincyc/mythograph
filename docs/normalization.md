@@ -2,6 +2,8 @@
 
 [Integration plan](integration-plan.md) · [Source by source](readings/by-source.md) · [Visual audit](visual-review.md) · [Reader checks](reader-review.md)
 
+> The [selection inventory](inventory.md) now counts the three abbey intervals and preserves both local captions. See the [evidence checks](evidence.md) for the source-table rehearsal.
+
 A reader opens *The Name of the Rose*. The [map](../data/name-of-the-rose/rose-02.json#L2) calls the middle part “Severinus, the Disputation & Bernard Gui”. The [timeline](../data/name-of-the-rose-timeline/vol-02-days-4-5-cipher-disputation-and-inquisition.json#L2) calls it “Cipher, Disputation & Inquisition”. Both cover days 4–5. The compiled shelf offers four parts for three intervals. **Keep both captions. Count the interval once.** That is the first migration and the standard for the rest.
 
 This is a migration plan informed by a read-only inventory and the [new designs](readings/README.md). The published data, source indices and links have not been migrated.

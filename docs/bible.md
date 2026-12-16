@@ -2,9 +2,13 @@
 
 Open **Douay-Rheims Bible** beside the catalogue heading, or search the library for a passage such as *John 3:16*. The complete site has a separate `bible.html` page. The complete single-file atlas embeds that page and opens it on demand. The example atlas, custom collections and builds restricted by map ID or collection omit it.
 
+<!-- guide corpus -->
+
 The reader uses the 73 books of the Catholic canon in the [Douay-Rheims 1899 American Edition](https://ebible.org/engDRA/). Its 1,334 chapters have 35,811 numbered verses. The reader preserves the transcription, including apparent errors such as “captiveof” at Tobias 7:4. Compare the linked chapter when a reading matters. The source supplies verse text, without a critical apparatus or the full notes of a particular printed volume.
 
 The guides contain 5,167 passage sections and 1,815 annotated relationships. The 175 selected comparisons link 796 references across all 73 books.
+
+<!-- /guide -->
 
 ## Following a journey
 
@@ -15,7 +19,11 @@ The map opens at Abraham’s departure from Ur. Step forward to move from Genesi
 - A **+** on a marker opens the visits that share it at the current scale. A place can recur and several stops can have the same verse. For example, [Acts 14:20](https://ebible.org/engDRA/ACT14.htm#V20) follows Paul back through Lystra, Iconium and Antioch in Pisidia. Open `bible.html#ACT/14:20/Map/paul/19/stage` to see the twentieth visit within its stage.
 - Arrows show the order of visits. The highlighted segment shows the current move and dashes mark later ones. The curves do not establish roads, distances or elapsed time. An unplaced visit or a break in the account interrupts the line. **Map key** explains individual choices and lists the supporting verses.
 
-The 165 itineraries for travelers, groups and objects include 40 that cross books. Their 1,585 visits have 1,256 proposed locations. Nineteen itineraries have 90 named stages between them. Eleven itineraries lack enough consecutive, distinct sites to draw a line. The 425 shorter passage journeys cover some of the same events, with 1,185 of their 1,523 stops located. Place indexes also include references in speeches and letters that give no evidence of a visit.
+<!-- guide itineraries -->
+
+Of the 173 itineraries for travelers, groups and objects, 41 cross books. Their 1,709 visits have 1,301 proposed locations. Across 27 itineraries there are 115 named stages. For 15 itineraries the evidence leaves no pair of consecutive, distinct sites to connect. The 425 shorter passage journeys cover some of the same events, with 1,185 of their 1,523 stops located. Place indexes also include references in speeches and letters that give no evidence of a visit.
+
+<!-- /guide -->
 
 ### Linking your own verses
 

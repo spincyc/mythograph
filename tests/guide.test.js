@@ -1,0 +1,70 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { compile } = require("../tools/data");
+const { collection } = require("../tools/bible");
+const { generate, readGuides, bibleCounts } = require("../tools/guide");
+
+const docs = readGuides();
+const model = compile();
+const bible = collection();
+
+test("the public guides agree with the current release, including reviewed shelf identities", () => {
+  const next = generate(docs, model, bible);
+  for (const key of Object.keys(docs)) assert.equal(next[key], docs[key], "Run node tools/guide.js for " + key);
+  assert.match(next.readme, /300 distinct selections.*691 local records/);
+  assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
+  assert.match(next.readme, /\*\*8,423\*\*.*\*\*1,856\*\*.*\*\*27,993\*\*/);
+  assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
+  assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
+  assert.equal(next.representations.match(/^\| `/gm).length, 14);
+});
+
+test("each sheet has its own guide entry, and every timeline has a linked reading note", () => {
+  for (const { id, geography: g } of model.worlds) {
+    if (g.chart === "timeline") {
+      const anchor = id.replace(/-timeline$/, "");
+      assert.ok(docs.chronology.includes(`](#${anchor})`), id);
+      assert.ok(docs.chronology.includes(`<a id="${anchor}"></a>`), id);
+      assert.ok(docs.chronology.includes(`../data/${id}/geography.json`), id);
+    }
+    if (g.chart === "diagram") {
+      // Both the form table and the collection index link the plate.
+      assert.equal(docs.representations.split(`../data/${id}/map.json`).length, 3, id);
+    } else if (["genealogy", "timeline"].includes(g.chart)) {
+      assert.ok(docs.representations.includes(`../data/${id}/geography.json`), id);
+    } else {
+      assert.ok(docs.readme.includes(`data/${id}/map.json`), id);
+    }
+  }
+});
+
+test("regeneration repairs damaged counts but keeps local map captions and editorial directions", () => {
+  const edited = {
+    ...docs,
+    readme: docs.readme.replace("27,993", "9").replace("Land (Polar)", "Land (polar view)"),
+    representations: docs.representations.replace("2,523 events", "9 events"),
+    bible: docs.bible.replace("173 itineraries", "9 itineraries"),
+  };
+  const note = "Silmaril & Rings of Power Provenance Graph";
+  edited.representations = edited.representations.replace(note, "Editorial question");
+  const result = generate(edited, model, bible);
+  assert.equal(result.readme, docs.readme.replace("Land (Polar)", "Land (polar view)"));
+  assert.equal(result.representations, docs.representations.replace(note, "Editorial question"));
+  assert.equal(result.bible, docs.bible);
+  assert.throws(() => generate({ ...docs, chronology: docs.chronology.replace('id="iliad"', 'id="lost"') },
+    model, bible), /chronology notes/);
+});
+
+test("a Bible journey needs consecutive distinct sites without a gap to draw a line", () => {
+  const example = {
+    books: [{ code: "A", chapters: [["a", "b"]], sections: [], relations: [], stations: [[0, null]] }],
+    comparisons: [], entities: [{ at: [1, 2] }, { at: [1, 2] }, { at: [3, 4] }],
+    travels: [[0, 1], [0, null, 2], [1, 2], [0, 2]].map((sites, j) => ({
+      sections: [], stops: sites.map((site, i) => [0, "visit", site, "", j === 2 && i === 1 ? "gap" : undefined]),
+    })),
+  };
+  const counts = bibleCounts(example);
+  assert.equal(counts.unconnected, 3);
+  assert.equal(counts.located, 1);
+  assert.equal(counts.placed, 8);
+});
