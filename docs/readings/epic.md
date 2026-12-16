@@ -418,11 +418,11 @@ The braid separates the Whitewalls feast from the last tilt, yet the feast note 
 
 Checks [4 retain · partial](../../research/verification-v7/epic.md#asoiaf-4), [7 correct · passage](../../research/verification-v7/epic.md#asoiaf-7)
 
-Ned’s route rightly begins at Winterfell. Yet when Robert arrives there, synchronized playback already draws Ned’s ride to Darry because it advances each traveler by the same fraction of their journey.
+Ned’s route rightly begins at Winterfell. Yet when Robert arrives there, synchronized playback already draws Ned’s ride to the Crossroads Inn because it advances each traveler by the same fraction of their journey.
 
 **Design** · When the procession expands, match each rider to the stops they share in order. Start the Stark branches at Winterfell and hold Jaime’s later travels for his own route.
 
-**Try it** · At Winterfell all seven branches end there. Advance once and all seven end at Darry.
+**Try it** · At Winterfell all seven branches end there. Advance once and all seven end at the Crossroads Inn.
 
 **Kinds and names** · In Bran I, mark one direwolf encounter south of the Wall. Show five pups beside their dead mother, then reveal the white sixth when Jon turns back. Keep Theon’s claim of two centuries without a sighting as testimony. One litter cannot establish the species’ range. [LitCharts · A Game of Thrones, Bran I, chapter summary and analysis](https://www.litcharts.com/lit/a-game-of-thrones/chapter-1-bran)
 

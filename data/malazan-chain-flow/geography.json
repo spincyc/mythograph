@@ -25,7 +25,7 @@
     { "name": "Gelor Ridge", "at": [605, 622], "major": true, "note": "Ch. 13-14: Coltaine's feigned retreat lures Kamist Reloe into a crushing Wickan cavalry ambush; Lull wounded; Nil and Nether sustain the charge." },
     { "name": "Vathar Crossing", "at": [722, 622], "major": true, "note": "Ch. 16-17: Sappers bridge the flooded Vathar with drowned wagons; Sormo E'nath dies unleashing his spirit storm; Silanda evacuates wounded marines." },
     { "name": "Vathar Forest", "at": [828, 622], "note": "Ch. 18: Haunted woods ambush where Corporal List hears ghosts of an ancient Jaghut-Imass battle; rations collapse." },
-    { "name": "Sanimon & Geleen", "at": [942, 622], "major": true, "note": "Ch. 19-20: The Great Division - Coltaine gives Duiker the glass soul-bottle and sends ~30,200 refugees toward Aren while 2,200 fighters turn south." },
+    { "name": "Sanimon & Geleen", "at": [942, 622], "major": true, "note": "Ch. 19-20: The Great Division - Coltaine gives Duiker the glass soul-bottle and sends ~30,200 refugees south to Aren while 2,200 fighters stay behind to hold the pursuit." },
     { "name": "Tathimon Ridge", "at": [1051, 622], "note": "Ch. 20: Starving rearguard holds Korbolo Dom's vanguard through Tathimon while Nethpara and Pullyk Alar challenge Duiker on the refugee road." },
     { "name": "Gates of Aren", "at": [1163, 622], "major": true, "note": "Ch. 21: ~30,000 refugees pour safely into Aren; Pormqual locks the gates; Bult, Lull, List, and Coltaine fall on the barrow; Squint's mercy arrow; crows claim Coltaine." },
     { "name": "Aren Way", "at": [1346, 622], "major": true, "note": "Ch. 22-24: Poisoned by Mallick Rel, Pormqual marches 10,000 fresh Aren garrison troops out and surrenders; Korbolo Dom crucifies all 10,000 plus Duiker." }
@@ -162,7 +162,7 @@
         "metric": 110,
         "secondaryMetric": 104,
         "major": true,
-        "note": "The Great Division: Coltaine hands Duiker the glass soul-bottle and frees ~30,200 civilians toward Aren while 2,200 fighters turn south."
+        "note": "The Great Division: Coltaine hands Duiker the glass soul-bottle and frees ~30,200 civilians to go south to Aren while 2,200 fighters stay behind to hold the pursuit."
       },
       {
         "id": "tathimon",
@@ -372,7 +372,7 @@
         "color": "#1f5a7a",
         "stops": [
           { "stage": "vathar-crossing", "text": "Silanda evacuates wounded (Gesler, Stormy & Truth)", "align": "end", "labelDx": -10, "note": "Coastal marines Gesler, Stormy, and Truth bring the Silanda up the Vathar to pull wounded Seventh Army survivors off the riverbank." },
-          { "stage": "sanimon-geleen", "text": "Coltaine gives bottle to Duiker", "align": "middle", "labelDx": 0, "labelDy": -8, "note": "Before turning south to die with the rearguard, Coltaine hangs the soul-catching glass bottle around Imperial Historian Duiker's neck." },
+          { "stage": "sanimon-geleen", "text": "Coltaine gives bottle to Duiker", "align": "middle", "labelDx": 0, "labelDy": -8, "note": "Before he stays behind to die with the rearguard, Coltaine hangs the soul-catching glass bottle around Imperial Historian Duiker's neck." },
           { "stage": "aren-way", "text": "Irp & Rudd save soul", "align": "end", "labelDx": 20, "labelDy": -8, "note": "Baruk's servants Irp and Rudd retrieve Duiker's corpse and glass bottle from the crucified line along the Aren Way." }
         ]
       }
@@ -395,7 +395,7 @@
         "targetYOffset": -62,
         "icon": "shield",
         "title": "The Great Division",
-        "lines": ["Duiker leads civilians north;", "Coltaine turns south"],
+        "lines": ["Duiker leads civilians south;", "Coltaine holds the rear"],
         "note": "Coltaine divides the Chain across the Geleen Plain so the 30,000 refugees can sprint to Aren while the 7th Army absorbs Korbolo Dom."
       }
     ],
@@ -789,7 +789,7 @@
       {
         "id": "great-division-sanimon",
         "label": "Great Division at Sanimon (Week 13)",
-        "note": "Coltaine hands Duiker the glass soul-bottle and frees 30,200 civilians toward Aren while 2,200 fighters turn south.",
+        "note": "Coltaine hands Duiker the glass soul-bottle and frees 30,200 civilians to go south to Aren while 2,200 fighters hold the rear.",
         "step": 7
       },
       {
